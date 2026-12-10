@@ -1,4 +1,4 @@
-//! Quiz engine: `/quiz/pack`, `/quiz/check` and `/quiz/submit`.
+//! Quiz engine: `/quiz/pack`, `/quiz/check`, `/quiz/submit` and `/quiz/progress`.
 //!
 //! The contract mirrors the Python backend (`backend/src/routes/quiz.py`,
 //! `scoring.py`, `mastery.py`, `periods.py`, `progress.py`) and the captured
@@ -19,6 +19,8 @@
 //!   completes the active session (or opens one), updates subject/topic
 //!   progress with mastery, weekly/monthly leaderboard periods and the
 //!   user_question_seen rows (existing questions only).
+//! - `/quiz/progress` returns the same payload as the Python
+//!   `progress.build_progress`, including the XP level and weekly league.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -27,7 +29,7 @@ use axum::{
     extract::{FromRequestParts, State},
     http::{request::Parts, HeaderMap, HeaderValue, StatusCode},
     response::{IntoResponse, Response},
-    routing::post,
+    routing::{get, post},
     Json as JsonExt, Router,
 };
 use serde::{Deserialize, Serialize};
@@ -37,17 +39,14 @@ use sqlx::{QueryBuilder, Sqlite, SqlitePool};
 
 use crate::auth::{self, UserRow};
 use crate::error::AppError;
+use crate::scoring::{calculate_mastery, is_mastered, question_points, round_to};
 use crate::state::AppState;
+use crate::timeutil::{
+    days_between, month_period, parse_date, utc_now_date, utc_now_string, week_period,
+};
 
 const VALID_CLASSES: &[&str] = &["B4", "B5", "B6", "B7", "B8", "B9", "S1", "S2", "S3"];
 const VALID_DIFFICULTIES: &[&str] = &["Easy", "Medium", "Hard"];
-
-const MIN_ATTEMPTS: i64 = 5;
-const REQUIRED_ATTEMPTS: i64 = 10;
-const MASTERY_THRESHOLD: f64 = 0.80;
-
-const SPEED_BONUS_MAX: f64 = 5.0;
-const SPEED_THRESHOLD_SECS: f64 = 12.0;
 
 // ---------------------------------------------------------------------------
 // Request/response shapes
@@ -243,98 +242,6 @@ async fn fetch_questions_by_ids(
     Ok(rows)
 }
 
-// ---------------------------------------------------------------------------
-// Time helpers (UTC dates, ISO weeks, Python-style rounding)
-// ---------------------------------------------------------------------------
-
-/// Howard Hinnant's civil-from-days algorithm.
-fn civil_from_days(z: i64) -> (i32, u32, u32) {
-    let z = z + 719_468;
-    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
-    let doe = (z - era * 146_097) as u64; // [0, 146096]
-    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365; // [0, 399]
-    let y = yoe as i64 + era * 400;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100); // [0, 365]
-    let mp = (5 * doy + 2) / 153; // [0, 11]
-    let d = (doy - (153 * mp + 2) / 5 + 1) as u32; // [1, 31]
-    let m = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
-    let y = if m <= 2 { y + 1 } else { y } as i32;
-    (y, m, d)
-}
-
-/// Days since 1970-01-01 for a civil date.
-fn days_from_civil(y: i32, m: u32, d: u32) -> i64 {
-    let y = if m <= 2 { y - 1 } else { y } as i64;
-    let era = if y >= 0 { y } else { y - 399 } / 400;
-    let yoe = y - era * 400; // [0, 399]
-    let mp = if m > 2 { m as i64 - 3 } else { m as i64 + 9 };
-    let doy = (153 * mp + 2) / 5 + d as i64 - 1; // [0, 365]
-    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    era * 146_097 + doe - 719_468
-}
-
-fn utc_now_date() -> (i32, u32, u32) {
-    let secs = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|duration| duration.as_secs() as i64)
-        .unwrap_or(0);
-    civil_from_days(secs.div_euclid(86_400))
-}
-
-fn now_utc_string() -> String {
-    let duration = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .unwrap_or_default();
-    let secs = duration.as_secs() as i64;
-    let micros = duration.subsec_micros();
-    let days = secs.div_euclid(86_400);
-    let rem = secs.rem_euclid(86_400);
-    let (y, m, d) = civil_from_days(days);
-    // Microseconds: the ORM timestamps are microsecond-precision, and the
-    // least-recently-seen tie-break depends on it when rows share a second.
-    format!(
-        "{y:04}-{m:02}-{d:02} {:02}:{:02}:{:02}.{:06}",
-        rem / 3600,
-        (rem % 3600) / 60,
-        rem % 60,
-        micros
-    )
-}
-
-fn parse_date(value: &str) -> Option<(i32, u32, u32)> {
-    let y = value.get(0..4)?.parse().ok()?;
-    let m = value.get(5..7)?.parse().ok()?;
-    let d = value.get(8..10)?.parse().ok()?;
-    Some((y, m, d))
-}
-
-fn days_between(start: (i32, u32, u32), end: (i32, u32, u32)) -> i64 {
-    days_from_civil(end.0, end.1, end.2) - days_from_civil(start.0, start.1, start.2)
-}
-
-/// ISO-8601 week number (Monday-based weeks, Thursday-based year).
-fn iso_week(y: i32, m: u32, d: u32) -> (i32, u32) {
-    let ordinal = days_from_civil(y, m, d);
-    let weekday_sunday = (ordinal + 4).rem_euclid(7); // 1970-01-01 was a Thursday
-    let monday = (weekday_sunday + 6) % 7; // 0 = Monday
-    let thursday_ordinal = ordinal + 3 - monday;
-    let iso_year = civil_from_days(thursday_ordinal).0;
-    let year_start = days_from_civil(iso_year, 1, 1);
-    let week = ((thursday_ordinal - year_start) / 7 + 1) as u32;
-    (iso_year, week)
-}
-
-fn week_period() -> String {
-    let (y, m, d) = utc_now_date();
-    let (iso_year, week) = iso_week(y, m, d);
-    format!("{iso_year}-W{week:02}")
-}
-
-fn month_period() -> String {
-    let (y, m, _) = utc_now_date();
-    format!("{y}-{m:02}")
-}
-
 fn to_hex(bytes: &[u8]) -> String {
     const HEX: &[u8; 16] = b"0123456789abcdef";
     let mut out = String::with_capacity(bytes.len() * 2);
@@ -343,75 +250,6 @@ fn to_hex(bytes: &[u8]) -> String {
         out.push(HEX[(byte & 0x0f) as usize] as char);
     }
     out
-}
-
-/// Python's `round()` for the values this engine produces: nearest integer,
-/// ties to even. Rust's f64::round rounds halves away from zero, which would
-/// diverge on scores such as 15 * 1.1 = 16.5 (Python 16, Rust 17).
-fn round_half_even(value: f64) -> f64 {
-    if !value.is_finite() {
-        return value;
-    }
-    let floor = value.floor();
-    let fraction = value - floor;
-    if fraction > 0.5 {
-        floor + 1.0
-    } else if fraction < 0.5 {
-        floor
-    } else if (floor as i64).rem_euclid(2) != 0 {
-        floor + 1.0
-    } else {
-        floor
-    }
-}
-
-fn round_to(value: f64, decimals: u32) -> f64 {
-    let factor = 10f64.powi(decimals as i32);
-    round_half_even(value * factor) / factor
-}
-
-// ---------------------------------------------------------------------------
-// Scoring / mastery (mirror backend/src/scoring.py and mastery.py)
-// ---------------------------------------------------------------------------
-
-fn question_points(difficulty: &str, seconds_taken: Option<f64>, streak: i64) -> i64 {
-    let base = match difficulty {
-        "Easy" => 10.0,
-        "Medium" => 15.0,
-        "Hard" => 25.0,
-        _ => 0.0,
-    };
-
-    let mut bonus = 0.0;
-    if let Some(seconds) = seconds_taken {
-        if seconds > 0.0 {
-            let ratio = ((SPEED_THRESHOLD_SECS * 3.0 - seconds) / (SPEED_THRESHOLD_SECS * 2.0))
-                .clamp(0.0, 1.0);
-            bonus = round_half_even(SPEED_BONUS_MAX * ratio);
-        }
-    }
-
-    let multiplier = match streak {
-        0 | 1 => 1.0,
-        2 => 1.1,
-        3 => 1.25,
-        4 => 1.5,
-        _ => 2.0,
-    };
-
-    round_half_even((base + bonus) * multiplier) as i64
-}
-
-fn calculate_mastery(accuracy: f64, attempts: i64) -> f64 {
-    if attempts < MIN_ATTEMPTS {
-        return 0.0;
-    }
-    let confidence = (attempts as f64 / REQUIRED_ATTEMPTS as f64).min(1.0);
-    accuracy * confidence
-}
-
-fn is_mastered(accuracy: f64, attempts: i64) -> bool {
-    attempts >= MIN_ATTEMPTS && calculate_mastery(accuracy, attempts) >= MASTERY_THRESHOLD
 }
 
 // ---------------------------------------------------------------------------
@@ -672,7 +510,7 @@ async fn pack(
         .bind(&body.subject)
         .bind(&body.difficulty)
         .bind(&body.topic)
-        .bind(now_utc_string())
+        .bind(utc_now_string())
         .fetch_one(&state.pool)
         .await?;
 
@@ -829,7 +667,7 @@ async fn submit(
             .fetch_optional(&state.pool)
             .await?;
 
-            let now = now_utc_string();
+            let now = utc_now_string();
             let session_id = match active_session {
                 Some(id) => id,
                 None => {
@@ -967,7 +805,7 @@ async fn update_progress(
         };
         user.current_streak = Some(new_streak);
         user.longest_streak = Some(user.longest_streak.unwrap_or(0).max(new_streak));
-        user.last_played = Some(now_utc_string());
+        user.last_played = Some(utc_now_string());
     }
 
     // Subject / topic aggregates from existing questions only.
@@ -1111,12 +949,24 @@ async fn mark_seen(
         )
         .bind(user_id)
         .bind(question_id)
-        .bind(now_utc_string())
+        .bind(utc_now_string())
         .execute(pool)
         .await?;
         existing.insert(*question_id);
     }
     Ok(())
+}
+
+// ---------------------------------------------------------------------------
+// Progress
+// ---------------------------------------------------------------------------
+
+async fn progress(
+    State(state): State<AppState>,
+    auth: crate::auth::AuthUser,
+) -> Result<JsonExt<Value>, AppError> {
+    let value = crate::progress::build_progress(&state.pool, auth.user.id).await?;
+    Ok(JsonExt(value))
 }
 
 // ---------------------------------------------------------------------------
@@ -1128,51 +978,16 @@ pub fn router() -> Router<AppState> {
         .route("/pack", post(pack))
         .route("/check", post(check))
         .route("/submit", post(submit))
+        .route("/progress", get(progress))
 }
 
 // ---------------------------------------------------------------------------
-// Unit tests for the pure helpers (rounding / dates / daily hash)
+// Unit tests for the pure helpers (daily hash)
 // ---------------------------------------------------------------------------
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn python_round_half_even_matches_examples() {
-        assert_eq!(round_half_even(16.5), 16.0);
-        assert_eq!(round_half_even(27.5), 28.0);
-        assert_eq!(round_half_even(12.5), 12.0);
-        assert_eq!(round_half_even(37.5), 38.0);
-        assert_eq!(round_half_even(16.4), 16.0);
-        assert_eq!(round_half_even(16.6), 17.0);
-    }
-
-    #[test]
-    fn scoring_matches_python_bonus_and_streaks() {
-        assert_eq!(question_points("Easy", None, 1), 10);
-        assert_eq!(question_points("Easy", Some(5.0), 1), 15);
-        assert_eq!(question_points("Medium", Some(5.0), 1), 20);
-        assert_eq!(question_points("Hard", Some(5.0), 1), 30);
-        assert_eq!(question_points("Easy", Some(5.0), 2), 16); // 15 * 1.1 -> 16.5 -> 16
-        assert_eq!(question_points("Easy", Some(5.0), 3), 19); // 15 * 1.25 = 18.75 -> 19
-        assert_eq!(question_points("Easy", Some(5.0), 5), 30);
-    }
-
-    #[test]
-    fn iso_week_matches_fixture_period() {
-        assert_eq!(iso_week(2026, 12, 10), (2026, 50));
-        assert_eq!(iso_week(2024, 1, 1), (2024, 1));
-        assert_eq!(iso_week(2020, 3, 8), (2020, 10));
-    }
-
-    #[test]
-    fn civil_round_trip() {
-        for days in [-100_000i64, -1, 0, 1, 19700, 20_000] {
-            let (y, m, d) = civil_from_days(days);
-            assert_eq!(days_from_civil(y, m, d), days);
-        }
-    }
 
     #[test]
     fn daily_pack_is_stable_and_deterministic() {

@@ -19,7 +19,13 @@ use axum::{
     Router,
 };
 use kwizbox_backend::{
-    app, config::Config, database, rate_limit::RateLimiter, schema, state::AppState,
+    app,
+    config::Config,
+    database,
+    rate_limit::RateLimiter,
+    schema,
+    state::AppState,
+    timeutil::{month_period, week_period},
 };
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -115,6 +121,19 @@ impl Env {
 
     pub async fn submit(&self, body: Value, token: Option<&str>) -> (StatusCode, HeaderMap, Value) {
         self.send("POST", "/quiz/submit", token, Some(&body)).await
+    }
+
+    #[allow(dead_code)] // used by the live parity test binary
+    pub async fn get(&self, uri: &str, token: Option<&str>) -> (StatusCode, HeaderMap, Value) {
+        self.send("GET", uri, token, None).await
+    }
+
+    /// Mint a user token for a directly seeded user (id 1 in the progress
+    /// fixture); the harness config uses "parity-secret".
+    #[allow(dead_code)] // used by the live parity test binary
+    pub fn token_for(&self, user_id: i64, is_guest: bool) -> String {
+        kwizbox_backend::auth::create_token("parity-secret", user_id, is_guest, 3600)
+            .expect("create test token")
     }
 
     pub async fn check(&self, body: Value, token: Option<&str>) -> (StatusCode, HeaderMap, Value) {
@@ -1140,6 +1159,119 @@ pub async fn scenario_guards_and_check(env: &Env) {
 }
 
 // -- Fixtures -------------------------------------------------------------------
+
+/// Seed the Python-generated progress fixture (user 1, subject/topic rows,
+/// leaderboard periods and quiz sessions) and return a token for that user.
+///
+/// The fixture's current week/month rows are re-labelled with the *test's*
+/// current period so the payload stays correct across week/month rollovers;
+/// older rows keep their labels and must not contribute.
+#[allow(dead_code)] // used by the live parity test binary
+pub async fn seed_progress_fixture(env: &Env, golden: &Value) -> String {
+    let seed = &golden["seed"];
+    let user = &seed["user"];
+    sqlx::query(
+        "INSERT INTO users \
+         (id, nickname, class_level, is_guest, is_active, lifetime_score, \
+          total_questions, total_correct, current_streak, longest_streak, \
+          last_played, avatar_skin, avatar_hat, avatar_accessory, avatar_gender) \
+         VALUES (?1, ?2, ?3, 0, 1, ?4, ?5, ?6, ?7, ?8, ?9, 'warm', 'none', 'none', 'male')",
+    )
+    .bind(user["id"].as_i64().expect("user id"))
+    .bind(user["nickname"].as_str().expect("nickname"))
+    .bind(user["class_level"].as_str().expect("class_level"))
+    .bind(user["lifetime_score"].as_i64().expect("lifetime_score"))
+    .bind(user["total_questions"].as_i64().expect("total_questions"))
+    .bind(user["total_correct"].as_i64().expect("total_correct"))
+    .bind(user["current_streak"].as_i64().expect("current_streak"))
+    .bind(user["longest_streak"].as_i64().expect("longest_streak"))
+    .bind(user["last_played"].as_str().expect("last_played"))
+    .execute(&env.pool)
+    .await
+    .expect("seed user");
+
+    for subject in seed["subjects"].as_array().expect("subjects") {
+        sqlx::query(
+            "INSERT INTO subject_progress \
+             (user_id, class_level, subject, questions_answered, correct) \
+             VALUES (1, ?1, ?2, ?3, ?4)",
+        )
+        .bind(subject["class_level"].as_str().expect("class_level"))
+        .bind(subject["subject"].as_str().expect("subject"))
+        .bind(subject["questions_answered"].as_i64().expect("answered"))
+        .bind(subject["correct"].as_i64().expect("correct"))
+        .execute(&env.pool)
+        .await
+        .expect("seed subject");
+    }
+
+    for topic in seed["topics"].as_array().expect("topics") {
+        sqlx::query(
+            "INSERT INTO topic_progress \
+             (user_id, class_level, subject, topic, questions_answered, correct, \
+              mastery_score, mastered) \
+             VALUES (1, ?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+        )
+        .bind(topic["class_level"].as_str().expect("class_level"))
+        .bind(topic["subject"].as_str().expect("subject"))
+        .bind(topic["topic"].as_str().expect("topic"))
+        .bind(topic["questions_answered"].as_i64().expect("answered"))
+        .bind(topic["correct"].as_i64().expect("correct"))
+        .bind(topic["mastery_score"].as_f64().expect("mastery_score"))
+        .bind(topic["mastered"].as_bool().expect("mastered"))
+        .execute(&env.pool)
+        .await
+        .expect("seed topic");
+    }
+
+    for period in seed["periods"].as_array().expect("periods") {
+        let kind = period["kind"].as_str().expect("kind");
+        let label: String = if period["current"].as_bool().expect("current") {
+            if kind == "weekly" {
+                week_period()
+            } else {
+                month_period()
+            }
+        } else {
+            period["period"].as_str().expect("period").to_string()
+        };
+        sqlx::query(
+            "INSERT INTO leaderboard_periods (user_id, kind, period, points) \
+             VALUES (1, ?1, ?2, ?3)",
+        )
+        .bind(kind)
+        .bind(label)
+        .bind(period["points"].as_i64().expect("points"))
+        .execute(&env.pool)
+        .await
+        .expect("seed period");
+    }
+
+    for session in seed["sessions"].as_array().expect("sessions") {
+        sqlx::query(
+            "INSERT INTO quiz_sessions \
+             (user_id, class_level, subject, difficulty, topic, total, correct, score, accuracy, \
+              status, started_at, created_at, max_streak, is_daily) \
+             VALUES (1, ?1, ?2, NULL, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9, ?10, ?11)",
+        )
+        .bind(session["class_level"].as_str().expect("class_level"))
+        .bind(session["subject"].as_str().expect("subject"))
+        .bind(session["topic"].as_str().expect("topic"))
+        .bind(session["total"].as_i64().expect("total"))
+        .bind(session["correct"].as_i64().expect("correct"))
+        .bind(session["score"].as_i64().expect("score"))
+        .bind(session["accuracy"].as_f64().expect("accuracy"))
+        .bind(session["status"].as_str().expect("status"))
+        .bind(session["created_at"].as_str().expect("created_at"))
+        .bind(session["max_streak"].as_i64().expect("max_streak"))
+        .bind(session["is_daily"].as_bool().expect("is_daily"))
+        .execute(&env.pool)
+        .await
+        .expect("seed session");
+    }
+
+    env.token_for(1, false)
+}
 
 pub fn load_fixture(name: &str) -> Value {
     quiz_fixtures::load(name)

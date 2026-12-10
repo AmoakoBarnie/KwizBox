@@ -1,0 +1,271 @@
+{
+  "seed": {
+    "user": {
+      "id": 1,
+      "nickname": "ProgressUser",
+      "class_level": "B9",
+      "is_guest": false,
+      "is_active": true,
+      "lifetime_score": 1234,
+      "total_questions": 50,
+      "total_correct": 42,
+      "current_streak": 3,
+      "longest_streak": 7,
+      "last_played": "2026-12-08 12:50:32.335645",
+      "avatar_skin": "warm",
+      "avatar_hat": "none",
+      "avatar_accessory": "none",
+      "avatar_gender": "male"
+    },
+    "subjects": [
+      {
+        "class_level": "B9",
+        "subject": "Mathematics",
+        "questions_answered": 30,
+        "correct": 24
+      },
+      {
+        "class_level": "B9",
+        "subject": "Science",
+        "questions_answered": 20,
+        "correct": 12
+      }
+    ],
+    "topics": [
+      {
+        "class_level": "B9",
+        "subject": "Mathematics",
+        "topic": "Fractions",
+        "questions_answered": 20,
+        "correct": 16,
+        "mastery_score": 0.8,
+        "mastered": true
+      },
+      {
+        "class_level": "B9",
+        "subject": "Mathematics",
+        "topic": "Algebra",
+        "questions_answered": 10,
+        "correct": 8,
+        "mastery_score": 0.8,
+        "mastered": true
+      },
+      {
+        "class_level": "B9",
+        "subject": "Science",
+        "topic": "Forces",
+        "questions_answered": 20,
+        "correct": 12,
+        "mastery_score": 0.6,
+        "mastered": false
+      },
+      {
+        "class_level": "B9",
+        "subject": "Mathematics",
+        "topic": "Geometry",
+        "questions_answered": 4,
+        "correct": 4,
+        "mastery_score": 0.0,
+        "mastered": false
+      }
+    ],
+    "periods": [
+      {
+        "kind": "weekly",
+        "period": "2026-W50",
+        "points": 850,
+        "current": true
+      },
+      {
+        "kind": "monthly",
+        "period": "2026-12",
+        "points": 1500,
+        "current": true
+      },
+      {
+        "kind": "weekly",
+        "period": "2020-W01",
+        "points": 5000,
+        "current": false
+      },
+      {
+        "kind": "monthly",
+        "period": "2020-01",
+        "points": 4000,
+        "current": false
+      }
+    ],
+    "sessions": [
+      {
+        "class_level": "B9",
+        "subject": "Mathematics",
+        "topic": "Fractions",
+        "total": 10,
+        "correct": 8,
+        "score": 120,
+        "accuracy": 0.8,
+        "status": "completed",
+        "created_at": "2026-12-09 12:50:32.335645",
+        "max_streak": 0,
+        "is_daily": false
+      },
+      {
+        "class_level": "B9",
+        "subject": "Science",
+        "topic": "Forces",
+        "total": 5,
+        "correct": 5,
+        "score": 75,
+        "accuracy": 1.0,
+        "status": "completed",
+        "created_at": "2026-12-07 12:50:32.335645",
+        "max_streak": 0,
+        "is_daily": false
+      },
+      {
+        "class_level": "B9",
+        "subject": "Mathematics",
+        "topic": "Algebra",
+        "total": 4,
+        "correct": 2,
+        "score": 40,
+        "accuracy": 0.5,
+        "status": "completed",
+        "created_at": "2026-11-30 12:50:32.335645",
+        "max_streak": 0,
+        "is_daily": false
+      },
+      {
+        "class_level": "B9",
+        "subject": "Science",
+        "topic": "Forces",
+        "total": 3,
+        "correct": 3,
+        "score": 60,
+        "accuracy": 1.0,
+        "status": "completed",
+        "created_at": "2026-09-01 12:50:32.335645",
+        "max_streak": 0,
+        "is_daily": false
+      },
+      {
+        "class_level": "B9",
+        "subject": "Mathematics",
+        "topic": "Fractions",
+        "total": 0,
+        "correct": 0,
+        "score": 0,
+        "accuracy": 0.0,
+        "status": "active",
+        "created_at": "2026-12-10 12:50:32.335645",
+        "max_streak": 0,
+        "is_daily": false
+      }
+    ]
+  },
+  "expected": {
+    "overall": {
+      "questions_answered": 50,
+      "correct": 42,
+      "accuracy": 0.84,
+      "lifetime_score": 1234,
+      "current_streak": 3,
+      "longest_streak": 7
+    },
+    "subjects": [
+      {
+        "class_level": "B9",
+        "subject": "Mathematics",
+        "questions_answered": 30,
+        "correct": 24,
+        "accuracy": 0.8,
+        "topics": [
+          {
+            "topic": "Algebra",
+            "questions_answered": 10,
+            "correct": 8,
+            "accuracy": 0.8,
+            "mastery_score": 0.8,
+            "mastered": true
+          },
+          {
+            "topic": "Fractions",
+            "questions_answered": 20,
+            "correct": 16,
+            "accuracy": 0.8,
+            "mastery_score": 0.8,
+            "mastered": true
+          },
+          {
+            "topic": "Geometry",
+            "questions_answered": 4,
+            "correct": 4,
+            "accuracy": 1.0,
+            "mastery_score": 0.0,
+            "mastered": false
+          }
+        ]
+      },
+      {
+        "class_level": "B9",
+        "subject": "Science",
+        "questions_answered": 20,
+        "correct": 12,
+        "accuracy": 0.6,
+        "topics": [
+          {
+            "topic": "Forces",
+            "questions_answered": 20,
+            "correct": 12,
+            "accuracy": 0.6,
+            "mastery_score": 0.6,
+            "mastered": false
+          }
+        ]
+      }
+    ],
+    "topics_mastered": 2,
+    "xp": {
+      "level": 5,
+      "name": "Whiz Kid",
+      "icon": "🧠",
+      "points": 1234,
+      "threshold": 1000,
+      "next_threshold": 1500,
+      "points_to_next": 266,
+      "progress": 0.468,
+      "max_level": 10
+    },
+    "league": {
+      "name": "Platinum",
+      "icon": "💠",
+      "weekly_points": 850,
+      "threshold": 700,
+      "next_name": "Diamond",
+      "next_threshold": 1500,
+      "points_to_next": 650
+    },
+    "weekly_points": 850,
+    "monthly_points": 1500,
+    "activity": [
+      {
+        "day": "2026-11-30",
+        "sessions": 1,
+        "correct": 2,
+        "score": 40
+      },
+      {
+        "day": "2026-12-07",
+        "sessions": 1,
+        "correct": 5,
+        "score": 75
+      },
+      {
+        "day": "2026-12-09",
+        "sessions": 1,
+        "correct": 8,
+        "score": 120
+      }
+    ]
+  }
+}

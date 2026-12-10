@@ -20,6 +20,7 @@ use crate::auth::{
     find_user, find_user_by_nickname, hash_password, revoke_token, token_version, verify_password,
     AdminRow, AdminSession, AdminUser, AuthError, AuthSession, UserRow,
 };
+use crate::progress;
 use crate::state::AppState;
 
 #[derive(Serialize)]
@@ -150,7 +151,7 @@ fn validate_avatar(
     }
 }
 
-fn public_user(user: &UserRow) -> PublicUser {
+fn public_user_with_progress(user: &UserRow, progress: Option<Value>) -> PublicUser {
     let skin = user
         .avatar_skin
         .as_deref()
@@ -185,7 +186,7 @@ fn public_user(user: &UserRow) -> PublicUser {
         total_correct: user.total_correct.unwrap_or(0),
         current_streak: user.current_streak.unwrap_or(0),
         longest_streak: user.longest_streak.unwrap_or(0),
-        progress: None,
+        progress,
         avatar: Avatar {
             skin: skin.to_string(),
             hat: hat.to_string(),
@@ -305,9 +306,10 @@ async fn register(
         &ver,
         state.config.access_token_ttl_secs,
     )?;
+    let progress = progress::build_progress(&state.pool, user.id).await.ok();
     Ok(token_response(
         &token,
-        &public_user(&user),
+        &public_user_with_progress(&user, progress),
         state.config.access_token_ttl_secs,
     ))
 }
@@ -343,9 +345,10 @@ async fn login(
         &ver,
         state.config.access_token_ttl_secs,
     )?;
+    let progress = progress::build_progress(&state.pool, user.id).await.ok();
     Ok(token_response(
         &token,
-        &public_user(&user),
+        &public_user_with_progress(&user, progress),
         state.config.access_token_ttl_secs,
     ))
 }
@@ -378,15 +381,19 @@ async fn guest(
         &ver,
         state.config.access_token_ttl_secs,
     )?;
+    let progress = progress::build_progress(&state.pool, user.id).await.ok();
     Ok(token_response(
         &token,
-        &public_user(&user),
+        &public_user_with_progress(&user, progress),
         state.config.access_token_ttl_secs,
     ))
 }
 
-async fn me(auth: crate::auth::AuthUser) -> Json<PublicUser> {
-    Json(public_user(&auth.user))
+async fn me(State(state): State<AppState>, auth: crate::auth::AuthUser) -> Json<PublicUser> {
+    let progress = progress::build_progress(&state.pool, auth.user.id)
+        .await
+        .ok();
+    Json(public_user_with_progress(&auth.user, progress))
 }
 
 async fn update_avatar(
@@ -400,7 +407,8 @@ async fn update_avatar(
         && body.accessory.is_none()
         && body.gender.is_none()
     {
-        return Ok(Json(public_user(user)));
+        let progress = progress::build_progress(&state.pool, user.id).await.ok();
+        return Ok(Json(public_user_with_progress(user, progress)));
     }
 
     let skin = validate_avatar(
@@ -445,7 +453,8 @@ async fn update_avatar(
         .await
         .map_err(|_| AuthError::Internal("Could not load avatar"))?
         .ok_or(AuthError::Internal("Could not load avatar"))?;
-    Ok(Json(public_user(&updated)))
+    let progress = progress::build_progress(&state.pool, updated.id).await.ok();
+    Ok(Json(public_user_with_progress(&updated, progress)))
 }
 
 async fn change_password(
