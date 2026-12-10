@@ -1,0 +1,753 @@
+{
+  "generated_by": "Python oracle: backend/src/routes/curriculum.py:get_topics",
+  "rows": [
+    {
+      "id": 100,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Fractions",
+      "sub_topic": "halves",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 1?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 1",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 101,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Fractions",
+      "sub_topic": "quarters",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 2?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 2",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 102,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Fractions",
+      "sub_topic": null,
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 3?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 3",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 103,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "sub_topic": "",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 4?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 4",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 104,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "sub_topic": "linear",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 5?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 5",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 105,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "sub_topic": "linear",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 6?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 6",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 106,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "sub_topic": "",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 7?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 7",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 107,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "",
+      "sub_topic": "ignored",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 8?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 8",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 108,
+      "class_level": "B4",
+      "subject": "Mathematics",
+      "topic": "Numbers",
+      "sub_topic": "ones",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 9?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 9",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 109,
+      "class_level": "S1",
+      "subject": "Mathematics",
+      "topic": "Decimals",
+      "sub_topic": "tenths",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 10?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 10",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 110,
+      "class_level": "B9",
+      "subject": "Science",
+      "topic": "Forces",
+      "sub_topic": "",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 11?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 11",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 111,
+      "class_level": "B9",
+      "subject": "Science",
+      "topic": "Forces",
+      "sub_topic": "motion",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 12?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 12",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 112,
+      "class_level": "B9",
+      "subject": "Science",
+      "topic": "Climate",
+      "sub_topic": "",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 13?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 13",
+      "question_type": "mcq",
+      "is_active": false
+    },
+    {
+      "id": 113,
+      "class_level": "B4",
+      "subject": "English",
+      "topic": "Comprehension",
+      "sub_topic": "",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 14?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 14",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 114,
+      "class_level": "B4",
+      "subject": "English",
+      "topic": "Comprehension",
+      "sub_topic": "vocab",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 15?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 15",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 115,
+      "class_level": "B4",
+      "subject": "Creative Arts",
+      "topic": "Design",
+      "sub_topic": "",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 16?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 16",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 116,
+      "class_level": "B4",
+      "subject": "Religious and Moral Education",
+      "topic": "Ethics",
+      "sub_topic": "",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 21?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 21",
+      "question_type": "mcq",
+      "is_active": false
+    },
+    {
+      "id": 117,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Statistics",
+      "sub_topic": "Zeta",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 17?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 17",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 118,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Statistics",
+      "sub_topic": "Alpha",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 18?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 18",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 119,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Statistics",
+      "sub_topic": "10",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 19?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 19",
+      "question_type": "mcq",
+      "is_active": true
+    },
+    {
+      "id": 120,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Statistics",
+      "sub_topic": "2",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Question 20?",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta"
+      ],
+      "answer_index": 0,
+      "explanation": "Explanation 20",
+      "question_type": "mcq",
+      "is_active": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "all",
+      "subject": null,
+      "class_level": null,
+      "expected": {
+        "Creative Arts": {
+          "B4": {
+            "Design": []
+          }
+        },
+        "English": {
+          "B4": {
+            "Comprehension": [
+              "vocab"
+            ]
+          }
+        },
+        "Mathematics": {
+          "B4": {
+            "Numbers": [
+              "ones"
+            ]
+          },
+          "B9": {
+            "Algebra": [
+              "linear"
+            ],
+            "Fractions": [
+              "halves",
+              "quarters"
+            ],
+            "Geometry": [],
+            "Statistics": [
+              "10",
+              "2",
+              "Alpha",
+              "Zeta"
+            ]
+          },
+          "S1": {
+            "Decimals": [
+              "tenths"
+            ]
+          }
+        },
+        "Science": {
+          "B9": {
+            "Forces": [
+              "motion"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "subject_mathematics",
+      "subject": "Mathematics",
+      "class_level": null,
+      "expected": {
+        "Mathematics": {
+          "B4": {
+            "Numbers": [
+              "ones"
+            ]
+          },
+          "B9": {
+            "Algebra": [
+              "linear"
+            ],
+            "Fractions": [
+              "halves",
+              "quarters"
+            ],
+            "Geometry": [],
+            "Statistics": [
+              "10",
+              "2",
+              "Alpha",
+              "Zeta"
+            ]
+          },
+          "S1": {
+            "Decimals": [
+              "tenths"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "class_b9",
+      "subject": null,
+      "class_level": "B9",
+      "expected": {
+        "Mathematics": {
+          "B9": {
+            "Algebra": [
+              "linear"
+            ],
+            "Fractions": [
+              "halves",
+              "quarters"
+            ],
+            "Geometry": [],
+            "Statistics": [
+              "10",
+              "2",
+              "Alpha",
+              "Zeta"
+            ]
+          }
+        },
+        "Science": {
+          "B9": {
+            "Forces": [
+              "motion"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "subject_and_class",
+      "subject": "Mathematics",
+      "class_level": "B9",
+      "expected": {
+        "Mathematics": {
+          "B9": {
+            "Algebra": [
+              "linear"
+            ],
+            "Fractions": [
+              "halves",
+              "quarters"
+            ],
+            "Geometry": [],
+            "Statistics": [
+              "10",
+              "2",
+              "Alpha",
+              "Zeta"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "subject_and_class_b4",
+      "subject": "Mathematics",
+      "class_level": "B4",
+      "expected": {
+        "Mathematics": {
+          "B4": {
+            "Numbers": [
+              "ones"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "class_s1",
+      "subject": null,
+      "class_level": "S1",
+      "expected": {
+        "Mathematics": {
+          "S1": {
+            "Decimals": [
+              "tenths"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "subject_missing",
+      "subject": "Geography",
+      "class_level": null,
+      "expected": {}
+    },
+    {
+      "name": "class_missing",
+      "subject": null,
+      "class_level": "B3",
+      "expected": {}
+    },
+    {
+      "name": "blank_subject",
+      "subject": "",
+      "class_level": null,
+      "expected": {
+        "Creative Arts": {
+          "B4": {
+            "Design": []
+          }
+        },
+        "English": {
+          "B4": {
+            "Comprehension": [
+              "vocab"
+            ]
+          }
+        },
+        "Mathematics": {
+          "B4": {
+            "Numbers": [
+              "ones"
+            ]
+          },
+          "B9": {
+            "Algebra": [
+              "linear"
+            ],
+            "Fractions": [
+              "halves",
+              "quarters"
+            ],
+            "Geometry": [],
+            "Statistics": [
+              "10",
+              "2",
+              "Alpha",
+              "Zeta"
+            ]
+          },
+          "S1": {
+            "Decimals": [
+              "tenths"
+            ]
+          }
+        },
+        "Science": {
+          "B9": {
+            "Forces": [
+              "motion"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "blank_class_level",
+      "subject": null,
+      "class_level": "",
+      "expected": {
+        "Creative Arts": {
+          "B4": {
+            "Design": []
+          }
+        },
+        "English": {
+          "B4": {
+            "Comprehension": [
+              "vocab"
+            ]
+          }
+        },
+        "Mathematics": {
+          "B4": {
+            "Numbers": [
+              "ones"
+            ]
+          },
+          "B9": {
+            "Algebra": [
+              "linear"
+            ],
+            "Fractions": [
+              "halves",
+              "quarters"
+            ],
+            "Geometry": [],
+            "Statistics": [
+              "10",
+              "2",
+              "Alpha",
+              "Zeta"
+            ]
+          },
+          "S1": {
+            "Decimals": [
+              "tenths"
+            ]
+          }
+        },
+        "Science": {
+          "B9": {
+            "Forces": [
+              "motion"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "subject_creative_arts_encoded",
+      "subject": "Creative Arts",
+      "class_level": null,
+      "expected": {
+        "Creative Arts": {
+          "B4": {
+            "Design": []
+          }
+        }
+      }
+    },
+    {
+      "name": "subject_inactive_only",
+      "subject": "Religious and Moral Education",
+      "class_level": null,
+      "expected": {}
+    },
+    {
+      "name": "subject_science",
+      "subject": "Science",
+      "class_level": null,
+      "expected": {
+        "Science": {
+          "B9": {
+            "Forces": [
+              "motion"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

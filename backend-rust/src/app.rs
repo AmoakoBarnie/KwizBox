@@ -15,7 +15,7 @@ use tower_http::{
 };
 
 use crate::rate_limit;
-use crate::routes::{auth, health, quiz};
+use crate::routes::{auth, curriculum, health, quiz};
 use crate::state::AppState;
 
 const X_REQUESTED_WITH: HeaderName = HeaderName::from_static("x-requested-with");
@@ -56,6 +56,7 @@ pub fn build(state: AppState) -> Router {
     let router: Router<crate::state::AppState> = Router::new()
         .merge(health::router())
         .merge(auth::router())
+        .nest("/curriculum", curriculum::router())
         // The Python app and frontend serve these under /quiz; /api/quiz is an
         // alias for API clients. Both mount the same router/routes.
         .nest("/quiz", quiz::router())
