@@ -98,11 +98,10 @@ fn submit_fixtures_have_expected_scores() {
 }
 
 #[test]
-fn missing_question_quirk_is_recorded() {
-    // Python oracle: the missing ID still counts in total/correct, but the
-    // feedback array skips it and the subject/topic counters only see the
-    // existing question. It also writes a dangling user_question_seen row
-    // because the Python SQLite connection has foreign keys off.
+fn missing_question_seen_is_filtered() {
+    // The Python oracle includes the missing ID in total/correct and skips its
+    // feedback, but subject/topic counters see only the existing question.
+    // user_question_seen is filtered to existing questions, so no dangling row.
     let missing = load("submit_missing_question.json");
     assert_eq!(missing["status"], 200);
     assert_eq!(missing["body"]["total"], 2);
@@ -116,7 +115,7 @@ fn missing_question_quirk_is_recorded() {
         .iter()
         .map(|row| row["question_id"].as_i64().unwrap())
         .collect();
-    assert!(seen.contains(&999999), "Python oracle has a dangling seen row");
+    assert_eq!(seen, vec![4], "missing ID must not create a dangling seen row");
     let topic = db["topic_progress"]
         .as_array()
         .unwrap()
@@ -171,7 +170,7 @@ fn parity_submit_user() {
 #[test]
 #[ignore = "step 2: live Rust parity for missing-question handling"]
 fn parity_submit_missing() {
-    deferred("missing ID totals/feedback and the FK-safe seen-row decision");
+    deferred("missing ID totals/feedback and filtered seen row");
 }
 
 #[test]

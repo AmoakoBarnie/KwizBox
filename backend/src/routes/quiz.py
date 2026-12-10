@@ -331,8 +331,11 @@ def submit_result(
 
         # ---- Event-based progress update ----
         _update_progress(db, user, body, questions, body.answers, score)
-        # Record the answered questions so they won't repeat (unless pool exhausted)
-        _mark_seen(db, user, qids)
+        # Record the answered questions so they won't repeat (unless pool exhausted).
+        # Only persist seen rows for questions that exist: a stale/missing ID
+        # must not create an orphan user_question_seen row (Python SQLite runs
+        # with foreign keys off, so this would otherwise dangle).
+        _mark_seen(db, user, [qid for qid in qids if qid in questions])
         db.commit()
 
     return QuizResultResponse(

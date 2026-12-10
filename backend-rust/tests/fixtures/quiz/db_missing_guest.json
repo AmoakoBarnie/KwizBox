@@ -1,18 +1,18 @@
 {
   "leaderboard_periods": [
     {
-      "id": 5,
+      "id": 1,
       "kind": "weekly",
       "period": "2026-W50",
       "points": 15,
-      "user_id": 3
+      "user_id": 1
     },
     {
-      "id": 6,
+      "id": 2,
       "kind": "monthly",
       "period": "2026-12",
       "points": 15,
-      "user_id": 3
+      "user_id": 1
     }
   ],
   "quiz_sessions": [
@@ -21,44 +21,44 @@
       "challenge_code": null,
       "class_level": "B9",
       "correct": 1,
-      "created_at": "2026-12-10T11:52:22.031442",
+      "created_at": "2026-12-10T11:58:13.495017",
       "difficulty": null,
       "duration_seconds": 20,
-      "ended_at": "2026-12-10T11:52:22.030242",
-      "id": 4,
+      "ended_at": "2026-12-10T11:58:13.491643",
+      "id": 1,
       "is_daily": false,
       "max_streak": 1,
       "school_code": null,
       "score": 15,
-      "started_at": "2026-12-10T11:52:22.030242",
+      "started_at": "2026-12-10T11:58:13.491643",
       "status": "completed",
       "subject": "Mathematics",
       "topic": "ParityProbe",
       "total": 2,
-      "user_id": 3
+      "user_id": 1
     }
   ],
   "subject_progress": [
     {
       "class_level": "B9",
       "correct": 1,
-      "id": 3,
+      "id": 1,
       "questions_answered": 1,
       "subject": "Mathematics",
-      "user_id": 3
+      "user_id": 1
     }
   ],
   "topic_progress": [
     {
       "class_level": "B9",
       "correct": 1,
-      "id": 3,
+      "id": 1,
       "mastered": false,
       "mastery_score": 0.0,
       "questions_answered": 1,
       "subject": "Mathematics",
       "topic": "ParityProbe",
-      "user_id": 3
+      "user_id": 1
     }
   ],
   "user": {
@@ -68,17 +68,17 @@
     "avatar_hat": "none",
     "avatar_skin": "warm",
     "class_level": "B9",
-    "created_at": "2026-12-10T11:52:22.010383",
+    "created_at": "2026-12-10T11:58:13.466529",
     "current_streak": 1,
     "email": null,
     "full_name": null,
     "gender": null,
-    "id": 3,
+    "id": 1,
     "is_active": true,
     "is_guest": true,
     "last_ip": "testclient",
     "last_login": null,
-    "last_played": "2026-12-10T11:52:22.031784",
+    "last_played": "2026-12-10T11:58:13.495355",
     "lifetime_score": 15,
     "longest_streak": 1,
     "nickname": "FixtureGuest2",
@@ -92,16 +92,10 @@
   },
   "user_question_seen": [
     {
-      "id": 9,
+      "id": 1,
       "question_id": 4,
-      "seen_at": "2026-12-10T11:52:22.035917",
-      "user_id": 3
-    },
-    {
-      "id": 10,
-      "question_id": 999999,
-      "seen_at": "2026-12-10T11:52:22.035920",
-      "user_id": 3
+      "seen_at": "2026-12-10T11:58:13.504439",
+      "user_id": 1
     }
   ]
 }
