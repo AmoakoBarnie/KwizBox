@@ -119,6 +119,7 @@ impl Env {
         self.send("POST", "/quiz/pack", token, Some(&body)).await
     }
 
+    #[allow(dead_code)] // used by the live parity test binary
     pub async fn offline_pack(
         &self,
         body: Value,
@@ -134,6 +135,7 @@ impl Env {
 
     /// Raw request helper for the Phase 6 challenge suite (paths/verbs are
     /// supplied by the caller, including the WebSocket-adjacent HTTP checks).
+    #[allow(dead_code)] // used by the Phase 6 test binaries only
     pub async fn call(
         &self,
         method: &str,
@@ -146,10 +148,12 @@ impl Env {
 
     /// Accessors for the Phase 6 WebSocket relay test (it serves the real app
     /// on a TCP port so a genuine upgrade handshake can be exercised).
+    #[allow(dead_code)] // used by the Phase 6 test binaries only
     pub fn router(&self) -> Router {
         self.router.clone()
     }
 
+    #[allow(dead_code)] // used by the Phase 6 test binaries only
     pub fn pool(&self) -> &SqlitePool {
         &self.pool
     }
@@ -226,6 +230,7 @@ impl Env {
         token
     }
 
+    #[allow(dead_code)] // used by the live parity test binary
     pub async fn user_id(&self, nickname: &str) -> i64 {
         sqlx::query_scalar("SELECT id FROM users WHERE nickname = ?1")
             .bind(nickname)
@@ -236,6 +241,7 @@ impl Env {
 
     /// Seed seen-question history directly (the offline endpoint must not write
     /// rows, so they have to come from somewhere else).
+    #[allow(dead_code)] // used by the live parity test binary
     pub async fn seed_seen(&self, user_id: i64, question_ids: &[i64]) {
         for question_id in question_ids {
             sqlx::query(
@@ -1218,6 +1224,7 @@ pub async fn scenario_guards_and_check(env: &Env) {
 
 /// The offline body as an id-keyed map: pack order is random in Python and Rust,
 /// so parity compares the set of items (all fields, including the answer key).
+#[allow(dead_code)] // exercised by the offline scenario in the live binary
 fn offline_map(body: &Value) -> HashMap<i64, Value> {
     body.as_array()
         .expect("offline pack body is an array")
@@ -1229,6 +1236,7 @@ fn offline_map(body: &Value) -> HashMap<i64, Value> {
         .collect()
 }
 
+#[allow(dead_code)] // exercised by the offline scenario in the live binary
 fn assert_offline_matches_fixture(body: &Value, fixture: &str) {
     let expected = load_fixture(fixture);
     assert_eq!(expected["status"], 200, "{fixture} must be a 200 fixture");
@@ -1264,6 +1272,7 @@ fn assert_offline_matches_fixture(body: &Value, fixture: &str) {
     }
 }
 
+#[allow(dead_code)] // used by the live parity test binary
 pub async fn scenario_offline_pack(env: &Env) {
     // Anonymous, forced set {4,5,7,9}: the pool is exactly those four, so the
     // body is order-independent; compared field-for-field with the oracle.
