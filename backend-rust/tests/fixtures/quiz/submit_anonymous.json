@@ -1,0 +1,81 @@
+{
+  "body": {
+    "accuracy": 0.6667,
+    "best_streak": 1,
+    "correct": 2,
+    "daily_streak": 0,
+    "feedback": [
+      {
+        "correct_index": 1,
+        "explanation": "Two plus three is five.",
+        "is_correct": true,
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "points": 15,
+        "question": "What is 2 + 3?",
+        "question_id": 4,
+        "selected_index": 1
+      },
+      {
+        "correct_index": 2,
+        "explanation": "Seven times eight is fifty-six.",
+        "is_correct": false,
+        "options": [
+          "48",
+          "54",
+          "56",
+          "64"
+        ],
+        "points": 0,
+        "question": "What is 7 x 8?",
+        "question_id": 6,
+        "selected_index": 3
+      },
+      {
+        "correct_index": 2,
+        "explanation": "Eight is divisible by two.",
+        "is_correct": true,
+        "options": [
+          "3",
+          "5",
+          "8",
+          "9"
+        ],
+        "points": 15,
+        "question": "Which number is even?",
+        "question_id": 7,
+        "selected_index": 2
+      }
+    ],
+    "lifetime_score": 0,
+    "points_breakdown": {
+      "Easy": 30
+    },
+    "points_breakdown_list": [
+      {
+        "points": 15,
+        "question_id": 4
+      },
+      {
+        "points": 0,
+        "question_id": 6
+      },
+      {
+        "points": 15,
+        "question_id": 7
+      }
+    ],
+    "score": 30,
+    "session_id": 0,
+    "streak": 0,
+    "total": 3
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

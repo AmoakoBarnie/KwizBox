@@ -1,0 +1,62 @@
+{
+  "body": [
+    {
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "id": 4,
+      "image_url": null,
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "question": "What is 2 + 3?",
+      "question_type": "mcq",
+      "strand": "Number",
+      "sub_topic": "Arithmetic",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    {
+      "class_level": "B9",
+      "difficulty": "Hard",
+      "id": 6,
+      "image_url": null,
+      "options": [
+        "48",
+        "54",
+        "56",
+        "64"
+      ],
+      "question": "What is 7 x 8?",
+      "question_type": "mcq",
+      "strand": "Number",
+      "sub_topic": null,
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    {
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "id": 7,
+      "image_url": null,
+      "options": [
+        "3",
+        "5",
+        "8",
+        "9"
+      ],
+      "question": "Which number is even?",
+      "question_type": "mcq",
+      "strand": "Number",
+      "sub_topic": null,
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    }
+  ],
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

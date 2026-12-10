@@ -1,0 +1,100 @@
+{
+  "body": {
+    "accuracy": 0.5,
+    "best_streak": 1,
+    "correct": 2,
+    "daily_streak": 1,
+    "feedback": [
+      {
+        "correct_index": 1,
+        "explanation": "Nine divided by three is three.",
+        "is_correct": true,
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "points": 15,
+        "question": "What is 9 / 3?",
+        "question_id": 9,
+        "selected_index": 1
+      },
+      {
+        "correct_index": 2,
+        "explanation": "Eight is divisible by two.",
+        "is_correct": false,
+        "options": [
+          "3",
+          "5",
+          "8",
+          "9"
+        ],
+        "points": 0,
+        "question": "Which number is even?",
+        "question_id": 7,
+        "selected_index": 3
+      },
+      {
+        "correct_index": 1,
+        "explanation": "Two plus three is five.",
+        "is_correct": true,
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "points": 15,
+        "question": "What is 2 + 3?",
+        "question_id": 4,
+        "selected_index": 1
+      },
+      {
+        "correct_index": 1,
+        "explanation": "Four times five is twenty.",
+        "is_correct": false,
+        "options": [
+          "16",
+          "20",
+          "24",
+          "25"
+        ],
+        "points": 0,
+        "question": "What is 4 x 5?",
+        "question_id": 5,
+        "selected_index": 2
+      }
+    ],
+    "lifetime_score": 30,
+    "points_breakdown": {
+      "Easy": 30
+    },
+    "points_breakdown_list": [
+      {
+        "points": 15,
+        "question_id": 9
+      },
+      {
+        "points": 0,
+        "question_id": 7
+      },
+      {
+        "points": 15,
+        "question_id": 4
+      },
+      {
+        "points": 0,
+        "question_id": 5
+      }
+    ],
+    "score": 30,
+    "session_id": 1,
+    "streak": 1,
+    "total": 4
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

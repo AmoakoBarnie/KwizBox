@@ -1,0 +1,13 @@
+{
+  "body": {
+    "correct_index": 1,
+    "explanation": "Two plus three is five.",
+    "is_correct": true,
+    "question_id": 4,
+    "selected_index": 1
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

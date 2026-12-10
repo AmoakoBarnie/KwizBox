@@ -1,0 +1,9 @@
+{
+  "body": {
+    "detail": "question_ids and answers must be unique and the same length"
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 400
+}
