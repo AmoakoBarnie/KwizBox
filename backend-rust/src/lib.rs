@@ -6,8 +6,12 @@
 //! live until a feature has passed parity testing behind this scaffold.
 
 pub mod app;
+pub mod auth;
 pub mod config;
 pub mod database;
 pub mod error;
+pub mod maintenance;
+pub mod rate_limit;
 pub mod routes;
+pub mod schema;
 pub mod state;

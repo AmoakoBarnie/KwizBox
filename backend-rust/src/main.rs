@@ -1,6 +1,9 @@
 use std::sync::Arc;
 
-use kwizbox_backend::{app, config::Config, database, state::AppState};
+use kwizbox_backend::{
+    app, config::Config, database, error::AppError, rate_limit::RateLimiter, schema,
+    state::AppState,
+};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -11,19 +14,47 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     tracing_subscriber::fmt().with_env_filter(filter).init();
 
     let config = Arc::new(Config::from_env()?);
-    let pool = database::connect(&config.database_url).await?;
+    let pool = database::connect(&config.database_url, config.enforce_foreign_keys).await?;
+
+    let schema_status = schema::ensure_schema(&pool).await?;
+    let violations = schema::fk_violation_count(&pool).await?;
+    match schema_status {
+        schema::SchemaStatus::Fresh => tracing::info!("database schema created from migrations"),
+        schema::SchemaStatus::Existing => tracing::info!("existing database schema verified"),
+    }
+    if violations > 0 {
+        if config.enforce_foreign_keys {
+            tracing::error!(
+                violations,
+                "refusing to start: FK enforcement enabled but legacy violations remain"
+            );
+            return Err(AppError::Schema(format!(
+                "{violations} foreign-key violations; run 'kwizbox-db-maintenance clean --apply --backup <path>' after a backup"
+            ))
+            .into());
+        }
+        tracing::warn!(
+            violations,
+            "legacy foreign-key violations present; foreign-key enforcement is off"
+        );
+    }
+
     let state = AppState {
         config: config.clone(),
         pool,
+        rate_limiter: RateLimiter::new(),
     };
 
     let router = app::build(state);
     let listener = tokio::net::TcpListener::bind(config.bind_addr).await?;
     tracing::info!(addr = %listener.local_addr()?, "KwizBox Rust backend listening");
 
-    axum::serve(listener, router)
-        .with_graceful_shutdown(shutdown_signal())
-        .await?;
+    axum::serve(
+        listener,
+        router.into_make_service_with_connect_info::<std::net::SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown_signal())
+    .await?;
 
     tracing::info!("KwizBox Rust backend stopped");
     Ok(())

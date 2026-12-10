@@ -21,6 +21,9 @@ pub struct Config {
     pub allowed_origins: Vec<HeaderValue>,
     pub request_timeout_secs: u64,
     pub max_body_bytes: usize,
+    pub enforce_foreign_keys: bool,
+    pub access_token_ttl_secs: i64,
+    pub admin_token_ttl_secs: i64,
 }
 
 #[derive(Debug, Error)]
@@ -80,6 +83,22 @@ impl Config {
             .ok()
             .and_then(|value| value.parse().ok())
             .unwrap_or(2 * 1024 * 1024);
+        let enforce_foreign_keys = matches!(
+            std::env::var("ENABLE_FOREIGN_KEYS")
+                .as_deref()
+                .unwrap_or("false"),
+            "1" | "true" | "yes" | "on"
+        );
+        let access_token_ttl_secs = std::env::var("ACCESS_TOKEN_EXPIRE_MINUTES")
+            .ok()
+            .and_then(|value| value.parse::<i64>().ok())
+            .unwrap_or(60 * 60 * 24 * 30)
+            * 60;
+        let admin_token_ttl_secs = std::env::var("ADMIN_TOKEN_EXPIRE_MINUTES")
+            .ok()
+            .and_then(|value| value.parse::<i64>().ok())
+            .unwrap_or(120)
+            * 60;
 
         Ok(Self {
             bind_addr: SocketAddr::from(([0, 0, 0, 0], port)),
@@ -88,6 +107,9 @@ impl Config {
             allowed_origins,
             request_timeout_secs,
             max_body_bytes,
+            enforce_foreign_keys,
+            access_token_ttl_secs,
+            admin_token_ttl_secs,
         })
     }
 }

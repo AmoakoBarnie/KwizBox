@@ -1,5 +1,5 @@
 use axum::{body::Body, body::Bytes, http::Request, Router};
-use kwizbox_backend::{app, config::Config, database, state::AppState};
+use kwizbox_backend::{app, config::Config, database, rate_limit::RateLimiter, state::AppState};
 use serde_json::{json, Value};
 use std::sync::Arc;
 use tower::ServiceExt;
@@ -12,6 +12,9 @@ fn config_for(database_url: &str) -> Config {
         allowed_origins: vec!["http://localhost:5173".parse().expect("origin")],
         request_timeout_secs: 2,
         max_body_bytes: 1024,
+        enforce_foreign_keys: false,
+        access_token_ttl_secs: 60 * 60 * 24 * 30,
+        admin_token_ttl_secs: 60 * 60 * 2,
     }
 }
 
@@ -19,10 +22,13 @@ async fn app_with_db() -> (Router, tempfile::TempDir, sqlx::SqlitePool) {
     let dir = tempfile::tempdir().expect("temp dir");
     let path = dir.path().join("test.db");
     let url = format!("sqlite://{}", path.display());
-    let pool = database::connect_path(&path).await.expect("database");
+    let pool = database::connect_path(&path, false)
+        .await
+        .expect("database");
     let state = AppState {
         config: Arc::new(config_for(&url)),
         pool: pool.clone(),
+        rate_limiter: RateLimiter::new(),
     };
     (app::build(state), dir, pool)
 }
