@@ -612,11 +612,18 @@ def audit_log(
 
 # ===================== EXPORTS =====================
 def _csv(headers, rows):
+    def safe(value):
+        text = "" if value is None else str(value)
+        # Spreadsheet formula injection guard: force text-prefixed cells.
+        if text.startswith(("=", "+", "-", "@", "\t", "\r")):
+            return "'" + text
+        return text
+
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(headers)
+    w.writerow([safe(h) for h in headers])
     for r in rows:
-        w.writerow(r)
+        w.writerow([safe(v) for v in r])
     return buf.getvalue()
 
 

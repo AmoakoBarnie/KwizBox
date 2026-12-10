@@ -63,6 +63,12 @@ def get_current_user(
     payload = decode_token(token)
     if payload is None:
         raise cred_exc
+    if payload.get("admin") is True:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Admin tokens cannot access user accounts",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     try:
         user_id = int(payload.get("sub"))
     except (TypeError, ValueError):
@@ -93,6 +99,10 @@ def optional_user(
             token = auth_header[7:]
     payload = decode_token(token)
     if payload is None:
+        return None
+    if payload.get("admin") is True:
+        # An administrator credential is not a user credential. Treat it as
+        # anonymous on optional routes instead of resolving a user by ID.
         return None
     try:
         user_id = int(payload.get("sub"))

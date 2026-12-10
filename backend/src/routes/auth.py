@@ -1,4 +1,6 @@
 """Auth + user routes: register, login, guest, profile, account deletion."""
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, status, Request
 from fastapi.responses import JSONResponse
 from fastapi.encoders import jsonable_encoder
@@ -10,7 +12,7 @@ from datetime import datetime, timezone, timedelta
 
 from ..database import get_db
 from ..rate_limit import limiter
-from ..models import User, AdminUser, QuizSession, TopicProgress, SubjectProgress, UserQuestionSeen
+from ..models import User, AdminUser, QuizSession, TopicProgress, SubjectProgress, UserQuestionSeen, LeaderboardPeriod, ChallengeSession, Challenge, SchoolCode
 from ..auth import hash_password, verify_password, create_token, get_current_user
 from ..progress import build_progress
 from ..schemas import (
@@ -18,6 +20,7 @@ from ..schemas import (
 )
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+logger = logging.getLogger(__name__)
 
 
 def _client_ip(request: Request) -> str:
@@ -93,14 +96,6 @@ def login(request: Request, body: LoginRequest, db: Session = Depends(get_db)):
         user.last_login = datetime.now(timezone.utc)
         db.commit()
         return _token_response(mk_token(user.id), to_public(user, db))
-    admin = db.query(AdminUser).filter(AdminUser.username == body.nickname).first()
-    if admin and admin.password_hash and verify_password(body.password, admin.password_hash):
-        from ..auth import create_admin_token as mk_token
-        return _token_response(mk_token(admin.id), PublicUser(
-            id=admin.id, nickname=admin.username, class_level=None, school_code=None,
-            is_guest=False, lifetime_score=0, total_questions=0, total_correct=0,
-            current_streak=0, longest_streak=0, progress=None,
-        ))
     raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid nickname or password")
 
 
@@ -230,13 +225,42 @@ def delete_account(
         if not body.password or not verify_password(body.password, user.password_hash):
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Password is incorrect")
 
-    # Delete related data (cascade should handle most, but be explicit for safety)
-    db.query(UserQuestionSeen).filter(UserQuestionSeen.user_id == user.id).delete(synchronize_session=False)
-    db.query(TopicProgress).filter(TopicProgress.user_id == user.id).delete(synchronize_session=False)
-    db.query(SubjectProgress).filter(SubjectProgress.user_id == user.id).delete(synchronize_session=False)
-    db.query(QuizSession).filter(QuizSession.user_id == user.id).delete(synchronize_session=False)
+    # Delete related data explicitly. SQLite has foreign-key enforcement
+    # disabled by default, so every dependent row is removed in this same
+    # transaction instead of relying on a database cascade.
+    try:
+        challenge_codes = [
+            row[0]
+            for row in db.query(Challenge.code)
+            .filter(Challenge.creator_id == user.id)
+            .all()
+        ]
+        if challenge_codes:
+            db.query(ChallengeSession).filter(
+                ChallengeSession.challenge_code.in_(challenge_codes)
+            ).delete(synchronize_session=False)
+        db.query(ChallengeSession).filter(
+            ChallengeSession.player_id == user.id
+        ).delete(synchronize_session=False)
+        db.query(Challenge).filter(Challenge.creator_id == user.id).delete(synchronize_session=False)
+        # School codes are shared resources; detach them from the departing user.
+        db.query(SchoolCode).filter(SchoolCode.created_by == user.id).update(
+            {SchoolCode.created_by: None}, synchronize_session=False
+        )
+        db.query(LeaderboardPeriod).filter(LeaderboardPeriod.user_id == user.id).delete(synchronize_session=False)
+        db.query(UserQuestionSeen).filter(UserQuestionSeen.user_id == user.id).delete(synchronize_session=False)
+        db.query(TopicProgress).filter(TopicProgress.user_id == user.id).delete(synchronize_session=False)
+        db.query(SubjectProgress).filter(SubjectProgress.user_id == user.id).delete(synchronize_session=False)
+        db.query(QuizSession).filter(QuizSession.user_id == user.id).delete(synchronize_session=False)
 
-    # Delete the user
-    db.delete(user)
-    db.commit()
+        # Delete the user
+        db.delete(user)
+        db.commit()
+    except Exception:
+        db.rollback()
+        logger.exception("Account deletion failed for user_id=%s", user.id)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to delete account",
+        )
     return None

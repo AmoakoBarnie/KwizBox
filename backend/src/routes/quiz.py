@@ -238,6 +238,17 @@ def submit_result(
     qids = body.question_ids
     if set(qids) != {ans.question_id for ans in body.answers}:
         raise HTTPException(status_code=400, detail="question_ids must match answer question_ids")
+    # Reject duplicate question IDs (and duplicate answer entries) before
+    # grading. A repeated ID used to be scored again and inflate the total.
+    if (
+        len(qids) != len(set(qids))
+        or len(body.answers) != len(qids)
+        or len({ans.question_id for ans in body.answers}) != len(body.answers)
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="question_ids and answers must be unique and the same length",
+        )
     questions = {q.id: q for q in db.query(Question).filter(Question.id.in_(qids)).all()}
 
     total = len(body.answers)

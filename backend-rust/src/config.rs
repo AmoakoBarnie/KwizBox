@@ -1,0 +1,93 @@
+use std::net::SocketAddr;
+
+use axum::http::HeaderValue;
+use thiserror::Error;
+
+const DEFAULT_ORIGINS: &[&str] = &[
+    "https://kwizbox.infinityfree.io",
+    "https://www.kwizbox.infinityfree.io",
+    "https://localhost",
+    "http://localhost",
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "capacitor://localhost",
+];
+
+#[derive(Clone, Debug)]
+pub struct Config {
+    pub bind_addr: SocketAddr,
+    pub database_url: String,
+    pub jwt_secret: String,
+    pub allowed_origins: Vec<HeaderValue>,
+    pub request_timeout_secs: u64,
+    pub max_body_bytes: usize,
+}
+
+#[derive(Debug, Error)]
+pub enum ConfigError {
+    #[error("JWT_SECRET must be set and non-empty")]
+    MissingJwtSecret,
+    #[error("PORT must be a valid TCP port, got {0:?}")]
+    InvalidPort(String),
+    #[error("ALLOWED_ORIGINS contains an invalid header value: {0:?}")]
+    InvalidOrigin(String),
+}
+
+impl Config {
+    pub fn from_env() -> Result<Self, ConfigError> {
+        let jwt_secret = std::env::var("JWT_SECRET").map_err(|_| ConfigError::MissingJwtSecret)?;
+        if jwt_secret.trim().is_empty() {
+            return Err(ConfigError::MissingJwtSecret);
+        }
+
+        let port = std::env::var("PORT").unwrap_or_else(|_| "8001".to_string());
+        let port: u16 = port
+            .parse()
+            .map_err(|_| ConfigError::InvalidPort(port.clone()))?;
+
+        let database_url =
+            std::env::var("DATABASE_URL").unwrap_or_else(|_| "sqlite:///./trivia.db".to_string());
+
+        let origins = std::env::var("ALLOWED_ORIGINS")
+            .ok()
+            .filter(|value| !value.trim().is_empty())
+            .map(|value| {
+                value
+                    .split(',')
+                    .map(|origin| origin.trim().to_string())
+                    .filter(|origin| !origin.is_empty())
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_else(|| {
+                DEFAULT_ORIGINS
+                    .iter()
+                    .map(|origin| (*origin).to_string())
+                    .collect()
+            });
+
+        let mut allowed_origins = Vec::with_capacity(origins.len());
+        for origin in origins {
+            let parsed = HeaderValue::from_str(&origin)
+                .map_err(|_| ConfigError::InvalidOrigin(origin.clone()))?;
+            allowed_origins.push(parsed);
+        }
+
+        let request_timeout_secs = std::env::var("REQUEST_TIMEOUT_SECS")
+            .ok()
+            .and_then(|value| value.parse().ok())
+            .unwrap_or(15);
+        let max_body_bytes = std::env::var("MAX_BODY_BYTES")
+            .ok()
+            .and_then(|value| value.parse().ok())
+            .unwrap_or(2 * 1024 * 1024);
+
+        Ok(Self {
+            bind_addr: SocketAddr::from(([0, 0, 0, 0], port)),
+            database_url,
+            jwt_secret,
+            allowed_origins,
+            request_timeout_secs,
+            max_body_bytes,
+        })
+    }
+}
