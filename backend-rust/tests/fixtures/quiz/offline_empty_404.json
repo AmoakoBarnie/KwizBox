@@ -1,0 +1,9 @@
+{
+  "body": {
+    "detail": "No questions found for this selection"
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 404
+}

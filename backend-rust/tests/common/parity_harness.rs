@@ -119,8 +119,39 @@ impl Env {
         self.send("POST", "/quiz/pack", token, Some(&body)).await
     }
 
+    pub async fn offline_pack(
+        &self,
+        body: Value,
+        token: Option<&str>,
+    ) -> (StatusCode, HeaderMap, Value) {
+        self.send("POST", "/quiz/offline-pack", token, Some(&body))
+            .await
+    }
+
     pub async fn submit(&self, body: Value, token: Option<&str>) -> (StatusCode, HeaderMap, Value) {
         self.send("POST", "/quiz/submit", token, Some(&body)).await
+    }
+
+    /// Raw request helper for the Phase 6 challenge suite (paths/verbs are
+    /// supplied by the caller, including the WebSocket-adjacent HTTP checks).
+    pub async fn call(
+        &self,
+        method: &str,
+        uri: &str,
+        token: Option<&str>,
+        body: Option<&Value>,
+    ) -> (StatusCode, HeaderMap, Value) {
+        self.send(method, uri, token, body).await
+    }
+
+    /// Accessors for the Phase 6 WebSocket relay test (it serves the real app
+    /// on a TCP port so a genuine upgrade handshake can be exercised).
+    pub fn router(&self) -> Router {
+        self.router.clone()
+    }
+
+    pub fn pool(&self) -> &SqlitePool {
+        &self.pool
     }
 
     #[allow(dead_code)] // used by the live parity test binary
@@ -193,6 +224,31 @@ impl Env {
             .await
             .expect("last_ip");
         token
+    }
+
+    pub async fn user_id(&self, nickname: &str) -> i64 {
+        sqlx::query_scalar("SELECT id FROM users WHERE nickname = ?1")
+            .bind(nickname)
+            .fetch_one(&self.pool)
+            .await
+            .expect("user exists")
+    }
+
+    /// Seed seen-question history directly (the offline endpoint must not write
+    /// rows, so they have to come from somewhere else).
+    pub async fn seed_seen(&self, user_id: i64, question_ids: &[i64]) {
+        for question_id in question_ids {
+            sqlx::query(
+                "INSERT INTO user_question_seen (user_id, question_id, seen_at) \
+                 VALUES (?1, ?2, ?3)",
+            )
+            .bind(user_id)
+            .bind(question_id)
+            .bind(kwizbox_backend::timeutil::utc_now_string())
+            .execute(&self.pool)
+            .await
+            .expect("seed seen row");
+        }
     }
 }
 
@@ -1155,6 +1211,162 @@ pub async fn scenario_guards_and_check(env: &Env) {
         env.sessions_count().await,
         0,
         "guards/check must not write sessions"
+    );
+}
+
+// -- Offline practice (/quiz/offline-pack) -----------------------------------
+
+/// The offline body as an id-keyed map: pack order is random in Python and Rust,
+/// so parity compares the set of items (all fields, including the answer key).
+fn offline_map(body: &Value) -> HashMap<i64, Value> {
+    body.as_array()
+        .expect("offline pack body is an array")
+        .iter()
+        .map(|item| {
+            let id = item["id"].as_i64().expect("offline item missing id");
+            (id, item.clone())
+        })
+        .collect()
+}
+
+fn assert_offline_matches_fixture(body: &Value, fixture: &str) {
+    let expected = load_fixture(fixture);
+    assert_eq!(expected["status"], 200, "{fixture} must be a 200 fixture");
+    let expected_map = offline_map(&expected["body"]);
+    let actual_map = offline_map(body);
+    assert_eq!(
+        actual_map.len(),
+        expected_map.len(),
+        "offline pack item count diverges from {fixture}\nactual:   {body}\nexpected: {}",
+        expected["body"]
+    );
+    for (id, expected_item) in &expected_map {
+        let actual = actual_map
+            .get(id)
+            .unwrap_or_else(|| panic!("offline pack is missing id {id}; actual: {body}"));
+        assert_eq!(
+            actual, expected_item,
+            "offline item {id} diverges from the Python oracle in {fixture}"
+        );
+    }
+    // The key is present on every item, as a non-null integer/string.
+    for item in body.as_array().expect("offline body is an array") {
+        assert!(
+            item.get("answer_index").and_then(Value::as_i64).is_some(),
+            "offline item lacks an answer_index: {item}"
+        );
+        assert!(
+            item.get("explanation")
+                .map(|value| !value.is_null())
+                .unwrap_or(false),
+            "offline item lacks a string explanation: {item}"
+        );
+    }
+}
+
+pub async fn scenario_offline_pack(env: &Env) {
+    // Anonymous, forced set {4,5,7,9}: the pool is exactly those four, so the
+    // body is order-independent; compared field-for-field with the oracle.
+    let selection = json!({
+        "class_level": "B9",
+        "subject": "Mathematics",
+        "topic": "ParityProbe",
+        "count": 4,
+        "exclude_ids": [6],
+    });
+    let (status, headers, body) = env.offline_pack(selection.clone(), None).await;
+    assert_eq!(status, 200, "offline pack failed: {body}");
+    assert!(
+        header_lower(&headers, "x-session-id").is_none(),
+        "offline pack must not open a session"
+    );
+    assert_offline_matches_fixture(&body, "offline_pack_parity_probe.json");
+
+    // The public pack for the same selection must still hide the key.
+    let (_, _, pack) = env.pack(selection, None).await;
+    assert_pack_shape(&pack, 4);
+
+    // Daily challenge packs are refused with the exact Python 400 detail.
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 4, "daily": true}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 400);
+    assert_eq!(body, load_fixture("offline_daily_400.json")["body"]);
+
+    // Empty selections are 404 with the same detail as /quiz/pack.
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "French", "count": 5}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 404);
+    assert_eq!(body, load_fixture("offline_empty_404.json")["body"]);
+
+    // Anonymous downloads write nothing at all.
+    assert_eq!(
+        env.sessions_count().await,
+        0,
+        "offline pack must not create a session"
+    );
+    assert_eq!(env.seen_count().await, 0, "offline pack must not mark seen");
+
+    // count above the pool returns the whole pool (min(count, len)), with keys.
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 20}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 200, "oversize offline pack failed: {body}");
+    let mut ids = ids_of(&body);
+    ids.sort_unstable();
+    assert_eq!(ids, vec![4, 5, 6, 7, 9]);
+
+    // sub_topic filter is applied to the offline pool too.
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "sub_topic": "Arithmetic", "count": 5}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 200, "sub_topic offline pack failed: {body}");
+    assert_eq!(ids_of(&body), vec![4]);
+    assert_eq!(body[0]["answer_index"], 1);
+    assert_eq!(body[0]["explanation"], "Two plus three is five.");
+
+    // Authenticated: the caller's seen history drives the selection (unseen
+    // preferred, seen recycled), but the download still writes nothing.
+    let token = env.register("OfflineUser", "password123").await;
+    let user_id = env.user_id("OfflineUser").await;
+    env.seed_seen(user_id, &[4, 5]).await;
+
+    let before = env.snapshot_user(user_id).await;
+    let (status, headers, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 5}),
+            Some(&token),
+        )
+        .await;
+    assert_eq!(status, 200, "authenticated offline pack failed: {body}");
+    assert!(
+        header_lower(&headers, "x-session-id").is_none(),
+        "offline pack must not return X-Session-Id"
+    );
+    // Seen 4,5 + unseen 6,7,9 => all five come back, key included.
+    assert_offline_matches_fixture(&body, "offline_user_seen.json");
+    let after = env.snapshot_user(user_id).await;
+    assert_eq!(
+        before, after,
+        "offline download must not write sessions/progress/seen rows"
+    );
+    assert_eq!(
+        env.sessions_count().await,
+        0,
+        "offline pack must not create a session"
     );
 }
 

@@ -13,6 +13,12 @@
 //! - Authenticated packs open a `quiz_sessions` row in `active` state and
 //!   return `X-Session-Id` / `X-Question-Ids` headers (the latter is the
 //!   ascending id list, matching the Python query order).
+//! - `/quiz/offline-pack` returns the same filtered, selected pack as `/quiz/pack`
+//!   (including the caller's seen-history recycle) plus the answer key
+//!   (`answer_index`, `explanation`) for device-local grading. It writes
+//!   nothing: no `quiz_sessions` row, no progress, no `user_question_seen`
+//!   rows. `daily: true` is refused with 400 so a live challenge key cannot be
+//!   downloaded ahead of play. See `docs/adr/0003-offline-practice-answer-keys.md`.
 //! - `/quiz/check` grades a single answer without scoring or side effects.
 //! - `/quiz/submit` guards duplicates/mismatches, scores with the Easy 10 /
 //!   Medium 15 / Hard 25 base plus a speed bonus and streak multiplier,
@@ -140,25 +146,37 @@ pub struct PointEntry {
     pub points: i64,
 }
 
+/// `/quiz/offline-pack` item: the public question plus the device-side answer
+/// key (ADR 0003). The public half is exactly `/quiz/pack`'s `QuestionOut`;
+/// only this endpoint adds `answer_index` and `explanation`, and only for this
+/// route. `explanation` is always a string (Python coerces NULL to "").
+#[derive(Serialize)]
+pub struct OfflineQuestionOut {
+    #[serde(flatten)]
+    pub question: QuestionOut,
+    pub answer_index: i64,
+    pub explanation: String,
+}
+
 // ---------------------------------------------------------------------------
 // Question rows / serialization
 // ---------------------------------------------------------------------------
 
 #[derive(sqlx::FromRow, Clone)]
-struct QuestionRow {
-    id: i64,
+pub struct QuestionRow {
+    pub id: i64,
     class_level: String,
     subject: String,
     topic: String,
     sub_topic: Option<String>,
     strand: String,
-    difficulty: String,
+    pub difficulty: String,
     question: String,
     option_a: Option<String>,
     option_b: Option<String>,
     option_c: Option<String>,
     option_d: Option<String>,
-    answer_index: i64,
+    pub answer_index: i64,
     explanation: Option<String>,
     question_type: String,
     image_url: Option<String>,
@@ -192,7 +210,7 @@ impl QuestionRow {
         }
     }
 
-    fn out(&self) -> QuestionOut {
+    pub fn out(&self) -> QuestionOut {
         QuestionOut {
             id: self.id,
             class_level: self.class_level.clone(),
@@ -221,7 +239,7 @@ async fn fetch_question(pool: &SqlitePool, id: i64) -> Result<Option<QuestionRow
     Ok(row)
 }
 
-async fn fetch_questions_by_ids(
+pub async fn fetch_questions_by_ids(
     pool: &SqlitePool,
     ids: &[i64],
 ) -> Result<Vec<QuestionRow>, AppError> {
@@ -538,6 +556,48 @@ async fn pack(
     }
 
     Ok((StatusCode::OK, JsonExt(out)).into_response())
+}
+
+async fn offline_pack(
+    State(state): State<AppState>,
+    OptionalUser(user): OptionalUser,
+    JsonExt(body): JsonExt<PackRequest>,
+) -> Result<Response, AppError> {
+    validate_pack(&body)?;
+
+    // Daily challenges are live competitions: refusing the key keeps answers
+    // from being downloaded ahead of play (ADR 0003, decision 3).
+    if body.daily {
+        return Err(AppError::BadRequestDetail(
+            "Daily challenge packs cannot be downloaded for offline practice".to_string(),
+        ));
+    }
+
+    let pool = pool_ids(&state, &body).await?;
+    if pool.is_empty() {
+        return Err(AppError::NotFoundDetail(
+            "No questions found for this selection".to_string(),
+        ));
+    }
+
+    // Same selection rules as /quiz/pack with daily=false: an authenticated
+    // caller's seen history is honoured (unseen preferred, least-recently-seen
+    // recycled), but nothing is written here.
+    let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, body.count, false).await?;
+    let rows = fetch_questions_by_ids(&state.pool, &chosen).await?;
+    let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
+    let out: Vec<OfflineQuestionOut> = chosen
+        .iter()
+        .filter_map(|id| {
+            by_id.get(id).map(|row| OfflineQuestionOut {
+                question: row.out(),
+                answer_index: row.answer_index,
+                explanation: row.explanation.clone().unwrap_or_default(),
+            })
+        })
+        .collect();
+
+    Ok(JsonExt(out).into_response())
 }
 
 async fn check(
@@ -976,6 +1036,7 @@ async fn progress(
 pub fn router() -> Router<AppState> {
     Router::new()
         .route("/pack", post(pack))
+        .route("/offline-pack", post(offline_pack))
         .route("/check", post(check))
         .route("/submit", post(submit))
         .route("/progress", get(progress))

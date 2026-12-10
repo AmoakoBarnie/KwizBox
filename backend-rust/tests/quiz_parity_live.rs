@@ -53,6 +53,12 @@ async fn live_guards_and_check() {
 }
 
 #[tokio::test]
+async fn live_offline_pack_matches_python_oracle_and_has_no_side_effects() {
+    let env = Env::new().await;
+    parity_harness::scenario_offline_pack(&env).await;
+}
+
+#[tokio::test]
 async fn live_progress_matches_python_oracle() {
     let env = Env::new().await;
     let golden_path = format!(
