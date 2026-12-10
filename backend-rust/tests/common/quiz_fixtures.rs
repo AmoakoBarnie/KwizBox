@@ -14,8 +14,7 @@ pub fn fixture_dir() -> PathBuf {
 
 pub fn load(name: &str) -> Value {
     let path = fixture_dir().join(name);
-    let raw = fs::read(&path)
-        .unwrap_or_else(|e| panic!("missing fixture {}: {e}", path.display()));
+    let raw = fs::read(&path).unwrap_or_else(|e| panic!("missing fixture {}: {e}", path.display()));
     serde_json::from_slice(&raw)
         .unwrap_or_else(|e| panic!("invalid fixture {}: {e}", path.display()))
 }

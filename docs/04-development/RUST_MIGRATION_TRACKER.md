@@ -12,10 +12,10 @@ Statuses: Not started · Investigating · In progress · Implemented · Tested �
 | Phase | Name | Status | Evidence / note | Next |
 |---|---|---|---|---|
 | 0 | Investigation and baseline | **Tested** (investigation complete) | 19/19 backend tests pass (12 existing + 7 new regression guards); 4/4 offline unit tests; OpenAPI 49/36; integrity/FK findings; probes reproduced duplicate scoring, deletion orphans, offline side effects and anonymous pack | Phase 1 delivered; owner review |
-| 1 | Rust infrastructure | **Tested** (scaffold) | `backend-rust/`: Axum/Tokio/SQLx 0.9.1, config, logging, CORS/timeouts/body limits/security headers, `/health` exact payload, `/ready` 503, graceful shutdown; 5 Rust tests, clippy -D warnings clean, release build/smoke OK, `cargo audit` clean | Phase 2 database compatibility |
-| 2 | Database compatibility | Not started | 2,101 FK violations; FK off; journal=delete; busy_timeout=5000; integrity ok | Rehearse on copies; decide cleanup/enforcement |
-| 3 | Authentication and authorization | Not started (Python fixes done) | Admin claim rejection and account-deletion cascade implemented in Python with regression tests; Rust extractors/parity not started | Rust auth parity |
-| 4 | Quiz engine | Not started (Python fix done) | Duplicate-submit 400 guard implemented with tests; Rust quiz engine not started | Build golden fixtures / parity |
+| 1 | Rust infrastructure | **Tested** (scaffold) | `backend-rust/`: Axum/Tokio/SQLx 0.9.1, config, logging, CORS/timeouts/body limits/security headers, `/health` exact payload, `/ready` 503, graceful shutdown; 5 Phase 1 tests, clippy -D warnings clean, release build/smoke OK, `cargo audit` clean (31 total after the Phase 2 maintenance/restore and Phase 3 auth tests) | Phase 2 database compatibility |
+| 2 | Database compatibility | **Tested** | backend/trivia.db 2,099 -> 0; runtime.db 3 -> 0; the frozen Android copy (outside the authoritative repo, owner-approved) 1 -> 0. Backups retained; restore/rollback tests pass; FK enabled in local `.env`; app starts on cleaned DBs (200/200) while the pre-clean backup refuses with 2,099; restored pre-clean -> clean == cleaned original across 13 tables; 31 Rust tests, clippy/fmt clean | Phase 3 auth parity |
+| 3 | Authentication and authorization | **Tested** (core/profile/admin auth; rate limits/revocation) | JWT HS256 claims/extractors, bcrypt parity (Python hash verified), admin/user scoping, inactive-admin rejection, register/login/guest/admin login, `/auth/me`, avatar/password updates, admin list/create/status with audit writes, account-deletion cascade, invalid/expired rejection, per-IP rate limits (429), per-token logout revocation and account-epoch revocation on password/admin status; 13 auth integration + 2 unit tests; 31 total. Remaining: Phase 5 scoring/XP/mastery | Phase 4 quiz engine implemented; Phase 5 next |
+| 4 | Quiz engine | **Tested** (pack/check/submit parity) | Rust `src/routes/quiz.rs` mirrors the Python oracle; live harness (`tests/common/parity_harness.rs`) drives every fixture scenario on a temp seeded DB; 8 live + 12 parity + 5 unit tests green, clippy/fmt clean. Fixed: QueryBuilder placeholders, microsecond seen timestamps for the LRU tie-break, id/created_at snapshot normalization | Daily hash cutover (decision 5); production cutover approval (decision 10) |
 | 5 | Scoring, XP and mastery | Not started | `xp.py`/`scoring.py`/`mastery.py` inspected; rounding risk noted | Build golden fixtures |
 | 6 | Challenges and WebSockets | Not started | Dead `submitScore` helper removed; `/join` was already a comment; relay parity not started | Implement relay parity |
 | 7 | Offline practice | Not started | Endpoint/ADR/tests exist; probe confirms no side effects and daily 400 | Parity in Rust |
@@ -34,15 +34,15 @@ Statuses: Not started · Investigating · In progress · Implemented · Tested �
 2. ~~Duplicate submit: reject vs dedupe.~~ **Reject with 400** implemented.
 3. ~~Deletion cascade `leaderboard_periods` and remaining orphans.~~ Implemented
    in one transaction with challenge/school-code handling; regression test added.
-4. FK enforcement timing after cleaning sentinel/orphan rows. **Open** — Phase 2 rehearsal.
-5. Daily-pack strategy: exact Python RNG port vs hash-based cutover with freeze date. **Open**
-6. Admin logout/revocation: stateless vs token version. **Open**
+4. FK enforcement timing after cleaning sentinel/orphan rows. **Approved** 2026-12-10: local `.env` sets `true` after cleanup; backend/trivia.db 2,099 -> 0, runtime.db 3 -> 0, frozen Android copy 1 -> 0 (owner-approved, outside the authoritative repo); app starts with FK true; pre-clean backup refuses with 2,099. Production still requires a verified backup/rollback rehearsal and 0 violations.
+5. Daily-pack strategy: exact Python RNG port vs hash-based cutover with freeze date. **Open** — implemented as a SHA-256 UTC-date seed (`daily_pack_ids`), stable per day but with different order/selection than the Python `random` RNG (the manifest expects this); a freeze date/cutover is still needed.
+6. Admin logout/revocation: implemented with a per-token `jti` revocation plus a per-account `ver` epoch in `system_settings` (`auth.rev.*`, `auth.epoch.user.*`/`auth.epoch.admin.*`); `/auth/logout` and `/admin/logout` revoke the current token (admin logout audits `admin.logout`), `PUT /auth/me/password` and `POST /admin/admins/{id}/status` bump the account epoch, and old tokens return 401 "Token has been revoked". Tokens issued before this slice have no `ver`/`jti` and remain valid at epoch 0 until the first bump. Rate limits are per-process fixed windows matching the Python slowapi limits; multi-worker deployments need a shared store. The Python `/admin/settings` GET still lists internal `auth.*` keys (non-secret; filter in the admin UI if desired). **Implemented; accepted.**
 7. ~~Remove dead `/join` helper; keep active GET-based flow.~~ Done: `api.js`
    `submitScore` removed; no active `/join` caller remains.
 8. Cleanup/approval for 280 dev users before production. **Open**
 9. Confirm Rust 1.100.1 and SQLite-only runtime (no PostgreSQL). **Confirmed**
    for Phase 1; production runtime still Python.
-10. Confirm `/data/trivia.db` backup/rollback procedure for production. **Open**
+10. Confirm `/data/trivia.db` backup/rollback procedure for production. **Partially verified** 2026-12-10: local restore/rollback rehearsal on copies (pre-clean -> restore -> clean == cleaned original across 13 tables; post-clean restore 0); production `/data/trivia.db` still needs owner-approved rehearsal.
 
 ## Blockers
 

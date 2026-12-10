@@ -14,7 +14,8 @@ use tower_http::{
     trace::TraceLayer,
 };
 
-use crate::routes::health;
+use crate::rate_limit;
+use crate::routes::{auth, health, quiz};
 use crate::state::AppState;
 
 const X_REQUESTED_WITH: HeaderName = HeaderName::from_static("x-requested-with");
@@ -54,6 +55,15 @@ pub fn build(state: AppState) -> Router {
 
     let router: Router<crate::state::AppState> = Router::new()
         .merge(health::router())
+        .merge(auth::router())
+        // The Python app and frontend serve these under /quiz; /api/quiz is an
+        // alias for API clients. Both mount the same router/routes.
+        .nest("/quiz", quiz::router())
+        .nest("/api/quiz", quiz::router())
+        .layer(middleware::from_fn_with_state(
+            state.clone(),
+            rate_limit::middleware,
+        ))
         .layer(TraceLayer::new_for_http())
         .layer(TimeoutLayer::with_status_code(
             StatusCode::GATEWAY_TIMEOUT,

@@ -8,20 +8,29 @@
 //! Run the deferred cases (currently TODO prints):
 //!   cargo test --test quiz_parity -- --ignored
 
+#[path = "common/parity_harness.rs"]
+mod parity_harness;
 #[path = "common/quiz_fixtures.rs"]
 mod quiz_fixtures;
 
+use parity_harness::Env;
 use quiz_fixtures::{ids_in, load, manifest, questions_by_key};
 
 #[test]
 fn manifest_and_questions_load() {
     let m = manifest();
-    assert_eq!(m["python"].as_str().unwrap(), "KwizBox Python backend (FastAPI/SQLAlchemy)");
+    assert_eq!(
+        m["python"].as_str().unwrap(),
+        "KwizBox Python backend (FastAPI/SQLAlchemy)"
+    );
     assert_eq!(m["questions"].as_object().unwrap().len(), 18);
 
     let questions = questions_by_key();
     assert_eq!(questions.len(), 9);
-    let ids: Vec<i64> = questions.iter().map(|q| q["id"].as_i64().unwrap()).collect();
+    let ids: Vec<i64> = questions
+        .iter()
+        .map(|q| q["id"].as_i64().unwrap())
+        .collect();
     assert_eq!(ids, vec![4, 5, 6, 7, 8, 9, 10, 11, 12]);
     assert!(questions.iter().all(|q| q["class_level"] == "B9"));
     assert!(questions.iter().all(|q| q["answer_index"].is_i64()));
@@ -55,9 +64,27 @@ fn pack_fixtures_have_expected_shapes() {
 
     // Filters and the mixed pool.
     assert_eq!(load("pack_mixed.json")["body"].as_array().unwrap().len(), 4);
-    assert_eq!(load("pack_exclude_ids.json")["body"].as_array().unwrap().len(), 4);
-    assert_eq!(load("pack_difficulty_easy.json")["body"].as_array().unwrap().len(), 3);
-    assert_eq!(load("pack_sub_topic.json")["body"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        load("pack_exclude_ids.json")["body"]
+            .as_array()
+            .unwrap()
+            .len(),
+        4
+    );
+    assert_eq!(
+        load("pack_difficulty_easy.json")["body"]
+            .as_array()
+            .unwrap()
+            .len(),
+        3
+    );
+    assert_eq!(
+        load("pack_sub_topic.json")["body"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
     assert_eq!(load("pack_empty_404.json")["status"], 404);
     assert_eq!(
         load("pack_empty_404.json")["body"]["detail"],
@@ -115,7 +142,11 @@ fn missing_question_seen_is_filtered() {
         .iter()
         .map(|row| row["question_id"].as_i64().unwrap())
         .collect();
-    assert_eq!(seen, vec![4], "missing ID must not create a dangling seen row");
+    assert_eq!(
+        seen,
+        vec![4],
+        "missing ID must not create a dangling seen row"
+    );
     let topic = db["topic_progress"]
         .as_array()
         .unwrap()
@@ -136,45 +167,47 @@ fn guards_and_check_fixtures() {
 }
 
 // ---------------------------------------------------------------------------
-// Deferred live parity cases (step 2).
+// Live parity cases (Phase 4B).
 // ---------------------------------------------------------------------------
 
-fn deferred(name: &str) {
-    println!("TODO step 2: live Rust parity for {name}");
+#[tokio::test]
+async fn parity_pack_filters() {
+    let env = Env::new().await;
+    parity_harness::scenario_pack_filters(&env).await;
 }
 
-#[test]
-#[ignore = "step 2: live Rust parity for /api/quiz/pack filters"]
-fn parity_pack_filters() {
-    deferred("pack filters (mixed, exclude_ids, difficulty, sub_topic, empty 404)");
+#[tokio::test]
+async fn parity_pack_headers() {
+    let env = Env::new().await;
+    parity_harness::scenario_pack_headers(&env).await;
 }
 
-#[test]
-#[ignore = "step 2: live Rust parity for authenticated pack headers"]
-fn parity_pack_headers() {
-    deferred("authenticated /api/quiz/pack X-Session-Id / X-Question-Ids + recycle");
+#[tokio::test]
+async fn parity_submit_guest() {
+    let env = Env::new().await;
+    parity_harness::scenario_submit_guest(&env).await;
 }
 
-#[test]
-#[ignore = "step 2: live Rust parity for /api/quiz/submit scoring"]
-fn parity_submit_guest() {
-    deferred("guest /api/quiz/submit score, feedback, session, progress, periods");
+#[tokio::test]
+async fn parity_submit_user() {
+    let env = Env::new().await;
+    parity_harness::scenario_submit_user(&env).await;
 }
 
-#[test]
-#[ignore = "step 2: live Rust parity for registered-user submit"]
-fn parity_submit_user() {
-    deferred("registered /api/quiz/submit score, mastery, periods, seen rows");
+#[tokio::test]
+async fn parity_submit_missing() {
+    let env = Env::new().await;
+    parity_harness::scenario_submit_missing(&env).await;
 }
 
-#[test]
-#[ignore = "step 2: live Rust parity for missing-question handling"]
-fn parity_submit_missing() {
-    deferred("missing ID totals/feedback and filtered seen row");
+#[tokio::test]
+async fn parity_guards_and_check() {
+    let env = Env::new().await;
+    parity_harness::scenario_guards_and_check(&env).await;
 }
 
-#[test]
-#[ignore = "step 2: live Rust parity for submit guards and /quiz/check"]
-fn parity_guards_and_check() {
-    deferred("duplicate ids/answers, mismatch, missing question 404, check 200/404");
+#[tokio::test]
+async fn parity_submit_anonymous() {
+    let env = Env::new().await;
+    parity_harness::scenario_submit_anonymous(&env).await;
 }
