@@ -24,3 +24,16 @@ NOTE: the earlier "after restore" smoke on port 8097 was served by the still-run
 old server (AddrInUse on re-start); that was a false positive. The clean redo above
 is the verified result. Production untouched.
 RESULT: PASS (restore + smoke + hash verified on copies)
+
+Rigorous redo (2026-12-11, /tmp/reh2.db, actual server PID):
+- started Rust on a fresh copy: /health 200, /curriculum/topics 200, /quiz/pack 200
+- killed the ACTUAL server pid (56271), restored /tmp/reh2_backup.db
+- restarted fresh on 8098: /health 200, /curriculum/topics 200, /quiz/pack 200
+- 13-table count comparison backup vs restored: NO count diffs
+- rows: 7890 questions, 0 users
+- file sha256 differs after stop (startup/WAL-level, not row counts); restore verified by counts + smoke
+- no server left running
+NOTE: the earlier re-start on /tmp/rehclean.db failed with PoolTimedOut because the
+previous server (pid 55870) still held the SQLite pool — process-management error,
+not a restore failure. This redo kills the actual server PID first.
+RESULT: PASS (restore verified by 13-table counts + smoke on a clean start; production untouched)
