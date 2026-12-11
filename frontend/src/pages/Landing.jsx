@@ -33,7 +33,7 @@ export default function Landing() {
 
   async function doGuest(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: form.class_level, school_code: form.school_code || undefined, age: form.age, gender: form.gender || undefined }); nav('/play') }
+    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: form.class_level, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav('/play') }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function doLogin(e) {
@@ -43,7 +43,7 @@ export default function Landing() {
   }
   async function doSignup(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await register({ nickname: form.nickname, password: form.password, class_level: form.class_level, school_code: form.school_code || undefined, age: form.age, gender: form.gender || undefined }); nav('/play') }
+    try { await register({ nickname: form.nickname, password: form.password, class_level: form.class_level, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav('/play') }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
 
