@@ -24,6 +24,8 @@ pub struct Config {
     pub enforce_foreign_keys: bool,
     pub access_token_ttl_secs: i64,
     pub admin_token_ttl_secs: i64,
+    pub frontend_dist: String,
+    pub static_questions: String,
 }
 
 #[derive(Debug, Error)]
@@ -99,6 +101,10 @@ impl Config {
             .and_then(|value| value.parse::<i64>().ok())
             .unwrap_or(120)
             * 60;
+        let frontend_dist =
+            std::env::var("FRONTEND_DIST").unwrap_or_else(|_| "./frontend/dist".to_string());
+        let static_questions = std::env::var("STATIC_QUESTIONS_DIR")
+            .unwrap_or_else(|_| "./static/questions".to_string());
 
         Ok(Self {
             bind_addr: SocketAddr::from(([0, 0, 0, 0], port)),
@@ -110,6 +116,8 @@ impl Config {
             enforce_foreign_keys,
             access_token_ttl_secs,
             admin_token_ttl_secs,
+            frontend_dist,
+            static_questions,
         })
     }
 }

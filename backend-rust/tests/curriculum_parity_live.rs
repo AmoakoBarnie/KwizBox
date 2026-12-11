@@ -52,6 +52,8 @@ impl Env {
             enforce_foreign_keys: true,
             access_token_ttl_secs: 3600,
             admin_token_ttl_secs: 120,
+            frontend_dist: "frontend/dist".to_string(),
+            static_questions: "static/questions".to_string(),
         };
         let state = AppState {
             config: Arc::new(config),

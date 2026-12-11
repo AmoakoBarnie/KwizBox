@@ -10,6 +10,7 @@ use axum::{
 use serde_json::json;
 use tower_http::{
     cors::{AllowOrigin, CorsLayer},
+    services::ServeDir,
     timeout::TimeoutLayer,
     trace::TraceLayer,
 };
@@ -17,6 +18,7 @@ use tower_http::{
 use crate::rate_limit;
 use crate::routes::{admin, auth, challenge, curriculum, duel, health, quiz};
 use crate::state::AppState;
+use crate::static_files;
 
 const X_REQUESTED_WITH: HeaderName = HeaderName::from_static("x-requested-with");
 const PERMISSIONS_POLICY: HeaderName = HeaderName::from_static("permissions-policy");
@@ -65,6 +67,10 @@ pub fn build(state: AppState) -> Router {
         // routes live only under /quiz.
         .nest("/quiz", quiz::router().merge(challenge::router()))
         .nest("/api/quiz", quiz::router())
+        .nest_service(
+            "/media/questions",
+            ServeDir::new(config.static_questions.clone()),
+        )
         .layer(middleware::from_fn_with_state(
             state.clone(),
             rate_limit::middleware,
@@ -76,7 +82,7 @@ pub fn build(state: AppState) -> Router {
         ))
         .layer(DefaultBodyLimit::max(config.max_body_bytes))
         .layer(middleware::from_fn(security_headers))
-        .fallback(not_found);
+        .fallback(static_files::fallback);
 
     router
         .with_state(state)
@@ -152,12 +158,4 @@ async fn security_headers(request: Request, next: Next) -> Response {
         HeaderValue::from_static("require-corp"),
     );
     response
-}
-
-async fn not_found() -> Response {
-    (
-        StatusCode::NOT_FOUND,
-        Json(json!({ "detail": "Not Found" })),
-    )
-        .into_response()
 }

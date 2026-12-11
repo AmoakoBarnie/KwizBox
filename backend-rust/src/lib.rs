@@ -18,5 +18,6 @@ pub mod schema;
 pub mod scoring;
 pub mod security;
 pub mod state;
+pub mod static_files;
 pub mod timeutil;
 pub mod xp;

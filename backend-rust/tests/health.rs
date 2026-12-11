@@ -15,6 +15,8 @@ fn config_for(database_url: &str) -> Config {
         enforce_foreign_keys: false,
         access_token_ttl_secs: 60 * 60 * 24 * 30,
         admin_token_ttl_secs: 60 * 60 * 2,
+        frontend_dist: "frontend/dist".to_string(),
+        static_questions: "static/questions".to_string(),
     }
 }
 
