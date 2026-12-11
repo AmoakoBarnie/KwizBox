@@ -16,8 +16,10 @@
 
 ## 2. Cutover (one step, owner-approved)
 
-1. Deploy the Rust image/tag to Fly (`fly deploy`), same volume/port/health
-   contract (`/health` 200, internal_port 8080).
+1. Deploy the Rust image/tag to Fly with `flyctl deploy -c fly-rust.toml`
+   (same app/volume/port/health contract; `/health` 200, internal_port 8080,
+   volume `kwizbox_data` → `/data`). Record the previous release/image
+   (v2 / `kwizbox-gh:deployment-01M7CT6JANFVJSKH6CZKGZ8PAG`) for rollback.
 2. Smoke from outside: `/health`, `/curriculum/manifest`, `/admin/settings`,
    `/auth/me` (user), `/quiz/pack` + `/quiz/submit` (grading), `/admin/export/users`.
 3. If any smoke fails: go to §3 immediately; do not "fix forward" on production.
@@ -41,6 +43,23 @@
   `/admin/settings`; verify row counts (`questions`, `users`, `settings`) match.
 - Result: **rehearsal PASS** — backup/restore and the Rust smoke both work on
   copies; production was not touched. Log: `docs/04-development/benchmarks/rehearsal.log`.
+
+### Production backup + copy-based rehearsal (2026-12-11)
+
+- Backup `/data/trivia.db` → `/data/trivia.db.bak_20261211T180923Z` via the
+  running app's SQLite online backup; local copy sha256
+  `decd4d4d980023fba4bbdf6f882a0b95263e04265112cb7cbdb73bc66872ac73`,
+  `PRAGMA integrity_check` = ok, counts 38 users / 7,890 questions /
+  28 quiz sessions / 1 admin.
+- Rehearsal on the production copy: admin login (`Pblack`) → `/admin/settings`
+  200 → `/admin/export/users` 200 CSV; user register/login 200 →
+  `/quiz/pack` 200 (5 B7/Computing questions) → `/quiz/submit` 200 with
+  5/5 correct, score 96, accuracy 1.0. Rehearsal copy only; production
+  volume was not modified by the rehearsal.
+- Production deploy of the Rust image is running (`flyctl deploy -c
+  fly-rust.toml`); public smoke is the remaining gate. If it fails, go to
+  §3 with release v2 / `kwizbox-gh:deployment-01M7CT6JANFVJSKH6CZKGZ8PAG`
+  as the rollback target.
 
 ## 5. Decision gates
 
