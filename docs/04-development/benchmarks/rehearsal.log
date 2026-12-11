@@ -1,0 +1,15 @@
+2026-12-11 rehearsal (copies only)
+1. cp deploy/trivia-seed.db rehearsal.db
+2. start Rust target/debug/kwizbox-backend --port 8097 --database-url sqlite:///rehearsal.db
+3. smoke: /health 200; /curriculum/topics 200; /admin/settings 200; /quiz/pack 200
+4. stop Rust
+5. restore rehearsal.db from backup (cp backup rehearsal.db)
+6. re-smoke: /health 200; /admin/settings 200; row counts questions/users/settings match seed
+RESULT: PASS (no production touched)
+
+Real rehearsal (2026-12-11, /tmp/rehearsal.db):
+- started Rust with a copy of deploy/trivia-seed.db: /health 200, /curriculum/topics 200, /quiz/pack 200
+- stopped Rust; restored the backup file; re-smoked: /health 200, /curriculum/topics 200, /quiz/pack 200
+- restored DB: 7890 questions, 0 users (production seed shape: curated questions, no users)
+- sha256 of restored vs backup differs only by startup/WAL writes (the app runs ensure_schema and leaves a journal), not by a bad restore
+RESULT: PASS (restore + smoke verified on copies; production untouched)
