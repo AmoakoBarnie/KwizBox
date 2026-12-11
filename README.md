@@ -1,7 +1,7 @@
 # KwizBox
 
 Fun, curriculum-aligned STEM trivia for Ghanaian learners — Primary 4 / B4 through
-JHS 3 / B9, plus senior levels S1–S3 and SHS 1–3. NaCCA-aligned. 7,890 questions
+JHS 3 / B9, plus senior levels S1–S3 and SHS 1–3. NaCCA-aligned. 7,922 questions
 across 16 subjects. Built foundation-first: backend + question bank verified before the UI.
 
 > **Working repository:** `/media/stephen/FILES/My Projects/KwizBox` ·
@@ -37,7 +37,7 @@ verification rules, feature workflow, security rules). Then:
 - **Hosting:** Fly.io Machines (`kwizbox-gh`, region `jnb`) — multi-stage
   Docker image, FastAPI serves the same-origin Vite build, SQLite on a 1 GB
   persistent volume mounted at `/data`.
-- **Content:** 7,890 questions across 16 subjects (13 subjects + Mixed), tagged by
+- **Content:** 7,922 questions across 16 subjects, tagged by
   class (B4–B9) · subject · strand/topic · difficulty, each with a 1–4 sentence
   explanation. 7,710 + 180 from PR #2 (imported 2026-11-10).
 
@@ -274,9 +274,9 @@ Guest mode: any nickname + class level → temporary session (device-only storag
 - Export: CSV downloads for questions, users, sessions
 
 ### Question types
-- **MCQ** (multiple choice): 4 options A/B/C/D, `answer_index` 0–3 — 3,154 questions
-- **True/False**: 2 options (True/False), `answer_index` 0 or 1 — 2 questions
-- **Image MCQ**: 4 options + `image_url` (diagram SVG) — 74 questions with 10 hand-drawn SVGs
+- **MCQ** (multiple choice): 4 options A/B/C/D, `answer_index` 0–3 — 7,825 questions
+- **True/False**: 2 options (True/False), `answer_index` 0 or 1 — 17 questions
+- **Image MCQ**: 4 options + `image_url` (diagram SVG) — 80 questions with 10 hand-drawn SVGs
 
 ### Night Sky Background (Dark Theme)
 - Deep navy gradient sky (#050a18 → #0f1f35)
@@ -383,19 +383,19 @@ Base URL: `http://localhost:8001`
 - `GET /admin/audit?...` → audit log
 - `GET/POST /admin/admins` → list/create
 
-## Question counts (trivia.db — verified 2026-11-10, after PR #2 import)
+## Question counts (trivia.db — verified 2026-12-11)
 ```
-Total: 7,890 questions (16 subjects)
-By subject:  Math 3,395 | Science 1,415 | Physics 794 | Computing 724 | Chemistry 302
+Total: 7,922 questions (16 subjects)
+By subject:  Math 3,406 | Science 1,429 | Physics 794 | Computing 731 | Chemistry 302
              ICT 242 | Biology 185 | English 131 | Social Studies 128 | Economics 116
              French 99 | Geography 96 | Agric Science 87 | Government 75 | RME 71 | Elective Math 30
-By class:    B4 559 | B5 586 | B6 595 | B7 900 | B8 574 | B9 644
-             S1 808 | S2 360 | S3 413 | SHS 1 1,877 | SHS 2 450 | SHS 3 124
-By type:     MCQ: 7,816  |  Image MCQ: 74  (true_false supported by code, none in DB)
+By class:    B4 559 | B5 585 | B6 592 | B7 900 | B8 572 | B9 673
+             S1 810 | S2 362 | S3 418 | SHS 1 1,877 | SHS 2 450 | SHS 3 124
+By type:     MCQ: 7,825  |  Image MCQ: 80  |  True/False: 17
 ```
 > Earlier revisions of this file said 3,230 questions / B4–B9 only — the bank has
 > since grown (PR #2 added 180 on 2026-11-10) and senior levels were added.
-> `CLAUDE.md` and the live DB are the source of truth.
+> `backend/trivia.db` is the source of truth.
 
 ## Class levels (Ghana Education Service)
 - B4 = Primary 4 (Grade 4)
@@ -405,10 +405,10 @@ By type:     MCQ: 7,816  |  Image MCQ: 74  (true_false supported by code, none i
 - B8 = JHS 2 (Grade 8)
 - B9 = JHS 3 (Grade 9)
 
-## Subjects (15)
-Mathematics, Science, Computing, English, Social Studies, French,
-Ghanaian Language, History, Our World and Our People, Creative Arts,
-Physical Education, Religious and Moral Education, Career Technology, Arabic, Mixed
+## Subjects (16 bank codes)
+Mathematics, Science, Physics, Computing, Chemistry, ICT, Biology, English,
+Social Studies, Economics, French, Geography, Agricultural Science, Government,
+Religious and Moral Education, Elective Mathematics
 
 ## Image MCQ Diagrams (10 SVGs)
 - `lever.svg` — Levers and simple machines
@@ -433,7 +433,7 @@ Physical Education, Religious and Moral Education, Career Technology, Arabic, Mi
 - SQLite `create_all()` does NOT add columns to existing tables. On startup the API runs
   an idempotent `ALTER TABLE ... ADD COLUMN` for `question_type` and `image_url`.
 - Always start Vite from the `frontend/` directory — starting from project root serves 404s.
-- The `trivia.db` file is the question bank (7,890 questions). Keep it safe.
+- The `trivia.db` file is the question bank (7,922 questions). Keep it safe.
 - Both servers must be running for the app to work. Backend `:8001`, Frontend `:5173`.
 - **Female mascots are not rigged.** `shs_female` and `youth_female` in `models/models/`
   carry no skin and no animation clips, but `Mascot3D.jsx` maps them into the same

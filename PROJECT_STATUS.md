@@ -63,6 +63,32 @@ not working" — stale Fly app destroyed, 76 platform files removed, Pages /
 flyio branches deleted). M1 remains deferred. **No new work should start
 without the owner's go-ahead.**
 
+## Content QA — 2026-12-11
+
+Working bank `backend/trivia.db` corrected and re-verified:
+
+- **111 rows changed** across 112 patch entries (row 34 was restored to its
+  original `2/8` distractor after a false duplicate flag).
+- **85 rows / 92 slots**: removed `(alt N)` generator artifacts, replacing each
+  duplicate of the keyed answer with a plausible wrong distractor.
+- **6 math content rows**: 449/242 answer keys corrected; 305/36945173
+  explanations rebuilt; 234/281 duplicate-option distractors replaced.
+- **9 math relevels**: 419→B9, 429→B7, 431→B9, 440→S2, 463→S1, 464→S3,
+  468→S3, 469→S2, 422→S1.
+- **5 science content rows**: 413 ramp→inclined plane, 201 placeholder replaced,
+  447/451/671 converted to true_false with two options.
+- **6 science relevels**: 292→B9, 417→B9, 433→B8, 470/471/472→S3.
+- Final counts: **7,922** (MCQ 7,825 / image 80 / true-false 17);
+  B9 673, S1 810, S2 362, S3 418.
+- Verification: all 112 patch entries applied (111 effective changes), 0
+  duplicate options, 0 semantic alt duplicates, backend pytest **19/19**, API
+  smoke confirms the three True/False rows pack as two-option questions.
+- Duplicate report (read-only): 157 groups / 929 rows / 772 excess, mostly
+  cross-class; 48 same-class groups; no genuine key conflicts. Dedupe decision
+  pending owner.
+- Note: `backend/trivia.db` is gitignored; these fixes are in the working bank,
+  not committed. Production seed/deploy must be rebuilt separately.
+
 ## Repository state (verified 2026-11-10)
 
 - **Location:** `/media/stephen/FILES/My Projects/KwizBox` (authoritative working copy)
@@ -87,8 +113,9 @@ without the owner's go-ahead.**
 - `frontend/.env.production` is now `VITE_API_URL=` (same-origin). The old Fly
   URL is gone from the production bundle.
 - PR #2: **closed as Merged on GitHub** (merge commit recognized).
-- `backend/trivia.db`: **7,890 questions** (7,710 + 180 from PR #2),
-  gitignored, untouched by the purge. Pre-import backup md5-verified.
+- `backend/trivia.db`: **7,922 questions** (7,710 + 180 from PR #2, plus 32
+  later added), gitignored, untouched by the purge. Pre-import backup
+  md5-verified.
 - **JWT_SECRET rotated** in the live `backend/.env` (old value was public in
   a committed tarball since ~2026-10-08).
 - **Admin passwords RESET** (all 4 accounts; live hashes had been identical
