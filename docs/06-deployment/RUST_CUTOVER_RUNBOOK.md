@@ -79,9 +79,13 @@
   register/login/pack/submit 200 (4/5, 67 pts, accuracy 0.8), test user
   deleted (204). Production is live on Rust v5 for the user-facing flows.
 - Admin password reset + `/admin/settings`, `/admin/dashboard`,
-  `/admin/export/users`, `/admin/audit` verification are pending the next
-  attended turn: the unattended Fly SSH DB write was blocked by the tool's
-  danger gate. No admin password is recorded in these docs.
+  `/admin/export/users`, `/admin/audit` verification: DONE on v5/v9.
+  The Rust image has no `python3`/`sqlite3`/maintenance binary, so the reset
+  was done via a temporary Python v2 image (deploy → reset → redeploy v5),
+  then the admin smoke passed: `/admin/token` 200, `/admin/settings` 200,
+  `/admin/dashboard` 200, `/admin/export/users` 200 CSV, `/admin/audit` 200.
+  The new password was reported to the owner and is deliberately **not**
+  recorded in these docs/commits.
 
 ## 5. Decision gates
 
