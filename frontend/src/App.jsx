@@ -46,6 +46,8 @@ export default function App() {
       <ThemeToggle />
       <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Landing /></Page>} />
+          <Route path="/login" element={<Page><Landing /></Page>} />
+          <Route path="/signup" element={<Page><Landing /></Page>} />
           <Route path="/choose-quiz" element={<Page><ChooseQuiz /></Page>} />
           <Route path="/play" element={<Page><Play /></Page>} />
           <Route path="/challenge" element={<Page><Challenge /></Page>} />

@@ -24,7 +24,9 @@ export default function Landing() {
   const nav = useNavigate()
   const location = useLocation()
   // If we arrived from a guest game ("log in to continue"), open the Login tab.
-  const [tab, setTab] = useState(location?.state?.openTab || null)
+  const initialTab = location?.state?.openTab
+    || (location.pathname === '/login' ? 'login' : location.pathname === '/signup' ? 'signup' : null)
+  const [tab, setTab] = useState(initialTab)
   const [form, setForm] = useState({ nickname: '', password: '', class_level: 'B4', school_code: '', age: '', gender: '' })
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
