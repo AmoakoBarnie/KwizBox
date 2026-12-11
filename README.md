@@ -29,14 +29,12 @@ verification rules, feature workflow, security rules). Then:
 | `docs/05-testing/` | Test strategy, results evidence log, bug tracker |
 | `docs/06-deployment/` | Deployment, environment setup, backup & recovery |
 | `docs/07-project-history/` | Decision log, ADRs (`decisions/`), lessons learned |
-| `backend/` · `frontend/` · `scripts/` · `models/` | FastAPI API · React PWA + Android · question tooling · 3D mascot library |
+| `backend/` · `backend-rust/` · `frontend/` · `scripts/` · `models/` | FastAPI API (parity/rollback) · Rust/Axum API (production) · React PWA + Android · question tooling · 3D mascot library |
 
 ## Stack
 - **Frontend:** React + Vite (PWA via `vite-plugin-pwa`). Mobile-first, low-data.
-- **Backend:** FastAPI + SQLite. JWT auth (registered + guest).
-- **Hosting:** Fly.io Machines (`kwizbox-gh`, region `jnb`) — multi-stage
-  Docker image, FastAPI serves the same-origin Vite build, SQLite on a 1 GB
-  persistent volume mounted at `/data`.
+- **Backend:** Rust (Axum + SQLx) in production; the FastAPI implementation is retained for parity/differential tests and rollback. JWT auth (registered + guest).
+- **Hosting:** Fly.io Machines (`kwizbox-gh`, region `jnb`) — multi-stage Docker image, the Rust backend serves the same-origin Vite build, SQLite on a 1 GB persistent volume mounted at `/data`.
 - **Content:** 7,922 questions across 16 subjects, tagged by
   class (B4–B9) · subject · strand/topic · difficulty, each with a 1–4 sentence
   explanation. 7,710 + 180 from PR #2 (imported 2026-11-10).

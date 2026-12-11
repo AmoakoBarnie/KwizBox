@@ -1,7 +1,7 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-11-14
+> Last updated: 2026-12-11
 
 ## Current development status (2026-11-14)
 
@@ -13,6 +13,16 @@ Docker build: Vite builds the frontend same-origin, Python 3.12 runs FastAPI on
 port 8080, and an entrypoint installs the sanitized questions-only seed only
 when the volume database is absent. All secrets are Fly secrets, not
 `fly.toml`.
+
+**Rust backend production cutover (2026-12-11):** production is on the Rust
+(Axum/SQLx) image (`fly-rust.toml`, `/data` SQLite volume), latest release v9
+(Rust v5 image). The image ships `nacca_manifest.json` + `CURRICULUM_MANIFEST_PATH`
+(fixing `/curriculum/manifest` returning `{"subjects":[]}`), serves the SPA/media
+statics, and passes live smoke: `/health` 200, manifest 140,138/13, user
+register/login/pack/submit (graded) and admin token/settings/dashboard/export/audit
+200. The v3 image incident (manifest empty) was rolled back to Python v4 and
+fixed in v5. `backend/` (FastAPI) is retained for parity/differential tests and
+rollback; the Python v4 image is the rollback target.
 
 All owner-approved engagement upgrades are implemented, tested and pushed to
 `main`:

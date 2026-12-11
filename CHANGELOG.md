@@ -10,6 +10,30 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-11 — Rust backend production cutover
+
+**Added**
+- `backend-rust/` (Axum + SQLx): auth, quiz packs/submits with grading, curriculum
+  manifest/topics, admin, challenges, duels, security hardening; differential
+  harness against the Python oracle (13/13 matched).
+- Dockerfile/fly-rust.toml: build the Rust image with the frontend, copy
+  `backend/curriculum/output/nacca_manifest.json` + `CURRICULUM_MANIFEST_PATH`,
+  and serve SPA/media statics — fixing `/curriculum/manifest` returning
+  `{"subjects":[]}` on the Rust image.
+- Production cutover to Rust on Fly (`jnb`, `/data` SQLite volume), latest
+  release v9 (Rust v5 image).
+
+**Verified**
+- Live: `/health` 200, manifest 140,138/13, `/curriculum/topics` 200, user
+  register/login/pack/submit (graded), admin token/settings/dashboard/export/audit
+  200; DB counts matched the backup (no restore).
+- v3 incident: manifest empty in the Rust image → rolled back to Python v4, then
+  fixed in v5 (documented in `docs/06-deployment/RUST_CUTOVER_RUNBOOK.md`).
+
+**Note**
+- `backend/` (FastAPI) remains for parity/differential tests and rollback; the
+  Python v4 image is the rollback target. No admin password is recorded.
+
 ### 2026-12-11 — Question-bank content QA
 
 **Fixed**
