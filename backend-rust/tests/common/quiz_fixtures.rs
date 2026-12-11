@@ -44,6 +44,7 @@ pub fn questions_by_key() -> Vec<Value> {
         .collect()
 }
 
+#[allow(dead_code)] // shared fixture helper
 pub fn ids_in(value: &Value) -> Vec<i64> {
     value
         .as_array()

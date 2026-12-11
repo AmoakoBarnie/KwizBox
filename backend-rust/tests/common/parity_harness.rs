@@ -1,3 +1,5 @@
+#![allow(dead_code)] // shared helper surface; each test crate uses its subset
+
 //! Live parity harness for the Phase 4 Rust quiz engine.
 //!
 //! Each scenario builds an app on a temp SQLite DB (migrations + the nine
@@ -9,7 +11,6 @@
 //! replayed exactly by forcing the fixture question set with `exclude_ids`.
 
 #[path = "quiz_fixtures.rs"]
-#[allow(dead_code)]
 #[allow(clippy::duplicate_mod)] // also declared at the crate root by the tests
 mod quiz_fixtures;
 
@@ -40,6 +41,7 @@ pub struct Env {
     _dir: tempfile::TempDir,
 }
 
+#[allow(dead_code)] // helper surface; each test crate uses its subset
 impl Env {
     pub async fn new() -> Self {
         let _ = tracing_subscriber::fmt().with_test_writer().try_init();
@@ -144,6 +146,51 @@ impl Env {
         body: Option<&Value>,
     ) -> (StatusCode, HeaderMap, Value) {
         self.send(method, uri, token, body).await
+    }
+
+    /// Send a request with an explicit Cookie header (for the frontend
+    /// contract: the HttpOnly `kwizbox_access` cookie must work without a
+    /// Bearer header, and must take precedence over a stale Bearer token).
+    pub async fn call_cookie(
+        &self,
+        method: &str,
+        uri: &str,
+        cookie: Option<&str>,
+        token: Option<&str>,
+        body: Option<&Value>,
+    ) -> (StatusCode, HeaderMap, Value) {
+        let mut builder = Request::builder().method(method).uri(uri);
+        if let Some(cookie) = cookie {
+            builder = builder.header(header::COOKIE, cookie);
+        }
+        if let Some(token) = token {
+            builder = builder.header(header::AUTHORIZATION, format!("Bearer {token}"));
+        }
+        let body = body.cloned().unwrap_or(Value::Null);
+        let request = builder
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(body.to_string()))
+            .expect("request");
+        let response = self.router.clone().oneshot(request).await.expect("request");
+        let status = response.status();
+        let headers = response.headers().clone();
+        let bytes = axum::body::to_bytes(response.into_body(), 1024 * 1024)
+            .await
+            .expect("body");
+        let value = if bytes.is_empty() {
+            Value::Null
+        } else {
+            serde_json::from_slice(&bytes).unwrap_or_else(|err| {
+                panic!(
+                    "invalid JSON from {method} {uri}: {err}\n{}",
+                    String::from_utf8_lossy(&bytes)
+                )
+            })
+        };
+        if status == StatusCode::INTERNAL_SERVER_ERROR {
+            panic!("internal server error from {method} {uri}: {value}");
+        }
+        (status, headers, value)
     }
 
     /// Accessors for the Phase 6 WebSocket relay test (it serves the real app
@@ -258,7 +305,7 @@ impl Env {
     }
 }
 
-fn cookie_token(headers: &HeaderMap) -> String {
+pub fn cookie_token(headers: &HeaderMap) -> String {
     for value in headers.get_all(header::SET_COOKIE) {
         let value = value.to_str().expect("cookie header");
         if let Some(token) = value

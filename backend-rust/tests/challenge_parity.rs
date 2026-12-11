@@ -9,7 +9,6 @@
 //! Run: cargo test --test challenge_parity
 
 #[path = "common/parity_harness.rs"]
-#[allow(dead_code)] // scenario helpers are exercised by other test binaries
 mod parity_harness;
 
 use parity_harness::Env;

@@ -22,7 +22,6 @@ use tower::ServiceExt;
 const SEED_SQL: &str = include_str!("../fixtures/admin/seed.sql");
 const CREDENTIALS: &str = include_str!("../fixtures/admin/credentials.json");
 
-#[allow(dead_code)] // helper surface for admin tests beyond the smoke subset
 pub struct AdminEnv {
     router: Router,
     pub pool: SqlitePool,
@@ -31,7 +30,7 @@ pub struct AdminEnv {
     credentials: Value,
 }
 
-#[allow(dead_code)] // helper methods beyond the smoke subset
+#[allow(dead_code)] // helper surface; each test crate uses its subset
 impl AdminEnv {
     pub async fn new() -> Self {
         let _ = tracing_subscriber::fmt().with_test_writer().try_init();
@@ -138,6 +137,50 @@ impl AdminEnv {
                 panic!("invalid JSON from {method} {uri} ({status}): {error}\n{text}")
             })
         };
+        (status, headers, value)
+    }
+
+    /// Send a request with an explicit Cookie header (frontend contract: the
+    /// HttpOnly `kwizbox_access` cookie must not authenticate an admin route).
+    pub async fn call_cookie(
+        &self,
+        method: &str,
+        uri: &str,
+        cookie: Option<&str>,
+        token: Option<&str>,
+        body: Option<&Value>,
+    ) -> (StatusCode, HeaderMap, Value) {
+        let mut builder = Request::builder().method(method).uri(uri);
+        if let Some(cookie) = cookie {
+            builder = builder.header(header::COOKIE, cookie);
+        }
+        if let Some(token) = token {
+            builder = builder.header(header::AUTHORIZATION, format!("Bearer {token}"));
+        }
+        let body = body.cloned().unwrap_or(Value::Null);
+        let request = builder
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(body.to_string()))
+            .expect("request");
+        let response = self.router.clone().oneshot(request).await.expect("request");
+        let status = response.status();
+        let headers = response.headers().clone();
+        let bytes = axum::body::to_bytes(response.into_body(), 1024 * 1024)
+            .await
+            .expect("body");
+        let value = if bytes.is_empty() {
+            Value::Null
+        } else {
+            serde_json::from_slice(&bytes).unwrap_or_else(|err| {
+                panic!(
+                    "invalid JSON from {method} {uri}: {err}\n{}",
+                    String::from_utf8_lossy(&bytes)
+                )
+            })
+        };
+        if status == StatusCode::INTERNAL_SERVER_ERROR {
+            panic!("internal server error from {method} {uri}: {value}");
+        }
         (status, headers, value)
     }
 
@@ -324,7 +367,7 @@ impl AdminEnv {
 }
 
 /// Convenience: a `json!` body from a serde_json::Map/Value.
-#[allow(dead_code)]
+#[allow(dead_code)] // shared body helper
 pub fn body(value: impl serde::Serialize) -> Value {
     json!(value)
 }
