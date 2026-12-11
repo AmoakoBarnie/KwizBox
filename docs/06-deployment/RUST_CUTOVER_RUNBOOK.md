@@ -61,6 +61,28 @@
   §3 with release v2 / `kwizbox-gh:deployment-01M7CT6JANFVJSKH6CZKGZ8PAG`
   as the rollback target.
 
+### Production incident + v5 live (2026-12-11)
+
+- v3 (`deployment-01M9K4Z859J3WTS3538BBV2DVK`) was live but
+  `/curriculum/manifest` returned `{"subjects":[]}` while `/curriculum/topics`
+  worked: the Rust image did not include `backend/curriculum/output/nacca_manifest.json`
+  (`manifest_path()` returns `None` → the empty-subjects branch). Rolled back
+  to the v2 Python image (v4) with the full registry reference
+  (`registry.fly.io/kwizbox-gh:deployment-01M7...`); Python smoke passed
+  (manifest 140,138/13, `/profile` 1,540, `/api/*` 404 JSON; DB counts
+  7,890 questions / 38 users / 28 sessions matched the backup — no restore).
+- v5 (`deployment-01M9K5KFGCPNFP7RNEZSAGWZTD`) fixes the Dockerfile: copies
+  the manifest to `/app/backend/curriculum/output/` and sets
+  `CURRICULUM_MANIFEST_PATH`. Public smoke: `/health` 200, manifest
+  140,138/13 subjects, `/curriculum/topics` 200, `/profile`/SPA asset 200,
+  `/media/questions/body-organs.svg` 200, `/api/*` 404 JSON; user
+  register/login/pack/submit 200 (4/5, 67 pts, accuracy 0.8), test user
+  deleted (204). Production is live on Rust v5 for the user-facing flows.
+- Admin password reset + `/admin/settings`, `/admin/dashboard`,
+  `/admin/export/users`, `/admin/audit` verification are pending the next
+  attended turn: the unattended Fly SSH DB write was blocked by the tool's
+  danger gate. No admin password is recorded in these docs.
+
 ## 5. Decision gates
 
 - Owner approval of this runbook + rehearsal PASS (decision 10).

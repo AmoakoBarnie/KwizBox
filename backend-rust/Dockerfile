@@ -22,15 +22,17 @@ FROM debian:bookworm-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PORT=8080 \
-    DATABASE_URL=/data/trivia.db \
-    ENABLE_FOREIGN_KEYS=true \
-    FRONTEND_DIST=/app/frontend/dist \
-    STATIC_QUESTIONS_DIR=/app/static/questions
+    DATABASE_URL="sqlite:////data/trivia.db" \
+    ENABLE_FOREIGN_KEYS="true" \
+    FRONTEND_DIST="/app/frontend/dist" \
+    STATIC_QUESTIONS_DIR="/app/static/questions" \
+    CURRICULUM_MANIFEST_PATH="/app/backend/curriculum/output/nacca_manifest.json"
 
 WORKDIR /app
 COPY --from=build /src/target/release/kwizbox-backend /app/kwizbox-backend
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 COPY backend/static /app/static
+COPY backend/curriculum/output/nacca_manifest.json /app/backend/curriculum/output/nacca_manifest.json
 COPY backend-rust/migrations /app/migrations
 COPY deploy/trivia-seed.db /app/seed/trivia-seed.db
 
