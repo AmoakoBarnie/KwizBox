@@ -1,0 +1,9 @@
+{
+  "body": {
+    "detail": "Daily challenge packs cannot be downloaded for offline practice"
+  },
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 400
+}

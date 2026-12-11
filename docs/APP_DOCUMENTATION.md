@@ -221,7 +221,7 @@ Guest mode: any nickname + class level → temporary session.
 - Audit log
 - Export: CSV downloads for questions, users, sessions
 
-### 10. Image MCQs (74 questions)
+### 10. Image MCQs (80 questions)
 - 10 hand-drawn SVG diagrams in `/backend/static/questions/`:
   - `lever.svg` — Levers and machines
   - `food-chain.svg` — Food chains and ecosystems

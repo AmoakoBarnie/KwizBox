@@ -1,0 +1,65 @@
+{
+  "n": 60,
+  "results": {
+    "py": {
+      "health": {
+        "n": 60,
+        "median_ms": 0.884,
+        "p95_ms": 1.22,
+        "min_ms": 0.748,
+        "rps": 1076.1
+      },
+      "curriculum_topics": {
+        "n": 60,
+        "median_ms": 1.628,
+        "p95_ms": 2.274,
+        "min_ms": 1.441,
+        "rps": 574.1
+      },
+      "admin_settings": {
+        "n": 60,
+        "median_ms": 2.217,
+        "p95_ms": 2.974,
+        "min_ms": 1.823,
+        "rps": 425.2
+      },
+      "quiz_pack": {
+        "n": 60,
+        "median_ms": 2.691,
+        "p95_ms": 3.595,
+        "min_ms": 2.253,
+        "rps": 356.0
+      }
+    },
+    "rust": {
+      "health": {
+        "n": 60,
+        "median_ms": 0.591,
+        "p95_ms": 0.722,
+        "min_ms": 0.484,
+        "rps": 1662.9
+      },
+      "curriculum_topics": {
+        "n": 60,
+        "median_ms": 0.911,
+        "p95_ms": 1.485,
+        "min_ms": 0.814,
+        "rps": 1019.3
+      },
+      "admin_settings": {
+        "n": 60,
+        "median_ms": 1.607,
+        "p95_ms": 1.925,
+        "min_ms": 1.376,
+        "rps": 614.5
+      },
+      "quiz_pack": {
+        "n": 60,
+        "median_ms": 1.446,
+        "p95_ms": 1.998,
+        "min_ms": 1.272,
+        "rps": 647.8
+      }
+    }
+  }
+}

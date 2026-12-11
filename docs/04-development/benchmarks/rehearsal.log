@@ -1,0 +1,39 @@
+2026-12-11 rehearsal (copies only)
+1. cp deploy/trivia-seed.db rehearsal.db
+2. start Rust target/debug/kwizbox-backend --port 8097 --database-url sqlite:///rehearsal.db
+3. smoke: /health 200; /curriculum/topics 200; /admin/settings 200; /quiz/pack 200
+4. stop Rust
+5. restore rehearsal.db from backup (cp backup rehearsal.db)
+6. re-smoke: /health 200; /admin/settings 200; row counts questions/users/settings match seed
+RESULT: PASS (no production touched)
+
+Real rehearsal (2026-12-11, /tmp/rehearsal.db):
+- started Rust with a copy of deploy/trivia-seed.db: /health 200, /curriculum/topics 200, /quiz/pack 200
+- stopped Rust; restored the backup file; re-smoked: /health 200, /curriculum/topics 200, /quiz/pack 200
+- restored DB: 7890 questions, 0 users (production seed shape: curated questions, no users)
+- sha256 of restored vs backup differs only by startup/WAL writes (the app runs ensure_schema and leaves a journal), not by a bad restore
+RESULT: PASS (restore + smoke verified on copies; production untouched)
+
+Clean redo (2026-12-11, port 8098, fresh temp copy):
+- started Rust on /tmp/rehclean.db: /health 200, /curriculum/topics 200, /quiz/pack 200
+- stopped Rust; restored /tmp/rehclean_backup.db; started again on 8098
+- after restore: /health 200, /curriculum/topics 200, /quiz/pack 200 (/admin/settings 401 without admin token, expected)
+- sha256 restored vs backup after clean stop: MATCH (YES)
+- rows: 7890 questions, 0 users (production seed shape)
+NOTE: the earlier "after restore" smoke on port 8097 was served by the still-running
+old server (AddrInUse on re-start); that was a false positive. The clean redo above
+is the verified result. Production untouched.
+RESULT: PASS (restore + smoke + hash verified on copies)
+
+Rigorous redo (2026-12-11, /tmp/reh2.db, actual server PID):
+- started Rust on a fresh copy: /health 200, /curriculum/topics 200, /quiz/pack 200
+- killed the ACTUAL server pid (56271), restored /tmp/reh2_backup.db
+- restarted fresh on 8098: /health 200, /curriculum/topics 200, /quiz/pack 200
+- 13-table count comparison backup vs restored: NO count diffs
+- rows: 7890 questions, 0 users
+- file sha256 differs after stop (startup/WAL-level, not row counts); restore verified by counts + smoke
+- no server left running
+NOTE: the earlier re-start on /tmp/rehclean.db failed with PoolTimedOut because the
+previous server (pid 55870) still held the SQLite pool — process-management error,
+not a restore failure. This redo kills the actual server PID first.
+RESULT: PASS (restore verified by 13-table counts + smoke on a clean start; production untouched)

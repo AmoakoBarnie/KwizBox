@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "text/csv; charset=utf-8",
+    "content-disposition": "attachment; filename=users.csv"
+  },
+  "body": "id,nickname,class,school_code,registered,last_active,score,questions,correct\r\n1,alice,B4,GH-00001,2026-11-10,2026-12-11,500,100,80\r\n2,bob,B5,GH-00001,2026-11-20,2026-12-07,300,50,40\r\n4,dave,B6,GH-00002,2026-11-25,2026-12-05,100,20,5\r\n5,'=1+1,B8,GH-00002,2026-12-01,2026-12-11,250,40,30\r\n7,grace,B9,GH-00003,2026-12-07,2026-12-11,50,10,8\r\n8,heidi,B7,GH-00003,2026-12-01,2026-12-08,5,2,1\r\n100,'+plus,B4,GH-00001,2026-11-11,2026-12-09,9999,10,9\r\n101,'-minus,B4,GH-00001,2026-11-11,2026-12-09,7777,10,8\r\n102,'@atmention,B4,GH-00001,2026-11-11,2026-12-09,5000,10,7\r\n103,'\ttabbed,B4,GH-00001,2026-11-11,2026-12-09,4000,10,6\r\n104,\"'\rcr\",B4,GH-00001,2026-11-11,2026-12-09,3000,10,5\r\n105,\"normal, \"\"quoted\"\"\nline\",'=@class,'-school,2026-11-11,2026-12-09,2000,10,4\r\n106,zero-score,B4,GH-00001,2026-11-11,,0,0,0\r\n"
+}

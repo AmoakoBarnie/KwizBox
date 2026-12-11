@@ -1,0 +1,298 @@
+{
+  "captured_at": "2026-12-10T11:52:22.044122+00:00",
+  "daily_seed_date": "20261210",
+  "notes": [
+    "Pack order is random in Python; fixtures record the observed order but the Rust parity harness should compare pack sets/constraints, not order.",
+    "The daily pack is a Python random reference only. Phase 4A uses a hash-based stable pack; expect a different order/selection.",
+    "Missing question ID: the Python response includes it in total/correct counts and skips its feedback, while subject/topic counters see only existing questions. Seen rows are filtered to existing questions, so no dangling user_question_seen row is written. Rust parity should match totals/progress and never write a dangling seen row.",
+    "Session IDs and timestamps are database-generated; normalize them in parity comparisons.",
+    "The fixtures were captured against a throwaway DB; backend/trivia.db was not modified."
+  ],
+  "python": "KwizBox Python backend (FastAPI/SQLAlchemy)",
+  "questions": {
+    "10": {
+      "answer_index": 0,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "A lever is one of the simple machines.",
+      "id": 10,
+      "options": [
+        "True",
+        "False"
+      ],
+      "question_type": "true_false",
+      "subject": "Science",
+      "topic": "Forces"
+    },
+    "11": {
+      "answer_index": 0,
+      "class_level": "B9",
+      "difficulty": "Medium",
+      "explanation": "The diagram shows a lever.",
+      "id": 11,
+      "options": [
+        "Lever",
+        "Pulley",
+        "Inclined plane",
+        "Wheel and axle"
+      ],
+      "question_type": "image_mcq",
+      "subject": "Science",
+      "topic": "Forces"
+    },
+    "12": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Hard",
+      "explanation": "A pulley can change the direction of a force.",
+      "id": 12,
+      "options": [
+        "Lever",
+        "Pulley",
+        "Inclined plane",
+        "Wheel and axle"
+      ],
+      "question_type": "mcq",
+      "subject": "Science",
+      "topic": "Forces"
+    },
+    "4": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "Two plus three is five.",
+      "id": 4,
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "5": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Medium",
+      "explanation": "Four times five is twenty.",
+      "id": 5,
+      "options": [
+        "16",
+        "20",
+        "24",
+        "25"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "6": {
+      "answer_index": 2,
+      "class_level": "B9",
+      "difficulty": "Hard",
+      "explanation": "Seven times eight is fifty-six.",
+      "id": 6,
+      "options": [
+        "48",
+        "54",
+        "56",
+        "64"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "7": {
+      "answer_index": 2,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "Eight is divisible by two.",
+      "id": 7,
+      "options": [
+        "3",
+        "5",
+        "8",
+        "9"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "8": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "Ten minus four is six.",
+      "id": 8,
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "OtherProbe"
+    },
+    "9": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "Nine divided by three is three.",
+      "id": 9,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "math1": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "Two plus three is five.",
+      "id": 4,
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "math2": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Medium",
+      "explanation": "Four times five is twenty.",
+      "id": 5,
+      "options": [
+        "16",
+        "20",
+        "24",
+        "25"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "math3": {
+      "answer_index": 2,
+      "class_level": "B9",
+      "difficulty": "Hard",
+      "explanation": "Seven times eight is fifty-six.",
+      "id": 6,
+      "options": [
+        "48",
+        "54",
+        "56",
+        "64"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "math4": {
+      "answer_index": 2,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "Eight is divisible by two.",
+      "id": 7,
+      "options": [
+        "3",
+        "5",
+        "8",
+        "9"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "math5": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "Ten minus four is six.",
+      "id": 8,
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "OtherProbe"
+    },
+    "math6": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "Nine divided by three is three.",
+      "id": 9,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "question_type": "mcq",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    },
+    "sci1": {
+      "answer_index": 0,
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "explanation": "A lever is one of the simple machines.",
+      "id": 10,
+      "options": [
+        "True",
+        "False"
+      ],
+      "question_type": "true_false",
+      "subject": "Science",
+      "topic": "Forces"
+    },
+    "sci2": {
+      "answer_index": 0,
+      "class_level": "B9",
+      "difficulty": "Medium",
+      "explanation": "The diagram shows a lever.",
+      "id": 11,
+      "options": [
+        "Lever",
+        "Pulley",
+        "Inclined plane",
+        "Wheel and axle"
+      ],
+      "question_type": "image_mcq",
+      "subject": "Science",
+      "topic": "Forces"
+    },
+    "sci3": {
+      "answer_index": 1,
+      "class_level": "B9",
+      "difficulty": "Hard",
+      "explanation": "A pulley can change the direction of a force.",
+      "id": 12,
+      "options": [
+        "Lever",
+        "Pulley",
+        "Inclined plane",
+        "Wheel and axle"
+      ],
+      "question_type": "mcq",
+      "subject": "Science",
+      "topic": "Forces"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "body": [
+    {
+      "class_level": "B9",
+      "difficulty": "Easy",
+      "id": 4,
+      "image_url": null,
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "question": "What is 2 + 3?",
+      "question_type": "mcq",
+      "strand": "Number",
+      "sub_topic": "Arithmetic",
+      "subject": "Mathematics",
+      "topic": "ParityProbe"
+    }
+  ],
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

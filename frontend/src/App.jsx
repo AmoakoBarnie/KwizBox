@@ -44,9 +44,10 @@ export default function App() {
       <KenteFrame />
       <SoundToggle />
       <ThemeToggle />
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
+      <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Landing /></Page>} />
+          <Route path="/login" element={<Page><Landing /></Page>} />
+          <Route path="/signup" element={<Page><Landing /></Page>} />
           <Route path="/choose-quiz" element={<Page><ChooseQuiz /></Page>} />
           <Route path="/play" element={<Page><Play /></Page>} />
           <Route path="/challenge" element={<Page><Challenge /></Page>} />
@@ -61,7 +62,6 @@ export default function App() {
           <Route path="/cookie-policy" element={<Page><CookiePolicy /></Page>} />
           <Route path="/thembekile" element={<Page><PrivacyPolicy /></Page>} />
         </Routes>
-      </AnimatePresence>
     </AuthProvider>
   )
 }

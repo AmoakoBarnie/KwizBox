@@ -1,0 +1,4024 @@
+{
+  "generated_by": "Python oracle: backend/src/scoring.py, mastery.py, xp.py",
+  "rounding": "Python round() is half-even; Rust f64::round() is half-away-from-zero and must not be used for scores/progress.",
+  "scoring": [
+    {
+      "case": "s0001",
+      "difficulty": "Easy",
+      "seconds_taken": null,
+      "streak": 0,
+      "expected": 10
+    },
+    {
+      "case": "s0002",
+      "difficulty": "Easy",
+      "seconds_taken": null,
+      "streak": 1,
+      "expected": 10
+    },
+    {
+      "case": "s0003",
+      "difficulty": "Easy",
+      "seconds_taken": null,
+      "streak": 2,
+      "expected": 11
+    },
+    {
+      "case": "s0004",
+      "difficulty": "Easy",
+      "seconds_taken": null,
+      "streak": 3,
+      "expected": 12
+    },
+    {
+      "case": "s0005",
+      "difficulty": "Easy",
+      "seconds_taken": null,
+      "streak": 4,
+      "expected": 15
+    },
+    {
+      "case": "s0006",
+      "difficulty": "Easy",
+      "seconds_taken": null,
+      "streak": 5,
+      "expected": 20
+    },
+    {
+      "case": "s0007",
+      "difficulty": "Easy",
+      "seconds_taken": null,
+      "streak": 6,
+      "expected": 20
+    },
+    {
+      "case": "s0008",
+      "difficulty": "Easy",
+      "seconds_taken": null,
+      "streak": 10,
+      "expected": 20
+    },
+    {
+      "case": "s0009",
+      "difficulty": "Easy",
+      "seconds_taken": null,
+      "streak": 50,
+      "expected": 20
+    },
+    {
+      "case": "s0010",
+      "difficulty": "Easy",
+      "seconds_taken": 0.0,
+      "streak": 0,
+      "expected": 10
+    },
+    {
+      "case": "s0011",
+      "difficulty": "Easy",
+      "seconds_taken": 0.0,
+      "streak": 1,
+      "expected": 10
+    },
+    {
+      "case": "s0012",
+      "difficulty": "Easy",
+      "seconds_taken": 0.0,
+      "streak": 2,
+      "expected": 11
+    },
+    {
+      "case": "s0013",
+      "difficulty": "Easy",
+      "seconds_taken": 0.0,
+      "streak": 3,
+      "expected": 12
+    },
+    {
+      "case": "s0014",
+      "difficulty": "Easy",
+      "seconds_taken": 0.0,
+      "streak": 4,
+      "expected": 15
+    },
+    {
+      "case": "s0015",
+      "difficulty": "Easy",
+      "seconds_taken": 0.0,
+      "streak": 5,
+      "expected": 20
+    },
+    {
+      "case": "s0016",
+      "difficulty": "Easy",
+      "seconds_taken": 0.0,
+      "streak": 6,
+      "expected": 20
+    },
+    {
+      "case": "s0017",
+      "difficulty": "Easy",
+      "seconds_taken": 0.0,
+      "streak": 10,
+      "expected": 20
+    },
+    {
+      "case": "s0018",
+      "difficulty": "Easy",
+      "seconds_taken": 0.0,
+      "streak": 50,
+      "expected": 20
+    },
+    {
+      "case": "s0019",
+      "difficulty": "Easy",
+      "seconds_taken": 1.0,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0020",
+      "difficulty": "Easy",
+      "seconds_taken": 1.0,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0021",
+      "difficulty": "Easy",
+      "seconds_taken": 1.0,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0022",
+      "difficulty": "Easy",
+      "seconds_taken": 1.0,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0023",
+      "difficulty": "Easy",
+      "seconds_taken": 1.0,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0024",
+      "difficulty": "Easy",
+      "seconds_taken": 1.0,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0025",
+      "difficulty": "Easy",
+      "seconds_taken": 1.0,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0026",
+      "difficulty": "Easy",
+      "seconds_taken": 1.0,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0027",
+      "difficulty": "Easy",
+      "seconds_taken": 1.0,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0028",
+      "difficulty": "Easy",
+      "seconds_taken": 5.0,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0029",
+      "difficulty": "Easy",
+      "seconds_taken": 5.0,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0030",
+      "difficulty": "Easy",
+      "seconds_taken": 5.0,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0031",
+      "difficulty": "Easy",
+      "seconds_taken": 5.0,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0032",
+      "difficulty": "Easy",
+      "seconds_taken": 5.0,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0033",
+      "difficulty": "Easy",
+      "seconds_taken": 5.0,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0034",
+      "difficulty": "Easy",
+      "seconds_taken": 5.0,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0035",
+      "difficulty": "Easy",
+      "seconds_taken": 5.0,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0036",
+      "difficulty": "Easy",
+      "seconds_taken": 5.0,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0037",
+      "difficulty": "Easy",
+      "seconds_taken": 11.9,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0038",
+      "difficulty": "Easy",
+      "seconds_taken": 11.9,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0039",
+      "difficulty": "Easy",
+      "seconds_taken": 11.9,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0040",
+      "difficulty": "Easy",
+      "seconds_taken": 11.9,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0041",
+      "difficulty": "Easy",
+      "seconds_taken": 11.9,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0042",
+      "difficulty": "Easy",
+      "seconds_taken": 11.9,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0043",
+      "difficulty": "Easy",
+      "seconds_taken": 11.9,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0044",
+      "difficulty": "Easy",
+      "seconds_taken": 11.9,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0045",
+      "difficulty": "Easy",
+      "seconds_taken": 11.9,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0046",
+      "difficulty": "Easy",
+      "seconds_taken": 12.0,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0047",
+      "difficulty": "Easy",
+      "seconds_taken": 12.0,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0048",
+      "difficulty": "Easy",
+      "seconds_taken": 12.0,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0049",
+      "difficulty": "Easy",
+      "seconds_taken": 12.0,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0050",
+      "difficulty": "Easy",
+      "seconds_taken": 12.0,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0051",
+      "difficulty": "Easy",
+      "seconds_taken": 12.0,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0052",
+      "difficulty": "Easy",
+      "seconds_taken": 12.0,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0053",
+      "difficulty": "Easy",
+      "seconds_taken": 12.0,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0054",
+      "difficulty": "Easy",
+      "seconds_taken": 12.0,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0055",
+      "difficulty": "Easy",
+      "seconds_taken": 12.1,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0056",
+      "difficulty": "Easy",
+      "seconds_taken": 12.1,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0057",
+      "difficulty": "Easy",
+      "seconds_taken": 12.1,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0058",
+      "difficulty": "Easy",
+      "seconds_taken": 12.1,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0059",
+      "difficulty": "Easy",
+      "seconds_taken": 12.1,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0060",
+      "difficulty": "Easy",
+      "seconds_taken": 12.1,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0061",
+      "difficulty": "Easy",
+      "seconds_taken": 12.1,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0062",
+      "difficulty": "Easy",
+      "seconds_taken": 12.1,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0063",
+      "difficulty": "Easy",
+      "seconds_taken": 12.1,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0064",
+      "difficulty": "Easy",
+      "seconds_taken": 18.0,
+      "streak": 0,
+      "expected": 14
+    },
+    {
+      "case": "s0065",
+      "difficulty": "Easy",
+      "seconds_taken": 18.0,
+      "streak": 1,
+      "expected": 14
+    },
+    {
+      "case": "s0066",
+      "difficulty": "Easy",
+      "seconds_taken": 18.0,
+      "streak": 2,
+      "expected": 15
+    },
+    {
+      "case": "s0067",
+      "difficulty": "Easy",
+      "seconds_taken": 18.0,
+      "streak": 3,
+      "expected": 18
+    },
+    {
+      "case": "s0068",
+      "difficulty": "Easy",
+      "seconds_taken": 18.0,
+      "streak": 4,
+      "expected": 21
+    },
+    {
+      "case": "s0069",
+      "difficulty": "Easy",
+      "seconds_taken": 18.0,
+      "streak": 5,
+      "expected": 28
+    },
+    {
+      "case": "s0070",
+      "difficulty": "Easy",
+      "seconds_taken": 18.0,
+      "streak": 6,
+      "expected": 28
+    },
+    {
+      "case": "s0071",
+      "difficulty": "Easy",
+      "seconds_taken": 18.0,
+      "streak": 10,
+      "expected": 28
+    },
+    {
+      "case": "s0072",
+      "difficulty": "Easy",
+      "seconds_taken": 18.0,
+      "streak": 50,
+      "expected": 28
+    },
+    {
+      "case": "s0073",
+      "difficulty": "Easy",
+      "seconds_taken": 21.0,
+      "streak": 0,
+      "expected": 13
+    },
+    {
+      "case": "s0074",
+      "difficulty": "Easy",
+      "seconds_taken": 21.0,
+      "streak": 1,
+      "expected": 13
+    },
+    {
+      "case": "s0075",
+      "difficulty": "Easy",
+      "seconds_taken": 21.0,
+      "streak": 2,
+      "expected": 14
+    },
+    {
+      "case": "s0076",
+      "difficulty": "Easy",
+      "seconds_taken": 21.0,
+      "streak": 3,
+      "expected": 16
+    },
+    {
+      "case": "s0077",
+      "difficulty": "Easy",
+      "seconds_taken": 21.0,
+      "streak": 4,
+      "expected": 20
+    },
+    {
+      "case": "s0078",
+      "difficulty": "Easy",
+      "seconds_taken": 21.0,
+      "streak": 5,
+      "expected": 26
+    },
+    {
+      "case": "s0079",
+      "difficulty": "Easy",
+      "seconds_taken": 21.0,
+      "streak": 6,
+      "expected": 26
+    },
+    {
+      "case": "s0080",
+      "difficulty": "Easy",
+      "seconds_taken": 21.0,
+      "streak": 10,
+      "expected": 26
+    },
+    {
+      "case": "s0081",
+      "difficulty": "Easy",
+      "seconds_taken": 21.0,
+      "streak": 50,
+      "expected": 26
+    },
+    {
+      "case": "s0082",
+      "difficulty": "Easy",
+      "seconds_taken": 24.0,
+      "streak": 0,
+      "expected": 12
+    },
+    {
+      "case": "s0083",
+      "difficulty": "Easy",
+      "seconds_taken": 24.0,
+      "streak": 1,
+      "expected": 12
+    },
+    {
+      "case": "s0084",
+      "difficulty": "Easy",
+      "seconds_taken": 24.0,
+      "streak": 2,
+      "expected": 13
+    },
+    {
+      "case": "s0085",
+      "difficulty": "Easy",
+      "seconds_taken": 24.0,
+      "streak": 3,
+      "expected": 15
+    },
+    {
+      "case": "s0086",
+      "difficulty": "Easy",
+      "seconds_taken": 24.0,
+      "streak": 4,
+      "expected": 18
+    },
+    {
+      "case": "s0087",
+      "difficulty": "Easy",
+      "seconds_taken": 24.0,
+      "streak": 5,
+      "expected": 24
+    },
+    {
+      "case": "s0088",
+      "difficulty": "Easy",
+      "seconds_taken": 24.0,
+      "streak": 6,
+      "expected": 24
+    },
+    {
+      "case": "s0089",
+      "difficulty": "Easy",
+      "seconds_taken": 24.0,
+      "streak": 10,
+      "expected": 24
+    },
+    {
+      "case": "s0090",
+      "difficulty": "Easy",
+      "seconds_taken": 24.0,
+      "streak": 50,
+      "expected": 24
+    },
+    {
+      "case": "s0091",
+      "difficulty": "Easy",
+      "seconds_taken": 33.6,
+      "streak": 0,
+      "expected": 10
+    },
+    {
+      "case": "s0092",
+      "difficulty": "Easy",
+      "seconds_taken": 33.6,
+      "streak": 1,
+      "expected": 10
+    },
+    {
+      "case": "s0093",
+      "difficulty": "Easy",
+      "seconds_taken": 33.6,
+      "streak": 2,
+      "expected": 11
+    },
+    {
+      "case": "s0094",
+      "difficulty": "Easy",
+      "seconds_taken": 33.6,
+      "streak": 3,
+      "expected": 12
+    },
+    {
+      "case": "s0095",
+      "difficulty": "Easy",
+      "seconds_taken": 33.6,
+      "streak": 4,
+      "expected": 15
+    },
+    {
+      "case": "s0096",
+      "difficulty": "Easy",
+      "seconds_taken": 33.6,
+      "streak": 5,
+      "expected": 20
+    },
+    {
+      "case": "s0097",
+      "difficulty": "Easy",
+      "seconds_taken": 33.6,
+      "streak": 6,
+      "expected": 20
+    },
+    {
+      "case": "s0098",
+      "difficulty": "Easy",
+      "seconds_taken": 33.6,
+      "streak": 10,
+      "expected": 20
+    },
+    {
+      "case": "s0099",
+      "difficulty": "Easy",
+      "seconds_taken": 33.6,
+      "streak": 50,
+      "expected": 20
+    },
+    {
+      "case": "s0100",
+      "difficulty": "Easy",
+      "seconds_taken": 36.0,
+      "streak": 0,
+      "expected": 10
+    },
+    {
+      "case": "s0101",
+      "difficulty": "Easy",
+      "seconds_taken": 36.0,
+      "streak": 1,
+      "expected": 10
+    },
+    {
+      "case": "s0102",
+      "difficulty": "Easy",
+      "seconds_taken": 36.0,
+      "streak": 2,
+      "expected": 11
+    },
+    {
+      "case": "s0103",
+      "difficulty": "Easy",
+      "seconds_taken": 36.0,
+      "streak": 3,
+      "expected": 12
+    },
+    {
+      "case": "s0104",
+      "difficulty": "Easy",
+      "seconds_taken": 36.0,
+      "streak": 4,
+      "expected": 15
+    },
+    {
+      "case": "s0105",
+      "difficulty": "Easy",
+      "seconds_taken": 36.0,
+      "streak": 5,
+      "expected": 20
+    },
+    {
+      "case": "s0106",
+      "difficulty": "Easy",
+      "seconds_taken": 36.0,
+      "streak": 6,
+      "expected": 20
+    },
+    {
+      "case": "s0107",
+      "difficulty": "Easy",
+      "seconds_taken": 36.0,
+      "streak": 10,
+      "expected": 20
+    },
+    {
+      "case": "s0108",
+      "difficulty": "Easy",
+      "seconds_taken": 36.0,
+      "streak": 50,
+      "expected": 20
+    },
+    {
+      "case": "s0109",
+      "difficulty": "Easy",
+      "seconds_taken": 100.0,
+      "streak": 0,
+      "expected": 10
+    },
+    {
+      "case": "s0110",
+      "difficulty": "Easy",
+      "seconds_taken": 100.0,
+      "streak": 1,
+      "expected": 10
+    },
+    {
+      "case": "s0111",
+      "difficulty": "Easy",
+      "seconds_taken": 100.0,
+      "streak": 2,
+      "expected": 11
+    },
+    {
+      "case": "s0112",
+      "difficulty": "Easy",
+      "seconds_taken": 100.0,
+      "streak": 3,
+      "expected": 12
+    },
+    {
+      "case": "s0113",
+      "difficulty": "Easy",
+      "seconds_taken": 100.0,
+      "streak": 4,
+      "expected": 15
+    },
+    {
+      "case": "s0114",
+      "difficulty": "Easy",
+      "seconds_taken": 100.0,
+      "streak": 5,
+      "expected": 20
+    },
+    {
+      "case": "s0115",
+      "difficulty": "Easy",
+      "seconds_taken": 100.0,
+      "streak": 6,
+      "expected": 20
+    },
+    {
+      "case": "s0116",
+      "difficulty": "Easy",
+      "seconds_taken": 100.0,
+      "streak": 10,
+      "expected": 20
+    },
+    {
+      "case": "s0117",
+      "difficulty": "Easy",
+      "seconds_taken": 100.0,
+      "streak": 50,
+      "expected": 20
+    },
+    {
+      "case": "s0118",
+      "difficulty": "Easy",
+      "seconds_taken": -5.0,
+      "streak": 0,
+      "expected": 10
+    },
+    {
+      "case": "s0119",
+      "difficulty": "Easy",
+      "seconds_taken": -5.0,
+      "streak": 1,
+      "expected": 10
+    },
+    {
+      "case": "s0120",
+      "difficulty": "Easy",
+      "seconds_taken": -5.0,
+      "streak": 2,
+      "expected": 11
+    },
+    {
+      "case": "s0121",
+      "difficulty": "Easy",
+      "seconds_taken": -5.0,
+      "streak": 3,
+      "expected": 12
+    },
+    {
+      "case": "s0122",
+      "difficulty": "Easy",
+      "seconds_taken": -5.0,
+      "streak": 4,
+      "expected": 15
+    },
+    {
+      "case": "s0123",
+      "difficulty": "Easy",
+      "seconds_taken": -5.0,
+      "streak": 5,
+      "expected": 20
+    },
+    {
+      "case": "s0124",
+      "difficulty": "Easy",
+      "seconds_taken": -5.0,
+      "streak": 6,
+      "expected": 20
+    },
+    {
+      "case": "s0125",
+      "difficulty": "Easy",
+      "seconds_taken": -5.0,
+      "streak": 10,
+      "expected": 20
+    },
+    {
+      "case": "s0126",
+      "difficulty": "Easy",
+      "seconds_taken": -5.0,
+      "streak": 50,
+      "expected": 20
+    },
+    {
+      "case": "s0127",
+      "difficulty": "Medium",
+      "seconds_taken": null,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0128",
+      "difficulty": "Medium",
+      "seconds_taken": null,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0129",
+      "difficulty": "Medium",
+      "seconds_taken": null,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0130",
+      "difficulty": "Medium",
+      "seconds_taken": null,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0131",
+      "difficulty": "Medium",
+      "seconds_taken": null,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0132",
+      "difficulty": "Medium",
+      "seconds_taken": null,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0133",
+      "difficulty": "Medium",
+      "seconds_taken": null,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0134",
+      "difficulty": "Medium",
+      "seconds_taken": null,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0135",
+      "difficulty": "Medium",
+      "seconds_taken": null,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0136",
+      "difficulty": "Medium",
+      "seconds_taken": 0.0,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0137",
+      "difficulty": "Medium",
+      "seconds_taken": 0.0,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0138",
+      "difficulty": "Medium",
+      "seconds_taken": 0.0,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0139",
+      "difficulty": "Medium",
+      "seconds_taken": 0.0,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0140",
+      "difficulty": "Medium",
+      "seconds_taken": 0.0,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0141",
+      "difficulty": "Medium",
+      "seconds_taken": 0.0,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0142",
+      "difficulty": "Medium",
+      "seconds_taken": 0.0,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0143",
+      "difficulty": "Medium",
+      "seconds_taken": 0.0,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0144",
+      "difficulty": "Medium",
+      "seconds_taken": 0.0,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0145",
+      "difficulty": "Medium",
+      "seconds_taken": 1.0,
+      "streak": 0,
+      "expected": 20
+    },
+    {
+      "case": "s0146",
+      "difficulty": "Medium",
+      "seconds_taken": 1.0,
+      "streak": 1,
+      "expected": 20
+    },
+    {
+      "case": "s0147",
+      "difficulty": "Medium",
+      "seconds_taken": 1.0,
+      "streak": 2,
+      "expected": 22
+    },
+    {
+      "case": "s0148",
+      "difficulty": "Medium",
+      "seconds_taken": 1.0,
+      "streak": 3,
+      "expected": 25
+    },
+    {
+      "case": "s0149",
+      "difficulty": "Medium",
+      "seconds_taken": 1.0,
+      "streak": 4,
+      "expected": 30
+    },
+    {
+      "case": "s0150",
+      "difficulty": "Medium",
+      "seconds_taken": 1.0,
+      "streak": 5,
+      "expected": 40
+    },
+    {
+      "case": "s0151",
+      "difficulty": "Medium",
+      "seconds_taken": 1.0,
+      "streak": 6,
+      "expected": 40
+    },
+    {
+      "case": "s0152",
+      "difficulty": "Medium",
+      "seconds_taken": 1.0,
+      "streak": 10,
+      "expected": 40
+    },
+    {
+      "case": "s0153",
+      "difficulty": "Medium",
+      "seconds_taken": 1.0,
+      "streak": 50,
+      "expected": 40
+    },
+    {
+      "case": "s0154",
+      "difficulty": "Medium",
+      "seconds_taken": 5.0,
+      "streak": 0,
+      "expected": 20
+    },
+    {
+      "case": "s0155",
+      "difficulty": "Medium",
+      "seconds_taken": 5.0,
+      "streak": 1,
+      "expected": 20
+    },
+    {
+      "case": "s0156",
+      "difficulty": "Medium",
+      "seconds_taken": 5.0,
+      "streak": 2,
+      "expected": 22
+    },
+    {
+      "case": "s0157",
+      "difficulty": "Medium",
+      "seconds_taken": 5.0,
+      "streak": 3,
+      "expected": 25
+    },
+    {
+      "case": "s0158",
+      "difficulty": "Medium",
+      "seconds_taken": 5.0,
+      "streak": 4,
+      "expected": 30
+    },
+    {
+      "case": "s0159",
+      "difficulty": "Medium",
+      "seconds_taken": 5.0,
+      "streak": 5,
+      "expected": 40
+    },
+    {
+      "case": "s0160",
+      "difficulty": "Medium",
+      "seconds_taken": 5.0,
+      "streak": 6,
+      "expected": 40
+    },
+    {
+      "case": "s0161",
+      "difficulty": "Medium",
+      "seconds_taken": 5.0,
+      "streak": 10,
+      "expected": 40
+    },
+    {
+      "case": "s0162",
+      "difficulty": "Medium",
+      "seconds_taken": 5.0,
+      "streak": 50,
+      "expected": 40
+    },
+    {
+      "case": "s0163",
+      "difficulty": "Medium",
+      "seconds_taken": 11.9,
+      "streak": 0,
+      "expected": 20
+    },
+    {
+      "case": "s0164",
+      "difficulty": "Medium",
+      "seconds_taken": 11.9,
+      "streak": 1,
+      "expected": 20
+    },
+    {
+      "case": "s0165",
+      "difficulty": "Medium",
+      "seconds_taken": 11.9,
+      "streak": 2,
+      "expected": 22
+    },
+    {
+      "case": "s0166",
+      "difficulty": "Medium",
+      "seconds_taken": 11.9,
+      "streak": 3,
+      "expected": 25
+    },
+    {
+      "case": "s0167",
+      "difficulty": "Medium",
+      "seconds_taken": 11.9,
+      "streak": 4,
+      "expected": 30
+    },
+    {
+      "case": "s0168",
+      "difficulty": "Medium",
+      "seconds_taken": 11.9,
+      "streak": 5,
+      "expected": 40
+    },
+    {
+      "case": "s0169",
+      "difficulty": "Medium",
+      "seconds_taken": 11.9,
+      "streak": 6,
+      "expected": 40
+    },
+    {
+      "case": "s0170",
+      "difficulty": "Medium",
+      "seconds_taken": 11.9,
+      "streak": 10,
+      "expected": 40
+    },
+    {
+      "case": "s0171",
+      "difficulty": "Medium",
+      "seconds_taken": 11.9,
+      "streak": 50,
+      "expected": 40
+    },
+    {
+      "case": "s0172",
+      "difficulty": "Medium",
+      "seconds_taken": 12.0,
+      "streak": 0,
+      "expected": 20
+    },
+    {
+      "case": "s0173",
+      "difficulty": "Medium",
+      "seconds_taken": 12.0,
+      "streak": 1,
+      "expected": 20
+    },
+    {
+      "case": "s0174",
+      "difficulty": "Medium",
+      "seconds_taken": 12.0,
+      "streak": 2,
+      "expected": 22
+    },
+    {
+      "case": "s0175",
+      "difficulty": "Medium",
+      "seconds_taken": 12.0,
+      "streak": 3,
+      "expected": 25
+    },
+    {
+      "case": "s0176",
+      "difficulty": "Medium",
+      "seconds_taken": 12.0,
+      "streak": 4,
+      "expected": 30
+    },
+    {
+      "case": "s0177",
+      "difficulty": "Medium",
+      "seconds_taken": 12.0,
+      "streak": 5,
+      "expected": 40
+    },
+    {
+      "case": "s0178",
+      "difficulty": "Medium",
+      "seconds_taken": 12.0,
+      "streak": 6,
+      "expected": 40
+    },
+    {
+      "case": "s0179",
+      "difficulty": "Medium",
+      "seconds_taken": 12.0,
+      "streak": 10,
+      "expected": 40
+    },
+    {
+      "case": "s0180",
+      "difficulty": "Medium",
+      "seconds_taken": 12.0,
+      "streak": 50,
+      "expected": 40
+    },
+    {
+      "case": "s0181",
+      "difficulty": "Medium",
+      "seconds_taken": 12.1,
+      "streak": 0,
+      "expected": 20
+    },
+    {
+      "case": "s0182",
+      "difficulty": "Medium",
+      "seconds_taken": 12.1,
+      "streak": 1,
+      "expected": 20
+    },
+    {
+      "case": "s0183",
+      "difficulty": "Medium",
+      "seconds_taken": 12.1,
+      "streak": 2,
+      "expected": 22
+    },
+    {
+      "case": "s0184",
+      "difficulty": "Medium",
+      "seconds_taken": 12.1,
+      "streak": 3,
+      "expected": 25
+    },
+    {
+      "case": "s0185",
+      "difficulty": "Medium",
+      "seconds_taken": 12.1,
+      "streak": 4,
+      "expected": 30
+    },
+    {
+      "case": "s0186",
+      "difficulty": "Medium",
+      "seconds_taken": 12.1,
+      "streak": 5,
+      "expected": 40
+    },
+    {
+      "case": "s0187",
+      "difficulty": "Medium",
+      "seconds_taken": 12.1,
+      "streak": 6,
+      "expected": 40
+    },
+    {
+      "case": "s0188",
+      "difficulty": "Medium",
+      "seconds_taken": 12.1,
+      "streak": 10,
+      "expected": 40
+    },
+    {
+      "case": "s0189",
+      "difficulty": "Medium",
+      "seconds_taken": 12.1,
+      "streak": 50,
+      "expected": 40
+    },
+    {
+      "case": "s0190",
+      "difficulty": "Medium",
+      "seconds_taken": 18.0,
+      "streak": 0,
+      "expected": 19
+    },
+    {
+      "case": "s0191",
+      "difficulty": "Medium",
+      "seconds_taken": 18.0,
+      "streak": 1,
+      "expected": 19
+    },
+    {
+      "case": "s0192",
+      "difficulty": "Medium",
+      "seconds_taken": 18.0,
+      "streak": 2,
+      "expected": 21
+    },
+    {
+      "case": "s0193",
+      "difficulty": "Medium",
+      "seconds_taken": 18.0,
+      "streak": 3,
+      "expected": 24
+    },
+    {
+      "case": "s0194",
+      "difficulty": "Medium",
+      "seconds_taken": 18.0,
+      "streak": 4,
+      "expected": 28
+    },
+    {
+      "case": "s0195",
+      "difficulty": "Medium",
+      "seconds_taken": 18.0,
+      "streak": 5,
+      "expected": 38
+    },
+    {
+      "case": "s0196",
+      "difficulty": "Medium",
+      "seconds_taken": 18.0,
+      "streak": 6,
+      "expected": 38
+    },
+    {
+      "case": "s0197",
+      "difficulty": "Medium",
+      "seconds_taken": 18.0,
+      "streak": 10,
+      "expected": 38
+    },
+    {
+      "case": "s0198",
+      "difficulty": "Medium",
+      "seconds_taken": 18.0,
+      "streak": 50,
+      "expected": 38
+    },
+    {
+      "case": "s0199",
+      "difficulty": "Medium",
+      "seconds_taken": 21.0,
+      "streak": 0,
+      "expected": 18
+    },
+    {
+      "case": "s0200",
+      "difficulty": "Medium",
+      "seconds_taken": 21.0,
+      "streak": 1,
+      "expected": 18
+    },
+    {
+      "case": "s0201",
+      "difficulty": "Medium",
+      "seconds_taken": 21.0,
+      "streak": 2,
+      "expected": 20
+    },
+    {
+      "case": "s0202",
+      "difficulty": "Medium",
+      "seconds_taken": 21.0,
+      "streak": 3,
+      "expected": 22
+    },
+    {
+      "case": "s0203",
+      "difficulty": "Medium",
+      "seconds_taken": 21.0,
+      "streak": 4,
+      "expected": 27
+    },
+    {
+      "case": "s0204",
+      "difficulty": "Medium",
+      "seconds_taken": 21.0,
+      "streak": 5,
+      "expected": 36
+    },
+    {
+      "case": "s0205",
+      "difficulty": "Medium",
+      "seconds_taken": 21.0,
+      "streak": 6,
+      "expected": 36
+    },
+    {
+      "case": "s0206",
+      "difficulty": "Medium",
+      "seconds_taken": 21.0,
+      "streak": 10,
+      "expected": 36
+    },
+    {
+      "case": "s0207",
+      "difficulty": "Medium",
+      "seconds_taken": 21.0,
+      "streak": 50,
+      "expected": 36
+    },
+    {
+      "case": "s0208",
+      "difficulty": "Medium",
+      "seconds_taken": 24.0,
+      "streak": 0,
+      "expected": 17
+    },
+    {
+      "case": "s0209",
+      "difficulty": "Medium",
+      "seconds_taken": 24.0,
+      "streak": 1,
+      "expected": 17
+    },
+    {
+      "case": "s0210",
+      "difficulty": "Medium",
+      "seconds_taken": 24.0,
+      "streak": 2,
+      "expected": 19
+    },
+    {
+      "case": "s0211",
+      "difficulty": "Medium",
+      "seconds_taken": 24.0,
+      "streak": 3,
+      "expected": 21
+    },
+    {
+      "case": "s0212",
+      "difficulty": "Medium",
+      "seconds_taken": 24.0,
+      "streak": 4,
+      "expected": 26
+    },
+    {
+      "case": "s0213",
+      "difficulty": "Medium",
+      "seconds_taken": 24.0,
+      "streak": 5,
+      "expected": 34
+    },
+    {
+      "case": "s0214",
+      "difficulty": "Medium",
+      "seconds_taken": 24.0,
+      "streak": 6,
+      "expected": 34
+    },
+    {
+      "case": "s0215",
+      "difficulty": "Medium",
+      "seconds_taken": 24.0,
+      "streak": 10,
+      "expected": 34
+    },
+    {
+      "case": "s0216",
+      "difficulty": "Medium",
+      "seconds_taken": 24.0,
+      "streak": 50,
+      "expected": 34
+    },
+    {
+      "case": "s0217",
+      "difficulty": "Medium",
+      "seconds_taken": 33.6,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0218",
+      "difficulty": "Medium",
+      "seconds_taken": 33.6,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0219",
+      "difficulty": "Medium",
+      "seconds_taken": 33.6,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0220",
+      "difficulty": "Medium",
+      "seconds_taken": 33.6,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0221",
+      "difficulty": "Medium",
+      "seconds_taken": 33.6,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0222",
+      "difficulty": "Medium",
+      "seconds_taken": 33.6,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0223",
+      "difficulty": "Medium",
+      "seconds_taken": 33.6,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0224",
+      "difficulty": "Medium",
+      "seconds_taken": 33.6,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0225",
+      "difficulty": "Medium",
+      "seconds_taken": 33.6,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0226",
+      "difficulty": "Medium",
+      "seconds_taken": 36.0,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0227",
+      "difficulty": "Medium",
+      "seconds_taken": 36.0,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0228",
+      "difficulty": "Medium",
+      "seconds_taken": 36.0,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0229",
+      "difficulty": "Medium",
+      "seconds_taken": 36.0,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0230",
+      "difficulty": "Medium",
+      "seconds_taken": 36.0,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0231",
+      "difficulty": "Medium",
+      "seconds_taken": 36.0,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0232",
+      "difficulty": "Medium",
+      "seconds_taken": 36.0,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0233",
+      "difficulty": "Medium",
+      "seconds_taken": 36.0,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0234",
+      "difficulty": "Medium",
+      "seconds_taken": 36.0,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0235",
+      "difficulty": "Medium",
+      "seconds_taken": 100.0,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0236",
+      "difficulty": "Medium",
+      "seconds_taken": 100.0,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0237",
+      "difficulty": "Medium",
+      "seconds_taken": 100.0,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0238",
+      "difficulty": "Medium",
+      "seconds_taken": 100.0,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0239",
+      "difficulty": "Medium",
+      "seconds_taken": 100.0,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0240",
+      "difficulty": "Medium",
+      "seconds_taken": 100.0,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0241",
+      "difficulty": "Medium",
+      "seconds_taken": 100.0,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0242",
+      "difficulty": "Medium",
+      "seconds_taken": 100.0,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0243",
+      "difficulty": "Medium",
+      "seconds_taken": 100.0,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0244",
+      "difficulty": "Medium",
+      "seconds_taken": -5.0,
+      "streak": 0,
+      "expected": 15
+    },
+    {
+      "case": "s0245",
+      "difficulty": "Medium",
+      "seconds_taken": -5.0,
+      "streak": 1,
+      "expected": 15
+    },
+    {
+      "case": "s0246",
+      "difficulty": "Medium",
+      "seconds_taken": -5.0,
+      "streak": 2,
+      "expected": 16
+    },
+    {
+      "case": "s0247",
+      "difficulty": "Medium",
+      "seconds_taken": -5.0,
+      "streak": 3,
+      "expected": 19
+    },
+    {
+      "case": "s0248",
+      "difficulty": "Medium",
+      "seconds_taken": -5.0,
+      "streak": 4,
+      "expected": 22
+    },
+    {
+      "case": "s0249",
+      "difficulty": "Medium",
+      "seconds_taken": -5.0,
+      "streak": 5,
+      "expected": 30
+    },
+    {
+      "case": "s0250",
+      "difficulty": "Medium",
+      "seconds_taken": -5.0,
+      "streak": 6,
+      "expected": 30
+    },
+    {
+      "case": "s0251",
+      "difficulty": "Medium",
+      "seconds_taken": -5.0,
+      "streak": 10,
+      "expected": 30
+    },
+    {
+      "case": "s0252",
+      "difficulty": "Medium",
+      "seconds_taken": -5.0,
+      "streak": 50,
+      "expected": 30
+    },
+    {
+      "case": "s0253",
+      "difficulty": "Hard",
+      "seconds_taken": null,
+      "streak": 0,
+      "expected": 25
+    },
+    {
+      "case": "s0254",
+      "difficulty": "Hard",
+      "seconds_taken": null,
+      "streak": 1,
+      "expected": 25
+    },
+    {
+      "case": "s0255",
+      "difficulty": "Hard",
+      "seconds_taken": null,
+      "streak": 2,
+      "expected": 28
+    },
+    {
+      "case": "s0256",
+      "difficulty": "Hard",
+      "seconds_taken": null,
+      "streak": 3,
+      "expected": 31
+    },
+    {
+      "case": "s0257",
+      "difficulty": "Hard",
+      "seconds_taken": null,
+      "streak": 4,
+      "expected": 38
+    },
+    {
+      "case": "s0258",
+      "difficulty": "Hard",
+      "seconds_taken": null,
+      "streak": 5,
+      "expected": 50
+    },
+    {
+      "case": "s0259",
+      "difficulty": "Hard",
+      "seconds_taken": null,
+      "streak": 6,
+      "expected": 50
+    },
+    {
+      "case": "s0260",
+      "difficulty": "Hard",
+      "seconds_taken": null,
+      "streak": 10,
+      "expected": 50
+    },
+    {
+      "case": "s0261",
+      "difficulty": "Hard",
+      "seconds_taken": null,
+      "streak": 50,
+      "expected": 50
+    },
+    {
+      "case": "s0262",
+      "difficulty": "Hard",
+      "seconds_taken": 0.0,
+      "streak": 0,
+      "expected": 25
+    },
+    {
+      "case": "s0263",
+      "difficulty": "Hard",
+      "seconds_taken": 0.0,
+      "streak": 1,
+      "expected": 25
+    },
+    {
+      "case": "s0264",
+      "difficulty": "Hard",
+      "seconds_taken": 0.0,
+      "streak": 2,
+      "expected": 28
+    },
+    {
+      "case": "s0265",
+      "difficulty": "Hard",
+      "seconds_taken": 0.0,
+      "streak": 3,
+      "expected": 31
+    },
+    {
+      "case": "s0266",
+      "difficulty": "Hard",
+      "seconds_taken": 0.0,
+      "streak": 4,
+      "expected": 38
+    },
+    {
+      "case": "s0267",
+      "difficulty": "Hard",
+      "seconds_taken": 0.0,
+      "streak": 5,
+      "expected": 50
+    },
+    {
+      "case": "s0268",
+      "difficulty": "Hard",
+      "seconds_taken": 0.0,
+      "streak": 6,
+      "expected": 50
+    },
+    {
+      "case": "s0269",
+      "difficulty": "Hard",
+      "seconds_taken": 0.0,
+      "streak": 10,
+      "expected": 50
+    },
+    {
+      "case": "s0270",
+      "difficulty": "Hard",
+      "seconds_taken": 0.0,
+      "streak": 50,
+      "expected": 50
+    },
+    {
+      "case": "s0271",
+      "difficulty": "Hard",
+      "seconds_taken": 1.0,
+      "streak": 0,
+      "expected": 30
+    },
+    {
+      "case": "s0272",
+      "difficulty": "Hard",
+      "seconds_taken": 1.0,
+      "streak": 1,
+      "expected": 30
+    },
+    {
+      "case": "s0273",
+      "difficulty": "Hard",
+      "seconds_taken": 1.0,
+      "streak": 2,
+      "expected": 33
+    },
+    {
+      "case": "s0274",
+      "difficulty": "Hard",
+      "seconds_taken": 1.0,
+      "streak": 3,
+      "expected": 38
+    },
+    {
+      "case": "s0275",
+      "difficulty": "Hard",
+      "seconds_taken": 1.0,
+      "streak": 4,
+      "expected": 45
+    },
+    {
+      "case": "s0276",
+      "difficulty": "Hard",
+      "seconds_taken": 1.0,
+      "streak": 5,
+      "expected": 60
+    },
+    {
+      "case": "s0277",
+      "difficulty": "Hard",
+      "seconds_taken": 1.0,
+      "streak": 6,
+      "expected": 60
+    },
+    {
+      "case": "s0278",
+      "difficulty": "Hard",
+      "seconds_taken": 1.0,
+      "streak": 10,
+      "expected": 60
+    },
+    {
+      "case": "s0279",
+      "difficulty": "Hard",
+      "seconds_taken": 1.0,
+      "streak": 50,
+      "expected": 60
+    },
+    {
+      "case": "s0280",
+      "difficulty": "Hard",
+      "seconds_taken": 5.0,
+      "streak": 0,
+      "expected": 30
+    },
+    {
+      "case": "s0281",
+      "difficulty": "Hard",
+      "seconds_taken": 5.0,
+      "streak": 1,
+      "expected": 30
+    },
+    {
+      "case": "s0282",
+      "difficulty": "Hard",
+      "seconds_taken": 5.0,
+      "streak": 2,
+      "expected": 33
+    },
+    {
+      "case": "s0283",
+      "difficulty": "Hard",
+      "seconds_taken": 5.0,
+      "streak": 3,
+      "expected": 38
+    },
+    {
+      "case": "s0284",
+      "difficulty": "Hard",
+      "seconds_taken": 5.0,
+      "streak": 4,
+      "expected": 45
+    },
+    {
+      "case": "s0285",
+      "difficulty": "Hard",
+      "seconds_taken": 5.0,
+      "streak": 5,
+      "expected": 60
+    },
+    {
+      "case": "s0286",
+      "difficulty": "Hard",
+      "seconds_taken": 5.0,
+      "streak": 6,
+      "expected": 60
+    },
+    {
+      "case": "s0287",
+      "difficulty": "Hard",
+      "seconds_taken": 5.0,
+      "streak": 10,
+      "expected": 60
+    },
+    {
+      "case": "s0288",
+      "difficulty": "Hard",
+      "seconds_taken": 5.0,
+      "streak": 50,
+      "expected": 60
+    },
+    {
+      "case": "s0289",
+      "difficulty": "Hard",
+      "seconds_taken": 11.9,
+      "streak": 0,
+      "expected": 30
+    },
+    {
+      "case": "s0290",
+      "difficulty": "Hard",
+      "seconds_taken": 11.9,
+      "streak": 1,
+      "expected": 30
+    },
+    {
+      "case": "s0291",
+      "difficulty": "Hard",
+      "seconds_taken": 11.9,
+      "streak": 2,
+      "expected": 33
+    },
+    {
+      "case": "s0292",
+      "difficulty": "Hard",
+      "seconds_taken": 11.9,
+      "streak": 3,
+      "expected": 38
+    },
+    {
+      "case": "s0293",
+      "difficulty": "Hard",
+      "seconds_taken": 11.9,
+      "streak": 4,
+      "expected": 45
+    },
+    {
+      "case": "s0294",
+      "difficulty": "Hard",
+      "seconds_taken": 11.9,
+      "streak": 5,
+      "expected": 60
+    },
+    {
+      "case": "s0295",
+      "difficulty": "Hard",
+      "seconds_taken": 11.9,
+      "streak": 6,
+      "expected": 60
+    },
+    {
+      "case": "s0296",
+      "difficulty": "Hard",
+      "seconds_taken": 11.9,
+      "streak": 10,
+      "expected": 60
+    },
+    {
+      "case": "s0297",
+      "difficulty": "Hard",
+      "seconds_taken": 11.9,
+      "streak": 50,
+      "expected": 60
+    },
+    {
+      "case": "s0298",
+      "difficulty": "Hard",
+      "seconds_taken": 12.0,
+      "streak": 0,
+      "expected": 30
+    },
+    {
+      "case": "s0299",
+      "difficulty": "Hard",
+      "seconds_taken": 12.0,
+      "streak": 1,
+      "expected": 30
+    },
+    {
+      "case": "s0300",
+      "difficulty": "Hard",
+      "seconds_taken": 12.0,
+      "streak": 2,
+      "expected": 33
+    },
+    {
+      "case": "s0301",
+      "difficulty": "Hard",
+      "seconds_taken": 12.0,
+      "streak": 3,
+      "expected": 38
+    },
+    {
+      "case": "s0302",
+      "difficulty": "Hard",
+      "seconds_taken": 12.0,
+      "streak": 4,
+      "expected": 45
+    },
+    {
+      "case": "s0303",
+      "difficulty": "Hard",
+      "seconds_taken": 12.0,
+      "streak": 5,
+      "expected": 60
+    },
+    {
+      "case": "s0304",
+      "difficulty": "Hard",
+      "seconds_taken": 12.0,
+      "streak": 6,
+      "expected": 60
+    },
+    {
+      "case": "s0305",
+      "difficulty": "Hard",
+      "seconds_taken": 12.0,
+      "streak": 10,
+      "expected": 60
+    },
+    {
+      "case": "s0306",
+      "difficulty": "Hard",
+      "seconds_taken": 12.0,
+      "streak": 50,
+      "expected": 60
+    },
+    {
+      "case": "s0307",
+      "difficulty": "Hard",
+      "seconds_taken": 12.1,
+      "streak": 0,
+      "expected": 30
+    },
+    {
+      "case": "s0308",
+      "difficulty": "Hard",
+      "seconds_taken": 12.1,
+      "streak": 1,
+      "expected": 30
+    },
+    {
+      "case": "s0309",
+      "difficulty": "Hard",
+      "seconds_taken": 12.1,
+      "streak": 2,
+      "expected": 33
+    },
+    {
+      "case": "s0310",
+      "difficulty": "Hard",
+      "seconds_taken": 12.1,
+      "streak": 3,
+      "expected": 38
+    },
+    {
+      "case": "s0311",
+      "difficulty": "Hard",
+      "seconds_taken": 12.1,
+      "streak": 4,
+      "expected": 45
+    },
+    {
+      "case": "s0312",
+      "difficulty": "Hard",
+      "seconds_taken": 12.1,
+      "streak": 5,
+      "expected": 60
+    },
+    {
+      "case": "s0313",
+      "difficulty": "Hard",
+      "seconds_taken": 12.1,
+      "streak": 6,
+      "expected": 60
+    },
+    {
+      "case": "s0314",
+      "difficulty": "Hard",
+      "seconds_taken": 12.1,
+      "streak": 10,
+      "expected": 60
+    },
+    {
+      "case": "s0315",
+      "difficulty": "Hard",
+      "seconds_taken": 12.1,
+      "streak": 50,
+      "expected": 60
+    },
+    {
+      "case": "s0316",
+      "difficulty": "Hard",
+      "seconds_taken": 18.0,
+      "streak": 0,
+      "expected": 29
+    },
+    {
+      "case": "s0317",
+      "difficulty": "Hard",
+      "seconds_taken": 18.0,
+      "streak": 1,
+      "expected": 29
+    },
+    {
+      "case": "s0318",
+      "difficulty": "Hard",
+      "seconds_taken": 18.0,
+      "streak": 2,
+      "expected": 32
+    },
+    {
+      "case": "s0319",
+      "difficulty": "Hard",
+      "seconds_taken": 18.0,
+      "streak": 3,
+      "expected": 36
+    },
+    {
+      "case": "s0320",
+      "difficulty": "Hard",
+      "seconds_taken": 18.0,
+      "streak": 4,
+      "expected": 44
+    },
+    {
+      "case": "s0321",
+      "difficulty": "Hard",
+      "seconds_taken": 18.0,
+      "streak": 5,
+      "expected": 58
+    },
+    {
+      "case": "s0322",
+      "difficulty": "Hard",
+      "seconds_taken": 18.0,
+      "streak": 6,
+      "expected": 58
+    },
+    {
+      "case": "s0323",
+      "difficulty": "Hard",
+      "seconds_taken": 18.0,
+      "streak": 10,
+      "expected": 58
+    },
+    {
+      "case": "s0324",
+      "difficulty": "Hard",
+      "seconds_taken": 18.0,
+      "streak": 50,
+      "expected": 58
+    },
+    {
+      "case": "s0325",
+      "difficulty": "Hard",
+      "seconds_taken": 21.0,
+      "streak": 0,
+      "expected": 28
+    },
+    {
+      "case": "s0326",
+      "difficulty": "Hard",
+      "seconds_taken": 21.0,
+      "streak": 1,
+      "expected": 28
+    },
+    {
+      "case": "s0327",
+      "difficulty": "Hard",
+      "seconds_taken": 21.0,
+      "streak": 2,
+      "expected": 31
+    },
+    {
+      "case": "s0328",
+      "difficulty": "Hard",
+      "seconds_taken": 21.0,
+      "streak": 3,
+      "expected": 35
+    },
+    {
+      "case": "s0329",
+      "difficulty": "Hard",
+      "seconds_taken": 21.0,
+      "streak": 4,
+      "expected": 42
+    },
+    {
+      "case": "s0330",
+      "difficulty": "Hard",
+      "seconds_taken": 21.0,
+      "streak": 5,
+      "expected": 56
+    },
+    {
+      "case": "s0331",
+      "difficulty": "Hard",
+      "seconds_taken": 21.0,
+      "streak": 6,
+      "expected": 56
+    },
+    {
+      "case": "s0332",
+      "difficulty": "Hard",
+      "seconds_taken": 21.0,
+      "streak": 10,
+      "expected": 56
+    },
+    {
+      "case": "s0333",
+      "difficulty": "Hard",
+      "seconds_taken": 21.0,
+      "streak": 50,
+      "expected": 56
+    },
+    {
+      "case": "s0334",
+      "difficulty": "Hard",
+      "seconds_taken": 24.0,
+      "streak": 0,
+      "expected": 27
+    },
+    {
+      "case": "s0335",
+      "difficulty": "Hard",
+      "seconds_taken": 24.0,
+      "streak": 1,
+      "expected": 27
+    },
+    {
+      "case": "s0336",
+      "difficulty": "Hard",
+      "seconds_taken": 24.0,
+      "streak": 2,
+      "expected": 30
+    },
+    {
+      "case": "s0337",
+      "difficulty": "Hard",
+      "seconds_taken": 24.0,
+      "streak": 3,
+      "expected": 34
+    },
+    {
+      "case": "s0338",
+      "difficulty": "Hard",
+      "seconds_taken": 24.0,
+      "streak": 4,
+      "expected": 40
+    },
+    {
+      "case": "s0339",
+      "difficulty": "Hard",
+      "seconds_taken": 24.0,
+      "streak": 5,
+      "expected": 54
+    },
+    {
+      "case": "s0340",
+      "difficulty": "Hard",
+      "seconds_taken": 24.0,
+      "streak": 6,
+      "expected": 54
+    },
+    {
+      "case": "s0341",
+      "difficulty": "Hard",
+      "seconds_taken": 24.0,
+      "streak": 10,
+      "expected": 54
+    },
+    {
+      "case": "s0342",
+      "difficulty": "Hard",
+      "seconds_taken": 24.0,
+      "streak": 50,
+      "expected": 54
+    },
+    {
+      "case": "s0343",
+      "difficulty": "Hard",
+      "seconds_taken": 33.6,
+      "streak": 0,
+      "expected": 25
+    },
+    {
+      "case": "s0344",
+      "difficulty": "Hard",
+      "seconds_taken": 33.6,
+      "streak": 1,
+      "expected": 25
+    },
+    {
+      "case": "s0345",
+      "difficulty": "Hard",
+      "seconds_taken": 33.6,
+      "streak": 2,
+      "expected": 28
+    },
+    {
+      "case": "s0346",
+      "difficulty": "Hard",
+      "seconds_taken": 33.6,
+      "streak": 3,
+      "expected": 31
+    },
+    {
+      "case": "s0347",
+      "difficulty": "Hard",
+      "seconds_taken": 33.6,
+      "streak": 4,
+      "expected": 38
+    },
+    {
+      "case": "s0348",
+      "difficulty": "Hard",
+      "seconds_taken": 33.6,
+      "streak": 5,
+      "expected": 50
+    },
+    {
+      "case": "s0349",
+      "difficulty": "Hard",
+      "seconds_taken": 33.6,
+      "streak": 6,
+      "expected": 50
+    },
+    {
+      "case": "s0350",
+      "difficulty": "Hard",
+      "seconds_taken": 33.6,
+      "streak": 10,
+      "expected": 50
+    },
+    {
+      "case": "s0351",
+      "difficulty": "Hard",
+      "seconds_taken": 33.6,
+      "streak": 50,
+      "expected": 50
+    },
+    {
+      "case": "s0352",
+      "difficulty": "Hard",
+      "seconds_taken": 36.0,
+      "streak": 0,
+      "expected": 25
+    },
+    {
+      "case": "s0353",
+      "difficulty": "Hard",
+      "seconds_taken": 36.0,
+      "streak": 1,
+      "expected": 25
+    },
+    {
+      "case": "s0354",
+      "difficulty": "Hard",
+      "seconds_taken": 36.0,
+      "streak": 2,
+      "expected": 28
+    },
+    {
+      "case": "s0355",
+      "difficulty": "Hard",
+      "seconds_taken": 36.0,
+      "streak": 3,
+      "expected": 31
+    },
+    {
+      "case": "s0356",
+      "difficulty": "Hard",
+      "seconds_taken": 36.0,
+      "streak": 4,
+      "expected": 38
+    },
+    {
+      "case": "s0357",
+      "difficulty": "Hard",
+      "seconds_taken": 36.0,
+      "streak": 5,
+      "expected": 50
+    },
+    {
+      "case": "s0358",
+      "difficulty": "Hard",
+      "seconds_taken": 36.0,
+      "streak": 6,
+      "expected": 50
+    },
+    {
+      "case": "s0359",
+      "difficulty": "Hard",
+      "seconds_taken": 36.0,
+      "streak": 10,
+      "expected": 50
+    },
+    {
+      "case": "s0360",
+      "difficulty": "Hard",
+      "seconds_taken": 36.0,
+      "streak": 50,
+      "expected": 50
+    },
+    {
+      "case": "s0361",
+      "difficulty": "Hard",
+      "seconds_taken": 100.0,
+      "streak": 0,
+      "expected": 25
+    },
+    {
+      "case": "s0362",
+      "difficulty": "Hard",
+      "seconds_taken": 100.0,
+      "streak": 1,
+      "expected": 25
+    },
+    {
+      "case": "s0363",
+      "difficulty": "Hard",
+      "seconds_taken": 100.0,
+      "streak": 2,
+      "expected": 28
+    },
+    {
+      "case": "s0364",
+      "difficulty": "Hard",
+      "seconds_taken": 100.0,
+      "streak": 3,
+      "expected": 31
+    },
+    {
+      "case": "s0365",
+      "difficulty": "Hard",
+      "seconds_taken": 100.0,
+      "streak": 4,
+      "expected": 38
+    },
+    {
+      "case": "s0366",
+      "difficulty": "Hard",
+      "seconds_taken": 100.0,
+      "streak": 5,
+      "expected": 50
+    },
+    {
+      "case": "s0367",
+      "difficulty": "Hard",
+      "seconds_taken": 100.0,
+      "streak": 6,
+      "expected": 50
+    },
+    {
+      "case": "s0368",
+      "difficulty": "Hard",
+      "seconds_taken": 100.0,
+      "streak": 10,
+      "expected": 50
+    },
+    {
+      "case": "s0369",
+      "difficulty": "Hard",
+      "seconds_taken": 100.0,
+      "streak": 50,
+      "expected": 50
+    },
+    {
+      "case": "s0370",
+      "difficulty": "Hard",
+      "seconds_taken": -5.0,
+      "streak": 0,
+      "expected": 25
+    },
+    {
+      "case": "s0371",
+      "difficulty": "Hard",
+      "seconds_taken": -5.0,
+      "streak": 1,
+      "expected": 25
+    },
+    {
+      "case": "s0372",
+      "difficulty": "Hard",
+      "seconds_taken": -5.0,
+      "streak": 2,
+      "expected": 28
+    },
+    {
+      "case": "s0373",
+      "difficulty": "Hard",
+      "seconds_taken": -5.0,
+      "streak": 3,
+      "expected": 31
+    },
+    {
+      "case": "s0374",
+      "difficulty": "Hard",
+      "seconds_taken": -5.0,
+      "streak": 4,
+      "expected": 38
+    },
+    {
+      "case": "s0375",
+      "difficulty": "Hard",
+      "seconds_taken": -5.0,
+      "streak": 5,
+      "expected": 50
+    },
+    {
+      "case": "s0376",
+      "difficulty": "Hard",
+      "seconds_taken": -5.0,
+      "streak": 6,
+      "expected": 50
+    },
+    {
+      "case": "s0377",
+      "difficulty": "Hard",
+      "seconds_taken": -5.0,
+      "streak": 10,
+      "expected": 50
+    },
+    {
+      "case": "s0378",
+      "difficulty": "Hard",
+      "seconds_taken": -5.0,
+      "streak": 50,
+      "expected": 50
+    }
+  ],
+  "mastery": [
+    {
+      "case": "m0001",
+      "accuracy": 0.0,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0002",
+      "accuracy": 0.0,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0003",
+      "accuracy": 0.0,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0004",
+      "accuracy": 0.0,
+      "attempts": 5,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0005",
+      "accuracy": 0.0,
+      "attempts": 6,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0006",
+      "accuracy": 0.0,
+      "attempts": 9,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0007",
+      "accuracy": 0.0,
+      "attempts": 10,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0008",
+      "accuracy": 0.0,
+      "attempts": 11,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0009",
+      "accuracy": 0.0,
+      "attempts": 25,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0010",
+      "accuracy": 0.0,
+      "attempts": 100,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0011",
+      "accuracy": 0.2,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0012",
+      "accuracy": 0.2,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0013",
+      "accuracy": 0.2,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0014",
+      "accuracy": 0.2,
+      "attempts": 5,
+      "expected_mastery": 0.1,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0015",
+      "accuracy": 0.2,
+      "attempts": 6,
+      "expected_mastery": 0.12,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0016",
+      "accuracy": 0.2,
+      "attempts": 9,
+      "expected_mastery": 0.18000000000000002,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0017",
+      "accuracy": 0.2,
+      "attempts": 10,
+      "expected_mastery": 0.2,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0018",
+      "accuracy": 0.2,
+      "attempts": 11,
+      "expected_mastery": 0.2,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0019",
+      "accuracy": 0.2,
+      "attempts": 25,
+      "expected_mastery": 0.2,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0020",
+      "accuracy": 0.2,
+      "attempts": 100,
+      "expected_mastery": 0.2,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0021",
+      "accuracy": 0.4,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0022",
+      "accuracy": 0.4,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0023",
+      "accuracy": 0.4,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0024",
+      "accuracy": 0.4,
+      "attempts": 5,
+      "expected_mastery": 0.2,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0025",
+      "accuracy": 0.4,
+      "attempts": 6,
+      "expected_mastery": 0.24,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0026",
+      "accuracy": 0.4,
+      "attempts": 9,
+      "expected_mastery": 0.36000000000000004,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0027",
+      "accuracy": 0.4,
+      "attempts": 10,
+      "expected_mastery": 0.4,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0028",
+      "accuracy": 0.4,
+      "attempts": 11,
+      "expected_mastery": 0.4,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0029",
+      "accuracy": 0.4,
+      "attempts": 25,
+      "expected_mastery": 0.4,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0030",
+      "accuracy": 0.4,
+      "attempts": 100,
+      "expected_mastery": 0.4,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0031",
+      "accuracy": 0.6,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0032",
+      "accuracy": 0.6,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0033",
+      "accuracy": 0.6,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0034",
+      "accuracy": 0.6,
+      "attempts": 5,
+      "expected_mastery": 0.3,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0035",
+      "accuracy": 0.6,
+      "attempts": 6,
+      "expected_mastery": 0.36,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0036",
+      "accuracy": 0.6,
+      "attempts": 9,
+      "expected_mastery": 0.54,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0037",
+      "accuracy": 0.6,
+      "attempts": 10,
+      "expected_mastery": 0.6,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0038",
+      "accuracy": 0.6,
+      "attempts": 11,
+      "expected_mastery": 0.6,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0039",
+      "accuracy": 0.6,
+      "attempts": 25,
+      "expected_mastery": 0.6,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0040",
+      "accuracy": 0.6,
+      "attempts": 100,
+      "expected_mastery": 0.6,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0041",
+      "accuracy": 0.7,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0042",
+      "accuracy": 0.7,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0043",
+      "accuracy": 0.7,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0044",
+      "accuracy": 0.7,
+      "attempts": 5,
+      "expected_mastery": 0.35,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0045",
+      "accuracy": 0.7,
+      "attempts": 6,
+      "expected_mastery": 0.42,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0046",
+      "accuracy": 0.7,
+      "attempts": 9,
+      "expected_mastery": 0.63,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0047",
+      "accuracy": 0.7,
+      "attempts": 10,
+      "expected_mastery": 0.7,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0048",
+      "accuracy": 0.7,
+      "attempts": 11,
+      "expected_mastery": 0.7,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0049",
+      "accuracy": 0.7,
+      "attempts": 25,
+      "expected_mastery": 0.7,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0050",
+      "accuracy": 0.7,
+      "attempts": 100,
+      "expected_mastery": 0.7,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0051",
+      "accuracy": 0.79,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0052",
+      "accuracy": 0.79,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0053",
+      "accuracy": 0.79,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0054",
+      "accuracy": 0.79,
+      "attempts": 5,
+      "expected_mastery": 0.395,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0055",
+      "accuracy": 0.79,
+      "attempts": 6,
+      "expected_mastery": 0.474,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0056",
+      "accuracy": 0.79,
+      "attempts": 9,
+      "expected_mastery": 0.7110000000000001,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0057",
+      "accuracy": 0.79,
+      "attempts": 10,
+      "expected_mastery": 0.79,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0058",
+      "accuracy": 0.79,
+      "attempts": 11,
+      "expected_mastery": 0.79,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0059",
+      "accuracy": 0.79,
+      "attempts": 25,
+      "expected_mastery": 0.79,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0060",
+      "accuracy": 0.79,
+      "attempts": 100,
+      "expected_mastery": 0.79,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0061",
+      "accuracy": 0.8,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0062",
+      "accuracy": 0.8,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0063",
+      "accuracy": 0.8,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0064",
+      "accuracy": 0.8,
+      "attempts": 5,
+      "expected_mastery": 0.4,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0065",
+      "accuracy": 0.8,
+      "attempts": 6,
+      "expected_mastery": 0.48,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0066",
+      "accuracy": 0.8,
+      "attempts": 9,
+      "expected_mastery": 0.7200000000000001,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0067",
+      "accuracy": 0.8,
+      "attempts": 10,
+      "expected_mastery": 0.8,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0068",
+      "accuracy": 0.8,
+      "attempts": 11,
+      "expected_mastery": 0.8,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0069",
+      "accuracy": 0.8,
+      "attempts": 25,
+      "expected_mastery": 0.8,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0070",
+      "accuracy": 0.8,
+      "attempts": 100,
+      "expected_mastery": 0.8,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0071",
+      "accuracy": 0.81,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0072",
+      "accuracy": 0.81,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0073",
+      "accuracy": 0.81,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0074",
+      "accuracy": 0.81,
+      "attempts": 5,
+      "expected_mastery": 0.405,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0075",
+      "accuracy": 0.81,
+      "attempts": 6,
+      "expected_mastery": 0.486,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0076",
+      "accuracy": 0.81,
+      "attempts": 9,
+      "expected_mastery": 0.7290000000000001,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0077",
+      "accuracy": 0.81,
+      "attempts": 10,
+      "expected_mastery": 0.81,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0078",
+      "accuracy": 0.81,
+      "attempts": 11,
+      "expected_mastery": 0.81,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0079",
+      "accuracy": 0.81,
+      "attempts": 25,
+      "expected_mastery": 0.81,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0080",
+      "accuracy": 0.81,
+      "attempts": 100,
+      "expected_mastery": 0.81,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0081",
+      "accuracy": 0.9,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0082",
+      "accuracy": 0.9,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0083",
+      "accuracy": 0.9,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0084",
+      "accuracy": 0.9,
+      "attempts": 5,
+      "expected_mastery": 0.45,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0085",
+      "accuracy": 0.9,
+      "attempts": 6,
+      "expected_mastery": 0.54,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0086",
+      "accuracy": 0.9,
+      "attempts": 9,
+      "expected_mastery": 0.81,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0087",
+      "accuracy": 0.9,
+      "attempts": 10,
+      "expected_mastery": 0.9,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0088",
+      "accuracy": 0.9,
+      "attempts": 11,
+      "expected_mastery": 0.9,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0089",
+      "accuracy": 0.9,
+      "attempts": 25,
+      "expected_mastery": 0.9,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0090",
+      "accuracy": 0.9,
+      "attempts": 100,
+      "expected_mastery": 0.9,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0091",
+      "accuracy": 1.0,
+      "attempts": 0,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0092",
+      "accuracy": 1.0,
+      "attempts": 1,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0093",
+      "accuracy": 1.0,
+      "attempts": 4,
+      "expected_mastery": 0.0,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0094",
+      "accuracy": 1.0,
+      "attempts": 5,
+      "expected_mastery": 0.5,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0095",
+      "accuracy": 1.0,
+      "attempts": 6,
+      "expected_mastery": 0.6,
+      "expected_mastered": false
+    },
+    {
+      "case": "m0096",
+      "accuracy": 1.0,
+      "attempts": 9,
+      "expected_mastery": 0.9,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0097",
+      "accuracy": 1.0,
+      "attempts": 10,
+      "expected_mastery": 1.0,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0098",
+      "accuracy": 1.0,
+      "attempts": 11,
+      "expected_mastery": 1.0,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0099",
+      "accuracy": 1.0,
+      "attempts": 25,
+      "expected_mastery": 1.0,
+      "expected_mastered": true
+    },
+    {
+      "case": "m0100",
+      "accuracy": 1.0,
+      "attempts": 100,
+      "expected_mastery": 1.0,
+      "expected_mastered": true
+    }
+  ],
+  "xp": [
+    {
+      "points": -100,
+      "expected": {
+        "level": 1,
+        "name": "Spark",
+        "icon": "🌱",
+        "points": 0,
+        "threshold": 0,
+        "next_threshold": 100,
+        "points_to_next": 100,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": -1,
+      "expected": {
+        "level": 1,
+        "name": "Spark",
+        "icon": "🌱",
+        "points": 0,
+        "threshold": 0,
+        "next_threshold": 100,
+        "points_to_next": 100,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 0,
+      "expected": {
+        "level": 1,
+        "name": "Spark",
+        "icon": "🌱",
+        "points": 0,
+        "threshold": 0,
+        "next_threshold": 100,
+        "points_to_next": 100,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 1,
+      "expected": {
+        "level": 1,
+        "name": "Spark",
+        "icon": "🌱",
+        "points": 1,
+        "threshold": 0,
+        "next_threshold": 100,
+        "points_to_next": 99,
+        "progress": 0.01,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 99,
+      "expected": {
+        "level": 1,
+        "name": "Spark",
+        "icon": "🌱",
+        "points": 99,
+        "threshold": 0,
+        "next_threshold": 100,
+        "points_to_next": 1,
+        "progress": 0.99,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 100,
+      "expected": {
+        "level": 2,
+        "name": "Star",
+        "icon": "⭐",
+        "points": 100,
+        "threshold": 100,
+        "next_threshold": 300,
+        "points_to_next": 200,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 101,
+      "expected": {
+        "level": 2,
+        "name": "Star",
+        "icon": "⭐",
+        "points": 101,
+        "threshold": 100,
+        "next_threshold": 300,
+        "points_to_next": 199,
+        "progress": 0.005,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 299,
+      "expected": {
+        "level": 2,
+        "name": "Star",
+        "icon": "⭐",
+        "points": 299,
+        "threshold": 100,
+        "next_threshold": 300,
+        "points_to_next": 1,
+        "progress": 0.995,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 300,
+      "expected": {
+        "level": 3,
+        "name": "Achiever",
+        "icon": "🎯",
+        "points": 300,
+        "threshold": 300,
+        "next_threshold": 600,
+        "points_to_next": 300,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 301,
+      "expected": {
+        "level": 3,
+        "name": "Achiever",
+        "icon": "🎯",
+        "points": 301,
+        "threshold": 300,
+        "next_threshold": 600,
+        "points_to_next": 299,
+        "progress": 0.0033,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 599,
+      "expected": {
+        "level": 3,
+        "name": "Achiever",
+        "icon": "🎯",
+        "points": 599,
+        "threshold": 300,
+        "next_threshold": 600,
+        "points_to_next": 1,
+        "progress": 0.9967,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 600,
+      "expected": {
+        "level": 4,
+        "name": "Scholar",
+        "icon": "📚",
+        "points": 600,
+        "threshold": 600,
+        "next_threshold": 1000,
+        "points_to_next": 400,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 601,
+      "expected": {
+        "level": 4,
+        "name": "Scholar",
+        "icon": "📚",
+        "points": 601,
+        "threshold": 600,
+        "next_threshold": 1000,
+        "points_to_next": 399,
+        "progress": 0.0025,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 999,
+      "expected": {
+        "level": 4,
+        "name": "Scholar",
+        "icon": "📚",
+        "points": 999,
+        "threshold": 600,
+        "next_threshold": 1000,
+        "points_to_next": 1,
+        "progress": 0.9975,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 1000,
+      "expected": {
+        "level": 5,
+        "name": "Whiz Kid",
+        "icon": "🧠",
+        "points": 1000,
+        "threshold": 1000,
+        "next_threshold": 1500,
+        "points_to_next": 500,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 1001,
+      "expected": {
+        "level": 5,
+        "name": "Whiz Kid",
+        "icon": "🧠",
+        "points": 1001,
+        "threshold": 1000,
+        "next_threshold": 1500,
+        "points_to_next": 499,
+        "progress": 0.002,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 1499,
+      "expected": {
+        "level": 5,
+        "name": "Whiz Kid",
+        "icon": "🧠",
+        "points": 1499,
+        "threshold": 1000,
+        "next_threshold": 1500,
+        "points_to_next": 1,
+        "progress": 0.998,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 1500,
+      "expected": {
+        "level": 6,
+        "name": "Mastermind",
+        "icon": "🎓",
+        "points": 1500,
+        "threshold": 1500,
+        "next_threshold": 2100,
+        "points_to_next": 600,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 1501,
+      "expected": {
+        "level": 6,
+        "name": "Mastermind",
+        "icon": "🎓",
+        "points": 1501,
+        "threshold": 1500,
+        "next_threshold": 2100,
+        "points_to_next": 599,
+        "progress": 0.0017,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 2099,
+      "expected": {
+        "level": 6,
+        "name": "Mastermind",
+        "icon": "🎓",
+        "points": 2099,
+        "threshold": 1500,
+        "next_threshold": 2100,
+        "points_to_next": 1,
+        "progress": 0.9983,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 2100,
+      "expected": {
+        "level": 7,
+        "name": "Champion",
+        "icon": "🏆",
+        "points": 2100,
+        "threshold": 2100,
+        "next_threshold": 2800,
+        "points_to_next": 700,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 2101,
+      "expected": {
+        "level": 7,
+        "name": "Champion",
+        "icon": "🏆",
+        "points": 2101,
+        "threshold": 2100,
+        "next_threshold": 2800,
+        "points_to_next": 699,
+        "progress": 0.0014,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 2799,
+      "expected": {
+        "level": 7,
+        "name": "Champion",
+        "icon": "🏆",
+        "points": 2799,
+        "threshold": 2100,
+        "next_threshold": 2800,
+        "points_to_next": 1,
+        "progress": 0.9986,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 2800,
+      "expected": {
+        "level": 8,
+        "name": "Legend",
+        "icon": "🌟",
+        "points": 2800,
+        "threshold": 2800,
+        "next_threshold": 3600,
+        "points_to_next": 800,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 2801,
+      "expected": {
+        "level": 8,
+        "name": "Legend",
+        "icon": "🌟",
+        "points": 2801,
+        "threshold": 2800,
+        "next_threshold": 3600,
+        "points_to_next": 799,
+        "progress": 0.0013,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 3599,
+      "expected": {
+        "level": 8,
+        "name": "Legend",
+        "icon": "🌟",
+        "points": 3599,
+        "threshold": 2800,
+        "next_threshold": 3600,
+        "points_to_next": 1,
+        "progress": 0.9988,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 3600,
+      "expected": {
+        "level": 9,
+        "name": "Titan",
+        "icon": "🚀",
+        "points": 3600,
+        "threshold": 3600,
+        "next_threshold": 4500,
+        "points_to_next": 900,
+        "progress": 0.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 3601,
+      "expected": {
+        "level": 9,
+        "name": "Titan",
+        "icon": "🚀",
+        "points": 3601,
+        "threshold": 3600,
+        "next_threshold": 4500,
+        "points_to_next": 899,
+        "progress": 0.0011,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 4499,
+      "expected": {
+        "level": 9,
+        "name": "Titan",
+        "icon": "🚀",
+        "points": 4499,
+        "threshold": 3600,
+        "next_threshold": 4500,
+        "points_to_next": 1,
+        "progress": 0.9989,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 4500,
+      "expected": {
+        "level": 10,
+        "name": "Kwiz Master",
+        "icon": "👑",
+        "points": 4500,
+        "threshold": 4500,
+        "next_threshold": null,
+        "points_to_next": 0,
+        "progress": 1.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 4501,
+      "expected": {
+        "level": 10,
+        "name": "Kwiz Master",
+        "icon": "👑",
+        "points": 4501,
+        "threshold": 4500,
+        "next_threshold": null,
+        "points_to_next": 0,
+        "progress": 1.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 5000,
+      "expected": {
+        "level": 10,
+        "name": "Kwiz Master",
+        "icon": "👑",
+        "points": 5000,
+        "threshold": 4500,
+        "next_threshold": null,
+        "points_to_next": 0,
+        "progress": 1.0,
+        "max_level": 10
+      }
+    },
+    {
+      "points": 100000,
+      "expected": {
+        "level": 10,
+        "name": "Kwiz Master",
+        "icon": "👑",
+        "points": 100000,
+        "threshold": 4500,
+        "next_threshold": null,
+        "points_to_next": 0,
+        "progress": 1.0,
+        "max_level": 10
+      }
+    }
+  ],
+  "league": [
+    {
+      "weekly_points": -100,
+      "expected": {
+        "name": "Bronze",
+        "icon": "🥉",
+        "weekly_points": 0,
+        "threshold": 0,
+        "next_name": "Silver",
+        "next_threshold": 100,
+        "points_to_next": 100
+      }
+    },
+    {
+      "weekly_points": -1,
+      "expected": {
+        "name": "Bronze",
+        "icon": "🥉",
+        "weekly_points": 0,
+        "threshold": 0,
+        "next_name": "Silver",
+        "next_threshold": 100,
+        "points_to_next": 100
+      }
+    },
+    {
+      "weekly_points": 0,
+      "expected": {
+        "name": "Bronze",
+        "icon": "🥉",
+        "weekly_points": 0,
+        "threshold": 0,
+        "next_name": "Silver",
+        "next_threshold": 100,
+        "points_to_next": 100
+      }
+    },
+    {
+      "weekly_points": 1,
+      "expected": {
+        "name": "Bronze",
+        "icon": "🥉",
+        "weekly_points": 1,
+        "threshold": 0,
+        "next_name": "Silver",
+        "next_threshold": 100,
+        "points_to_next": 99
+      }
+    },
+    {
+      "weekly_points": 99,
+      "expected": {
+        "name": "Bronze",
+        "icon": "🥉",
+        "weekly_points": 99,
+        "threshold": 0,
+        "next_name": "Silver",
+        "next_threshold": 100,
+        "points_to_next": 1
+      }
+    },
+    {
+      "weekly_points": 100,
+      "expected": {
+        "name": "Silver",
+        "icon": "🥈",
+        "weekly_points": 100,
+        "threshold": 100,
+        "next_name": "Gold",
+        "next_threshold": 300,
+        "points_to_next": 200
+      }
+    },
+    {
+      "weekly_points": 101,
+      "expected": {
+        "name": "Silver",
+        "icon": "🥈",
+        "weekly_points": 101,
+        "threshold": 100,
+        "next_name": "Gold",
+        "next_threshold": 300,
+        "points_to_next": 199
+      }
+    },
+    {
+      "weekly_points": 299,
+      "expected": {
+        "name": "Silver",
+        "icon": "🥈",
+        "weekly_points": 299,
+        "threshold": 100,
+        "next_name": "Gold",
+        "next_threshold": 300,
+        "points_to_next": 1
+      }
+    },
+    {
+      "weekly_points": 300,
+      "expected": {
+        "name": "Gold",
+        "icon": "🥇",
+        "weekly_points": 300,
+        "threshold": 300,
+        "next_name": "Platinum",
+        "next_threshold": 700,
+        "points_to_next": 400
+      }
+    },
+    {
+      "weekly_points": 301,
+      "expected": {
+        "name": "Gold",
+        "icon": "🥇",
+        "weekly_points": 301,
+        "threshold": 300,
+        "next_name": "Platinum",
+        "next_threshold": 700,
+        "points_to_next": 399
+      }
+    },
+    {
+      "weekly_points": 699,
+      "expected": {
+        "name": "Gold",
+        "icon": "🥇",
+        "weekly_points": 699,
+        "threshold": 300,
+        "next_name": "Platinum",
+        "next_threshold": 700,
+        "points_to_next": 1
+      }
+    },
+    {
+      "weekly_points": 700,
+      "expected": {
+        "name": "Platinum",
+        "icon": "💠",
+        "weekly_points": 700,
+        "threshold": 700,
+        "next_name": "Diamond",
+        "next_threshold": 1500,
+        "points_to_next": 800
+      }
+    },
+    {
+      "weekly_points": 701,
+      "expected": {
+        "name": "Platinum",
+        "icon": "💠",
+        "weekly_points": 701,
+        "threshold": 700,
+        "next_name": "Diamond",
+        "next_threshold": 1500,
+        "points_to_next": 799
+      }
+    },
+    {
+      "weekly_points": 1499,
+      "expected": {
+        "name": "Platinum",
+        "icon": "💠",
+        "weekly_points": 1499,
+        "threshold": 700,
+        "next_name": "Diamond",
+        "next_threshold": 1500,
+        "points_to_next": 1
+      }
+    },
+    {
+      "weekly_points": 1500,
+      "expected": {
+        "name": "Diamond",
+        "icon": "💎",
+        "weekly_points": 1500,
+        "threshold": 1500,
+        "next_name": null,
+        "next_threshold": null,
+        "points_to_next": 0
+      }
+    },
+    {
+      "weekly_points": 1501,
+      "expected": {
+        "name": "Diamond",
+        "icon": "💎",
+        "weekly_points": 1501,
+        "threshold": 1500,
+        "next_name": null,
+        "next_threshold": null,
+        "points_to_next": 0
+      }
+    },
+    {
+      "weekly_points": 5000,
+      "expected": {
+        "name": "Diamond",
+        "icon": "💎",
+        "weekly_points": 5000,
+        "threshold": 1500,
+        "next_name": null,
+        "next_threshold": null,
+        "points_to_next": 0
+      }
+    }
+  ]
+}

@@ -10,6 +10,31 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-11 — Question-bank content QA
+
+**Fixed**
+- Removed 92 `(alt N)` duplicate-option artifacts across 85 questions, replacing
+  each with a plausible wrong distractor.
+- Corrected answer keys for 449 (100−37), 242 (80−15) and 305 (5x−3=22);
+  rebuilt the garbled explanations for 305 and 36945173.
+- Replaced duplicate distractors in 234 (4/4.0) and 281 (1/2 vs 6/12).
+- Replaced the `Alternative C` placeholder in 201.
+- Converted 447, 451 and 671 from broken 4-option True/False rows to proper
+  two-option true_false questions (671 keeps its diagram).
+- Releveled 15 out-of-scope items: 419/431/292/417→B9, 429→B7, 440/469→S2,
+  463→S1, 464/468/470/471/472→S3, 433→B8, 422→S1.
+- Restored row 34's original `2/8` distractor after a false duplicate flag.
+
+**Verified**
+- 111 rows changed; 0 duplicate options; 0 semantic alt duplicates;
+  backend pytest 19/19; API smoke confirms the three true_false rows pack with
+  two options.
+- Working bank: 7,922 questions (MCQ 7,825 / image 80 / true-false 17).
+
+**Note**
+- `backend/trivia.db` is gitignored; these edits are in the working bank, not
+  committed. Production seed/deploy needs a rebuild.
+
 ### 2026-11-14 — Fly.io production deployment
 
 **Added**

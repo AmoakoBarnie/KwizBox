@@ -238,6 +238,17 @@ def submit_result(
     qids = body.question_ids
     if set(qids) != {ans.question_id for ans in body.answers}:
         raise HTTPException(status_code=400, detail="question_ids must match answer question_ids")
+    # Reject duplicate question IDs (and duplicate answer entries) before
+    # grading. A repeated ID used to be scored again and inflate the total.
+    if (
+        len(qids) != len(set(qids))
+        or len(body.answers) != len(qids)
+        or len({ans.question_id for ans in body.answers}) != len(body.answers)
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="question_ids and answers must be unique and the same length",
+        )
     questions = {q.id: q for q in db.query(Question).filter(Question.id.in_(qids)).all()}
 
     total = len(body.answers)
@@ -320,8 +331,11 @@ def submit_result(
 
         # ---- Event-based progress update ----
         _update_progress(db, user, body, questions, body.answers, score)
-        # Record the answered questions so they won't repeat (unless pool exhausted)
-        _mark_seen(db, user, qids)
+        # Record the answered questions so they won't repeat (unless pool exhausted).
+        # Only persist seen rows for questions that exist: a stale/missing ID
+        # must not create an orphan user_question_seen row (Python SQLite runs
+        # with foreign keys off, so this would otherwise dangle).
+        _mark_seen(db, user, [qid for qid in qids if qid in questions])
         db.commit()
 
     return QuizResultResponse(

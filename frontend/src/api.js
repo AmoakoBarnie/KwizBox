@@ -77,7 +77,6 @@ export const api = {
     compare: (code) => request('GET', `/quiz/challenge/${code}/compare`),
     questions: (code, token) => request('GET', `/quiz/challenge/${code}/questions`, undefined, token),
     submit: (data, token) => request('POST', `/quiz/challenge/${data.code}/submit`, data, token),
-    submitScore: (code, answers, duration_seconds, max_streak, token) => request('POST', `/quiz/challenge/${code}/submit`, { answers, duration_seconds, max_streak }, token),
   },
 
   // ---- Admin ----

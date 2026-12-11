@@ -1,0 +1,108 @@
+{
+  "body": [
+    {
+      "id": 4,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "ParityProbe",
+      "sub_topic": "Arithmetic",
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "What is 2 + 3?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "question_type": "mcq",
+      "image_url": null,
+      "answer_index": 1,
+      "explanation": "Two plus three is five."
+    },
+    {
+      "id": 6,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "ParityProbe",
+      "sub_topic": null,
+      "strand": "Number",
+      "difficulty": "Hard",
+      "question": "What is 7 x 8?",
+      "options": [
+        "48",
+        "54",
+        "56",
+        "64"
+      ],
+      "question_type": "mcq",
+      "image_url": null,
+      "answer_index": 2,
+      "explanation": "Seven times eight is fifty-six."
+    },
+    {
+      "id": 7,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "ParityProbe",
+      "sub_topic": null,
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "Which number is even?",
+      "options": [
+        "3",
+        "5",
+        "8",
+        "9"
+      ],
+      "question_type": "mcq",
+      "image_url": null,
+      "answer_index": 2,
+      "explanation": "Eight is divisible by two."
+    },
+    {
+      "id": 9,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "ParityProbe",
+      "sub_topic": null,
+      "strand": "Number",
+      "difficulty": "Easy",
+      "question": "What is 9 / 3?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "question_type": "mcq",
+      "image_url": null,
+      "answer_index": 1,
+      "explanation": "Nine divided by three is three."
+    },
+    {
+      "id": 5,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "ParityProbe",
+      "sub_topic": null,
+      "strand": "Number",
+      "difficulty": "Medium",
+      "question": "What is 4 x 5?",
+      "options": [
+        "16",
+        "20",
+        "24",
+        "25"
+      ],
+      "question_type": "mcq",
+      "image_url": null,
+      "answer_index": 1,
+      "explanation": "Four times five is twenty."
+    }
+  ],
+  "headers": {
+    "content-type": "application/json"
+  },
+  "status": 200
+}

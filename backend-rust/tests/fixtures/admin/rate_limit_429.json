@@ -1,0 +1,8 @@
+{
+  "status": 429,
+  "headers": {
+    "content-type": "application/json",
+    "retry-after": null
+  },
+  "body": "{\"error\":\"Rate limit exceeded: 5 per 1 minute\"}"
+}

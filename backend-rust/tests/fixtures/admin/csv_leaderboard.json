@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "text/csv; charset=utf-8",
+    "content-disposition": "attachment; filename=leaderboard.csv"
+  },
+  "body": "rank,nickname,class,score,accuracy\r\n1,'+plus,B4,9999,0.9\r\n2,'-minus,B4,7777,0.8\r\n3,'@atmention,B4,5000,0.7\r\n4,'\ttabbed,B4,4000,0.6\r\n5,\"'\rcr\",B4,3000,0.5\r\n6,\"normal, \"\"quoted\"\"\nline\",'=@class,2000,0.4\r\n7,alice,B4,500,0.8\r\n8,bob,B5,300,0.8\r\n9,'=1+1,B8,250,0.75\r\n10,dave,B6,100,0.25\r\n11,grace,B9,50,0.8\r\n12,heidi,B7,5,0.5\r\n"
+}

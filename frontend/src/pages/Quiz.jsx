@@ -481,15 +481,10 @@ export default function Quiz() {
       </div>
 
       {/* Question card */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={q.id}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -14 }}
-          transition={{ duration: 0.28 }}
-          className="question-card"
-        >
+      <motion.div
+        key={q.id}
+        className="question-card"
+      >
           <span className="badge">{q.subject} · {q.difficulty}{q.topic ? ` · ${q.topic}` : ''}{q.sub_topic && q.sub_topic !== 'General' && q.sub_topic !== q.topic ? ` › ${q.sub_topic}` : ''}</span>
           {q.image_url && (
             <div className="q-image-wrap">
@@ -572,7 +567,6 @@ export default function Quiz() {
             )}
           </AnimatePresence>
         </motion.div>
-      </AnimatePresence>
 
       {/* Floating +pts overlay */}
       <AnimatePresence>

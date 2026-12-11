@@ -1,0 +1,119 @@
+{
+  "leaderboard_periods": [
+    {
+      "id": 3,
+      "kind": "weekly",
+      "period": "2026-W50",
+      "points": 35,
+      "user_id": 2
+    },
+    {
+      "id": 4,
+      "kind": "monthly",
+      "period": "2026-12",
+      "points": 35,
+      "user_id": 2
+    }
+  ],
+  "quiz_sessions": [
+    {
+      "accuracy": 0.5,
+      "challenge_code": null,
+      "class_level": "B9",
+      "correct": 2,
+      "created_at": "2026-12-10T11:52:21.981553",
+      "difficulty": null,
+      "duration_seconds": 20,
+      "ended_at": "2026-12-10T11:52:21.988080",
+      "id": 2,
+      "is_daily": false,
+      "max_streak": 1,
+      "school_code": null,
+      "score": 35,
+      "started_at": "2026-12-10T11:52:21.981295",
+      "status": "completed",
+      "subject": "Mathematics",
+      "topic": "ParityProbe",
+      "total": 4,
+      "user_id": 2
+    }
+  ],
+  "subject_progress": [
+    {
+      "class_level": "B9",
+      "correct": 2,
+      "id": 2,
+      "questions_answered": 4,
+      "subject": "Mathematics",
+      "user_id": 2
+    }
+  ],
+  "topic_progress": [
+    {
+      "class_level": "B9",
+      "correct": 2,
+      "id": 2,
+      "mastered": false,
+      "mastery_score": 0.0,
+      "questions_answered": 4,
+      "subject": "Mathematics",
+      "topic": "ParityProbe",
+      "user_id": 2
+    }
+  ],
+  "user": {
+    "age": null,
+    "avatar_accessory": "none",
+    "avatar_gender": "male",
+    "avatar_hat": "none",
+    "avatar_skin": "warm",
+    "class_level": "B9",
+    "created_at": "2026-12-10T11:52:21.971061",
+    "current_streak": 1,
+    "email": null,
+    "full_name": null,
+    "gender": null,
+    "id": 2,
+    "is_active": true,
+    "is_guest": false,
+    "last_ip": "testclient",
+    "last_login": null,
+    "last_played": "2026-12-10T11:52:21.989536",
+    "lifetime_score": 35,
+    "longest_streak": 1,
+    "nickname": "FixtureUser",
+    "password_hash": "$2b$12$grnbnINThWawfmDvaXosjuFQMzrnrPKsgoGCajWunmvd4fkfSE1DG",
+    "phone": null,
+    "school_code": null,
+    "security_answer_hash": null,
+    "security_question": null,
+    "total_correct": 2,
+    "total_questions": 4
+  },
+  "user_question_seen": [
+    {
+      "id": 5,
+      "question_id": 5,
+      "seen_at": "2026-12-10T11:52:21.993059",
+      "user_id": 2
+    },
+    {
+      "id": 6,
+      "question_id": 6,
+      "seen_at": "2026-12-10T11:52:21.993062",
+      "user_id": 2
+    },
+    {
+      "id": 7,
+      "question_id": 4,
+      "seen_at": "2026-12-10T11:52:21.993062",
+      "user_id": 2
+    },
+    {
+      "id": 8,
+      "question_id": 7,
+      "seen_at": "2026-12-10T11:52:21.993063",
+      "user_id": 2
+    }
+  ]
+}
