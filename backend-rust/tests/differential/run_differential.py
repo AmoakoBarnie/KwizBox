@@ -86,6 +86,17 @@ def rust_init(db_path: Path) -> None:
         proc.wait(timeout=5)
 
 
+def http_raw(url: str, method: str = "GET", token: str | None = None):
+    req = urllib.request.Request(url, method=method)
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            return resp.status, resp.read().decode()
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode(errors="replace")
+
+
 def first_diff(a, b, path="root"):
     """Return the first JSON path where a and b differ, or None."""
     if type(a) is not type(b):
@@ -241,6 +252,50 @@ def main() -> int:
         py_user = user_login("http://127.0.0.1:8098", "alice", CREDENTIALS["users"]["alice"])
         rust_user = user_login("http://127.0.0.1:8099", "alice", CREDENTIALS["users"]["alice"])
 
+        def pack_and_submit(base: str, token: str):
+            status, pack = http(
+                f"{base}/quiz/pack",
+                "POST",
+                token,
+                {"class_level": "B4", "subject": "Mathematics", "count": 12},
+            )
+            if status != 200:
+                raise RuntimeError(f"pack failed: {status} {pack}")
+            qids = [q["id"] for q in pack]
+            answers = [
+                {"question_id": qid, "selected_index": 0, "seconds_taken": 5}
+                for qid in qids
+            ]
+            status, result = http(
+                f"{base}/quiz/submit",
+                "POST",
+                token,
+                {
+                    "class_level": "B4",
+                    "subject": "Mathematics",
+                    "question_ids": qids,
+                    "answers": answers,
+                    "duration_seconds": 60,
+                },
+            )
+            if status != 200:
+                raise RuntimeError(f"submit failed: {status} {result}")
+            return pack, result
+
+        def normalise_submit(result: dict) -> dict:
+            # Drop per-app session ids/timestamps; compare the graded content.
+            out = {k: v for k, v in result.items() if k not in ("session_id", "started_at", "ended_at", "created_at")}
+            if isinstance(out.get("results"), list):
+                out["results"] = [
+                    {k: v for k, v in r.items() if k not in ("question", "options")}
+                    for r in out["results"]
+                ]
+            return out
+
+        check_bodies = [
+            {"question_id": 1001, "selected_index": 0},
+            {"question_id": 1001, "selected_index": 1},
+        ]
         check_bodies = [
             {"question_id": 1001, "selected_index": 0},
             {"question_id": 1001, "selected_index": 1},
@@ -254,6 +309,8 @@ def main() -> int:
             ("GET", "/auth/me", py_user, rust_user, None),
             ("POST", "/quiz/check", None, None, check_bodies[0]),
             ("POST", "/quiz/check", None, None, check_bodies[1]),
+            ("POST", "/quiz/pack", py_user, rust_user,
+             {"class_level": "B4", "subject": "Mathematics", "count": 12}),
         ]
         failures = 0
         for method, path, py_token_, rust_token_, body in cases:
@@ -270,7 +327,43 @@ def main() -> int:
                 print("  diff:", first_diff(p_body, r_body))
                 print("  python:", json.dumps(p_body, sort_keys=True)[:400])
                 print("  rust:  ", json.dumps(r_body, sort_keys=True)[:400])
-        print(f"\n{len(cases) - failures}/{len(cases)} matched")
+
+        # Stateful checks after the read-only comparisons: pack/submit (grading,
+        # normalised ids/timestamps), a settings update + audit, and the CSV
+        # export. These mutate the DB, so they must run after dashboard/auth/me.
+        py_csv = http_raw("http://127.0.0.1:8098/admin/export/users", "GET", py_token)
+        rust_csv = http_raw("http://127.0.0.1:8099/admin/export/users", "GET", rust_token)
+        if py_csv != rust_csv:
+            failures += 1
+            print(f"{FAIL} GET /admin/export/users")
+            print("  diff:", first_diff(py_csv, rust_csv, "csv"))
+        py_pack, py_submit = pack_and_submit("http://127.0.0.1:8098", py_user)
+        rust_pack, rust_submit = pack_and_submit("http://127.0.0.1:8099", rust_user)
+        # The pack order is priority/randomised; compare the question set, not
+        # the order (the submission grading is order-independent).
+        py_ids = sorted(q["id"] for q in py_pack)
+        rust_ids = sorted(q["id"] for q in rust_pack)
+        if py_ids != rust_ids:
+            failures += 1
+            print(f"{FAIL} POST /quiz/pack")
+            print("  diff:", first_diff(py_ids, rust_ids, "pack"))
+        if normalise_submit(py_submit) != normalise_submit(rust_submit):
+            failures += 1
+            print(f"{FAIL} POST /quiz/submit")
+            print("  diff:", first_diff(normalise_submit(py_submit), normalise_submit(rust_submit), "submit"))
+        http("http://127.0.0.1:8098/admin/settings/maintenance_mode", "PUT", py_token,
+             {"value": "true"})
+        http("http://127.0.0.1:8099/admin/settings/maintenance_mode", "PUT", rust_token,
+             {"value": "true"})
+        py_audit = http("http://127.0.0.1:8098/admin/audit", "GET", py_token)[1]
+        rust_audit = http("http://127.0.0.1:8099/admin/audit", "GET", rust_token)[1]
+        py_audit_n = [{k: r.get(k) for k in ("action", "target", "detail")} for r in py_audit]
+        rust_audit_n = [{k: r.get(k) for k in ("action", "target", "detail")} for r in rust_audit]
+        if py_audit_n != rust_audit_n:
+            failures += 1
+            print(f"{FAIL} GET /admin/audit (action/target/detail)")
+            print("  diff:", first_diff(py_audit_n, rust_audit_n, "audit"))
+        print(f"\n{len(cases) + 4 - failures}/{len(cases) + 4} matched")
         return 1 if failures else 0
     finally:
         py_proc.terminate()

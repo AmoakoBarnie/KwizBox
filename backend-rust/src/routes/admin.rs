@@ -604,8 +604,8 @@ async fn write_audit(
     detail: Option<&str>,
 ) -> Result<(), AuthError> {
     sqlx::query(
-        "INSERT INTO audit_logs (admin_id, admin_username, action, target, detail) \
-         VALUES (?1, ?2, ?3, ?4, ?5)",
+        "INSERT INTO audit_logs (admin_id, admin_username, action, target, detail, created_at) \
+         VALUES (?1, ?2, ?3, ?4, ?5, CURRENT_TIMESTAMP)",
     )
     .bind(admin_id)
     .bind(admin_username)
