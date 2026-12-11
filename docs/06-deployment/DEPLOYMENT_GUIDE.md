@@ -73,7 +73,8 @@ copies the schema and question bank, then removes **everything else**:
 - admin accounts, audit logs, school codes
 - the 32 probe questions created by the old BUG-018 test-isolation leak
 
-It keeps **7,890 curated questions** and two safe system settings
+It keeps **7,826 active questions** — inactive duplicates and the 32 probe
+rows are excluded — and two safe system settings
 (`maintenance_mode=false`, `max_class_level=B9`), resets per-question answer
 counters, runs `PRAGMA integrity_check`, and writes `deploy/trivia-seed.db`.
 
@@ -207,7 +208,7 @@ normal `npm run build` is same-origin too. First-time environment setup:
 - [ ] `flyctl status` shows the Machine `started` and health check passing
 - [ ] `GET /health` → `{"status":"ok","service":"KwizBox"}`
 - [ ] `/admin` loads; admin login returns 200 and role `super_admin`
-- [ ] Dashboard question count matches the seed (currently 7,890)
+- [ ] Dashboard question count matches the seed (currently 7,826)
 - [ ] `route-smoke.mjs` 13/13 against the public URL
 - [ ] `e2e-guest.mjs` 5/5 against the public URL
 - [ ] `smoke-auth.mjs` 30/30 against the public URL (run last)

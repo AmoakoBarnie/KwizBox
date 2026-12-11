@@ -21,6 +21,8 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - Replaced the `Alternative C` placeholder in 201.
 - Converted 447, 451 and 671 from broken 4-option True/False rows to proper
   two-option true_false questions (671 keeps its diagram).
+- Retired 64 same-class duplicates across 43 groups, keeping the earliest id
+  per group; the 32 probe fixtures were left intact.
 - Releveled 15 out-of-scope items: 419/431/292/417→B9, 429→B7, 440/469→S2,
   463→S1, 464/468/470/471/472→S3, 433→B8, 422→S1.
 - Restored row 34's original `2/8` distractor after a false duplicate flag.
@@ -29,11 +31,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - 111 rows changed; 0 duplicate options; 0 semantic alt duplicates;
   backend pytest 19/19; API smoke confirms the three true_false rows pack with
   two options.
-- Working bank: 7,922 questions (MCQ 7,825 / image 80 / true-false 17).
+- Active bank: 7,922 rows / 7,858 active (MCQ 7,761 / image 80 / true-false 17).
+- Production seed rebuilt to **7,826** active questions after adding
+  inactive-row filtering to `scripts/build_production_seed.py`.
 
 **Note**
 - `backend/trivia.db` is gitignored; these edits are in the working bank, not
-  committed. Production seed/deploy needs a rebuild.
+  committed. Local seed rebuilt to 7,826; production deploy still pending.
 
 ### 2026-11-14 — Fly.io production deployment
 

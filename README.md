@@ -385,17 +385,18 @@ Base URL: `http://localhost:8001`
 
 ## Question counts (trivia.db — verified 2026-12-11)
 ```
-Total: 7,922 questions (16 subjects)
-By subject:  Math 3,406 | Science 1,429 | Physics 794 | Computing 731 | Chemistry 302
+Rows: 7,922 total / 7,858 active (64 same-class duplicates deactivated)
+By subject:  Math 3,370 | Science 1,424 | Physics 794 | Computing 708 | Chemistry 302
              ICT 242 | Biology 185 | English 131 | Social Studies 128 | Economics 116
              French 99 | Geography 96 | Agric Science 87 | Government 75 | RME 71 | Elective Math 30
-By class:    B4 559 | B5 585 | B6 592 | B7 900 | B8 572 | B9 673
+By class:    B4 557 | B5 581 | B6 590 | B7 896 | B8 560 | B9 633
              S1 810 | S2 362 | S3 418 | SHS 1 1,877 | SHS 2 450 | SHS 3 124
-By type:     MCQ: 7,825  |  Image MCQ: 80  |  True/False: 17
+By type:     MCQ: 7,761  |  Image MCQ: 80  |  True/False: 17
 ```
 > Earlier revisions of this file said 3,230 questions / B4–B9 only — the bank has
 > since grown (PR #2 added 180 on 2026-11-10) and senior levels were added.
-> `backend/trivia.db` is the source of truth.
+> `backend/trivia.db` is the source of truth; inactive rows are retired
+> duplicates, not served content.
 
 ## Class levels (Ghana Education Service)
 - B4 = Primary 4 (Grade 4)
@@ -433,7 +434,8 @@ Religious and Moral Education, Elective Mathematics
 - SQLite `create_all()` does NOT add columns to existing tables. On startup the API runs
   an idempotent `ALTER TABLE ... ADD COLUMN` for `question_type` and `image_url`.
 - Always start Vite from the `frontend/` directory — starting from project root serves 404s.
-- The `trivia.db` file is the question bank (7,922 questions). Keep it safe.
+- The `trivia.db` file is the question bank (7,922 rows / 7,858 active).
+  Keep it safe.
 - Both servers must be running for the app to work. Backend `:8001`, Frontend `:5173`.
 - **Female mascots are not rigged.** `shs_female` and `youth_female` in `models/models/`
   carry no skin and no animation clips, but `Mascot3D.jsx` maps them into the same

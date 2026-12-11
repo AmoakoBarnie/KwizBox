@@ -13,15 +13,17 @@
 - Working bank `backend/trivia.db` corrected: 111 rows (85 `(alt N)` artifact
   rows / 92 slots; 6 math content; 9 math relevels; 5 science content; 6
   science relevels). Row 34 restored to its original `2/8` distractor.
-- Final bank: 7,922 questions (MCQ 7,825 / image 80 / true-false 17).
+- Final bank: 7,922 rows / 7,858 active (MCQ 7,761 / image 80 / true-false 17).
+- Dedupe: 64 same-class duplicates retired across 43 groups (earliest id kept);
+  32 probe fixtures untouched. Production seed rebuilt to 7,826.
 - Verification: all patch entries applied, 0 duplicate options, 0 semantic alt
   duplicates, backend pytest 19/19, API smoke confirms the three true_false
-  rows pack as two-option questions.
-- Duplicate report (read-only): 157 groups / 929 rows / 772 excess, mostly
-  cross-class; 48 same-class; no genuine key conflicts. Dedupe pending owner.
-- Docs synced: README, PROJECT_STATUS, CHANGELOG.
+  rows pack as two-option questions, and active-only recomputation finds 0
+  same-class content duplicates.
+- Docs synced: README, PROJECT_STATUS, CHANGELOG, SESSION_HANDOFF,
+  APP_DOCUMENTATION, DEPLOYMENT_GUIDE, and the seed builder.
 - Important: `backend/trivia.db` is gitignored, so these fixes are not in git.
-  Production seed/deploy must be rebuilt separately. The working branch
+  Local seed rebuilt to 7,826; production deploy still pending. The working branch
   `feat/rust-backend-migration` is 36 commits ahead of `origin/main` and is
   still unpushed.
 

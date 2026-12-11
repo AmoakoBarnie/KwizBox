@@ -65,6 +65,9 @@ def build_seed(source: str, output: str) -> dict[str, int]:
     # identifiable by their topic name (DefaultTypeProbe, TFProbe, ...).
     cur.execute("DELETE FROM questions WHERE lower(topic) LIKE '%probe%'")
 
+    # Inactive rows are retired duplicates/audit records, never served.
+    cur.execute("DELETE FROM questions WHERE is_active = 0")
+
     cur.execute("DELETE FROM system_settings")
     cur.executemany(
         "INSERT INTO system_settings (key, value, updated_at) VALUES (?, ?, datetime('now'))",

@@ -78,16 +78,22 @@ Working bank `backend/trivia.db` corrected and re-verified:
 - **5 science content rows**: 413 ramp→inclined plane, 201 placeholder replaced,
   447/451/671 converted to true_false with two options.
 - **6 science relevels**: 292→B9, 417→B9, 433→B8, 470/471/472→S3.
-- Final counts: **7,922** (MCQ 7,825 / image 80 / true-false 17);
-  B9 673, S1 810, S2 362, S3 418.
+- Final counts: **7,922 rows / 7,858 active** (MCQ 7,761 / image 80 /
+  true-false 17); B9 633, S1 810, S2 362, S3 418.
+- Dedupe: 43 same-class content groups → 64 retired rows deactivated
+  (earliest id kept; 32 probe fixtures untouched). Production seed rebuilt to
+  **7,826** active questions (7,858 − 32 probes), with inactive/probe filtering
+  added to `scripts/build_production_seed.py`.
 - Verification: all 112 patch entries applied (111 effective changes), 0
   duplicate options, 0 semantic alt duplicates, backend pytest **19/19**, API
-  smoke confirms the three True/False rows pack as two-option questions.
-- Duplicate report (read-only): 157 groups / 929 rows / 772 excess, mostly
-  cross-class; 48 same-class groups; no genuine key conflicts. Dedupe decision
-  pending owner.
+  smoke confirms the three True/False rows pack as two-option questions, and
+  active-only recomputation finds **0 same-class content duplicates**.
+- Duplicate report (pre-dedupe read-only): 157 groups / 929 rows / 772 excess,
+  mostly cross-class; 48 same-class groups; no genuine key conflicts.
+  Same-class content duplicates are now retired; cross-class duplicates remain
+  by design.
 - Note: `backend/trivia.db` is gitignored; these fixes are in the working bank,
-  not committed. Production seed/deploy must be rebuilt separately.
+  not committed. Local seed rebuilt to 7,826; production deploy still pending.
 
 ## Repository state (verified 2026-11-10)
 
@@ -113,9 +119,9 @@ Working bank `backend/trivia.db` corrected and re-verified:
 - `frontend/.env.production` is now `VITE_API_URL=` (same-origin). The old Fly
   URL is gone from the production bundle.
 - PR #2: **closed as Merged on GitHub** (merge commit recognized).
-- `backend/trivia.db`: **7,922 questions** (7,710 + 180 from PR #2, plus 32
-  later added), gitignored, untouched by the purge. Pre-import backup
-  md5-verified.
+- `backend/trivia.db`: **7,922 rows / 7,858 active** (64 retired duplicates;
+  7,710 + 180 from PR #2, plus 32 later added), gitignored, untouched by the
+  purge. Pre-import backup md5-verified.
 - **JWT_SECRET rotated** in the live `backend/.env` (old value was public in
   a committed tarball since ~2026-10-08).
 - **Admin passwords RESET** (all 4 accounts; live hashes had been identical
