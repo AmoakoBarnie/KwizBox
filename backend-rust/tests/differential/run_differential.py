@@ -86,6 +86,32 @@ def rust_init(db_path: Path) -> None:
         proc.wait(timeout=5)
 
 
+def first_diff(a, b, path="root"):
+    """Return the first JSON path where a and b differ, or None."""
+    if type(a) is not type(b):
+        return f"{path}: {type(a).__name__} vs {type(b).__name__}"
+    if isinstance(a, dict):
+        for key in a:
+            if key not in b:
+                return f"{path}.{key}: missing in rust"
+        for key in a:
+            found = first_diff(a[key], b[key], f"{path}.{key}")
+            if found:
+                return found
+        return None
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return f"{path}: len {len(a)} vs {len(b)}"
+        for index, (x, y) in enumerate(zip(a, b)):
+            found = first_diff(x, y, f"{path}[{index}]")
+            if found:
+                return found
+        return None
+    if a != b:
+        return f"{path}: {a!r} vs {b!r}"
+    return None
+
+
 def http(url: str, method: str = "GET", token: str | None = None, body: dict | None = None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method)
@@ -101,6 +127,27 @@ def http(url: str, method: str = "GET", token: str | None = None, body: dict | N
             return exc.code, json.loads(raw or b"null")
         except Exception:
             return exc.code, raw.decode(errors="replace")
+
+
+def user_login(base: str, nickname: str, password: str) -> str:
+    """Log in as a seeded user and return the JWT from the response body/cookie."""
+    import http.cookiejar
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    data = json.dumps({"nickname": nickname, "password": password}).encode()
+    req = urllib.request.Request(f"{base}/auth/login", data=data, method="POST")
+    req.add_header("Content-Type", "application/json")
+    with opener.open(req, timeout=5) as resp:
+        body = json.loads(resp.read() or b"null")
+    token = body.get("access_token") or body.get("token")
+    if not token:
+        for cookie in jar:
+            if cookie.name == "kwizbox_access":
+                token = cookie.value
+                break
+    if not token:
+        raise RuntimeError(f"user login failed: {body}")
+    return token
 
 
 def login(base: str, username: str, password: str) -> str:
@@ -191,28 +238,38 @@ def main() -> int:
 
         py_token = login("http://127.0.0.1:8098", "superadmin", CREDENTIALS["admins"]["superadmin"])
         rust_token = login("http://127.0.0.1:8099", "superadmin", CREDENTIALS["admins"]["superadmin"])
+        py_user = user_login("http://127.0.0.1:8098", "alice", CREDENTIALS["users"]["alice"])
+        rust_user = user_login("http://127.0.0.1:8099", "alice", CREDENTIALS["users"]["alice"])
 
+        check_bodies = [
+            {"question_id": 1001, "selected_index": 0},
+            {"question_id": 1001, "selected_index": 1},
+        ]
         cases = [
-            ("GET", "/curriculum/manifest", None, None),
-            ("GET", "/curriculum/topics", None, None),
-            ("GET", "/admin/settings", py_token, rust_token),
-            ("GET", "/admin/dashboard", py_token, rust_token),
-            ("GET", "/admin/school-codes", py_token, rust_token),
+            ("GET", "/curriculum/manifest", None, None, None),
+            ("GET", "/curriculum/topics", None, None, None),
+            ("GET", "/admin/settings", py_token, rust_token, None),
+            ("GET", "/admin/dashboard", py_token, rust_token, None),
+            ("GET", "/admin/school-codes", py_token, rust_token, None),
+            ("GET", "/auth/me", py_user, rust_user, None),
+            ("POST", "/quiz/check", None, None, check_bodies[0]),
+            ("POST", "/quiz/check", None, None, check_bodies[1]),
         ]
         failures = 0
-        for method, path, py_token_, rust_token_ in cases:
+        for method, path, py_token_, rust_token_, body in cases:
             p_status, p_body = http(
-                f"http://127.0.0.1:8098{path}", method, py_token_ or None
+                f"http://127.0.0.1:8098{path}", method, py_token_ or None, body
             )
             r_status, r_body = http(
-                f"http://127.0.0.1:8099{path}", method, rust_token_ or None
+                f"http://127.0.0.1:8099{path}", method, rust_token_ or None, body
             )
             ok = p_status == r_status and p_body == r_body
             print(f"{'PASS' if ok else FAIL} {method} {path} (python {p_status}, rust {r_status})")
             if not ok:
                 failures += 1
-                print("  python:", json.dumps(p_body, sort_keys=True)[:800])
-                print("  rust:  ", json.dumps(r_body, sort_keys=True)[:800])
+                print("  diff:", first_diff(p_body, r_body))
+                print("  python:", json.dumps(p_body, sort_keys=True)[:400])
+                print("  rust:  ", json.dumps(r_body, sort_keys=True)[:400])
         print(f"\n{len(cases) - failures}/{len(cases)} matched")
         return 1 if failures else 0
     finally:

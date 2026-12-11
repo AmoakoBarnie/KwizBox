@@ -30,7 +30,7 @@ async fn build_progress_for(pool: &SqlitePool, user: &auth::UserRow) -> Result<V
     let subject_rows: Vec<(String, String, i64, i64)> = sqlx::query_as(
         "SELECT class_level, subject, \
                 COALESCE(questions_answered, 0), COALESCE(correct, 0) \
-         FROM subject_progress WHERE user_id = ?1 ORDER BY id",
+         FROM subject_progress WHERE user_id = ?1",
     )
     .bind(user.id)
     .fetch_all(pool)
@@ -42,8 +42,7 @@ async fn build_progress_for(pool: &SqlitePool, user: &auth::UserRow) -> Result<V
                     COALESCE(questions_answered, 0), COALESCE(correct, 0), \
                     mastery_score, COALESCE(mastered, 0) \
              FROM topic_progress \
-             WHERE user_id = ?1 AND class_level = ?2 AND subject = ?3 \
-             ORDER BY id",
+             WHERE user_id = ?1 AND class_level = ?2 AND subject = ?3",
         )
         .bind(user.id)
         .bind(&class_level)
