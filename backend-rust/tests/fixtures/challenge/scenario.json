@@ -1,0 +1,3593 @@
+{
+  "captured_at": "2026-12-10T13:23:51.329335+00:00",
+  "python": "KwizBox Python backend (FastAPI/SQLAlchemy)",
+  "notes": [
+    "Each step replays the recorded request on a fresh, identically seeded Rust DB and compares status/body and the challenges/challenge_sessions/quiz_sessions snapshots.",
+    "Timestamps, durations, ids and challenge codes are normalised; question_ids and scores are not.",
+    "The <code> placeholder always means the newest created challenge, matching capture order.",
+    "submit_finished_* and submit_expired_* send empty answer lists because the status check runs before grading."
+  ],
+  "steps": [
+    {
+      "name": "create_first",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/create",
+        "auth": "Alpha",
+        "body": {
+          "class_level": "B9",
+          "subject": "Mathematics"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "question_count": 12,
+          "expires_at": "2026-12-11T13:23:51.163922",
+          "message": "Share code <code> with your friend! Same 12 Mathematics questions for B9."
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [],
+        "quiz_sessions": []
+      }
+    },
+    {
+      "name": "questions_first_user1",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/questions",
+        "auth": "Alpha"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "question_count": 12,
+          "questions": [
+            {
+              "id": 4,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": "Arithmetic",
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 2 + 3?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 5,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Medium",
+              "question": "What is 4 x 5?",
+              "options": [
+                "16",
+                "20",
+                "24",
+                "25"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 6,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Hard",
+              "question": "What is 7 x 8?",
+              "options": [
+                "48",
+                "54",
+                "56",
+                "64"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 9,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 9 / 3?",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 101,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 3 times 4?",
+              "options": [
+                "7",
+                "10",
+                "12",
+                "14"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 108,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Medium",
+              "question": "What is the hypotenuse of a 3-4-5 triangle?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 110,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Statistics",
+              "sub_topic": null,
+              "strand": "Data handling",
+              "difficulty": "Easy",
+              "question": "What is the mean of 2, 4, 6?",
+              "options": [
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 113,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Statistics",
+              "sub_topic": null,
+              "strand": "Data handling",
+              "difficulty": "Medium",
+              "question": "What is the mode of 2, 3, 3, 5, 7?",
+              "options": [
+                "2",
+                "3",
+                "5",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 115,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Medium",
+              "question": "Simplify 2(x + 3).",
+              "options": [
+                "2x + 3",
+                "2x + 6",
+                "x + 6",
+                "2x + 9"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 116,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Hard",
+              "question": "What is the area of a triangle with base 6 and height 4?",
+              "options": [
+                "10",
+                "12",
+                "24",
+                "48"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 118,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is the value of 2^5?",
+              "options": [
+                "10",
+                "25",
+                "32",
+                "64"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 122,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Medium",
+              "question": "What is the perimeter of a circle with radius 7? (use pi = 22/7)",
+              "options": [
+                "22",
+                "44",
+                "88",
+                "154"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            }
+          ],
+          "creator_id": 1,
+          "created_at": "2026-12-10T13:23:51.167472",
+          "expires_at": "2026-12-11T13:23:51.163922"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "pending",
+            "started_at": "<ts>",
+            "completed_at": null
+          }
+        ],
+        "quiz_sessions": []
+      }
+    },
+    {
+      "name": "questions_first_anon",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/questions",
+        "auth": "none"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "question_count": 12,
+          "questions": [
+            {
+              "id": 4,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": "Arithmetic",
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 2 + 3?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 5,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Medium",
+              "question": "What is 4 x 5?",
+              "options": [
+                "16",
+                "20",
+                "24",
+                "25"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 6,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Hard",
+              "question": "What is 7 x 8?",
+              "options": [
+                "48",
+                "54",
+                "56",
+                "64"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 9,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 9 / 3?",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 101,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 3 times 4?",
+              "options": [
+                "7",
+                "10",
+                "12",
+                "14"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 108,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Medium",
+              "question": "What is the hypotenuse of a 3-4-5 triangle?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 110,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Statistics",
+              "sub_topic": null,
+              "strand": "Data handling",
+              "difficulty": "Easy",
+              "question": "What is the mean of 2, 4, 6?",
+              "options": [
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 113,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Statistics",
+              "sub_topic": null,
+              "strand": "Data handling",
+              "difficulty": "Medium",
+              "question": "What is the mode of 2, 3, 3, 5, 7?",
+              "options": [
+                "2",
+                "3",
+                "5",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 115,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Medium",
+              "question": "Simplify 2(x + 3).",
+              "options": [
+                "2x + 3",
+                "2x + 6",
+                "x + 6",
+                "2x + 9"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 116,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Hard",
+              "question": "What is the area of a triangle with base 6 and height 4?",
+              "options": [
+                "10",
+                "12",
+                "24",
+                "48"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 118,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is the value of 2^5?",
+              "options": [
+                "10",
+                "25",
+                "32",
+                "64"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 122,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Medium",
+              "question": "What is the perimeter of a circle with radius 7? (use pi = 22/7)",
+              "options": [
+                "22",
+                "44",
+                "88",
+                "154"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            }
+          ],
+          "creator_id": 1,
+          "created_at": "2026-12-10T13:23:51.167472",
+          "expires_at": "2026-12-11T13:23:51.163922"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "pending",
+            "started_at": "<ts>",
+            "completed_at": null
+          }
+        ],
+        "quiz_sessions": []
+      }
+    },
+    {
+      "name": "questions_first_user2_lowercase",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/questions",
+        "auth": "Beta"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "question_count": 12,
+          "questions": [
+            {
+              "id": 4,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": "Arithmetic",
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 2 + 3?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 5,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Medium",
+              "question": "What is 4 x 5?",
+              "options": [
+                "16",
+                "20",
+                "24",
+                "25"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 6,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Hard",
+              "question": "What is 7 x 8?",
+              "options": [
+                "48",
+                "54",
+                "56",
+                "64"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 9,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 9 / 3?",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 101,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 3 times 4?",
+              "options": [
+                "7",
+                "10",
+                "12",
+                "14"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 108,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Medium",
+              "question": "What is the hypotenuse of a 3-4-5 triangle?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 110,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Statistics",
+              "sub_topic": null,
+              "strand": "Data handling",
+              "difficulty": "Easy",
+              "question": "What is the mean of 2, 4, 6?",
+              "options": [
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 113,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Statistics",
+              "sub_topic": null,
+              "strand": "Data handling",
+              "difficulty": "Medium",
+              "question": "What is the mode of 2, 3, 3, 5, 7?",
+              "options": [
+                "2",
+                "3",
+                "5",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 115,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Medium",
+              "question": "Simplify 2(x + 3).",
+              "options": [
+                "2x + 3",
+                "2x + 6",
+                "x + 6",
+                "2x + 9"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 116,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Hard",
+              "question": "What is the area of a triangle with base 6 and height 4?",
+              "options": [
+                "10",
+                "12",
+                "24",
+                "48"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 118,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is the value of 2^5?",
+              "options": [
+                "10",
+                "25",
+                "32",
+                "64"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 122,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Medium",
+              "question": "What is the perimeter of a circle with radius 7? (use pi = 22/7)",
+              "options": [
+                "22",
+                "44",
+                "88",
+                "154"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            }
+          ],
+          "creator_id": 1,
+          "created_at": "2026-12-10T13:23:51.167472",
+          "expires_at": "2026-12-11T13:23:51.163922"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "pending",
+            "started_at": "<ts>",
+            "completed_at": null
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "pending",
+            "started_at": "<ts>",
+            "completed_at": null
+          }
+        ],
+        "quiz_sessions": []
+      }
+    },
+    {
+      "name": "submit_first_user1",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/<code>/submit",
+        "auth": "Alpha",
+        "body": [
+          {
+            "question_id": 4,
+            "selected_index": 2
+          },
+          {
+            "question_id": 5,
+            "selected_index": 1
+          },
+          {
+            "question_id": 6,
+            "selected_index": 2
+          },
+          {
+            "question_id": 9,
+            "selected_index": 1
+          },
+          {
+            "question_id": 101,
+            "selected_index": 2
+          },
+          {
+            "question_id": 108,
+            "selected_index": 2
+          },
+          {
+            "question_id": 110,
+            "selected_index": 1
+          },
+          {
+            "question_id": 113,
+            "selected_index": 1
+          },
+          {
+            "question_id": 115,
+            "selected_index": 1
+          },
+          {
+            "question_id": 116,
+            "selected_index": 2
+          },
+          {
+            "question_id": 118,
+            "selected_index": 2
+          },
+          {
+            "question_id": 122,
+            "selected_index": 1
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "score": 125,
+          "correct": 9,
+          "total": 12,
+          "accuracy": 0.75,
+          "session_id": 1,
+          "max_streak": 0,
+          "rank": "pending"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "pending",
+            "started_at": "<ts>",
+            "completed_at": null
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "submit_first_duplicate",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/<code>/submit",
+        "auth": "Alpha",
+        "body": [
+          {
+            "question_id": 100,
+            "selected_index": 0
+          }
+        ]
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "detail": "Already submitted for this challenge"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "pending",
+            "started_at": "<ts>",
+            "completed_at": null
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "submit_second_user2_all_wrong",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/<code>/submit",
+        "auth": "Beta",
+        "body": [
+          {
+            "question_id": 4,
+            "selected_index": 2
+          },
+          {
+            "question_id": 5,
+            "selected_index": 2
+          },
+          {
+            "question_id": 6,
+            "selected_index": 3
+          },
+          {
+            "question_id": 9,
+            "selected_index": 2
+          },
+          {
+            "question_id": 101,
+            "selected_index": 3
+          },
+          {
+            "question_id": 108,
+            "selected_index": 2
+          },
+          {
+            "question_id": 110,
+            "selected_index": 2
+          },
+          {
+            "question_id": 113,
+            "selected_index": 2
+          },
+          {
+            "question_id": 115,
+            "selected_index": 2
+          },
+          {
+            "question_id": 116,
+            "selected_index": 2
+          },
+          {
+            "question_id": 118,
+            "selected_index": 3
+          },
+          {
+            "question_id": 122,
+            "selected_index": 2
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "score": 0,
+          "correct": 0,
+          "total": 12,
+          "accuracy": 0.0,
+          "session_id": 2,
+          "max_streak": 0,
+          "rank": "pending"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "questions_finished_user3",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/questions",
+        "auth": "Gamma"
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "detail": "Challenge is already finished"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "submit_finished_user3",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/<code>/submit",
+        "auth": "Gamma",
+        "body": [
+          {
+            "question_id": 100,
+            "selected_index": 0
+          }
+        ]
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "detail": "Challenge is already finished"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "compare_first_user1",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/compare",
+        "auth": "Alpha"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "creator": "Alpha",
+          "created_at": "2026-12-10T13:23:51.167472",
+          "expires_at": "2026-12-11T13:23:51.163922",
+          "status": "completed",
+          "leaderboard": [
+            {
+              "rank": 1,
+              "session_id": 1,
+              "user_id": 1,
+              "nickname": "Alpha",
+              "class_level": "B9",
+              "score": 125,
+              "correct": 9,
+              "total": 12,
+              "accuracy": 75.0,
+              "max_streak": 0,
+              "is_creator": true
+            },
+            {
+              "rank": 2,
+              "session_id": 2,
+              "user_id": 2,
+              "nickname": "Beta",
+              "class_level": "B9",
+              "score": 0,
+              "correct": 0,
+              "total": 12,
+              "accuracy": 0,
+              "max_streak": 0,
+              "is_creator": false
+            }
+          ],
+          "player_count": 2,
+          "my_rank": 1
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "compare_first_user2",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/compare",
+        "auth": "Beta"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "creator": "Alpha",
+          "created_at": "2026-12-10T13:23:51.167472",
+          "expires_at": "2026-12-11T13:23:51.163922",
+          "status": "completed",
+          "leaderboard": [
+            {
+              "rank": 1,
+              "session_id": 1,
+              "user_id": 1,
+              "nickname": "Alpha",
+              "class_level": "B9",
+              "score": 125,
+              "correct": 9,
+              "total": 12,
+              "accuracy": 75.0,
+              "max_streak": 0,
+              "is_creator": true
+            },
+            {
+              "rank": 2,
+              "session_id": 2,
+              "user_id": 2,
+              "nickname": "Beta",
+              "class_level": "B9",
+              "score": 0,
+              "correct": 0,
+              "total": 12,
+              "accuracy": 0,
+              "max_streak": 0,
+              "is_creator": false
+            }
+          ],
+          "player_count": 2,
+          "my_rank": 1
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "compare_first_anon",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/compare",
+        "auth": "none"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "creator": "Alpha",
+          "created_at": "2026-12-10T13:23:51.167472",
+          "expires_at": "2026-12-11T13:23:51.163922",
+          "status": "completed",
+          "leaderboard": [
+            {
+              "rank": 1,
+              "session_id": 1,
+              "user_id": 1,
+              "nickname": "Alpha",
+              "class_level": "B9",
+              "score": 125,
+              "correct": 9,
+              "total": 12,
+              "accuracy": 75.0,
+              "max_streak": 0,
+              "is_creator": true
+            },
+            {
+              "rank": 2,
+              "session_id": 2,
+              "user_id": 2,
+              "nickname": "Beta",
+              "class_level": "B9",
+              "score": 0,
+              "correct": 0,
+              "total": 12,
+              "accuracy": 0,
+              "max_streak": 0,
+              "is_creator": false
+            }
+          ],
+          "player_count": 2,
+          "my_rank": null
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_insufficient_questions",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/create",
+        "auth": "Alpha",
+        "body": {
+          "class_level": "B9",
+          "subject": "French"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "detail": "Only 0 questions for B9 French \u2014 need 12"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_anonymous",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/create",
+        "auth": "none",
+        "body": {
+          "class_level": "B9",
+          "subject": "Mathematics"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "detail": "Not authenticated"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "create_second",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/create",
+        "auth": "Alpha",
+        "body": {
+          "class_level": "B9",
+          "subject": "Mathematics"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "question_count": 12,
+          "expires_at": "2026-12-11T13:23:51.274814",
+          "message": "Share code <code> with your friend! Same 12 Mathematics questions for B9."
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "submit_invalid_question_ids",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/<code>/submit",
+        "auth": "Gamma",
+        "body": [
+          {
+            "question_id": 999999,
+            "selected_index": 0
+          }
+        ]
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "detail": "Invalid question IDs for this challenge: {999999}"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "questions_second_anon",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/questions",
+        "auth": "none"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "question_count": 12,
+          "questions": [
+            {
+              "id": 4,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": "Arithmetic",
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 2 + 3?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 5,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Medium",
+              "question": "What is 4 x 5?",
+              "options": [
+                "16",
+                "20",
+                "24",
+                "25"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 6,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Hard",
+              "question": "What is 7 x 8?",
+              "options": [
+                "48",
+                "54",
+                "56",
+                "64"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 9,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "ParityProbe",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 9 / 3?",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 101,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is 3 times 4?",
+              "options": [
+                "7",
+                "10",
+                "12",
+                "14"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 108,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Medium",
+              "question": "What is the hypotenuse of a 3-4-5 triangle?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 110,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Statistics",
+              "sub_topic": null,
+              "strand": "Data handling",
+              "difficulty": "Easy",
+              "question": "What is the mean of 2, 4, 6?",
+              "options": [
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 113,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Statistics",
+              "sub_topic": null,
+              "strand": "Data handling",
+              "difficulty": "Medium",
+              "question": "What is the mode of 2, 3, 3, 5, 7?",
+              "options": [
+                "2",
+                "3",
+                "5",
+                "7"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 115,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Medium",
+              "question": "Simplify 2(x + 3).",
+              "options": [
+                "2x + 3",
+                "2x + 6",
+                "x + 6",
+                "2x + 9"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 116,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Hard",
+              "question": "What is the area of a triangle with base 6 and height 4?",
+              "options": [
+                "10",
+                "12",
+                "24",
+                "48"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 118,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Algebra",
+              "sub_topic": null,
+              "strand": "Number",
+              "difficulty": "Easy",
+              "question": "What is the value of 2^5?",
+              "options": [
+                "10",
+                "25",
+                "32",
+                "64"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            },
+            {
+              "id": 122,
+              "class_level": "B9",
+              "subject": "Mathematics",
+              "topic": "Geometry",
+              "sub_topic": null,
+              "strand": "Geometry and measurement",
+              "difficulty": "Medium",
+              "question": "What is the perimeter of a circle with radius 7? (use pi = 22/7)",
+              "options": [
+                "22",
+                "44",
+                "88",
+                "154"
+              ],
+              "question_type": "mcq",
+              "image_url": null
+            }
+          ],
+          "creator_id": 1,
+          "created_at": "2026-12-10T13:23:51.276300",
+          "expires_at": "2026-12-11T13:23:51.274814"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "submit_second_without_join",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/<code>/submit",
+        "auth": "Gamma",
+        "body": [
+          {
+            "question_id": 4,
+            "selected_index": 2
+          },
+          {
+            "question_id": 5,
+            "selected_index": 1
+          },
+          {
+            "question_id": 6,
+            "selected_index": 2
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "score": 40,
+          "correct": 2,
+          "total": 3,
+          "accuracy": 0.6667,
+          "session_id": 3,
+          "max_streak": 0,
+          "rank": "pending"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 3,
+            "challenge_code": "<code>",
+            "player_id": 3,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 3,
+            "user_id": 3,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 3,
+            "correct": 2,
+            "score": 40,
+            "accuracy": 0.6666666666666666,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "compare_second_user2",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/compare",
+        "auth": "Beta"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "creator": "Alpha",
+          "created_at": "2026-12-10T13:23:51.276300",
+          "expires_at": "2026-12-11T13:23:51.274814",
+          "status": "open",
+          "leaderboard": [
+            {
+              "rank": 1,
+              "session_id": 3,
+              "user_id": 3,
+              "nickname": "Gamma",
+              "class_level": "B9",
+              "score": 40,
+              "correct": 2,
+              "total": 3,
+              "accuracy": 66.7,
+              "max_streak": 0,
+              "is_creator": false
+            }
+          ],
+          "player_count": 1,
+          "my_rank": null
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 3,
+            "challenge_code": "<code>",
+            "player_id": 3,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 3,
+            "user_id": 3,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 3,
+            "correct": 2,
+            "score": 40,
+            "accuracy": 0.6666666666666666,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "expire_second",
+      "request": null,
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 3,
+            "challenge_code": "<code>",
+            "player_id": 3,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 3,
+            "user_id": 3,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 3,
+            "correct": 2,
+            "score": 40,
+            "accuracy": 0.6666666666666666,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "questions_expired_user3",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/questions",
+        "auth": "Gamma"
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "detail": "Challenge has expired"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 3,
+            "challenge_code": "<code>",
+            "player_id": 3,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 3,
+            "user_id": 3,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 3,
+            "correct": 2,
+            "score": 40,
+            "accuracy": 0.6666666666666666,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "submit_expired_user3",
+      "request": {
+        "method": "POST",
+        "path": "/quiz/challenge/<code>/submit",
+        "auth": "Gamma",
+        "body": [
+          {
+            "question_id": 100,
+            "selected_index": 0
+          }
+        ]
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "detail": "Challenge has expired"
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 3,
+            "challenge_code": "<code>",
+            "player_id": 3,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 3,
+            "user_id": 3,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 3,
+            "correct": 2,
+            "score": 40,
+            "accuracy": 0.6666666666666666,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    },
+    {
+      "name": "compare_expired_user3",
+      "request": {
+        "method": "GET",
+        "path": "/quiz/challenge/<code>/compare",
+        "auth": "Gamma"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "code": "<code>",
+          "class_level": "B9",
+          "subject": "Mathematics",
+          "creator": "Alpha",
+          "created_at": "2026-12-10T13:23:51.276300",
+          "expires_at": "2026-12-10T12:23:51.313267",
+          "status": "open",
+          "leaderboard": [
+            {
+              "rank": 1,
+              "session_id": 3,
+              "user_id": 3,
+              "nickname": "Gamma",
+              "class_level": "B9",
+              "score": 40,
+              "correct": 2,
+              "total": 3,
+              "accuracy": 66.7,
+              "max_streak": 0,
+              "is_creator": false
+            }
+          ],
+          "player_count": 1,
+          "my_rank": null
+        }
+      },
+      "db": {
+        "challenges": [
+          {
+            "id": 1,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "completed"
+          },
+          {
+            "id": 2,
+            "code": "<code>",
+            "creator_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": "4,5,6,9,101,108,110,113,115,116,118,122",
+            "created_at": "<ts>",
+            "expires_at": "<ts>",
+            "status": "open"
+          }
+        ],
+        "challenge_sessions": [
+          {
+            "id": 1,
+            "challenge_code": "<code>",
+            "player_id": 1,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 2,
+            "challenge_code": "<code>",
+            "player_id": 2,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          },
+          {
+            "id": 3,
+            "challenge_code": "<code>",
+            "player_id": 3,
+            "score": 0,
+            "correct": 0,
+            "wrong": 0,
+            "total": 0,
+            "accuracy": 0.0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "completed_at": "<ts>"
+          }
+        ],
+        "quiz_sessions": [
+          {
+            "id": 1,
+            "user_id": 1,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 9,
+            "score": 125,
+            "accuracy": 0.75,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 2,
+            "user_id": 2,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 12,
+            "correct": 0,
+            "score": 0,
+            "accuracy": 0.0,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          },
+          {
+            "id": 3,
+            "user_id": 3,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "difficulty": null,
+            "topic": null,
+            "total": 3,
+            "correct": 2,
+            "score": 40,
+            "accuracy": 0.6666666666666666,
+            "duration_seconds": "<duration>",
+            "max_streak": 0,
+            "status": "completed",
+            "started_at": "<ts>",
+            "ended_at": null,
+            "school_code": null,
+            "is_daily": 0,
+            "created_at": "<ts>",
+            "challenge_code": "<code>"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -45,13 +45,82 @@ fn utc_string_with_micros(unix_secs: i64, micros: u32) -> String {
     )
 }
 
-/// Current UTC timestamp with microsecond precision, matching the ORM
+/// UTC timestamp with microsecond precision, matching the ORM
 /// timestamps and the least-recently-seen tie-break granularity.
 pub fn utc_now_string() -> String {
     let duration = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap_or_default();
     utc_string_with_micros(duration.as_secs() as i64, duration.subsec_micros())
+}
+
+/// UTC timestamp `secs` seconds from now in the same SQLite text format.
+pub fn utc_now_plus_secs(secs: i64) -> String {
+    let duration = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default();
+    let total = duration.as_secs() as i64 + secs;
+    utc_string_with_micros(total, duration.subsec_micros())
+}
+
+/// Split a SQLite/SQLAlchemy timestamp into date-time parts, accepting both
+/// the stored "YYYY-MM-DD HH:MM:SS.ffffff" form and an ISO "T" separator.
+fn timestamp_parts(value: &str) -> Option<(i32, u32, u32, u32, u32, u32, u32)> {
+    let separator = value.find(['T', ' '])?;
+    let (date, time) = value.split_at(separator);
+    let time = &time[1..];
+
+    let mut date_parts = date.split('-');
+    let year: i32 = date_parts.next()?.parse().ok()?;
+    let month: u32 = date_parts.next()?.parse().ok()?;
+    let day: u32 = date_parts.next()?.parse().ok()?;
+
+    let mut time_parts = time.split(':');
+    let hour: u32 = time_parts.next()?.parse().ok()?;
+    let minute: u32 = time_parts.next()?.parse().ok()?;
+    let second_part = time_parts.next()?;
+    let (second, fraction) = match second_part.split_once('.') {
+        Some((seconds, fraction)) => (seconds.parse().ok()?, fraction.parse().ok()?),
+        None => (second_part.parse().ok()?, 0),
+    };
+    // Python emits six fractional digits; be forgiving about shorter input.
+    let fraction = if fraction >= 1_000_000 {
+        fraction / 1_000
+    } else if fraction > 0 {
+        let mut padded = fraction.to_string();
+        while padded.len() < 6 {
+            padded.push('0');
+        }
+        padded.parse().ok()?
+    } else {
+        0
+    };
+
+    Some((year, month, day, hour, minute, second, fraction))
+}
+
+/// Parse a stored SQLite UTC timestamp into (unix seconds, microseconds).
+pub fn parse_sqlite_timestamp(value: &str) -> Option<(i64, u32)> {
+    let (year, month, day, hour, minute, second, micros) = timestamp_parts(value)?;
+    let days = days_from_civil(year, month, day);
+    Some((
+        days * 86_400 + hour as i64 * 3_600 + minute as i64 * 60 + second as i64,
+        micros,
+    ))
+}
+
+/// Format a stored SQLite timestamp as naive ISO-8601 with a "T" separator,
+/// matching Python's `datetime.isoformat()` (fraction omitted when zero).
+pub fn sqlite_timestamp_to_iso(value: &str) -> String {
+    let Some((year, month, day, hour, minute, second, micros)) = timestamp_parts(value) else {
+        return value.to_string();
+    };
+    let base = format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}");
+    if micros == 0 {
+        base
+    } else {
+        format!("{base}.{micros:06}")
+    }
 }
 
 /// UTC timestamp `days` days ago, keeping the current microsecond offset.

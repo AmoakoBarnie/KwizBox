@@ -16,6 +16,7 @@ pub mod rate_limit;
 pub mod routes;
 pub mod schema;
 pub mod scoring;
+pub mod security;
 pub mod state;
 pub mod timeutil;
 pub mod xp;

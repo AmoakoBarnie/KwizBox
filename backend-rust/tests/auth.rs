@@ -1076,8 +1076,16 @@ async fn login_rate_limit_returns_429() {
     )
     .await;
     assert_eq!(status, 429, "{}", String::from_utf8_lossy(&body));
-    assert!(headers.get(header::RETRY_AFTER).is_some());
-    assert_eq!(json_body(&body)["detail"], "Too many requests");
+    // Python/slowapi contract, captured in tests/fixtures/admin/rate_limit_429.json:
+    // the slowapi error body and no Retry-After header.
+    assert_eq!(
+        json_body(&body)["error"],
+        "Rate limit exceeded: 15 per 1 minute"
+    );
+    assert!(
+        !headers.contains_key(header::RETRY_AFTER),
+        "Python slowapi sends no Retry-After"
+    );
 }
 
 #[tokio::test]

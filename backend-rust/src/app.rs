@@ -15,7 +15,7 @@ use tower_http::{
 };
 
 use crate::rate_limit;
-use crate::routes::{auth, curriculum, health, quiz};
+use crate::routes::{admin, auth, challenge, curriculum, duel, health, quiz};
 use crate::state::AppState;
 
 const X_REQUESTED_WITH: HeaderName = HeaderName::from_static("x-requested-with");
@@ -49,6 +49,7 @@ pub fn build(state: AppState) -> Router {
             header::AUTHORIZATION,
             header::CONTENT_TYPE,
             header::ACCEPT,
+            header::ORIGIN,
             X_REQUESTED_WITH,
         ])
         .allow_credentials(true);
@@ -56,10 +57,13 @@ pub fn build(state: AppState) -> Router {
     let router: Router<crate::state::AppState> = Router::new()
         .merge(health::router())
         .merge(auth::router())
+        .merge(admin::router())
         .nest("/curriculum", curriculum::router())
+        .merge(duel::router())
         // The Python app and frontend serve these under /quiz; /api/quiz is an
-        // alias for API clients. Both mount the same router/routes.
-        .nest("/quiz", quiz::router())
+        // alias for API clients. Both mount the same quiz routes; challenge
+        // routes live only under /quiz.
+        .nest("/quiz", quiz::router().merge(challenge::router()))
         .nest("/api/quiz", quiz::router())
         .layer(middleware::from_fn_with_state(
             state.clone(),
@@ -74,7 +78,45 @@ pub fn build(state: AppState) -> Router {
         .layer(middleware::from_fn(security_headers))
         .fallback(not_found);
 
-    router.with_state(state).layer(cors)
+    router
+        .with_state(state)
+        .layer(cors)
+        .layer(middleware::from_fn(move |request, next| {
+            cors_preflight_guard((*config).clone(), request, next)
+        }))
+}
+
+/// FastAPI's CORSMiddleware rejects a disallowed preflight with 400; tower-http
+/// returns 200 with no grant headers instead (browsers block either way).
+/// Match the status/body so proxies and contract tests see the same behavior.
+async fn cors_preflight_guard(
+    config: crate::config::Config,
+    request: Request,
+    next: Next,
+) -> Response {
+    let is_preflight = request.method() == Method::OPTIONS
+        && request
+            .headers()
+            .contains_key(header::ACCESS_CONTROL_REQUEST_METHOD);
+    let origin = request
+        .headers()
+        .get(header::ORIGIN)
+        .and_then(|value| value.to_str().ok());
+    if is_preflight
+        && origin.is_some_and(|origin| {
+            !config
+                .allowed_origins
+                .iter()
+                .any(|allowed| allowed.as_bytes() == origin.as_bytes())
+        })
+    {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "detail": "Disallowed CORS origin" })),
+        )
+            .into_response();
+    }
+    next.run(request).await
 }
 
 async fn security_headers(request: Request, next: Next) -> Response {

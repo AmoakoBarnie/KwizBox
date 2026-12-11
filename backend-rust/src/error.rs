@@ -15,6 +15,10 @@ pub enum AppError {
     #[error("{0}")]
     BadRequestDetail(String),
     #[error("{0}")]
+    ConflictDetail(String),
+    #[error("{0}")]
+    GoneDetail(String),
+    #[error("{0}")]
     UnprocessableDetail(String),
     #[error("service unavailable")]
     Unavailable,
@@ -30,6 +34,8 @@ impl AppError {
             Self::NotFound => StatusCode::NOT_FOUND,
             Self::NotFoundDetail(_) => StatusCode::NOT_FOUND,
             Self::BadRequestDetail(_) => StatusCode::BAD_REQUEST,
+            Self::ConflictDetail(_) => StatusCode::CONFLICT,
+            Self::GoneDetail(_) => StatusCode::GONE,
             Self::UnprocessableDetail(_) => StatusCode::UNPROCESSABLE_ENTITY,
             Self::Unavailable => StatusCode::SERVICE_UNAVAILABLE,
             Self::Schema(_) => StatusCode::INTERNAL_SERVER_ERROR,
@@ -42,6 +48,8 @@ impl AppError {
             Self::NotFound => "Not Found".to_string(),
             Self::NotFoundDetail(detail) => detail.clone(),
             Self::BadRequestDetail(detail) => detail.clone(),
+            Self::ConflictDetail(detail) => detail.clone(),
+            Self::GoneDetail(detail) => detail.clone(),
             Self::UnprocessableDetail(detail) => detail.clone(),
             Self::Unavailable => "Service unavailable".to_string(),
             Self::Schema(err) => {
