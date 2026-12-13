@@ -64,12 +64,27 @@ as a release candidate only after the complete required CI check passes. An
 image artifact or registry upload does not prove deployment. The workflow has
 no Fly credential, deploy action, production database operation or live test.
 
-The [current release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md)
+The [v10 release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md)
 records the separately completed v10 deployment from source `8fe10643`, with
 production backup/restore, data preservation and live acceptance. That release
 resolved the earlier access interruption through normal permitted access;
-PR #5's later CI/dependency changes are not part of its deployed image. For a
-future release, verify the actual target and candidate, make a consistent
+PR #5's later CI/dependency changes were not part of that image.
+
+PR #5 is now merged. All **11 jobs**, including `kwizbox-ci-required`, passed
+for main commit `291453e016211f51b23cf7406915592e87cc322a` in
+[run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652).
+Its tested image was subsequently deployed as **Fly v11** to the same Machine
+and volume; health was passing at **13:53:58.857 UTC on December 13, 2026**.
+The serving Linux/amd64 manifest is
+`sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92`.
+The production snapshot comparison preserved every row in all 14 application
+tables and all 54 schema objects; **15/15 public HTTP checks passed**. These
+checks preceded browser QA. Browser acceptance status is tracked separately in
+the [v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+The image still serves Rust. This release does not include offline cold-start,
+3D mascot changes or question-bank synchronization.
+
+For a future release, verify the actual target and candidate, make a consistent
 production backup, rehearse restoration into a new destination and deploy a
 matching frontend/backend image using the current runbook. Historical Python
 images are paired rollback artifacts; do not combine the new attempt-dependent

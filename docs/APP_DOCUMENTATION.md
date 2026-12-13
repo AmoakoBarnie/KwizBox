@@ -261,7 +261,7 @@ Guest mode: any nickname + class level → temporary session.
   bundled shell. Head `2c4cc788` passed all 11 hosted CI jobs, including offline
   browser 9/9 and auth-race browser 7/7. Legacy migration requires the displayed
   connected reopening/readiness step before cold offline use. Merge, deployment
-  and physical-device acceptance remain pending; the existing v10 release still
+  and physical-device acceptance remain pending; the separate v11 release still
   has disabled web cold-start. See
   [implementation guide](05-testing/BUG_035_OFFLINE_IMPLEMENTATION.md).
 - Accessibility: focus-visible rings, skip-nav link, reduced-motion support

@@ -1229,3 +1229,78 @@ maintenance backup/restore, restart preservation and fresh empty schema.
 BUG-035 is **source fixed and CI verified in draft PR #6; merge/release pending**.
 Physical Android/iOS acceptance is unrun. Merge and deployment remain
 unauthorized; no production operation occurred and v10 is unchanged.
+
+## 2026-12-13 — exact-main CI/security release v11 accepted live
+
+The owner requested “Update live”. Source `291453e016211f51b23cf7406915592e87cc322a`
+was selected from current main; [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652)
+passed all 11 jobs, including the aggregate check and actual-image export.
+This completes the hosted CI result that older PR #5 entries left pending;
+the earlier failed/stalled runs remain historical failures.
+
+| Gate | Actual result |
+|---|---|
+| Exact image artifact | Artifact 16675151622, 39,880,889-byte ZIP, SHA-256 `68bb3dc882708226b6c5c20d5a550265be84beb63b113cd5d9a0f9c158997fab`; all internal checksums/source matched. |
+| Independent image inspection | All 15 blobs/descriptors and nine uncompressed layers matched; runtime config/Docker inspect and platform were consistent; full `crane validate --tarball image.tar` passed. |
+| Registry publication/read-back | Tested index `sha256:bea3e48f6ed32e1e33c47de09dfa3c0c3eb39792ac4e89b46800cefcbe048637` and its platform/config bytes matched the archive. |
+| Live preflight | Existing Machine, full config, v10 image and mounted volume unchanged before rollout. The two existing Rust binary hashes matched both tested images. |
+| Real pre-deployment backup | Consistent `VACUUM INTO` snapshot, 3,104,768 bytes, SHA-256 `48e09822fc24349c11414ddbfbdfc5d1382304e546a91fd353b640fc9a542b05`; live source read-only; disposable-copy verification passed. |
+| Restoration rehearsal | New local destination, SQLite backup API; all 14 tables/full rows/storage types/multiplicity and all 54 schema objects matched; integrity/FK passed; original snapshot unchanged. |
+| Rollout | `flyctl deploy` with `fly-rust.toml`, exact immutable index, immediate strategy, `--ha=false --update-only --only-machines 867653ce026d28 --depot=false`; exit 0. |
+| Actual release | Fly v11 complete; same Machine and volume; health passing 13:53:58.857 UTC. Serving manifest `sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92` is the verified Linux/amd64 child. |
+| Actual pre/post preservation | All 14 tables/every row and 54 schema objects identical, no additions/deletions/changes. Snapshots also byte-identical at the same size/hash above; integrity/FK clean. |
+| Public acceptance | 15/15 fixed-origin GET checks passed: health/readiness, five SPA routes, four exact app bundles, both player/school leaderboards and `/api` aliases. HTML/CSP/MIME/cache/security checks passed. Two player rows and empty school arrays were valid. No credentials, redirects, write requests, player names or response bodies retained. |
+| Live browser | Fresh guest completed nine questions for 297 points and 9/9 correct; best answer streak 9. Feedback, timer freeze/reset, progression, sharing/Close, Summary reload, signup navigation/return, My Progress/Profile and logout through reload/network idle passed. |
+
+The first question's selected timer remained at six seconds; subsequent question
+timers reset. Summary arithmetic was `20 + 22 + 25 + 30 + (5 × 40) = 297`.
+Profile showed matching totals and an explicit usable 2D fallback where 3D was
+unavailable. One new QA guest and its quiz result remain; no registered account
+was created. The snapshot comparison preceded those intentional writes.
+
+The CLI's direct DNS-resolver probe was skipped because the resolver was
+inaccessible; subsequent HTTPS/browser access passed. It is not counted as a
+passed DNS probe. A browser form-label locator mismatch was resolved using the
+observed controls; it did not submit twice or establish an application failure.
+
+Rust executable bytes, schema, content and attempt/session contracts are
+unchanged from v10. This release ships the merged frontend dependency/build
+changes. Python repairs remain CI/parity/rollback coverage. Draft offline
+PR #6, new mascot behavior, Android publication, whole-bank synchronization,
+physical-device testing and production fault injection were not performed.
+
+Exact backup paths, object identities, row counts and rollback:
+[v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+
+## 2026-12-13 — BUG-035 final draft validation and concurrent v11 reconciliation
+
+Before reconciliation, draft head
+`9528557f7ed751dffd096e3e2010f1d137399e01` passed **all 11 jobs** in
+[run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528),
+including the required aggregate. GitHub tested merge
+`d508aa7a22f3f546512e6bff316c7d2b3bdc9b0f`. This is a separate successful run
+on that exact draft head, following the complete acceptance and both failed
+runs recorded above. It includes the **9/9 offline browser**, **7/7 auth race**
+and **173 Rust** results; the prior evidence remains unchanged.
+
+Its verified image candidate is
+`sha256:3e2f18053403d5e3e6eb04873ee61b7e11313fb103ed6299245b0c511ce14aee`,
+exported as [artifact 16677349540](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528/artifacts/16677349540).
+This tested artifact is not a production deployment or release authorization.
+
+Main subsequently advanced to
+`b003e811f8cee49d753ba04bb1823c9a25a7b99b`, a documentation-only update
+recording the separately authorized, completed **v11** CI/security deployment
+from source `291453e016211f51b23cf7406915592e87cc322a`. The incoming v11
+backup, restoration, data-preservation and live-acceptance evidence is retained
+in full above. It supersedes the older BUG-035 checkpoints' view that v10 was
+the current production release; those checkpoints remain historical records.
+V11 does not contain the BUG-035 draft changes.
+
+The reconciliation preserves both append-only histories. Application source,
+tests and workflow are unchanged by integrating this documentation-only main
+update, but **hosted CI for the new combined candidate remains pending**.
+Do not attribute the preceding run or image to a new merge commit. This local
+integration into the draft branch does not merge PR #6 into main, authorize a
+BUG-035 deployment, or perform any production operation. BUG-035 merge and
+release still require explicit owner approval.

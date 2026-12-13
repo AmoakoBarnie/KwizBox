@@ -1,6 +1,16 @@
 # BUG-035 — secure offline cold-start implementation and handoff
 
-## Current verified-CI checkpoint — 13 December 2026
+## Current main reconciliation — 13 December 2026
+
+Draft head `9528557f7ed751dffd096e3e2010f1d137399e01` passed all 11 jobs in
+[run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528).
+Main then advanced to `b003e811f8cee49d753ba04bb1823c9a25a7b99b`, recording the
+separate v11 security release. Its application, tests and workflow are unchanged
+from the initial main base. The draft incorporates both documentation histories;
+check the PR's CI on the reconciled revision before merging or releasing.
+V11 does not include BUG-035. Publication approval still excludes merge/deployment.
+
+## Verified implementation checkpoint
 
 The owner approved commit, push and draft PR creation after reviewing the local
 package. Its exact tree `21c1d92c1d37c51436c1e799db3c2f1164d8eb8c` is published
@@ -21,7 +31,7 @@ no waiting worker, complete precache, ready state and scoped cleanup, then fully
 closes again and passes strict offline cold restart. Runtime code was unchanged
 for this test correction. The earlier immediate waiting-to-offline failure's
 exact cause remains unproven because no worker-state inventory was captured.
-Offline access is guaranteed only after ready; physical Android/iOS acceptance
+Offline restart is supported after ready while browser storage is retained; physical Android/iOS acceptance
 remains unrun. This checkpoint records tested head `2c4cc788`, not a later
 documentation-only commit.
 **Merge and deployment are not authorized.** The original review
@@ -53,7 +63,8 @@ Nothing in these results establishes deployment or physical-device acceptance.
 
 The existing December 13 CI success belongs to the previous main/PR #5 source.
 It is not a CI result for this candidate. The candidate's hosted runs are identified
-above, and the separate v10 deployment record remains unchanged.
+above. The separate v11 release record now supersedes v10 as production status
+and explicitly excludes BUG-035.
 
 ## Changes by responsibility
 
@@ -171,26 +182,27 @@ pending-logout/connectivity race, and the need for scoped cache-eviction repair.
 
 ## Apply the patch in a new worktree
 
-Use the accompanying `KwizBox_BUG-035.patch`. Start in a clean clone and inspect
-its actual remote and status first. Do not overwrite an existing working tree.
+For the current implementation, fetch the reviewed feature branch into an
+isolated worktree. It contains the runtime corrections, accepted regression
+protocol and current-main documentation reconciliation. Inspect the remote and
+status first; preserve any existing working tree.
 
 ```bash
-git fetch origin main
+git fetch origin main fix/bug-035-secure-offline-start
 git rev-parse origin/main
-git worktree add -b review/bug-035-offline ../KwizBox-bug035 origin/main
+git worktree add -b review/bug-035-offline ../KwizBox-bug035 origin/fix/bug-035-secure-offline-start
 cd ../KwizBox-bug035
-git apply --check /absolute/path/KwizBox_BUG-035.patch
-git apply /absolute/path/KwizBox_BUG-035.patch
 git diff --check
 git status --short
-git apply --stat /absolute/path/KwizBox_BUG-035.patch
+git diff --stat origin/main...HEAD
 ```
 
-The expected base is `291453e016211f51b23cf7406915592e87cc322a`. If main has
-advanced, inspect its changes, resolve integration in the isolated worktree and
-rerun every affected gate. Do not replace newer files wholesale or force-push.
-The archive includes checksums and a changed-path inventory. It contains no
-database, credentials, dependencies, build outputs or browser profile.
+The reconciled main is `b003e811f8cee49d753ba04bb1823c9a25a7b99b`. If main
+advances again, inspect its changes and resolve integration before rerunning
+the required gates. Do not replace newer files wholesale or force-push.
+The original downloadable review patch/archive targets `291453e` and preserves
+the initial pre-publication checkpoint; it does not include later CI fixes.
+Use the current PR branch or its current diff for continued implementation.
 
 ## Complete the remaining gates
 

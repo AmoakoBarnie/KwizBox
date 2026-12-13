@@ -15,7 +15,7 @@ Application/runtime contracts remain subject to the actual regression gates in
 | Node | 24 in CI and Docker; package minimum 22.12 | Supported tooling runtime; existing React 18 application retained. |
 | Rust | 1.100.1, existing Cargo.lock unchanged | Cargo audit reports zero advisories against the current lock; fmt/Clippy/routes/build remain required. |
 | FastAPI / Starlette | 0.135.4 / 1.3.1 | Compatible patched HTTP stack; full Python tests, cookie smoke and differential HTTP tests. |
-| AnyIO | **4.16.0 directly pinned** | Already resolved by the patched HTTP stack; now an explicit application dependency for bounded, shielded duel-disconnect notifications. BUG-062 regressions verify cancellation propagation and a finite stalled-peer cleanup deadline; all 21 Python tests passed locally and the current hosted Python regression job passes. |
+| AnyIO | **4.16.0 directly pinned** | Already resolved by the patched HTTP stack; now an explicit application dependency for bounded, shielded duel-disconnect notifications. BUG-062 regressions verify cancellation propagation and a finite stalled-peer cleanup deadline; all 21 Python tests pass locally, and the hosted Python regression job passed in exact-main run 49111491652. |
 | PyJWT | 2.15.1 with crypto extra | Replaces python-jose/ecdsa; explicit algorithm allowlist and HS256 claims retained. Python/Rust user and admin JWTs accepted in both directions. |
 | python-multipart | 0.0.34 | Patched multipart parser; Python regression coverage retained. |
 | passlib / bcrypt | 1.7.4 / **4.0.1 unchanged** | Preserve existing stored bcrypt hashes and the documented compatibility pair. |
@@ -42,11 +42,15 @@ reports zero vulnerable packages. Rust's unchanged 242 locked dependencies
 also scan clean. These are dated advisory results, not a guarantee against
 unknown vulnerabilities. Keep future audit failures visible.
 
-Current code checkpoint: owner-approved [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6),
+Initial BUG-035 hosted checkpoint: owner-approved [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6),
 head `2c4cc78883cc92b8d4113aceea3bd35f09288146`, passed all 11 jobs in
 [hosted run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870).
-This verifies the code and dependency gates; it does not authorize merge or
-deployment. Physical Android/iOS acceptance remains pending.
+Final pre-merge head `9528557f7ed751dffd096e3e2010f1d137399e01` also passed all
+11 jobs in [run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528).
+The current reconciliation incorporates main `b003e811f8cee49d753ba04bb1823c9a25a7b99b`'s
+separate v11 release documentation, without dependency or runtime changes; this
+combined merge candidate awaits full CI. BUG-035 has not merged to main or
+deployed and is absent from v11. Physical Android/iOS acceptance remains pending.
 
 The tar/glob adapters are intentionally scoped to Capacitor CLI. Do not replace
 them with global overrides or silently remove the regression tests. Remove the
@@ -73,14 +77,21 @@ resolved async runtime. Existing tests remain, with deterministic cancelled
 disconnect and nonresponsive-peer cases added. Both new tests fail against the
 original code (2 failed in 0.96 seconds) and pass with the fix (2 passed in
 0.88 seconds). The full suite passes locally on Python 3.12.16 with the exact
-workflow pytest command (21 passed in 2.83 seconds). Hosted validation was
-pending at that initial checkpoint; the current all-11-job run linked above
-passes the Python regression gate. See [TEST_RESULTS](../05-testing/TEST_RESULTS.md)
-for the separate executed evidence and earlier failures.
+workflow pytest command (21 passed in 2.83 seconds). PR #5 subsequently merged;
+all **11 jobs** passed for main commit
+`291453e016211f51b23cf7406915592e87cc322a` in
+[run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652),
+including Python regressions and the aggregate required check. See
+[TEST_RESULTS](../05-testing/TEST_RESULTS.md) for executed evidence and earlier
+failures; the later BUG-035 hosted passes are recorded separately above.
 The approach follows AnyIO's
 [cancellation and bounded-finalization guidance](https://anyio.readthedocs.io/en/stable/cancellation.html).
-This Python parity/rollback repair is separate from the already-deployed Rust
-v10 image; no additional production release is implied.
+The Python repair remains parity/rollback coverage. The frontend dependency
+updates from `291453e0` are now deployed in **Fly v11**, whose serving backend
+is still Rust. The [v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md)
+tracks the separate production data and live acceptance status; the earlier
+v10 record remains unchanged history. Offline cold-start, 3D mascot changes and
+question-bank synchronization are not included in this release.
 
 ## Historical register — 2026-11-10
 

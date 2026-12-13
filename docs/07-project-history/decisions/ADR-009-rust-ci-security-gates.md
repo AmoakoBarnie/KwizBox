@@ -116,19 +116,25 @@ The narrow fix does not change scoring, persisted challenge results or the
 Rust production duel protocol. Both deterministic regressions fail against the
 original cleanup (2 failed in 0.96 seconds) and pass with the repair (2 passed
 in 0.88 seconds). All 21 Python tests pass locally in 2.83 seconds on Python
-3.12.16 using the workflow's bounded pytest command. The complete hosted rerun
-remains pending in TEST_RESULTS.
+3.12.16 using the workflow's bounded pytest command. PR #5 subsequently merged;
+all **11 hosted jobs** passed for main commit
+`291453e016211f51b23cf7406915592e87cc322a` in
+[run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652),
+including Python regressions and the aggregate required check. The earlier
+blocked run remains historical evidence of the defect.
 
 ## Evidence and release limits
 
 See [CI implementation](../../05-testing/RUST_CI_IMPLEMENTATION.md),
 [executed tests](../../05-testing/TEST_RESULTS.md),
 [dependency register](../../04-development/DEPENDENCY_REGISTER.md), and
-[release checkpoint](../../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+[v10 release checkpoint](../../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
 
 No production question-bank synchronization, new-volume seeding, challenge
-snapshot policy, offline cold-start support or physical-device acceptance is
-introduced here. The earlier Fly Machines API access interruption was resolved
-before the completed v10 release. PR #5 remains a separate source and CI change;
-deploying its dependency updates requires a subsequent release with its own
-production backup and acceptance evidence.
+snapshot policy, offline cold-start support, 3D mascot change or physical-device
+acceptance is introduced here. The earlier Fly Machines API access interruption
+was resolved before the completed v10 release. PR #5's later dependency image
+from `291453e0` was deployed as **Fly v11**, retaining the existing Machine and volume.
+The [v11 release record](../../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md)
+tracks its separate production data and live acceptance status. The Python
+repairs remain parity/rollback coverage; the deployed backend is still Rust.

@@ -196,3 +196,35 @@
   following documentation commit was tested. BUG-035 is source/CI verified
   in draft PR #6, with merge/release pending. Physical Android/iOS acceptance
   is unrun; no merge/deploy authorization or production operation, v10 unchanged.
+
+## 2026-12-13 — authorized main update deployed as v11
+
+- Owner instruction: “Update live”. Selected merged main `291453e0`, preserving the independently completed v10 release and leaving draft offline PR #6 separate.
+- Restored temporary deployment tooling from checksum-verified official releases and reused the already-authorized Fly account session. No new sign-in question, billing change or network-policy bypass was required.
+- All 11 exact-main CI jobs passed in run 49111491652. Downloaded and independently verified the exported tested image, pushed its unchanged OCI index to the app's existing Fly registry and verified immutable index/platform/config read-back.
+- Captured the actual v10 baseline, created a fresh consistent production backup and verified local restoration before rollout. Deployed the exact index through `fly-rust.toml` to the existing Machine and volume; CLI exited 0 and Fly v11 completed with passing health.
+- Before browser QA, fresh pre/post snapshots were byte-identical and all rows in 14 tables plus all 54 schema objects were unchanged. Integrity and foreign-key checks passed. No question content or schema synchronization occurred.
+- All 15 public HTTP checks passed. A new QA guest completed a nine-question quiz for 297 points, 9/9 correct and best answer streak 9; sharing, result reload, signup-form navigation, Profile/2D fallback and logout through reload passed. One guest/result remains; no registered account was created.
+- Updated current status, handoff, changelog, bug/CI/dependency documentation and append-only evidence. The v10 record remains historical; the current record is `docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md`. Offline, new 3D behavior, Android publication and question-bank synchronization remain separate work.
+
+## 2026-12-13 — reconcile BUG-035 draft with the separately deployed v11 record
+
+- Final draft head `9528557f7ed751dffd096e3e2010f1d137399e01` passed all 11
+  jobs in [run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528),
+  test merge `d508aa7a22f3f546512e6bff316c7d2b3bdc9b0f`. Offline browser
+  9/9, auth races 7/7 and Rust 173 passed. The verified image is
+  `sha256:3e2f18053403d5e3e6eb04873ee61b7e11313fb103ed6299245b0c511ce14aee`,
+  [artifact 16677349540](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528/artifacts/16677349540).
+- Main advanced to documentation-only commit
+  `b003e811f8cee49d753ba04bb1823c9a25a7b99b`, recording the independently
+  authorized v11 deployment from `291453e0`. Preserve its full production
+  backup, restoration, data-preservation and acceptance history alongside all
+  BUG-035 local, failed-CI and successful-CI entries. V11 supersedes older
+  current-v10 statements; the historical entries are not rewritten.
+- Integrating this main update into the draft branch changes documentation
+  only; application source, tests and workflow remain unchanged. The new
+  combined candidate still needs its own hosted CI result and source identity.
+  The preceding pass and image must not be relabeled as that new candidate.
+- No BUG-035 merge into main, deployment or production operation was performed
+  by this reconciliation. Publication approval remains distinct from merge and
+  release authority; explicit owner approval is still required for those steps.

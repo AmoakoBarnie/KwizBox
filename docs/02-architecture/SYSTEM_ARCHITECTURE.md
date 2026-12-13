@@ -2,21 +2,16 @@
 
 > **Current-state correction — 2026-12-13:** Production uses Rust/Axum/SQLx;
 > Python remains the parity/rollback implementation. The browser uses HttpOnly
-> sessions. PR #4 added immutable normal quiz attempts and repaired the audited
-> page, account, scoring and static-serving defects, with Rust/browser tests;
-> those changes are live in v10, from source `8fe10643`, since 2026-12-13
-> 12:14:18 UTC. The [release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md)
-> records backup, preservation and live acceptance evidence. The additional
-> CI/security and dependency work in PR #5 is not deployed; it is described in
-> [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md).
-> See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
-> and [current evidence](../05-testing/TEST_RESULTS.md). BUG-035 now has an
-> public-shell candidate from main `291453e`, published with owner approval in
-> [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6). First CI failed
-> on no-pack recovery navigation after core offline/auth/image checks passed;
-> the route correction requires a full rerun. Merge/deployment remain unauthorized. The live v10 worker-removal
-> behavior remains unchanged until a separately authorized release. Older
-> Python-era sections below are historical where they conflict with current code.
+> sessions. The [v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md)
+> identifies deployed source `291453e`, retaining PR #4's gameplay/auth repairs
+> and adding PR #5's frontend dependency updates. The v10 checkpoint remains
+> historical release evidence. BUG-035 is separate in owner-approved
+> [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6): head `9528557`
+> passed all 11 jobs in run `49119053528`, including offline browser 9/9.
+> The branch now reconciles current main `b003e811`, a documentation-only
+> release-record update; require the PR's checks on the combined revision.
+> BUG-035 merge/deployment remain unauthorized. V11 excludes this worker change.
+> Older Python-era sections below are historical where they conflict with code.
 
 
 > Part of `docs/02-architecture/`. The **as-built** architecture, verified

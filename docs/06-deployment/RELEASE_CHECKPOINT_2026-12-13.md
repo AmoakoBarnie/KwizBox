@@ -1,6 +1,9 @@
 # December 13 repair release — deployed and verified
 
-**KwizBox release v10 is live at <https://kwizbox-gh.fly.dev/>.** The coordinated
+> **Historical v10 record.** The subsequent current release is
+> [v11](RELEASE_2026-12-13_CI_SECURITY.md); the completed evidence below is retained.
+
+**KwizBox release v10 was deployed to <https://kwizbox-gh.fly.dev/>.** The coordinated
 frontend/Rust repair release was deployed on December 13, 2026. Fly recorded the
 release as complete and its health check passing at **12:14:18 UTC**. Public
 HTTP acceptance and a live guest browser journey subsequently passed.

@@ -7,9 +7,13 @@
   is source/CI verified: all 11 jobs passed in run `49118239870`, including
   offline browser 9/9. Merge/release and physical-device acceptance are pending;
   merge and deployment remain unauthorized. This decision does not claim deployment.
-- **Baseline:** current `main` at
+- **Initial baseline:** `main` at
   `291453e016211f51b23cf7406915592e87cc322a`; local branch
   `fix/bug-035-secure-offline-start`.
+- **Main reconciliation:** `b003e811f8cee49d753ba04bb1823c9a25a7b99b` records
+  the separate v11 release without application/test/workflow changes. Draft
+  head `9528557` passed all 11 jobs in `49119053528` before reconciliation;
+  require current PR checks on the combined revision. V11 excludes BUG-035.
 - **Scope:** web app-shell installation and lifecycle, offline authentication
   presentation, and regression coverage. No database schema, official scoring
   contract, dependency version or production deployment changes.

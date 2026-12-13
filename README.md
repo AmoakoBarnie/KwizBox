@@ -1,17 +1,35 @@
 # KwizBox
 
 Fun, curriculum-aligned STEM trivia for Ghanaian learners — Primary 4 / B4 through
-JHS 3 / B9, plus senior levels S1–S3 and SHS 1–3. NaCCA-aligned. 7,922 questions
-across 16 subjects. Built foundation-first: backend + question bank verified before the UI.
+JHS 3 / B9, plus senior levels S1–S3 and SHS 1–3. NaCCA-aligned. The verified v11
+production snapshot contains 7,890 question rows. Built foundation-first:
+backend + question bank verified before the UI.
 
 > **Working repository:** `/media/stephen/FILES/My Projects/KwizBox` ·
 > **Remote:** `github.com/AmoakoBarnie/KwizBox` (branch `main`)
 >
 > **Live:** <https://kwizbox-gh.fly.dev> — Fly.io, Johannesburg (`jnb`),
-> release **v10 deployed 2026-12-13** on the existing single Machine and
+> release **v11 deployed 2026-12-13** on the existing single Machine and
 > persistent SQLite volume.
 
-> **December 13 repairs are live in v10:**
+> **Latest release — CI and dependency security update:** merged
+> [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5), source `291453e0`,
+> passed all **11 jobs** in the [exact-main CI run](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652).
+> Fly release v11 completed with passing health at **13:53:58.857 UTC**.
+> A fresh production backup and local restoration passed before rollout.
+> Post-deployment preservation passed for all **14 application tables and
+> 54 schema objects**, and **15/15 public HTTP checks passed**. The live
+> guest browser journey also passed: nine questions, 9/9 correct and 297 points;
+> sharing, result reload, signup-form navigation, Profile and logout through
+> reload worked. One QA guest and its result remain; no registered account was
+> created. See the
+> [v11 release record](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md)
+> for the bounded acceptance evidence. This update ships frontend dependency,
+> router and build-security changes; the Rust binaries, schema, question content
+> and mascot application code are unchanged. The separate offline-startup
+> work in PR #6 is not included in this image.
+
+> **Earlier December 13 gameplay release — v10 baseline:**
 > [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4) contains the gameplay,
 > account, routing and Rust integrity repairs. All five
 > [CI jobs passed](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581)
@@ -38,14 +56,16 @@ comparisons, dependency audits, workflow lint and an aggregate
 `kwizbox-ci-required` check. See the
 [implemented CI guide](docs/05-testing/RUST_CI_IMPLEMENTATION.md) and
 [executed evidence](docs/05-testing/TEST_RESULTS.md). Local mutating smoke tests
-accept disposable loopback services only. These newer changes are tracked in
-[PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) and are **not yet deployed**.
-The live v10 release above serves source `8fe10643`; its completed backup,
-deployment and acceptance evidence is separate from the PR #5 candidate.
+accept disposable loopback services only. [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5)
+is merged and its exact-main source `291453e0` is deployed in **v11**. All
+11 jobs passed, including dependency scans, real browser/Rust integration and
+the actual production-image gate. The retained Python auth/dependency and duel
+repairs support parity/CI; the serving backend remains Rust. V10's earlier
+`8fe10643` backup and acceptance evidence remains a separate historical record.
 
 ## Offline cold-start candidate — BUG-035
 
-The isolated `fix/bug-035-secure-offline-start` branch starts from current main
+The isolated `fix/bug-035-secure-offline-start` branch started from then-current main
 `291453e` and implements a public app-shell worker, exact Rust static serving,
 offline account presentation and regression tests. It preserves downloaded
 practice and the server-issued official scoring contract. After owner approval
@@ -54,9 +74,13 @@ for publication, the reviewed tree was published as `544ac4c` in
 Implementation/test head `2c4cc788` passed **all 11 CI jobs** in
 [run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870),
 including the **9/9** real offline browser scenarios and required aggregate.
-BUG-035 is source/CI verified on the draft branch, with merge/release pending.
-**Merge and deployment remain unauthorized.** The live v10 evidence above
-remains unchanged.
+Documentation head `9528557f` also passed all 11 jobs in
+[run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528),
+including offline browser 9/9 and auth races 7/7. The branch now integrates
+main `b003e811`, which records the separately completed v11 release without
+changing application/test/workflow code. **The reconciled candidate requires
+fresh CI; BUG-035 merge and deployment remain unauthorized.** Production v11
+does not include this offline-shell change.
 
 The worker installs only final build resources with integrity checks, leaves
 auth/quiz/admin APIs on the network, and waits for old tabs to close before an
@@ -89,18 +113,20 @@ verification rules, feature workflow, security rules). Then:
 | `docs/05-testing/` | Test strategy, results evidence log, bug tracker |
 | `docs/06-deployment/` | Deployment, environment setup, backup & recovery |
 | `docs/07-project-history/` | Decision log, ADRs (`decisions/`), lessons learned |
-| `backend/` · `backend-rust/` · `frontend/` · `scripts/` · `models/` | FastAPI API (parity/rollback) · Rust/Axum API (production) · React PWA + Android · question tooling · 3D mascot library |
+| `backend/` · `backend-rust/` · `frontend/` · `scripts/` · `models/` | FastAPI API (parity/rollback) · Rust/Axum API (production) · React web + Android · question tooling · 3D mascot library |
 
 ## Stack
 
-- **Frontend:** React + Vite. This candidate uses a small local build plugin for
-  the public PWA shell; it adds no package dependency and does not restore the
-  removed `vite-plugin-pwa` package. Mobile-first, low-data.
+- **Frontend:** React 18 + Vite 6.4.6 + React Router 7.18.7. Mobile-first, low-data.
+  The BUG-035 draft candidate uses a small local build plugin for the public PWA
+  shell; it adds no dependency and does not restore `vite-plugin-pwa`. This
+  offline cold-start change is not included in production v11.
 - **Backend:** Rust (Axum + SQLx) in production; the FastAPI implementation is retained for parity/differential tests and rollback. JWT auth (registered + guest).
 - **Hosting:** Fly.io Machines (`kwizbox-gh`, region `jnb`) — multi-stage Docker image, the Rust backend serves the same-origin Vite build, SQLite on a 1 GB persistent volume mounted at `/data`.
-- **Content:** 7,922 questions across 16 subjects, tagged by
-  class (B4–B9) · subject · strand/topic · difficulty, each with a 1–4 sentence
-  explanation. 7,710 + 180 from PR #2 (imported 2026-11-10).
+- **Content:** v11 preserved all **7,890 production question rows**, tagged by
+  class · subject · strand/topic · difficulty. Historical local content-QA
+  counts describe a different working bank; this release did not synchronize
+  or reseed it into production. See the release record for the verified snapshot.
 
 ## Layout
 ```
@@ -180,12 +206,12 @@ MY APP/
 │   │       ├── Profile.jsx  # User progress, badges, stats, mastery
 │   │       └── Admin.jsx    # Admin dashboard (questions, users, settings, audit)
 │   ├── public/              # favicon.svg, icon-192.png, icon-512.png (PWA icons)
-│   ├── dist/                # Build output (sw.js, manifest, built JS/CSS)
+│   ├── dist/                # HTML, built JS/CSS, static assets; candidate adds sw.js/manifest
 │   ├── tests/               # Playwright e2e + unit checks
 │   ├── vite.config.js       # Vite: port 5173, per-route proxy + WebSocket /ws
 │   ├── .env.development     # VITE_API_URL= (empty → same-origin proxy, cookie-safe)
 │   ├── index.html           # Entry HTML
-│   └── package.json         # React 18, React Router 6, Framer Motion 13, React Confetti 6
+│   └── package.json         # React 18, React Router 7, Framer Motion 13, React Confetti 6
 ├── scripts/                 # Question parsers, generators, importers, vetters
 ├── models/                  # 3D mascot source library (masters + clips + renders)
 │   ├── models/              # 4 canonical rigged masters (.glb)
@@ -298,7 +324,8 @@ Guest mode: any nickname + class level → temporary session (device-only storag
 - Web candidate: after an online visit installs the complete public shell and
   the chooser reports offline reopening ready, the intended flow is to reopen
   and use a saved pack without a connection. Hosted browser acceptance passed
-  on `2c4cc788`; release is pending and live v10 retains the old limitation.
+  on `9528557f`; the latest-main reconciliation needs CI, release is pending,
+  and live v11 retains the old limitation.
 - The shell never supplies cached auth/API responses or uploads practice scores.
   Reconnection revalidates the HttpOnly session with the server. Storage eviction
   or clearing browser data can remove offline availability; a connected startup
@@ -395,8 +422,9 @@ See `models/README.md` for the full rig contract and how to regenerate.
 - Confetti celebration on quiz completion
 - Smooth page transitions (Framer Motion, spring physics)
 - Mobile-first responsive (works on phones)
-- Public-shell PWA worker and readiness/update messages are CI verified in the
-  BUG-035 draft candidate; merge/release and physical-device acceptance are pending.
+- Public-shell PWA worker and readiness/update messages passed CI on BUG-035
+  draft head `9528557f`; latest-main reconciliation CI, merge/release and
+  physical-device acceptance are pending.
   Native builds continue using their bundled shell.
 - Accessibility: focus-visible rings, skip-nav link, reduced-motion support
 

@@ -3,6 +3,10 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
+**Current live release: v11**, source `291453e0`. It retains the v10 gameplay
+repairs and ships the merged frontend dependency updates. See the
+[v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+
 ## Open
 
 | ID | Sev | Status | Issue |
@@ -63,7 +67,7 @@ executed evidence is append-only in [TEST_RESULTS.md](TEST_RESULTS.md).
 | BUG-032 | P2 | Deployed v10; CI verified | Timer freezes at selection and resets for the next question. Browser regression. |
 | BUG-033 | P2 | Deployed v10; CI verified | Valid curriculum topic/subtopic deep links survive loading. Browser and helper regressions. |
 | BUG-034 | P2 | Deployed v10; CI verified | Offline practice uses shared half-even scoring vectors. Node tests; full offline cold-start is a separate open item. |
-| BUG-035 | P2 | **Source fixed; CI verified in draft PR #6; merge/release pending** | Head `2c4cc788` passed all 11 jobs in run `49118239870`, including offline browser 9/9, auth-race 7/7, existing real Rust browser 4/4, Rust 173, Node 42 and actual-image checks. No-pack recovery is corrected; legacy migration passes connected activation/readiness and scoped cleanup followed by full offline browser restart. The two earlier failed runs remain recorded; the immediate waiting-to-offline failure's exact cause is unproven and outside the ready-state guarantee. Merge/deployment remain unauthorized; physical Android/iOS acceptance unrun; v10 unchanged. [Guide](BUG_035_OFFLINE_IMPLEMENTATION.md), [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md), [evidence](TEST_RESULTS.md). |
+| BUG-035 | P2 | **Source fixed; CI verified in draft PR #6; merge/release pending** | Head `9528557` passed all 11 jobs in [run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528), including offline browser 9/9, auth-race 7/7, Rust 173, Node 42 and actual-image checks. No-pack recovery is corrected; legacy migration verifies connected readiness followed by full offline restart. The earlier immediate waiting-to-offline failure remains unexplained. The draft now reconciles main `b003e811` documentation; require its current checks. V11 excludes BUG-035. Merge/deployment remain unauthorized; physical-device acceptance is unrun. [Guide](BUG_035_OFFLINE_IMPLEMENTATION.md), [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md), [evidence](TEST_RESULTS.md). |
 | BUG-036 | P1 | Deployed v10; CI verified | WebGL 2 capability detection, lazy renderer and local boundary retain the 2D mascot and usable homepage. Fresh/reload/late-renderer-failure browser checks. |
 | BUG-037 | P1 | Deployed v10; CI verified | Bare quiz/admin pages serve the SPA; unknown API descendants keep JSON 404. Rust HTTP and built-app browser checks. |
 | BUG-038 | P1 | Deployed v10; CI verified | Logout calls the server, revokes the credential, expires the cookie, and reports failures before clearing identity. Real-cookie reload and mocked failure/retry checks. |
@@ -131,18 +135,20 @@ Release notes and migration/compatibility details:
 
 ## 2026-12-13 — CI and dependency repairs
 
-These repairs are in [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5).
-Their executed checks use disposable services and fixtures. The deployed v10
-image is from source `8fe10643` and does not contain these additional CI and
-dependency changes. BUG-057 and BUG-058 above remain the open UI wording issues
-observed during v10 acceptance.
+[PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) is merged as
+`291453e0`; [all 11 exact-main CI jobs passed](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652).
+Its production frontend dependency changes are deployed in v11. The Rust
+binaries and schema remain unchanged; Python changes apply to the retained
+parity/rollback implementation. CI checks use disposable services and fixtures;
+actual v11 data, public HTTP and browser acceptance are recorded separately.
+BUG-057 and BUG-058 remain the existing open UI wording follow-ups.
 
 | ID | Sev | Status | Finding and repair |
 |---|---|---|---|
-| BUG-059 | P2 | Source fixed; isolated smoke verified | The Node cookie jar interpreted cookie attributes as values, repeated a rate-limit burst and allowed production URLs. Parse separate Set-Cookie fields, send only name/value, verify each login/register/guest response, redact diagnostics, bound bursts and refuse non-loopback targets. Both backend smoke runs pass 37/37; invalid target regression checks run before HTTP. |
-| BUG-060 | P1 | Source fixed; disposable differential verified | Historical differential comparisons could accept matching error responses, ignore extra keys and miss valid populated content; process cleanup was incomplete and normal submit had no Rust attempt. Require positive statuses/known fixtures, symmetric comparison, issued capability/order, known grade and stored totals; use disposable DBs and bounded cleanup. Fourteen live-service checks and eight harness failure-path tests pass. |
-| BUG-061 | P1 | Dependency repairs implemented; audits clean | Existing Python/frontend dependencies had published advisories and CI did not scan all three ecosystems. Apply patched compatible packages, PyJWT token library replacement, narrowly tested Capacitor CLI adapters, and remove an unused PWA build dependency. Current Rust/npm/Python audits report zero known vulnerabilities. Full browser/image validation remains recorded separately in TEST_RESULTS. |
-| BUG-062 | P1 | Fixed in source; deterministic regressions verified; hosted result in PR #5 | Python duel disconnect cleanup could be cancelled before it sent departure/presence notifications, leaving the surviving TestClient socket waiting indefinitely. The regression job hung in [run 49109939735](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109939735) although nine other jobs passed; a previous 19-test pass did not expose the race. Keep synchronous room removal, shield only awaited notification cleanup with a one-second deadline, and propagate cancellation afterwards. Pin the already-resolved `anyio==4.16.0` directly. Both new deterministic cancelled-disconnect/stalled-peer tests fail before the fix and pass afterwards; all 21 Python tests pass locally in 2.83 seconds. CI adds stack diagnostics and a bounded pytest deadline. This affects the retained Python parity/rollback runtime and does not change the serving v10 Rust image. |
+| BUG-059 | P2 | Resolved in main; CI verified | The Node cookie jar interpreted cookie attributes as values, repeated a rate-limit burst and allowed production URLs. Parse separate Set-Cookie fields, send only name/value, verify each login/register/guest response, redact diagnostics, bound bursts and refuse non-loopback targets. Both backend smoke runs pass 37/37; invalid target regression checks run before HTTP. |
+| BUG-060 | P1 | Resolved in main; CI verified | Historical differential comparisons could accept matching error responses, ignore extra keys and miss valid populated content; process cleanup was incomplete and normal submit had no Rust attempt. Require positive statuses/known fixtures, symmetric comparison, issued capability/order, known grade and stored totals; use disposable DBs and bounded cleanup. Fourteen live-service checks and eight harness failure-path tests pass. |
+| BUG-061 | P1 | Frontend deployed v11; CI audits passed | Existing Python/frontend dependencies had published advisories and CI did not scan all three ecosystems. Apply patched compatible packages, PyJWT token library replacement, narrowly tested Capacitor CLI adapters, and remove an unused PWA build dependency. Rust/npm/Python audits reported zero findings in the recorded exact-main run. Full browser/image validation remains recorded separately in TEST_RESULTS. |
+| BUG-062 | P1 | Resolved in main; hosted Python regressions passed | Python duel disconnect cleanup could be cancelled before it sent departure/presence notifications, leaving the surviving TestClient socket waiting indefinitely. The regression job hung in [run 49109939735](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109939735) although nine other jobs passed; a previous 19-test pass did not expose the race. Keep synchronous room removal, shield only awaited notification cleanup with a one-second deadline, and propagate cancellation afterwards. Pin the already-resolved `anyio==4.16.0` directly. Both new deterministic cancelled-disconnect/stalled-peer tests fail before the fix and pass afterwards; all 21 Python tests pass locally in 2.83 seconds. CI adds stack diagnostics and a bounded pytest deadline. This affects the retained Python parity/rollback runtime. The serving Rust binary is identical in v10 and v11; the exact-main hosted Python job passed in run 49111491652. |
 
 The CI package's tracked-production-seed premise is superseded by the current
 Rust image contract. The image tests use synthetic data and do not establish

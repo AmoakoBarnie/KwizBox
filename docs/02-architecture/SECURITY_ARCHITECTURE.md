@@ -1,19 +1,19 @@
 # SECURITY_ARCHITECTURE.md
 
 > **Current-state qualification — 2026-12-13:** The historical controls below
-> describe the Python baseline. The v10 Rust release includes controls and tests
+> describe the Python baseline. The Rust release includes controls and tests
 > for active/revoked auth, cookie logout, transaction-bound quiz attempts,
 > complete challenge answer sets, static containment and middleware coverage.
 > [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md) records actual local HTTP and
 > browser execution; [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
-> explains the new attempt boundary. PR #4's coordinated frontend/Rust repairs
-> are live in v10, from source `8fe10643`, since 2026-12-13 12:14:18 UTC. The
-> [release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md) records
-> the real backup, data-preservation comparison and bounded live acceptance.
-> [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md) adds
-> enforced test-job aggregation and dependency scans in PR #5; those additional
-> CI and dependency changes are not part of the deployed v10 image. No
-> production path exploitation, secret read or data breach was demonstrated.
+> explains the attempt boundary. The [v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md)
+> identifies source `291453e`, retaining PR #4's controls and deploying PR #5's
+> frontend dependency updates. V10 remains a separate historical checkpoint.
+> [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md)
+> documents required aggregation and dependency scans. BUG-035 is excluded from
+> that release; its draft passed all 11 jobs at `9528557` and now reconciles the
+> documentation-only main update `b003e811`. Require CI on the combined revision.
+> No production path exploitation, secret read or data breach was demonstrated.
 
 
 > Part of `docs/02-architecture/`. As-built security controls, verified
@@ -33,7 +33,7 @@ run `49118239870`, including 9/9 offline browser cases. Migration acceptance
 checks connected activation/readiness before a full offline restart; the earlier
 immediate waiting-to-offline failure's exact cause remains unproven. **Source/CI
 is verified; merge/deployment remain unauthorized and physical-device acceptance unrun.**
-Publication does not replace or extend the live v10
+Publication does not replace or extend the separate v11
 evidence above. The historical Python controls below remain dated baseline information.
 
 | Risk | Candidate control and limit |

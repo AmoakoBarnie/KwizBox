@@ -102,4 +102,6 @@ unavailable and its download returned HTTP 403; Docker was unavailable too.
 The later hosted browser and actual-image passes are separate evidence under
 the ready-state contract, preserving those original limits and both failed runs.
 Physical Android/iOS acceptance remains unrun. No merge or deployment is
-authorized; the previously recorded live v10 web limitation still applies.
+authorized; the separately recorded v11 release also excludes BUG-035 and
+retains the web cold-start limitation. Main's `b003e811` documentation update
+is reconciled into this draft; use current PR checks for the combined revision.
