@@ -159,3 +159,18 @@ release for them was begun as part of this completed deployment.
 - The concurrent release allocated BUG-057/058 to two open UI wording issues.
   Preserve those IDs; CI cookie, differential and dependency findings use
   BUG-059/060/061 respectively after reconciliation.
+
+## 2026-12-13 — Python WebSocket cancellation discovered by CI
+
+- A previous passing run does not establish that asynchronous teardown is
+  race-free. The retained Python duel suite later stalled; a bounded scheduling
+  probe reproduced cancellation interrupting departure notifications while a
+  surviving socket waited. The captured stack was local, not a hosted trace.
+- AnyIO cancellation is applied at each await. Remove room state synchronously,
+  shield only final peer notifications with a finite one-second budget, and
+  propagate cancellation afterwards. An unbounded shield could trade lost
+  notifications for an unbounded shutdown, so both behaviors have regressions.
+- Both new cases failed before the application fix and passed afterwards;
+  all original tests remain and the complete Python suite is now 21/21 locally.
+  CI prints test names, dumps stacks after 30 seconds and enforces a process
+  deadline. A timeout remains a failed required job; do not turn it into a pass.

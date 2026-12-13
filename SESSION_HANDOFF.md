@@ -2,7 +2,7 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security changes under validation, not deployed)
+> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security implementation, newer changes not deployed)
 
 ## Read first
 
@@ -13,6 +13,7 @@
 - Owner instruction: “I mean use what you write to fix everything.” Implement the earlier CI proposal against current source, rather than returning another archive.
 - Starting main was `0cbcef288d784fcad2044809e3719dbeeeee8c22`; working branch is `fix/rust-ci-hardening-2026-12-13`. The old package targeted `ae0c9aa` and must not overwrite the newer PR #4 coverage or restore an unused production-seed COPY.
 - Repository implementation is [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5). Local Rust validation completed with 169 tests passed, 0 failed/ignored, and both binary builds. The first hosted run passed the browser and actual-image checks and all dependency scans, but failed ShellCheck. The follow-up fixes those shell statements, explicitly requires ShellCheck and updates all four pinned Actions to native Node 24 versions. Use the latest PR checks for final acceptance; do not treat the initial run as fully passing.
+- The second hosted run passed nine independent jobs but stalled in Python pytest. A bounded scheduling probe reproduced cancellation dropping a duel departure notification. BUG-062 repairs awaited finalization with a one-second shielded deadline after synchronous state removal and retains cancellation propagation. New deterministic cancellation/stalled-peer tests supplement the original suite. CI prints test names, dumps stacks after 30 seconds and fails a test process exceeding 120 seconds (10-second kill grace); the stalled run is not a pass.
 - Current workflow preserves frontend helpers/browser journeys, Rust routes/built-app browser integration, actual-image verification/export and Python smoke. New jobs cover shared-contract differential checks, Python regressions, all three dependency ecosystems, Actionlint and an always-run aggregate. Actions/scanner artifacts are pinned; builds use Node 24.
 - Node auth smoke now parses cookies correctly, bounds rate probes, omits JWT fields/credential diagnostics and refuses non-loopback URLs. Historical public smoke commands were corrected; do not run account-creating/rate-exhausting tests against the live site.
 - The differential harness uses the real Rust attempt capability and issued order, verifies known grade/account totals, rejects matching error responses and checks Python/Rust user/admin HS256 credentials in both directions. It preserves intentionally different replay/ownership semantics.

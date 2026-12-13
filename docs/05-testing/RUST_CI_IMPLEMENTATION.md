@@ -101,6 +101,22 @@ process cleanup is registered immediately, and both fixed differential ports
 must be free before launch. Each process gets bounded termination and kill
 handling. Failure logs are bounded; auth smoke diagnostics omit credentials.
 
+## Cancellation and test completion
+
+The retained Python duel relay removes the disconnected socket from room state
+before notifying peers. Its awaited final notifications use a one-second
+shielded deadline, and cancellation still propagates after cleanup. This
+preserves departure/presence delivery during AnyIO task cancellation while a
+stalled peer cannot keep finalization waiting indefinitely. Deterministic
+cancellation and stalled-peer regression tests accompany the original Python
+suite. This follows [AnyIO's bounded finalization guidance](https://anyio.readthedocs.io/en/stable/cancellation.html#finalization).
+
+CI runs pytest with individual test names and `faulthandler_timeout=30`, so a
+stalled test emits thread stacks. GNU `timeout` bounds the process at 120
+seconds, followed by a 10-second termination grace period. Timeout is a failure
+of the required Python job; increasing the timeout or retrying a stalled test
+is not a substitute for resolving its cause.
+
 ## Run the checks locally
 
 Use a clean checkout and Node 24, Python 3.11 or newer, and the pinned Rust

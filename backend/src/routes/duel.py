@@ -16,12 +16,12 @@ cookie-less callers fall back to the sanitised `nickname` query parameter.
 """
 from __future__ import annotations
 
-import asyncio
 import json
 import re
 from collections import defaultdict
 from typing import Any
 
+import anyio
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from ..auth import decode_token
@@ -37,6 +37,7 @@ _next_id = 0
 MAX_PLAYERS_PER_ROOM = 32
 MAX_MESSAGE_BYTES = 4096
 NICKNAME_MAX = 24
+DISCONNECT_BROADCAST_TIMEOUT = 1.0
 _CODE_RE = re.compile(r"^[A-Z0-9]{4,8}$")
 _BAD_NICK_RE = re.compile(r"[^\w\s.\-']", re.UNICODE)
 
@@ -249,9 +250,9 @@ async def duel_room(websocket: WebSocket, code: str):
             # Unknown message types are ignored — this is not a chat server.
     except WebSocketDisconnect:
         pass
-    except (RuntimeError, asyncio.CancelledError):
-        # RuntimeError: sending after the client vanished. Everything else is
-        # expected teardown; the room cleanup below still runs.
+    except RuntimeError:
+        # Sending after the client vanished is expected teardown. Cancellation
+        # stays uncaught so it propagates after the shielded cleanup below.
         pass
     finally:
         _rooms[room_code].pop(player_id, None)
@@ -265,11 +266,14 @@ async def duel_room(websocket: WebSocket, code: str):
                 player["nickname"] == nickname
                 for player in _rooms[room_code].values()
             )
-            if not still_present:
-                await _broadcast(room_code, {"type": "left", "nickname": nickname})
-            await _broadcast(room_code, {
-                "type": "presence",
-                "code": room_code,
-                "players": _players(room_code),
-                "count": len(_players(room_code)),
-            })
+            # A cancelled handler must finish notifying surviving sockets.
+            # Bound this shield so a stalled peer cannot hold teardown open.
+            with anyio.move_on_after(DISCONNECT_BROADCAST_TIMEOUT, shield=True):
+                if not still_present:
+                    await _broadcast(room_code, {"type": "left", "nickname": nickname})
+                await _broadcast(room_code, {
+                    "type": "presence",
+                    "code": room_code,
+                    "players": _players(room_code),
+                    "count": len(_players(room_code)),
+                })

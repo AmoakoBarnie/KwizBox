@@ -1,7 +1,7 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security changes under validation, not deployed)
+> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security implementation, newer changes not deployed)
 
 ## Current CI and security work — 2026-12-13
 
@@ -33,6 +33,14 @@ absent. Those statements are corrected, ShellCheck is now explicitly required,
 and SHA-pinned Actions use their native Node 24 runtime. Read PR #5's latest
 checks for the complete candidate result; the failed initial lint run is
 preserved in the evidence log rather than counted as a successful pipeline.
+
+The next hosted run exposed an intermittent Python duel disconnect race:
+AnyIO cancellation could interrupt awaited departure notifications and leave a
+surviving test socket waiting indefinitely. BUG-062 adds deadline-bounded,
+shielded final notifications and propagates cancellation after cleanup. The
+Python CI step now prints individual test names and a 30-second thread dump,
+with a 120-second process deadline and a 10-second forced-exit grace period.
+Deterministic cancellation and stalled-peer regressions join the original suite.
 
 **Production is already running v10 from source `8fe10643`.** The separate
 authorized release session resolved the earlier Machines API access block and

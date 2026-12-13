@@ -109,3 +109,10 @@
 - Main advanced to `a3b854267dd51b0c4f79944f0e3ad287829a8845` while PR #5 ran. That documentation-only commit records the separately completed v10 deployment from `8fe10643`, real backup/data preservation and public acceptance. It supersedes the blocked-release status visible when this CI session started.
 - Merged the new main history into the CI branch, preserving the complete release checkpoint and both append-only evidence streams. Corrected current status text and kept the new CI/dependency candidate distinct from v10. No production operation was performed during this CI reconciliation.
 - Preserved the release's BUG-057/058 UI wording entries and assigned the CI findings BUG-059/060/061 to remove duplicate IDs. The full pipeline must validate the reconciled head before merge; production source and application code on the incoming main commit were unchanged.
+
+## 2026-12-13 — fix the Python cancellation race exposed by the new gate
+
+- Run 49109939735 passed nine independent jobs, including the corrected hosted lint, all dependency audits, full Rust/browser checks and actual image verification. Python pytest stalled; its earlier run had completed in 2.05 seconds. No full-pipeline pass or merge was claimed.
+- A bounded local probe reproduced a cancelled duel departure broadcast and a surviving socket blocked waiting for it. Added two deterministic regression cases; both failed against old code and both passed after the fix. The complete suite passed 21/21 in 2.83 seconds using the exact new CI timeout/diagnostic invocation.
+- BUG-062 shields only final left/presence notifications with a one-second deadline after synchronous room removal, and preserves cancellation propagation. Declared already-resolved AnyIO 4.16.0 directly. Independent review found no blocker.
+- Added verbose pytest names, a 30-second faulthandler dump and a 120-second process deadline with 10-second kill grace. No test was skipped, retried or weakened to obtain success. The updated candidate still requires every GitHub job before merge; production remains the separately recorded v10 release.

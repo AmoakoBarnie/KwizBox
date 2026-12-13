@@ -192,7 +192,8 @@ jobs:
           JWT_SECRET="$(openssl rand -hex 32)"
           ADMIN_PASSWORD="$(openssl rand -hex 24)"
           export JWT_SECRET ADMIN_PASSWORD
-          ./venv/bin/python -m pytest -q tests
+          timeout --signal=TERM --kill-after=10s 120s \
+            ./venv/bin/python -m pytest -vv -o faulthandler_timeout=30 tests
       - name: Verify Python cookie auth with disposable SQLite
         run: |
           set -euo pipefail
