@@ -554,3 +554,18 @@ and re-verified against <https://kwizbox-gh.fly.dev> with a real browser:
 - All 8 admin tabs load; the audit log records the `Pblack` login.
 - Leaderboard **Export CSV** downloads `leaderboard-global.csv` (65 bytes).
 - Volume data survived the redeploy (same 26 test users; no re-seed).
+
+
+## 2026-12-13 — Gameplay audit repair (review branch)
+
+Base: `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`. No production database writes, deployment or live gameplay performed by this change.
+
+| Check | Outcome |
+|---|---|
+| Pure shared scoring vectors | 14/14 assertions passed in the editing JavaScript runtime using the exact helper functions emitted into quizRules.js (including Rust half-even ties). |
+| Curriculum selection vectors | 5/5 passed in the same runtime, including empty curriculum. |
+| Node repository regression tests | Added quizRules.test.js; existing offlinePractice.test.js retained; not executed in repository runtime (GitHub clone unavailable in this environment). |
+| Browser regression | Added e2e-gameplay-audit.mjs with mocked local API failure, retry, frozen timer, two-answer submit and deep-link selection; not run. |
+| Build / full suite | Not run locally; require CI and real Rust-backed browser tests before merge. |
+
+Acceptance commands from frontend/: `node --test tests/quizRules.test.js tests/offlinePractice.test.js`, `npm run build`, `node tests/e2e-gameplay-audit.mjs http://127.0.0.1:5174`, and existing `e2e-offline.mjs`, `e2e-guest.mjs`, `e2e-duel.mjs` against an isolated test instance. Run with supported Node/npm dependencies and installed Playwright Chromium. Verify no quiz check failure can change question index, point preview matches final feedback in normal and challenge modes, and offline practice is device-local. Full browser-offline cold start remains open (BUG-035); separately verify service-worker migration, auth/API bypass, asset caching, and Rust/Python rollback before implementing it.

@@ -10,6 +10,18 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — Gameplay audit repair (review pending)
+
+**Fixed in source**
+- Correct KwizBox browser title; retain selected answer and original time on a failed check, expose a retry, and prevent duplicate/automatic progression.
+- Align online point previews and offline practice with Rust scoring (including half-even rounding); challenge previews use the official base-only rule. Freeze the question timer when an answer is selected.
+- Preserve valid curriculum deep links and handle stale/failed topic loads before enabling play.
+- Clarify that browser offline practice requires the app to stay open. Offline cold-start support remains open (BUG-035); no service-worker change.
+
+**Verification**
+- Shared scoring/curriculum helper assertions passed in the editing runtime. Repository build, Node and browser regression suites pending; no production deployment.
+- See BUG-028–035 in docs/05-testing/BUG_TRACKER.md and the append-only TEST_RESULTS.md.
+
 ### 2026-12-11 — Rust backend production cutover
 
 **Added**

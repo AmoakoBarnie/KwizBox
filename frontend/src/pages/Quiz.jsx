@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
@@ -7,7 +7,8 @@ import { useDuelRoom } from '../duel.js'
 import Mascot from '../components/Mascot.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
 import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
-import { buildOfflineResult, getOfflinePack, offlineMediaUrls, offlineQuestionPoints } from '../offlinePractice.js'
+import { buildOfflineResult, getOfflinePack, offlineMediaUrls } from '../offlinePractice.js'
+import { baseQuestionPoints, questionPoints, streakMultiplier } from '../quizRules.js'
 
 const sessionSeen = new Set()
 
@@ -44,6 +45,10 @@ export default function Quiz() {
   const [combo, setCombo] = useState(1)
   const [popScore, setPopScore] = useState(null)
   const [hasSeenReveal, setHasSeenReveal] = useState(false)
+  const [checkError, setCheckError] = useState('')
+  const pendingAnswer = useRef(null)
+  const checking = useRef(false)
+  const advancing = useRef(false)
   // Challenge mode helpers: best in-quiz streak (the `streak` state resets on a
   // wrong answer, so the maximum must be tracked separately) and per-question
   // review data — the challenge submit endpoint grades server-side but returns
@@ -131,9 +136,15 @@ export default function Quiz() {
 
   useEffect(() => {
     if (!pack) return
-    setQuestionStartedAt(Date.now())
+    const start = Date.now()
+    pendingAnswer.current = null
+    checking.current = false
+    advancing.current = false
+    setQuestionStartedAt(start)
     setElapsed(0)
-    const t = setInterval(() => setElapsed((e) => e + 1), 1000)
+    const t = setInterval(() => {
+      if (!pendingAnswer.current) setElapsed(Math.max(0, Math.floor((Date.now() - start) / 1000)))
+    }, 1000)
     return () => clearInterval(t)
   }, [idx, pack])
 
@@ -178,86 +189,74 @@ export default function Quiz() {
   const answered = answers.length > idx
   const isTF = q.question_type === 'true_false' || q.options.length === 2
 
-  async function choose(i) {
-    if (locked || answered || reveal) return
-    setSelected(i)
-    click()
+  async function choose(i, retry = false) {
+    if (checking.current || advancing.current || answered || reveal) return
+    if (retry) {
+      if (!pendingAnswer.current || pendingAnswer.current.index !== i) return
+    } else {
+      if (locked || pendingAnswer.current) return
+      const seconds = questionStartedAt === null ? null : Math.max(0, (Date.now() - questionStartedAt) / 1000)
+      pendingAnswer.current = { index: i, seconds }
+      setSelected(i)
+      if (seconds !== null) setElapsed(Math.floor(seconds))
+      click()
+    }
+
+    checking.current = true
     setLocked(true)
-    if (offline) {
-      // Grade locally against the saved answer key. This is the only place the
-      // answer key is used; nothing is sent to the server.
-      const is_correct = i === q.answer_index
-      const seconds_taken = questionStartedAt ? (Date.now() - questionStartedAt) / 1000 : 0
-      const newStreak = is_correct ? streak + 1 : 0
-      const pts = is_correct ? offlineQuestionPoints(q.difficulty, seconds_taken, newStreak) : 0
-      if (is_correct) {
-        const newCombo = newStreak >= 3 ? Math.min(2, 1 + Math.floor(newStreak / 3)) : 1
-        setStreak(newStreak); setCombo(newCombo)
-        setBestStreak((b) => Math.max(b, newStreak))
-        setMascot('celebrate')
-        setReveal({ is_correct: true, correct_index: q.answer_index })
-        correct()
-        if (newStreak >= 3) streakSfx(newStreak)
-        if (newCombo > 1) comboSfx(newCombo)
-        if (pts > 0) { setPopScore({ pts, combo: newCombo }); setTimeout(() => setPopScore(null), 900) }
-      } else {
-        setStreak(0); setCombo(1)
-        setMascot('encourage')
-        setReveal({ is_correct: false, correct_index: q.answer_index })
-        wrong()
+    setCheckError('')
+    const seconds_taken = pendingAnswer.current.seconds
+    let checked
+    try {
+      checked = offline
+        ? { is_correct: i === q.answer_index, correct_index: q.answer_index, explanation: q.explanation }
+        : await api.check({ question_id: q.id, selected_index: i }, token)
+      if (typeof checked?.is_correct !== 'boolean' || !Number.isInteger(checked.correct_index)) {
+        throw new Error('Invalid answer feedback')
       }
-      setAnswers((prev) => [...prev, { question_id: q.id, selected_index: i, seconds_taken }])
-      setHasSeenReveal(true)
+    } catch {
+      // Keep the exact selection and original answer time. Neither advance nor
+      // append an answer until the read-only check succeeds.
+      setCheckError('Could not check your answer. Check your connection and retry.')
+      checking.current = false
       return
     }
-    try {
-      const { is_correct, correct_index, explanation } = await api.check({ question_id: q.id, selected_index: i }, token)
-      const pts = is_correct ? (q.difficulty === 'Hard' ? 25 : q.difficulty === 'Medium' ? 15 : 10) * combo : 0
-      if (is_correct) {
-        const newStreak = streak + 1
-        const newCombo = newStreak >= 3 ? Math.min(2, 1 + Math.floor(newStreak / 3)) : 1
-        setStreak(newStreak); setCombo(newCombo)
-        setBestStreak((b) => Math.max(b, newStreak))
-        setMascot('celebrate')
-        setReveal({ is_correct: true, correct_index })
-        correct()
-        if (newStreak >= 3) streakSfx(newStreak)
-        if (newCombo > 1) comboSfx(newCombo)
-        if (pts > 0) { setPopScore({ pts, combo: newCombo }); setTimeout(() => setPopScore(null), 900) }
-      } else {
-        setStreak(0); setCombo(1)
-        setMascot('encourage')
-        setReveal({ is_correct: false, correct_index })
-        wrong()
-      }
-      // Challenge mode: collect review data now. The challenge submit endpoint
-      // re-grades server-side but returns no per-question feedback, so the
-      // Summary review list is built from these check responses. Points use
-      // the same base rule the server grades with (10/15/25, no combo) so the
-      // review total matches the official score.
-      if (challenge) {
-        setReview((prev) => [...prev, {
-          question_id: q.id,
-          selected_index: i,
-          correct_index,
-          is_correct,
-          explanation: explanation || null,
-          question: q.question,
-          options: q.options,
-          points: is_correct ? (q.difficulty === 'Hard' ? 25 : q.difficulty === 'Medium' ? 15 : 10) : 0,
-        }])
-      }
-      const seconds_taken = questionStartedAt ? (Date.now() - questionStartedAt) / 1000 : null
-      setAnswers((prev) => [...prev, { question_id: q.id, selected_index: i, seconds_taken }])
-      setHasSeenReveal(true)
-    } catch (e) {
-      const seconds_taken = questionStartedAt ? (Date.now() - questionStartedAt) / 1000 : null
-      const nextAnswers = [...answers, { question_id: q.id, selected_index: i, seconds_taken }]
-      setAnswers(nextAnswers)
-      setLocked(false); setSelected(null); setHasSeenReveal(true)
-      if (idx === pack.length - 1) submit(nextAnswers)
-      else setIdx((cur) => cur + 1)
+
+    const { is_correct, correct_index, explanation } = checked
+    const newStreak = is_correct ? streak + 1 : 0
+    const newCombo = challenge ? 1 : streakMultiplier(newStreak)
+    const pts = is_correct
+      ? (challenge ? baseQuestionPoints(q.difficulty) : questionPoints(q.difficulty, seconds_taken, newStreak))
+      : 0
+    setStreak(newStreak)
+    setCombo(newCombo)
+    setReveal({ is_correct, correct_index })
+    if (is_correct) {
+      setBestStreak((b) => Math.max(b, newStreak))
+      setMascot('celebrate')
+      correct()
+      if (newStreak >= 3) streakSfx(newStreak)
+      if (newCombo > 1) comboSfx(newCombo)
+      if (pts > 0) { setPopScore({ pts, combo: newCombo }); setTimeout(() => setPopScore(null), 900) }
+    } else {
+      setMascot('encourage')
+      wrong()
     }
+    if (challenge) {
+      setReview((prev) => [...prev, {
+        question_id: q.id,
+        selected_index: i,
+        correct_index,
+        is_correct,
+        explanation: explanation || null,
+        question: q.question,
+        options: q.options,
+        points: pts,
+      }])
+    }
+    setAnswers((prev) => [...prev, { question_id: q.id, selected_index: i, seconds_taken }])
+    setHasSeenReveal(true)
+    checking.current = false
   }
 
   async function submit(finalAnswers) {
@@ -367,8 +366,8 @@ export default function Quiz() {
           </motion.div>
         </div>
         <span className="qcount">{idx + 1}/{pack.length}</span>
-        <span className={`q-timer${elapsed <= 6 ? ' fast' : ''}`} title="Answer fast for a speed bonus!">
-          ⏱ {elapsed}s{elapsed <= 6 ? ' ⚡' : ''}
+        <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? 'Time spent on this question' : 'Answer fast for a speed bonus!'}>
+          ⏱ {elapsed}s{!challenge && elapsed <= 12 ? ' ⚡' : ''}
         </span>
       </div>
 
@@ -605,15 +604,28 @@ export default function Quiz() {
         }
       </div>
 
+      {checkError && (
+        <div className="next-row" role="alert">
+          <p className="err">{checkError}</p>
+          <button className="btn primary" onClick={() => choose(selected, true)}>Retry answer check</button>
+        </div>
+      )}
+
       {/* Next / See results button */}
       {hasSeenReveal && (
         <motion.div className="next-row" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12, type: 'spring', stiffness: 300, damping: 16 }}>
           <motion.button
             className="btn primary big next-btn"
+            disabled={submitting}
             onClick={() => {
-              setLocked(false); setSelected(null); setReveal(null); setMascot('thinking'); setHasSeenReveal(false)
+              if (advancing.current || submitting || !answered || answers.length !== idx + 1) return
+              advancing.current = true
+              setHasSeenReveal(false)
               if (isLast) submit(answers)
-              else setIdx((cur) => cur + 1)
+              else {
+                setLocked(false); setSelected(null); setReveal(null); setMascot('thinking'); setCheckError('')
+                setIdx((cur) => cur + 1)
+              }
             }}
             whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
           >

@@ -34,6 +34,23 @@
 | BUG-004 | P3 | Open | True/False question type supported by code but 0 rows exist in the live DB (README once claimed 2); decide: seed some or document as unused capability. |
 | BUG-005 | P3 | Open | Frontend package name is legacy `ghana-stem-trivia` (cosmetic, affects nothing functional). |
 
+## 2026-12-13 — gameplay audit follow-up
+
+IDs below are new repository IDs, not the provisional numbering in the external audit. Implemented means code is on the review branch; it does not mean production deployment or browser acceptance.
+
+| ID | Sev | Status | Issue / implementation |
+|---|---|---|---|
+| BUG-028 | P3 | Implemented; release pending | Browser title KwizBoz corrected in frontend/index.html. |
+| BUG-029 | P1 | Implemented; E2E pending | Failed answer check no longer appends/advances; retry preserves selection and time, Next is guarded. |
+| BUG-030 | P1 | Implemented; E2E pending | Online point preview and offline practice share Rust-equivalent scoring; challenge uses base-only score. Server remains authoritative. |
+| BUG-031 | P2 | Implemented; E2E pending | Capture answer time before checking; exclude network/retry latency. |
+| BUG-032 | P2 | Implemented; E2E pending | Timer freezes at selection and resets on next question. |
+| BUG-033 | P2 | Implemented; E2E pending | Preserve valid requested topic/subtopic, cancel stale curriculum responses, block start until loaded, retry failures. |
+| BUG-034 | P2 | Implemented; E2E pending | Half-even rounding for offline scores; shared regression vectors. |
+| BUG-035 | P2 | Open (scope clarified) | Full web offline cold-start requires app-shell caching changes across Vite, main.jsx and Rust/Python static fallback; previous SW intercepted authentication. UI now explicitly says keep the app open. Do not enable the worker without cross-backend auth/API and airplane-mode tests. |
+
+Evidence and pending checks: [TEST_RESULTS.md](TEST_RESULTS.md).
+
 ## Constraints (not bugs — environmental facts)
 
 | ID | Topic | Fact |
