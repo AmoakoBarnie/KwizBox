@@ -227,3 +227,25 @@ preceding v11 checkpoint, which remains unchanged as chronological history.
 - Final pre-merge BUG-035 head `9528557f7ed751dffd096e3e2010f1d137399e01` passed all 11 jobs in [run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528). Preserve the earlier code, browser and image acceptance and both failed-run histories.
 - Main advanced to `b003e811f8cee49d753ba04bb1823c9a25a7b99b` with documentation of the separate v11 security release. Incorporating that main baseline into the draft branch resolves documentation conflicts without changing application, test, workflow or dependency behavior. The combined merge candidate still requires full CI; a prior head's green run does not certify a new merge tree.
 - V11 is the current deployed release and excludes BUG-035. The offline implementation remains draft PR #6, unmerged to main and undeployed. Physical-device acceptance remains pending. Earlier isolated/unpushed and current-v10 statements describe their dated checkpoints, not this reconciled state.
+
+## 13 December 2026 — M3/Play integration checkpoint (agent session)
+
+- Merged `origin/recovery/m3-android-verified` (c97a12b) onto current main with a
+  three-way merge. 19 conflicted paths were resolved file by file; no blanket
+  ours/theirs strategy was used.
+- Newer side won where strictly newer: `auth.jsx` (main's offline identity
+  clearing + recovery's serialized session queue), `offlinePractice.js`
+  (recovery schema-v2 atomic pack staging), `ChooseQuiz/Landing/Quiz`
+  (recovery offline shell + native media paths), `e2e-gameplay-ui.mjs`
+  (main's rigged-3D regressions).
+- Re-applied recovery's mascot robustness fix to main's newer renderer
+  (`Mascot3D.jsx`: no R3F DOM event manager for decorative canvases).
+- `frontend/vite.config.js` combines react(), web-only `offlineShellPlugin()`,
+  Android-only build marker + restrictive CSP (`wasm-unsafe-eval` only for
+  Meshopt), `/auth/family` dev proxy, and the exact API origin.
+- `frontend/tests/staticRecovery.test.js` deleted: main removed it under BUG-035;
+  its coverage lives in the offline suite.
+- CI's android job (JDK 21 / SDK 36 / build-tools 36.0.0) and the aggregate
+  gate were already present and verified; `needs:` includes `android`.
+- Recovery backend changes auto-merged: default origin, duel relay shared
+  `optional_user` + handshake Origin check (403), relay tests.

@@ -53,6 +53,30 @@ impl Env {
         schema::ensure_schema(&pool).await.expect("schema");
         seed_questions(&pool).await;
 
+        // Test-only fixture convenience: every account inserted by the parity
+        // harness represents an opted-in household. Production has no such
+        // trigger; the API still defaults every new user to private.
+        sqlx::query(
+            "CREATE TRIGGER IF NOT EXISTS tr_kwizbox_test_social_grant
+             AFTER INSERT ON users
+             BEGIN
+               INSERT INTO family_accounts (user_id, alias, pin_hash, created_at)
+               SELECT new.id, 'kwiz-test-' || new.id, 'x', 0
+               WHERE NOT EXISTS (SELECT 1 FROM family_accounts a WHERE a.user_id = new.id);
+               INSERT INTO family_members (family_id, user_id, role, joined_at)
+               SELECT a.id, new.id, 'guardian', 0 FROM family_accounts a
+               WHERE a.user_id = new.id
+                 AND NOT EXISTS (SELECT 1 FROM family_members m WHERE m.family_id = a.id AND m.user_id = new.id);
+               INSERT INTO family_permissions (family_id, leaderboard, challenges, duels, sharing, profile_visible)
+               SELECT a.id, 1, 1, 1, 1, 1 FROM family_accounts a
+               WHERE a.user_id = new.id
+                 AND NOT EXISTS (SELECT 1 FROM family_permissions p WHERE p.family_id = a.id);
+             END",
+        )
+        .execute(&pool)
+        .await
+        .expect("test social-grant trigger");
+
         let url = format!("sqlite://{}", path.display());
         let config = Config {
             bind_addr: "127.0.0.1:0".parse().expect("localhost"),
