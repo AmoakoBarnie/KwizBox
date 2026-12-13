@@ -1,7 +1,7 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (repairs merged; verified image uploaded; production blocked by workspace network policy)
+> Last updated: 2026-12-13 (v10 deployed; database preservation, 15 public GET checks and scoped live guest acceptance passed)
 
 ## Current repair status — 2026-12-13
 
@@ -11,7 +11,7 @@ BUG-036–051 and the Rust BUG-026 regression, building on BUG-028–034. The br
 also addresses four defects found during implementation (BUG-052–055): mobile
 share-dialog overflow, the challenge request body, missing public leaderboard
 routes, and the access-token default's minute/second conversion. **Merged into
-main as `6e0817920f2b367bcde05e7a15cf7a4f5a589564`; not deployed.**
+main as `6e0817920f2b367bcde05e7a15cf7a4f5a589564`; now deployed in v10.**
 
 The owner subsequently instructed **“Apply to the live site. No mistakes”**,
 authorizing the coordinated release. GitHub CI for repair commit
@@ -37,17 +37,57 @@ its runtime configuration and all nine uncompressed layer digests match CI's
 Docker inspection. The original OCI index was uploaded to
 `registry.fly.io/kwizbox-gh`; its remote index, runtime
 manifest and config bytes match the verified source image. The exact immutable
-reference and remaining gates are in the
+references, completed evidence and acceptance scope are in the
 [release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
 
-**Current blocker:** the execution workspace rejected network access to
-`https://api.machines.dev:443` with a policy block. Correct Fly authentication
-and target-app access are established; no new user sign-in is required. The
-production preflight is incomplete, **no production database backup was
-created, and no rollout occurred**. This release attempt did not migrate or
-replace the live database or change the serving image; the last recorded live
-release is still v9. Do not retry or route around the network-policy block.
-Registry upload is complete, but it does not update the running Machine.
+**Production release v10 is complete.** Normal existing Fly CLI and Machines
+API access became available after the earlier workspace network-policy block;
+no override, proxy or bypass was used. The production backup and local restore
+rehearsal passed before deployment. The deploy command exited 0, Fly recorded
+v10 as complete, and the health check was passing at **12:14:18 UTC on
+December 13**. The same Machine `867653ce026d28` and volume
+`vol_vp20l98md2w9mqw4` remain in use.
+
+Fly resolved the verified OCI index to its Linux/amd64 runtime manifest,
+`sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca`.
+That is the verified child of the tested and uploaded index, not a different
+build. Both installed Rust executable hashes match the image. The real
+pre-deployment backup was 3,051,520 bytes; restoration preserved all 13 legacy
+tables' rows and schema. A 3,072,000-byte post-deployment snapshot then confirmed
+all legacy rows and all 49 existing schema objects unchanged, with exactly five
+reviewed schema objects added for `quiz_attempts` and its indexes. Integrity and
+foreign-key checks passed; no SQLx migration ledger appeared and the comparison
+left both input snapshots unchanged. This comparison precedes the live browser
+acceptance activity and does not imply that later user writes are frozen.
+
+All **15 public GET checks passed at 12:16:21 UTC**: health/readiness, five SPA
+routes, the four emitted app JS/CSS bundles against the image bytes, exact
+recovery-script/CSP compatibility, security/MIME/cache headers, and player/school
+leaderboards including both `/api` aliases with `limit=3`. The sampled player
+boards returned two rows and school boards returned an empty array; both are
+valid. The live browser journey below is separate from this passed GET count.
+
+**Scoped live guest acceptance passed on the public site.** One clearly named
+QA guest completed B4 → Mathematics → Algebraic Expressions → General, using
+all nine available questions. Answer checks and progression succeeded, and
+selecting an answer froze the timer. Summary showed **297 points, 9/9 correct
+and a best answer streak of 9**; the displayed breakdown was
+`20 + 22 + 25 + 30 + (5 × 40) = 297`.
+
+The share dialog displayed 297 points and the nine-answer streak, and Close
+worked. Reloading Summary retained the same result. “Create account & continue”
+opened the registration form with its separate-progress notice; Back returned
+to the same guest without creating a registered account. Profile showed 297
+total points, nine questions and nine correct answers, and remained usable with
+an explicit 3D-unavailable/2D-fallback notice. Logout through the homepage was
+confirmed; after reload and the page settled, Play as Guest was present and
+Log out was absent.
+
+One QA guest and its result remain; guests are excluded from registered public
+leaderboards. This live check did **not** create a registered account, test
+registered signup/login, inject a lost response in production, or exercise
+physical mobile hardware. The production data-preservation comparison above
+preceded this deliberate guest activity.
 
 The repair makes WebGL optional, restores direct page URLs, implements real
 cookie logout, repairs Profile/signup/badges/progress/share flows, and applies
@@ -66,23 +106,37 @@ cookie logout. CI now includes the Rust runtime and browser gates in addition
 to the existing Python smoke and secret scan. Final executed counts and CI
 state are in [TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md).
 
-**Release considerations:** deploy the frontend/backend together; an already
-open older app must fully reload and start a new quiz. The additive SQLite
-migration preserves existing rows. New ordinary attempts expire for first use
+**Release considerations:** keep the deployed frontend/backend paired on future
+updates and rollback; an already open older app must fully reload and start a
+new quiz. The additive SQLite migration preserved the rows in the verified
+pre/post snapshots. New ordinary attempts expire for first use
 after 24 hours; completed exact retries remain available. No automatic attempt
 retention purge is introduced. Friend challenges still grade current question
 keys, and historical pre-cutover packs do not gain immutable snapshots.
 [ADR-007](docs/07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
 documents the boundaries and paired rollback.
 
-**Still open:** BUG-035, web offline cold-start/app-shell caching. Actual Android
-and iOS device acceptance, production release verification, and a whole-bank
-content review were not part of these isolated repairs. The original audit
+**New P3 wording follow-ups, separate from the deployed repair batch:**
+
+- **BUG-057:** the [quiz chooser](frontend/src/pages/ChooseQuiz.jsx) footer promises
+  12 questions even when a sparse selected topic supplies nine. The live quiz,
+  result denominator and 297-point score correctly used the nine supplied questions.
+- **BUG-058:** [Settings](frontend/src/pages/Settings.jsx) prefixes a B4 primary-class
+  guest with “JHS B4”. This is display copy; the stored class and selected quiz
+  remain B4.
+
+These are copy issues observed during live acceptance, not data or scoring
+failures. No application change or additional release for them is included in
+this completed v10 deployment.
+
+**Still open:** BUG-035, web offline cold-start/app-shell caching. Physical
+Android/iOS acceptance and a whole-bank content review remain separate,
+uncompleted work. The original audit
 remains as historical evidence; use the [bug tracker](docs/05-testing/BUG_TRACKER.md)
 for current per-item state. Older Python-era status below is historical where
 it conflicts with the December 11 Rust cutover.
 
-## Current development status (2026-11-14)
+## Historical development status (2026-11-14, with the December 11 cutover note)
 
 **KwizBox is live at <https://kwizbox-gh.fly.dev>.** The owner explicitly
 requested a Fly.io deployment on 2026-11-14, superseding the earlier M2
@@ -380,11 +434,16 @@ Working bank `backend/trivia.db` corrected and re-verified:
 
 ## Technical blockers
 
-- **Current — 2026-12-13:** workspace network policy blocks the Fly Machines
-  API at `https://api.machines.dev:443`. The verified release image is already
-  in the app's Fly registry, but production backup and rollout have not happened.
-  Authentication is resolved. See the
+- **Current — 2026-12-13:** the deployment transport gate is clear. Normal Fly
+  access succeeded without overrides, proxies or bypasses, and v10 is deployed.
+  The real backup/restore, post-deployment data comparison and scoped live
+  browser guest quiz/logout acceptance passed. See the
   [release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+- **Earlier December 13 checkpoint, now resolved:** the workspace had blocked
+  `https://api.machines.dev:443` after authentication was established. At that
+  checkpoint only image delivery was complete; production backup and rollout
+  had not happened. The subsequent normal access and completed release above
+  supersede that state.
 
 **Historical 2026-11-14 entry (superseded for this release):**
 

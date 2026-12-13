@@ -8,18 +8,25 @@ across 16 subjects. Built foundation-first: backend + question bank verified bef
 > **Remote:** `github.com/AmoakoBarnie/KwizBox` (branch `main`)
 >
 > **Live:** <https://kwizbox-gh.fly.dev> — Fly.io, Johannesburg (`jnb`),
-> deployed 2026-11-14 on a single Machine with a persistent SQLite volume.
+> release **v10 deployed 2026-12-13** on the existing single Machine and
+> persistent SQLite volume.
 
-> **December 13 repairs merged; verified image uploaded:**
+> **December 13 repairs are live in v10:**
 > [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4) contains the gameplay,
 > account, routing and Rust integrity repairs. All five
 > [CI jobs passed](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581)
 > for release source `8fe10643`, including the actual production-container test.
-> The tested image was uploaded to the app's Fly registry and verified there.
-> **The live site has not been updated:** workspace network policy blocks Fly
-> Machines API access, so no production database backup or rollout was completed.
-> Correct Fly authentication is already established; another sign-in is not
-> required. See the [release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md),
+> The real production database was backed up and restoration rehearsed before
+> deployment. The post-deployment comparison preserved all 13 legacy tables'
+> rows and existing schema; only the reviewed quiz-attempt table and indexes
+> were added. All **15 public GET checks passed**, including page routes,
+> exact frontend assets, recovery CSP and public leaderboards. **Live browser
+> guest acceptance also passed:** a nine-question B4 Mathematics quiz finished
+> with 297 points and 9/9 correct; sharing, result reload, Profile's usable 2D
+> fallback and logout after reload worked. The guest reached the registration
+> form and returned without creating a registered account. One QA guest and its
+> result remain. See the
+> [release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md),
 > [current status](PROJECT_STATUS.md), [bug tracker](docs/05-testing/BUG_TRACKER.md)
 > and [executed tests](docs/05-testing/TEST_RESULTS.md).
 

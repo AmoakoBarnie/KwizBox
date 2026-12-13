@@ -74,3 +74,45 @@ remaining gates are in the
 - The subsequent execution request was rejected with **“Network access to https://api.machines.dev:443 was blocked by policy.”** This is a workspace execution-network restriction after authentication succeeded. Do not retry or bypass the denied access. Registry access succeeding does not establish that Machines API operations are permitted.
 - Production preflight remains incomplete. **No production database backup was created, no production restore rehearsal or migration was performed, and no live rollout occurred.** The serving image was not changed by this release attempt; the last recorded live release remains v9. The CI backup/restore evidence concerns disposable data only.
 - Resume from the recorded immutable Fly image only when the execution environment permits the required Machines API access. Recheck the live target and complete a consistent production backup plus restore rehearsal into a new destination before rollout. Preserve the original backup and newer user writes; `maintenance_mode` still does not stop Rust gameplay writes.
+
+## 2026-12-13 — v10 deployed with verified data preservation
+
+This dated entry supersedes the unfinished-release state in the preceding
+checkpoint, which is retained as history. Normal existing Fly CLI and Machines
+API access became available without an override, proxy or bypass. The real
+backup/restore gates were then completed and the authorized release deployed.
+
+- `kwizbox-gh` is now on **release v10**, source `8fe1064302f3d73d38a2dc3660382afed07776da`. The deploy CLI exited 0, Fly recorded the release as complete, and its health check was passing at **12:14:18 UTC**. The existing `jnb` Machine `867653ce026d28` and volume `vol_vp20l98md2w9mqw4` were preserved.
+- Fly resolved the tested/uploaded OCI index `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28` to its verified Linux/amd64 runtime manifest `sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca`. The serving manifest therefore differs from the index identifier by normal platform selection, not by rebuilding different application bytes. Both installed Rust executable hashes match their image files.
+- A consistent real pre-deployment database backup was created and verified: **3,051,520 bytes**, SHA-256 `e6f7379423ffa8fab812a47d6f1e741eaf1f614242bf8d9b24c482c215cfa713`. Restoration into a separate local destination passed integrity/foreign-key checks and preserved all 13 legacy tables' schema and rows. The authoritative source backup remained unchanged; equality of restored content does not require equality of the SQLite file's binary layout.
+- The post-deployment snapshot was **3,072,000 bytes**, SHA-256 `92e427f7c991214b34de701367796d51396d223ad95c0c47bc355517ee8615a4`. The independent comparison passed: all rows in all 13 legacy tables equal, all 49 existing schema objects unchanged, exactly five reviewed objects added for `quiz_attempts` and its indexes, no SQLx migration ledger, and no integrity or foreign-key issues. The comparison did not alter either snapshot. These snapshots precede browser acceptance and do not promise that later real user/test activity leaves the database static.
+- All **15 public GET checks passed at 12:16:21 UTC**: health/readiness, five SPA routes, four emitted JS/CSS bundles matched to the image bytes, exact recovery-script/CSP compatibility, MIME/security/cache headers, and player/school leaderboards plus both `/api` aliases at `limit=3`. Two player rows and an empty school array were valid responses. The checker did not send cookies, follow redirects, make account/gameplay writes or print player names.
+- **Live browser guest quiz/logout acceptance is still in progress at this checkpoint.** Do not turn the GET or database comparison evidence into a claim that this browser journey passed. BUG-035 (web offline cold-start), physical Android/iOS acceptance, whole-bank content review and a future attempt-retention policy remain separate work.
+- Current release evidence and rollback context: [release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md) and [test results](docs/05-testing/TEST_RESULTS.md). Keep the pre/post snapshots and restored copies private and preserve newer user writes if rollback is ever needed. The captured previous Rust image is the paired rollback baseline for this release; older Python-era rollback notes are historical.
+
+## 2026-12-13 — scoped live guest acceptance completed
+
+The guest browser journey has now passed on the actual public v10 site. This
+supersedes the “in progress” note in the preceding checkpoint, which remains
+unchanged as a chronological record. The evidence is specific to the following
+observed guest flow.
+
+- One clearly named QA guest played B4 → Mathematics → Algebraic Expressions → General. The selected pool supplied all **nine available questions**; do not report this as a twelve-question test. Answer checks and progression succeeded, and answer selection froze the timer.
+- Summary showed **297 points, 9/9 correct and best answer streak 9**. Its displayed breakdown was `20 + 22 + 25 + 30 + (5 × 40) = 297`. The share dialog showed 297 points and the nine-answer streak, and its Close control worked. Reloading Summary retained the same result.
+- “Create account & continue” reached the registration form and displayed the separate-progress notice. Back returned to the same guest. This verifies the guest-to-registration navigation and return path; **no registered account was created and registered signup/login was not tested in production**.
+- Profile showed 297 total points, nine questions and nine correct answers. It explicitly stated that 3D was unavailable and the app used 2D, while the page remained fully usable. This is browser fallback evidence, not a physical mobile hardware test.
+- Homepage logout was confirmed. After a reload and the page settled, Play as Guest remained present and Log out was absent. Record this observed signed-out persistence without conflating it with the separate isolated tests of cookie headers.
+- **One QA guest and its result remain.** Guest records are excluded from registered public leaderboards. The data-preservation snapshots were captured before this deliberate guest activity; later test/user writes must not be discarded to reproduce the earlier snapshot hashes.
+- This live acceptance did not inject a lost response, create/login a registered account, or test physical Android/iOS devices. The lost-response and registered-account checks in local/CI suites remain separate evidence. BUG-035, whole-bank content review, physical-device acceptance and a future attempt-retention policy remain open or separate work as previously recorded.
+
+The completed deployment and its scoped acceptance are recorded in the
+[release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md) and
+[test results](docs/05-testing/TEST_RESULTS.md).
+
+Further observations in that acceptance are tracked as **P3 copy follow-ups**,
+separate from the deployed repair batch: BUG-057 is the chooser footer's fixed
+12-question promise when the sparse selected topic supplies nine; the quiz and
+score correctly use nine. BUG-058 is Settings showing “JHS B4” for a B4
+primary-class guest. Their source is the chooser footer and Settings class
+prefix. They are not data/scoring failures, and no app change or additional
+release for them was begun as part of this completed deployment.

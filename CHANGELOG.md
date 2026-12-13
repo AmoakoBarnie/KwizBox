@@ -10,6 +10,14 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — repair release v10 deployed and verified
+
+- Deployed the coordinated frontend/Rust repair image to `kwizbox-gh` with `fly-rust.toml`, retaining the existing single Machine and SQLite volume. Fly release v10 completed; the serving Linux/amd64 manifest `sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca` is the verified child of the tested OCI index `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28` from source `8fe10643`.
+- Created a consistent production backup and rehearsed restoration before rollout. Comparison with a post-deployment snapshot preserved every row in the 13 legacy tables and all 49 existing schema objects; only the five reviewed attempt-table/index objects were added. Integrity and foreign-key checks passed.
+- Verified the deployed executable hashes and all 15 public HTTP checks. A real guest completed a nine-question quiz, saw the matching 297-point Summary/Profile totals, reloaded the result, opened/closed sharing, reached the guest signup form, and logged out successfully through a reload. The 2D fallback remained usable without 3D support.
+- Updated the bug tracker, release evidence and current handoff. BUG-035 remains open; two minor existing wording issues observed during acceptance are recorded as BUG-057/058. Physical-device acceptance and question-bank content synchronization were not performed.
+- Full source/image identities, recovery snapshots and acceptance scope: [release record](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md). Earlier blocked/pending entries below describe history, not the current deployment state.
+
 ### 2026-12-13 — tested image uploaded; live rollout blocked
 
 - All five jobs passed on `8fe1064302f3d73d38a2dc3660382afed07776da` in [CI run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581). The actual tested image was exported, independently checked and uploaded to the existing Fly registry repository.

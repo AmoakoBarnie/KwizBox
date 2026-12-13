@@ -808,3 +808,102 @@ already resolved.
 
 Full identities, captured production baseline and remaining gates are in the
 [release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+
+
+## 2026-12-13 — production v10 deployment and acceptance completed
+
+This entry records the completed outcome after the earlier access-blocked
+checkpoint. Normal existing Fly CLI and Machines HTTPS API access resumed;
+no network override, proxy, tunnel or policy bypass was used. Authentication
+and the owner's deployment authorization were already established.
+
+### Release and image identity
+
+- Artifact source: `8fe1064302f3d73d38a2dc3660382afed07776da`; all five jobs passed
+  in [run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581).
+  The later documentation-only `0cbcef28` also passed all five jobs in
+  [run 49107432474](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49107432474).
+- Tested/uploaded OCI index:
+  `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28`.
+- Actual serving Linux/amd64 child manifest:
+  `sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca`.
+  Fly selected the verified child of the tested index; this was not a rebuild.
+- `flyctl deploy` used `fly-rust.toml`, the immutable image, immediate strategy,
+  `--ha=false`, `--update-only` and the existing Machine. It exited 0. Fly
+  release **v10** completed; health passed at **12:14:18 UTC**.
+- Same Machine `867653ce026d28`, region `jnb`, and volume
+  `vol_vp20l98md2w9mqw4` mounted at `/data`. Both deployed Rust executable
+  hashes matched the independently inspected image.
+- The CLI skipped its direct DNS-resolver probe because that resolver was
+  inaccessible. Subsequent public HTTPS and browser checks succeeded; the
+  skipped probe itself is not counted as a pass.
+
+### Actual production backup, restore and preservation
+
+The live source was opened read-only, checked and backed up consistently with
+SQLite `VACUUM INTO`. Fresh authoritative backups remained unchanged; helper
+verification used disposable copies because its WAL initialization cannot
+write to a read-only fresh DELETE-mode backup. Private downloaded bytes
+matched remote hashes. No database files, credentials, account records or
+response bodies are published with this evidence.
+
+| Check | Actual result |
+|---|---|
+| Source integrity, foreign keys, logical orphan checks | Passed; zero violations/orphan groups. |
+| Pre-deployment backup | `/data/kwizbox-predeploy-20261213-8fe10643.db`, 3,051,520 bytes; SHA-256 `e6f7379423ffa8fab812a47d6f1e741eaf1f614242bf8d9b24c482c215cfa713`. |
+| Local restoration rehearsal | Restored to a new file with SQLite's backup API; integrity, foreign keys, complete schema and every row matched. Original backup bytes unchanged. |
+| Post-deployment snapshot, before browser QA | `/data/kwizbox-postdeploy-20261213-8fe10643.db`, 3,072,000 bytes; SHA-256 `92e427f7c991214b34de701367796d51396d223ad95c0c47bc355517ee8615a4`. |
+| All 13 legacy application tables | Every row/value/type/multiplicity unchanged, including all 7,890 question rows; not merely a count comparison. |
+| Schema inventory | All 49 pre-existing objects unchanged; exactly five reviewed attempt-table/index objects added; no SQLx migration ledger. |
+| New `quiz_attempts` at comparison boundary | Empty, as expected before browser acceptance. |
+| Snapshot inspection | Integrity and foreign keys passed; immutable read-only inputs, hashes unchanged, no WAL/SHM/journal sidecars. |
+
+The snapshot comparison preceded the intentional QA guest and quiz writes.
+Its equal before/after counts do not imply that production has remained frozen.
+
+### Public HTTP acceptance — 15/15 passed
+
+At **12:16:21 UTC**, read-only checks passed for `/health`, `/ready`, five SPA
+routes (`/`, `/quiz`, `/profile`, `/leaderboard`, `/admin`), all four emitted
+JavaScript/CSS bundles, and both player/school leaderboard endpoints under
+`/quiz` and `/api/quiz` with `limit=3`.
+
+Verified exact health/readiness responses, deployed HTML and bundle bytes,
+MIME/cache/security headers and the recovery script's exact CSP hash. Player
+leaderboards each returned two schema-valid rows; school leaderboards returned
+schema-valid empty arrays, so no nonempty school row was exercised live. The
+checker used no cookies, authentication, redirects or writes and retained no
+player names or response bodies.
+
+### Live browser acceptance — passed within the recorded scope
+
+One clearly named QA guest completed B4 → Mathematics → Algebraic Expressions
+→ General in cloud Chrome. The selected topic supplied nine questions. Answer
+feedback and progression worked, and the timer stayed frozen after selection.
+The Summary showed **297 points, 9/9 correct, 100% accuracy and best answer
+streak 9**. The breakdown `20 + 22 + 25 + 30 + (5 × 40)` equals 297.
+
+- Share dialog matched the score/streak and Close worked.
+- Reload retained the Summary and result.
+- “Create account & continue” reached signup with the guest-progress notice;
+  leaving that form preserved the same guest. No registered account was created.
+- Profile showed the same 297 points, nine questions and nine correct answers.
+  With 3D unavailable, its explicit 2D fallback kept the page usable.
+- Logout completed; after reload and settling, guest/login/signup controls were
+  present and the signed-in logout control was absent.
+
+One QA guest and its result remain. Registered public leaderboards exclude
+guests. This live check did not exercise registered-account creation/login,
+physical Android/iOS hardware, production exploit attempts or deliberate
+lost-response/concurrency fault injection. Those automated scenarios remain
+separately described by their isolated CI evidence.
+
+Two minor existing copy issues were found and retained as open follow-ups:
+BUG-057 (chooser promises 12 when a sparse topic provides nine) and BUG-058
+(Settings labels B4 as JHS). Actual gameplay/scoring and stored class values
+were correct. BUG-035 offline cold-start also remains open. The live question
+bank was preserved, not reseeded or content-synchronized.
+
+Full reproducible source/image identities, snapshot counts, command, rollback
+reference and boundaries are in the
+[completed release record](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
