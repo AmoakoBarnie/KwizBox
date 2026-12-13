@@ -768,3 +768,11 @@ different app. No temporary helper was uploaded, no production backup was made,
 and no production image/database or billing configuration was changed. The
 remaining gate is correct app access, followed by the actual backup, rollout
 and public-site verification. No production pass is claimed by these results.
+
+## 2026-12-13 — target access resolved and verified artifact delivery
+
+- Main documentation head `0d55cfa3022cf6b2e665f4a7ae3d4b1f99892b71` passed all five jobs in [run 49105084987](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49105084987). Application/image code remained identical to the previously tested release.
+- The owner supplied the correct account and authentication completed. Fly inventory confirmed app `kwizbox-gh`, release v9, one started Machine `867653ce026d28` in `jnb`, and existing encrypted `kwizbox_data` volume `vol_vp20l98md2w9mqw4` at `/data`. Machine, image inventory and release history agreed on preceding image digest `sha256:d1e5ddef6ff86b135873c73c90e849188747e99b03c902dec6e43d9f3e4d53a6`.
+- Read-only HTTPS Machine execution confirmed x86-64, GLIBC 2.36, a nonempty 3,047,424-byte database and adequate free volume space. The official Machines API's `command`/`stdin` round-trip passed with public probe text. This is not an integrity or backup result.
+- Native Fly build-only attempts failed at the BuildKit HTTP/2 upgrade with HTTP 502. No serving image was replaced. The existing GitHub image job now freezes the built image ID, tests it, and exports that same ID plus metadata/checksums only after success. The new export/upload steps still require CI execution.
+- Before pushing/deploying an exported artifact, verify its source SHA and checksums, validate archive layers, and compare actual raw config and ordered uncompressed layer digests with the tested inspect metadata. Treat the engine image ID as opaque; an index ID is not necessarily the config digest. Record the Fly destination digest separately after verification.

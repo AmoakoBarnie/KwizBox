@@ -59,3 +59,10 @@
 - Freshly built the maintenance helper and rehearsed legacy backup and restoration on synthetic data. Corrected an earlier documentation assumption: all three maintenance operations support the valid legacy schema without adding attempts. The startup migration is separate.
 - Fly sign-in completed, but the authenticated account could not access `kwizbox-gh` and its dashboard listed a different app. Requested the correct account selection; did not change a similarly named app or alter billing.
 - Updated the source/CI/production distinction in project status, README, handoff, bug tracker and release runbook. Production backup, deploy and live acceptance remain unfinished because target-app access is unresolved. No production change is represented as complete.
+
+## 2026-12-13 — deployment access resolved; CI artifact delivery
+
+- Correct account authentication resolved target-app access. Captured the actual v9 image, single Machine and existing volume; verified machine ABI and nonempty database over Fly's HTTPS management API. The app's service/resource/environment configuration matches `fly-rust.toml`.
+- Native Fly build-only transport failed at an HTTP/2 upgrade with HTTP 502. Added a verified-image artifact export to the existing GitHub image job. All five gates remain required; no production credential is uploaded to GitHub.
+- The export includes only the built image, source SHA, Docker inspect, tested engine ID and checksums, retained for three days. The deployment workspace will validate runtime content and push only to the existing app's Fly registry repository.
+- At this record, production backup, rollout and public-site acceptance are still pending. The currently serving app has not been replaced.

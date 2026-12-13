@@ -16,7 +16,7 @@ across 16 subjects. Built foundation-first: backend + question bank verified bef
 > including the actual production-container test. See the
 > [current status](PROJECT_STATUS.md), [bug tracker](docs/05-testing/BUG_TRACKER.md)
 > and [executed tests](docs/05-testing/TEST_RESULTS.md). **Production deployment
-> is still pending access to the correct Fly.io app and a verified live backup.**
+> is still pending a verified live backup and rollout.**
 
 ## Project organization & documentation map
 

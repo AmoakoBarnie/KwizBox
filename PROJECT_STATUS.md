@@ -23,10 +23,13 @@ pins Rust 1.100.1, builds with the lockfile and includes the database maintenanc
 helper. All five jobs passed on `0ce4cf24ef45331ad5b3a90362a9cc3c1fd30786` in
 [run 49104432143](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143),
 including the real container's migration, frontend/CSP, replay, backup/restore
-and restart checks. Fly.io sign-in succeeded, but the selected account does not
-provide access to `kwizbox-gh`; its app listing identifies a different app.
-Correct hosting-account access, the actual production backup and live rollout
-remain pending. No production data, image or billing configuration was changed.
+and restart checks. Account selection was subsequently resolved: the correct
+Fly account can access `kwizbox-gh`, and its existing v9 image, single Machine
+and mounted volume were recorded. Fly's remote BuildKit connection returned
+HTTP 502, so CI now exports the successfully verified image with its source,
+identity metadata and checksums for delivery through GitHub → workspace → Fly.
+The actual production backup and live rollout remain pending. No production
+data, serving image or billing configuration was changed.
 
 The repair makes WebGL optional, restores direct page URLs, implements real
 cookie logout, repairs Profile/signup/badges/progress/share flows, and applies

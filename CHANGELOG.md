@@ -10,6 +10,11 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — verified deployment image artifact
+
+- Export the immutable Docker image ID only after its container verification succeeds, with source commit, inspect metadata and SHA-256 checksums. Retain the GitHub Actions artifact for three days.
+- Keep all five CI jobs and require all to pass before deployment. The artifact supports delivery through GitHub, the deployment workspace and Fly's registry when the native Fly builder's HTTP connection fails; no Fly credential is sent to GitHub.
+
 ### 2026-12-13 — repair merge and final image acceptance
 
 - All five jobs passed in [CI run 49104432143](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143) on `0ce4cf24`: frontend, Rust, production image, Python smoke and secret scan. The image test executed every migration/frontend/replay/backup/restart assertion.

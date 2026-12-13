@@ -99,7 +99,37 @@ jobs:
         run: docker build --pull --platform linux/amd64 --file backend-rust/Dockerfile --tag kwizbox-rust:ci .
 
       - name: Verify the image with isolated legacy SQLite data
-        run: python3 scripts/verify_rust_image.py --image kwizbox-rust:ci
+        id: verified_rust_image
+        run: |
+          set -euo pipefail
+          kwizbox_image_id="$(docker image inspect --format '{{.Id}}' kwizbox-rust:ci)"
+          python3 scripts/verify_rust_image.py --image "$kwizbox_image_id"
+          printf 'image_id=%s\n' "$kwizbox_image_id" >> "$GITHUB_OUTPUT"
+
+      - name: Export the verified image and identity metadata
+        env:
+          KWIZBOX_TESTED_IMAGE_ID: ${{ steps.verified_rust_image.outputs.image_id }}
+        run: |
+          set -euo pipefail
+          kwizbox_image_dir="$RUNNER_TEMP/kwizbox-tested-image"
+          mkdir -p "$kwizbox_image_dir"
+          docker image save --output "$kwizbox_image_dir/image.tar" "$KWIZBOX_TESTED_IMAGE_ID"
+          docker image inspect "$KWIZBOX_TESTED_IMAGE_ID" > "$kwizbox_image_dir/image-inspect.json"
+          printf '%s\n' "$GITHUB_SHA" > "$kwizbox_image_dir/source-commit.txt"
+          printf '%s\n' "$KWIZBOX_TESTED_IMAGE_ID" > "$kwizbox_image_dir/tested-image-id.txt"
+          (
+            cd "$kwizbox_image_dir"
+            sha256sum image.tar image-inspect.json source-commit.txt tested-image-id.txt > SHA256SUMS
+          )
+
+      - name: Upload the verified image for three days
+        uses: actions/upload-artifact@v4
+        with:
+          name: kwizbox-rust-image-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/kwizbox-tested-image/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
 
   smoke:
     runs-on: ubuntu-latest
