@@ -724,3 +724,47 @@ attempt migration, built SPA routes/assets, the recovery-script CSP hash,
 curriculum manifest, a real registered quiz and exact replay with one credit,
 backup/verify/restore helpers and restart persistence. These are planned image
 checks until the corresponding CI execution is recorded.
+
+## 2026-12-13 — final image CI, legacy restoration and merge
+
+**Application/image source:** `0ce4cf24ef45331ad5b3a90362a9cc3c1fd30786`.
+[CI run 49104432143](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143)
+completed with **all five jobs successful**. This supersedes the preceding
+image-CI-pending entry. PR #4 was then merged into main as
+`6e0817920f2b367bcde05e7a15cf7a4f5a589564`.
+
+| Job | ID | Result |
+|---|---|---|
+| Rust | 151049680517 | Passed fmt, clippy, all-target tests, builds and built-frontend/actual-Rust/SQLite browser journeys. |
+| Frontend | 151049680676 | Passed build, helper/recovery tests and isolated browser journeys. |
+| Secret scan | 151049680713 | Passed full-history gitleaks scan. |
+| Production Rust image | 151049680813 | Passed clean linux/amd64 build and all actual-container assertions. |
+| Python smoke | 151049680883 | Passed retained parity/rollback smoke checks. |
+
+The image job's log records these actual passes: original legacy rows preserved
+while adding attempts; built SPA routes, JS/CSS assets, recovery CSP hash and
+manifest; real issued quiz/check/submit; identical replay, changed-replay
+rejection and exactly one credit; runtime helper backup/verify/restore and
+overwrite refusal; completed-result persistence after restart.
+The tested CI image ID was
+`sha256:ad13806d507ce700ff3e9b6e2ce8536e8dfd72c0ec037fb560a8f343815c9ac0`.
+This is the isolated CI image, not a claim about the currently deployed image.
+
+Separately, freshly built `cargo build --locked --bin kwizbox-db-maintenance`
+was copied and stripped of debug sections for a potential temporary upload.
+The tested copy's SHA-256 was
+`fd6cf0940c348a5d5a6f09adb9779e1e64ca6e3404a3e2bbf74037c73b6e55fb`.
+On a synthetic legacy WAL database, read-only-source verify and backup passed,
+the original file bytes and all rows were unchanged, legacy restore preserved
+all 13 tables and rows, and an existing restore destination was refused.
+An independent Python SQLite backup-API restore also preserved the complete
+schema and rows. **The earlier claim that legacy restore requires
+`quiz_attempts` was incorrect.** `verify_schema` accepts the legacy schema;
+`ensure_schema` separately installs/requires the new table on server startup.
+
+Release access checks established that the authenticated Fly account cannot
+access the requested `kwizbox-gh` app and its visible app listing identifies a
+different app. No temporary helper was uploaded, no production backup was made,
+and no production image/database or billing configuration was changed. The
+remaining gate is correct app access, followed by the actual backup, rollout
+and public-site verification. No production pass is claimed by these results.

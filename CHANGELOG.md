@@ -10,6 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — repair merge and final image acceptance
+
+- All five jobs passed in [CI run 49104432143](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143) on `0ce4cf24`: frontend, Rust, production image, Python smoke and secret scan. The image test executed every migration/frontend/replay/backup/restart assertion.
+- Merged [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4) into main as `6e0817920f2b367bcde05e7a15cf7a4f5a589564` after verifying the exact tested head and unchanged base.
+- Corrected the release-preparation documentation: maintenance backup, verify and restore support valid legacy 13-table databases. A fresh helper build and exact-row restoration rehearsal passed; startup migration remains separate.
+- Deployment remains pending access to the correct existing Fly app, a verified production backup and live acceptance. No production or billing changes occurred.
+
 ### 2026-12-13 — production build and release preparation
 
 - Fix BUG-056: remove the Rust image's COPY of an absent seed database that the Rust runtime never used. The existing production volume remains the release data source.
@@ -26,7 +33,7 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - Restore the missing public player/school leaderboard routes and correct the user-token default from 1,800 days to the intended 30 days for newly issued credentials.
 - Add an additive SQLite migration, explicit attempt cleanup for deleted accounts/guests, maintenance inventory support, and ADR-007 covering compatibility, snapshots, retention and rollback.
 - Add production-Rust and browser CI gates, including a built-app test that loses the response after a real quiz commit and proves the retry credits once. Update dated project memory and test evidence.
-- BUG-026 (Rust), BUG-028–034 and BUG-036–055 have repair coverage; BUG-035 offline cold-start remains open. This branch is not merged or deployed.
+- BUG-026 (Rust), BUG-028–034 and BUG-036–055 have repair coverage; BUG-035 offline cold-start remains open. This implementation checkpoint preceded the merge recorded above; production deployment remains pending.
 
 
 ### 2026-12-13 — additional audit (findings open)

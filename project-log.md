@@ -51,3 +51,11 @@
 - Pinned Rust 1.100.1, added locked release builds for both runtime and maintenance helper, excluded local Rust target output from the Docker context and added a separate isolated production-image CI job.
 - Fly.io had no authenticated CLI or connected integration in this environment. The owner selected Google sign-in; completion is pending. No permanent credential is requested in chat or recorded in the repository.
 - At this entry, PR #4 is still unmerged and production is unchanged. Final image CI, actual production backup/restore rehearsal, merge, deployment and live verification remain to be recorded as they occur.
+
+## 2026-12-13 — verified repair merge; hosting access unresolved
+
+- All five jobs passed on `0ce4cf24ef45331ad5b3a90362a9cc3c1fd30786` in CI run 49104432143. The production container was built from a clean checkout and its migration, actual assets/CSP, quiz retry, backup/restore and restart behavior executed successfully.
+- Verified the PR still had the tested head and unchanged `ae0c9aa` base; marked it ready and merged PR #4 as `6e0817920f2b367bcde05e7a15cf7a4f5a589564`. User deployment authorization was already explicit.
+- Freshly built the maintenance helper and rehearsed legacy backup and restoration on synthetic data. Corrected an earlier documentation assumption: all three maintenance operations support the valid legacy schema without adding attempts. The startup migration is separate.
+- Fly sign-in completed, but the authenticated account could not access `kwizbox-gh` and its dashboard listed a different app. Requested the correct account selection; did not change a similarly named app or alter billing.
+- Updated the source/CI/production distinction in project status, README, handoff, bug tracker and release runbook. Production backup, deploy and live acceptance remain unfinished because target-app access is unresolved. No production change is represented as complete.

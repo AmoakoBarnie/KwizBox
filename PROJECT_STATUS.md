@@ -1,7 +1,7 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (release authorized; production preparation in progress)
+> Last updated: 2026-12-13 (repairs merged and CI verified; deployment access pending)
 
 ## Current repair status — 2026-12-13
 
@@ -10,8 +10,8 @@ branch `fix/gameplay-audit-2026-12-13`, now contains application repairs for
 BUG-036–051 and the Rust BUG-026 regression, building on BUG-028–034. The branch
 also addresses four defects found during implementation (BUG-052–055): mobile
 share-dialog overflow, the challenge request body, missing public leaderboard
-routes, and the access-token default's minute/second conversion. **Unmerged;
-not deployed.** Main and production were not changed by this work.
+routes, and the access-token default's minute/second conversion. **Merged into
+main as `6e0817920f2b367bcde05e7a15cf7a4f5a589564`; not deployed.**
 
 The owner subsequently instructed **“Apply to the live site. No mistakes”**,
 authorizing the coordinated release. GitHub CI for repair commit
@@ -20,9 +20,13 @@ authorizing the coordinated release. GitHub CI for repair commit
 Release review found BUG-056: the Rust Dockerfile copied an absent, unused seed
 file, preventing a clean checkout from building. The image now omits that copy,
 pins Rust 1.100.1, builds with the lockfile and includes the database maintenance
-helper. A separate CI job must build and exercise the actual image before
-release. Fly.io Google sign-in and the pre-deployment database backup are still
-pending; this preparation is not evidence that production has changed.
+helper. All five jobs passed on `0ce4cf24ef45331ad5b3a90362a9cc3c1fd30786` in
+[run 49104432143](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143),
+including the real container's migration, frontend/CSP, replay, backup/restore
+and restart checks. Fly.io sign-in succeeded, but the selected account does not
+provide access to `kwizbox-gh`; its app listing identifies a different app.
+Correct hosting-account access, the actual production backup and live rollout
+remain pending. No production data, image or billing configuration was changed.
 
 The repair makes WebGL optional, restores direct page URLs, implements real
 cookie logout, repairs Profile/signup/badges/progress/share flows, and applies

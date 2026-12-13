@@ -43,3 +43,18 @@ Full findings, source pins, acceptance criteria and limits: [additional audit](d
 - Rust gameplay does not enforce the historical `maintenance_mode` setting. It cannot be used as proof that writes have stopped. A SQLite-consistent online backup is distinct from write quiescence and is appropriate for a pre-release recovery point.
 - The current maintenance helper's backup/verify operations support legacy read-only inspection; restore requires the current schema, including `quiz_attempts`. Rehearse a pre-upgrade backup with SQLite's backup API into a new separate destination. Do not migrate the live database merely to satisfy a backup test.
 - Capture the actual currently deployed image before deployment. Historical image names in the cutover record are not evidence of the current release. Roll back the matching frontend/backend image; do not restore a stale database over newer user writes without reconciliation.
+
+## 2026-12-13 — correction: maintenance restore supports legacy databases
+
+The release-preparation entry above, published in `0ce4cf24`, incorrectly says that restore requires the current schema including `quiz_attempts`. That historical entry is retained to make the correction explicit. **The current helper's backup, verify and restore operations all support a valid legacy 13-table database without adding `quiz_attempts`.**
+
+- Source verification: [`verify_schema`](backend-rust/src/schema.rs) checks the legacy tables and validates the attempt table only if it already exists. [`restore_database`](backend-rust/src/maintenance.rs) uses this validation and an integrity check before copying through SQLite into a new destination. It does not call the startup migration.
+- Server startup has a different responsibility: `ensure_schema` installs the additive attempt migration on a verified legacy database and then explicitly requires the attempt table before serving requests. Do not confuse startup requirements with maintenance validation.
+- Preserve the original pre-upgrade backup. Rehearse restoration with the current helper into a new, nonexistent destination; both backup and restore refuse an existing destination. Keep rollback copies separate from the live database and reconcile later user writes before any database rollback.
+- The earlier `maintenance_mode` warning remains valid: the setting does not stop Rust gameplay writes. A consistent online backup is a recovery point, not evidence of write quiescence. No live migration or production restore is implied by this source correction.
+
+## 2026-12-13 — merged repair and deployment identity check
+
+- PR #4 merged as `6e081792` after all five CI jobs passed on `0ce4cf24`, including actual production-container execution. Deployment remains a separate, unfinished action.
+- A successful Fly login does not establish access to the requested app. Match the exact app name `kwizbox-gh`, current image, Machine and volume before uploading a helper or deploying. A similarly named app in the selected account is not an interchangeable target.
+- The maintenance helper was rebuilt from current source and its exact upload candidate tested against synthetic legacy WAL data. Backup/restore preserved every row and schema item, and rejected an existing destination. Production backup and restore rehearsal still require real target access.

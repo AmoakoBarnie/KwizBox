@@ -1,8 +1,68 @@
-# Rust backend cutover & rollback runbook (owner-approved only)
+# Rust release and rollback runbook
 
-> Decision 10: **nothing is cut over to production without the owner's
-> explicit approval.** This runbook is the rehearsal + execution plan; the
-> rehearsal below was run on throwaway copies, not production.
+> The owner explicitly authorized the December 13 repair release. PR #4 is
+> merged and all five CI jobs passed. Production deployment is still pending
+> access to the actual `kwizbox-gh` app and a verified live backup. The December
+> 11 sections below are historical cutover evidence, not current machine state.
+
+## Current repair release procedure — 2026-12-13
+
+1. Confirm the authenticated Fly account can access **`kwizbox-gh`**. Record
+   `flyctl status --app kwizbox-gh --json`,
+   `flyctl image show --app kwizbox-gh --json` and
+   `flyctl volumes list --app kwizbox-gh --json` privately. Match the existing
+   single Machine and `kwizbox_data` volume mounted at `/data`. Do not substitute
+   another similarly named app or create a fresh volume.
+2. Use the tested source (`0ce4cf24`, merged through `6e081792`) and the exact
+   **`backend-rust/Dockerfile`** selected by **`fly-rust.toml`**. The default
+   `fly.toml` selects the historical Python backend and is incompatible with
+   the new frontend's normal-attempt contract. Capture the currently deployed
+   full image reference before changing anything; old image names below are
+   historical. When rebuilding on Fly, record the new image digest separately
+   from the tested CI image.
+3. The older runtime may not contain a maintenance helper. If needed, build
+   `cargo build --locked --bin kwizbox-db-maintenance` from the tested source,
+   preserve/hash the upload candidate and verify its architecture/shared-library
+   requirements against the live Machine. Upload only that helper to a unique
+   `/tmp` path with `flyctl ssh sftp put ... --mode 0755`, explicitly selecting
+   the observed Machine. Verify the remote SHA-256 before executing it.
+4. Confirm `/data/trivia.db` is a nonempty existing database. Run the helper's
+   `verify 'sqlite:////data/trivia.db?mode=ro'`, then
+   `backup 'sqlite:////data/trivia.db?mode=ro' /data/<unique-predeploy-backup>.db`.
+   The helper uses SQLite `VACUUM INTO`; it refuses an existing destination.
+   Record the backup hash, download that completed snapshot outside the
+   repository/build context and compare hashes. Do not download only the live
+   `.db` file while WAL writes continue. `maintenance_mode` is not enforced by
+   Rust gameplay and must not be treated as a write-stop guarantee.
+5. Rehearse restoration locally into a new file and verify integrity, foreign
+   keys, the complete schema and every original row. The current helper supports
+   valid legacy 13-table backups: `verify_schema` validates attempts only when
+   present. Startup's `ensure_schema` separately installs/requires attempts.
+   Preserve the authoritative backup; the helper's restore opens its source
+   with WAL configuration, so exercise it on a separate copy or use Python's
+   SQLite backup API with the original opened read-only. A synthetic rehearsal
+   is already recorded in TEST_RESULTS, but does not replace the real backup gate.
+6. Deploy the reviewed image using `flyctl deploy --app kwizbox-gh --config
+   fly-rust.toml --image <full-reviewed-image-reference> --strategy immediate
+   --ha=false --update-only`. Select the observed Machine where applicable.
+   Keep one Machine and its existing volume. Do not put the SQLite migration in
+   a release command on a temporary Machine; normal startup applies the additive
+   migration to the mounted database. This release adds no fresh-volume seed.
+7. Verify the actual release/image and health, readiness, curriculum, built
+   frontend assets/security headers, direct quiz/admin/Profile pages, public
+   leaderboards and a minimal real quiz/login/logout journey. Check data
+   preservation. Existing open clients require a full reload and a fresh quiz.
+   Record actual outcomes in TEST_RESULTS, PROJECT_STATUS and the handoff before
+   describing the repairs as deployed.
+
+If rollout fails, redeploy the recorded preceding **paired frontend/backend
+image** with the matching configuration, `--ha=false` and `--rollback`. The new
+table is additive; a code rollback normally leaves it and later user writes in
+place. Do not restore an older database merely because the table exists. A data
+restore needs a separate, quiesced recovery operation and reconciliation of
+post-backup writes.
+
+## Historical December 11 cutover record
 
 ## 1. Pre-cutover (owner gates)
 

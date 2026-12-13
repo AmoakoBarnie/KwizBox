@@ -2,7 +2,7 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (release authorized; production preparation in progress)
+> Last updated: 2026-12-13 (repairs merged and CI verified; deployment access pending)
 
 ## Read first
 
@@ -10,11 +10,12 @@
 
 ## Latest session — 2026-12-13: next repair batch
 
-- Subsequent owner instruction: **“Apply to the live site. No mistakes”**. Merge and coordinated live deployment are authorized. Do not ask again for that approval; complete the checks, backup, rollout and live verification. Fly.io Google sign-in is awaiting completion. No production change has occurred yet.
-- Repair commit `eb14a762caceacff85edfa7efd11da12b5673007` passed all four jobs in [CI run 49103506047](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49103506047), including Rust/built-app browser integration. The new production-image gate must pass on the final release head too.
+- Subsequent owner instruction: **“Apply to the live site. No mistakes”**. Merge and coordinated live deployment are authorized. Do not ask again for that approval. PR #4 was merged as `6e0817920f2b367bcde05e7a15cf7a4f5a589564`. Google sign-in succeeded, but the selected Fly account cannot access `kwizbox-gh` and its dashboard lists a different app. Obtain access to the correct existing app; do not modify or deploy the similarly named app. No production change has occurred yet.
+- Repair commit `eb14a762caceacff85edfa7efd11da12b5673007` passed all four jobs in [CI run 49103506047](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49103506047). Final application/image head `0ce4cf24ef45331ad5b3a90362a9cc3c1fd30786` then passed all five jobs in [run 49104432143](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143), including the actual container and built-app/Rust browser integration. Subsequent release-record corrections are documentation only.
 - Release preparation removes an absent, unused seed COPY (BUG-056), pins Rust 1.100.1, includes the locked-build maintenance helper and excludes local Rust targets from the build context. `rust-image` builds `backend-rust/Dockerfile` and exercises migration preservation, actual emitted frontend/CSP, one-credit retries, backup/restore and restart against temporary data.
-- Deployment must use **`fly-rust.toml`**; the default `fly.toml` selects the old Python backend. Keep one Machine and the existing `/data` volume. Do not rely on `maintenance_mode` to stop Rust writes. The current helper can back up/verify a legacy database, but its restore command requires the new schema; rehearse a legacy backup with SQLite's backup API into a separate file.
-- Owner said “Next”, continuing the authorized online code fixes and document updates. Work is on `fix/gameplay-audit-2026-12-13`, draft [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4). No merge or deployment.
+- Deployment must use **`fly-rust.toml`**; the default `fly.toml` selects the old Python backend. Keep one Machine and the existing `/data` volume. Do not rely on `maintenance_mode` to stop Rust writes.
+- Correction to the release-preparation claim published in `0ce4cf24`: the current maintenance helper's **backup, verify and restore all support a valid legacy 13-table database**. [`verify_schema`](backend-rust/src/schema.rs) validates `quiz_attempts` only when that table is present; server startup's separate `ensure_schema` installs and requires it. Preserve the original pre-upgrade backup and rehearse the helper's restore into a new, nonexistent destination. Do not migrate the live database merely to validate a backup, or overwrite newer user writes with a stale rollback copy.
+- Earlier implementation checkpoint: the owner said “Next”, continuing online code fixes and document updates on `fix/gameplay-audit-2026-12-13`, then-draft [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4). The later merge is recorded above; deployment remains pending.
 - Starting remote head was `13b27daca65762267ba9807c9bba245e6465afda`; main was `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`. The first repair was `a44a89a`; the second commit was the audit. Fetch current remote refs before making further changes.
 - Implemented BUG-036–051 and the Rust BUG-026 regression. Additional BUG-052–055 cover the mobile share dialog, challenge wire body, missing public leaderboards, and default login lifetime. Current evidence/status: [BUG_TRACKER.md](docs/05-testing/BUG_TRACKER.md) and [TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md).
 - Full source and Rust 1.100.1 were available for this repair. Real router tests use disposable SQLite. Browser checks include local mocked API flows and a separate built-frontend/real-Rust journey. No tests created accounts or scores in production.
@@ -28,8 +29,8 @@
 
 ### Next actions
 
-1. Finish Fly.io Google sign-in and the production-image gate. Review the current [ADR-007](docs/07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md), API and schema contracts and check CI on the actual branch head.
-2. Capture the actual currently deployed image/Machine/volume, make and verify a consistent database backup, rehearse restore on a separate copy, then merge the tested PR and deploy its coordinated frontend/Rust image with `fly-rust.toml`. Old open quizzes need a full reload and a fresh pack; rollback must restore the paired frontend/backend image.
+1. Finish account selection/access for the actual `kwizbox-gh` app. The successful Google login is not proof of app ownership. The image gate passed and PR #4 is merged; inspect current refs before continuing and do not repeat the merge.
+2. Follow the current [release runbook](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md): capture the actual deployed image/Machine/volume, make and verify a consistent database backup, rehearse restore on a separate copy, then deploy the tested coordinated frontend/Rust image with `fly-rust.toml`. Old open quizzes need a full reload and a fresh pack; rollback must restore the paired frontend/backend image.
 3. Verify the release on the public site, record the actual image/release/commit and update these current-state documents. Local or CI results alone do not imply deployment. Physical Android/iOS acceptance remains a separate device gate.
 4. Keep BUG-035 open until service-worker migration, auth/API bypass, application-shell caching and airplane-mode cold-start are designed and tested. Define attempt retention separately, preserving the promised retry window.
 

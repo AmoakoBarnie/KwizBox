@@ -10,11 +10,13 @@ across 16 subjects. Built foundation-first: backend + question bank verified bef
 > **Live:** <https://kwizbox-gh.fly.dev> — Fly.io, Johannesburg (`jnb`),
 > deployed 2026-11-14 on a single Machine with a persistent SQLite volume.
 
-> **December 13 repair branch:** [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4)
-> contains the gameplay, account, routing and Rust integrity repairs. See the
+> **December 13 repairs merged:** [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4)
+> contains the gameplay, account, routing and Rust integrity repairs. All five
+> [CI jobs passed](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143),
+> including the actual production-container test. See the
 > [current status](PROJECT_STATUS.md), [bug tracker](docs/05-testing/BUG_TRACKER.md)
-> and [executed tests](docs/05-testing/TEST_RESULTS.md). These changes require a
-> coordinated frontend/backend release; this branch has not been deployed.
+> and [executed tests](docs/05-testing/TEST_RESULTS.md). **Production deployment
+> is still pending access to the correct Fly.io app and a verified live backup.**
 
 ## Project organization & documentation map
 
