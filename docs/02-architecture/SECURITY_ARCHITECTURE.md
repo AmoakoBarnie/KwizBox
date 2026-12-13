@@ -28,10 +28,11 @@ The implementation on `fix/bug-035-secure-offline-start`, based on main
 official scoring. [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
 records the design. The initial isolated candidate was unpushed. The owner has
 since approved publication in [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6),
-first head `544ac4c`. Its no-pack correction passed on `3a61b2b` in the second
-run, but legacy migration failed before active-version/readiness preconditions
-were checked. The test protocol is being corrected with no runtime cause yet
-proven. **Full acceptance requires a rerun; merge/deployment remain unauthorized.**
+first head `544ac4c`. Implementation/test head `2c4cc788` passed all 11 jobs in
+run `49118239870`, including 9/9 offline browser cases. Migration acceptance
+checks connected activation/readiness before a full offline restart; the earlier
+immediate waiting-to-offline failure's exact cause remains unproven. **Source/CI
+is verified; merge/deployment remain unauthorized and physical-device acceptance unrun.**
 Publication does not replace or extend the live v10
 evidence above. The historical Python controls below remain dated baseline information.
 

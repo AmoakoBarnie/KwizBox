@@ -51,13 +51,10 @@ offline account presentation and regression tests. It preserves downloaded
 practice and the server-issued official scoring contract. After owner approval
 for publication, the reviewed tree was published as `544ac4c` in
 [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
-[The first CI run](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
-failed on no-pack recovery. That correction passed on head `3a61b2b` in
-[run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183),
-but legacy-worker migration failed at offline navigation before the test had
-verified the new active worker and ready state. Nine other jobs passed; full
-acceptance requires corrected migration preconditions and another complete run.
-The precise runtime cause is unproven; this follow-up changes the test protocol.
+Implementation/test head `2c4cc788` passed **all 11 CI jobs** in
+[run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870),
+including the **9/9** real offline browser scenarios and required aggregate.
+BUG-035 is source/CI verified on the draft branch, with merge/release pending.
 **Merge and deployment remain unauthorized.** The live v10 evidence above
 remains unchanged.
 
@@ -68,8 +65,10 @@ See [ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-star
 for the lifecycle, cache boundaries and rollback constraints, and
 [TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md) for exact passed and failed
 checks. Chromium/Docker were unavailable locally; GitHub supplied the first
-browser/container execution. BUG-035 remains open until the corrected candidate
-passes every required gate, including the remaining legacy-migration scenario.
+browser/container execution. The migration test verifies connected activation
+and complete readiness before a full offline restart. The earlier immediate
+waiting-to-offline failure's exact cause remains unproven; offline availability
+is promised only at ready. Physical Android/iOS acceptance remains unrun.
 
 ## Project organization & documentation map
 
@@ -298,8 +297,8 @@ Guest mode: any nickname + class level → temporary session (device-only storag
   competition’s answers cannot be downloaded ahead of time
 - Web candidate: after an online visit installs the complete public shell and
   the chooser reports offline reopening ready, the intended flow is to reopen
-  and use a saved pack without a connection. Browser acceptance and deployment
-  remain pending; the live v10 app still has the old cold-start limitation.
+  and use a saved pack without a connection. Hosted browser acceptance passed
+  on `2c4cc788`; release is pending and live v10 retains the old limitation.
 - The shell never supplies cached auth/API responses or uploads practice scores.
   Reconnection revalidates the HttpOnly session with the server. Storage eviction
   or clearing browser data can remove offline availability; a connected startup
@@ -396,8 +395,8 @@ See `models/README.md` for the full rig contract and how to regenerate.
 - Confetti celebration on quiz completion
 - Smooth page transitions (Framer Motion, spring physics)
 - Mobile-first responsive (works on phones)
-- Public-shell PWA worker and readiness/update messages exist in the BUG-035
-  review candidate; cold-start browser acceptance and deployment are pending.
+- Public-shell PWA worker and readiness/update messages are CI verified in the
+  BUG-035 draft candidate; merge/release and physical-device acceptance are pending.
   Native builds continue using their bundled shell.
 - Accessibility: focus-visible rings, skip-nav link, reduced-motion support
 

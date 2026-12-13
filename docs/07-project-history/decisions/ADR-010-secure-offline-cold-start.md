@@ -3,12 +3,10 @@
 - **Date:** 2026-12-13
 - **Status:** Implemented at the owner's request and published with approval in
   [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6), initial head
-  `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`. The no-pack correction passed in
-  second run `49117484183` on `3a61b2b`, but legacy migration failed before its
-  active-version/readiness preconditions were checked. A migration acceptance
-  protocol correction and full rerun are pending; runtime cause is unproven;
-  merge and deployment remain unauthorized. BUG-035 is not closed or deployed
-  by this decision.
+  `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`. Implementation/test head `2c4cc788`
+  is source/CI verified: all 11 jobs passed in run `49118239870`, including
+  offline browser 9/9. Merge/release and physical-device acceptance are pending;
+  merge and deployment remain unauthorized. This decision does not claim deployment.
 - **Baseline:** current `main` at
   `291453e016211f51b23cf7406915592e87cc322a`; local branch
   `fix/bug-035-secure-offline-start`.
@@ -215,10 +213,15 @@ correction passed the unchanged assertion in second run `49117484183` on
 checked the new active version and readiness. The test-protocol follow-up adds
 those connected-reopen preconditions and diagnostics before retaining a full
 second shutdown/offline restart. Runtime code is unchanged for this follow-up;
-the precise failure cause is unproven. The candidate remains **full acceptance
-pending** until a complete rerun passes. Exact executed
-results are in TEST_RESULTS. Merge, deployment and production operations remain
-unauthorized and unperformed.
+the precise failure cause is unproven and outside the ready-state guarantee.
+The corrected protocol then passed in
+[run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870)
+on implementation/test head `2c4cc788`: **all 11 jobs**, including **9/9** offline
+browser cases and the required aggregate. BUG-035 is **source/CI verified in
+the draft PR; merge/release pending**. Exact evidence identifies the tested head
+in TEST_RESULTS; a later documentation commit is not attributed to that run.
+Physical Android/iOS acceptance remains unrun. Merge, deployment and production
+operations remain unauthorized and unperformed.
 
 ## Deployment and rollback constraints
 

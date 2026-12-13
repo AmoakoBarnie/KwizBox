@@ -2,7 +2,7 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (BUG-035 draft PR #6; second CI failed on legacy migration; acceptance-protocol correction/rerun pending; v10 unchanged)
+> Last updated: 2026-12-13 (BUG-035 source/CI verified in draft PR #6; merge/release pending; v10 unchanged)
 
 ## Read first
 
@@ -52,22 +52,25 @@
   4/4. The no-pack fix and preceding offline scenarios passed. Legacy migration
   failed at its first offline navigation with `net::ERR_FAILED`; the Rust job
   and aggregate failed, and no full offline-suite pass is claimed.
-- The migration test had observed an installed waiting worker without checking
-  the new active version/readiness. Correct its acceptance protocol to verify
-  waiting/not-ready guidance, close/reopen online, assert the new version active,
-  no waiting worker, complete precache, ready state and scoped cleanup; then
-  fully close again and repeat the strict offline cold restart. Add lifecycle
-  diagnostics. Runtime guidance already says to reopen while connected and
-  promises offline access only at ready. The failure captured no worker-state
-  inventory, so its precise runtime cause is unproven; no runtime change is
-  proposed for this follow-up.
-- Next: publish the reviewed test-protocol correction and require all CI gates
-  on that exact candidate. Initial artifact `16676419620` is from a failed run
-  and is not a releasable candidate. Publication approval is
-  already granted; do not request it again. Do not merge or deploy without
-  separate explicit owner approval, and do not close
-  BUG-035 until real browser shutdown/restart, migration/repair and auth-race
-  checks pass. Test target devices before claiming Android/iOS support.
+- Final implementation/test head `2c4cc78883cc92b8d4113aceea3bd35f09288146`
+  passed **all 11 jobs** in
+  [run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870),
+  test merge `438eb94ed788fb615b7a8b8090b9fb3f661b26d5`. This includes Rust
+  173/0 ignored, existing real browser 4/4, new offline 9/9, Node 42,
+  auth-race 7/7, both existing mocked suites 7/7, verifier 9/9, actual-image
+  seven groups, dependency/security/workflow checks and the required aggregate.
+- The migration protocol now follows existing connected-reopen guidance and
+  verifies the new active version, no waiting worker, all precache entries,
+  ready state and scoped cleanup before fully closing again and passing strict
+  offline cold restart. Runtime code was unchanged for this correction. The
+  earlier immediate waiting-to-offline failure captured no state inventory;
+  its exact cause remains unproven, outside the ready-state guarantee.
+- BUG-035 is source/CI verified on the draft branch, with merge/release pending.
+  Tested artifact `16677543484` replaces failed-run artifacts as the candidate;
+  exact image identity is in TEST_RESULTS. The following documentation commit
+  records evidence for tested head `2c4cc788`; do not attribute this run to it.
+  Publication approval is already granted. Do not merge or deploy without
+  separate explicit owner approval; physical Android/iOS acceptance is unrun.
 - Exact application/test commands, acceptance cases and rollback caveat:
   [BUG-035 guide](docs/05-testing/BUG_035_OFFLINE_IMPLEMENTATION.md),
   [ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-start.md)

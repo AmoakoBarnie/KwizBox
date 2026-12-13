@@ -175,9 +175,9 @@ release for them was begun as part of this completed deployment.
   CI prints test names, dumps stacks after 30 seconds and enforces a process
   deadline. A timeout remains a failed required job; do not turn it into a pass.
 
-## 2026-12-13 — BUG-035 candidate: shell caching is not account state
+## 2026-12-13 — BUG-035 initial review history: shell caching is not account state
 
-- Current-main base is `291453e016211f51b23cf7406915592e87cc322a`; work is isolated and unpushed. The owner's explicit instruction requires approval before push/deploy. Historical release authorization does not override this task's boundary.
+- At the initial review, main base was `291453e016211f51b23cf7406915592e87cc322a` and work was isolated and unpushed. The owner's instruction required approval before push/deploy; the later explicit approval and hosted checkpoint are recorded below. Historical release authorization did not override this task's boundary.
 - Removing `unregister()` alone does not enable cold-start: Vite must emit a worker, Rust must serve it rather than a fake no-op, the index must stop injecting removal code, and the browser must actually download a coherent shell.
 - Hash final files in Vite's `writeBundle`, not an intermediate `generateBundle` chunk. The new actual-output regression caught a real JavaScript digest mismatch before this was corrected. Include HTML in integrity checks to reject a mixed deployment.
 - Use a public-file allowlist and version-specific lookup; never cache API/auth/admin responses or mutation requests. Downloaded practice media is a separate explicit cache, not a generic `caches.match` search. Preserve packs and unrelated workers/caches.
@@ -185,4 +185,12 @@ release for them was begun as part of this completed deployment.
 - Waiting updates avoid mixing old quiz code with new lazy chunks. Neither server rollback nor unregister alone retires an active cache-first worker; plan compatible paired recovery and close old clients before activation.
 - `navigator.onLine` is a hint, not proof of server availability or identity. Saved practice cannot wait on `/auth/me`; confirmed session changes must invalidate stale reads. Connectivity events cannot invalidate the success of the latest pending logout.
 - No new database/scoring/dependency contract is needed. Keep ADR0003 device-only results and ADR007 server-issued attempts intact; mixed offline/challenge parameters must not start a socket.
-- Evidence boundaries: 42 Node + 67 targeted Rust + 9 verifier tests and build/real local HTTP pass. Auth/cold-start browser suites are authored but unrun because Chromium is missing and its standard download is denied; Docker is absent. Full hosted CI and device acceptance remain gates, not inferred passes.
+- Initial evidence boundaries: 42 Node + 67 targeted Rust + 9 verifier tests and build/real local HTTP passed. Auth/cold-start browser suites were authored but unrun locally because Chromium was missing and its standard download was denied; Docker was absent. Hosted CI and device acceptance were then outstanding gates, not inferred passes.
+
+## 2026-12-13 — BUG-035 hosted acceptance and lifecycle lessons
+
+- The owner approved publishing [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6) and running CI. Head `2c4cc78883cc92b8d4113aceea3bd35f09288146` passed all 11 jobs in [run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870): Rust 173, Node 42, offline browser 9/9, auth-race browser 7/7, existing browser suites and actual-image acceptance. The tested merge tree was verified identical to the head tree. This does not turn the earlier unavailable local browser/Docker checks into local passes.
+- Installed/waiting is not the app's ready status. Supported legacy migration follows the displayed connected reopening step, verifies the exact replacement version active with a complete shell, then survives another full browser shutdown and offline restart. Preserve the second shutdown and cache/scope/data-preservation assertions in regressions.
+- The earlier waiting-to-immediate-offline navigation failure remains unexplained. Do not claim it proves the old worker stayed active or that the standard requires online reopening; the readiness-based test correction verifies the product contract without establishing that failure's browser-level cause.
+- Keep account validation and official scoring independent of cached public files. The hosted checks cover cookie revalidation/revocation, auth races, saved practice, bypass boundaries and server-issued attempts; none permits cached identity or syncing offline results.
+- No merge or deployment is authorized or performed. Physical Android/iOS acceptance remains pending, and the existing v10 deployment is unchanged. Keep earlier failures and release evidence as history.

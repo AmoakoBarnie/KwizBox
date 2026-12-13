@@ -1,29 +1,29 @@
 # BUG-035 — secure offline cold-start implementation and handoff
 
-## Current second-CI checkpoint — 13 December 2026
+## Current verified-CI checkpoint — 13 December 2026
 
 The owner approved commit, push and draft PR creation after reviewing the local
 package. Its exact tree `21c1d92c1d37c51436c1e799db3c2f1164d8eb8c` is published
 as commit `544ac4c994108abefca31a3a0a9b9d9e0a6349c8` in
 [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
-[The first run](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
-failed on no-pack recovery. Follow-up head
-`3a61b2b6378cc9b10744d0142d9a4b7649173add` passed the unchanged no-pack assertion
-in [run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183).
-That run still **failed**: legacy migration reached `net::ERR_FAILED` on its
-first offline navigation. Nine other jobs, Rust 173, Node 42, auth-race 7/7 and
-existing real Rust browser 4/4 passed; the final offline-suite pass was not reached.
+Implementation/test head `2c4cc78883cc92b8d4113aceea3bd35f09288146` passed
+**all 11 jobs** in [run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870),
+through test merge `438eb94ed788fb615b7a8b8090b9fb3f661b26d5`. The offline browser
+suite passed **9/9**, auth races **7/7**, existing real Rust browser **4/4**,
+Rust **173**, Node **42**, verifier **9**, and the actual image's seven groups.
+The image is artifact `16677543484`; exact identity and the two earlier failed
+runs remain in [the evidence record](TEST_RESULTS.md).
 
-The migration test had waited only for a new installed/waiting worker. It had
-not verified that the new version was active and ready. The follow-up corrects
-the acceptance protocol: check waiting/not-ready guidance, close/reopen online,
-verify the active version, no waiting worker, complete precache, ready state and
-scoped cleanup, then fully close again and test a strict offline cold restart.
-Lifecycle diagnostics are added. Existing runtime guidance already says to
-reopen while connected and only promises offline use at ready; runtime code is
-unchanged by this follow-up. No worker-state inventory was captured at failure,
-so the precise runtime cause is unproven. A complete rerun remains required.
-See [the evidence record](TEST_RESULTS.md) for exact scope and earlier history.
+The first run's no-pack defect was corrected without relaxing its assertion.
+The second run's migration test had checked only an installed/waiting worker.
+The corrected protocol verifies connected activation, the new active version,
+no waiting worker, complete precache, ready state and scoped cleanup, then fully
+closes again and passes strict offline cold restart. Runtime code was unchanged
+for this test correction. The earlier immediate waiting-to-offline failure's
+exact cause remains unproven because no worker-state inventory was captured.
+Offline access is guaranteed only after ready; physical Android/iOS acceptance
+remains unrun. This checkpoint records tested head `2c4cc788`, not a later
+documentation-only commit.
 **Merge and deployment are not authorized.** The original review
 and local-execution limits below remain historical evidence, not a statement
 that publication still requires approval.
@@ -46,12 +46,9 @@ than injecting worker-removal JavaScript. The existing downloaded-practice path
 remains separate from official account scoring.
 
 Local build, worker semantics, registration/readiness, Rust HTTP/auth/scoring,
-and image-verifier unit checks passed. The initial local environment could not
-run Chromium or Docker; the subsequent GitHub run exercised both. Actual offline
-browser shutdown/restart and auth-race checks passed. The first run's no-pack
-failure was corrected and passed in the second run; legacy migration then
-failed before its readiness preconditions had been verified.
-**Keep BUG-035 open until the corrected candidate passes the complete suite.**
+and image-verifier unit checks passed. Chromium and Docker were unavailable
+locally; the final hosted run passed the complete browser/image/aggregate gates.
+**BUG-035 is source/CI verified in draft PR #6; merge/release remain pending.**
 Nothing in these results establishes deployment or physical-device acceptance.
 
 The existing December 13 CI success belongs to the previous main/PR #5 source.

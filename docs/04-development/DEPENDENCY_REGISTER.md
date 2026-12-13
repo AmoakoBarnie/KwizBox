@@ -15,7 +15,7 @@ Application/runtime contracts remain subject to the actual regression gates in
 | Node | 24 in CI and Docker; package minimum 22.12 | Supported tooling runtime; existing React 18 application retained. |
 | Rust | 1.100.1, existing Cargo.lock unchanged | Cargo audit reports zero advisories against the current lock; fmt/Clippy/routes/build remain required. |
 | FastAPI / Starlette | 0.135.4 / 1.3.1 | Compatible patched HTTP stack; full Python tests, cookie smoke and differential HTTP tests. |
-| AnyIO | **4.16.0 directly pinned** | Already resolved by the patched HTTP stack; now an explicit application dependency for bounded, shielded duel-disconnect notifications. BUG-062 regressions verify cancellation propagation and a finite stalled-peer cleanup deadline; all 21 Python tests pass locally, with the hosted rerun pending. |
+| AnyIO | **4.16.0 directly pinned** | Already resolved by the patched HTTP stack; now an explicit application dependency for bounded, shielded duel-disconnect notifications. BUG-062 regressions verify cancellation propagation and a finite stalled-peer cleanup deadline; all 21 Python tests passed locally and the current hosted Python regression job passes. |
 | PyJWT | 2.15.1 with crypto extra | Replaces python-jose/ecdsa; explicit algorithm allowlist and HS256 claims retained. Python/Rust user and admin JWTs accepted in both directions. |
 | python-multipart | 0.0.34 | Patched multipart parser; Python regression coverage retained. |
 | passlib / bcrypt | 1.7.4 / **4.0.1 unchanged** | Preserve existing stored bcrypt hashes and the documented compatibility pair. |
@@ -23,7 +23,7 @@ Application/runtime contracts remain subject to the actual regression gates in
 | react / react-dom | Existing React 18 versions/ranges retained | No React major migration. |
 | react-router-dom | 7.18.7 | Security update; retain declarative routes and existing UI/browser acceptance tests. |
 | Vite / React plugin | 6.4.6 / 4.7.0 | Patched compatible tooling; same-origin build and existing browser target behavior retained. |
-| vite-plugin-pwa | Removed in PR #5; remains absent | BUG-035's isolated candidate uses a small local Vite build hook and browser service-worker APIs, with no package/lockfile additions. Integrity over final emitted files and lifecycle/cache-boundary tests replace the disabled dependency. Browser acceptance is pending; see ADR-010. |
+| vite-plugin-pwa | Removed in PR #5; remains absent | BUG-035 draft PR #6 uses a small local Vite build hook and browser service-worker APIs, with no package/lockfile additions. Final emitted-file integrity and lifecycle/cache-boundary tests pass; hosted offline browser 9/9 and auth-race browser 7/7 pass at head `2c4cc788`. See ADR-010 and the evidence below. |
 | Capacitor CLI | **6.2.2 pinned** | Retain the existing native project. Apply checked-in import adapter through patch-package. |
 | Capacitor core / android | Existing 6.2.2 range retained | No SDK/Gradle/native project migration or physical-device certification. |
 | tar beneath Capacitor CLI | **8.0.2 scoped override** | CLI's old CommonJS default-import adapter is incompatible with tar 8; one-line patch, actual Android/Cordova template extraction tests. |
@@ -41,6 +41,12 @@ in four packages (the feed included duplicate entries); the final strict scan
 reports zero vulnerable packages. Rust's unchanged 242 locked dependencies
 also scan clean. These are dated advisory results, not a guarantee against
 unknown vulnerabilities. Keep future audit failures visible.
+
+Current code checkpoint: owner-approved [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6),
+head `2c4cc78883cc92b8d4113aceea3bd35f09288146`, passed all 11 jobs in
+[hosted run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870).
+This verifies the code and dependency gates; it does not authorize merge or
+deployment. Physical Android/iOS acceptance remains pending.
 
 The tar/glob adapters are intentionally scoped to Capacitor CLI. Do not replace
 them with global overrides or silently remove the regression tests. Remove the
@@ -67,8 +73,10 @@ resolved async runtime. Existing tests remain, with deterministic cancelled
 disconnect and nonresponsive-peer cases added. Both new tests fail against the
 original code (2 failed in 0.96 seconds) and pass with the fix (2 passed in
 0.88 seconds). The full suite passes locally on Python 3.12.16 with the exact
-workflow pytest command (21 passed in 2.83 seconds). The hosted rerun remains
-pending; see [TEST_RESULTS](../05-testing/TEST_RESULTS.md) for executed evidence.
+workflow pytest command (21 passed in 2.83 seconds). Hosted validation was
+pending at that initial checkpoint; the current all-11-job run linked above
+passes the Python regression gate. See [TEST_RESULTS](../05-testing/TEST_RESULTS.md)
+for the separate executed evidence and earlier failures.
 The approach follows AnyIO's
 [cancellation and bounded-finalization guidance](https://anyio.readthedocs.io/en/stable/cancellation.html).
 This Python parity/rollback repair is separate from the already-deployed Rust

@@ -173,3 +173,26 @@
   Add diagnostics; runtime code is unchanged for this follow-up. Another full
   CI run is required. Merge/deployment remain unauthorized and production v10
   remains unchanged; previous failure and local-limitation records are preserved.
+
+## 2026-12-13 — BUG-035 complete CI acceptance; release remains pending
+
+- [Run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870)
+  passed all 11 jobs, including the required aggregate, on implementation/test
+  head `2c4cc78883cc92b8d4113aceea3bd35f09288146`, tree
+  `1b5226dc10b4346e2c35298eff90740052d03bd8`, test merge
+  `438eb94ed788fb615b7a8b8090b9fb3f661b26d5`.
+- Rust 173/0 ignored, existing real browser 4/4, new offline browser 9/9,
+  Node 42, auth-race 7/7, both existing mocked browser suites 7/7, verifier
+  9/9 and the actual image's seven groups passed, alongside all security,
+  dependency, differential, smoke and workflow gates.
+- Legacy migration now verifies connected activation and complete readiness,
+  then passes a second full browser shutdown/offline restart while preserving
+  saved practice and unrelated storage/registrations. The earlier immediate
+  waiting-to-offline failure's cause remains unproven, outside the ready-state
+  guarantee; both failed-run histories remain intact.
+- Tested image `sha256:e89804854ef156ce497ae828fa23e196454efd9efc10ad0a253feffd3bb5cdfb`
+  is [artifact 16677543484](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870/artifacts/16677543484).
+  Current documentation records this tested head rather than claiming the
+  following documentation commit was tested. BUG-035 is source/CI verified
+  in draft PR #6, with merge/release pending. Physical Android/iOS acceptance
+  is unrun; no merge/deploy authorization or production operation, v10 unchanged.

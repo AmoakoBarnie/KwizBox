@@ -31,8 +31,11 @@
 [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
 records the new source design and its acceptance limits. No dependency,
 database schema or official scoring contract is changed. The initial isolated
-review was unpushed; owner-approved publication is now draft PR #6, first head
-`544ac4c`. Publication is not evidence of a new production release. Hosted
+review was unpushed; owner-approved publication is draft PR #6, first head
+`544ac4c`. Implementation/test head `2c4cc788` passed all 11 CI jobs in run
+`49118239870`, including 9/9 offline browser cases under the ready-state contract.
+Merge/release and physical Android/iOS acceptance remain pending; merge and
+deployment are unauthorized. This is not evidence of a new production release. Hosted
 outcomes are recorded separately in [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md).
 
 | Boundary | Candidate behavior |
@@ -109,7 +112,7 @@ stateless REST API, plus an Android wrapper that reuses the same frontend.
 
 - **React 18 SPA** built with Vite. The BUG-035 candidate uses the local
   `build/offlineShellPlugin.js` and `src/service-worker.js` for public-shell
-  caching; its browser acceptance and release remain pending.
+  caching; hosted browser acceptance passed on `2c4cc788`, with release pending.
 - Pages (`frontend/src/pages/`): Landing (login/signup/guest), ChooseQuiz,
   Challenge, Quiz, Summary, Leaderboard, Profile, Admin, Settings, plus policy
   pages (PrivacyPolicy, TermsAndConditions, CookiePolicy).

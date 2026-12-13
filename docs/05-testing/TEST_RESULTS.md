@@ -1184,3 +1184,48 @@ response and preserved practice. This retains the strict offline cold-start
 check. Runtime code is unchanged for this follow-up. A complete hosted rerun is
 pending; no complete-pipeline, physical-device, merge or deployment success is
 claimed. Production v10 is unchanged.
+
+## 2026-12-13 — BUG-035 complete hosted acceptance on the tested draft head
+
+[Run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870)
+completed **successfully: all 11 jobs passed**, including `kwizbox-ci-required`.
+It tested implementation/test head
+`2c4cc78883cc92b8d4113aceea3bd35f09288146`, head tree
+`1b5226dc10b4346e2c35298eff90740052d03bd8`, through GitHub test merge
+`438eb94ed788fb615b7a8b8090b9fb3f661b26d5` against main `291453e`.
+This entry identifies the tested source; the subsequent documentation-only
+commit is not attributed to this run. Both preceding failures and the original
+local Chromium/Docker limits remain recorded above.
+
+| Final hosted gate | Executed result |
+|---|---|
+| Rust all-targets | **173 passed; 0 failed; 0 ignored**. Format, Clippy and both binary builds passed. |
+| Existing built frontend / real Rust / SQLite browser suite | **4/4 passed**. |
+| New built-worker / real Rust offline suite | **9/9 passed**, including actual browser shutdown/reopen offline, saved diagrams/local-only scoring, pending-auth/mixed-challenge isolation, sensitive API bypass, real cookie revalidation/revocation, official attempts, waiting updates, no-pack recovery and legacy migration. |
+| Frontend Node suite | **42 passed; 0 failed; 0 skipped**. |
+| Existing mocked browser suites | **7/7 gameplay audit** and **7/7 gameplay UI** passed. |
+| AuthProvider race suite | **7/7 passed**. |
+| Image verifier | **9/9 unit tests** and all **7 actual-image verification groups** passed. |
+| Remaining gates | Smoke/Python regressions, Rust/Python differential checks, all three dependency audits, secret scan, workflow lint and required aggregate passed. |
+
+Migration diagnostics show the new worker version `1b53ee32e3838e164e55` active
+after the connected reopen, with no waiting/installing worker. The exact legacy
+root-scope Workbox cache was removed; saved media, unrelated caches and the
+unrelated registration survived. The test verified all generated precache
+entries and the ready message, then fully closed the browser again and passed
+offline navigation with a service-worker response and saved media intact.
+The earlier immediate waiting-to-offline failure's precise cause remains
+unproven; this success verifies the documented **ready-state contract**, not
+offline availability while an update is still waiting. Runtime code was
+unchanged for the migration-protocol correction.
+
+The verified production-image candidate is
+`sha256:e89804854ef156ce497ae828fa23e196454efd9efc10ad0a253feffd3bb5cdfb`,
+exported as [artifact 16677543484](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870/artifacts/16677543484).
+Its seven groups cover legacy migration/data preservation, exact public
+frontend/PWA/security/media, admin authorization, issued-quiz/replay integrity,
+maintenance backup/restore, restart preservation and fresh empty schema.
+
+BUG-035 is **source fixed and CI verified in draft PR #6; merge/release pending**.
+Physical Android/iOS acceptance is unrun. Merge and deployment remain
+unauthorized; no production operation occurred and v10 is unchanged.

@@ -10,7 +10,7 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
-### 2026-12-13 — BUG-035 secure offline cold-start candidate
+### 2026-12-13 — BUG-035 secure offline cold-start: CI-verified draft PR #6
 
 - Build a real, versioned public app-shell worker and manifest with no new
   dependency. Pin final emitted HTML/JS/CSS bytes with SHA-256 integrity, install
@@ -27,9 +27,15 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - Add worker/readiness/Rust HTTP regressions, seven auth-race browser scenarios,
   nine production-worker browser scenario groups and stronger image verification.
   Update policy text, handoff, evidence and ADR-010.
-- Local build, 42 Node, 67 targeted Rust and 9 verifier tests pass. Browser and
-  container acceptance remain pending due unavailable Chromium/Docker. **This
-  candidate is not pushed, merged or deployed; explicit owner approval is pending.**
+- Initial local build, 42 Node, 67 targeted Rust and 9 verifier tests passed;
+  local browser/container acceptance was blocked by unavailable Chromium/Docker.
+- After explicit owner approval, published [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
+  Head `2c4cc78883cc92b8d4113aceea3bd35f09288146` passed all 11 jobs in
+  [hosted run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870),
+  including 173 Rust tests, 42 Node tests, offline browser 9/9, auth-race browser
+  7/7 and actual-image acceptance. Earlier failed runs remain in the evidence.
+  **No merge or deployment is authorized or performed. Physical-device acceptance
+  remains pending.**
 
 ### 2026-12-13 — apply Rust CI and dependency security repairs
 

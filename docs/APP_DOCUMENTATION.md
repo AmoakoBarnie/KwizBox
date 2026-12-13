@@ -254,11 +254,15 @@ Guest mode: any nickname + class level → temporary session.
 - Confetti celebration on quiz completion
 - Smooth page transitions (Framer Motion, spring physics)
 - Mobile-first responsive design
-- BUG-035 review candidate adds a versioned public app shell for offline
-  reopening after a complete first online download. Saved practice remains
+- BUG-035 in [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6) adds a
+  versioned public app shell for offline reopening after the active worker
+  confirms readiness. Saved practice remains
   device-only; API/auth responses are not cached. Native builds retain their
-  bundled shell. Browser acceptance and deployment are pending; the existing
-  v10 release still has disabled web cold-start. See
+  bundled shell. Head `2c4cc788` passed all 11 hosted CI jobs, including offline
+  browser 9/9 and auth-race browser 7/7. Legacy migration requires the displayed
+  connected reopening/readiness step before cold offline use. Merge, deployment
+  and physical-device acceptance remain pending; the existing v10 release still
+  has disabled web cold-start. See
   [implementation guide](05-testing/BUG_035_OFFLINE_IMPLEMENTATION.md).
 - Accessibility: focus-visible rings, skip-nav link, reduced-motion support
 
