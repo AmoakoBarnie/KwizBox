@@ -323,6 +323,106 @@ async fn live_duel_uses_cookie_nickname_over_query() {
 }
 
 #[tokio::test]
+async fn handshake_requires_a_current_active_user_cookie_for_account_identity() {
+    let env = Env::new().await;
+    let token = env.guest("Native learner").await;
+    let user_id = env.user_id("Native learner").await;
+    let cookie = format!("kwizbox_access={token}");
+    let addr = spawn_app(&env).await;
+
+    let mut valid = connect(addr, "AUTHM3", Some("Fallback"), Some(&cookie)).await;
+    assert_eq!(next_json(&mut valid).await["you"], "Native learner");
+    drop(valid);
+
+    let (status, _, _) = env
+        .call_cookie("POST", "/auth/logout", Some(&cookie), None, None)
+        .await;
+    assert_eq!(status, 200);
+    let mut revoked = connect(addr, "AUTHM3", Some("Fallback"), Some(&cookie)).await;
+    assert_eq!(next_json(&mut revoked).await["you"], "Fallback");
+    drop(revoked);
+
+    let fresh = env.token_for(user_id, true);
+    sqlx::query("UPDATE users SET is_active = 0 WHERE id = ?1")
+        .bind(user_id)
+        .execute(env.pool())
+        .await
+        .expect("disable fixture user");
+    let mut inactive = connect(
+        addr,
+        "AUTHM3",
+        Some("Fallback"),
+        Some(&format!("kwizbox_access={fresh}")),
+    )
+    .await;
+    assert_eq!(next_json(&mut inactive).await["you"], "Fallback");
+    drop(inactive);
+
+    sqlx::query("UPDATE users SET is_active = 1 WHERE id = ?1")
+        .bind(user_id)
+        .execute(env.pool())
+        .await
+        .expect("enable fixture user");
+    kwizbox_backend::auth::bump_token_version(env.pool(), user_id, false)
+        .await
+        .expect("change account epoch");
+    let mut stale = connect(
+        addr,
+        "AUTHM3",
+        Some("Fallback"),
+        Some(&format!("kwizbox_access={fresh}")),
+    )
+    .await;
+    assert_eq!(next_json(&mut stale).await["you"], "Fallback");
+    drop(stale);
+
+    // An admin credential whose numeric subject happens to match a user
+    // must never impersonate that user's nickname.
+    let admin = kwizbox_backend::auth::create_admin_token("parity-secret", user_id, 3600).unwrap();
+    let mut wrong_role = connect(
+        addr,
+        "AUTHM3",
+        Some("Fallback"),
+        Some(&format!("kwizbox_access={admin}")),
+    )
+    .await;
+    assert_eq!(next_json(&mut wrong_role).await["you"], "Fallback");
+}
+
+#[tokio::test]
+async fn actual_websocket_upgrade_rejects_unlisted_origins() {
+    let env = Env::new().await;
+    let addr = spawn_app(&env).await;
+    for origin in [
+        "https://evil.example",
+        "null",
+        "http://localhost:5173.evil.example",
+    ] {
+        let url = format!("ws://{addr}/ws/duel/ORIGM3?nickname=Guest");
+        let mut request = url.as_str().into_client_request().unwrap();
+        request
+            .headers_mut()
+            .insert("origin", origin.parse().unwrap());
+        match connect_async(request).await {
+            Err(tokio_tungstenite::tungstenite::Error::Http(response)) => {
+                assert_eq!(response.status(), 403)
+            }
+            other => panic!("unlisted Origin must fail the actual upgrade: {other:?}"),
+        }
+    }
+    let url = format!("ws://{addr}/ws/duel/ORIGM3?nickname=Guest");
+    let mut request = url.as_str().into_client_request().unwrap();
+    request
+        .headers_mut()
+        .insert("origin", "http://localhost:5173".parse().unwrap());
+    let (mut socket, _) = connect_async(request)
+        .await
+        .expect("configured origin upgrade");
+    assert_eq!(next_json(&mut socket).await["you"], "Guest");
+    // The existing no-Origin native handshake is exercised by all other tests.
+}
+
+#[tokio::test]
 async fn live_duel_reconnect_keeps_best_progress() {
     let env = Env::new().await;
     let addr = spawn_app(&env).await;

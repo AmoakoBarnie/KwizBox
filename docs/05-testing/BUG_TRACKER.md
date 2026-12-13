@@ -154,3 +154,27 @@ The CI package's tracked-production-seed premise is superseded by the current
 Rust image contract. The image tests use synthetic data and do not establish
 new-volume content provisioning or production release. See
 [RUST_CI_IMPLEMENTATION.md](RUST_CI_IMPLEMENTATION.md).
+
+## 2026-12-13 — M3 Android findings (signed candidate verified; device execution open)
+
+Reconciled onto `291453e016211f51b23cf7406915592e87cc322a`. Fresh automated/build/signing
+results are recorded separately from the original `0cbcef2` evidence in
+TEST_RESULTS. No device execution passed: the emulator failed before a positive
+installation. Eight compiled instrumentation tests are not eight tests run.
+Recovered M3 IDs are BUG-063–068 to preserve the release/CI allocation
+BUG-057–062. BUG-069/070 were newly found during current-base bundle/APK validation.
+
+| ID | Severity | State | Finding and repair |
+|---|---|---|---|
+| BUG-063 | P1 | Current build/signing verified; device/release acceptance open | Capacitor used a literal `${VITE_API_URL}` document server and the wrong scheme key; Gradle signing DSL was outside android and blocked debug without release secrets. Bundled configuration, mode/copy/APK checks and separate fail-closed release validation repair the build path. |
+| BUG-064 | P1 | Current native/JS tests pass; device/runtime gates open | Bundled-origin Strict-cookie auth had no working native session design. The private HTTP/WSS cookie jar preserves web cookies. The continuation adds a distinct anonymous native public-image GET with exact origin/path, no cookies/auth/redirects and bounded MIME/bytes; it no longer depends on a deployed browser CORS grant. The 13:24 UTC real image check was 200/valid SVG without native-origin CORS; browser cross-origin downloads still require a grant. |
+| BUG-065 | P1 | Unit/browser verified; device gate open | Offline images resolved against the WebView host; saving questions before media and swallowing failures could replace the last usable pack. Generation staging, canonical trusted URLs, bounded decoded media and atomic active-pointer commit preserve the old pack. Cached blobs require no worker or network fallback. |
+| BUG-066 | P2 | Rust real-handshake tests pass; not deployed here | Duel cookie identity bypassed active/epoch/revocation/admin checks; CORS OPTIONS tests did not enforce actual WS upgrade origins. Shared current-auth validation and explicit handshake Origin checks repair new connections. Guest labels remain unverified and other clients' open sockets are not continuously reauthenticated. |
+| BUG-067 | P1 | Native/JS tests pass; device gate open | State-version checks alone could not fence delayed cookie writes or an old logout clearing a newer login. Frontend session serialization and native generation/transition rules cover sign-in, logout, password/delete and unsafe persistence failure. |
+| BUG-068 | P2 | Reproduced and fixed during M3 implementation | The first bundled CSP blocked Meshopt WebAssembly and produced unhandled failures. Narrow wasm-unsafe-eval plus a guarded pre-import capability probe passes real 3D and forced-WASM-denial browser checks. |
+| BUG-069 | P2 | Current bundle tests and native rebuild pass; device gate open | Under the newer dependencies, the default R3F pointer manager could connect to a cleared DOM ref during mascot route/style unmount and throw an unhandled addEventListener error. The decorative aria-hidden mascot now disables its pointer manager while keeping WebGL, GLB decode and animation. The corrected Android-mode bundle passed 8/8 WebGL checks, including rapid style remount and zero uncaught errors, and is included in the final APKs. |
+| BUG-070 | P2 | Five regressions and both actual APK inspections pass | The APK verifier assumed a fixed source XML filename, which release resource shrinking renamed. It now resolves the manifest dataExtractionRules resource ID through the compiled resource table, verifies every referenced configuration and rejects unresolved, unsafe or non-XML paths. The five tests cover optimized names/decoys, multiple configurations and invalid values; no backup/security check or shrinking gate was weakened. |
+
+BUG-035 (website offline cold start) remains separate and open: packaging a
+native shell does not enable the retired web service worker. Complete scope,
+commands and remaining acceptance gates: ../06-deployment/M3_ANDROID_REBUILD.md.

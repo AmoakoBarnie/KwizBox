@@ -14,6 +14,7 @@ and Mondays at 04:23 UTC. Existing check names and coverage are retained.
 | Job | Required evidence |
 |---|---|
 | `frontend` | Locked install, same-origin production build, Node helper/security tests and isolated browser journeys. |
+| `android` | Node 24 locked install and Android-mode sync; actual bundled-shell browser checks in 2D, working WebGL/WASM and blocked-WASM fallback; JDK 17 native JVM tests, debug assembly/lint, five Python APK-inspector regressions and packaged APK verification. No release signing secret or publication. |
 | `rust` | Repository-pinned compiler, formatting, Clippy with warnings rejected, all Rust targets, server/maintenance builds, and the built frontend against actual Rust/SQLite. |
 | `rust-image` | Actual Linux/amd64 production Dockerfile, verifier failure-path tests, disposable legacy migration, packaged assets, admin/player authentication, one-credit quiz/retry, backup/restore, restart and a separate empty-volume schema check. |
 | `smoke` | Full Python regression suite followed by the repaired 37-check authentication/security smoke on a separate temporary database. |
@@ -30,6 +31,13 @@ rules can require `kwizbox-ci-required`; do not describe that enforcement as
 enabled unless the live repository settings have been verified. There are no
 `continue-on-error` audit exceptions. A scanner/network failure does not count
 as a clean audit.
+
+The local M3 continuation adds `android` to the aggregate prerequisites while
+preserving PR #5's existing jobs. Its full-SHA-pinned `setup-java` v6.3.0 uses
+the current action runtime. The updated workflow is source state, not a new
+hosted-run pass; current-base execution and APK receipts belong in TEST_RESULTS.
+See the [M3 guide](../06-deployment/M3_ANDROID_REBUILD.md) for native-media,
+first-release signing and device boundaries.
 
 Actions are pinned to observed full commit SHAs with a native Node 24 action
 runtime, independent of the Node version used to build the frontend. Gitleaks 8.30.1 and Actionlint

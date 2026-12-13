@@ -2,8 +2,14 @@
   "appId": "com.kwizbox.app",
   "appName": "KwizBox",
   "webDir": "dist",
+  "loggingBehavior": "none",
   "server": {
-    "url": "${VITE_API_URL}",
-    "scheme": "https"
+    "hostname": "localhost",
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": false },
+    "CapacitorCookies": { "enabled": false }
   }
 }

@@ -38,7 +38,7 @@ function Toast({ msg, type = 'info', onDone }) {
 }
 
 export default function Settings() {
-  const { user, token, logout, loggingOut, logoutError, deleteAccount } = useAuth()
+  const { user, token, logout, loggingOut, logoutError, deleteAccount, changePassword } = useAuth()
   const nav = useNavigate()
 
   const [tab, setTab] = useState('account')
@@ -47,6 +47,7 @@ export default function Settings() {
   const [pwCurrent, setPwCurrent] = useState('')
   const [pwNew, setPwNew] = useState('')
   const [pwConfirm, setPwConfirm] = useState('')
+  const [passwordChanged, setPasswordChanged] = useState(false)
 
   const [delPassword, setDelPassword] = useState('')
   const [delConfirm, setDelConfirm] = useState(false)
@@ -56,8 +57,8 @@ export default function Settings() {
   if (!user) {
     return (
       <div className="screen center">
-        <p>You are not signed in.</p>
-        <button className="btn primary" onClick={() => nav('/')}>Get started</button>
+        <p>{passwordChanged ? 'Password updated. Sign in again with your new password.' : 'You are not signed in.'}</p>
+        <button className="btn primary" onClick={() => nav(passwordChanged ? '/login' : '/')}>{passwordChanged ? 'Sign in' : 'Get started'}</button>
       </div>
     )
   }
@@ -71,9 +72,9 @@ export default function Settings() {
     if (pwNew.length < 6) { setToast({ msg: 'Password must be at least 6 characters', type: 'error' }); return }
     if (pwNew !== pwConfirm) { setToast({ msg: 'New passwords do not match', type: 'error' }); return }
     try {
-      await api.changePassword({ current_password: pwCurrent, new_password: pwNew }, token)
+      await changePassword({ current_password: pwCurrent, new_password: pwNew })
       setPwCurrent(''); setPwNew(''); setPwConfirm('')
-      setToast({ msg: 'Password updated successfully', type: 'success' })
+      setPasswordChanged(true)
     } catch (err) {
       setToast({ msg: err.message || 'Failed to change password', type: 'error' })
     }

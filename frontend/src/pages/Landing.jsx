@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
+import { getOfflinePack } from '../offlinePractice.js'
+import '../offlinePractice.css'
 import HeroStage from '../components/HeroStage.jsx'
 import Mascot from '../components/Mascot.jsx'
 
@@ -30,6 +32,12 @@ export default function Landing() {
   const [form, setForm] = useState({ nickname: '', password: '', class_level: 'B4', school_code: '', age: '', gender: '' })
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  const [offlinePack, setOfflinePack] = useState(null)
+  useEffect(() => {
+    let cancelled = false
+    getOfflinePack().then(saved => { if (!cancelled) setOfflinePack(saved) }).catch(() => {})
+    return () => { cancelled = true }
+  }, [])
   useEffect(() => {
     if (initialTab) setTab(initialTab)
   }, [initialTab])
@@ -87,10 +95,14 @@ export default function Landing() {
         </motion.div>
       </motion.div>
 
-      <div className="card center">
-        <button className="btn" onClick={() => nav('/choose-quiz')}>Saved practice</button>
-        <p className="hint">Open questions saved on this device, even without a connection. Practice results do not count toward account progress or leaderboards.</p>
-      </div>
+      {offlinePack?.questions?.length > 0 && (
+        <section className="offline-practice-card" aria-label="Saved offline practice">
+          <h3>Practise without data</h3>
+          <p className="offline-pack-summary">{offlinePack.questions.length} saved questions · {offlinePack.config?.class_level} {offlinePack.config?.subject}</p>
+          <p className="hint">No login is needed. Practice results stay on this device.</p>
+          <button className="btn primary" onClick={() => nav('/quiz?offline=true')}>Practise offline</button>
+        </section>
+      )}
 
       {!showAccountForm ? (
         <motion.div className="card center" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>

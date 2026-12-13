@@ -36,6 +36,12 @@ function createActor(model, fill) {
   return { pivot, camera, mixer }
 }
 
+// These aria-hidden mascots have no pointer interactions. Do not attach R3F's
+// DOM event manager: its delayed renderer commit can otherwise connect to a
+// cleared Canvas ref after a route or display-style change unmounts the canvas.
+// Rendering and animation remain active; only unused hit testing is omitted.
+const decorativeEvents = () => ({ enabled: false, priority: 0 })
+
 function Model({ actor, still, facing, clip }) {
   useFrame((_, dt) => {
     if (!still) {
@@ -71,6 +77,7 @@ export default function Mascot3D({ type, gender, size, state, walking, facing, s
       {webgl ? (
         <MascotBoundary fallback={software}>
           <Canvas
+            events={decorativeEvents}
             dpr={[1, 1.5]} frameloop={still ? 'demand' : 'always'}
             gl={{ alpha: true, antialias: true }}
             camera={actor.camera}

@@ -17,7 +17,7 @@ app = "kwizbox-gh"
   ENABLE_FOREIGN_KEYS = "true"
   FRONTEND_DIST = "/app/frontend/dist"
   STATIC_QUESTIONS_DIR = "/app/static/questions"
-  ALLOWED_ORIGINS = "https://kwizbox-gh.fly.dev,https://kwizbox.infinityfree.io,https://www.kwizbox.infinityfree.io,http://localhost:5173"
+  ALLOWED_ORIGINS = "https://kwizbox-gh.fly.dev,https://localhost"
 
 [[mounts]]
   source = "kwizbox_data"

@@ -1,5 +1,29 @@
 # SYSTEM_ARCHITECTURE.md
 
+## 2026-12-13 — local M3 Android implementation
+
+Android now packages its React/Vite shell at `https://localhost` and uses a
+restricted native HTTP/WSS bridge for the compiled Rust API origin. The user's
+HttpOnly session is in a private native cookie jar, encrypted with Android
+Keystore on API 23+ and memory-only on API 22. Browser builds keep the same-origin
+web cookie contract. There is no remote-document or hot-update architecture.
+
+Public images use a separate anonymous native GET with exact origin/image-path
+validation, no credentials or redirects, bounded bytes and MIME/decode checks.
+This path does not require a deployed browser CORS grant. Browser cross-origin
+downloads still use credential-free CORS fetch. Practice commits its active
+pack only after validated media is staged in a generation-specific cache.
+Cached blob images and the packaged shell support native offline use without a
+service worker. Official scoring remains on Rust; offline results never sync
+for credit. Debug has a separate `.debug` package.
+
+The real WebSocket handshake now checks Origin and current cookie validity.
+The relay remains guest-capable, display-only and single-process. Backend/CORS
+source changes were not deployed. Decisions, commands and remaining gates:
+[M3 guide](../06-deployment/M3_ANDROID_REBUILD.md) and
+[ADR-010](../07-project-history/decisions/ADR-010-bundled-android-native-session.md).
+Historical Python/Bearer descriptions below are not the current native design.
+
 > **Current-state correction — 2026-12-13:** Production uses Rust/Axum/SQLx;
 > Python remains the parity/rollback implementation. The browser uses HttpOnly
 > sessions. The [v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md)

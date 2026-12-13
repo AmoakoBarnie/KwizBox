@@ -23,12 +23,13 @@ export default function Quiz() {
   // so a page refresh can re-fetch the same deterministic pack. Both players
   // get the same questions and the final score is submitted to the challenge
   // endpoint (server-authoritative).
+  const [challenge, setChallenge] = useState(() => location.state?.challenge || null)
   // Offline mode: ?offline=true loads the pack saved on this device and grades
   // locally. No /quiz/check, /quiz/submit, duel or challenge calls are made.
   const offline = params.get('offline') === 'true'
-  const [challenge, setChallenge] = useState(() => offline ? null : (location.state?.challenge || null))
   const [offlinePack, setOfflinePack] = useState(null)
   const [offlineMedia, setOfflineMedia] = useState({})
+  const offlineObjectUrls = useRef([])
   const [pack, setPack] = useState(null)
   const [idx, setIdx] = useState(0)
   const [selected, setSelected] = useState(null)
@@ -67,7 +68,7 @@ export default function Quiz() {
   // Duel mode: the same challenge code opens a display-only WebSocket room so
   // each player can see the other's progress. The official score still comes
   // from the challenge submit endpoint — never from this socket.
-  const roomCode = offline ? null : ((challenge?.code || params.get('challenge') || '').toUpperCase() || null)
+  const roomCode = offline ? null : (challenge?.code || params.get('challenge') || '').toUpperCase() || null
   const duel = useDuelRoom(roomCode, user?.nickname)
   const liveCorrect = review.reduce((n, f) => n + (f.is_correct ? 1 : 0), 0)
   const liveScore = review.reduce((n, f) => n + (f.points || 0), 0)
@@ -103,6 +104,14 @@ export default function Quiz() {
         if (!usable) {
           throw new Error('No usable offline pack was found on this device. Download one while online first.')
         }
+        const media = await offlineMediaUrls(saved)
+        if (signal.aborted) {
+          Object.values(media).forEach(url => URL.revokeObjectURL(url))
+          return
+        }
+        offlineObjectUrls.current.forEach(url => URL.revokeObjectURL(url))
+        offlineObjectUrls.current = Object.values(media)
+        setOfflineMedia(media)
         setOfflinePack(saved)
         setPack(saved.questions)
         setStartedAt(Date.now())
@@ -154,13 +163,13 @@ export default function Quiz() {
     mounted.current = true
     return () => { mounted.current = false }
   }, [])
-  const canLoad = offline || !authLoading
+  const waitingForAuth = !offline && authLoading
   useEffect(() => {
-    if (!canLoad) return
+    if (waitingForAuth) return
     const controller = new AbortController()
     load(controller.signal)
     return () => controller.abort()
-  }, [canLoad])
+  }, [waitingForAuth, offline])
 
   useEffect(() => {
     if (!pack) return
@@ -176,26 +185,11 @@ export default function Quiz() {
     return () => clearInterval(t)
   }, [idx, pack])
 
-  // Downloaded diagrams use their own explicit media cache, separate from
-  // the public app shell. Object URLs are revoked
-  // when the pack changes or the screen unmounts.
-  useEffect(() => {
-    if (!offline || !pack) return
-    let cancelled = false
-    let objectUrls = []
-    offlineMediaUrls(pack).then((map) => {
-      if (cancelled) {
-        Object.values(map).forEach((url) => URL.revokeObjectURL(url))
-        return
-      }
-      objectUrls = Object.values(map)
-      setOfflineMedia(map)
-    }).catch(() => {})
-    return () => {
-      cancelled = true
-      objectUrls.forEach((url) => URL.revokeObjectURL(url))
-    }
-  }, [offline, pack])
+  // Blob URLs belong to this screen; offline playback never falls back to a
+  // network URL when Cache Storage was evicted or the media download failed.
+  useEffect(() => () => {
+    offlineObjectUrls.current.forEach(url => URL.revokeObjectURL(url))
+  }, [])
 
   // Broadcast display progress after every answer / question change.
   useEffect(() => {
@@ -209,14 +203,7 @@ export default function Quiz() {
   }, [roomCode, pack, idx, liveCorrect, liveScore, duel.sendProgress])
 
   if (loading) return <div className="screen center"><div className="spinner" /> <p>Loading questions…</p></div>
-  if (err) return (
-    <div className="screen center">
-      <p className="err">{err}</p>
-      <button className="btn" onClick={() => nav(offline ? '/choose-quiz' : '/play')}>
-        Back to selection
-      </button>
-    </div>
-  )
+  if (err) return <div className="screen center"><p className="err">{err}</p><button className="btn" onClick={() => nav('/play')}>Back to selection</button></div>
   if (!pack) return null
 
   const q = pack[idx]
@@ -560,7 +547,7 @@ export default function Quiz() {
           <span className="badge">{q.subject} · {q.difficulty}{q.topic ? ` · ${q.topic}` : ''}{q.sub_topic && q.sub_topic !== 'General' && q.sub_topic !== q.topic ? ` › ${q.sub_topic}` : ''}</span>
           {q.image_url && (
             <div className="q-image-wrap">
-              <img className="q-image" src={offline ? (offlineMedia[q.id] || mediaUrl(q.image_url)) : mediaUrl(q.image_url)} alt="Question diagram" />
+              <img className="q-image" src={offline ? offlineMedia[q.id] : mediaUrl(q.image_url)} alt="Question diagram" />
             </div>
           )}
           <h2>{q.question}</h2>

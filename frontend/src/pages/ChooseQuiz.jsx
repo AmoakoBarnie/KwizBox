@@ -2,12 +2,12 @@ import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
-import { api } from '../api.js'
+import { api, mediaUrl } from '../api.js'
+import { Capacitor } from '@capacitor/core'
 import { SUBJECTS } from '../subjects.js'
 import { resolveCurriculumSelection } from '../quizRules.js'
 import Mascot from '../components/Mascot.jsx'
-import { cacheOfflineMedia, clearOfflinePack, getOfflinePack, saveOfflinePack } from '../offlinePractice.js'
-import { getOfflineShellStatus, offlineShellMessages, refreshOfflineShellStatus, subscribeOfflineShell } from '../offlineShell.js'
+import { clearOfflinePack, getOfflinePack, saveOfflinePack } from '../offlinePractice.js'
 import '../offlinePractice.css'
 
 const CLASSES = ['B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'S1', 'S2', 'S3']
@@ -20,6 +20,7 @@ const item = {
 
 export default function ChooseQuiz() {
   const { user } = useAuth()
+  const nativeAndroid = Capacitor.getPlatform() === 'android'
   const nav = useNavigate()
   const [params] = useSearchParams()
   const [cls, setCls] = useState(params.get('class_level') || user?.class_level || '')
@@ -40,20 +41,14 @@ export default function ChooseQuiz() {
   const [offlinePack, setOfflinePack] = useState(null)
   const [offlineBusy, setOfflineBusy] = useState(false)
   const [offlineMessage, setOfflineMessage] = useState('')
-  const [shellStatus, setShellStatus] = useState(getOfflineShellStatus)
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine))
-  useEffect(() => {
-    const unsubscribe = subscribeOfflineShell(setShellStatus)
-    refreshOfflineShellStatus().then(setShellStatus)
-    return unsubscribe
-  }, [])
 
   // One curriculum request per class/subject. Preserve valid deep-link
   // selections and ignore obsolete responses from rapid selection changes.
   useEffect(() => {
     let cancelled = false
     setCurriculumError('')
-    if (!cls || !subject) return
+    if (!cls || !subject || !online) return
     api.curriculum.topics()
       .then(data => {
         if (cancelled) return
@@ -67,7 +62,7 @@ export default function ChooseQuiz() {
         if (!cancelled) setCurriculumError('Could not load topics. Check your connection and retry.')
       })
     return () => { cancelled = true }
-  }, [cls, subject, curriculumRetry])
+  }, [cls, subject, curriculumRetry, online])
 
   // Load any pack saved on this device and track connection changes.
   useEffect(() => {
@@ -120,11 +115,12 @@ export default function ChooseQuiz() {
       if (!Array.isArray(questions) || questions.length === 0) {
         throw new Error('No questions are available for this selection.')
       }
-      const saved = { config, questions, created_at: new Date().toISOString() }
-      await saveOfflinePack(saved)
-      try { await cacheOfflineMedia(questions) } catch {}
+      const saved = await saveOfflinePack(
+        { config, questions, created_at: new Date().toISOString() },
+        { apiOrigin: new URL(mediaUrl('/media/'), window.location.origin).origin },
+      )
       setOfflinePack(saved)
-      setOfflineMessage(`${questions.length} questions saved on this device for practice only.`)
+      setOfflineMessage(`${questions.length} questions and their images saved on this device. ${nativeAndroid ? 'You can reopen the Android app without data.' : 'Keep the web app open to practise without data.'}`)
     } catch (e) {
       setOfflineMessage(`Could not save an offline pack: ${e.message}`)
     } finally {
@@ -146,6 +142,8 @@ export default function ChooseQuiz() {
       await clearOfflinePack()
       setOfflinePack(null)
       setOfflineMessage('Saved pack removed from this device.')
+    } catch {
+      setOfflineMessage('Could not remove the saved pack. Close other KwizBox windows and retry.')
     } finally {
       setOfflineBusy(false)
     }
@@ -387,7 +385,7 @@ export default function ChooseQuiz() {
         )}
       </div>
 
-      {loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
+      {online && loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
       {curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
 
       {/* Offline practice — save a pack while connected, then play with no data */}
@@ -401,11 +399,9 @@ export default function ChooseQuiz() {
           <div className="offline-practice-icon" aria-hidden="true">📥</div>
           <div>
             <h3>Offline practice</h3>
-            <p>Save up to 12 questions for this class, subject and topic. Once offline reopening is ready, you can close KwizBox and return to your saved practice without data. Practice does not earn account points.</p>
+            <p>Save up to 12 questions and their images for this class, subject and topic. {nativeAndroid ? 'The saved pack works after reopening this Android app without data.' : 'Keep the web app open to practise without data. Reopening the website offline is not supported yet.'}</p>
           </div>
         </div>
-
-        <p className="offline-shell-status hint" role="status" data-offline-shell={shellStatus}>{offlineShellMessages[shellStatus]}</p>
 
         {offlinePack?.questions?.length ? (
           <p className="offline-pack-summary">
@@ -433,9 +429,11 @@ export default function ChooseQuiz() {
 
         <p className={`offline-practice-status${!online ? ' offline' : ''}`} role="status">
           {!online
-            ? 'You are offline. Use your saved pack, or reconnect to download a new one.'
+            ? (offlinePack?.questions?.length
+                ? (nativeAndroid ? 'You are offline. Your saved pack is ready on this device.' : 'You are offline. Practise with your saved pack while the web app stays open.')
+                : 'You are offline. Reconnect to save your first practice pack.')
             : offlineMessage || (offlinePack?.questions?.length
-                ? 'Your saved pack is ready for practice on this device.'
+                ? (nativeAndroid ? 'Ready for offline practice, including after restarting this app.' : 'Ready for offline practice while the web app stays open.')
                 : 'Download a pack before you lose signal.')}
         </p>
       </motion.div>
