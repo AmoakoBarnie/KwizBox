@@ -24,8 +24,7 @@
 use std::collections::{HashMap, HashSet};
 
 use axum::{
-    extract::{FromRequestParts, Path, State},
-    http::request::Parts,
+    extract::{Path, State},
     routing::{get, post},
     Json, Router,
 };
@@ -34,7 +33,6 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use sqlx::{Sqlite, SqlitePool};
 
-use crate::auth::{self, UserRow};
 use crate::error::AppError;
 use crate::routes::quiz::{fetch_questions_by_ids, QuestionRow};
 use crate::scoring::round_to;

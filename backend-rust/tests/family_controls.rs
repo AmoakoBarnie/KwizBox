@@ -102,7 +102,11 @@ async fn default_is_private_and_setup_requires_a_strong_pin() {
     let token = create_token("family-test-secret", id, false, 3600).expect("token");
 
     // No family row: every social permission is off, and the status is honest.
-    let (status, _, body) = send(&router, request("GET", "/auth/family", Some(&token), None, None)).await;
+    let (status, _, body) = send(
+        &router,
+        request("GET", "/auth/family", Some(&token), None, None),
+    )
+    .await;
     assert_eq!(status, StatusCode::OK);
     let status = json_body(&body);
     assert_eq!(status["configured"], false);
@@ -114,10 +118,21 @@ async fn default_is_private_and_setup_requires_a_strong_pin() {
     for bad in ["", "12345", "abcdef", "1234567890123"] {
         let (status, _, body) = send(
             &router,
-            request("POST", "/auth/family/setup", Some(&token), Some(&json!({"pin": bad}).to_string()), None),
+            request(
+                "POST",
+                "/auth/family/setup",
+                Some(&token),
+                Some(&json!({"pin": bad}).to_string()),
+                None,
+            ),
         )
         .await;
-        assert_eq!(status, StatusCode::BAD_REQUEST, "PIN {bad:?} should be rejected: {}", json_body(&body));
+        assert_eq!(
+            status,
+            StatusCode::BAD_REQUEST,
+            "PIN {bad:?} should be rejected: {}",
+            json_body(&body)
+        );
     }
 
     // A valid PIN creates a private family with every permission still off.
@@ -130,13 +145,16 @@ async fn default_is_private_and_setup_requires_a_strong_pin() {
             Some(&json!({"pin": "482913"}).to_string()),
             None,
         ),
-        )
-        .await;
+    )
+    .await;
     assert_eq!(status, StatusCode::OK, "setup failed: {}", json_body(&body));
     let status = json_body(&body);
     assert_eq!(status["configured"], true);
     assert_eq!(status["role"], "guardian");
-    assert_eq!(status["permissions"]["challenges"], false, "setup must not enable social features");
+    assert_eq!(
+        status["permissions"]["challenges"], false,
+        "setup must not enable social features"
+    );
     assert_eq!(status["permissions"]["duels"], false);
     // The alias is server-generated and must not leak the nickname.
     let alias = status["alias"].as_str().expect("alias");
@@ -153,8 +171,8 @@ async fn default_is_private_and_setup_requires_a_strong_pin() {
             Some(&json!({"pin": "111111"}).to_string()),
             None,
         ),
-        )
-        .await;
+    )
+    .await;
     assert_eq!(status, StatusCode::CONFLICT);
 }
 
@@ -181,8 +199,8 @@ async fn pin_bruteforce_locks_out_durably_and_authorization_is_short_lived() {
             Some(&json!({"pin": "170001"}).to_string()),
             None,
         ),
-        )
-        .await;
+    )
+    .await;
     assert_eq!(status, StatusCode::OK);
 
     // Five wrong PINs lock the account; the correct PIN is then refused until
@@ -197,9 +215,14 @@ async fn pin_bruteforce_locks_out_durably_and_authorization_is_short_lived() {
                 Some(&json!({"pin": "000000"}).to_string()),
                 None,
             ),
-            )
-            .await;
-        assert_eq!(status, StatusCode::UNAUTHORIZED, "wrong PIN should be rejected: {}", json_body(&body));
+        )
+        .await;
+        assert_eq!(
+            status,
+            StatusCode::UNAUTHORIZED,
+            "wrong PIN should be rejected: {}",
+            json_body(&body)
+        );
     }
     let (status, _, body) = send(
         &router,
@@ -210,16 +233,21 @@ async fn pin_bruteforce_locks_out_durably_and_authorization_is_short_lived() {
             Some(&json!({"pin": "170001"}).to_string()),
             None,
         ),
-        )
-        .await;
-    assert_eq!(status, StatusCode::BAD_REQUEST, "correct PIN must be refused during lockout: {}", json_body(&body));
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::BAD_REQUEST,
+        "correct PIN must be refused during lockout: {}",
+        json_body(&body)
+    );
 
     // The lockout survives a fresh request path (same process, same database).
     let (status, _, body) = send(
         &router,
         request("GET", "/auth/family", Some(&token), None, None),
-        )
-        .await;
+    )
+    .await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(json_body(&body)["pin_locked"], true);
     assert!(json_body(&body)["retry_after_secs"].as_u64().unwrap_or(0) > 0);
@@ -243,8 +271,8 @@ async fn pin_bruteforce_locks_out_durably_and_authorization_is_short_lived() {
             Some(&json!({"pin": "246812"}).to_string()),
             None,
         ),
-        )
-        .await;
+    )
+    .await;
     let (status, _, body) = send(
         &router,
         request(
@@ -254,8 +282,8 @@ async fn pin_bruteforce_locks_out_durably_and_authorization_is_short_lived() {
             Some(&json!({"pin": "246812"}).to_string()),
             None,
         ),
-        )
-        .await;
+    )
+    .await;
     assert_eq!(status, StatusCode::OK);
     let body = json_body(&body);
     let authorization = body["token"].as_str().expect("token");
@@ -275,7 +303,12 @@ async fn pin_bruteforce_locks_out_durably_and_authorization_is_short_lived() {
         ),
         )
         .await;
-    assert_eq!(status, StatusCode::OK, "enable failed: {}", json_body(&body));
+    assert_eq!(
+        status,
+        StatusCode::OK,
+        "enable failed: {}",
+        json_body(&body)
+    );
     let body = json_body(&body);
     assert_eq!(body["permissions"]["challenges"], true);
     assert_eq!(body["permissions"]["duels"], true);
@@ -299,17 +332,33 @@ async fn challenge_and_duel_routes_are_denied_without_permission() {
     // Unauthenticated and family-less callers are both refused.
     let (status, _, _) = send(
         &router,
-        request("POST", "/quiz/challenge/create", None, Some(&json!({"class_level":"B4","subject":"Mathematics"}).to_string()), None),
-        )
-        .await;
+        request(
+            "POST",
+            "/quiz/challenge/create",
+            None,
+            Some(&json!({"class_level":"B4","subject":"Mathematics"}).to_string()),
+            None,
+        ),
+    )
+    .await;
     assert_eq!(status, StatusCode::UNAUTHORIZED);
 
     let (status, _, _) = send(
         &router,
-        request("POST", "/quiz/challenge/create", Some(&token), Some(&json!({"class_level":"B4","subject":"Mathematics"}).to_string()), None),
-        )
-        .await;
-    assert_eq!(status, StatusCode::FORBIDDEN, "challenge must be private by default");
+        request(
+            "POST",
+            "/quiz/challenge/create",
+            Some(&token),
+            Some(&json!({"class_level":"B4","subject":"Mathematics"}).to_string()),
+            None,
+        ),
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::FORBIDDEN,
+        "challenge must be private by default"
+    );
 
     // A child member (not guardian) cannot authorize or change controls.
     let id2: i64 = sqlx::query_scalar(
@@ -323,8 +372,14 @@ async fn challenge_and_duel_routes_are_denied_without_permission() {
     let child_token = create_token("family-test-secret", id2, false, 3600).expect("token");
     let (status, _, _) = send(
         &router,
-        request("POST", "/auth/family/authorize", Some(&child_token), Some(&json!({"pin": "000000"}).to_string()), None),
-        )
-        .await;
+        request(
+            "POST",
+            "/auth/family/authorize",
+            Some(&child_token),
+            Some(&json!({"pin": "000000"}).to_string()),
+            None,
+        ),
+    )
+    .await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "child has no family");
 }

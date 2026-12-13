@@ -35,9 +35,13 @@ impl From<AppError> for AuthError {
             AppError::BadRequestDetail(d) => AuthError::BadRequest(d),
             // Conflict/Internal carry only static text: never leak database or
             // internals detail to a client.
-            AppError::ConflictDetail(_) => AuthError::Conflict("This request conflicts with the current state."),
+            AppError::ConflictDetail(_) => {
+                AuthError::Conflict("This request conflicts with the current state.")
+            }
             AppError::NotFoundDetail(d) => AuthError::NotFound(d),
-            AppError::GoneDetail(_) => AuthError::Unauthorized("This resource is no longer available."),
+            AppError::GoneDetail(_) => {
+                AuthError::Unauthorized("This resource is no longer available.")
+            }
             AppError::UnprocessableDetail(d) => AuthError::BadRequest(d),
             _ => AuthError::Internal("Internal server error."),
         }
@@ -151,9 +155,7 @@ fn now() -> i64 {
 fn validate_pin(pin: &str) -> Result<(), AppError> {
     let len = pin.len();
     if !(PIN_MIN..=PIN_MAX).contains(&len) || !pin.as_bytes().iter().all(|b| b.is_ascii_digit()) {
-        return Err(AppError::BadRequestDetail(
-            "PIN must be 6-12 digits".into(),
-        ));
+        return Err(AppError::BadRequestDetail("PIN must be 6-12 digits".into()));
     }
     Ok(())
 }
@@ -161,7 +163,11 @@ fn validate_pin(pin: &str) -> Result<(), AppError> {
 fn token_hash(token: &str) -> String {
     let mut hasher = Sha256::new();
     hasher.update(token.as_bytes());
-    hasher.finalize().iter().map(|b| format!("{b:02x}")).collect()
+    hasher
+        .finalize()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 fn random_alias() -> String {
@@ -201,7 +207,11 @@ async fn load_family(pool: &sqlx::SqlitePool, user_id: i64) -> Result<Option<Fam
         Family {
             id,
             alias,
-            role: if role == "guardian" { "guardian" } else { "child" },
+            role: if role == "guardian" {
+                "guardian"
+            } else {
+                "child"
+            },
             permissions,
         }
     }))
@@ -218,7 +228,7 @@ async fn status_for(pool: &sqlx::SqlitePool, user: &UserRow) -> Result<FamilySta
             pin_locked: false,
             retry_after_secs: 0,
             active_authorizations: 0,
-        })
+        });
     };
     let (_failures, locked_until): (i64, Option<i64>) =
         sqlx::query_as("SELECT pin_failures, locked_until FROM family_accounts WHERE id = ?1")
@@ -230,12 +240,13 @@ async fn status_for(pool: &sqlx::SqlitePool, user: &UserRow) -> Result<FamilySta
         Some(until) if until > current => (until - current).max(0) as u64,
         _ => 0,
     };
-    let active: i64 =
-        sqlx::query_scalar("SELECT COUNT(*) FROM family_authorizations WHERE family_id = ?1 AND expires_at > ?2")
-            .bind(family.id)
-            .bind(current)
-            .fetch_one(pool)
-            .await?;
+    let active: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM family_authorizations WHERE family_id = ?1 AND expires_at > ?2",
+    )
+    .bind(family.id)
+    .bind(current)
+    .fetch_one(pool)
+    .await?;
     Ok(FamilyStatus {
         configured: true,
         role: Some(family.role),
@@ -266,13 +277,18 @@ macro_rules! gate {
     ($name:ident, $flag:expr, $guardian_only:expr) => {
         impl FromRequestParts<AppState> for $name {
             type Rejection = AuthError;
-            async fn from_request_parts(parts: &mut Parts, state: &AppState) -> Result<Self, Self::Rejection> {
+            async fn from_request_parts(
+                parts: &mut Parts,
+                state: &AppState,
+            ) -> Result<Self, Self::Rejection> {
                 let AuthUser { user } = AuthUser::from_request_parts(parts, state).await?;
-                let family = load_family(&state.pool, user.id)
-                    .await?
-                    .ok_or_else(|| AuthError::Forbidden("No family group is enabled for this account.".into()))?;
+                let family = load_family(&state.pool, user.id).await?.ok_or_else(|| {
+                    AuthError::Forbidden("No family group is enabled for this account.".into())
+                })?;
                 if $guardian_only && family.role != "guardian" {
-                    return Err(AuthError::Forbidden("Only the guardian can use this family feature.".into()));
+                    return Err(AuthError::Forbidden(
+                        "Only the guardian can use this family feature.".into(),
+                    ));
                 }
                 if !family.permissions.allows($flag) {
                     return Err(AuthError::Forbidden(
@@ -295,13 +311,18 @@ pub struct GuardianSession(pub UserRow, pub Family);
 
 impl FromRequestParts<AppState> for GuardianSession {
     type Rejection = AuthError;
-    async fn from_request_parts(parts: &mut Parts, state: &AppState) -> Result<Self, Self::Rejection> {
+    async fn from_request_parts(
+        parts: &mut Parts,
+        state: &AppState,
+    ) -> Result<Self, Self::Rejection> {
         let AuthUser { user } = AuthUser::from_request_parts(parts, state).await?;
-        let family = load_family(&state.pool, user.id)
-            .await?
-            .ok_or_else(|| AuthError::Forbidden("No family group is enabled for this account.".into()))?;
+        let family = load_family(&state.pool, user.id).await?.ok_or_else(|| {
+            AuthError::Forbidden("No family group is enabled for this account.".into())
+        })?;
         if family.role != "guardian" {
-            return Err(AuthError::Forbidden("Only the guardian can manage family controls.".into()));
+            return Err(AuthError::Forbidden(
+                "Only the guardian can manage family controls.".into(),
+            ));
         }
         Ok(GuardianSession(user, family))
     }
@@ -386,7 +407,9 @@ async fn authorize(
     validate_pin(&payload.pin)?;
     let family = family_or_404(&state.pool, auth.id).await?;
     if family.role != "guardian" {
-        return Err(AuthError::Forbidden("Only the guardian can create a family authorization.".into()));
+        return Err(AuthError::Forbidden(
+            "Only the guardian can create a family authorization.".into(),
+        ));
     }
     let (hash, failures, locked_until): (String, i64, Option<i64>) = sqlx::query_as(
         "SELECT pin_hash, pin_failures, locked_until FROM family_accounts WHERE user_id = ?1",
@@ -396,10 +419,9 @@ async fn authorize(
     .await?;
     let current = now();
     if locked_until.map(|until| until > current).unwrap_or(false) {
-        return Err(AppError::BadRequestDetail(
-            "Too many attempts. Try again later.".into(),
-        )
-        .into());
+        return Err(
+            AppError::BadRequestDetail("Too many attempts. Try again later.".into()).into(),
+        );
     }
     if !verify_password(&payload.pin, &hash) {
         let failures = failures + 1;
@@ -408,13 +430,15 @@ async fn authorize(
         } else {
             None
         };
-        sqlx::query("UPDATE family_accounts SET pin_failures = ?1, locked_until = ?2 WHERE user_id = ?3")
-            .bind(failures)
-            .bind(lock)
-            .bind(auth.id)
-            .execute(&state.pool)
-            .await?;
-        return Err(AuthError::Unauthorized("Incorrect PIN.".into()));
+        sqlx::query(
+            "UPDATE family_accounts SET pin_failures = ?1, locked_until = ?2 WHERE user_id = ?3",
+        )
+        .bind(failures)
+        .bind(lock)
+        .bind(auth.id)
+        .execute(&state.pool)
+        .await?;
+        return Err(AuthError::Unauthorized("Incorrect PIN."));
     }
     let token: String = rand::random::<u32>().to_string() + &random_alias();
     let token = token.replace(' ', "");
@@ -431,10 +455,12 @@ async fn authorize(
     .bind(current)
     .execute(&state.pool)
     .await?;
-    sqlx::query("UPDATE family_accounts SET pin_failures = 0, locked_until = NULL WHERE user_id = ?1")
-        .bind(auth.id)
-        .execute(&state.pool)
-        .await?;
+    sqlx::query(
+        "UPDATE family_accounts SET pin_failures = 0, locked_until = NULL WHERE user_id = ?1",
+    )
+    .bind(auth.id)
+    .execute(&state.pool)
+    .await?;
     Ok(Json(AuthorizeResponse {
         token,
         expires_at: current + AUTHORIZATION_TTL_SECS,
@@ -457,17 +483,21 @@ async fn update_permissions(
     let token = headers
         .get("x-family-authorization")
         .and_then(|v| v.to_str().ok())
-        .ok_or_else(|| AppError::BadRequestDetail("Missing x-family-authorization header.".into()))?;
+        .ok_or_else(|| {
+            AppError::BadRequestDetail("Missing x-family-authorization header.".into())
+        })?;
     let hash_token = token_hash(token);
-    let stored: Option<(i64, i64)> =
-        sqlx::query_as("SELECT family_id, expires_at FROM family_authorizations WHERE token_hash = ?1")
-            .bind(&hash_token)
-            .fetch_optional(&state.pool)
-            .await?;
-    let (auth_family, expires) = stored.ok_or_else(|| AuthError::Unauthorized("Authorization is invalid.".into()))?;
+    let stored: Option<(i64, i64)> = sqlx::query_as(
+        "SELECT family_id, expires_at FROM family_authorizations WHERE token_hash = ?1",
+    )
+    .bind(&hash_token)
+    .fetch_optional(&state.pool)
+    .await?;
+    let (auth_family, expires) =
+        stored.ok_or(AuthError::Unauthorized("Authorization is invalid."))?;
     if expires < now() || auth_family != family.id {
         return Err(AuthError::Unauthorized(
-            "Authorization is expired or does not belong to this family.".into(),
+            "Authorization is expired or does not belong to this family.",
         ));
     }
     let mut permissions = family.permissions;
@@ -508,14 +538,20 @@ async fn change_pin(
 ) -> Result<Json<FamilyStatus>, AuthError> {
     let family = family_or_404(&state.pool, auth.id).await?;
     if family.role != "guardian" {
-        return Err(AuthError::Forbidden("Only the guardian can change the PIN.".into()));
+        return Err(AuthError::Forbidden(
+            "Only the guardian can change the PIN.".into(),
+        ));
     }
     let token = headers
         .get("x-family-authorization")
         .and_then(|v| v.to_str().ok())
-        .ok_or_else(|| AppError::BadRequestDetail("Missing x-family-authorization header.".into()))?;
+        .ok_or_else(|| {
+            AppError::BadRequestDetail("Missing x-family-authorization header.".into())
+        })?;
     if !authorize_token(&state.pool, token, family.id, auth.id).await? {
-        return Err(AuthError::Unauthorized("Authorization is invalid or expired.".into()));
+        return Err(AuthError::Unauthorized(
+            "Authorization is invalid or expired.",
+        ));
     }
     validate_pin(&payload.pin)?;
     let (current_hash,): (String,) =
@@ -524,7 +560,7 @@ async fn change_pin(
             .fetch_one(&state.pool)
             .await?;
     if !verify_password(&payload.current_pin, &current_hash) {
-        return Err(AuthError::Unauthorized("Current PIN is incorrect.".into()));
+        return Err(AuthError::Unauthorized("Current PIN is incorrect."));
     }
     let new_hash = hash_password(&payload.pin)
         .map_err(|_| AppError::Internal(sqlx::Error::Protocol("PIN hashing failed".into())))?;
@@ -548,7 +584,9 @@ async fn revoke(
 ) -> Result<Json<FamilyStatus>, AuthError> {
     let family = family_or_404(&state.pool, auth.id).await?;
     if family.role != "guardian" {
-        return Err(AuthError::Forbidden("Only the guardian can revoke authorizations.".into()));
+        return Err(AuthError::Forbidden(
+            "Only the guardian can revoke authorizations.".into(),
+        ));
     }
     sqlx::query("DELETE FROM family_authorizations WHERE family_id = ?1")
         .bind(family.id)
@@ -570,5 +608,7 @@ async fn authorize_token(
     .bind(now())
     .fetch_optional(pool)
     .await?;
-    Ok(row.map(|(f, g)| f == family_id && g == guardian_id).unwrap_or(false))
+    Ok(row
+        .map(|(f, g)| f == family_id && g == guardian_id)
+        .unwrap_or(false))
 }

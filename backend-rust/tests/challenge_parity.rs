@@ -341,7 +341,6 @@ async fn live_challenge_scenario_matches_oracle_except_rejected_partial_submit()
     );
 }
 
-
 /// Family controls are additive to the challenge contract: the parity fixtures
 /// represent households that have opted in, so seed a private-by-default family
 /// with social permissions enabled for every fixture account.

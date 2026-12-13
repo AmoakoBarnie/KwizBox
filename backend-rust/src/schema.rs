@@ -129,8 +129,21 @@ const TABLES: &[(&str, &[&str])] = &[
     ),
     ("family_accounts", &["id", "user_id", "alias", "pin_hash"]),
     ("family_members", &["family_id", "user_id", "role"]),
-    ("family_permissions", &["family_id", "leaderboard", "challenges", "duels", "sharing", "profile_visible"]),
-    ("family_authorizations", &["id", "family_id", "token_hash", "expires_at"]),
+    (
+        "family_permissions",
+        &[
+            "family_id",
+            "leaderboard",
+            "challenges",
+            "duels",
+            "sharing",
+            "profile_visible",
+        ],
+    ),
+    (
+        "family_authorizations",
+        &["id", "family_id", "token_hash", "expires_at"],
+    ),
 ];
 
 const ATTEMPT_COLUMNS: &[&str] = &[
