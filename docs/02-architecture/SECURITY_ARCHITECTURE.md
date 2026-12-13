@@ -1,25 +1,74 @@
 # SECURITY_ARCHITECTURE.md
 
 > **Current-state qualification — 2026-12-13:** The historical controls below
-> describe the Python baseline. The v10 Rust release includes controls and tests
+> describe the Python baseline. The Rust release includes controls and tests
 > for active/revoked auth, cookie logout, transaction-bound quiz attempts,
 > complete challenge answer sets, static containment and middleware coverage.
 > [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md) records actual local HTTP and
 > browser execution; [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
-> explains the new attempt boundary. PR #4's coordinated frontend/Rust repairs
-> are live in v10, from source `8fe10643`, since 2026-12-13 12:14:18 UTC. The
-> [release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md) records
-> the real backup, data-preservation comparison and bounded live acceptance.
-> [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md) adds
-> enforced test-job aggregation and dependency scans in PR #5; those additional
-> CI and dependency changes are not part of the deployed v10 image. No
-> production path exploitation, secret read or data breach was demonstrated.
+> explains the attempt boundary. The [v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md)
+> identifies source `291453e`, retaining PR #4's controls and deploying PR #5's
+> frontend dependency updates. V10 remains a separate historical checkpoint.
+> [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md)
+> documents required aggregation and dependency scans. BUG-035 is excluded from
+> that release; its draft passed all 11 jobs at `9528557` and now reconciles the
+> documentation-only main update `b003e811`. Require CI on the combined revision.
+> No production path exploitation, secret read or data breach was demonstrated.
 
 
 > Part of `docs/02-architecture/`. As-built security controls, verified
 > 2026-11-10 from code + commit history, with gaps and a review protocol.
 > Guidance baseline: OWASP Top 10 / ASVS; Ghana's Data Protection Act, 2012
 > (Act 843) for personal data; GDPR-K practices as reference for minors.
+
+## BUG-035 security boundary — review candidate, 2026-12-13
+
+The implementation on `fix/bug-035-secure-offline-start`, based on main
+`291453e`, separates a cached public shell from server authentication and
+official scoring. [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+records the design. The initial isolated candidate was unpushed. The owner has
+since approved publication in [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6),
+first head `544ac4c`. Implementation/test head `2c4cc788` passed all 11 jobs in
+run `49118239870`, including 9/9 offline browser cases. Migration acceptance
+checks connected activation/readiness before a full offline restart; the earlier
+immediate waiting-to-offline failure's exact cause remains unproven. **Source/CI
+is verified; merge/deployment remain unauthorized and physical-device acceptance unrun.**
+Publication does not replace or extend the separate v11
+evidence above. The historical Python controls below remain dated baseline information.
+
+| Risk | Candidate control and limit |
+|---|---|
+| Retaining private responses in Cache Storage | The worker has only a generated public-resource list and explicit public navigation routes. Auth/admin/quiz APIs, requests with an Authorization header, mutations, media, sockets and unknown paths bypass it; no general runtime caching or background sync. |
+| Installing mismatched shell and scripts during a release | SHA-256 integrity covers the final written build bytes, including lazy JS chunks; all resources must succeed before installation completes. Redirects/opaque/error responses reject installation. |
+| Trusting an offline identity | Offline startup uses no cached account; cookie validation resumes with the server on reconnect. The API client uses no-store. Sequence checks prevent older reads from replacing newer auth state. |
+| Misrepresenting logout | Offline identity removal is not server revocation. Logout still requires the server's response and exposes failure; a connectivity event does not cancel a pending logout mutation. |
+| Interrupting an official quiz with an update | No forced reload, claim or skip-waiting; new versions wait for old controlled tabs to close. Existing server attempt/owner/replay rules remain authoritative. |
+| Deleting downloaded learning material | Activation removes only old app-shell caches and the exact legacy precache for this registration scope. It leaves practice IndexedDB/localStorage and `kwizbox-offline-media` intact. |
+| Repairing evicted storage too broadly | An explicit repair message can refetch only missing pinned public-shell entries with the original integrity/credentials rules and a 30-second fetch abort budget. Failed repair preserves surviving entries and cannot create an API cache. |
+| Broadening CSP to permit recovery code | Rust emits the original build bytes and no inline recovery script. Only the obsolete inline hash is removed from CSP; existing renderer directives remain unchanged. |
+| Treating cached practice scores as official | Device packs retain the accepted local answer key; practice-only results never gain XP, account badges, seen-history or leaderboard credit and never upload on reconnect. Offline mode also disables challenge/duel activity even if conflicting query or route state exists. |
+
+Cached public HTML retains its response headers, but Node/HTTP tests do not
+prove browser enforcement. At the initial local checkpoint, the cold-start/
+lifecycle and auth-race browser suites could not execute because Chromium was
+unavailable and its download returned HTTP 403; Docker was also unavailable.
+Those local limits remain distinct from subsequent hosted validation. The local
+Rust and exact generated-build HTTP checks, plus hosted outcomes, are recorded in
+[TEST_RESULTS.md](../05-testing/TEST_RESULTS.md), with their narrower scope.
+
+Saved practice remains inspectable device data by the accepted
+[ADR 0003](../adr/0003-offline-practice-answer-keys.md) trade-off. Shell integrity
+does not make practice scores trusted, protect against all same-origin XSS, or
+guarantee browser storage retention. First use and shell updates require a
+successful connected installation. No schema, user credentials, server grading
+rules or production data were changed by this repair.
+
+Use the matching Rust frontend/server pair for this PWA candidate; retained
+Python worker-removal logic is not a validated equivalent. An active cached
+shell can outlive a server rollback. Test a compatible worker transition or an
+explicit retirement release, use connected signed-out recovery before server
+account revalidation, close controlled tabs, and preserve saved packs/media.
+Unregistering workers or deleting all origin caches is not an approved shortcut.
 
 ## Threat model in one paragraph
 

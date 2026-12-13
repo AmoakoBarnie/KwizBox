@@ -27,8 +27,9 @@ const CROSS_ORIGIN_OPENER_POLICY: HeaderName =
 const CROSS_ORIGIN_EMBEDDER_POLICY: HeaderName =
     HeaderName::from_static("cross-origin-embedder-policy");
 
-const CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-eval' \
-'sha256-Mum2TI0M0Am/7FIGfSYCucmf5CkjZd/F52AarZiL0OM='; \
+// The public app shell uses external scripts only. Keep the existing renderer
+// permissions, but do not retain an exception for the removed SW-kill script.
+const CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-eval'; \
 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
 img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; \
 connect-src 'self' blob: https://fonts.googleapis.com https://fonts.gstatic.com; \

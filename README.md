@@ -63,6 +63,37 @@ the actual production-image gate. The retained Python auth/dependency and duel
 repairs support parity/CI; the serving backend remains Rust. V10's earlier
 `8fe10643` backup and acceptance evidence remains a separate historical record.
 
+## Offline cold-start candidate — BUG-035
+
+The isolated `fix/bug-035-secure-offline-start` branch started from then-current main
+`291453e` and implements a public app-shell worker, exact Rust static serving,
+offline account presentation and regression tests. It preserves downloaded
+practice and the server-issued official scoring contract. After owner approval
+for publication, the reviewed tree was published as `544ac4c` in
+[draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
+Implementation/test head `2c4cc788` passed **all 11 CI jobs** in
+[run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870),
+including the **9/9** real offline browser scenarios and required aggregate.
+Documentation head `9528557f` also passed all 11 jobs in
+[run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528),
+including offline browser 9/9 and auth races 7/7. The branch now integrates
+main `b003e811`, which records the separately completed v11 release without
+changing application/test/workflow code. **The reconciled candidate requires
+fresh CI; BUG-035 merge and deployment remain unauthorized.** Production v11
+does not include this offline-shell change.
+
+The worker installs only final build resources with integrity checks, leaves
+auth/quiz/admin APIs on the network, and waits for old tabs to close before an
+update activates. Saved practice is reachable without trusting a cached login.
+See [ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+for the lifecycle, cache boundaries and rollback constraints, and
+[TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md) for exact passed and failed
+checks. Chromium/Docker were unavailable locally; GitHub supplied the first
+browser/container execution. The migration test verifies connected activation
+and complete readiness before a full offline restart. The earlier immediate
+waiting-to-offline failure's exact cause remains unproven; offline availability
+is promised only at ready. Physical Android/iOS acceptance remains unrun.
+
 ## Project organization & documentation map
 
 Start with **`AGENTS.md`** — it defines how work is done here (read-first protocol,
@@ -85,7 +116,11 @@ verification rules, feature workflow, security rules). Then:
 | `backend/` · `backend-rust/` · `frontend/` · `scripts/` · `models/` | FastAPI API (parity/rollback) · Rust/Axum API (production) · React web + Android · question tooling · 3D mascot library |
 
 ## Stack
-- **Frontend:** React 18 + Vite 6.4.6 + React Router 7.18.7. Mobile-first, low-data. Offline app-shell/PWA cold-start remains separate work (BUG-035).
+
+- **Frontend:** React 18 + Vite 6.4.6 + React Router 7.18.7. Mobile-first, low-data.
+  The BUG-035 draft candidate uses a small local build plugin for the public PWA
+  shell; it adds no dependency and does not restore `vite-plugin-pwa`. This
+  offline cold-start change is not included in production v11.
 - **Backend:** Rust (Axum + SQLx) in production; the FastAPI implementation is retained for parity/differential tests and rollback. JWT auth (registered + guest).
 - **Hosting:** Fly.io Machines (`kwizbox-gh`, region `jnb`) — multi-stage Docker image, the Rust backend serves the same-origin Vite build, SQLite on a 1 GB persistent volume mounted at `/data`.
 - **Content:** v11 preserved all **7,890 production question rows**, tagged by
@@ -171,7 +206,7 @@ MY APP/
 │   │       ├── Profile.jsx  # User progress, badges, stats, mastery
 │   │       └── Admin.jsx    # Admin dashboard (questions, users, settings, audit)
 │   ├── public/              # favicon.svg, icon-192.png, icon-512.png (PWA icons)
-│   ├── dist/                # Production HTML, built JS/CSS and static assets
+│   ├── dist/                # HTML, built JS/CSS, static assets; candidate adds sw.js/manifest
 │   ├── tests/               # Playwright e2e + unit checks
 │   ├── vite.config.js       # Vite: port 5173, per-route proxy + WebSocket /ws
 │   ├── .env.development     # VITE_API_URL= (empty → same-origin proxy, cookie-safe)
@@ -286,9 +321,16 @@ Guest mode: any nickname + class level → temporary session (device-only storag
   action
 - `POST /quiz/offline-pack` refuses daily challenge packs so a live
   competition’s answers cannot be downloaded ahead of time
-- Web caveat: reloading the page while offline needs a connection because the
-  PWA service worker is currently disabled; Android/Capacitor bundles the app
-  shell locally
+- Web candidate: after an online visit installs the complete public shell and
+  the chooser reports offline reopening ready, the intended flow is to reopen
+  and use a saved pack without a connection. Hosted browser acceptance passed
+  on `9528557f`; the latest-main reconciliation needs CI, release is pending,
+  and live v11 retains the old limitation.
+- The shell never supplies cached auth/API responses or uploads practice scores.
+  Reconnection revalidates the HttpOnly session with the server. Storage eviction
+  or clearing browser data can remove offline availability; a connected startup
+  can repair missing integrity-pinned shell files without deleting the saved pack.
+- Android/Capacitor bundles its app shell locally and skips the web worker.
 - Design trade-off: `docs/adr/0003-offline-practice-answer-keys.md`
 
 ### Results Summary (`/summary`)
@@ -380,8 +422,10 @@ See `models/README.md` for the full rig contract and how to regenerate.
 - Confetti celebration on quiz completion
 - Smooth page transitions (Framer Motion, spring physics)
 - Mobile-first responsive (works on phones)
-- PWA assets exist, but the service worker is currently disabled; offline
-  practice works while the app stays open (native builds bundle the app shell)
+- Public-shell PWA worker and readiness/update messages passed CI on BUG-035
+  draft head `9528557f`; latest-main reconciliation CI, merge/release and
+  physical-device acceptance are pending.
+  Native builds continue using their bundled shell.
 - Accessibility: focus-visible rings, skip-nav link, reduced-motion support
 
 ## API quick reference

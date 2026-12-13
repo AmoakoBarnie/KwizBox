@@ -27,6 +27,9 @@ async function request(method, path, body, token, { signal, includeHeaders = fal
     headers,
     body: body ? JSON.stringify(body) : undefined,
     credentials: 'include',
+    // Account state and official quiz responses are always revalidated by the
+    // server. The app-shell worker also bypasses these requests entirely.
+    cache: 'no-store',
     signal,
   })
   if (!res.ok) {

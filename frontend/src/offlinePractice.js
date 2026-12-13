@@ -131,9 +131,9 @@ export async function cacheOfflineMedia(questions) {
 /**
  * Resolve question images from the offline media cache as object URLs.
  *
- * Cache Storage is not a request interceptor on its own (the PWA service
- * worker is currently disabled), so offline mode must read the cached
- * responses explicitly. Callers revoke the returned object URLs on unmount.
+ * Downloaded diagrams are separate from the service worker's public shell.
+ * Read only this pack's media cache, never another app/version's response.
+ * Callers revoke the returned object URLs on unmount.
  */
 export async function offlineMediaUrls(questions) {
   const map = {}
@@ -147,7 +147,8 @@ export async function offlineMediaUrls(questions) {
   await Promise.allSettled((questions || []).filter((question) => question?.image_url).map(async (question) => {
     try {
       const href = new URL(question.image_url, location.origin).href
-      const response = await caches.match(href)
+      const cache = await caches.open(MEDIA_CACHE)
+      const response = await cache.match(href)
       if (response) map[question.id] = URL.createObjectURL(await response.blob())
     } catch {
       // A missing/blocked cache entry simply falls back to the network URL.

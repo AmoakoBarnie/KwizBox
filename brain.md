@@ -175,6 +175,25 @@ release for them was begun as part of this completed deployment.
   CI prints test names, dumps stacks after 30 seconds and enforces a process
   deadline. A timeout remains a failed required job; do not turn it into a pass.
 
+## 2026-12-13 — BUG-035 initial review history: shell caching is not account state
+
+- At the initial review, main base was `291453e016211f51b23cf7406915592e87cc322a` and work was isolated and unpushed. The owner's instruction required approval before push/deploy; the later explicit approval and hosted checkpoint are recorded below. Historical release authorization did not override this task's boundary.
+- Removing `unregister()` alone does not enable cold-start: Vite must emit a worker, Rust must serve it rather than a fake no-op, the index must stop injecting removal code, and the browser must actually download a coherent shell.
+- Hash final files in Vite's `writeBundle`, not an intermediate `generateBundle` chunk. The new actual-output regression caught a real JavaScript digest mismatch before this was corrected. Include HTML in integrity checks to reject a mixed deployment.
+- Use a public-file allowlist and version-specific lookup; never cache API/auth/admin responses or mutation requests. Downloaded practice media is a separate explicit cache, not a generic `caches.match` search. Preserve packs and unrelated workers/caches.
+- Registration survives some cache evictions. A same-byte update does not rerun install; a bounded explicit missing-file repair must use the same integrity/anonymous fetch rules and preserve existing assets when it fails.
+- Waiting updates avoid mixing old quiz code with new lazy chunks. Neither server rollback nor unregister alone retires an active cache-first worker; plan compatible paired recovery and close old clients before activation.
+- `navigator.onLine` is a hint, not proof of server availability or identity. Saved practice cannot wait on `/auth/me`; confirmed session changes must invalidate stale reads. Connectivity events cannot invalidate the success of the latest pending logout.
+- No new database/scoring/dependency contract is needed. Keep ADR0003 device-only results and ADR007 server-issued attempts intact; mixed offline/challenge parameters must not start a socket.
+- Initial evidence boundaries: 42 Node + 67 targeted Rust + 9 verifier tests and build/real local HTTP passed. Auth/cold-start browser suites were authored but unrun locally because Chromium was missing and its standard download was denied; Docker was absent. Hosted CI and device acceptance were then outstanding gates, not inferred passes.
+
+## 2026-12-13 — BUG-035 hosted acceptance and lifecycle lessons
+
+- The owner approved publishing [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6) and running CI. Head `2c4cc78883cc92b8d4113aceea3bd35f09288146` passed all 11 jobs in [run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870): Rust 173, Node 42, offline browser 9/9, auth-race browser 7/7, existing browser suites and actual-image acceptance. The tested merge tree was verified identical to the head tree. This does not turn the earlier unavailable local browser/Docker checks into local passes.
+- Installed/waiting is not the app's ready status. Supported legacy migration follows the displayed connected reopening step, verifies the exact replacement version active with a complete shell, then survives another full browser shutdown and offline restart. Preserve the second shutdown and cache/scope/data-preservation assertions in regressions.
+- The earlier waiting-to-immediate-offline navigation failure remains unexplained. Do not claim it proves the old worker stayed active or that the standard requires online reopening; the readiness-based test correction verifies the product contract without establishing that failure's browser-level cause.
+- Keep account validation and official scoring independent of cached public files. The hosted checks cover cookie revalidation/revocation, auth races, saved practice, bypass boundaries and server-issued attempts; none permits cached identity or syncing offline results.
+- At this BUG-035 review checkpoint, no merge or deployment of the candidate was authorized or performed; v10 was the recorded live release. The later separate v11 deployment is recorded below and excludes BUG-035. Physical Android/iOS acceptance remains pending. Keep earlier failures and release evidence as history.
 
 ## 2026-12-13 — v11 CI/security image deployed; acceptance checkpoint
 
@@ -202,3 +221,9 @@ preceding v11 checkpoint, which remains unchanged as chronological history.
 - Share matched the same points/streak and Close worked. Summary reload retained the result. The guest's explicit signup navigation reached the form with the guest-score notice; Back preserved the guest and no registered account was created. “My Progress” reached a usable Profile with 297 total points/nine questions/nine correct and the explicit 2D fallback. Profile Back returned home; logout completed, and after reload/settling Play as Guest was present while Log out was absent.
 - Both data snapshots preceded the intentional new guest/quiz writes. One QA guest and its result remain. Do not overwrite subsequent legitimate writes to reproduce snapshot equality or perform an unrequested global cleanup. This acceptance did not exercise registered signup/login, physical mobile hardware or deliberate production fault injection. Existing CI evidence for those automated cases remains separate.
 - V11 leaves BUG-035 and BUG-057/058 open and does not synchronize the question bank or change mascot application code. Keep this release's exact-main source, index/platform identities, bounded checks and paired v10 rollback baseline in [RELEASE_2026-12-13_CI_SECURITY.md](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md). A browser locator mismatch resolved by reading the actual combobox was harness selection, not an application failure.
+
+## 2026-12-13 — BUG-035 reconciliation with the latest main documentation
+
+- Final pre-merge BUG-035 head `9528557f7ed751dffd096e3e2010f1d137399e01` passed all 11 jobs in [run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528). Preserve the earlier code, browser and image acceptance and both failed-run histories.
+- Main advanced to `b003e811f8cee49d753ba04bb1823c9a25a7b99b` with documentation of the separate v11 security release. Incorporating that main baseline into the draft branch resolves documentation conflicts without changing application, test, workflow or dependency behavior. The combined merge candidate still requires full CI; a prior head's green run does not certify a new merge tree.
+- V11 is the current deployed release and excludes BUG-035. The offline implementation remains draft PR #6, unmerged to main and undeployed. Physical-device acceptance remains pending. Earlier isolated/unpushed and current-v10 statements describe their dated checkpoints, not this reconciled state.

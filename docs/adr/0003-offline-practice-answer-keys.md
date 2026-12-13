@@ -65,3 +65,43 @@ exception:
   context offline, play the whole pack, Summary banner, no leaderboard action,
   zero quiz/auth API calls while offline.
 - Evidence: `docs/05-testing/TEST_RESULTS.md` (2026-11-13, offline practice).
+
+## 2026-12-13 extension — BUG-035 CI-verified public-shell candidate
+
+The preceding decision and its November evidence are preserved as history.
+[ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+adds web offline cold-start in owner-approved
+[draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6), based on main
+`291453e`. It does not change this ADR's answer-key exception or practice-only
+scoring boundary. The initial local implementation left browser acceptance
+pending. Subsequently, head `2c4cc788` passed all 11 jobs in hosted run
+[49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870),
+including offline browser 9/9 and auth-race browser 7/7; merge/release remain pending.
+
+The candidate generates and precaches only the public application shell, with
+integrity checks over final emitted build bytes. It does not cache practice
+download API responses, official quiz responses, account identity or credentials.
+The existing saved pack and explicit `kwizbox-offline-media` diagram cache remain
+separate. Updating the shell preserves both and deletes only older app-owned
+shell caches plus the exact legacy Workbox precache for this registration scope.
+
+Once the active worker confirms a complete shell and the UI reports ready, the
+verified web flow is to reopen the public shell offline, choose Saved practice
+and play the existing device pack. A waiting legacy update follows the displayed
+instruction to close all app tabs and reopen while connected; the regression
+verifies activation/readiness, then another full browser shutdown and offline
+restart. The earlier immediate-offline-from-waiting failure has no proven cause.
+No cached login is trusted; online reconnection revalidates the HttpOnly cookie.
+Offline results still do not sync or earn official progress. Native Capacitor
+continues using its bundled shell and skips web worker registration.
+
+Local Rust, Node and actual-build HTTP evidence are recorded separately in
+[TEST_RESULTS.md](../05-testing/TEST_RESULTS.md). New browser cold-start/lifecycle
+and auth-race regressions could not execute locally because Chromium was
+unavailable and its download returned HTTP 403; Docker was unavailable too.
+The later hosted browser and actual-image passes are separate evidence under
+the ready-state contract, preserving those original limits and both failed runs.
+Physical Android/iOS acceptance remains unrun. No merge or deployment is
+authorized; the separately recorded v11 release also excludes BUG-035 and
+retains the web cold-start limitation. Main's `b003e811` documentation update
+is reconciled into this draft; use current PR checks for the combined revision.

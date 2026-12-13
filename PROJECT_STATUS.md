@@ -1,7 +1,65 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (v11 deployed and verified; backup/restore, data preservation, 15 public GETs and scoped live guest acceptance passed)
+> Last updated: 2026-12-13 (v11 deployed and verified; BUG-035 draft verified before main reconciliation; reconciled-branch CI pending)
+
+## Current BUG-035 candidate — 2026-12-13
+
+The owner requested secure offline cold-start against current main, in an
+isolated working copy, with explicit approval before push or deployment. The
+candidate is on `fix/bug-035-secure-offline-start`, originally based on main
+`291453e016211f51b23cf7406915592e87cc322a` (PR #5 is merged). After reviewing the
+local package, the owner approved commit, push and draft PR creation. The exact
+reviewed tree was published as commit
+`544ac4c994108abefca31a3a0a9b9d9e0a6349c8` in
+[draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
+Tested implementation/test head `2c4cc78883cc92b8d4113aceea3bd35f09288146`
+passed **all 11 jobs**, including the required aggregate, in
+[run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870).
+The documentation follow-up head `9528557f7ed751dffd096e3e2010f1d137399e01`
+also passed **all 11 jobs** in
+[run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528),
+including offline browser **9/9** and auth races **7/7**. That is the latest
+verified pre-reconciliation head. Main subsequently advanced to
+`b003e811f8cee49d753ba04bb1823c9a25a7b99b`, recording the separately completed
+v11 release below. This branch is integrating that documentation-only history;
+**the reconciled candidate requires a fresh complete CI run**. BUG-035 remains
+unmerged and undeployed; production v11 does not include its offline shell.
+The earlier no-pack failure and migration failure remain in TEST_RESULTS.
+The corrected migration protocol verifies connected activation/readiness before
+a full second shutdown/offline restart. The earlier immediate waiting-to-offline
+failure's precise cause remains unproven and is outside the ready-state guarantee.
+**Merging or deploying BUG-035 is not authorized.** The passes above apply to
+their exact heads, not the current reconciliation candidate.
+
+- Implemented a versioned public shell with final-byte SHA-256 integrity,
+  secure registration, non-disruptive waiting updates, scoped migration/eviction
+  repair, exact Rust static responses and preserved CSP.
+- Kept cookies/server identity, official attempts/scoring and downloaded
+  practice separate. Offline identity never comes from cached account data;
+  reconnect revalidates. Saved practice remains device-only with no score sync.
+- Local evidence: production build, **42 Node tests**, **67 targeted Rust tests**,
+  **9 image-verifier tests**, generated-build HTTP verification, syntax/format
+  and diff checks passed. The generated-build HTTP check used disposable data;
+  it was not a Docker test.
+- Verified pre-reconciliation runs: **173 Rust tests**, Rust format/Clippy, existing real Rust
+  browser **4/4**, frontend **42 Node**, both existing mocked browser suites
+  **7/7 each**, auth-race **7/7**, verifier **9/9**, and the actual image's
+  **7 verification groups** passed on the tested head.
+- The new offline browser suite passed **9/9**, including true process restart,
+  eviction repair, auth/API/scoring boundaries, no-pack recovery and legacy
+  migration after ready-state verification. The latest tested image is
+  `sha256:3e2f18053403d5e3e6eb04873ee61b7e11313fb103ed6299245b0c511ce14aee`,
+  artifact `16677349540` from run `49119053528`. CI success is not release
+  authorization, and the reconciliation still needs CI.
+- Chromium/Docker remain unavailable locally; hosted evidence is separate from
+  those earlier limits. Physical Android/iOS acceptance remains outstanding.
+
+Use the [implementation/handoff guide](docs/05-testing/BUG_035_OFFLINE_IMPLEMENTATION.md),
+[ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+and [executed evidence](docs/05-testing/TEST_RESULTS.md). Publication approval
+has been used for the draft PR; **wait for separate explicit owner approval
+before merging or deploying BUG-035.**
 
 ## Current production release — 2026-12-13: v11
 
@@ -246,7 +304,9 @@ These are copy issues observed during live acceptance, not data or scoring
 failures. No application change or additional release for them is included in
 this completed v10 deployment.
 
-**Still open:** BUG-035, web offline cold-start/app-shell caching. Physical
+**Release pending:** BUG-035 is now source/CI verified in draft PR #6, while
+the deployed v11 web app retains the cold-start limitation. The documentation
+reconciliation with latest main requires fresh branch CI. Physical
 Android/iOS acceptance and a whole-bank content review remain separate,
 uncompleted work. The original audit
 remains as historical evidence; use the [bug tracker](docs/05-testing/BUG_TRACKER.md)

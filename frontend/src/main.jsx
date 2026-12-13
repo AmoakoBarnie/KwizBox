@@ -2,14 +2,11 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
+import { Capacitor } from '@capacitor/core'
+import { registerOfflineShell } from './offlineShell.js'
 import './styles.css'
 
-// Kill any stale service worker (from old VitePWA builds) before rendering
-if (typeof navigator !== 'undefined' && navigator.serviceWorker) {
-  navigator.serviceWorker.getRegistrations().then(regs => {
-    regs.forEach(reg => reg.unregister())
-  }).catch(() => {})
-}
+registerOfflineShell({ production: import.meta.env.PROD, native: Capacitor.isNativePlatform() })
 
 // Error boundary to surface React crashes
 class ErrorBoundary extends React.Component {

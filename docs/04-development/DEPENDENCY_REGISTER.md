@@ -23,7 +23,7 @@ Application/runtime contracts remain subject to the actual regression gates in
 | react / react-dom | Existing React 18 versions/ranges retained | No React major migration. |
 | react-router-dom | 7.18.7 | Security update; retain declarative routes and existing UI/browser acceptance tests. |
 | Vite / React plugin | 6.4.6 / 4.7.0 | Patched compatible tooling; same-origin build and existing browser target behavior retained. |
-| vite-plugin-pwa | Removed unused import/dependency | Plugin was already disabled. Backend recovery worker unchanged; BUG-035 remains open. |
+| vite-plugin-pwa | Removed in PR #5; remains absent | BUG-035 draft PR #6 uses a small local Vite build hook and browser service-worker APIs, with no package/lockfile additions. Final emitted-file integrity and lifecycle/cache-boundary tests pass; hosted offline browser 9/9 and auth-race browser 7/7 pass at head `2c4cc788`. See ADR-010 and the evidence below. |
 | Capacitor CLI | **6.2.2 pinned** | Retain the existing native project. Apply checked-in import adapter through patch-package. |
 | Capacitor core / android | Existing 6.2.2 range retained | No SDK/Gradle/native project migration or physical-device certification. |
 | tar beneath Capacitor CLI | **8.0.2 scoped override** | CLI's old CommonJS default-import adapter is incompatible with tar 8; one-line patch, actual Android/Cordova template extraction tests. |
@@ -41,6 +41,16 @@ in four packages (the feed included duplicate entries); the final strict scan
 reports zero vulnerable packages. Rust's unchanged 242 locked dependencies
 also scan clean. These are dated advisory results, not a guarantee against
 unknown vulnerabilities. Keep future audit failures visible.
+
+Initial BUG-035 hosted checkpoint: owner-approved [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6),
+head `2c4cc78883cc92b8d4113aceea3bd35f09288146`, passed all 11 jobs in
+[hosted run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870).
+Final pre-merge head `9528557f7ed751dffd096e3e2010f1d137399e01` also passed all
+11 jobs in [run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528).
+The current reconciliation incorporates main `b003e811f8cee49d753ba04bb1823c9a25a7b99b`'s
+separate v11 release documentation, without dependency or runtime changes; this
+combined merge candidate awaits full CI. BUG-035 has not merged to main or
+deployed and is absent from v11. Physical Android/iOS acceptance remains pending.
 
 The tar/glob adapters are intentionally scoped to Capacitor CLI. Do not replace
 them with global overrides or silently remove the regression tests. Remove the
@@ -72,7 +82,8 @@ all **11 jobs** passed for main commit
 `291453e016211f51b23cf7406915592e87cc322a` in
 [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652),
 including Python regressions and the aggregate required check. See
-[TEST_RESULTS](../05-testing/TEST_RESULTS.md) for executed evidence.
+[TEST_RESULTS](../05-testing/TEST_RESULTS.md) for executed evidence and earlier
+failures; the later BUG-035 hosted passes are recorded separately above.
 The approach follows AnyIO's
 [cancellation and bounded-finalization guidance](https://anyio.readthedocs.io/en/stable/cancellation.html).
 The Python repair remains parity/rollback coverage. The frontend dependency

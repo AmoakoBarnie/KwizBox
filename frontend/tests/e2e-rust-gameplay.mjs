@@ -84,6 +84,16 @@ db.close()
   const root = await page.goto(base)
   assert.equal(root.status(), 200)
   assert.ok(root.headers()['content-security-policy'])
+  assert.equal(await root.text(), await readFile(join(frontend, 'dist/index.html'), 'utf8'))
+  for (const [path, contentType] of [['sw.js', 'javascript'], ['manifest.webmanifest', 'manifest+json']]) {
+    const response = await context.request.get(`${base}/${path}`)
+    assert.equal(response.status(), 200, path)
+    assert.ok(response.headers()['content-type'].includes(contentType), path)
+    assert.match(response.headers()['cache-control'], /no-cache/, path)
+    assert.equal(await response.text(), await readFile(join(frontend, 'dist', path), 'utf8'), path)
+  }
+  const indexAgain = await context.request.get(`${base}/index.html`)
+  assert.equal(await indexAgain.text(), await root.text(), 'Stable build URLs must not receive per-request cache busting or worker-kill injection')
   assert.equal(await page.title(), 'KwizBox')
   await expect(page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
   for (const path of ['/quiz', '/admin', '/profile']) {

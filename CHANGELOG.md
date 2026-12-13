@@ -10,6 +10,45 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — reconcile BUG-035 with the latest main release record
+
+- Final pre-merge BUG-035 head `9528557f7ed751dffd096e3e2010f1d137399e01`
+  passed all 11 jobs in [run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528).
+- Incorporate main `b003e811f8cee49d753ba04bb1823c9a25a7b99b`, which adds
+  documentation of the separate v11 security release. Retain both release and
+  BUG-035 histories; this reconciliation changes no application, test or workflow
+  behavior. The combined merge candidate awaits full CI.
+- BUG-035 remains draft PR #6, unmerged to main and undeployed. V11 does not
+  include its offline worker. Physical-device acceptance remains pending.
+
+### 2026-12-13 — BUG-035 secure offline cold-start: CI-verified draft PR #6
+
+- Build a real, versioned public app-shell worker and manifest with no new
+  dependency. Pin final emitted HTML/JS/CSS bytes with SHA-256 integrity, install
+  atomically, and bypass auth/admin/API/WS/mutation responses.
+- Replace blanket React/Rust worker removal and timestamp URL rewriting with
+  stable registration and exact static-file serving. Remove only the obsolete
+  inline-script CSP hash; retain security headers and containment checks.
+- Preserve open quizzes through waiting updates, retain downloaded practice
+  and unrelated caches, and repair missing public cache entries after eviction
+  without clearing surviving files. Expose actual offline-readiness status.
+- Add Saved practice entry, independent offline loading and mixed-parameter
+  duel protection. Revalidate identity on reconnect, prevent stale auth-response
+  races and preserve server-confirmed logout. Official scoring remains unchanged.
+- Add worker/readiness/Rust HTTP regressions, seven auth-race browser scenarios,
+  nine production-worker browser scenario groups and stronger image verification.
+  Update policy text, handoff, evidence and ADR-010.
+- Initial local build, 42 Node, 67 targeted Rust and 9 verifier tests passed;
+  local browser/container acceptance was blocked by unavailable Chromium/Docker.
+- After explicit owner approval, published [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
+  Head `2c4cc78883cc92b8d4113aceea3bd35f09288146` passed all 11 jobs in
+  [hosted run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870),
+  including 173 Rust tests, 42 Node tests, offline browser 9/9, auth-race browser
+  7/7 and actual-image acceptance. Earlier failed runs remain in the evidence.
+  **At this checkpoint, BUG-035 had not merged to main or deployed.** Its
+  physical-device acceptance remains pending; the separate v11 release below
+  does not include this candidate.
+
 ### 2026-12-13 — CI/security release v11 deployed and verified
 
 - Deployed exact tested main `291453e0` to `kwizbox-gh`, following all 11 successful jobs in [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652). The release ships frontend dependency/build-security updates while retaining the identical Rust binaries, database schema and question content.

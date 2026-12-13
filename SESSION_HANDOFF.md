@@ -2,11 +2,88 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (v11 deployed and verified; backup/restore, data preservation, 15 public GETs and scoped live guest acceptance passed)
+> Last updated: 2026-12-13 (v11 deployed and verified; BUG-035 draft verified before main reconciliation; reconciled-branch CI pending)
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## Latest task — BUG-035 secure offline cold-start
+
+- Owner explicitly requested current main, isolated work, regression tests,
+  preservation of authentication/CSP/downloaded practice/official scoring,
+  and a review before push/deploy. Then-current main was confirmed as
+  `291453e016211f51b23cf7406915592e87cc322a` at start and during the original verification.
+- Isolated branch: `fix/bug-035-secure-offline-start`. The initial package was
+  prepared without remote writes. The owner subsequently approved commit,
+  push and a draft PR. Initial published head was
+  `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`, with exact reviewed tree
+  `21c1d92c1d37c51436c1e799db3c2f1164d8eb8c`, in
+  [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
+  [CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+  failed only in the new offline suite's no-pack navigation; nine other
+  independent jobs passed and the aggregate failed. It tested synthetic merge
+  `15fb1c3b5bd411912722c1645d0f404575c5d160`, whose tree matched the reviewed head.
+  **BUG-035 merge and deployment remain unauthorized.** No production data
+  operation or deployment was performed for this task; v11 below was separate.
+- Vite emits an integrity-pinned public shell; React registers instead of
+  unregistering workers; Rust serves unchanged build bytes rather than fake
+  PWA responses/worker-removal injection. Keep the generated worker and Rust
+  static changes together; the retained Python static path is not supported.
+- Updates wait for all old tabs to close; preserve quiz URLs, CSP, downloaded
+  packs/media and unrelated caches/registrations. Cache eviction repair fetches
+  only missing integrity-pinned public files and never deletes surviving data
+  on failure. No API/private-data cache, background submit or account-score sync.
+- Offline identity is null until server validation; stale responses cannot
+  undo login/confirmed logout. Connectivity changes cannot cancel a pending
+  confirmed logout. Saved practice loads even if `/auth/me` is slow while the
+  browser claims to be online; mixed challenge parameters cannot start a duel.
+- Passed locally: Vite build, 42 Node tests, 67 targeted Rust tests, 9 verifier
+  tests, actual generated-build HTTP verification on a disposable Rust server,
+  formatting/syntax and diff checks. The full historical 169-test/hosted passes
+  belong to previous work; do not attribute them to this candidate.
+- Browser suites are authored, syntax checked and wired into CI, but no browser
+  assertion executed locally: Chromium's installed wrapper lacks its executable and
+  standard Playwright download returned HTTP 403. Docker is unavailable too.
+- Hosted follow-up head `3a61b2b6378cc9b10744d0142d9a4b7649173add` was tested in
+  [run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183)
+  as merge `081867d21569530c559496f8d340947a249c281a`. Nine other jobs passed,
+  as did Rust 173, frontend Node 42/auth-race 7/7 and existing real Rust browser
+  4/4. The no-pack fix and preceding offline scenarios passed. Legacy migration
+  failed at its first offline navigation with `net::ERR_FAILED`; the Rust job
+  and aggregate failed, and no full offline-suite pass is claimed.
+- Implementation/test head `2c4cc78883cc92b8d4113aceea3bd35f09288146`
+  passed **all 11 jobs** in
+  [run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870),
+  test merge `438eb94ed788fb615b7a8b8090b9fb3f661b26d5`. This includes Rust
+  173/0 ignored, existing real browser 4/4, new offline 9/9, Node 42,
+  auth-race 7/7, both existing mocked suites 7/7, verifier 9/9, actual-image
+  seven groups, dependency/security/workflow checks and the required aggregate.
+- The migration protocol now follows existing connected-reopen guidance and
+  verifies the new active version, no waiting worker, all precache entries,
+  ready state and scoped cleanup before fully closing again and passing strict
+  offline cold restart. Runtime code was unchanged for this correction. The
+  earlier immediate waiting-to-offline failure captured no state inventory;
+  its exact cause remains unproven, outside the ready-state guarantee.
+- Documentation follow-up head `9528557f7ed751dffd096e3e2010f1d137399e01`
+  also passed **all 11 jobs** in
+  [run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528),
+  test merge `d508aa7a22f3f546512e6bff316c7d2b3bdc9b0f`, including offline 9/9
+  and auth-race 7/7. Latest verified image is
+  `sha256:3e2f18053403d5e3e6eb04873ee61b7e11313fb103ed6299245b0c511ce14aee`,
+  artifact `16677349540`; implementation-head artifact `16677543484` remains
+  earlier evidence. Neither is the production v11 image.
+- Main then advanced to `b003e811f8cee49d753ba04bb1823c9a25a7b99b`, recording
+  the separately completed v11 release. Integrate that documentation-only
+  history without changing application/test/workflow code and **require all
+  CI gates on the reconciled candidate**. The above passes identify their exact
+  earlier heads. BUG-035 remains unmerged and unreleased. Publication/draft-PR
+  approval is already granted; merging or deploying BUG-035 still needs explicit
+  owner approval. Physical Android/iOS acceptance remains unrun.
+- Exact application/test commands, acceptance cases and rollback caveat:
+  [BUG-035 guide](docs/05-testing/BUG_035_OFFLINE_IMPLEMENTATION.md),
+  [ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+  and [TEST_RESULTS](docs/05-testing/TEST_RESULTS.md).
 
 ## Current release handoff — 2026-12-13: v11
 
@@ -70,7 +147,7 @@
 1. Treat v11's deployment, backup/restore, data comparison, 15 public GETs and scoped live guest journey as completed. Use the [v11 release record](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md) and test evidence as the baseline for future work, fetching current remote refs first. V10's completed journey remains historical evidence. Track BUG-057/058 separately; keep registered-account tests, physical-device tests and deliberate production fault injection distinct from the evidence gathered.
 2. Preserve each release's verified snapshots and local restoration evidence privately. Keep authoritative backups unchanged and reconcile newer user/test writes before any database rollback. V11's preceding paired frontend/backend image is v10; use the [release runbook](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md) and current release record, not an older Python-era rollback target.
 3. Old open quizzes need a full reload and a fresh pack after the coordinated frontend/Rust update. Keep one Machine and the existing volume. Physical Android/iOS acceptance and whole-bank content review remain separate work.
-4. Keep BUG-035 open until service-worker migration, auth/API bypass, application-shell caching and airplane-mode cold-start are designed and tested. Define attempt retention separately, preserving the promised retry window.
+4. BUG-035's source/browser/image gates passed on draft head `9528557f`; its reconciliation with latest main now needs a complete fresh CI run. Production v11 does not include it. Do not merge or deploy BUG-035 without explicit owner approval. Define attempt retention separately, preserving the promised retry window.
 
 ## Latest session (2026-12-11) — question-bank content QA
 

@@ -1061,6 +1061,174 @@ dump after 30 seconds, and fails a process that exceeds 120 seconds plus its
 10-second termination grace. The stalled run is not a successful pipeline;
 the follow-up must pass every required job before merge.
 
+## 2026-12-13 — BUG-035 isolated offline cold-start candidate
+
+**Source and scope:** current-main base `291453e016211f51b23cf7406915592e87cc322a`, branch `fix/bug-035-secure-offline-start`, uncommitted isolated implementation. Main was confirmed unchanged during final review. No push/PR/merge/deployment or production data operation. The earlier December 13 CI/release successes belong to their recorded source, not this candidate.
+
+| Executed check | Actual result |
+|---|---|
+| `VITE_API_URL='' npm run build` in `frontend` | Passed; emitted manifest, stable HTML, bundles and real worker. Existing >500kB chunk warning remains. |
+| `node --test tests/*.test.js` after final build | **42 passed, 0 failed, 0 skipped.** Includes atomic install failures, exact emitted integrity, API/private/mutation/Authorization/Range bypass, scoped cleanup, media cache isolation, readiness races and bounded cache-eviction recovery. |
+| `cargo test --offline --locked --test static_gameplay_audit --test security_parity --test auth --test gameplay_integrity --test challenge_parity --test quiz_parity_live` | **67 passed, 0 failed/ignored**: static 7, security 14, auth 17, integrity 14, challenge 5, quiz/offline-pack 10. Disposable test databases only. |
+| `python3 -m unittest discover -s scripts/tests -p 'test_verify_rust_image.py' -v` | **9 passed**. Includes actual-image verifier failure handling and new worker/manifest/CSP/static-byte expectations. This is not a Docker execution result. |
+| Updated `verify_frontend(api, dist)` through an actual local Rust executable and generated production build | Passed exact HTML/assets/worker/manifest/icon bytes, MIME/no-store/scope/security/CSP, curriculum/diagram and JSON404 contracts. Synthetic legacy migration/data-preservation checks passed and frontend verification left fixture rows unchanged. |
+| `cargo fmt --all -- --check` | Passed. |
+| `node --check` for new auth/cold-start and updated Rust-gameplay runners | Passed. The auth probe's actual JSX/module transformation through Vite also passed. |
+| `git diff --check` | Passed. |
+
+**Initial failing regression:** the worker initially hashed a JavaScript chunk before Vite's final rewriting. The test comparing the worker's SRI entries with actual emitted bytes failed. Moving hashing to `writeBundle` repaired the mismatch; the final test passes. A new Rust HTTP case also caught encoded/leading-dot API-prefix normalization and passed after correction. Review found and repaired an offline/challenge socket path, a pending-logout/connectivity race, and missing-cache recovery after registration survives eviction.
+
+### Authored but not executed browser acceptance
+
+- `node tests/e2e-offline-start.mjs`: 9 scenario groups using a private Rust server, synthetic SQLite, private build copy and persistent Chromium profiles. Covers real chooser download; complete install; cache eviction repair; full process shutdown/restart offline; preserved query/hash and diagrams; no cached identity/private/API replay; no official DB/badge writes; held `/auth/me`; valid/revoked reconnect; official attempt scoring; waiting update; no-pack recovery; legacy root-worker migration preserving other registrations/caches.
+- `node tests/auth-offline.mjs`: 7 real React AuthProvider scenarios for offline startup, reconnect, reordered identity responses, login/logout races, disconnect/reconnect while logout is pending, and failed logout/confirmed retry.
+- The runner reached synthetic-fixture/Rust setup, then browser launch failed: `/usr/bin/chromium` is a wrapper but `/usr/lib/chromium/chromium` is missing. Playwright's cache has no executable. Standard `npx playwright install chromium` returned HTTP 403 / Site Unavailable. No browser assertions ran, no browser pass is claimed, and no download/policy bypass was attempted.
+- Both new suites are included in CI with five-minute per-step limits. Existing browser suites remain. **Actual Docker build/container execution, full hosted CI and physical Android/iOS acceptance were not performed for this candidate.**
+
+### Reproduction and limits
+
+The working environment reused already installed dependencies only after verifying its `package-lock.json` was byte-identical to this main. `npm ci --offline` failed with `ENOTCACHED` for a missing tarball; no package or lockfile was altered. CI/coding-agent acceptance still requires clean `npm ci` and all required pipeline jobs. Rust used the repository-pinned 1.100.1 toolchain and a separate target directory. Build outputs, dependency links, browser profiles and fixture databases are excluded from the patch.
+
+Do not close BUG-035 until real browser acceptance passes. Do not push or deploy without the owner's explicit approval. Commands, review files and paired-release/rollback requirements are in [the implementation guide](BUG_035_OFFLINE_IMPLEMENTATION.md) and [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md).
+
+## 2026-12-13 — BUG-035 approved publication; hosted result pending
+
+The owner approved commit, push and draft PR creation after the isolated review
+above. [Draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6) publishes
+head `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`; its tree is
+`21c1d92c1d37c51436c1e799db3c2f1164d8eb8c`, matching the reviewed local tree.
+The published commit is distinct from any GitHub-generated test-merge SHA.
+
+[CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+was initially queued. This entry records publication and the run identity only;
+it claims no hosted job, browser assertion or container pass. The local 42 Node,
+67 targeted Rust and 9 verifier results, plus Chromium/Docker limits, retain
+their original scope. Record actual hosted outcomes against their exact final
+candidate separately before accepting BUG-035.
+
+Publication approval does not authorize merge or deployment. Neither occurred,
+and no production data operation was performed. The v10 release evidence remains
+unchanged.
+
+## 2026-12-13 — BUG-035 first hosted run fails no-pack recovery
+
+[Run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+completed with **failure**. PR head was
+`544ac4c994108abefca31a3a0a9b9d9e0a6349c8`; GitHub tested synthetic merge
+`15fb1c3b5bd411912722c1645d0f404575c5d160`. Its verified tree
+`21c1d92c1d37c51436c1e799db3c2f1164d8eb8c` matched the reviewed head. Nine
+independent jobs passed; the Rust job failed in its new offline browser step,
+and the required aggregate failed. Earlier queued/local-blocked entries above
+remain historical checkpoints.
+
+| Hosted check | Actual outcome on the initial tree |
+|---|---|
+| Rust all-targets suite | **173 passed, 0 ignored**; Rust formatting and Clippy also passed. |
+| Existing built frontend/real Rust browser suite | **4/4 passed**. |
+| Frontend job | **42 Node tests**, both existing mocked browser suites **7/7 each**, and new AuthProvider race suite **7/7 passed**. |
+| New offline browser suite before its failure | Passed real chooser download, complete install/eviction repair, full browser shutdown/reopen offline, preserved diagrams/local scores and unchanged official DB state, sensitive API isolation, valid/revoked HttpOnly reconnect, official attempt scoring, and waiting update with preserved caches. |
+| No saved pack: Back to selection | **Failed**: expected `/choose-quiz`, observed `/play`. The existing recovery path stopped at the intermediate online menu. |
+| Legacy root-worker migration | **Not reached** after the preceding failure; no migration pass is claimed. |
+| Image-verifier unit tests | **9/9 passed**. |
+| Actual production image | **7 verification groups passed**: legacy migration, exact frontend/PWA/security/media, admin authorization, issued-quiz/replay integrity, maintenance backup/restore, restart preservation, and empty-volume schema. |
+
+The image job exported artifact `16676419620`, with tested image ID
+`sha256:34f53536c34ec349d1eb4353389e5bfd52c52b796f299a13cac53d188abb4e43`.
+This successful image job does not override the failed aggregate and does not
+make the artifact an approved release. No merge, deployment or production data
+operation followed.
+
+The follow-up changes only the Quiz error button's destination:
+`nav(offline ? '/choose-quiz' : '/play')`. The no-pack regression assertion is
+unchanged. Its production build, emitted-precache integrity case (**1/1**) and
+diff check passed locally; complete hosted acceptance of the follow-up remains
+pending. Require the full pipeline, including no-pack recovery and the
+previously unreached migration scenario, on the next exact candidate before
+accepting BUG-035.
+
+## 2026-12-13 — BUG-035 second hosted failure; migration protocol correction
+
+[Run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183)
+tested head `3a61b2b6378cc9b10744d0142d9a4b7649173add` (head tree
+`818e5fda54fe026334b8e7e0e1e8c5922b8d95e4`) through GitHub test merge
+`081867d21569530c559496f8d340947a249c281a`. The run **failed**: nine other
+independent jobs succeeded, while the Rust job failed in the new offline
+browser step and the required aggregate failed. The first failure and original
+local environment limits above remain historical evidence.
+
+- Rust all-targets again passed **173 tests, 0 ignored**, with format/Clippy
+  passing. Existing built frontend/real Rust browser scenarios passed **4/4**.
+- Frontend helpers passed **42**, AuthProvider race cases **7/7**, and the
+  existing frontend suites passed. The actual-image and all dependency/security
+  jobs succeeded; their success does not override the failed aggregate.
+- The offline suite passed install/repair, true offline process restart,
+  local practice/media preservation, sensitive-path isolation, real cookie
+  revalidation/revocation, official scoring, and waiting-update checks.
+- **The no-pack correction passed its unchanged assertion.** The preceding
+  `/play` versus `/choose-quiz` defect is no longer the observed blocker.
+- **Legacy migration failed** at the first offline `page.goto('/choose-quiz')`
+  after closing/reopening the browser, with `net::ERR_FAILED` at test line 476.
+  The final **9/9** suite summary was not reached and is not claimed.
+
+The migration test had waited for the new worker's `waiting.state` to become
+`installed`; it had not checked the active worker's version or full shell
+readiness. It captured no lifecycle inventory at failure, so the precise
+runtime cause is **unproven**. Existing runtime copy already instructs users to
+reopen while connected; offline availability is promised only at ready.
+
+The follow-up corrects the acceptance protocol and adds diagnostics: verify
+waiting/not-ready guidance, fully close and reopen online, assert the new active
+version, no waiting worker, every precache entry, ready state and scoped cleanup,
+then **fully close again** and navigate offline, requiring a service-worker
+response and preserved practice. This retains the strict offline cold-start
+check. Runtime code is unchanged for this follow-up. A complete hosted rerun is
+pending; no complete-pipeline, physical-device, merge or deployment success is
+claimed. Production v10 is unchanged.
+
+## 2026-12-13 — BUG-035 complete hosted acceptance on the tested draft head
+
+[Run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870)
+completed **successfully: all 11 jobs passed**, including `kwizbox-ci-required`.
+It tested implementation/test head
+`2c4cc78883cc92b8d4113aceea3bd35f09288146`, head tree
+`1b5226dc10b4346e2c35298eff90740052d03bd8`, through GitHub test merge
+`438eb94ed788fb615b7a8b8090b9fb3f661b26d5` against main `291453e`.
+This entry identifies the tested source; the subsequent documentation-only
+commit is not attributed to this run. Both preceding failures and the original
+local Chromium/Docker limits remain recorded above.
+
+| Final hosted gate | Executed result |
+|---|---|
+| Rust all-targets | **173 passed; 0 failed; 0 ignored**. Format, Clippy and both binary builds passed. |
+| Existing built frontend / real Rust / SQLite browser suite | **4/4 passed**. |
+| New built-worker / real Rust offline suite | **9/9 passed**, including actual browser shutdown/reopen offline, saved diagrams/local-only scoring, pending-auth/mixed-challenge isolation, sensitive API bypass, real cookie revalidation/revocation, official attempts, waiting updates, no-pack recovery and legacy migration. |
+| Frontend Node suite | **42 passed; 0 failed; 0 skipped**. |
+| Existing mocked browser suites | **7/7 gameplay audit** and **7/7 gameplay UI** passed. |
+| AuthProvider race suite | **7/7 passed**. |
+| Image verifier | **9/9 unit tests** and all **7 actual-image verification groups** passed. |
+| Remaining gates | Smoke/Python regressions, Rust/Python differential checks, all three dependency audits, secret scan, workflow lint and required aggregate passed. |
+
+Migration diagnostics show the new worker version `1b53ee32e3838e164e55` active
+after the connected reopen, with no waiting/installing worker. The exact legacy
+root-scope Workbox cache was removed; saved media, unrelated caches and the
+unrelated registration survived. The test verified all generated precache
+entries and the ready message, then fully closed the browser again and passed
+offline navigation with a service-worker response and saved media intact.
+The earlier immediate waiting-to-offline failure's precise cause remains
+unproven; this success verifies the documented **ready-state contract**, not
+offline availability while an update is still waiting. Runtime code was
+unchanged for the migration-protocol correction.
+
+The verified production-image candidate is
+`sha256:e89804854ef156ce497ae828fa23e196454efd9efc10ad0a253feffd3bb5cdfb`,
+exported as [artifact 16677543484](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870/artifacts/16677543484).
+Its seven groups cover legacy migration/data preservation, exact public
+frontend/PWA/security/media, admin authorization, issued-quiz/replay integrity,
+maintenance backup/restore, restart preservation and fresh empty schema.
+
+BUG-035 is **source fixed and CI verified in draft PR #6; merge/release pending**.
+Physical Android/iOS acceptance is unrun. Merge and deployment remain
+unauthorized; no production operation occurred and v10 is unchanged.
 
 ## 2026-12-13 — exact-main CI/security release v11 accepted live
 
@@ -1103,3 +1271,36 @@ physical-device testing and production fault injection were not performed.
 
 Exact backup paths, object identities, row counts and rollback:
 [v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+
+## 2026-12-13 — BUG-035 final draft validation and concurrent v11 reconciliation
+
+Before reconciliation, draft head
+`9528557f7ed751dffd096e3e2010f1d137399e01` passed **all 11 jobs** in
+[run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528),
+including the required aggregate. GitHub tested merge
+`d508aa7a22f3f546512e6bff316c7d2b3bdc9b0f`. This is a separate successful run
+on that exact draft head, following the complete acceptance and both failed
+runs recorded above. It includes the **9/9 offline browser**, **7/7 auth race**
+and **173 Rust** results; the prior evidence remains unchanged.
+
+Its verified image candidate is
+`sha256:3e2f18053403d5e3e6eb04873ee61b7e11313fb103ed6299245b0c511ce14aee`,
+exported as [artifact 16677349540](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528/artifacts/16677349540).
+This tested artifact is not a production deployment or release authorization.
+
+Main subsequently advanced to
+`b003e811f8cee49d753ba04bb1823c9a25a7b99b`, a documentation-only update
+recording the separately authorized, completed **v11** CI/security deployment
+from source `291453e016211f51b23cf7406915592e87cc322a`. The incoming v11
+backup, restoration, data-preservation and live-acceptance evidence is retained
+in full above. It supersedes the older BUG-035 checkpoints' view that v10 was
+the current production release; those checkpoints remain historical records.
+V11 does not contain the BUG-035 draft changes.
+
+The reconciliation preserves both append-only histories. Application source,
+tests and workflow are unchanged by integrating this documentation-only main
+update, but **hosted CI for the new combined candidate remains pending**.
+Do not attribute the preceding run or image to a new merge commit. This local
+integration into the draft branch does not merge PR #6 into main, authorize a
+BUG-035 deployment, or perform any production operation. BUG-035 merge and
+release still require explicit owner approval.

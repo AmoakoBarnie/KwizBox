@@ -1,15 +1,14 @@
-//! Static frontend + PWA fallback, mirroring the Python backend's `serve_frontend`.
+//! Static frontend + PWA fallback for the production Rust deployment.
 //!
 //! The Rust API is mounted first; this fallback only runs for unmatched paths.
-//! It blocks API prefixes with a JSON 404, serves built assets from the frontend
-//! dist with no-store headers, and returns `index.html` (with the SW-kill and
-//! cache-busting injection) for SPA routes. `/sw.js`, `/workbox-*.js` and
-//! `/manifest.webmanifest` get the same no-op/minimal responses as Python.
+//! Serve the build's exact public bytes, including its worker and manifest.
+//! The worker owns app-shell versioning; injecting timestamps or removing it
+//! here would break offline navigation and mix incompatible asset versions.
 
 use axum::{
     body::Body,
     extract::{Request, State},
-    http::{header, StatusCode},
+    http::{header, Method, StatusCode},
     response::{IntoResponse, Response},
     Json,
 };
@@ -19,10 +18,6 @@ use std::path::{Component, Path, PathBuf};
 use crate::state::AppState;
 
 const NO_CACHE: &str = "no-store, no-cache, must-revalidate, max-age=0";
-
-// The CSP hash is checked against these exact bytes by staticRecovery.test.js.
-// Preserve quiz/challenge parameters and device-local offline media on recovery.
-const SW_KILL: &str = r#"<script>(function(){if(typeof navigator==="undefined"||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;var cleanup=typeof caches==="undefined"?Promise.resolve():caches.keys().then(function(keys){return Promise.all(keys.filter(function(key){return key.indexOf("workbox-")===0;}).map(function(key){return caches.delete(key);}));});Promise.all([navigator.serviceWorker.getRegistrations().then(function(registrations){return Promise.all(registrations.map(function(registration){return registration.unregister();}));}),cleanup]).then(function(){var url=new URL(window.location.href);url.searchParams.set("v",String(Date.now()));window.location.replace(url.href);}).catch(function(){/* Continue online if recovery is unavailable; avoid a reload loop. */});})();</script>"#;
 
 fn decode_relative_path(raw: &str) -> Option<PathBuf> {
     let mut bytes = Vec::with_capacity(raw.len());
@@ -47,7 +42,13 @@ fn decode_relative_path(raw: &str) -> Option<PathBuf> {
     {
         return None;
     }
-    Some(path)
+    // Normalize benign dot/repeated-slash segments before checking reserved
+    // API prefixes. Encoding a prefix must not turn an API miss into HTML.
+    Some(
+        path.components()
+            .filter(|component| matches!(component, Component::Normal(_)))
+            .collect(),
+    )
 }
 
 fn contained_file(root: &Path, relative: &Path) -> Option<PathBuf> {
@@ -63,18 +64,29 @@ fn not_found_json() -> Response {
         .into_response()
 }
 
-fn no_content_response(content_type: &'static str, body: String) -> Response {
-    (
-        StatusCode::OK,
-        [
-            (header::CONTENT_TYPE, content_type),
-            (header::CACHE_CONTROL, NO_CACHE),
-            (header::PRAGMA, "no-cache"),
-            (header::EXPIRES, "0"),
-        ],
-        body,
-    )
-        .into_response()
+fn static_response(
+    content_type: &'static str,
+    body: Vec<u8>,
+    head: bool,
+    worker: bool,
+) -> Response {
+    let mut response = Response::builder()
+        .status(StatusCode::OK)
+        .header(header::CONTENT_TYPE, content_type)
+        .header(header::CACHE_CONTROL, NO_CACHE)
+        .header(header::PRAGMA, "no-cache")
+        .header(header::EXPIRES, "0")
+        .header(header::CONTENT_LENGTH, body.len());
+    if worker {
+        response = response.header("service-worker-allowed", "/");
+    }
+    response
+        .body(if head {
+            Body::empty()
+        } else {
+            Body::from(body)
+        })
+        .unwrap_or_else(|_| not_found_json())
 }
 
 fn content_type(path: &str) -> &'static str {
@@ -99,17 +111,15 @@ fn content_type(path: &str) -> &'static str {
     }
 }
 
-fn inject_index(html: &str, bust: &str) -> String {
-    let mut out = html.replace(".js\"", &format!(".js?v={bust}\""));
-    out = out.replace(".css\"", &format!(".css?v={bust}\""));
-    out.replacen("<head>", &format!("<head>{SW_KILL}"), 1)
-}
-
 /// Axum fallback for the SPA. API paths keep the JSON 404 contract; everything
-/// else serves the built frontend (or index.html for client-side routes).
+/// else serves the built frontend on GET/HEAD (or index.html for SPA routes).
 pub async fn fallback(State(state): State<AppState>, request: Request) -> Response {
     let path = request.uri().path();
-    let trimmed = path.trim_start_matches('/');
+    let Some(relative) = decode_relative_path(path.trim_start_matches('/')) else {
+        return not_found_json();
+    };
+    let normalized = relative.to_string_lossy();
+    let trimmed = normalized.as_ref();
 
     let api_path = trimmed == "api"
         || trimmed.starts_with("api/")
@@ -124,26 +134,27 @@ pub async fn fallback(State(state): State<AppState>, request: Request) -> Respon
         || trimmed == "docs"
         || trimmed.starts_with("docs/")
         || trimmed == "openapi"
-        || trimmed.starts_with("openapi/");
+        || trimmed.starts_with("openapi/")
+        || trimmed == "ws"
+        || trimmed.starts_with("ws/")
+        || trimmed == "health"
+        || trimmed.starts_with("health/")
+        || trimmed == "ready"
+        || trimmed.starts_with("ready/");
     if api_path {
         return not_found_json();
     }
 
-    if trimmed == "sw.js" || trimmed.starts_with("workbox-") {
-        return no_content_response(
-            "application/javascript; charset=utf-8",
-            "self.addEventListener('fetch', e => e.respondWith(fetch(e.request)))".to_string(),
-        );
+    if request.method() != Method::GET && request.method() != Method::HEAD {
+        return (
+            StatusCode::METHOD_NOT_ALLOWED,
+            [(header::ALLOW, "GET, HEAD")],
+            Json(json!({ "detail": "Method Not Allowed" })),
+        )
+            .into_response();
     }
+    let head = request.method() == Method::HEAD;
 
-    if trimmed == "manifest.webmanifest" {
-        let body = r##"{"name":"KwizBox","short_name":"KwizBox","start_url":"/","display":"standalone","background_color":"#ffffff","theme_color":"#0b7a4b","description":"Fun NaCCA-aligned STEM quizzes for Ghanaian learners (B4-B9)."}"##;
-        return no_content_response("application/manifest+json", body.to_string());
-    }
-
-    let Some(relative) = decode_relative_path(trimmed) else {
-        return not_found_json();
-    };
     let Ok(root) = Path::new(&state.config.frontend_dist).canonicalize() else {
         return not_found_json();
     };
@@ -152,22 +163,11 @@ pub async fn fallback(State(state): State<AppState>, request: Request) -> Respon
     };
 
     if let Some(file_path) = contained_file(&root, &relative) {
-        if file_path == index_path {
-            let html = std::fs::read_to_string(&index_path).unwrap_or_default();
-            return index_response(&html);
-        }
         let Ok(body) = std::fs::read(&file_path) else {
             return not_found_json();
         };
         let ct = content_type(&file_path.to_string_lossy());
-        return Response::builder()
-            .status(StatusCode::OK)
-            .header(header::CONTENT_TYPE, ct)
-            .header(header::CACHE_CONTROL, NO_CACHE)
-            .header(header::PRAGMA, "no-cache")
-            .header(header::EXPIRES, "0")
-            .body(Body::from(body))
-            .unwrap_or_else(|_| not_found_json());
+        return static_response(ct, body, head, trimmed == "sw.js");
     }
 
     // An existing path outside the root (including a symlink) is never a
@@ -179,16 +179,8 @@ pub async fn fallback(State(state): State<AppState>, request: Request) -> Respon
     if resolves_outside || relative.extension().is_some() || trimmed.starts_with("assets/") {
         return not_found_json();
     }
-    let Ok(index) = std::fs::read_to_string(index_path) else {
+    let Ok(index) = std::fs::read(index_path) else {
         return not_found_json();
     };
-    index_response(&index)
-}
-
-fn index_response(index: &str) -> Response {
-    let bust = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_millis().to_string())
-        .unwrap_or_default();
-    no_content_response("text/html; charset=utf-8", inject_index(index, &bust))
+    static_response("text/html; charset=utf-8", index, head, false)
 }

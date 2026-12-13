@@ -87,6 +87,11 @@ export default function Landing() {
         </motion.div>
       </motion.div>
 
+      <div className="card center">
+        <button className="btn" onClick={() => nav('/choose-quiz')}>Saved practice</button>
+        <p className="hint">Open questions saved on this device, even without a connection. Practice results do not count toward account progress or leaderboards.</p>
+      </div>
+
       {!showAccountForm ? (
         <motion.div className="card center" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <p className="hi">Hi, <b>{user.nickname}</b> {isGuest ? <span className="pill">Guest</span> : null}</p>
