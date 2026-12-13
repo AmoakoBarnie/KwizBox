@@ -34,61 +34,75 @@
 | BUG-004 | P3 | Open | True/False question type supported by code but 0 rows exist in the live DB (README once claimed 2); decide: seed some or document as unused capability. |
 | BUG-005 | P3 | Open | Frontend package name is legacy `ghana-stem-trivia` (cosmetic, affects nothing functional). |
 
-## 2026-12-13 — gameplay repairs on PR #4
+## 2026-12-13 — gameplay repairs deployed in v10
 
-“Verified in CI; deployment pending” means the fix is merged and its stated
-checks passed locally and in GitHub CI. Production has not been updated.
-[PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4) merged as `6e081792`;
-[all five jobs passed](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143)
-on application/image head `0ce4cf24`.
-Release source `8fe10643` subsequently passed all five jobs in
-[run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581),
-and its tested image was uploaded and verified in Fly's registry. Workspace
-network policy interrupted backup preparation, so the statuses below remain
-**deployment pending**. Correct Fly authentication is resolved. See the
-[release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md) for the
-exact image identity, completed evidence and remaining production gates.
-The original observations and pinned source evidence remain in the
-[additional audit](GAMEPLAY_AUDIT_2026-12-13.md); executed acceptance evidence is
-append-only in [TEST_RESULTS.md](TEST_RESULTS.md).
+“Deployed v10; CI verified” means the repair was merged, its listed regression
+checks passed, and the coordinated frontend/Rust image is serving in production.
+[PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4) merged as `6e081792`.
+All five jobs passed for artifact source `8fe10643` in
+[run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581).
+Fly release v10 completed on December 13, 2026, preserving the existing Machine
+and database volume. The real pre-deployment backup/restore and post-deployment
+row/schema comparison passed, followed by 15 public HTTP checks and a live
+nine-question guest journey with Summary reload, usable Profile and logout.
+
+The per-case automated evidence below remains CI/isolated-test evidence; the
+live acceptance did not repeat every fault, race, account or device scenario.
+The earlier execution-access block was resolved through normal authorized
+access. See the [release record](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md)
+for exact image identities, backup hashes and the bounded live acceptance scope.
+Original observations remain in the [additional audit](GAMEPLAY_AUDIT_2026-12-13.md);
+executed evidence is append-only in [TEST_RESULTS.md](TEST_RESULTS.md).
 
 | ID | Sev | Status | Fixed behavior / acceptance evidence |
 |---|---|---|---|
-| BUG-028 | P3 | Verified in CI; deployment pending | Built document title is KwizBox; asserted through the actual Rust server. |
-| BUG-029 | P1 | Verified in CI; deployment pending | A failed answer check preserves selection/time and cannot advance or append a duplicate answer. Transient failures retry; expired/invalid attempts offer restart. Browser regression. |
-| BUG-030 | P1 | Verified in CI; deployment pending | Shared scoring matches Rust vectors; independent browser expectations check 15+16 normal points and base-only challenge points. |
-| BUG-031 | P2 | Verified in CI; deployment pending | Original answer time survives response delays and retries; exact submitted body checked in browser. |
-| BUG-032 | P2 | Verified in CI; deployment pending | Timer freezes at selection and resets for the next question. Browser regression. |
-| BUG-033 | P2 | Verified in CI; deployment pending | Valid curriculum topic/subtopic deep links survive loading. Browser and helper regressions. |
-| BUG-034 | P2 | Verified in CI; deployment pending | Offline practice uses shared half-even scoring vectors. Node tests; full offline cold-start is a separate open item. |
+| BUG-028 | P3 | Deployed v10; CI verified | Built document title is KwizBox; asserted through the actual Rust server. |
+| BUG-029 | P1 | Deployed v10; CI verified | A failed answer check preserves selection/time and cannot advance or append a duplicate answer. Transient failures retry; expired/invalid attempts offer restart. Browser regression. |
+| BUG-030 | P1 | Deployed v10; CI verified | Shared scoring matches Rust vectors; independent browser expectations check 15+16 normal points and base-only challenge points. |
+| BUG-031 | P2 | Deployed v10; CI verified | Original answer time survives response delays and retries; exact submitted body checked in browser. |
+| BUG-032 | P2 | Deployed v10; CI verified | Timer freezes at selection and resets for the next question. Browser regression. |
+| BUG-033 | P2 | Deployed v10; CI verified | Valid curriculum topic/subtopic deep links survive loading. Browser and helper regressions. |
+| BUG-034 | P2 | Deployed v10; CI verified | Offline practice uses shared half-even scoring vectors. Node tests; full offline cold-start is a separate open item. |
 | BUG-035 | P2 | **Open** | Web offline cold-start still needs app-shell caching and service-worker lifecycle work. Current practice requires keeping the app open; worker recovery does not enable cold-start support. |
-| BUG-036 | P1 | Verified in CI; deployment pending | WebGL 2 capability detection, lazy renderer and local boundary retain the 2D mascot and usable homepage. Fresh/reload/late-renderer-failure browser checks. |
-| BUG-037 | P1 | Verified in CI; deployment pending | Bare quiz/admin pages serve the SPA; unknown API descendants keep JSON 404. Rust HTTP and built-app browser checks. |
-| BUG-038 | P1 | Verified in CI; deployment pending | Logout calls the server, revokes the credential, expires the cookie, and reports failures before clearing identity. Real-cookie reload and mocked failure/retry checks. |
-| BUG-039 | P1 | Verified in CI; deployment pending | Profile uses the evaluator's newBadges return value. Summary awards in an effect; first-badge-to-Profile browser journey stays usable. |
-| BUG-040 | P2 | Verified in CI; deployment pending | A guest's explicit signup opens the form, preserves the guest on failure, and creates a separate registered account on success. Copy explains that previous guest scores do not transfer. |
-| BUG-041 | P2 | Verified in CI; deployment pending | Subject awards use cumulative server progress across classes; lifetime awards use lifetime points. Stored Summary replay adds no counts; unofficial/offline results cannot award account badges. |
-| BUG-042 | P1 | Verified in CI; deployment pending | Optional auth validates active status and token revocation/epoch. Rust route tests prove invalid credentials never resolve an account while anonymous practice remains available. |
-| BUG-043 | P1 | Verified in CI; deployment pending | Challenges require a complete unique answer set and valid options, then finalize transactionally. Duplicate/partial/extra/invalid and concurrent requests tested with disposable SQLite. |
-| BUG-044 | P1 | Verified in CI; deployment pending | Server-issued attempts bind owner/session/config and immutable question order/keys; atomic completion and stored-response replay prevent double credit. Concurrent, rollback, owner, snapshot and real lost-response tests. |
-| BUG-045 | P2 | Verified in CI; deployment pending | Daily selection ignores history exclusions on both client and server. Rust selection and same-SPA populated-history browser checks. |
-| BUG-046 | P2 | Verified in CI; deployment pending | Login explicitly selects registered users despite an earlier guest with the same nickname. Actual Rust register/login test. |
-| BUG-047 | P1 | Verified in CI; deployment pending | Static lookup decodes/validates relative paths and checks canonical containment, including symlinks. Actual Rust router uses temporary marker fixtures; production exploitation was never tested or alleged. |
-| BUG-048 | P2 | Verified in CI; deployment pending | Global middleware wraps the fallback; pages, assets and API errors receive the security headers. Rust response assertions and built-page CSP check. |
-| BUG-049 | P2 | Verified in CI; deployment pending | Successful online results start an independent progress refresh; Profile refreshes on entry with visible retry. Delayed refresh cannot hide a committed result. Browser state and actual server checks. |
-| BUG-050 | P3 | Verified in CI; deployment pending | Summary, share dialog, copied text and PNG use the best answer streak. Actual rendered share/copy/download checks. |
-| BUG-051 | P3 | Verified in CI; deployment pending | Shared text uses the canonical public app URL, with optional VITE_PUBLIC_APP_URL. Node and browser checks. |
-| BUG-026 (Rust regression) | P2 | Verified in CI; deployment pending | Recovery JavaScript parses, awaits unregister, preserves query/hash and offline media, and matches its exact CSP hash. Node execution/hash and Rust HTML checks. Earlier Python resolution remains historical. |
+| BUG-036 | P1 | Deployed v10; CI verified | WebGL 2 capability detection, lazy renderer and local boundary retain the 2D mascot and usable homepage. Fresh/reload/late-renderer-failure browser checks. |
+| BUG-037 | P1 | Deployed v10; CI verified | Bare quiz/admin pages serve the SPA; unknown API descendants keep JSON 404. Rust HTTP and built-app browser checks. |
+| BUG-038 | P1 | Deployed v10; CI verified | Logout calls the server, revokes the credential, expires the cookie, and reports failures before clearing identity. Real-cookie reload and mocked failure/retry checks. |
+| BUG-039 | P1 | Deployed v10; CI verified | Profile uses the evaluator's newBadges return value. Summary awards in an effect; first-badge-to-Profile browser journey stays usable. |
+| BUG-040 | P2 | Deployed v10; CI verified | A guest's explicit signup opens the form, preserves the guest on failure, and creates a separate registered account on success. Copy explains that previous guest scores do not transfer. |
+| BUG-041 | P2 | Deployed v10; CI verified | Subject awards use cumulative server progress across classes; lifetime awards use lifetime points. Stored Summary replay adds no counts; unofficial/offline results cannot award account badges. |
+| BUG-042 | P1 | Deployed v10; CI verified | Optional auth validates active status and token revocation/epoch. Rust route tests prove invalid credentials never resolve an account while anonymous practice remains available. |
+| BUG-043 | P1 | Deployed v10; CI verified | Challenges require a complete unique answer set and valid options, then finalize transactionally. Duplicate/partial/extra/invalid and concurrent requests tested with disposable SQLite. |
+| BUG-044 | P1 | Deployed v10; CI verified | Server-issued attempts bind owner/session/config and immutable question order/keys; atomic completion and stored-response replay prevent double credit. Concurrent, rollback, owner, snapshot and real lost-response tests. |
+| BUG-045 | P2 | Deployed v10; CI verified | Daily selection ignores history exclusions on both client and server. Rust selection and same-SPA populated-history browser checks. |
+| BUG-046 | P2 | Deployed v10; CI verified | Login explicitly selects registered users despite an earlier guest with the same nickname. Actual Rust register/login test. |
+| BUG-047 | P1 | Deployed v10; CI verified | Static lookup decodes/validates relative paths and checks canonical containment, including symlinks. Actual Rust router uses temporary marker fixtures; production exploitation was never tested or alleged. |
+| BUG-048 | P2 | Deployed v10; CI verified | Global middleware wraps the fallback; pages, assets and API errors receive the security headers. Rust response assertions and built-page CSP check. |
+| BUG-049 | P2 | Deployed v10; CI verified | Successful online results start an independent progress refresh; Profile refreshes on entry with visible retry. Delayed refresh cannot hide a committed result. Browser state and actual server checks. |
+| BUG-050 | P3 | Deployed v10; CI verified | Summary, share dialog, copied text and PNG use the best answer streak. Actual rendered share/copy/download checks. |
+| BUG-051 | P3 | Deployed v10; CI verified | Shared text uses the canonical public app URL, with optional VITE_PUBLIC_APP_URL. Node and browser checks. |
+| BUG-026 (Rust regression) | P2 | Deployed v10; CI verified | Recovery JavaScript parses, awaits unregister, preserves query/hash and offline media, and matches its exact CSP hash. Node execution/hash and Rust HTML checks. Earlier Python resolution remains historical. |
 
 ### Additional defects found while implementing
 
 | ID | Sev | Status | Finding and repair |
 |---|---|---|---|
-| BUG-052 | P2 | Verified in CI; deployment pending | At 412×915 the share dialog's unwrapped action row put Close outside the viewport. Actions wrap and the dialog scrolls within its height limit; an ordinary browser click now succeeds. |
-| BUG-053 | P1 | Verified in CI; deployment pending | The frontend sent a challenge object while Rust expects an answer array, producing 422. The URL retains code and the body is answers; mocked wire and real official-score journeys verify it. |
-| BUG-054 | P1 | Verified in CI; deployment pending | Rust omitted the two public player/school leaderboard endpoints used by the frontend. Restored the Python field/filter contract on both quiz prefixes; eight Rust target tests and the actual built player/school UI pass. |
-| BUG-055 | P2 | Verified in CI; deployment pending | The default access-token duration treated seconds as minutes before multiplying by 60 again (1,800 days). Corrected the default to 43,200 minutes / 30 days. The newly issued real cookie has Max-Age=2592000; existing signed credentials retain their original expiry. |
-| BUG-056 | P1 | Verified in CI; deployment pending | The production Rust Dockerfile copied `deploy/trivia-seed.db`, which is absent from a clean checkout and unused by Rust startup. Removed the COPY; the release requires verification and preservation of the existing `/data` volume before deployment. The `rust-image` CI job built and ran the image successfully, verifying migration, frontend, gameplay, maintenance and restart behavior. This does not add fresh-volume seeding. |
+| BUG-052 | P2 | Deployed v10; CI verified | At 412×915 the share dialog's unwrapped action row put Close outside the viewport. Actions wrap and the dialog scrolls within its height limit; an ordinary browser click now succeeds. |
+| BUG-053 | P1 | Deployed v10; CI verified | The frontend sent a challenge object while Rust expects an answer array, producing 422. The URL retains code and the body is answers; mocked wire and real official-score journeys verify it. |
+| BUG-054 | P1 | Deployed v10; CI verified | Rust omitted the two public player/school leaderboard endpoints used by the frontend. Restored the Python field/filter contract on both quiz prefixes; eight Rust target tests and the actual built player/school UI pass. |
+| BUG-055 | P2 | Deployed v10; CI verified | The default access-token duration treated seconds as minutes before multiplying by 60 again (1,800 days). Corrected the default to 43,200 minutes / 30 days. The newly issued real cookie has Max-Age=2592000; existing signed credentials retain their original expiry. |
+| BUG-056 | P1 | Deployed v10; CI verified | The production Rust Dockerfile copied `deploy/trivia-seed.db`, which is absent from a clean checkout and unused by Rust startup. Removed the COPY; the release requires verification and preservation of the existing `/data` volume before deployment. The `rust-image` CI job built and ran the image successfully, verifying migration, frontend, gameplay, maintenance and restart behavior. This does not add fresh-volume seeding. |
+
+### Minor wording follow-ups observed during v10 acceptance
+
+| ID | Sev | Status | Finding and next correction |
+|---|---|---|---|
+| BUG-057 | P3 | **Open** | The chooser footer always promises “12 questions”, although B4 → Mathematics → Algebraic Expressions → General supplied nine. Actual quiz progression, denominator and scoring correctly used nine. Change `frontend/src/pages/ChooseQuiz.jsx` to say “up to 12” or show the available count. No scoring/data defect was observed. |
+| BUG-058 | P3 | **Open** | Settings prefixes any non-SHS class with “JHS”, so the B4 primary-class guest saw “JHS B4”. Use an accurate Primary/JHS/SHS mapping or a neutral class label in `frontend/src/pages/Settings.jsx`; the stored class was unchanged. |
+
+These two copy issues were recorded during the completed release acceptance;
+no further application change or rollout was started for them. BUG-035 remains
+open separately. Physical Android/iOS acceptance and question-bank content
+synchronization are outside the completed release evidence.
 
 Release notes and migration/compatibility details:
 [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md).
@@ -117,11 +131,17 @@ Release notes and migration/compatibility details:
 
 ## 2026-12-13 — CI and dependency repairs
 
+These repairs are in [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5).
+Their executed checks use disposable services and fixtures. The deployed v10
+image is from source `8fe10643` and does not contain these additional CI and
+dependency changes. BUG-057 and BUG-058 above remain the open UI wording issues
+observed during v10 acceptance.
+
 | ID | Sev | Status | Finding and repair |
 |---|---|---|---|
-| BUG-057 | P2 | Source fixed; isolated smoke verified | The Node cookie jar interpreted cookie attributes as values, repeated a rate-limit burst and allowed production URLs. Parse separate Set-Cookie fields, send only name/value, verify each login/register/guest response, redact diagnostics, bound bursts and refuse non-loopback targets. Both backend smoke runs pass 37/37; invalid target regression checks run before HTTP. |
-| BUG-058 | P1 | Source fixed; live differential verified | Historical differential comparisons could accept matching error responses, ignore extra keys and miss valid populated content; process cleanup was incomplete and normal submit had no Rust attempt. Require positive statuses/known fixtures, symmetric comparison, issued capability/order, known grade and stored totals; use disposable DBs and bounded cleanup. Fourteen live checks and eight harness failure-path tests pass. |
-| BUG-059 | P1 | Dependency repairs implemented; audits clean | Existing Python/frontend dependencies had published advisories and CI did not scan all three ecosystems. Apply patched compatible packages, PyJWT token library replacement, narrowly tested Capacitor CLI adapters, and remove an unused PWA build dependency. Current Rust/npm/Python audits report zero known vulnerabilities. Full browser/image validation remains recorded separately in TEST_RESULTS. |
+| BUG-059 | P2 | Source fixed; isolated smoke verified | The Node cookie jar interpreted cookie attributes as values, repeated a rate-limit burst and allowed production URLs. Parse separate Set-Cookie fields, send only name/value, verify each login/register/guest response, redact diagnostics, bound bursts and refuse non-loopback targets. Both backend smoke runs pass 37/37; invalid target regression checks run before HTTP. |
+| BUG-060 | P1 | Source fixed; disposable differential verified | Historical differential comparisons could accept matching error responses, ignore extra keys and miss valid populated content; process cleanup was incomplete and normal submit had no Rust attempt. Require positive statuses/known fixtures, symmetric comparison, issued capability/order, known grade and stored totals; use disposable DBs and bounded cleanup. Fourteen live-service checks and eight harness failure-path tests pass. |
+| BUG-061 | P1 | Dependency repairs implemented; audits clean | Existing Python/frontend dependencies had published advisories and CI did not scan all three ecosystems. Apply patched compatible packages, PyJWT token library replacement, narrowly tested Capacitor CLI adapters, and remove an unused PWA build dependency. Current Rust/npm/Python audits report zero known vulnerabilities. Full browser/image validation remains recorded separately in TEST_RESULTS. |
 
 The CI package's tracked-production-seed premise is superseded by the current
 Rust image contract. The image tests use synthetic data and do not establish

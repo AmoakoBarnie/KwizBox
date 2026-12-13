@@ -9,11 +9,18 @@
 
 ## Context
 
-The delivered CI package targeted `ae0c9aa`, but current `main` at `0cbcef2`
+The delivered CI package targeted `ae0c9aa`, but the implementation baseline
+`main` at `0cbcef2`
 already contains PR #4's gameplay/attempt changes, date-relative Rust fixtures,
 locked production Docker build and image artifact export. Copying the old
 replacement workflow would remove browser coverage and incorrectly require a
 tracked seed that the current Rust image does not use.
+
+While PR #5 was being validated, `main` advanced to `a3b8542` to record the
+completed v10 deployment from source `8fe10643` at 2026-12-13 12:14:18 UTC.
+Its real backup, data-preservation comparison and live acceptance are recorded
+in the release checkpoint. The additional CI and dependency changes described
+here are not part of that deployed image.
 
 The retained Node smoke parsed cookie attributes as cookie values, repeated a
 registration burst and permitted public targets. The old differential harness
@@ -87,5 +94,7 @@ See [CI implementation](../../05-testing/RUST_CI_IMPLEMENTATION.md),
 
 No production question-bank synchronization, new-volume seeding, challenge
 snapshot policy, offline cold-start support or physical-device acceptance is
-introduced here. The prior Fly Machines API network-policy block and production
-backup/release gates remain separate from source and CI completion.
+introduced here. The earlier Fly Machines API access interruption was resolved
+before the completed v10 release. PR #5 remains a separate source and CI change;
+deploying its dependency updates requires a subsequent release with its own
+production backup and acceptance evidence.

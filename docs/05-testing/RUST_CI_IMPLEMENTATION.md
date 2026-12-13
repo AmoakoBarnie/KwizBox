@@ -64,14 +64,16 @@ as a release candidate only after the complete required CI check passes. An
 image artifact or registry upload does not prove deployment. The workflow has
 no Fly credential, deploy action, production database operation or live test.
 
-Production release still follows
-[the current release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md):
-verify the real target, make a consistent production backup, rehearse restoration
-into a new destination, and release a matching frontend/backend image. The
-recorded Fly Machines API network-policy block is not resolved by this CI work.
-Never route around it. Historical Python images are paired rollback artifacts;
-do not combine the new attempt-dependent frontend with the historical Python
-submission API.
+The [current release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md)
+records the separately completed v10 deployment from source `8fe10643`, with
+production backup/restore, data preservation and live acceptance. That release
+resolved the earlier access interruption through normal permitted access;
+PR #5's later CI/dependency changes are not part of its deployed image. For a
+future release, verify the actual target and candidate, make a consistent
+production backup, rehearse restoration into a new destination and deploy a
+matching frontend/backend image using the current runbook. Historical Python
+images are paired rollback artifacts; do not combine the new attempt-dependent
+frontend with the historical Python submission API.
 
 ## Differential checks respect intentional API differences
 

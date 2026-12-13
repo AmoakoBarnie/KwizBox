@@ -91,3 +91,21 @@
 - First run 49109102549 passed frontend browser journeys, Python regressions/smoke, the repaired differential, all ecosystem audits, secret scanning and actual production-image verification/export. It failed hosted ShellCheck, so it is not a passing pipeline.
 - Corrected empty-variable and export/command-substitution warnings without suppressions. Made ShellCheck presence mandatory and upgraded the four full-SHA-pinned actions to verified native Node 24 versions; the application build runtime was already Node 24.
 - Appended actual evidence and updated status/handoff. Final acceptance requires all checks on the follow-up candidate. The prior production release checkpoint remains unchanged; no Fly access or production data operation was attempted.
+
+
+## 2026-12-13 — live v10 deployment and documentation completion
+
+- Owner continued: “Since everything is on @GitHub just update the deployed app on flyn.io”, referring to the existing Fly.io app `kwizbox-gh`. Deployment and documentation authorization remained valid; no further sign-in or approval was requested.
+- Normal existing CLI and Machines HTTPS API access resumed after the earlier blocked checkpoint. No network override, proxy, tunnel or bypass was used. Completed and hash-verified a fresh bounded helper transfer; the earlier incomplete transfer was not executed.
+- Verified the actual production database read-only, made a consistent SQLite backup and rehearsed restoration into a separate local file. Original backup bytes were retained privately and unchanged.
+- Deployed the already-tested immutable OCI index from source `8fe10643` using `fly-rust.toml` to the existing Machine and volume. CLI exited 0; Fly release v10 completed with passing health. The serving Linux/amd64 child manifest is `sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca`, linked to the verified index `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28`. No rebuild or optional Depot service was used.
+- Compared a fresh post-deployment snapshot before browser QA: all rows in the 13 legacy tables and all 49 existing schema objects were unchanged; only the five reviewed attempt-table/index objects were added. Integrity/foreign-key checks passed. Both installed Rust binary hashes matched the verified image.
+- All 15 public HTTP acceptance checks passed. A live QA guest completed nine questions for 297 points and 9/9 correct; Summary reload, share/Close, guest-signup navigation, Profile/2D fallback and logout through reload passed. One QA guest and its result remain; no registered account was created.
+- Updated the current release record, runbook, bug tracker, test evidence, changelog, README, status, handoff and process memory. Earlier blocked/pending log entries remain historical. BUG-035 remains open; minor wording follow-ups BUG-057/058 were documented separately. Physical-device acceptance and question-bank content synchronization were not performed.
+- Complete recovery and bounded acceptance evidence: `docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md`. Preserve newer production writes if any future rollback is needed; the retained snapshot is not permission to overwrite later user data.
+
+## 2026-12-13 — preserve the concurrent v10 release record
+
+- Main advanced to `a3b854267dd51b0c4f79944f0e3ad287829a8845` while PR #5 ran. That documentation-only commit records the separately completed v10 deployment from `8fe10643`, real backup/data preservation and public acceptance. It supersedes the blocked-release status visible when this CI session started.
+- Merged the new main history into the CI branch, preserving the complete release checkpoint and both append-only evidence streams. Corrected current status text and kept the new CI/dependency candidate distinct from v10. No production operation was performed during this CI reconciliation.
+- Preserved the release's BUG-057/058 UI wording entries and assigned the CI findings BUG-059/060/061 to remove duplicate IDs. The full pipeline must validate the reconciled head before merge; production source and application code on the incoming main commit were unchanged.

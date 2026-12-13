@@ -2,10 +2,14 @@
 
 > **Current-state correction — 2026-12-13:** Production uses Rust/Axum/SQLx;
 > Python remains the parity/rollback implementation. The browser uses HttpOnly
-> sessions. PR #4 adds immutable normal quiz attempts and repairs the audited
+> sessions. PR #4 added immutable normal quiz attempts and repaired the audited
 > page, account, scoring and static-serving defects, with Rust/browser tests;
-> it was merged in PR #4 and remains undeployed. The additional CI/security
-> work is described in [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md). See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
+> those changes are live in v10, from source `8fe10643`, since 2026-12-13
+> 12:14:18 UTC. The [release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md)
+> records backup, preservation and live acceptance evidence. The additional
+> CI/security and dependency work in PR #5 is not deployed; it is described in
+> [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md).
+> See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
 > and [current evidence](../05-testing/TEST_RESULTS.md). Web offline cold-start
 > remains open (BUG-035); worker recovery is not app-shell caching. Older
 > Python-era sections below are historical where they conflict with current code.

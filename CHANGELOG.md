@@ -17,7 +17,15 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - Repair cookie parsing, credential diagnostics and duplicated rate-limit probes in auth smoke; restrict mutating tests to disposable loopback services. Differential checks require successful populated results, use actual Rust attempts and verify known grading/account totals plus cross-runtime user/admin token compatibility.
 - Expand the actual-image verifier with admin success/denial, exact player-cookie and packaged media/PWA/error contracts, a separate empty-schema startup test and reliable failure cleanup. Preserve existing migration, once-only replay, backup/restore and restart checks.
 - Update vulnerable Python and frontend dependencies; replace python-jose with PyJWT while retaining HS256/bcrypt compatibility. Use Node 24 for CI and Docker frontend builds. Retain Capacitor 6 with scoped, tested CLI compatibility adapters; remove the unused PWA build dependency without enabling offline cold-start.
-- Record current commands and boundaries in the CI guide, ADR-009, dependency register and test evidence. No production database, deployment or Android native-stack migration is included.
+- Record current commands and boundaries in the CI guide, ADR-009, dependency register and test evidence. These PR #5 changes are not yet deployed and are separate from the completed v10 release below. No production database operation, additional deployment or Android native-stack migration is included in this CI work.
+
+### 2026-12-13 — repair release v10 deployed and verified
+
+- Deployed the coordinated frontend/Rust repair image to `kwizbox-gh` with `fly-rust.toml`, retaining the existing single Machine and SQLite volume. Fly release v10 completed; the serving Linux/amd64 manifest `sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca` is the verified child of the tested OCI index `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28` from source `8fe10643`.
+- Created a consistent production backup and rehearsed restoration before rollout. Comparison with a post-deployment snapshot preserved every row in the 13 legacy tables and all 49 existing schema objects; only the five reviewed attempt-table/index objects were added. Integrity and foreign-key checks passed.
+- Verified the deployed executable hashes and all 15 public HTTP checks. A real guest completed a nine-question quiz, saw the matching 297-point Summary/Profile totals, reloaded the result, opened/closed sharing, reached the guest signup form, and logged out successfully through a reload. The 2D fallback remained usable without 3D support.
+- Updated the bug tracker, release evidence and current handoff. BUG-035 remains open; two minor existing wording issues observed during acceptance are recorded as BUG-057/058. Physical-device acceptance and question-bank content synchronization were not performed.
+- Full source/image identities, recovery snapshots and acceptance scope: [release record](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md). Earlier blocked/pending entries below describe history, not the current deployment state.
 
 ### 2026-12-13 — tested image uploaded; live rollout blocked
 

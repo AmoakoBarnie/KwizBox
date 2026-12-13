@@ -1,9 +1,11 @@
 # Rust release and rollback runbook
 
-> The owner explicitly authorized the December 13 repair release. PR #4 is
-> merged and all five CI jobs passed. Production deployment is still pending
-> access to the actual `kwizbox-gh` app and a verified live backup. The December
-> 11 sections below are historical cutover evidence, not current machine state.
+> **December 13 repair release v10 is deployed and verified.** PR #4 is merged;
+> all five release CI jobs, the real backup/restore gate, data-preservation
+> comparison, 15 public HTTP checks and a live guest quiz/logout journey passed.
+> See the [release record](RELEASE_CHECKPOINT_2026-12-13.md) for exact image,
+> backup and acceptance evidence. Procedures below remain useful for subsequent
+> releases; the December 11 sections are historical cutover evidence.
 
 ## Current repair release procedure — 2026-12-13
 
@@ -13,19 +15,26 @@
    `flyctl volumes list --app kwizbox-gh --json` privately. Match the existing
    single Machine and `kwizbox_data` volume mounted at `/data`. Do not substitute
    another similarly named app or create a fresh volume.
-2. Use the tested source (`0ce4cf24`, merged through `6e081792`) and the exact
+2. Use the tested source (v10 artifact source `8fe10643`, application repair
+   `0ce4cf24`, merged through `6e081792`) and the exact
    **`backend-rust/Dockerfile`** selected by **`fly-rust.toml`**. The default
    `fly.toml` selects the historical Python backend and is incompatible with
    the new frontend's normal-attempt contract. Capture the currently deployed
    full image reference before changing anything; old image names below are
-   historical. When rebuilding on Fly, record the new image digest separately
-   from the tested CI image.
+   historical. Prefer the exact verified image already in Fly's registry.
+   Record both the tested OCI index and its selected platform manifest: Fly
+   resolved v10 index `5b4c19ae…` to its verified Linux/amd64 child `9ef37444…`.
+   When rebuilding, record the newly tested image identity separately.
 3. The older runtime may not contain a maintenance helper. If needed, build
    `cargo build --locked --bin kwizbox-db-maintenance` from the tested source,
    preserve/hash the upload candidate and verify its architecture/shared-library
    requirements against the live Machine. Upload only that helper to a unique
-   `/tmp` path with `flyctl ssh sftp put ... --mode 0755`, explicitly selecting
-   the observed Machine. Verify the remote SHA-256 before executing it.
+   `/tmp` path with an authorized transfer method, explicitly selecting the
+   observed Machine. SSH/SFTP was unavailable in the release workspace; bounded,
+   checksummed transfer through Fly's documented HTTPS Machines exec API was
+   used instead once normal access was permitted. Do not bypass a denied
+   network policy. Verify the remote SHA-256 before executing the helper. The
+   v10 runtime already includes `/app/kwizbox-db-maintenance`.
 4. Confirm `/data/trivia.db` is a nonempty existing database. Run the helper's
    `verify 'sqlite:////data/trivia.db?mode=ro'`, then
    `backup 'sqlite:////data/trivia.db?mode=ro' /data/<unique-predeploy-backup>.db`.
@@ -34,6 +43,10 @@
    repository/build context and compare hashes. Do not download only the live
    `.db` file while WAL writes continue. `maintenance_mode` is not enforced by
    Rust gameplay and must not be treated as a write-stop guarantee.
+   Verify a fresh backup through a distinct disposable copy: `VACUUM INTO`
+   produces DELETE journal mode, while the helper requests WAL. Opening that
+   fresh authoritative file with `mode=ro` can therefore fail. Allow WAL setup
+   only on the verification copy and confirm the authoritative hash is unchanged.
 5. Rehearse restoration locally into a new file and verify integrity, foreign
    keys, the complete schema and every original row. The current helper supports
    valid legacy 13-table backups: `verify_schema` validates attempts only when
