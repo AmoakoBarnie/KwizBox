@@ -13,6 +13,7 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 ### 2026-12-13 — apply Rust CI and dependency security repairs
 
 - Preserve the current Rust/browser/image gates and add full Python regression, live Python/Rust differential, three dependency audits, workflow lint and an aggregate required check. Pin action commits/scanner artifacts, remove persisted checkout credentials, bound jobs and refresh advisories weekly.
+- Resolve hosted ShellCheck warnings without disabling checks; require ShellCheck explicitly and pin native Node 24 versions of checkout, setup-node, setup-python and upload-artifact.
 - Repair cookie parsing, credential diagnostics and duplicated rate-limit probes in auth smoke; restrict mutating tests to disposable loopback services. Differential checks require successful populated results, use actual Rust attempts and verify known grading/account totals plus cross-runtime user/admin token compatibility.
 - Expand the actual-image verifier with admin success/denial, exact player-cookie and packaged media/PWA/error contracts, a separate empty-schema startup test and reliable failure cleanup. Preserve existing migration, once-only replay, backup/restore and restart checks.
 - Update vulnerable Python and frontend dependencies; replace python-jose with PyJWT while retaining HS256/bcrypt compatibility. Use Node 24 for CI and Docker frontend builds. Retain Capacitor 6 with scoped, tested CLI compatibility adapters; remove the unused PWA build dependency without enabling offline cold-start.

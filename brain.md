@@ -87,3 +87,18 @@ remaining gates are in the
 - Removing an unused PWA build dependency does not enable offline cold-start: the plugin was already disabled. Preserve the backend recovery-worker contract and BUG-035.
 - Advisory outcomes are dated evidence. Current Rust/npm/Python scans are clean, but future feeds can change. Do not suppress findings or turn network/scanner failures into passes.
 - Full Actions success and a verified image artifact still do not prove production deployment. The existing Fly Machines API policy block is independent; no workaround or production database operation belongs in this CI task.
+
+## 2026-12-13 — hosted workflow validation
+
+- Local Actionlint without ShellCheck only established workflow/expression
+  validity. Hosted shell validation caught SC1007/SC2155; fix the syntax rather
+  than suppressing warnings, and require ShellCheck explicitly so missing
+  tooling cannot silently reduce coverage.
+- The Node version installed for application builds does not change an
+  Action's embedded runtime. The current SHA-pinned checkout/setup-node/
+  setup-python/upload-artifact versions each declare Node 24 themselves.
+- PR image artifacts identify GitHub's test-merge SHA, which differs from the
+  branch head. Preserve both identities. An image job can export successfully
+  while another required check fails; the aggregate must pass before treating
+  that artifact as releasable. PR #5 contains the current implementation and
+  hosted evidence; it does not establish a production deployment.

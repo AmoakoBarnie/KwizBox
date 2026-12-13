@@ -31,7 +31,7 @@ Application/runtime contracts remain subject to the actual regression gates in
 | Gitleaks | 8.30.1, archive SHA-256 pinned | Redacted full reachable-history scan. |
 | Actionlint | 1.7.12, archive SHA-256 pinned | Workflow syntax, expression and shell validation. |
 | cargo-audit / pip-audit | 0.23.0 / 2.10.1 | Current advisories for Rust lockfile and resolved Python runtime/test dependencies. |
-| GitHub Actions | Full observed commit SHAs in workflow | No persisted checkout credentials; workflow token has contents-read only. |
+| GitHub Actions | checkout 7.0.1, setup-node 7.2.0, setup-python 7.1.0, upload-artifact 7.0.2; full observed commit SHAs | Each action declares the native Node 24 runtime. Existing used inputs and archive upload behavior retained; hosted runners meet the 2.327.1 minimum. No persisted checkout credentials; workflow token has contents-read only. |
 
 Baseline npm audit reported **17 affected package entries** (2 critical,
 6 high, 8 moderate and 1 low). The final tree reports **zero** at every severity,

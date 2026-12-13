@@ -31,8 +31,11 @@ enabled unless the live repository settings have been verified. There are no
 `continue-on-error` audit exceptions. A scanner/network failure does not count
 as a clean audit.
 
-Actions are pinned to observed full commit SHAs. Gitleaks 8.30.1 and Actionlint
-1.7.12 archive SHA-256 values are checked before execution; Cargo audit 0.23.0
+Actions are pinned to observed full commit SHAs with a native Node 24 action
+runtime, independent of the Node version used to build the frontend. Gitleaks 8.30.1 and Actionlint
+1.7.12 archive SHA-256 values are checked before execution. The lint job also
+requires ShellCheck to be installed, so missing shell validation cannot silently
+pass. Cargo audit 0.23.0
 and pip-audit 2.10.1 are version-pinned. Refresh these deliberately, reviewing
 the upstream release and checksum. The application uses Node 24 in CI and both
 Docker frontend stages, while Rust remains 1.100.1. `contents: read`, checkout
@@ -115,7 +118,7 @@ cd ..
 
 cd frontend
 npm ci
-VITE_API_URL= npm run build
+VITE_API_URL='' npm run build
 node --test tests/*.test.js
 npx playwright install chromium
 node tests/run-gameplay-browser.mjs

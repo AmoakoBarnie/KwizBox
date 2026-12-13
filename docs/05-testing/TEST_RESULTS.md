@@ -863,3 +863,40 @@ in [RUST_CI_IMPLEMENTATION.md](RUST_CI_IMPLEMENTATION.md).
   history: **123 commits, 22.97MB, no leaks**, exit0. Git CLI push lacked an
   authenticated username; repository writes use the already-authorized GitHub
   connection instead, with no password/token requested or stored locally.
+
+## 2026-12-13 — first hosted CI execution and shell-lint correction
+
+Implementation [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) was
+published at head `6ba7885fe91f86f0622f9462565ba357133d7e1e` with a Git tree
+identical to the locally tested tree. GitHub [run 49109102549](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109102549)
+tests PR merge source `2520f62bba2a4fe101ce076114473b19025743a4`.
+
+- The frontend job passed clean install, production build, 21 helper tests and
+  both seven-case isolated browser journey groups.
+- The Python job passed 19 pytest regressions and all 37 cookie/security smoke
+  checks. The differential job passed its eight failure-path tests and all 14
+  live Python/Rust shared-contract checks.
+- Rust, npm and Python dependency audits passed with zero known vulnerabilities;
+  full-history secret scanning also passed.
+- The actual production Docker image built and passed all image-verifier
+  groups: legacy preservation/migration, emitted frontend/media/PWA/security,
+  admin access/export/audit, bound gameplay and replay, maintenance backup and
+  restore, restart persistence and independent empty-schema startup. Export
+  and upload passed; artifact `16674027370` belongs to this test-merge source.
+  It is **not an approved release artifact while the full pipeline is failing**.
+- Hosted Actionlint failed because ShellCheck reported two ambiguous empty
+  `VITE_API_URL` assignments (SC1007) and four combined `export`/command
+  substitutions (SC2155). Local Actionlint had validated syntax/expressions,
+  but ShellCheck was not installed locally. The workflow now quotes the empty
+  value, assigns secrets before exporting them, and explicitly checks
+  `shellcheck --version` before Actionlint. No lint suppression was added.
+- The hosted runner was `2.338.2`. To remove the obsolete embedded Node 20 action
+  runtime, the follow-up pins checkout 7.0.1, setup-node 7.2.0, setup-python
+  7.1.0 and upload-artifact 7.0.2 to independently verified commit SHAs. Each
+  exact `action.yml` declares `node24`; existing used inputs and archived-image
+  upload behavior are retained. See the dependency register for the versions.
+
+This initial run is not recorded as a passing pipeline. The follow-up must
+pass every job, including `kwizbox-ci-required`, before merge. Its final status
+is available in PR #5's checks and review record. No production operation was
+performed by either local or hosted CI.

@@ -5,8 +5,9 @@
 
 ## Current CI and security work — 2026-12-13
 
-The owner asked to apply the earlier CI package to the repository. Work starts
-from `0cbcef288d784fcad2044809e3719dbeeeee8c22` on
+The owner asked to apply the earlier CI package to the repository.
+[PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) implements it from
+`0cbcef288d784fcad2044809e3719dbeeeee8c22` on
 `fix/rust-ci-hardening-2026-12-13`, preserving the already-merged PR #4 repairs.
 The workflow adds strict shared-contract checks, full Python regressions,
 Rust/npm/Python advisory scans, workflow validation and `kwizbox-ci-required`
@@ -22,6 +23,16 @@ No production bank or new seed is added. Current implementation and limitations:
 [CI guide](docs/05-testing/RUST_CI_IMPLEMENTATION.md),
 [ADR-009](docs/07-project-history/decisions/ADR-009-rust-ci-security-gates.md),
 [executed results](docs/05-testing/TEST_RESULTS.md).
+
+The full local Rust run passed 169 tests with no failures or ignored tests;
+Python, frontend helpers, differential and both auth smoke targets also passed.
+The first hosted run validated the browser journeys and actual Docker image,
+and all three dependency scans reported zero findings. It also caught shell
+warnings that local Actionlint alone did not detect because ShellCheck was
+absent. Those statements are corrected, ShellCheck is now explicitly required,
+and SHA-pinned Actions use their native Node 24 runtime. Read PR #5's latest
+checks for the complete candidate result; the failed initial lint run is
+preserved in the evidence log rather than counted as a successful pipeline.
 
 Source/CI completion and production deployment remain separate. The previous
 verified Fly registry candidate and the unresolved Machines API policy block

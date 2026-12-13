@@ -84,3 +84,10 @@
 - Independent review checked the workflow and shared-contract harness. Actual Python/Rust HTTP/token/scoring, native image-verifier assertions, failure-path tests and advisory scans were executed; detailed commands and final broader validation are recorded in TEST_RESULTS.
 - Updated the CI guide, ADR-009, dependency register, bug tracker, project status/handoff and release-verification instructions. Historical test evidence and prior release checkpoint remain intact.
 - Production deployment remains separate and blocked by the recorded Fly Machines API execution policy. No production backup, rollout, question synchronization or policy workaround was attempted.
+
+## 2026-12-13 — published CI repair and hosted validation
+
+- Published the locally tested Git tree as PR #5, head `6ba7885fe91f86f0622f9462565ba357133d7e1e`; verified uploaded and local tree identities match. GitHub performs the full browser/container checks unavailable in this workspace.
+- First run 49109102549 passed frontend browser journeys, Python regressions/smoke, the repaired differential, all ecosystem audits, secret scanning and actual production-image verification/export. It failed hosted ShellCheck, so it is not a passing pipeline.
+- Corrected empty-variable and export/command-substitution warnings without suppressions. Made ShellCheck presence mandatory and upgraded the four full-SHA-pinned actions to verified native Node 24 versions; the application build runtime was already Node 24.
+- Appended actual evidence and updated status/handoff. Final acceptance requires all checks on the follow-up candidate. The prior production release checkpoint remains unchanged; no Fly access or production data operation was attempted.
