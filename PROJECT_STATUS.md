@@ -1,12 +1,85 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security implementation, newer changes not deployed)
+> Last updated: 2026-12-13 (v11 deployed and verified; backup/restore, data preservation, 15 public GETs and scoped live guest acceptance passed)
 
-## Current CI and security work — 2026-12-13
+## Current production release — 2026-12-13: v11
+
+The owner's **“Update live”** instruction authorized deploying current merged
+main. [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) is merged as
+`291453e016211f51b23cf7406915592e87cc322a`; all **11 jobs** passed for this exact
+main commit in [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652).
+The verified CI image is now **Fly release v11**. The deploy CLI exited 0 and
+health was passing at **13:53:58.857 UTC**. The existing Machine
+`867653ce026d28` and volume `vol_vp20l98md2w9mqw4` remain in use.
+
+The serving Linux/amd64 manifest is
+`sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92`,
+the independently verified child of tested OCI index
+`sha256:bea3e48f6ed32e1e33c47de09dfa3c0c3eb39792ac4e89b46800cefcbe048637`.
+The new production-facing changes are frontend dependency, router and build
+security maintenance. Both Rust executable bytes, the schema and question
+content are unchanged from v10. Python auth/dependency and duel-cleanup fixes
+remain retained parity/CI code, rather than a newly deployed Python backend.
+
+A fresh production backup was taken before rollout:
+`/data/kwizbox-predeploy-20261213T135107Z-291453e0-166f2faf.db`,
+**3,104,768 bytes**, SHA-256
+`48e09822fc24349c11414ddbfbdfc5d1382304e546a91fd353b640fc9a542b05`.
+Local restoration preserved all **14 application tables and 54 schema objects**;
+integrity and foreign-key checks passed. These counts include the attempt table
+already installed by v10; no new migration is expected for v11.
+
+**Post-deployment data preservation passed before the new browser QA.** The
+new snapshot `/data/kwizbox-postdeploy-20261213T135433Z-291453e0-d780f4af.db`
+is byte-identical to the pre-deployment backup: 3,104,768 bytes and the same
+SHA-256 above. Every row, storage type and multiplicity in all 14 tables matched;
+all 54 schema objects were unchanged, with zero additions, changes or omissions.
+This includes all 7,890 question rows and three pre-existing quiz attempts.
+Integrity and foreign-key checks passed, and inspection left both inputs
+unchanged. This comparison precedes deliberate browser QA and does not imply
+that later legitimate user/test writes are frozen.
+
+**15/15 public HTTP checks passed at 13:54:34.819427 UTC:** health/readiness,
+five SPA routes, four emitted bundles matched against image bytes, exact
+recovery-script/CSP compatibility, security/cache/MIME headers, and both public
+leaderboards under `/quiz` and `/api/quiz` at `limit=3`. Each player endpoint
+returned two schema-valid rows; school endpoints returned valid empty arrays,
+so nonempty school rows were not exercised. The checker sent no credentials or cookies, followed no redirects, and
+retained no player identities or response bodies.
+
+**Scoped live browser acceptance also passed on v11.** One new clearly named
+QA guest completed B4 → Mathematics → Algebraic Expressions → General: all
+nine available questions, **9/9 correct, 297 points and best answer streak 9**.
+The breakdown `20 + 22 + 25 + 30 + (5 × 40)` equals 297. Answer feedback and
+progression succeeded; the observed first selected answer's timer remained
+at six seconds, and the next question reset to zero.
+
+The share dialog showed the same score/streak and Close worked. Summary reload
+retained the result. “Create account & continue” reached signup with the
+guest-score notice; Back preserved the same guest and no registered account
+was created. “My Progress” navigated to Profile, which showed 297 total points,
+nine questions and nine correct answers with a usable explicit 2D fallback.
+Profile's Back returned home; logout succeeded, and a settled reload retained
+Play as Guest with no signed-in logout control.
+
+The data snapshots above were captured before this intentional guest and quiz
+activity. One new QA guest and its result remain; do not delete newer writes
+to reproduce the earlier snapshot hashes. This check did not test registered
+signup/login, physical Android/iOS hardware or deliberate production fault
+injection. V10's earlier journey remains separately attributed to v10. Complete
+v11 evidence: [release record](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+
+BUG-035 remains separate: the draft offline-startup PR #6 is not part of this
+image. Mascot application code is unchanged. BUG-057/058 wording follow-ups,
+physical Android/iOS acceptance and question-bank content synchronization remain
+open or separate work. Keep the existing frontend/backend pairing and preserve
+newer production writes if any rollback is needed.
+
+## CI and security implementation history — 2026-12-13
 
 The owner asked to apply the earlier CI package to the repository.
-[PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) implements it from
+[PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) implemented it from
 `0cbcef288d784fcad2044809e3719dbeeeee8c22` on
 `fix/rust-ci-hardening-2026-12-13`, preserving the already-merged PR #4 repairs.
 The workflow adds strict shared-contract checks, full Python regressions,
@@ -30,8 +103,8 @@ The first hosted run validated the browser journeys and actual Docker image,
 and all three dependency scans reported zero findings. It also caught shell
 warnings that local Actionlint alone did not detect because ShellCheck was
 absent. Those statements are corrected, ShellCheck is now explicitly required,
-and SHA-pinned Actions use their native Node 24 runtime. Read PR #5's latest
-checks for the complete candidate result; the failed initial lint run is
+and SHA-pinned Actions use their native Node 24 runtime. The final exact-main
+run now passed all 11 jobs, as linked above; the failed initial lint run is
 preserved in the evidence log rather than counted as a successful pipeline.
 
 The next hosted run exposed an intermittent Python duel disconnect race:
@@ -42,14 +115,12 @@ Python CI step now prints individual test names and a 30-second thread dump,
 with a 120-second process deadline and a 10-second forced-exit grace period.
 Deterministic cancellation and stalled-peer regressions join the original suite.
 
-**Production is already running v10 from source `8fe10643`.** The separate
-authorized release session resolved the earlier Machines API access block and
-completed backup, restoration, deployment and live acceptance. Its evidence is
-preserved below and in the release checkpoint. **PR #5's newer CI and dependency
-changes are not yet deployed.** This CI work performed no production database
-operation or rollout; its candidate must be identified separately from v10.
+The earlier CI implementation session performed no production database
+operation or rollout. The subsequent authorized release above deployed its
+merged exact-main artifact as v11. The separately completed v10 release from
+`8fe10643` and its backup/acceptance evidence are preserved below as history.
 
-## Current repair status — 2026-12-13
+## Earlier gameplay release — 2026-12-13: v10 baseline
 
 The owner requested the next repair batch. [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4),
 branch `fix/gameplay-audit-2026-12-13`, now contains application repairs for
@@ -236,7 +307,7 @@ app runs on SQLite. M2 is now **done** (Fly.io).
 ## Current phase
 
 **Initialization COMPLETE. PR #2 merged & pushed. CI green. Sensitive history
-PURGED. Credentials RESET. Production DEPLOYED (Fly.io, 2026-11-14).** The
+PURGED. Credentials RESET. Production DEPLOYED (Fly.io; latest v11, 2026-12-13).** The
 owner approved the initialization, PR #2 merge + push, BUG-007 history purge,
 credential resets, and host-platform teardown. M1 (Postgres) remains rejected
 (2026-11-10/11) — the app stays on SQLite. M2 (hosting) was previously
@@ -480,11 +551,12 @@ Working bank `backend/trivia.db` corrected and re-verified:
 
 ## Technical blockers
 
-- **Current — 2026-12-13:** the deployment transport gate is clear. Normal Fly
-  access succeeded without overrides, proxies or bypasses, and v10 is deployed.
-  The real backup/restore, post-deployment data comparison and scoped live
-  browser guest quiz/logout acceptance passed. See the
-  [release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+- **Current — 2026-12-13:** the v11 deployment and scoped acceptance are
+  complete: health, real backup/restore, complete data/schema preservation,
+  15/15 public HTTP checks and the live nine-question guest navigation/
+  sharing/Profile/logout journey passed. See the
+  [v11 release record](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+  The earlier verified v10 outcome is preserved in its separate record.
 - **Earlier December 13 checkpoint, now resolved:** the workspace had blocked
   `https://api.machines.dev:443` after authentication was established. At that
   checkpoint only image delivery was complete; production backup and rollout

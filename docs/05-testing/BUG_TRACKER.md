@@ -3,6 +3,10 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
+**Current live release: v11**, source `291453e0`. It retains the v10 gameplay
+repairs and ships the merged frontend dependency updates. See the
+[v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+
 ## Open
 
 | ID | Sev | Status | Issue |
@@ -131,18 +135,20 @@ Release notes and migration/compatibility details:
 
 ## 2026-12-13 — CI and dependency repairs
 
-These repairs are in [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5).
-Their executed checks use disposable services and fixtures. The deployed v10
-image is from source `8fe10643` and does not contain these additional CI and
-dependency changes. BUG-057 and BUG-058 above remain the open UI wording issues
-observed during v10 acceptance.
+[PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) is merged as
+`291453e0`; [all 11 exact-main CI jobs passed](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652).
+Its production frontend dependency changes are deployed in v11. The Rust
+binaries and schema remain unchanged; Python changes apply to the retained
+parity/rollback implementation. CI checks use disposable services and fixtures;
+actual v11 data, public HTTP and browser acceptance are recorded separately.
+BUG-057 and BUG-058 remain the existing open UI wording follow-ups.
 
 | ID | Sev | Status | Finding and repair |
 |---|---|---|---|
-| BUG-059 | P2 | Source fixed; isolated smoke verified | The Node cookie jar interpreted cookie attributes as values, repeated a rate-limit burst and allowed production URLs. Parse separate Set-Cookie fields, send only name/value, verify each login/register/guest response, redact diagnostics, bound bursts and refuse non-loopback targets. Both backend smoke runs pass 37/37; invalid target regression checks run before HTTP. |
-| BUG-060 | P1 | Source fixed; disposable differential verified | Historical differential comparisons could accept matching error responses, ignore extra keys and miss valid populated content; process cleanup was incomplete and normal submit had no Rust attempt. Require positive statuses/known fixtures, symmetric comparison, issued capability/order, known grade and stored totals; use disposable DBs and bounded cleanup. Fourteen live-service checks and eight harness failure-path tests pass. |
-| BUG-061 | P1 | Dependency repairs implemented; audits clean | Existing Python/frontend dependencies had published advisories and CI did not scan all three ecosystems. Apply patched compatible packages, PyJWT token library replacement, narrowly tested Capacitor CLI adapters, and remove an unused PWA build dependency. Current Rust/npm/Python audits report zero known vulnerabilities. Full browser/image validation remains recorded separately in TEST_RESULTS. |
-| BUG-062 | P1 | Fixed in source; deterministic regressions verified; hosted result in PR #5 | Python duel disconnect cleanup could be cancelled before it sent departure/presence notifications, leaving the surviving TestClient socket waiting indefinitely. The regression job hung in [run 49109939735](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109939735) although nine other jobs passed; a previous 19-test pass did not expose the race. Keep synchronous room removal, shield only awaited notification cleanup with a one-second deadline, and propagate cancellation afterwards. Pin the already-resolved `anyio==4.16.0` directly. Both new deterministic cancelled-disconnect/stalled-peer tests fail before the fix and pass afterwards; all 21 Python tests pass locally in 2.83 seconds. CI adds stack diagnostics and a bounded pytest deadline. This affects the retained Python parity/rollback runtime and does not change the serving v10 Rust image. |
+| BUG-059 | P2 | Resolved in main; CI verified | The Node cookie jar interpreted cookie attributes as values, repeated a rate-limit burst and allowed production URLs. Parse separate Set-Cookie fields, send only name/value, verify each login/register/guest response, redact diagnostics, bound bursts and refuse non-loopback targets. Both backend smoke runs pass 37/37; invalid target regression checks run before HTTP. |
+| BUG-060 | P1 | Resolved in main; CI verified | Historical differential comparisons could accept matching error responses, ignore extra keys and miss valid populated content; process cleanup was incomplete and normal submit had no Rust attempt. Require positive statuses/known fixtures, symmetric comparison, issued capability/order, known grade and stored totals; use disposable DBs and bounded cleanup. Fourteen live-service checks and eight harness failure-path tests pass. |
+| BUG-061 | P1 | Frontend deployed v11; CI audits passed | Existing Python/frontend dependencies had published advisories and CI did not scan all three ecosystems. Apply patched compatible packages, PyJWT token library replacement, narrowly tested Capacitor CLI adapters, and remove an unused PWA build dependency. Rust/npm/Python audits reported zero findings in the recorded exact-main run. Full browser/image validation remains recorded separately in TEST_RESULTS. |
+| BUG-062 | P1 | Resolved in main; hosted Python regressions passed | Python duel disconnect cleanup could be cancelled before it sent departure/presence notifications, leaving the surviving TestClient socket waiting indefinitely. The regression job hung in [run 49109939735](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109939735) although nine other jobs passed; a previous 19-test pass did not expose the race. Keep synchronous room removal, shield only awaited notification cleanup with a one-second deadline, and propagate cancellation afterwards. Pin the already-resolved `anyio==4.16.0` directly. Both new deterministic cancelled-disconnect/stalled-peer tests fail before the fix and pass afterwards; all 21 Python tests pass locally in 2.83 seconds. CI adds stack diagnostics and a bounded pytest deadline. This affects the retained Python parity/rollback runtime. The serving Rust binary is identical in v10 and v11; the exact-main hosted Python job passed in run 49111491652. |
 
 The CI package's tracked-production-seed premise is superseded by the current
 Rust image contract. The image tests use synthetic data and do not establish

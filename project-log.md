@@ -116,3 +116,14 @@
 - A bounded local probe reproduced a cancelled duel departure broadcast and a surviving socket blocked waiting for it. Added two deterministic regression cases; both failed against old code and both passed after the fix. The complete suite passed 21/21 in 2.83 seconds using the exact new CI timeout/diagnostic invocation.
 - BUG-062 shields only final left/presence notifications with a one-second deadline after synchronous room removal, and preserves cancellation propagation. Declared already-resolved AnyIO 4.16.0 directly. Independent review found no blocker.
 - Added verbose pytest names, a 30-second faulthandler dump and a 120-second process deadline with 10-second kill grace. No test was skipped, retried or weakened to obtain success. The updated candidate still requires every GitHub job before merge; production remains the separately recorded v10 release.
+
+
+## 2026-12-13 — authorized main update deployed as v11
+
+- Owner instruction: “Update live”. Selected merged main `291453e0`, preserving the independently completed v10 release and leaving draft offline PR #6 separate.
+- Restored temporary deployment tooling from checksum-verified official releases and reused the already-authorized Fly account session. No new sign-in question, billing change or network-policy bypass was required.
+- All 11 exact-main CI jobs passed in run 49111491652. Downloaded and independently verified the exported tested image, pushed its unchanged OCI index to the app's existing Fly registry and verified immutable index/platform/config read-back.
+- Captured the actual v10 baseline, created a fresh consistent production backup and verified local restoration before rollout. Deployed the exact index through `fly-rust.toml` to the existing Machine and volume; CLI exited 0 and Fly v11 completed with passing health.
+- Before browser QA, fresh pre/post snapshots were byte-identical and all rows in 14 tables plus all 54 schema objects were unchanged. Integrity and foreign-key checks passed. No question content or schema synchronization occurred.
+- All 15 public HTTP checks passed. A new QA guest completed a nine-question quiz for 297 points, 9/9 correct and best answer streak 9; sharing, result reload, signup-form navigation, Profile/2D fallback and logout through reload passed. One guest/result remains; no registered account was created.
+- Updated current status, handoff, changelog, bug/CI/dependency documentation and append-only evidence. The v10 record remains historical; the current record is `docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md`. Offline, new 3D behavior, Android publication and question-bank synchronization remain separate work.

@@ -10,6 +10,14 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — CI/security release v11 deployed and verified
+
+- Deployed exact tested main `291453e0` to `kwizbox-gh`, following all 11 successful jobs in [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652). The release ships frontend dependency/build-security updates while retaining the identical Rust binaries, database schema and question content.
+- Fly v11 completed with passing health at 13:53:58.857 UTC, preserving the existing single Machine and volume. The serving Linux/amd64 manifest `sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92` is the verified child of the tested OCI index `sha256:bea3e48f6ed32e1e33c47de09dfa3c0c3eb39792ac4e89b46800cefcbe048637`.
+- A fresh production backup restored successfully before rollout. The pre/post snapshots were byte-identical; every row in all 14 application tables and all 54 schema objects was unchanged. Integrity and foreign-key checks passed.
+- All 15 public HTTP checks and a fresh nine-question guest journey passed: 297 points, 9/9 correct, matching Summary/Profile, sharing, result reload, signup-form navigation and logout through reload. One new QA guest/result remains; no registered account was created.
+- [Full v11 release evidence](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md) records exact identities, backups, rollback and scope. Offline draft PR #6, new 3D behavior, Android publication and question-bank synchronization are separate work.
+
 ### 2026-12-13 — apply Rust CI and dependency security repairs
 
 - Preserve the current Rust/browser/image gates and add full Python regression, live Python/Rust differential, three dependency audits, workflow lint and an aggregate required check. Pin action commits/scanner artifacts, remove persisted checkout credentials, bound jobs and refresh advisories weekly.
@@ -18,7 +26,7 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - Repair cookie parsing, credential diagnostics and duplicated rate-limit probes in auth smoke; restrict mutating tests to disposable loopback services. Differential checks require successful populated results, use actual Rust attempts and verify known grading/account totals plus cross-runtime user/admin token compatibility.
 - Expand the actual-image verifier with admin success/denial, exact player-cookie and packaged media/PWA/error contracts, a separate empty-schema startup test and reliable failure cleanup. Preserve existing migration, once-only replay, backup/restore and restart checks.
 - Update vulnerable Python and frontend dependencies; replace python-jose with PyJWT while retaining HS256/bcrypt compatibility. Use Node 24 for CI and Docker frontend builds. Retain Capacitor 6 with scoped, tested CLI compatibility adapters; remove the unused PWA build dependency without enabling offline cold-start.
-- Record current commands and boundaries in the CI guide, ADR-009, dependency register and test evidence. These PR #5 changes are not yet deployed and are separate from the completed v10 release below. No production database operation, additional deployment or Android native-stack migration is included in this CI work.
+- Record current commands and boundaries in the CI guide, ADR-009, dependency register and test evidence. At this CI implementation checkpoint, PR #5 had not been deployed. Its later v11 deployment is recorded above; the CI jobs themselves use disposable data and perform no production rollout or Android native-stack migration.
 
 ### 2026-12-13 — repair release v10 deployed and verified
 

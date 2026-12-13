@@ -1,13 +1,13 @@
 # Rust release and rollback runbook
 
-> **December 13 repair release v10 is deployed and verified.** PR #4 is merged;
-> all five release CI jobs, the real backup/restore gate, data-preservation
-> comparison, 15 public HTTP checks and a live guest quiz/logout journey passed.
-> See the [release record](RELEASE_CHECKPOINT_2026-12-13.md) for exact image,
-> backup and acceptance evidence. Procedures below remain useful for subsequent
-> releases; the December 11 sections are historical cutover evidence.
+> **Current release: v11, deployed and verified on December 13.** All 11
+> exact-source CI jobs, the real backup/restore gate, unchanged 14-table/54-object
+> comparison, 15 public HTTP checks and the fresh live guest journey passed.
+> See the [v11 release record](RELEASE_2026-12-13_CI_SECURITY.md). The earlier
+> [v10 record](RELEASE_CHECKPOINT_2026-12-13.md) and December 11 sections below
+> remain historical evidence; use the currently observed image for rollback.
 
-## Current repair release procedure — 2026-12-13
+## Current release procedure — 2026-12-13
 
 1. Confirm the authenticated Fly account can access **`kwizbox-gh`**. Record
    `flyctl status --app kwizbox-gh --json`,
@@ -15,15 +15,15 @@
    `flyctl volumes list --app kwizbox-gh --json` privately. Match the existing
    single Machine and `kwizbox_data` volume mounted at `/data`. Do not substitute
    another similarly named app or create a fresh volume.
-2. Use the tested source (v10 artifact source `8fe10643`, application repair
-   `0ce4cf24`, merged through `6e081792`) and the exact
+2. Use the tested source (v11 artifact source `291453e0`, all 11 jobs passed in
+   run `49111491652`) and the exact
    **`backend-rust/Dockerfile`** selected by **`fly-rust.toml`**. The default
    `fly.toml` selects the historical Python backend and is incompatible with
    the new frontend's normal-attempt contract. Capture the currently deployed
    full image reference before changing anything; old image names below are
    historical. Prefer the exact verified image already in Fly's registry.
    Record both the tested OCI index and its selected platform manifest: Fly
-   resolved v10 index `5b4c19ae…` to its verified Linux/amd64 child `9ef37444…`.
+   resolved v11 index `bea3e48f…` to its verified Linux/amd64 child `e1bea68f…`.
    When rebuilding, record the newly tested image identity separately.
 3. The older runtime may not contain a maintenance helper. If needed, build
    `cargo build --locked --bin kwizbox-db-maintenance` from the tested source,
@@ -33,8 +33,8 @@
    observed Machine. SSH/SFTP was unavailable in the release workspace; bounded,
    checksummed transfer through Fly's documented HTTPS Machines exec API was
    used instead once normal access was permitted. Do not bypass a denied
-   network policy. Verify the remote SHA-256 before executing the helper. The
-   v10 runtime already includes `/app/kwizbox-db-maintenance`.
+   network policy. Verify the remote SHA-256 before executing the helper. Both
+   the v10 and v11 runtimes include `/app/kwizbox-db-maintenance`.
 4. Confirm `/data/trivia.db` is a nonempty existing database. Run the helper's
    `verify 'sqlite:////data/trivia.db?mode=ro'`, then
    `backup 'sqlite:////data/trivia.db?mode=ro' /data/<unique-predeploy-backup>.db`.
@@ -60,15 +60,19 @@
    --ha=false --update-only`. Select the observed Machine where applicable.
    Keep one Machine and its existing volume. Do not put the SQLite migration in
    a release command on a temporary Machine; normal startup applies the additive
-   migration to the mounted database. This release adds no fresh-volume seed.
+   migration when required on the mounted database. V11 changes no schema and
+   adds no fresh-volume seed.
 7. Verify the actual release/image and health, readiness, curriculum, built
    frontend assets/security headers, direct quiz/admin/Profile pages, public
    leaderboards and a minimal real quiz/login/logout journey. Check data
-   preservation. Existing open clients require a full reload and a fresh quiz.
+   preservation. V11 retains the attempt/session contracts; reload the frontend after finishing
+   any current quiz. The earlier v10 compatibility transition required a fresh pack.
    Record actual outcomes in TEST_RESULTS, PROJECT_STATUS and the handoff before
    describing the repairs as deployed.
 
-If rollout fails, redeploy the recorded preceding **paired frontend/backend
+For v11, the captured preceding paired image is v10 manifest `9ef37444…`;
+its full immutable reference is in the v11 record. If rollout fails, redeploy
+the recorded preceding **paired frontend/backend
 image** with the matching configuration, `--ha=false` and `--rollback`. The new
 table is additive; a code rollback normally leaves it and later user writes in
 place. Do not restore an older database merely because the table exists. A data

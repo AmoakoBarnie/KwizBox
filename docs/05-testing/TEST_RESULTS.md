@@ -1060,3 +1060,46 @@ an advisory exception. The workflow emits individual test names and a stack
 dump after 30 seconds, and fails a process that exceeds 120 seconds plus its
 10-second termination grace. The stalled run is not a successful pipeline;
 the follow-up must pass every required job before merge.
+
+
+## 2026-12-13 — exact-main CI/security release v11 accepted live
+
+The owner requested “Update live”. Source `291453e016211f51b23cf7406915592e87cc322a`
+was selected from current main; [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652)
+passed all 11 jobs, including the aggregate check and actual-image export.
+This completes the hosted CI result that older PR #5 entries left pending;
+the earlier failed/stalled runs remain historical failures.
+
+| Gate | Actual result |
+|---|---|
+| Exact image artifact | Artifact 16675151622, 39,880,889-byte ZIP, SHA-256 `68bb3dc882708226b6c5c20d5a550265be84beb63b113cd5d9a0f9c158997fab`; all internal checksums/source matched. |
+| Independent image inspection | All 15 blobs/descriptors and nine uncompressed layers matched; runtime config/Docker inspect and platform were consistent; full `crane validate --tarball image.tar` passed. |
+| Registry publication/read-back | Tested index `sha256:bea3e48f6ed32e1e33c47de09dfa3c0c3eb39792ac4e89b46800cefcbe048637` and its platform/config bytes matched the archive. |
+| Live preflight | Existing Machine, full config, v10 image and mounted volume unchanged before rollout. The two existing Rust binary hashes matched both tested images. |
+| Real pre-deployment backup | Consistent `VACUUM INTO` snapshot, 3,104,768 bytes, SHA-256 `48e09822fc24349c11414ddbfbdfc5d1382304e546a91fd353b640fc9a542b05`; live source read-only; disposable-copy verification passed. |
+| Restoration rehearsal | New local destination, SQLite backup API; all 14 tables/full rows/storage types/multiplicity and all 54 schema objects matched; integrity/FK passed; original snapshot unchanged. |
+| Rollout | `flyctl deploy` with `fly-rust.toml`, exact immutable index, immediate strategy, `--ha=false --update-only --only-machines 867653ce026d28 --depot=false`; exit 0. |
+| Actual release | Fly v11 complete; same Machine and volume; health passing 13:53:58.857 UTC. Serving manifest `sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92` is the verified Linux/amd64 child. |
+| Actual pre/post preservation | All 14 tables/every row and 54 schema objects identical, no additions/deletions/changes. Snapshots also byte-identical at the same size/hash above; integrity/FK clean. |
+| Public acceptance | 15/15 fixed-origin GET checks passed: health/readiness, five SPA routes, four exact app bundles, both player/school leaderboards and `/api` aliases. HTML/CSP/MIME/cache/security checks passed. Two player rows and empty school arrays were valid. No credentials, redirects, write requests, player names or response bodies retained. |
+| Live browser | Fresh guest completed nine questions for 297 points and 9/9 correct; best answer streak 9. Feedback, timer freeze/reset, progression, sharing/Close, Summary reload, signup navigation/return, My Progress/Profile and logout through reload/network idle passed. |
+
+The first question's selected timer remained at six seconds; subsequent question
+timers reset. Summary arithmetic was `20 + 22 + 25 + 30 + (5 × 40) = 297`.
+Profile showed matching totals and an explicit usable 2D fallback where 3D was
+unavailable. One new QA guest and its quiz result remain; no registered account
+was created. The snapshot comparison preceded those intentional writes.
+
+The CLI's direct DNS-resolver probe was skipped because the resolver was
+inaccessible; subsequent HTTPS/browser access passed. It is not counted as a
+passed DNS probe. A browser form-label locator mismatch was resolved using the
+observed controls; it did not submit twice or establish an application failure.
+
+Rust executable bytes, schema, content and attempt/session contracts are
+unchanged from v10. This release ships the merged frontend dependency/build
+changes. Python repairs remain CI/parity/rollback coverage. Draft offline
+PR #6, new mascot behavior, Android publication, whole-bank synchronization,
+physical-device testing and production fault injection were not performed.
+
+Exact backup paths, object identities, row counts and rollback:
+[v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).

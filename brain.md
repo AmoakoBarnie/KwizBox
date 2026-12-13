@@ -174,3 +174,31 @@ release for them was begun as part of this completed deployment.
   all original tests remain and the complete Python suite is now 21/21 locally.
   CI prints test names, dumps stacks after 30 seconds and enforces a process
   deadline. A timeout remains a failed required job; do not turn it into a pass.
+
+
+## 2026-12-13 — v11 CI/security image deployed; acceptance checkpoint
+
+This checkpoint supersedes earlier current-state claims that PR #5 is only a
+candidate or that v10 is the latest release. Those dated entries remain intact
+as execution history. The owner explicitly instructed **“Update live”**.
+
+- PR #5 is merged as `291453e016211f51b23cf7406915592e87cc322a`. Its exact-main [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652) passed all 11 jobs, including the required aggregate and actual production-image verification/export. Earlier failed or stalled runs remain failures in the historical evidence.
+- The verified image deployed as **Fly release v11**, CLI exit 0, with health passing at **13:53:58.857 UTC**. The same Machine `867653ce026d28` and volume `vol_vp20l98md2w9mqw4` remain in use.
+- The serving Linux/amd64 manifest `sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92` is the verified child of OCI index `sha256:bea3e48f6ed32e1e33c47de09dfa3c0c3eb39792ac4e89b46800cefcbe048637`. The exact tested image, rather than a source rebuild, establishes the new runtime identity.
+- V11 changes frontend dependency/router/build security. Its Rust binary bytes, schema and question content are unchanged from v10. The Python auth/dependency and duel fixes affect retained parity/CI code; they are not evidence that Python is newly serving production. Mascot application code is unchanged, and the separate draft PR #6 offline implementation is not included.
+- The real pre-deployment backup `/data/kwizbox-predeploy-20261213T135107Z-291453e0-166f2faf.db` is 3,104,768 bytes, SHA-256 `48e09822fc24349c11414ddbfbdfc5d1382304e546a91fd353b640fc9a542b05`. Local restoration matched all 14 application tables and 54 schema objects, with clean integrity and foreign keys. The attempt table already exists from v10; this is not a new migration count.
+- **At this checkpoint, post-deployment data comparison, public HTTP and browser acceptance are still in progress.** A healthy release and passed pre-deployment restore are not a substitute for those observed outcomes; append completion only after the checks execute. V10's earlier 15 GETs and 297-point guest journey must remain attributed to v10.
+- Keep BUG-035, BUG-057/058, physical-device testing and question-bank content synchronization separate. Preserve the authoritative backup and newer production writes; a code rollback does not authorize overwriting later user data. Current release record: [RELEASE_2026-12-13_CI_SECURITY.md](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+
+
+## 2026-12-13 — v11 preservation, public HTTP and live guest acceptance completed
+
+This completed evidence supersedes the in-progress acceptance statement in the
+preceding v11 checkpoint, which remains unchanged as chronological history.
+
+- The pre/post production snapshots were byte-identical: **3,104,768 bytes**, SHA-256 `48e09822fc24349c11414ddbfbdfc5d1382304e546a91fd353b640fc9a542b05`. Post-deployment path: `/data/kwizbox-postdeploy-20261213T135433Z-291453e0-d780f4af.db`. Independent immutable read-only comparison matched every row/storage type/multiplicity in all **14 application tables**, all **54 schema objects**, and metadata; zero added/changed/missing objects. Integrity/foreign-key checks passed and input bytes stayed unchanged. The preserved inventory includes 7,890 question rows and three existing attempts.
+- All **15 public HTTPS GET checks passed at 13:54:34.819427 UTC**: exact health/readiness contracts, five SPA routes, four image-matched bundles, exact recovery-script/CSP and MIME/security/cache headers, and both public leaderboards plus `/api/quiz` aliases at `limit=3`. Each player board returned two valid rows; each school board was a valid empty array, not a nonempty-school-data test. No credentials/cookies were sent, no redirects followed, and no player identities or response bodies retained.
+- **A fresh live v11 browser journey passed.** One new clearly named QA guest completed B4 → Mathematics → Algebraic Expressions → General: all nine available questions, 9/9 correct, 297 points and best answer streak 9. The breakdown `20 + 22 + 25 + 30 + (5 × 40)` equals 297. Answer feedback/progression worked; the observed first selection froze the timer at six seconds and the next question reset to zero.
+- Share matched the same points/streak and Close worked. Summary reload retained the result. The guest's explicit signup navigation reached the form with the guest-score notice; Back preserved the guest and no registered account was created. “My Progress” reached a usable Profile with 297 total points/nine questions/nine correct and the explicit 2D fallback. Profile Back returned home; logout completed, and after reload/settling Play as Guest was present while Log out was absent.
+- Both data snapshots preceded the intentional new guest/quiz writes. One QA guest and its result remain. Do not overwrite subsequent legitimate writes to reproduce snapshot equality or perform an unrequested global cleanup. This acceptance did not exercise registered signup/login, physical mobile hardware or deliberate production fault injection. Existing CI evidence for those automated cases remains separate.
+- V11 leaves BUG-035 and BUG-057/058 open and does not synchronize the question bank or change mascot application code. Keep this release's exact-main source, index/platform identities, bounded checks and paired v10 rollback baseline in [RELEASE_2026-12-13_CI_SECURITY.md](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md). A browser locator mismatch resolved by reading the actual combobox was harness selection, not an application failure.
