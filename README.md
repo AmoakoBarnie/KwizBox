@@ -1,5 +1,23 @@
 # KwizBox
 
+> **M3 Android, 13 December 2026:** the implementation is reconciled on main
+> `291453e` (merged PR #5), preserving the newer CI/dependency repairs. Fresh
+> automated checks and debug/release/instrumentation builds passed. The signed
+> `KwizBox_M3_Release_Candidate_1.0.0.apk` passed package/certificate inspection.
+> Its current receipts are separate from the historical original M3 tests/APK.
+> The implementation and reproducible
+> build/signing/device handoff are in
+> [M3_ANDROID_REBUILD.md](docs/06-deployment/M3_ANDROID_REBUILD.md). It bundles
+> the UI and uses a private native session transport against Rust. The debug
+> test app is separate from the production package. Anonymous native image
+> downloads avoid a browser CORS dependency. No production APK was previously
+> distributed; the first signed candidate uses versionCode 1 / versionName 1.0.0
+> and the already-created protected release identity. Reuse that key as recorded
+> in the guide. The emulator failed before a positive installation; eight
+> instrumentation tests compiled but no instrumentation/UI tests ran. Device
+> acceptance and deployed backend compatibility remain explicit gates; this
+> task does not deploy or publish anything.
+
 Fun, curriculum-aligned STEM trivia for Ghanaian learners — Primary 4 / B4 through
 JHS 3 / B9, plus senior levels S1–S3 and SHS 1–3. NaCCA-aligned. 7,922 questions
 across 16 subjects. Built foundation-first: backend + question bank verified before the UI.

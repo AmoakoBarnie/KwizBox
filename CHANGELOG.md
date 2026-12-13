@@ -10,6 +10,43 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — reconcile M3 against the newer merged main
+
+- Recover the local M3 implementation onto `291453e016211f51b23cf7406915592e87cc322a`
+  (`feat/m3-android-rebuild-continued`) without replacing PR #5's current
+  Node 24, Vite 6.4.6, React Router 7.18.7, lockfile, Capacitor CLI security
+  adapter or CI gates.
+- Preserve the completed v10 release record and original M3 tests/artifact
+  receipt as dated history. New combined-tree verification is pending and must
+  be recorded separately; this task has performed no deployment or publication.
+- Preserve release/CI BUG-057–062 and ADR-009. Allocate M3 BUG-063–068 and
+  ADR-010 and update their references.
+- Add a narrow anonymous native question-image GET, separate from the private
+  session client: exact HTTPS origin/image paths, no cookies/auth/redirects,
+  MIME/decoded-size/time/concurrency bounds and filtered binary transfer. It
+  removes Android offline downloads' browser-CORS dependency while preserving
+  browser CORS fetch and transactional image validation/activation.
+- Record the owner's first-release clarification: no production APK was ever
+  distributed. Record the created, privately retained initial identity and candidate
+  versionCode 1 / previous 0 / versionName 1.0.0; preserve certificate/version
+  gates, encrypted key backup and separate private password recovery. Signing
+  and current-base automated/build checks now pass; device execution remains
+  unverified. The retained identity must be reused, never regenerated.
+- Fix BUG-069, newly reproduced in the current Android-mode bundle: disable the
+  pointer manager on the decorative 3D mascot to avoid connecting to a cleared
+  DOM ref during unmount. Keep WebGL/GLB animation and add a rapid style-remount
+  regression; the corrected WebGL browser suite passed 8/8. Native/device
+  acceptance remains separate.
+- Fix BUG-070 in APK inspection: resolve the manifest's compiled backup-rule
+  resource ID and all configurations after shrinking, instead of assuming the
+  source filename. Five regressions and both actual package inspections pass.
+- Build and inspect the final debug, signed release and instrumentation APKs.
+  Fresh Node 45, browser fixtures 22, Android bundle 21, native JVM 35, Rust 38,
+  actual Rust/browser 4, inspector 5, four signing rejection cases and workflow
+  lint pass; debug/release lint each has 0 errors / 14 warnings. Device install
+  failed in the unstable emulator framework: eight tests compiled, zero
+  instrumentation/UI tests executed. No push, deployment or publication.
+
 ### 2026-12-13 — apply Rust CI and dependency security repairs
 
 - Preserve the current Rust/browser/image gates and add full Python regression, live Python/Rust differential, three dependency audits, workflow lint and an aggregate required check. Pin action commits/scanner artifacts, remove persisted checkout credentials, bound jobs and refresh advisories weekly.
@@ -27,6 +64,27 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - Verified the deployed executable hashes and all 15 public HTTP checks. A real guest completed a nine-question quiz, saw the matching 297-point Summary/Profile totals, reloaded the result, opened/closed sharing, reached the guest signup form, and logged out successfully through a reload. The 2D fallback remained usable without 3D support.
 - Updated the bug tracker, release evidence and current handoff. BUG-035 remains open; two minor existing wording issues observed during acceptance are recorded as BUG-057/058. Physical-device acceptance and question-bank content synchronization were not performed.
 - Full source/image identities, recovery snapshots and acceptance scope: [release record](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md). Earlier blocked/pending entries below describe history, not the current deployment state.
+
+### 2026-12-13 — original M3 Android implementation prepared locally (historical)
+
+- Replace literal Capacitor server URL with a bundled secure local origin; add
+  explicit Android build mode, matching API-origin metadata, CSP and build/APK
+  checks. Keep the website's same-origin mode and existing toolchain baseline.
+- Add a restricted private native HTTP/WebSocket cookie transport with Keystore
+  persistence on API 23+, memory-only API 22 sessions, session transition fencing,
+  bounded work, system TLS and one-shot writes. Keep web HttpOnly/Strict cookies.
+- Stage complete decoded offline media before activating a pack, preserve the
+  last pack on failure, expose saved practice without authentication, and fail
+  visibly for evicted media. Offline results never become account credit.
+- Align Rust WebSocket handshakes with HTTP session validity and check actual
+  upgrade origins. Add the native media origin to production source config.
+- Separate the debug test app from the release package; require the existing
+  certificate and monotonic version for release signing. Add native tests and a
+  debug-only Android CI gate. No push, deploy, publication or release signing.
+- Require re-login after password changes; serialize identity changes and clear
+  definitive expired-session UI. Keep optional 3D decoration usable with a 2D
+  fallback when WebAssembly is blocked under the bundled policy.
+- Complete guide and remaining gates: `docs/06-deployment/M3_ANDROID_REBUILD.md`.
 
 ### 2026-12-13 — tested image uploaded; live rollout blocked
 

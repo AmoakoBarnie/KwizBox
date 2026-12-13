@@ -1,9 +1,9 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security implementation, newer changes not deployed)
+> Last updated: 2026-12-13 (M3 signed candidate built and inspected; device execution blocked; separately deployed v10 preserved)
 
-## Current CI and security work — 2026-12-13
+## CI/security work — 2026-12-13 (merged; earlier run chronology)
 
 The owner asked to apply the earlier CI package to the repository.
 [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) implements it from
@@ -48,6 +48,73 @@ completed backup, restoration, deployment and live acceptance. Its evidence is
 preserved below and in the release checkpoint. **PR #5's newer CI and dependency
 changes are not yet deployed.** This CI work performed no production database
 operation or rollout; its candidate must be identified separately from v10.
+
+**Continuation checkpoint:** PR #5 is now merged as `291453e016211f51b23cf7406915592e87cc322a`.
+The CI notes above retain the earlier run chronology. The active M3 rebuild
+starts from this merged source; it has not performed a new production release.
+
+## Latest M3 Android work — 2026-12-13, current-main reconciliation
+
+The owner instructed implementation of the M3 rebuild after the current-repo
+guide, with **no deployment or publication**. Work is isolated on
+`feat/m3-android-rebuild-continued` from main
+`291453e016211f51b23cf7406915592e87cc322a`, the merged PR #5 CI/security repair. The
+recovered original M3 patch was applied with a three-way merge; current Node 24,
+Vite 6.4.6, React Router 7.18.7, the Capacitor CLI security adapter and CI gates
+are preserved. Original M3 work and test evidence used `0cbcef288d784fcad2044809e3719dbeeeee8c22`.
+Those original passes do not certify this newer combined tree: current-base
+execution is recorded separately. Fresh passes: Node 45, browser fixtures 22,
+Android bundle 21 (6 fallback / 8 real 3D / 7 WASM denial), native JVM 35, Rust
+38, actual Rust/browser 4 and APK-inspector regressions 5. Final debug, signed
+release and instrumentation APK builds passed; both package inspections passed;
+debug/release lint each reported 0 errors / 14 warnings. Four fresh signing
+rejection cases and Actionlint/ShellCheck passed. **Android runtime/device
+acceptance remains open.** Recovered findings are BUG-063–068; the new pointer
+lifecycle fix is BUG-069 and compiled-resource inspection is BUG-070. ADR-010
+records Android; existing release/CI IDs remain unchanged.
+
+- Bundled `https://localhost` configuration replaces the literal environment
+  placeholder. Android-mode assets and native API origin are build-verified.
+- A restricted native HTTP/WSS bridge keeps user cookies private, with Keystore
+  encryption on API 23+, API 22 memory sessions, transition/cancellation fences,
+  system TLS, filtered headers and no automatic write replay.
+- Complete-media staging fixes offline pack activation. Saved practice is
+  reachable without login, uses cached images, and never credits online scores.
+- Android public images now use a separate restricted native GET: exact HTTPS
+  origin/question-image paths, no cookies/auth/caller headers, no redirects,
+  5 MiB decoded-image limit and a 20-second deadline. Browser cross-origin fetch
+  still needs CORS; this native path does not require a backend CORS deployment.
+- Rust now checks real WebSocket upgrade origins and current cookie identity.
+  The production source allowlist includes the Android local origin.
+- Debug identity is `com.kwizbox.app.debug` / **KwizBox M3 Test**. Production
+  remains `com.kwizbox.app`. The owner confirmed no production APK has ever
+  been distributed. The initial protected release key has now been created and
+  retained separately: `KwizBox_Android_Release_2026.p12`, alias
+  `kwizbox-release-2026`. Reuse it with versionCode `1`, previous `0`, versionName
+  `1.0.0`; do not generate another key. The signed candidate passed build and
+  inspection; future updates must retain this identity.
+- Original executed results, clearly labeled historical, and current rebuild
+  status are in
+  [TEST_RESULTS](docs/05-testing/TEST_RESULTS.md) and the
+  [M3 implementation guide](docs/06-deployment/M3_ANDROID_REBUILD.md).
+
+Signed candidate: `KwizBox_M3_Release_Candidate_1.0.0.apk`, 5,960,182 bytes,
+SHA-256 `6b8278e8dbda13d2f2ec4b8b0716115b5cd190cc3c16cef6a402dcfd83db9734`.
+Remaining gates are actual-device lifecycle/Keystore/offline and minified-release
+execution plus verified deployed API/socket/native-media compatibility.
+Prior-install upgrade is N/A for this first release. The bounded API 30 emulator
+attempt failed before a positive installation: initial Package Manager broken
+pipe, then a 180-second non-streaming install timeout; final Package Manager,
+WebView update and system_server were absent. The emulator was stopped. Eight
+instrumentation tests compiled, but **zero instrumentation/UI tests ran**.
+This is not an app runtime defect diagnosis. Physical-device access remains
+unavailable. The 13:24 UTC read-only live `lever.svg` check returned valid SVG
+without a native-origin CORS grant; the anonymous native-media path handles this
+without deployment. Browser cross-origin CORS remains distinct. Repository
+evidence records v10 from `8fe10643` as a separate completed release, not an M3
+deployment. No production data, backend configuration or serving image was
+changed by this task. The new Android CI job is a local workflow definition,
+not a completed GitHub run.
 
 ## Current repair status — 2026-12-13
 

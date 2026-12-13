@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { api } from './api.js'
+import { createSessionQueue } from './sessionQueue.js'
 
 const AuthContext = createContext(null)
 
@@ -15,31 +16,47 @@ export function AuthProvider({ children }) {
   // Only the newest request may replace that identity's cached progress.
   const refreshSequence = useRef(0)
   const logoutRequest = useRef(null)
+  const sessionQueue = useRef(null)
+  if (!sessionQueue.current) sessionQueue.current = createSessionQueue()
 
   const refreshUser = useCallback(async () => {
     const version = sessionVersion.current
     const sequence = ++refreshSequence.current
-    const me = await api.me()
-    if (version === sessionVersion.current && sequence === refreshSequence.current) setUser(me)
-    return me
+    try {
+      const me = await api.me()
+      if (version === sessionVersion.current && sequence === refreshSequence.current) setUser(me)
+      return me
+    } catch (error) {
+      if ((error.status === 401 || error.code === 'SESSION_STORAGE_ERROR') && version === sessionVersion.current
+          && sequence === refreshSequence.current) setUser(null)
+      throw error
+    }
   }, [])
 
-  // On mount, validate the session (cookies are read server-side, never by JS).
+  // An offline cold launch must reach saved practice immediately. A network
+  // failure does not prove that the native/browser session has expired.
   useEffect(() => {
     let active = true
-    const version = sessionVersion.current
     async function load() {
+      if (navigator.onLine === false) {
+        if (active) setLoading(false)
+        return
+      }
+      const version = sessionVersion.current
+      const sequence = ++refreshSequence.current
       try {
         const me = await api.me()
-        if (active && version === sessionVersion.current) setUser(me)
-      } catch (_) {
-        if (active && version === sessionVersion.current) setUser(null)
+        if (active && version === sessionVersion.current && sequence === refreshSequence.current) setUser(me)
+      } catch (error) {
+        if (active && (error.status === 401 || error.code === 'SESSION_STORAGE_ERROR') && version === sessionVersion.current
+            && sequence === refreshSequence.current) setUser(null)
       } finally {
         if (active) setLoading(false)
       }
     }
     load()
-    return () => { active = false }
+    window.addEventListener('online', load)
+    return () => { active = false; window.removeEventListener('online', load) }
   }, [])
 
   function persist(usr) {
@@ -48,22 +65,37 @@ export function AuthProvider({ children }) {
     setLogoutError('')
   }
 
-  async function authenticate(method, data) {
-    const version = ++sessionVersion.current
-    const r = await api[method](data)
-    if (version === sessionVersion.current) persist(r.user)
-    return r
+  function mutateSession(operation) {
+    return sessionQueue.current(async () => {
+      ++sessionVersion.current
+      try { return await operation() }
+      catch (error) {
+        if (error.code === 'SESSION_STORAGE_ERROR') persist(null)
+        throw error
+      }
+      finally {
+        // Also fence /me requests that began during the identity change.
+        ++sessionVersion.current
+      }
+    })
+  }
+
+  function authenticate(method, data) {
+    return mutateSession(async () => {
+      const r = await api[method](data)
+      persist(r.user)
+      return r
+    })
   }
 
   function logout() {
     if (logoutRequest.current) return logoutRequest.current
-    const version = ++sessionVersion.current
     setLoggingOut(true)
     setLogoutError('')
-    logoutRequest.current = (async () => {
+    logoutRequest.current = mutateSession(async () => {
       try {
         await api.logout()
-        if (version === sessionVersion.current) persist(null)
+        persist(null)
       } catch (error) {
         setLogoutError('Could not confirm logout. Check your connection and try again.')
         throw error
@@ -71,7 +103,7 @@ export function AuthProvider({ children }) {
         setLoggingOut(false)
         logoutRequest.current = null
       }
-    })()
+    })
     return logoutRequest.current
   }
 
@@ -82,10 +114,20 @@ export function AuthProvider({ children }) {
     register: (data) => authenticate('register', data),
     login: (data) => authenticate('login', data),
     guestLogin: (data) => authenticate('guest', data),
-    async deleteAccount(data) {
-      const version = ++sessionVersion.current
-      await api.deleteAccount(data)
-      if (version === sessionVersion.current) persist(null)
+    deleteAccount(data) {
+      return mutateSession(async () => {
+        await api.deleteAccount(data)
+        persist(null)
+      })
+    },
+    changePassword(data) {
+      return mutateSession(async () => {
+        const result = await api.changePassword(data)
+        // The server invalidates every previous credential after a password
+        // change. The native bridge erases its cookie before returning.
+        persist(null)
+        return result
+      })
     },
     // Upgrade 8: update avatar customization
     async updateAvatar(data) {

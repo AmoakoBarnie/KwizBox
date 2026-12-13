@@ -1,5 +1,7 @@
 // Thin API client. Talks to the backend via the Vite /api proxy in dev,
 // and directly in prod (set VITE_API_URL to the backend origin).
+import { apiFetch } from './nativeTransport.js'
+
 const BASE = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace(/\/$/, '') : ''
 
 /** Resolve a question image_url so /media/... hits the API (Vite proxies /media in dev). */
@@ -22,7 +24,7 @@ async function request(method, path, body, token, { signal, includeHeaders = fal
   // stored in a cookie). User auth still rides the HttpOnly cookie; the
   // backend checks the cookie first, so a stale token cannot override it.
   if (token) headers.Authorization = `Bearer ${token}`
-  const res = await fetch(`${BASE}${path}`, {
+  const res = await apiFetch(`${BASE}${path}`, {
     method,
     headers,
     body: body ? JSON.stringify(body) : undefined,
@@ -45,6 +47,8 @@ export const api = {
   health: () => request('GET', '/health'),
   register: (data) => request('POST', '/auth/register', data),
   login: (data) => request('POST', '/auth/login', data),
+  // Android clears its private cookie inside the corresponding native call,
+  // conditional on that call's session generation, before resolving.
   logout: () => request('POST', '/auth/logout'),
   guest: (data) => request('POST', '/auth/guest', data),
   avatar: (data, token) => request('PATCH', '/auth/me/avatar', data, token),
@@ -121,7 +125,7 @@ export const api = {
     // Bearer header, so fetch the CSV and hand the caller a Blob.
     exportDownload: async (kind, params, token) => {
       const qs = new URLSearchParams(params || {}).toString()
-      const res = await fetch(`${BASE}/admin/export/${kind}${qs ? `?${qs}` : ''}`, {
+      const res = await apiFetch(`${BASE}/admin/export/${kind}${qs ? `?${qs}` : ''}`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       })
       if (!res.ok) throw new Error(`Export failed (${res.status})`)

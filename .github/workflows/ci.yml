@@ -62,6 +62,68 @@ jobs:
       - name: Test isolated frontend browser journeys
         run: cd frontend && node tests/run-gameplay-browser.mjs
 
+  android:
+    # Builds a separate test package only. No release key, upload or deployment.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+          cache-dependency-path: |
+            frontend/android/**/*.gradle
+            frontend/android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Install the reviewed Android SDK components
+        shell: bash
+        run: |
+          test -n "$ANDROID_HOME"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-34' 'build-tools;34.0.0'
+
+      - name: Build and verify the bundled Android assets
+        working-directory: frontend
+        run: npm ci && npm run android:sync
+
+      - name: Verify the actual Android shell and both rendering fallbacks
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps chromium
+          node tests/run-m3-offline-built.mjs
+          M3_TEST_WEBGL=1 node tests/run-m3-offline-built.mjs
+          M3_TEST_WASM_BLOCKED=1 node tests/run-m3-offline-built.mjs
+
+      - name: Test native transport and assemble the separate debug APK
+        working-directory: frontend/android
+        run: bash ./gradlew --no-daemon --no-configuration-cache :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+
+      - name: Inspect packaged configuration and debug APK signature
+        working-directory: frontend
+        run: |
+          python3 -m unittest discover -s scripts/tests -p 'test_verify_apk.py' -v
+          python3 scripts/verify-apk.py android/app/build/outputs/apk/debug/app-debug.apk --build-tools "$ANDROID_HOME/build-tools/34.0.0" --debug
+
+      - name: Ensure release still refuses absent signing credentials
+        working-directory: frontend/android
+        shell: bash
+        run: |
+          if bash ./gradlew --no-daemon --no-configuration-cache :app:validateKwizboxRelease > "$RUNNER_TEMP/kwizbox-release-guard.log" 2>&1; then
+            echo 'Release signing unexpectedly succeeded without an existing release identity'
+            exit 1
+          fi
+          rg 'Release requires:' "$RUNNER_TEMP/kwizbox-release-guard.log"
+
   rust:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -351,7 +413,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: always()
-    needs: [frontend, rust, rust-image, smoke, differential, dependencies, secret-scan, workflow-lint]
+    needs: [frontend, android, rust, rust-image, smoke, differential, dependencies, secret-scan, workflow-lint]
     steps:
       - name: Require every prerequisite to succeed
         env:

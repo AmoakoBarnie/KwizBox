@@ -1,5 +1,39 @@
 # KwizBox technical memory
 
+## 2026-12-13 — M3 Android discoveries
+
+- Original M3 checkpoint main `0cbcef2` already contained real logout, corrected TTL and issued
+  quiz attempts. Android paths were unchanged, but old guide assumptions were
+  stale. Preserve the new attempt/retry contract.
+- Capacitor JSON does not expand `${VITE_API_URL}`. `server.url` selects a
+  document server, not the API. Use `androidScheme`, distinct Vite modes and
+  source/copied/APK configuration checks.
+- CORS does not make Strict cookies cross-site. The native private jar avoids
+  weakening the website cookie. Disabling Capacitor automatic patches does not
+  remove the built-in plugin methods. Never enable sensitive bridge logging.
+- OkHttp retryOnConnectionFailure(false) does not alone prevent the HTTP 503 /
+  Retry-After:0 follow-up. One-shot bodies plus a real local TLS test cover writes.
+- React state guards do not fence cookie writes. Serialize identity mutations
+  and use native generations. Definitive me401/storage-safety errors clear UI;
+  an ordinary network failure does not establish logout.
+- Catch storage exceptions inside CookieJar. Unsafe cleanup is an explicit
+  error, not a successful session switch or an uncaught OkHttp worker exception.
+  Desktop persistence-policy tests do not establish Android Keystore behavior.
+- Stage exact API media before replacing a pack; explicitly read cache blobs
+  without a service worker. Missing images must never silently use the network.
+- Live health granted no CORS access to https://localhost during the read-only
+  December 13 check. It exposed attempt headers but no source commit; neither
+  that response nor older deployment prose establishes the current image.
+- Browser WebSocket upgrades have no CORS preflight. Check actual handshake
+  Origin and current credential validity. Guest display labels are not proof
+  of authenticated identity; other clients' existing sockets are not revoked
+  continuously by this implementation.
+- Real Android-mode browser tests reproduced Meshopt WASM blocked by CSP.
+  Narrow wasm-unsafe-eval plus a guarded pre-import capability probe permits
+  supported 3D and safely uses 2D when blocked/unsupported.
+- The debug .debug package can coexist with release. It cannot prove an upgrade
+  or replace the existing release signing key/certificate/version evidence.
+
 ## 2026-12-13 — repair decisions and verified boundaries
 
 - The latest implementation supersedes the open statuses in the original audit below. PR #4 remains a source/review artifact until a separate release; current outcomes are in BUG_TRACKER and TEST_RESULTS.
@@ -174,3 +208,86 @@ release for them was begun as part of this completed deployment.
   all original tests remain and the complete Python suite is now 21/21 locally.
   CI prints test names, dumps stacks after 30 seconds and enforces a process
   deadline. A timeout remains a failed required job; do not turn it into a pass.
+
+
+## 2026-12-13 — M3 continuation after the CI/security merge
+
+- Current main is `291453e016211f51b23cf7406915592e87cc322a`. Recover M3 in a separate
+  checkout and reconcile the original patch; do not restore its old manifest,
+  lockfile or workflow over Node 24/Vite 6.4.6/Router 7.18.7/security adapters.
+- Keep `patch-package --error-on-fail`, the reviewed Capacitor CLI import patch,
+  scoped tar/glob overrides and their extraction/cleanup tests. The native
+  Capacitor 6/AGP/SDK baseline is a different concern from these tooling fixes.
+- Existing release/CI BUG-057–062 and ADR-009 were already allocated. M3 now uses
+  BUG-063–068 and ADR-010; change only M3 references when resolving the collision.
+- Preserve original M3 test/APK evidence with its original `0cbcef2` source base.
+  A three-way application and clean documentation do not prove that the combined
+  tree builds or passes. Record fresh execution and a fresh artifact receipt.
+- Current repository history records the separately completed v10 release from
+  `8fe10643`. M3 has not deployed anything; v10 completion does not imply that
+  its new native-media CORS/WS source changes are running.
+
+## 2026-12-13 — M3 public images and first production identity clarified
+
+- A read-only request for the actual `/media/questions/lever.svg` at 13:24 UTC
+  returned 200 and valid SVG without `Access-Control-Allow-Origin` for
+  `https://localhost`; the web origin was allowed. The earlier browser-media
+  design would need that grant. Android now has a separate anonymous native
+  image operation, so no production CORS change is required for that path.
+- `getPublicMedia({id,url})` is not a generic HTTP proxy: exact compiled HTTPS
+  origin and restricted question-image paths only, no caller headers/body/method,
+  no cookie jar/authenticators/redirects, 5 MiB after decompression, 20 seconds,
+  two concurrent media calls within 16 requests. JS validates bounded base64 and
+  type/length, then the existing decoder/staging/20 MiB pack limit applies.
+  Browser fetch still requires cross-origin CORS. Source inspection is not
+  proof that new native-media tests or a device build passed.
+- The owner confirmed **no production APK has ever been distributed**. Earlier
+  M3 references to recovering a previous production key/APK were an unconfirmed
+  assumption, now superseded. Create the initial protected release identity,
+  use versionCode 1 / previous 0 / versionName 1.0.0, and preserve its encrypted
+  off-repository backup with a separate protected password record. Existing
+  certificate/version Gradle guards remain enabled. The first-release upgrade
+  gate is N/A; later updates must retain this key and increase versionCode.
+- Keep private key/password recovery separate from source/APK review artifacts.
+  No signing success, emulator pass, physical-device acceptance, deployment or
+  publication follows from the documentation change; record actual execution.
+
+## 2026-12-13 — initial signing key retained; 3D lifecycle regression repaired
+
+- The authorized initial release identity is now generated and persisted:
+  `KwizBox_Android_Release_2026.p12`, alias `kwizbox-release-2026`, public cert
+  SHA-256 `2d121be3ea8c106c740a86f0f63395a0a112f5f36948a4759ced0e708c386464`.
+  It is password-encrypted PKCS12, RSA 4096 / SHA256withRSA, 10,000-day validity.
+  The password is separately protected. Reuse this key; creation commands are
+  reference-only for a different new project, not the next KwizBox action.
+- Fresh checks passed 45 Node, 22 fixtures, six bundled-2D cases and workflow
+  lint. The actual 3D bundle exposed a new dependency/lifecycle regression,
+  distinct from historical BUG-068's WASM/CSP failure: R3F's default pointer
+  manager could connect to a cleared DOM ref during unmount.
+- BUG-069 disables pointer events only for the decorative aria-hidden mascot,
+  retaining WebGL/GLB rendering and animation. The corrected bundle passed eight
+  WebGL checks including rapid style remount and no uncaught errors/unmocked
+  requests. Native sync/rebuild and signed/device acceptance remain separate.
+
+## 2026-12-13 — final M3 candidate and blocked device execution
+
+- Current main recheck still matches `291453e`. Fresh passes: Node 45, browser
+  fixtures 22, Android bundle 21 (6 fallback / 8 real 3D / 7 WASM denied), native
+  JVM 35, Rust 38, actual Rust/browser 4 and APK-inspector regressions 5. Final
+  debug/release/androidTest builds and both inspections pass; debug/release lint
+  each has 0 errors / 14 warnings. Four release rejection guards and workflow
+  lint pass. These are fresh continuation results, not the old APK receipt.
+- BUG-070: shrinking may rename `res/xml/data_extraction_rules.xml`; resolve
+  the actual manifest resource ID through the compiled table and inspect every
+  configuration. A matching source filename can be a decoy. Reject unresolved,
+  unsafe/non-XML alternatives; do not disable shrinking or backup validation.
+- Signed candidate is `KwizBox_M3_Release_Candidate_1.0.0.apk`, 5,960,182 bytes,
+  SHA-256 `6b8278e8dbda13d2f2ec4b8b0716115b5cd190cc3c16cef6a402dcfd83db9734`.
+  The initial release identity is created and backed up; reuse it, never
+  regenerate it. Source/APK archives must contain no private signing material.
+- `sys.boot_completed=1` alone was insufficient on the software API 30 emulator.
+  Package Manager first broke its pipe, the non-streaming retry timed out at
+  180 seconds, and final package/WebView update services/system_server were
+  absent. No positive install, instrumentation or UI execution occurred; the
+  emulator was stopped. Eight compiled cases are not eight passed cases. This
+  failed environment does not diagnose an application runtime bug.

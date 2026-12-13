@@ -29,6 +29,7 @@ export default function Quiz() {
   const offline = params.get('offline') === 'true'
   const [offlinePack, setOfflinePack] = useState(null)
   const [offlineMedia, setOfflineMedia] = useState({})
+  const offlineObjectUrls = useRef([])
   const [pack, setPack] = useState(null)
   const [idx, setIdx] = useState(0)
   const [selected, setSelected] = useState(null)
@@ -67,7 +68,7 @@ export default function Quiz() {
   // Duel mode: the same challenge code opens a display-only WebSocket room so
   // each player can see the other's progress. The official score still comes
   // from the challenge submit endpoint — never from this socket.
-  const roomCode = (challenge?.code || params.get('challenge') || '').toUpperCase() || null
+  const roomCode = offline ? null : (challenge?.code || params.get('challenge') || '').toUpperCase() || null
   const duel = useDuelRoom(roomCode, user?.nickname)
   const liveCorrect = review.reduce((n, f) => n + (f.is_correct ? 1 : 0), 0)
   const liveScore = review.reduce((n, f) => n + (f.points || 0), 0)
@@ -103,6 +104,14 @@ export default function Quiz() {
         if (!usable) {
           throw new Error('No usable offline pack was found on this device. Download one while online first.')
         }
+        const media = await offlineMediaUrls(saved)
+        if (signal.aborted) {
+          Object.values(media).forEach(url => URL.revokeObjectURL(url))
+          return
+        }
+        offlineObjectUrls.current.forEach(url => URL.revokeObjectURL(url))
+        offlineObjectUrls.current = Object.values(media)
+        setOfflineMedia(media)
         setOfflinePack(saved)
         setPack(saved.questions)
         setStartedAt(Date.now())
@@ -154,12 +163,13 @@ export default function Quiz() {
     mounted.current = true
     return () => { mounted.current = false }
   }, [])
+  const waitingForAuth = !offline && authLoading
   useEffect(() => {
-    if (authLoading) return
+    if (waitingForAuth) return
     const controller = new AbortController()
     load(controller.signal)
     return () => controller.abort()
-  }, [authLoading])
+  }, [waitingForAuth, offline])
 
   useEffect(() => {
     if (!pack) return
@@ -175,26 +185,11 @@ export default function Quiz() {
     return () => clearInterval(t)
   }, [idx, pack])
 
-  // Offline images come from Cache Storage (the PWA service worker is
-  // disabled, so the cache must be read explicitly). Object URLs are revoked
-  // when the pack changes or the screen unmounts.
-  useEffect(() => {
-    if (!offline || !pack) return
-    let cancelled = false
-    let objectUrls = []
-    offlineMediaUrls(pack).then((map) => {
-      if (cancelled) {
-        Object.values(map).forEach((url) => URL.revokeObjectURL(url))
-        return
-      }
-      objectUrls = Object.values(map)
-      setOfflineMedia(map)
-    }).catch(() => {})
-    return () => {
-      cancelled = true
-      objectUrls.forEach((url) => URL.revokeObjectURL(url))
-    }
-  }, [offline, pack])
+  // Blob URLs belong to this screen; offline playback never falls back to a
+  // network URL when Cache Storage was evicted or the media download failed.
+  useEffect(() => () => {
+    offlineObjectUrls.current.forEach(url => URL.revokeObjectURL(url))
+  }, [])
 
   // Broadcast display progress after every answer / question change.
   useEffect(() => {
@@ -552,7 +547,7 @@ export default function Quiz() {
           <span className="badge">{q.subject} · {q.difficulty}{q.topic ? ` · ${q.topic}` : ''}{q.sub_topic && q.sub_topic !== 'General' && q.sub_topic !== q.topic ? ` › ${q.sub_topic}` : ''}</span>
           {q.image_url && (
             <div className="q-image-wrap">
-              <img className="q-image" src={offline ? (offlineMedia[q.id] || mediaUrl(q.image_url)) : mediaUrl(q.image_url)} alt="Question diagram" />
+              <img className="q-image" src={offline ? offlineMedia[q.id] : mediaUrl(q.image_url)} alt="Question diagram" />
             </div>
           )}
           <h2>{q.question}</h2>

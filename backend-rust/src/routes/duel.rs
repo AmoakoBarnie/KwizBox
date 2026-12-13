@@ -33,7 +33,7 @@ use futures_util::{SinkExt, StreamExt};
 use serde::Deserialize;
 use serde_json::{json, Value};
 
-use crate::auth::{decode_token, find_user};
+use crate::auth::optional_user;
 use crate::state::AppState;
 
 const MAX_PLAYERS_PER_ROOM: usize = 32;
@@ -222,24 +222,18 @@ fn sanitize_nickname(raw: Option<&str>) -> String {
     }
 }
 
-fn cookie_value(headers: &HeaderMap, name: &str) -> Option<String> {
-    let raw = headers.get(header::COOKIE)?.to_str().ok()?;
-    raw.split(';').find_map(|pair| {
-        let (key, value) = pair.split_once('=')?;
-        (key.trim() == name).then(|| value.trim().to_string())
-    })
-}
-
 async fn resolve_nickname(state: &AppState, headers: &HeaderMap, fallback: Option<&str>) -> String {
-    if let Some(token) = cookie_value(headers, "kwizbox_access") {
-        if let Some(claims) = decode_token(&state.config.jwt_secret, &token) {
-            if let Ok(user_id) = claims.sub.parse::<i64>() {
-                if let Ok(Some(user)) = find_user(&state.pool, user_id).await {
-                    if !user.nickname.is_empty() {
-                        return sanitize_nickname(Some(&user.nickname));
-                    }
-                }
-            }
+    // Share HTTP's signature, expiry, active-account, epoch and revocation
+    // checks. Keep the existing cookie-only handshake contract: a query
+    // nickname is merely a guest display label, never an authenticated ID.
+    let mut cookie_headers = HeaderMap::new();
+    if let Some(cookie) = headers.get(header::COOKIE) {
+        cookie_headers.insert(header::COOKIE, cookie.clone());
+    }
+    if let Some(user) = optional_user(&state.pool, &state.config.jwt_secret, &cookie_headers).await
+    {
+        if !user.nickname.is_empty() {
+            return sanitize_nickname(Some(&user.nickname));
         }
     }
     sanitize_nickname(fallback)
@@ -531,6 +525,14 @@ async fn duel_room(
     ws: WebSocketUpgrade,
     Path(code): Path<String>,
 ) -> Response {
+    // Browser WebSocket upgrades do not perform a CORS preflight. Check the
+    // actual handshake Origin; native clients can omit it but receive no
+    // additional identity or scoring authority by doing so.
+    if let Some(origin) = headers.get(header::ORIGIN) {
+        if !state.config.allowed_origins.contains(origin) {
+            return StatusCode::FORBIDDEN.into_response();
+        }
+    }
     let room_code = code.trim().to_uppercase();
     if !is_valid_code(&room_code) {
         // Pre-accept close: real clients see HTTP 403 (see module docs).

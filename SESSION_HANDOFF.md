@@ -2,13 +2,95 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security implementation, newer changes not deployed)
+> Last updated: 2026-12-13 (M3 signed candidate built and inspected; device execution blocked; v10 release record preserved)
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
-## Latest CI/security session — 2026-12-13
+## Latest session — M3 Android continuation on current main, 2026-12-13
+
+The current task is the Android rebuild, explicitly **without deployment or
+publication**. Historical deployment authorization/checkpoints below describe
+another task; do not use them to override this task's restriction.
+
+Current source base is `291453e016211f51b23cf7406915592e87cc322a` (merged PR #5),
+local branch `feat/m3-android-rebuild-continued` in a separate checkout. The
+original M3 bundle was recovered and its patch applied with a three-way merge.
+Preserve Node 24, Vite 6.4.6, React Router 7.18.7, the patch-package Capacitor CLI
+adapter, current lockfile/overrides and all existing CI/security gates. The old
+M3 base `0cbcef288d784fcad2044809e3719dbeeeee8c22` and its original passing tests/APK remain
+historical evidence; current-base execution must be recorded separately.
+
+Recovered M3 findings are BUG-063–068; continuation fixes are BUG-069/070 and
+the Android decision is ADR-010. Existing
+release/CI BUG-057–062 and ADR-009 keep their meanings. No remote branch or PR
+was created by this M3 continuation and no production write was made.
+
+Implemented bundled config, explicit Android build mode/metadata/CSP, private
+native HTTP+WSS session transport, identity sequencing, complete offline media
+activation/rollback, offline landing entry, WebSocket credential/origin fixes,
+signing/version gates, debug package separation, APK inspection and a debug-only
+Android CI job. Existing server-issued quiz attempts and exact submission retry
+behavior remain intact. Optional WebGL/WASM capabilities now fall back to 2D.
+The continuation adds a separate anonymous native public-image method with exact
+origin/path rules, no cookies/auth/caller headers, no redirects, a 5 MiB decoded
+limit and a 20-second deadline. This Android path does not require production
+CORS changes; browser cross-origin downloads still do.
+
+Read [M3_ANDROID_REBUILD.md](docs/06-deployment/M3_ANDROID_REBUILD.md) for complete
+commands, architecture comparison, signing and device matrix. Read
+[ADR-010](docs/07-project-history/decisions/ADR-010-bundled-android-native-session.md)
+for the decision, and [TEST_RESULTS](docs/05-testing/TEST_RESULTS.md) for executed
+evidence, including the final build status. Signing/package inspection passed;
+this session does not establish device, Keystore runtime or production acceptance.
+
+The owner clarified that **no production APK has ever been distributed**. The
+initial identity has now been generated and retained separately as
+`KwizBox_Android_Release_2026.p12`, alias `kwizbox-release-2026`; the public
+certificate pin is in the M3 guide. **Reuse it; do not generate another key.**
+The first candidate is versionCode `1`, previous `0`, versionName `1.0.0`.
+The encrypted key and separate password record stay outside source/APK archives.
+The initial signed build and package/certificate inspection passed;
+previous-install upgrade testing is N/A for this first release. Future updates
+must preserve this identity and use a larger verified versionCode.
+
+Next steps: use a healthy authorized Android test device for the compiled
+instrumentation and manual matrix; preserve the current source/artifact receipts.
+Keep private recovery material out of source/APK archives. Do not
+enable generic cookie patches, weaken SameSite, add token query parameters, or
+restore legacy unbound quiz submissions. Backend deployment remains outside
+this task. Read-only `lever.svg` at 13:24 UTC was 200/valid SVG without native-
+origin CORS; this is compatible with the anonymous native GET and is not a
+reason to require a production change for offline image downloads.
+
+Final fresh passes: Node 45, browser fixtures 22, Android bundle 21 (6 fallback /
+8 real 3D / 7 forced WASM denial), native JVM 35, Rust 38, real Rust/browser 4,
+APK-inspector regressions 5 and Actionlint/ShellCheck. Final Android sync and
+debug/release/androidTest builds passed; lint for each main build had 0 errors /
+14 warnings. Both package inspections and four signing rejection cases passed.
+BUG-069 fixes the decorative mascot pointer-manager lifecycle; BUG-070 resolves
+the actual manifest backup-resource ID after release shrinking, with five
+regressions. Their repaired output is in the final APKs.
+
+Primary file: `KwizBox_M3_Release_Candidate_1.0.0.apk`, `com.kwizbox.app`, code 1 /
+name 1.0.0, 5,960,182 bytes, SHA-256
+`6b8278e8dbda13d2f2ec4b8b0716115b5cd190cc3c16cef6a402dcfd83db9734`.
+The bundle also includes `KwizBox_M3_Debug_Current.apk` and
+`KwizBox_M3_Debug_Instrumentation.apk`.
+
+The emulator was stopped after the initial Package Manager broken pipe and a
+180-second non-streaming install timeout. Final diagnostics lacked Package
+Manager, WebView update and system_server. There is no positive installation
+evidence: **zero instrumentation/UI tests ran**, although eight instrumentation
+tests compiled. This is an environment failure before app execution, not an app
+runtime defect diagnosis. Physical-device and actual offline force-stop/session
+acceptance remain unverified; the prepared UI harness was never enqueued.
+
+## Earlier CI/security session — 2026-12-13 (now merged as PR #5)
+
+The following run chronology is retained. PR #5 subsequently merged as
+`291453e016211f51b23cf7406915592e87cc322a`; it is the current M3 starting point.
 
 - Owner instruction: “I mean use what you write to fix everything.” Implement the earlier CI proposal against current source, rather than returning another archive.
 - Starting main was `0cbcef288d784fcad2044809e3719dbeeeee8c22`; working branch is `fix/rust-ci-hardening-2026-12-13`. The old package targeted `ae0c9aa` and must not overwrite the newer PR #4 coverage or restore an unused production-seed COPY.

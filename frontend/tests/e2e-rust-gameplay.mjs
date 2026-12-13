@@ -15,9 +15,10 @@ import { expect } from '@playwright/test'
 
 const frontend = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const repository = resolve(frontend, '..')
+const frontendDist = resolve(process.env.KWIZBOX_FRONTEND_DIST || join(frontend, 'dist'))
 const binary = resolve(process.env.KWIZBOX_RUST_BINARY || join(repository, 'backend-rust/target/debug/kwizbox-backend'))
 await access(binary)
-await access(join(frontend, 'dist/index.html'))
+await access(join(frontendDist, 'index.html'))
 const temporary = await mkdtemp(join(tmpdir(), 'kwizbox-rust-browser-'))
 const database = join(temporary, 'isolated.sqlite')
 let server
@@ -51,7 +52,7 @@ db.close()
   const base = `http://127.0.0.1:${port}`
   const runtimeEnv = { ...process.env, PORT: String(port), DATABASE_URL: `sqlite://${database}`,
       JWT_SECRET: 'isolated-browser-test-secret-not-a-production-key',
-      ALLOWED_ORIGINS: base, FRONTEND_DIST: join(frontend, 'dist'),
+      ALLOWED_ORIGINS: base, FRONTEND_DIST: frontendDist,
       STATIC_QUESTIONS_DIR: join(temporary, 'media'), ENABLE_FOREIGN_KEYS: 'true',
       REQUEST_TIMEOUT_SECS: '15', RUST_LOG: 'warn' }
   // Verify the actual implicit lifetime, regardless of the caller's settings.

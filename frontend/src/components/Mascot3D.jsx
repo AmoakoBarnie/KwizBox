@@ -37,6 +37,12 @@ const CAMERA_FOV = 35
 const MODEL_FACING = -Math.PI / 2
 const FILL_RATIO = 0.82 // fraction of the vertical FOV the model should occupy
 
+// These aria-hidden mascots have no pointer interactions. Do not attach R3F's
+// DOM event manager: its delayed renderer commit can otherwise connect to a
+// cleared Canvas ref after a route or display-style change unmounts the canvas.
+// Rendering and animation remain active; only unused hit testing is omitted.
+const decorativeEvents = () => ({ enabled: false, priority: 0 })
+
 function FramedModel({ path, state, walking, onReady, onAction, fill = FILL_RATIO }) {
   const root = useRef()
   const model = useGLTF(path, undefined, (loader) => {
@@ -132,6 +138,7 @@ export default function Mascot3D({
     <div className="mascot-3d" data-anim={anim || undefined} data-model={modelGender}
          style={{ width: displaySize, height: displaySize }} aria-hidden="true">
       <Canvas
+        events={decorativeEvents}
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
         camera={{ fov: 28, position: [7, 2, 0] }}

@@ -21,7 +21,7 @@ test('recovery awaits unregister, preserves quiz parameters, and keeps offline m
   const location = { href: 'https://example.test/quiz?challenge=ABCDEF&topic=Fractions#review', replace(url) { replaced = url; events.push('navigate') } }
   const context = vm.createContext({
     navigator: { serviceWorker: { controller: {}, getRegistrations: async () => [{ unregister: async () => { await Promise.resolve(); events.push('unregister') } }] } },
-    caches: { keys: async () => ['workbox-precache-v1', 'kwizbox-offline-media'], delete: async key => { events.push(key); return true } },
+    caches: { keys: async () => ['workbox-precache-v1', 'kwizbox-offline-media', 'kwizbox-offline-media-generation'], delete: async key => { events.push(key); return true } },
     window: { location }, URL, Date: { now: () => 1234 },
   })
   new vm.Script(script).runInContext(context)
@@ -35,6 +35,7 @@ test('recovery awaits unregister, preserves quiz parameters, and keeps offline m
   assert.ok(events.indexOf('unregister') < events.indexOf('navigate'))
   assert.ok(events.includes('workbox-precache-v1'))
   assert.ok(!events.includes('kwizbox-offline-media'))
+  assert.ok(!events.includes('kwizbox-offline-media-generation'))
 })
 
 test('a failed worker cleanup does not enter a reload loop', async () => {

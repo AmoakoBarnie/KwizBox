@@ -1,5 +1,31 @@
 # API_DOCUMENTATION.md
 
+## 2026-12-13 — M3 native transport compatibility
+
+Android retains existing Rust HTTP bodies/paths. Its bridge keeps the issued
+HttpOnly cookie private and exposes normal JSON/status plus approved headers,
+including `X-Quiz-Attempt-Id`. Browser clients keep their cookie flow. Native
+transitions cancel stale work and writes are not automatically replayed;
+ambiguous normal submits must retry the original attempt and exact payload.
+
+The JavaScript-to-native plugin also exposes `getPublicMedia({id, url})` for
+anonymous public question images. This is a local bridge operation, not a new
+Rust endpoint. It accepts only the compiled HTTPS origin and restricted
+`/media/questions/` image paths, never caller headers/body/method, query tokens
+or redirects. Its isolated no-cookie/no-auth client returns only
+`{status: 200, headers: {'content-type': ..., 'content-length': ...}, base64: ...}`.
+MIME, nonempty decoded length (at most 5 MiB), 20-second timeout and concurrency
+bounds are enforced before return; JavaScript repeats type/length/base64 checks
+and the offline pipeline decodes the image before activation. Native downloads
+do not require CORS. Browser cross-origin fetch retains omit/cors/error behavior.
+
+New WSS handshakes validate the same current credential/account state as HTTP
+and check actual Origin against `ALLOWED_ORIGINS`. Invalid-session or cookie-less
+guests keep sanitized display labels; these are not identity proof. Native
+clients can omit Origin, which grants no additional authority. The relay is
+display-only. This is source state, not a deployed-API claim; see the
+[M3 guide](../06-deployment/M3_ANDROID_REBUILD.md).
+
 > Part of `docs/02-architecture/`. Updated 2026-12-13 from the Rust source for
 > the gameplay repair. This is an implementation reference for the candidate
 > revision, not evidence that it has been deployed or passed remote CI. The

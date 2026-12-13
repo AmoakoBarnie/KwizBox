@@ -116,3 +116,102 @@
 - A bounded local probe reproduced a cancelled duel departure broadcast and a surviving socket blocked waiting for it. Added two deterministic regression cases; both failed against old code and both passed after the fix. The complete suite passed 21/21 in 2.83 seconds using the exact new CI timeout/diagnostic invocation.
 - BUG-062 shields only final left/presence notifications with a one-second deadline after synchronous room removal, and preserves cancellation propagation. Declared already-resolved AnyIO 4.16.0 directly. Independent review found no blocker.
 - Added verbose pytest names, a 30-second faulthandler dump and a 120-second process deadline with 10-second kill grace. No test was skipped, retried or weakened to obtain success. The updated candidate still requires every GitHub job before merge; production remains the separately recorded v10 release.
+
+## 2026-12-13 — M3 Android implementation, local review only
+
+Owner asked for a current-repository M3 rebuild guide after the Rust cutover,
+then instructed implementation. Deployment and publication remain excluded.
+Checked current main/branches/PRs/releases and Android history; based work on
+0cbcef288d784fcad2044809e3719dbeeeee8c22 in feat/m3-android-rebuild, preserving
+newer gameplay/auth fixes. Implemented bundled configuration, private native
+HTTP/WSS sessions, validated offline media activation, session sequencing,
+actual WS origin/identity checks, signing/version gates, a separate debug app,
+APK checks and a debug-only CI definition. No remote write or production change.
+
+Commands, source map, architecture comparison, secure signing and device matrix
+are in docs/06-deployment/M3_ANDROID_REBUILD.md. Actual executed outcomes and
+final APK status are in docs/05-testing/TEST_RESULTS.md. Existing signing key,
+prior APK/version evidence, physical-device tests, release R8 testing and deployed
+backend/media-CORS acceptance remain required. The CI definition is local and
+has not been run on GitHub in this task.
+
+
+## 2026-12-13 — continue M3 on the newer main without replacing CI/security work
+
+- Recovered the prior local M3 bundle and applied its patch with a three-way
+  merge in a separate `feat/m3-android-rebuild-continued` checkout based on
+  `291453e016211f51b23cf7406915592e87cc322a`, the merged PR #5 CI/security changes.
+- Reconciled current-main and original-M3 documentation streams, preserving the
+  complete v10 release record and original test counts/APK checksum as history.
+  Current Node 24, Vite 6.4.6, React Router 7.18.7 and Capacitor CLI security
+  adapter requirements are part of the continuation instructions.
+- Retained release/CI BUG-057–062 and ADR-009; allocated M3 BUG-063–068 and
+  ADR-010 to remove collisions. Updated only the M3 references.
+- The reconciliation entry does not assert a new build, test pass, signed APK
+  or device result. Those need fresh recorded execution on the combined tree.
+  No push, deployment, publication or production operation was performed by
+  this M3 continuation.
+
+## 2026-12-13 — native public-media path and initial APK identity
+
+- The continuation's read-only real-image check at 13:24 UTC returned valid SVG
+  without native-origin CORS. Added a separate anonymous native GET for exact
+  approved question-image URLs, with no cookies/auth/caller headers/redirects
+  and strict MIME, decoded-size, timeout and concurrency bounds. Browser
+  cross-origin fetch retains its CORS requirement; Android image downloads do
+  not require a production CORS deployment. Current-base test execution is
+  tracked separately from this source/design record.
+- The owner confirmed no production APK had ever been distributed. This
+  supersedes the earlier unverified existing-release-key assumption: establish
+  the first release identity, versionCode 1 / previous 0 / versionName 1.0.0,
+  with an encrypted keystore outside Git, durable private backup and separately
+  protected password record. Keep certificate/version validation unchanged.
+- Updated the guide with initial key creation/backup/signing commands and a
+  separate future-update procedure; prior-install upgrade is N/A for this first
+  release. Initial signing, emulator and device results remain pending until
+  recorded. Private recovery material must not enter the source/APK bundle.
+- No publication, deployment or production data operation is authorized by
+  this clarification or performed by this documentation update.
+
+## 2026-12-13 — retain the initial signing identity and fresh rendering evidence
+
+- Generated and retained the authorized initial production identity outside Git
+  and the normal source/APK bundle: `KwizBox_Android_Release_2026.p12`, alias
+  `kwizbox-release-2026`. Its public certificate pin is recorded in the guide;
+  password recovery is stored separately. Updated next actions to reuse this
+  identity, never regenerate it. Signed-candidate execution remains pending at
+  this checkpoint and versionCode 1 / previous 0 / versionName 1.0.0 is retained.
+- Fresh Node 45, browser fixtures 22, bundled-2D six and workflow lint checks
+  passed. The bundled-3D run initially reproduced an R3F pointer-manager access
+  to a cleared DOM ref during unmount under the newer dependencies.
+- Repaired that new BUG-069 by disabling pointer events for the decorative
+  mascot; retained rendering/decoding/animation. The corrected Android bundle
+  passed eight WebGL browser checks with a new rapid style-remount regression.
+  This result requires final native sync/rebuild and does not establish device
+  acceptance. No deployment, publication or production data write occurred.
+
+## 2026-12-13 — final M3 build/signature handoff; emulator acceptance blocked
+
+- Completed fresh continuation checks: Node 45, browser fixtures 22, Android
+  bundle 21 (6/8/7), native JVM 35, Rust 38, real Rust/browser 4, APK-inspector
+  regressions 5 and workflow lint. Final debug, signed release and androidTest
+  APKs build; debug/release lint each has 0 errors / 14 warnings; both package
+  inspections and all four expected signing rejection cases pass.
+- Fixed BUG-070 discovered in actual release inspection: follow the manifest's
+  compiled backup-rule resource ID after shrinking and verify all configurations,
+  retaining fail-closed path/value checks. The final APKs include this verifier
+  correction and BUG-069's tested decorative-mascot lifecycle fix.
+- Primary signed candidate: `KwizBox_M3_Release_Candidate_1.0.0.apk`, package
+  `com.kwizbox.app`, versionCode 1 / versionName 1.0.0, 5,960,182 bytes, SHA-256
+  `6b8278e8dbda13d2f2ec4b8b0716115b5cd190cc3c16cef6a402dcfd83db9734`.
+  Current debug and instrumentation APKs are separate review artifacts. The
+  initial signing identity is privately backed up and must be reused.
+- The bounded emulator attempt failed before positive installation evidence:
+  first a Package Manager broken pipe, then a 180-second non-streaming install
+  timeout; final framework services/system_server were absent. The emulator was
+  stopped. No instrumentation or UI test ran; eight instrumentation cases only
+  compiled. The prepared UI harness was not enqueued. Physical-device and
+  Android runtime acceptance remain open; no app runtime defect was established.
+- Updated the guide, current status/handoff, bug tracker and dated evidence.
+  Current main remains `291453e`; this task made no push, deployment, publication
+  or production data write. Preserve the separate v10 release history.

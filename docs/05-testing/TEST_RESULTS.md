@@ -1060,3 +1060,218 @@ an advisory exception. The workflow emits individual test names and a stack
 dump after 30 seconds, and fails a process that exceeds 120 seconds plus its
 10-second termination grace. The stalled run is not a successful pipeline;
 the follow-up must pass every required job before merge.
+
+## 2026-12-13 — original M3 Android implementation verification (historical)
+
+**Scope correction for the continuation:** these passes and the APK identity
+below belong to the original M3 tree on `0cbcef288d784fcad2044809e3719dbeeeee8c22`.
+They were recovered with that implementation and are not tests of current main
+`291453e016211f51b23cf7406915592e87cc322a` or the newly reconciled dependency tree.
+
+Source base: `0cbcef288d784fcad2044809e3719dbeeeee8c22`; local branch
+`feat/m3-android-rebuild`. Current main/branches/PRs/releases and Android-path
+history were checked before changes. No source push, remote CI run, deployment,
+publication or authenticated production request occurred.
+
+| Check | Executed outcome |
+|---|---|
+| `npm ci`, website build and Android-mode build | Passed with repository lockfile; Node 24.24.0/npm 11.21.3. Vite emitted its existing large-chunk warning. |
+| `node --test tests/*.test.js` | 35/35 passed. Includes configuration rejection, native facade/status/abort/socket behavior, identity serialization, scoring and transactional offline media failure cases. |
+| `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium node tests/run-gameplay-browser.mjs` | 22 checks passed: gameplay 7, UI/auth 9, offline 6. API traffic is fixture-only. |
+| Android built-shell browser runner | 6/6 fallback, 7/7 real WebGL 3D,7/7 forced WASM-denial checks passed. Tests serve the actual Android-mode bundle/CSP, decode local model/image data and forbid unmocked external requests. They are not APK device tests. |
+| `cargo test --locked --offline --test auth --test duel_relay --test security_parity` | 38/38 passed: auth 17, duel 7, security 14. Actual TCP handshakes cover untrusted origins and revoked/inactive/stale-epoch/admin credentials. Disposable SQLite only. Rust 1.100.1. |
+| `node tests/e2e-rust-gameplay.mjs` with the final web build and compiled current Rust binary | 4/4 passed: emitted pages/fallback, lost-response one-credit retry/progress, challenge official score, logout/reload. The runner supports a local KWIZBOX_FRONTEND_DIST so Android output remains untouched. |
+| Full ordinary Gradle debug test/assembly/lint | Passed without excluding the asset gate. JDK 17/SDK 34; `:app:testDebugUnitTest :app:assembleDebug :app:lintDebug`. |
+| Android JVM XML reports | 27 tests, 0 failures/errors/skips: NativeHttpClient 6 actual local TLS/WSS tests; SessionCookies 14; TransportPolicy 6; existing example 1. |
+| Android lint | 0 errors, 14 warnings. Remaining warnings are old-platform attribute applicability and existing unused/template/icon resources; no broad lint suppression was added. |
+| Workflow/document/static checks | New Android CI YAML parses; no upload/deploy action or release secret. Guide Bash blocks pass bash syntax checks. git diff --check passes. Remote CI definition has not run. |
+
+### Important failures found and corrected
+
+- Default Playwright browser was absent and its download unavailable; the
+  existing Chromium 158 at /tmp/chromium ran the isolated suites successfully.
+- Actual Android CSP initially rejected Meshopt WASM. The narrow permission and
+  guarded decoder probe now pass both real 3D and unavailable/blocked fallback.
+- Android lint first reported seven API 23 Keystore errors in the guarded helper;
+  a RequiresApi(M) annotation documents the existing guarded runtime boundary.
+- A newer backup-rule example used device_* domains rejected by the pinned
+  AGP 8.2 lint schema. Final rules exclude all five storage domains this app uses
+  for cloud/transfer, with fullBackupContent=false. Source has no device-protected
+  storage/direct-boot usage; adding that later requires reviewing backup rules.
+- Early native-only compilation temporarily excluded asset validation while web
+  tests used dist. The final ordinary build did not exclude it and supersedes
+  that limited result.
+
+### Evidence boundaries
+
+No attached device was present (`adb devices -l` returned none). Actual Android
+Keystore persistence, API 22 execution, WebView lifecycle, airplane-mode force
+stop, release R8 behavior and a previous-install upgrade remain untested. No
+production release key/certificate/version evidence was provided; a debug
+certificate is not a replacement. Source CORS/WS changes are not deployed.
+
+A read-only live GET /health with Origin: https://localhost returned 200 without
+Access-Control-Allow-Origin; it exposed attempt headers but no commit identity.
+That proves the observed origin gap, not a particular deployed image or full
+contract. Public-media/runtime compatibility remains a release gate.
+
+See ../06-deployment/M3_ANDROID_REBUILD.md for commands and device/signing matrix.
+The final APK checksum, packaged-configuration/signature receipt and release
+negative tests are recorded in the artifact handoff and checkpoint below.
+
+### Original M3 artifact checkpoint — 2026-12-13 (historical)
+
+Final ordinary Gradle build completed successfully in 41s; the asset gate was
+not excluded. Final native XML: 27 tests, 0 failures/errors/skips. Lint: 0 errors,
+14 warnings (2 older-platform attributes, 7 unused resources, 2 monochrome icons,
+3 splash/icon notices). Final APK inspection verified actual compiled manifest
+backup/cleartext flags and cloud/transfer rules, bundled mode/config/assets,
+absence of JS source maps, zip alignment and valid single-signer signature.
+
+- Review APK: `KwizBox_M3_Debug.apk` (source output `frontend/android/app/build/outputs/apk/debug/app-debug.apk`).
+- Application ID: `com.kwizbox.app.debug`; versionCode `1`; versionName `1.0-m3-dev-debug`.
+- Bytes: 9,377,621. SHA-256: `9de1dc7e9bba052201669e3a27472df115339ec73a8e6eea896e44bd08d15108`.
+- Debug certificate SHA-256: `07a7b09e5f1472cb4ecfd9e6ee28d1707dc193dfe4d20375b52321d794b88990` (public certificate only; private debug key excluded from deliverables).
+- `:app:assembleRelease` without required signing inputs: expected exit 1, missing-input validation.
+- Release validation with the actual debug keystore, its matching certificate fingerprint and valid increasing version inputs: expected exit 1, debug key explicitly rejected.
+- No release APK was produced.
+
+Build/verification logs and receipt accompany the downloadable implementation
+bundle. Generated APKs, SDK/JDK caches, private keys and machine-local paths are
+not added to Git. All repository source changes remain local for review; no
+push, publication or deployment was performed.
+
+
+## 2026-12-13 — historical M3 recovery checkpoint (execution was pending)
+
+The recovered M3 patch was applied with a three-way merge in a separate
+`feat/m3-android-rebuild-continued` checkout based on
+`291453e016211f51b23cf7406915592e87cc322a` (PR #5 merged). Current CI/dependency source,
+Node 24, Vite 6.4.6, React Router 7.18.7 and the patch-package Capacitor CLI
+adapter are retained. Both the completed v10 release record and the original
+M3 evidence above remain intact.
+
+Documentation collisions are reconciled: current release/CI BUG-057–062 and
+ADR-009 retain their meanings; M3 uses BUG-063–068 and ADR-010. Documentation
+reconciliation is not a rebuild result. **New frontend/native/Rust tests, APK
+hash/signature inspection and device tests have not been certified by this
+entry.** Append actual current-base results when the responsible runner reports
+them; do not reuse the original APK checksum as the new artifact identity.
+
+This M3 continuation has not deployed, published or changed production data.
+The separate v10 deployment from source `8fe10643` is already recorded above.
+
+
+Documentation-only reconciliation checks in the continued checkout passed:
+10 M3 guide Bash blocks passed `bash -n` without execution; BUG-057 through
+BUG-068 each have exactly one canonical bug-table row; Markdown contains no
+merge markers or old Android ADR-009 path references. These checks do not
+certify application or APK behavior.
+
+### Historical intermediate observations and pending checks
+
+- Read-only actual public media at **2026-12-13 13:24 UTC**:
+  `/media/questions/lever.svg` returned 200 and valid SVG. The response omitted
+  the allow-origin grant for `https://localhost`; the web origin was allowed.
+  This confirms the browser CORS distinction, not native image/cache acceptance.
+- The continued source includes the new anonymous native image operation and
+  JS binary adapter; source inspection confirmed its exact-origin/path,
+  no-cookie/auth/redirect, MIME/5 MiB/20-second and concurrency constraints.
+  Fresh native/JS regression results must be appended after execution.
+- The owner confirmed there is **no previous distributed production APK**.
+  Initial signing will use a newly protected release identity, versionCode 1,
+  previous versionCode 0 and versionName 1.0.0. Initial signed build, certificate
+  inspection, private backup recovery and R8/device tests are pending at this
+  documentation checkpoint. The previous-install upgrade test is N/A for this
+  first release, not a failed or skipped required update test.
+- A bounded software Android 11 / API 30 emulator attempt is planned/running;
+  its outcome must be recorded separately. Physical-device acceptance remains
+  unavailable. No deployment or publication was performed.
+
+After the native-media/first-release documentation update, all **13** current
+guide Bash blocks passed `bash -n` without command execution. `git diff --check`
+for Markdown passed; BUG-057–068 still each have one canonical row, and active
+M3 docs contain no merge markers or stale Android ADR-009 references. These are
+documentation checks only, not execution of the signing or backup procedures.
+
+### Historical intermediate continuation checkpoint — superseded by final results below
+
+The following new results were reported by the responsible continuation runners
+on the reconciled `291453e`-based tree. They supersede only the matching pending
+items above; original implementation results remain historical.
+
+| Check | Actual result and scope |
+|---|---|
+| Frontend Node tests | 45 passed, including the new anonymous native-media facade checks. |
+| Browser fixtures | 22 passed. |
+| Android-mode bundle, 2D | 6 passed. |
+| Android-mode bundle, first working-3D run | Failed: R3F default pointer event manager attempted `addEventListener` after the route/style DOM ref was cleared. Captured reproduction in `android-bundle-3d-stack.log`; not counted as a pass. |
+| Android-mode build and corrected working-3D run | Build passed; browser suite 8/8 after disabling only the decorative mascot's pointer manager. Includes rapid style unmount/remount, GLB animation, no uncaught errors and no unmocked requests. Receipt: `android-bundle-3d-fixed.log`. BUG-069. |
+| Workflow validation | Actionlint 1.7.12 and ShellCheck 0.12.0 passed. |
+| Initial signing identity | Generated and persisted outside the implementation bundle. `KwizBox_Android_Release_2026.p12`, alias `kwizbox-release-2026`, PKCS12, RSA 4096, SHA256withRSA, 10,000-day validity. Public certificate SHA-256: `2d121be3ea8c106c740a86f0f63395a0a112f5f36948a4759ced0e708c386464`. Password retained separately and not recorded here. |
+| Remaining gates at this earlier checkpoint — superseded below | Fresh forced-WASM-denial result, final native tests/sync/APK rebuild, signed candidate inspection and instrumentation/device results were pending then. Eight instrumentation cases in source were not execution evidence. The final checkpoint below records subsequent passes and the blocked device attempt. |
+
+The existing initial release key must be reused; do not regenerate it from the
+guide's reference-only new-project procedure. At this intermediate checkpoint,
+signed-release assembly was running and no signed-APK pass/checksum was yet
+asserted. The final record below supersedes that state and includes the corrected
+3D source. Browser bundle tests are not
+physical-device or Keystore/lifecycle acceptance. No deployment or publication.
+
+### Final continuation verification — signed candidate; device execution blocked
+
+This final checkpoint supersedes the pending current-base items above while
+preserving their chronology and the original M3 history. The source is current
+main `291453e016211f51b23cf7406915592e87cc322a` plus the local M3 diff; the final
+main recheck still matched that base. No push, deployment or publication occurred.
+
+| Fresh check | Actual result |
+|---|---|
+| Frontend Node | 45/45 passed. |
+| Browser fixtures | 22 passed. |
+| Actual Android bundle | 21 passed: 6 fallback, 8 real 3D and 7 forced WASM denial. Isolated API fixtures; not device evidence. |
+| Native JVM | 35 passed. |
+| Rust auth / duel relay / security parity | 38 passed (17 + 7 + 14), no failures/ignored/filtered. |
+| Built web app with real Rust/SQLite | 4 passed against disposable local data. |
+| APK-inspector Python regressions | 5 passed: `python3 -m unittest discover -s scripts/tests -p 'test_verify_apk.py' -v`. |
+| Final Android build | Debug, signed release and `:app:assembleDebugAndroidTest` succeeded after final sync. |
+| Lint and package inspection | Debug/release each: 0 errors / 14 warnings. Both actual APKs passed the corrected inspector, including alignment, certificate, package/version, compiled backup resource, config/assets and release non-debuggable checks. |
+| Fresh release rejection guards | Four passed: missing inputs, wrong certificate, non-increasing versionCode and Android debug key each returned nonzero with the expected rejection. Receipt `release-guard-results.json`. |
+| Workflow checks | Actionlint 1.7.12 / ShellCheck 0.12.0 passed locally; no new hosted run claimed. |
+
+BUG-070 was found by the real release inspection: resource shrinking renamed
+the compiled backup XML. The inspector now resolves the manifest resource ID,
+checks every compiled configuration, and rejects unresolved/non-XML/unsafe paths.
+The five regressions include a source-filename decoy and multiple configurations;
+the security checks and resource shrinking remain enabled. The final APKs also
+include BUG-069's corrected 3D lifecycle behavior.
+
+| Current delivered artifact | Identity | Bytes | SHA-256 |
+|---|---|---:|---|
+| `KwizBox_M3_Release_Candidate_1.0.0.apk` | `com.kwizbox.app`, code 1, name 1.0.0 | 5,960,182 | `6b8278e8dbda13d2f2ec4b8b0716115b5cd190cc3c16cef6a402dcfd83db9734` |
+| `KwizBox_M3_Debug_Current.apk` | `com.kwizbox.app.debug`, code 1, name 1.0.0-debug | 9,389,694 | `9c7e15d99bccdb1ac83134779714bc5280173c4f05987b570438854043dde184` |
+
+Release certificate SHA-256 is
+`2d121be3ea8c106c740a86f0f63395a0a112f5f36948a4759ced0e708c386464`;
+current debug certificate is
+`515d9d3d754f9a8cdf0dd875d59550971f81dd1db897e9a5e4dd94c0628c90bd`.
+The initial production key is created and privately backed up, with its password
+separate. Reuse it; never regenerate it for this candidate or future updates.
+`KwizBox_M3_Debug_Instrumentation.apk` contains the eight compiled default cases
+and supports the documented separate write/force-stop/read persistence phases.
+
+**Device execution did not run.** The API 30 software emulator reported boot
+completion but streamed installation failed with a Package Manager broken pipe.
+After bounded framework recovery, `adb install --no-streaming` timed out after
+180 seconds. Final diagnostics lacked package/WebView update services and
+system_server. There is no positive installation evidence; the emulator was
+stopped. Zero instrumentation or UI/bridge/offline device tests executed.
+Eight compiled test cases are not eight passes. The prepared UI harness passed
+syntax/read-only review but was never enqueued. This is an environment failure
+before application execution, not a demonstrated app runtime defect.
+
+The device execution summary and failed-install receipts preserve that boundary.
+Physical-device, real native media download, account/socket lifecycle, Keystore
+runtime and genuine offline force-stop acceptance remain open. A prior-install
+production upgrade is N/A for this confirmed first release. No live account or
+production gameplay write was made by this M3 task.

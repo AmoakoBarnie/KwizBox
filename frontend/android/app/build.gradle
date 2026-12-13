@@ -1,5 +1,109 @@
 apply plugin: 'com.android.application'
 
+// The native bridge never accepts a caller-selected host. A backend-origin change
+// is a reviewed source change, independent of the browser's VITE_API_URL.
+def approvedApiOrigin = 'https://kwizbox-gh.fly.dev'
+def releaseEnvironment = [
+    'KWIZBOX_KEYSTORE_PATH', 'KWIZBOX_KEYSTORE_PASSWORD',
+    'KWIZBOX_KEY_ALIAS', 'KWIZBOX_KEY_PASSWORD',
+    'KWIZBOX_EXPECTED_CERT_SHA256', 'KWIZBOX_VERSION_CODE',
+    'KWIZBOX_VERSION_NAME', 'KWIZBOX_PREVIOUS_VERSION_CODE'
+].collectEntries { name -> [(name): System.getenv(name)] }
+def requestedVersionCode = releaseEnvironment.KWIZBOX_VERSION_CODE ?: '1'
+if (!(requestedVersionCode ==~ /[1-9][0-9]*/) ||
+        requestedVersionCode.toBigInteger() > 2100000000) {
+    throw new GradleException('KWIZBOX_VERSION_CODE must be an integer from 1 to 2100000000')
+}
+
+def verifyBundledAndroidAssets = tasks.register('verifyBundledAndroidAssets') {
+    group = 'verification'
+    description = 'Refuse remote or stale non-Android web assets before building the native app.'
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        def configFile = file('src/main/assets/capacitor.config.json')
+        def metadataFile = file('src/main/assets/public/kwizbox-build.json')
+        def indexFile = file('src/main/assets/public/index.html')
+        if (!configFile.isFile() || !metadataFile.isFile() || !indexFile.isFile()) {
+            throw new GradleException('Android assets are missing; run npm run android:sync from frontend first')
+        }
+        def config = parser.parse(configFile)
+        def source = parser.parse(file('../../capacitor.config.json'))
+        def metadata = parser.parse(metadataFile)
+        if (config != source || config.appId != 'com.kwizbox.app' || config.webDir != 'dist' ||
+                config.server != [hostname: 'localhost', androidScheme: 'https', cleartext: false] ||
+                config.loggingBehavior != 'none' ||
+                (config.android?.loggingBehavior == null ? 'none' : config.android.loggingBehavior) != 'none' ||
+                config.android?.allowMixedContent == true ||
+                config.plugins?.CapacitorHttp?.enabled != false ||
+                config.plugins?.CapacitorCookies?.enabled != false) {
+            throw new GradleException('Unsafe or stale bundled configuration; review capacitor.config.json and run npm run android:sync')
+        }
+        if (metadata.schemaVersion != 1 || metadata.platform != 'android' || metadata.apiOrigin != approvedApiOrigin) {
+            throw new GradleException('Bundled assets were not built in Android mode for the native approved API origin')
+        }
+        if (!indexFile.text.contains('Content-Security-Policy')) {
+            throw new GradleException('Bundled Android index is missing its Content Security Policy')
+        }
+    }
+}
+
+def validateKwizboxRelease = tasks.register('validateKwizboxRelease') {
+    group = 'verification'
+    description = 'Verify the existing release identity and monotonic version without exposing secrets.'
+    doLast {
+        def missing = releaseEnvironment.findAll { name, value -> !value }.keySet()
+        if (!missing.isEmpty()) {
+            throw new GradleException('Release requires: ' + missing.join(', '))
+        }
+        if (!(releaseEnvironment.KWIZBOX_VERSION_NAME ==~ /[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}/)) {
+            throw new GradleException('KWIZBOX_VERSION_NAME must be a short visible version label without whitespace')
+        }
+        def previous = releaseEnvironment.KWIZBOX_PREVIOUS_VERSION_CODE
+        if (!(previous ==~ /[0-9]+/) ||
+                requestedVersionCode.toBigInteger() <= previous.toBigInteger()) {
+            throw new GradleException('Release versionCode must exceed the verified previous APK versionCode')
+        }
+        def expected = releaseEnvironment.KWIZBOX_EXPECTED_CERT_SHA256.replace(':', '').toLowerCase(Locale.ROOT)
+        if (!(expected ==~ /[a-f0-9]{64}/)) {
+            throw new GradleException('KWIZBOX_EXPECTED_CERT_SHA256 must be the verified existing signing-certificate SHA-256')
+        }
+        def keystore = new File(releaseEnvironment.KWIZBOX_KEYSTORE_PATH)
+        if (!keystore.isAbsolute() || !keystore.isFile()) {
+            throw new GradleException('KWIZBOX_KEYSTORE_PATH must be an absolute path to an existing private keystore')
+        }
+        def repository = rootProject.projectDir.parentFile.parentFile.canonicalFile.toPath()
+        if (keystore.canonicalFile.toPath().startsWith(repository)) {
+            throw new GradleException('Keep the release keystore outside the repository')
+        }
+        char[] password = releaseEnvironment.KWIZBOX_KEYSTORE_PASSWORD.toCharArray()
+        try {
+            def keyStore = java.security.KeyStore.getInstance(keystore, password)
+            def alias = releaseEnvironment.KWIZBOX_KEY_ALIAS
+            if (alias.equalsIgnoreCase('androiddebugkey')) {
+                throw new GradleException('The Android debug key cannot sign a release')
+            }
+            if (!keyStore.isKeyEntry(alias)) {
+                throw new GradleException('The configured release alias is not a private-key entry')
+            }
+            def certificate = keyStore.getCertificate(alias)
+            if (certificate.subjectX500Principal.name.toLowerCase(Locale.ROOT).contains('cn=android debug')) {
+                throw new GradleException('An Android debug certificate cannot sign a release')
+            }
+            def actual = java.security.MessageDigest.getInstance('SHA-256')
+                .digest(certificate.encoded).encodeHex().toString()
+            if (actual != expected) {
+                throw new GradleException('Release signing certificate does not match the verified existing identity')
+            }
+        } catch (GradleException e) {
+            throw e
+        } catch (Exception ignored) {
+            throw new GradleException('Unable to verify the release keystore; check its path, type, password and alias privately')
+        } finally {
+            Arrays.fill(password, (char) 0)
+        }
+    }
+}
+
 android {
     namespace "com.kwizbox.app"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,13 +111,29 @@ android {
         applicationId "com.kwizbox.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode requestedVersionCode.toInteger()
+        versionName releaseEnvironment.KWIZBOX_VERSION_NAME ?: '1.0-m3-dev'
+        buildConfigField 'String', 'KWIZBOX_API_ORIGIN', '"' + approvedApiOrigin + '"'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    signingConfigs {
+        // Android's standard debug key is deliberately separate from release.
+        // Missing release inputs must not prevent local debug builds or tests.
+        release {
+            if (releaseEnvironment.KWIZBOX_KEYSTORE_PATH) {
+                storeFile file(releaseEnvironment.KWIZBOX_KEYSTORE_PATH)
+            }
+            storePassword releaseEnvironment.KWIZBOX_KEYSTORE_PASSWORD
+            keyAlias releaseEnvironment.KWIZBOX_KEY_ALIAS
+            keyPassword releaseEnvironment.KWIZBOX_KEY_PASSWORD
         }
     }
     buildTypes {
@@ -24,37 +144,19 @@ android {
             signingConfig signingConfigs.release
         }
         debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
             signingConfig signingConfigs.debug
         }
     }
 }
 
-signingConfigs {
-    debug {
-        storeFile file('debug.keystore')
-        storePassword 'android'
-        keyAlias 'androiddebugkey'
-        keyPassword 'android'
+tasks.configureEach {
+    if (name == 'preBuild') {
+        dependsOn(verifyBundledAndroidAssets)
     }
-    release {
-        // Fail-closed: a real release keystore MUST be supplied via CI secrets.
-        // Generate it with:
-        //   keytool -genkey -v -keystore release.keystore -keyalg RSA -keysize 4096
-        //             -validity 10000 -alias release
-        // Then set KWIZBOX_KEYSTORE_PATH, KWIZBOX_KEYSTORE_PASSWORD,
-        // KWIZBOX_KEY_ALIAS, KWIZBOX_KEY_PASSWORD as env/secrets.
-        def keystorePath = System.getenv('KWIZBOX_KEYSTORE_PATH') ?: 'keystore/release.keystore'
-        def storePassword = System.getenv('KWIZBOX_KEYSTORE_PASSWORD')
-        def keyAlias = System.getenv('KWIZBOX_KEY_ALIAS')
-        def keyPassword = System.getenv('KWIZBOX_KEY_PASSWORD')
-        if (storePassword == null || keyAlias == null || keyPassword == null) {
-            throw new GradleException(
-                'release-keystore incomplete: supply KWIZBOX_KEYSTORE_PASSWORD, KWIZBOX_KEY_ALIAS and KWIZBOX_KEY_PASSWORD')
-        }
-        storeFile file(keystorePath)
-        storePassword storePassword
-        keyAlias keyAlias
-        keyPassword keyPassword
+    if (name == 'preReleaseBuild' || name == 'validateSigningRelease') {
+        dependsOn(validateKwizboxRelease)
     }
 }
 
@@ -70,7 +172,10 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     testImplementation "junit:junit:$junitVersion"
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    testImplementation 'com.squareup.okhttp3:okhttp-tls:4.12.0'
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')

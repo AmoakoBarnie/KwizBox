@@ -1,9 +1,31 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const android = mode === 'android'
+  const apiOrigin = 'https://kwizbox-gh.fly.dev'
+  if (android && loadEnv(mode, process.cwd(), '').VITE_API_URL !== apiOrigin) {
+    throw new Error(`Android requires VITE_API_URL=${apiOrigin}; it must match the native allowlist.`)
+  }
+  return {
   plugins: [
     react(),
+    ...(android ? [{
+      name: 'bundled-android-shell',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'kwizbox-build.json',
+          source: JSON.stringify({ schemaVersion: 1, platform: 'android', apiOrigin }) + '\n' })
+      },
+      transformIndexHtml(html) {
+        // Meshopt's bundled decoder compiles WebAssembly. Permit that narrow
+        // capability without enabling string evaluation or remote scripts.
+        const csp = `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: ${apiOrigin}; font-src 'self' data:; connect-src 'self' blob: ${apiOrigin}; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'`
+        return {
+          html: html.replace(/\s*<link\b[^>]*https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>/g, ''),
+          tags: [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: csp }, injectTo: 'head-prepend' }],
+        }
+      },
+    }] : []),
     // Service-worker generation remains disabled. Restoring offline cold-start
     // needs the separate BUG-035 cache/auth design and migration tests.
   ],
@@ -48,4 +70,5 @@ export default defineConfig({
     },
   },
   build: { outDir: 'dist' }
+  }
 })

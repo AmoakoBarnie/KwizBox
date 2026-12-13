@@ -1,5 +1,40 @@
 # SECURITY_ARCHITECTURE.md
 
+## 2026-12-13 — Android M3 security boundary, locally implemented
+
+Restricted native HTTP/WSS share a private cookie jar; user cookies never cross
+to JavaScript storage or response headers. The bridge rejects foreign origins,
+unapproved routes, cleartext, redirects and credential query parameters.
+Production uses system TLS. Writes are one-shot, including HTTP 503/Retry-After;
+cancellation still cannot undo a request already committed by the server.
+
+Identity transitions and storage errors are fenced natively; frontend identity
+mutations are serialized. API 23+ encryption uses a rotating Keystore AES-GCM
+key in backup-excluded storage; API 22 retains memory only. Unsafe cleanup fails
+visibly instead of claiming successful sign-in. Bridge logging and automatic
+HTTP/cookie patches are disabled. Built-in plugin classes remain present but
+do not hold the private session. Existing admin JavaScript Bearer storage has
+not been migrated by this work.
+
+Rust validates active/role/epoch/revocation state and real handshake Origin.
+Public guest display labels remain possible and are not identity proof.
+Already-open sockets on other clients are not continuously reauthenticated.
+Public images use a distinct native GET client with `NO_COOKIES`, no
+authenticators, no redirects, exact compiled HTTPS origin and restricted
+`/media/questions/` image paths. Callers cannot provide headers, body or method.
+Only supported image MIME types and nonempty bodies up to 5 MiB after HTTP
+decompression pass; the native deadline is 20 seconds, with two media calls
+inside the overall 16-call budget. Only type/length/status and bounded base64
+bytes reach JavaScript, which revalidates them before image decoding/staging.
+This public-media client never loads or stores a user session and needs no
+browser CORS grant. Browser cross-origin media fetch still requires exact-origin
+CORS. Neither anonymous image access nor CORS replaces API authentication.
+See [M3 guide](../06-deployment/M3_ANDROID_REBUILD.md) for evidence and remaining
+device/signing/runtime gates. The confirmed first APK establishes a new release
+identity; private keystore backup and its separately protected password stay
+outside Git and ordinary implementation/APK archives. Source changes were not
+deployed or published.
+
 > **Current-state qualification — 2026-12-13:** The historical controls below
 > describe the Python baseline. The v10 Rust release includes controls and tests
 > for active/revoked auth, cookie logout, transaction-bound quiz attempts,

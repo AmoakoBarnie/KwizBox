@@ -1,5 +1,25 @@
 # DEPENDENCY_REGISTER.md
 
+## 2026-12-13 Android M3 addition
+
+The continuation is based on `291453e016211f51b23cf7406915592e87cc322a` and preserves all
+current security-maintenance versions/adapters below. In particular, build with
+Node 24 and retain Vite 6.4.6, React Router 7.18.7 and the patch-package
+Capacitor CLI adapter; the original M3 package manifest must not replace them.
+The original M3 evidence remains historical. Fresh current-base build/test and
+signed-candidate receipts are now recorded in TEST_RESULTS and the M3 guide;
+device execution was blocked by emulator framework failure before installation.
+
+Android adds pinned `com.squareup.okhttp3:okhttp:4.12.0` for the restricted private
+HTTP/WSS session bridge. `mockwebserver:4.12.0` and `okhttp-tls:4.12.0` are test-only
+dependencies for disposable local TLS/socket integration tests. Production uses
+system TLS trust. Existing Capacitor 6.2.2, AGP 8.2.1, Gradle 8.2.1 and SDK 22/34
+baseline remains; JDK 17 is required for the build. The Gradle wrapper distribution
+checksum and wrapper JAR were verified during the original M3 build. The
+continuation's Android CI job uses Node 24 and full-SHA-pinned `setup-java` 6.3.0
+with Temurin JDK 17; the existing aggregate gate includes this job and its
+three built-shell rendering cases. See the M3 guide and [ADR-010](../07-project-history/decisions/ADR-010-bundled-android-native-session.md).
+
 > Part of `docs/04-development/`. Why each dependency exists, and the rules
 > for changing them. Versions from the lockstep files 2026-11-10.
 
