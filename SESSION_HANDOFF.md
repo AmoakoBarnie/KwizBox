@@ -2,7 +2,7 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (BUG-035 unpushed candidate; browser acceptance pending; v10 unchanged)
+> Last updated: 2026-12-13 (BUG-035 draft PR #6; first CI failed on no-pack navigation; follow-up/rerun pending; v10 unchanged)
 
 ## Read first
 
@@ -14,10 +14,18 @@
   preservation of authentication/CSP/downloaded practice/official scoring,
   and a review before push/deploy. Current main was confirmed as
   `291453e016211f51b23cf7406915592e87cc322a` at start and during final verification.
-- Isolated branch: `fix/bug-035-secure-offline-start`. Source is uncommitted;
-  no remote branch/PR/deployment or production data operation was made. The
-  patch and guide are review deliverables. **Owner approval is still required
-  for push/PR and for deployment.**
+- Isolated branch: `fix/bug-035-secure-offline-start`. The initial package was
+  prepared without remote writes. The owner subsequently approved commit,
+  push and a draft PR. Initial published head was
+  `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`, with exact reviewed tree
+  `21c1d92c1d37c51436c1e799db3c2f1164d8eb8c`, in
+  [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
+  [CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+  failed only in the new offline suite's no-pack navigation; nine other
+  independent jobs passed and the aggregate failed. It tested synthetic merge
+  `15fb1c3b5bd411912722c1645d0f404575c5d160`, whose tree matched the reviewed head.
+  **Merge and deployment remain unauthorized.** No production data operation
+  or deployment was performed.
 - Vite emits an integrity-pinned public shell; React registers instead of
   unregistering workers; Rust serves unchanged build bytes rather than fake
   PWA responses/worker-removal injection. Keep the generated worker and Rust
@@ -35,11 +43,20 @@
   formatting/syntax and diff checks. The full historical 169-test/hosted passes
   belong to previous work; do not attribute them to this candidate.
 - Browser suites are authored, syntax checked and wired into CI, but no browser
-  assertion executed: Chromium's installed wrapper lacks its executable and
+  assertion executed locally: Chromium's installed wrapper lacks its executable and
   standard Playwright download returned HTTP 403. Docker is unavailable too.
-  Report these as pending, not passed, and do not weaken gates to compensate.
-- Next: inspect the review patch, get the owner's explicit push/PR approval,
-  then run all required CI gates on the exact candidate commit. Do not close
+- Hosted evidence now exists: 173 Rust tests plus format/Clippy, existing real
+  Rust browser 4/4, frontend 42 Node/two 7/7 mocked suites, auth-race 7/7,
+  verifier 9/9 and seven actual-image verification groups passed. The new
+  offline suite passed core restart/repair/security/scoring/update scenarios,
+  then failed no-pack recovery (`/play` versus `/choose-quiz`); legacy migration
+  was not reached. The follow-up changes only the offline recovery target to
+  `/choose-quiz`, preserving online `/play`; keep the existing assertion.
+- Next: publish the reviewed follow-up and require all CI gates on that exact
+  candidate. Initial artifact `16676419620` is from the failed aggregate run
+  and is not a releasable candidate. Publication approval is
+  already granted; do not request it again. Do not merge or deploy without
+  separate explicit owner approval, and do not close
   BUG-035 until real browser shutdown/restart, migration/repair and auth-race
   checks pass. Test target devices before claiming Android/iOS support.
 - Exact application/test commands, acceptance cases and rollback caveat:

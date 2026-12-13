@@ -11,8 +11,10 @@
 > [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md).
 > See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
 > and [current evidence](../05-testing/TEST_RESULTS.md). BUG-035 now has an
-> isolated public-shell implementation candidate from main `291453e`; browser
-> acceptance and push/deploy approval are pending. The live v10 worker-removal
+> public-shell candidate from main `291453e`, published with owner approval in
+> [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6). First CI failed
+> on no-pack recovery navigation after core offline/auth/image checks passed;
+> the route correction requires a full rerun. Merge/deployment remain unauthorized. The live v10 worker-removal
 > behavior remains unchanged until a separately authorized release. Older
 > Python-era sections below are historical where they conflict with current code.
 
@@ -28,8 +30,10 @@
 
 [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
 records the new source design and its acceptance limits. No dependency,
-database schema or official scoring contract is changed. The implementation is
-local and unpushed; it is not evidence of a new production release.
+database schema or official scoring contract is changed. The initial isolated
+review was unpushed; owner-approved publication is now draft PR #6, first head
+`544ac4c`. Publication is not evidence of a new production release. Hosted
+outcomes are recorded separately in [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md).
 
 | Boundary | Candidate behavior |
 |---|---|
@@ -50,9 +54,10 @@ models and external typography are not shell downloads, so the existing 2D and
 system-font fallbacks remain necessary.
 
 Local Rust and actual-build HTTP checks passed; those results do not establish
-browser-process cold-start or CSP execution. New browser lifecycle/auth-race
-suites are authored but unexecuted because Chromium is unavailable and its
-download returned HTTP 403. Docker verification is also pending. See
+browser-process cold-start or CSP execution. At the initial local checkpoint,
+the new browser lifecycle/auth-race suites could not execute because Chromium
+was unavailable and its download returned HTTP 403; Docker was unavailable too.
+That local limitation is separate from subsequent hosted validation. See
 [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md) for current executed counts.
 
 A server rollback alone does not evict an active cache-first worker. Any release

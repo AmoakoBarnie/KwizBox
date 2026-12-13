@@ -209,7 +209,14 @@ export default function Quiz() {
   }, [roomCode, pack, idx, liveCorrect, liveScore, duel.sendProgress])
 
   if (loading) return <div className="screen center"><div className="spinner" /> <p>Loading questions…</p></div>
-  if (err) return <div className="screen center"><p className="err">{err}</p><button className="btn" onClick={() => nav('/play')}>Back to selection</button></div>
+  if (err) return (
+    <div className="screen center">
+      <p className="err">{err}</p>
+      <button className="btn" onClick={() => nav(offline ? '/choose-quiz' : '/play')}>
+        Back to selection
+      </button>
+    </div>
+  )
   if (!pack) return null
 
   const q = pack[idx]

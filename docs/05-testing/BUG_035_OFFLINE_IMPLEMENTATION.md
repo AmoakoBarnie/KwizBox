@@ -1,10 +1,34 @@
 # BUG-035 — secure offline cold-start implementation and handoff
 
+## Current first-CI checkpoint — 13 December 2026
+
+The owner approved commit, push and draft PR creation after reviewing the local
+package. Its exact tree `21c1d92c1d37c51436c1e799db3c2f1164d8eb8c` is published
+as commit `544ac4c994108abefca31a3a0a9b9d9e0a6349c8` in
+[draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
+[CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+completed with **failure** in the new offline suite's no-pack recovery:
+Back to selection reached `/play`, while the regression requires `/choose-quiz`.
+Nine other independent jobs passed; the aggregate failed. The follow-up routes
+offline recovery directly to the chooser and awaits a full rerun. It preserves
+the regression assertion and online recovery behavior.
+
+Hosted Rust (173 tests), frontend/auth browser checks and the actual image gate
+passed. The new offline suite passed core process-restart, storage/security,
+reconnect/scoring and update checks before this failure; legacy-worker migration
+was not reached. See [the evidence record](TEST_RESULTS.md) for exact scope and
+image identity. **Merge and deployment are not authorized.** The original review
+and local-execution limits below remain historical evidence, not a statement
+that publication still requires approval.
+
+## Original local review checkpoint
+
 **Review candidate, 13 December 2026.** Implemented in an isolated checkout on
 `fix/bug-035-secure-offline-start`, based on current main
 `291453e016211f51b23cf7406915592e87cc322a` (PR #5 merge). Main was rechecked during
 the work and still had this exact SHA. No commit, push, PR, merge or deployment
-was performed. The owner explicitly requires approval before pushing or deploying.
+was performed at that checkpoint. The publication approval recorded above
+supersedes the original push/PR hold; merge and deployment remain separate.
 
 ## Outcome and acceptance status
 
@@ -15,16 +39,16 @@ than injecting worker-removal JavaScript. The existing downloaded-practice path
 remains separate from official account scoring.
 
 Local build, worker semantics, registration/readiness, Rust HTTP/auth/scoring,
-and image-verifier unit checks passed. **Real browser acceptance is still
-pending:** Chromium is absent in this execution environment, and the standard
-Playwright download returned HTTP 403. Both new browser suites are authored and
-wired into CI, but their assertions did not run here. Docker is also absent.
-This is an implementation for review, not a claim that BUG-035 has passed a real
-offline browser restart or is deployed. Keep the bug open for acceptance.
+and image-verifier unit checks passed. The initial local environment could not
+run Chromium or Docker; the subsequent GitHub run exercised both. Actual offline
+browser shutdown/restart and auth-race checks passed in that run, but the no-pack
+recovery failure prevented full acceptance and the later migration scenario.
+**Keep BUG-035 open until the corrected candidate passes the complete suite.**
+Nothing in these results establishes deployment or physical-device acceptance.
 
 The existing December 13 CI success belongs to the previous main/PR #5 source.
-It is not a CI result for this unpushed candidate. The separate v10 deployment
-record remains unchanged.
+It is not a CI result for this candidate. The initial hosted run is identified
+above, and the separate v10 deployment record remains unchanged.
 
 ## Changes by responsibility
 
@@ -121,10 +145,10 @@ The exact final evidence and command output summary are recorded in
 | Image-verifier unit/failure-path tests | 9 passed |
 | Updated frontend verifier against actual built files and disposable Rust HTTP | Passed; fixture data unchanged |
 | Rust formatting, JavaScript runner syntax, patch whitespace | Passed |
-| New production-worker browser suite (9 scenario groups) | Authored; browser assertions not executed |
-| New real React AuthProvider race suite (7 scenarios) | Authored; browser assertions not executed |
+| New production-worker browser suite (9 scenario groups) | Authored; browser assertions not executed locally |
+| New real React AuthProvider race suite (7 scenarios) | Authored; browser assertions not executed locally |
 | Existing browser suites and actual Docker/container gate for this candidate | Not run in this environment |
-| Hosted CI, merge and deployment | Not attempted; owner approval pending |
+| Hosted CI, merge and deployment at the original local checkpoint | Not attempted then; publication and the initial hosted run are recorded above. Merge/deployment remain unauthorized. |
 
 The frontend used the already installed dependencies from the clean main
 checkout after verifying its lockfile was byte-identical. `npm ci --offline`
@@ -209,10 +233,11 @@ offline restart before claiming support for those devices.
 
 ## Approval, deployment and rollback
 
-**Stop after preparing the reviewed patch and evidence.** The owner must explicitly
-approve a push and any PR creation; deployment requires explicit approval too.
-Only then push a feature branch, allow all required CI checks to run, and present
-the exact tested commit/image. Do not use the previous main CI result for release.
+**Publication is approved and draft PR #6 exists.** Inspect its checks and require
+all CI gates on the final candidate commit, then present the exact tested
+commit/image. Do not repeat the original request for push/PR approval.
+**Merge and deployment still require separate explicit approval.** Do not use
+the previous main CI result for this candidate's acceptance or release.
 
 A release must pair this frontend with the Rust static-serving change using
 `fly-rust.toml`. The retained Python server still implements the historical

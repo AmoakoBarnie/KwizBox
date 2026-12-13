@@ -48,19 +48,25 @@ deployment and acceptance evidence is separate from the PR #5 candidate.
 The isolated `fix/bug-035-secure-offline-start` branch starts from current main
 `291453e` and implements a public app-shell worker, exact Rust static serving,
 offline account presentation and regression tests. It preserves downloaded
-practice and the server-issued official scoring contract. This is a review
-candidate: browser acceptance is pending, and **nothing from this repair has
-been pushed or deployed**. The live v10 evidence above remains unchanged.
+practice and the server-issued official scoring contract. After owner approval
+for publication, the reviewed tree was published as `544ac4c` in
+[draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
+[CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+failed on the new offline suite's no-pack recovery navigation. Core offline
+restart, auth/security, Rust, frontend and image checks passed, but the complete
+pipeline did not. The direct chooser-route correction needs a fresh CI run.
+**Merge and deployment remain unauthorized.** The live v10 evidence above
+remains unchanged.
 
 The worker installs only final build resources with integrity checks, leaves
 auth/quiz/admin APIs on the network, and waits for old tabs to close before an
 update activates. Saved practice is reachable without trusting a cached login.
 See [ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
 for the lifecycle, cache boundaries and rollback constraints, and
-[TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md) for executed checks. New browser
-cold-start/auth-race suites are authored but unexecuted here because Chromium
-is unavailable and its download returned HTTP 403. Docker verification is also
-pending. BUG-035 remains a candidate until those acceptance gates are met.
+[TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md) for exact passed and failed
+checks. Chromium/Docker were unavailable locally; GitHub supplied the first
+browser/container execution. BUG-035 remains open until the corrected candidate
+passes every required gate, including the remaining legacy-migration scenario.
 
 ## Project organization & documentation map
 

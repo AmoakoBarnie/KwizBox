@@ -26,9 +26,13 @@
 The implementation on `fix/bug-035-secure-offline-start`, based on main
 `291453e`, separates a cached public shell from server authentication and
 official scoring. [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
-records the design. **This candidate is unpushed and undeployed, and browser
-acceptance is pending.** It does not replace or extend the live v10 evidence
-above. The historical Python controls below remain dated baseline information.
+records the design. The initial isolated candidate was unpushed. The owner has
+since approved publication in [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6),
+first head `544ac4c`. Core offline/auth/image checks passed in the first run,
+but no-pack recovery navigation failed and legacy migration was not reached.
+**The correction needs a full rerun; merge/deployment remain unauthorized.**
+Publication does not replace or extend the live v10
+evidence above. The historical Python controls below remain dated baseline information.
 
 | Risk | Candidate control and limit |
 |---|---|
@@ -43,10 +47,11 @@ above. The historical Python controls below remain dated baseline information.
 | Treating cached practice scores as official | Device packs retain the accepted local answer key; practice-only results never gain XP, account badges, seen-history or leaderboard credit and never upload on reconnect. Offline mode also disables challenge/duel activity even if conflicting query or route state exists. |
 
 Cached public HTML retains its response headers, but Node/HTTP tests do not
-prove browser enforcement. The cold-start/lifecycle and auth-race browser suites
-are authored but unexecuted because Chromium is unavailable and its download
-returned HTTP 403. Docker is unavailable. The local Rust checks and exact
-generated-build HTTP checks are recorded in
+prove browser enforcement. At the initial local checkpoint, the cold-start/
+lifecycle and auth-race browser suites could not execute because Chromium was
+unavailable and its download returned HTTP 403; Docker was also unavailable.
+Those local limits remain distinct from subsequent hosted validation. The local
+Rust and exact generated-build HTTP checks, plus hosted outcomes, are recorded in
 [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md), with their narrower scope.
 
 Saved practice remains inspectable device data by the accepted

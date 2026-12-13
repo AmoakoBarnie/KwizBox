@@ -1090,3 +1090,58 @@ the follow-up must pass every required job before merge.
 The working environment reused already installed dependencies only after verifying its `package-lock.json` was byte-identical to this main. `npm ci --offline` failed with `ENOTCACHED` for a missing tarball; no package or lockfile was altered. CI/coding-agent acceptance still requires clean `npm ci` and all required pipeline jobs. Rust used the repository-pinned 1.100.1 toolchain and a separate target directory. Build outputs, dependency links, browser profiles and fixture databases are excluded from the patch.
 
 Do not close BUG-035 until real browser acceptance passes. Do not push or deploy without the owner's explicit approval. Commands, review files and paired-release/rollback requirements are in [the implementation guide](BUG_035_OFFLINE_IMPLEMENTATION.md) and [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md).
+
+## 2026-12-13 — BUG-035 approved publication; hosted result pending
+
+The owner approved commit, push and draft PR creation after the isolated review
+above. [Draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6) publishes
+head `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`; its tree is
+`21c1d92c1d37c51436c1e799db3c2f1164d8eb8c`, matching the reviewed local tree.
+The published commit is distinct from any GitHub-generated test-merge SHA.
+
+[CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+was initially queued. This entry records publication and the run identity only;
+it claims no hosted job, browser assertion or container pass. The local 42 Node,
+67 targeted Rust and 9 verifier results, plus Chromium/Docker limits, retain
+their original scope. Record actual hosted outcomes against their exact final
+candidate separately before accepting BUG-035.
+
+Publication approval does not authorize merge or deployment. Neither occurred,
+and no production data operation was performed. The v10 release evidence remains
+unchanged.
+
+## 2026-12-13 — BUG-035 first hosted run fails no-pack recovery
+
+[Run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+completed with **failure**. PR head was
+`544ac4c994108abefca31a3a0a9b9d9e0a6349c8`; GitHub tested synthetic merge
+`15fb1c3b5bd411912722c1645d0f404575c5d160`. Its verified tree
+`21c1d92c1d37c51436c1e799db3c2f1164d8eb8c` matched the reviewed head. Nine
+independent jobs passed; the Rust job failed in its new offline browser step,
+and the required aggregate failed. Earlier queued/local-blocked entries above
+remain historical checkpoints.
+
+| Hosted check | Actual outcome on the initial tree |
+|---|---|
+| Rust all-targets suite | **173 passed, 0 ignored**; Rust formatting and Clippy also passed. |
+| Existing built frontend/real Rust browser suite | **4/4 passed**. |
+| Frontend job | **42 Node tests**, both existing mocked browser suites **7/7 each**, and new AuthProvider race suite **7/7 passed**. |
+| New offline browser suite before its failure | Passed real chooser download, complete install/eviction repair, full browser shutdown/reopen offline, preserved diagrams/local scores and unchanged official DB state, sensitive API isolation, valid/revoked HttpOnly reconnect, official attempt scoring, and waiting update with preserved caches. |
+| No saved pack: Back to selection | **Failed**: expected `/choose-quiz`, observed `/play`. The existing recovery path stopped at the intermediate online menu. |
+| Legacy root-worker migration | **Not reached** after the preceding failure; no migration pass is claimed. |
+| Image-verifier unit tests | **9/9 passed**. |
+| Actual production image | **7 verification groups passed**: legacy migration, exact frontend/PWA/security/media, admin authorization, issued-quiz/replay integrity, maintenance backup/restore, restart preservation, and empty-volume schema. |
+
+The image job exported artifact `16676419620`, with tested image ID
+`sha256:34f53536c34ec349d1eb4353389e5bfd52c52b796f299a13cac53d188abb4e43`.
+This successful image job does not override the failed aggregate and does not
+make the artifact an approved release. No merge, deployment or production data
+operation followed.
+
+The follow-up changes only the Quiz error button's destination:
+`nav(offline ? '/choose-quiz' : '/play')`. The no-pack regression assertion is
+unchanged. Its production build, emitted-precache integrity case (**1/1**) and
+diff check passed locally; complete hosted acceptance of the follow-up remains
+pending. Require the full pipeline, including no-pack recovery and the
+previously unreached migration scenario, on the next exact candidate before
+accepting BUG-035.

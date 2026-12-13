@@ -1,9 +1,12 @@
 # ADR-010 — Cache the public app shell for secure offline cold-start
 
 - **Date:** 2026-12-13
-- **Status:** Implemented as an isolated review candidate at the owner's request;
-  browser acceptance, push approval and release remain pending. BUG-035 is not
-  closed or deployed by this decision.
+- **Status:** Implemented at the owner's request and published with approval in
+  [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6), initial head
+  `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`. First CI failed on no-pack
+  navigation; a direct recovery-route correction and full rerun are pending;
+  merge and deployment remain unauthorized. BUG-035 is not closed or deployed
+  by this decision.
 - **Baseline:** current `main` at
   `291453e016211f51b23cf7406915592e87cc322a`; local branch
   `fix/bug-035-secure-offline-start`.
@@ -198,9 +201,17 @@ container or physical-device success from those unit or HTTP checks. Browser
 commands have explicit CI time limits so missing progress cannot hang a gate
 indefinitely.
 
-The candidate remains **browser acceptance pending**. No push, deployment,
-production account operation or production database access was performed for
-BUG-035. The owner must approve any push or deployment explicitly.
+The original isolated review performed no remote or production operations.
+After reviewing that package, the owner approved commit, push and draft PR
+creation; the exact reviewed tree was published as `544ac4c` in draft PR #6.
+[CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+failed in the new offline suite's no-pack recovery navigation. Core cold-start,
+auth-race, Rust and actual-image checks passed, but the pipeline did not; the
+legacy-worker migration scenario was not reached. The follow-up sends offline
+recovery directly to `/choose-quiz` and requires a full rerun, with no relaxed
+assertion. The candidate remains **full acceptance pending**. Exact executed
+results are in TEST_RESULTS. Merge, deployment and production operations remain
+unauthorized and unperformed.
 
 ## Deployment and rollback constraints
 

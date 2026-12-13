@@ -1,16 +1,25 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (BUG-035 isolated implementation; browser acceptance pending; v10 unchanged)
+> Last updated: 2026-12-13 (BUG-035 draft PR #6; first CI failed on no-pack navigation; follow-up/rerun pending; v10 unchanged)
 
 ## Current BUG-035 candidate — 2026-12-13
 
 The owner requested secure offline cold-start against current main, in an
 isolated working copy, with explicit approval before push or deployment. The
 candidate is on `fix/bug-035-secure-offline-start`, based on main
-`291453e016211f51b23cf7406915592e87cc322a` (PR #5 is merged). No commit, push, PR,
-merge or deployment was performed in this task. Historical CI/release entries
-below retain their original chronology; their passes do not certify this change.
+`291453e016211f51b23cf7406915592e87cc322a` (PR #5 is merged). After reviewing the
+local package, the owner approved commit, push and draft PR creation. The exact
+reviewed tree was published as commit
+`544ac4c994108abefca31a3a0a9b9d9e0a6349c8` in
+[draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
+[CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+failed in the new offline browser suite: the no-pack recovery button reached
+`/play` instead of the expected `/choose-quiz`. Nine other independent jobs
+passed; the aggregate failed. The follow-up routes offline recovery directly
+to the chooser and requires a fresh complete run. **Merge and deployment are
+not authorized.** Historical local and
+CI/release entries retain their chronology; their passes do not certify this change.
 
 - Implemented a versioned public shell with final-byte SHA-256 integrity,
   secure registration, non-disruptive waiting updates, scoped migration/eviction
@@ -22,17 +31,24 @@ below retain their original chronology; their passes do not certify this change.
   **9 image-verifier tests**, generated-build HTTP verification, syntax/format
   and diff checks passed. The generated-build HTTP check used disposable data;
   it was not a Docker test.
-- **Browser acceptance remains pending.** New cold-start (9 scenario groups)
-  and auth-race (7 scenarios) suites are in CI with five-minute step bounds.
-  Chromium is missing and the normal Playwright download was denied (HTTP 403).
-  No browser assertions or container test ran locally for this candidate.
-- BUG-035 is implemented for review, not closed as accepted or deployed. Full
-  CI, browser/container gates and physical-device acceptance remain ahead.
+- First hosted run: **173 Rust tests**, Rust format/Clippy, existing real Rust
+  browser **4/4**, frontend **42 Node**, both existing mocked browser suites
+  **7/7 each**, auth-race **7/7**, verifier **9/9**, and the actual image's
+  **7 verification groups** passed. These results belong to the initial head.
+- The new offline suite passed install/repair, real offline process restart,
+  diagram/local-score preservation, API isolation, cookie revalidation/revocation,
+  official scoring and waiting updates before failing the no-pack navigation.
+  Legacy-worker migration was not reached. **Full acceptance/rerun remains
+  pending**; the image artifact is not release approval.
+- Chromium/Docker remain unavailable locally; hosted evidence is separate from
+  those earlier limits. BUG-035 remains open, with physical-device acceptance
+  also outstanding.
 
 Use the [implementation/handoff guide](docs/05-testing/BUG_035_OFFLINE_IMPLEMENTATION.md),
 [ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
-and [executed evidence](docs/05-testing/TEST_RESULTS.md). **Wait for explicit
-owner approval before any push/PR creation or deployment.**
+and [executed evidence](docs/05-testing/TEST_RESULTS.md). Publication approval
+has been used for the draft PR; **wait for separate explicit owner approval
+before merge or deployment.**
 
 ## Current CI and security work — 2026-12-13
 
