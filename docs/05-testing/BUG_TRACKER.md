@@ -41,6 +41,13 @@ checks passed locally and in GitHub CI. Production has not been updated.
 [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4) merged as `6e081792`;
 [all five jobs passed](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143)
 on application/image head `0ce4cf24`.
+Release source `8fe10643` subsequently passed all five jobs in
+[run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581),
+and its tested image was uploaded and verified in Fly's registry. Workspace
+network policy interrupted backup preparation, so the statuses below remain
+**deployment pending**. Correct Fly authentication is resolved. See the
+[release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md) for the
+exact image identity, completed evidence and remaining production gates.
 The original observations and pinned source evidence remain in the
 [additional audit](GAMEPLAY_AUDIT_2026-12-13.md); executed acceptance evidence is
 append-only in [TEST_RESULTS.md](TEST_RESULTS.md).

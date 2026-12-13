@@ -1,7 +1,7 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (repairs merged and CI verified; deployment access pending)
+> Last updated: 2026-12-13 (repairs merged; verified image uploaded; production blocked by workspace network policy)
 
 ## Current repair status — 2026-12-13
 
@@ -28,8 +28,26 @@ Fly account can access `kwizbox-gh`, and its existing v9 image, single Machine
 and mounted volume were recorded. Fly's remote BuildKit connection returned
 HTTP 502, so CI now exports the successfully verified image with its source,
 identity metadata and checksums for delivery through GitHub → workspace → Fly.
-The actual production backup and live rollout remain pending. No production
-data, serving image or billing configuration was changed.
+
+That image delivery is now complete. All five jobs passed for release source
+`8fe1064302f3d73d38a2dc3660382afed07776da` in
+[run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581).
+The exported archive's checksums and referenced content digests were verified;
+its runtime configuration and all nine uncompressed layer digests match CI's
+Docker inspection. The original OCI index was uploaded to
+`registry.fly.io/kwizbox-gh`; its remote index, runtime
+manifest and config bytes match the verified source image. The exact immutable
+reference and remaining gates are in the
+[release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+
+**Current blocker:** the execution workspace rejected network access to
+`https://api.machines.dev:443` with a policy block. Correct Fly authentication
+and target-app access are established; no new user sign-in is required. The
+production preflight is incomplete, **no production database backup was
+created, and no rollout occurred**. This release attempt did not migrate or
+replace the live database or change the serving image; the last recorded live
+release is still v9. Do not retry or route around the network-policy block.
+Registry upload is complete, but it does not update the running Machine.
 
 The repair makes WebGL optional, restores direct page URLs, implements real
 cookie logout, repairs Profile/signup/badges/progress/share flows, and applies
@@ -361,6 +379,14 @@ Working bank `backend/trivia.db` corrected and re-verified:
 - Legacy stale copies of the project exist on this machine (see PROJECT_DISCOVERY).
 
 ## Technical blockers
+
+- **Current — 2026-12-13:** workspace network policy blocks the Fly Machines
+  API at `https://api.machines.dev:443`. The verified release image is already
+  in the app's Fly registry, but production backup and rollout have not happened.
+  Authentication is resolved. See the
+  [release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+
+**Historical 2026-11-14 entry (superseded for this release):**
 
 - **None.** M2 hosting is deployed on Fly.io with SQLite; M1 (Postgres)
   remains rejected, so there is no Supabase connection-string blocker. The app

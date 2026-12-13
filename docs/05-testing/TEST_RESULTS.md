@@ -776,3 +776,35 @@ and public-site verification. No production pass is claimed by these results.
 - Read-only HTTPS Machine execution confirmed x86-64, GLIBC 2.36, a nonempty 3,047,424-byte database and adequate free volume space. The official Machines API's `command`/`stdin` round-trip passed with public probe text. This is not an integrity or backup result.
 - Native Fly build-only attempts failed at the BuildKit HTTP/2 upgrade with HTTP 502. No serving image was replaced. The existing GitHub image job now freezes the built image ID, tests it, and exports that same ID plus metadata/checksums only after success. The new export/upload steps still require CI execution.
 - Before pushing/deploying an exported artifact, verify its source SHA and checksums, validate archive layers, and compare actual raw config and ordered uncompressed layer digests with the tested inspect metadata. Treat the engine image ID as opaque; an index ID is not necessarily the config digest. Record the Fly destination digest separately after verification.
+
+## 2026-12-13 — image export, registry verification and interrupted backup preparation
+
+Release artifact source `8fe1064302f3d73d38a2dc3660382afed07776da` passed all
+five jobs in [run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581).
+The source application and Dockerfile remain identical to the previously tested
+application release; the subsequent workflow change exports the tested image.
+
+| Check | Actual result |
+|---|---|
+| `rust-image`, job 151055638158 | Actual-container verifier, immutable image export and artifact upload all passed. |
+| `rust`, job 151055638314 | Formatting, clippy, tests, builds and built-app/Rust/SQLite browser integration passed. |
+| `secret-scan`, job 151055638340 | Passed. |
+| `smoke`, job 151055638432 | Passed retained Python smoke checks. |
+| `frontend`, job 151055638512 | Build, helper/recovery and isolated browser checks passed. |
+| Downloaded artifact 16672812577 | ZIP 39,870,649 bytes; SHA-256 `fd3ff881e5230ad7c90bed5f7985bcb0ac2bd59bfd6eba593ba478d1463b865e` matched GitHub metadata. Expected five files only; all four internal checksums and source SHA matched. |
+| Independent archive inspection | All 15 blob hashes/sizes, Linux/amd64 platform, exact runtime config and nine decompressed layer diffIDs matched the archive and Docker inspect. Full `crane validate --tarball image.tar` passed, without `--fast`. |
+| Fly registry push and read-back | Original tested OCI index `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28` uploaded. Immutable index, runtime manifest and raw config read-back matched the archive byte-for-byte. |
+| Bounded transfer probe | Read-only exact stdin/output round-trip passed at 262,144 raw bytes (349,528 base64 bytes), within the utility's 512 KiB request/response caps. This was a synthetic transport probe, not database verification. |
+| Temporary helper upload | 85 of 104 earlier small chunks confirmed; the resumed process reported workspace policy blocking `https://api.machines.dev:443`. Full helper assembly, verification and execution did not occur. An interrupted chunk's remote presence is unconfirmed. |
+| Production backup / restore rehearsal | **Not performed.** No new production backup was created and no real database recovery result is claimed. |
+| Production rollout / live acceptance | **Not performed.** The uploaded registry image is a deployment candidate, not evidence of a serving release. |
+
+No source or Fly credentials were sent to Depot. A previous automatic approval
+review rejected that optional builder; the verified image was instead delivered
+through the existing GitHub workflow, workspace and Fly registry. No Fly
+credential was uploaded to GitHub. The later Machines API policy block is a
+separate, unresolved execution-access issue; correct account authentication is
+already resolved.
+
+Full identities, captured production baseline and remaining gates are in the
+[release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).

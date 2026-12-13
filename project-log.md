@@ -66,3 +66,11 @@
 - Native Fly build-only transport failed at an HTTP/2 upgrade with HTTP 502. Added a verified-image artifact export to the existing GitHub image job. All five gates remain required; no production credential is uploaded to GitHub.
 - The export includes only the built image, source SHA, Docker inspect, tested engine ID and checksums, retained for three days. The deployment workspace will validate runtime content and push only to the existing app's Fly registry repository.
 - At this record, production backup, rollout and public-site acceptance are still pending. The currently serving app has not been replaced.
+
+## 2026-12-13 — verified image in Fly registry; execution access blocked
+
+- All five jobs passed for artifact source `8fe1064302f3d73d38a2dc3660382afed07776da` in run 49106315581. Downloaded the tested image artifact and verified its ZIP checksum, source, internal checksums, complete blob inventory, raw runtime config and decompressed layer identities.
+- Uploaded the exact tested OCI index to `registry.fly.io/kwizbox-gh`. Immutable read-back of the index, Linux/amd64 manifest and raw config matched the archive. Candidate index digest: `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28`.
+- The temporary maintenance-helper transfer reached 85 confirmed chunks out of 104 before workspace policy blocked `https://api.machines.dev:443`. The helper was not assembled or executed. No new production database backup, migration, repair rollout or live acceptance occurred.
+- Correct Fly authentication and target-app access had already been verified; another sign-in or deployment approval is not required. The blocking issue is the authorized execution path. A plugin search did not return a relevant Fly.io integration. No network-policy bypass was attempted.
+- Recorded the precise release identity, captured v9 baseline, backup/restore prerequisites, prepared deployment command and paired rollback image in `docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md`. Updated current status and append-only test evidence so maintainers can distinguish merged fixes, tested artifacts and unfinished production work.

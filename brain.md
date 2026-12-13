@@ -58,3 +58,19 @@ The release-preparation entry above, published in `0ce4cf24`, incorrectly says t
 - PR #4 merged as `6e081792` after all five CI jobs passed on `0ce4cf24`, including actual production-container execution. Deployment remains a separate, unfinished action.
 - A successful Fly login does not establish access to the requested app. Match the exact app name `kwizbox-gh`, current image, Machine and volume before uploading a helper or deploying. A similarly named app in the selected account is not an interchangeable target.
 - The maintenance helper was rebuilt from current source and its exact upload candidate tested against synthetic legacy WAL data. Backup/restore preserved every row and schema item, and rejected an existing destination. Production backup and restore rehearsal still require real target access.
+
+## 2026-12-13 — verified image delivery and execution-network block
+
+This checkpoint follows the identity check above. Correct Fly authentication
+and access to the exact app `kwizbox-gh` are now established; no new user
+sign-in is required. The release remains authorized. Current evidence and
+remaining gates are in the
+[release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+
+- Release source `8fe1064302f3d73d38a2dc3660382afed07776da` passed all five jobs in [CI run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581). CI exports only the successfully verified image and its source/identity/checksum metadata, with three-day artifact retention. The actual production database and credentials are not part of that artifact.
+- Fly's native remote BuildKit connection returned HTTP 502. Image delivery instead used the existing GitHub repository's verified artifact, the workspace and the target Fly registry. No Depot or other external build/registry provider was used.
+- Docker's tested image ID must be treated as an engine identifier until the archive establishes its meaning. In this artifact it is the original OCI index, `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28`, not the runtime config digest. All 15 archived content-addressed blobs and descriptor sizes were checked against their referenced digests and lengths. Exact runtime Config, Linux/amd64 platform and all nine uncompressed layer diffIDs match Docker inspection.
+- The extracted OCI layout preserved the original index during upload to `registry.fly.io/kwizbox-gh`. Read-back confirmed exact matching index, runtime manifest and raw config bytes. The Linux/amd64 runtime manifest is `sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca`; its config is `sha256:106b160b0ee4e653a581bcc24ff3ed96900aa6e065cae00fc6291f11c71f03a6`. A Docker-tar conversion would have produced a different manifest digest, so do not conflate these identities.
+- The subsequent execution request was rejected with **“Network access to https://api.machines.dev:443 was blocked by policy.”** This is a workspace execution-network restriction after authentication succeeded. Do not retry or bypass the denied access. Registry access succeeding does not establish that Machines API operations are permitted.
+- Production preflight remains incomplete. **No production database backup was created, no production restore rehearsal or migration was performed, and no live rollout occurred.** The serving image was not changed by this release attempt; the last recorded live release remains v9. The CI backup/restore evidence concerns disposable data only.
+- Resume from the recorded immutable Fly image only when the execution environment permits the required Machines API access. Recheck the live target and complete a consistent production backup plus restore rehearsal into a new destination before rollout. Preserve the original backup and newer user writes; `maintenance_mode` still does not stop Rust gameplay writes.

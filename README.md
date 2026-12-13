@@ -10,13 +10,18 @@ across 16 subjects. Built foundation-first: backend + question bank verified bef
 > **Live:** <https://kwizbox-gh.fly.dev> — Fly.io, Johannesburg (`jnb`),
 > deployed 2026-11-14 on a single Machine with a persistent SQLite volume.
 
-> **December 13 repairs merged:** [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4)
-> contains the gameplay, account, routing and Rust integrity repairs. All five
-> [CI jobs passed](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143),
-> including the actual production-container test. See the
+> **December 13 repairs merged; verified image uploaded:**
+> [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4) contains the gameplay,
+> account, routing and Rust integrity repairs. All five
+> [CI jobs passed](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581)
+> for release source `8fe10643`, including the actual production-container test.
+> The tested image was uploaded to the app's Fly registry and verified there.
+> **The live site has not been updated:** workspace network policy blocks Fly
+> Machines API access, so no production database backup or rollout was completed.
+> Correct Fly authentication is already established; another sign-in is not
+> required. See the [release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md),
 > [current status](PROJECT_STATUS.md), [bug tracker](docs/05-testing/BUG_TRACKER.md)
-> and [executed tests](docs/05-testing/TEST_RESULTS.md). **Production deployment
-> is still pending a verified live backup and rollout.**
+> and [executed tests](docs/05-testing/TEST_RESULTS.md).
 
 ## Project organization & documentation map
 

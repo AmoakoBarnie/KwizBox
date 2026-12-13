@@ -10,6 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — tested image uploaded; live rollout blocked
+
+- All five jobs passed on `8fe1064302f3d73d38a2dc3660382afed07776da` in [CI run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581). The actual tested image was exported, independently checked and uploaded to the existing Fly registry repository.
+- Verified the uploaded OCI index, Linux/amd64 runtime manifest and raw config against the archive. The deployment candidate is `registry.fly.io/kwizbox-gh@sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28`.
+- Correct Fly account access is established. Workspace network policy subsequently blocked the Machines API during the temporary backup-helper transfer (85 of 104 chunks confirmed). No production backup, migration or repair rollout was performed; the helper was not executed.
+- Added a [release checkpoint](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md) with verified identities, the captured production baseline, remaining backup/deployment gates and rollback reference. Live acceptance remains pending; BUG-035 stays open.
+
 ### 2026-12-13 — verified deployment image artifact
 
 - Export the immutable Docker image ID only after its container verification succeeds, with source commit, inspect metadata and SHA-256 checksums. Retain the GitHub Actions artifact for three days.
