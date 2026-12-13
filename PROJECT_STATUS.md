@@ -1,7 +1,7 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (gameplay and Rust repairs; release pending)
+> Last updated: 2026-12-13 (release authorized; production preparation in progress)
 
 ## Current repair status — 2026-12-13
 
@@ -12,6 +12,17 @@ also addresses four defects found during implementation (BUG-052–055): mobile
 share-dialog overflow, the challenge request body, missing public leaderboard
 routes, and the access-token default's minute/second conversion. **Unmerged;
 not deployed.** Main and production were not changed by this work.
+
+The owner subsequently instructed **“Apply to the live site. No mistakes”**,
+authorizing the coordinated release. GitHub CI for repair commit
+`eb14a762caceacff85edfa7efd11da12b5673007` passed all four jobs in
+[run 49103506047](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49103506047).
+Release review found BUG-056: the Rust Dockerfile copied an absent, unused seed
+file, preventing a clean checkout from building. The image now omits that copy,
+pins Rust 1.100.1, builds with the lockfile and includes the database maintenance
+helper. A separate CI job must build and exercise the actual image before
+release. Fly.io Google sign-in and the pre-deployment database backup are still
+pending; this preparation is not evidence that production has changed.
 
 The repair makes WebGL optional, restores direct page URLs, implements real
 cookie logout, repairs Profile/signup/badges/progress/share flows, and applies

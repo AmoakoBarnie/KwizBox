@@ -42,3 +42,12 @@
 - Fixed verification defects exposed by the expanded gates: two fixed-date admin fixtures and an unrealistically short auth fixture timeout. Historical oracle files were kept; no regression test was skipped to obtain a pass.
 - Updated README, bug tracker, audit resolution notice, API/schema/security/environment references, changelog, status, handoff and technical memory. Added Rust/browser CI while preserving Python smoke and gitleaks.
 - Work remains on draft PR #4. No merge, deployment, production score submission, content-bank edit, secret rotation or live security probe. BUG-035, device acceptance and release validation remain separate follow-up work.
+
+## 2026-12-13 — authorized live release preparation
+
+- Owner instruction: **“Apply to the live site. No mistakes”**, authorizing merge and live deployment of the repair batch. This supersedes the earlier review-only release state.
+- Verified repair head `eb14a762caceacff85edfa7efd11da12b5673007` and all four successful jobs in GitHub Actions run 49103506047. No regression gate was bypassed.
+- Found BUG-056 during release review: the production Rust Dockerfile referenced an absent seed file, although Rust never reads that seed. Removed the COPY; the deployment must retain and verify the existing production volume.
+- Pinned Rust 1.100.1, added locked release builds for both runtime and maintenance helper, excluded local Rust target output from the Docker context and added a separate isolated production-image CI job.
+- Fly.io had no authenticated CLI or connected integration in this environment. The owner selected Google sign-in; completion is pending. No permanent credential is requested in chat or recorded in the repository.
+- At this entry, PR #4 is still unmerged and production is unchanged. Final image CI, actual production backup/restore rehearsal, merge, deployment and live verification remain to be recorded as they occur.

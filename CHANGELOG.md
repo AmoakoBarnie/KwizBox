@@ -10,6 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — production build and release preparation
+
+- Fix BUG-056: remove the Rust image's COPY of an absent seed database that the Rust runtime never used. The existing production volume remains the release data source.
+- Pin the Rust build stage to 1.100.1, enforce the Cargo lockfile and include `kwizbox-db-maintenance` in the runtime image. Exclude local Rust build output from the Docker context.
+- Add an isolated production-image CI gate covering a populated legacy database upgrade, real built SPA/assets/CSP, immutable quiz attempts with one-credit retry, backup/restore and restart persistence.
+- The owner authorized live deployment. Repair commit `eb14a762` passed all four existing GitHub CI jobs; the final image gate, Fly sign-in, production backup and live rollout remain pending at this record.
+
 ### 2026-12-13 — gameplay and Rust repair batch (release pending)
 
 - Repair the WebGL homepage failure with 2D capability/error fallback, restore direct quiz/admin pages, and make cookie logout survive reload with visible retry on failure.

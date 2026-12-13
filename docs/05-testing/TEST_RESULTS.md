@@ -699,3 +699,28 @@ The expanded workflow now adds Rust and browser gates while retaining Python
 smoke and gitleaks. Remote CI for the new repair commit is pending publication;
 older successful runs cover only their earlier commit snapshots. Append the
 actual new run URL and result after it finishes.
+
+## 2026-12-13 — remote repair CI and production-image preparation
+
+Repair source: `eb14a762caceacff85edfa7efd11da12b5673007` on
+`fix/gameplay-audit-2026-12-13`, [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4).
+The prior entry's remote-CI-pending statement is historical.
+
+| Check | Evidence | Actual result |
+|---|---|---|
+| Remote repair CI | [Run 49103506047](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49103506047) | All four jobs completed successfully: `secret-scan`, `frontend`, `rust`, `smoke`. |
+| Rust job | Same run, job 151046759632 | Repository-pinned toolchain, fmt, clippy, all-target tests, server/frontend builds and built-frontend/Rust/SQLite browser integration all passed. |
+| Frontend job | Same run, job 151046759612 | Locked dependencies, frontend build, helper/recovery tests and isolated browser regressions all passed. |
+| Clean-checkout image review | `backend-rust/Dockerfile`, repository tree and Rust startup | Found an absent, unused `deploy/trivia-seed.db` COPY (BUG-056). Removed it; no production database or seed is added to Git or the image. |
+| New verifier syntax/CLI | `python3 -m py_compile scripts/verify_rust_image.py`; `python3 scripts/verify_rust_image.py --help` | Both exited 0. The verifier accepts only an already-built local image and creates its own disposable database. |
+| New verifier fixture/assertions | Synthetic 13-table fixture plus migration 0002 using local Python SQLite | Legacy rows, resulting table set, indexes and foreign-key assertions passed. This validates fixture/assertion logic, not container execution. |
+| Production container execution | New `rust-image` CI job | Pending on the next published head. Docker is unavailable in the editing environment; no local container pass is claimed. |
+| Live release | Owner explicitly authorized deployment | Not yet deployed. Fly sign-in, a verified production backup, final image CI and live acceptance remain required. |
+
+The image job builds `backend-rust/Dockerfile` for `linux/amd64` with locked
+dependencies, then exercises the actual runtime on loopback with a temporary
+legacy database. Its intended assertions cover unchanged old rows, additive
+attempt migration, built SPA routes/assets, the recovery-script CSP hash,
+curriculum manifest, a real registered quiz and exact replay with one credit,
+backup/verify/restore helpers and restart persistence. These are planned image
+checks until the corresponding CI execution is recorded.

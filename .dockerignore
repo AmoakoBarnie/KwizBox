@@ -11,6 +11,7 @@
 # Local environments and build output
 backend/venv
 backend/.venv
+backend-rust/target/
 frontend/node_modules
 frontend/dist
 frontend/android

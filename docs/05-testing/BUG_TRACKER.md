@@ -79,6 +79,7 @@ append-only in [TEST_RESULTS.md](TEST_RESULTS.md).
 | BUG-053 | P1 | Verified locally; release pending | The frontend sent a challenge object while Rust expects an answer array, producing 422. The URL retains code and the body is answers; mocked wire and real official-score journeys verify it. |
 | BUG-054 | P1 | Verified locally; release pending | Rust omitted the two public player/school leaderboard endpoints used by the frontend. Restored the Python field/filter contract on both quiz prefixes; eight Rust target tests and the actual built player/school UI pass. |
 | BUG-055 | P2 | Verified locally; release pending | The default access-token duration treated seconds as minutes before multiplying by 60 again (1,800 days). Corrected the default to 43,200 minutes / 30 days. The newly issued real cookie has Max-Age=2592000; existing signed credentials retain their original expiry. |
+| BUG-056 | P1 | Source repaired; image CI pending | The production Rust Dockerfile copied `deploy/trivia-seed.db`, which is absent from a clean checkout and unused by Rust startup. Removed the COPY; the release uses the existing verified `/data` volume. A separate `rust-image` CI job must build the image and verify migration, frontend, gameplay and maintenance behavior before release. This does not add fresh-volume seeding. |
 
 Release notes and migration/compatibility details:
 [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md).
