@@ -174,3 +174,15 @@ release for them was begun as part of this completed deployment.
   all original tests remain and the complete Python suite is now 21/21 locally.
   CI prints test names, dumps stacks after 30 seconds and enforces a process
   deadline. A timeout remains a failed required job; do not turn it into a pass.
+
+## 2026-12-13 — BUG-035 candidate: shell caching is not account state
+
+- Current-main base is `291453e016211f51b23cf7406915592e87cc322a`; work is isolated and unpushed. The owner's explicit instruction requires approval before push/deploy. Historical release authorization does not override this task's boundary.
+- Removing `unregister()` alone does not enable cold-start: Vite must emit a worker, Rust must serve it rather than a fake no-op, the index must stop injecting removal code, and the browser must actually download a coherent shell.
+- Hash final files in Vite's `writeBundle`, not an intermediate `generateBundle` chunk. The new actual-output regression caught a real JavaScript digest mismatch before this was corrected. Include HTML in integrity checks to reject a mixed deployment.
+- Use a public-file allowlist and version-specific lookup; never cache API/auth/admin responses or mutation requests. Downloaded practice media is a separate explicit cache, not a generic `caches.match` search. Preserve packs and unrelated workers/caches.
+- Registration survives some cache evictions. A same-byte update does not rerun install; a bounded explicit missing-file repair must use the same integrity/anonymous fetch rules and preserve existing assets when it fails.
+- Waiting updates avoid mixing old quiz code with new lazy chunks. Neither server rollback nor unregister alone retires an active cache-first worker; plan compatible paired recovery and close old clients before activation.
+- `navigator.onLine` is a hint, not proof of server availability or identity. Saved practice cannot wait on `/auth/me`; confirmed session changes must invalidate stale reads. Connectivity events cannot invalidate the success of the latest pending logout.
+- No new database/scoring/dependency contract is needed. Keep ADR0003 device-only results and ADR007 server-issued attempts intact; mixed offline/challenge parameters must not start a socket.
+- Evidence boundaries: 42 Node + 67 targeted Rust + 9 verifier tests and build/real local HTTP pass. Auth/cold-start browser suites are authored but unrun because Chromium is missing and its standard download is denied; Docker is absent. Full hosted CI and device acceptance remain gates, not inferred passes.

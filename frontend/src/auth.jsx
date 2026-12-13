@@ -17,6 +17,7 @@ export function AuthProvider({ children }) {
   const logoutRequest = useRef(null)
 
   const refreshUser = useCallback(async () => {
+    if (navigator.onLine === false) throw new Error('Connect to refresh your account.')
     const version = sessionVersion.current
     const sequence = ++refreshSequence.current
     const me = await api.me()
@@ -24,26 +25,55 @@ export function AuthProvider({ children }) {
     return me
   }, [])
 
-  // On mount, validate the session (cookies are read server-side, never by JS).
+  // A saved app shell is public, not a saved login. Offline startup must never
+  // wait for a server or restore an identity from device storage. Revalidate
+  // the HttpOnly cookie on reconnect; older responses cannot undo logout or
+  // replace a newer login. Keep loading initial-only so reconnecting cannot
+  // restart an in-progress quiz.
   useEffect(() => {
     let active = true
-    const version = sessionVersion.current
     async function load() {
+      if (navigator.onLine === false) {
+        goOffline()
+        return
+      }
+      const version = sessionVersion.current
+      const sequence = ++refreshSequence.current
+      const current = () => active && version === sessionVersion.current
+        && sequence === refreshSequence.current
       try {
         const me = await api.me()
-        if (active && version === sessionVersion.current) setUser(me)
+        if (current()) setUser(me)
       } catch (_) {
-        if (active && version === sessionVersion.current) setUser(null)
+        if (current()) setUser(null)
       } finally {
         if (active) setLoading(false)
       }
     }
+    function goOffline() {
+      // Invalidate identity reads, not a pending server-confirmed logout.
+      // Connectivity cannot cancel the latest authentication mutation.
+      refreshSequence.current += 1
+      setUser(null)
+      setToken(null)
+      setLoading(false)
+    }
+    window.addEventListener('online', load)
+    window.addEventListener('offline', goOffline)
     load()
-    return () => { active = false }
+    return () => {
+      active = false
+      window.removeEventListener('online', load)
+      window.removeEventListener('offline', goOffline)
+    }
   }, [])
 
   function persist(usr) {
-    setUser(usr)
+    // Also invalidate revalidation that began while login/logout was pending.
+    // A pre-revocation /me response must not restore a successfully logged-out
+    // identity after the logout response has already been accepted.
+    sessionVersion.current += 1
+    setUser(navigator.onLine === false ? null : usr)
     setToken(null)
     setLogoutError('')
   }

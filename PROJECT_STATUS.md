@@ -1,7 +1,38 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security implementation, newer changes not deployed)
+> Last updated: 2026-12-13 (BUG-035 isolated implementation; browser acceptance pending; v10 unchanged)
+
+## Current BUG-035 candidate — 2026-12-13
+
+The owner requested secure offline cold-start against current main, in an
+isolated working copy, with explicit approval before push or deployment. The
+candidate is on `fix/bug-035-secure-offline-start`, based on main
+`291453e016211f51b23cf7406915592e87cc322a` (PR #5 is merged). No commit, push, PR,
+merge or deployment was performed in this task. Historical CI/release entries
+below retain their original chronology; their passes do not certify this change.
+
+- Implemented a versioned public shell with final-byte SHA-256 integrity,
+  secure registration, non-disruptive waiting updates, scoped migration/eviction
+  repair, exact Rust static responses and preserved CSP.
+- Kept cookies/server identity, official attempts/scoring and downloaded
+  practice separate. Offline identity never comes from cached account data;
+  reconnect revalidates. Saved practice remains device-only with no score sync.
+- Local evidence: production build, **42 Node tests**, **67 targeted Rust tests**,
+  **9 image-verifier tests**, generated-build HTTP verification, syntax/format
+  and diff checks passed. The generated-build HTTP check used disposable data;
+  it was not a Docker test.
+- **Browser acceptance remains pending.** New cold-start (9 scenario groups)
+  and auth-race (7 scenarios) suites are in CI with five-minute step bounds.
+  Chromium is missing and the normal Playwright download was denied (HTTP 403).
+  No browser assertions or container test ran locally for this candidate.
+- BUG-035 is implemented for review, not closed as accepted or deployed. Full
+  CI, browser/container gates and physical-device acceptance remain ahead.
+
+Use the [implementation/handoff guide](docs/05-testing/BUG_035_OFFLINE_IMPLEMENTATION.md),
+[ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+and [executed evidence](docs/05-testing/TEST_RESULTS.md). **Wait for explicit
+owner approval before any push/PR creation or deployment.**
 
 ## Current CI and security work — 2026-12-13
 

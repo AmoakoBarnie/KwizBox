@@ -266,7 +266,7 @@ export default function Settings() {
                 <h3 className="section-title">Clear Local Data</h3>
               </div>
               <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 14 }}>
-                Remove cached data from this browser. Your account progress is safe on the server.
+                Remove downloaded practice and preferences from this browser. Public app files stay available for offline reopening. Your account progress is safe on the server.
               </p>
               <button className="btn" onClick={async () => {
                 localStorage.removeItem('kwizbox_badges')

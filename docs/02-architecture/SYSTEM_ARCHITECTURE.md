@@ -10,8 +10,10 @@
 > CI/security and dependency work in PR #5 is not deployed; it is described in
 > [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md).
 > See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
-> and [current evidence](../05-testing/TEST_RESULTS.md). Web offline cold-start
-> remains open (BUG-035); worker recovery is not app-shell caching. Older
+> and [current evidence](../05-testing/TEST_RESULTS.md). BUG-035 now has an
+> isolated public-shell implementation candidate from main `291453e`; browser
+> acceptance and push/deploy approval are pending. The live v10 worker-removal
+> behavior remains unchanged until a separately authorized release. Older
 > Python-era sections below are historical where they conflict with current code.
 
 
@@ -21,6 +23,43 @@
 > **rejected** by the owner; M2 (hosting) was reopened on 2026-11-14 and is
 > now **live on Fly.io**. The app stays on SQLite. Android (Capacitor) remains
 > the post-launch native platform.
+
+## BUG-035 candidate architecture — 2026-12-13
+
+[ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+records the new source design and its acceptance limits. No dependency,
+database schema or official scoring contract is changed. The implementation is
+local and unpushed; it is not evidence of a new production release.
+
+| Boundary | Candidate behavior |
+|---|---|
+| Build | Local Vite plugin reads final written index/JS/CSS/favicon/manifest bytes; emits a versioned worker and SHA-256 fetch-integrity entries. No Workbox/PWA package is reintroduced. |
+| Shell installation | Same-origin public resources only; credentials omitted; missing, redirected, opaque, error or integrity-mismatched resources fail the new installation. Partial shell writes are cleaned up. |
+| Offline navigation | Known public SPA routes use the current version's index; query and fragment remain in the browser URL. Exact listed assets use that version's cache. `/admin`, unknown paths and API descendants do not receive an offline HTML fallback. |
+| Account/API access | Shared API requests use `cache: 'no-store'` and bypass the worker. Offline startup exposes no cached identity; reconnection validates the HttpOnly cookie. |
+| Practice | IndexedDB/localStorage pack and explicit `kwizbox-offline-media` remain separate; no official attempts, score uploads, background sync or leaderboard writes are introduced. |
+| Updates | No forced reload, `skipWaiting` or `clients.claim`; a new worker waits for all old controlled tabs to close. Readiness requires complete cache contents. |
+| Eviction repair | On startup/reconnect, an explicit worker message may refetch only missing pinned public entries, with a 30-second fetch abort budget. Concurrent checks coalesce; surviving entries remain on failure and readiness is rechecked. No general runtime cache or background queue. |
+| Cleanup | Only old `kwizbox-shell-v1-*` caches and the exact old Workbox precache for this scope are removed. Saved packs/media and unrelated caches survive. |
+| Server | Rust serves actual emitted index/worker/manifest bytes with security and no-store/revalidation headers; no script injection or timestamp rewriting. Static fallback supports GET/HEAD only and keeps API/containment guards. |
+| Native/development | Capacitor uses its bundled shell; native and Vite development skip web worker registration. The retained Python static path is not the supported PWA-serving path for this candidate. |
+
+The first online installation and a saved practice pack are prerequisites for
+offline reopening. Browser storage eviction remains possible. Optional 3D
+models and external typography are not shell downloads, so the existing 2D and
+system-font fallbacks remain necessary.
+
+Local Rust and actual-build HTTP checks passed; those results do not establish
+browser-process cold-start or CSP execution. New browser lifecycle/auth-race
+suites are authored but unexecuted because Chromium is unavailable and its
+download returned HTTP 403. Docker verification is also pending. See
+[TEST_RESULTS.md](../05-testing/TEST_RESULTS.md) for current executed counts.
+
+A server rollback alone does not evict an active cache-first worker. Any release
+or rollback must keep compatible frontend/worker/Rust contracts and explicitly
+validate connected, signed-out recovery before account revalidation. Preserve
+downloaded packs and media; do not treat blanket cache deletion or worker
+unregistration alone as a tested recovery procedure.
 
 ## Overview
 
@@ -63,21 +102,25 @@ stateless REST API, plus an Android wrapper that reuses the same frontend.
 
 ## Frontend (`frontend/`)
 
-- **React 18 SPA** built with Vite, served as a **PWA** (`vite-plugin-pwa`,
-  service worker caches the app shell for offline startup).
+- **React 18 SPA** built with Vite. The BUG-035 candidate uses the local
+  `build/offlineShellPlugin.js` and `src/service-worker.js` for public-shell
+  caching; its browser acceptance and release remain pending.
 - Pages (`frontend/src/pages/`): Landing (login/signup/guest), ChooseQuiz,
   Challenge, Quiz, Summary, Leaderboard, Profile, Admin, Settings, plus policy
   pages (PrivacyPolicy, TermsAndConditions, CookiePolicy).
 - Components (`frontend/src/components/`): 3D mascot system (`Mascot3D`,
   `WalkingMascot`, `SHSMascot`, `HeroStage`), theme/sound toggles, Kente frame,
   animated background, confetti.
-- State: `AuthContext` (`auth.jsx`) — JWT stored client-side, auto-validated on
-  mount; cookie auth supported after hardening `d17a252`.
-- API client: `src/api.js` (fetch wrapper; base URL from `VITE_API_URL`).
+- State: `AuthContext` (`auth.jsx`) — user sessions use HttpOnly cookies; the
+  browser does not store the user JWT in JavaScript. The candidate skips account
+  validation while offline and revalidates on reconnect with stale-response
+  guards, without restarting an active quiz.
+- API client: `src/api.js` (fetch wrapper; base URL from `VITE_API_URL`;
+  `cache: 'no-store'` for shared account/official quiz requests).
 - Design system: `src/styles.css` (dark/light themes, Ghana-flag accents,
   glassmorphism, night-sky background).
 
-## Backend (`backend/src/`)
+## Retained Python backend (`backend/src/`; historical baseline)
 
 - **FastAPI** application, modular routers: `routes/auth.py`, `routes/quiz.py`,
   `routes/admin.py`, `routes/curriculum.py`, `routes/challenge.py`.
@@ -87,7 +130,9 @@ stateless REST API, plus an Android wrapper that reuses the same frontend.
   `rate_limit.py`, `seed_admin.py`, `database.py` (engine + idempotent
   SQLite ALTER migrations).
 - Static media served under `/media/questions/` (10 SVG diagrams).
-- Serves PWA files (`manifest.webmanifest`, `sw.js`, workbox) when built.
+- Its historical static fallback retains worker-removal behavior. The BUG-035
+  PWA candidate requires its matching Rust static server; Python is not a
+  validated drop-in PWA deployment target.
 
 ## Database
 
@@ -136,8 +181,10 @@ stateless REST API, plus an Android wrapper that reuses the same frontend.
 - **Rate limiting:** slowapi on sensitive endpoints (`rate_limit.py`); in
   production `FlyClientIPMiddleware` makes the key the real client IP from
   Fly's edge (`Fly-Client-IP`), not the proxy address.
-- **Security headers:** applied in hardening `d17a252`; CSP allows `blob:`
-  textures/workers, Google Fonts, and the inline SW-kill script hash.
+- **Security headers:** current rendering permissions include `blob:`
+  textures/workers and Google Fonts. BUG-035 removes the obsolete inline
+  worker-removal hash from the candidate Rust CSP; all other directives remain.
+  The deployed v10 policy is recorded separately in its release checkpoint.
 - **CORS:** env-driven `ALLOWED_ORIGINS`.
 - **Admin:** separate admin accounts with roles and permission sets; audit log.
 

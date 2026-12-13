@@ -53,7 +53,7 @@ jobs:
           rm -f .env.production .env.production.local
           VITE_API_URL='' npm run build
 
-      - name: Test frontend helpers and emitted recovery script
+      - name: Test frontend helpers and offline worker lifecycle
         run: cd frontend && node --test tests/*.test.js
 
       - name: Install Chromium for browser regressions
@@ -61,6 +61,10 @@ jobs:
 
       - name: Test isolated frontend browser journeys
         run: cd frontend && node tests/run-gameplay-browser.mjs
+
+      - name: Test offline auth revalidation and stale-response races
+        timeout-minutes: 5
+        run: cd frontend && node tests/auth-offline.mjs
 
   rust:
     runs-on: ubuntu-latest
@@ -112,6 +116,10 @@ jobs:
 
       - name: Test built frontend against Rust and disposable SQLite
         run: cd frontend && node tests/e2e-rust-gameplay.mjs
+
+      - name: Test offline browser restart, cache boundaries and worker migration
+        timeout-minutes: 5
+        run: cd frontend && node tests/e2e-offline-start.mjs
 
       - name: Verify dependency lockfiles were preserved
         run: git diff --exit-code -- backend-rust/Cargo.lock frontend/package-lock.json

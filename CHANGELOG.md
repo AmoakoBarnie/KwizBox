@@ -10,6 +10,27 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — BUG-035 secure offline cold-start candidate
+
+- Build a real, versioned public app-shell worker and manifest with no new
+  dependency. Pin final emitted HTML/JS/CSS bytes with SHA-256 integrity, install
+  atomically, and bypass auth/admin/API/WS/mutation responses.
+- Replace blanket React/Rust worker removal and timestamp URL rewriting with
+  stable registration and exact static-file serving. Remove only the obsolete
+  inline-script CSP hash; retain security headers and containment checks.
+- Preserve open quizzes through waiting updates, retain downloaded practice
+  and unrelated caches, and repair missing public cache entries after eviction
+  without clearing surviving files. Expose actual offline-readiness status.
+- Add Saved practice entry, independent offline loading and mixed-parameter
+  duel protection. Revalidate identity on reconnect, prevent stale auth-response
+  races and preserve server-confirmed logout. Official scoring remains unchanged.
+- Add worker/readiness/Rust HTTP regressions, seven auth-race browser scenarios,
+  nine production-worker browser scenario groups and stronger image verification.
+  Update policy text, handoff, evidence and ADR-010.
+- Local build, 42 Node, 67 targeted Rust and 9 verifier tests pass. Browser and
+  container acceptance remain pending due unavailable Chromium/Docker. **This
+  candidate is not pushed, merged or deployed; explicit owner approval is pending.**
+
 ### 2026-12-13 — apply Rust CI and dependency security repairs
 
 - Preserve the current Rust/browser/image gates and add full Python regression, live Python/Rust differential, three dependency audits, workflow lint and an aggregate required check. Pin action commits/scanner artifacts, remove persisted checkout credentials, bound jobs and refresh advisories weekly.

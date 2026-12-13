@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { offlineShellPlugin } from './build/offlineShellPlugin.js'
 
 export default defineConfig({
   plugins: [
     react(),
-    // Service-worker generation remains disabled. Restoring offline cold-start
-    // needs the separate BUG-035 cache/auth design and migration tests.
+    offlineShellPlugin(),
   ],
   server: {
   port: 5173,

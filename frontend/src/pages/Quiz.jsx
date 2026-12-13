@@ -23,10 +23,10 @@ export default function Quiz() {
   // so a page refresh can re-fetch the same deterministic pack. Both players
   // get the same questions and the final score is submitted to the challenge
   // endpoint (server-authoritative).
-  const [challenge, setChallenge] = useState(() => location.state?.challenge || null)
   // Offline mode: ?offline=true loads the pack saved on this device and grades
   // locally. No /quiz/check, /quiz/submit, duel or challenge calls are made.
   const offline = params.get('offline') === 'true'
+  const [challenge, setChallenge] = useState(() => offline ? null : (location.state?.challenge || null))
   const [offlinePack, setOfflinePack] = useState(null)
   const [offlineMedia, setOfflineMedia] = useState({})
   const [pack, setPack] = useState(null)
@@ -67,7 +67,7 @@ export default function Quiz() {
   // Duel mode: the same challenge code opens a display-only WebSocket room so
   // each player can see the other's progress. The official score still comes
   // from the challenge submit endpoint — never from this socket.
-  const roomCode = (challenge?.code || params.get('challenge') || '').toUpperCase() || null
+  const roomCode = offline ? null : ((challenge?.code || params.get('challenge') || '').toUpperCase() || null)
   const duel = useDuelRoom(roomCode, user?.nickname)
   const liveCorrect = review.reduce((n, f) => n + (f.is_correct ? 1 : 0), 0)
   const liveScore = review.reduce((n, f) => n + (f.points || 0), 0)
@@ -154,12 +154,13 @@ export default function Quiz() {
     mounted.current = true
     return () => { mounted.current = false }
   }, [])
+  const canLoad = offline || !authLoading
   useEffect(() => {
-    if (authLoading) return
+    if (!canLoad) return
     const controller = new AbortController()
     load(controller.signal)
     return () => controller.abort()
-  }, [authLoading])
+  }, [canLoad])
 
   useEffect(() => {
     if (!pack) return
@@ -175,8 +176,8 @@ export default function Quiz() {
     return () => clearInterval(t)
   }, [idx, pack])
 
-  // Offline images come from Cache Storage (the PWA service worker is
-  // disabled, so the cache must be read explicitly). Object URLs are revoked
+  // Downloaded diagrams use their own explicit media cache, separate from
+  // the public app shell. Object URLs are revoked
   // when the pack changes or the screen unmounts.
   useEffect(() => {
     if (!offline || !pack) return

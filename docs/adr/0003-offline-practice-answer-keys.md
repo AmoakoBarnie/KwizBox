@@ -65,3 +65,33 @@ exception:
   context offline, play the whole pack, Summary banner, no leaderboard action,
   zero quiz/auth API calls while offline.
 - Evidence: `docs/05-testing/TEST_RESULTS.md` (2026-11-13, offline practice).
+
+## 2026-12-13 extension — BUG-035 public-shell candidate
+
+The preceding decision and its November evidence are preserved as history.
+[ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+adds a review candidate for web offline cold-start from current main
+`291453e`. It does not change this ADR's answer-key exception or practice-only
+scoring boundary. BUG-035 remains **browser acceptance pending**, not deployed
+or closed by the local implementation.
+
+The candidate generates and precaches only the public application shell, with
+integrity checks over final emitted build bytes. It does not cache practice
+download API responses, official quiz responses, account identity or credentials.
+The existing saved pack and explicit `kwizbox-offline-media` diagram cache remain
+separate. Updating the shell preserves both and deletes only older app-owned
+shell caches plus the exact legacy Workbox precache for this registration scope.
+
+Once an online installation is complete, the intended web flow is to reopen the
+public shell offline, choose Saved practice and play the existing device pack.
+No cached login is trusted; online reconnection revalidates the HttpOnly cookie.
+Offline results still do not sync or earn official progress. Native Capacitor
+continues using its bundled shell and skips web worker registration.
+
+Local Rust, Node and actual-build HTTP evidence are recorded separately in
+[TEST_RESULTS.md](../05-testing/TEST_RESULTS.md). New browser cold-start/lifecycle
+and auth-race regressions are authored but unexecuted because Chromium is
+unavailable and the download returned HTTP 403; Docker verification is also
+pending. The November open-page practice check above is not evidence that this
+new cold-start flow has passed. Until the candidate is accepted and deployed,
+the previously recorded live web limitation still applies.

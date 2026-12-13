@@ -6,7 +6,7 @@ export default function CookiePolicy() {
     <div className="policy-page">
       <div className="policy-hero">
         <h1 className="policy-title">Cookies and Tracking Policy</h1>
-        <p className="policy-sub">KwizBox — last updated 13 November 2026</p>
+        <p className="policy-sub">KwizBox — last updated 13 December 2026</p>
       </div>
 
       <div className="policy-body">
@@ -83,8 +83,9 @@ export default function CookiePolicy() {
               across websites.
             </li>
             <li>
-              <strong>No service worker or PWA tracking</strong> — the app's Progressive Web
-              App / service worker feature is disabled, and no service worker is registered.
+              <strong>No service worker tracking</strong> — KwizBox uses its own service
+              worker to save public app files for offline reopening. It does not cache
+              sign-in responses, account data, admin data or official quiz API responses.
             </li>
           </ul>
         </section>
@@ -140,6 +141,14 @@ export default function CookiePolicy() {
             <code>localStorage</code> copy at <code>kwizbox_offline_practice_pack</code> as a
             fallback for browsers where IndexedDB is unavailable. Question diagrams may be
             cached in your browser's Cache Storage under <code>kwizbox-offline-media</code>.
+          </p>
+          <p>
+            The public app shell uses a separate, versioned cache beginning with
+            <code>kwizbox-shell-v1-</code>. After it is ready, saved practice can reopen
+            without a connection. Offline practice does not sign you in or upload results.
+            Settings → Clear Cache removes downloaded practice and preferences; it keeps
+            the public app files available. Clearing this site's browser data also removes
+            the app shell, so you will need to visit online again.
           </p>
           <p>
             This is question content only — no personal data is added to it — and it is never

@@ -3,6 +3,7 @@
 from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
 import io
+import json
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -19,6 +20,113 @@ SPEC.loader.exec_module(verifier)
 
 
 class ImageVerifierTests(unittest.TestCase):
+    @staticmethod
+    def pwa_fixture(directory):
+        dist = Path(directory)
+        manifest = {
+            "name": "KwizBox", "id": "/", "start_url": "/", "scope": "/",
+            "display": "standalone", "icons": [{"src": "/favicon.svg", "sizes": "any"}],
+        }
+        (dist / "manifest.webmanifest").write_text(json.dumps(manifest))
+        (dist / "sw.js").write_text(
+            "const CACHE='kwizbox-shell-v1-fixture';\n"
+            "self.addEventListener('install', () => {});\n"
+            "self.addEventListener('activate', () => {});\n"
+            "self.addEventListener('fetch', () => {});\n"
+        )
+        (dist / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+        security = {
+            "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-eval'; "
+                                       "worker-src 'self' blob:; frame-ancestors 'none'",
+            "x-content-type-options": "nosniff", "x-frame-options": "DENY",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "cross-origin-opener-policy": "same-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "permissions-policy": "geolocation=(), microphone=(), camera=()",
+            "cache-control": "no-store",
+        }
+        responses = {
+            "/manifest.webmanifest": ({**security, "content-type": "application/manifest+json"},
+                                      (dist / "manifest.webmanifest").read_bytes()),
+            "/sw.js": ({**security, "content-type": "application/javascript; charset=utf-8",
+                        "service-worker-allowed": "/"}, (dist / "sw.js").read_bytes()),
+            "/favicon.svg": ({**security, "content-type": "image/svg+xml"},
+                             (dist / "favicon.svg").read_bytes()),
+        }
+        api = MagicMock()
+        api.request.side_effect = lambda path: responses[path]
+        return dist, api, responses
+
+    def test_pwa_gate_checks_exact_emitted_worker_manifest_and_icons(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dist, api, _ = self.pwa_fixture(directory)
+            verifier.verify_pwa(api, dist)
+            self.assertEqual([call.args[0] for call in api.request.call_args_list],
+                             ["/manifest.webmanifest", "/favicon.svg", "/sw.js"])
+
+    def test_pwa_gate_rejects_transformed_and_retired_workers(self):
+        for broken in ("transformed", "retired", "scope", "cache", "mime", "cookie"):
+            with self.subTest(broken=broken), tempfile.TemporaryDirectory() as directory:
+                dist, api, responses = self.pwa_fixture(directory)
+                headers, body = responses["/sw.js"]
+                if broken == "transformed":
+                    body += b"/* injected */"
+                elif broken == "retired":
+                    body = b"self.addEventListener('fetch', e => e.respondWith(fetch(e.request)))"
+                    (dist / "sw.js").write_bytes(body)
+                elif broken == "scope":
+                    headers["service-worker-allowed"] = "/assets/"
+                elif broken == "cache":
+                    headers["cache-control"] = "public, max-age=31536000, immutable"
+                elif broken == "mime":
+                    headers["content-type"] = "text/html"
+                else:
+                    headers["set-cookie"] = "kwizbox_access=fixture"
+                responses["/sw.js"] = headers, body
+                with self.assertRaises(AssertionError):
+                    verifier.verify_pwa(api, dist)
+
+    def test_pwa_gate_rejects_incomplete_or_external_install_metadata(self):
+        for broken in ("icons", "scope", "external_icon", "manifest_bytes"):
+            with self.subTest(broken=broken), tempfile.TemporaryDirectory() as directory:
+                dist, api, responses = self.pwa_fixture(directory)
+                headers, body = responses["/manifest.webmanifest"]
+                manifest = json.loads(body)
+                if broken == "icons":
+                    del manifest["icons"]
+                elif broken == "scope":
+                    manifest["scope"] = "/admin/"
+                elif broken == "external_icon":
+                    manifest["icons"] = [{"src": "https://example.invalid/icon.svg"}]
+                else:
+                    manifest["name"] = "Unexpected replacement"
+                body = json.dumps(manifest).encode()
+                if broken != "manifest_bytes":
+                    (dist / "manifest.webmanifest").write_bytes(body)
+                responses["/manifest.webmanifest"] = headers, body
+                with self.assertRaises(AssertionError):
+                    verifier.verify_pwa(api, dist)
+
+    def test_frontend_gate_rejects_injected_html_and_relaxed_script_csp(self):
+        for broken in ("injected_html", "inline_script", "relaxed_csp"):
+            with self.subTest(broken=broken), tempfile.TemporaryDirectory() as directory:
+                dist, api, responses = self.pwa_fixture(directory)
+                document = b'<html><head><title>KwizBox</title></head><body><div id="root"></div></body></html>'
+                (dist / "index.html").write_bytes(document)
+                headers = {**responses["/sw.js"][0], "content-type": "text/html; charset=utf-8"}
+                if broken in ("injected_html", "inline_script"):
+                    document = document.replace(b"<head>", b"<head><script>navigator.serviceWorker.getRegistrations()</script>")
+                    if broken == "inline_script":
+                        (dist / "index.html").write_bytes(document)
+                else:
+                    headers["content-security-policy"] = headers["content-security-policy"].replace(
+                        "script-src 'self' 'unsafe-eval'", "script-src 'self' 'unsafe-inline'")
+                api.request.side_effect = None
+                api.request.return_value = headers, document
+                with self.assertRaises(AssertionError):
+                    verifier.verify_frontend(api, dist)
+                self.assertEqual(api.request.call_count, 1)
+
     def test_synthetic_admin_survives_additive_migration(self):
         with tempfile.TemporaryDirectory() as temporary:
             database = Path(temporary) / "trivia.db"

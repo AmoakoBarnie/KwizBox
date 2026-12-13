@@ -43,6 +43,25 @@ accept disposable loopback services only. These newer changes are tracked in
 The live v10 release above serves source `8fe10643`; its completed backup,
 deployment and acceptance evidence is separate from the PR #5 candidate.
 
+## Offline cold-start candidate — BUG-035
+
+The isolated `fix/bug-035-secure-offline-start` branch starts from current main
+`291453e` and implements a public app-shell worker, exact Rust static serving,
+offline account presentation and regression tests. It preserves downloaded
+practice and the server-issued official scoring contract. This is a review
+candidate: browser acceptance is pending, and **nothing from this repair has
+been pushed or deployed**. The live v10 evidence above remains unchanged.
+
+The worker installs only final build resources with integrity checks, leaves
+auth/quiz/admin APIs on the network, and waits for old tabs to close before an
+update activates. Saved practice is reachable without trusting a cached login.
+See [ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+for the lifecycle, cache boundaries and rollback constraints, and
+[TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md) for executed checks. New browser
+cold-start/auth-race suites are authored but unexecuted here because Chromium
+is unavailable and its download returned HTTP 403. Docker verification is also
+pending. BUG-035 remains a candidate until those acceptance gates are met.
+
 ## Project organization & documentation map
 
 Start with **`AGENTS.md`** — it defines how work is done here (read-first protocol,
@@ -65,7 +84,10 @@ verification rules, feature workflow, security rules). Then:
 | `backend/` · `backend-rust/` · `frontend/` · `scripts/` · `models/` | FastAPI API (parity/rollback) · Rust/Axum API (production) · React PWA + Android · question tooling · 3D mascot library |
 
 ## Stack
-- **Frontend:** React + Vite (PWA via `vite-plugin-pwa`). Mobile-first, low-data.
+
+- **Frontend:** React + Vite. This candidate uses a small local build plugin for
+  the public PWA shell; it adds no package dependency and does not restore the
+  removed `vite-plugin-pwa` package. Mobile-first, low-data.
 - **Backend:** Rust (Axum + SQLx) in production; the FastAPI implementation is retained for parity/differential tests and rollback. JWT auth (registered + guest).
 - **Hosting:** Fly.io Machines (`kwizbox-gh`, region `jnb`) — multi-stage Docker image, the Rust backend serves the same-origin Vite build, SQLite on a 1 GB persistent volume mounted at `/data`.
 - **Content:** 7,922 questions across 16 subjects, tagged by
@@ -150,7 +172,7 @@ MY APP/
 │   │       ├── Profile.jsx  # User progress, badges, stats, mastery
 │   │       └── Admin.jsx    # Admin dashboard (questions, users, settings, audit)
 │   ├── public/              # favicon.svg, icon-192.png, icon-512.png (PWA icons)
-│   ├── dist/                # Production build output (sw.js, workbox, built JS/CSS)
+│   ├── dist/                # Build output (sw.js, manifest, built JS/CSS)
 │   ├── tests/               # Playwright e2e + unit checks
 │   ├── vite.config.js       # Vite: port 5173, per-route proxy + WebSocket /ws
 │   ├── .env.development     # VITE_API_URL= (empty → same-origin proxy, cookie-safe)
@@ -265,9 +287,15 @@ Guest mode: any nickname + class level → temporary session (device-only storag
   action
 - `POST /quiz/offline-pack` refuses daily challenge packs so a live
   competition’s answers cannot be downloaded ahead of time
-- Web caveat: reloading the page while offline needs a connection because the
-  PWA service worker is currently disabled; Android/Capacitor bundles the app
-  shell locally
+- Web candidate: after an online visit installs the complete public shell and
+  the chooser reports offline reopening ready, the intended flow is to reopen
+  and use a saved pack without a connection. Browser acceptance and deployment
+  remain pending; the live v10 app still has the old cold-start limitation.
+- The shell never supplies cached auth/API responses or uploads practice scores.
+  Reconnection revalidates the HttpOnly session with the server. Storage eviction
+  or clearing browser data can remove offline availability; a connected startup
+  can repair missing integrity-pinned shell files without deleting the saved pack.
+- Android/Capacitor bundles its app shell locally and skips the web worker.
 - Design trade-off: `docs/adr/0003-offline-practice-answer-keys.md`
 
 ### Results Summary (`/summary`)
@@ -359,8 +387,9 @@ See `models/README.md` for the full rig contract and how to regenerate.
 - Confetti celebration on quiz completion
 - Smooth page transitions (Framer Motion, spring physics)
 - Mobile-first responsive (works on phones)
-- PWA assets exist, but the service worker is currently disabled; offline
-  practice works while the app stays open (native builds bundle the app shell)
+- Public-shell PWA worker and readiness/update messages exist in the BUG-035
+  review candidate; cold-start browser acceptance and deployment are pending.
+  Native builds continue using their bundled shell.
 - Accessibility: focus-visible rings, skip-nav link, reduced-motion support
 
 ## API quick reference

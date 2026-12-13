@@ -254,8 +254,12 @@ Guest mode: any nickname + class level → temporary session.
 - Confetti celebration on quiz completion
 - Smooth page transitions (Framer Motion, spring physics)
 - Mobile-first responsive design
-- PWA assets exist, but the service worker is currently disabled; offline
-  practice works while the app stays open (native builds bundle the app shell)
+- BUG-035 review candidate adds a versioned public app shell for offline
+  reopening after a complete first online download. Saved practice remains
+  device-only; API/auth responses are not cached. Native builds retain their
+  bundled shell. Browser acceptance and deployment are pending; the existing
+  v10 release still has disabled web cold-start. See
+  [implementation guide](05-testing/BUG_035_OFFLINE_IMPLEMENTATION.md).
 - Accessibility: focus-visible rings, skip-nav link, reduced-motion support
 
 ### 13. Night Sky Background (Dark Theme)

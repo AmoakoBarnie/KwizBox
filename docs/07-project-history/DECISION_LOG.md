@@ -15,6 +15,7 @@
 | [ADR-006](decisions/ADR-006-fly-machines-sqlite-deployment.md) | Deploy on Fly Machines with SQLite on a persistent volume | 2026-11-14 | Accepted |
 | [ADR-007](decisions/ADR-007-server-issued-quiz-attempts.md) | Bind normal quiz scoring to immutable server-issued attempts and atomic replay | 2026-12-13 | Accepted for repair; release pending |
 | [ADR-009](decisions/ADR-009-rust-ci-security-gates.md) | Apply current Rust CI gates and repair security dependency findings | 2026-12-13 | Implemented at owner request; validation tracked separately |
+| [ADR-010](decisions/ADR-010-secure-offline-cold-start.md) | Cache only the public app shell for secure offline cold-start | 2026-12-13 | Isolated candidate; browser acceptance and push/deploy approval pending |
 
 ## Pre-existing implicit decisions (recorded for traceability; predates ADRs)
 

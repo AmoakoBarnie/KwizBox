@@ -21,6 +21,48 @@
 > Guidance baseline: OWASP Top 10 / ASVS; Ghana's Data Protection Act, 2012
 > (Act 843) for personal data; GDPR-K practices as reference for minors.
 
+## BUG-035 security boundary — review candidate, 2026-12-13
+
+The implementation on `fix/bug-035-secure-offline-start`, based on main
+`291453e`, separates a cached public shell from server authentication and
+official scoring. [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+records the design. **This candidate is unpushed and undeployed, and browser
+acceptance is pending.** It does not replace or extend the live v10 evidence
+above. The historical Python controls below remain dated baseline information.
+
+| Risk | Candidate control and limit |
+|---|---|
+| Retaining private responses in Cache Storage | The worker has only a generated public-resource list and explicit public navigation routes. Auth/admin/quiz APIs, requests with an Authorization header, mutations, media, sockets and unknown paths bypass it; no general runtime caching or background sync. |
+| Installing mismatched shell and scripts during a release | SHA-256 integrity covers the final written build bytes, including lazy JS chunks; all resources must succeed before installation completes. Redirects/opaque/error responses reject installation. |
+| Trusting an offline identity | Offline startup uses no cached account; cookie validation resumes with the server on reconnect. The API client uses no-store. Sequence checks prevent older reads from replacing newer auth state. |
+| Misrepresenting logout | Offline identity removal is not server revocation. Logout still requires the server's response and exposes failure; a connectivity event does not cancel a pending logout mutation. |
+| Interrupting an official quiz with an update | No forced reload, claim or skip-waiting; new versions wait for old controlled tabs to close. Existing server attempt/owner/replay rules remain authoritative. |
+| Deleting downloaded learning material | Activation removes only old app-shell caches and the exact legacy precache for this registration scope. It leaves practice IndexedDB/localStorage and `kwizbox-offline-media` intact. |
+| Repairing evicted storage too broadly | An explicit repair message can refetch only missing pinned public-shell entries with the original integrity/credentials rules and a 30-second fetch abort budget. Failed repair preserves surviving entries and cannot create an API cache. |
+| Broadening CSP to permit recovery code | Rust emits the original build bytes and no inline recovery script. Only the obsolete inline hash is removed from CSP; existing renderer directives remain unchanged. |
+| Treating cached practice scores as official | Device packs retain the accepted local answer key; practice-only results never gain XP, account badges, seen-history or leaderboard credit and never upload on reconnect. Offline mode also disables challenge/duel activity even if conflicting query or route state exists. |
+
+Cached public HTML retains its response headers, but Node/HTTP tests do not
+prove browser enforcement. The cold-start/lifecycle and auth-race browser suites
+are authored but unexecuted because Chromium is unavailable and its download
+returned HTTP 403. Docker is unavailable. The local Rust checks and exact
+generated-build HTTP checks are recorded in
+[TEST_RESULTS.md](../05-testing/TEST_RESULTS.md), with their narrower scope.
+
+Saved practice remains inspectable device data by the accepted
+[ADR 0003](../adr/0003-offline-practice-answer-keys.md) trade-off. Shell integrity
+does not make practice scores trusted, protect against all same-origin XSS, or
+guarantee browser storage retention. First use and shell updates require a
+successful connected installation. No schema, user credentials, server grading
+rules or production data were changed by this repair.
+
+Use the matching Rust frontend/server pair for this PWA candidate; retained
+Python worker-removal logic is not a validated equivalent. An active cached
+shell can outlive a server rollback. Test a compatible worker transition or an
+explicit retirement release, use connected signed-out recovery before server
+account revalidation, close controlled tabs, and preserve saved packs/media.
+Unregistering workers or deleting all origin caches is not an approved shortcut.
+
 ## Threat model in one paragraph
 
 Public internet-facing API serving **minors** on low-end devices; JWT-issued

@@ -7,6 +7,7 @@ import { SUBJECTS } from '../subjects.js'
 import { resolveCurriculumSelection } from '../quizRules.js'
 import Mascot from '../components/Mascot.jsx'
 import { cacheOfflineMedia, clearOfflinePack, getOfflinePack, saveOfflinePack } from '../offlinePractice.js'
+import { getOfflineShellStatus, offlineShellMessages, refreshOfflineShellStatus, subscribeOfflineShell } from '../offlineShell.js'
 import '../offlinePractice.css'
 
 const CLASSES = ['B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'S1', 'S2', 'S3']
@@ -39,7 +40,13 @@ export default function ChooseQuiz() {
   const [offlinePack, setOfflinePack] = useState(null)
   const [offlineBusy, setOfflineBusy] = useState(false)
   const [offlineMessage, setOfflineMessage] = useState('')
+  const [shellStatus, setShellStatus] = useState(getOfflineShellStatus)
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine))
+  useEffect(() => {
+    const unsubscribe = subscribeOfflineShell(setShellStatus)
+    refreshOfflineShellStatus().then(setShellStatus)
+    return unsubscribe
+  }, [])
 
   // One curriculum request per class/subject. Preserve valid deep-link
   // selections and ignore obsolete responses from rapid selection changes.
@@ -117,7 +124,7 @@ export default function ChooseQuiz() {
       await saveOfflinePack(saved)
       try { await cacheOfflineMedia(questions) } catch {}
       setOfflinePack(saved)
-      setOfflineMessage(`${questions.length} questions saved on this device. Keep the web app open to practise without data.`)
+      setOfflineMessage(`${questions.length} questions saved on this device for practice only.`)
     } catch (e) {
       setOfflineMessage(`Could not save an offline pack: ${e.message}`)
     } finally {
@@ -394,9 +401,11 @@ export default function ChooseQuiz() {
           <div className="offline-practice-icon" aria-hidden="true">📥</div>
           <div>
             <h3>Offline practice</h3>
-            <p>Save up to 12 questions for this class, subject and topic. Practise without data while the web app stays open. Reopening the website offline is not supported yet.</p>
+            <p>Save up to 12 questions for this class, subject and topic. Once offline reopening is ready, you can close KwizBox and return to your saved practice without data. Practice does not earn account points.</p>
           </div>
         </div>
+
+        <p className="offline-shell-status hint" role="status" data-offline-shell={shellStatus}>{offlineShellMessages[shellStatus]}</p>
 
         {offlinePack?.questions?.length ? (
           <p className="offline-pack-summary">
@@ -424,9 +433,9 @@ export default function ChooseQuiz() {
 
         <p className={`offline-practice-status${!online ? ' offline' : ''}`} role="status">
           {!online
-            ? 'You are offline — saved packs work while the app stays open. Reconnect to download a new one.'
+            ? 'You are offline. Use your saved pack, or reconnect to download a new one.'
             : offlineMessage || (offlinePack?.questions?.length
-                ? 'Ready for offline practice while the app stays open.'
+                ? 'Your saved pack is ready for practice on this device.'
                 : 'Download a pack before you lose signal.')}
         </p>
       </motion.div>

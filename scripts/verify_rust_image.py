@@ -13,10 +13,8 @@ check, not a browser test. The separate browser CI job verifies rendered UI.
 """
 
 import argparse
-import base64
 from contextlib import closing, contextmanager
 import csv
-import hashlib
 import html
 from http.cookies import SimpleCookie
 import io
@@ -223,11 +221,52 @@ def verify_security_headers(headers, path):
     require(bool(headers.get("permissions-policy")), f"{path}: missing Permissions-Policy")
 
 
-def verify_frontend(api):
+def verify_pwa(api, dist):
+    headers, body = api.request("/manifest.webmanifest")
+    require(body == (dist / "manifest.webmanifest").read_bytes(),
+            "PWA manifest differs from the emitted build")
+    require("application/manifest+json" in headers.get("content-type", ""),
+            "PWA manifest was served with the wrong media type")
+    manifest = json.loads(body)
+    require(manifest.get("name") == "KwizBox" and manifest.get("start_url") == "/"
+            and manifest.get("scope") == "/" and manifest.get("id") == "/"
+            and manifest.get("display") == "standalone", "Unexpected PWA manifest")
+    icons = manifest.get("icons")
+    require(isinstance(icons, list) and bool(icons), "PWA manifest must include install icons")
+    for icon in icons:
+        path = icon.get("src", "")
+        require(path.startswith("/") and not path.startswith("//") and ":" not in path
+                and ".." not in Path(path).parts, "PWA icon must be a public local asset")
+        icon_headers, icon_body = api.request(path)
+        require(icon_body == (dist / path.lstrip("/")).read_bytes()
+                and icon_headers.get("content-type", "").startswith("image/"),
+                "PWA icon is missing, transformed or not an image")
+        verify_security_headers(icon_headers, path)
+    require("no-store" in headers.get("cache-control", ""), "PWA manifest must revalidate")
+    verify_security_headers(headers, "/manifest.webmanifest")
+
+    headers, body = api.request("/sw.js")
+    require(body == (dist / "sw.js").read_bytes(), "Worker differs from the emitted build")
+    require("javascript" in headers.get("content-type", ""), "Worker needs JavaScript MIME")
+    source = body.decode()
+    require("kwizbox-shell-v1-" in source and all(
+        re.search(r"addEventListener\(\s*['\"]" + event + r"['\"]", source)
+        for event in ("install", "activate", "fetch")
+    ), "Worker must implement the versioned offline shell, not the retired no-op")
+    require("no-store" in headers.get("cache-control", ""), "Worker must revalidate")
+    require(headers.get("service-worker-allowed") == "/", "Worker has unexpected scope")
+    require("set-cookie" not in headers, "Public worker must not issue account credentials")
+    verify_security_headers(headers, "/sw.js")
+
+
+def verify_frontend(api, dist):
     first_html = None
-    for path in ("/", "/quiz?class_level=B4&subject=Mathematics", "/admin", "/profile"):
+    emitted_index = (dist / "index.html").read_bytes()
+    for path in ("/", "/quiz?class_level=B4&subject=Mathematics", "/admin", "/profile",
+                 "/quiz?offline=true&topic=Numbers&v=legacy", "/index.html"):
         headers, body = api.request(path)
         document = body.decode()
+        require(body == emitted_index, f"{path}: SPA HTML must match emitted index bytes")
         require("text/html" in headers.get("content-type", ""), f"{path}: expected SPA HTML")
         require('id="root"' in document and "KwizBox" in document, f"{path}: missing built SPA")
         require("no-store" in headers.get("cache-control", ""), f"{path}: missing cache policy")
@@ -235,12 +274,14 @@ def verify_frontend(api):
         csp = headers.get("content-security-policy", "")
         scripts = [script for attributes, script in re.findall(
             r"<script\b([^>]*)>(.*?)</script\s*>", document, re.IGNORECASE | re.DOTALL
-        ) if "src=" not in attributes and "navigator.serviceWorker" in script]
-        require(len(scripts) == 1, f"{path}: missing or duplicated recovery script")
-        digest = base64.b64encode(hashlib.sha256(scripts[0].encode()).digest()).decode()
+        ) if "src=" not in attributes and script.strip()]
+        require(not scripts, f"{path}: unexpected inline script in the public app shell")
         script_policy = next((part for part in csp.split(";")
                               if part.strip().startswith("script-src ")), "")
-        require(f"'sha256-{digest}'" in script_policy, f"{path}: recovery CSP hash mismatch")
+        require(script_policy.strip() == "script-src 'self' 'unsafe-eval'",
+                f"{path}: script CSP changed or retains the worker-removal exception")
+        require("worker-src 'self' blob:" in csp, f"{path}: missing worker CSP")
+        require("set-cookie" not in headers, f"{path}: public shell must not issue credentials")
         if first_html is None:
             first_html = document
     assets = {html.unescape(url) for url in re.findall(r'(?:src|href)="([^"]+)"', first_html)
@@ -251,9 +292,12 @@ def verify_frontend(api):
     require(any(urllib.parse.urlsplit(url).path.endswith(".css") for url in assets),
             "Built index has no CSS asset")
     for asset in assets:
+        url = urllib.parse.urlsplit(asset)
+        require(not url.query and not url.fragment, f"Built assets must have stable URLs: {asset}")
         headers, body = api.request(asset)
         expected = "javascript" if urllib.parse.urlsplit(asset).path.endswith(".js") else "text/css"
-        require(expected in headers.get("content-type", "") and body,
+        require(expected in headers.get("content-type", "") and body
+                and body == (dist / url.path.lstrip("/")).read_bytes(),
                 f"Built asset missing or served as HTML: {asset}")
         verify_security_headers(headers, asset)
     _, manifest = api.json("/curriculum/manifest")
@@ -266,27 +310,17 @@ def verify_frontend(api):
             and media == (REPOSITORY / "backend/static/questions/body-organs.svg").read_bytes(),
             "Image diagram is missing, changed, or served as HTML")
     verify_security_headers(headers, media_path)
-    headers, body = api.request("/manifest.webmanifest")
-    require("application/manifest+json" in headers.get("content-type", ""),
-            "PWA manifest was served with the wrong media type")
-    pwa_manifest = json.loads(body)
-    require(pwa_manifest.get("name") == "KwizBox" and pwa_manifest.get("start_url") == "/"
-            and pwa_manifest.get("display") == "standalone", "Unexpected PWA manifest")
-    require("no-store" in headers.get("cache-control", ""), "PWA manifest must not be cached")
-    verify_security_headers(headers, "/manifest.webmanifest")
-    headers, body = api.request("/sw.js")
-    require("javascript" in headers.get("content-type", "")
-            and b"self.addEventListener" in body and b"fetch(e.request)" in body,
-            "Retired service-worker endpoint must serve the network-only recovery script")
-    require("no-store" in headers.get("cache-control", ""), "Recovery worker must not be cached")
-    verify_security_headers(headers, "/sw.js")
-    for path in ("/api/ci-not-a-route", "/quiz/ci-not-a-route", "/admin/ci-not-a-route"):
+    verify_pwa(api, dist)
+    for path in ("/api/ci-not-a-route", "/quiz/ci-not-a-route", "/admin/ci-not-a-route",
+                 "/auth/ci-not-a-route", "/ws/ci-not-a-route", "/%61pi/ci-not-a-route",
+                 "/assets/ci-missing.js", "/workbox-ci-missing.js"):
         headers, missing = api.json(path, expected=404)
         require(missing == {"detail": "Not Found"}, f"{path}: API miss fell through to the SPA")
         verify_security_headers(headers, path)
     headers, _ = api.json("/health")
     verify_security_headers(headers, "/health")
-    print("PASS built SPA/assets, diagram, recovery CSP/worker, manifests and secured API 404s", flush=True)
+    print("PASS exact built SPA/assets, offline worker/CSP, diagram, manifests and secured API 404s",
+          flush=True)
 
 
 def verify_admin(api):
@@ -515,7 +549,11 @@ def main():
         original = create_legacy_fixture(database)
         with running_image(image, legacy_directory) as (container, api):
             verify_migration(database, original)
-            verify_frontend(api)
+            # Compare HTTP bytes against this image's emitted public build,
+            # rather than accepting a fake worker or only matching MIME types.
+            emitted_dist = directory / "emitted-dist"
+            docker("cp", f"{container}:/app/frontend/dist", str(emitted_dist))
+            verify_frontend(api, emitted_dist)
             verify_admin(api)
             payload, saved, committed = verify_quiz(api, database)
             verify_maintenance(container, legacy_directory, committed)

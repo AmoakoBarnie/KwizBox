@@ -1060,3 +1060,33 @@ an advisory exception. The workflow emits individual test names and a stack
 dump after 30 seconds, and fails a process that exceeds 120 seconds plus its
 10-second termination grace. The stalled run is not a successful pipeline;
 the follow-up must pass every required job before merge.
+
+## 2026-12-13 — BUG-035 isolated offline cold-start candidate
+
+**Source and scope:** current-main base `291453e016211f51b23cf7406915592e87cc322a`, branch `fix/bug-035-secure-offline-start`, uncommitted isolated implementation. Main was confirmed unchanged during final review. No push/PR/merge/deployment or production data operation. The earlier December 13 CI/release successes belong to their recorded source, not this candidate.
+
+| Executed check | Actual result |
+|---|---|
+| `VITE_API_URL='' npm run build` in `frontend` | Passed; emitted manifest, stable HTML, bundles and real worker. Existing >500kB chunk warning remains. |
+| `node --test tests/*.test.js` after final build | **42 passed, 0 failed, 0 skipped.** Includes atomic install failures, exact emitted integrity, API/private/mutation/Authorization/Range bypass, scoped cleanup, media cache isolation, readiness races and bounded cache-eviction recovery. |
+| `cargo test --offline --locked --test static_gameplay_audit --test security_parity --test auth --test gameplay_integrity --test challenge_parity --test quiz_parity_live` | **67 passed, 0 failed/ignored**: static 7, security 14, auth 17, integrity 14, challenge 5, quiz/offline-pack 10. Disposable test databases only. |
+| `python3 -m unittest discover -s scripts/tests -p 'test_verify_rust_image.py' -v` | **9 passed**. Includes actual-image verifier failure handling and new worker/manifest/CSP/static-byte expectations. This is not a Docker execution result. |
+| Updated `verify_frontend(api, dist)` through an actual local Rust executable and generated production build | Passed exact HTML/assets/worker/manifest/icon bytes, MIME/no-store/scope/security/CSP, curriculum/diagram and JSON404 contracts. Synthetic legacy migration/data-preservation checks passed and frontend verification left fixture rows unchanged. |
+| `cargo fmt --all -- --check` | Passed. |
+| `node --check` for new auth/cold-start and updated Rust-gameplay runners | Passed. The auth probe's actual JSX/module transformation through Vite also passed. |
+| `git diff --check` | Passed. |
+
+**Initial failing regression:** the worker initially hashed a JavaScript chunk before Vite's final rewriting. The test comparing the worker's SRI entries with actual emitted bytes failed. Moving hashing to `writeBundle` repaired the mismatch; the final test passes. A new Rust HTTP case also caught encoded/leading-dot API-prefix normalization and passed after correction. Review found and repaired an offline/challenge socket path, a pending-logout/connectivity race, and missing-cache recovery after registration survives eviction.
+
+### Authored but not executed browser acceptance
+
+- `node tests/e2e-offline-start.mjs`: 9 scenario groups using a private Rust server, synthetic SQLite, private build copy and persistent Chromium profiles. Covers real chooser download; complete install; cache eviction repair; full process shutdown/restart offline; preserved query/hash and diagrams; no cached identity/private/API replay; no official DB/badge writes; held `/auth/me`; valid/revoked reconnect; official attempt scoring; waiting update; no-pack recovery; legacy root-worker migration preserving other registrations/caches.
+- `node tests/auth-offline.mjs`: 7 real React AuthProvider scenarios for offline startup, reconnect, reordered identity responses, login/logout races, disconnect/reconnect while logout is pending, and failed logout/confirmed retry.
+- The runner reached synthetic-fixture/Rust setup, then browser launch failed: `/usr/bin/chromium` is a wrapper but `/usr/lib/chromium/chromium` is missing. Playwright's cache has no executable. Standard `npx playwright install chromium` returned HTTP 403 / Site Unavailable. No browser assertions ran, no browser pass is claimed, and no download/policy bypass was attempted.
+- Both new suites are included in CI with five-minute per-step limits. Existing browser suites remain. **Actual Docker build/container execution, full hosted CI and physical Android/iOS acceptance were not performed for this candidate.**
+
+### Reproduction and limits
+
+The working environment reused already installed dependencies only after verifying its `package-lock.json` was byte-identical to this main. `npm ci --offline` failed with `ENOTCACHED` for a missing tarball; no package or lockfile was altered. CI/coding-agent acceptance still requires clean `npm ci` and all required pipeline jobs. Rust used the repository-pinned 1.100.1 toolchain and a separate target directory. Build outputs, dependency links, browser profiles and fixture databases are excluded from the patch.
+
+Do not close BUG-035 until real browser acceptance passes. Do not push or deploy without the owner's explicit approval. Commands, review files and paired-release/rollback requirements are in [the implementation guide](BUG_035_OFFLINE_IMPLEMENTATION.md) and [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md).

@@ -23,7 +23,7 @@ Application/runtime contracts remain subject to the actual regression gates in
 | react / react-dom | Existing React 18 versions/ranges retained | No React major migration. |
 | react-router-dom | 7.18.7 | Security update; retain declarative routes and existing UI/browser acceptance tests. |
 | Vite / React plugin | 6.4.6 / 4.7.0 | Patched compatible tooling; same-origin build and existing browser target behavior retained. |
-| vite-plugin-pwa | Removed unused import/dependency | Plugin was already disabled. Backend recovery worker unchanged; BUG-035 remains open. |
+| vite-plugin-pwa | Removed in PR #5; remains absent | BUG-035's isolated candidate uses a small local Vite build hook and browser service-worker APIs, with no package/lockfile additions. Integrity over final emitted files and lifecycle/cache-boundary tests replace the disabled dependency. Browser acceptance is pending; see ADR-010. |
 | Capacitor CLI | **6.2.2 pinned** | Retain the existing native project. Apply checked-in import adapter through patch-package. |
 | Capacitor core / android | Existing 6.2.2 range retained | No SDK/Gradle/native project migration or physical-device certification. |
 | tar beneath Capacitor CLI | **8.0.2 scoped override** | CLI's old CommonJS default-import adapter is incompatible with tar 8; one-line patch, actual Android/Cordova template extraction tests. |

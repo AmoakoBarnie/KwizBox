@@ -2,11 +2,50 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security implementation, newer changes not deployed)
+> Last updated: 2026-12-13 (BUG-035 unpushed candidate; browser acceptance pending; v10 unchanged)
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## Latest task — BUG-035 secure offline cold-start
+
+- Owner explicitly requested current main, isolated work, regression tests,
+  preservation of authentication/CSP/downloaded practice/official scoring,
+  and a review before push/deploy. Current main was confirmed as
+  `291453e016211f51b23cf7406915592e87cc322a` at start and during final verification.
+- Isolated branch: `fix/bug-035-secure-offline-start`. Source is uncommitted;
+  no remote branch/PR/deployment or production data operation was made. The
+  patch and guide are review deliverables. **Owner approval is still required
+  for push/PR and for deployment.**
+- Vite emits an integrity-pinned public shell; React registers instead of
+  unregistering workers; Rust serves unchanged build bytes rather than fake
+  PWA responses/worker-removal injection. Keep the generated worker and Rust
+  static changes together; the retained Python static path is not supported.
+- Updates wait for all old tabs to close; preserve quiz URLs, CSP, downloaded
+  packs/media and unrelated caches/registrations. Cache eviction repair fetches
+  only missing integrity-pinned public files and never deletes surviving data
+  on failure. No API/private-data cache, background submit or account-score sync.
+- Offline identity is null until server validation; stale responses cannot
+  undo login/confirmed logout. Connectivity changes cannot cancel a pending
+  confirmed logout. Saved practice loads even if `/auth/me` is slow while the
+  browser claims to be online; mixed challenge parameters cannot start a duel.
+- Passed locally: Vite build, 42 Node tests, 67 targeted Rust tests, 9 verifier
+  tests, actual generated-build HTTP verification on a disposable Rust server,
+  formatting/syntax and diff checks. The full historical 169-test/hosted passes
+  belong to previous work; do not attribute them to this candidate.
+- Browser suites are authored, syntax checked and wired into CI, but no browser
+  assertion executed: Chromium's installed wrapper lacks its executable and
+  standard Playwright download returned HTTP 403. Docker is unavailable too.
+  Report these as pending, not passed, and do not weaken gates to compensate.
+- Next: inspect the review patch, get the owner's explicit push/PR approval,
+  then run all required CI gates on the exact candidate commit. Do not close
+  BUG-035 until real browser shutdown/restart, migration/repair and auth-race
+  checks pass. Test target devices before claiming Android/iOS support.
+- Exact application/test commands, acceptance cases and rollback caveat:
+  [BUG-035 guide](docs/05-testing/BUG_035_OFFLINE_IMPLEMENTATION.md),
+  [ADR-010](docs/07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
+  and [TEST_RESULTS](docs/05-testing/TEST_RESULTS.md).
 
 ## Latest CI/security session — 2026-12-13
 
