@@ -1,3 +1,5 @@
+import { questionPoints } from './quizRules.js'
+
 const DB_NAME = 'kwizbox-offline-practice'
 const STORE_NAME = 'packs'
 const ACTIVE_PACK_KEY = 'active'
@@ -154,17 +156,8 @@ export async function offlineMediaUrls(questions) {
   return map
 }
 
-const DIFFICULTY_BASE = { Easy: 10, Medium: 15, Hard: 25 }
-const STREAK_MULTIPLIER = { 1: 1, 2: 1.1, 3: 1.25, 4: 1.5 }
-
-export function offlineQuestionPoints(difficulty, secondsTaken, streak) {
-  const base = DIFFICULTY_BASE[difficulty] || DIFFICULTY_BASE.Easy
-  const bonus = secondsTaken > 0
-    ? Math.round(5 * Math.max(0, Math.min(1, (36 - secondsTaken) / 24)))
-    : 0
-  const multiplier = streak >= 5 ? 2 : (STREAK_MULTIPLIER[streak] || 1)
-  return Math.round((base + bonus) * multiplier)
-}
+// Retain the public practice helper for existing consumers and tests.
+export const offlineQuestionPoints = questionPoints
 
 export function buildOfflineResult(questions, answers) {
   const questionById = new Map((questions || []).map((question) => [question.id, question]))

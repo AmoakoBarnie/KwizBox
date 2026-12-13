@@ -1,0 +1,364 @@
+// Run only against a disposable local Vite instance. Every API is a fixture;
+// unexpected API traffic and external requests never reach a real backend.
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+import { expect } from '@playwright/test'
+
+const base = process.argv[2] || 'http://127.0.0.1:5174'
+const origin = new URL(base)
+if (!['http:', 'https:'].includes(origin.protocol)
+    || !['127.0.0.1', 'localhost', '[::1]'].includes(origin.hostname)) {
+  throw new Error('Gameplay regression tests require a disposable loopback origin')
+}
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
+  args: ['--no-sandbox'],
+})
+const questions = [1, 2].map(id => ({ id, subject: 'Mathematics', difficulty: 'Easy',
+  question: `Question ${id}`, options: ['A', 'B', 'C', 'D'] }))
+const curriculum = { Mathematics: { B4: { Geometry: ['Angles'], Numbers: ['Addition', 'Fractions'] } } }
+let passed = 0
+
+async function fixture() {
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, reducedMotion: 'reduce' })
+  await context.addInitScript(() => {
+    localStorage.setItem('stem_mute', '1')
+    localStorage.setItem('kwiz_mascot_style', '2d')
+    // Control elapsed gameplay time without replacing browser/React timers.
+    window.__auditNow = 1700000000000
+    Date.now = () => window.__auditNow
+  })
+  const unexpected = []
+  await context.route('**/*', route => {
+    const request = route.request()
+    const url = new URL(request.url())
+    if (url.origin !== origin.origin) return route.abort()
+    if (['fetch', 'xhr'].includes(request.resourceType())
+        && /^\/(auth|quiz|curriculum)(\/|$)/.test(url.pathname)) {
+      unexpected.push(`${request.method()} ${url.pathname}`)
+      return route.fulfill({ status: 501, json: { detail: 'Unmocked test API request' } })
+    }
+    return route.continue()
+  })
+  await context.route('**/auth/me', route => route.fulfill({ status: 401, json: { detail: 'Not authenticated' } }))
+  await context.route('**/curriculum/topics', route => route.fulfill({ json: curriculum }))
+  const page = await context.newPage()
+  page.setDefaultTimeout(10000)
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  return { context, page, errors, unexpected }
+}
+
+async function advance(page, milliseconds) {
+  await page.evaluate(ms => { window.__auditNow += ms }, milliseconds)
+}
+
+function assertClean(f) {
+  assert.deepEqual(f.errors, [], 'No uncaught page errors')
+  assert.deepEqual(f.unexpected, [], 'Every API request must have an isolated fixture')
+}
+
+async function run(name, fn) {
+  await fn()
+  passed++
+  console.log(`PASS ${name}`)
+}
+
+async function selectQuiz(page, daily) {
+  await page.getByRole('button', { name: 'Pick quiz details', exact: false }).click()
+  await page.locator('.section-row-btn').nth(0).click()
+  await page.getByRole('button', { name: 'B4', exact: true }).click()
+  await page.locator('.section-row-btn').nth(1).click()
+  await page.getByRole('button', { name: 'Mathematics', exact: true }).click()
+  await expect(page.locator('.start-btn')).toBeEnabled()
+  if (daily) await page.getByRole('button', { name: 'Daily challenge', exact: false }).click()
+  await page.locator('.start-btn').click()
+  await expect(page.locator('.qcount')).toHaveText('1/2')
+}
+
+function registeredLearner(points, correct) {
+  return { id: 42, nickname: 'Progress learner', class_level: 'B4', is_guest: false,
+    lifetime_score: points, total_questions: correct, total_correct: correct,
+    current_streak: 1, longest_streak: 1,
+    progress: {
+      overall: { lifetime_score: points, questions_answered: correct, correct,
+        accuracy: 1, current_streak: 1, longest_streak: 1 },
+      subjects: [{ class_level: 'B4', subject: 'Mathematics', correct,
+        questions_answered: correct, accuracy: 1, topics: [] }],
+      activity: [], topics_mastered: 0,
+    },
+  }
+}
+
+async function pendingProgressFixture() {
+  const f = await fixture()
+  const server = { submits: 0, held: null, latestUser: registeredLearner(490, 19) }
+  await f.context.route('**/auth/me', route => {
+    // Only the quiz-triggered refresh is held. Later Profile refreshes can
+    // finish first, exposing a real same-session response-order race.
+    if (server.submits && !server.held) { server.held = route; return }
+    return route.fulfill({ json: server.latestUser })
+  })
+  await f.context.route('**/quiz/leaderboard**', route => route.fulfill({ json: [] }))
+  await f.context.route('**/quiz/pack', route => route.fulfill({
+    headers: { 'X-Quiz-Attempt-Id': 'pending-progress-attempt' }, json: [questions[0]],
+  }))
+  await f.context.route('**/quiz/check', route => route.fulfill({
+    json: { is_correct: true, correct_index: 0, explanation: 'Correct.' },
+  }))
+  await f.context.route('**/quiz/submit', route => {
+    server.submits++
+    return route.fulfill({ json: { session_id: 88, total: 1, correct: 1,
+      accuracy: 1, score: 15, best_streak: 1, lifetime_score: 505,
+      feedback: [{ question_id: 1, question: questions[0].question,
+        options: questions[0].options, selected_index: 0, correct_index: 0,
+        is_correct: true, points: 15 }],
+    } })
+  })
+  return { ...f, server }
+}
+
+async function finishPendingProgressQuiz(f) {
+  await f.page.goto(`${base}/quiz?class_level=B4&subject=Mathematics`)
+  await expect(f.page.locator('.qcount')).toHaveText('1/1')
+  await advance(f.page, 5000)
+  await f.page.locator('button.option').first().click()
+  await f.page.locator('.next-btn').click()
+  await expect.poll(() => Boolean(f.server.held)).toBe(true)
+  await expect(f.page).toHaveURL(/\/summary$/)
+  await expect(f.page.locator('.big-score')).toContainText('15')
+  assert.equal(f.server.submits, 1)
+  assert.equal(await f.page.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_last_result')).session_id), 88)
+}
+
+try {
+  const f = await fixture()
+  try {
+    const { page, context } = f
+    const packs = []
+    const checks = []
+    const submissions = []
+    await context.route('**/quiz/pack', route => {
+      const body = route.request().postDataJSON()
+      const attemptId = `local-${body.daily ? 'daily' : 'free'}-${packs.length + 1}`
+      packs.push({ body, attemptId })
+      return route.fulfill({ headers: { 'X-Quiz-Attempt-Id': attemptId }, json: questions })
+    })
+    await context.route('**/quiz/check', async route => {
+      checks.push(route.request().postDataJSON())
+      if (checks.length === 1) return route.fulfill({ status: 503, json: { detail: 'Temporary check failure' } })
+      if (checks.length === 2) await new Promise(resolve => setTimeout(resolve, 1200))
+      return route.fulfill({ json: { is_correct: true, correct_index: 0, explanation: 'Correct.' } })
+    })
+    await context.route('**/quiz/submit', route => {
+      const wire = route.request().postData()
+      submissions.push({ wire, body: JSON.parse(wire) })
+      if (submissions.length === 1) return route.fulfill({ status: 503, json: { detail: 'Temporary save failure' } })
+      // Independent documented vectors: Easy at 5 seconds earns 15, then
+      // half-even rounding of 15 * 1.1 earns 16. Never call app scoring here.
+      const feedback = [15, 16].map((points, i) => ({
+        question_id: questions[i].id, selected_index: 0, question: questions[i].question,
+        options: questions[i].options, correct_index: 0, is_correct: true, points,
+      }))
+      return route.fulfill({ json: { session_id: 0, total: 2, correct: 2, accuracy: 1,
+        score: 31, streak: 1, best_streak: 2, feedback } })
+    })
+
+    await run('answer retry freezes time; save retry reuses the complete attempt payload', async () => {
+      await page.goto(`${base}/quiz?class_level=B4&subject=Mathematics`)
+      await expect(page.locator('.qcount')).toHaveText('1/2')
+      await expect(page.locator('.q-timer')).toContainText('0s')
+      const issuedAttempt = packs.at(-1).attemptId
+      await advance(page, 5000)
+      await page.locator('button.option').first().click()
+      await expect(page.getByRole('button', { name: 'Retry answer check', exact: true })).toBeVisible()
+      await expect(page.locator('.qcount')).toHaveText('1/2')
+      await expect(page.locator('.next-btn')).toHaveCount(0)
+      const frozenTimer = await page.locator('.q-timer').innerText()
+      assert.match(frozenTimer, /\b5s\b/)
+      await advance(page, 4000)
+      await page.waitForTimeout(1200)
+      await expect(page.locator('.q-timer')).toHaveText(frozenTimer)
+      await advance(page, 3000)
+      await page.getByRole('button', { name: 'Retry answer check', exact: true }).click()
+      await expect(page.locator('.next-btn')).toBeVisible()
+      await expect(page.locator('.q-timer')).toHaveText(frozenTimer)
+      await expect(page.locator('.score-pop')).toContainText('+15 pts')
+      await page.locator('.next-btn').click()
+      await expect(page.locator('.qcount')).toHaveText('2/2')
+      await expect(page.locator('.q-timer')).toContainText('0s')
+      await advance(page, 5000)
+      await page.locator('button.option').first().click()
+      await expect(page.locator('.score-pop')).toContainText('+16 pts')
+      await page.locator('.next-btn').click()
+      await expect(page.getByRole('alert')).toContainText('Temporary save failure')
+      await expect(page.getByRole('button', { name: 'Retry saving result', exact: true })).toBeVisible()
+      assert.equal(submissions.length, 1)
+      const first = submissions[0].body
+      assert.equal(first.attempt_id, issuedAttempt)
+      assert.deepEqual(first.question_ids, [1, 2])
+      assert.deepEqual(first.answers, [1, 2].map(question_id => ({ question_id,
+        selected_index: 0, seconds_taken: 5, max_streak: 2 })))
+      assert.equal(first.duration_seconds, 17)
+      assert.equal(first.max_streak, 2)
+      assert.equal(checks.length, 3)
+      assert.deepEqual(checks, [1, 1, 2].map(question_id => ({ question_id,
+        selected_index: 0, attempt_id: issuedAttempt })))
+      await advance(page, 7000)
+      await page.waitForTimeout(1200)
+      assert.equal(submissions.length, 1, 'No automatic duplicate save while waiting')
+      await page.getByRole('button', { name: 'Retry saving result', exact: true }).click()
+      await expect(page).toHaveURL(/\/summary$/)
+      assert.equal(submissions.length, 2)
+      assert.equal(submissions[1].wire, submissions[0].wire,
+        'Retry must preserve even duration_seconds and all answer times byte-for-byte')
+      await expect(page.locator('.big-score')).toContainText('31')
+      assertClean(f)
+    })
+
+    await run('daily pack ignores populated free-play exclusions in the same SPA session', async () => {
+      await page.getByRole('button', { name: 'Play Again', exact: false }).first().click()
+      await selectQuiz(page, false)
+      assert.deepEqual(packs.at(-1).body.exclude_ids, [1, 2], 'Free-play history is populated')
+      await page.getByRole('button', { name: '‹', exact: true }).click()
+      await selectQuiz(page, true)
+      const daily = packs.at(-1)
+      assert.equal(daily.body.daily, true)
+      assert.equal(Object.hasOwn(daily.body, 'exclude_ids'), false,
+        'Daily requests must not include device/session history')
+      await advance(page, 5000)
+      await page.locator('button.option').first().click()
+      await expect(page.locator('.next-btn')).toBeVisible()
+      assert.equal(checks.at(-1).attempt_id, daily.attemptId)
+      assert.equal(submissions.length, 2, 'Starting daily play must not resubmit the old result')
+      assertClean(f)
+    })
+  } finally { await f.context.close() }
+
+  await run('valid chooser deep-link topic and sub-topic survive curriculum loading', async () => {
+    const f = await fixture()
+    try {
+      await f.page.goto(`${base}/choose-quiz?class_level=B4&subject=Mathematics&topic=Numbers&sub_topic=Fractions`)
+      await expect(f.page.locator('.start-btn')).toBeEnabled()
+      const selection = await f.page.locator('.section-row-value').allTextContents()
+      assert.deepEqual(selection.map(s => s.replace(/[▴▾]/g, '').trim()), ['B4', 'Mathematics', 'Numbers', 'Fractions'])
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
+  await run('challenge submits the answers array and displays base-only scoring', async () => {
+    const f = await fixture()
+    try {
+      const challengeQuestions = [
+        { ...questions[0], id: 11, difficulty: 'Easy' },
+        { ...questions[1], id: 12, difficulty: 'Hard' },
+      ]
+      const checked = []
+      const submitted = []
+      await f.context.route('**/quiz/challenge/AUDIT1/questions', route => route.fulfill({ json: {
+        code: 'AUDIT1', class_level: 'B4', subject: 'Mathematics', questions: challengeQuestions,
+      } }))
+      await f.context.route('**/quiz/check', route => {
+        checked.push(route.request().postDataJSON())
+        return route.fulfill({ json: { is_correct: true, correct_index: 0, explanation: 'Correct.' } })
+      })
+      await f.context.route('**/quiz/challenge/AUDIT1/submit', route => {
+        submitted.push(route.request().postDataJSON())
+        return route.fulfill({ json: { session_id: 7, total: 2, correct: 2, accuracy: 1, score: 35 } })
+      })
+      await f.page.goto(`${base}/quiz?challenge=AUDIT1`)
+      await expect(f.page.locator('.qcount')).toHaveText('1/2')
+      for (const [index, expectedPoints] of [10, 25].entries()) {
+        await expect(f.page.locator('.qcount')).toHaveText(`${index + 1}/2`)
+        await advance(f.page, 5000)
+        await f.page.locator('button.option').first().click()
+        await expect(f.page.locator('.score-pop')).toHaveText(`+${expectedPoints} pts`)
+        await f.page.locator('.next-btn').click()
+      }
+      await expect(f.page).toHaveURL(/\/summary$/)
+      const expectedAnswers = [11, 12].map(question_id => ({ question_id, selected_index: 0 }))
+      assert.deepEqual(checked, expectedAnswers)
+      assert.deepEqual(submitted, [expectedAnswers], 'Wire body must be an array, not an object wrapper')
+      const saved = await f.page.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_last_result')))
+      assert.equal(saved.unofficial, undefined)
+      assert.equal(saved.score, 35)
+      assert.deepEqual(saved.feedback.map(answer => answer.points), [10, 25])
+      await expect(f.page.locator('.big-score')).toContainText('35')
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
+  await run('expired answer check offers a new quiz without another check or submission', async () => {
+    const f = await fixture()
+    try {
+      let checks = 0
+      let submissions = 0
+      await f.context.route('**/quiz/pack', route => route.fulfill({
+        headers: { 'X-Quiz-Attempt-Id': 'expired-local-attempt' }, json: questions,
+      }))
+      await f.context.route('**/quiz/check', route => {
+        checks++
+        return route.fulfill({ status: 410, json: { detail: 'This quiz attempt has expired.' } })
+      })
+      await f.context.route('**/quiz/submit', route => {
+        submissions++
+        return route.fulfill({ status: 410, json: { detail: 'This quiz attempt has expired.' } })
+      })
+      await f.page.goto(`${base}/quiz?class_level=B4&subject=Mathematics`)
+      await f.page.locator('button.option').first().click()
+      await expect(f.page.getByRole('alert')).toContainText('This quiz attempt has expired.')
+      await expect(f.page.getByRole('button', { name: 'Retry answer check', exact: true })).toHaveCount(0)
+      await expect(f.page.locator('.next-btn')).toHaveCount(0)
+      await expect(f.page.locator('.qcount')).toHaveText('1/2')
+      await f.page.getByRole('button', { name: 'Start a new quiz', exact: true }).click()
+      await expect(f.page).toHaveURL(/\/choose-quiz$/)
+      await expect(f.page.getByRole('heading', { name: 'Choose your quiz', exact: true })).toBeVisible()
+      assert.equal(checks, 1)
+      assert.equal(submissions, 0)
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
+  await run('saved result opens while progress is pending; released progress awards cumulative badges', async () => {
+    const f = await pendingProgressFixture()
+    try {
+      await finishPendingProgressQuiz(f)
+      const badgesBefore = await f.page.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_badges') || '[]'))
+      assert.ok(badgesBefore.includes('first_quiz'))
+      assert.ok(!badgesBefore.includes('subject_math'), '19 correct answers must not earn Mathlete yet')
+      await f.server.held.fulfill({ json: registeredLearner(505, 20) })
+      await expect.poll(() => f.page.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_badges') || '[]')))
+        .toEqual(expect.arrayContaining(['subject_math']))
+      assert.equal(f.server.submits, 1, 'Progress refresh must never resubmit the saved result')
+      await expect(f.page).toHaveURL(/\/summary$/)
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
+  await run('older quiz refresh cannot overwrite newer Profile progress for the same learner', async () => {
+    const f = await pendingProgressFixture()
+    try {
+      await finishPendingProgressQuiz(f)
+      f.server.latestUser = registeredLearner(1200, 25)
+      await f.page.getByRole('button', { name: 'Leaderboard', exact: false }).click()
+      await f.page.getByRole('button', { name: '‹ Back', exact: true }).click()
+      await f.page.getByRole('button', { name: 'My Progress', exact: true }).click()
+      const points = f.page.locator('.stat-card').filter({ hasText: 'Total points' }).locator('.stat-card-value')
+      await expect(points).toHaveText('1200')
+      const oldResponse = f.page.waitForResponse(response => response.request() === f.server.held.request())
+      await f.server.held.fulfill({ json: registeredLearner(505, 20) })
+      await (await oldResponse).finished()
+      // Let the completed fetch and React's pending render finish before
+      // asserting that the older response did not replace the newer totals.
+      await f.page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      await expect(points).toHaveText('1200')
+      assert.equal(f.server.submits, 1)
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
+  console.log(`${passed}/7 gameplay audit regressions passed (mocked local API; no production writes).`)
+} finally {
+  await browser.close()
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
@@ -7,12 +7,14 @@ import { useDuelRoom } from '../duel.js'
 import Mascot from '../components/Mascot.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
 import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
-import { buildOfflineResult, getOfflinePack, offlineMediaUrls, offlineQuestionPoints } from '../offlinePractice.js'
+import { buildOfflineResult, getOfflinePack, offlineMediaUrls } from '../offlinePractice.js'
+import { baseQuestionPoints, questionPoints, streakMultiplier } from '../quizRules.js'
 
 const sessionSeen = new Set()
+const terminalQuizStatuses = new Set([400, 401, 403, 404, 409, 410, 422])
 
 export default function Quiz() {
-  const { token, user } = useAuth()
+  const { token, user, loading: authLoading, refreshUser } = useAuth()
   const nav = useNavigate()
   const [params] = useSearchParams()
   const location = useLocation()
@@ -36,6 +38,9 @@ export default function Quiz() {
   const [err, setErr] = useState('')
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [submitBlocked, setSubmitBlocked] = useState(false)
+  const [attemptId, setAttemptId] = useState(null)
   const [startedAt, setStartedAt] = useState(null)
   const [questionStartedAt, setQuestionStartedAt] = useState(null)
   const [elapsed, setElapsed] = useState(0)
@@ -44,6 +49,14 @@ export default function Quiz() {
   const [combo, setCombo] = useState(1)
   const [popScore, setPopScore] = useState(null)
   const [hasSeenReveal, setHasSeenReveal] = useState(false)
+  const [checkError, setCheckError] = useState('')
+  const [checkBlocked, setCheckBlocked] = useState(false)
+  const pendingAnswer = useRef(null)
+  const checking = useRef(false)
+  const advancing = useRef(false)
+  const submissionInFlight = useRef(false)
+  const submissionPayload = useRef(null)
+  const mounted = useRef(false)
   // Challenge mode helpers: best in-quiz streak (the `streak` state resets on a
   // wrong answer, so the maximum must be tracked separately) and per-question
   // review data — the challenge submit endpoint grades server-side but returns
@@ -77,13 +90,14 @@ export default function Quiz() {
         daily: params.get('daily') === 'true',
       }
 
-  async function load() {
+  async function load(signal) {
     setLoading(true); setErr('')
     try {
       // Offline mode: use the pack saved in IndexedDB/localStorage. Nothing is
       // fetched from the API, so this works with the network switched off.
       if (offline) {
         const saved = await getOfflinePack()
+        if (signal.aborted) return
         const usable = saved?.questions?.length
           && saved.questions.every((q) => Number.isInteger(q.answer_index))
         if (!usable) {
@@ -108,32 +122,56 @@ export default function Quiz() {
       const codeParam = params.get('challenge')
       if (codeParam) {
         const res = await api.challenge.questions(codeParam.toUpperCase(), token)
+        if (signal.aborted) return
         const c = { code: res.code, class_level: res.class_level, subject: res.subject, questions: res.questions || [] }
         if (!c.questions.length) throw new Error('This challenge has no questions')
         setChallenge(c)
         setPack(c.questions); setStartedAt(Date.now())
         return
       }
-      let p
+      let issued
       try {
-        p = await api.pack({ ...cfg, exclude_ids: [...sessionSeen] }, token)
+        const filters = cfg.daily ? cfg : { ...cfg, exclude_ids: [...sessionSeen] }
+        issued = await api.packWithAttempt(filters, token, signal)
       } catch (e) {
-        if (/No questions found|404/.test(e.message) && sessionSeen.size) {
+        if (signal.aborted) return
+        if (!cfg.daily && /No questions found|404/.test(e.message) && sessionSeen.size) {
           sessionSeen.clear()
-          p = await api.pack(cfg, token)
+          issued = await api.packWithAttempt(cfg, token, signal)
         } else { throw e }
       }
-      p.forEach((q) => sessionSeen.add(q.id))
-      setPack(p); setStartedAt(Date.now())
-    } catch (e) { setErr(e.message) } finally { setLoading(false) }
+      if (signal.aborted) return
+      if (!cfg.daily) issued.questions.forEach((q) => sessionSeen.add(q.id))
+      setAttemptId(issued.attemptId)
+      setPack(issued.questions); setStartedAt(Date.now())
+    } catch (e) {
+      if (!signal.aborted) setErr(e.message)
+    } finally {
+      if (!signal.aborted) setLoading(false)
+    }
   }
-  useEffect(() => { load() }, [])
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
+  useEffect(() => {
+    if (authLoading) return
+    const controller = new AbortController()
+    load(controller.signal)
+    return () => controller.abort()
+  }, [authLoading])
 
   useEffect(() => {
     if (!pack) return
-    setQuestionStartedAt(Date.now())
+    const start = Date.now()
+    pendingAnswer.current = null
+    checking.current = false
+    advancing.current = false
+    setQuestionStartedAt(start)
     setElapsed(0)
-    const t = setInterval(() => setElapsed((e) => e + 1), 1000)
+    const t = setInterval(() => {
+      if (!pendingAnswer.current) setElapsed(Math.max(0, Math.floor((Date.now() - start) / 1000)))
+    }, 1000)
     return () => clearInterval(t)
   }, [idx, pack])
 
@@ -178,89 +216,86 @@ export default function Quiz() {
   const answered = answers.length > idx
   const isTF = q.question_type === 'true_false' || q.options.length === 2
 
-  async function choose(i) {
-    if (locked || answered || reveal) return
-    setSelected(i)
-    click()
+  async function choose(i, retry = false) {
+    if (checking.current || advancing.current || answered || reveal || checkBlocked) return
+    if (retry) {
+      if (!pendingAnswer.current || pendingAnswer.current.index !== i) return
+    } else {
+      if (locked || pendingAnswer.current) return
+      const seconds = questionStartedAt === null ? null : Math.max(0, (Date.now() - questionStartedAt) / 1000)
+      pendingAnswer.current = { index: i, seconds }
+      setSelected(i)
+      if (seconds !== null) setElapsed(Math.floor(seconds))
+      click()
+    }
+
+    checking.current = true
     setLocked(true)
-    if (offline) {
-      // Grade locally against the saved answer key. This is the only place the
-      // answer key is used; nothing is sent to the server.
-      const is_correct = i === q.answer_index
-      const seconds_taken = questionStartedAt ? (Date.now() - questionStartedAt) / 1000 : 0
-      const newStreak = is_correct ? streak + 1 : 0
-      const pts = is_correct ? offlineQuestionPoints(q.difficulty, seconds_taken, newStreak) : 0
-      if (is_correct) {
-        const newCombo = newStreak >= 3 ? Math.min(2, 1 + Math.floor(newStreak / 3)) : 1
-        setStreak(newStreak); setCombo(newCombo)
-        setBestStreak((b) => Math.max(b, newStreak))
-        setMascot('celebrate')
-        setReveal({ is_correct: true, correct_index: q.answer_index })
-        correct()
-        if (newStreak >= 3) streakSfx(newStreak)
-        if (newCombo > 1) comboSfx(newCombo)
-        if (pts > 0) { setPopScore({ pts, combo: newCombo }); setTimeout(() => setPopScore(null), 900) }
-      } else {
-        setStreak(0); setCombo(1)
-        setMascot('encourage')
-        setReveal({ is_correct: false, correct_index: q.answer_index })
-        wrong()
+    setCheckError('')
+    const seconds_taken = pendingAnswer.current.seconds
+    let checked
+    try {
+      checked = offline
+        ? { is_correct: i === q.answer_index, correct_index: q.answer_index, explanation: q.explanation }
+        : await api.check({ question_id: q.id, selected_index: i, ...(!challenge && attemptId ? { attempt_id: attemptId } : {}) }, token)
+      if (!mounted.current) return
+      if (typeof checked?.is_correct !== 'boolean' || !Number.isInteger(checked.correct_index)) {
+        throw new Error('Invalid answer feedback')
       }
-      setAnswers((prev) => [...prev, { question_id: q.id, selected_index: i, seconds_taken }])
-      setHasSeenReveal(true)
+    } catch (error) {
+      if (!mounted.current) return
+      // Keep the exact selection and original answer time. Neither advance nor
+      // append an answer until the read-only check succeeds.
+      const terminal = terminalQuizStatuses.has(error.status)
+      setCheckBlocked(terminal)
+      setCheckError(terminal
+        ? (error.message || 'This quiz is no longer available. Start a new quiz to continue.')
+        : 'Could not check your answer. Check your connection and retry.')
+      checking.current = false
       return
     }
-    try {
-      const { is_correct, correct_index, explanation } = await api.check({ question_id: q.id, selected_index: i }, token)
-      const pts = is_correct ? (q.difficulty === 'Hard' ? 25 : q.difficulty === 'Medium' ? 15 : 10) * combo : 0
-      if (is_correct) {
-        const newStreak = streak + 1
-        const newCombo = newStreak >= 3 ? Math.min(2, 1 + Math.floor(newStreak / 3)) : 1
-        setStreak(newStreak); setCombo(newCombo)
-        setBestStreak((b) => Math.max(b, newStreak))
-        setMascot('celebrate')
-        setReveal({ is_correct: true, correct_index })
-        correct()
-        if (newStreak >= 3) streakSfx(newStreak)
-        if (newCombo > 1) comboSfx(newCombo)
-        if (pts > 0) { setPopScore({ pts, combo: newCombo }); setTimeout(() => setPopScore(null), 900) }
-      } else {
-        setStreak(0); setCombo(1)
-        setMascot('encourage')
-        setReveal({ is_correct: false, correct_index })
-        wrong()
-      }
-      // Challenge mode: collect review data now. The challenge submit endpoint
-      // re-grades server-side but returns no per-question feedback, so the
-      // Summary review list is built from these check responses. Points use
-      // the same base rule the server grades with (10/15/25, no combo) so the
-      // review total matches the official score.
-      if (challenge) {
-        setReview((prev) => [...prev, {
-          question_id: q.id,
-          selected_index: i,
-          correct_index,
-          is_correct,
-          explanation: explanation || null,
-          question: q.question,
-          options: q.options,
-          points: is_correct ? (q.difficulty === 'Hard' ? 25 : q.difficulty === 'Medium' ? 15 : 10) : 0,
-        }])
-      }
-      const seconds_taken = questionStartedAt ? (Date.now() - questionStartedAt) / 1000 : null
-      setAnswers((prev) => [...prev, { question_id: q.id, selected_index: i, seconds_taken }])
-      setHasSeenReveal(true)
-    } catch (e) {
-      const seconds_taken = questionStartedAt ? (Date.now() - questionStartedAt) / 1000 : null
-      const nextAnswers = [...answers, { question_id: q.id, selected_index: i, seconds_taken }]
-      setAnswers(nextAnswers)
-      setLocked(false); setSelected(null); setHasSeenReveal(true)
-      if (idx === pack.length - 1) submit(nextAnswers)
-      else setIdx((cur) => cur + 1)
+
+    const { is_correct, correct_index, explanation } = checked
+    const newStreak = is_correct ? streak + 1 : 0
+    const newCombo = challenge ? 1 : streakMultiplier(newStreak)
+    const pts = is_correct
+      ? (challenge ? baseQuestionPoints(q.difficulty) : questionPoints(q.difficulty, seconds_taken, newStreak))
+      : 0
+    setStreak(newStreak)
+    setCombo(newCombo)
+    setReveal({ is_correct, correct_index })
+    if (is_correct) {
+      setBestStreak((b) => Math.max(b, newStreak))
+      setMascot('celebrate')
+      correct()
+      if (newStreak >= 3) streakSfx(newStreak)
+      if (newCombo > 1) comboSfx(newCombo)
+      if (pts > 0) { setPopScore({ pts, combo: newCombo }); setTimeout(() => setPopScore(null), 900) }
+    } else {
+      setMascot('encourage')
+      wrong()
     }
+    if (challenge) {
+      setReview((prev) => [...prev, {
+        question_id: q.id,
+        selected_index: i,
+        correct_index,
+        is_correct,
+        explanation: explanation || null,
+        question: q.question,
+        options: q.options,
+        points: pts,
+      }])
+    }
+    setAnswers((prev) => [...prev, { question_id: q.id, selected_index: i, seconds_taken }])
+    setHasSeenReveal(true)
+    checking.current = false
   }
 
   async function submit(finalAnswers) {
+    if (submissionInFlight.current) return
+    submissionInFlight.current = true
+    setSubmitError(''); setSubmitBlocked(false)
     if (offline) {
       setSubmitting(true); setErr('')
       try {
@@ -271,6 +306,8 @@ export default function Quiz() {
       } catch (e) {
         setErr(e.message)
         setSubmitting(false)
+      } finally {
+        submissionInFlight.current = false
       }
       return
     }
@@ -287,6 +324,10 @@ export default function Quiz() {
           code: challenge.code,
           answers: finalAnswers.map((a) => ({ question_id: a.question_id, selected_index: a.selected_index })),
         }, token)
+        if (!mounted.current) return
+        // Progress is optional follow-up work. A slow refresh must not hide
+        // the committed result or keep the result button disabled.
+        if (user) refreshUser().catch(() => {})
         // Tell the rival we finished (display only; res is the official score).
         duel.sendFinished({
           index: finalAnswers.length,
@@ -308,6 +349,7 @@ export default function Quiz() {
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
         nav('/summary', { state: { result, cfg } })
       } catch (e) {
+        if (!mounted.current) return
         // Could not submit (challenge expired, already submitted, signed out…).
         // Still show the player their answers as an unofficial client-graded
         // result so the review is not lost — it just won't enter the challenge
@@ -333,15 +375,37 @@ export default function Quiz() {
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
         nav('/summary', { state: { result, cfg } })
+      } finally {
+        submissionInFlight.current = false
       }
       return
     }
     try {
-      const res = await api.submit({ ...cfg, question_ids: finalAnswers.map(a => a.question_id), answers: finalAnswers.map(a => ({ ...a, max_streak })), duration_seconds, max_streak }, token)
+      if (!submissionPayload.current) {
+        submissionPayload.current = {
+          ...cfg, attempt_id: attemptId,
+          question_ids: finalAnswers.map(a => a.question_id),
+          answers: finalAnswers.map(a => ({ ...a, max_streak })),
+          duration_seconds, max_streak,
+        }
+      }
+      const res = await api.submit(submissionPayload.current, token)
+      if (!mounted.current) return
+      if (user) refreshUser().catch(() => {})
       try { localStorage.setItem('kwizbox_last_result', JSON.stringify(res)) } catch (e) {}
       try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch (e) {}
       nav('/summary', { state: { result: res, cfg } })
-    } catch (e) { setErr(e.message); setSubmitting(false) }
+    } catch (e) {
+      if (mounted.current) {
+        setSubmitError(e.message || 'Could not save your result. Check your connection and retry.')
+        setSubmitBlocked(terminalQuizStatuses.has(e.status))
+        setHasSeenReveal(true)
+        advancing.current = false
+      }
+    } finally {
+      submissionInFlight.current = false
+      if (mounted.current) setSubmitting(false)
+    }
   }
 
   const progress = ((idx + 1) / pack.length) * 100
@@ -367,8 +431,8 @@ export default function Quiz() {
           </motion.div>
         </div>
         <span className="qcount">{idx + 1}/{pack.length}</span>
-        <span className={`q-timer${elapsed <= 6 ? ' fast' : ''}`} title="Answer fast for a speed bonus!">
-          ⏱ {elapsed}s{elapsed <= 6 ? ' ⚡' : ''}
+        <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? 'Time spent on this question' : 'Answer fast for a speed bonus!'}>
+          ⏱ {elapsed}s{!challenge && elapsed <= 12 ? ' ⚡' : ''}
         </span>
       </div>
 
@@ -605,19 +669,41 @@ export default function Quiz() {
         }
       </div>
 
+      {checkError && (
+        <div className="next-row" role="alert">
+          <p className="err">{checkError}</p>
+          {checkBlocked
+            ? <button className="btn primary" onClick={() => nav('/choose-quiz')}>Start a new quiz</button>
+            : <button className="btn primary" onClick={() => choose(selected, true)}>Retry answer check</button>}
+        </div>
+      )}
+
+      {submitError && (
+        <div className="next-row" role="alert">
+          <p className="err">{submitError}</p>
+          {submitBlocked && <button className="btn" onClick={() => nav('/choose-quiz')}>Start a new quiz</button>}
+        </div>
+      )}
+
       {/* Next / See results button */}
-      {hasSeenReveal && (
+      {hasSeenReveal && !submitBlocked && (
         <motion.div className="next-row" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12, type: 'spring', stiffness: 300, damping: 16 }}>
           <motion.button
             className="btn primary big next-btn"
+            disabled={submitting}
             onClick={() => {
-              setLocked(false); setSelected(null); setReveal(null); setMascot('thinking'); setHasSeenReveal(false)
+              if (advancing.current || submitting || !answered || answers.length !== idx + 1) return
+              advancing.current = true
               if (isLast) submit(answers)
-              else setIdx((cur) => cur + 1)
+              else {
+                setHasSeenReveal(false)
+                setLocked(false); setSelected(null); setReveal(null); setMascot('thinking'); setCheckError('')
+                setIdx((cur) => cur + 1)
+              }
             }}
             whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
           >
-            {isLast ? 'See results 🎯' : 'Next question →'}
+            {isLast ? (submitError ? 'Retry saving result' : 'See results 🎯') : 'Next question →'}
           </motion.button>
         </motion.div>
       )}

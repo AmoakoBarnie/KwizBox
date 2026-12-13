@@ -94,7 +94,8 @@ impl Config {
         let access_token_ttl_secs = std::env::var("ACCESS_TOKEN_EXPIRE_MINUTES")
             .ok()
             .and_then(|value| value.parse::<i64>().ok())
-            .unwrap_or(60 * 60 * 24 * 30)
+            // This setting is in minutes; conversion to seconds happens once.
+            .unwrap_or(60 * 24 * 30)
             * 60;
         let admin_token_ttl_secs = std::env::var("ADMIN_TOKEN_EXPIRE_MINUTES")
             .ok()

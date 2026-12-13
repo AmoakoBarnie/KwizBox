@@ -13,6 +13,7 @@
 | [ADR-004](decisions/ADR-004-postgres-supabase-migration.md) | Migrate SQLite to Postgres on Supabase | 2026-11-10 | Rejected by owner 2026-11-11 |
 | [ADR-005](decisions/ADR-005-governance-system.md) | Adopt the professional governance/documentation system | 2026-11-10 | Accepted |
 | [ADR-006](decisions/ADR-006-fly-machines-sqlite-deployment.md) | Deploy on Fly Machines with SQLite on a persistent volume | 2026-11-14 | Accepted |
+| [ADR-007](decisions/ADR-007-server-issued-quiz-attempts.md) | Bind normal quiz scoring to immutable server-issued attempts and atomic replay | 2026-12-13 | Accepted for repair; release pending |
 
 ## Pre-existing implicit decisions (recorded for traceability; predates ADRs)
 

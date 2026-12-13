@@ -6,6 +6,7 @@ import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
 import { useMascotStyle } from '../mascotPrefs.js'
 import Mascot from '../components/Mascot.jsx'
+import { supportsWebGL } from '../webglSupport.js'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 14 },
@@ -44,7 +45,7 @@ function BadgeToast({ badge, onDone }) {
 
 export default function Profile() {
   const nav = useNavigate()
-  const { user, isAuthed, logout, updateAvatar } = useAuth()
+  const { user, isAuthed, logout, loggingOut, logoutError, updateAvatar, refreshUser } = useAuth()
   const [earned, setEarned] = useState(() => loadBadges())
   const [toast, setToast] = useState(null)
   // Avatar state must be declared here — BEFORE the `!user` early return below.
@@ -54,6 +55,9 @@ export default function Profile() {
   const [avatar, setAvatar] = useState(() => user?.avatar || { skin: 'warm', hat: 'none', accessory: 'none', gender: 'male' })
   const [saving, setSaving] = useState(false)
   const [saveErr, setSaveErr] = useState('')
+  const [progressError, setProgressError] = useState('')
+  const [progressRetry, setProgressRetry] = useState(0)
+  const [webglAvailable] = useState(supportsWebGL)
   // Device-local 3D/2D preference (localStorage: kwiz_mascot_style).
   const [mascotStyle, setMascotStylePref] = useMascotStyle()
 
@@ -65,21 +69,35 @@ export default function Profile() {
   useEffect(() => { saveBadges(earned) }, [earned])
 
   useEffect(() => {
-    const result = window.__lastQuizResult
-    if (!result) return
-    const cfg = window.__lastQuizCfg
-    if (!cfg) return
-    const { newEarned, newlyAwarded } = evaluateBadges(result, cfg, earned)
-    if (newEarned.length > earned.length) {
-      setEarned(newEarned)
-      levelUp()
-      const latest = newlyAwarded[newlyAwarded.length - 1]
-      const badge = BADGES.find((b) => b.id === latest)
-      if (badge) setToast(badge)
-    }
+    if (!user) return
+    let active = true
+    setProgressError('')
+    refreshUser().catch(() => {
+      if (active) setProgressError('Could not refresh your progress. Showing the last saved information.')
+    })
+    return () => { active = false }
+  }, [user?.id, refreshUser, progressRetry])
+
+  useEffect(() => {
+    if (!user || !isAuthed) return
+    const sameUser = window.__lastQuizUserId === user.id
+    const result = sameUser ? window.__lastQuizResult || null : null
+    const cfg = sameUser ? window.__lastQuizCfg : null
+    const existing = loadBadges()
+    const { newBadges, newlyAwarded } = evaluateBadges(result, cfg, existing, user.progress)
+    setEarned(newBadges)
+    saveBadges(newBadges)
+    if (newlyAwarded.length) levelUp()
+    const queued = sameUser ? window.__lastQuizBadgeIds || [] : []
+    const awards = [...queued, ...newlyAwarded]
+    const latest = awards[awards.length - 1]
+    const badge = BADGES.find((b) => b.id === latest)
+    if (badge) setToast(badge)
     delete window.__lastQuizResult
     delete window.__lastQuizCfg
-  }, [])
+    delete window.__lastQuizBadgeIds
+    delete window.__lastQuizUserId
+  }, [user?.id, user?.progress, isAuthed])
 
   if (!user) {
     return (
@@ -178,6 +196,10 @@ export default function Profile() {
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
 
       <button className="back" onClick={() => nav('/')}>‹ Back</button>
+      {progressError && <div role="alert">
+        <p className="err">{progressError}</p>
+        <button className="btn small" onClick={() => setProgressRetry((n) => n + 1)}>Retry progress refresh</button>
+      </div>}
 
       {/* ---- Header card ---- */}
       <motion.div className="profile-header" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
@@ -270,14 +292,16 @@ export default function Profile() {
           <span className="avatar-group-label">Mascot style</span>
           <div className="avatar-group-options">
             <button
-              className={`avatar-text-btn${mascotStyle === '3d' ? ' selected' : ''}`}
+              className={`avatar-text-btn${mascotStyle === '3d' && webglAvailable ? ' selected' : ''}`}
+              disabled={!webglAvailable}
               onClick={() => setMascotStylePref('3d')}
             >🧊 3D</button>
             <button
-              className={`avatar-text-btn${mascotStyle === '2d' ? ' selected' : ''}`}
+              className={`avatar-text-btn${mascotStyle === '2d' || !webglAvailable ? ' selected' : ''}`}
               onClick={() => setMascotStylePref('2d')}
             >🎨 2D</button>
           </div>
+          {!webglAvailable && <p className="hint">3D is unavailable in this browser. Your mascot uses 2D.</p>}
         </div>
 
         <div className="avatar-group">
@@ -443,8 +467,10 @@ export default function Profile() {
       <div className="row">
         <motion.button className="btn primary" onClick={() => nav('/play')} whileTap={{ scale: 0.96 }}>Play ▶</motion.button>
         <motion.button className="btn" onClick={() => nav('/leaderboard')} whileTap={{ scale: 0.96 }}>Leaderboard</motion.button>
-        {isAuthed && <button className="link" onClick={logout}>Log out</button>}
+        {isAuthed && <button className="link" disabled={loggingOut}
+          onClick={() => logout().then(() => nav('/')).catch(() => {})}>{loggingOut ? 'Logging out…' : 'Log out'}</button>}
       </div>
+      {logoutError && <p className="err" role="alert">{logoutError}</p>}
 
       <AnimatePresence>
         {toast && <BadgeToast badge={toast} onDone={() => setToast(null)} />}

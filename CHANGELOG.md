@@ -10,6 +10,45 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — production build and release preparation
+
+- Fix BUG-056: remove the Rust image's COPY of an absent seed database that the Rust runtime never used. The existing production volume remains the release data source.
+- Pin the Rust build stage to 1.100.1, enforce the Cargo lockfile and include `kwizbox-db-maintenance` in the runtime image. Exclude local Rust build output from the Docker context.
+- Add an isolated production-image CI gate covering a populated legacy database upgrade, real built SPA/assets/CSP, immutable quiz attempts with one-credit retry, backup/restore and restart persistence.
+- The owner authorized live deployment. Repair commit `eb14a762` passed all four existing GitHub CI jobs; the final image gate, Fly sign-in, production backup and live rollout remain pending at this record.
+
+### 2026-12-13 — gameplay and Rust repair batch (release pending)
+
+- Repair the WebGL homepage failure with 2D capability/error fallback, restore direct quiz/admin pages, and make cookie logout survive reload with visible retry on failure.
+- Repair Profile badge handling, guest signup intent, cumulative subject/lifetime achievements, progress refresh and consistent share streak/URL. Keep committed results visible even if the optional progress refresh stalls. Wrap mobile share actions so Close remains reachable.
+- Add owner-bound immutable normal quiz attempts, a 24-hour first-use limit, and atomic idempotent completion. Preserve exact retry requests in the client; validate complete unique challenge answers and send the array Rust expects. Daily questions ignore history exclusions.
+- Apply active/revoked auth checks to optional routes, select registered nicknames during login, contain static file paths, wrap the fallback with common security headers, and repair the recovery script plus its exact CSP hash.
+- Restore the missing public player/school leaderboard routes and correct the user-token default from 1,800 days to the intended 30 days for newly issued credentials.
+- Add an additive SQLite migration, explicit attempt cleanup for deleted accounts/guests, maintenance inventory support, and ADR-007 covering compatibility, snapshots, retention and rollback.
+- Add production-Rust and browser CI gates, including a built-app test that loses the response after a real quiz commit and proves the retry credits once. Update dated project memory and test evidence.
+- BUG-026 (Rust), BUG-028–034 and BUG-036–055 have repair coverage; BUG-035 offline cold-start remains open. This branch is not merged or deployed.
+
+
+### 2026-12-13 — additional audit (findings open)
+
+- Added a pinned-source audit report and BUG-036–051; reopened BUG-026 for the Rust worker-recovery script. Two live failure categories were reproduced: WebGL-dependent homepage crash and direct quiz/admin page 404s. Other evidence is explicitly source/isolated; production exploitation was not tested.
+- Confirmed the earlier repair commit's GitHub build/Python smoke/gitleaks pass and executed helper/offline Node tests, 7/7 passing. Full gameplay browser and Rust integration acceptance remain pending.
+- Updated project status, handoff, append-only evidence/project log and architecture notices; created dated technical memory for the previously missing brain.md.
+- Documentation only in this second pass: no new application fixes, merge or deployment. See [additional audit](docs/05-testing/GAMEPLAY_AUDIT_2026-12-13.md).
+
+
+### 2026-12-13 — Gameplay audit repair (review pending)
+
+**Fixed in source**
+- Correct KwizBox browser title; retain selected answer and original time on a failed check, expose a retry, and prevent duplicate/automatic progression.
+- Align online point previews and offline practice with Rust scoring (including half-even rounding); challenge previews use the official base-only rule. Freeze the question timer when an answer is selected.
+- Preserve valid curriculum deep links and handle stale/failed topic loads before enabling play.
+- Clarify that browser offline practice requires the app to stay open. Offline cold-start support remains open (BUG-035); no service-worker change.
+
+**Verification**
+- Shared scoring/curriculum helper assertions passed in the initial editing runtime. Follow-up 2026-12-13: GitHub frontend build passed and Node helper/offline tests passed 7/7. Gameplay browser acceptance remains pending; no production deployment.
+- See BUG-028–035 in docs/05-testing/BUG_TRACKER.md and the append-only TEST_RESULTS.md.
+
 ### 2026-12-11 — Rust backend production cutover
 
 **Added**

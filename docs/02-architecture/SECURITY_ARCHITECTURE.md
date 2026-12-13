@@ -1,5 +1,15 @@
 # SECURITY_ARCHITECTURE.md
 
+> **Current-state qualification — 2026-12-13:** The historical controls below
+> describe the Python baseline. The current repair branch includes Rust tests
+> for active/revoked auth, cookie logout, transaction-bound quiz attempts,
+> complete challenge answer sets, static containment and middleware coverage.
+> [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md) records actual local HTTP and
+> browser execution; [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
+> explains the new attempt boundary. PR #4 is unmerged and undeployed. No
+> production path exploitation, secret read or data breach was demonstrated.
+
+
 > Part of `docs/02-architecture/`. As-built security controls, verified
 > 2026-11-10 from code + commit history, with gaps and a review protocol.
 > Guidance baseline: OWASP Top 10 / ASVS; Ghana's Data Protection Act, 2012

@@ -554,3 +554,173 @@ and re-verified against <https://kwizbox-gh.fly.dev> with a real browser:
 - All 8 admin tabs load; the audit log records the `Pblack` login.
 - Leaderboard **Export CSV** downloads `leaderboard-global.csv` (65 bytes).
 - Volume data survived the redeploy (same 26 test users; no re-seed).
+
+
+## 2026-12-13 — Gameplay audit repair (review branch)
+
+Base: `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`. No production database writes, deployment or live gameplay performed by this change.
+
+| Check | Outcome |
+|---|---|
+| Pure shared scoring vectors | 14/14 assertions passed in the editing JavaScript runtime using the exact helper functions emitted into quizRules.js (including Rust half-even ties). |
+| Curriculum selection vectors | 5/5 passed in the same runtime, including empty curriculum. |
+| Node repository regression tests | Added quizRules.test.js; existing offlinePractice.test.js retained; not executed in repository runtime (GitHub clone unavailable in this environment). |
+| Browser regression | Added e2e-gameplay-audit.mjs with mocked local API failure, retry, frozen timer, two-answer submit and deep-link selection; not run. |
+| Build / full suite | Not run locally; require CI and real Rust-backed browser tests before merge. |
+
+Acceptance commands from frontend/: `node --test tests/quizRules.test.js tests/offlinePractice.test.js`, `npm run build`, `node tests/e2e-gameplay-audit.mjs http://127.0.0.1:5174`, and existing `e2e-offline.mjs`, `e2e-guest.mjs`, `e2e-duel.mjs` against an isolated test instance. Run with supported Node/npm dependencies and installed Playwright Chromium. Verify no quiz check failure can change question index, point preview matches final feedback in normal and challenge modes, and offline practice is device-local. Full browser-offline cold start remains open (BUG-035); separately verify service-worker migration, auth/API bypass, asset caching, and Rust/Python rollback before implementing it.
+
+## 2026-12-13 — second audit and follow-up validation
+
+Source: main `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`; earlier repair head `a44a89aa1eccc784c5dd7aa0594ab7523e7a68c7`. Full methods, reproduction and limits: [GAMEPLAY_AUDIT_2026-12-13.md](GAMEPLAY_AUDIT_2026-12-13.md).
+
+- Live browser: homepage returned a global React error for failed WebGL context creation, reproduced on one reload. This is conditional on WebGL failure, not a claim that every device fails.
+- Live direct routes: `/quiz` and `/admin` each returned HTTP 404 with `{"detail":"Not Found"}`.
+- Actual command in fetched PR frontend snapshot: `node --test tests/quizRules.test.js tests/offlinePractice.test.js` — **7 passed, 0 failed**, exit 0. This supersedes the earlier “Node test runner not run” status for those two files.
+- [CI run 49100148040](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49100148040) completed successfully: frontend build, Python authentication smoke and gitleaks. The earlier “build not run” referred to this editing runtime; GitHub has now built the exact repair commit successfully.
+- `node frontend_audit/probe.mjs` — exit 0, reproduced actual Profile effect TypeError; actual badge evaluator omitted cumulative awards after 120 correct answers/1500 lifetime points; actual share-text builder used day streak 1 instead of best answer streak 12 and a legacy destination.
+- `node logout-probe.mjs` — exit 0, actual AuthProvider body with hook/API stubs made zero logout API calls; remount restored the synthetic account. Not a live-cookie test.
+- `python3 backend_audit/probes.py` — exit 0, five isolated source/SQL probes. Exact Rust SQL on in-memory baseline schema: identical 15-point result twice created sessions 1/2 and 30 lifetime points; exact nickname lookup chose an older guest. Equivalent challenge/daily algorithms showed duplicate answer credit and a daily pack changed by exclusions. Optional-auth source inspection confirmed missing revocation/active guards. **No Rust HTTP route was executed.**
+- `python3 routing_audit/path-containment-probe.py` — exit 0, temporary synthetic marker outside dist passed the current join/file-read algorithm; production path reachability untested.
+- `node --check routing_audit/sw-kill.js` — exit **1**, `SyntaxError: Unexpected token ';'`. This expected failure demonstrates the Rust BUG-026 regression; it is not a passing regression test.
+- Official Axum 0.8.4 layer semantics checked against router ordering; HTML/static header verification still pending.
+- Audit diagnostic runtime: Node v24.24.0. Diagnostic scripts used temporary source snapshots and are not shipped CI tests.
+- **Not run:** gameplay browser regression, Rust build/integration suite, authenticated live journey, actual mobile device tests, production scoring/security probes, whole-bank content validation.
+- **Changes in this follow-up:** documentation only; BUG-036–051 open, BUG-026 Rust regression reopened. No application fixes, merge, deployment, accounts, messages to users, or production data writes.
+
+## 2026-12-13 — implemented repair batch: final local validation
+
+Starting snapshot: `13b27daca65762267ba9807c9bba245e6465afda` on
+`fix/gameplay-audit-2026-12-13`. This entry supersedes the previous audit's
+“not run” status for the explicitly listed checks. Every database/browser
+fixture here is isolated; production data and production accounts were not used.
+
+### Executed gates
+
+| Gate | Actual command / environment | Outcome |
+|---|---|---|
+| Rust formatting | `cd backend-rust && cargo fmt --all -- --check` | Passed, exit 0 |
+| Rust static warnings | `cargo clippy --locked --all-targets -- -D warnings` | Passed, exit 0 |
+| Complete Rust test targets | `cargo test --locked --all-targets` | **169 passed, 0 failed, 0 ignored**, across 20 target reports (including the zero-test main target); exit 0 |
+| Rust server build | `cargo build --locked --bin kwizbox-backend` | Passed, exit 0; debug test server used below |
+| Frontend helper/recovery tests | `cd frontend && node --test tests/*.test.js` | **17 passed, 0 failed**, exit 0 |
+| Built frontend | `npm run build` | Passed, exit 0. Vite still reports a non-fatal large lazy 3D chunk warning. |
+| Frontend browser journeys with fixture API | `node tests/run-gameplay-browser.mjs` | **14/14 scenarios passed**: seven gameplay audit and seven UI cases; exit 0 |
+| Built frontend + actual Rust HTTP + temporary SQLite | `node tests/e2e-rust-gameplay.mjs` | **4/4 scenarios passed**, exit 0, including the final refresh guard, real leaderboard UI and corrected default token lifetime. |
+| Patch whitespace | `git diff --check` | Clean |
+
+Local runtime: Rust **1.100.1**, Node **24.24.0**, exact npm lockfile. Playwright's
+browser download was unavailable in this environment; an external temporary
+Chromium **158.0.8127.0** binary was used via
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium`. It is not a project dependency
+or committed binary. Browser launch used the ordinary `--no-sandbox` option;
+no disabled web-security setting was used. One scenario deliberately disabled
+WebGL. CI installs Chromium from the locked Playwright package instead.
+
+### What the Rust tests prove
+
+The complete count includes the existing library, authentication, admin,
+curriculum, duel, offline, progress, scoring/parity and maintenance targets.
+The new integrity target and expanded targets exercise the actual Axum router
+with disposable SQLite:
+
+- A repeated or simultaneous identical normal submission returns the stored result and credits one bound session. Two open packs cannot complete one another's sessions. Wrong owner, altered/reordered/missing IDs, changed configuration, invalid options/times and changed replay are rejected.
+- A valid issued snapshot keeps grading/feedback stable after bank edits or deletion. An injected write failure rolls back usage, session, progress, period and completion writes. Anonymous results do not credit an account; registered guests retain their existing behavior.
+- Initial attempt expiry is enforced. An identical completed retry remains available after expiry. Daily packs ignore exclusions, including populated history.
+- Challenge duplicate/empty/partial/extra/invalid-option sets fail before scored writes. Concurrent completions cannot create two scored sessions for one player.
+- Revoked, changed-epoch and disabled credentials do not resolve an account through optional auth. Cookie logout expires the cookie and tolerates repeat/anonymous calls; registered login bypasses an older same-nickname guest. Account/guest deletion cleans owned attempts.
+- Root, quiz, admin and Profile documents plus assets/API errors get the intended headers. Static lookup rejects parent/encoded/absolute/backslash/NUL and escaping-symlink fixtures. These requests target only a test-owned marker, never a production file.
+- Fresh and existing schema paths preserve existing application data while adding attempts. Maintenance counts them, reports orphan references, leaves valid anonymous references alone, and can inspect a legacy database read-only without migrating it.
+- Public leaderboard routes work under `/quiz` and `/api/quiz`, preserve public field/filter/period contracts and school eligibility, and share their existing alias rate quotas. The new target reports eight passes (seven new route cases plus the shared fixture check).
+
+### What the frontend browser tests prove
+
+The Vite runner binds loopback, disables backend proxies, pins requests to the
+fixture origin and fails if an API request escapes the mock handlers. It starts
+Vite and browser children in one network namespace and closes them afterwards.
+
+- Failed/delayed answer checks do not skip a question or lose its original timing. A failed submission is retried with the identical serialized body after further time passes. Independent scoring expectations are 15+16 for the normal vector and 10+25 for the challenge vector.
+- Daily mode sends no exclusions after earlier free play demonstrably populated history; chooser deep links remain selected; normal checks/submissions carry their issued attempt ID; challenge submission sends an array.
+- A terminal 410 check offers restart, performs no submission, and does not offer an endless connection retry.
+- A registered learner reaches a saved Summary while progress refresh is still pending, with one submission. Releasing the authoritative progress crosses the cumulative badge threshold. An older delayed refresh cannot replace newer Profile totals; the latter test reproduced 1200 reverting to 505 before the request-sequence guard and passes afterwards.
+- Fresh/reloaded homepage works without WebGL; a later renderer failure is contained locally. Logout failure keeps identity visible, then retry and reload stay signed out. Guest signup failure preserves the form/guest, then success opens the signed-in flow.
+- First-badge Summary-to-Profile remains usable. Share text/streak and a real PNG download are checked. At 412×915, Close is normally clickable after fixing the overflowing action row. Profile shows a refresh error and recovers on retry. Successful account deletion clears UI identity without a redundant logout of the deleted account.
+
+### Built-app / Rust integration details
+
+`e2e-rust-gameplay.mjs` starts the compiled Rust server with a new temporary
+SQLite file, the built frontend, and test-only credentials. It does not accept
+a deployed base URL. The seed begins as the legacy schema, so startup also
+executes the additive upgrade path.
+
+1. The real built homepage remains usable with WebGL disabled; its title is KwizBox. Root, quiz, admin and Profile document requests return HTML with CSP.
+2. The browser receives a real 64-character attempt header. A twelve-question result commits on the server, then the test interrupts only response delivery. The UI retries the identical payload, gets the original session/score, and the account still has twelve answered questions and one quiz's points. The test observes the application's own progress response, navigates within the same SPA to Profile, deliberately fails Profile's extra refresh, and verifies that the context already contains the updated totals. The actual public player board displays the score and the school endpoint returns its expected empty fixture state.
+3. The real challenge flow sends twelve unique answers as an array and receives an official 120-point result, without the unofficial fallback.
+4. A real registered cookie is HttpOnly/Secure with the corrected default `Max-Age=2592000`. The Profile logout button expires it; reload stays signed out and the actual `/auth/me` returns 401.
+
+These are controlled local fault injections around the actual Rust server,
+not production tests. The two intentional faults are lost response delivery
+and the later Profile refresh error.
+
+### Verification adjustments and deliberate compatibility changes
+
+Two existing admin parity assertions aged out because their captured seed was
+fixed at December 11 while the routes use the current UTC day/week/month.
+Comparison confirmed the affected production functions and seed were unchanged
+from the starting snapshot; exact SQLite queries reproduced the date dependence.
+Only those test setups now align period membership to today, with captured data
+files and expected counts/scores preserved. A two-second auth-test timeout also
+caused one bcrypt-backed test to time out under parallel load; the test fixture
+now uses the existing production default of 15 seconds. Production timeout
+behavior was not changed.
+
+The recovery script intentionally has new bytes, so the strict security-parity
+CSP expectation was updated to its new hash. Independent Node tests parse the
+actual Rust string, compute its hash and execute cleanup/query-preservation
+behavior. They retain device-local offline media and avoid reload loops on
+cleanup failure.
+
+Old unbound normal submissions and the historical partial challenge submission
+are intentionally rejected. Captured Python fixtures remain unchanged; test
+expectations explicitly document these stricter contracts. Historical scoring
+vectors use a clearly marked disposable-snapshot ordering helper; separate
+integrity tests use untouched issued order and reject client reordering. No
+regression tests were ignored or removed to obtain a pass.
+
+### Limits and remote status
+
+This validates the checked source and isolated local runtime. It does not claim
+a production rollout, real Android/iOS hardware acceptance, a container/release
+image build, a whole-bank content audit, challenge-key snapshots, or web offline
+cold-start support. BUG-035 remains open. The new attempt retention policy is
+explicitly undefined beyond preserving stored retries; no purge was run.
+
+The expanded workflow now adds Rust and browser gates while retaining Python
+smoke and gitleaks. Remote CI for the new repair commit is pending publication;
+older successful runs cover only their earlier commit snapshots. Append the
+actual new run URL and result after it finishes.
+
+## 2026-12-13 — remote repair CI and production-image preparation
+
+Repair source: `eb14a762caceacff85edfa7efd11da12b5673007` on
+`fix/gameplay-audit-2026-12-13`, [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4).
+The prior entry's remote-CI-pending statement is historical.
+
+| Check | Evidence | Actual result |
+|---|---|---|
+| Remote repair CI | [Run 49103506047](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49103506047) | All four jobs completed successfully: `secret-scan`, `frontend`, `rust`, `smoke`. |
+| Rust job | Same run, job 151046759632 | Repository-pinned toolchain, fmt, clippy, all-target tests, server/frontend builds and built-frontend/Rust/SQLite browser integration all passed. |
+| Frontend job | Same run, job 151046759612 | Locked dependencies, frontend build, helper/recovery tests and isolated browser regressions all passed. |
+| Clean-checkout image review | `backend-rust/Dockerfile`, repository tree and Rust startup | Found an absent, unused `deploy/trivia-seed.db` COPY (BUG-056). Removed it; no production database or seed is added to Git or the image. |
+| New verifier syntax/CLI | `python3 -m py_compile scripts/verify_rust_image.py`; `python3 scripts/verify_rust_image.py --help` | Both exited 0. The verifier accepts only an already-built local image and creates its own disposable database. |
+| New verifier fixture/assertions | Synthetic 13-table fixture plus migration 0002 using local Python SQLite | Legacy rows, resulting table set, indexes and foreign-key assertions passed. This validates fixture/assertion logic, not container execution. |
+| Production container execution | New `rust-image` CI job | Pending on the next published head. Docker is unavailable in the editing environment; no local container pass is claimed. |
+| Live release | Owner explicitly authorized deployment | Not yet deployed. Fly sign-in, a verified production backup, final image CI and live acceptance remain required. |
+
+The image job builds `backend-rust/Dockerfile` for `linux/amd64` with locked
+dependencies, then exercises the actual runtime on loopback with a temporary
+legacy database. Its intended assertions cover unchanged old rows, additive
+attempt migration, built SPA routes/assets, the recovery-script CSP hash,
+curriculum manifest, a real registered quiz and exact replay with one credit,
+backup/verify/restore helpers and restart persistence. These are planned image
+checks until the corresponding CI execution is recorded.

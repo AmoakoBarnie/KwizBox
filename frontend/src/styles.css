@@ -402,6 +402,10 @@
 .avatar-save-err{margin:6px 0 0;text-align:center;font-size:12.5px;color:#ff6b7a;font-weight:700}
 
 /* ---- Engagement Group C: PNG share card + mascot style picker ---- */
+.share-modal{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}
+.share-actions{flex-wrap:wrap}
+.share-action{flex:1 1 130px;min-width:0}
+.share-action.ghost{flex:1 1 100%}
 .share-action:disabled{opacity:.6;cursor:wait}
 .share-png-err{margin:10px 0 0;text-align:center;font-size:13px;font-weight:700;color:#ff6b7a}
 

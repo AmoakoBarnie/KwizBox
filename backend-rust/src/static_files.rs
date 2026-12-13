@@ -14,12 +14,46 @@ use axum::{
     Json,
 };
 use serde_json::json;
+use std::path::{Component, Path, PathBuf};
 
 use crate::state::AppState;
 
 const NO_CACHE: &str = "no-store, no-cache, must-revalidate, max-age=0";
 
-const SW_KILL: &str = r#"<script>(function(){if(typeof navigator==="undefined")return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){Promise.all([navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(s){s.unregister();});}),(async function(){var keys=await caches.keys();await Promise.all(keys.map(function(k){return caches.delete(k);}));})().then(function(){window.location.href=window.location.pathname+"?v="+Date.now()+window.location.hash;}).catch(function(){window.location.reload();});}])();})();</script>"#;
+// The CSP hash is checked against these exact bytes by staticRecovery.test.js.
+// Preserve quiz/challenge parameters and device-local offline media on recovery.
+const SW_KILL: &str = r#"<script>(function(){if(typeof navigator==="undefined"||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;var cleanup=typeof caches==="undefined"?Promise.resolve():caches.keys().then(function(keys){return Promise.all(keys.filter(function(key){return key.indexOf("workbox-")===0;}).map(function(key){return caches.delete(key);}));});Promise.all([navigator.serviceWorker.getRegistrations().then(function(registrations){return Promise.all(registrations.map(function(registration){return registration.unregister();}));}),cleanup]).then(function(){var url=new URL(window.location.href);url.searchParams.set("v",String(Date.now()));window.location.replace(url.href);}).catch(function(){/* Continue online if recovery is unavailable; avoid a reload loop. */});})();</script>"#;
+
+fn decode_relative_path(raw: &str) -> Option<PathBuf> {
+    let mut bytes = Vec::with_capacity(raw.len());
+    let mut input = raw.as_bytes().iter().copied();
+    while let Some(byte) = input.next() {
+        if byte == b'%' {
+            let high = (input.next()? as char).to_digit(16)?;
+            let low = (input.next()? as char).to_digit(16)?;
+            bytes.push(((high << 4) | low) as u8);
+        } else {
+            bytes.push(byte);
+        }
+    }
+    let decoded = String::from_utf8(bytes).ok()?;
+    if decoded.contains(['\\', '\0']) {
+        return None;
+    }
+    let path = PathBuf::from(decoded);
+    if path
+        .components()
+        .any(|component| !matches!(component, Component::Normal(_) | Component::CurDir))
+    {
+        return None;
+    }
+    Some(path)
+}
+
+fn contained_file(root: &Path, relative: &Path) -> Option<PathBuf> {
+    let canonical = root.join(relative).canonicalize().ok()?;
+    (canonical.starts_with(root) && canonical.is_file()).then_some(canonical)
+}
 
 fn not_found_json() -> Response {
     (
@@ -81,9 +115,7 @@ pub async fn fallback(State(state): State<AppState>, request: Request) -> Respon
         || trimmed.starts_with("api/")
         || trimmed == "auth"
         || trimmed.starts_with("auth/")
-        || trimmed == "quiz"
         || trimmed.starts_with("quiz/")
-        || trimmed == "admin"
         || trimmed.starts_with("admin/")
         || trimmed == "curriculum"
         || trimmed.starts_with("curriculum/")
@@ -109,16 +141,24 @@ pub async fn fallback(State(state): State<AppState>, request: Request) -> Respon
         return no_content_response("application/manifest+json", body.to_string());
     }
 
-    if !std::path::Path::new(&state.config.frontend_dist)
-        .join("index.html")
-        .is_file()
-    {
+    let Some(relative) = decode_relative_path(trimmed) else {
         return not_found_json();
-    }
+    };
+    let Ok(root) = Path::new(&state.config.frontend_dist).canonicalize() else {
+        return not_found_json();
+    };
+    let Some(index_path) = contained_file(&root, Path::new("index.html")) else {
+        return not_found_json();
+    };
 
-    let file_path = std::path::Path::new(&state.config.frontend_dist).join(trimmed);
-    if file_path.is_file() {
-        let body = std::fs::read(&file_path).unwrap_or_default();
+    if let Some(file_path) = contained_file(&root, &relative) {
+        if file_path == index_path {
+            let html = std::fs::read_to_string(&index_path).unwrap_or_default();
+            return index_response(&html);
+        }
+        let Ok(body) = std::fs::read(&file_path) else {
+            return not_found_json();
+        };
         let ct = content_type(&file_path.to_string_lossy());
         return Response::builder()
             .status(StatusCode::OK)
@@ -130,13 +170,25 @@ pub async fn fallback(State(state): State<AppState>, request: Request) -> Respon
             .unwrap_or_else(|_| not_found_json());
     }
 
-    let index = std::fs::read_to_string(
-        std::path::Path::new(&state.config.frontend_dist).join("index.html"),
-    )
-    .unwrap_or_default();
+    // An existing path outside the root (including a symlink) is never a
+    // client-side route. Missing assets must not receive HTML as JavaScript.
+    let resolves_outside = root
+        .join(&relative)
+        .canonicalize()
+        .is_ok_and(|candidate| !candidate.starts_with(&root));
+    if resolves_outside || relative.extension().is_some() || trimmed.starts_with("assets/") {
+        return not_found_json();
+    }
+    let Ok(index) = std::fs::read_to_string(index_path) else {
+        return not_found_json();
+    };
+    index_response(&index)
+}
+
+fn index_response(index: &str) -> Response {
     let bust = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis().to_string())
         .unwrap_or_default();
-    no_content_response("text/html; charset=utf-8", inject_index(&index, &bust))
+    no_content_response("text/html; charset=utf-8", inject_index(index, &bust))
 }

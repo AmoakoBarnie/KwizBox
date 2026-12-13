@@ -5,7 +5,7 @@
 
 use axum::{
     extract::{Json, Path, State},
-    http::{header, HeaderValue, StatusCode},
+    http::{header, HeaderMap, HeaderValue, StatusCode},
     response::{IntoResponse, Response},
     routing::{delete, get, patch, post, put},
     Router,
@@ -18,7 +18,7 @@ type Password = String;
 use crate::auth::{
     bump_token_version, create_admin_token_for, create_user_token, find_admin_by_username,
     find_user, find_user_by_nickname, hash_password, revoke_token, token_version, verify_password,
-    AdminRow, AdminSession, AdminUser, AuthError, AuthSession, UserRow,
+    AdminRow, AdminSession, AdminUser, AuthError, UserRow,
 };
 use crate::progress;
 use crate::state::AppState;
@@ -205,6 +205,16 @@ fn token_response(token: &str, user: &PublicUser, ttl_secs: i64) -> Response {
     if let Ok(value) = HeaderValue::from_str(&cookie) {
         response.headers_mut().insert(header::SET_COOKIE, value);
     }
+    response
+}
+
+fn expire_session_cookie(mut response: Response) -> Response {
+    response.headers_mut().insert(
+        header::SET_COOKIE,
+        HeaderValue::from_static(
+            "kwizbox_access=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT",
+        ),
+    );
     response
 }
 
@@ -714,7 +724,7 @@ async fn delete_account(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
     Json(body): Json<DeleteAccountRequest>,
-) -> Result<StatusCode, AuthError> {
+) -> Result<Response, AuthError> {
     let user = &auth.user;
     if !user.is_guest {
         let hash = user
@@ -769,6 +779,10 @@ async fn delete_account(
             .bind(user.id)
             .execute(&mut *tx)
             .await?;
+        sqlx::query("DELETE FROM quiz_attempts WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
         sqlx::query("DELETE FROM quiz_sessions WHERE user_id = ?1")
             .bind(user.id)
             .execute(&mut *tx)
@@ -788,17 +802,38 @@ async fn delete_account(
     tx.commit()
         .await
         .map_err(|_| AuthError::Internal("Failed to delete account"))?;
-    Ok(StatusCode::NO_CONTENT)
+    Ok(expire_session_cookie(
+        StatusCode::NO_CONTENT.into_response(),
+    ))
 }
 
-async fn logout(
-    State(state): State<AppState>,
-    auth: AuthSession,
-) -> Result<Json<Value>, AuthError> {
-    if let Some(jti) = auth.claims.jti.as_deref() {
-        revoke_token(&state.pool, jti, auth.claims.exp as u64).await?;
+async fn logout(State(state): State<AppState>, headers: HeaderMap) -> Result<Response, AuthError> {
+    // Logout is safe to repeat after a lost response or an expired session.
+    // Only a correctly signed user credential can cause a revocation write.
+    if let Some(token) = crate::auth::token_from_headers(&headers) {
+        if let Some(claims) = crate::auth::decode_token(&state.config.jwt_secret, &token) {
+            if !claims.admin {
+                if let Some(jti) = claims.jti.as_deref() {
+                    revoke_token(&state.pool, jti, claims.exp as u64).await?;
+                } else if let Ok(user_id) = claims.sub.parse::<i64>() {
+                    // Legacy credentials have no per-session revocation id.
+                    // Rotate their account epoch so logout still ends access.
+                    if find_user(&state.pool, user_id)
+                        .await
+                        .map_err(|_| AuthError::Internal("Could not log out"))?
+                        .is_some()
+                        && token_version(&state.pool, user_id, false).await?
+                            == claims.ver.as_deref().unwrap_or("0")
+                    {
+                        bump_token_version(&state.pool, user_id, false).await?;
+                    }
+                }
+            }
+        }
     }
-    Ok(Json(json!({ "detail": "logged out" })))
+    Ok(expire_session_cookie(
+        Json(json!({ "detail": "logged out" })).into_response(),
+    ))
 }
 
 async fn admin_logout(

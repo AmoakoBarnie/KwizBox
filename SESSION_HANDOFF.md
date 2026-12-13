@@ -2,11 +2,36 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-11-14 (Fly.io production deployment live)
+> Last updated: 2026-12-13 (release authorized; production preparation in progress)
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## Latest session — 2026-12-13: next repair batch
+
+- Subsequent owner instruction: **“Apply to the live site. No mistakes”**. Merge and coordinated live deployment are authorized. Do not ask again for that approval; complete the checks, backup, rollout and live verification. Fly.io Google sign-in is awaiting completion. No production change has occurred yet.
+- Repair commit `eb14a762caceacff85edfa7efd11da12b5673007` passed all four jobs in [CI run 49103506047](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49103506047), including Rust/built-app browser integration. The new production-image gate must pass on the final release head too.
+- Release preparation removes an absent, unused seed COPY (BUG-056), pins Rust 1.100.1, includes the locked-build maintenance helper and excludes local Rust targets from the build context. `rust-image` builds `backend-rust/Dockerfile` and exercises migration preservation, actual emitted frontend/CSP, one-credit retries, backup/restore and restart against temporary data.
+- Deployment must use **`fly-rust.toml`**; the default `fly.toml` selects the old Python backend. Keep one Machine and the existing `/data` volume. Do not rely on `maintenance_mode` to stop Rust writes. The current helper can back up/verify a legacy database, but its restore command requires the new schema; rehearse a legacy backup with SQLite's backup API into a separate file.
+- Owner said “Next”, continuing the authorized online code fixes and document updates. Work is on `fix/gameplay-audit-2026-12-13`, draft [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4). No merge or deployment.
+- Starting remote head was `13b27daca65762267ba9807c9bba245e6465afda`; main was `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`. The first repair was `a44a89a`; the second commit was the audit. Fetch current remote refs before making further changes.
+- Implemented BUG-036–051 and the Rust BUG-026 regression. Additional BUG-052–055 cover the mobile share dialog, challenge wire body, missing public leaderboards, and default login lifetime. Current evidence/status: [BUG_TRACKER.md](docs/05-testing/BUG_TRACKER.md) and [TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md).
+- Full source and Rust 1.100.1 were available for this repair. Real router tests use disposable SQLite. Browser checks include local mocked API flows and a separate built-frontend/real-Rust journey. No tests created accounts or scores in production.
+- Server attempt contract: pack returns the same array plus `X-Quiz-Attempt-Id`; normal check/submit send it. Submit freezes one payload for retry. The server binds owner, session, settings and question snapshot, then atomically credits once. Complete identical retries return stored results, including after initial expiry.
+- The new table is installed additively on verified legacy schemas. Account deletion and guest cleanup remove owned attempts even with foreign keys disabled. Maintenance recognizes attempts and supports legacy read-only inspection. No automated retention purge.
+- Challenge submissions use an array, require every expected question exactly once, validate option bounds, and serialize finalization. Challenge keys are still read from the current question bank; do not claim that this change resolves every historical stale-pack scenario.
+- Logout is confirmed by the server before UI identity clears. Progress refresh runs independently after saving a result; Profile has its own visible retry. WebGL failure falls back locally to 2D.
+- The recovery script must remain synchronized with its CSP hash. `staticRecovery.test.js` parses and hashes the emitted bytes and checks async cleanup/query preservation. This is worker removal/recovery, not offline app-shell support.
+- Newly issued user sessions default to 30 days after correcting the Rust minutes arithmetic. Already signed tokens retain their original expiry; no secret rotation or global logout occurred.
+- New CI gates exercise Rust and browser journeys; Python smoke remains a separate parity/rollback check. Two historical admin test fixtures now follow the current UTC date; the historical oracle data and expected scores remain unchanged. See the evidence log for exact final results.
+
+### Next actions
+
+1. Finish Fly.io Google sign-in and the production-image gate. Review the current [ADR-007](docs/07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md), API and schema contracts and check CI on the actual branch head.
+2. Capture the actual currently deployed image/Machine/volume, make and verify a consistent database backup, rehearse restore on a separate copy, then merge the tested PR and deploy its coordinated frontend/Rust image with `fly-rust.toml`. Old open quizzes need a full reload and a fresh pack; rollback must restore the paired frontend/backend image.
+3. Verify the release on the public site, record the actual image/release/commit and update these current-state documents. Local or CI results alone do not imply deployment. Physical Android/iOS acceptance remains a separate device gate.
+4. Keep BUG-035 open until service-worker migration, auth/API bypass, application-shell caching and airplane-mode cold-start are designed and tested. Define attempt retention separately, preserving the promised retry window.
 
 ## Latest session (2026-12-11) — question-bank content QA
 

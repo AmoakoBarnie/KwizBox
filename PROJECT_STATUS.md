@@ -1,7 +1,61 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-11
+> Last updated: 2026-12-13 (release authorized; production preparation in progress)
+
+## Current repair status — 2026-12-13
+
+The owner requested the next repair batch. [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4),
+branch `fix/gameplay-audit-2026-12-13`, now contains application repairs for
+BUG-036–051 and the Rust BUG-026 regression, building on BUG-028–034. The branch
+also addresses four defects found during implementation (BUG-052–055): mobile
+share-dialog overflow, the challenge request body, missing public leaderboard
+routes, and the access-token default's minute/second conversion. **Unmerged;
+not deployed.** Main and production were not changed by this work.
+
+The owner subsequently instructed **“Apply to the live site. No mistakes”**,
+authorizing the coordinated release. GitHub CI for repair commit
+`eb14a762caceacff85edfa7efd11da12b5673007` passed all four jobs in
+[run 49103506047](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49103506047).
+Release review found BUG-056: the Rust Dockerfile copied an absent, unused seed
+file, preventing a clean checkout from building. The image now omits that copy,
+pins Rust 1.100.1, builds with the lockfile and includes the database maintenance
+helper. A separate CI job must build and exercise the actual image before
+release. Fly.io Google sign-in and the pre-deployment database backup are still
+pending; this preparation is not evidence that production has changed.
+
+The repair makes WebGL optional, restores direct page URLs, implements real
+cookie logout, repairs Profile/signup/badges/progress/share flows, and applies
+active/revoked auth checks consistently. Normal quiz packs issue immutable,
+owner-bound attempts; a transaction saves each result once and exact retries
+return the stored response. Challenge answer sets must be complete and unique.
+Daily selection ignores browser history. Static files stay within the document
+root, and fallback responses receive security headers and a valid recovery
+script/CSP hash.
+
+Validation includes Node helper tests, isolated browser journeys, real Rust HTTP
+integration tests, and a built-frontend/Rust/SQLite browser journey. The latter
+commits a quiz, deliberately loses its response, retries the same request, and
+checks one credit, refreshed UI progress, an official challenge result and real
+cookie logout. CI now includes the Rust runtime and browser gates in addition
+to the existing Python smoke and secret scan. Final executed counts and CI
+state are in [TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md).
+
+**Release considerations:** deploy the frontend/backend together; an already
+open older app must fully reload and start a new quiz. The additive SQLite
+migration preserves existing rows. New ordinary attempts expire for first use
+after 24 hours; completed exact retries remain available. No automatic attempt
+retention purge is introduced. Friend challenges still grade current question
+keys, and historical pre-cutover packs do not gain immutable snapshots.
+[ADR-007](docs/07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
+documents the boundaries and paired rollback.
+
+**Still open:** BUG-035, web offline cold-start/app-shell caching. Actual Android
+and iOS device acceptance, production release verification, and a whole-bank
+content review were not part of these isolated repairs. The original audit
+remains as historical evidence; use the [bug tracker](docs/05-testing/BUG_TRACKER.md)
+for current per-item state. Older Python-era status below is historical where
+it conflicts with the December 11 Rust cutover.
 
 ## Current development status (2026-11-14)
 

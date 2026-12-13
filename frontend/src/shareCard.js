@@ -7,6 +7,8 @@
  * when file sharing is supported and falls back to a download.
  */
 
+import { bestAnswerStreak } from './resultPresentation.js'
+
 const W = 1080
 const H = 1350
 
@@ -54,9 +56,9 @@ export function safeFilename(name) {
 /** Render the result card. Returns a PNG Blob. */
 export async function buildShareCardPng({ result, cfg, user }) {
   const {
-    total = 0, correct = 0, accuracy = 0, score = 0, streak = 0,
+    total = 0, correct = 0, accuracy = 0, score = 0,
   } = result || {}
-  const bestStreak = result?.best_streak ?? streak ?? 0
+  const bestStreak = bestAnswerStreak(result)
   const pct = Math.round((accuracy || 0) * 100)
   const grade = gradeFor(pct)
   const nickname = user?.nickname || 'A player'

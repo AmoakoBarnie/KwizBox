@@ -1,8 +1,11 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { useState, useEffect, useRef } from 'react'
+import { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import './Mascot.css'
-import Mascot3D from './Mascot3D.jsx'
-import { useMascotStyle } from '../mascotPrefs.js'
+import MascotBoundary from './MascotBoundary.jsx'
+import { setMascotStyle, useMascotStyle } from '../mascotPrefs.js'
+import { supportsWebGL } from '../webglSupport.js'
+
+const Mascot3D = lazy(() => import('./Mascot3D.jsx'))
 
 /**
  * Mascot: friendly Ghana basic-school learners in uniform (Kente).
@@ -407,7 +410,7 @@ function Mascot2D({ state = 'thinking', size = 120, gender, classLevel = 'B7', w
  * device-local style preference (`kwiz_mascot_style`). The preference is read
  * through a hook, so switching 3D ↔ 2D updates every mounted mascot instantly.
  *
- * This component deliberately calls only one hook before branching — all 2D
+ * This component calls its hooks before branching — all 2D
  * state lives in <Mascot2D>, so flipping styles can never change hook order.
  */
 export default function Mascot({
@@ -415,16 +418,22 @@ export default function Mascot({
   walking = false, avatar, render3d, type = 'youth', fill,
 }) {
   const [style] = useMascotStyle()
-  const use3d = render3d !== false && style === '3d'
+  const [webglAvailable] = useState(supportsWebGL)
+  const use3d = render3d !== false && style === '3d' && webglAvailable
+  const fallback = <Mascot2D state={state} size={size} gender={gender}
+    classLevel={classLevel} walking={walking} avatar={avatar} />
 
   if (use3d) {
     // Honour the caller's type so SHS students get the SHS mascots.
     // Gender: explicit prop wins, then the avatar's gender, then male.
     const effectiveGender = gender || avatar?.gender || 'male'
-    return <Mascot3D type={type} state={state} size={size} gender={effectiveGender}
-                     walking={walking} fill={fill} />
+    return <MascotBoundary fallback={fallback} onFailure={() => setMascotStyle('2d')}>
+      <Suspense fallback={fallback}>
+        <Mascot3D type={type} state={state} size={size} gender={effectiveGender}
+          walking={walking} fill={fill} />
+      </Suspense>
+    </MascotBoundary>
   }
 
-  return <Mascot2D state={state} size={size} gender={gender}
-                   classLevel={classLevel} walking={walking} avatar={avatar} />
+  return fallback
 }

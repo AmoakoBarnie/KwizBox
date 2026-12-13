@@ -17,7 +17,7 @@ async fn raw_db() -> (tempfile::TempDir, SqlitePool) {
 }
 
 #[tokio::test]
-async fn fresh_schema_creates_all_thirteen_tables() {
+async fn fresh_schema_creates_legacy_tables_and_quiz_attempts() {
     let (dir, pool) = empty_db().await;
     let _ = &dir;
 
@@ -34,7 +34,39 @@ async fn fresh_schema_creates_all_thirteen_tables() {
     .fetch_one(&pool)
     .await
     .expect("table count");
-    assert_eq!(tables, 13);
+    assert_eq!(tables, 14);
+}
+
+#[tokio::test]
+async fn existing_legacy_database_gets_additive_attempt_table_without_data_rewrite() {
+    let (_dir, pool) = empty_db().await;
+    sqlx::raw_sql(include_str!("../migrations/0001_initial_sqlite_schema.sql"))
+        .execute(&pool)
+        .await
+        .expect("legacy schema");
+    sqlx::query("INSERT INTO users(id,nickname,is_guest,is_active,lifetime_score) VALUES(1,'legacy synthetic',0,1,42)")
+        .execute(&pool).await.expect("legacy row");
+    for _ in 0..2 {
+        assert_eq!(
+            schema::ensure_schema(&pool)
+                .await
+                .expect("additive upgrade"),
+            schema::SchemaStatus::Existing
+        );
+        schema::verify_schema(&pool)
+            .await
+            .expect("verified upgraded schema");
+    }
+    let score: i64 = sqlx::query_scalar("SELECT lifetime_score FROM users WHERE id=1")
+        .fetch_one(&pool)
+        .await
+        .expect("legacy preserved");
+    assert_eq!(score, 42);
+    let attempts: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM quiz_attempts")
+        .fetch_one(&pool)
+        .await
+        .expect("attempt table");
+    assert_eq!(attempts, 0);
 }
 
 #[tokio::test]

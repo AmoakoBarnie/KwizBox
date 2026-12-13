@@ -8,8 +8,8 @@ pub enum SchemaStatus {
     Existing,
 }
 
-// Table + critical column inventory. A populated database is baseline-verified,
-// never re-migrated; a missing table/column is a startup error, not a silent DDL.
+// Legacy table + critical column inventory. A populated database is verified
+// before additive upgrades; missing legacy tables/columns fail startup.
 const TABLES: &[(&str, &[&str])] = &[
     (
         "users",
@@ -129,6 +129,19 @@ const TABLES: &[(&str, &[&str])] = &[
     ),
 ];
 
+const ATTEMPT_COLUMNS: &[&str] = &[
+    "attempt_id",
+    "user_id",
+    "session_id",
+    "config_json",
+    "questions_json",
+    "created_at",
+    "expires_at",
+    "request_json",
+    "response_json",
+    "completed_at",
+];
+
 pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> {
     let users: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='users'",
@@ -144,15 +157,42 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
             .run(pool)
             .await
             .map_err(|err| AppError::Schema(format!("schema migration failed: {err}")))?;
+        verify_schema(pool).await?;
+        verify_tables(pool, &[("quiz_attempts", ATTEMPT_COLUMNS)]).await?;
         Ok(SchemaStatus::Fresh)
     } else {
+        verify_tables(pool, TABLES).await?;
+        // Existing production databases predate SQLx's migration history. Do
+        // not replay the baseline DDL or mark historical migrations as run.
+        // This reviewed, add-only migration is safe to apply more than once.
+        let mut tx = pool.begin().await?;
+        sqlx::raw_sql(include_str!("../migrations/0002_quiz_attempts.sql"))
+            .execute(&mut *tx)
+            .await?;
+        tx.commit().await?;
         verify_schema(pool).await?;
+        verify_tables(pool, &[("quiz_attempts", ATTEMPT_COLUMNS)]).await?;
         Ok(SchemaStatus::Existing)
     }
 }
 
 pub async fn verify_schema(pool: &SqlitePool) -> Result<(), AppError> {
-    for (table, required_columns) in TABLES {
+    verify_tables(pool, TABLES).await?;
+    // Read-only maintenance must still be able to inspect a pre-upgrade bank.
+    // Bootstrap separately requires/installs the new table before serving.
+    let exists: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='quiz_attempts'",
+    )
+    .fetch_one(pool)
+    .await?;
+    if exists != 0 {
+        verify_tables(pool, &[("quiz_attempts", ATTEMPT_COLUMNS)]).await?;
+    }
+    Ok(())
+}
+
+async fn verify_tables(pool: &SqlitePool, tables: &[(&str, &[&str])]) -> Result<(), AppError> {
+    for (table, required_columns) in tables {
         let exists: i64 =
             sqlx::query_scalar("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name=?1")
                 .bind(table)

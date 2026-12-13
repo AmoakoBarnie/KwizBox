@@ -1,0 +1,483 @@
+//! Regression tests for BUG-043/044/045 on a disposable SQLite database.
+//! These intentionally replace permissive Python parity for unbound/replayed
+//! normal submissions and duplicate/incomplete challenge answers.
+
+#[path = "common/parity_harness.rs"]
+mod parity_harness;
+
+use axum::{
+    body::Body,
+    http::{header, Request, StatusCode},
+};
+use parity_harness::{correct_index, Env};
+use serde_json::{json, Value};
+use tower::ServiceExt;
+
+async fn attempt(env: &Env, token: Option<&str>, count: usize) -> (String, Option<i64>, Value) {
+    let (status, headers, questions) = env
+        .pack(
+            json!({
+                "class_level":"B9", "subject":"Mathematics", "count":count,
+            }),
+            token,
+        )
+        .await;
+    assert_eq!(status, 200, "{questions}");
+    let id = headers["x-quiz-attempt-id"].to_str().unwrap().to_string();
+    assert_eq!(id.len(), 64);
+    assert!(id.chars().all(|ch| ch.is_ascii_hexdigit()));
+    assert!(questions
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|q| q.get("answer_index").is_none() && q.get("explanation").is_none()));
+    let session = headers
+        .get("x-session-id")
+        .map(|value| value.to_str().unwrap().parse().unwrap());
+    (id, session, questions)
+}
+
+fn submission(id: &str, questions: &Value) -> Value {
+    let ids: Vec<i64> = questions
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|q| q["id"].as_i64().unwrap())
+        .collect();
+    let answers: Vec<Value> = ids
+        .iter()
+        .map(|id| json!({"question_id":id,"selected_index":correct_index(*id),"seconds_taken":5.0}))
+        .collect();
+    json!({"attempt_id":id,"class_level":"B9","subject":"Mathematics","question_ids":ids,"answers":answers,"duration_seconds":20,"daily":false})
+}
+
+async fn scalar(env: &Env, sql: &'static str) -> i64 {
+    sqlx::query_scalar(sql).fetch_one(&env.pool).await.unwrap()
+}
+
+#[tokio::test]
+async fn guest_retry_returns_stored_result_and_credits_once() {
+    let env = Env::new().await;
+    let token = env.guest("once-only guest").await;
+    let (id, session, questions) = attempt(&env, Some(&token), 4).await;
+    let payload = submission(&id, &questions);
+    let (status, _, first) = env.submit(payload.clone(), Some(&token)).await;
+    assert_eq!(status, 200, "{first}");
+    assert_eq!(first["session_id"].as_i64(), session);
+    let before = env
+        .snapshot_user(env.user_id("once-only guest").await)
+        .await;
+    let (status, _, retry) = env.submit(payload, Some(&token)).await;
+    assert_eq!(status, 200, "{retry}");
+    assert_eq!(first, retry);
+    assert_eq!(
+        before,
+        env.snapshot_user(env.user_id("once-only guest").await)
+            .await
+    );
+    assert_eq!(
+        scalar(
+            &env,
+            "SELECT COUNT(*) FROM quiz_sessions WHERE status='completed'"
+        )
+        .await,
+        1
+    );
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        4
+    );
+    assert_eq!(
+        scalar(&env, "SELECT lifetime_score FROM users").await,
+        first["score"].as_i64().unwrap()
+    );
+    assert_eq!(
+        scalar(
+            &env,
+            "SELECT points FROM leaderboard_periods WHERE kind='weekly'"
+        )
+        .await,
+        first["score"].as_i64().unwrap()
+    );
+}
+
+#[tokio::test]
+async fn simultaneous_retries_finalize_once_and_both_return_the_result() {
+    let env = Env::new().await;
+    let token = env.guest("parallel retry").await;
+    let (id, _, questions) = attempt(&env, Some(&token), 4).await;
+    let payload = submission(&id, &questions);
+    let (a, b) = tokio::join!(
+        env.submit(payload.clone(), Some(&token)),
+        env.submit(payload, Some(&token))
+    );
+    assert_eq!(a.0, 200, "{}", a.2);
+    assert_eq!(b.0, 200, "{}", b.2);
+    assert_eq!(a.2, b.2);
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        4
+    );
+    assert_eq!(scalar(&env, "SELECT total_questions FROM users").await, 4);
+}
+
+#[tokio::test]
+async fn changed_replay_and_wrong_owner_are_rejected_without_credit() {
+    let env = Env::new().await;
+    let owner = env.guest("attempt owner").await;
+    let stranger = env.guest("different player").await;
+    let (id, _, questions) = attempt(&env, Some(&owner), 2).await;
+    let payload = submission(&id, &questions);
+    assert_eq!(env.submit(payload.clone(), Some(&stranger)).await.0, 404);
+    assert_eq!(env.submit(payload.clone(), None).await.0, 404);
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        0
+    );
+    assert_eq!(env.submit(payload.clone(), Some(&owner)).await.0, 200);
+    let mut changed = payload;
+    changed["answers"][0]["seconds_taken"] = json!(6.0);
+    assert_eq!(env.submit(changed, Some(&owner)).await.0, 409);
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        2
+    );
+}
+
+#[tokio::test]
+async fn unbound_and_tampered_submissions_fail_before_writes() {
+    let env = Env::new().await;
+    let (id, _, questions) = attempt(&env, None, 2).await;
+    let payload = submission(&id, &questions);
+    let mut legacy = payload.clone();
+    legacy.as_object_mut().unwrap().remove("attempt_id");
+    let (status, _, error) = env.submit(legacy, None).await;
+    assert_eq!(status, 400);
+    assert_eq!(
+        error["detail"],
+        "This quiz cannot be saved. Reload the page and start a new quiz."
+    );
+    let mut changed = payload.clone();
+    changed["subject"] = json!("Science");
+    assert_eq!(env.submit(changed, None).await.0, 400);
+    let mut changed = payload.clone();
+    changed["question_ids"][0] = json!(99999);
+    changed["answers"][0]["question_id"] = json!(99999);
+    assert_eq!(env.submit(changed, None).await.0, 400);
+    let mut changed = payload.clone();
+    changed["question_ids"].as_array_mut().unwrap().reverse();
+    changed["answers"].as_array_mut().unwrap().reverse();
+    assert_eq!(env.submit(changed, None).await.0, 400);
+    let mut changed = payload.clone();
+    changed["answers"][0]["selected_index"] = json!(99);
+    assert_eq!(env.submit(changed, None).await.0, 400);
+    let mut changed = payload;
+    changed["answers"][0]["seconds_taken"] = json!(-1);
+    assert_eq!(env.submit(changed, None).await.0, 400);
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        0
+    );
+    assert_eq!(
+        scalar(
+            &env,
+            "SELECT COUNT(*) FROM quiz_attempts WHERE completed_at IS NOT NULL"
+        )
+        .await,
+        0
+    );
+}
+
+#[tokio::test]
+async fn anonymous_practice_has_bound_retries_without_account_points() {
+    let env = Env::new().await;
+    let (id, session, questions) = attempt(&env, None, 3).await;
+    assert!(session.is_none());
+    let payload = submission(&id, &questions);
+    let first = env.submit(payload.clone(), None).await;
+    let second = env.submit(payload, None).await;
+    assert_eq!(first.0, 200);
+    assert_eq!(second.0, 200);
+    assert_eq!(first.2, second.2);
+    assert_eq!(first.2["session_id"], 0);
+    assert_eq!(first.2["lifetime_score"], 0);
+    assert_eq!(scalar(&env, "SELECT COUNT(*) FROM users").await, 0);
+    assert_eq!(scalar(&env, "SELECT COUNT(*) FROM quiz_sessions").await, 0);
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        3
+    );
+}
+
+#[tokio::test]
+async fn expiry_blocks_first_submission_but_keeps_completed_retry_readable() {
+    let env = Env::new().await;
+    let (id, _, questions) = attempt(&env, None, 1).await;
+    sqlx::query("UPDATE quiz_attempts SET expires_at=0 WHERE attempt_id=?1")
+        .bind(&id)
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    assert_eq!(env.submit(submission(&id, &questions), None).await.0, 410);
+    let (id, _, questions) = attempt(&env, None, 1).await;
+    let payload = submission(&id, &questions);
+    let first = env.submit(payload.clone(), None).await;
+    sqlx::query("UPDATE quiz_attempts SET expires_at=0 WHERE attempt_id=?1")
+        .bind(&id)
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    let replay = env.submit(payload, None).await;
+    assert_eq!(replay.0, 200);
+    assert_eq!(first.2, replay.2);
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        1
+    );
+}
+
+#[tokio::test]
+async fn two_open_tabs_complete_their_own_sessions() {
+    let env = Env::new().await;
+    let token = env.guest("two tabs").await;
+    let (a, sa, qa) = attempt(&env, Some(&token), 1).await;
+    let (b, sb, qb) = attempt(&env, Some(&token), 2).await;
+    assert_ne!(a, b);
+    assert_ne!(sa, sb);
+    let ra = env.submit(submission(&a, &qa), Some(&token)).await;
+    assert_eq!(ra.0, 200);
+    assert_eq!(ra.2["session_id"].as_i64(), sa);
+    let status: String = sqlx::query_scalar("SELECT status FROM quiz_sessions WHERE id=?1")
+        .bind(sb)
+        .fetch_one(&env.pool)
+        .await
+        .unwrap();
+    assert_eq!(status, "active");
+    let rb = env.submit(submission(&b, &qb), Some(&token)).await;
+    assert_eq!(rb.0, 200);
+    assert_eq!(rb.2["session_id"].as_i64(), sb);
+    assert_eq!(scalar(&env, "SELECT total_questions FROM users").await, 3);
+}
+
+#[tokio::test]
+async fn grading_and_feedback_use_the_pack_snapshot_after_question_edits() {
+    let env = Env::new().await;
+    let token = env.guest("frozen question").await;
+    let (_, headers, questions) = env
+        .pack(
+            json!({"class_level":"B9","subject":"Mathematics","count":1,"exclude_ids":[5,6,7,8,9]}),
+            Some(&token),
+        )
+        .await;
+    assert_eq!(questions[0]["id"], 4);
+    let id = headers["x-quiz-attempt-id"].to_str().unwrap();
+    let payload = submission(id, &questions);
+    sqlx::query("UPDATE questions SET answer_index=3,difficulty='Hard',question='Edited question',option_a='Edited option',topic='Edited topic' WHERE id=4")
+        .execute(&env.pool).await.unwrap();
+    let check = env
+        .check(
+            json!({"attempt_id":id,"question_id":4,"selected_index":correct_index(4)}),
+            Some(&token),
+        )
+        .await;
+    assert_eq!(check.0, 200);
+    assert_eq!(check.2["is_correct"], true);
+    let result = env.submit(payload, Some(&token)).await;
+    assert_eq!(result.0, 200);
+    assert_eq!(result.2["score"], 15);
+    assert_eq!(
+        result.2["feedback"][0]["question"],
+        questions[0]["question"]
+    );
+    assert_eq!(result.2["feedback"][0]["options"], questions[0]["options"]);
+    assert_eq!(
+        scalar(
+            &env,
+            "SELECT COUNT(*) FROM topic_progress WHERE topic='Edited topic'"
+        )
+        .await,
+        0
+    );
+}
+
+#[tokio::test]
+async fn deleted_question_keeps_frozen_result_without_dangling_seen_row() {
+    let env = Env::new().await;
+    let token = env.guest("deleted question").await;
+    let (id, _, questions) = attempt(&env, Some(&token), 1).await;
+    sqlx::query("DELETE FROM questions WHERE id=?1")
+        .bind(questions[0]["id"].as_i64().unwrap())
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    let result = env.submit(submission(&id, &questions), Some(&token)).await;
+    assert_eq!(result.0, 200, "{}", result.2);
+    assert_eq!(result.2["correct"], 1);
+    assert_eq!(result.2["feedback"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        scalar(&env, "SELECT COUNT(*) FROM user_question_seen").await,
+        0
+    );
+}
+
+#[tokio::test]
+async fn failed_credit_rolls_back_all_mutations_and_can_be_retried() {
+    let env = Env::new().await;
+    let token = env.guest("transaction rollback").await;
+    let (id, _, questions) = attempt(&env, Some(&token), 2).await;
+    let payload = submission(&id, &questions);
+    sqlx::raw_sql("CREATE TRIGGER synthetic_credit_failure BEFORE UPDATE ON users BEGIN SELECT RAISE(ABORT,'synthetic credit failure'); END;")
+        .execute(&env.pool).await.unwrap();
+    let request = Request::builder()
+        .method("POST")
+        .uri("/quiz/submit")
+        .header(header::CONTENT_TYPE, "application/json")
+        .header(header::AUTHORIZATION, format!("Bearer {token}"))
+        .body(Body::from(payload.to_string()))
+        .unwrap();
+    let response = env.router().oneshot(request).await.unwrap();
+    assert_eq!(response.status(), StatusCode::INTERNAL_SERVER_ERROR);
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        0
+    );
+    assert_eq!(
+        scalar(
+            &env,
+            "SELECT COUNT(*) FROM quiz_sessions WHERE status='completed'"
+        )
+        .await,
+        0
+    );
+    assert_eq!(
+        scalar(&env, "SELECT COUNT(*) FROM subject_progress").await,
+        0
+    );
+    assert_eq!(
+        scalar(&env, "SELECT COUNT(*) FROM leaderboard_periods").await,
+        0
+    );
+    assert_eq!(
+        scalar(
+            &env,
+            "SELECT COUNT(*) FROM quiz_attempts WHERE completed_at IS NOT NULL"
+        )
+        .await,
+        0
+    );
+    sqlx::query("DROP TRIGGER synthetic_credit_failure")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    assert_eq!(env.submit(payload, Some(&token)).await.0, 200);
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        2
+    );
+}
+
+#[tokio::test]
+async fn daily_pool_ignores_every_browser_exclusion_but_free_play_does_not() {
+    let env = Env::new().await;
+    let body = json!({"class_level":"B9","subject":"Mathematics","count":4,"daily":true});
+    let first = env.pack(body.clone(), None).await;
+    let mut excluded = body;
+    excluded["exclude_ids"] = json!([4, 5, 6, 7, 8, 9]);
+    let next = env.pack(excluded.clone(), None).await;
+    assert_eq!(first.0, 200);
+    assert_eq!(next.0, 200);
+    assert_eq!(first.2, next.2);
+    excluded["daily"] = json!(false);
+    assert_eq!(env.pack(excluded, None).await.0, 404);
+}
+
+async fn challenge(env: &Env, token: &str) -> (String, Vec<Value>) {
+    for id in 100..112 {
+        sqlx::query("INSERT INTO questions(id,class_level,subject,topic,strand,difficulty,question,option_a,option_b,option_c,option_d,answer_index,explanation,is_active,question_type) VALUES(?1,'B9','Integrity','Synthetic','Synthetic','Hard','Synthetic question','A','B','C','D',0,'Synthetic explanation',1,'mcq')")
+            .bind(id).execute(&env.pool).await.unwrap();
+    }
+    let created = env
+        .call(
+            "POST",
+            "/quiz/challenge/create",
+            Some(token),
+            Some(&json!({"class_level":"B9","subject":"Integrity"})),
+        )
+        .await;
+    assert_eq!(created.0, 200, "{}", created.2);
+    let code = created.2["code"].as_str().unwrap().to_string();
+    let joined = env
+        .get(&format!("/quiz/challenge/{code}/questions"), Some(token))
+        .await;
+    assert_eq!(joined.0, 200);
+    let answers = joined.2["questions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|q| json!({"question_id":q["id"],"selected_index":0}))
+        .collect();
+    (code, answers)
+}
+
+#[tokio::test]
+async fn challenge_rejects_duplicate_missing_empty_extra_and_invalid_options() {
+    let env = Env::new().await;
+    let token = env.guest("challenge guards").await;
+    let (code, answers) = challenge(&env, &token).await;
+    let uri = format!("/quiz/challenge/{code}/submit");
+    let mut extra = answers.clone();
+    extra.push(json!({"question_id":9999,"selected_index":0}));
+    let mut invalid_option = answers.clone();
+    invalid_option[0]["selected_index"] = json!(4);
+    for bad in [
+        vec![answers[0].clone(); 12],
+        answers[..11].to_vec(),
+        vec![],
+        extra,
+        invalid_option,
+    ] {
+        let result = env
+            .call("POST", &uri, Some(&token), Some(&json!(bad)))
+            .await;
+        assert_eq!(result.0, 400, "{}", result.2);
+        assert_eq!(scalar(&env, "SELECT COUNT(*) FROM quiz_sessions").await, 0);
+        assert_eq!(
+            scalar(
+                &env,
+                "SELECT COUNT(*) FROM challenge_sessions WHERE status='completed'"
+            )
+            .await,
+            0
+        );
+    }
+    let good = env
+        .call("POST", &uri, Some(&token), Some(&json!(answers)))
+        .await;
+    assert_eq!(good.0, 200, "{}", good.2);
+    assert_eq!(good.2["score"], 300);
+    assert_eq!(good.2["total"], 12);
+}
+
+#[tokio::test]
+async fn challenge_parallel_submit_writes_only_one_scored_session() {
+    let env = Env::new().await;
+    let token = env.guest("challenge parallel").await;
+    let (code, answers) = challenge(&env, &token).await;
+    let uri = format!("/quiz/challenge/{code}/submit");
+    let body = json!(answers);
+    let (a, b) = tokio::join!(
+        env.call("POST", &uri, Some(&token), Some(&body)),
+        env.call("POST", &uri, Some(&token), Some(&body))
+    );
+    let mut statuses = vec![a.0.as_u16(), b.0.as_u16()];
+    statuses.sort_unstable();
+    assert_eq!(statuses, vec![200, 409]);
+    assert_eq!(
+        scalar(
+            &env,
+            "SELECT COUNT(*) FROM quiz_sessions WHERE status='completed'"
+        )
+        .await,
+        1
+    );
+}

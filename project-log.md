@@ -21,3 +21,33 @@
 - Live URL: <https://kwizbox-gh.fly.dev>.
 - Open: 26 test users created by verification need owner-approved cleanup
   (md5-verified backup first); M3 Capacitor APK can now target the public URL.
+
+## 2026-12-13 — gameplay repairs and additional audit
+
+- Owner requested live gameplay/bug discovery, then online fixes and documentation, then “Ok check for other bugs”.
+- Earlier repair commit `a44a89aa1eccc784c5dd7aa0594ab7523e7a68c7` is on `fix/gameplay-audit-2026-12-13` in draft PR #4. BUG-028–034 have source changes; BUG-035 remains open. Main was not merged or deployed.
+- Second-pass live browser observed a homepage React error when WebGL creation failed, reproduced once on reload, and direct `/quiz` / `/admin` JSON 404s.
+- Recorded BUG-036–051 as open and reopened BUG-026 for the Rust recovery-script regression. Source-only and isolated evidence is labeled separately from live observations; production path exploitation and response-header verification remain untested.
+- Ran prior repair Node helper/offline tests: 7 passed, 0 failed. Confirmed existing GitHub CI run 49100148040: frontend build, Python smoke and gitleaks passed. Gameplay browser and Rust integration acceptance remain open.
+- Updated audit report, bug tracker, append-only test evidence, changelog, project status, session handoff and architecture notices. Created dated brain.md because the referenced file was absent at the reviewed commit; no old memory was reconstructed.
+- This follow-up changes documentation only. No application repair, merge, deployment, production account creation, score submission, database write or security exploitation occurred.
+
+## 2026-12-13 — next repair batch
+
+- Owner instruction: “Next”, continuing the online bug repairs and shared-document updates.
+- Worked from the exact audit branch snapshot in an isolated source tree; installed the repository-pinned Rust toolchain and exact npm dependencies. No production database or account was used.
+- Implemented the second audit's BUG-036–051 and reopened Rust BUG-026. Added BUG-052–055 for further defects reproduced/found during implementation: mobile share layout, challenge request body, public leaderboard routes, and token-duration units.
+- Chose server-issued immutable normal quiz attempts and atomic stored-response replay. Added migration/cleanup/maintenance support and ADR-007 rather than relying on the previous latest-active-session lookup.
+- Executed frontend helper/browser and Rust route tests. Added a built-app/Rust/temporary-SQLite browser test that deliberately discards an already-committed response, then checks one credit and successful replay, progress, challenge submission and actual cookie logout. Final commands/counts and CI links are in TEST_RESULTS.
+- Fixed verification defects exposed by the expanded gates: two fixed-date admin fixtures and an unrealistically short auth fixture timeout. Historical oracle files were kept; no regression test was skipped to obtain a pass.
+- Updated README, bug tracker, audit resolution notice, API/schema/security/environment references, changelog, status, handoff and technical memory. Added Rust/browser CI while preserving Python smoke and gitleaks.
+- Work remains on draft PR #4. No merge, deployment, production score submission, content-bank edit, secret rotation or live security probe. BUG-035, device acceptance and release validation remain separate follow-up work.
+
+## 2026-12-13 — authorized live release preparation
+
+- Owner instruction: **“Apply to the live site. No mistakes”**, authorizing merge and live deployment of the repair batch. This supersedes the earlier review-only release state.
+- Verified repair head `eb14a762caceacff85edfa7efd11da12b5673007` and all four successful jobs in GitHub Actions run 49103506047. No regression gate was bypassed.
+- Found BUG-056 during release review: the production Rust Dockerfile referenced an absent seed file, although Rust never reads that seed. Removed the COPY; the deployment must retain and verify the existing production volume.
+- Pinned Rust 1.100.1, added locked release builds for both runtime and maintenance helper, excluded local Rust target output from the Docker context and added a separate isolated production-image CI job.
+- Fly.io had no authenticated CLI or connected integration in this environment. The owner selected Google sign-in; completion is pending. No permanent credential is requested in chat or recorded in the repository.
+- At this entry, PR #4 is still unmerged and production is unchanged. Final image CI, actual production backup/restore rehearsal, merge, deployment and live verification remain to be recorded as they occur.

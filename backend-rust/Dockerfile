@@ -10,12 +10,12 @@ RUN rm -f .env.production .env.production.local \
     && VITE_API_URL= npm run build
 
 # ---------- Rust backend ----------
-FROM rust:1.100-bookworm AS build
+FROM rust:1.100.1-bookworm AS build
 WORKDIR /src
 COPY backend-rust/Cargo.toml backend-rust/Cargo.lock ./
 COPY backend-rust/src ./src
 COPY backend-rust/migrations ./migrations
-RUN cargo build --release --bin kwizbox-backend
+RUN cargo build --locked --release --bin kwizbox-backend --bin kwizbox-db-maintenance
 
 # ---------- runtime ----------
 FROM debian:bookworm-slim AS runtime
@@ -30,11 +30,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 COPY --from=build /src/target/release/kwizbox-backend /app/kwizbox-backend
+COPY --from=build /src/target/release/kwizbox-db-maintenance /app/kwizbox-db-maintenance
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 COPY backend/static /app/static
 COPY backend/curriculum/output/nacca_manifest.json /app/backend/curriculum/output/nacca_manifest.json
 COPY backend-rust/migrations /app/migrations
-COPY deploy/trivia-seed.db /app/seed/trivia-seed.db
 
 RUN mkdir -p /data
 EXPOSE 8080

@@ -1,5 +1,15 @@
 # SYSTEM_ARCHITECTURE.md
 
+> **Current-state correction — 2026-12-13:** Production uses Rust/Axum/SQLx;
+> Python remains the parity/rollback implementation. The browser uses HttpOnly
+> sessions. PR #4 adds immutable normal quiz attempts and repairs the audited
+> page, account, scoring and static-serving defects, with Rust/browser tests;
+> it is unmerged and undeployed. See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
+> and [current evidence](../05-testing/TEST_RESULTS.md). Web offline cold-start
+> remains open (BUG-035); worker recovery is not app-shell caching. Older
+> Python-era sections below are historical where they conflict with current code.
+
+
 > Part of `docs/02-architecture/`. The **as-built** architecture, verified
 > against the code 2026-11-14. Change this document whenever the architecture
 > changes — via an ADR first if the change is significant. M1 (Postgres) was
