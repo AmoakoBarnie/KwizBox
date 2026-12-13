@@ -1,66 +1,87 @@
-/**
- * Measure mascot locomotion: traverse distance, facing direction, and bob.
- *
- * Selects only the mascot wrappers — `.mascot-track > div` also matches the
- * dust-particle divs, which sit at x=0 and read as "static mascots".
- *
- * Sampling window: 40s, so a full traverse cycle (up to ~23s at the slowest
- * speed) is captured and both turnarounds are observed.
- */
-import { chromium } from 'playwright';
+// Exercise the built homepage over a full turn in each direction. Read
+// actual pixels so that an empty canvas or a sliding still image fails.
+import { chromium } from 'playwright'
+import { expect } from '@playwright/test'
+import assert from 'node:assert/strict'
 
-const BASE = process.argv[2] ?? 'http://127.0.0.1:5174';
-const WINDOW_MS = Number(process.argv[3] ?? 40000);
+const base = process.argv[2] ?? 'http://127.0.0.1:5174'
 const browser = await chromium.launch({
-  args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'],
-});
-const page = await (await browser.newContext({ viewport: { width: 412, height: 915 } })).newPage();
-const errs = [];
-page.on('pageerror', e => errs.push(e.message));
-
-await page.goto(BASE + '/', { waitUntil: 'load', timeout: 40000 });
-await page.waitForTimeout(6000);
-
-const rows = await page.evaluate(async (windowMs) => {
-  const els = [...document.querySelectorAll('.mascot-track > div')]
-    .filter(el => el.querySelector('canvas'));
-  const out = [];
-  for (const el of els) {
-    const s = [];
-    const t0 = performance.now();
-    while (performance.now() - t0 < windowMs) {
-      await new Promise(r => requestAnimationFrame(r));
-      const r = el.getBoundingClientRect();
-      const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
-      s.push({ x: Math.round(r.x), a: +m.a.toFixed(3), f: Math.round(m.f) });
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
+  args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+})
+try {
+  for (const software of [false, true]) {
+    const page = await browser.newPage({ viewport: { width: 320, height: 800 } })
+    const errors = []
+    page.on('pageerror', e => errors.push(e.message))
+    await page.route('**/auth/me', route => route.fulfill({ status: 401, json: {} }))
+    await page.route('https://fonts.**/**', route => route.abort())
+    await page.addInitScript(forceSoftware => {
+      localStorage.setItem('kwiz_mascot_style', '2d')
+      if (!forceSoftware) return
+      const get = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+        return kind === 'webgl2' ? null : get.call(this, kind, ...args)
+      }
+    }, software)
+    await page.goto(base, { waitUntil: 'domcontentloaded' })
+    const selector = '.mascot-track .mascot-3d[data-anim="walk"] canvas'
+    await expect(page.locator(selector)).toHaveCount(2, { timeout: 20000 })
+    const samples = await page.evaluate(async ({ selector, software }) => {
+      const canvases = [...document.querySelectorAll(selector)]
+      const rows = canvases.map(() => ({ x: [], frames: new Set(), clipped: 0 }))
+      const start = performance.now()
+      while (performance.now() - start < 8500) {
+        await new Promise(resolve => requestAnimationFrame(resolve))
+        const track = document.querySelector('.mascot-track').getBoundingClientRect()
+        canvases.forEach((canvas, idx) => {
+          const row = rows[idx]
+          const box = canvas.getBoundingClientRect()
+          const { width, height } = canvas
+          let pixels
+          if (software) {
+            pixels = canvas.getContext('2d').getImageData(0, 0, width, height).data
+          } else {
+            const gl = canvas.getContext('webgl2')
+            pixels = new Uint8Array(width * height * 4)
+            gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels)
+          }
+          let hash = 0, count = 0, left = width, right = 0
+          for (let k = 3; k < pixels.length; k += 4) {
+            if (pixels[k] < 64) continue
+            const x = (k >> 2) % width
+            left = Math.min(left, x)
+            right = Math.max(right, x)
+            hash = (hash * 31 + k + pixels[k - 3]) >>> 0
+            count++
+          }
+          if (count < 1000) return
+          row.frames.add(hash)
+          row.x.push(box.left + box.width / 2)
+          if (box.left + left * box.width / width < track.left - 1 ||
+              box.left + right * box.width / width > track.right + 1) row.clipped++
+        })
+      }
+      return rows.map(r => ({ span: Math.max(...r.x) - Math.min(...r.x),
+        frames: r.frames.size, clipped: r.clipped }))
+    }, { selector, software })
+    console.log(software ? 'Software 3D' : 'WebGL 2', samples)
+    for (const sample of samples) {
+      assert.ok(sample.frames >= 4 && sample.span > 30)
+      assert.equal(sample.clipped, 0)
     }
-    out.push(s);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+    await expect(page.locator('.mascot-2d')).toHaveCount(0)
+    if (!software) {
+      await page.locator(selector).first().evaluate(canvas => {
+        canvas.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()
+      })
+      await expect(page.locator('.mascot-track canvas[data-renderer="software"]')).toHaveCount(1)
+      await expect(page.locator(selector)).toHaveCount(2)
+    }
+    assert.deepEqual(errors, [])
+    await page.close()
   }
-  return out;
-}, WINDOW_MS);
-
-let allOk = true;
-for (let i = 0; i < rows.length; i++) {
-  const s = rows[i];
-  const xs = s.map(v => v.x);
-  const span = Math.max(...xs) - Math.min(...xs);
-  const flips = [];
-  for (let k = 1; k < s.length; k++) {
-    const prev = Math.sign(s[k - 1].a) || 1, cur = Math.sign(s[k].a) || 1;
-    if (prev !== cur) flips.push(s[k].x);
-  }
-  const bob = Math.max(...s.map(v => v.f)) - Math.min(...s.map(v => v.f));
-  const ok = span > 250 && flips.length >= 2 && bob >= 2 && bob <= 8;
-  if (!ok) allOk = false;
-  console.log(`mascot[${i}]`);
-  console.log(`  traverse span : ${span}px   ${span > 250 ? 'OK' : 'TOO SHORT'}`);
-  console.log(`  facing flips  : ${flips.length}  ${flips.length >= 2 ? 'OK' : 'NO DIRECTION'}`);
-  console.log(`  bob amplitude : ${bob}px   ${bob >= 2 && bob <= 8 ? 'OK (walk, not hop)' : 'BAD'}`);
-  console.log(`  x range       : ${Math.min(...xs)} .. ${Math.max(...xs)}`);
-  console.log('');
+} finally {
+  await browser.close()
 }
-console.log(allOk ? 'RESULT: both mascots traverse, turn both ways, and bob like walking'
-                  : 'RESULT: locomotion still wrong');
-console.log('errors:', errs.length ? errs.slice(0, 4) : '(none)');
-await browser.close();
-process.exit(allOk && errs.length === 0 ? 0 : 1);

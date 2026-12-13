@@ -114,15 +114,22 @@ async function run(name, fn) {
 }
 
 try {
-  await run('fresh homepage works with WebGL disabled, including reload', async () => {
+  await run('3D models render without WebGL and survive reload', async () => {
     const f = await fixture()
     try {
       await f.page.goto(base)
       await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
-      await expect(f.page.locator('.mascot-2d')).toHaveCount(2)
+      await expect(f.page.locator('.mascot-2d')).toHaveCount(0)
+      await expect(f.page.locator('.mascot-3d canvas[data-renderer="software"]')).toHaveCount(2, { timeout: 15000 })
       await expect(f.page.getByRole('heading', { name: 'React Error' })).toHaveCount(0)
+      await f.page.evaluate(() => localStorage.setItem('kwiz_mascot_style', '2d'))
       await f.page.reload()
       await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+      await expect(f.page.locator('.mascot-3d[data-anim^="idle"] canvas')).toHaveCount(2, { timeout: 15000 })
+      await expect.poll(() => f.page.locator('.mascot-3d canvas').evaluateAll(canvases => canvases.every(c => {
+        const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data
+        return pixels.filter((v, i) => i % 4 === 3 && v > 0).length > 1000
+      }))).toBe(true)
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
@@ -133,9 +140,40 @@ try {
       await f.page.goto(base)
       await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
       await expect.poll(() => f.page.evaluate(() => window.__webglAttempts || 0)).toBeGreaterThan(1)
-      await expect.poll(() => f.page.evaluate(() => localStorage.getItem('kwiz_mascot_style'))).toBe('2d')
-      await expect(f.page.locator('.mascot-2d')).toHaveCount(2)
+      await expect(f.page.locator('.mascot-2d')).toHaveCount(0)
+      await expect(f.page.locator('.mascot-3d canvas[data-renderer="software"]')).toHaveCount(2, { timeout: 15000 })
+      assert.equal(await f.page.evaluate(() => localStorage.getItem('kwiz_mascot_style')), null)
       await expect(f.page.getByRole('heading', { name: 'React Error' })).toHaveCount(0)
+    } finally { await f.context.close() }
+  })
+
+  await run('SHS profile uses the selected 3D model and preserves saved avatar fields', async () => {
+    const avatar = { gender: 'male', skin: 'deep', hat: 'school_cap', accessory: 'watch' }
+    const f = await fixture({ user: makeUser({ class_level: 'S2', avatar }) })
+    try {
+      await f.context.route('**/auth/me/avatar', route => {
+        f.server.user.avatar = route.request().postDataJSON()
+        return route.fulfill({ json: f.server.user })
+      })
+      await f.page.goto(base + '/profile')
+      await expect(f.page.locator('.mascot-3d[data-stage="shs"][data-model="male"] canvas')).toHaveCount(2, { timeout: 15000 })
+      await expect(f.page.getByRole('button', { name: /2D/ })).toHaveCount(0)
+      await f.page.getByRole('button', { name: /Girl/ }).click()
+      await expect(f.page.locator('.mascot-3d[data-stage="shs"][data-model="female"] canvas')).toHaveCount(2, { timeout: 15000 })
+      assert.deepEqual(f.server.user.avatar, { ...avatar, gender: 'female' })
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('one missing model cannot break the other mascot or guest entry', async () => {
+    const f = await fixture()
+    try {
+      await f.context.route('**/youth_mascot.glb', route => route.abort())
+      await f.page.goto(base)
+      await expect(f.page.locator('.mascot-3d[data-model="female"] canvas')).toHaveCount(1, { timeout: 15000 })
+      await expect(f.page.locator('.mascot-2d')).toHaveCount(0)
+      await f.page.getByRole('button', { name: 'Play as Guest', exact: true }).click()
+      await expect(f.page.locator('.popup-panel')).toBeVisible()
     } finally { await f.context.close() }
   })
 
@@ -246,7 +284,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/7 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/9 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

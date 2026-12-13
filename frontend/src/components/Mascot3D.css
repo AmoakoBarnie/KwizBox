@@ -3,7 +3,6 @@
   flex: 0 0 auto;
   display: block;
   overflow: visible;
-  cursor: pointer;
   contain: layout paint;
 }
 
