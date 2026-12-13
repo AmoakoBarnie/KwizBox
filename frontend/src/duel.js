@@ -10,6 +10,7 @@
  * (phones lose signal; a duel should not need a page reload to recover).
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { openDuelSocket } from './nativeTransport.js'
 
 const RETRY_BASE_MS = 1000
 const RETRY_MAX_MS = 15000
@@ -58,14 +59,16 @@ export function useDuelRoom(code, nickname) {
     }
 
     aliveRef.current = true
+    setPlayers([])
+    setOpponent(null)
     let retryTimer = null
 
     const connect = () => {
-      if (!aliveRef.current) return
+      if (!aliveRef.current || document.hidden || navigator.onLine === false) return
       setStatus('connecting')
       let ws
       try {
-        ws = new WebSocket(duelSocketUrl(code, nicknameRef.current))
+        ws = openDuelSocket(duelSocketUrl(code, nicknameRef.current))
       } catch (_) {
         setStatus('closed')
         return
@@ -73,11 +76,13 @@ export function useDuelRoom(code, nickname) {
       wsRef.current = ws
 
       ws.onopen = () => {
+        if (wsRef.current !== ws || !aliveRef.current) { ws.close(); return }
         retryRef.current = 0
         setStatus('open')
       }
 
       ws.onmessage = (event) => {
+        if (wsRef.current !== ws || !aliveRef.current) return
         let data
         try { data = JSON.parse(event.data) } catch (_) { return }
         if (!data || typeof data !== 'object') return
@@ -101,9 +106,11 @@ export function useDuelRoom(code, nickname) {
       }
 
       ws.onclose = () => {
-        if (wsRef.current === ws) wsRef.current = null
+        if (wsRef.current !== ws) return
+        wsRef.current = null
         if (!aliveRef.current) return
         setStatus('closed')
+        if (document.hidden || navigator.onLine === false) return
         const delay = Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** retryRef.current)
         retryRef.current = Math.min(retryRef.current + 1, 5)
         retryTimer = setTimeout(connect, delay)
@@ -112,9 +119,29 @@ export function useDuelRoom(code, nickname) {
       ws.onerror = () => { try { ws.close() } catch (_) {} }
     }
 
-    connect()
+    // Mobile WebViews pause in the background. Reconnect on return, keeping
+    // the retry counter bounded and never maintaining two native sockets.
+    const resume = () => {
+      if (document.hidden || navigator.onLine === false) {
+        if (retryTimer) clearTimeout(retryTimer)
+        retryTimer = null
+        wsRef.current?.close()
+        return
+      }
+      if (wsRef.current && wsRef.current.readyState < 2) return
+      if (retryTimer) clearTimeout(retryTimer)
+      retryTimer = null
+      connect()
+    }
+    document.addEventListener('visibilitychange', resume)
+    window.addEventListener('online', resume)
+    window.addEventListener('offline', resume)
+    resume()
     return () => {
       aliveRef.current = false
+      document.removeEventListener('visibilitychange', resume)
+      window.removeEventListener('online', resume)
+      window.removeEventListener('offline', resume)
       if (retryTimer) clearTimeout(retryTimer)
       const ws = wsRef.current
       wsRef.current = null
@@ -124,7 +151,7 @@ export function useDuelRoom(code, nickname) {
 
   const send = useCallback((payload) => {
     const ws = wsRef.current
-    if (!ws || ws.readyState !== WebSocket.OPEN) return false
+    if (!ws || ws.readyState !== 1) return false
     try {
       ws.send(JSON.stringify(payload))
       return true

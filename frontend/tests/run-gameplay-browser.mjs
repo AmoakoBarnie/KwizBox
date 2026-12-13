@@ -1,12 +1,17 @@
 // Start Vite and browser children together so sandbox/network namespaces agree.
-// Usage: node tests/run-gameplay-browser.mjs
+// Usage: node tests/run-gameplay-browser.mjs [e2e-m3-offline.mjs ...]
 // Optional local browser: PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const suites = ['e2e-gameplay-audit.mjs', 'e2e-gameplay-ui.mjs']
+const availableSuites = ['e2e-gameplay-audit.mjs', 'e2e-gameplay-ui.mjs', 'e2e-m3-offline.mjs']
+const selectedSuites = process.argv.slice(2)
+if (selectedSuites.some(name => !availableSuites.includes(name))) {
+  throw new Error(`Select a fixture suite from: ${availableSuites.join(', ')}`)
+}
+const suites = selectedSuites.length ? selectedSuites : availableSuites
 const unmocked = []
 let activeChild
 let server
@@ -82,7 +87,7 @@ try {
     await runSuite(suite, base)
   }
   if (unmocked.length) throw new Error(`Unmocked API traffic: ${unmocked.join(', ')}`)
-  console.log('Both gameplay browser suites passed; all API traffic stayed in fixtures.')
+  console.log(`${suites.length} gameplay browser suites passed; all API traffic stayed in fixtures.`)
 } catch (error) {
   console.error(error)
   process.exitCode = interrupted === 'SIGINT' ? 130 : interrupted === 'SIGTERM' ? 143 : 1

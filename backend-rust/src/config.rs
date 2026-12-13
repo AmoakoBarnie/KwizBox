@@ -4,8 +4,7 @@ use axum::http::HeaderValue;
 use thiserror::Error;
 
 const DEFAULT_ORIGINS: &[&str] = &[
-    "https://kwizbox.infinityfree.io",
-    "https://www.kwizbox.infinityfree.io",
+    "https://kwizbox-gh.fly.dev",
     "https://localhost",
     "http://localhost",
     "http://localhost:5173",

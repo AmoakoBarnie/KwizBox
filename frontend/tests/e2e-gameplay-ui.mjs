@@ -246,7 +246,42 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/7 gameplay UI regressions passed (mocked local API; no production writes).`)
+  await run('password success ends the old session and requests a new login', async () => {
+    const f = await fixture({ user: makeUser() })
+    let changed = 0
+    await f.context.route('**/auth/me/password', route => {
+      changed++
+      assert.equal(route.request().method(), 'PUT')
+      f.server.user = null
+      return route.fulfill({ json: { detail: 'Password updated successfully' } })
+    })
+    try {
+      await f.page.goto(`${base}/settings`)
+      await f.page.getByRole('button', { name: 'Security', exact: true }).click()
+      await f.page.getByLabel('Current password', { exact: true }).fill('old-test-password')
+      await f.page.getByLabel('New password (min 6 chars)', { exact: true }).fill('new-test-password')
+      await f.page.getByLabel('Confirm new password', { exact: true }).fill('new-test-password')
+      await f.page.getByRole('button', { name: 'Update Password', exact: true }).click()
+      await expect(f.page.getByText('Password updated. Sign in again with your new password.', { exact: true })).toBeVisible()
+      await f.page.getByRole('button', { name: 'Sign in', exact: true }).click()
+      await expect(f.page).toHaveURL(/\/login$/)
+      assert.equal(changed, 1)
+      assert.equal(f.server.logoutCalls, 0)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+  await run('a definitive session401 clears identity while network failures preserve it', async () => {
+    const f = await fixture({ user: makeUser() })
+    try {
+      await f.page.goto(base)
+      await expect(f.page.getByRole('button', { name: 'My Progress', exact: true })).toBeVisible()
+      f.server.user = null
+      await f.page.getByRole('button', { name: 'My Progress', exact: true }).click()
+      await expect(f.page.getByText('You are not signed in.', { exact: true })).toBeVisible()
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+  console.log(`${passed}/9 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

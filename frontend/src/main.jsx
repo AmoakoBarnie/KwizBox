@@ -37,11 +37,14 @@ window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',
   document.documentElement.classList.toggle('no-motion', e.matches)
 })
 
-// Modern typography
-const fontLink = document.createElement('link')
-fontLink.rel = 'stylesheet'
-fontLink.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap'
-document.head.appendChild(fontLink)
+// The APK uses the existing system-font fallbacks, including on first launch
+// without connectivity. Web typography keeps its current hosted stylesheet.
+if (import.meta.env.MODE !== 'android') {
+  const fontLink = document.createElement('link')
+  fontLink.rel = 'stylesheet'
+  fontLink.href = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap'
+  document.head.appendChild(fontLink)
+}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

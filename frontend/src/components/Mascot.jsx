@@ -3,7 +3,7 @@ import { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import './Mascot.css'
 import MascotBoundary from './MascotBoundary.jsx'
 import { setMascotStyle, useMascotStyle } from '../mascotPrefs.js'
-import { supportsWebGL } from '../webglSupport.js'
+import { supportsWebGL, supportsModelDecoder } from '../webglSupport.js'
 
 const Mascot3D = lazy(() => import('./Mascot3D.jsx'))
 
@@ -419,7 +419,14 @@ export default function Mascot({
 }) {
   const [style] = useMascotStyle()
   const [webglAvailable] = useState(supportsWebGL)
-  const use3d = render3d !== false && style === '3d' && webglAvailable
+  const [decoderAvailable, setDecoderAvailable] = useState(import.meta.env.MODE !== 'android')
+  useEffect(() => {
+    if (import.meta.env.MODE !== 'android' || !webglAvailable || render3d === false || style !== '3d') return
+    let active = true
+    supportsModelDecoder().then(available => { if (active) setDecoderAvailable(available) })
+    return () => { active = false }
+  }, [webglAvailable, render3d, style])
+  const use3d = render3d !== false && style === '3d' && webglAvailable && decoderAvailable
   const fallback = <Mascot2D state={state} size={size} gender={gender}
     classLevel={classLevel} walking={walking} avatar={avatar} />
 

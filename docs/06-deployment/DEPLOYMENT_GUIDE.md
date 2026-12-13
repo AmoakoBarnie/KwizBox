@@ -1,5 +1,18 @@
 # DEPLOYMENT_GUIDE.md
 
+## M3 Android handoff — 2026-12-13
+
+Use [M3_ANDROID_REBUILD.md](M3_ANDROID_REBUILD.md) for the bundled APK build,
+first-release signing, future identity-preserving updates, artifact checks and
+device matrix. No production APK has previously been distributed; this initial
+candidate is versionCode 1 / versionName 1.0.0. The signed
+`KwizBox_M3_Release_Candidate_1.0.0.apk` passed local build/package inspection;
+device execution remains unverified after emulator installation failure. These source changes
+are local only; this task excludes deployment and publication. Website builds
+keep same-origin API paths. Rebuild and sync in Android mode before Gradle;
+never point `server.url` at the API or copy web-mode output into the APK.
+Release keystores and passwords must remain outside the repository/artifacts.
+
 > Part of `docs/06-deployment/`. How KwizBox is deployed and operated.
 > **Live:** <https://kwizbox-gh.fly.dev> (Fly.io, `jnb` / Johannesburg).
 > This supersedes the 2026-11-10 hosting deferral: the owner explicitly
