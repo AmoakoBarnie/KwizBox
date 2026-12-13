@@ -1,0 +1,252 @@
+// Browser regression for BUG-036/038/039/040/041/049/050/051.
+// All API responses are isolated fixtures. Refuse non-local origins so this
+// diagnostic cannot create accounts or submit scores in a deployed app.
+import assert from 'node:assert/strict'
+import { stat } from 'node:fs/promises'
+import { chromium } from 'playwright'
+import { expect } from '@playwright/test'
+
+const base = process.argv[2] || 'http://127.0.0.1:5174'
+if (!['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname)) {
+  throw new Error('UI regression tests require a disposable loopback origin')
+}
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
+  args: ['--no-sandbox'],
+})
+let passed = 0
+const cfg = { class_level: 'B4', subject: 'Mathematics', daily: false }
+const result = {
+  total: 12, correct: 12, accuracy: 1, score: 208, streak: 1, best_streak: 12,
+  daily_streak: 1, lifetime_score: 1200,
+  feedback: Array.from({ length: 12 }, (_, i) => ({ question_id: i + 1,
+    question: `Fixture ${i + 1}: one plus one?`, options: ['2', '3'],
+    selected_index: 0, correct_index: 0, is_correct: true, points: 10,
+    explanation: 'One plus one equals two.' })),
+}
+const makeUser = (overrides = {}) => ({
+  id: 42, nickname: 'Audit learner', class_level: 'B4', is_guest: false,
+  lifetime_score: 1200, total_questions: 24, total_correct: 24,
+  current_streak: 1, longest_streak: 1,
+  avatar: { skin: 'warm', hat: 'none', accessory: 'none', gender: 'male' },
+  progress: {
+    overall: { lifetime_score: 1200, questions_answered: 24, correct: 24,
+      accuracy: 1, current_streak: 1, longest_streak: 1 },
+    subjects: [{ class_level: 'B4', subject: 'Mathematics', correct: 24,
+      questions_answered: 24, accuracy: 1, topics: [] }],
+    topics_mastered: 0, activity: [],
+    xp: { icon: '', name: 'Whiz', level: 5, progress: 0.4, points: 1200, next_threshold: 1500 },
+  },
+  ...overrides,
+})
+
+async function fixture(options = {}) {
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, reducedMotion: 'reduce' })
+  const server = { user: options.user || null, logoutCalls: 0, logoutFailures: 0,
+    registerCalls: 0, registerFailures: 0, meCalls: 0, deleteCalls: 0 }
+  await context.addInitScript(({ webgl, summary }) => {
+    localStorage.setItem('stem_mute', '1')
+    const nativeContext = HTMLCanvasElement.prototype.getContext
+    let attempts = 0
+    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+      if (String(kind).includes('webgl')) {
+        attempts++
+        window.__webglAttempts = attempts
+        if (webgl === 'late-failure') {
+          if (attempts === 1) return { getExtension: () => null }
+          throw new Error('Synthetic WebGL renderer failure')
+        }
+        return null
+      }
+      return nativeContext.call(this, kind, ...args)
+    }
+    Object.defineProperty(navigator, 'clipboard', { configurable: true,
+      value: { writeText: async (text) => { window.__copiedResult = text } } })
+    if (summary && location.pathname === '/summary') {
+      history.replaceState({ usr: summary, key: 'audit-summary', idx: 0 }, '', location.href)
+    }
+  }, { webgl: options.webgl || 'disabled', summary: options.summary || null })
+  await context.route('https://fonts.googleapis.com/**', route => route.abort())
+  await context.route('https://fonts.gstatic.com/**', route => route.abort())
+  await context.route('**/auth/**', async route => {
+    const path = new URL(route.request().url()).pathname
+    const json = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+    if (path === '/auth/me' && route.request().method() === 'DELETE') {
+      server.deleteCalls++
+      server.user = null
+      return route.fulfill({ status: 204 })
+    }
+    if (path === '/auth/me') {
+      server.meCalls++
+      if (options.onMe) await options.onMe(server)
+      return server.user ? json(server.user) : json({ detail: 'Not authenticated' }, 401)
+    }
+    if (path === '/auth/logout') {
+      server.logoutCalls++
+      if (server.logoutCalls <= server.logoutFailures) return json({ detail: 'Temporary logout failure' }, 503)
+      server.user = null
+      return json({ detail: 'logged out' })
+    }
+    if (path === '/auth/register') {
+      server.registerCalls++
+      if (server.registerCalls <= server.registerFailures) return json({ detail: 'Registration temporarily unavailable' }, 503)
+      const body = route.request().postDataJSON()
+      server.user = makeUser({ nickname: body.nickname })
+      return json({ detail: 'ok', user: server.user })
+    }
+    return json({ detail: `Unmocked auth endpoint ${path}` }, 501)
+  })
+  await context.route('**/curriculum/topics', route => route.fulfill({ json: {
+    Mathematics: { B4: { Numbers: ['Addition'] } },
+  } }))
+  await context.route('**/quiz/leaderboard**', route => route.fulfill({ json: [] }))
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  return { context, page, server, errors }
+}
+
+async function run(name, fn) {
+  await fn()
+  passed++
+  console.log(`PASS ${name}`)
+}
+
+try {
+  await run('fresh homepage works with WebGL disabled, including reload', async () => {
+    const f = await fixture()
+    try {
+      await f.page.goto(base)
+      await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+      await expect(f.page.locator('.mascot-2d')).toHaveCount(2)
+      await expect(f.page.getByRole('heading', { name: 'React Error' })).toHaveCount(0)
+      await f.page.reload()
+      await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('renderer failure after successful capability probe stays inside mascot boundary', async () => {
+    const f = await fixture({ webgl: 'late-failure' })
+    try {
+      await f.page.goto(base)
+      await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+      await expect.poll(() => f.page.evaluate(() => window.__webglAttempts || 0)).toBeGreaterThan(1)
+      await expect.poll(() => f.page.evaluate(() => localStorage.getItem('kwiz_mascot_style'))).toBe('2d')
+      await expect(f.page.locator('.mascot-2d')).toHaveCount(2)
+      await expect(f.page.getByRole('heading', { name: 'React Error' })).toHaveCount(0)
+    } finally { await f.context.close() }
+  })
+
+  await run('logout failure stays visible; successful logout remains signed out after reload', async () => {
+    const f = await fixture({ user: makeUser() })
+    f.server.logoutFailures = 1
+    try {
+      await f.page.goto(base)
+      await f.page.getByRole('button', { name: 'Log out', exact: true }).click()
+      await expect(f.page.getByRole('alert')).toContainText('Could not confirm logout')
+      await expect(f.page.getByRole('button', { name: 'My Progress', exact: true })).toBeVisible()
+      await f.page.getByRole('button', { name: 'Log out', exact: true }).click()
+      await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+      await f.page.reload()
+      await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+      assert.equal(f.server.logoutCalls, 2)
+      assert.equal(f.server.user, null)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('guest summary opens signup and retains the form after failed registration', async () => {
+    const f = await fixture({ user: makeUser({ id: 9, is_guest: true }), summary: { result, cfg } })
+    f.server.registerFailures = 1
+    try {
+      await f.page.goto(`${base}/summary`)
+      await f.page.getByRole('button', { name: 'Create account & continue', exact: true }).click()
+      await expect(f.page.getByRole('button', { name: 'Create account', exact: true })).toBeVisible()
+      await f.page.getByLabel('Nickname', { exact: true }).fill('New learner')
+      await f.page.getByLabel('Password', { exact: true }).fill('isolated-test-password')
+      await f.page.getByRole('button', { name: 'Create account', exact: true }).click()
+      await expect(f.page.getByText('Registration temporarily unavailable', { exact: true })).toBeVisible()
+      await expect(f.page.getByLabel('Nickname', { exact: true })).toHaveValue('New learner')
+      assert.equal(f.server.user.is_guest, true)
+      await f.page.getByRole('button', { name: 'Create account', exact: true }).click()
+      await expect(f.page).toHaveURL(/\/play$/)
+      await expect(f.page.getByRole('heading', { name: 'Choose your quiz', exact: true })).toBeVisible()
+      assert.equal(f.server.registerCalls, 2)
+      assert.equal(f.server.user.is_guest, false)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('first badge, share modal/text/PNG, and Profile remain usable in one SPA session', async () => {
+    const f = await fixture({ user: makeUser(), summary: { result, cfg } })
+    try {
+      await f.page.goto(`${base}/summary`)
+      await expect.poll(() => f.page.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_badges') || '[]')))
+        .toEqual(expect.arrayContaining(['first_quiz', 'subject_math', 'score_500', 'score_1000']))
+      await f.page.getByRole('button', { name: 'Share Result', exact: false }).click()
+      await expect(f.page.locator('.share-stat').filter({ hasText: 'Best Streak' }).locator('.share-stat-num')).toHaveText('12🔥')
+      await f.page.getByRole('button', { name: 'Copy Text', exact: false }).click()
+      const shared = await f.page.evaluate(() => window.__copiedResult)
+      assert.match(shared, /BEST STREAK: 12🔥/)
+      assert.match(shared, /Play now: https:\/\/kwizbox-gh\.fly\.dev\//)
+      const downloadPromise = f.page.waitForEvent('download')
+      await f.page.getByRole('button', { name: 'Save PNG', exact: false }).click()
+      const download = await downloadPromise
+      assert.match(download.suggestedFilename(), /\.png$/)
+      assert.ok((await stat(await download.path())).size > 1000)
+      await f.page.getByRole('button', { name: 'Close', exact: true }).click()
+      await f.page.getByRole('button', { name: 'Leaderboard', exact: false }).click()
+      await f.page.getByRole('button', { name: '‹ Back', exact: true }).click()
+      await f.page.getByRole('button', { name: 'My Progress', exact: true }).click()
+      await expect(f.page.locator('.profile-name')).toHaveText('Audit learner')
+      await expect(f.page.locator('.stat-card').filter({ hasText: 'Total points' }).locator('.stat-card-value')).toHaveText('1200')
+      await expect(f.page.getByRole('heading', { name: 'React Error' })).toHaveCount(0)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('Profile refreshes authoritative progress and exposes a retry after failure', async () => {
+    const f = await fixture({ user: makeUser({ progress: { overall: { lifetime_score: 50 }, subjects: [], activity: [] } }) })
+    let rejectRefresh = false
+    let refreshed = false
+    await f.context.route('**/auth/me', async route => {
+      f.server.meCalls++
+      if (rejectRefresh) return route.fulfill({ status: 503, json: { detail: 'Temporary failure' } })
+      return route.fulfill({ json: refreshed ? makeUser() : f.server.user })
+    })
+    try {
+      await f.page.goto(base)
+      await expect(f.page.getByRole('button', { name: 'My Progress', exact: true })).toBeVisible()
+      rejectRefresh = true
+      await f.page.getByRole('button', { name: 'My Progress', exact: true }).click()
+      await expect(f.page.getByRole('alert')).toContainText('Could not refresh your progress')
+      rejectRefresh = false
+      refreshed = true
+      await f.page.getByRole('button', { name: 'Retry progress refresh', exact: true }).click()
+      await expect(f.page.locator('.stat-card').filter({ hasText: 'Total points' }).locator('.stat-card-value')).toHaveText('1200')
+      await expect(f.page.getByRole('alert')).toHaveCount(0)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+  await run('successful account deletion clears auth without logging out a deleted identity', async () => {
+    const f = await fixture({ user: makeUser() })
+    try {
+      await f.page.goto(`${base}/settings`)
+      await f.page.getByRole('button', { name: 'Security', exact: true }).click()
+      await f.page.getByLabel('Enter password to confirm', { exact: true }).fill('isolated-test-password')
+      await f.page.getByRole('checkbox', { name: /I understand this will permanently delete/ }).check()
+      await f.page.getByRole('button', { name: 'Delete My Account', exact: true }).click()
+      await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+      assert.equal(f.server.deleteCalls, 1)
+      assert.equal(f.server.logoutCalls, 0)
+      await f.page.reload()
+      await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+  console.log(`${passed}/7 gameplay UI regressions passed (mocked local API; no production writes).`)
+} finally {
+  await browser.close()
+}

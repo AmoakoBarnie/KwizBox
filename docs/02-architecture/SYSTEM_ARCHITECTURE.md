@@ -1,6 +1,13 @@
 # SYSTEM_ARCHITECTURE.md
 
-> **Current-state correction — 2026-12-13:** The December 11 production cutover uses Rust/Axum/SQLx; Python remains the parity/rollback implementation. The browser client uses HttpOnly cookie sessions; the service worker is disabled and web offline cold-start remains open (BUG-035). Several older sections below still describe Python-era behavior and are historical where they conflict with current source. The [additional audit](../05-testing/GAMEPLAY_AUDIT_2026-12-13.md) records open page-routing, WebGL, account, scoring and static-serving defects. No architectural change or deployment was made in that audit.
+> **Current-state correction — 2026-12-13:** Production uses Rust/Axum/SQLx;
+> Python remains the parity/rollback implementation. The browser uses HttpOnly
+> sessions. PR #4 adds immutable normal quiz attempts and repairs the audited
+> page, account, scoring and static-serving defects, with Rust/browser tests;
+> it is unmerged and undeployed. See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
+> and [current evidence](../05-testing/TEST_RESULTS.md). Web offline cold-start
+> remains open (BUG-035); worker recovery is not app-shell caching. Older
+> Python-era sections below are historical where they conflict with current code.
 
 
 > Part of `docs/02-architecture/`. The **as-built** architecture, verified

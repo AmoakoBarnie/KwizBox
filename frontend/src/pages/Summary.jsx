@@ -3,9 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import Mascot from '../components/Mascot.jsx'
 import Confetti from '../components/Confetti.jsx'
-import { evaluateBadges } from '../badges.js'
+import { evaluateBadges, loadBadges, saveBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
 import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
+import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { useState, useEffect } from 'react'
 
 const fadeUp = {
@@ -105,44 +106,14 @@ function renderReviewItem({ f, n }) {
 }
 
 
-/** Build a rich shareable text string for the result card. */
-function buildShareText(result, cfg, user) {
-  const { total, correct, accuracy, score, streak } = result
-  const pct = Math.round(accuracy * 100)
-  const grade = pct >= 90 ? "🌟 A" : pct >= 75 ? "👍 B" : pct >= 60 ? "📚 C" : pct >= 45 ? "📖 D" : "💪 F"
-  const now = new Date().toLocaleString("en-GB", {
-    weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
-  })
-  const name = user && user.nickname ? user.nickname : "A player"
-  const cls = cfg && cfg.class_level ? cfg.class_level : ""
-  const subj = cfg && cfg.subject ? cfg.subject : ""
-  const meta = [cls, subj].filter(Boolean).join(" · ")
-  const header = meta ? meta + "  " : ""
-  return (
-    "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
-    "🏆 " + header + "KwizBox\n" +
-    "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
-    "👤 " + name + "\n" +
-    "📅 " + now + "\n" +
-    "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
-    "SCORE: " + score + " pts\n" +
-    "ACCURACY: " + pct + "%  " + grade + "\n" +
-    "CORRECT: " + correct + "/" + total + "\n" +
-    "STREAK: " + streak + "🔥\n" +
-    "━━━━━━━━━━━━━━━━━━━━━━━━━━\n" +
-    "🎓 KwizBox\n" +
-    "Play now: ghana-stem-trivia.app\n" +
-    "━━━━━━━━━━━━━━━━━━━━━━━━━━"
-  )
-}
-
 /**
  * Shareable result card shown in a modal before sharing.
  * The text actions are unchanged; the PNG buttons render the same result on a
  * canvas so it can be saved/shared as an image (WhatsApp, Instagram, etc.).
  */
 function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
-  const { total, correct, accuracy, score, streak } = result
+  const { total, correct, accuracy, score } = result
+  const bestStreak = bestAnswerStreak(result)
   const pct = Math.round(accuracy * 100)
   const grade = pct >= 90 ? "A" : pct >= 75 ? "B" : pct >= 60 ? "C" : pct >= 45 ? "D" : "F"
   const gradeColor = pct >= 90 ? "var(--gold)" : pct >= 75 ? "#4ade80" : pct >= 60 ? "#a78bfa" : pct >= 45 ? "#fbbf24" : "var(--muted)"
@@ -234,7 +205,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
               <div className="share-stat-label">Accuracy</div>
             </div>
             <div className="share-stat">
-              <div className="share-stat-num">{streak}🔥</div>
+              <div className="share-stat-num">{bestStreak}🔥</div>
               <div className="share-stat-label">Best Streak</div>
             </div>
           </div>
@@ -318,23 +289,11 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
   // server leaderboard was updated.
   const offline = result.offline === true
 
-  // Evaluate & award badges
-  if (user && !isGuest && !offline) {
-    const existingBadges = JSON.parse(localStorage.getItem('kwizbox_badges') || '[]')
-    const { newBadges, newlyAwarded } = evaluateBadges(result, cfg, existingBadges)
-    if (newBadges.length > existingBadges.length) {
-      localStorage.setItem('kwizbox_badges', JSON.stringify(newBadges))
-      window.__lastQuizResult = result
-      window.__lastQuizCfg = cfg
-      levelUp()
-    }
-  }
-
   const { total, correct, accuracy, score, streak, feedback } = result
   // `streak` on a normal submit is the DAY streak; the in-quiz best streak now
   // comes back separately as `best_streak` (server-computed). Challenge-mode
   // client results set streak = client-tracked best streak, hence the fallback.
-  const bestStreak = result.best_streak ?? streak
+  const bestStreak = bestAnswerStreak(result)
   const dayStreak = result.daily_streak ?? 0
   const pct = Math.round(accuracy * 100)
   const mistakes = feedback.filter((f) => !f.is_correct)
@@ -585,8 +544,8 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
             >
-              <p className="gn-title">🎮 Nice game! Create a free account to keep your score & streak.</p>
-              <p className="gn-sub">Guest scores aren't saved. Sign up to keep playing and join the leaderboard.</p>
+              <p className="gn-title">🎮 Nice game! Create a free account for your next quiz.</p>
+              <p className="gn-sub">Save future progress and join the leaderboard. Scores from this guest session will not transfer.</p>
               <div className="row">
                 <button className="btn primary" onClick={() => nav('/', { state: { openTab: 'signup' } })}>
                   Create account & continue
@@ -642,6 +601,21 @@ export default function Summary() {
   })
   const effectiveResult = result || stored?.result
   const effectiveCfg = cfg ?? stored?.cfg
+
+  useEffect(() => {
+    // Award the current online attempt, not the cached direct-navigation
+    // fallback. Cumulative counts come from refreshed server progress.
+    if (!result || !user || isGuest || result.offline || result.unofficial) return
+    const { newBadges, newlyAwarded } = evaluateBadges(result, cfg, loadBadges(), user.progress)
+    saveBadges(newBadges)
+    window.__lastQuizResult = result
+    window.__lastQuizCfg = cfg
+    window.__lastQuizUserId = user.id
+    if (newlyAwarded.length) {
+      window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...newlyAwarded]
+      levelUp()
+    }
+  }, [result, cfg, user?.id, user?.progress, isGuest])
 
   // All hooks run unconditionally — the old effects sat below the `!result`
   // early return, which changes hook order once a result arrives.

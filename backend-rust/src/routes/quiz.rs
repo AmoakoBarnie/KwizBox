@@ -10,21 +10,22 @@
 //!   pack; authenticated callers prefer unseen questions and recycle the
 //!   least-recently-seen ones when the unseen pool is too small. Daily packs
 //!   are a hash-based stable selection seeded by the UTC date.
-//! - Authenticated packs open a `quiz_sessions` row in `active` state and
-//!   return `X-Session-Id` / `X-Question-Ids` headers (the latter is the
-//!   ascending id list, matching the Python query order).
+//! - Every online pack issues an owner-bound, 24-hour `X-Quiz-Attempt-Id`
+//!   with a frozen question/key/options/config snapshot. Authenticated packs
+//!   also open an active `quiz_sessions` row and return `X-Session-Id` /
+//!   `X-Question-Ids` (ascending). The public response remains an array.
 //! - `/quiz/offline-pack` returns the same filtered, selected pack as `/quiz/pack`
 //!   (including the caller's seen-history recycle) plus the answer key
 //!   (`answer_index`, `explanation`) for device-local grading. It writes
 //!   nothing: no `quiz_sessions` row, no progress, no `user_question_seen`
 //!   rows. `daily: true` is refused with 400 so a live challenge key cannot be
 //!   downloaded ahead of play. See `docs/adr/0003-offline-practice-answer-keys.md`.
-//! - `/quiz/check` grades a single answer without scoring or side effects.
-//! - `/quiz/submit` guards duplicates/mismatches, scores with the Easy 10 /
-//!   Medium 15 / Hard 25 base plus a speed bonus and streak multiplier,
-//!   completes the active session (or opens one), updates subject/topic
-//!   progress with mastery, weekly/monthly leaderboard periods and the
-//!   user_question_seen rows (existing questions only).
+//! - `/quiz/check` uses the frozen key when attempt_id is supplied. Legacy
+//!   challenge/practice checks still read the current question bank.
+//! - `/quiz/submit` requires the issued attempt and original question order,
+//!   scores its snapshot, and atomically completes exactly its own session,
+//!   progress, periods, usage and seen rows. An exact retry returns the stored
+//!   outcome; a changed replay is rejected. Anonymous results remain uncredited.
 //! - `/quiz/progress` returns the same payload as the Python
 //!   `progress.build_progress`, including the XP level and weekly league.
 
@@ -33,7 +34,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use axum::{
     extract::{FromRequestParts, State},
-    http::{request::Parts, HeaderMap, HeaderValue, StatusCode},
+    http::{request::Parts, HeaderMap, HeaderValue},
     response::{IntoResponse, Response},
     routing::{get, post},
     Json as JsonExt, Router,
@@ -41,18 +42,19 @@ use axum::{
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
-use sqlx::{QueryBuilder, Sqlite, SqlitePool};
+use sqlx::{QueryBuilder, Sqlite, SqliteConnection, SqlitePool};
 
 use crate::auth::{self, UserRow};
 use crate::error::AppError;
 use crate::scoring::{calculate_mastery, is_mastered, question_points, round_to};
 use crate::state::AppState;
 use crate::timeutil::{
-    days_between, month_period, parse_date, utc_now_date, utc_now_string, week_period,
+    days_between, month_period, now_unix, parse_date, utc_now_date, utc_now_string, week_period,
 };
 
 const VALID_CLASSES: &[&str] = &["B4", "B5", "B6", "B7", "B8", "B9", "S1", "S2", "S3"];
 const VALID_DIFFICULTIES: &[&str] = &["Easy", "Medium", "Hard"];
+const ATTEMPT_LIFETIME_SECONDS: i64 = 24 * 60 * 60;
 
 // ---------------------------------------------------------------------------
 // Request/response shapes
@@ -84,16 +86,22 @@ fn default_count() -> i64 {
 pub struct CheckRequest {
     pub question_id: i64,
     pub selected_index: i64,
+    #[serde(default)]
+    pub attempt_id: Option<String>,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 pub struct SubmitRequest {
+    #[serde(default)]
+    pub attempt_id: Option<String>,
     pub class_level: String,
     pub subject: String,
     #[serde(default)]
     pub difficulty: Option<String>,
     #[serde(default)]
     pub topic: Option<String>,
+    #[serde(default)]
+    pub sub_topic: Option<String>,
     pub question_ids: Vec<i64>,
     pub answers: Vec<AnswerSubmission>,
     #[serde(default)]
@@ -102,7 +110,7 @@ pub struct SubmitRequest {
     pub daily: Option<bool>,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 pub struct AnswerSubmission {
     pub question_id: i64,
     pub selected_index: i64,
@@ -162,7 +170,7 @@ pub struct OfflineQuestionOut {
 // Question rows / serialization
 // ---------------------------------------------------------------------------
 
-#[derive(sqlx::FromRow, Clone)]
+#[derive(sqlx::FromRow, Clone, Deserialize, Serialize)]
 pub struct QuestionRow {
     pub id: i64,
     class_level: String,
@@ -187,7 +195,7 @@ difficulty, question, option_a, option_b, option_c, option_d, answer_index, \
 explanation, question_type, image_url";
 
 impl QuestionRow {
-    fn options(&self) -> Vec<String> {
+    pub(crate) fn options(&self) -> Vec<String> {
         if self.question_type == "true_false" {
             let a = self
                 .option_a
@@ -239,10 +247,13 @@ async fn fetch_question(pool: &SqlitePool, id: i64) -> Result<Option<QuestionRow
     Ok(row)
 }
 
-pub async fn fetch_questions_by_ids(
-    pool: &SqlitePool,
+pub async fn fetch_questions_by_ids<'e, E>(
+    executor: E,
     ids: &[i64],
-) -> Result<Vec<QuestionRow>, AppError> {
+) -> Result<Vec<QuestionRow>, AppError>
+where
+    E: sqlx::Executor<'e, Database = Sqlite>,
+{
     if ids.is_empty() {
         return Ok(Vec::new());
     }
@@ -256,7 +267,7 @@ pub async fn fetch_questions_by_ids(
         qb.push_bind(*id);
     }
     qb.push(")");
-    let rows: Vec<QuestionRow> = qb.build_query_as().fetch_all(pool).await?;
+    let rows: Vec<QuestionRow> = qb.build_query_as().fetch_all(executor).await?;
     Ok(rows)
 }
 
@@ -268,6 +279,65 @@ fn to_hex(bytes: &[u8]) -> String {
         out.push(HEX[(byte & 0x0f) as usize] as char);
     }
     out
+}
+
+#[derive(Deserialize, Serialize, PartialEq)]
+struct AttemptConfig {
+    class_level: String,
+    subject: String,
+    difficulty: Option<String>,
+    topic: Option<String>,
+    sub_topic: Option<String>,
+    daily: bool,
+}
+
+#[derive(sqlx::FromRow)]
+struct AttemptRow {
+    user_id: Option<i64>,
+    session_id: Option<i64>,
+    config_json: String,
+    questions_json: String,
+    expires_at: i64,
+    request_json: Option<String>,
+    response_json: Option<String>,
+}
+
+const ATTEMPT_QUERY: &str = "SELECT user_id, session_id, config_json, questions_json, \
+    expires_at, request_json, response_json FROM quiz_attempts WHERE attempt_id = ?1";
+
+fn internal_json(error: serde_json::Error) -> AppError {
+    AppError::Internal(sqlx::Error::Protocol(format!(
+        "quiz attempt serialization: {error}"
+    )))
+}
+
+fn new_attempt_id() -> Result<String, AppError> {
+    use std::io::Read;
+    let mut bytes = [0u8; 32];
+    // The server's supported deployment is Linux. Fail closed if OS entropy
+    // is unavailable: an anonymous attempt id is a bearer capability.
+    std::fs::File::open("/dev/urandom")
+        .and_then(|mut file| file.read_exact(&mut bytes))
+        .map_err(|error| AppError::Internal(sqlx::Error::Io(error)))?;
+    Ok(to_hex(&bytes))
+}
+
+fn ensure_attempt_owner(attempt: &AttemptRow, user: Option<&UserRow>) -> Result<(), AppError> {
+    if attempt.user_id != user.map(|user| user.id) {
+        return Err(AppError::NotFoundDetail(
+            "Quiz attempt not found".to_string(),
+        ));
+    }
+    Ok(())
+}
+
+fn ensure_attempt_fresh(attempt: &AttemptRow) -> Result<(), AppError> {
+    if attempt.expires_at <= now_unix() {
+        return Err(AppError::GoneDetail(
+            "This quiz has expired. Start a new quiz to continue.".to_string(),
+        ));
+    }
+    Ok(())
 }
 
 // ---------------------------------------------------------------------------
@@ -358,7 +428,9 @@ async fn pool_ids(state: &AppState, body: &PackRequest) -> Result<Vec<i64>, AppE
     }
     // Legacy bulk-import sentinel range is excluded, matching the Python pool.
     qb.push(" AND (id >= 100000 OR id < 130570)");
-    if let Some(exclude) = &body.exclude_ids {
+    // Daily is a common competition pool. Per-browser history must never
+    // alter it, even when an older client still sends exclude_ids.
+    if let Some(exclude) = body.exclude_ids.as_ref().filter(|_| !body.daily) {
         if !exclude.is_empty() {
             qb.push(" AND id NOT IN (");
             for (index, id) in exclude.iter().enumerate() {
@@ -490,6 +562,17 @@ fn validate_submit(body: &SubmitRequest) -> Result<(), AppError> {
             )));
         }
     }
+    if body.duration_seconds.is_some_and(|duration| duration < 0)
+        || body.answers.iter().any(|answer| {
+            answer
+                .seconds_taken
+                .is_some_and(|seconds| !seconds.is_finite() || seconds < 0.0)
+        })
+    {
+        return Err(AppError::BadRequestDetail(
+            "Answer times must be finite and non-negative".to_string(),
+        ));
+    }
     Ok(())
 }
 
@@ -510,12 +593,29 @@ async fn pack(
     let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, body.count, body.daily).await?;
     let rows = fetch_questions_by_ids(&state.pool, &chosen).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
-    let out: Vec<QuestionOut> = chosen
+    let snapshot: Vec<QuestionRow> = chosen
         .iter()
-        .filter_map(|id| by_id.get(id).map(|row| row.out()))
+        .filter_map(|id| by_id.get(id).cloned())
         .collect();
+    if snapshot.is_empty() {
+        return Err(AppError::NotFoundDetail(
+            "No questions found for this selection".to_string(),
+        ));
+    }
+    let out: Vec<QuestionOut> = snapshot.iter().map(QuestionRow::out).collect();
+    let config = AttemptConfig {
+        class_level: body.class_level.clone(),
+        subject: body.subject.clone(),
+        difficulty: body.difficulty.clone(),
+        topic: body.topic.clone(),
+        sub_topic: body.sub_topic.clone(),
+        daily: body.daily,
+    };
+    let attempt_id = new_attempt_id()?;
+    let now = now_unix();
+    let mut tx = state.pool.begin().await?;
 
-    if let Some(user) = &user {
+    let session_id = if let Some(user) = &user {
         let session_id: i64 = sqlx::query_scalar(
             "INSERT INTO quiz_sessions \
              (user_id, class_level, subject, difficulty, topic, total, correct, score, \
@@ -529,12 +629,36 @@ async fn pack(
         .bind(&body.difficulty)
         .bind(&body.topic)
         .bind(utc_now_string())
-        .fetch_one(&state.pool)
+        .fetch_one(&mut *tx)
         .await?;
+        Some(session_id)
+    } else {
+        None
+    };
+    sqlx::query(
+        "INSERT INTO quiz_attempts (attempt_id, user_id, session_id, config_json, \
+         questions_json, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+    )
+    .bind(&attempt_id)
+    .bind(user.as_ref().map(|user| user.id))
+    .bind(session_id)
+    .bind(serde_json::to_string(&config).map_err(internal_json)?)
+    .bind(serde_json::to_string(&snapshot).map_err(internal_json)?)
+    .bind(now)
+    .bind(now + ATTEMPT_LIFETIME_SECONDS)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
 
+    let mut headers = HeaderMap::new();
+    headers.insert(
+        "x-quiz-attempt-id",
+        HeaderValue::from_str(&attempt_id).expect("hex attempt id is a valid header value"),
+    );
+    if let Some(session_id) = session_id {
         // The Python query returns rows in ascending id order; the header
         // mirrors that even though the body keeps the randomized pack order.
-        let mut header_ids = chosen.clone();
+        let mut header_ids: Vec<i64> = snapshot.iter().map(|question| question.id).collect();
         header_ids.sort_unstable();
         let header = header_ids
             .iter()
@@ -542,7 +666,6 @@ async fn pack(
             .collect::<Vec<_>>()
             .join(", ");
 
-        let mut headers = HeaderMap::new();
         headers.insert(
             "x-session-id",
             HeaderValue::from_str(&session_id.to_string())
@@ -552,10 +675,8 @@ async fn pack(
             "x-question-ids",
             HeaderValue::from_str(&header).expect("question id list is a valid header value"),
         );
-        return Ok((headers, JsonExt(out)).into_response());
     }
-
-    Ok((StatusCode::OK, JsonExt(out)).into_response())
+    Ok((headers, JsonExt(out)).into_response())
 }
 
 async fn offline_pack(
@@ -602,12 +723,37 @@ async fn offline_pack(
 
 async fn check(
     State(state): State<AppState>,
-    _user: OptionalUser,
+    OptionalUser(user): OptionalUser,
     JsonExt(body): JsonExt<CheckRequest>,
 ) -> Result<Response, AppError> {
-    let question = fetch_question(&state.pool, body.question_id)
-        .await?
-        .ok_or_else(|| AppError::NotFoundDetail("Question not found".to_string()))?;
+    let question = if let Some(attempt_id) = body.attempt_id.as_deref() {
+        let attempt = sqlx::query_as::<_, AttemptRow>(ATTEMPT_QUERY)
+            .bind(attempt_id)
+            .fetch_optional(&state.pool)
+            .await?
+            .ok_or_else(|| AppError::NotFoundDetail("Quiz attempt not found".to_string()))?;
+        ensure_attempt_owner(&attempt, user.as_ref())?;
+        ensure_attempt_fresh(&attempt)?;
+        let snapshot: Vec<QuestionRow> =
+            serde_json::from_str(&attempt.questions_json).map_err(internal_json)?;
+        snapshot
+            .into_iter()
+            .find(|question| question.id == body.question_id)
+            .ok_or_else(|| {
+                AppError::BadRequestDetail("Question is not in this quiz attempt".to_string())
+            })?
+    } else {
+        // Challenge feedback and older practice clients retain the existing
+        // check API. Official normal submissions always require an attempt.
+        fetch_question(&state.pool, body.question_id)
+            .await?
+            .ok_or_else(|| AppError::NotFoundDetail("Question not found".to_string()))?
+    };
+    if body.selected_index < 0 || body.selected_index as usize >= question.options().len() {
+        return Err(AppError::BadRequestDetail(
+            "Invalid answer option".to_string(),
+        ));
+    }
 
     Ok(JsonExt(json!({
         "question_id": question.id,
@@ -647,8 +793,72 @@ async fn submit(
         ));
     }
 
-    let rows = fetch_questions_by_ids(&state.pool, &body.question_ids).await?;
-    let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
+    let attempt_id = body
+        .attempt_id
+        .as_deref()
+        .filter(|value| !value.is_empty())
+        .ok_or_else(|| {
+            AppError::BadRequestDetail(
+                "This quiz cannot be saved. Reload the page and start a new quiz.".to_string(),
+            )
+        })?;
+    // Reserve the SQLite writer before reading the completion flag. Concurrent
+    // retries wait here, then read the committed result instead of both grading.
+    let mut tx = state.pool.begin_with("BEGIN IMMEDIATE").await?;
+    let attempt = sqlx::query_as::<_, AttemptRow>(ATTEMPT_QUERY)
+        .bind(attempt_id)
+        .fetch_optional(&mut *tx)
+        .await?
+        .ok_or_else(|| AppError::NotFoundDetail("Quiz attempt not found".to_string()))?;
+    ensure_attempt_owner(&attempt, user.as_ref())?;
+    let request_json = serde_json::to_string(&body).map_err(internal_json)?;
+    if let Some(response_json) = &attempt.response_json {
+        if attempt.request_json.as_deref() != Some(request_json.as_str()) {
+            return Err(AppError::ConflictDetail(
+                "This quiz was already submitted with different answers".to_string(),
+            ));
+        }
+        let response: Value = serde_json::from_str(response_json).map_err(internal_json)?;
+        tx.commit().await?;
+        return Ok(JsonExt(response).into_response());
+    }
+    ensure_attempt_fresh(&attempt)?;
+    let expected_config: AttemptConfig =
+        serde_json::from_str(&attempt.config_json).map_err(internal_json)?;
+    let actual_config = AttemptConfig {
+        class_level: body.class_level.clone(),
+        subject: body.subject.clone(),
+        difficulty: body.difficulty.clone(),
+        topic: body.topic.clone(),
+        sub_topic: body.sub_topic.clone(),
+        daily: body.daily.unwrap_or(false),
+    };
+    if actual_config != expected_config {
+        return Err(AppError::BadRequestDetail(
+            "Quiz selection does not match its server attempt".to_string(),
+        ));
+    }
+    let snapshot: Vec<QuestionRow> =
+        serde_json::from_str(&attempt.questions_json).map_err(internal_json)?;
+    let expected_ids: Vec<i64> = snapshot.iter().map(|question| question.id).collect();
+    let answer_ids: Vec<i64> = body
+        .answers
+        .iter()
+        .map(|answer| answer.question_id)
+        .collect();
+    if expected_ids.is_empty() || body.question_ids != expected_ids || answer_ids != expected_ids {
+        return Err(AppError::BadRequestDetail(
+            "Answers must match every question in the original quiz order".to_string(),
+        ));
+    }
+    for (answer, question) in body.answers.iter().zip(&snapshot) {
+        if answer.selected_index < 0 || answer.selected_index as usize >= question.options().len() {
+            return Err(AppError::BadRequestDetail(
+                "Invalid answer option".to_string(),
+            ));
+        }
+    }
+    let by_id: HashMap<i64, QuestionRow> = snapshot.into_iter().map(|row| (row.id, row)).collect();
 
     let total = body.answers.len() as i64;
     let mut correct = 0i64;
@@ -688,7 +898,7 @@ async fn submit(
         )
         .bind(if is_correct { 1 } else { 0 })
         .bind(question.id)
-        .execute(&state.pool)
+        .execute(&mut *tx)
         .await?;
 
         feedback.push(AnswerFeedback {
@@ -715,47 +925,24 @@ async fn submit(
 
     let (session_id, streak, daily_streak, lifetime_score) = match &user {
         Some(user) => {
-            let mut user = auth::find_user(&state.pool, user.id)
+            let mut user = sqlx::query_as::<_, UserRow>(auth::USER_BY_ID)
+                .bind(user.id)
+                .fetch_optional(&mut *tx)
                 .await?
+                .filter(|user| user.is_active)
                 .ok_or_else(|| AppError::NotFoundDetail("User not found".to_string()))?;
-
-            let active_session: Option<i64> = sqlx::query_scalar(
-                "SELECT id FROM quiz_sessions WHERE user_id = ?1 AND status = 'active' \
-                 ORDER BY started_at DESC, id DESC LIMIT 1",
-            )
-            .bind(user.id)
-            .fetch_optional(&state.pool)
-            .await?;
-
             let now = utc_now_string();
-            let session_id = match active_session {
-                Some(id) => id,
-                None => {
-                    sqlx::query_scalar(
-                        "INSERT INTO quiz_sessions \
-                     (user_id, class_level, subject, difficulty, topic, total, correct, score, \
-                      accuracy, status, started_at, created_at) \
-                     VALUES (?1, ?2, ?3, ?4, ?5, 0, 0, 0, 0.0, 'active', ?6, ?6) \
-                     RETURNING id",
-                    )
-                    .bind(user.id)
-                    .bind(&body.class_level)
-                    .bind(&body.subject)
-                    .bind(&body.difficulty)
-                    .bind(&body.topic)
-                    .bind(&now)
-                    .fetch_one(&state.pool)
-                    .await?
-                }
-            };
+            let session_id = attempt.session_id.ok_or_else(|| {
+                AppError::ConflictDetail("Quiz session is unavailable".to_string())
+            })?;
 
-            sqlx::query(
+            let updated = sqlx::query(
                 "UPDATE quiz_sessions SET \
                  class_level = ?1, subject = ?2, difficulty = ?3, topic = ?4, \
                  total = ?5, correct = ?6, score = ?7, accuracy = ?8, \
                  duration_seconds = ?9, status = 'completed', max_streak = ?10, \
                  ended_at = ?11, school_code = ?12, is_daily = ?13 \
-                 WHERE id = ?14",
+                 WHERE id = ?14 AND user_id = ?15 AND status = 'active'",
             )
             .bind(&body.class_level)
             .bind(&body.subject)
@@ -771,11 +958,17 @@ async fn submit(
             .bind(user.school_code.clone())
             .bind(body.daily.unwrap_or(false))
             .bind(session_id)
-            .execute(&state.pool)
+            .bind(user.id)
+            .execute(&mut *tx)
             .await?;
 
-            update_progress(&state, &mut user, &body, &by_id, score).await?;
-            mark_seen(&state.pool, user.id, &body.question_ids, &by_id).await?;
+            if updated.rows_affected() != 1 {
+                return Err(AppError::ConflictDetail(
+                    "Quiz session is no longer active".to_string(),
+                ));
+            }
+            update_progress(&mut tx, &mut user, &body, &by_id, score).await?;
+            mark_seen(&mut tx, user.id, &body.question_ids, &by_id).await?;
 
             let streak = user.current_streak.unwrap_or(0);
             (session_id, streak, streak, user.lifetime_score.unwrap_or(0))
@@ -788,7 +981,7 @@ async fn submit(
         points_breakdown.insert(difficulty, Value::from(points));
     }
 
-    Ok(JsonExt(json!({
+    let response = json!({
         "session_id": session_id,
         "total": total,
         "correct": correct,
@@ -801,8 +994,24 @@ async fn submit(
         "best_streak": best_streak,
         "daily_streak": daily_streak,
         "lifetime_score": lifetime_score,
-    }))
-    .into_response())
+    });
+    let stored = sqlx::query(
+        "UPDATE quiz_attempts SET request_json = ?1, response_json = ?2, completed_at = ?3 \
+         WHERE attempt_id = ?4 AND completed_at IS NULL",
+    )
+    .bind(request_json)
+    .bind(serde_json::to_string(&response).map_err(internal_json)?)
+    .bind(now_unix())
+    .bind(attempt_id)
+    .execute(&mut *tx)
+    .await?;
+    if stored.rows_affected() != 1 {
+        return Err(AppError::ConflictDetail(
+            "Quiz was already finalized".to_string(),
+        ));
+    }
+    tx.commit().await?;
+    Ok(JsonExt(response).into_response())
 }
 
 // ---------------------------------------------------------------------------
@@ -810,7 +1019,7 @@ async fn submit(
 // ---------------------------------------------------------------------------
 
 async fn add_period_points(
-    pool: &SqlitePool,
+    connection: &mut SqliteConnection,
     user_id: i64,
     kind: &str,
     period: &str,
@@ -825,13 +1034,13 @@ async fn add_period_points(
     .bind(kind)
     .bind(period)
     .bind(delta)
-    .execute(pool)
+    .execute(&mut *connection)
     .await?;
     Ok(())
 }
 
 async fn update_progress(
-    state: &AppState,
+    connection: &mut SqliteConnection,
     user: &mut UserRow,
     body: &SubmitRequest,
     questions: &HashMap<i64, QuestionRow>,
@@ -839,8 +1048,8 @@ async fn update_progress(
 ) -> Result<(), AppError> {
     let class_level = body.class_level.clone();
 
-    // Overall totals (total_questions counts every submitted answer, including
-    // ids that no longer exist; total_correct only counts existing questions).
+    // Totals and mastery use the issued snapshot, even if a question changes
+    // or is removed while the learner is playing.
     user.lifetime_score = Some(user.lifetime_score.unwrap_or(0) + score);
     user.total_questions = Some(user.total_questions.unwrap_or(0) + body.answers.len() as i64);
     let new_correct = body
@@ -868,7 +1077,7 @@ async fn update_progress(
         user.last_played = Some(utc_now_string());
     }
 
-    // Subject / topic aggregates from existing questions only.
+    // Subject / topic aggregates from the same frozen questions used to grade.
     let mut subject_counts: HashMap<String, (i64, i64)> = HashMap::new();
     let mut topic_counts: HashMap<(String, String), (i64, i64)> = HashMap::new();
     for answer in &body.answers {
@@ -906,7 +1115,7 @@ async fn update_progress(
         .bind(subject)
         .bind(answered)
         .bind(correct)
-        .execute(&state.pool)
+        .execute(&mut *connection)
         .await?;
     }
 
@@ -925,7 +1134,7 @@ async fn update_progress(
         .bind(topic)
         .bind(answered)
         .bind(correct)
-        .execute(&state.pool)
+        .execute(&mut *connection)
         .await?;
 
         let (attempts, topic_correct): (i64, i64) = sqlx::query_as(
@@ -936,7 +1145,7 @@ async fn update_progress(
         .bind(&class_level)
         .bind(subject)
         .bind(topic)
-        .fetch_one(&state.pool)
+        .fetch_one(&mut *connection)
         .await?;
 
         let accuracy = if attempts == 0 {
@@ -957,12 +1166,12 @@ async fn update_progress(
         .bind(&class_level)
         .bind(subject)
         .bind(topic)
-        .execute(&state.pool)
+        .execute(&mut *connection)
         .await?;
     }
 
-    add_period_points(&state.pool, user.id, "weekly", &week_period(), score).await?;
-    add_period_points(&state.pool, user.id, "monthly", &month_period(), score).await?;
+    add_period_points(connection, user.id, "weekly", &week_period(), score).await?;
+    add_period_points(connection, user.id, "monthly", &month_period(), score).await?;
 
     sqlx::query(
         "UPDATE users SET \
@@ -978,14 +1187,14 @@ async fn update_progress(
     .bind(user.longest_streak)
     .bind(user.last_played.as_deref())
     .bind(user.id)
-    .execute(&state.pool)
+    .execute(&mut *connection)
     .await?;
 
     Ok(())
 }
 
 async fn mark_seen(
-    pool: &SqlitePool,
+    connection: &mut SqliteConnection,
     user_id: i64,
     question_ids: &[i64],
     questions: &HashMap<i64, QuestionRow>,
@@ -994,7 +1203,7 @@ async fn mark_seen(
         "SELECT question_id FROM user_question_seen WHERE user_id = ?1",
     )
     .bind(user_id)
-    .fetch_all(pool)
+    .fetch_all(&mut *connection)
     .await?
     .into_iter()
     .collect();
@@ -1005,12 +1214,12 @@ async fn mark_seen(
             continue;
         }
         sqlx::query(
-            "INSERT INTO user_question_seen (user_id, question_id, seen_at) VALUES (?1, ?2, ?3)",
+            "INSERT INTO user_question_seen (user_id, question_id, seen_at) SELECT ?1, ?2, ?3 WHERE EXISTS (SELECT id FROM questions WHERE id = ?2) ON CONFLICT(user_id, question_id) DO NOTHING",
         )
         .bind(user_id)
         .bind(question_id)
         .bind(utc_now_string())
-        .execute(pool)
+        .execute(&mut *connection)
         .await?;
         existing.insert(*question_id);
     }
@@ -1035,6 +1244,7 @@ async fn progress(
 
 pub fn router() -> Router<AppState> {
     Router::new()
+        .merge(super::leaderboard::router())
         .route("/pack", post(pack))
         .route("/offline-pack", post(offline_pack))
         .route("/check", post(check))

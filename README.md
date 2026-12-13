@@ -10,6 +10,12 @@ across 16 subjects. Built foundation-first: backend + question bank verified bef
 > **Live:** <https://kwizbox-gh.fly.dev> — Fly.io, Johannesburg (`jnb`),
 > deployed 2026-11-14 on a single Machine with a persistent SQLite volume.
 
+> **December 13 repair branch:** [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4)
+> contains the gameplay, account, routing and Rust integrity repairs. See the
+> [current status](PROJECT_STATUS.md), [bug tracker](docs/05-testing/BUG_TRACKER.md)
+> and [executed tests](docs/05-testing/TEST_RESULTS.md). These changes require a
+> coordinated frontend/backend release; this branch has not been deployed.
+
 ## Project organization & documentation map
 
 Start with **`AGENTS.md`** — it defines how work is done here (read-first protocol,
@@ -23,7 +29,7 @@ verification rules, feature workflow, security rules). Then:
 | `CHANGELOG.md` / `CONTRIBUTING.md` | Notable changes · how to contribute |
 | `brain.md` / `CLAUDE.md` / `project-log.md` / `roadmap.md` | Accumulated technical knowledge · runbook · append-only history · day-to-day board |
 | `docs/01-project-planning/` | Brief, discovery, requirements (REQ-IDs), scope, milestone roadmap |
-| `docs/02-architecture/` | As-built system, technology stack, DB schema (13 tables), API (52 routes), security |
+| `docs/02-architecture/` | As-built system, technology stack, current DB/API contracts and historical Python references |
 | `docs/03-design/` | User flows, UI/UX guidelines |
 | `docs/04-development/` | Implementation plan, coding standards, module map, dependencies, traceability |
 | `docs/05-testing/` | Test strategy, results evidence log, bug tracker |

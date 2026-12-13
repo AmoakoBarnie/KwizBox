@@ -28,8 +28,11 @@ const PYTHON_DEFAULT_ORIGINS: &[&str] = &[
     "capacitor://localhost",
 ];
 
+// The Rust recovery script now preserves quiz parameters and awaits cleanup.
+// Keep every policy directive exact; staticRecovery.test.js independently
+// hashes the emitted script bytes and verifies this new permitted hash.
 const CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-eval' \
-'sha256-laK5M79dU2kmEnu28ZXHl2GAeyZFGa7Je8au6HKNqpk='; \
+'sha256-Mum2TI0M0Am/7FIGfSYCucmf5CkjZd/F52AarZiL0OM='; \
 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
 img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; \
 connect-src 'self' blob: https://fonts.googleapis.com https://fonts.gstatic.com; \

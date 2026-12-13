@@ -2,31 +2,32 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (additional audit; no deployment)
+> Last updated: 2026-12-13 (repairs implemented; release pending)
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
-## Latest session — 2026-12-13: additional bug audit
+## Latest session — 2026-12-13: next repair batch
 
-- Owner request: “Ok check for other bugs”, continuing the authorized online fix/documentation work.
-- Remote main remains `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`. Earlier repair commit: `a44a89aa1eccc784c5dd7aa0594ab7523e7a68c7`, branch `fix/gameplay-audit-2026-12-13`, draft [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4). No merge or deployment.
-- Read [GAMEPLAY_AUDIT_2026-12-13.md](docs/05-testing/GAMEPLAY_AUDIT_2026-12-13.md) before the next repair. BUG-036–051 are **open**, not part of the seven earlier fixes. The Rust worker-recovery script reopens BUG-026; BUG-035 remains open.
-- Live browser could load the site but the homepage crashed when WebGL creation failed; reload reproduced it. Direct `/quiz` and `/admin` each returned JSON 404. No full live game, test account, score submission, or production security test was performed.
-- Confirmed earlier CI run 49100148040: frontend build, Python smoke and gitleaks passed. Ran the PR's two helper/offline Node files: **7/7 pass**. New browser script and Rust integration suite remain unexecuted.
-- Independent audits examined frontend flows, Rust account/scoring logic and static serving. Isolated probes used actual frontend functions, exact SQL/synthetic schema, or explicitly labeled equivalent algorithms; they are not full integration evidence.
-- No local clone or Rust toolchain was available. The GitHub ref/history and exact file snapshots were inspected; the owner's local working tree is unknown.
-- `brain.md` was absent at the reviewed commit. A new dated technical-memory entry records this audit without recreating missing history.
+- Owner said “Next”, continuing the authorized online code fixes and document updates. Work is on `fix/gameplay-audit-2026-12-13`, draft [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4). No merge or deployment.
+- Starting remote head was `13b27daca65762267ba9807c9bba245e6465afda`; main was `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`. The first repair was `a44a89a`; the second commit was the audit. Fetch current remote refs before making further changes.
+- Implemented BUG-036–051 and the Rust BUG-026 regression. Additional BUG-052–055 cover the mobile share dialog, challenge wire body, missing public leaderboards, and default login lifetime. Current evidence/status: [BUG_TRACKER.md](docs/05-testing/BUG_TRACKER.md) and [TEST_RESULTS.md](docs/05-testing/TEST_RESULTS.md).
+- Full source and Rust 1.100.1 were available for this repair. Real router tests use disposable SQLite. Browser checks include local mocked API flows and a separate built-frontend/real-Rust journey. No tests created accounts or scores in production.
+- Server attempt contract: pack returns the same array plus `X-Quiz-Attempt-Id`; normal check/submit send it. Submit freezes one payload for retry. The server binds owner, session, settings and question snapshot, then atomically credits once. Complete identical retries return stored results, including after initial expiry.
+- The new table is installed additively on verified legacy schemas. Account deletion and guest cleanup remove owned attempts even with foreign keys disabled. Maintenance recognizes attempts and supports legacy read-only inspection. No automated retention purge.
+- Challenge submissions use an array, require every expected question exactly once, validate option bounds, and serialize finalization. Challenge keys are still read from the current question bank; do not claim that this change resolves every historical stale-pack scenario.
+- Logout is confirmed by the server before UI identity clears. Progress refresh runs independently after saving a result; Profile has its own visible retry. WebGL failure falls back locally to 2D.
+- The recovery script must remain synchronized with its CSP hash. `staticRecovery.test.js` parses and hashes the emitted bytes and checks async cleanup/query preservation. This is worker removal/recovery, not offline app-shell support.
+- Newly issued user sessions default to 30 days after correcting the Rust minutes arithmetic. Already signed tokens retain their original expiry; no secret rotation or global logout occurred.
+- New CI gates exercise Rust and browser journeys; Python smoke remains a separate parity/rollback check. Two historical admin test fixtures now follow the current UTC date; the historical oracle data and expected scores remain unchanged. See the evidence log for exact final results.
 
-### Next repair sequence
+### Next actions
 
-1. Fix WebGL fallback, direct page routing and Profile badge crash.
-2. Fix real logout, optional-auth revocation/disabled checks and guest/registered nickname lookup.
-3. Bind normal submits to immutable server sessions and make completion idempotent/transactional; validate challenge answer sets.
-4. Validate and fix static path containment, middleware ordering, and exact recovery-script bytes/CSP hash together.
-5. Repair daily history dependence, guest signup, badge accumulation, Profile refresh and share output.
-6. Run isolated Rust HTTP tests and production-build browser journeys, append actual evidence and update statuses. Existing green CI is not a production acceptance gate for these findings.
+1. Review the PR and the current [ADR-007](docs/07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md), API and schema contracts. Check CI on the actual branch head.
+2. For a release, use a coordinated frontend/Rust image and the existing SQLite backup/rollback process. Old open quizzes need a full reload and a fresh pack; the older frontend/Python rollback image is a paired unit.
+3. Verify the release on the public site and intended real devices only after that release. These local results do not imply deployment.
+4. Keep BUG-035 open until service-worker migration, auth/API bypass, application-shell caching and airplane-mode cold-start are designed and tested. Define attempt retention separately, preserving the promised retry window.
 
 ## Latest session (2026-12-11) — question-bank content QA
 

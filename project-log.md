@@ -31,3 +31,14 @@
 - Ran prior repair Node helper/offline tests: 7 passed, 0 failed. Confirmed existing GitHub CI run 49100148040: frontend build, Python smoke and gitleaks passed. Gameplay browser and Rust integration acceptance remain open.
 - Updated audit report, bug tracker, append-only test evidence, changelog, project status, session handoff and architecture notices. Created dated brain.md because the referenced file was absent at the reviewed commit; no old memory was reconstructed.
 - This follow-up changes documentation only. No application repair, merge, deployment, production account creation, score submission, database write or security exploitation occurred.
+
+## 2026-12-13 — next repair batch
+
+- Owner instruction: “Next”, continuing the online bug repairs and shared-document updates.
+- Worked from the exact audit branch snapshot in an isolated source tree; installed the repository-pinned Rust toolchain and exact npm dependencies. No production database or account was used.
+- Implemented the second audit's BUG-036–051 and reopened Rust BUG-026. Added BUG-052–055 for further defects reproduced/found during implementation: mobile share layout, challenge request body, public leaderboard routes, and token-duration units.
+- Chose server-issued immutable normal quiz attempts and atomic stored-response replay. Added migration/cleanup/maintenance support and ADR-007 rather than relying on the previous latest-active-session lookup.
+- Executed frontend helper/browser and Rust route tests. Added a built-app/Rust/temporary-SQLite browser test that deliberately discards an already-committed response, then checks one credit and successful replay, progress, challenge submission and actual cookie logout. Final commands/counts and CI links are in TEST_RESULTS.
+- Fixed verification defects exposed by the expanded gates: two fixed-date admin fixtures and an unrealistically short auth fixture timeout. Historical oracle files were kept; no regression test was skipped to obtain a pass.
+- Updated README, bug tracker, audit resolution notice, API/schema/security/environment references, changelog, status, handoff and technical memory. Added Rust/browser CI while preserving Python smoke and gitleaks.
+- Work remains on draft PR #4. No merge, deployment, production score submission, content-bank edit, secret rotation or live security probe. BUG-035, device acceptance and release validation remain separate follow-up work.

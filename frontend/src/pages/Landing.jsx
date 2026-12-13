@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
@@ -20,7 +20,7 @@ const fadeUp = {
 }
 
 export default function Landing() {
-  const { guestLogin, login, register, user, logout, isAuthed, isGuest } = useAuth()
+  const { guestLogin, login, register, user, logout, loggingOut, logoutError, isAuthed, isGuest } = useAuth()
   const nav = useNavigate()
   const location = useLocation()
   // If we arrived from a guest game ("log in to continue"), open the Login tab.
@@ -30,6 +30,12 @@ export default function Landing() {
   const [form, setForm] = useState({ nickname: '', password: '', class_level: 'B4', school_code: '', age: '', gender: '' })
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    if (initialTab) setTab(initialTab)
+  }, [initialTab])
+  // A guest remains signed in until registration/login succeeds. Explicit
+  // account intent must still display the form instead of the greeting.
+  const showAccountForm = !user || (isGuest && (tab === 'signup' || tab === 'login'))
 
   function set(k, v) { setForm((f) => ({ ...f, [k]: v })) }
 
@@ -81,7 +87,7 @@ export default function Landing() {
         </motion.div>
       </motion.div>
 
-      {user ? (
+      {!showAccountForm ? (
         <motion.div className="card center" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <p className="hi">Hi, <b>{user.nickname}</b> {isGuest ? <span className="pill">Guest</span> : null}</p>
           <div className="row">
@@ -89,7 +95,10 @@ export default function Landing() {
             <button className="btn" onClick={() => nav('/profile')}>My Progress</button>
             {isAuthed && <button className="btn" onClick={() => nav('/settings')}>⚙️ Settings</button>}
           </div>
-          <button className="link" onClick={logout}>Log out</button>
+          <button className="link" disabled={loggingOut} onClick={() => logout().catch(() => {})}>
+            {loggingOut ? 'Logging out…' : 'Log out'}
+          </button>
+          {logoutError && <p className="err" role="alert">{logoutError}</p>}
         </motion.div>
       ) : (
         <motion.div className="card" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
@@ -167,6 +176,7 @@ export default function Landing() {
 
               {tab === 'signup' && (
                 <form onSubmit={doSignup} className="form">
+                  {isGuest && <p className="hint">Your new account will save future progress. Scores from this guest session will not transfer.</p>}
                   <label>Nickname
                     <input value={form.nickname} onChange={(e) => set('nickname', e.target.value)} required minLength={2} />
                   </label>

@@ -11,9 +11,10 @@ import { buildOfflineResult, getOfflinePack, offlineMediaUrls } from '../offline
 import { baseQuestionPoints, questionPoints, streakMultiplier } from '../quizRules.js'
 
 const sessionSeen = new Set()
+const terminalQuizStatuses = new Set([400, 401, 403, 404, 409, 410, 422])
 
 export default function Quiz() {
-  const { token, user } = useAuth()
+  const { token, user, loading: authLoading, refreshUser } = useAuth()
   const nav = useNavigate()
   const [params] = useSearchParams()
   const location = useLocation()
@@ -37,6 +38,9 @@ export default function Quiz() {
   const [err, setErr] = useState('')
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [submitBlocked, setSubmitBlocked] = useState(false)
+  const [attemptId, setAttemptId] = useState(null)
   const [startedAt, setStartedAt] = useState(null)
   const [questionStartedAt, setQuestionStartedAt] = useState(null)
   const [elapsed, setElapsed] = useState(0)
@@ -46,9 +50,13 @@ export default function Quiz() {
   const [popScore, setPopScore] = useState(null)
   const [hasSeenReveal, setHasSeenReveal] = useState(false)
   const [checkError, setCheckError] = useState('')
+  const [checkBlocked, setCheckBlocked] = useState(false)
   const pendingAnswer = useRef(null)
   const checking = useRef(false)
   const advancing = useRef(false)
+  const submissionInFlight = useRef(false)
+  const submissionPayload = useRef(null)
+  const mounted = useRef(false)
   // Challenge mode helpers: best in-quiz streak (the `streak` state resets on a
   // wrong answer, so the maximum must be tracked separately) and per-question
   // review data — the challenge submit endpoint grades server-side but returns
@@ -82,13 +90,14 @@ export default function Quiz() {
         daily: params.get('daily') === 'true',
       }
 
-  async function load() {
+  async function load(signal) {
     setLoading(true); setErr('')
     try {
       // Offline mode: use the pack saved in IndexedDB/localStorage. Nothing is
       // fetched from the API, so this works with the network switched off.
       if (offline) {
         const saved = await getOfflinePack()
+        if (signal.aborted) return
         const usable = saved?.questions?.length
           && saved.questions.every((q) => Number.isInteger(q.answer_index))
         if (!usable) {
@@ -113,26 +122,44 @@ export default function Quiz() {
       const codeParam = params.get('challenge')
       if (codeParam) {
         const res = await api.challenge.questions(codeParam.toUpperCase(), token)
+        if (signal.aborted) return
         const c = { code: res.code, class_level: res.class_level, subject: res.subject, questions: res.questions || [] }
         if (!c.questions.length) throw new Error('This challenge has no questions')
         setChallenge(c)
         setPack(c.questions); setStartedAt(Date.now())
         return
       }
-      let p
+      let issued
       try {
-        p = await api.pack({ ...cfg, exclude_ids: [...sessionSeen] }, token)
+        const filters = cfg.daily ? cfg : { ...cfg, exclude_ids: [...sessionSeen] }
+        issued = await api.packWithAttempt(filters, token, signal)
       } catch (e) {
-        if (/No questions found|404/.test(e.message) && sessionSeen.size) {
+        if (signal.aborted) return
+        if (!cfg.daily && /No questions found|404/.test(e.message) && sessionSeen.size) {
           sessionSeen.clear()
-          p = await api.pack(cfg, token)
+          issued = await api.packWithAttempt(cfg, token, signal)
         } else { throw e }
       }
-      p.forEach((q) => sessionSeen.add(q.id))
-      setPack(p); setStartedAt(Date.now())
-    } catch (e) { setErr(e.message) } finally { setLoading(false) }
+      if (signal.aborted) return
+      if (!cfg.daily) issued.questions.forEach((q) => sessionSeen.add(q.id))
+      setAttemptId(issued.attemptId)
+      setPack(issued.questions); setStartedAt(Date.now())
+    } catch (e) {
+      if (!signal.aborted) setErr(e.message)
+    } finally {
+      if (!signal.aborted) setLoading(false)
+    }
   }
-  useEffect(() => { load() }, [])
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
+  useEffect(() => {
+    if (authLoading) return
+    const controller = new AbortController()
+    load(controller.signal)
+    return () => controller.abort()
+  }, [authLoading])
 
   useEffect(() => {
     if (!pack) return
@@ -190,7 +217,7 @@ export default function Quiz() {
   const isTF = q.question_type === 'true_false' || q.options.length === 2
 
   async function choose(i, retry = false) {
-    if (checking.current || advancing.current || answered || reveal) return
+    if (checking.current || advancing.current || answered || reveal || checkBlocked) return
     if (retry) {
       if (!pendingAnswer.current || pendingAnswer.current.index !== i) return
     } else {
@@ -210,14 +237,20 @@ export default function Quiz() {
     try {
       checked = offline
         ? { is_correct: i === q.answer_index, correct_index: q.answer_index, explanation: q.explanation }
-        : await api.check({ question_id: q.id, selected_index: i }, token)
+        : await api.check({ question_id: q.id, selected_index: i, ...(!challenge && attemptId ? { attempt_id: attemptId } : {}) }, token)
+      if (!mounted.current) return
       if (typeof checked?.is_correct !== 'boolean' || !Number.isInteger(checked.correct_index)) {
         throw new Error('Invalid answer feedback')
       }
-    } catch {
+    } catch (error) {
+      if (!mounted.current) return
       // Keep the exact selection and original answer time. Neither advance nor
       // append an answer until the read-only check succeeds.
-      setCheckError('Could not check your answer. Check your connection and retry.')
+      const terminal = terminalQuizStatuses.has(error.status)
+      setCheckBlocked(terminal)
+      setCheckError(terminal
+        ? (error.message || 'This quiz is no longer available. Start a new quiz to continue.')
+        : 'Could not check your answer. Check your connection and retry.')
       checking.current = false
       return
     }
@@ -260,6 +293,9 @@ export default function Quiz() {
   }
 
   async function submit(finalAnswers) {
+    if (submissionInFlight.current) return
+    submissionInFlight.current = true
+    setSubmitError(''); setSubmitBlocked(false)
     if (offline) {
       setSubmitting(true); setErr('')
       try {
@@ -270,6 +306,8 @@ export default function Quiz() {
       } catch (e) {
         setErr(e.message)
         setSubmitting(false)
+      } finally {
+        submissionInFlight.current = false
       }
       return
     }
@@ -286,6 +324,10 @@ export default function Quiz() {
           code: challenge.code,
           answers: finalAnswers.map((a) => ({ question_id: a.question_id, selected_index: a.selected_index })),
         }, token)
+        if (!mounted.current) return
+        // Progress is optional follow-up work. A slow refresh must not hide
+        // the committed result or keep the result button disabled.
+        if (user) refreshUser().catch(() => {})
         // Tell the rival we finished (display only; res is the official score).
         duel.sendFinished({
           index: finalAnswers.length,
@@ -307,6 +349,7 @@ export default function Quiz() {
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
         nav('/summary', { state: { result, cfg } })
       } catch (e) {
+        if (!mounted.current) return
         // Could not submit (challenge expired, already submitted, signed out…).
         // Still show the player their answers as an unofficial client-graded
         // result so the review is not lost — it just won't enter the challenge
@@ -332,15 +375,37 @@ export default function Quiz() {
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
         nav('/summary', { state: { result, cfg } })
+      } finally {
+        submissionInFlight.current = false
       }
       return
     }
     try {
-      const res = await api.submit({ ...cfg, question_ids: finalAnswers.map(a => a.question_id), answers: finalAnswers.map(a => ({ ...a, max_streak })), duration_seconds, max_streak }, token)
+      if (!submissionPayload.current) {
+        submissionPayload.current = {
+          ...cfg, attempt_id: attemptId,
+          question_ids: finalAnswers.map(a => a.question_id),
+          answers: finalAnswers.map(a => ({ ...a, max_streak })),
+          duration_seconds, max_streak,
+        }
+      }
+      const res = await api.submit(submissionPayload.current, token)
+      if (!mounted.current) return
+      if (user) refreshUser().catch(() => {})
       try { localStorage.setItem('kwizbox_last_result', JSON.stringify(res)) } catch (e) {}
       try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch (e) {}
       nav('/summary', { state: { result: res, cfg } })
-    } catch (e) { setErr(e.message); setSubmitting(false) }
+    } catch (e) {
+      if (mounted.current) {
+        setSubmitError(e.message || 'Could not save your result. Check your connection and retry.')
+        setSubmitBlocked(terminalQuizStatuses.has(e.status))
+        setHasSeenReveal(true)
+        advancing.current = false
+      }
+    } finally {
+      submissionInFlight.current = false
+      if (mounted.current) setSubmitting(false)
+    }
   }
 
   const progress = ((idx + 1) / pack.length) * 100
@@ -607,12 +672,21 @@ export default function Quiz() {
       {checkError && (
         <div className="next-row" role="alert">
           <p className="err">{checkError}</p>
-          <button className="btn primary" onClick={() => choose(selected, true)}>Retry answer check</button>
+          {checkBlocked
+            ? <button className="btn primary" onClick={() => nav('/choose-quiz')}>Start a new quiz</button>
+            : <button className="btn primary" onClick={() => choose(selected, true)}>Retry answer check</button>}
+        </div>
+      )}
+
+      {submitError && (
+        <div className="next-row" role="alert">
+          <p className="err">{submitError}</p>
+          {submitBlocked && <button className="btn" onClick={() => nav('/choose-quiz')}>Start a new quiz</button>}
         </div>
       )}
 
       {/* Next / See results button */}
-      {hasSeenReveal && (
+      {hasSeenReveal && !submitBlocked && (
         <motion.div className="next-row" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12, type: 'spring', stiffness: 300, damping: 16 }}>
           <motion.button
             className="btn primary big next-btn"
@@ -620,16 +694,16 @@ export default function Quiz() {
             onClick={() => {
               if (advancing.current || submitting || !answered || answers.length !== idx + 1) return
               advancing.current = true
-              setHasSeenReveal(false)
               if (isLast) submit(answers)
               else {
+                setHasSeenReveal(false)
                 setLocked(false); setSelected(null); setReveal(null); setMascot('thinking'); setCheckError('')
                 setIdx((cur) => cur + 1)
               }
             }}
             whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
           >
-            {isLast ? 'See results 🎯' : 'Next question →'}
+            {isLast ? (submitError ? 'Retry saving result' : 'See results 🎯') : 'Next question →'}
           </motion.button>
         </motion.div>
       )}

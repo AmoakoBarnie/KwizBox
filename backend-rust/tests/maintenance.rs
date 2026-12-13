@@ -312,3 +312,78 @@ async fn apply_cleanup_rolls_back_on_statement_failure() {
     assert_eq!(after, 1, "failed apply must roll back");
     assert_eq!(schema::fk_violation_count(&pool).await.expect("fk"), 1);
 }
+
+#[tokio::test]
+async fn legacy_database_audit_is_read_only_and_does_not_require_attempt_upgrade() {
+    let dir = tempfile::tempdir().expect("temp dir");
+    let path = dir.path().join("legacy.db");
+    let pool = database::connect_path(&path, false).await.unwrap();
+    sqlx::raw_sql(include_str!("../migrations/0001_initial_sqlite_schema.sql"))
+        .execute(&pool)
+        .await
+        .unwrap();
+    pool.close().await;
+
+    let readonly = sqlx::sqlite::SqlitePoolOptions::new()
+        .connect_with(
+            sqlx::sqlite::SqliteConnectOptions::new()
+                .filename(&path)
+                .read_only(true)
+                .foreign_keys(false),
+        )
+        .await
+        .unwrap();
+    schema::verify_schema(&readonly).await.unwrap();
+    let report = maintenance::audit(&readonly).await.unwrap();
+    assert_eq!(report.counts.len(), 13);
+    assert!(report.orphan_groups.is_empty());
+    assert!(maintenance::cleanup_plan(&readonly)
+        .await
+        .unwrap()
+        .is_safe());
+    assert_eq!(
+        count(
+            &readonly,
+            "SELECT COUNT(*) FROM sqlite_master WHERE name='quiz_attempts'"
+        )
+        .await,
+        0,
+        "inspection must not install the server's additive migration"
+    );
+}
+
+#[tokio::test]
+async fn attempt_inventory_preserves_anonymous_rows_and_blocks_unreviewed_orphan_cleanup() {
+    let (dir, pool) = raw_db().await;
+    // Foreign keys are intentionally off, matching the legacy database mode.
+    sqlx::query("INSERT INTO quiz_attempts(attempt_id,config_json,questions_json,created_at,expires_at) VALUES(?1,'{}','[]',0,1)")
+        .bind("a".repeat(64))
+        .execute(&pool).await.unwrap();
+    let valid = maintenance::audit(&pool).await.unwrap();
+    assert!(valid.counts.contains(&("quiz_attempts", 1)));
+    assert!(
+        valid.orphan_groups.is_empty(),
+        "anonymous ownership is valid"
+    );
+    assert!(maintenance::cleanup_plan(&pool).await.unwrap().is_safe());
+
+    sqlx::query("INSERT INTO quiz_attempts(attempt_id,user_id,session_id,config_json,questions_json,created_at,expires_at) VALUES(?1,9999,9999,'{}','[]',0,1)")
+        .bind("b".repeat(64))
+        .execute(&pool).await.unwrap();
+    let audit = maintenance::audit(&pool).await.unwrap();
+    assert!(audit.counts.contains(&("quiz_attempts", 2)));
+    assert_eq!(audit.fk_violations, 2);
+    assert!(audit
+        .orphan_groups
+        .contains(&("quiz_attempts.user_id -> users", 1)));
+    assert!(audit
+        .orphan_groups
+        .contains(&("quiz_attempts.session_id -> quiz_sessions", 1)));
+    let plan = maintenance::cleanup_plan(&pool).await.unwrap();
+    assert!(!plan.is_safe());
+    assert_eq!(plan.blocked_other.len(), 2);
+    let backup = dir.path().join("attempt-backup.db");
+    maintenance::backup_database(&pool, &backup).await.unwrap();
+    assert!(maintenance::apply_cleanup(&pool, &backup).await.is_err());
+    assert_eq!(count(&pool, "SELECT COUNT(*) FROM quiz_attempts").await, 2);
+}

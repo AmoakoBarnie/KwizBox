@@ -2385,6 +2385,12 @@ async fn cleanup_guests_inner(
         .await
         .map_err(|_| AuthError::Internal("Could not begin cleanup"))?;
     for user_id in &removable {
+        // Foreign keys may be disabled on legacy production databases.
+        sqlx::query("DELETE FROM quiz_attempts WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest quiz attempts"))?;
         sqlx::query("DELETE FROM user_question_seen WHERE user_id = ?1")
             .bind(user_id)
             .execute(&mut *tx)

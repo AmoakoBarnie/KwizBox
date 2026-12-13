@@ -10,6 +10,18 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — gameplay and Rust repair batch (release pending)
+
+- Repair the WebGL homepage failure with 2D capability/error fallback, restore direct quiz/admin pages, and make cookie logout survive reload with visible retry on failure.
+- Repair Profile badge handling, guest signup intent, cumulative subject/lifetime achievements, progress refresh and consistent share streak/URL. Keep committed results visible even if the optional progress refresh stalls. Wrap mobile share actions so Close remains reachable.
+- Add owner-bound immutable normal quiz attempts, a 24-hour first-use limit, and atomic idempotent completion. Preserve exact retry requests in the client; validate complete unique challenge answers and send the array Rust expects. Daily questions ignore history exclusions.
+- Apply active/revoked auth checks to optional routes, select registered nicknames during login, contain static file paths, wrap the fallback with common security headers, and repair the recovery script plus its exact CSP hash.
+- Restore the missing public player/school leaderboard routes and correct the user-token default from 1,800 days to the intended 30 days for newly issued credentials.
+- Add an additive SQLite migration, explicit attempt cleanup for deleted accounts/guests, maintenance inventory support, and ADR-007 covering compatibility, snapshots, retention and rollback.
+- Add production-Rust and browser CI gates, including a built-app test that loses the response after a real quiz commit and proves the retry credits once. Update dated project memory and test evidence.
+- BUG-026 (Rust), BUG-028–034 and BUG-036–055 have repair coverage; BUG-035 offline cold-start remains open. This branch is not merged or deployed.
+
+
 ### 2026-12-13 — additional audit (findings open)
 
 - Added a pinned-source audit report and BUG-036–051; reopened BUG-026 for the Rust worker-recovery script. Two live failure categories were reproduced: WebGL-dependent homepage crash and direct quiz/admin page 404s. Other evidence is explicitly source/isolated; production exploitation was not tested.

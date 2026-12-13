@@ -1,6 +1,13 @@
 # SECURITY_ARCHITECTURE.md
 
-> **Current-state qualification — 2026-12-13:** The controls below were historically verified against Python. Production now uses Rust. Do not treat that baseline as proof that every current route enforces it. The [additional audit](../05-testing/GAMEPLAY_AUDIT_2026-12-13.md) records open UI logout (BUG-038), optional-auth revocation/disablement (BUG-042), challenge/quiz integrity (BUG-043/044), static path containment (BUG-047), and static middleware coverage (BUG-048). Missing containment was demonstrated only with a synthetic fixture; production exploitability and live response headers were not tested. This audit found implementation gaps, not evidence of a data breach.
+> **Current-state qualification — 2026-12-13:** The historical controls below
+> describe the Python baseline. The current repair branch includes Rust tests
+> for active/revoked auth, cookie logout, transaction-bound quiz attempts,
+> complete challenge answer sets, static containment and middleware coverage.
+> [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md) records actual local HTTP and
+> browser execution; [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
+> explains the new attempt boundary. PR #4 is unmerged and undeployed. No
+> production path exploitation, secret read or data breach was demonstrated.
 
 
 > Part of `docs/02-architecture/`. As-built security controls, verified

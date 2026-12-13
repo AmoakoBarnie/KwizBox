@@ -7,7 +7,8 @@ on:
     branches: [main]
 
 # KwizBox hardening gate
-# - frontend-build:        make sure the app still builds after cookie/auth changes
+# - frontend:             build, scoring helpers and isolated browser regressions
+# - rust:                 production runtime checks and built-app browser journey
 # - smoke:                 backend smoke test of cookie auth, security headers,
 #                          rate limits and admin token endpoints
 # - secret-scan:           gitleaks — refuse commits that inject secrets
@@ -28,6 +29,59 @@ jobs:
 
       - name: Build frontend
         run: cd frontend && npm run build
+
+      - name: Test frontend helpers and emitted recovery script
+        run: cd frontend && node --test tests/*.test.js
+
+      - name: Install Chromium for browser regressions
+        run: cd frontend && npx playwright install --with-deps chromium
+
+      - name: Test isolated frontend browser journeys
+        run: cd frontend && node tests/run-gameplay-browser.mjs
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install repository-pinned Rust toolchain
+        working-directory: backend-rust
+        run: rustup show active-toolchain
+
+      - name: Check Rust formatting
+        working-directory: backend-rust
+        run: cargo fmt --all -- --check
+
+      - name: Check Rust warnings
+        working-directory: backend-rust
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Test Rust routes, migrations and gameplay integrity
+        working-directory: backend-rust
+        run: cargo test --locked --all-targets
+
+      - name: Build Rust server
+        working-directory: backend-rust
+        run: cargo build --locked --bin kwizbox-backend
+
+      - name: Build the same-origin frontend
+        run: cd frontend && npm ci && npm run build
+
+      - name: Install Chromium for Rust integration
+        run: cd frontend && npx playwright install --with-deps chromium
+
+      - name: Test built frontend against Rust and disposable SQLite
+        run: cd frontend && node tests/e2e-rust-gameplay.mjs
 
   smoke:
     runs-on: ubuntu-latest

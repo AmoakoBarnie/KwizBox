@@ -59,7 +59,7 @@ pub struct UserRow {
     pub avatar_gender: Option<String>,
 }
 
-const USER_BY_ID: &str = "SELECT id, nickname, class_level, school_code, \
+pub(crate) const USER_BY_ID: &str = "SELECT id, nickname, class_level, school_code, \
 COALESCE(is_guest, 0) AS is_guest, password_hash, \
 COALESCE(is_active, 1) AS is_active, age, gender, lifetime_score, \
 total_questions, total_correct, current_streak, longest_streak, \
@@ -73,7 +73,7 @@ COALESCE(is_active, 1) AS is_active, age, gender, lifetime_score, \
 total_questions, total_correct, current_streak, longest_streak, \
 CAST(last_played AS TEXT) AS last_played, \
 avatar_skin, avatar_hat, avatar_accessory, avatar_gender \
-FROM users WHERE nickname = ?1 LIMIT 1";
+FROM users WHERE nickname = ?1 AND COALESCE(is_guest, 0) = 0 ORDER BY id LIMIT 1";
 
 const ADMIN_BY_ID: &str = "SELECT id, username, full_name, password_hash, role, \
 COALESCE(is_active, 1) AS is_active, CAST(last_login AS TEXT) AS last_login \
@@ -446,7 +446,15 @@ pub async fn optional_user(
         return None;
     }
     let user_id: i64 = claims.sub.parse().ok()?;
-    find_user(pool, user_id).await.ok().flatten()
+    let user = find_user(pool, user_id).await.ok().flatten()?;
+    if !user.is_active
+        || ensure_token_active(pool, &claims, user_id, false)
+            .await
+            .is_err()
+    {
+        return None;
+    }
+    Some(user)
 }
 
 pub struct AuthSession {

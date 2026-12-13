@@ -34,48 +34,54 @@
 | BUG-004 | P3 | Open | True/False question type supported by code but 0 rows exist in the live DB (README once claimed 2); decide: seed some or document as unused capability. |
 | BUG-005 | P3 | Open | Frontend package name is legacy `ghana-stem-trivia` (cosmetic, affects nothing functional). |
 
-## 2026-12-13 — gameplay audit follow-up
+## 2026-12-13 — gameplay repairs on PR #4
 
-IDs below are new repository IDs, not the provisional numbering in the external audit. Implemented means code is on the review branch; it does not mean production deployment or browser acceptance.
+“Verified locally; release pending” means the review branch contains the fix
+and the stated local checks passed. It does not mean that production has been
+updated. [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4) remains unmerged.
+The original observations and pinned source evidence remain in the
+[additional audit](GAMEPLAY_AUDIT_2026-12-13.md); executed acceptance evidence is
+append-only in [TEST_RESULTS.md](TEST_RESULTS.md).
 
-| ID | Sev | Status | Issue / implementation |
+| ID | Sev | Status | Fixed behavior / acceptance evidence |
 |---|---|---|---|
-| BUG-028 | P3 | Implemented; release pending | Browser title KwizBoz corrected in frontend/index.html. |
-| BUG-029 | P1 | Implemented; E2E pending | Failed answer check no longer appends/advances; retry preserves selection and time, Next is guarded. |
-| BUG-030 | P1 | Implemented; E2E pending | Online point preview and offline practice share Rust-equivalent scoring; challenge uses base-only score. Server remains authoritative. |
-| BUG-031 | P2 | Implemented; E2E pending | Capture answer time before checking; exclude network/retry latency. |
-| BUG-032 | P2 | Implemented; E2E pending | Timer freezes at selection and resets on next question. |
-| BUG-033 | P2 | Implemented; E2E pending | Preserve valid requested topic/subtopic, cancel stale curriculum responses, block start until loaded, retry failures. |
-| BUG-034 | P2 | Implemented; E2E pending | Half-even rounding for offline scores; shared regression vectors. |
-| BUG-035 | P2 | Open (scope clarified) | Full web offline cold-start requires app-shell caching changes across Vite, main.jsx and Rust/Python static fallback; previous SW intercepted authentication. UI now explicitly says keep the app open. Do not enable the worker without cross-backend auth/API and airplane-mode tests. |
+| BUG-028 | P3 | Verified locally; release pending | Built document title is KwizBox; asserted through the actual Rust server. |
+| BUG-029 | P1 | Verified locally; release pending | A failed answer check preserves selection/time and cannot advance or append a duplicate answer. Transient failures retry; expired/invalid attempts offer restart. Browser regression. |
+| BUG-030 | P1 | Verified locally; release pending | Shared scoring matches Rust vectors; independent browser expectations check 15+16 normal points and base-only challenge points. |
+| BUG-031 | P2 | Verified locally; release pending | Original answer time survives response delays and retries; exact submitted body checked in browser. |
+| BUG-032 | P2 | Verified locally; release pending | Timer freezes at selection and resets for the next question. Browser regression. |
+| BUG-033 | P2 | Verified locally; release pending | Valid curriculum topic/subtopic deep links survive loading. Browser and helper regressions. |
+| BUG-034 | P2 | Verified locally; release pending | Offline practice uses shared half-even scoring vectors. Node tests; full offline cold-start is a separate open item. |
+| BUG-035 | P2 | **Open** | Web offline cold-start still needs app-shell caching and service-worker lifecycle work. Current practice requires keeping the app open; worker recovery does not enable cold-start support. |
+| BUG-036 | P1 | Verified locally; release pending | WebGL 2 capability detection, lazy renderer and local boundary retain the 2D mascot and usable homepage. Fresh/reload/late-renderer-failure browser checks. |
+| BUG-037 | P1 | Verified locally; release pending | Bare quiz/admin pages serve the SPA; unknown API descendants keep JSON 404. Rust HTTP and built-app browser checks. |
+| BUG-038 | P1 | Verified locally; release pending | Logout calls the server, revokes the credential, expires the cookie, and reports failures before clearing identity. Real-cookie reload and mocked failure/retry checks. |
+| BUG-039 | P1 | Verified locally; release pending | Profile uses the evaluator's newBadges return value. Summary awards in an effect; first-badge-to-Profile browser journey stays usable. |
+| BUG-040 | P2 | Verified locally; release pending | A guest's explicit signup opens the form, preserves the guest on failure, and creates a separate registered account on success. Copy explains that previous guest scores do not transfer. |
+| BUG-041 | P2 | Verified locally; release pending | Subject awards use cumulative server progress across classes; lifetime awards use lifetime points. Stored Summary replay adds no counts; unofficial/offline results cannot award account badges. |
+| BUG-042 | P1 | Verified locally; release pending | Optional auth validates active status and token revocation/epoch. Rust route tests prove invalid credentials never resolve an account while anonymous practice remains available. |
+| BUG-043 | P1 | Verified locally; release pending | Challenges require a complete unique answer set and valid options, then finalize transactionally. Duplicate/partial/extra/invalid and concurrent requests tested with disposable SQLite. |
+| BUG-044 | P1 | Verified locally; release pending | Server-issued attempts bind owner/session/config and immutable question order/keys; atomic completion and stored-response replay prevent double credit. Concurrent, rollback, owner, snapshot and real lost-response tests. |
+| BUG-045 | P2 | Verified locally; release pending | Daily selection ignores history exclusions on both client and server. Rust selection and same-SPA populated-history browser checks. |
+| BUG-046 | P2 | Verified locally; release pending | Login explicitly selects registered users despite an earlier guest with the same nickname. Actual Rust register/login test. |
+| BUG-047 | P1 | Verified locally; release pending | Static lookup decodes/validates relative paths and checks canonical containment, including symlinks. Actual Rust router uses temporary marker fixtures; production exploitation was never tested or alleged. |
+| BUG-048 | P2 | Verified locally; release pending | Global middleware wraps the fallback; pages, assets and API errors receive the security headers. Rust response assertions and built-page CSP check. |
+| BUG-049 | P2 | Verified locally; release pending | Successful online results start an independent progress refresh; Profile refreshes on entry with visible retry. Delayed refresh cannot hide a committed result. Browser state and actual server checks. |
+| BUG-050 | P3 | Verified locally; release pending | Summary, share dialog, copied text and PNG use the best answer streak. Actual rendered share/copy/download checks. |
+| BUG-051 | P3 | Verified locally; release pending | Shared text uses the canonical public app URL, with optional VITE_PUBLIC_APP_URL. Node and browser checks. |
+| BUG-026 (Rust regression) | P2 | Verified locally; release pending | Recovery JavaScript parses, awaits unregister, preserves query/hash and offline media, and matches its exact CSP hash. Node execution/hash and Rust HTML checks. Earlier Python resolution remains historical. |
 
-Evidence and pending checks: [TEST_RESULTS.md](TEST_RESULTS.md).
+### Additional defects found while implementing
 
-## 2026-12-13 — second audit: additional open findings
-
-These are additional defects, not fixes delivered by PR #4. Detailed reproduction, source pins, evidence limits and acceptance criteria: [GAMEPLAY_AUDIT_2026-12-13.md](GAMEPLAY_AUDIT_2026-12-13.md).
-
-| ID | Sev | Status | Finding / evidence |
+| ID | Sev | Status | Finding and repair |
 |---|---|---|---|
-| BUG-036 | P1 | Open | Homepage crashes when WebGL is unavailable. Live reproduction twice, plus source trace. |
-| BUG-037 | P1 | Open | Direct quiz and admin page URLs return JSON 404. Live HTTP 404 observed for both page URLs. |
-| BUG-038 | P1 | Open | The Log out button leaves the server session active. Source trace and actual AuthProvider body with hook/API stubs. |
-| BUG-039 | P1 | Open | Profile crashes after a newly earned badge. Actual badge evaluator and extracted Profile effect executed. |
-| BUG-040 | P2 | Open | Guest account-creation button never opens signup. Deterministic frontend control-flow trace. |
-| BUG-041 | P2 | Open | Subject and lifetime badge rules use only the latest quiz. Actual evaluateBadges function executed with synthetic results. |
-| BUG-042 | P1 | Open | Optional authentication ignores account disablement and token revocation. Source guards checked; Rust HTTP acceptance still pending. |
-| BUG-043 | P1 | Open | Friend-challenge submissions accept duplicate question answers. Source-derived validation/scoring probe with synthetic data. |
-| BUG-044 | P1 | Open | A normal quiz retry can credit the same result twice. Exact Rust SQL on the repository schema with synthetic in-memory data. |
-| BUG-045 | P2 | Open | Daily questions depend on the browser's recent history. Source trace and equivalent deterministic hash-selection probe. |
-| BUG-046 | P2 | Open | An older guest nickname can block a registered account's login. Exact nickname SQL executed on the repository schema. |
-| BUG-047 | P1 | Open; production reachability unverified | Static-file lookup lacks directory containment. Source plus isolated filesystem fixture; production reachability unverified. |
-| BUG-048 | P2 | Open; header integration pending | Security-header middleware omits the static fallback. Router construction plus official Axum semantics; response-header test pending. |
-| BUG-049 | P2 | Open | Profile progress is stale after quiz completion. Frontend state-lifecycle trace; browser regression test pending. |
-| BUG-050 | P3 | Open | Share output uses the day streak as the best answer streak. Actual share-text execution plus source trace. |
-| BUG-051 | P3 | Open | Shared text advertises the legacy application destination. Actual share-text execution plus source trace. |
-| BUG-026 (Rust regression) | P2 | Reopened 2026-12-13 | Exact injected worker-recovery script fails JavaScript parsing; its hash also differs from CSP. Earlier Python resolution above remains historical evidence. Coordinate repair with BUG-048. |
+| BUG-052 | P2 | Verified locally; release pending | At 412×915 the share dialog's unwrapped action row put Close outside the viewport. Actions wrap and the dialog scrolls within its height limit; an ordinary browser click now succeeds. |
+| BUG-053 | P1 | Verified locally; release pending | The frontend sent a challenge object while Rust expects an answer array, producing 422. The URL retains code and the body is answers; mocked wire and real official-score journeys verify it. |
+| BUG-054 | P1 | Verified locally; release pending | Rust omitted the two public player/school leaderboard endpoints used by the frontend. Restored the Python field/filter contract on both quiz prefixes; eight Rust target tests and the actual built player/school UI pass. |
+| BUG-055 | P2 | Verified locally; release pending | The default access-token duration treated seconds as minutes before multiplying by 60 again (1,800 days). Corrected the default to 43,200 minutes / 30 days. The newly issued real cookie has Max-Age=2592000; existing signed credentials retain their original expiry. |
 
-The earlier PR's existing CI checks passed and its helper/offline unit tests now pass 7/7. Browser acceptance for BUG-028–034 and offline cold-start BUG-035 remain outstanding. Do not mark the new findings fixed from those passing checks.
+Release notes and migration/compatibility details:
+[ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md).
 
 ## Constraints (not bugs — environmental facts)
 

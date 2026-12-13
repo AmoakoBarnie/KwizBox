@@ -25,7 +25,9 @@ fn config_for(database_url: &str) -> Config {
         database_url: database_url.to_string(),
         jwt_secret: "test-secret".to_string(),
         allowed_origins: vec!["http://localhost:5173".parse().expect("origin")],
-        request_timeout_secs: 2,
+        // Match the production default: concurrent bcrypt-backed auth tests
+        // can exceed two seconds on a shared runner without being hung.
+        request_timeout_secs: 15,
         max_body_bytes: 1024,
         enforce_foreign_keys: false,
         access_token_ttl_secs: 60 * 60 * 24 * 30,
@@ -1150,4 +1152,183 @@ async fn admin_logout_revokes_token_and_audits() {
     .await
     .expect("audit count");
     assert_eq!(audit_count, 1);
+}
+
+#[tokio::test]
+async fn user_logout_clears_cookie_and_is_safe_to_repeat() {
+    let (router, _dir, pool) = app_with_db().await;
+    let id = insert_user(&pool, "CookieLogout", Some("userpass"), false).await;
+    let token = create_token("test-secret", id, false, 600).unwrap();
+    for credential in [Some(token.as_str()), Some(token.as_str()), None] {
+        let (status, headers, body) = send(
+            &router,
+            build_request("POST", "/auth/logout", credential, None),
+        )
+        .await;
+        assert_eq!(status, 200, "{}", String::from_utf8_lossy(&body));
+        let cookie = headers.get(header::SET_COOKIE).unwrap().to_str().unwrap();
+        for flag in [
+            "kwizbox_access=;",
+            "Path=/",
+            "HttpOnly",
+            "Secure",
+            "SameSite=Strict",
+            "Max-Age=0",
+        ] {
+            assert!(cookie.contains(flag), "missing {flag}: {cookie}");
+        }
+    }
+    let (status, _, _) = send(
+        &router,
+        build_request("GET", "/auth/me", Some(&token), None),
+    )
+    .await;
+    assert_eq!(status, 401);
+}
+
+#[tokio::test]
+async fn optional_quiz_auth_does_not_resolve_revoked_old_epoch_or_disabled_users() {
+    let (router, _dir, pool) = app_with_db().await;
+    let id = insert_user(&pool, "OptionalGuard", Some("userpass"), false).await;
+    insert_question(&pool).await;
+    let token = create_token("test-secret", id, false, 600).unwrap();
+    let body = json!({"class_level":"B9","subject":"Mathematics","count":1}).to_string();
+    let (status, headers, bytes) = send(
+        &router,
+        build_request("POST", "/quiz/pack", Some(&token), Some(&body)),
+    )
+    .await;
+    assert_eq!(status, 200, "{}", String::from_utf8_lossy(&bytes));
+    assert!(headers.contains_key("x-session-id"));
+    let (status, _, _) = send(
+        &router,
+        build_request("POST", "/auth/logout", Some(&token), None),
+    )
+    .await;
+    assert_eq!(status, 200);
+    for stage in 0..3 {
+        let credential = if stage == 0 {
+            token.clone()
+        } else {
+            let user = kwizbox_backend::auth::find_user(&pool, id)
+                .await
+                .unwrap()
+                .unwrap();
+            let version = kwizbox_backend::auth::token_version(&pool, id, false)
+                .await
+                .unwrap();
+            let credential =
+                kwizbox_backend::auth::create_user_token("test-secret", &user, &version, 600)
+                    .unwrap();
+            if stage == 1 {
+                kwizbox_backend::auth::bump_token_version(&pool, id, false)
+                    .await
+                    .unwrap();
+            } else {
+                sqlx::query("UPDATE users SET is_active=0 WHERE id=?1")
+                    .bind(id)
+                    .execute(&pool)
+                    .await
+                    .unwrap();
+            }
+            credential
+        };
+        let (status, headers, bytes) = send(
+            &router,
+            build_request("POST", "/quiz/pack", Some(&credential), Some(&body)),
+        )
+        .await;
+        assert_eq!(
+            status,
+            200,
+            "anonymous play remains available: {}",
+            String::from_utf8_lossy(&bytes)
+        );
+        assert!(
+            !headers.contains_key("x-session-id"),
+            "stage {stage} resolved an invalid account"
+        );
+        let attempt = headers.get("x-quiz-attempt-id").unwrap().to_str().unwrap();
+        let owner: Option<i64> =
+            sqlx::query_scalar("SELECT user_id FROM quiz_attempts WHERE attempt_id=?1")
+                .bind(attempt)
+                .fetch_one(&pool)
+                .await
+                .unwrap();
+        assert_eq!(owner, None);
+    }
+    let sessions: i64 = sqlx::query_scalar("SELECT count(*) FROM quiz_sessions WHERE user_id=?1")
+        .bind(id)
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(sessions, 1);
+}
+
+#[tokio::test]
+async fn registered_login_selects_account_after_an_older_guest_with_same_nickname() {
+    let (router, _dir, pool) = app_with_db().await;
+    let guest_id = insert_user(&pool, "SharedNickname", None, true).await;
+    let payload =
+        json!({"nickname":"SharedNickname","password":"userpass","class_level":"B9"}).to_string();
+    let (status, _, body) = send(
+        &router,
+        build_request("POST", "/auth/register", None, Some(&payload)),
+    )
+    .await;
+    assert_eq!(status, 200, "{}", String::from_utf8_lossy(&body));
+    let registered_id = json_body(&body)["user"]["id"].as_i64().unwrap();
+    assert_ne!(registered_id, guest_id);
+    let (status, _, body) = send(
+        &router,
+        build_request("POST", "/auth/login", None, Some(&payload)),
+    )
+    .await;
+    assert_eq!(status, 200, "{}", String::from_utf8_lossy(&body));
+    assert_eq!(json_body(&body)["user"]["id"], registered_id);
+    assert_eq!(json_body(&body)["user"]["is_guest"], false);
+}
+
+#[tokio::test]
+async fn account_deletion_clears_cookie_and_removes_owned_attempts() {
+    let (router, _dir, pool) = app_with_db().await;
+    let id = insert_user(&pool, "DeleteAttemptOwner", Some("userpass"), false).await;
+    insert_question(&pool).await;
+    let token = create_token("test-secret", id, false, 600).unwrap();
+    let pack = json!({"class_level":"B9","subject":"Mathematics","count":1}).to_string();
+    let (status, _, _) = send(
+        &router,
+        build_request("POST", "/quiz/pack", Some(&token), Some(&pack)),
+    )
+    .await;
+    assert_eq!(status, 200);
+    let (status, headers, _) = send(
+        &router,
+        build_request(
+            "DELETE",
+            "/auth/me",
+            Some(&token),
+            Some(r#"{"password":"userpass"}"#),
+        ),
+    )
+    .await;
+    assert_eq!(status, 204);
+    assert!(headers
+        .get(header::SET_COOKIE)
+        .unwrap()
+        .to_str()
+        .unwrap()
+        .contains("Max-Age=0"));
+    for query in [
+        "SELECT count(*) FROM users WHERE id=?1",
+        "SELECT count(*) FROM quiz_attempts WHERE user_id=?1",
+        "SELECT count(*) FROM quiz_sessions WHERE user_id=?1",
+    ] {
+        let count: i64 = sqlx::query_scalar(query)
+            .bind(id)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+        assert_eq!(count, 0);
+    }
 }

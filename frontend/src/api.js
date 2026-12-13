@@ -15,7 +15,7 @@ export function mediaUrl(path) {
   return rel
 }
 
-async function request(method, path, body, token) {
+async function request(method, path, body, token, { signal, includeHeaders = false } = {}) {
   const headers = {}
   if (body) headers['Content-Type'] = 'application/json'
   // Admin endpoints use an explicit Bearer token (the admin token is never
@@ -27,20 +27,25 @@ async function request(method, path, body, token) {
     headers,
     body: body ? JSON.stringify(body) : undefined,
     credentials: 'include',
+    signal,
   })
   if (!res.ok) {
     let detail = `Request failed (${res.status})`
     try { detail = (await res.json()).detail || detail } catch (_) {}
-    throw new Error(detail)
+    const error = new Error(typeof detail === 'string' ? detail : JSON.stringify(detail))
+    error.status = res.status
+    throw error
   }
   if (res.status === 204) return null
-  return res.json()
+  const data = await res.json()
+  return includeHeaders ? { data, headers: res.headers } : data
 }
 
 export const api = {
   health: () => request('GET', '/health'),
   register: (data) => request('POST', '/auth/register', data),
   login: (data) => request('POST', '/auth/login', data),
+  logout: () => request('POST', '/auth/logout'),
   guest: (data) => request('POST', '/auth/guest', data),
   avatar: (data, token) => request('PATCH', '/auth/me/avatar', data, token),
   updateAvatar: (data, token) => request('PATCH', '/auth/me/avatar', data, token),
@@ -59,6 +64,14 @@ export const api = {
     "What town or village were you born in?",
   ],
   pack: (data, token) => request('POST', '/quiz/pack', data, token),
+  packWithAttempt: async (data, token, signal) => {
+    const response = await request('POST', '/quiz/pack', data, token, { signal, includeHeaders: true })
+    const attemptId = response.headers.get('X-Quiz-Attempt-Id')
+    if (!attemptId || !Array.isArray(response.data) || !response.data.length) {
+      throw new Error('Could not start this quiz. Reload the page and try again.')
+    }
+    return { questions: response.data, attemptId }
+  },
   // Practice-only pack that includes answer keys so the device can grade
   // offline. Never used for XP/leaderboards; see ADR 0003.
   offlinePack: (data, token) => request('POST', '/quiz/offline-pack', data, token),
@@ -76,7 +89,7 @@ export const api = {
     // means fetching the challenge's deterministic question pack:
     compare: (code) => request('GET', `/quiz/challenge/${code}/compare`),
     questions: (code, token) => request('GET', `/quiz/challenge/${code}/questions`, undefined, token),
-    submit: (data, token) => request('POST', `/quiz/challenge/${data.code}/submit`, data, token),
+    submit: (data, token) => request('POST', `/quiz/challenge/${data.code}/submit`, data.answers, token),
   },
 
   // ---- Admin ----

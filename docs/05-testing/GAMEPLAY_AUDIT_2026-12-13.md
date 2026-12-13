@@ -1,5 +1,14 @@
 # KwizBox — additional bug audit, 13 December 2026
 
+> **Repair update (December 13):** This document preserves the original audit
+> and its evidence limits. The subsequent implementation addresses BUG-036–051
+> and the Rust BUG-026 regression on unmerged PR #4; BUG-052–055 were discovered
+> during repair. Current per-item state is in [BUG_TRACKER.md](BUG_TRACKER.md),
+> and executed Rust/browser evidence is in [TEST_RESULTS.md](TEST_RESULTS.md).
+> An “Open” label below describes the original audit, not the current branch.
+> No production deployment or data mutation was performed by these repairs.
+
+
 ## Result and scope
 
 This second pass records **16 additional issues (BUG-036–051)** and a **Rust regression of BUG-026**. They are **open findings, not fixes**. BUG-047 has a confirmed missing path-containment check, but production exploitability is unverified; BUG-048 still needs response-header integration verification. Earlier fixes BUG-028–034 remain in draft [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4); BUG-035 (offline web cold start) remains open.
