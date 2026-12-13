@@ -1,6 +1,6 @@
 import { motion, useAnimationFrame, useMotionValue, useTransform } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
-import Mascot from './Mascot.jsx'
+import Mascot, { useStillMascots } from './Mascot.jsx'
 
 /**
  * WalkingMascot — a 3D mascot that walks across the screen.
@@ -31,6 +31,7 @@ export default function WalkingMascot({
   avatar,
   classLevel = 'B4',
 }) {
+  const still = useStillMascots()
   const x = useMotionValue(0)
   const bobY = useMotionValue(0)
   const lean = useMotionValue(0)
@@ -54,7 +55,7 @@ export default function WalkingMascot({
   const TRACK = 100
 
   useAnimationFrame((t, delta) => {
-    if (!walking) return
+    if (!walking || still) return
 
     const dt = Math.min(delta / 1000, 0.032)
     const time = (t / 1000 + phase.current) * speed
@@ -131,11 +132,11 @@ export default function WalkingMascot({
       >
         <Mascot
           type={type}
-          state="celebrate"
+          state="thinking"
           size={size}
           gender={gender}
           classLevel={classLevel}
-          walking={true}
+          walking={walking && !still}
           avatar={avatar}
         />
       </motion.div>
