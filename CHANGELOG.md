@@ -10,6 +10,14 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — additional audit (findings open)
+
+- Added a pinned-source audit report and BUG-036–051; reopened BUG-026 for the Rust worker-recovery script. Two live failure categories were reproduced: WebGL-dependent homepage crash and direct quiz/admin page 404s. Other evidence is explicitly source/isolated; production exploitation was not tested.
+- Confirmed the earlier repair commit's GitHub build/Python smoke/gitleaks pass and executed helper/offline Node tests, 7/7 passing. Full gameplay browser and Rust integration acceptance remain pending.
+- Updated project status, handoff, append-only evidence/project log and architecture notices; created dated technical memory for the previously missing brain.md.
+- Documentation only in this second pass: no new application fixes, merge or deployment. See [additional audit](docs/05-testing/GAMEPLAY_AUDIT_2026-12-13.md).
+
+
 ### 2026-12-13 — Gameplay audit repair (review pending)
 
 **Fixed in source**
@@ -19,7 +27,7 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - Clarify that browser offline practice requires the app to stay open. Offline cold-start support remains open (BUG-035); no service-worker change.
 
 **Verification**
-- Shared scoring/curriculum helper assertions passed in the editing runtime. Repository build, Node and browser regression suites pending; no production deployment.
+- Shared scoring/curriculum helper assertions passed in the initial editing runtime. Follow-up 2026-12-13: GitHub frontend build passed and Node helper/offline tests passed 7/7. Gameplay browser acceptance remains pending; no production deployment.
 - See BUG-028–035 in docs/05-testing/BUG_TRACKER.md and the append-only TEST_RESULTS.md.
 
 ### 2026-12-11 — Rust backend production cutover

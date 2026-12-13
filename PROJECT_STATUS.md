@@ -1,7 +1,15 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-11
+> Last updated: 2026-12-13 (additional bug audit; no deployment)
+
+## Current audit status — 2026-12-13
+
+The owner requested further bug checks after the first repair branch. [Draft PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4) remains unmerged; production has not been updated by this audit. BUG-028–034 have source changes on that branch. Its frontend build/Python smoke/gitleaks CI passed, and the two helper/offline Node files now pass **7/7**. Full gameplay browser acceptance is pending; BUG-035 remains open.
+
+The second pass recorded **BUG-036–051 as open** and reopened the Rust implementation of BUG-026. Live evidence: a global homepage crash when WebGL is unavailable (initial visit + reload), and JSON 404 for direct `/quiz` and `/admin`. Additional source/isolated evidence covers logout, Profile, badges, signup, authentication revocation, quiz/challenge integrity, daily consistency, guest nickname login, static-server protection, progress refresh and share output.
+
+Read [the additional audit](docs/05-testing/GAMEPLAY_AUDIT_2026-12-13.md), [bug tracker](docs/05-testing/BUG_TRACKER.md) and [test evidence](docs/05-testing/TEST_RESULTS.md). Source-only findings have explicit limits: no production exploit was attempted; Rust integration, authenticated browser and mobile acceptance remain open. Prior Python-era text below is historical where it conflicts with the December 11 Rust cutover.
 
 ## Current development status (2026-11-14)
 

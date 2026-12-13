@@ -569,3 +569,21 @@ Base: `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`. No production database writes,
 | Build / full suite | Not run locally; require CI and real Rust-backed browser tests before merge. |
 
 Acceptance commands from frontend/: `node --test tests/quizRules.test.js tests/offlinePractice.test.js`, `npm run build`, `node tests/e2e-gameplay-audit.mjs http://127.0.0.1:5174`, and existing `e2e-offline.mjs`, `e2e-guest.mjs`, `e2e-duel.mjs` against an isolated test instance. Run with supported Node/npm dependencies and installed Playwright Chromium. Verify no quiz check failure can change question index, point preview matches final feedback in normal and challenge modes, and offline practice is device-local. Full browser-offline cold start remains open (BUG-035); separately verify service-worker migration, auth/API bypass, asset caching, and Rust/Python rollback before implementing it.
+
+## 2026-12-13 — second audit and follow-up validation
+
+Source: main `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`; earlier repair head `a44a89aa1eccc784c5dd7aa0594ab7523e7a68c7`. Full methods, reproduction and limits: [GAMEPLAY_AUDIT_2026-12-13.md](GAMEPLAY_AUDIT_2026-12-13.md).
+
+- Live browser: homepage returned a global React error for failed WebGL context creation, reproduced on one reload. This is conditional on WebGL failure, not a claim that every device fails.
+- Live direct routes: `/quiz` and `/admin` each returned HTTP 404 with `{"detail":"Not Found"}`.
+- Actual command in fetched PR frontend snapshot: `node --test tests/quizRules.test.js tests/offlinePractice.test.js` — **7 passed, 0 failed**, exit 0. This supersedes the earlier “Node test runner not run” status for those two files.
+- [CI run 49100148040](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49100148040) completed successfully: frontend build, Python authentication smoke and gitleaks. The earlier “build not run” referred to this editing runtime; GitHub has now built the exact repair commit successfully.
+- `node frontend_audit/probe.mjs` — exit 0, reproduced actual Profile effect TypeError; actual badge evaluator omitted cumulative awards after 120 correct answers/1500 lifetime points; actual share-text builder used day streak 1 instead of best answer streak 12 and a legacy destination.
+- `node logout-probe.mjs` — exit 0, actual AuthProvider body with hook/API stubs made zero logout API calls; remount restored the synthetic account. Not a live-cookie test.
+- `python3 backend_audit/probes.py` — exit 0, five isolated source/SQL probes. Exact Rust SQL on in-memory baseline schema: identical 15-point result twice created sessions 1/2 and 30 lifetime points; exact nickname lookup chose an older guest. Equivalent challenge/daily algorithms showed duplicate answer credit and a daily pack changed by exclusions. Optional-auth source inspection confirmed missing revocation/active guards. **No Rust HTTP route was executed.**
+- `python3 routing_audit/path-containment-probe.py` — exit 0, temporary synthetic marker outside dist passed the current join/file-read algorithm; production path reachability untested.
+- `node --check routing_audit/sw-kill.js` — exit **1**, `SyntaxError: Unexpected token ';'`. This expected failure demonstrates the Rust BUG-026 regression; it is not a passing regression test.
+- Official Axum 0.8.4 layer semantics checked against router ordering; HTML/static header verification still pending.
+- Audit diagnostic runtime: Node v24.24.0. Diagnostic scripts used temporary source snapshots and are not shipped CI tests.
+- **Not run:** gameplay browser regression, Rust build/integration suite, authenticated live journey, actual mobile device tests, production scoring/security probes, whole-bank content validation.
+- **Changes in this follow-up:** documentation only; BUG-036–051 open, BUG-026 Rust regression reopened. No application fixes, merge, deployment, accounts, messages to users, or production data writes.

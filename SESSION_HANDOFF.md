@@ -2,11 +2,31 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-11-14 (Fly.io production deployment live)
+> Last updated: 2026-12-13 (additional audit; no deployment)
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## Latest session — 2026-12-13: additional bug audit
+
+- Owner request: “Ok check for other bugs”, continuing the authorized online fix/documentation work.
+- Remote main remains `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`. Earlier repair commit: `a44a89aa1eccc784c5dd7aa0594ab7523e7a68c7`, branch `fix/gameplay-audit-2026-12-13`, draft [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4). No merge or deployment.
+- Read [GAMEPLAY_AUDIT_2026-12-13.md](docs/05-testing/GAMEPLAY_AUDIT_2026-12-13.md) before the next repair. BUG-036–051 are **open**, not part of the seven earlier fixes. The Rust worker-recovery script reopens BUG-026; BUG-035 remains open.
+- Live browser could load the site but the homepage crashed when WebGL creation failed; reload reproduced it. Direct `/quiz` and `/admin` each returned JSON 404. No full live game, test account, score submission, or production security test was performed.
+- Confirmed earlier CI run 49100148040: frontend build, Python smoke and gitleaks passed. Ran the PR's two helper/offline Node files: **7/7 pass**. New browser script and Rust integration suite remain unexecuted.
+- Independent audits examined frontend flows, Rust account/scoring logic and static serving. Isolated probes used actual frontend functions, exact SQL/synthetic schema, or explicitly labeled equivalent algorithms; they are not full integration evidence.
+- No local clone or Rust toolchain was available. The GitHub ref/history and exact file snapshots were inspected; the owner's local working tree is unknown.
+- `brain.md` was absent at the reviewed commit. A new dated technical-memory entry records this audit without recreating missing history.
+
+### Next repair sequence
+
+1. Fix WebGL fallback, direct page routing and Profile badge crash.
+2. Fix real logout, optional-auth revocation/disabled checks and guest/registered nickname lookup.
+3. Bind normal submits to immutable server sessions and make completion idempotent/transactional; validate challenge answer sets.
+4. Validate and fix static path containment, middleware ordering, and exact recovery-script bytes/CSP hash together.
+5. Repair daily history dependence, guest signup, badge accumulation, Profile refresh and share output.
+6. Run isolated Rust HTTP tests and production-build browser journeys, append actual evidence and update statuses. Existing green CI is not a production acceptance gate for these findings.
 
 ## Latest session (2026-12-11) — question-bank content QA
 

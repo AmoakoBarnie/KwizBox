@@ -51,6 +51,32 @@ IDs below are new repository IDs, not the provisional numbering in the external 
 
 Evidence and pending checks: [TEST_RESULTS.md](TEST_RESULTS.md).
 
+## 2026-12-13 — second audit: additional open findings
+
+These are additional defects, not fixes delivered by PR #4. Detailed reproduction, source pins, evidence limits and acceptance criteria: [GAMEPLAY_AUDIT_2026-12-13.md](GAMEPLAY_AUDIT_2026-12-13.md).
+
+| ID | Sev | Status | Finding / evidence |
+|---|---|---|---|
+| BUG-036 | P1 | Open | Homepage crashes when WebGL is unavailable. Live reproduction twice, plus source trace. |
+| BUG-037 | P1 | Open | Direct quiz and admin page URLs return JSON 404. Live HTTP 404 observed for both page URLs. |
+| BUG-038 | P1 | Open | The Log out button leaves the server session active. Source trace and actual AuthProvider body with hook/API stubs. |
+| BUG-039 | P1 | Open | Profile crashes after a newly earned badge. Actual badge evaluator and extracted Profile effect executed. |
+| BUG-040 | P2 | Open | Guest account-creation button never opens signup. Deterministic frontend control-flow trace. |
+| BUG-041 | P2 | Open | Subject and lifetime badge rules use only the latest quiz. Actual evaluateBadges function executed with synthetic results. |
+| BUG-042 | P1 | Open | Optional authentication ignores account disablement and token revocation. Source guards checked; Rust HTTP acceptance still pending. |
+| BUG-043 | P1 | Open | Friend-challenge submissions accept duplicate question answers. Source-derived validation/scoring probe with synthetic data. |
+| BUG-044 | P1 | Open | A normal quiz retry can credit the same result twice. Exact Rust SQL on the repository schema with synthetic in-memory data. |
+| BUG-045 | P2 | Open | Daily questions depend on the browser's recent history. Source trace and equivalent deterministic hash-selection probe. |
+| BUG-046 | P2 | Open | An older guest nickname can block a registered account's login. Exact nickname SQL executed on the repository schema. |
+| BUG-047 | P1 | Open; production reachability unverified | Static-file lookup lacks directory containment. Source plus isolated filesystem fixture; production reachability unverified. |
+| BUG-048 | P2 | Open; header integration pending | Security-header middleware omits the static fallback. Router construction plus official Axum semantics; response-header test pending. |
+| BUG-049 | P2 | Open | Profile progress is stale after quiz completion. Frontend state-lifecycle trace; browser regression test pending. |
+| BUG-050 | P3 | Open | Share output uses the day streak as the best answer streak. Actual share-text execution plus source trace. |
+| BUG-051 | P3 | Open | Shared text advertises the legacy application destination. Actual share-text execution plus source trace. |
+| BUG-026 (Rust regression) | P2 | Reopened 2026-12-13 | Exact injected worker-recovery script fails JavaScript parsing; its hash also differs from CSP. Earlier Python resolution above remains historical evidence. Coordinate repair with BUG-048. |
+
+The earlier PR's existing CI checks passed and its helper/offline unit tests now pass 7/7. Browser acceptance for BUG-028–034 and offline cold-start BUG-035 remain outstanding. Do not mark the new findings fixed from those passing checks.
+
 ## Constraints (not bugs — environmental facts)
 
 | ID | Topic | Fact |
