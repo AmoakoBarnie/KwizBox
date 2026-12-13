@@ -10,6 +10,14 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-13 — apply Rust CI and dependency security repairs
+
+- Preserve the current Rust/browser/image gates and add full Python regression, live Python/Rust differential, three dependency audits, workflow lint and an aggregate required check. Pin action commits/scanner artifacts, remove persisted checkout credentials, bound jobs and refresh advisories weekly.
+- Repair cookie parsing, credential diagnostics and duplicated rate-limit probes in auth smoke; restrict mutating tests to disposable loopback services. Differential checks require successful populated results, use actual Rust attempts and verify known grading/account totals plus cross-runtime user/admin token compatibility.
+- Expand the actual-image verifier with admin success/denial, exact player-cookie and packaged media/PWA/error contracts, a separate empty-schema startup test and reliable failure cleanup. Preserve existing migration, once-only replay, backup/restore and restart checks.
+- Update vulnerable Python and frontend dependencies; replace python-jose with PyJWT while retaining HS256/bcrypt compatibility. Use Node 24 for CI and Docker frontend builds. Retain Capacitor 6 with scoped, tested CLI compatibility adapters; remove the unused PWA build dependency without enabling offline cold-start.
+- Record current commands and boundaries in the CI guide, ADR-009, dependency register and test evidence. No production database, deployment or Android native-stack migration is included.
+
 ### 2026-12-13 — tested image uploaded; live rollout blocked
 
 - All five jobs passed on `8fe1064302f3d73d38a2dc3660382afed07776da` in [CI run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581). The actual tested image was exported, independently checked and uploaded to the existing Fly registry repository.

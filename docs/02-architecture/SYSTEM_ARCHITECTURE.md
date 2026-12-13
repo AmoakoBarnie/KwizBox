@@ -4,7 +4,8 @@
 > Python remains the parity/rollback implementation. The browser uses HttpOnly
 > sessions. PR #4 adds immutable normal quiz attempts and repairs the audited
 > page, account, scoring and static-serving defects, with Rust/browser tests;
-> it is unmerged and undeployed. See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
+> it was merged in PR #4 and remains undeployed. The additional CI/security
+> work is described in [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md). See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
 > and [current evidence](../05-testing/TEST_RESULTS.md). Web offline cold-start
 > remains open (BUG-035); worker recovery is not app-shell caching. Older
 > Python-era sections below are historical where they conflict with current code.

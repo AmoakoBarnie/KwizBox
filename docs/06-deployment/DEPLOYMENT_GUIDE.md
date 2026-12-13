@@ -114,23 +114,30 @@ Machine; the volume and database survive.
 
 ## Redeploying a release
 
+**Current Rust release:** follow [RUST_CUTOVER_RUNBOOK.md](RUST_CUTOVER_RUNBOOK.md)
+and the [verified release checkpoint](RELEASE_CHECKPOINT_2026-12-13.md). Use
+`fly-rust.toml`, preserve the existing mounted database, and complete a
+consistent production backup plus restored-copy rehearsal before rollout. The
+historical default `fly.toml` selects the paired Python implementation; it is
+not the deployment configuration for the attempt-dependent frontend.
+
+The repaired `smoke-auth.mjs` is now **disposable loopback only**. It creates
+synthetic accounts and exhausts rate-limit buckets, so it is no longer a public
+release probe. Run the [CI validation sequence](../05-testing/RUST_CI_IMPLEMENTATION.md)
+before release; its smoke has 37 checks against isolated Python/Rust services.
+The recorded Fly Machines API network-policy block remains unresolved; do not
+retry or route around it from a blocked environment.
+
+After an authorized rollout, start with read-only live health verification:
+
 ```bash
-export PATH="$HOME/.fly/bin:$PATH"
-cd "/media/stephen/FILES/My Projects/KwizBox"
-
-# 1. If the question bank changed, rebuild the sanitized seed first.
-python3 scripts/build_production_seed.py
-
-# 2. Deploy (Fly's remote builder; no local Docker required).
-flyctl deploy --app kwizbox-gh --remote-only --ha=false
-
-# 3. Verify.
-curl -sS https://kwizbox-gh.fly.dev/health
-KWIZBOX_TEST_URL=https://kwizbox-gh.fly.dev node frontend/tests/smoke-auth.mjs
+curl --fail --show-error --silent https://kwizbox-gh.fly.dev/health
+curl --fail --show-error --silent https://kwizbox-gh.fly.dev/ready
 ```
 
-Run `smoke-auth.mjs` **last** — it intentionally trips register and quiz rate
-limits. For UI verification:
+Use the release runbook's controlled UI/account acceptance procedure. Historical
+browser commands below can create test data and require an explicitly intended
+live acceptance run:
 
 ```bash
 node frontend/tests/route-smoke.mjs https://kwizbox-gh.fly.dev
@@ -208,10 +215,10 @@ normal `npm run build` is same-origin too. First-time environment setup:
 - [ ] `flyctl status` shows the Machine `started` and health check passing
 - [ ] `GET /health` → `{"status":"ok","service":"KwizBox"}`
 - [ ] `/admin` loads; admin login returns 200 and role `super_admin`
-- [ ] Dashboard question count matches the seed (currently 7,826)
+- [ ] Dashboard question count matches the verified pre-release production inventory; do not substitute a historical seed count
 - [ ] `route-smoke.mjs` 13/13 against the public URL
 - [ ] `e2e-guest.mjs` 5/5 against the public URL
-- [ ] `smoke-auth.mjs` 30/30 against the public URL (run last)
+- [ ] `kwizbox-ci-required` passed for the exact release source, including disposable auth smoke; never point the burst test at the public URL
 - [ ] 3D mascots render in colour (CSP allows `blob:` textures + fonts)
 - [ ] Restart the Machine and confirm data persists (volume is mounted)
 - [ ] Record evidence in `docs/05-testing/TEST_RESULTS.md`

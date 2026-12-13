@@ -74,3 +74,13 @@
 - The temporary maintenance-helper transfer reached 85 confirmed chunks out of 104 before workspace policy blocked `https://api.machines.dev:443`. The helper was not assembled or executed. No new production database backup, migration, repair rollout or live acceptance occurred.
 - Correct Fly authentication and target-app access had already been verified; another sign-in or deployment approval is not required. The blocking issue is the authorized execution path. A plugin search did not return a relevant Fly.io integration. No network-policy bypass was attempted.
 - Recorded the precise release identity, captured v9 baseline, backup/restore prerequisites, prepared deployment command and paired rollback image in `docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md`. Updated current status and append-only test evidence so maintainers can distinguish merged fixes, tested artifacts and unfinished production work.
+
+## 2026-12-13 — apply the CI implementation and repair dependency findings
+
+- Owner clarified: “I mean use what you write to fix everything.” Retrieved the delivered package, cloned current GitHub source and reconciled it against main `0cbcef288d784fcad2044809e3719dbeeeee8c22` on `fix/rust-ci-hardening-2026-12-13`.
+- Preserved the already-merged gameplay/attempt repairs, current Rust/browser gates and actual-image export. Added differential, full Python regressions, three ecosystem audits, Actionlint and an always-run aggregate; pinned actions/scanner artifacts and moved build tooling to Node24.
+- Implemented cookie parsing/diagnostic/loopback fixes, strict populated differential contracts and robust disposable process cleanup. Expanded image verification with admin/auth/media/security/fresh-schema tests without introducing production seed or data access.
+- Repaired published dependency findings with compatible patched Python/frontend packages, PyJWT, scoped tested Capacitor CLI adapters and removal of the unused PWA dependency. No Android native-source migration, production content change or service-worker feature was introduced.
+- Independent review checked the workflow and shared-contract harness. Actual Python/Rust HTTP/token/scoring, native image-verifier assertions, failure-path tests and advisory scans were executed; detailed commands and final broader validation are recorded in TEST_RESULTS.
+- Updated the CI guide, ADR-009, dependency register, bug tracker, project status/handoff and release-verification instructions. Historical test evidence and prior release checkpoint remain intact.
+- Production deployment remains separate and blocked by the recorded Fly Machines API execution policy. No production backup, rollout, question synchronization or policy workaround was attempted.

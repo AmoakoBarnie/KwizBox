@@ -808,3 +808,58 @@ already resolved.
 
 Full identities, captured production baseline and remaining gates are in the
 [release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+
+## 2026-12-13 — CI implementation and dependency repairs: pre-CI execution
+
+Starting source: `0cbcef288d784fcad2044809e3719dbeeeee8c22`, branch
+`fix/rust-ci-hardening-2026-12-13`. These results concern the revised working
+tree and disposable local data, not the production site.
+
+| Check / command | Actual result |
+|---|---|
+| Rust 1.100.1 `cargo fmt --all -- --check` | Passed. |
+| `cargo clippy --locked --all-targets -- -D warnings` | Passed, exit 0. |
+| Initial `cargo test --locked --all-targets --no-fail-fast` | Test linking stopped with “No space left on device”; not a passing test run. Only reproducible target output was cleaned. A local rerun disables debug info/incremental output and limits build jobs to 2; no source test was removed. Final result is recorded subsequently. |
+| Python `python -m pytest -q tests` | **19/19 passed** with patched FastAPI/Starlette/PyJWT dependencies and conftest-owned SQLite. |
+| `python backend-rust/tests/differential/run_differential.py` | **14/14 live comparisons passed**, including full manifest, populated fixtures, known score15/totals515,101,81, Rust unbound-submit rejection and bidirectional Python/Rust user/admin HS256 compatibility. |
+| Differential `unittest discover` | **8/8 passed**: matching-error rejection, extra keys/types, malformed/empty/leaking packs, local-only transport and failed-start/cleanup behavior. |
+| `node frontend/tests/smoke-auth.mjs` | **37/37 passed against Python and 37/37 against Rust**, each on its own disposable database. Final loopback/strict-token-field version rerun. |
+| Image-verifier `unittest discover` | **5/5 passed**: preserved synthetic fixture, failed Docker create cleanup, cleanup failure behavior, token-safe diagnostics and fail-closed auth assertions. |
+| Native execution of image verifier's HTTP/schema assertions | Passed actual Rust migration, admin success/denial, exact cookie, grading/replay, built frontend/assets/CSP, SVG/PWA/API404 and empty schema/migration-history checks. Uses random loopback ports and synthetic SQLite; **not Docker packaging evidence**. |
+| Clean frontend `npm ci` | Passed; checked-in Capacitor compatibility patch applied successfully. |
+| `VITE_API_URL= npm run build` | Passed with Vite6.4.6. Existing large-chunk warnings remain advisory; no runtime build error. |
+| `node --test tests/*.test.js` | **21/21 passed**, including the real Capacitor Android/Cordova template extraction, literal and explicit-glob cleanup, and refusal of five unsafe smoke target forms. |
+| Disposable `cap copy android` | Passed with current built assets and a separate copy of tracked native source; no tracked Android file was changed. No APK/signing/device acceptance is claimed. |
+| cargo-audit0.23.0 | **0 vulnerabilities, no warnings**, 242 locked dependencies; RustSec revision `9af89d8dc6de67777f9d58b78106c8add835ea2b`. Cargo manifest/lock unchanged. |
+| npm audit, all runtime and development dependencies | Baseline17 affected package entries (2critical/6high/8moderate/1low); final **0 at every severity**, 329 dependency entries. No advisory ignores. |
+| pip-audit2.10.1 `--strict -r backend/requirements-dev.txt` | Baseline advisories in four packages; final **0 known vulnerabilities across42 resolved packages**. The baseline feed contained duplicate advisory entries, so it is not reported as36 unique vulnerabilities. |
+| Gitleaks8.30.1, pinned release checksum | Baseline full reachable history: **122 commits, zero leaks**. Final candidate scan is performed after committing. |
+| Actionlint1.7.12, pinned release checksum | Passed workflow syntax/expression validation. It exposed a duplicate case-insensitive NO_PROXY/no_proxy environment entry, which was removed before the successful rerun. |
+| Aggregate-gate failure probes | All-success returned0; injected failed, skipped and cancelled prerequisite each returned1. Needs list covers every other job, including the dependency matrix. |
+| Independent code review | Preserved previous browser/runtime/image coverage and intentional API differences; loopback guard and Docker patch ordering checked. Both Dockerfiles now copy patches before npmci. |
+
+Local toolchain: Rust1.100.1, Node24.24.0 and Python3.12.16. Full browser and
+container acceptance remain GitHub Actions gates: no local Docker daemon is
+available, the local Chromium launcher has no executable, and Playwright's CDN
+download returned403. No alternate route around that restriction was attempted.
+
+The source tests did not contact Fly, use a production database, create live
+accounts or submit live scores. Historical public smoke results elsewhere in
+this log remain historical evidence; the repaired burst smoke now refuses
+non-loopback origins. The current implementation and release boundaries are
+in [RUST_CI_IMPLEMENTATION.md](RUST_CI_IMPLEMENTATION.md).
+
+### Completed local Rust rerun and candidate scan
+
+- With local-only `CARGO_PROFILE_DEV_DEBUG=0`, `CARGO_PROFILE_TEST_DEBUG=0`,
+  `CARGO_INCREMENTAL=0` and `CARGO_BUILD_JOBS=2`, the complete
+  `cargo test --locked --all-targets --no-fail-fast` run passed **169 tests**
+  across 20 targets: **0 failed, 0 ignored**. `cargo build --locked --bins`
+  then passed for the server and maintenance CLI. The combined command exited0.
+- The standard-profile formatting and warning-denying Clippy checks had already
+  passed. The reduced debug output is a local disk accommodation; the CI
+  workflow retains its ordinary pinned-toolchain compilation profile.
+- Gitleaks8.30.1 scanned the first complete repair candidate and its reachable
+  history: **123 commits, 22.97MB, no leaks**, exit0. Git CLI push lacked an
+  authenticated username; repository writes use the already-authorized GitHub
+  connection instead, with no password/token requested or stored locally.

@@ -1,7 +1,32 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (repairs merged; verified image uploaded; production blocked by workspace network policy)
+> Last updated: 2026-12-13 (CI/security implementation; prior production release remains blocked)
+
+## Current CI and security work — 2026-12-13
+
+The owner asked to apply the earlier CI package to the repository. Work starts
+from `0cbcef288d784fcad2044809e3719dbeeeee8c22` on
+`fix/rust-ci-hardening-2026-12-13`, preserving the already-merged PR #4 repairs.
+The workflow adds strict shared-contract checks, full Python regressions,
+Rust/npm/Python advisory scans, workflow validation and `kwizbox-ci-required`
+while retaining the existing browser, Rust and actual-image gates/artifacts.
+Node smoke cookie handling and process cleanup are repaired, and all mutating
+smoke requests are restricted to disposable loopback services.
+
+Dependency repairs replace Python jose with PyJWT, update the patched
+FastAPI/Starlette/multipart and router/build packages, move builds to Node 24,
+and retain the Capacitor 6 native project using explicitly tested CLI dependency
+adapters. The unused PWA build dependency is removed; BUG-035 remains open.
+No production bank or new seed is added. Current implementation and limitations:
+[CI guide](docs/05-testing/RUST_CI_IMPLEMENTATION.md),
+[ADR-009](docs/07-project-history/decisions/ADR-009-rust-ci-security-gates.md),
+[executed results](docs/05-testing/TEST_RESULTS.md).
+
+Source/CI completion and production deployment remain separate. The previous
+verified Fly registry candidate and the unresolved Machines API policy block
+below are historical release evidence, not a claim that these new dependency
+changes are deployed. No production database operation occurred in this work.
 
 ## Current repair status — 2026-12-13
 

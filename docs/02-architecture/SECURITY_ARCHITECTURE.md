@@ -6,7 +6,10 @@
 > complete challenge answer sets, static containment and middleware coverage.
 > [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md) records actual local HTTP and
 > browser execution; [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
-> explains the new attempt boundary. PR #4 is unmerged and undeployed. No
+> explains the new attempt boundary. PR #4 is merged and remains undeployed.
+> [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md) adds
+> enforced test-job aggregation and dependency scans, with source-level security
+> updates documented separately from production release. No
 > production path exploitation, secret read or data breach was demonstrated.
 
 

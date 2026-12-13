@@ -2,13 +2,26 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (repairs merged; verified image uploaded; production blocked by workspace network policy)
+> Last updated: 2026-12-13 (CI/security implementation; prior production release remains blocked)
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
-## Latest session — 2026-12-13: next repair batch
+## Latest CI/security session — 2026-12-13
+
+- Owner instruction: “I mean use what you write to fix everything.” Implement the earlier CI proposal against current source, rather than returning another archive.
+- Starting main was `0cbcef288d784fcad2044809e3719dbeeeee8c22`; working branch is `fix/rust-ci-hardening-2026-12-13`. The old package targeted `ae0c9aa` and must not overwrite the newer PR #4 coverage or restore an unused production-seed COPY.
+- Current workflow preserves frontend helpers/browser journeys, Rust routes/built-app browser integration, actual-image verification/export and Python smoke. New jobs cover shared-contract differential checks, Python regressions, all three dependency ecosystems, Actionlint and an always-run aggregate. Actions/scanner artifacts are pinned; builds use Node 24.
+- Node auth smoke now parses cookies correctly, bounds rate probes, omits JWT fields/credential diagnostics and refuses non-loopback URLs. Historical public smoke commands were corrected; do not run account-creating/rate-exhausting tests against the live site.
+- The differential harness uses the real Rust attempt capability and issued order, verifies known grade/account totals, rejects matching error responses and checks Python/Rust user/admin HS256 credentials in both directions. It preserves intentionally different replay/ownership semantics.
+- Python uses PyJWT instead of jose/ecdsa; the bcrypt 4.0.1 pair remains. Frontend security updates retain React 18 and the Capacitor 6 native project. The CLI's scoped tar/glob overrides and import patch have extraction/cleanup tests; copy `frontend/patches` before Docker's `npm ci`. The unused PWA plugin dependency/import is removed without enabling a worker.
+- Image verification now includes actual admin success/denial, exact cookie/media/manifest/security contracts and an independent empty-volume schema test. That test explicitly does not certify question-bank/admin provisioning.
+- [ADR-009](docs/07-project-history/decisions/ADR-009-rust-ci-security-gates.md) records these decisions; [CI guide](docs/05-testing/RUST_CI_IMPLEMENTATION.md), [dependency register](docs/04-development/DEPENDENCY_REGISTER.md) and [TEST_RESULTS](docs/05-testing/TEST_RESULTS.md) record commands, versions and actual evidence. Read the final GitHub checks for the exact candidate commit before release.
+- The execution workspace can now clone/build/test the source, unlike the old package-authoring environment. Docker and a usable local Chromium remain unavailable; their actual acceptance runs belong to GitHub Actions. Local Rust test linking initially exhausted scratch disk; only reproducible target output was cleaned and local test debuginfo disabled for the rerun. No source tests were skipped.
+- The prior release's Fly Machines API policy block remains unresolved. This work does not attempt a production backup, image rollout, question synchronization or a network-policy workaround. Preserve the release checkpoint and recheck its candidate source before any later deployment.
+
+## Previous session — 2026-12-13: next repair batch
 
 - Subsequent owner instruction: **“Apply to the live site. No mistakes”**. Merge and coordinated live deployment are authorized. Do not ask again for that approval. PR #4 was merged as `6e0817920f2b367bcde05e7a15cf7a4f5a589564`. The initial account mismatch was resolved with the owner; the correct Fly account can access `kwizbox-gh`. Its existing v9 image, single `jnb` Machine and mounted volume were captured. No new user sign-in is required. No production rollout occurred in this repair session.
 - **Current release checkpoint:** [RELEASE_CHECKPOINT_2026-12-13.md](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md). The verified image is already uploaded to the app's Fly registry, but workspace execution policy blocked network access to `https://api.machines.dev:443`. Production preflight is incomplete; **no production database backup was created, and the serving image was not changed**. Do not retry or route around this network-policy block.

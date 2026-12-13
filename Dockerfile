@@ -1,11 +1,12 @@
 # syntax=docker/dockerfile:1
 
 # ---------- frontend ----------
-FROM node:20-alpine AS frontend
+FROM node:24-alpine AS frontend
 
 WORKDIR /app/frontend
 
 COPY frontend/package.json frontend/package-lock.json ./
+COPY frontend/patches ./patches
 RUN npm ci --no-audit --no-fund
 
 COPY frontend/ ./

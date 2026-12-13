@@ -114,3 +114,16 @@ Release notes and migration/compatibility details:
 | FIXED-004 | Credentials in backup files | Sanitized 2026 (roadmap Done) |
 | FIXED-005 | Male mascot meshes unskinned (walk had no visible effect); female models unrigged | `models/scripts/skin_unskinned.py`, `rig_female.py` (commits `b7e3e39`, `b32e896`) |
 | FIXED-006 | Hero mascots: 200 s crossings, no facing flips, hop-read-as-jump | `HeroStage.jsx` rework (commit `b32e896`) — fixed crossing time, turning, bob/lean |
+
+## 2026-12-13 — CI and dependency repairs
+
+| ID | Sev | Status | Finding and repair |
+|---|---|---|---|
+| BUG-057 | P2 | Source fixed; isolated smoke verified | The Node cookie jar interpreted cookie attributes as values, repeated a rate-limit burst and allowed production URLs. Parse separate Set-Cookie fields, send only name/value, verify each login/register/guest response, redact diagnostics, bound bursts and refuse non-loopback targets. Both backend smoke runs pass 37/37; invalid target regression checks run before HTTP. |
+| BUG-058 | P1 | Source fixed; live differential verified | Historical differential comparisons could accept matching error responses, ignore extra keys and miss valid populated content; process cleanup was incomplete and normal submit had no Rust attempt. Require positive statuses/known fixtures, symmetric comparison, issued capability/order, known grade and stored totals; use disposable DBs and bounded cleanup. Fourteen live checks and eight harness failure-path tests pass. |
+| BUG-059 | P1 | Dependency repairs implemented; audits clean | Existing Python/frontend dependencies had published advisories and CI did not scan all three ecosystems. Apply patched compatible packages, PyJWT token library replacement, narrowly tested Capacitor CLI adapters, and remove an unused PWA build dependency. Current Rust/npm/Python audits report zero known vulnerabilities. Full browser/image validation remains recorded separately in TEST_RESULTS. |
+
+The CI package's tracked-production-seed premise is superseded by the current
+Rust image contract. The image tests use synthetic data and do not establish
+new-volume content provisioning or production release. See
+[RUST_CI_IMPLEMENTATION.md](RUST_CI_IMPLEMENTATION.md).

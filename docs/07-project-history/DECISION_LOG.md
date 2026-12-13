@@ -14,6 +14,7 @@
 | [ADR-005](decisions/ADR-005-governance-system.md) | Adopt the professional governance/documentation system | 2026-11-10 | Accepted |
 | [ADR-006](decisions/ADR-006-fly-machines-sqlite-deployment.md) | Deploy on Fly Machines with SQLite on a persistent volume | 2026-11-14 | Accepted |
 | [ADR-007](decisions/ADR-007-server-issued-quiz-attempts.md) | Bind normal quiz scoring to immutable server-issued attempts and atomic replay | 2026-12-13 | Accepted for repair; release pending |
+| [ADR-009](decisions/ADR-009-rust-ci-security-gates.md) | Apply current Rust CI gates and repair security dependency findings | 2026-12-13 | Implemented at owner request; validation tracked separately |
 
 ## Pre-existing implicit decisions (recorded for traceability; predates ADRs)
 

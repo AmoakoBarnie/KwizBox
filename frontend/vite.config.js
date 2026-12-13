@@ -1,13 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   plugins: [
     react(),
-    // VitePWA disabled temporarily — PWA service worker intercepts API calls
-    // causing "Failed to fetch" on localhost:8001. Re-enable with proper
-    // navigateFallbackDenylist after verifying login works.
+    // Service-worker generation remains disabled. Restoring offline cold-start
+    // needs the separate BUG-035 cache/auth design and migration tests.
   ],
   server: {
   port: 5173,
