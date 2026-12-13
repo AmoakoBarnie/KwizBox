@@ -28,8 +28,13 @@ async function main() {
   assert.match(index, /<script[^>]+src=["']\/assets\//, 'Build the application before syncing Android')
   assert.match(index, /Content-Security-Policy/, 'The Android bundle must contain its reviewed security policy')
   const metadata = JSON.parse(await readFile(path.join(frontend, 'dist/kwizbox-build.json'), 'utf8'))
-  assert.deepEqual(metadata, { schemaVersion: 1, platform: 'android', apiOrigin: 'https://kwizbox-gh.fly.dev' },
-    'Build in Android mode using the same approved origin as the native transport')
+  assert.equal(metadata.schemaVersion, 1)
+  assert.equal(metadata.platform, 'android')
+  assert.equal(metadata.apiOrigin, 'https://kwizbox-gh.fly.dev')
+  assert.equal(metadata.serviceWorker, false,
+    'The bundled Android shell must never emit a service worker')
+  assert.doesNotMatch(index, /serviceWorker\.register|navigator\.serviceWorker\.register/,
+    'The Android shell must not register a web service worker')
   if (process.argv.includes('--synced')) {
     const copied = JSON.parse(await readFile(path.join(frontend, 'android/app/src/main/assets/capacitor.config.json'), 'utf8'))
     verifyAndroidConfig(copied)

@@ -210,6 +210,7 @@ async fn seed_fixture(env: &Env) -> HashMap<&'static str, String> {
 async fn live_challenge_scenario_matches_oracle_except_rejected_partial_submit() {
     let env = Env::new().await;
     let tokens = seed_fixture(&env).await;
+    enable_social(&env).await;
 
     let scenario: Value = serde_json::from_str(SCENARIO).expect("parse scenario fixture");
     let mut steps = scenario["steps"]
@@ -340,12 +341,46 @@ async fn live_challenge_scenario_matches_oracle_except_rejected_partial_submit()
     );
 }
 
+
+/// Family controls are additive to the challenge contract: the parity fixtures
+/// represent households that have opted in, so seed a private-by-default family
+/// with social permissions enabled for every fixture account.
+async fn enable_social(env: &Env) {
+    sqlx::query(
+        "INSERT INTO family_accounts (user_id, alias, pin_hash, created_at)
+         SELECT id, 'kwiz-parity-' || id, 'x', 0 FROM users
+         WHERE NOT EXISTS (SELECT 1 FROM family_accounts a WHERE a.user_id = users.id)",
+    )
+    .execute(&env.pool)
+    .await
+    .expect("seed family_accounts");
+    sqlx::query(
+        "INSERT INTO family_members (family_id, user_id, role, joined_at)
+         SELECT a.id, a.user_id, 'guardian', 0 FROM family_accounts a
+         WHERE NOT EXISTS (SELECT 1 FROM family_members m WHERE m.family_id = a.id AND m.user_id = a.user_id)",
+    )
+    .execute(&env.pool)
+    .await
+    .expect("seed family_members");
+    sqlx::query(
+        "INSERT INTO family_permissions (family_id, leaderboard, challenges, duels, sharing, profile_visible)
+         SELECT id, 1, 1, 1, 1, 1 FROM family_accounts
+         WHERE NOT EXISTS (SELECT 1 FROM family_permissions p WHERE p.family_id = family_accounts.id)
+         ON CONFLICT(family_id) DO UPDATE
+         SET leaderboard = 1, challenges = 1, duels = 1, sharing = 1, profile_visible = 1",
+    )
+    .execute(&env.pool)
+    .await
+    .expect("seed family_permissions");
+}
+
 #[tokio::test]
 async fn live_challenge_question_ids_match_python_rng() {
     // The very first create must draw exactly the ids the Python oracle picked
     // for B9/Mathematics (validates the vendored MT19937 + ordering).
     let env = Env::new().await;
     let tokens = seed_fixture(&env).await;
+    enable_social(&env).await;
 
     let (status, _, body) = env
         .call(
@@ -386,6 +421,7 @@ async fn live_challenge_lowercase_code_and_expiry_compare() {
     // reads/submits return 410.
     let env = Env::new().await;
     let tokens = seed_fixture(&env).await;
+    enable_social(&env).await;
 
     let (_, _, created) = env
         .call(

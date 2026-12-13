@@ -520,6 +520,7 @@ fn room_player_mut(room: &mut Room, player_id: u64) -> Option<&mut Player> {
 
 async fn duel_room(
     State(state): State<AppState>,
+    _family: crate::routes::family::DuelGate,
     headers: HeaderMap,
     Query(query): Query<DuelQuery>,
     ws: WebSocketUpgrade,

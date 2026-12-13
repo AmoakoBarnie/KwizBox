@@ -127,6 +127,10 @@ const TABLES: &[(&str, &[&str])] = &[
         "challenge_sessions",
         &["id", "challenge_code", "player_id", "score", "status"],
     ),
+    ("family_accounts", &["id", "user_id", "alias", "pin_hash"]),
+    ("family_members", &["family_id", "user_id", "role"]),
+    ("family_permissions", &["family_id", "leaderboard", "challenges", "duels", "sharing", "profile_visible"]),
+    ("family_authorizations", &["id", "family_id", "token_hash", "expires_at"]),
 ];
 
 const ATTEMPT_COLUMNS: &[&str] = &[
@@ -167,6 +171,11 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         // This reviewed, add-only migration is safe to apply more than once.
         let mut tx = pool.begin().await?;
         sqlx::raw_sql(include_str!("../migrations/0002_quiz_attempts.sql"))
+            .execute(&mut *tx)
+            .await?;
+        // Family controls are add-only and safe to apply to a live database;
+        // they never rewrite a user row or the curriculum.
+        sqlx::raw_sql(include_str!("../migrations/0003_family_controls.sql"))
             .execute(&mut *tx)
             .await?;
         tx.commit().await?;

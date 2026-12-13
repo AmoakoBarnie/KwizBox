@@ -13,8 +13,8 @@
     "postinstall": "patch-package --error-on-fail"
   },
   "dependencies": {
-    "@capacitor/android": "^6.2.2",
-    "@capacitor/core": "^6.2.2",
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1",
     "@react-three/drei": "^9.114.3",
     "@react-three/fiber": "^8.17.10",
     "framer-motion": "^13.1.0",
@@ -25,7 +25,7 @@
     "three": "^0.169.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "6.2.2",
+    "@capacitor/cli": "8.7.1",
     "@playwright/test": "^1.65.0",
     "@vitejs/plugin-react": "4.7.0",
     "patch-package": "8.0.1",
@@ -36,11 +36,8 @@
     "node": ">=22.12.0"
   },
   "overrides": {
-    "@capacitor/cli": {
-      "tar": "8.0.2",
-      "rimraf": {
-        "glob": "15.0.3"
-      }
+    "rimraf": {
+      "glob": "15.0.3"
     }
   }
 }

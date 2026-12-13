@@ -322,25 +322,13 @@ fn ensure_open(challenge: &ChallengeRow) -> Result<(), AppError> {
 // Optional user extractor (never rejects, like the Python `optional_user`)
 // ---------------------------------------------------------------------------
 
-struct OptionalUser(Option<UserRow>);
-
-impl FromRequestParts<AppState> for OptionalUser {
-    type Rejection = AppError;
-
-    async fn from_request_parts(parts: &mut Parts, state: &AppState) -> Result<Self, AppError> {
-        Ok(OptionalUser(
-            auth::optional_user(&state.pool, &state.config.jwt_secret, &parts.headers).await,
-        ))
-    }
-}
-
 // ---------------------------------------------------------------------------
 // Handlers
 // ---------------------------------------------------------------------------
 
 async fn create_challenge(
     State(state): State<AppState>,
-    auth: crate::auth::AuthUser,
+    auth: crate::routes::family::ChallengeGate,
     Json(body): Json<CreateChallengeRequest>,
 ) -> Result<Json<Value>, AppError> {
     let question_ids = pick_questions(
@@ -367,7 +355,7 @@ async fn create_challenge(
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'open')",
     )
     .bind(&code)
-    .bind(auth.user.id)
+    .bind(auth.0.id)
     .bind(&body.class_level)
     .bind(&body.subject)
     .bind(&question_ids_csv)
@@ -391,10 +379,13 @@ async fn create_challenge(
 
 async fn challenge_questions(
     State(state): State<AppState>,
-    OptionalUser(user): OptionalUser,
+    auth: crate::routes::family::ChallengeGate,
     Path(code): Path<String>,
 ) -> Result<Json<Value>, AppError> {
     let code = code.trim().to_uppercase();
+    // The challenge is gated server-side; the caller is always an enrolled
+    // player, so the previous optional-user binding is now a known user.
+    let user = Some(&auth.0);
     let challenge = fetch_challenge(&state.pool, &code)
         .await?
         .ok_or_else(|| AppError::NotFoundDetail("Challenge not found".to_string()))?;
@@ -452,7 +443,7 @@ async fn challenge_questions(
 
 async fn submit_challenge_score(
     State(state): State<AppState>,
-    auth: crate::auth::AuthUser,
+    auth: crate::routes::family::ChallengeGate,
     Path(code): Path<String>,
     Json(answers): Json<Vec<SubmitAnswer>>,
 ) -> Result<Json<Value>, AppError> {
@@ -468,7 +459,7 @@ async fn submit_challenge_score(
          WHERE challenge_code = ?1 AND player_id = ?2 LIMIT 1",
     )
     .bind(&code)
-    .bind(auth.user.id)
+    .bind(auth.0.id)
     .fetch_optional(&mut *tx)
     .await?;
     if let Some(session_id) = existing_session {
@@ -573,7 +564,7 @@ async fn submit_challenge_score(
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'completed', ?9, ?9, ?10, 0, 0) \
          RETURNING id",
     )
-    .bind(auth.user.id)
+    .bind(auth.0.id)
     .bind(&challenge.class_level)
     .bind(&challenge.subject)
     .bind(total)
@@ -605,7 +596,7 @@ async fn submit_challenge_score(
                  VALUES (?1, ?2, 0, 0, 0, 0, 0.0, 'completed', ?3, ?3)",
             )
             .bind(&code)
-            .bind(auth.user.id)
+            .bind(auth.0.id)
             .bind(&now)
             .execute(&mut *tx)
             .await?;
@@ -654,10 +645,11 @@ struct LeaderboardRow {
 
 async fn compare_challenge_scores(
     State(state): State<AppState>,
-    OptionalUser(user): OptionalUser,
+    auth: crate::routes::family::ChallengeGate,
     Path(code): Path<String>,
 ) -> Result<Json<Value>, AppError> {
     let code = code.trim().to_uppercase();
+    let user = Some(&auth.0);
     let challenge = fetch_challenge(&state.pool, &code)
         .await?
         .ok_or_else(|| AppError::NotFoundDetail("Challenge not found".to_string()))?;

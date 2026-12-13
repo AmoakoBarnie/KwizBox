@@ -169,6 +169,7 @@ struct SchoolEntry {
 
 async fn schools(
     State(state): State<AppState>,
+    _gate: crate::routes::family::LeaderboardGate,
     query: Result<Query<SchoolQuery>, QueryRejection>,
 ) -> Result<Json<Vec<SchoolEntry>>, AppError> {
     let query = validated_query(query)?;

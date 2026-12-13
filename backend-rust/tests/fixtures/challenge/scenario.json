@@ -325,233 +325,9 @@
         "auth": "none"
       },
       "response": {
-        "status": 200,
+        "status": 401,
         "body": {
-          "code": "<code>",
-          "class_level": "B9",
-          "subject": "Mathematics",
-          "question_count": 12,
-          "questions": [
-            {
-              "id": 4,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "ParityProbe",
-              "sub_topic": "Arithmetic",
-              "strand": "Number",
-              "difficulty": "Easy",
-              "question": "What is 2 + 3?",
-              "options": [
-                "4",
-                "5",
-                "6",
-                "7"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 5,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "ParityProbe",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Medium",
-              "question": "What is 4 x 5?",
-              "options": [
-                "16",
-                "20",
-                "24",
-                "25"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 6,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "ParityProbe",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Hard",
-              "question": "What is 7 x 8?",
-              "options": [
-                "48",
-                "54",
-                "56",
-                "64"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 9,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "ParityProbe",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Easy",
-              "question": "What is 9 / 3?",
-              "options": [
-                "2",
-                "3",
-                "4",
-                "5"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 101,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Algebra",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Easy",
-              "question": "What is 3 times 4?",
-              "options": [
-                "7",
-                "10",
-                "12",
-                "14"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 108,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Geometry",
-              "sub_topic": null,
-              "strand": "Geometry and measurement",
-              "difficulty": "Medium",
-              "question": "What is the hypotenuse of a 3-4-5 triangle?",
-              "options": [
-                "4",
-                "5",
-                "6",
-                "7"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 110,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Statistics",
-              "sub_topic": null,
-              "strand": "Data handling",
-              "difficulty": "Easy",
-              "question": "What is the mean of 2, 4, 6?",
-              "options": [
-                "3",
-                "4",
-                "5",
-                "6"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 113,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Statistics",
-              "sub_topic": null,
-              "strand": "Data handling",
-              "difficulty": "Medium",
-              "question": "What is the mode of 2, 3, 3, 5, 7?",
-              "options": [
-                "2",
-                "3",
-                "5",
-                "7"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 115,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Algebra",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Medium",
-              "question": "Simplify 2(x + 3).",
-              "options": [
-                "2x + 3",
-                "2x + 6",
-                "x + 6",
-                "2x + 9"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 116,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Geometry",
-              "sub_topic": null,
-              "strand": "Geometry and measurement",
-              "difficulty": "Hard",
-              "question": "What is the area of a triangle with base 6 and height 4?",
-              "options": [
-                "10",
-                "12",
-                "24",
-                "48"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 118,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Algebra",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Easy",
-              "question": "What is the value of 2^5?",
-              "options": [
-                "10",
-                "25",
-                "32",
-                "64"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 122,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Geometry",
-              "sub_topic": null,
-              "strand": "Geometry and measurement",
-              "difficulty": "Medium",
-              "question": "What is the perimeter of a circle with radius 7? (use pi = 22/7)",
-              "options": [
-                "22",
-                "44",
-                "88",
-                "154"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            }
-          ],
-          "creator_id": 1,
-          "created_at": "2026-12-10T13:23:51.167472",
-          "expires_at": "2026-12-11T13:23:51.163922"
+          "detail": "Not authenticated"
         }
       },
       "db": {
@@ -584,7 +360,8 @@
           }
         ],
         "quiz_sessions": []
-      }
+      },
+      "note": "New contract (family controls, 2026-12-13): challenge question reads require an enrolled player; anonymous access is 401."
     },
     {
       "name": "questions_first_user2_lowercase",
@@ -1737,45 +1514,9 @@
         "auth": "none"
       },
       "response": {
-        "status": 200,
+        "status": 401,
         "body": {
-          "code": "<code>",
-          "class_level": "B9",
-          "subject": "Mathematics",
-          "creator": "Alpha",
-          "created_at": "2026-12-10T13:23:51.167472",
-          "expires_at": "2026-12-11T13:23:51.163922",
-          "status": "completed",
-          "leaderboard": [
-            {
-              "rank": 1,
-              "session_id": 1,
-              "user_id": 1,
-              "nickname": "Alpha",
-              "class_level": "B9",
-              "score": 125,
-              "correct": 9,
-              "total": 12,
-              "accuracy": 75.0,
-              "max_streak": 0,
-              "is_creator": true
-            },
-            {
-              "rank": 2,
-              "session_id": 2,
-              "user_id": 2,
-              "nickname": "Beta",
-              "class_level": "B9",
-              "score": 0,
-              "correct": 0,
-              "total": 12,
-              "accuracy": 0,
-              "max_streak": 0,
-              "is_creator": false
-            }
-          ],
-          "player_count": 2,
-          "my_rank": null
+          "detail": "Not authenticated"
         }
       },
       "db": {
@@ -1864,7 +1605,8 @@
             "challenge_code": "<code>"
           }
         ]
-      }
+      },
+      "note": "New contract (family controls, 2026-12-13): challenge question/compare reads require an enrolled player; anonymous access is 401."
     },
     {
       "name": "create_insufficient_questions",
@@ -2323,233 +2065,9 @@
         "auth": "none"
       },
       "response": {
-        "status": 200,
+        "status": 401,
         "body": {
-          "code": "<code>",
-          "class_level": "B9",
-          "subject": "Mathematics",
-          "question_count": 12,
-          "questions": [
-            {
-              "id": 4,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "ParityProbe",
-              "sub_topic": "Arithmetic",
-              "strand": "Number",
-              "difficulty": "Easy",
-              "question": "What is 2 + 3?",
-              "options": [
-                "4",
-                "5",
-                "6",
-                "7"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 5,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "ParityProbe",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Medium",
-              "question": "What is 4 x 5?",
-              "options": [
-                "16",
-                "20",
-                "24",
-                "25"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 6,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "ParityProbe",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Hard",
-              "question": "What is 7 x 8?",
-              "options": [
-                "48",
-                "54",
-                "56",
-                "64"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 9,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "ParityProbe",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Easy",
-              "question": "What is 9 / 3?",
-              "options": [
-                "2",
-                "3",
-                "4",
-                "5"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 101,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Algebra",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Easy",
-              "question": "What is 3 times 4?",
-              "options": [
-                "7",
-                "10",
-                "12",
-                "14"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 108,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Geometry",
-              "sub_topic": null,
-              "strand": "Geometry and measurement",
-              "difficulty": "Medium",
-              "question": "What is the hypotenuse of a 3-4-5 triangle?",
-              "options": [
-                "4",
-                "5",
-                "6",
-                "7"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 110,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Statistics",
-              "sub_topic": null,
-              "strand": "Data handling",
-              "difficulty": "Easy",
-              "question": "What is the mean of 2, 4, 6?",
-              "options": [
-                "3",
-                "4",
-                "5",
-                "6"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 113,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Statistics",
-              "sub_topic": null,
-              "strand": "Data handling",
-              "difficulty": "Medium",
-              "question": "What is the mode of 2, 3, 3, 5, 7?",
-              "options": [
-                "2",
-                "3",
-                "5",
-                "7"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 115,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Algebra",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Medium",
-              "question": "Simplify 2(x + 3).",
-              "options": [
-                "2x + 3",
-                "2x + 6",
-                "x + 6",
-                "2x + 9"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 116,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Geometry",
-              "sub_topic": null,
-              "strand": "Geometry and measurement",
-              "difficulty": "Hard",
-              "question": "What is the area of a triangle with base 6 and height 4?",
-              "options": [
-                "10",
-                "12",
-                "24",
-                "48"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 118,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Algebra",
-              "sub_topic": null,
-              "strand": "Number",
-              "difficulty": "Easy",
-              "question": "What is the value of 2^5?",
-              "options": [
-                "10",
-                "25",
-                "32",
-                "64"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            },
-            {
-              "id": 122,
-              "class_level": "B9",
-              "subject": "Mathematics",
-              "topic": "Geometry",
-              "sub_topic": null,
-              "strand": "Geometry and measurement",
-              "difficulty": "Medium",
-              "question": "What is the perimeter of a circle with radius 7? (use pi = 22/7)",
-              "options": [
-                "22",
-                "44",
-                "88",
-                "154"
-              ],
-              "question_type": "mcq",
-              "image_url": null
-            }
-          ],
-          "creator_id": 1,
-          "created_at": "2026-12-10T13:23:51.276300",
-          "expires_at": "2026-12-11T13:23:51.274814"
+          "detail": "Not authenticated"
         }
       },
       "db": {
@@ -2649,7 +2167,8 @@
             "challenge_code": "<code>"
           }
         ]
-      }
+      },
+      "note": "New contract (family controls, 2026-12-13): challenge question/compare reads require an enrolled player; anonymous access is 401."
     },
     {
       "name": "submit_second_without_join",

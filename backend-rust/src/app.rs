@@ -16,7 +16,7 @@ use tower_http::{
 };
 
 use crate::rate_limit;
-use crate::routes::{admin, auth, challenge, curriculum, duel, health, quiz};
+use crate::routes::{admin, auth, challenge, curriculum, duel, family, health, quiz};
 use crate::state::AppState;
 use crate::static_files;
 
@@ -65,6 +65,7 @@ pub fn build(state: AppState) -> Router {
     let router: Router<crate::state::AppState> = Router::new()
         .merge(health::router())
         .merge(auth::router())
+        .merge(family::router())
         .merge(admin::router())
         .nest("/curriculum", curriculum::router())
         .merge(duel::router())
