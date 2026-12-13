@@ -7,6 +7,14 @@
 
 ## Current production deployment
 
+**Release v10 is live.** Fly completed the paired frontend/Rust deployment from
+source `8fe10643` at **2026-12-13 12:14:18 UTC**. The
+[release checkpoint](RELEASE_CHECKPOINT_2026-12-13.md) records the tested image
+identities, successful real backup/restore, preserved database rows and schema,
+15 public HTTP checks and the live nine-question guest journey. The additional
+CI and dependency updates in [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5)
+are not included in that deployed image.
+
 | Item | Value |
 |---|---|
 | Fly app | `kwizbox-gh` (personal org, display name "Stephen Amoako") |
@@ -15,10 +23,10 @@
 | Machine | 1 × `shared-cpu-1x`, 512 MB RAM |
 | Persistent volume | `kwizbox_data`, 1 GB, mounted at `/data` |
 | Database | SQLite at `/data/trivia.db` |
-| Container port | `8080` (declared as `internal_port` in `fly.toml`) |
-| Image | Multi-stage `Dockerfile`: Vite build → Python 3.12 runtime |
-| Frontend | Built same-origin and served by FastAPI from `/app/frontend/dist` |
-| Admin | `/admin` (seeded super-admin `Pblack`) |
+| Container port | `8080` (declared as `internal_port` in `fly-rust.toml`) |
+| Image | Multi-stage `backend-rust/Dockerfile`: Vite build → Rust runtime |
+| Frontend | Built same-origin and served by Axum from `/app/frontend/dist` |
+| Admin | `/admin`; existing administrator accounts preserved on the mounted database |
 
 **One Machine only.** SQLite lives on a single volume and Fly volumes cannot
 be attached to two Machines. Do not scale this app to multiple Machines while
@@ -28,14 +36,22 @@ it uses SQLite. Migrating to Postgres is a prerequisite for horizontal scale.
 
 | Path | Purpose |
 |---|---|
-| `Dockerfile` | Frontend build + backend runtime image |
-| `fly.toml` | App name, region, port, volume mount, health check, VM size |
+| `backend-rust/Dockerfile` | Current paired frontend/Rust runtime and database-maintenance helper |
+| `fly-rust.toml` | Current Rust deployment: app, region, port, volume, health check and VM size |
+| `Dockerfile`, `fly.toml` | Historical Python image/configuration; not the release target for the attempt-dependent frontend |
 | `.dockerignore` | Keeps secrets, dev DBs, venvs, `node_modules` and docs out of the image |
-| `deploy/entrypoint.sh` | Seeds `/data/trivia.db` once, then starts uvicorn on `$PORT` |
-| `scripts/build_production_seed.py` | Builds the sanitized questions-only seed DB |
-| `deploy/trivia-seed.db` | Generated seed (gitignored; baked into the image) |
+| `deploy/entrypoint.sh` | Historical Python startup: seeds an absent database, then starts uvicorn |
+| `scripts/build_production_seed.py` | Historical Python questions-only seed builder |
+| `deploy/trivia-seed.db` | Generated, gitignored Python seed; not copied or required by the current Rust image |
 
-## Secrets and runtime configuration
+## Historical Python initial deployment — 2026-11-14
+
+The secrets, seed and first-deployment procedure below describe the original
+Python release. Current Rust releases preserve the mounted production database
+and use [RUST_CUTOVER_RUNBOOK.md](RUST_CUTOVER_RUNBOOK.md). Empty-volume Rust
+schema initialization does not provision questions or administrator accounts.
+
+### Secrets and runtime configuration
 
 Secrets are **only** in Fly (`fly secrets`), never in `fly.toml` or Git:
 
@@ -63,7 +79,7 @@ flyctl secrets set --app kwizbox-gh --stage \
 current production secrets were set on 2026-11-14. The admin password is not
 stored in the repo; the owner holds it.
 
-## Data: sanitized seed + persistent volume
+### Data: sanitized seed + persistent volume
 
 The deployment never ships the development database. `build_production_seed.py`
 copies the schema and question bank, then removes **everything else**:
@@ -95,7 +111,7 @@ python3 scripts/build_production_seed.py \
 The seed is gitignored. It is still included in the Docker build context
 (`.dockerignore` explicitly does not exclude it).
 
-## First-time deployment (already done 2026-11-14)
+### First-time deployment (completed 2026-11-14)
 
 ```bash
 export PATH="$HOME/.fly/bin:$PATH"
@@ -114,23 +130,32 @@ Machine; the volume and database survive.
 
 ## Redeploying a release
 
+**Current Rust release:** follow [RUST_CUTOVER_RUNBOOK.md](RUST_CUTOVER_RUNBOOK.md)
+and the [verified release checkpoint](RELEASE_CHECKPOINT_2026-12-13.md). Use
+`fly-rust.toml`, preserve the existing mounted database, and complete a
+consistent production backup plus restored-copy rehearsal before rollout. The
+historical default `fly.toml` selects the paired Python implementation; it is
+not the deployment configuration for the attempt-dependent frontend.
+
+The repaired `smoke-auth.mjs` is now **disposable loopback only**. It creates
+synthetic accounts and exhausts rate-limit buckets, so it is no longer a public
+release probe. Run the [CI validation sequence](../05-testing/RUST_CI_IMPLEMENTATION.md)
+before release; its smoke has 37 checks against isolated Python/Rust services.
+The earlier Fly Machines API access interruption was resolved through normal
+authorized access before v10's successful backup and deployment. Its historical
+failure is not a current deployment block. PR #5's dependency updates still
+require a separate release with a fresh backup and acceptance record.
+
+After an authorized rollout, start with read-only live health verification:
+
 ```bash
-export PATH="$HOME/.fly/bin:$PATH"
-cd "/media/stephen/FILES/My Projects/KwizBox"
-
-# 1. If the question bank changed, rebuild the sanitized seed first.
-python3 scripts/build_production_seed.py
-
-# 2. Deploy (Fly's remote builder; no local Docker required).
-flyctl deploy --app kwizbox-gh --remote-only --ha=false
-
-# 3. Verify.
-curl -sS https://kwizbox-gh.fly.dev/health
-KWIZBOX_TEST_URL=https://kwizbox-gh.fly.dev node frontend/tests/smoke-auth.mjs
+curl --fail --show-error --silent https://kwizbox-gh.fly.dev/health
+curl --fail --show-error --silent https://kwizbox-gh.fly.dev/ready
 ```
 
-Run `smoke-auth.mjs` **last** — it intentionally trips register and quiz rate
-limits. For UI verification:
+Use the release runbook's controlled UI/account acceptance procedure. Historical
+browser commands below can create test data and require an explicitly intended
+live acceptance run:
 
 ```bash
 node frontend/tests/route-smoke.mjs https://kwizbox-gh.fly.dev
@@ -148,35 +173,28 @@ flyctl volumes list --app kwizbox-gh
 flyctl volumes snapshots list <volume-id> --app kwizbox-gh
 ```
 
-For a logical SQLite backup before any destructive operation, use the Fly
-Machine's Python and download the copy:
-
-```bash
-flyctl ssh console --app kwizbox-gh
-# inside the Machine:
-python3 - <<'PY'
-import sqlite3
-src = sqlite3.connect('/data/trivia.db')
-dst = sqlite3.connect('/data/trivia-backup.db')
-src.backup(dst)
-dst.close(); src.close()
-PY
-exit
-flyctl ssh sftp get /data/trivia-backup.db ./trivia-backup.db --app kwizbox-gh
-md5sum ./trivia-backup.db
-```
+For a consistent SQLite backup, follow the current
+[Rust backup/restore procedure](RUST_CUTOVER_RUNBOOK.md). The v10 image includes
+`/app/kwizbox-db-maintenance`; it does not rely on Python being installed in the
+runtime container. Use a distinct snapshot path, record and verify SHA-256,
+download the completed snapshot privately, and rehearse restore into a separate
+file. Verify a fresh snapshot through a disposable copy so WAL initialization
+cannot alter the authoritative backup. The release checkpoint records this
+procedure's successful execution against the actual pre-v10 database.
 
 **Never delete or replace `/data/trivia.db` without the owner's explicit
-approval and an md5-verified backup.** Deleting it destroys all live accounts,
-sessions, progress and audit history; the container will re-seed questions and
-the super-admin on the next boot, but user data is gone.
+approval and a verified backup.** The current Rust image does not reseed
+questions, users or administrator accounts on an empty volume.
 
 ## Rollback
 
-- **Application code:** `flyctl releases --app kwizbox-gh`, then redeploy the
-  previous image/commit (`flyctl deploy --image <image-ref>`). The volume is
-  unaffected.
-- **Database:** restore a volume snapshot or the md5-verified SQLite copy.
+- **Application code:** use the paired image, matching configuration and
+  rollback procedure in [RUST_CUTOVER_RUNBOOK.md](RUST_CUTOVER_RUNBOOK.md).
+  The release checkpoint records the preceding v9 image. Preserve the existing
+  Machine, volume and newer user writes.
+- **Database:** restore a verified snapshot only when the data recovery need
+  justifies it and the owner has approved the resulting effect on newer writes.
+  An additive attempts table alone does not require restoring an older database.
 - Never roll back by force-pushing Git history; roll forward with a `fix:` commit.
 
 ## Local development
@@ -208,10 +226,10 @@ normal `npm run build` is same-origin too. First-time environment setup:
 - [ ] `flyctl status` shows the Machine `started` and health check passing
 - [ ] `GET /health` → `{"status":"ok","service":"KwizBox"}`
 - [ ] `/admin` loads; admin login returns 200 and role `super_admin`
-- [ ] Dashboard question count matches the seed (currently 7,826)
+- [ ] Dashboard question count matches the verified pre-release production inventory; do not substitute a historical seed count
 - [ ] `route-smoke.mjs` 13/13 against the public URL
 - [ ] `e2e-guest.mjs` 5/5 against the public URL
-- [ ] `smoke-auth.mjs` 30/30 against the public URL (run last)
+- [ ] `kwizbox-ci-required` passed for the exact release source, including disposable auth smoke; never point the burst test at the public URL
 - [ ] 3D mascots render in colour (CSP allows `blob:` textures + fonts)
 - [ ] Restart the Machine and confirm data persists (volume is mounted)
 - [ ] Record evidence in `docs/05-testing/TEST_RESULTS.md`

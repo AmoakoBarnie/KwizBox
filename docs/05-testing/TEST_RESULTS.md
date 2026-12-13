@@ -809,6 +809,98 @@ already resolved.
 Full identities, captured production baseline and remaining gates are in the
 [release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
 
+## 2026-12-13 — CI implementation and dependency repairs: pre-CI execution
+
+Starting source: `0cbcef288d784fcad2044809e3719dbeeeee8c22`, branch
+`fix/rust-ci-hardening-2026-12-13`. These results concern the revised working
+tree and disposable local data, not the production site.
+
+| Check / command | Actual result |
+|---|---|
+| Rust 1.100.1 `cargo fmt --all -- --check` | Passed. |
+| `cargo clippy --locked --all-targets -- -D warnings` | Passed, exit 0. |
+| Initial `cargo test --locked --all-targets --no-fail-fast` | Test linking stopped with “No space left on device”; not a passing test run. Only reproducible target output was cleaned. A local rerun disables debug info/incremental output and limits build jobs to 2; no source test was removed. Final result is recorded subsequently. |
+| Python `python -m pytest -q tests` | **19/19 passed** with patched FastAPI/Starlette/PyJWT dependencies and conftest-owned SQLite. |
+| `python backend-rust/tests/differential/run_differential.py` | **14/14 live comparisons passed**, including full manifest, populated fixtures, known score15/totals515,101,81, Rust unbound-submit rejection and bidirectional Python/Rust user/admin HS256 compatibility. |
+| Differential `unittest discover` | **8/8 passed**: matching-error rejection, extra keys/types, malformed/empty/leaking packs, local-only transport and failed-start/cleanup behavior. |
+| `node frontend/tests/smoke-auth.mjs` | **37/37 passed against Python and 37/37 against Rust**, each on its own disposable database. Final loopback/strict-token-field version rerun. |
+| Image-verifier `unittest discover` | **5/5 passed**: preserved synthetic fixture, failed Docker create cleanup, cleanup failure behavior, token-safe diagnostics and fail-closed auth assertions. |
+| Native execution of image verifier's HTTP/schema assertions | Passed actual Rust migration, admin success/denial, exact cookie, grading/replay, built frontend/assets/CSP, SVG/PWA/API404 and empty schema/migration-history checks. Uses random loopback ports and synthetic SQLite; **not Docker packaging evidence**. |
+| Clean frontend `npm ci` | Passed; checked-in Capacitor compatibility patch applied successfully. |
+| `VITE_API_URL= npm run build` | Passed with Vite6.4.6. Existing large-chunk warnings remain advisory; no runtime build error. |
+| `node --test tests/*.test.js` | **21/21 passed**, including the real Capacitor Android/Cordova template extraction, literal and explicit-glob cleanup, and refusal of five unsafe smoke target forms. |
+| Disposable `cap copy android` | Passed with current built assets and a separate copy of tracked native source; no tracked Android file was changed. No APK/signing/device acceptance is claimed. |
+| cargo-audit0.23.0 | **0 vulnerabilities, no warnings**, 242 locked dependencies; RustSec revision `9af89d8dc6de67777f9d58b78106c8add835ea2b`. Cargo manifest/lock unchanged. |
+| npm audit, all runtime and development dependencies | Baseline17 affected package entries (2critical/6high/8moderate/1low); final **0 at every severity**, 329 dependency entries. No advisory ignores. |
+| pip-audit2.10.1 `--strict -r backend/requirements-dev.txt` | Baseline advisories in four packages; final **0 known vulnerabilities across42 resolved packages**. The baseline feed contained duplicate advisory entries, so it is not reported as36 unique vulnerabilities. |
+| Gitleaks8.30.1, pinned release checksum | Baseline full reachable history: **122 commits, zero leaks**. Final candidate scan is performed after committing. |
+| Actionlint1.7.12, pinned release checksum | Passed workflow syntax/expression validation. It exposed a duplicate case-insensitive NO_PROXY/no_proxy environment entry, which was removed before the successful rerun. |
+| Aggregate-gate failure probes | All-success returned0; injected failed, skipped and cancelled prerequisite each returned1. Needs list covers every other job, including the dependency matrix. |
+| Independent code review | Preserved previous browser/runtime/image coverage and intentional API differences; loopback guard and Docker patch ordering checked. Both Dockerfiles now copy patches before npmci. |
+
+Local toolchain: Rust1.100.1, Node24.24.0 and Python3.12.16. Full browser and
+container acceptance remain GitHub Actions gates: no local Docker daemon is
+available, the local Chromium launcher has no executable, and Playwright's CDN
+download returned403. No alternate route around that restriction was attempted.
+
+The source tests did not contact Fly, use a production database, create live
+accounts or submit live scores. Historical public smoke results elsewhere in
+this log remain historical evidence; the repaired burst smoke now refuses
+non-loopback origins. The current implementation and release boundaries are
+in [RUST_CI_IMPLEMENTATION.md](RUST_CI_IMPLEMENTATION.md).
+
+### Completed local Rust rerun and candidate scan
+
+- With local-only `CARGO_PROFILE_DEV_DEBUG=0`, `CARGO_PROFILE_TEST_DEBUG=0`,
+  `CARGO_INCREMENTAL=0` and `CARGO_BUILD_JOBS=2`, the complete
+  `cargo test --locked --all-targets --no-fail-fast` run passed **169 tests**
+  across 20 targets: **0 failed, 0 ignored**. `cargo build --locked --bins`
+  then passed for the server and maintenance CLI. The combined command exited0.
+- The standard-profile formatting and warning-denying Clippy checks had already
+  passed. The reduced debug output is a local disk accommodation; the CI
+  workflow retains its ordinary pinned-toolchain compilation profile.
+- Gitleaks8.30.1 scanned the first complete repair candidate and its reachable
+  history: **123 commits, 22.97MB, no leaks**, exit0. Git CLI push lacked an
+  authenticated username; repository writes use the already-authorized GitHub
+  connection instead, with no password/token requested or stored locally.
+
+## 2026-12-13 — first hosted CI execution and shell-lint correction
+
+Implementation [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) was
+published at head `6ba7885fe91f86f0622f9462565ba357133d7e1e` with a Git tree
+identical to the locally tested tree. GitHub [run 49109102549](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109102549)
+tests PR merge source `2520f62bba2a4fe101ce076114473b19025743a4`.
+
+- The frontend job passed clean install, production build, 21 helper tests and
+  both seven-case isolated browser journey groups.
+- The Python job passed 19 pytest regressions and all 37 cookie/security smoke
+  checks. The differential job passed its eight failure-path tests and all 14
+  live Python/Rust shared-contract checks.
+- Rust, npm and Python dependency audits passed with zero known vulnerabilities;
+  full-history secret scanning also passed.
+- The actual production Docker image built and passed all image-verifier
+  groups: legacy preservation/migration, emitted frontend/media/PWA/security,
+  admin access/export/audit, bound gameplay and replay, maintenance backup and
+  restore, restart persistence and independent empty-schema startup. Export
+  and upload passed; artifact `16674027370` belongs to this test-merge source.
+  It is **not an approved release artifact while the full pipeline is failing**.
+- Hosted Actionlint failed because ShellCheck reported two ambiguous empty
+  `VITE_API_URL` assignments (SC1007) and four combined `export`/command
+  substitutions (SC2155). Local Actionlint had validated syntax/expressions,
+  but ShellCheck was not installed locally. The workflow now quotes the empty
+  value, assigns secrets before exporting them, and explicitly checks
+  `shellcheck --version` before Actionlint. No lint suppression was added.
+- The hosted runner was `2.338.2`. To remove the obsolete embedded Node 20 action
+  runtime, the follow-up pins checkout 7.0.1, setup-node 7.2.0, setup-python
+  7.1.0 and upload-artifact 7.0.2 to independently verified commit SHAs. Each
+  exact `action.yml` declares `node24`; existing used inputs and archived-image
+  upload behavior are retained. See the dependency register for the versions.
+
+This initial run is not recorded as a passing pipeline. The follow-up must
+pass every job, including `kwizbox-ci-required`, before merge. Its final status
+is available in PR #5's checks and review record. No production operation was
+performed by either local or hosted CI.
+
 
 ## 2026-12-13 — production v10 deployment and acceptance completed
 
@@ -907,3 +999,64 @@ bank was preserved, not reseeded or content-synchronized.
 Full reproducible source/image identities, snapshot counts, command, rollback
 reference and boundaries are in the
 [completed release record](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+
+## 2026-12-13 — completed initial run and concurrent-main reconciliation
+
+The first CI run 49109102549 finished with **nine of ten independent job
+instances passed**. The only independent failure was workflow lint; the
+aggregate correctly failed with `{"workflow-lint":"failure"}`. Rust completed
+**169 tests, zero failed/ignored**, formatting, Clippy, both binary builds,
+lockfile preservation and **4/4 built-app/Rust/SQLite browser scenarios**.
+Together with the frontend job's fourteen mocked browser scenarios, eighteen
+browser scenarios passed. This does not change the initial pipeline's failure
+status.
+
+Before the follow-up could run, main advanced to
+`a3b854267dd51b0c4f79944f0e3ad287829a8845`, documenting a separate successful
+v10 deployment and live acceptance. GitHub could not generate a PR merge ref
+until overlapping documentation was reconciled. Both evidence streams and the
+complete new release checkpoint are retained. The older blocked-release status
+in the initial CI session is superseded by the actual v10 evidence above.
+
+The incoming main commit changes documentation only. V10 serves source
+`8fe1064302f3d73d38a2dc3660382afed07776da`; it does not include PR #5's later
+CI/dependency changes. No production test, backup or deployment was performed
+by this CI reconciliation. The reconciled candidate must pass every required
+job; its exact final run is recorded in PR #5's checks and review record.
+
+## 2026-12-13 — reproduce and repair cancellation during Python duel cleanup
+
+Reconciled PR head `1eecc6427f1b87fc2cc0ae82cce8aa004a6a4413`, test-merge
+`63e7e185cf79fd2d9bdd067c1f425b596a269cce`, ran in
+[49109939735](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109939735).
+Nine independent jobs passed, including hosted ShellCheck, every dependency
+scan, full Rust tests/browser integration and actual image verification/export.
+No deprecated Node 20 action-runtime warning appeared in those completed logs.
+The Python job stalled in pytest, so neither it nor the aggregate had passed.
+
+The earlier hosted Python suite had finished 19 tests in 2.05 seconds. One
+bounded local diagnostic run also passed 19 in 3.47 seconds. A single in-memory
+scheduling probe then inserted a cancellation checkpoint before the existing
+Gamma departure broadcast: cleanup was interrupted by `CancelledError`, and
+faulthandler showed the first duel test waiting in `alpha.receive_json()`.
+The diagnostic was stopped by its 15-second process bound, exit 124. This
+reproduced a real cancellation defect capable of causing the observed stall;
+it does not claim that the unavailable hosted stack was captured.
+
+| Regression / validation | Actual result |
+|---|---|
+| Two new deterministic tests against the old application code | **Both failed** in 0.96 seconds: missing departure notifications and no finite cleanup deadline. The failures themselves were bounded. |
+| Same tests after the repair | **2/2 passed** in 0.88 seconds. |
+| Complete Python suite, original 19 tests plus the two regressions | **21/21 passed** in 2.83 seconds; no skips or retries. |
+| Exact CI invocation used locally | `timeout --signal=TERM --kill-after=10s 120s ./venv/bin/python -m pytest -vv -o faulthandler_timeout=30 tests` |
+| Runtime used locally | Python 3.12.16, FastAPI 0.135.4, Starlette 1.3.1, AnyIO 4.16.0; hosted Python 3.11 remains a required gate. |
+| Independent source/test review | No blocking finding. Synchronous room removal precedes final notifications; the shield has an aggregate one-second deadline, and cancellation still propagates. |
+
+BUG-062 uses `anyio.move_on_after(..., shield=True)` only around final departure
+and presence notifications. A stalled peer's send is actually cancelled by the
+regression's shortened deadline. AnyIO 4.16.0 is now declared directly, matching
+the version already resolved and audited; this is not a dependency downgrade or
+an advisory exception. The workflow emits individual test names and a stack
+dump after 30 seconds, and fails a process that exceeds 120 seconds plus its
+10-second termination grace. The stalled run is not a successful pipeline;
+the follow-up must pass every required job before merge.

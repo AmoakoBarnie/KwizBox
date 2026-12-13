@@ -128,3 +128,23 @@ Release notes and migration/compatibility details:
 | FIXED-004 | Credentials in backup files | Sanitized 2026 (roadmap Done) |
 | FIXED-005 | Male mascot meshes unskinned (walk had no visible effect); female models unrigged | `models/scripts/skin_unskinned.py`, `rig_female.py` (commits `b7e3e39`, `b32e896`) |
 | FIXED-006 | Hero mascots: 200 s crossings, no facing flips, hop-read-as-jump | `HeroStage.jsx` rework (commit `b32e896`) — fixed crossing time, turning, bob/lean |
+
+## 2026-12-13 — CI and dependency repairs
+
+These repairs are in [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5).
+Their executed checks use disposable services and fixtures. The deployed v10
+image is from source `8fe10643` and does not contain these additional CI and
+dependency changes. BUG-057 and BUG-058 above remain the open UI wording issues
+observed during v10 acceptance.
+
+| ID | Sev | Status | Finding and repair |
+|---|---|---|---|
+| BUG-059 | P2 | Source fixed; isolated smoke verified | The Node cookie jar interpreted cookie attributes as values, repeated a rate-limit burst and allowed production URLs. Parse separate Set-Cookie fields, send only name/value, verify each login/register/guest response, redact diagnostics, bound bursts and refuse non-loopback targets. Both backend smoke runs pass 37/37; invalid target regression checks run before HTTP. |
+| BUG-060 | P1 | Source fixed; disposable differential verified | Historical differential comparisons could accept matching error responses, ignore extra keys and miss valid populated content; process cleanup was incomplete and normal submit had no Rust attempt. Require positive statuses/known fixtures, symmetric comparison, issued capability/order, known grade and stored totals; use disposable DBs and bounded cleanup. Fourteen live-service checks and eight harness failure-path tests pass. |
+| BUG-061 | P1 | Dependency repairs implemented; audits clean | Existing Python/frontend dependencies had published advisories and CI did not scan all three ecosystems. Apply patched compatible packages, PyJWT token library replacement, narrowly tested Capacitor CLI adapters, and remove an unused PWA build dependency. Current Rust/npm/Python audits report zero known vulnerabilities. Full browser/image validation remains recorded separately in TEST_RESULTS. |
+| BUG-062 | P1 | Fixed in source; deterministic regressions verified; hosted result in PR #5 | Python duel disconnect cleanup could be cancelled before it sent departure/presence notifications, leaving the surviving TestClient socket waiting indefinitely. The regression job hung in [run 49109939735](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109939735) although nine other jobs passed; a previous 19-test pass did not expose the race. Keep synchronous room removal, shield only awaited notification cleanup with a one-second deadline, and propagate cancellation afterwards. Pin the already-resolved `anyio==4.16.0` directly. Both new deterministic cancelled-disconnect/stalled-peer tests fail before the fix and pass afterwards; all 21 Python tests pass locally in 2.83 seconds. CI adds stack diagnostics and a bounded pytest deadline. This affects the retained Python parity/rollback runtime and does not change the serving v10 Rust image. |
+
+The CI package's tracked-production-seed premise is superseded by the current
+Rust image contract. The image tests use synthetic data and do not establish
+new-volume content provisioning or production release. See
+[RUST_CI_IMPLEMENTATION.md](RUST_CI_IMPLEMENTATION.md).

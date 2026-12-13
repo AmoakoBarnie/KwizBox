@@ -1,12 +1,18 @@
 # SECURITY_ARCHITECTURE.md
 
 > **Current-state qualification — 2026-12-13:** The historical controls below
-> describe the Python baseline. The current repair branch includes Rust tests
+> describe the Python baseline. The v10 Rust release includes controls and tests
 > for active/revoked auth, cookie logout, transaction-bound quiz attempts,
 > complete challenge answer sets, static containment and middleware coverage.
 > [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md) records actual local HTTP and
 > browser execution; [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
-> explains the new attempt boundary. PR #4 is unmerged and undeployed. No
+> explains the new attempt boundary. PR #4's coordinated frontend/Rust repairs
+> are live in v10, from source `8fe10643`, since 2026-12-13 12:14:18 UTC. The
+> [release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md) records
+> the real backup, data-preservation comparison and bounded live acceptance.
+> [ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md) adds
+> enforced test-job aggregation and dependency scans in PR #5; those additional
+> CI and dependency changes are not part of the deployed v10 image. No
 > production path exploitation, secret read or data breach was demonstrated.
 
 

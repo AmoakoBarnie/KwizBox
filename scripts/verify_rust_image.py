@@ -7,23 +7,28 @@
 Requires Python 3.11+ and a local Docker Engine. No Python packages, production
 URL, database path, credentials or Fly access are accepted. The fixture is a
 populated legacy schema, without SQLx migration history or quiz_attempts; the
-image must upgrade it in place. This is an HTTP/container check, not a browser
-test. The separate browser CI job verifies rendered UI behavior.
+image must upgrade it in place. A separate empty volume verifies schema setup,
+not question-bank or administrator provisioning. This is an HTTP/container
+check, not a browser test. The separate browser CI job verifies rendered UI.
 """
 
 import argparse
 import base64
-from contextlib import closing
+from contextlib import closing, contextmanager
+import csv
 import hashlib
 import html
 from http.cookies import SimpleCookie
+import io
 import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import sqlite3
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.error
@@ -36,6 +41,8 @@ REPOSITORY = Path(__file__).resolve().parents[1]
 ORIGIN = "http://127.0.0.1"
 DATABASE_URL = "sqlite:////data/trivia.db"
 HELPER = "/app/kwizbox-db-maintenance"
+ADMIN_FIXTURE = REPOSITORY / "backend-rust/tests/fixtures/admin"
+ADMIN_PATHS = ("/admin/settings", "/admin/dashboard", "/admin/audit", "/admin/export/users")
 
 
 def require(condition, message):
@@ -79,9 +86,21 @@ def snapshot(path):
 
 def create_legacy_fixture(path):
     schema = (REPOSITORY / "backend-rust/migrations/0001_initial_sqlite_schema.sql").read_text()
+    # Reuse the canonical synthetic bcrypt fixture without requiring a host
+    # password-hashing package or copying its unrelated users/questions.
+    with closing(sqlite3.connect(":memory:")) as fixture:
+        fixture.executescript(schema)
+        fixture.executescript((ADMIN_FIXTURE / "seed.sql").read_text())
+        admin = fixture.execute("""SELECT id,username,full_name,password_hash,role,
+            is_active,last_login,created_at,created_by FROM admin_users
+            WHERE username='superadmin'""").fetchone()
+    require(admin is not None, "Missing canonical synthetic superadmin fixture")
     with sqlite3.connect(path) as database:
         database.executescript(schema)
         database.execute("PRAGMA foreign_keys=ON")
+        database.execute("""INSERT INTO admin_users
+            (id,username,full_name,password_hash,role,is_active,last_login,created_at,created_by)
+            VALUES (?,?,?,?,?,?,?,?,?)""", admin)
         database.execute("""INSERT INTO users
             (id,nickname,class_level,is_guest,is_active,lifetime_score,total_questions,
              total_correct,current_streak,longest_streak,created_at)
@@ -127,11 +146,13 @@ class LocalApi:
         # Never send these synthetic requests through an inherited HTTP proxy.
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
 
-    def request(self, path, payload=None, expected=200, timeout=10):
+    def request(self, path, payload=None, expected=200, timeout=10, *, token=None):
         require(path.startswith("/") and not path.startswith("//"), "Expected a local path")
         headers = {"Origin": ORIGIN}
         if self.cookie:
             headers["Cookie"] = self.cookie
+        if token is not None:
+            headers["Authorization"] = f"Bearer {token}"
         data = None
         if payload is not None:
             data = json.dumps(payload, separators=(",", ":")).encode()
@@ -145,11 +166,13 @@ class LocalApi:
             body = response.read()
             status = response.status
             result_headers = {name.lower(): value for name, value in response.headers.items()}
-        require(status == expected, f"{path}: expected {expected}, got {status}: {body[:400]!r}")
+        # An unexpected successful auth response may contain a token. Never
+        # include response bodies or outgoing credentials in failure output.
+        require(status == expected, f"{path}: expected {expected}, got {status}")
         return result_headers, body
 
-    def json(self, path, payload=None, expected=200):
-        headers, body = self.request(path, payload, expected)
+    def json(self, path, payload=None, expected=200, *, token=None):
+        headers, body = self.request(path, payload, expected, token=token)
         require("application/json" in headers.get("content-type", ""), f"{path}: expected JSON")
         return headers, json.loads(body)
 
@@ -185,6 +208,21 @@ def verify_migration(path, original):
     print("PASS legacy startup migration preserves all original rows and adds attempts", flush=True)
 
 
+def verify_security_headers(headers, path):
+    require("frame-ancestors 'none'" in headers.get("content-security-policy", ""),
+            f"{path}: missing CSP frame protection")
+    for name, expected in (
+        ("x-content-type-options", "nosniff"),
+        ("x-frame-options", "DENY"),
+        ("referrer-policy", "strict-origin-when-cross-origin"),
+        ("cross-origin-opener-policy", "same-origin"),
+    ):
+        require(headers.get(name) == expected, f"{path}: unexpected {name}")
+    require("max-age=31536000" in headers.get("strict-transport-security", ""),
+            f"{path}: missing HSTS")
+    require(bool(headers.get("permissions-policy")), f"{path}: missing Permissions-Policy")
+
+
 def verify_frontend(api):
     first_html = None
     for path in ("/", "/quiz?class_level=B4&subject=Mathematics", "/admin", "/profile"):
@@ -193,9 +231,8 @@ def verify_frontend(api):
         require("text/html" in headers.get("content-type", ""), f"{path}: expected SPA HTML")
         require('id="root"' in document and "KwizBox" in document, f"{path}: missing built SPA")
         require("no-store" in headers.get("cache-control", ""), f"{path}: missing cache policy")
+        verify_security_headers(headers, path)
         csp = headers.get("content-security-policy", "")
-        require("frame-ancestors 'none'" in csp, f"{path}: missing CSP")
-        require(headers.get("x-content-type-options") == "nosniff", f"{path}: missing nosniff")
         scripts = [script for attributes, script in re.findall(
             r"<script\b([^>]*)>(.*?)</script\s*>", document, re.IGNORECASE | re.DOTALL
         ) if "src=" not in attributes and "navigator.serviceWorker" in script]
@@ -218,29 +255,105 @@ def verify_frontend(api):
         expected = "javascript" if urllib.parse.urlsplit(asset).path.endswith(".js") else "text/css"
         require(expected in headers.get("content-type", "") and body,
                 f"Built asset missing or served as HTML: {asset}")
-        require("content-security-policy" in headers, f"Asset missing CSP: {asset}")
+        verify_security_headers(headers, asset)
     _, manifest = api.json("/curriculum/manifest")
     expected_manifest = json.loads((REPOSITORY / "backend/curriculum/output/nacca_manifest.json").read_text())
     require(manifest == expected_manifest and manifest.get("subjects"),
             "Image is missing the current curriculum manifest")
-    print("PASS built SPA routes, JS/CSS assets, recovery CSP hash and curriculum manifest", flush=True)
+    media_path = "/media/questions/body-organs.svg"
+    headers, media = api.request(media_path)
+    require("image/svg+xml" in headers.get("content-type", "")
+            and media == (REPOSITORY / "backend/static/questions/body-organs.svg").read_bytes(),
+            "Image diagram is missing, changed, or served as HTML")
+    verify_security_headers(headers, media_path)
+    headers, body = api.request("/manifest.webmanifest")
+    require("application/manifest+json" in headers.get("content-type", ""),
+            "PWA manifest was served with the wrong media type")
+    pwa_manifest = json.loads(body)
+    require(pwa_manifest.get("name") == "KwizBox" and pwa_manifest.get("start_url") == "/"
+            and pwa_manifest.get("display") == "standalone", "Unexpected PWA manifest")
+    require("no-store" in headers.get("cache-control", ""), "PWA manifest must not be cached")
+    verify_security_headers(headers, "/manifest.webmanifest")
+    headers, body = api.request("/sw.js")
+    require("javascript" in headers.get("content-type", "")
+            and b"self.addEventListener" in body and b"fetch(e.request)" in body,
+            "Retired service-worker endpoint must serve the network-only recovery script")
+    require("no-store" in headers.get("cache-control", ""), "Recovery worker must not be cached")
+    verify_security_headers(headers, "/sw.js")
+    for path in ("/api/ci-not-a-route", "/quiz/ci-not-a-route", "/admin/ci-not-a-route"):
+        headers, missing = api.json(path, expected=404)
+        require(missing == {"detail": "Not Found"}, f"{path}: API miss fell through to the SPA")
+        verify_security_headers(headers, path)
+    headers, _ = api.json("/health")
+    verify_security_headers(headers, "/health")
+    print("PASS built SPA/assets, diagram, recovery CSP/worker, manifests and secured API 404s", flush=True)
+
+
+def verify_admin(api):
+    for path in ADMIN_PATHS:
+        api.json(path, expected=401)
+    credentials = json.loads((ADMIN_FIXTURE / "credentials.json").read_text())
+    api.json("/admin/token", {"username": "superadmin", "password": "incorrect-test-password"},
+             expected=401)
+    _, session = api.json("/admin/token", {
+        "username": "superadmin", "password": credentials["admins"]["superadmin"],
+    })
+    token = session.get("access_token")
+    require(isinstance(token, str) and bool(token)
+            and session.get("token_type") == "bearer"
+            and session.get("role") == "super_admin"
+            and session.get("username") == "superadmin", "Invalid admin login contract")
+    _, settings = api.json("/admin/settings", token=token)
+    require(settings.get("image_fixture_sentinel") == "preserve this legacy value"
+            and settings.get("maintenance_mode") == "false", "Admin settings lost legacy data")
+    _, dashboard = api.json("/admin/dashboard", token=token)
+    require(all(dashboard.get(key) == value for key, value in {
+        "registered_users": 1, "total_questions": 12, "active_questions": 12, "games_played": 1,
+    }.items()), "Admin dashboard does not describe the isolated legacy fixture")
+    headers, body = api.request("/admin/export/users", token=token)
+    require("text/csv" in headers.get("content-type", "")
+            and "users.csv" in headers.get("content-disposition", ""), "Missing admin CSV export")
+    reader = csv.DictReader(io.StringIO(body.decode("utf-8-sig")))
+    require(reader.fieldnames == ["id", "nickname", "class", "school_code", "registered",
+                                 "last_active", "score", "questions", "correct"],
+            "Unexpected admin export columns")
+    rows = list(reader)
+    require(len(rows) == 1 and rows[0]["id"] == "41"
+            and rows[0]["nickname"] == "Legacy image fixture"
+            and rows[0]["score"] == "25", "Admin export lost the legacy account")
+    _, audit = api.json("/admin/audit", token=token)
+    require(isinstance(audit, list) and any(
+        entry.get("action") == "export.users" and entry.get("admin_username") == "superadmin"
+        for entry in audit
+    ), "Successful admin export did not produce an audit event")
+    print("PASS synthetic admin login, settings/dashboard/export/audit and unauthorized rejection", flush=True)
 
 
 def verify_quiz(api, path):
+    api.json("/auth/me", expected=401)
     headers, registered = api.json("/auth/register", {
         "nickname": "Isolated image learner", "password": "image-test-password-only-123",
         "class_level": "B4",
     })
+    require("access_token" not in registered and "token" not in registered,
+            "Player registration must not expose its JWT in the response body")
     cookie = SimpleCookie()
     cookie.load(headers.get("set-cookie", ""))
     require("kwizbox_access" in cookie, "Registration did not issue a session cookie")
     session = cookie["kwizbox_access"]
-    require(session["httponly"] and session["secure"] and session["max-age"] == "2592000",
+    require(session["httponly"] and session["secure"] and session["max-age"] == "2592000"
+            and session["samesite"].lower() == "strict" and session["path"] == "/",
             "Image cookie flags/default lifetime do not match the runtime contract")
     # An HTTP client supplies the test cookie explicitly; browser behavior is
     # exercised by frontend/tests/e2e-rust-gameplay.mjs, not this Docker smoke.
     api.cookie = f"kwizbox_access={session.value}"
     user_id = registered["user"]["id"]
+    _, profile = api.json("/auth/me")
+    require(profile["id"] == user_id and profile["nickname"] == "Isolated image learner",
+            "Player cookie alone did not authenticate its account")
+    for admin_path in ADMIN_PATHS:
+        api.json(admin_path, expected=401)
+    api.json("/admin/settings", expected=401, token=session.value)
     headers, questions = api.json("/quiz/pack", {
         "class_level": "B4", "subject": "Mathematics", "count": 3,
     })
@@ -312,6 +425,77 @@ def verify_maintenance(container, directory, committed):
     print("PASS runtime helper backup, verify, restore and overwrite refusal on isolated paths", flush=True)
 
 
+@contextmanager
+def running_image(image, directory):
+    # Keep the unique name before create: a timed-out create may still have
+    # succeeded in Docker. Cleanup must also cover that uncertain outcome.
+    name = f"kwizbox-image-verify-{uuid.uuid4().hex}"
+    try:
+        container = docker(
+            "create", "--pull=never", "--name", name,
+            "--label", "kwizbox.disposable-image-test=true",
+            "--publish", "127.0.0.1::8080",
+            "--mount", f"type=bind,src={directory},dst=/data",
+            "--env", f"JWT_SECRET={secrets.token_hex(32)}",
+            "--env", f"DATABASE_URL={DATABASE_URL}",
+            "--env", "ENABLE_FOREIGN_KEYS=true",
+            "--env", f"ALLOWED_ORIGINS={ORIGIN}",
+            "--env", "RUST_LOG=warn", image,
+        ).stdout.strip()
+        require(re.fullmatch(r"[a-f0-9]{64}", container), "Docker did not return a container ID")
+        docker("start", container)
+        address = docker("port", container, "8080/tcp").stdout.strip()
+        require(re.fullmatch(r"127\.0\.0\.1:\d+", address), "Image port was not bound to loopback")
+        api = LocalApi(f"http://{address}")
+        wait_for_health(api, container)
+        _, ready = api.json("/ready")
+        require(ready == {"status": "ready", "service": "KwizBox"}, "Image database is not ready")
+        yield container, api
+    except BaseException:
+        try:
+            logs = docker("logs", "--tail", "100", name, check=False, timeout=10)
+            print((logs.stdout + logs.stderr)[-8000:], flush=True)
+        except (OSError, subprocess.SubprocessError):
+            print("Could not retrieve disposable image logs", file=sys.stderr)
+        raise
+    finally:
+        primary_failure = sys.exc_info()[1]
+        try:
+            removed = docker("rm", "--force", "--volumes", name, check=False, timeout=30)
+            absent = "No such container" in removed.stderr or "No such object" in removed.stderr
+            require(removed.returncode == 0 or absent, "Could not remove disposable image container")
+        except (AssertionError, OSError, subprocess.SubprocessError):
+            if primary_failure is None:
+                raise
+            # Preserve the original test failure while making incomplete
+            # cleanup visible. This path never hides a successful test result.
+            print(f"Cleanup failed for disposable container {name}", file=sys.stderr)
+
+
+def verify_empty_volume(image, directory, legacy_tables):
+    require(not any(directory.iterdir()), "Empty-volume test must start without a database")
+    with running_image(image, directory) as (_, api):
+        database = directory / "trivia.db"
+        rows = snapshot(database)
+        application_tables = set(legacy_tables) | {"quiz_attempts"}
+        require(set(rows) == application_tables | {"_sqlx_migrations"},
+                "Fresh image startup did not install the current complete schema")
+        require(all(not rows[table] for table in application_tables),
+                "Schema-only startup unexpectedly created application data")
+        with read_database(database) as connection:
+            require(connection.execute("PRAGMA integrity_check").fetchall() == [("ok",)],
+                    "Fresh database failed its integrity check")
+            require(connection.execute("PRAGMA foreign_key_check").fetchall() == [],
+                    "Fresh schema contains invalid foreign keys")
+            require(connection.execute("SELECT version,success FROM _sqlx_migrations ORDER BY version")
+                    .fetchall() == [(1, 1), (2, 1)], "Fresh migrations are incomplete")
+        _, ready = api.json("/ready")
+        require(ready == {"status": "ready", "service": "KwizBox"},
+                "Empty schema is not ready")
+    print("PASS empty-volume schema/readiness: zero questions/admins; content bootstrap is not certified",
+          flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True, help="Already-built local Docker image reference")
@@ -323,35 +507,18 @@ def main():
     require(endpoint.startswith(("unix://", "npipe://")), "Remote Docker endpoints are not allowed")
     image = json.loads(docker("image", "inspect", arguments.image).stdout)[0]["Id"]
     print(f"Testing locally built image {image}", flush=True)
-    container = None
     with tempfile.TemporaryDirectory(prefix="kwizbox-image-verify-") as temporary:
         directory = Path(temporary).resolve()
-        database = directory / "trivia.db"
+        legacy_directory = directory / "legacy"
+        legacy_directory.mkdir()
+        database = legacy_directory / "trivia.db"
         original = create_legacy_fixture(database)
-        try:
-            container = docker(
-                "create", "--pull=never", "--name", f"kwizbox-image-verify-{uuid.uuid4().hex}",
-                "--label", "kwizbox.disposable-image-test=true",
-                "--publish", "127.0.0.1::8080",
-                "--mount", f"type=bind,src={directory},dst=/data",
-                "--env", "JWT_SECRET=isolated-docker-image-verification-key",
-                "--env", f"DATABASE_URL={DATABASE_URL}",
-                "--env", "ENABLE_FOREIGN_KEYS=true",
-                "--env", f"ALLOWED_ORIGINS={ORIGIN}",
-                "--env", "RUST_LOG=warn", image,
-            ).stdout.strip()
-            require(re.fullmatch(r"[a-f0-9]{64}", container), "Docker did not return a container ID")
-            docker("start", container)
-            address = docker("port", container, "8080/tcp").stdout.strip()
-            require(re.fullmatch(r"127\.0\.0\.1:\d+", address), "Image port was not bound to loopback")
-            api = LocalApi(f"http://{address}")
-            wait_for_health(api, container)
-            _, ready = api.json("/ready")
-            require(ready["status"] == "ready", "Image database is not ready")
+        with running_image(image, legacy_directory) as (container, api):
             verify_migration(database, original)
             verify_frontend(api)
+            verify_admin(api)
             payload, saved, committed = verify_quiz(api, database)
-            verify_maintenance(container, directory, committed)
+            verify_maintenance(container, legacy_directory, committed)
             docker("restart", "--time", "5", container)
             address = docker("port", container, "8080/tcp").stdout.strip()
             restarted_api = LocalApi(f"http://{address}")
@@ -361,16 +528,10 @@ def main():
             require(retried == saved and snapshot(database) == committed,
                     "Completed retry or database rows changed after image restart")
             print("PASS restart preserves the completed result and once-only credit", flush=True)
-            print("PASS all isolated Rust image checks", flush=True)
-        except Exception:
-            if container:
-                logs = docker("logs", "--tail", "100", container, check=False)
-                print((logs.stdout + logs.stderr)[-8000:], flush=True)
-            raise
-        finally:
-            if container:
-                removed = docker("rm", "--force", "--volumes", container, check=False)
-                require(removed.returncode == 0, f"Could not remove disposable container {container}")
+        fresh_directory = directory / "fresh"
+        fresh_directory.mkdir()
+        verify_empty_volume(image, fresh_directory, original)
+    print("PASS all isolated Rust image checks", flush=True)
 
 
 if __name__ == "__main__":

@@ -30,6 +30,19 @@ across 16 subjects. Built foundation-first: backend + question bank verified bef
 > [current status](PROJECT_STATUS.md), [bug tracker](docs/05-testing/BUG_TRACKER.md)
 > and [executed tests](docs/05-testing/TEST_RESULTS.md).
 
+## CI and security validation
+
+The current [CI workflow](.github/workflows/ci.yml) preserves the real Rust,
+browser and container checks and adds Python regressions, Python/Rust contract
+comparisons, dependency audits, workflow lint and an aggregate
+`kwizbox-ci-required` check. See the
+[implemented CI guide](docs/05-testing/RUST_CI_IMPLEMENTATION.md) and
+[executed evidence](docs/05-testing/TEST_RESULTS.md). Local mutating smoke tests
+accept disposable loopback services only. These newer changes are tracked in
+[PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) and are **not yet deployed**.
+The live v10 release above serves source `8fe10643`; its completed backup,
+deployment and acceptance evidence is separate from the PR #5 candidate.
+
 ## Project organization & documentation map
 
 Start with **`AGENTS.md`** — it defines how work is done here (read-first protocol,

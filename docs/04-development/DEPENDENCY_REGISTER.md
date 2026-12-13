@@ -3,6 +3,79 @@
 > Part of `docs/04-development/`. Why each dependency exists, and the rules
 > for changing them. Versions from the lockstep files 2026-11-10.
 
+## Current security maintenance — 2026-12-13
+
+The following versions supersede the historical November tables below.
+Application/runtime contracts remain subject to the actual regression gates in
+[TEST_RESULTS](../05-testing/TEST_RESULTS.md) and
+[ADR-009](../07-project-history/decisions/ADR-009-rust-ci-security-gates.md).
+
+| Component | Current version / decision | Reason and compatibility check |
+|---|---|---|
+| Node | 24 in CI and Docker; package minimum 22.12 | Supported tooling runtime; existing React 18 application retained. |
+| Rust | 1.100.1, existing Cargo.lock unchanged | Cargo audit reports zero advisories against the current lock; fmt/Clippy/routes/build remain required. |
+| FastAPI / Starlette | 0.135.4 / 1.3.1 | Compatible patched HTTP stack; full Python tests, cookie smoke and differential HTTP tests. |
+| AnyIO | **4.16.0 directly pinned** | Already resolved by the patched HTTP stack; now an explicit application dependency for bounded, shielded duel-disconnect notifications. BUG-062 regressions verify cancellation propagation and a finite stalled-peer cleanup deadline; all 21 Python tests pass locally, with the hosted rerun pending. |
+| PyJWT | 2.15.1 with crypto extra | Replaces python-jose/ecdsa; explicit algorithm allowlist and HS256 claims retained. Python/Rust user and admin JWTs accepted in both directions. |
+| python-multipart | 0.0.34 | Patched multipart parser; Python regression coverage retained. |
+| passlib / bcrypt | 1.7.4 / **4.0.1 unchanged** | Preserve existing stored bcrypt hashes and the documented compatibility pair. |
+| httpx / pytest | 0.28.1 / 9.2.0 | Explicit development/test pins for clean-checkout Python regressions. |
+| react / react-dom | Existing React 18 versions/ranges retained | No React major migration. |
+| react-router-dom | 7.18.7 | Security update; retain declarative routes and existing UI/browser acceptance tests. |
+| Vite / React plugin | 6.4.6 / 4.7.0 | Patched compatible tooling; same-origin build and existing browser target behavior retained. |
+| vite-plugin-pwa | Removed unused import/dependency | Plugin was already disabled. Backend recovery worker unchanged; BUG-035 remains open. |
+| Capacitor CLI | **6.2.2 pinned** | Retain the existing native project. Apply checked-in import adapter through patch-package. |
+| Capacitor core / android | Existing 6.2.2 range retained | No SDK/Gradle/native project migration or physical-device certification. |
+| tar beneath Capacitor CLI | **8.0.2 scoped override** | CLI's old CommonJS default-import adapter is incompatible with tar 8; one-line patch, actual Android/Cordova template extraction tests. |
+| glob beneath CLI's rimraf | **15.0.3 scoped override** | Retain rimraf API. Verify literal paths including braces, sync glob deletion and async glob deletion in temporary directories. |
+| patch-package | **8.0.1** | Reviewed patch applied by `postinstall: patch-package --error-on-fail`. Both Dockerfiles copy patches before `npm ci`. |
+| Gitleaks | 8.30.1, archive SHA-256 pinned | Redacted full reachable-history scan. |
+| Actionlint | 1.7.12, archive SHA-256 pinned | Workflow syntax, expression and shell validation. |
+| cargo-audit / pip-audit | 0.23.0 / 2.10.1 | Current advisories for Rust lockfile and resolved Python runtime/test dependencies. |
+| GitHub Actions | checkout 7.0.1, setup-node 7.2.0, setup-python 7.1.0, upload-artifact 7.0.2; full observed commit SHAs | Each action declares the native Node 24 runtime. Existing used inputs and archive upload behavior retained; hosted runners meet the 2.327.1 minimum. No persisted checkout credentials; workflow token has contents-read only. |
+
+Baseline npm audit reported **17 affected package entries** (2 critical,
+6 high, 8 moderate and 1 low). The final tree reports **zero** at every severity,
+including development dependencies. Python initially reported advisory entries
+in four packages (the feed included duplicate entries); the final strict scan
+reports zero vulnerable packages. Rust's unchanged 242 locked dependencies
+also scan clean. These are dated advisory results, not a guarantee against
+unknown vulnerabilities. Keep future audit failures visible.
+
+The tar/glob adapters are intentionally scoped to Capacitor CLI. Do not replace
+them with global overrides or silently remove the regression tests. Remove the
+patch/overrides after a separately validated native-stack update no longer
+requires them. A normal install must apply the patch; the npm audit job can
+disable lifecycle scripts because it resolves/scans dependency versions only,
+while the build and frontend test jobs verify the actual patched behavior.
+
+### Python cancellation follow-up (BUG-062)
+
+[Hosted run 49109939735](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109939735)
+exposed a hang in the Python WebSocket regression suite after nine other jobs
+had passed. The earlier successful 19-test run does not establish that teardown
+was race-free. Starlette's TestClient closes a socket and cancels its AnyIO
+scope; the existing awaited departure broadcast can then be cancelled before
+the surviving peer receives the event it is waiting for.
+
+The focused repair in `backend/src/routes/duel.py` removes the room member
+synchronously, shields only the awaited departure/presence notifications for
+at most one second, and allows the original cancellation to propagate. AnyIO
+4.16.0 is pinned directly because application code now imports its timeout
+scope; this records the already-installed version rather than changing the
+resolved async runtime. Existing tests remain, with deterministic cancelled
+disconnect and nonresponsive-peer cases added. Both new tests fail against the
+original code (2 failed in 0.96 seconds) and pass with the fix (2 passed in
+0.88 seconds). The full suite passes locally on Python 3.12.16 with the exact
+workflow pytest command (21 passed in 2.83 seconds). The hosted rerun remains
+pending; see [TEST_RESULTS](../05-testing/TEST_RESULTS.md) for executed evidence.
+The approach follows AnyIO's
+[cancellation and bounded-finalization guidance](https://anyio.readthedocs.io/en/stable/cancellation.html).
+This Python parity/rollback repair is separate from the already-deployed Rust
+v10 image; no additional production release is implied.
+
+## Historical register — 2026-11-10
+
 ## Backend — `backend/requirements.txt` (Python)
 
 | Dependency | Version | Why it exists | Change rule |

@@ -75,6 +75,23 @@
 - Correct Fly authentication and target-app access had already been verified; another sign-in or deployment approval is not required. The blocking issue is the authorized execution path. A plugin search did not return a relevant Fly.io integration. No network-policy bypass was attempted.
 - Recorded the precise release identity, captured v9 baseline, backup/restore prerequisites, prepared deployment command and paired rollback image in `docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md`. Updated current status and append-only test evidence so maintainers can distinguish merged fixes, tested artifacts and unfinished production work.
 
+## 2026-12-13 — apply the CI implementation and repair dependency findings
+
+- Owner clarified: “I mean use what you write to fix everything.” Retrieved the delivered package, cloned current GitHub source and reconciled it against main `0cbcef288d784fcad2044809e3719dbeeeee8c22` on `fix/rust-ci-hardening-2026-12-13`.
+- Preserved the already-merged gameplay/attempt repairs, current Rust/browser gates and actual-image export. Added differential, full Python regressions, three ecosystem audits, Actionlint and an always-run aggregate; pinned actions/scanner artifacts and moved build tooling to Node24.
+- Implemented cookie parsing/diagnostic/loopback fixes, strict populated differential contracts and robust disposable process cleanup. Expanded image verification with admin/auth/media/security/fresh-schema tests without introducing production seed or data access.
+- Repaired published dependency findings with compatible patched Python/frontend packages, PyJWT, scoped tested Capacitor CLI adapters and removal of the unused PWA dependency. No Android native-source migration, production content change or service-worker feature was introduced.
+- Independent review checked the workflow and shared-contract harness. Actual Python/Rust HTTP/token/scoring, native image-verifier assertions, failure-path tests and advisory scans were executed; detailed commands and final broader validation are recorded in TEST_RESULTS.
+- Updated the CI guide, ADR-009, dependency register, bug tracker, project status/handoff and release-verification instructions. Historical test evidence and prior release checkpoint remain intact.
+- Production deployment remains separate and blocked by the recorded Fly Machines API execution policy. No production backup, rollout, question synchronization or policy workaround was attempted.
+
+## 2026-12-13 — published CI repair and hosted validation
+
+- Published the locally tested Git tree as PR #5, head `6ba7885fe91f86f0622f9462565ba357133d7e1e`; verified uploaded and local tree identities match. GitHub performs the full browser/container checks unavailable in this workspace.
+- First run 49109102549 passed frontend browser journeys, Python regressions/smoke, the repaired differential, all ecosystem audits, secret scanning and actual production-image verification/export. It failed hosted ShellCheck, so it is not a passing pipeline.
+- Corrected empty-variable and export/command-substitution warnings without suppressions. Made ShellCheck presence mandatory and upgraded the four full-SHA-pinned actions to verified native Node 24 versions; the application build runtime was already Node 24.
+- Appended actual evidence and updated status/handoff. Final acceptance requires all checks on the follow-up candidate. The prior production release checkpoint remains unchanged; no Fly access or production data operation was attempted.
+
 
 ## 2026-12-13 — live v10 deployment and documentation completion
 
@@ -86,3 +103,16 @@
 - All 15 public HTTP acceptance checks passed. A live QA guest completed nine questions for 297 points and 9/9 correct; Summary reload, share/Close, guest-signup navigation, Profile/2D fallback and logout through reload passed. One QA guest and its result remain; no registered account was created.
 - Updated the current release record, runbook, bug tracker, test evidence, changelog, README, status, handoff and process memory. Earlier blocked/pending log entries remain historical. BUG-035 remains open; minor wording follow-ups BUG-057/058 were documented separately. Physical-device acceptance and question-bank content synchronization were not performed.
 - Complete recovery and bounded acceptance evidence: `docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md`. Preserve newer production writes if any future rollback is needed; the retained snapshot is not permission to overwrite later user data.
+
+## 2026-12-13 — preserve the concurrent v10 release record
+
+- Main advanced to `a3b854267dd51b0c4f79944f0e3ad287829a8845` while PR #5 ran. That documentation-only commit records the separately completed v10 deployment from `8fe10643`, real backup/data preservation and public acceptance. It supersedes the blocked-release status visible when this CI session started.
+- Merged the new main history into the CI branch, preserving the complete release checkpoint and both append-only evidence streams. Corrected current status text and kept the new CI/dependency candidate distinct from v10. No production operation was performed during this CI reconciliation.
+- Preserved the release's BUG-057/058 UI wording entries and assigned the CI findings BUG-059/060/061 to remove duplicate IDs. The full pipeline must validate the reconciled head before merge; production source and application code on the incoming main commit were unchanged.
+
+## 2026-12-13 — fix the Python cancellation race exposed by the new gate
+
+- Run 49109939735 passed nine independent jobs, including the corrected hosted lint, all dependency audits, full Rust/browser checks and actual image verification. Python pytest stalled; its earlier run had completed in 2.05 seconds. No full-pipeline pass or merge was claimed.
+- A bounded local probe reproduced a cancelled duel departure broadcast and a surviving socket blocked waiting for it. Added two deterministic regression cases; both failed against old code and both passed after the fix. The complete suite passed 21/21 in 2.83 seconds using the exact new CI timeout/diagnostic invocation.
+- BUG-062 shields only final left/presence notifications with a one-second deadline after synchronous room removal, and preserves cancellation propagation. Declared already-resolved AnyIO 4.16.0 directly. Independent review found no blocker.
+- Added verbose pytest names, a 30-second faulthandler dump and a 120-second process deadline with 10-second kill grace. No test was skipped, retried or weakened to obtain success. The updated candidate still requires every GitHub job before merge; production remains the separately recorded v10 release.

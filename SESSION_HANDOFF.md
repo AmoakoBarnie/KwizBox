@@ -2,13 +2,28 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (v10 deployed; database preservation, 15 public GET checks and scoped live guest acceptance passed)
+> Last updated: 2026-12-13 (v10 deployed and verified; PR #5 CI/security implementation, newer changes not deployed)
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
-## Latest session — 2026-12-13: next repair batch
+## Latest CI/security session — 2026-12-13
+
+- Owner instruction: “I mean use what you write to fix everything.” Implement the earlier CI proposal against current source, rather than returning another archive.
+- Starting main was `0cbcef288d784fcad2044809e3719dbeeeee8c22`; working branch is `fix/rust-ci-hardening-2026-12-13`. The old package targeted `ae0c9aa` and must not overwrite the newer PR #4 coverage or restore an unused production-seed COPY.
+- Repository implementation is [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5). Local Rust validation completed with 169 tests passed, 0 failed/ignored, and both binary builds. The first hosted run passed the browser and actual-image checks and all dependency scans, but failed ShellCheck. The follow-up fixes those shell statements, explicitly requires ShellCheck and updates all four pinned Actions to native Node 24 versions. Use the latest PR checks for final acceptance; do not treat the initial run as fully passing.
+- The second hosted run passed nine independent jobs but stalled in Python pytest. A bounded scheduling probe reproduced cancellation dropping a duel departure notification. BUG-062 repairs awaited finalization with a one-second shielded deadline after synchronous state removal and retains cancellation propagation. New deterministic cancellation/stalled-peer tests supplement the original suite. CI prints test names, dumps stacks after 30 seconds and fails a test process exceeding 120 seconds (10-second kill grace); the stalled run is not a pass.
+- Current workflow preserves frontend helpers/browser journeys, Rust routes/built-app browser integration, actual-image verification/export and Python smoke. New jobs cover shared-contract differential checks, Python regressions, all three dependency ecosystems, Actionlint and an always-run aggregate. Actions/scanner artifacts are pinned; builds use Node 24.
+- Node auth smoke now parses cookies correctly, bounds rate probes, omits JWT fields/credential diagnostics and refuses non-loopback URLs. Historical public smoke commands were corrected; do not run account-creating/rate-exhausting tests against the live site.
+- The differential harness uses the real Rust attempt capability and issued order, verifies known grade/account totals, rejects matching error responses and checks Python/Rust user/admin HS256 credentials in both directions. It preserves intentionally different replay/ownership semantics.
+- Python uses PyJWT instead of jose/ecdsa; the bcrypt 4.0.1 pair remains. Frontend security updates retain React 18 and the Capacitor 6 native project. The CLI's scoped tar/glob overrides and import patch have extraction/cleanup tests; copy `frontend/patches` before Docker's `npm ci`. The unused PWA plugin dependency/import is removed without enabling a worker.
+- Image verification now includes actual admin success/denial, exact cookie/media/manifest/security contracts and an independent empty-volume schema test. That test explicitly does not certify question-bank/admin provisioning.
+- [ADR-009](docs/07-project-history/decisions/ADR-009-rust-ci-security-gates.md) records these decisions; [CI guide](docs/05-testing/RUST_CI_IMPLEMENTATION.md), [dependency register](docs/04-development/DEPENDENCY_REGISTER.md) and [TEST_RESULTS](docs/05-testing/TEST_RESULTS.md) record commands, versions and actual evidence. Read the final GitHub checks for the exact candidate commit before release.
+- The execution workspace can now clone/build/test the source, unlike the old package-authoring environment. Docker and a usable local Chromium remain unavailable; their actual acceptance runs belong to GitHub Actions. Local Rust test linking initially exhausted scratch disk; only reproducible target output was cleaned and local test debuginfo disabled for the rerun. No source tests were skipped.
+- Production is already **v10 from source `8fe10643`**, deployed in the separate authorized release session with health passing at **12:14:18 UTC on December 13**. Normal Fly access resolved the earlier Machines API block without a workaround; the production backup, restore rehearsal and scoped live acceptance are complete and preserved below. **PR #5's newer CI/dependency changes are not yet deployed.** This CI session performed no production database operation or rollout. Keep the tested PR candidate separate from the currently serving v10 image.
+
+## Production release session — 2026-12-13: v10 deployed and verified
 
 - Subsequent owner instruction: **“Apply to the live site. No mistakes”**. PR #4 was merged as `6e0817920f2b367bcde05e7a15cf7a4f5a589564`, and the authorized coordinated release is now deployed as **v10** on `kwizbox-gh`. The initial account mismatch was resolved; no new sign-in was needed. The same `jnb` Machine `867653ce026d28` and `/data` volume `vol_vp20l98md2w9mqw4` remain in use.
 - **Current release checkpoint:** [RELEASE_CHECKPOINT_2026-12-13.md](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md). The earlier workspace block on `https://api.machines.dev:443` was followed by successful normal Fly CLI/API access, without override, proxy or bypass. A real production backup and local restore rehearsal passed before rollout. The deploy command exited 0, release v10 is complete, and its health check was passing at **12:14:18 UTC** on December 13.

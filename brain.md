@@ -75,6 +75,34 @@ remaining gates are in the
 - Production preflight remains incomplete. **No production database backup was created, no production restore rehearsal or migration was performed, and no live rollout occurred.** The serving image was not changed by this release attempt; the last recorded live release remains v9. The CI backup/restore evidence concerns disposable data only.
 - Resume from the recorded immutable Fly image only when the execution environment permits the required Machines API access. Recheck the live target and complete a consistent production backup plus restore rehearsal into a new destination before rollout. Preserve the original backup and newer user writes; `maintenance_mode` still does not stop Rust gameplay writes.
 
+## 2026-12-13 — applying the CI package to newer source
+
+- Rechecked main before applying the old package: `0cbcef2` already included PR #4, the date-relative Rust fixture fixes and the real image verifier/artifact export. Preserve these; the older replacement workflow would delete coverage and incorrectly require an unused seed.
+- A useful differential test must require expected status and populated known content, not only equality. Extra output keys, empty manifests and matching server errors must fail. Respect ADR-007: keep issued order/capability, and compare deterministic scoring only where contracts remain shared.
+- The direct HTTP smoke creates accounts and intentionally exhausts rate limits. It now refuses public targets. Browser cookie behavior remains a separate actual-browser gate.
+- Node cookie parsing must take only the first name=value pair from each separate Set-Cookie header. Expires commas and attributes are not credentials. Never include cookie/JWT values in assertion diagnostics.
+- The repaired Python JWT implementation is PyJWT; both user and admin tokens were accepted between Python and Rust in both directions using synthetic fixture accounts. Keep explicit algorithm allowlisting and the bcrypt 4.0.1 compatibility pair.
+- Capacitor6's template loader uses a CommonJS default import incompatible with patched tar8. A scoped tar override alone breaks template extraction. A version-pinned one-line adapter, fail-on-error postinstall and actual bundled-template tests make that dependency change explicit.
+- Docker must COPY frontend/patches before npm ci; copying them with the rest of the app afterwards is too late, and patch-package can otherwise see no patches. The scoped glob override keeps the CLI's rimraf API and has actual temporary-file deletion tests.
+- Removing an unused PWA build dependency does not enable offline cold-start: the plugin was already disabled. Preserve the backend recovery-worker contract and BUG-035.
+- Advisory outcomes are dated evidence. Current Rust/npm/Python scans are clean, but future feeds can change. Do not suppress findings or turn network/scanner failures into passes.
+- Full Actions success and a verified image artifact still do not prove production deployment. The existing Fly Machines API policy block is independent; no workaround or production database operation belongs in this CI task.
+
+## 2026-12-13 — hosted workflow validation
+
+- Local Actionlint without ShellCheck only established workflow/expression
+  validity. Hosted shell validation caught SC1007/SC2155; fix the syntax rather
+  than suppressing warnings, and require ShellCheck explicitly so missing
+  tooling cannot silently reduce coverage.
+- The Node version installed for application builds does not change an
+  Action's embedded runtime. The current SHA-pinned checkout/setup-node/
+  setup-python/upload-artifact versions each declare Node 24 themselves.
+- PR image artifacts identify GitHub's test-merge SHA, which differs from the
+  branch head. Preserve both identities. An image job can export successfully
+  while another required check fails; the aggregate must pass before treating
+  that artifact as releasable. PR #5 contains the current implementation and
+  hosted evidence; it does not establish a production deployment.
+
 ## 2026-12-13 — v10 deployed with verified data preservation
 
 This dated entry supersedes the unfinished-release state in the preceding
@@ -116,3 +144,33 @@ score correctly use nine. BUG-058 is Settings showing “JHS B4” for a B4
 primary-class guest. Their source is the chooser footer and Settings class
 prefix. They are not data/scoring failures, and no app change or additional
 release for them was begun as part of this completed deployment.
+
+## 2026-12-13 — reconcile the concurrent verified deployment record
+
+- Main advanced concurrently to `a3b854267dd51b0c4f79944f0e3ad287829a8845`,
+  recording the separately completed v10 release, production backup/restore,
+  data preservation and live acceptance. Both that evidence and the CI repair
+  entries above are preserved. The older CI entries used the previous checkout's
+  blocked-release status; the completed release record supersedes that status.
+- V10's deployed source remains `8fe1064302f3d73d38a2dc3660382afed07776da`.
+  PR #5's new dependency/workflow changes are a later candidate, not part of that
+  deployed image. Do not attribute the separate release's production operations
+  to the CI tests, which use only disposable data.
+- The concurrent release allocated BUG-057/058 to two open UI wording issues.
+  Preserve those IDs; CI cookie, differential and dependency findings use
+  BUG-059/060/061 respectively after reconciliation.
+
+## 2026-12-13 — Python WebSocket cancellation discovered by CI
+
+- A previous passing run does not establish that asynchronous teardown is
+  race-free. The retained Python duel suite later stalled; a bounded scheduling
+  probe reproduced cancellation interrupting departure notifications while a
+  surviving socket waited. The captured stack was local, not a hosted trace.
+- AnyIO cancellation is applied at each await. Remove room state synchronously,
+  shield only final peer notifications with a finite one-second budget, and
+  propagate cancellation afterwards. An unbounded shield could trade lost
+  notifications for an unbounded shutdown, so both behaviors have regressions.
+- Both new cases failed before the application fix and passed afterwards;
+  all original tests remain and the complete Python suite is now 21/21 locally.
+  CI prints test names, dumps stacks after 30 seconds and enforces a process
+  deadline. A timeout remains a failed required job; do not turn it into a pass.
