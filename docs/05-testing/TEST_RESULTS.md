@@ -1145,3 +1145,42 @@ diff check passed locally; complete hosted acceptance of the follow-up remains
 pending. Require the full pipeline, including no-pack recovery and the
 previously unreached migration scenario, on the next exact candidate before
 accepting BUG-035.
+
+## 2026-12-13 — BUG-035 second hosted failure; migration protocol correction
+
+[Run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183)
+tested head `3a61b2b6378cc9b10744d0142d9a4b7649173add` (head tree
+`818e5fda54fe026334b8e7e0e1e8c5922b8d95e4`) through GitHub test merge
+`081867d21569530c559496f8d340947a249c281a`. The run **failed**: nine other
+independent jobs succeeded, while the Rust job failed in the new offline
+browser step and the required aggregate failed. The first failure and original
+local environment limits above remain historical evidence.
+
+- Rust all-targets again passed **173 tests, 0 ignored**, with format/Clippy
+  passing. Existing built frontend/real Rust browser scenarios passed **4/4**.
+- Frontend helpers passed **42**, AuthProvider race cases **7/7**, and the
+  existing frontend suites passed. The actual-image and all dependency/security
+  jobs succeeded; their success does not override the failed aggregate.
+- The offline suite passed install/repair, true offline process restart,
+  local practice/media preservation, sensitive-path isolation, real cookie
+  revalidation/revocation, official scoring, and waiting-update checks.
+- **The no-pack correction passed its unchanged assertion.** The preceding
+  `/play` versus `/choose-quiz` defect is no longer the observed blocker.
+- **Legacy migration failed** at the first offline `page.goto('/choose-quiz')`
+  after closing/reopening the browser, with `net::ERR_FAILED` at test line 476.
+  The final **9/9** suite summary was not reached and is not claimed.
+
+The migration test had waited for the new worker's `waiting.state` to become
+`installed`; it had not checked the active worker's version or full shell
+readiness. It captured no lifecycle inventory at failure, so the precise
+runtime cause is **unproven**. Existing runtime copy already instructs users to
+reopen while connected; offline availability is promised only at ready.
+
+The follow-up corrects the acceptance protocol and adds diagnostics: verify
+waiting/not-ready guidance, fully close and reopen online, assert the new active
+version, no waiting worker, every precache entry, ready state and scoped cleanup,
+then **fully close again** and navigate offline, requiring a service-worker
+response and preserved practice. This retains the strict offline cold-start
+check. Runtime code is unchanged for this follow-up. A complete hosted rerun is
+pending; no complete-pipeline, physical-device, merge or deployment success is
+claimed. Production v10 is unchanged.

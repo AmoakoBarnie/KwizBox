@@ -29,6 +29,49 @@ const contexts = new Set()
 let server
 let serverLog = ''
 let base
+let diagnosticState
+let phase = 'initial setup'
+
+async function diagnosticValue(operation) {
+  let timer
+  try {
+    return await Promise.race([
+      operation,
+      new Promise(resolve => { timer = setTimeout(() => resolve({ error: 'Diagnostic timed out after 2 seconds' }), 2000) }),
+    ])
+  } catch (error) {
+    return { error: error.message }
+  } finally { clearTimeout(timer) }
+}
+
+async function lifecycleDiagnostics(state) {
+  if (!state) return { phase, note: 'Browser context was not created' }
+  // State and cache names only: never include cookies, tokens, account data or
+  // cached response bodies in a failed CI job's diagnostics.
+  const page = await diagnosticValue(state.page.evaluate(async () => {
+    const workerInfo = worker => worker ? { scriptURL: worker.scriptURL, state: worker.state } : null
+    return {
+      url: location.href, online: navigator.onLine,
+      controller: workerInfo(navigator.serviceWorker?.controller),
+      registrations: (await navigator.serviceWorker.getRegistrations()).map(registration => ({
+        scope: registration.scope, active: workerInfo(registration.active),
+        waiting: workerInfo(registration.waiting), installing: workerInfo(registration.installing),
+      })),
+      cacheNames: await caches.keys(),
+    }
+  }))
+  const workers = await Promise.all(state.context.serviceWorkers().map(worker =>
+    diagnosticValue(worker.evaluate(async () => ({
+      scriptURL: self.location.href, scope: self.registration.scope,
+      version: typeof VERSION === 'string' ? VERSION : 'legacy/other',
+      active: self.registration.active?.state || null,
+      waiting: self.registration.waiting?.state || null,
+      installing: self.registration.installing?.state || null,
+      cacheNames: await caches.keys(),
+    }))))
+  )
+  return { phase, profile: state.profile, page, workers }
+}
 
 function databaseCommand(script, args = [], input = '') {
   const result = spawnSync(process.env.PYTHON || 'python3', ['-c', script, database, ...args], {
@@ -85,7 +128,8 @@ async function openProfile(name, offline = false) {
       window.__offlineTestCsp.push(`${event.effectiveDirective}: ${event.blockedURI}`)
     })
   })
-  return { context, page, requests, sockets, errors, externalRequests }
+  diagnosticState = { context, page, requests, sockets, errors, externalRequests, profile: name }
+  return diagnosticState
 }
 
 async function installed(page) {
@@ -102,6 +146,22 @@ async function cachesOn(page) {
       inventory[name] = (await (await caches.open(name)).keys()).map(request => new URL(request.url).pathname)
     }
     return inventory
+  })
+}
+
+async function activeShellStatus(page) {
+  return page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration('/')
+    if (!registration?.active) return { active: null }
+    const reply = await new Promise(resolve => {
+      const channel = new MessageChannel()
+      const finish = value => { clearTimeout(timeout); channel.port1.close(); resolve(value) }
+      const timeout = setTimeout(() => finish({ error: 'Active worker did not confirm readiness' }), 2000)
+      channel.port1.onmessage = event => finish(event.data)
+      registration.active.postMessage({ type: 'KWIZBOX_SHELL_STATUS' }, [channel.port2])
+    })
+    return { active: registration.active.state, waiting: registration.waiting?.state || null,
+      installing: registration.installing?.state || null, reply }
   })
 }
 
@@ -251,6 +311,7 @@ db.close()
   await heldAuth.abort('failed')
   await page.unroute(`${base}/auth/me`, holdAuth)
   await noBrowserFailures(state)
+  console.log('PASS saved practice ignores pending auth and mixed challenge parameters without duel or official quiz traffic')
   // Close every page AND the browser process. This is not an offline SPA click.
   await context.close()
 
@@ -445,12 +506,13 @@ db.close()
   // Reproduce migration from the old network-only /sw.js while keeping a
   // second scope and unrelated Workbox data. Application startup must update
   // the root registration instead of unregistering every worker on the origin.
+  phase = 'legacy worker setup'
   const legacyWorker = "self.addEventListener('fetch', event => event.respondWith(fetch(event.request)))\n"
   await writeFile(join(dist, 'sw.js'), legacyWorker)
   await writeFile(join(dist, 'secondary-worker.js'), "self.addEventListener('fetch', () => {})\n")
   state = await openProfile('legacy-worker')
   ;({ context, page } = state)
-  await page.goto(base)
+  await page.goto(`${base}/choose-quiz`)
   await installed(page)
   await page.reload()
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
@@ -465,12 +527,42 @@ db.close()
   }, base)
   await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration('/unrelated/'))?.active?.state === 'activated')
   await writeFile(join(dist, 'sw.js'), originalWorker)
+  phase = 'legacy update waiting for old clients to close'
   const legacyUrl = page.url()
   await page.evaluate(async () => (await navigator.serviceWorker.getRegistration('/')).update())
   await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration('/'))?.waiting?.state === 'installed', undefined, { timeout: 30000 })
+  await expect(page.locator('[data-offline-shell="waiting"]')).toContainText('reopen while connected')
+  await expect(page.locator('[data-offline-shell="ready"]')).toHaveCount(0)
   assert.equal(page.url(), legacyUrl)
   assert.ok((await cachesOn(page))[`workbox-precache-v2-${base}/`], 'Do not remove the old precache before replacement activation')
+  console.log('Legacy migration before closing:', JSON.stringify(await lifecycleDiagnostics(state)))
   await context.close()
+
+  // "Installed and waiting" does not promise offline availability: the old
+  // network-only worker still owns the previous page. Follow the displayed
+  // migration instruction to reopen connected and establish actual readiness
+  // before terminating the whole browser for a separate offline cold start.
+  phase = 'legacy migration first connected reopen'
+  state = await openProfile('legacy-worker')
+  ;({ context, page } = state)
+  await page.goto(`${base}/choose-quiz`)
+  await expect(page.locator('[data-offline-shell="ready"]')).toBeVisible({ timeout: 40000 })
+  const activated = await activeShellStatus(page)
+  assert.equal(activated.active, 'activated')
+  assert.equal(activated.waiting, null)
+  assert.equal(activated.installing, null)
+  assert.deepEqual(activated.reply, { type: 'KWIZBOX_SHELL_STATUS', ready: true, version: currentVersion })
+  const expectedEntries = JSON.parse(originalWorker.match(/const PRECACHE = (.+)/)[1]).map(entry => entry.url).sort()
+  const onlineMigrationCaches = await cachesOn(page)
+  assert.deepEqual(onlineMigrationCaches[currentCache].slice().sort(), expectedEntries, 'Every emitted file must be cached by the activated replacement')
+  assert.equal(onlineMigrationCaches[`workbox-precache-v2-${base}/`], undefined)
+  assert.ok(onlineMigrationCaches['workbox-precache-v2-unrelated-scope'].includes('/unrelated-marker'))
+  assert.ok(onlineMigrationCaches['kwizbox-offline-media'].includes('/media/questions/legacy-saved.svg'))
+  await noBrowserFailures(state)
+  console.log('Legacy migration ready before offline restart:', JSON.stringify(await lifecycleDiagnostics(state)))
+  await context.close()
+
+  phase = 'legacy migrated profile cold restart offline'
   state = await openProfile('legacy-worker', true)
   ;({ context, page } = state)
   const migrated = await page.goto(`${base}/choose-quiz`, { waitUntil: 'domcontentloaded' })
@@ -486,6 +578,7 @@ db.close()
   console.log('PASS legacy root worker migration without blanket unregister, reload loops or unrelated data deletion')
   console.log('PASS 9/9 built-worker/Rust/offline browser scenarios')
 } catch (error) {
+  console.error('Offline browser failure diagnostics:', JSON.stringify(await lifecycleDiagnostics(diagnosticState)))
   if (serverLog) console.error(serverLog)
   throw error
 } finally {

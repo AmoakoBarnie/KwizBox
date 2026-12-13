@@ -154,3 +154,22 @@
   preserving online `/play` and the existing regression assertion. Local build,
   generated-precache integrity and diff checks passed; a complete hosted rerun
   is required. No merge, deployment or production data operation was performed.
+
+## 2026-12-13 — second BUG-035 CI failure and migration acceptance correction
+
+- [Run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183)
+  tested head `3a61b2b6378cc9b10744d0142d9a4b7649173add` through merge
+  `081867d21569530c559496f8d340947a249c281a`. Nine other jobs passed; the Rust
+  offline-browser step and required aggregate failed. Rust 173, frontend helpers
+  42, auth-race 7/7 and existing real Rust browser 4/4 passed.
+- The no-pack route fix passed unchanged coverage. Legacy migration then failed
+  on its first offline navigation with `net::ERR_FAILED`; no full offline-suite
+  pass is claimed. The test had only checked the new worker was installed and
+  waiting, without active-version/readiness checks or failure-state inventory.
+  The exact runtime cause remains unproven.
+- Correct the migration acceptance protocol to follow existing connected-reopen
+  guidance, verify the new active version, complete precache/readiness and scoped
+  cleanup, then fully close the browser again before strict offline navigation.
+  Add diagnostics; runtime code is unchanged for this follow-up. Another full
+  CI run is required. Merge/deployment remain unauthorized and production v10
+  remains unchanged; previous failure and local-limitation records are preserved.

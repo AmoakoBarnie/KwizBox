@@ -1,23 +1,30 @@
 # BUG-035 — secure offline cold-start implementation and handoff
 
-## Current first-CI checkpoint — 13 December 2026
+## Current second-CI checkpoint — 13 December 2026
 
 The owner approved commit, push and draft PR creation after reviewing the local
 package. Its exact tree `21c1d92c1d37c51436c1e799db3c2f1164d8eb8c` is published
 as commit `544ac4c994108abefca31a3a0a9b9d9e0a6349c8` in
 [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
-[CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
-completed with **failure** in the new offline suite's no-pack recovery:
-Back to selection reached `/play`, while the regression requires `/choose-quiz`.
-Nine other independent jobs passed; the aggregate failed. The follow-up routes
-offline recovery directly to the chooser and awaits a full rerun. It preserves
-the regression assertion and online recovery behavior.
+[The first run](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+failed on no-pack recovery. Follow-up head
+`3a61b2b6378cc9b10744d0142d9a4b7649173add` passed the unchanged no-pack assertion
+in [run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183).
+That run still **failed**: legacy migration reached `net::ERR_FAILED` on its
+first offline navigation. Nine other jobs, Rust 173, Node 42, auth-race 7/7 and
+existing real Rust browser 4/4 passed; the final offline-suite pass was not reached.
 
-Hosted Rust (173 tests), frontend/auth browser checks and the actual image gate
-passed. The new offline suite passed core process-restart, storage/security,
-reconnect/scoring and update checks before this failure; legacy-worker migration
-was not reached. See [the evidence record](TEST_RESULTS.md) for exact scope and
-image identity. **Merge and deployment are not authorized.** The original review
+The migration test had waited only for a new installed/waiting worker. It had
+not verified that the new version was active and ready. The follow-up corrects
+the acceptance protocol: check waiting/not-ready guidance, close/reopen online,
+verify the active version, no waiting worker, complete precache, ready state and
+scoped cleanup, then fully close again and test a strict offline cold restart.
+Lifecycle diagnostics are added. Existing runtime guidance already says to
+reopen while connected and only promises offline use at ready; runtime code is
+unchanged by this follow-up. No worker-state inventory was captured at failure,
+so the precise runtime cause is unproven. A complete rerun remains required.
+See [the evidence record](TEST_RESULTS.md) for exact scope and earlier history.
+**Merge and deployment are not authorized.** The original review
 and local-execution limits below remain historical evidence, not a statement
 that publication still requires approval.
 
@@ -41,13 +48,14 @@ remains separate from official account scoring.
 Local build, worker semantics, registration/readiness, Rust HTTP/auth/scoring,
 and image-verifier unit checks passed. The initial local environment could not
 run Chromium or Docker; the subsequent GitHub run exercised both. Actual offline
-browser shutdown/restart and auth-race checks passed in that run, but the no-pack
-recovery failure prevented full acceptance and the later migration scenario.
+browser shutdown/restart and auth-race checks passed. The first run's no-pack
+failure was corrected and passed in the second run; legacy migration then
+failed before its readiness preconditions had been verified.
 **Keep BUG-035 open until the corrected candidate passes the complete suite.**
 Nothing in these results establishes deployment or physical-device acceptance.
 
 The existing December 13 CI success belongs to the previous main/PR #5 source.
-It is not a CI result for this candidate. The initial hosted run is identified
+It is not a CI result for this candidate. The candidate's hosted runs are identified
 above, and the separate v10 deployment record remains unchanged.
 
 ## Changes by responsibility

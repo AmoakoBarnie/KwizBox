@@ -51,10 +51,13 @@ offline account presentation and regression tests. It preserves downloaded
 practice and the server-issued official scoring contract. After owner approval
 for publication, the reviewed tree was published as `544ac4c` in
 [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
-[CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
-failed on the new offline suite's no-pack recovery navigation. Core offline
-restart, auth/security, Rust, frontend and image checks passed, but the complete
-pipeline did not. The direct chooser-route correction needs a fresh CI run.
+[The first CI run](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+failed on no-pack recovery. That correction passed on head `3a61b2b` in
+[run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183),
+but legacy-worker migration failed at offline navigation before the test had
+verified the new active worker and ready state. Nine other jobs passed; full
+acceptance requires corrected migration preconditions and another complete run.
+The precise runtime cause is unproven; this follow-up changes the test protocol.
 **Merge and deployment remain unauthorized.** The live v10 evidence above
 remains unchanged.
 

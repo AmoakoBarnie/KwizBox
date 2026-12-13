@@ -1,7 +1,7 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (BUG-035 draft PR #6; first CI failed on no-pack navigation; follow-up/rerun pending; v10 unchanged)
+> Last updated: 2026-12-13 (BUG-035 draft PR #6; second CI failed on legacy migration; acceptance-protocol correction/rerun pending; v10 unchanged)
 
 ## Current BUG-035 candidate — 2026-12-13
 
@@ -14,10 +14,15 @@ reviewed tree was published as commit
 `544ac4c994108abefca31a3a0a9b9d9e0a6349c8` in
 [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6).
 [CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
-failed in the new offline browser suite: the no-pack recovery button reached
-`/play` instead of the expected `/choose-quiz`. Nine other independent jobs
-passed; the aggregate failed. The follow-up routes offline recovery directly
-to the chooser and requires a fresh complete run. **Merge and deployment are
+failed on no-pack recovery. The direct chooser correction at head `3a61b2b`
+passed that case in [run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183),
+but legacy migration then failed on its first offline navigation with
+`net::ERR_FAILED`. Nine other independent jobs passed; the aggregate failed.
+The migration test had checked only that the new worker was installed and
+waiting, not its active version or readiness. Its protocol is being corrected
+to verify the existing connected-reopen guidance and full readiness before a
+second complete browser shutdown/offline restart. No runtime cause is proven;
+runtime code is unchanged for this follow-up. **Merge and deployment are
 not authorized.** Historical local and
 CI/release entries retain their chronology; their passes do not certify this change.
 
@@ -35,11 +40,12 @@ CI/release entries retain their chronology; their passes do not certify this cha
   browser **4/4**, frontend **42 Node**, both existing mocked browser suites
   **7/7 each**, auth-race **7/7**, verifier **9/9**, and the actual image's
   **7 verification groups** passed. These results belong to the initial head.
-- The new offline suite passed install/repair, real offline process restart,
-  diagram/local-score preservation, API isolation, cookie revalidation/revocation,
-  official scoring and waiting updates before failing the no-pack navigation.
-  Legacy-worker migration was not reached. **Full acceptance/rerun remains
-  pending**; the image artifact is not release approval.
+- The second run repeated 173 Rust tests, frontend 42 Node/auth-race 7/7 and
+  existing Rust browser 4/4 passes. The new offline suite passed install/repair,
+  real offline restart, storage/security/scoring/update checks and the no-pack
+  fix; legacy migration failed before the final suite summary. Corrected
+  migration preconditions and diagnostics require another full run.
+  **Full acceptance remains pending**; image-job success is not release approval.
 - Chromium/Docker remain unavailable locally; hosted evidence is separate from
   those earlier limits. BUG-035 remains open, with physical-device acceptance
   also outstanding.

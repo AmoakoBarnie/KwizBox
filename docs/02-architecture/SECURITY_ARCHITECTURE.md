@@ -28,9 +28,10 @@ The implementation on `fix/bug-035-secure-offline-start`, based on main
 official scoring. [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md)
 records the design. The initial isolated candidate was unpushed. The owner has
 since approved publication in [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6),
-first head `544ac4c`. Core offline/auth/image checks passed in the first run,
-but no-pack recovery navigation failed and legacy migration was not reached.
-**The correction needs a full rerun; merge/deployment remain unauthorized.**
+first head `544ac4c`. Its no-pack correction passed on `3a61b2b` in the second
+run, but legacy migration failed before active-version/readiness preconditions
+were checked. The test protocol is being corrected with no runtime cause yet
+proven. **Full acceptance requires a rerun; merge/deployment remain unauthorized.**
 Publication does not replace or extend the live v10
 evidence above. The historical Python controls below remain dated baseline information.
 

@@ -3,8 +3,10 @@
 - **Date:** 2026-12-13
 - **Status:** Implemented at the owner's request and published with approval in
   [draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6), initial head
-  `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`. First CI failed on no-pack
-  navigation; a direct recovery-route correction and full rerun are pending;
+  `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`. The no-pack correction passed in
+  second run `49117484183` on `3a61b2b`, but legacy migration failed before its
+  active-version/readiness preconditions were checked. A migration acceptance
+  protocol correction and full rerun are pending; runtime cause is unproven;
   merge and deployment remain unauthorized. BUG-035 is not closed or deployed
   by this decision.
 - **Baseline:** current `main` at
@@ -207,9 +209,14 @@ creation; the exact reviewed tree was published as `544ac4c` in draft PR #6.
 [CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
 failed in the new offline suite's no-pack recovery navigation. Core cold-start,
 auth-race, Rust and actual-image checks passed, but the pipeline did not; the
-legacy-worker migration scenario was not reached. The follow-up sends offline
-recovery directly to `/choose-quiz` and requires a full rerun, with no relaxed
-assertion. The candidate remains **full acceptance pending**. Exact executed
+legacy-worker migration scenario was not reached. The direct `/choose-quiz`
+correction passed the unchanged assertion in second run `49117484183` on
+`3a61b2b`. Legacy migration then failed with `net::ERR_FAILED` before the test
+checked the new active version and readiness. The test-protocol follow-up adds
+those connected-reopen preconditions and diagnostics before retaining a full
+second shutdown/offline restart. Runtime code is unchanged for this follow-up;
+the precise failure cause is unproven. The candidate remains **full acceptance
+pending** until a complete rerun passes. Exact executed
 results are in TEST_RESULTS. Merge, deployment and production operations remain
 unauthorized and unperformed.
 

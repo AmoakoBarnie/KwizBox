@@ -2,7 +2,7 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (BUG-035 draft PR #6; first CI failed on no-pack navigation; follow-up/rerun pending; v10 unchanged)
+> Last updated: 2026-12-13 (BUG-035 draft PR #6; second CI failed on legacy migration; acceptance-protocol correction/rerun pending; v10 unchanged)
 
 ## Read first
 
@@ -45,15 +45,24 @@
 - Browser suites are authored, syntax checked and wired into CI, but no browser
   assertion executed locally: Chromium's installed wrapper lacks its executable and
   standard Playwright download returned HTTP 403. Docker is unavailable too.
-- Hosted evidence now exists: 173 Rust tests plus format/Clippy, existing real
-  Rust browser 4/4, frontend 42 Node/two 7/7 mocked suites, auth-race 7/7,
-  verifier 9/9 and seven actual-image verification groups passed. The new
-  offline suite passed core restart/repair/security/scoring/update scenarios,
-  then failed no-pack recovery (`/play` versus `/choose-quiz`); legacy migration
-  was not reached. The follow-up changes only the offline recovery target to
-  `/choose-quiz`, preserving online `/play`; keep the existing assertion.
-- Next: publish the reviewed follow-up and require all CI gates on that exact
-  candidate. Initial artifact `16676419620` is from the failed aggregate run
+- Hosted follow-up head `3a61b2b6378cc9b10744d0142d9a4b7649173add` was tested in
+  [run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183)
+  as merge `081867d21569530c559496f8d340947a249c281a`. Nine other jobs passed,
+  as did Rust 173, frontend Node 42/auth-race 7/7 and existing real Rust browser
+  4/4. The no-pack fix and preceding offline scenarios passed. Legacy migration
+  failed at its first offline navigation with `net::ERR_FAILED`; the Rust job
+  and aggregate failed, and no full offline-suite pass is claimed.
+- The migration test had observed an installed waiting worker without checking
+  the new active version/readiness. Correct its acceptance protocol to verify
+  waiting/not-ready guidance, close/reopen online, assert the new version active,
+  no waiting worker, complete precache, ready state and scoped cleanup; then
+  fully close again and repeat the strict offline cold restart. Add lifecycle
+  diagnostics. Runtime guidance already says to reopen while connected and
+  promises offline access only at ready. The failure captured no worker-state
+  inventory, so its precise runtime cause is unproven; no runtime change is
+  proposed for this follow-up.
+- Next: publish the reviewed test-protocol correction and require all CI gates
+  on that exact candidate. Initial artifact `16676419620` is from a failed run
   and is not a releasable candidate. Publication approval is
   already granted; do not request it again. Do not merge or deploy without
   separate explicit owner approval, and do not close
