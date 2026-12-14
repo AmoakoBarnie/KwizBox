@@ -1329,3 +1329,17 @@ gameplay and 9/9 offline browser scenarios with isolated databases.
 - `node tests/measure-locomotion.mjs http://127.0.0.1:4291` against the production preview passed on Chromium 158 at 320 px. Travel was 90.4 px per character without clipping. WebGL recorded 68 and 65 distinct frames. Software recorded 138 each over 8.5 seconds. Context loss switched only the affected actor. Initial WebGL readback captured cleared buffers, so this test requests buffer preservation only in its own browser context.
 - Inspected poses for all four models at eight points including contact, swing and turns. No physical device was tested.
 - The built frontend against the Rust executable from the verified PR #7 image passed `node tests/e2e-rust-gameplay.mjs` (4/4) and `node tests/e2e-offline-start.mjs` (9/9) on disposable databases.
+
+## 2026-12-14 — 3D walk CI and Fly v12
+
+The initial PR #8 Rust parity run failed four checks on the week 50/51
+boundary. Test-only commit `6f746394` derives expected leaderboard labels
+from the session date. [All 11 checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49183401946)
+then passed. The merged tree equals the verified PR tree.
+
+The separate [v12 release](../06-deployment/RELEASE_2026-12-14_3D_WALK.md)
+on the production baseline passed its 27 unit checks, 16 browser checks,
+four real-server tests on disposable data, two-renderer movement checks
+and 21 public read-only checks. Verified 3D travel both ways on the live
+homepage. A Fly volume snapshot completed. No live row audit or database
+restore rehearsal was performed for this frontend release.

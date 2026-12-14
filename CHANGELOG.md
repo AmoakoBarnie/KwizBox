@@ -10,7 +10,7 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
-### 2026-12-14 — Grounded walking
+### 2026-12-14 — Grounded walking (Fly v12)
 
 - Match screen travel to the steps of the 3D characters on the landing and quiz screens.
 - Bend knees and turn on planted feet. Keep the original model proportions while moving.

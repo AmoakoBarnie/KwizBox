@@ -243,3 +243,12 @@ PR #7 merged as `74171f96` with all eleven PR checks green. The owner
 requested a natural walk. The homepage and quiz now share the step clock,
 and a dedicated runtime rig handles contact and swing using all four GLBs.
 The stationary score card uses the original reaction pose. See ADR-011.
+
+## 2026-12-14 — Deployed the 3D walk
+
+[Fly v12](docs/06-deployment/RELEASE_2026-12-14_3D_WALK.md) completed at
+00:17 UTC. It serves the mascot changes on the v11 Rust and frontend baseline
+from `ae9b8b4b`. PR #8 merged at `a49410e8` with all eleven checks passing.
+The separate PR #6 offline feature is on main and remains outside the live
+image. Production health, 21 public checks and the two walking characters
+were verified. See the release record for the snapshot and rollback limits.

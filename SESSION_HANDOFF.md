@@ -14,7 +14,12 @@ The landing and quiz screens now use the same foot placement, ankle
 rotation and knee solver. Each character turns in two steps. Score cards
 play a reaction in place. Local checks covered all four meshes, the two
 renderers and the 320 px landing page. See ADR-011 and TEST_RESULTS.
-The latest observed live bundle before this release was the v11 build.
+[Fly v12](docs/06-deployment/RELEASE_2026-12-14_3D_WALK.md) completed at
+00:17 UTC. It serves the mascot changes on the v11 Rust and frontend baseline
+from `ae9b8b4b`. PR #8 merged at `a49410e8` with all eleven checks passing.
+The separate PR #6 offline feature is on main and remains outside the live
+image. Production health, 21 public checks and the two walking characters
+were verified. See the release record for the snapshot and rollback limits.
 
 ## 2026-12-13 — 3D mascots
 
