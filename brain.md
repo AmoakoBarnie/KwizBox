@@ -244,3 +244,10 @@ Track the projected sole vertices while one foot bears weight. Use the
 same clock for the rig and screen movement, and test the quiz speed changes.
 Enable buffer retention only in the WebGL pixel test. The compositor can
 discard frames before an independent readPixels callback.
+
+## 2026-12-14 — Check contact and clearance separately
+
+A planted foot test alone passed while two shoes intersected in a turn.
+Project skinned shoe vertices onto the floor and look for a separating
+axis. The camera can hide intersections in a side view. Also inspect
+short edges at seams, where abrupt skin weight changes create spikes.

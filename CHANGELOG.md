@@ -10,6 +10,11 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-14 — 3D leg movement
+
+- Align each mascot’s knees and shoe soles. Roll the feet into each step and widen the stance through turns.
+- Smooth the movement of shorts, skirts and trousers where fabric spans both legs.
+
 ### 2026-12-14 — Grounded walking (Fly v12)
 
 - Match screen travel to the steps of the 3D characters on the landing and quiz screens.

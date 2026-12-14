@@ -169,3 +169,12 @@ BUG-064 (P2) — Horizontal position and the in-place clip ran independently.
 Quiz feedback could reset position or stretch the character. The shared
 controller now plants one shoe while the other swings. The mesh regression
 checks sole motion through turns and verifies ground clearance on all four GLBs.
+
+## 2026-12-14 — Leg and uniform deformation
+
+BUG-065 (P2) — The old rig estimated both knees from the ankle locations.
+This exaggerated the bend of the staggered senior model. Opposing thigh
+weights pulled small triangles apart at the inseam and adjacent shoes
+intersected during a turn. Fit both legs separately, blend the fabric,
+solve pelvis height from both legs and turn around the shoe centres.
+Verified on all four walking meshes.
