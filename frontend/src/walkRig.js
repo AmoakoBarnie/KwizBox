@@ -11,30 +11,61 @@ const fits = {
   youth: {
     male: {
       hip: 2.16, knee: 1.28, center: 0.06, seam: 1.7,
-      left:  { hip: [0.06, 0.21], knee: [-0.03, 0.24], ankle: [-0.1, 0.31], yaw: 0.29, pitch: 0, height: 0.32 },
-      right: { hip: [0.06, -0.35], knee: [-0.04, -0.38], ankle: [-0.1, -0.47], yaw: -0.29, pitch: 0, height: 0.32 },
+      left:  { hip: [0.06, 0.21], knee: [-0.03, 0.24], ankle: [-0.1, 0.31], yaw: 0.29, pitch: 0 },
+      right: { hip: [0.06, -0.35], knee: [-0.04, -0.38], ankle: [-0.1, -0.47], yaw: -0.29, pitch: 0 },
     },
     female: {
       hip: 2.16, knee: 1.28, center: 0, seam: 1.49, skirt: true,
-      left:  { hip: [0, 0.19], knee: [-0.08, 0.21], ankle: [-0.12, 0.28], yaw: 0.05, pitch: 0.118, height: 0.275 },
-      right: { hip: [0, -0.35], knee: [-0.1, -0.4], ankle: [-0.13, -0.5], yaw: -0.12, pitch: 0.129, height: 0.268 },
+      left:  { hip: [0, 0.19], knee: [-0.08, 0.21], ankle: [-0.12, 0.28], yaw: 0.05, pitch: 0.118 },
+      right: { hip: [0, -0.35], knee: [-0.1, -0.4], ankle: [-0.13, -0.5], yaw: -0.12, pitch: 0.129 },
     },
   },
   shs: {
     male: {
-      hip: 2.44, knee: 1.42, center: 0.16, seam: 1.82,
-      left:  { hip: [0.18, 0.24], knee: [0.1, 0.3], ankle: [-0.04, 0.34], yaw: 0.29, pitch: -0.009, height: 0.32 },
-      right: { hip: [0.15, -0.32], knee: [0.12, -0.36], ankle: [0.018, -0.48], yaw: -0.42, pitch: -0.008, height: 0.313 },
+      turnWidth: 0.415, hip: 2.44, knee: 1.42, center: 0.16, seam: 1.82,
+      left:  { hip: [0.18, 0.24], knee: [0.1, 0.3], ankle: [-0.04, 0.34], yaw: 0.29, pitch: -0.009 },
+      right: { hip: [0.15, -0.32], knee: [0.12, -0.36], ankle: [0.018, -0.48], yaw: -0.42, pitch: -0.008 },
     },
     female: {
-      hip: 2.44, knee: 1.45, center: 0.05, seam: 1.84, skirt: true,
-      left:  { hip: [-0.04, 0.17], knee: [-0.17, 0.16], ankle: [-0.33, 0.09], yaw: -0.055, pitch: 0.031, height: 0.308 },
-      right: { hip: [0.19, -0.24], knee: [0.3, -0.24], ankle: [0.28, -0.3], yaw: 0.06, pitch: 0.027, height: 0.312 },
+      turnWidth: 0.405, hip: 2.44, knee: 1.45, center: 0.05, seam: 1.84, skirt: true,
+      left:  { hip: [-0.04, 0.17], knee: [-0.17, 0.16], ankle: [-0.33, 0.09], yaw: -0.055, pitch: 0.031 },
+      right: { hip: [0.19, -0.24], knee: [0.3, -0.24], ankle: [0.28, -0.3], yaw: 0.06, pitch: 0.027 },
     },
   },
 }
 const smooth = MathUtils.smoothstep
 const walkingGeometry = new WeakMap()
+
+// Tabulate the ankle height needed to touch the floor at each shoe pitch.
+// A forward roll moves the contact from metatarsals to toes. Integrating
+// the contact radius gives the horizontal offset for a no-slip roll.
+function soleProfile(geometry, leg, shoeIndex) {
+  const { position, skinIndex } = geometry.attributes
+  const angles = 32 // hundredths of a radian on either side of flat
+  const heights = new Float32Array(angles * 2 + 1)
+  const offsets = new Float32Array(heights.length)
+  const cos = Math.cos(leg.yaw), sin = Math.sin(leg.yaw)
+  const sole = []
+  for (let i = 0; i < position.count; i++) {
+    if (position.getY(i) > 0.17 || skinIndex.getW(i) !== shoeIndex) continue
+    const x = position.getX(i) - leg.ankle[0], z = position.getZ(i) - leg.ankle[1]
+    sole.push([x * cos + z * sin, 0.32 - position.getY(i)])
+  }
+  for (let i = 0; i < heights.length; i++) {
+    const pitch = leg.pitch + (i - angles) / 100
+    const c = Math.cos(pitch), s = Math.sin(pitch)
+    let height = 0
+    for (const [x, down] of sole) height = Math.max(height, down * c - x * s)
+    heights[i] = height
+    if (i) offsets[i] = offsets[i - 1] - (heights[i - 1] + height) / 200
+  }
+  return roll => {
+    const index = MathUtils.clamp(angles + roll * 100, 0, angles * 2)
+    const i = Math.min(Math.floor(index), heights.length - 2)
+    const sample = values => MathUtils.lerp(values[i], values[i + 1], index - i)
+    return { height: sample(heights), forward: sample(offsets) - offsets[angles] }
+  }
+}
 
 function skin(source, fit) {
   if (walkingGeometry.has(source)) return walkingGeometry.get(source)
@@ -55,7 +86,6 @@ function skin(source, fit) {
       ? 0.65 * smooth(y, fit.seam - 0.55, fit.seam + 0.03) + 0.35 * smooth(y, fit.seam, fit.seam + 0.36)
       : seam * (1 - outer) + outer * smooth(y, fit.seam - 0.1, fit.hip + 0.06)
     const upper = smooth(y, fit.knee - 0.25, fit.knee + 0.25)
-    const shoe = 1 - smooth(y, 0.32, 0.61)
     // Keep hands on the straps and in pockets. Only the free hand swings.
     const arm = fit === fits.youth.female
       ? smooth(z, 0.46, 0.76) * smooth(y, 1.85, 2.26) * (1 - smooth(y, 3, 3.42)) : 0
@@ -63,23 +93,33 @@ function skin(source, fit) {
     if (body === 1) {
       joints.setXYZW(i, 0, 1, 8, 0)
       weights.setXYZW(i, 1 - head - arm, head, arm, 0)
-    } else if (fit.skirt && y > fit.seam - 0.46) {
-      // A continuous hem travels with both thighs. Never assign opposite
-      // sides of a triangle to two independently moving knees.
-      const blend = smooth(y, fit.seam - 0.46, fit.seam - 0.02)
-      const far = blend * (1 - smooth(Math.abs(lateral), -0.56, 0.56))
-      const shin = (1 - upper) * (1 - blend)
-      joints.setXYZW(i, 0, thigh, thigh + 1, thigh === 2 ? 5 : 2)
-      weights.setXYZW(i, body, (1 - body) * (1 - far - shin), (1 - body) * shin, (1 - body) * far)
+    } else if (y > fit.knee - 0.25) {
+      // Keep both thighs influencing the shared hem. The remaining two
+      // slots interpolate from shin to kneecap to thigh. The cap follows
+      // the angle bisector to preserve volume at deep bends.
+      const blend = fit.skirt ? smooth(y, fit.seam - 0.46, fit.seam - 0.02) : 0
+      const far = blend * (1 - smooth(Math.abs(lateral), -0.46, 0.46))
+      const lower = (1 - upper) * (1 - blend)
+      const higher = 1 - far - lower
+      const cap = 2 * Math.min(lower, higher)
+      const limb = lower > higher ? thigh + 1 : thigh
+      joints.setXYZW(i, 0, limb, thigh === 2 ? 9 : 10, thigh === 2 ? 5 : 2)
+      weights.setXYZW(i, body, (1 - body) * Math.abs(higher - lower), (1 - body) * cap, (1 - body) * far)
     } else {
+      const shoe = 1 - smooth(y, 0.32, 0.61)
       joints.setXYZW(i, 0, thigh, thigh + 1, thigh + 2)
       weights.setXYZW(i, body, (1 - body) * upper, (1 - body) * (1 - upper - shoe), (1 - body) * shoe)
     }
   }
   geometry.setAttribute('skinIndex', joints)
   geometry.setAttribute('skinWeight', weights)
-  walkingGeometry.set(source, geometry)
-  return geometry
+  const skin = {
+    geometry,
+    leftSole: soleProfile(geometry, fit.left, 4),
+    rightSole: soleProfile(geometry, fit.right, 7),
+  }
+  walkingGeometry.set(source, skin)
+  return skin
 }
 
 function joint(mesh, x, y, z) {
@@ -103,23 +143,29 @@ function segment(bone, end) {
   }
 }
 
-function makeLeg(mesh, fit, side) {
+function makeLeg(mesh, fit, side, sole) {
   const leg = side === 1 ? fit.left : fit.right
   const thigh = joint(mesh, leg.hip[0], fit.hip, leg.hip[1])
   const shin = joint(mesh, leg.knee[0], fit.knee, leg.knee[1])
   const shoe = joint(mesh, leg.ankle[0], 0.32, leg.ankle[1])
+  const cap = new Bone()
+  cap.position.copy(shin.position)
   const upper = segment(thigh, shin), lower = segment(shin, shoe)
   const hip = new Vector3(), knee = new Vector3(), axis = new Vector3(), bend = new Vector3()
   // Keep a small amount of flex even at full extension.
   const reach = upper.length + lower.length - 0.012
 
-  function place({ track, time, body, lead }, sway) {
-    const foot = footprint(track, time, side, body, lead)
-    shoe.position.set(foot.x, leg.height + foot.lift, foot.z)
+  function place({ track, time, body, lead }, sway, twist) {
+    const foot = footprint(track, time, side, body, lead, fit.turnWidth)
+    const contact = sole(foot.roll)
+    shoe.position.set(foot.x + contact.forward * Math.cos(foot.yaw), contact.height + foot.lift,
+      foot.z - contact.forward * Math.sin(foot.yaw))
     shoe.rotation.set(0, foot.yaw, foot.roll + leg.pitch, 'YXZ')
     shoe.rotateY(leg.yaw)
-    hip.set(0, 0, side * 0.24 + sway)
-    return shoe.position.y + Math.sqrt(reach ** 2 - foot.x ** 2 - (foot.z - hip.z) ** 2)
+    hip.set(side * twist, 0, side * 0.255 + sway)
+    bend.set(1, 0, side * (0.055 + 0.22 * foot.turning))
+    const dx = shoe.position.x - hip.x, dz = shoe.position.z - hip.z
+    return shoe.position.y + Math.sqrt(reach ** 2 - dx ** 2 - dz ** 2)
   }
 
   function bendKnee(height) {
@@ -131,42 +177,47 @@ function makeLeg(mesh, fit, side) {
     axis.normalize()
     const along = (upper.length ** 2 - lower.length ** 2 + d ** 2) / (2 * d)
     const radius = Math.sqrt(Math.max(0, upper.length ** 2 - along ** 2))
-    bend.set(1, 0, side * 0.06)
     bend.addScaledVector(axis, -bend.dot(axis)).normalize()
     knee.copy(hip).addScaledVector(axis, along).addScaledVector(bend, radius)
     upper.aim(hip, knee)
     lower.aim(knee, shoe.position)
+    cap.position.copy(knee)
+    cap.quaternion.slerpQuaternions(thigh.quaternion, shin.quaternion, 0.5)
   }
-  return { place, bendKnee }
+  return { place, bendKnee, cap }
 }
 
 export function createWalkRig(source, type, gender) {
   const fit = fits[type][gender]
-  const mesh = new SkinnedMesh(skin(source.geometry, fit), source.material)
+  const { geometry, leftSole, rightSole } = skin(source.geometry, fit)
+  const mesh = new SkinnedMesh(geometry, source.material)
   const torso = joint(mesh, fit.center, fit.hip, -0.08)
   const head = joint(mesh, 0, 3.62, 0)
-  const left = makeLeg(mesh, fit, 1), right = makeLeg(mesh, fit, -1)
+  const left = makeLeg(mesh, fit, 1, leftSole), right = makeLeg(mesh, fit, -1, rightSole)
   const arm = joint(mesh, 0, 3.22, 0.56)
+  mesh.add(left.cap, right.cap)
   mesh.updateMatrixWorld(true)
   mesh.bind(new Skeleton([...mesh.children]))
   mesh.frustumCulled = false
   function pose(frame) {
     const phase = Math.PI * (frame.time + (frame.lead === -1 ? 1 : 0))
     const swing = Math.sin(phase)
-    const sway = 0.055 * Math.cos(phase)
+    // The pelvis leads with the stepping leg while the shoulders counter-rotate.
+    const sway = 0.085 * Math.cos(phase - 0.15)
+    const twist = -0.037 * swing
     // Smooth minimum of both legs' reachable heights transfers weight
     // between soles without a hard knee lock at double support.
-    const a = left.place(frame, sway), b = right.place(frame, sway)
+    const a = left.place(frame, sway, twist), b = right.place(frame, sway, twist)
     const height = (a + b - Math.hypot(a - b, 0.04)) / 2
     left.bendKnee(height)
     right.bendKnee(height)
     const drop = height - fit.hip
     torso.position.set(0, height, sway)
-    torso.rotation.set(0.018 * Math.cos(phase), 0.075 * swing, -0.025)
+    torso.rotation.set(0.03 * Math.cos(phase), 0.09 * swing, -0.025)
     head.position.set(0.04 - fit.center, 3.62 + drop, 0.08 + sway * 0.65)
     head.rotation.y = 0.025 * swing
     arm.position.set(0.04 - fit.center, 3.22 + drop, 0.64 + sway)
-    arm.rotation.z = 0.16 * swing
+    arm.rotation.z = 0.18 * Math.sin(phase - 0.22)
   }
   return { mesh, pose }
 }
