@@ -251,3 +251,10 @@ A planted foot test alone passed while two shoes intersected in a turn.
 Project skinned shoe vertices onto the floor and look for a separating
 axis. The camera can hide intersections in a side view. Also inspect
 short edges at seams, where abrupt skin weight changes create spikes.
+
+## 2026-12-14 — Roll over the actual outsole
+
+A flat sole test at mid-stance missed a floating heel on landing. Test
+the lowest vertex just before and after flat contact. Project it along
+the planted shoe heading because the torso rotates during a turn. Use
+the same four skin weights continuously through the hem transition.

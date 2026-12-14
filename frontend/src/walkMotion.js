@@ -40,35 +40,34 @@ export function makeTrack(width, size, fill, lane = 0) {
 
 // Interpolate between actual footprints, never between two moving ankles.
 // A shoe stays on the same world point until the other foot takes the weight.
-export function footprint(track, time, side, body, lead = 1) {
+export function footprint(track, time, side, body, lead = 1, turnWidth = 0.45) {
   const offset = side === lead ? 0 : 1
   const start = Math.floor((time - offset + HALF_STANCE) / 2) * 2 + offset
   const u = clamp((time - start - HALF_STANCE) / (2 - 2 * HALF_STANCE))
   const from = track.at(start)
   const to = track.at(start + 2)
-  const t = smooth(u)
+  // Around each weight transfer, both feet touch down briefly. Keep the
+  // departing toe and arriving heel fixed until their roll has finished.
+  const flight = clamp((u - 0.12) / 0.78)
+  const t = smooth(flight)
   const yaw = mix(from.yaw, to.yaw, t)
   // Step out around the middle of the shoe when turning. Pivoting the
   // two ankles in place would sweep the toes through the opposite shoe.
   const turning = mix(+from.turning, +to.turning, t)
-  const lateral = side * (0.268 + 0.217 * turning)
+  const lateral = side * mix(0.273, turnWidth, turning)
   const back = mix(-0.065, 0.22, turning)
   const x = mix(from.x, to.x, t) - body.x + lateral * Math.sin(yaw) - back * Math.cos(yaw)
   const z = lateral * Math.cos(yaw) + back * Math.sin(yaw)
-  // Roll off the ball of the foot, then bring the toes up for heel strike.
-  // Both pitch and clearance ease to zero where the sole is planted.
-  const swing = Math.sin(Math.PI * u) ** 2
-  const toeOff = Math.sin(Math.PI * clamp(u / 0.6)) ** 2
-  const heelStrike = Math.sin(Math.PI * clamp((u - 0.6) / 0.4)) ** 2
-  const roll = -0.21 * toeOff + 0.14 * heelStrike
-  const reach = roll < 0 ? 0.63 : -0.22
-  const lift = swing * 0.165 - reach * Math.sin(roll)
-  const pivot = reach * (1 - Math.cos(roll)) - 0.3 * Math.sin(roll)
+  const push = Math.sin(Math.PI * clamp(u / 0.61)) ** 2
+  const land = Math.sin(Math.PI * clamp((u - 0.61) / 0.39)) ** 2
+  const stride = 1 - 0.28 * turning
   return {
-    x: x * Math.cos(body.yaw) - z * Math.sin(body.yaw) + pivot * Math.cos(yaw - body.yaw),
-    lift,
-    z: x * Math.sin(body.yaw) + z * Math.cos(body.yaw) - pivot * Math.sin(yaw - body.yaw),
-    yaw: yaw - body.yaw, roll,
+    x: x * Math.cos(body.yaw) - z * Math.sin(body.yaw),
+    z: x * Math.sin(body.yaw) + z * Math.cos(body.yaw),
+    yaw: yaw - body.yaw,
+    roll: stride * (-0.29 * push + 0.16 * land),
+    lift: Math.sin(Math.PI * flight) ** 2 * 0.16,
+    turning,
   }
 }
 

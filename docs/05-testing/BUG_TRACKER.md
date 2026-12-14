@@ -178,3 +178,10 @@ weights pulled small triangles apart at the inseam and adjacent shoes
 intersected during a turn. Fit both legs separately, blend the fabric,
 solve pelvis height from both legs and turn around the shoe centres.
 Verified on all four walking meshes.
+
+## 2026-12-14 — Heel landing and toe push-off
+
+BUG-066 (P2) — A fixed pivot and immediate forward travel lifted the
+whole shoe during weight transfer. Blending the shin and thigh directly
+also pinched bent knees. The walk now uses a contact profile per shoe,
+a short period of double support and an intermediate knee rotation.
