@@ -227,3 +227,20 @@ preceding v11 checkpoint, which remains unchanged as chronological history.
 - Final pre-merge BUG-035 head `9528557f7ed751dffd096e3e2010f1d137399e01` passed all 11 jobs in [run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528). Preserve the earlier code, browser and image acceptance and both failed-run histories.
 - Main advanced to `b003e811f8cee49d753ba04bb1823c9a25a7b99b` with documentation of the separate v11 security release. Incorporating that main baseline into the draft branch resolves documentation conflicts without changing application, test, workflow or dependency behavior. The combined merge candidate still requires full CI; a prior head's green run does not certify a new merge tree.
 - V11 is the current deployed release and excludes BUG-035. The offline implementation remains draft PR #6, unmerged to main and undeployed. Physical-device acceptance remains pending. Earlier isolated/unpushed and current-v10 statements describe their dated checkpoints, not this reconciled state.
+
+## 2026-12-13 — The GLBs are the only mascot source
+
+All four masters have 14 joints and five animations, including both female
+models. The old README contradicted the assets. The app formerly wrote
+`kwiz_mascot_style=2d` after a renderer error. Ignore that old key. A
+successful WebGL probe cannot guarantee that the real context starts or
+survives. Test both failure modes and measure pixel changes on both canvases.
+See ADR-011 and the PR #7 test record.
+
+## 2026-12-14 — Measure feet as well as canvas changes
+
+An animated canvas can still slide. The GLB skeleton has no ankle joints.
+Track the projected sole vertices while one foot bears weight. Use the
+same clock for the rig and screen movement, and test the quiz speed changes.
+Enable buffer retention only in the WebGL pixel test. The compositor can
+discard frames before an independent readPixels callback.

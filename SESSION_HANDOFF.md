@@ -2,11 +2,28 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated: 2026-12-13 (v11 deployed and verified; BUG-035 draft verified before main reconciliation; reconciled-branch CI pending)
+> Last updated 2026-12-14. See the 3D walk entry for the current source and release status.
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## 2026-12-14 — 3D walk
+
+The landing and quiz screens now use the same foot placement, ankle
+rotation and knee solver. Each character turns in two steps. Score cards
+play a reaction in place. Local checks covered all four meshes, the two
+renderers and the 320 px landing page. See ADR-011 and TEST_RESULTS.
+The latest observed live bundle before this release was the v11 build.
+
+## 2026-12-13 — 3D mascots
+
+[PR #7](https://github.com/AmoakoBarnie/KwizBox/pull/7) builds on the merged
+offline change from PR #6 (`8bb3c132`), superseding the earlier draft status
+below. The frontend now uses the four 3D GLBs on both WebGL and CPU paths.
+Local build, 42 unit tests, 9 clip checks, 16 browser scenarios and a
+full turn on both renderers passed. See ADR-011 and TEST_RESULTS.
+The [11 PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008521) passed. PR #7 merged at `74171f96`.
 
 ## Latest task — BUG-035 secure offline cold-start
 

@@ -18,10 +18,11 @@ try {
     await page.route('https://fonts.**/**', route => route.abort())
     await page.addInitScript(forceSoftware => {
       localStorage.setItem('kwiz_mascot_style', '2d')
-      if (!forceSoftware) return
       const get = HTMLCanvasElement.prototype.getContext
-      HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
-        return kind === 'webgl2' ? null : get.call(this, kind, ...args)
+      HTMLCanvasElement.prototype.getContext = function (kind, options) {
+        if (kind !== 'webgl2') return get.call(this, kind, options)
+        // Test only. Sampling may happen after Chrome discards the back buffer.
+        return forceSoftware ? null : get.call(this, kind, { ...options, preserveDrawingBuffer: true })
       }
     }, software)
     await page.goto(base, { waitUntil: 'domcontentloaded' })
@@ -67,7 +68,7 @@ try {
     }, { selector, software })
     console.log(software ? 'Software 3D' : 'WebGL 2', samples)
     for (const sample of samples) {
-      assert.ok(sample.frames >= 4 && sample.span > 30)
+      assert.ok(sample.frames >= 4 && sample.span > 80)
       assert.equal(sample.clipped, 0)
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)

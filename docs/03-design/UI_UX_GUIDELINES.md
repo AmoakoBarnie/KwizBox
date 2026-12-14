@@ -34,6 +34,10 @@ layer (stars, planets, shooting star) renders **only** in dark theme.
   characters by class level × gender (`shs_male/youth_male/shs_female/
   youth_female`). Clip names are a load-bearing contract (see
   `models/README.md`).
+- Only 3D mascots appear. Keep the pair spaced apart, place each foot
+  on the ground and turn with two steps. Reduced motion holds a pose.
+  Keep the space clear during loading or a missing asset. Never substitute
+  the older SVG or persist a display change after a graphics failure.
 - **Feedback rituals:** confetti on results; sound effects (correct, wrong,
   streak, combo, click) with a persistent toggle; flame animation for streaks.
 - **Page transitions:** framer-motion springs throughout.

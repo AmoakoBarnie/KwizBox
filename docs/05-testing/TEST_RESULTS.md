@@ -1304,3 +1304,28 @@ Do not attribute the preceding run or image to a new merge commit. This local
 integration into the draft branch does not merge PR #6 into main, authorize a
 BUG-035 deployment, or perform any production operation. BUG-035 merge and
 release still require explicit owner approval.
+
+## 2026-12-13 — 3D-only mascots, PR #7
+
+Local Chromium 158 and Node 24 on the tree of `31fa03cf`, based on merged
+`8bb3c132`. Browser checks used loopback origins and isolated account data.
+Run from `frontend/` with the local Chromium executable configured.
+
+- `VITE_API_URL='' npm run build` passed. Vite retained the large chunk warning for the lazy Three.js bundle.
+- `node --test tests/*.test.js` passed 42/42. `node tests/verify-mascot-clips.mjs` passed 9/9.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` against Vite preview passed. At 320 px the two characters each produced 70 distinct WebGL frames and 74 distinct software frames over 8.5 seconds per renderer. No sampled character was clipped. Forcing loss of one context switched only that actor to software rendering.
+- `node tests/run-gameplay-browser.mjs` passed 7/7 gameplay and 9/9 UI checks. On switching to the merged offline branch an earlier run failed with a React useMemo error during Vite dependency re-optimization. Starting with a fresh Vite dependency cache passed. Coverage includes stale preferences, no WebGL, renderer initialization failure, SHS gender changes with account fields preserved, and one missing GLB.
+- All four public GLBs matched their masters. Each had 14 joints and five animations. Physical phones were not tested.
+
+[PR #7 CI](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008521)
+passed all eleven jobs before merge `74171f96`. All 34 frontend files in
+the image matched the local build. The extracted Rust server passed 4/4
+gameplay and 9/9 offline browser scenarios with isolated databases.
+
+## 2026-12-14 — Walking on the original 3D meshes
+
+- From `frontend/`, `node --test tests/*.test.js` passed 48/48 on Node 24. Six new tests cover the quiz clock, paired paths, and the four model geometries. Sampled sole vertices moved under 0.1 CSS pixels during support, including turns. The opposite foot cleared the floor.
+- `node tests/verify-mascot-clips.mjs` passed 9/9. `VITE_API_URL='' npm run build` passed with Vite chunk size warnings. `node tests/run-gameplay-browser.mjs` passed 7 gameplay and 9 UI checks.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` against the production preview passed on Chromium 158 at 320 px. Travel was 90.4 px per character without clipping. WebGL recorded 68 and 65 distinct frames. Software recorded 138 each over 8.5 seconds. Context loss switched only the affected actor. Initial WebGL readback captured cleared buffers, so this test requests buffer preservation only in its own browser context.
+- Inspected poses for all four models at eight points including contact, swing and turns. No physical device was tested.
+- The built frontend against the Rust executable from the verified PR #7 image passed `node tests/e2e-rust-gameplay.mjs` (4/4) and `node tests/e2e-offline-start.mjs` (9/9) on disposable databases.

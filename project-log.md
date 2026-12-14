@@ -228,3 +228,18 @@
 - No BUG-035 merge into main, deployment or production operation was performed
   by this reconciliation. Publication approval remains distinct from merge and
   release authority; explicit owner approval is still required for those steps.
+
+## 2026-12-13 — 3D mascots
+
+The owner requested only 3D mascots and authorized a tested Fly release.
+PR #7 uses the original four GLBs, preserves avatar fields and removes the
+style preference. Local mobile, animation and failure checks passed. The
+branch includes the already merged offline work from PR #6. Production
+deployment requires a separate verified release record.
+
+## 2026-12-14 — Foot placement
+
+PR #7 merged as `74171f96` with all eleven PR checks green. The owner
+requested a natural walk. The homepage and quiz now share the step clock,
+and a dedicated runtime rig handles contact and swing using all four GLBs.
+The stationary score card uses the original reaction pose. See ADR-011.

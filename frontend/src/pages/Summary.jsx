@@ -360,7 +360,6 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
       <div className="summary-grid">
         {/* LEFT COLUMN */}
         <div className="summary-left">
-          {/* Mascot — walking when celebrate, standing otherwise */}
           <motion.div className="mascot-frame"
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -372,7 +371,6 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
               size={130}
               gender={user?.avatar?.gender}
               classLevel={cfg?.class_level}
-              walking={celebrate}
               avatar={user?.avatar}
             />
           </motion.div>

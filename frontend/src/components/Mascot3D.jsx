@@ -4,6 +4,8 @@ import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.j
 import { lazy, useLayoutEffect, useMemo, useState } from 'react'
 import * as THREE from 'three'
 import { resolveClipName } from '../mascotClips.js'
+import { createWalkRig } from '../walkRig.js'
+import { HEIGHT } from '../walkMotion.js'
 import { supportsWebGL } from '../webglSupport.js'
 import MascotBoundary from './MascotBoundary.jsx'
 import './Mascot3D.css'
@@ -22,7 +24,21 @@ const MODEL_PATHS = {
 
 // A viewport owns its skeleton, mixer and camera. The geometry and textures
 // are shared by drei's loader cache, including when the renderer changes.
-function createActor(model, fill) {
+function createActor(model, fill, type, gender, walking) {
+  if (walking) {
+    // Orthographic projection keeps a planted sole at a fixed screen pixel
+    // throughout a turn, including when the foot is closer to the camera.
+    const half = HEIGHT / (2 * fill)
+    const camera = new THREE.OrthographicCamera(-half, half, half, -half, 0.1, 20)
+    camera.manual = true
+    camera.position.z = 8
+    camera.updateMatrixWorld()
+    const pivot = new THREE.Group()
+    const rig = createWalkRig(model.scene.getObjectByProperty('isSkinnedMesh', true), type, gender)
+    rig.mesh.position.y = -HEIGHT / 2
+    pivot.add(rig.mesh)
+    return { pivot, camera, rig }
+  }
   const scene = cloneSkeleton(model.scene)
   const bounds = new THREE.Box3().setFromObject(scene)
   const height = bounds.max.y - bounds.min.y
@@ -36,35 +52,45 @@ function createActor(model, fill) {
   return { pivot, camera, mixer }
 }
 
-function Model({ actor, still, facing, clip }) {
+function Model({ actor, still, walk, clip }) {
   useFrame((_, dt) => {
     if (!still) {
-      actor.mixer.update(dt)
-      actor.pivot.rotation.y = facing?.current ?? -Math.PI / 2
+      if (walk) renderStep(actor, walk, performance.now())
+      else actor.mixer.update(dt)
     }
   })
   return <primitive object={actor.pivot} name={clip} dispose={null} />
 }
 
-export default function Mascot3D({ type, gender, size, state, walking, facing, still, fill = 0.82 }) {
+function renderStep(actor, walk, now) {
+  const frame = walk.frame(now)
+  if (!frame) return
+  actor.pivot.rotation.y = frame.body.yaw
+  actor.rig.pose(frame)
+}
+
+export default function Mascot3D({ type, gender, size, state, walk, still, fill = 0.82 }) {
   // All four models use meshopt. Load only the requested model, without Draco.
   const model = useGLTF(MODEL_PATHS[type][gender], false, true)
-  const actor = useMemo(() => createActor(model, fill), [model, fill])
+  const walking = Boolean(walk)
+  const actor = useMemo(() => createActor(model, fill, type, gender, walking),
+    [model, fill, type, gender, walking])
   const [webgl, setWebgl] = useState(supportsWebGL)
   const wanted = walking ? 'walk' : state === 'thinking' ? 'idle' : state
   const clip = resolveClipName(model.animations.map(a => a.name), wanted)
 
   useLayoutEffect(() => {
+    if (actor.rig) return () => actor.rig.mesh.skeleton.dispose()
     const animation = THREE.AnimationClip.findByName(model.animations, clip)
     if (!animation) return
     const action = actor.mixer.clipAction(animation).reset().play()
     // The GLBs face +X. Point the face at the +Z camera between turns.
-    actor.pivot.rotation.y = still ? -Math.PI / 2 : facing?.current ?? -Math.PI / 2
+    actor.pivot.rotation.y = -Math.PI / 2
     actor.mixer.update(still ? animation.duration * 0.25 : 0)
     return () => { action.stop() }
-  }, [actor, model, clip, still, facing])
+  }, [actor, model, clip, still])
 
-  const software = <SoftwareMascot actor={actor} size={size} still={still} facing={facing} clip={clip} />
+  const software = <SoftwareMascot actor={actor} size={size} still={still} walk={walk} renderStep={renderStep} clip={clip} />
   return (
     <div className="mascot-3d" data-anim={clip} data-model={gender} data-stage={type}
          style={{ width: size, height: size }} aria-hidden="true">
@@ -83,7 +109,7 @@ export default function Mascot3D({ type, gender, size, state, walking, facing, s
             <hemisphereLight intensity={1.5} color="#fff8ed" groundColor="#19324a" />
             <directionalLight position={[4, 7, 5]} intensity={2.4} color="#fff4df" />
             <directionalLight position={[-3, 3, -4]} intensity={1.0} color="#8ed8ff" />
-            <Model actor={actor} still={still} facing={facing} clip={clip} />
+            <Model actor={actor} still={still} walk={walk} clip={clip} />
           </Canvas>
         </MascotBoundary>
       ) : software}
