@@ -265,3 +265,9 @@ The GLBs, reactions, scoring and backend are unchanged.
 Stephen asked for more realistic leg movement. Reviewed fixed-camera
 renders, fitted rolling contact to the texture-mapped 3D meshes and
 adjusted weight transfer. Scoring, server and exported assets are unchanged.
+
+## 2026-12-14 — Rolling contact deployed
+
+Fly v14 updated the existing Machine at 10:12:10 UTC. Only the frontend
+distribution layer changed. PR #10 and the production branch have the
+same rig, motion and regression test files. Public checks passed.

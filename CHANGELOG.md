@@ -10,13 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
-### 2026-12-14 — More natural steps
+### 2026-12-14 — More natural steps (Fly v14)
 
 - Let heels land and toes push off while the other leg carries weight.
 - Keep the knees rounded when bending. Adjust the turn width to suit the
   different shoes and let the hips move opposite the shoulders.
 
-### 2026-12-14 — 3D leg movement
+### 2026-12-14 — 3D leg movement (Fly v13)
 
 - Align each mascot’s knees and shoe soles. Roll the feet into each step and widen the stance through turns.
 - Smooth the movement of shorts, skirts and trousers where fabric spans both legs.

@@ -1366,3 +1366,16 @@ On the v13 release baseline, the build, 31 unit tests, nine clip checks
 and `node tests/measure-locomotion.mjs http://127.0.0.1:4291` passed.
 The 320 px preview measured over 86 px travel for each WebGL walker
 and 90.4 px on software 3D with zero clipped samples.
+
+## 2026-12-14 — Rolling contact release
+
+All 11 [PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49261438402)
+passed. Locally the first unit run lacked the generated service worker.
+After building, all 52 unit and 9 clip checks passed on the PR tree.
+A timed 320 px WebGL run measured 70.9 px against the 80 px threshold.
+An unchanged isolated rerun measured 90.0 px on WebGL and 90.4 px on
+software 3D without clipping. Both the PR and release builds passed the
+16 browser gameplay and UI scenarios. The release also passed all four
+Rust gameplay scenarios with the v13 executable and disposable SQLite.
+The [Fly v14 record](../06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md)
+covers the public deployment checks.

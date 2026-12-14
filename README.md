@@ -9,12 +9,12 @@ backend + question bank verified before the UI.
 > **Remote:** `github.com/AmoakoBarnie/KwizBox` (branch `main`)
 >
 > **Live:** <https://kwizbox-gh.fly.dev> — Fly.io, Johannesburg (`jnb`),
-> release **v12 deployed 2026-12-14** on the existing single Machine and
-> persistent SQLite volume. The [3D walk release](docs/06-deployment/RELEASE_2026-12-14_3D_WALK.md)
-> includes the 3D characters and motion fixes from PRs #7 and #8. The separate
+> release **v14 deployed 2026-12-14** on the existing single Machine and
+> persistent SQLite volume. The [3D walking update](docs/06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md)
+> includes the 3D characters and motion fixes from PRs #7 through #10. The separate
 > offline startup feature on main has a different release scope.
 
-> **Previous release — CI and dependency security update:** merged
+> **Earlier release — CI and dependency security update:** merged
 > [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5), source `291453e0`,
 > passed all **11 jobs** in the [exact-main CI run](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652).
 > Fly release v11 completed with passing health at **13:53:58.857 UTC**.

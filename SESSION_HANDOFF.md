@@ -2,7 +2,7 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated 2026-12-14. See the 3D walk entry for the current source and release status.
+> Last updated 2026-12-14. See the heel contact entry for the current release.
 
 ## Read first
 
@@ -13,6 +13,10 @@
 The v13 baseline came from PR #9 and release source `949537e4`. The
 follow-up models double support, rolls each foot over its own sole and
 preserves kneecap volume. See BUG-066 and the walking mesh tests.
+
+[PR #10](https://github.com/AmoakoBarnie/KwizBox/pull/10) merged at `c2bd0ff9`
+with 11 CI jobs passing. [Fly v14](docs/06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md) serves the walking changes
+from `b37e67a7`. Keep v13 for rollback. Physical device review remains open.
 
 ## 2026-12-14 — Leg and shoe refinement
 
