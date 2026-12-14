@@ -114,6 +114,7 @@ try {
         'new engagement badges appear in the badge catalog');
 
   // ---------- 4. Avatar save persists (BUG: invalid hook call + stale state) ----------
+  await page.getByText('Saved avatar details', { exact: true }).click();
   const patchPromise = page.waitForResponse(
     (r) => r.url().includes('/auth/me/avatar') && r.request().method() === 'PATCH',
     { timeout: 15000 },

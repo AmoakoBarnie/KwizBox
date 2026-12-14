@@ -4,9 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
-import { useMascotStyle } from '../mascotPrefs.js'
 import Mascot from '../components/Mascot.jsx'
-import { supportsWebGL } from '../webglSupport.js'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 14 },
@@ -57,9 +55,6 @@ export default function Profile() {
   const [saveErr, setSaveErr] = useState('')
   const [progressError, setProgressError] = useState('')
   const [progressRetry, setProgressRetry] = useState(0)
-  const [webglAvailable] = useState(supportsWebGL)
-  // Device-local 3D/2D preference (localStorage: kwiz_mascot_style).
-  const [mascotStyle, setMascotStylePref] = useMascotStyle()
 
   // Pull the server's saved avatar in once the session loads (or after a save).
   useEffect(() => {
@@ -107,9 +102,6 @@ export default function Profile() {
       </div>
     )
   }
-
-  const isSHS = ['S1', 'S2', 'S3'].includes(user.class_level)
-  const MascotComp = Mascot
 
   const p = user.progress
   const overall = p?.overall
@@ -204,7 +196,7 @@ export default function Profile() {
       {/* ---- Header card ---- */}
       <motion.div className="profile-header" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
         <div className="profile-avatar-ring">
-          <MascotComp avatar={avatar} size={130} state="thinking" classLevel={user.class_level || (isSHS ? 'S2' : 'B7')} />
+          <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
         </div>
         <div className="profile-identity">
           <h2 className="profile-name">{user.nickname}</h2>
@@ -267,7 +259,7 @@ export default function Profile() {
 
         <div className="avatar-preview-card">
           <div className="avatar-preview-inner">
-            <MascotComp avatar={avatar} size={130} state="thinking" classLevel={user.class_level || (isSHS ? 'S2' : 'B7')} />
+            <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
             <AnimatePresence>
               {saving && (
                 <motion.span className="saving-dot"
@@ -281,27 +273,11 @@ export default function Profile() {
             </AnimatePresence>
           </div>
           <p className="hint" style={{ textAlign: 'center', margin: '6px 0 0' }}>
-            Tap the mascot to react
+            Choose your 3D mascot
           </p>
           {saveErr && (
             <p className="avatar-save-err" role="alert">⚠️ {saveErr}</p>
           )}
-        </div>
-
-        <div className="avatar-group">
-          <span className="avatar-group-label">Mascot style</span>
-          <div className="avatar-group-options">
-            <button
-              className={`avatar-text-btn${mascotStyle === '3d' && webglAvailable ? ' selected' : ''}`}
-              disabled={!webglAvailable}
-              onClick={() => setMascotStylePref('3d')}
-            >🧊 3D</button>
-            <button
-              className={`avatar-text-btn${mascotStyle === '2d' || !webglAvailable ? ' selected' : ''}`}
-              onClick={() => setMascotStylePref('2d')}
-            >🎨 2D</button>
-          </div>
-          {!webglAvailable && <p className="hint">3D is unavailable in this browser. Your mascot uses 2D.</p>}
         </div>
 
         <div className="avatar-group">
@@ -321,50 +297,54 @@ export default function Profile() {
           </div>
         </div>
 
-        <div className="avatar-group">
-          <span className="avatar-group-label">Skin tone</span>
-          <div className="avatar-group-options">
-            {AVATAR_SKINS.map(s => (
-              <button key={s.value}
-                className={`avatar-swatch-btn${avatar.skin === s.value ? ' selected' : ''}`}
-                onClick={() => pickSkin(s.value)}
-                title={s.label}
-                style={{ '--swatch': s.color }}
-              >
-                <span className="avatar-swatch-dot" />
-                <span className="avatar-swatch-label">{s.label}</span>
-              </button>
-            ))}
+        <details>
+          <summary>Saved avatar details</summary>
+          <p className="hint">These preferences stay on your account. The 3D models have fixed skin tones, uniforms and accessories.</p>
+          <div className="avatar-group">
+            <span className="avatar-group-label">Skin tone</span>
+            <div className="avatar-group-options">
+              {AVATAR_SKINS.map(s => (
+                <button key={s.value}
+                  className={`avatar-swatch-btn${avatar.skin === s.value ? ' selected' : ''}`}
+                  onClick={() => pickSkin(s.value)}
+                  title={s.label}
+                  style={{ '--swatch': s.color }}
+                >
+                  <span className="avatar-swatch-dot" />
+                  <span className="avatar-swatch-label">{s.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="avatar-group">
-          <span className="avatar-group-label">Hat</span>
-          <div className="avatar-group-options">
-            {AVATAR_HATS.map(h => (
-              <button key={h.value}
-                className={`avatar-text-btn${avatar.hat === h.value ? ' selected' : ''}`}
-                onClick={() => pickHat(h.value)}
-              >
-                {h.label}
-              </button>
-            ))}
+          <div className="avatar-group">
+            <span className="avatar-group-label">Hat</span>
+            <div className="avatar-group-options">
+              {AVATAR_HATS.map(h => (
+                <button key={h.value}
+                  className={`avatar-text-btn${avatar.hat === h.value ? ' selected' : ''}`}
+                  onClick={() => pickHat(h.value)}
+                >
+                  {h.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="avatar-group">
-          <span className="avatar-group-label">Accessory</span>
-          <div className="avatar-group-options">
-            {AVATAR_ACCESSORIES.map(a => (
-              <button key={a.value}
-                className={`avatar-text-btn${avatar.accessory === a.value ? ' selected' : ''}`}
-                onClick={() => pickAcc(a.value)}
-              >
-                {a.label}
-              </button>
-            ))}
+          <div className="avatar-group">
+            <span className="avatar-group-label">Accessory</span>
+            <div className="avatar-group-options">
+              {AVATAR_ACCESSORIES.map(a => (
+                <button key={a.value}
+                  className={`avatar-text-btn${avatar.accessory === a.value ? ' selected' : ''}`}
+                  onClick={() => pickAcc(a.value)}
+                >
+                  {a.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </details>
       </motion.div>
 
       {/* ---- Stats ---- */}

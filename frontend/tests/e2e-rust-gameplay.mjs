@@ -86,13 +86,15 @@ db.close()
   assert.ok(root.headers()['content-security-policy'])
   assert.equal(await page.title(), 'KwizBox')
   await expect(page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+  await expect(page.locator('.mascot-3d canvas[data-renderer="software"]')).toHaveCount(2, { timeout: 15000 })
+  await expect(page.locator('.mascot-2d')).toHaveCount(0)
   for (const path of ['/quiz', '/admin', '/profile']) {
     const response = await context.request.get(`${base}${path}`)
     assert.equal(response.status(), 200, path)
     assert.match(response.headers()['content-type'], /text\/html/)
     assert.ok(response.headers()['content-security-policy'])
   }
-  console.log('PASS built pages and WebGL fallback through the Rust server')
+  console.log('PASS built pages and software 3D rendering through the Rust server')
 
   const registration = await context.request.post(`${base}/auth/register`, {
     headers: { Origin: base },
