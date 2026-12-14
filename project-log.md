@@ -259,3 +259,9 @@ Stephen requested a closer look at the legs. Compared front and side
 renders, calibrated both legs on each model and added geometric checks
 for joint direction, floor contact, shoe overlap and short fabric edges.
 The GLBs, reactions, scoring and backend are unchanged.
+
+## 2026-12-14 — Second leg refinement
+
+Stephen asked for more realistic leg movement. Reviewed fixed-camera
+renders, fitted rolling contact to the texture-mapped 3D meshes and
+adjusted weight transfer. Scoring, server and exported assets are unchanged.

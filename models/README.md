@@ -316,3 +316,11 @@ pitch and height level the heel and forefoot. The senior girl's feet are
 staggered, so the dividing plane is angled. Keep these calibrations with
 the matching GLBs. Inspect both strides and both turns if a mesh changes.
 Run `node --test tests/walkMotion.test.js` from the frontend directory.
+
+## Heel contact and knee shape
+
+The walking rig samples each outsole once at load time. It stores ankle
+height and horizontal travel across the range of foot pitches. Recheck
+the bind-space sole selection and angle range when replacing shoes. Two
+extra knee bones share the rotation of thigh and shin. Use the same
+weights on both renderers. The idle and reaction skeletons stay unchanged.

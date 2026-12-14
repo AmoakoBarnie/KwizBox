@@ -10,6 +10,12 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-14 — More natural steps
+
+- Let heels land and toes push off while the other leg carries weight.
+- Keep the knees rounded when bending. Adjust the turn width to suit the
+  different shoes and let the hips move opposite the shoulders.
+
 ### 2026-12-14 — 3D leg movement
 
 - Align each mascot’s knees and shoe soles. Roll the feet into each step and widen the stance through turns.

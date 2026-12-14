@@ -64,7 +64,30 @@ for (const type of ['youth', 'shs']) {
           if (position.getY(i) < 0.06 && skinIndex.getW(i) === (side > 0 ? 4 : 7)) sole.push(i)
         }
         assert.ok(sole.length > 30)
+        const shoe = mesh.skeleton.bones[side > 0 ? 4 : 7]
+        const outsole = []
+        for (let i = 0; i < position.count; i++) {
+          if (position.getY(i) < 0.17 && skinIndex.getW(i) === (side > 0 ? 4 : 7)) outsole.push(i)
+        }
         for (let step = side === lead ? 0 : 1; step < 2 * (track.steps + 2); step += 2) {
+          // At the end of support the toe still touches while the heel
+          // rises. On arrival, the heel carries the weight first.
+          for (const direction of [-1, 1]) {
+            const time = step + direction * 0.59
+            const yaw = track.at(step).yaw - track.at(time).yaw
+            pose({ time, body: track.at(time), track, lead })
+            mesh.updateMatrixWorld(true)
+            let ground = Infinity, contact
+            for (const i of outsole) {
+              mesh.getVertexPosition(i, p)
+              if (p.y < ground) {
+                ground = p.y
+                contact = (p.x - shoe.position.x) * Math.cos(yaw) - (p.z - shoe.position.z) * Math.sin(yaw)
+              }
+            }
+            assert.ok(Math.abs(ground) < 0.001, 'shoe must roll along the ground')
+            assert.ok(direction > 0 ? contact > 0.22 : contact < 0, 'wrong end of shoe in contact')
+          }
           let anchor
           for (const offset of [-0.5, -0.25, 0, 0.25, 0.5, 1]) {
             const time = step + offset

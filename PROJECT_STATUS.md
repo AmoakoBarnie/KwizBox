@@ -3,6 +3,12 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-14. See the 3D walk entry for the current source and release status.
 
+## 2026-12-14 — Heel contact and knee shape
+
+The v13 baseline came from PR #9 and release source `949537e4`. The
+follow-up models double support, rolls each foot over its own sole and
+preserves kneecap volume. See BUG-066 and the walking mesh tests.
+
 ## 2026-12-14 — Leg and shoe refinement
 
 All four 3D walkers use individual joint locations and sole angles. The

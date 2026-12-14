@@ -1351,3 +1351,18 @@ restore rehearsal was performed for this frontend release.
 - `node tests/verify-mascot-clips.mjs` passed 9/9. `VITE_API_URL='' npm run build` passed with the existing chunk size warning. `node tests/run-gameplay-browser.mjs` passed all 16 scenarios.
 - Two initial WebGL runs overlapping other local browser checks recorded 75.3 px on one walker, short of the 80 px travel threshold. Reran `node tests/measure-locomotion.mjs http://127.0.0.1:4291` in isolation without changing it. Both WebGL and software 3D showed 90.4 px per walker with zero clipped samples at 320 px. WebGL context loss recovery passed.
 - `node tests/e2e-rust-gameplay.mjs` passed 4/4. `node tests/e2e-offline-start.mjs` passed 9/9 with disposable data. These cover the main branch. The separate Fly release keeps the v12 server and frontend baseline. Physical phone testing remains open.
+
+## 2026-12-14 — Heel and toe contact (BUG-066)
+
+From `frontend/`, `node --test tests/walkMotion.test.js` passed 10/10.
+The sole tests include the lowest heel and toe points 0.59 step units
+either side of mid-stance, including turns. A local sweep checked both
+directions and both leads every 1/16 step at 240, 284, 376 and 640 px.
+An early hard knee transition distorted two hems. Continuous weights
+passed the original short-edge tests. Reviewed eleven enlarged WebGL
+poses of all four meshes. Physical handset verification remains open.
+
+On the v13 release baseline, the build, 31 unit tests, nine clip checks
+and `node tests/measure-locomotion.mjs http://127.0.0.1:4291` passed.
+The 320 px preview measured over 86 px travel for each WebGL walker
+and 90.4 px on software 3D with zero clipped samples.
