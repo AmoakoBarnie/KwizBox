@@ -91,3 +91,63 @@ for (const type of ['youth', 'shs']) {
     })
   }
 }
+
+// From above, a gap on any axis proves the two shoes do not intersect.
+// Project the actual skinned vertices, including the toes, past the ankles.
+function separated(left, right) {
+  for (let i = 0; i < 36; i++) {
+    const angle = Math.PI * i / 36
+    const x = Math.sin(angle), z = Math.cos(angle)
+    let low = Infinity, high = -Infinity
+    for (const p of left) {
+      const d = p.x * x + p.z * z
+      low = Math.min(low, d)
+      high = Math.max(high, d)
+    }
+    if (right.every(p => p.x * x + p.z * z < low) ||
+        right.every(p => p.x * x + p.z * z > high)) return true
+  }
+  return false
+}
+
+for (const type of ['youth', 'shs']) {
+  for (const gender of ['male', 'female']) {
+    test(type + ' ' + gender + ' knees flex forward, shoes clear each other and hems stay intact', async () => {
+      const source = await loadModel(type + (gender === 'female' ? '_female' : ''))
+      const { mesh, pose } = createWalkRig(source, type, gender)
+      const { position, skinIndex } = mesh.geometry.attributes
+      const rest = Array.from({ length: position.count }, (_, i) => new Vector3().fromBufferAttribute(position, i))
+      const points = rest.map(p => p.clone())
+      const shoes = [4, 7].map(joint => points.filter((p, i) => p.y < 0.32 && skinIndex.getW(i) === joint))
+      const index = mesh.geometry.index.array
+      const track = makeTrack(376, 220, 0.88, -1)
+      for (const lead of [1, -1]) {
+        for (let sample = 0; sample < 8 * (track.steps + 2); sample++) {
+          const time = sample / 8
+          pose({ track, lead, time, body: track.at(time) })
+          mesh.updateMatrixWorld(true)
+          const checkEdges = sample % 4 === 0
+          for (let i = 0; i < points.length; i++) {
+            if (rest[i].y <= (checkEdges ? 2.4 : 0.32)) mesh.getVertexPosition(i, points[i])
+          }
+          assert.ok(separated(...shoes), 'shoes overlap at step ' + time)
+          for (const shoe of shoes) assert.ok(shoe.every(p => p.y >= -0.001), 'shoe sinks into floor')
+          for (const joint of [2, 5]) {
+            const [hip, knee, ankle] = mesh.skeleton.bones.slice(joint, joint + 3).map(b => b.position)
+            const thigh = knee.clone().sub(hip), shin = ankle.clone().sub(knee)
+            const angle = thigh.angleTo(shin)
+            assert.ok(angle > 0.1 && angle < 1.3 && thigh.cross(shin).z < 0, 'knee locked or reversed')
+          }
+          if (!checkEdges) continue
+          for (let i = 0; i < index.length; i++) {
+            const a = index[i], b = index[i % 3 === 2 ? i - 2 : i + 1]
+            if (rest[a].y > 2.4 || rest[b].y > 2.4) continue
+            const edge = rest[a].distanceTo(rest[b])
+            // Catch short edges stretched into spikes at connected seams.
+            if (edge < 0.04) assert.ok(points[a].distanceTo(points[b]) < edge + 0.05, 'distorted seam')
+          }
+        }
+      }
+    })
+  }
+}

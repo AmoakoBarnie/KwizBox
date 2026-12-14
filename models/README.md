@@ -306,3 +306,13 @@ cd frontend && node tests/verify-walk-plays.mjs http://127.0.0.1:5174
 
 > Measure **every** canvas, not just the first. The hero stage renders two
 > `mascot-track` canvases and a static first one can hide an animating second.
+
+## Walking landmarks
+
+Each entry in `frontend/src/walkRig.js` measures one bind pose. Hip, knee
+and ankle coordinate pairs are forward and lateral offsets in the source
+mesh. The ankle pivot sits at 0.32 units above the source origin. Shoe
+pitch and height level the heel and forefoot. The senior girl's feet are
+staggered, so the dividing plane is angled. Keep these calibrations with
+the matching GLBs. Inspect both strides and both turns if a mesh changes.
+Run `node --test tests/walkMotion.test.js` from the frontend directory.

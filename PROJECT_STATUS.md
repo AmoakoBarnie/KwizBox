@@ -3,6 +3,12 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-14. See the 3D walk entry for the current source and release status.
 
+## 2026-12-14 — Leg and shoe refinement
+
+All four 3D walkers use individual joint locations and sole angles. The
+new mesh tests cover knee flexion, shoe separation and seam deformation.
+See BUG-065 and TEST_RESULTS for the visual review and regression checks.
+
 ## 2026-12-14 — 3D walk
 
 The landing and quiz screens now use the same foot placement, ankle

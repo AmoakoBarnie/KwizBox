@@ -252,3 +252,10 @@ from `ae9b8b4b`. PR #8 merged at `a49410e8` with all eleven checks passing.
 The separate PR #6 offline feature is on main and remains outside the live
 image. Production health, 21 public checks and the two walking characters
 were verified. See the release record for the snapshot and rollback limits.
+
+## 2026-12-14 — Review of all four walking meshes
+
+Stephen requested a closer look at the legs. Compared front and side
+renders, calibrated both legs on each model and added geometric checks
+for joint direction, floor contact, shoe overlap and short fabric edges.
+The GLBs, reactions, scoring and backend are unchanged.

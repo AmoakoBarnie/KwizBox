@@ -1343,3 +1343,11 @@ four real-server tests on disposable data, two-renderer movement checks
 and 21 public read-only checks. Verified 3D travel both ways on the live
 homepage. A Fly volume snapshot completed. No live row audit or database
 restore rehearsal was performed for this frontend release.
+
+## 2026-12-14 — Leg and shoe refinement (BUG-065)
+
+- From `frontend/`, `node --test tests/*.test.js` passed 52/52. The four new tests load real GLBs, walk with either foot leading and check projected shoe separation, floor clearance, knee flexion and short fabric edges. The original planted-sole and movement tests remain in place.
+- Compared enlarged WebGL poses at heel strike, mid-stride and both turns. A separate sweep of shoes up to bind height 0.32 sampled every sixteenth of a step at widths 283, 376, 400 and 624 px. The old feet overlapped during turns. The fitted feet cleared one another throughout the sample.
+- `node tests/verify-mascot-clips.mjs` passed 9/9. `VITE_API_URL='' npm run build` passed with the existing chunk size warning. `node tests/run-gameplay-browser.mjs` passed all 16 scenarios.
+- Two initial WebGL runs overlapping other local browser checks recorded 75.3 px on one walker, short of the 80 px travel threshold. Reran `node tests/measure-locomotion.mjs http://127.0.0.1:4291` in isolation without changing it. Both WebGL and software 3D showed 90.4 px per walker with zero clipped samples at 320 px. WebGL context loss recovery passed.
+- `node tests/e2e-rust-gameplay.mjs` passed 4/4. `node tests/e2e-offline-start.mjs` passed 9/9 with disposable data. These cover the main branch. The separate Fly release keeps the v12 server and frontend baseline. Physical phone testing remains open.
