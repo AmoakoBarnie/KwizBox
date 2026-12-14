@@ -333,3 +333,12 @@ The thigh takes 55% and the shin 90% of that heading change around their
 respective axes. These are independent bones under the mesh. The smaller
 thigh swivel avoids pulling the uniform as far as the shoe rotates.
 Check both turns with the walking tests after changing any bind pose.
+
+## Keeping knees independent of the skirt
+
+Use each leg’s rest-pose knee centre when weighting the skirt. The
+visible calf and the hem share some heights, so height alone cannot
+tell them apart. Near the joint, most vertices within 0.21 units of
+the knee axis should follow that leg. Farther out, blend toward the
+shared fabric through 0.38 units. Check the kneecap surface and the
+seams together if a replacement mesh changes these dimensions.

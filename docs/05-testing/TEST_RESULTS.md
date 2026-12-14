@@ -1409,3 +1409,26 @@ covers the public deployment checks.
   unit tests and 4/4 Rust browser scenarios using the same binary and
   disposable SQLite. Main's matched server is covered separately by CI.
 - Physical device review is pending. No release was made.
+
+## 2026-12-14 — BUG-068, knee shape during swing
+
+- A portrait iPhone 11 recording of v14 in the ChatGPT browser showed
+  the youth girl’s leg bending near the sock during the advancing step
+  around 17.7 and 25 seconds. The footage showed the youth pair only.
+- Both added knee surface tests failed on the earlier PR #11 rig.
+  At 378 px track width, 40 poses per step, the largest 3D distance
+  from the skin around the knee to its expected kneecap position
+  fell from 13.31 to 0.50 CSS px or less for youth and from 5.93 to
+  0.62 CSS px or less for SHS. These are simulated distances scaled
+  to the landing page. They are independent of phone capture quality.
+- The two male rigs retained identical skin indices, weights and joint
+  matrices across 640 sampled poses each compared with the first draft.
+- From `frontend`, `VITE_API_URL='' npm run build` succeeded,
+  `node --test tests/*.test.js` passed 58/58, `node tests/verify-mascot-clips.mjs`
+  passed 9/9 and `node tests/run-gameplay-browser.mjs` passed 16/16.
+  `node tests/measure-locomotion.mjs http://127.0.0.1:4291` measured
+  90.4 px travel and no clipping on both renderers at 320 px.
+- Chromium touch emulation at 414 × 896, DPR 2, measured 184.4 px of
+  travel with no clipping. Both youth WebGL walkers reversed twice
+  and both SHS software walkers reversed five times in 22 seconds.
+  Review of this revision on physical hardware is still outstanding.

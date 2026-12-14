@@ -82,9 +82,18 @@ function skin(source, fit) {
     // across the inseam so neighbouring triangles never pull apart.
     const seam = smooth(y, fit.seam - 0.35, fit.seam + 0.19)
     const outer = smooth(Math.abs(lateral), 0, 0.3)
-    const body = fit.skirt
-      ? 0.65 * smooth(y, fit.seam - 0.55, fit.seam + 0.03) + 0.35 * smooth(y, fit.seam, fit.seam + 0.36)
-      : seam * (1 - outer) + outer * smooth(y, fit.seam - 0.1, fit.hip + 0.06)
+    let body = seam * (1 - outer) + outer * smooth(y, fit.seam - 0.1, fit.hip + 0.06)
+    let blend = 0
+    if (fit.skirt) {
+      // The hem and knee overlap in height. Inside the knee radius keep
+      // the calf on its own leg. Farther out, let the fabric share both
+      // thighs and follow the pelvis lower down. All lengths are GLB units.
+      const { knee } = lateral > 0 ? fit.left : fit.right
+      const cloth = smooth(Math.hypot(x - knee[0], z - knee[1]), 0.21, 0.38)
+      const drape = smooth(y, fit.knee - 0.33 * cloth, fit.seam + 0.22 - 0.19 * cloth)
+      body = 0.65 * drape + 0.35 * smooth(y, fit.seam, fit.seam + 0.36)
+      blend = smooth(y, fit.knee - 0.04, fit.seam + 0.15 - 0.21 * cloth)
+    }
     const upper = smooth(y, fit.knee - 0.25, fit.knee + 0.25)
     // Keep hands on the straps and in pockets. Only the free hand swings.
     const arm = fit === fits.youth.female
@@ -97,7 +106,6 @@ function skin(source, fit) {
       // Keep both thighs influencing the shared hem. The remaining two
       // slots interpolate from shin to kneecap to thigh. The cap follows
       // the angle bisector to preserve volume at deep bends.
-      const blend = fit.skirt ? smooth(y, fit.seam - 0.46, fit.seam - 0.02) : 0
       const far = blend * (1 - smooth(Math.abs(lateral), -0.46, 0.46))
       const lower = (1 - upper) * (1 - blend)
       const higher = 1 - far - lower

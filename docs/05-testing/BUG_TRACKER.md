@@ -193,3 +193,12 @@ followed the torso while the shoe stayed planted or faced the next
 step. Turn the bend plane with the shoe and swivel the two leg segments
 about their fitted axes. The v14 rig fails all four new alignment tests.
 See TEST_RESULTS for the limits of the simulation.
+
+## 2026-12-14 — Apparent bend above the sock
+
+BUG-068 (P2) — Candidate fix on PR #11. The skirt’s height-based
+weights pulled the visible knee toward the pelvis during swing.
+Use the distance from the fitted knee to distinguish cloth from leg.
+The new joint-surface tests fail against the initial turn correction
+and pass with the updated weights. Physical verification of the fix
+remains open.

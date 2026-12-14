@@ -115,6 +115,40 @@ for (const type of ['youth', 'shs']) {
   }
 }
 
+// A correct skeleton can still leave the visible knee behind when the
+// hem pulls the skin toward the pelvis. Track the original ring of skin
+// through both swings and turns at the iPhone 11 landing page width.
+for (const type of ['youth', 'shs']) {
+  test(type + ' female knee surface stays with the kneecap under the skirt', async () => {
+    const { mesh, pose } = createWalkRig(await loadModel(type + '_female'), type, 'female')
+    const { position } = mesh.geometry.attributes
+    const track = makeTrack(378, 220, 0.88, 1)
+    const rings = mesh.skeleton.bones.slice(9, 11).map(cap => {
+      const points = []
+      for (let i = 0; i < position.count; i++) {
+        const offset = new Vector3().fromBufferAttribute(position, i).sub(cap.position)
+        if (Math.abs(offset.y) < 0.02 && offset.length() < 0.235) points.push({ i, offset })
+      }
+      assert.ok(points.length >= 15, 'missing knee geometry')
+      return { cap, points }
+    })
+    assert.equal(rings.length, 2)
+    const expected = new Vector3(), actual = new Vector3()
+    for (let frame = 0; frame < 2 * (track.steps + 2) * 40; frame++) {
+      const time = frame / 40
+      pose({ time, track, body: track.at(time), lead: -1 })
+      mesh.updateMatrixWorld(true)
+      for (const { cap, points } of rings) {
+        for (const { i, offset } of points) {
+          expected.copy(offset).applyQuaternion(cap.quaternion).add(cap.position)
+          mesh.getVertexPosition(i, actual)
+          assert.ok(actual.distanceTo(expected) * track.scale < 1, 'knee surface displaced at step ' + time)
+        }
+      }
+    }
+  })
+}
+
 // From above, a gap on any axis proves the two shoes do not intersect.
 // Project the actual skinned vertices, including the toes, past the ankles.
 function separated(left, right) {

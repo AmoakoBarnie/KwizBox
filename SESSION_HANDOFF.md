@@ -10,9 +10,10 @@
 
 ## 2026-12-14 — Turn alignment (BUG-067)
 
-Compare a portrait recording of both turns with the v14 baseline. Verify
-the same sequence on a physical phone running the candidate before
-claiming device coverage. Check both knees during the swivel and use a
+Reviewed a portrait recording of v14. BUG-068 covers the visible
+bend near the sock on the youth model. Inspect the corrected step
+on a phone with both models, especially during mid-swing.
+Check both knees during the swivel and use a
 fixed background point beside each supporting foot to spot drift. Keep
 recordings private. For a mascot-only release, apply the rig change to
 the v14 source. Main also includes separate offline work.

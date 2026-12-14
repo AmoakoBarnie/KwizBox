@@ -266,3 +266,11 @@ Use the flat support pose of each leg to recover its forward direction.
 Compare the knee and toe in the plane perpendicular to the hip-to-ankle
 line. Project the shoe and calf lateral axes around the shin separately
 to distinguish axial twisting from heel lift.
+
+## 2026-12-14 — Check the surface as well as the joint
+
+A knee can track its shoe correctly while the visible calf kinks. The
+youth model has less clearance between knee and skirt than the SHS
+model. Moving the entire hem transition upward also stretches the
+centre pleats. Vary the transition with distance from the fitted knee
+in the horizontal plane and test the posed skin around each joint.

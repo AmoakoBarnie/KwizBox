@@ -3,6 +3,13 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-14. See the heel contact entry for the current release.
 
+## 2026-12-14 — Knee shape under the uniform (BUG-068)
+
+The v14 phone recording showed a second issue during straight steps.
+[PR #11](https://github.com/AmoakoBarnie/KwizBox/pull/11) now also adjusts
+the two female meshes around the knee. The revised walk passed the
+414 × 896 browser check. A physical phone check of this revision is open.
+
 ## 2026-12-14 — Turn alignment (BUG-067)
 
 The proposed rig steers the knee and rotates the thigh and shin with
