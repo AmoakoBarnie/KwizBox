@@ -3,7 +3,7 @@
 export const HEIGHT = 4.9
 const STEP_SECONDS = 0.53
 const HEADING = 1.22
-const HALF_STANCE = 0.56
+const HALF_STANCE = 0.5
 const clamp = x => Math.min(1, Math.max(0, x))
 const smooth = x => x * x * (3 - 2 * x)
 const mix = (a, b, t) => a + (b - a) * t
@@ -31,6 +31,7 @@ export function makeTrack(width, size, fill, lane = 0) {
     const turn = smooth(clamp((u - steps) / 2))
     return {
       x: sign * (travel - steps / 2) * step,
+      turning: u >= steps || u === 0,
       yaw: -Math.PI / 2 + sign * HEADING * (1 - 2 * turn),
     }
   }
@@ -47,15 +48,26 @@ export function footprint(track, time, side, body, lead = 1) {
   const to = track.at(start + 2)
   const t = smooth(u)
   const yaw = mix(from.yaw, to.yaw, t)
-  const lateral = side * 0.245
-  const x = mix(from.x, to.x, t) - body.x + lateral * Math.sin(yaw)
-  const z = lateral * Math.cos(yaw)
-  const lift = Math.sin(Math.PI * u) ** 2
-  const roll = -0.32 * lift * Math.cos(Math.PI * u)
+  // Step out around the middle of the shoe when turning. Pivoting the
+  // two ankles in place would sweep the toes through the opposite shoe.
+  const turning = mix(+from.turning, +to.turning, t)
+  const lateral = side * (0.268 + 0.217 * turning)
+  const back = mix(-0.065, 0.22, turning)
+  const x = mix(from.x, to.x, t) - body.x + lateral * Math.sin(yaw) - back * Math.cos(yaw)
+  const z = lateral * Math.cos(yaw) + back * Math.sin(yaw)
+  // Roll off the ball of the foot, then bring the toes up for heel strike.
+  // Both pitch and clearance ease to zero where the sole is planted.
+  const swing = Math.sin(Math.PI * u) ** 2
+  const toeOff = Math.sin(Math.PI * clamp(u / 0.6)) ** 2
+  const heelStrike = Math.sin(Math.PI * clamp((u - 0.6) / 0.4)) ** 2
+  const roll = -0.21 * toeOff + 0.14 * heelStrike
+  const reach = roll < 0 ? 0.63 : -0.22
+  const lift = swing * 0.165 - reach * Math.sin(roll)
+  const pivot = reach * (1 - Math.cos(roll)) - 0.3 * Math.sin(roll)
   return {
-    x: x * Math.cos(body.yaw) - z * Math.sin(body.yaw),
-    y: 0.32 + lift * (0.21 + 0.08 * Math.cos(Math.PI * u)),
-    z: x * Math.sin(body.yaw) + z * Math.cos(body.yaw),
+    x: x * Math.cos(body.yaw) - z * Math.sin(body.yaw) + pivot * Math.cos(yaw - body.yaw),
+    lift,
+    z: x * Math.sin(body.yaw) + z * Math.cos(body.yaw) - pivot * Math.sin(yaw - body.yaw),
     yaw: yaw - body.yaw, roll,
   }
 }
