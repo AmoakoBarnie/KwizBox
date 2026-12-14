@@ -324,3 +324,12 @@ height and horizontal travel across the range of foot pitches. Recheck
 the bind-space sole selection and angle range when replacing shoes. Two
 extra knee bones share the rotation of thigh and shin. Use the same
 weights on both renderers. The idle and reaction skeletons stay unchanged.
+
+## Turning steps
+
+The shoe keeps its world heading during stance. Aim the knee in the
+shoe’s direction relative to the pelvis, with a small outward bias.
+The thigh takes 55% and the shin 90% of that heading change around their
+respective axes. These are independent bones under the mesh. The smaller
+thigh swivel avoids pulling the uniform as far as the shoe rotates.
+Check both turns with the walking tests after changing any bind pose.

@@ -1379,3 +1379,33 @@ software 3D without clipping. Both the PR and release builds passed the
 Rust gameplay scenarios with the v13 executable and disposable SQLite.
 The [Fly v14 record](../06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md)
 covers the public deployment checks.
+
+## 2026-12-14 — BUG-067, direction changes on small screens
+
+- Compared the public v14 site to the release build. All 21 read-only checks
+  passed, including the JavaScript bundles and four animated GLBs.
+- In `frontend`, the four new `knees and shins` cases failed against v14.
+  With this fix, `VITE_API_URL='' npm run build` passed, `node --test tests/*.test.js`
+  passed 56/56, `node tests/verify-mascot-clips.mjs` passed 9/9 and
+  `node tests/run-gameplay-browser.mjs` passed 16/16.
+- A separate numerical sweep of the four models at 320, 360, 390, 412 and
+  430 CSS px covered both home lanes and the quiz, 40 samples per step
+  for a full circuit. In 92,800 poses per version the peak projected angle
+  between knee bend and calibrated shoe direction fell from 76.41° to
+  7.63° or less. Peak shin-to-shoe twist was below 7.25°. No reversed
+  knees or crossed knee positions. Drift was below 0.001 CSS px across
+  3,060,460 flat-stance vertex samples per version, before rasterization.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` on the built
+  candidate measured 90.4 px travel on both renderers at 320 px with no
+  clipping. An additional Chromium touch emulation at DPR 3 covered B4
+  WebGL at 390×844 and S2 software 3D at 412×915. One concurrent run
+  recorded only one reversal at 390 px. An unchanged isolated run saw
+  two and three reversals respectively, 160.4 and 182.4 px travel and
+  no clipping. These checks measure coverage, not handset frame rate.
+- Running `node tests/e2e-rust-gameplay.mjs` from main against the live
+  backend binary failed the HTML equality assertion. That binary injects
+  the legacy worker cleanup which main has retired. An isolated v14
+  worktree with just the rig and test changes passed the build, all 35
+  unit tests and 4/4 Rust browser scenarios using the same binary and
+  disposable SQLite. Main's matched server is covered separately by CI.
+- Physical device review is pending. No release was made.

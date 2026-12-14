@@ -3,9 +3,9 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Current live release: v11**, source `291453e0`. It retains the v10 gameplay
-repairs and ships the merged frontend dependency updates. See the
-[v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+**Fly v14** serves the heel contact update from `b37e67a7`.
+See the [v14 release record](../06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md).
+The proposed turn alignment in BUG-067 is pending review.
 
 ## Open
 
@@ -185,3 +185,11 @@ BUG-066 (P2) — A fixed pivot and immediate forward travel lifted the
 whole shoe during weight transfer. Blending the shin and thigh directly
 also pinched bent knees. The walk now uses a contact profile per shoe,
 a short period of double support and an intermediate knee rotation.
+
+## 2026-12-14 — Leg alignment when changing direction
+
+BUG-067 (P2) — Candidate fix, physical phone check pending. The knee
+followed the torso while the shoe stayed planted or faced the next
+step. Turn the bend plane with the shoe and swivel the two leg segments
+about their fitted axes. The v14 rig fails all four new alignment tests.
+See TEST_RESULTS for the limits of the simulation.

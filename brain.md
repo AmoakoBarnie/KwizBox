@@ -258,3 +258,11 @@ A flat sole test at mid-stance missed a floating heel on landing. Test
 the lowest vertex just before and after flat contact. Project it along
 the planted shoe heading because the torso rotates during a turn. Use
 the same four skin weights continuously through the hem transition.
+
+## 2026-12-14 — Check both directions of a turn
+
+A shoe can stay perfectly still while the knee bends away from the toes.
+Use the flat support pose of each leg to recover its forward direction.
+Compare the knee and toe in the plane perpendicular to the hip-to-ankle
+line. Project the shoe and calf lateral axes around the shin separately
+to distinguish axial twisting from heel lift.

@@ -10,6 +10,11 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-14 — Turning steps (pending review)
+
+- Keep the knees and shins aligned with the shoes when the four 3D walkers
+  change direction on the landing and quiz screens.
+
 ### 2026-12-14 — More natural steps (Fly v14)
 
 - Let heels land and toes push off while the other leg carries weight.

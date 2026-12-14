@@ -8,6 +8,15 @@
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-14 — Turn alignment (BUG-067)
+
+Compare a portrait recording of both turns with the v14 baseline. Verify
+the same sequence on a physical phone running the candidate before
+claiming device coverage. Check both knees during the swivel and use a
+fixed background point beside each supporting foot to spot drift. Keep
+recordings private. For a mascot-only release, apply the rig change to
+the v14 source. Main also includes separate offline work.
+
 ## 2026-12-14 — Heel contact and knee shape
 
 The v13 baseline came from PR #9 and release source `949537e4`. The

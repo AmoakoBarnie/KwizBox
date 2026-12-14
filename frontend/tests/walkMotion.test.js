@@ -135,6 +135,42 @@ function separated(left, right) {
 
 for (const type of ['youth', 'shs']) {
   for (const gender of ['male', 'female']) {
+    test(type + ' ' + gender + ' knees and shins follow the shoes through both turns', async () => {
+      const source = await loadModel(type + (gender === 'female' ? '_female' : ''))
+      const { mesh, pose } = createWalkRig(source, type, gender)
+      const straight = makeTrack(376, 220, 0.88, -1)
+      const legs = [2, 5].map((joint, i) => {
+        // Measure each shoe and shin in its own flat, straight-ahead stance.
+        // The four GLBs have different foot angles in the source geometry.
+        const time = 2 - i
+        pose({ track: straight, lead: 1, time, body: straight.at(time) })
+        const [hip, shin, shoe] = mesh.skeleton.bones.slice(joint, joint + 3)
+        const local = (bone, x, z) => new Vector3(x, 0, z).applyQuaternion(bone.quaternion.clone().invert())
+        return { hip, shin, shoe, forward: local(shoe, 1, 0), soleSide: local(shoe, 0, 1), shinSide: local(shin, 0, 1) }
+      })
+
+      const limit = Math.PI / 18 // 10 degrees of misalignment, allowing for toe-out and roll
+      for (const lane of [-1, 1, 0]) {
+        const track = lane ? makeTrack(284, 220, 0.88, lane) : makeTrack(390, 56, 0.82)
+        for (let sample = 0; sample < 40 * (track.steps + 2); sample++) {
+          const time = sample / 20
+          pose({ track, lead: lane === 1 ? -1 : 1, time, body: track.at(time) })
+          for (const { hip, shin, shoe, forward, soleSide, shinSide } of legs) {
+            // Compare the knee bend around the whole leg, then isolate
+            // twisting around the shin so normal heel lift doesn't count.
+            const axis = shoe.position.clone().sub(hip.position).normalize()
+            const bend = shin.position.clone().sub(hip.position).projectOnPlane(axis)
+            const toe = forward.clone().applyQuaternion(shoe.quaternion).projectOnPlane(axis)
+            assert.ok(bend.angleTo(toe) < limit, 'knee points away from toes at step ' + time)
+            axis.subVectors(shoe.position, shin.position).normalize()
+            const ankle = soleSide.clone().applyQuaternion(shoe.quaternion).projectOnPlane(axis)
+            const calf = shinSide.clone().applyQuaternion(shin.quaternion).projectOnPlane(axis)
+            assert.ok(ankle.angleTo(calf) < limit, 'shin twists away from shoe at step ' + time)
+          }
+        }
+      }
+    })
+
     test(type + ' ' + gender + ' knees flex forward, shoes clear each other and hems stay intact', async () => {
       const source = await loadModel(type + (gender === 'female' ? '_female' : ''))
       const { mesh, pose } = createWalkRig(source, type, gender)
@@ -145,7 +181,7 @@ for (const type of ['youth', 'shs']) {
       const index = mesh.geometry.index.array
       const track = makeTrack(376, 220, 0.88, -1)
       for (const lead of [1, -1]) {
-        for (let sample = 0; sample < 8 * (track.steps + 2); sample++) {
+        for (let sample = 0; sample < 16 * (track.steps + 2); sample++) {
           const time = sample / 8
           pose({ track, lead, time, body: track.at(time) })
           mesh.updateMatrixWorld(true)

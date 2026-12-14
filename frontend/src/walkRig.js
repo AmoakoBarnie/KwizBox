@@ -1,5 +1,5 @@
 import {
-  Bone, Float32BufferAttribute, MathUtils, Skeleton, SkinnedMesh,
+  Bone, Float32BufferAttribute, MathUtils, Quaternion, Skeleton, SkinnedMesh,
   Uint16BufferAttribute, Vector3,
 } from 'three'
 import { footprint } from './walkMotion.js'
@@ -134,11 +134,15 @@ function segment(bone, end) {
   const length = rest.length()
   rest.normalize()
   const direction = new Vector3()
+  const swivel = new Quaternion()
   return {
     length,
-    aim(start, target) {
+    aim(start, target, yaw) {
       bone.position.copy(start)
       bone.quaternion.setFromUnitVectors(rest, direction.subVectors(target, start).normalize())
+      // Turn around the fitted segment, keeping both endpoints fixed.
+      // The bone points down, so its axial rotation has the opposite sign.
+      bone.quaternion.premultiply(swivel.setFromAxisAngle(direction, -yaw))
     },
   }
 }
@@ -154,6 +158,7 @@ function makeLeg(mesh, fit, side, sole) {
   const hip = new Vector3(), knee = new Vector3(), axis = new Vector3(), bend = new Vector3()
   // Keep a small amount of flex even at full extension.
   const reach = upper.length + lower.length - 0.012
+  let turn = 0
 
   function place({ track, time, body, lead }, sway, twist) {
     const foot = footprint(track, time, side, body, lead, fit.turnWidth)
@@ -163,7 +168,11 @@ function makeLeg(mesh, fit, side, sole) {
     shoe.rotation.set(0, foot.yaw, foot.roll + leg.pitch, 'YXZ')
     shoe.rotateY(leg.yaw)
     hip.set(side * twist, 0, side * 0.255 + sway)
-    bend.set(1, 0, side * (0.055 + 0.22 * foot.turning))
+    // A planted shoe stays facing its footprint while the body turns.
+    // Steer the knee in that same direction, with a small outward bias.
+    turn = foot.yaw
+    const heading = turn - side * 0.055
+    bend.set(Math.cos(heading), 0, -Math.sin(heading))
     const dx = shoe.position.x - hip.x, dz = shoe.position.z - hip.z
     return shoe.position.y + Math.sqrt(reach ** 2 - dx ** 2 - dz ** 2)
   }
@@ -179,8 +188,8 @@ function makeLeg(mesh, fit, side, sole) {
     const radius = Math.sqrt(Math.max(0, upper.length ** 2 - along ** 2))
     bend.addScaledVector(axis, -bend.dot(axis)).normalize()
     knee.copy(hip).addScaledVector(axis, along).addScaledVector(bend, radius)
-    upper.aim(hip, knee)
-    lower.aim(knee, shoe.position)
+    upper.aim(hip, knee, 0.55 * turn)
+    lower.aim(knee, shoe.position, 0.9 * turn)
     cap.position.copy(knee)
     cap.quaternion.slerpQuaternions(thigh.quaternion, shin.quaternion, 0.5)
   }
