@@ -437,16 +437,18 @@
   overflow: hidden;
   pointer-events: none;
 }
-.hero-walker {
+.mascot-walker {
+  left: 0;
+  will-change: transform;
   position: absolute;
   bottom: 0;
 }
-.hero-walker::before {
+.mascot-walker::before {
   content: '';
   position: absolute;
   left: 28%;
   width: 44%;
-  bottom: 1%;
+  bottom: calc(var(--ground) - 4%);
   height: 8%;
   background: radial-gradient(ellipse, rgba(0, 0, 0, 0.35), transparent 70%);
 }

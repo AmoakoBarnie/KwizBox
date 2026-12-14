@@ -154,3 +154,18 @@ The CI package's tracked-production-seed premise is superseded by the current
 Rust image contract. The image tests use synthetic data and do not establish
 new-volume content provisioning or production release. See
 [RUST_CI_IMPLEMENTATION.md](RUST_CI_IMPLEMENTATION.md).
+
+## 2026-12-13 — 3D-only mascots
+
+BUG-063 (P2) — The v11 homepage showed SVG characters without WebGL 2.
+A renderer failure also persisted the 2D choice, and overlapping 320 px
+walkers overflowed mobile screens. [PR #7](https://github.com/AmoakoBarnie/KwizBox/pull/7)
+uses the same GLBs on both renderers and separates the walkers. Verified
+locally, including context loss. This supersedes the fallback design in BUG-036.
+
+## 2026-12-14 — Walking in place and sliding
+
+BUG-064 (P2) — Horizontal position and the in-place clip ran independently.
+Quiz feedback could reset position or stretch the character. The shared
+controller now plants one shoe while the other swings. The mesh regression
+checks sole motion through turns and verifies ground clearance on all four GLBs.

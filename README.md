@@ -63,7 +63,11 @@ the actual production-image gate. The retained Python auth/dependency and duel
 repairs support parity/CI; the serving backend remains Rust. V10's earlier
 `8fe10643` backup and acceptance evidence remains a separate historical record.
 
-## Offline cold-start candidate — BUG-035
+## Offline cold-start — BUG-035
+
+PR #6 merged at `8bb3c132`. The [PR #7 build](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008521) includes both that change and the 3D-only renderer. The following draft notes describe the earlier review.
+
+### Earlier BUG-035 review
 
 The isolated `fix/bug-035-secure-offline-start` branch started from then-current main
 `291453e` and implements a public app-shell worker, exact Rust static serving,
@@ -175,17 +179,16 @@ MY APP/
 │   │   ├── sound.js         # SFX hooks: correct, wrong, streak, combo, click
 │   │   ├── badges.js        # 24 badge definitions + evaluateBadges + loadBadges/saveBadges
 │   │   ├── duel.js          # useDuelRoom — display-only live duel WebSocket hook
-│   │   ├── mascotPrefs.js   # 3D/2D mascot preference (localStorage, same-tab bus)
 │   │   ├── mascotClips.js   # resolves exported GLB clip names (idle_*_Mascot_Rig)
 │   │   ├── shareCard.js     # 1080×1350 PNG result card (canvas)
 │   │   └── components/
 │   │       ├── HeroStage.jsx# Animated hero letter interaction (landing page)
 │   │       ├── Mascot.jsx   # KwizBox mascot — gender + class level variants,
-│   │       │                #   states: thinking/celebrate/encourage/sad/thinking
-│   │       ├── Mascot.css   # Mascot component styles
+│   │       │                #   states: thinking/celebrate/encourage/walking
+│   │       ├── SoftwareMascot.jsx # depth-tested 3D rendering without WebGL 2
 │   │       ├── Mascot3D.jsx # R3F 3D mascot — loads models/, state-driven clips
 │   │       ├── Mascot3D.css # 3D mascot container styles
-│   │       ├── WalkingMascot.jsx # Mascot with locomotion (walk clip)
+│   │       ├── WalkingMascot.jsx # Shared landing and quiz walk controller
 │   │       ├── AnimatedBg.jsx# Gradient blob background (orbs + sparkles)
 │   │       ├── KenteFrame.jsx# Kente-pattern decorative frame
 │   │       ├── SoundToggle.jsx# Sound on/off toggle button
@@ -384,7 +387,11 @@ Guest mode: any nickname + class level → temporary session (device-only storag
 
 ### Mascot 3D (`models/`)
 
-The mascot is a real-time 3D character (React Three Fiber), not a sprite or GIF.
+KwizBox uses only the rigged 3D characters. React Three Fiber renders them
+with WebGL 2. When WebGL is unavailable, the software renderer projects the
+same animated mesh and samples its texture at up to 24 frames per second when walking and 10 otherwise.
+Old device style settings are ignored. A failed download leaves the space
+empty so the rest of the page still works.
 
 **Characters** — 4 variants, class level × gender:
 
@@ -392,18 +399,19 @@ The mascot is a real-time 3D character (React Three Fiber), not a sprite or GIF.
 |---|---|---|---|
 | `shs_male` | `models/models/shs_male.glb` | ✅ 14 joints | idle, celebrate, encourage, walk, blink |
 | `youth_male` | `models/models/youth_male.glb` | ✅ 14 joints | idle, celebrate, encourage, walk, blink |
-| `shs_female` | `models/models/shs_female.glb` | ❌ **unrigged** | none |
-| `youth_female` | `models/models/youth_female.glb` | ❌ **unrigged** | none |
+| `shs_female` | `models/models/shs_female.glb` | ✅ 14 joints | idle, celebrate, encourage, walk, blink |
+| `youth_female` | `models/models/youth_female.glb` | ✅ 14 joints | idle, celebrate, encourage, walk, blink |
 
-**Animation contract** — the component maps app state to clip names, so clip
-names must match exactly or the mascot freezes:
+**Animation contract** — reactions use the exported animation names.
+For walking, `walkMotion.js` sets the pace and `walkRig.js` poses the
+source mesh over fixed footprints. See ADR-011 before changing the meshes.
 
 | App state | Clip | Loop |
 |---|---|---|
 | `thinking` | `idle` | yes |
 | `celebrate` | `celebrate` | no (returns to idle) |
 | `encourage` | `encourage` | yes |
-| `walking` | `walk` | yes |
+| `walking` | Runtime leg and foot rig | yes |
 | *(random)* | `blink` | no |
 
 **Load path** — `Mascot3D.jsx` serves from `frontend/public/assets/mascots-v2/animated/`,
@@ -422,9 +430,8 @@ See `models/README.md` for the full rig contract and how to regenerate.
 - Confetti celebration on quiz completion
 - Smooth page transitions (Framer Motion, spring physics)
 - Mobile-first responsive (works on phones)
-- Public-shell PWA worker and readiness/update messages passed CI on BUG-035
-  draft head `9528557f`; latest-main reconciliation CI, merge/release and
-  physical-device acceptance are pending.
+- The public app shell and update messages passed the merged branch browser tests.
+  Physical-device acceptance remains pending.
   Native builds continue using their bundled shell.
 - Accessibility: focus-visible rings, skip-nav link, reduced-motion support
 
@@ -533,12 +540,6 @@ Religious and Moral Education, Elective Mathematics
 - The `trivia.db` file is the question bank (7,922 rows / 7,858 active).
   Keep it safe.
 - Both servers must be running for the app to work. Backend `:8001`, Frontend `:5173`.
-- **Female mascots are not rigged.** `shs_female` and `youth_female` in `models/models/`
-  carry no skin and no animation clips, but `Mascot3D.jsx` maps them into the same
-  state machine as the males — so selecting a female mascot renders a static pose
-  (the `idle`/`celebrate`/`encourage` lookups find no clip and silently no-op).
-  Rigging them is a Blender job: `animate_mascots.py` currently loops only
-  `youth` and `shs`, so it needs a female pass before the clips can be authored.
 - **`models/` is a source library, not a runtime path.** The browser loads
   `frontend/public/assets/mascots-v2/animated/`. If you replace a master in
   `models/models/`, you must also copy it to that `public/` path or the change

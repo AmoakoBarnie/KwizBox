@@ -10,6 +10,18 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-14 — Grounded walking
+
+- Match screen travel to the steps of the 3D characters on the landing and quiz screens.
+- Bend knees and turn on planted feet. Keep the original model proportions while moving.
+- Play the celebration animation on the stationary score card.
+
+### 2026-12-13 — 3D mascots
+
+- Use the same animated 3D characters across the app, even without WebGL 2.
+- Keep both walkers in view on small screens. Preserve reduced motion and saved avatar details.
+- Ignore retired device preferences and isolate missing model files from sign-in and quiz controls.
+
 ### 2026-12-13 — reconcile BUG-035 with the latest main release record
 
 - Final pre-merge BUG-035 head `9528557f7ed751dffd096e3e2010f1d137399e01`

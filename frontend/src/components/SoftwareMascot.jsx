@@ -88,7 +88,7 @@ function createRenderer(canvas, { pivot, camera }) {
   }
 }
 
-export default function SoftwareMascot({ actor, size, still, facing, clip }) {
+export default function SoftwareMascot({ actor, size, still, walk, renderStep, clip }) {
   const canvas = useRef()
   const resolution = Math.min(256, size * 2)
   useEffect(() => {
@@ -97,17 +97,18 @@ export default function SoftwareMascot({ actor, size, still, facing, clip }) {
     let last = performance.now()
     function frame(now) {
       // Limit work on unaccelerated devices. Reduced motion draws once.
-      if (now - last >= 100) {
-        actor.mixer.update(Math.min((now - last) / 1000, 0.25))
-        actor.pivot.rotation.y = facing?.current ?? -Math.PI / 2
+      if (now - last >= (walk ? 1000 / 24 : 100)) {
+        if (walk) renderStep(actor, walk, now)
+        else actor.mixer.update(Math.min((now - last) / 1000, 0.25))
         draw()
         last = now
       }
       handle = requestAnimationFrame(frame)
     }
+    if (walk) renderStep(actor, walk, last)
     draw()
     if (!still) handle = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(handle)
-  }, [actor, resolution, still, facing, clip])
+  }, [actor, resolution, still, walk, renderStep, clip])
   return <canvas ref={canvas} data-renderer="software" width={resolution} height={resolution} />
 }

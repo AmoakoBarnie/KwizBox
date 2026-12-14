@@ -101,9 +101,13 @@ The two real bugs the old clip had: the feet never separated (stride 0.004 — t
 character was standing still), and the arms swung **in unison** (+1.0) instead of
 counter to the legs. Both are fixed.
 
-The cycle has no travel component — the mascot walks in place, and
-`HeroStage.jsx` moves it along the track with Framer Motion. Keep it that way:
-a clip with root motion would double the horizontal speed.
+The exported walk cycle has no travel component. As of 2026-12-14 the
+landing and quiz screens use the original geometry and texture with an
+additional walking rig. The shipped skeleton lacks ankle joints. The
+runtime solves the knee positions from moving hips and fixed footprints.
+When replacing a mesh, check its ankle, hem and hip landmarks in
+`frontend/src/walkRig.js` and run `node --test tests/walkMotion.test.js`
+from `frontend/`. The other poses still use the exported clips.
 
 ### Rig
 
@@ -157,11 +161,11 @@ cp models/models/shs_male.glb frontend/public/assets/mascots-v2/animated/shs_mas
 The shipped GLBs are compressed with `EXT_meshopt_compression` (gltfpack `-c`),
 which three's `GLTFLoader` **cannot read unless a decoder is attached**. The
 mascot then silently fails to load and never appears — no error in the console.
-`Mascot3D.jsx` attaches it:
+Both renderers load the model through drei's meshopt support in
+`Mascot3D.jsx`. The second argument disables Draco and the third enables meshopt.
 
 ```js
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
-gltfLoader.setMeshoptDecoder(MeshoptDecoder)
+const model = useGLTF(MODEL_PATHS[type][gender], false, true)
 ```
 
 Do not drop this when refactoring the loader. Note that Blender cannot import

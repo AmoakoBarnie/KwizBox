@@ -15,8 +15,8 @@ export function useStillMascots() {
 // Reserve the same space during loading and on asset errors. A broken model
 // must never replace the rest of the screen or change a future visit.
 export default function Mascot({
-  state = 'thinking', size = 120, gender, classLevel, walking = false,
-  avatar, type, fill, facing,
+  state = 'thinking', size = 120, gender, classLevel, walk,
+  avatar, type, fill,
 }) {
   const still = useStillMascots()
   const stage = type === 'shs' || /^S(?:HS)?[123]$/.test(classLevel) ? 'shs' : 'youth'
@@ -26,7 +26,7 @@ export default function Mascot({
     <MascotBoundary key={stage + model} fallback={space}>
       <Suspense fallback={space}>
         <Mascot3D type={stage} gender={model} size={size} fill={fill}
-          state={state} walking={walking} facing={facing} still={still} />
+          state={state} walk={walk} still={still} />
       </Suspense>
     </MascotBoundary>
   )

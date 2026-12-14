@@ -44,7 +44,7 @@
 | `src/badges.js` | 24 badge definitions + evaluation (localStorage) |
 | `src/sound.js` | SFX hooks (correct/wrong/streak/combo/click) |
 | `src/pages/` | Landing, ChooseQuiz, Challenge, Play (redirect), Quiz, Summary, Leaderboard, Profile, Admin, Settings, PrivacyPolicy, TermsAndConditions, CookiePolicy |
-| `src/components/` | Mascot system (Mascot, Mascot3D, WalkingMascot, SHSMascot, HeroStage, PesewaBody), AnimatedBg, KenteFrame, SoundToggle, ThemeToggle, Confetti |
+| `src/components/` | Mascot system (Mascot, Mascot3D, SoftwareMascot, WalkingMascot, HeroStage), AnimatedBg, KenteFrame, SoundToggle, ThemeToggle, Confetti |
 | `tests/*.mjs` | 19 Node-runnable browser test scripts (see TEST_STRATEGY) |
 | `android/` | Capacitor project (`com.kwizbox.app`) |
 
@@ -54,7 +54,7 @@
   Blender scripts in `models/scripts/`).
 - Browser loads from `frontend/public/assets/mascots-v2/animated/` — changes in
   `models/` do nothing until copied there (byte-identical requirement).
-- GLBs are meshopt-compressed; `Mascot3D.jsx` must attach `MeshoptDecoder`.
+- `Mascot3D.jsx` uses drei’s meshopt decoder and a separate skeleton per character. Reactions use the animation mixer. Walking uses the track clock in `walkMotion.js` and the inverse kinematics in `walkRig.js`. `SoftwareMascot.jsx` uses the same actor on devices without WebGL 2. It expects one indexed, textured, opaque skinned mesh per GLB.
 - `models/README.md` holds the full rig contract — read it before touching 3D.
 
 ## Root-level

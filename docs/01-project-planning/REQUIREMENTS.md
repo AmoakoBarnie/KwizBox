@@ -21,6 +21,14 @@
 | REQ-AUTH-006 | Users can customize an avatar (skin, hat, accessory, gender — `PATCH /auth/me/avatar`) | Implemented |
 | REQ-AUTH-007 | Password reset via security question | **Retired** (P0-3, commit `de496c2`); `security_question` columns remain in schema |
 
+## Mascots
+
+Use the youth and SHS 3D models for every mascot. Keep quiz and sign-in
+controls usable if graphics or a model download fails. The model selector
+preserves the existing account fields in REQ-AUTH-006. The GLBs have fixed
+skin tones, clothing and accessories. Keep the supporting foot planted
+through every step, including a turn. Respect reduced motion.
+
 ## Functional requirements — QUIZ
 
 | ID | Requirement | Status |
