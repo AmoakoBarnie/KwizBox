@@ -137,11 +137,7 @@ and password hashes plus school codes should not be publicly downloadable.
    (this rewrites every branch and tag so the file is gone from all history).
 4. Re-add the remote, then force-push all branches and tags in one coordinated
    window: `git push --force --all && git push --force --tags`.
-<<<<<<< HEAD
-   ⚠️ Destructive operation, so explicit owner approval is required (AGENTS.md §9).
-=======
    Destructive operation, so explicit owner approval is required (AGENTS.md §9).
->>>>>>> docs/human-voice-b
    No one clones during the window.
 5. Verify on GitHub: `git log --all -- backend/trivia.db.bak_20260819_081244`
    is empty, and the repo has **0 forks** (verified 2026-11-10). Exposure is then

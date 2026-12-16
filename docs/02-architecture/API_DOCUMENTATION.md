@@ -1,11 +1,7 @@
 # API documentation
 
 Part of `docs/02-architecture/`. Endpoint inventory, checked by scanning the route
-<<<<<<< HEAD
-decorators on 2026-11-13: 55 decorators, one of them a WebSocket. For interactive
-=======
 decorators on 2026-11-13: 55 route decorators, including 1 WebSocket. For interactive
->>>>>>> docs/human-voice-b
 docs, start the backend and open `/docs`; FastAPI generates the OpenAPI schema.
 
 ## Base URL
@@ -52,11 +48,7 @@ docs, start the backend and open `/docs`; FastAPI generates the OpenAPI schema.
 | `PUT /auth/me/password` | Change password | Bearer |
 | `PATCH /auth/me/avatar` | Update avatar customization | Bearer |
 | `POST /auth/logout` | Invalidate session/cookie | Bearer/cookie |
-<<<<<<< HEAD
-| *(retired)* `POST /auth/reset/question`, `POST /auth/reset/verify` | Password reset, removed under P0-3 (`de496c2`) | — |
-=======
 | *(retired)* `POST /auth/reset/question`, `POST /auth/reset/verify` | Password reset, removed under P0-3 (`de496c2`) | None |
->>>>>>> docs/human-voice-b
 
 ## Quiz (`routes/quiz.py`: prefix `/quiz`)
 
@@ -66,20 +58,12 @@ docs, start the backend and open `/docs`; FastAPI generates the OpenAPI schema.
 | `POST /quiz/offline-pack` | Practice pack **with** answer key for device-local grading; no session, seen-history or progress writes; refuses daily packs | Optional (cookie/Bearer) |
 | `POST /quiz/check` | Grade a single answer plus feedback | Optional (cookie/Bearer) |
 | `POST /quiz/submit` | Grade the full session and persist it | Optional (cookie/Bearer) |
-<<<<<<< HEAD
-| `GET /quiz/leaderboard?scope=&class_level=&school_code=&limit=` | Leaderboards (global, class, school, weekly, monthly) | — |
-=======
 | `GET /quiz/leaderboard?scope=&class_level=&school_code=&limit=` | Leaderboards (global, class, school, weekly, monthly) | None |
->>>>>>> docs/human-voice-b
 | `GET /quiz/progress` | Per-subject and per-topic progress plus mastery | Bearer |
 | `POST /quiz/challenge/create` | Create a head-to-head challenge, returns a 6-letter code | Bearer |
 | `GET /quiz/challenge/{code}/questions` | The same question set for every joiner | Bearer |
 | `POST /quiz/challenge/{code}/submit` | Submit a challenge score | Bearer |
-<<<<<<< HEAD
-| `GET /quiz/challenge/{code}/compare` | Challenge leaderboard plus your rank | — |
-=======
 | `GET /quiz/challenge/{code}/compare` | Challenge leaderboard plus your rank | None |
->>>>>>> docs/human-voice-b
 
 ### Live duel relay (`routes/duel.py`: WebSocket)
 

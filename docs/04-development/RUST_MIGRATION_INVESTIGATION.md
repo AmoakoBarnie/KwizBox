@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-# KwizBox, Rust Backend Migration: Phase 0 Investigation Report
-=======
 # KwizBox: Rust Backend Migration, Phase 0 Investigation Report
->>>>>>> docs/human-voice-c
 
 | | |
 |---|---|
@@ -10,13 +6,8 @@
 | **Repository** | `/media/stephen/FILES/My Projects/KwizBox` (authoritative; see §0) |
 | **Commit** | `95d1c32`, commit `docs(testing): record live admin UI re-verification` |
 | **Branch** | `feat/rust-backend-migration` (created; working tree clean) |
-<<<<<<< HEAD
-| **Scope** | Phase 0 only: investigation, baseline, contract, risk, and plan. No Rust application code was written. |
-| **Status** | Phase 0 complete. Phase 1, the Rust infrastructure, was proposed and awaited owner approval. |
-=======
 | **Scope** | Phase 0 only: investigation, baseline, contract, risk, and plan. No Rust application code written. |
 | **Status** | Phase 0 complete. Phase 1 (Rust infrastructure) is proposed and awaiting owner approval. |
->>>>>>> docs/human-voice-c
 | **Artifacts** | `docs/04-development/RUST_MIGRATION_INVESTIGATION.md` (this file), `docs/04-development/RUST_MIGRATION_TRACKER.md`, `/home/stephen/kwizbox_phase0/main-openapi.json`, `/home/stephen/kwizbox_phase0/main-runtime.db` (probe copy), `/home/stephen/kwizbox_phase0/probe_main.py` |
 
 ---
@@ -224,18 +215,6 @@ No secret leakage was found in the tracked tree. `.env` and `trivia.db` are giti
 
 ## 7. Existing bugs and documentation discrepancies
 
-<<<<<<< HEAD
-1. **Duplicate score inflation** (§6.1) — real; fix requires a contract decision.
-2. **Deletion orphaned leaderboard periods** (§6.2) — real.
-3. **Admin claim not rejected in user extractor** (§6.3) — real latent design flaw; current IDs do not collide.
-4. **Dead `/join` helper** — backend 405, frontend no longer calls it; remove later.
-5. **Legacy FK violations/sentinel zeros** — 2,101 rows; FK enforcement off. Must be handled before enabling constraints.
-6. **Docs vs DB counts** — `PROJECT_STATUS.md` references 7,890 questions; the dev DB has 7,922. The DB is authoritative; docs need a synced count at cutover. (The production volume is separate and must be counted at deployment.)
-7. **Directive versus main:** the directive's missing XP, leagues, offline, duel, and middleware items are present, and its anonymous-pack and `/join` flow issues are fixed on the frontend. Only duplicate scoring, deletion orphans, admin-claim isolation, dead helper, and FK/integrity cleanup remain as confirmed defects.
-8. **Test baseline** — current authoritative backend: **12 passed, 0 failed**; frontend offline unit: **4/4 pass**. The old snapshot's 4 errors/failures were caused by its frozen code/temp-DB setup and are superseded.
-9. **ADR numbering** — `docs/07/.../ADR-002` (repository location) vs `docs/adr/0002` (duel). Clarify in docs to avoid confusion.
-10. **`main.py` startup** runs `init_db()` (create_all + ALTERs + 3 demo inserts) and `seed_super_admin()` (requires `ADMIN_PASSWORD`, exits if absent). Rust bootstrap must replicate only the safe parts and never insert demo rows or require a password to start read-only.
-=======
 1. Duplicate score inflation (§6.1) is real. The fix needs a contract decision.
 2. Deletion orphaned leaderboard periods (§6.2) is real.
 3. The admin claim is not rejected in the user extractor (§6.3). That is a real latent design flaw, though the current IDs do not collide.
@@ -246,7 +225,6 @@ No secret leakage was found in the tracked tree. `.env` and `trivia.db` are giti
 8. The test baseline on the current authoritative backend is 12 passed and 0 failed. The frontend offline unit suite is 4 of 4 passing. The old snapshot's 4 errors and failures came from its frozen code and temporary-DB setup, so they are superseded.
 9. ADR numbering needs clarity: `docs/07/.../ADR-002` is about repository location, while `docs/adr/0002` is about the duel.
 10. `main.py` startup runs `init_db()` (create_all, ALTERs, and 3 demo inserts) and `seed_super_admin()` (requires `ADMIN_PASSWORD` and exits if it is absent). The Rust bootstrap must replicate only the safe parts. It must never insert demo rows or require a password to start in read-only mode.
->>>>>>> docs/human-voice-c
 
 ---
 
