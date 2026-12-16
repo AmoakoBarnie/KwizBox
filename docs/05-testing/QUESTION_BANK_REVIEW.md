@@ -428,3 +428,15 @@ SHS3 Economics and Social Studies, and SHS3 Elective Mathematics.
 Seven exact same-year label mappings and two subject-specific Elective
 Mathematics mappings are catalogue-only. Original IDs remain untouched.
 The 2,418-row guarded editorial draft is not a production input.
+
+
+## Additional 14 vetted questions
+
+The 1,599-question proposed catalogue adds two SHS3 ICT questions, four
+SHS2 Elective Mathematics questions, and eight SHS2/SHS3 Social Studies
+questions while preserving the exact previous serving versions. All 53
+grade/subject groups support a full round and 40 support two separate
+rounds, now including SHS3 ICT. Seven individually checked historic SHS
+labels and four same-year Core-to-Elective subject corrections are
+read-view mappings only. Do not apply the 2,421-row editorial draft to
+production for this release.
