@@ -59,9 +59,11 @@ API, and an Android wrapper reuses the same frontend.
 - The design system is `src/styles.css`: dark and light themes, Ghana flag
   accents, glassmorphism, and a night-sky background.
 
-## Backend (`backend/src/`)
+## Backend
 
-- FastAPI application split into modular routers: `routes/auth.py`,
+Production runs Rust (Axum + SQLx) since the 2026-12-11 cutover, release v9. `backend/src/` is the FastAPI reference implementation, kept for parity and differential tests and for rollback.
+
+The FastAPI app is split into modular routers: `routes/auth.py`,
   `routes/quiz.py`, `routes/admin.py`, `routes/curriculum.py` and
   `routes/challenge.py`.
 - Domain modules: `models.py` with 13 SQLAlchemy models; `auth.py` for JWT and
@@ -82,11 +84,7 @@ API, and an Android wrapper reuses the same frontend.
 - Target: none. The Postgres/Supabase migration (M1) was rejected by the owner.
   The schema is documented in `DATABASE_SCHEMA.md`.
 
-<<<<<<< HEAD
-## Data flow — the core quiz loop
-=======
 ## Data flow: the core quiz loop
->>>>>>> docs/human-voice-b
 
 1. The client requests a pack with `POST /quiz/pack`, passing class, subject and
    topic filters.
@@ -105,10 +103,7 @@ API, and an Android wrapper reuses the same frontend.
 
 - Platform: Fly.io Machines, app `kwizbox-gh` at <https://kwizbox-gh.fly.dev>, region
   `jnb`.
-- Backend: one `shared-cpu-1x` / 512 MB Machine, with a multi-stage Docker image
-  (`node:20-alpine` build, then `python:3.12-slim` runtime). Uvicorn listens on
-  `0.0.0.0:8080`, and FastAPI serves the same-origin Vite build from
-  `/app/frontend/dist`. The health check hits `/health` every 30 seconds.
+- Backend: one `shared-cpu-1x` / 512 MB Machine running the Rust Axum service on `0.0.0.0:8080`. The image is multi-stage (Node build for the frontend, Rust runtime) and serves the same-origin Vite build from `/app/frontend/dist`. The health check hits `/health` every 30 seconds. The rollback target is the Python v4 image running FastAPI under Uvicorn.
 - Database: SQLite at `/data/trivia.db` on the 1 GB volume `kwizbox_data`. The
   image carries a sanitized questions-only seed, and `deploy/entrypoint.sh`
   installs it only when the volume database is absent.
