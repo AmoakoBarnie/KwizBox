@@ -271,3 +271,17 @@ adjusted weight transfer. Scoring, server and exported assets are unchanged.
 Fly v14 updated the existing Machine at 10:12:10 UTC. Only the frontend
 distribution layer changed. PR #10 and the production branch have the
 same rig, motion and regression test files. Public checks passed.
+
+## 2026-12-14 — Investigate leg twist and foot drift on phones
+
+The requested physical phone test remains pending. The v14 rig kept
+planted feet fixed in simulation but allowed the knees to point away
+from the shoes. Adjusted the bend direction and segment rotations on a
+review branch. No model exports, server, database or deployment changed.
+
+## 2026-12-14 — Phone review of the female walk
+
+Reviewed an owner-provided v14 recording. Adjusted the skirt and knee
+weights for both female meshes on PR #11. The male weights and poses
+match the preceding draft. The recording stays private. The update
+has been tested locally and has not been deployed.

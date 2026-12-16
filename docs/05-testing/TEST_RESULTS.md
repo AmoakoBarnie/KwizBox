@@ -1379,3 +1379,56 @@ software 3D without clipping. Both the PR and release builds passed the
 Rust gameplay scenarios with the v13 executable and disposable SQLite.
 The [Fly v14 record](../06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md)
 covers the public deployment checks.
+
+## 2026-12-14 — BUG-067, direction changes on small screens
+
+- Compared the public v14 site to the release build. All 21 read-only checks
+  passed, including the JavaScript bundles and four animated GLBs.
+- In `frontend`, the four new `knees and shins` cases failed against v14.
+  With this fix, `VITE_API_URL='' npm run build` passed, `node --test tests/*.test.js`
+  passed 56/56, `node tests/verify-mascot-clips.mjs` passed 9/9 and
+  `node tests/run-gameplay-browser.mjs` passed 16/16.
+- A separate numerical sweep of the four models at 320, 360, 390, 412 and
+  430 CSS px covered both home lanes and the quiz, 40 samples per step
+  for a full circuit. In 92,800 poses per version the peak projected angle
+  between knee bend and calibrated shoe direction fell from 76.41° to
+  7.63° or less. Peak shin-to-shoe twist was below 7.25°. No reversed
+  knees or crossed knee positions. Drift was below 0.001 CSS px across
+  3,060,460 flat-stance vertex samples per version, before rasterization.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` on the built
+  candidate measured 90.4 px travel on both renderers at 320 px with no
+  clipping. An additional Chromium touch emulation at DPR 3 covered B4
+  WebGL at 390×844 and S2 software 3D at 412×915. One concurrent run
+  recorded only one reversal at 390 px. An unchanged isolated run saw
+  two and three reversals respectively, 160.4 and 182.4 px travel and
+  no clipping. These checks measure coverage, not handset frame rate.
+- Running `node tests/e2e-rust-gameplay.mjs` from main against the live
+  backend binary failed the HTML equality assertion. That binary injects
+  the legacy worker cleanup which main has retired. An isolated v14
+  worktree with just the rig and test changes passed the build, all 35
+  unit tests and 4/4 Rust browser scenarios using the same binary and
+  disposable SQLite. Main's matched server is covered separately by CI.
+- Physical device review is pending. No release was made.
+
+## 2026-12-14 — BUG-068, knee shape during swing
+
+- A portrait iPhone 11 recording of v14 in the ChatGPT browser showed
+  the youth girl’s leg bending near the sock during the advancing step
+  around 17.7 and 25 seconds. The footage showed the youth pair only.
+- Both added knee surface tests failed on the earlier PR #11 rig.
+  At 378 px track width, 40 poses per step, the largest 3D distance
+  from the skin around the knee to its expected kneecap position
+  fell from 13.31 to 0.50 CSS px or less for youth and from 5.93 to
+  0.62 CSS px or less for SHS. These are simulated distances scaled
+  to the landing page. They are independent of phone capture quality.
+- The two male rigs retained identical skin indices, weights and joint
+  matrices across 640 sampled poses each compared with the first draft.
+- From `frontend`, `VITE_API_URL='' npm run build` succeeded,
+  `node --test tests/*.test.js` passed 58/58, `node tests/verify-mascot-clips.mjs`
+  passed 9/9 and `node tests/run-gameplay-browser.mjs` passed 16/16.
+  `node tests/measure-locomotion.mjs http://127.0.0.1:4291` measured
+  90.4 px travel and no clipping on both renderers at 320 px.
+- Chromium touch emulation at 414 × 896, DPR 2, measured 184.4 px of
+  travel with no clipping. Both youth WebGL walkers reversed twice
+  and both SHS software walkers reversed five times in 22 seconds.
+  Review of this revision on physical hardware is still outstanding.
