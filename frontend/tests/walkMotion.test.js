@@ -5,7 +5,7 @@ import { Vector3, MeshBasicMaterial } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { advance, makeTrack } from '../src/walkMotion.js'
-import { waveHand } from '../src/waveHand.js'
+import { waveHand, wristHeight } from '../src/waveHand.js'
 import { createWalkRig } from '../src/walkRig.js'
 
 test('quiz speed changes integrate from the current stride, even after a pause', () => {
@@ -278,7 +278,7 @@ for (const type of ['youth', 'shs']) {
       second.pose({ ...frame, reaction: undefined })
       assert.equal(mesh.morphTargetInfluences[1], 1)
       if (type === 'youth' && gender === 'female') {
-        assert.equal(mesh.morphTargetInfluences[3], 1)
+        assert.ok(mesh.skeleton.bones[18].rotation.x < -0.5)
         assert.equal(mesh.skeleton.bones[12].rotation.z, 0)
       }
       assert.ok(mesh.skeleton.bones[11].quaternion.angleTo(second.mesh.skeleton.bones[11].quaternion) < 1e-6)
@@ -292,9 +292,9 @@ test('the greeting hand lifts clear of the skirt, stays on screen and lowers smo
   const { position, skinIndex } = mesh.geometry.attributes
   const hand = []
   for (let i = 0; i < position.count; i++) {
-    if (skinIndex.getZ(i) === 11 && position.getY(i) < 2.1) hand.push(i)
+    if ((skinIndex.getZ(i) === 11 || skinIndex.getY(i) >= 14) && position.getY(i) <= wristHeight + 1e-5) hand.push(i)
   }
-  assert.ok(hand.length > 400)
+  assert.ok(hand.length > 1200)
   const p = new Vector3()
   for (const width of [267, 284, 303, 304, 320, 378]) {
     const track = makeTrack(width, 220, 0.88, 1)
@@ -339,31 +339,78 @@ test('the open palm faces the viewer through both wrist sweeps and relaxes after
     const time = i / 100, body = track.at(time)
     pose({ time, track, body, lead: -1, greeting: true })
     mesh.updateMatrixWorld(true)
-    curls.push(mesh.morphTargetInfluences[3])
+    curls.push(-mesh.skeleton.bones[18].rotation.x)
     const palm = new Vector3(0, 0, 1).transformDirection(wrist.matrixWorld).applyAxisAngle(up, body.yaw)
     const fingers = new Vector3(0, -1, 0).transformDirection(wrist.matrixWorld)
     assert.ok(palm.z > 0.93 && fingers.y > 0.8, 'palm turned away at ' + time)
     angles.push(wrist.rotation.z)
   }
   // Stay open with a small amount of flex as the wrist changes direction.
-  assert.ok(Math.max(...curls) <= 0.121 && Math.min(...curls) < 0.001)
+  assert.ok(Math.max(...curls) < 0.14 && Math.min(...curls) < 0.03)
   assert.ok(Math.max(...curls) - Math.min(...curls) > 0.11)
   const peaks = angles.filter((a, i) => a > angles[i - 1] && a > angles[i + 1])
   assert.equal(peaks.length, 2)
   assert.ok(Math.max(...angles) - Math.min(...angles) > 0.52)
   for (const time of [0.35, 4, 2 * (track.steps + 2) + 1.6]) {
     pose({ time, track, body: track.at(time), lead: -1, greeting: true })
-    assert.equal(mesh.morphTargetInfluences[3], 1)
+    assert.ok(mesh.skeleton.bones[18].rotation.x < -0.5)
     assert.equal(Math.abs(wrist.rotation.z), 0)
   }
 })
 
-test('the arm, thumb and fingers share one closed surface without collapsed faces', () => {
-  const { shape, curl, tones } = waveHand()
+test('the waving hand uses the original bag hand texture and independent finger joints', async () => {
+  const source = await loadModel('youth_female')
+  const { mesh, pose } = createWalkRig(source, 'youth', 'female')
+  const { digits, tones } = waveHand()
+  const { position, uv, skinWeight } = mesh.geometry.attributes
+  const original = source.geometry.attributes.uv
+  const start = position.count - tones.length
+  for (const axis of ['getX', 'getY']) {
+    const a = original[axis](2256), b = original[axis](4230)
+    tones.forEach((t, i) => assert.ok(Math.abs(uv[axis](start + i) - (a + t * (b - a))) < 1e-6))
+  }
+  assert.deepEqual(digits.map(d => d.name), ['thumb', 'index', 'middle', 'ring', 'little'])
+  const track = makeTrack(378, 220, 0.88, 1)
+  const tips = digits.map(d => start + d.start + d.weights.length - 1)
+  const point = i => mesh.getVertexPosition(i, new Vector3())
+  const joints = mesh.skeleton.bones.slice(14)
+  assert.equal(joints.length, 15)
+  for (let i = start; i < position.count; i++) {
+    const sum = skinWeight.getX(i) + skinWeight.getY(i) + skinWeight.getZ(i) + skinWeight.getW(i)
+    assert.ok(Math.abs(sum - 1) < 1e-6)
+  }
+  const sample = time => {
+    pose({ time, track, body: track.at(time), lead: -1, greeting: true })
+    mesh.updateMatrixWorld(true)
+    return joints.map(j => j.quaternion.clone())
+  }
+  const relaxed = sample(0.35), open = sample(1.6)
+  joints.forEach((joint, i) => {
+    assert.ok(open[i].angleTo(relaxed[i]) > 0.01, joint.name + ' stayed rigid')
+    const before = tips.map(point)
+    joint.rotateX(0.15)
+    mesh.updateMatrixWorld(true)
+    tips.forEach((tip, digit) => {
+      const moved = point(tip).distanceTo(before[digit]) > 0.0001
+      assert.equal(moved, digit === Math.floor(i / 3), joint.name)
+    })
+    joint.quaternion.copy(open[i])
+    mesh.updateMatrixWorld(true)
+  })
+  const spread = joints[3].rotation.z - joints[12].rotation.z
+  assert.ok(spread > 0.35)
+  sample(4)
+  assert.ok(joints[3].rotation.z - joints[12].rotation.z < 0.1)
+})
+
+test('the arm, thumb and fingers share one closed surface without collapsed faces', async () => {
+  const { shape, tones } = waveHand()
+  const { mesh, pose } = createWalkRig(await loadModel('youth_female'), 'youth', 'female')
+  const track = makeTrack(378, 220, 0.88, 1)
   const { position } = shape.attributes
   const triangles = shape.index.array
+  const start = mesh.geometry.attributes.position.count - position.count
   assert.equal(tones.length, position.count)
-  assert.equal(curl.length, 3 * position.count)
   const adjacent = Array.from({ length: position.count }, () => new Set())
   for (let i = 0; i < triangles.length; i++) {
     const a = triangles[i], b = triangles[i % 3 === 2 ? i - 2 : i + 1]
@@ -379,14 +426,16 @@ test('the arm, thumb and fingers share one closed surface without collapsed face
   }
   assert.equal(reached.size, position.count, 'disconnected finger')
   const ab = new Vector3(), ac = new Vector3()
-  for (const weight of [0, 0.25, 0.5, 0.75, 1]) {
+  for (const time of [0.35, 0.77, 1, 1.6, 2.08, 3.5, 4]) {
+    pose({ time, track, body: track.at(time), lead: -1, greeting: true })
+    mesh.updateMatrixWorld(true)
     const vertices = Array.from({ length: position.count }, (_, i) =>
-      new Vector3().fromBufferAttribute(position, i).addScaledVector(new Vector3().fromArray(curl, i * 3), weight))
+      mesh.getVertexPosition(start + i, new Vector3()))
     for (let i = 0; i < triangles.length; i += 3) {
       const a = vertices[triangles[i]]
       ab.subVectors(vertices[triangles[i + 1]], a)
       ac.subVectors(vertices[triangles[i + 2]], a)
-      assert.ok(ab.cross(ac).lengthSq() > 1e-12, 'collapsed face at curl ' + weight)
+      assert.ok(ab.cross(ac).lengthSq() > 1e-12, 'collapsed face at ' + time)
     }
   }
 })

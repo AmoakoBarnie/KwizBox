@@ -1,4 +1,4 @@
-import { BufferAttribute, Float32BufferAttribute } from 'three'
+import { BufferAttribute } from 'three'
 import { waveHand } from './waveHand.js'
 
 // Inclusive vertex ranges of the free arm on youth_female_mascot.glb.
@@ -46,7 +46,7 @@ export function freeArm(geometry) {
   const remap = new Uint16Array(count)
   original.forEach((id, i) => { remap[id] = i })
   const next = keep.map(id => remap[id])
-  const { shape, curl, tones } = waveHand()
+  const { shape, digits, tones } = waveHand()
   const lining = original.length + 3 * patches.length
   const base = lining + 4
   const n = base + shape.attributes.position.count
@@ -70,8 +70,13 @@ export function freeArm(geometry) {
     else if (name !== 'uv') for (let i = base; i < n; i++) copy(i, 31807)
     geometry.setAttribute(name, new BufferAttribute(array, size, attr.normalized))
   }
-  // Skin gradient from the model atlas. Sample at texel centres.
-  tones.forEach((tone, i) => geometry.attributes.uv.setXY(base + i, (261.5 + 9 * tone) / 512, 333 / 512))
+  // Sample the bag hand itself. These landmarks span the shadow
+  // beside its strap, the knuckles and the outer edge of its wrist.
+  const atlas = geometry.attributes.uv
+  const shade = remap[2256], light = remap[4230]
+  const u = atlas.getX(shade), v = atlas.getY(shade)
+  const du = atlas.getX(light) - u, dv = atlas.getY(light) - v
+  tones.forEach((tone, i) => atlas.setXY(base + i, u + tone * du, v + tone * dv))
   for (let k = 0; k < patches.length; k++) {
     const { i, elbow } = patches[k]
     for (let j = 0; j < 3; j++) {
@@ -94,8 +99,5 @@ export function freeArm(geometry) {
   next.push(lining, lining + 1, lining + 2, lining, lining + 2, lining + 3)
   for (const i of shape.index.array) next.push(base + i)
   geometry.setIndex(next)
-  const relaxed = new Float32BufferAttribute(new Float32Array(n * 3), 3)
-  relaxed.name = 'relaxFingers'
-  relaxed.array.set(curl, base * 3)
-  return { mask, relaxed }
+  return { mask, base, digits }
 }
