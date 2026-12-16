@@ -10,6 +10,15 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-16 — 3D greetings and expressions (deployed)
+
+- The walkers greet the learner, blink, smile and glance at one another.
+  The younger girl waves once when there is room on the landing page.
+- Schoolbags, skirts and the ponytail follow the steps. Soft contact
+  shadows track the shoes as they lift, land and pivot.
+- WebGL adjusts resolution to the observed frame rate. Both renderers
+  pause when the document is hidden and respect reduced motion.
+
 ### 2026-12-16 — Knee shape during a stride (deployed)
 
 - Keep the girls’ knees bending above the calves as they walk. Let the

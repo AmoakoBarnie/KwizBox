@@ -3,10 +3,19 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-16.
 
+## 2026-12-16 — 3D greetings on Fly
+
+[PR #12](https://github.com/AmoakoBarnie/KwizBox/pull/12) merged at
+`1643aaac`. The [current production image](docs/06-deployment/RELEASE_2026-12-16_GREETINGS.md)
+uses `84eb9f2c` on the prior knee release. The Machine retains label 14.
+Use the digest to identify the running build. The separate offline
+startup work on main stays outside this release.
+All 11 CI jobs passed. Physical iPhone review remains open.
+
 ## 2026-12-16 — 3D knee and turn corrections on Fly
 
 [PR #11](https://github.com/AmoakoBarnie/KwizBox/pull/11) merged at
-`5f29e44e`. Production serves the mascot-only build from `238e06b4`.
+`5f29e44e`. The preceding build used `238e06b4`.
 The [deployment record](docs/06-deployment/RELEASE_2026-12-16_KNEE_FIT.md) lists
 the running image and rollback digest. The Machine still reports release
 label 14 after an image-only update. Check the digest before deploying.

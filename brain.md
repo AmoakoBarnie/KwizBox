@@ -274,3 +274,17 @@ youth model has less clearance between knee and skirt than the SHS
 model. Moving the entire hem transition upward also stretches the
 centre pleats. Vary the transition with distance from the fitted knee
 in the horizontal plane and test the posed skin around each joint.
+
+## 2026-12-16 — Fitting a greeting to the walking mesh
+
+The models face +X. The youth girl's free arm lies on the negative Z
+side. Its fingers and forearm share triangles with the uniform. The
+walking copy now splits those two contact areas, caps both surfaces and
+binds the free arm to shoulder and elbow joints. The other three walkers
+have their hands on straps or in pockets and greet with a nod and smile.
+
+If a GLB is re-exported, inspect the vertex ordering, material atlas and
+facial landmarks before using the fitted data in greetingArm.js and
+mascotExpression.js. Refit the arm ranges along the skin / uniform
+boundary and check the cap sample UVs. The count guards disable the wave
+on an incompatible mesh. Re-run the gesture, sole and clipping tests.

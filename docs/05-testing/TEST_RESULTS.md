@@ -1454,3 +1454,35 @@ covers the public deployment checks.
   the network timeout raised to 45 s. No 2D mascot appeared.
 - The deployment scripts were temporary workspace checks. These are
   emulated results. No new physical phone recording was available.
+
+## 2026-12-16 — 3D greetings and secondary motion
+
+- From frontend, `node --test tests/*.test.js` passed 63/63 and
+  `node tests/verify-mascot-clips.mjs` passed 9/9. New tests cover each
+  model's facial morphs, fixed shoes, shadow coordinates and separation
+  of cached geometry from instance state. A hand continuity test caught
+  a sudden rotation at step 2.25. Applying wrist rotation after elbow
+  interpolation fixed it. The test samples the hand on three track widths.
+- `VITE_API_URL='' npm run build` passed. `node tests/run-gameplay-browser.mjs`
+  passed both suites, 16/16, using local fixtures.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` first
+  caught a clipped wave at 320 px. Lowering the hand earlier on short
+  tracks fixed it. Both renderers then covered 90.4 px without clipping.
+- The isolated production source at `84eb9f2c` passed the build, 42/42
+  unit tests, 9/9 clip checks and 4/4 `node tests/e2e-rust-gameplay.mjs`
+  scenarios using the deployed Rust binary and disposable SQLite.
+- Two temporary release checks used Chromium touch emulation at 414 × 896,
+  DPR 2. `bash phoneqa/iphone.sh trial` measured 184.4 px of travel and no
+  clipping. Both youth walkers reversed twice in WebGL. Both SHS walkers
+  reversed five times in software 3D. `node phoneqa/pause.mjs` verified
+  still positions under reduced motion, active foot shadows and pause
+  and resume on simulated visibility changes in both renderers.
+- Results concern animation geometry and browser behaviour. Battery use
+  and the revised animation on a physical iPhone have not been measured.
+- GitHub Actions run 49762726150 passed 11/11 jobs. After deployment,
+  `python live-knee.py` passed 21/21 checks against the new production
+  distribution, including readiness, curriculum, CSP and asset bytes.
+  `node --use-env-proxy --use-system-ca phoneqa/live.mjs https://kwizbox-gh.fly.dev/ liveGreeting`
+  sampled 169 distinct frames per walker on the anonymous homepage.
+  Both travelled 184.4 CSS px with four reversals and no clipping in
+  22 seconds at 414 × 896. Forced WebGL loss switched to software 3D.

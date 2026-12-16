@@ -292,3 +292,11 @@ Verified the registry digest and a fresh Fly volume snapshot. Updated
 only the existing Machine image. Health, 21 public checks and the
 homepage walk passed. Confirm both fixes on a physical iPhone 11.
 See docs/06-deployment/RELEASE_2026-12-16_KNEE_FIT.md.
+
+## 2026-12-16 — 3D greetings and expressions
+
+Merged PR #12 and deployed the mascot changes on the prior knee build.
+The first wave crossed the edge on narrow screens and the forearm
+rotation changed abruptly on return. Fixed both before deployment.
+The release record covers image validation, the snapshot and rollback.
+Physical iPhone 11 review is still open.

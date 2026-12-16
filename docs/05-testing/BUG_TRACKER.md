@@ -3,8 +3,9 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [December 16 walk update](../06-deployment/RELEASE_2026-12-16_KNEE_FIT.md)
-from `238e06b4`. Both fixes await physical phone review.
+**Fly production** serves the [greeting update](../06-deployment/RELEASE_2026-12-16_GREETINGS.md)
+from `84eb9f2c`. It includes both December 16 leg fixes. Physical phone
+review of BUG-067 and BUG-068 is still open.
 
 ## Open
 
