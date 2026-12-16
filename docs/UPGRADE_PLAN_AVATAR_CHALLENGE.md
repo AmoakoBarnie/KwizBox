@@ -1,8 +1,8 @@
-# Upgrade Plan: Avatar Customization + Challenge Head-to-Head
-# Logged: 2026-09-11 — not applied yet, planning only.
+# Upgrade Plan: Avatar customization and challenge head-to-head
 
-## UPGRADE 8: Avatar / Profile Customization
-## =========================================
+Logged 2026-09-11. This was a planning document, and both upgrades shipped later in November 2026. It is kept here as the record of what was proposed and why. The plan below has not changed in substance, but it is no longer the current build.
+
+## UPGRADE 8: Avatar and profile customization
 
 ### What it is
 Signed-in users pick an avatar skin tone, hat, and accessory. The choice is
