@@ -1,9 +1,9 @@
-# USER_FLOWS.md
+# User flows
 
-> Part of `docs/03-design/`. The primary user journeys, as built. Pages in
-> `frontend/src/pages/`; routes via React Router.
+Part of `docs/03-design/`. The primary user journeys, as built. Pages live in
+`frontend/src/pages/` and routes are handled by React Router.
 
-## 1. Guest → play (lowest-friction path — design priority)
+## 1. Guest to play (the lowest-friction path, and the design priority)
 
 ```
 Landing (/)
@@ -21,6 +21,13 @@ Landing (/)
   → guest results graded but NOT persisted to leaderboards (by design)
 ```
 
+A guest picks a nickname and a class level, then starts. No account is created.
+The quiz is 12 questions with a timer on each one. Right after answering, the
+player gets immediate feedback and the mascot reacts. On the summary screen the
+player sees score, accuracy, grade and stat rings, and can share a card by copying
+it or using the Web Share API. Guest results are graded, but by design they are
+never written to leaderboards.
+
 ## 2. Registered learner
 
 ```
@@ -36,6 +43,15 @@ Landing → Sign up (nickname, password, class, school code?, age, sex)
   → Settings (/settings): theme, sound, avatar customization
 ```
 
+Sign-up asks for a nickname, password, class, an optional school code, age and sex.
+The JWT lasts 30 days. The quiz flow is the same as a guest's, with four changes:
+packs skip questions the player has already seen, sessions are saved, subject and
+topic progress plus mastery update, and the weekly and monthly leaderboard buckets
+update. The 24 badges are evaluated when a run finishes, and they are stored on
+the device. From there the player opens Profile for stats, mastery and the badge
+grid, Leaderboard for the five scopes, or Settings for theme, sound and avatar
+customization.
+
 ## 3. Friend challenge
 
 ```
@@ -43,16 +59,22 @@ Challenge (/challenge)
   create: class + subject → POST /quiz/challenge/create → 6-letter code
   share code out-of-band (chat, voice)
   friend joins with code → GET /quiz/challenge/{code}/questions
-      (identical question set — deterministic selection)
+      (identical question set: deterministic selection)
   both play → POST /quiz/challenge/{code}/submit
   → GET /quiz/challenge/{code}/compare → ranked leaderboard
   codes expire after 24 h
 ```
 
+The host picks a class and a subject, and the server returns a 6-letter code. The
+code is shared outside the app, by chat or voice. A friend enters it and receives
+the same question set, because selection is deterministic. Both sides play, submit
+their score, and then open the compare screen for the ranked board. Challenge
+codes last 24 hours.
+
 ## 4. Administrator
 
 ```
-Admin (/admin) — POST /admin/token (admin account, 120-min token)
+Admin (/admin): POST /admin/token (admin account, 120-min token)
   Dashboard: users/questions/sessions/activity stats
   Users: search, activate/deactivate, set class/school
   Questions: CRUD, activate/deactivate, filter, search
@@ -61,11 +83,22 @@ Admin (/admin) — POST /admin/token (admin account, 120-min token)
   Roles limit what each admin can do (ROLE_PERMISSIONS)
 ```
 
-## Edge / failure states (what the flows must handle)
+An administrator logs in with `POST /admin/token` and gets a 120-minute token. The
+dashboard shows users, questions, sessions and activity. The Users tab supports
+search, activating or deactivating an account, and setting class or school. The
+Questions tab covers create, read, update and delete, plus activation, filtering
+and search. School codes can be created or updated with an expiry and a use limit.
+The rest of the admin surface covers leaderboards, the live monitor, settings, the
+audit log and CSV exports. Roles decide what each admin can do, through
+`ROLE_PERMISSIONS`.
 
-- Backend unreachable → frontend error boundary + retry messaging (verify in QA).
-- Pool exhausted (all questions seen) → repeat cycle resets (test case).
-- Expired challenge code → clear error on join (test case).
-- Guest localStorage cleared → progress gone by design (communicated in UI).
-- Reduced-motion users → all JS-driven animation must hold still
-  (`verify-reduced-motion.mjs`).
+## Edge and failure states (what the flows must handle)
+
+- Backend unreachable: the frontend shows an error boundary and retry messaging.
+  This still needs QA verification.
+- Pool exhausted, meaning every question has been seen: the repeat cycle resets.
+  This is a test case.
+- Expired challenge code: the join screen shows a clear error. This is a test case.
+- Guest localStorage cleared: progress is gone by design, and the UI says so.
+- Reduced-motion users: all JS-driven animation has to hold still.
+  `verify-reduced-motion.mjs` checks this.

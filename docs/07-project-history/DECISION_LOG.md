@@ -1,9 +1,6 @@
 # DECISION_LOG.md
 
-> Part of `docs/07-project-history/`. Central index of Architecture Decision
-> Records. Significant decisions get an ADR file in `decisions/`; trivial
-> ones don't get an entry at all. Never silently replace an accepted decision —
-> supersede it with a new ADR and update the status here.
+> Part of `docs/07-project-history/`. This file indexes the Architecture Decision Records. Significant decisions get an ADR in `decisions/`. Trivial ones get no entry. Never replace an accepted decision quietly. Write a new ADR that supersedes it, then update the status here.
 
 | ADR | Title | Date | Status |
 |---|---|---|---|
@@ -34,6 +31,4 @@ These were made by the project owner before 2026-11-10 and remain in force:
 
 ## Rule
 
-A new ADR is required for: technology additions/removals/replacements, data
-model changes of intent, security posture changes, deployment topology
-changes, and anything hard to reverse. See `AGENTS.md` §4.
+A new ADR is required for technology additions, removals or replacements; data model changes that matter; changes to security posture; changes to deployment topology; and anything hard to reverse. See `AGENTS.md` section 4.
