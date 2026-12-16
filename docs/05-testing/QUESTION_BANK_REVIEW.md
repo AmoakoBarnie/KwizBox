@@ -384,3 +384,9 @@ on release. The day’s scored daily quiz does not change halfway through the
 UTC day: the 60 additions join the daily pool on 2026-12-17 UTC. Withdrawal of
 invalid items is still immediate. Existing attempts and offline packs retain
 their original reviewed contents.
+
+The container build pins the four exact base/frontend manifests from the
+previous verified release (CI run 49893689887), using their public cached
+copies on Google Artifact Registry. The Dockerfile parser, Node, Rust and
+Debian image identities are unchanged; the build no longer depends on
+Docker Hub's token service being available.
