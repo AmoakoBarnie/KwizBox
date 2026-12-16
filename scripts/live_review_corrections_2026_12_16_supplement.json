@@ -294,28 +294,6 @@
     ]
   },
   {
-    "id": 36948298,
-    "before": "2378736265d0aa4d146369684a30b0fb7e6353268ddfa4e4eeb1bdcab5c6f35f",
-    "after": "4948e358674e1eae2a1402d9527d4b1ce2878efa4f270f1193289440ae2d5970",
-    "set": {
-      "question": "According to Exodus 20:12, whom should people honour?",
-      "answer_index": 3,
-      "explanation": "Exodus 20:12 calls for honouring one’s father and mother. Different traditions number the commandment differently.",
-      "option_a": "Only civic rulers",
-      "option_b": "Only teachers",
-      "option_c": "Only friends",
-      "option_d": "Their father and mother"
-    },
-    "reason": [
-      "source-backed-additional-humanities-rewrite"
-    ],
-    "sources": [
-      "https://bible.usccb.org/bible/exodus/20",
-      "https://reformed.org/historic-confessions/the-childrens-catechism/",
-      "https://www.vatican.va/content/catechism/en/part_three/section_two.index.html"
-    ]
-  },
-  {
     "id": 28,
     "before": "e7f393a12b3ebe5b480e9fecf0d1ef0531f0e86bfa01ccb99bae639177a786f9",
     "after": "40c52c33284311772e15dc532dfdf28c9b4d4ac47b97b93649033da4ec20673f",
@@ -25357,6 +25335,1142 @@
     ],
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2025/05/English-Language_LM_Year-1_Section-8-LV.pdf#page=10",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 32,
+    "before": "201604e726060b592b877c63d614310855d552505e90b4bf1e980ef62b359f61",
+    "after": "27319862887cb607599ad00d0e8f2eae9cc7e7c0175d8ad39a372132fb780854",
+    "set": {
+      "question": "Which component was used to do electronic switching in first-generation computers such as ENIAC?",
+      "topic": "Computer History",
+      "sub_topic": "First-Generation Computers",
+      "strand": "Introduction to Computing",
+      "difficulty": "Easy",
+      "answer_index": 0,
+      "explanation": "First-generation electronic computers used vacuum tubes for switching. The other devices are much later technologies.",
+      "option_a": "Vacuum tubes",
+      "option_b": "Solid-state drives",
+      "option_c": "Touchscreens",
+      "option_d": "USB memory sticks"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ]
+  },
+  {
+    "id": 230,
+    "before": "7c40e2a79f9a18459750d56a0c2b13f36632f3f0fec905771ced44c035ffb360",
+    "after": "00ce3837e799e8e0f0eed5db1992901c8050a68ab13eaccb97a9e0f06d7f9634",
+    "set": {
+      "question": "A teacher asks you to open an installed program, but its icon is not on the Windows desktop. Which taskbar control opens the menu where you can look for it?",
+      "topic": "Desktop and File Management",
+      "sub_topic": "Windows Start Menu",
+      "strand": "Introduction to Computing",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "The Start button opens the Start menu, where you can find installed apps. The other controls show battery status, time or sound settings.",
+      "option_a": "The battery icon",
+      "option_b": "The Start button",
+      "option_c": "The clock",
+      "option_d": "The volume icon"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=24",
+      "https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-windows-start-menu"
+    ]
+  },
+  {
+    "id": 231,
+    "before": "a4978b33c1713a763617fd4ad02eed488cdd5c243fbe719757c6706a02762edc",
+    "after": "27abb04abb7c6087b4951050c05642b6b434f36f1c4f4df9f373c421f58806d9",
+    "set": {
+      "question": "Which source gives your class first-hand visual evidence of what happened during its own school sports day?",
+      "topic": "Data and Information",
+      "sub_topic": "Primary Sources",
+      "strand": "Introduction to Computing",
+      "difficulty": "Medium",
+      "answer_index": 2,
+      "explanation": "A photograph taken at the event records it directly. The other choices describe another event, second-hand information or something imagined.",
+      "option_a": "An old photograph of a different school",
+      "option_b": "A later summary written by someone who did not attend",
+      "option_c": "A classmate’s photograph taken at the event",
+      "option_d": "A drawing imagining next year’s sports day"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=26"
+    ]
+  },
+  {
+    "id": 427,
+    "before": "1621fc64ed89a98f9008653886ad47a1d57edd907387a4587291103b9ef04035",
+    "after": "62c29c63a6918b423e26aa75537ab78efafe78d88df4f7061f95528b8fe14c76",
+    "set": {
+      "question": "In a presentation, a pupil wants the same picture on a second slide and wants to keep it on the first slide. Which commands should the pupil use?",
+      "topic": "Presentations",
+      "sub_topic": "Clipboard Copy and Paste",
+      "strand": "Presentation",
+      "difficulty": "Medium",
+      "answer_index": 3,
+      "explanation": "Copy and then Paste adds another copy of the picture. Cut and Paste moves it instead of leaving the original in place.",
+      "option_a": "Cut the picture and paste it on the second slide",
+      "option_b": "Delete the picture from the first slide",
+      "option_c": "Change the font on the second slide",
+      "option_d": "Copy the picture and paste it on the second slide"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=29"
+    ]
+  },
+  {
+    "id": 130,
+    "before": "6d9db2d334dd22fa4ae25f43e5fa9415ee2b0b08d59f97d142e6ccabaeacae21",
+    "after": "e403de433125e452a6811050bd03eb32258c9120888c51d355351dd6dbed8ac5",
+    "set": {
+      "question": "Two document windows are open under one app icon on the Windows taskbar. Which action helps you see which window is which before switching?",
+      "topic": "Desktop and File Management",
+      "sub_topic": "Windows Taskbar Previews",
+      "strand": "Introduction to Computing",
+      "difficulty": "Medium",
+      "answer_index": 0,
+      "explanation": "Taskbar thumbnail previews show the open windows associated with the icon, helping you select the right document.",
+      "option_a": "Hover over the app’s taskbar icon to see the window previews",
+      "option_b": "Change the desktop wallpaper",
+      "option_c": "Open the Recycle Bin",
+      "option_d": "Lower the speaker volume"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=33"
+    ]
+  },
+  {
+    "id": 133,
+    "before": "7891346077f07639b318db4f9d04dc7c26a1da447d6b2674831a7d2b857e1fb3",
+    "after": "08073a8d7c0308e69d1d28c1d8ab15c24630ae071bd6280bd88bcee1b162457d",
+    "set": {
+      "question": "Before starting a computer exercise, a pupil notices an open drink next to the keyboard. What is the safest action?",
+      "topic": "Health and Safety",
+      "sub_topic": "Preventing Liquid Spills",
+      "strand": "Introduction to Computing",
+      "difficulty": "Easy",
+      "answer_index": 1,
+      "explanation": "Keeping liquids away from computer equipment prevents spills that can damage the equipment or cause an electrical hazard.",
+      "option_a": "Put it on top of the computer case",
+      "option_b": "Move the drink to a place away from the computer",
+      "option_c": "Keep typing and leave it where it is",
+      "option_d": "Rest it on the base of the monitor"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=36"
+    ]
+  },
+  {
+    "id": 330,
+    "before": "fad845c4ea011a2a7f20890e2d5580e1b29107ac9df44eec2accfaadcf4657f9",
+    "after": "6fd965ddddcbfcd98082e9a7275919e261b5cd0ae1cee75b35a99f115e8244e1",
+    "set": {
+      "question": "After proofreading a document, a pupil discovers that the club’s name is misspelled in several places. Which feature can locate each spelling and offer the corrected text?",
+      "topic": "Word Processing",
+      "sub_topic": "Find and Replace",
+      "strand": "Productivity Software",
+      "difficulty": "Medium",
+      "answer_index": 2,
+      "explanation": "Find and Replace locates the exact misspelling and can substitute the correct form. Reviewing each match avoids unintended changes.",
+      "option_a": "Page orientation",
+      "option_b": "Increase indent",
+      "option_c": "Find and Replace",
+      "option_d": "Insert page number"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=37"
+    ]
+  },
+  {
+    "id": 332,
+    "before": "f0274007f25ced241482e24f822415c3cc05f10cb5d280919a58a5eb8ec17ccf",
+    "after": "e70911ac6f6c149b83ed31cdf7243c783e1229b0fc5c7a7197d11aacd2a78e25",
+    "set": {
+      "question": "A pupil wants five slides to start with coordinated colours, fonts and layouts. What should they choose before adding the slide content?",
+      "topic": "Presentations",
+      "sub_topic": "Design Templates",
+      "strand": "Productivity Software",
+      "difficulty": "Easy",
+      "answer_index": 3,
+      "explanation": "A design template sets up a coordinated look and layouts for the slide deck. Notes and spell check do not control that design.",
+      "option_a": "A different font picked independently for every slide",
+      "option_b": "The Notes pane",
+      "option_c": "The spell-checking command",
+      "option_d": "A presentation design template"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=41"
+    ]
+  },
+  {
+    "id": 333,
+    "before": "1394f80c36f5164d159d4a0295e2d82a978bd96d178f13cc3fa960393e48c698",
+    "after": "277ef53a06ee2ac3b9adf123f1e5c80af990a733773580414a852277d0db9926",
+    "set": {
+      "question": "In Excel, two cells in the same column contain Monday and Tuesday, with Monday directly above Tuesday. Which action continues the weekday sequence into the cells below?",
+      "topic": "Spreadsheet Software",
+      "sub_topic": "AutoFill Days",
+      "strand": "Productivity Software",
+      "difficulty": "Medium",
+      "answer_index": 0,
+      "explanation": "AutoFill can extend the recognized weekday sequence from the selected cells. The next entries are Wednesday and Thursday.",
+      "option_a": "Select both cells and drag the fill handle down",
+      "option_b": "Press Delete on both cells",
+      "option_c": "Use Spell Check on Tuesday",
+      "option_d": "Copy just Monday and paste the same value into every empty cell"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=44",
+      "https://support.microsoft.com/en-us/excel/enter-a-series-of-numbers-dates-or-other-items"
+    ]
+  },
+  {
+    "id": 436,
+    "before": "80eeae4eff732b042638e21b392ac837d84a8c73252a41d2cd8c6a1c15bcf1ee",
+    "after": "eda54e034891b54d71b8360d469ee22051c38941c31fbc867bc179a20864e46c",
+    "set": {
+      "question": "A linear search checks the numbers 8, 4, 6 and 2 from left to right and stops at the first 6. How many numbers does it check?",
+      "topic": "Programming",
+      "sub_topic": "Linear Search",
+      "strand": "Computational Thinking",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "The search checks 8, then 4, then 6. It stops at that match, so it makes three checks.",
+      "option_a": "2",
+      "option_b": "3",
+      "option_c": "4",
+      "option_d": "6"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=50"
+    ]
+  },
+  {
+    "id": 462,
+    "before": "a50435137ee8d659bbd69e5a0c83a0044b2ab92dd36b5ec452b2ba21ca15495a",
+    "after": "08ed16fcc0068e6a02aed808a3b3c5d030ca8007ebf33cc1c7efbbc9e7cf0684",
+    "set": {
+      "question": "A pupil wants just the first line of each paragraph to start farther from the left margin. Which setting should they use?",
+      "topic": "Word Processing",
+      "sub_topic": "Paragraph Indentation",
+      "strand": "Productivity Software",
+      "difficulty": "Easy",
+      "answer_index": 2,
+      "explanation": "First-line indent moves the start of the first line inward without shifting the rest of the paragraph. Alignment and line spacing change different features.",
+      "option_a": "Centre alignment",
+      "option_b": "Double line spacing",
+      "option_c": "First-line indent",
+      "option_d": "Page orientation"
+    },
+    "reason": [
+      "followon-computing-b4-b7-round-depth-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=38"
+    ]
+  },
+  {
+    "id": 515,
+    "before": "9ebad963ca2ce9c48370814f6d7b3988422433a4dd8e33ed95af6375330e8d76",
+    "after": "a52cff2070c3103182cfa4f28a9793684fdad4cb597168ebcd54190a54077299",
+    "set": {
+      "topic": "HEAT AND CHANGES OF STATE",
+      "sub_topic": "Cooling water vapour into droplets",
+      "strand": "Forces and Energy",
+      "difficulty": "Medium",
+      "question": "A clear lid held by a teacher above warm water is cool. What causes the drops that form on the underside of the lid?",
+      "option_a": "Water vapour cools and changes to liquid.",
+      "option_b": "Air changes directly into solid ice.",
+      "option_c": "Liquid water melts into vapour.",
+      "option_d": "The lid itself melts into water.",
+      "answer_index": 0,
+      "explanation": "Water vapour near the cool lid loses heat and changes into liquid drops. This is condensation."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=32",
+      "https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle"
+    ],
+    "indicator": "B4.4.1.1.1"
+  },
+  {
+    "id": 24,
+    "before": "24fcf1092af05ac67ba864d99eb3c9f5f5ea9930251cd4012345fa27675a4e1f",
+    "after": "d8cdb5a8614d6f7a062ed72df42780fb7dee6d4e8b76fc689cec29b36572c494",
+    "set": {
+      "sub_topic": "Compression: Pushing inward on a sponge",
+      "difficulty": "Easy",
+      "question": "A pupil pushes opposite sides of a dry sponge towards each other. What happens to the sponge while it is being pressed?",
+      "option_a": "It stretches longer in the direction of the pushes.",
+      "option_b": "It becomes narrower between the pupil’s hands.",
+      "option_c": "It changes into a liquid.",
+      "option_d": "It keeps exactly the same shape.",
+      "explanation": "The inward pushes squeeze the sponge. Making something shorter or narrower by squeezing it is called compression."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=34"
+    ],
+    "indicator": "B4.4.3.1.1"
+  },
+  {
+    "id": 478,
+    "before": "4b44e5e7e5e36822d9e4e8354bdf376f7d6c9d460325d8e3648cb66c649c1ec0",
+    "after": "cb5dd33007c1b697ca843faf8004990e4d8503fffa8d831fb0d45f5d8cdd16e8",
+    "set": {
+      "sub_topic": "Food passage: From mouth through oesophagus to stomach",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "question": "After food is swallowed, which tube carries it from the throat towards the stomach?",
+      "option_a": "The windpipe",
+      "option_b": "A blood vessel",
+      "option_c": "The oesophagus, also called the food pipe",
+      "option_d": "The large intestine",
+      "answer_index": 2,
+      "explanation": "The oesophagus is the food pipe. It carries swallowed food towards the stomach."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=30",
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+    ],
+    "indicator": "B4.3.1.1.1"
+  },
+  {
+    "id": 403,
+    "before": "29acc4a0025123ddaeaa1d7c3a3e726074f919e604be8aefd9f2929afa8599be",
+    "after": "3c3c6ba7fdd9d084b77c9b4a067da0ee52ec2dbca133fd37aca4b6193c881f93",
+    "set": {
+      "topic": "LIVING THINGS",
+      "sub_topic": "Animal groups: Six legs on an insect",
+      "strand": "Diversity of Matter",
+      "difficulty": "Easy",
+      "question": "Which of these animals has six legs as an adult?",
+      "option_a": "A lizard",
+      "option_b": "A spider",
+      "option_c": "A frog",
+      "option_d": "A grasshopper",
+      "answer_index": 3,
+      "explanation": "An adult grasshopper has six legs. That is one feature of insects."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=25"
+    ],
+    "indicator": "B4.1.1.2.3"
+  },
+  {
+    "id": 34815382,
+    "before": "21cc9b3a38d11e90cb4c3a97983e4b502785f6f1826cdfd07f0470475d9f8e68",
+    "after": "2b8d0b12107c89fdb3698795c97305358d53b52c42317b559735c80f0bee5772",
+    "set": {
+      "sub_topic": "Cyclic movement: Second hand of a clock",
+      "strand": "Cycles",
+      "question": "Why is the movement of a working clock’s second hand called cyclic?",
+      "option_a": "It repeats the same trip around the clock face.",
+      "option_b": "It goes around once and then stops forever.",
+      "option_c": "It moves to a different clock after each turn.",
+      "option_d": "It never passes the same place twice.",
+      "explanation": "The second hand goes around the clock face again and again, passing the same positions. This repeated motion is cyclic."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=27"
+    ],
+    "indicator": "B4.2.1.1.1"
+  },
+  {
+    "id": 36948862,
+    "before": "8cca9061909ecc1e0930d2e7e5f82c8b11436e8f49b98bca59fefa70d275e1b1",
+    "after": "dddbb5c926d775873c3c702532b298db6a19a074f273bc40082c4ae29fbe2b58",
+    "set": {
+      "topic": "EARTH SCIENCE",
+      "sub_topic": "Water quality: Clear appearance is not proof of safety",
+      "strand": "Cycles",
+      "difficulty": "Easy",
+      "question": "Water collected from an unfamiliar stream looks clear. Can you tell from its appearance alone that it is safe to drink?",
+      "option_a": "Yes, because all unsafe water is muddy.",
+      "option_b": "No, because substances that make water unsafe are not always visible.",
+      "option_c": "Yes, because water that flows is always safe.",
+      "option_d": "Yes, because anything unsafe would float on top.",
+      "answer_index": 1,
+      "explanation": "Clear-looking water is not always safe to drink. Looking at it alone cannot show whether something unsafe is present."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=28",
+      "https://www.cdc.gov/drinking-water/prevention/water-treatment-hiking-camping-traveling.html"
+    ],
+    "indicator": "B4.2.1.5.1"
+  },
+  {
+    "id": 526,
+    "before": "10f8f69c401a81f0fb384d76cb832d346171229f5184dbee8d8b6245b19532b1",
+    "after": "225b79ec46b1a41c7d91f6c5147411be12bd0beac720a560978991b41c22d823",
+    "set": {
+      "topic": "ELECTRICITY AND ELECTRONICS",
+      "sub_topic": "Everyday use of electricity: Displaying television pictures",
+      "strand": "Forces and Energy",
+      "question": "Which object uses electricity to show moving pictures?",
+      "option_a": "A printed wall chart",
+      "option_b": "A mirror",
+      "option_c": "A television",
+      "option_d": "A blank writing slate",
+      "explanation": "A television uses electricity to show moving pictures. The other objects work without electricity."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=32"
+    ],
+    "indicator": "B4.4.2.1.1"
+  },
+  {
+    "id": 285,
+    "before": "0b163a5588fa05aa2d529a07deacc2eb7e3825fbe8ad795298ea1ec738f510c8",
+    "after": "fcb35ac75187e1ba1d3759f4eee5e767ad360f12114ebe5a22e740c8be3260ce",
+    "set": {
+      "topic": "SOURCES AND FORMS OF ENERGY",
+      "sub_topic": "Interpreting two water-temperature readings",
+      "strand": "Forces and Energy",
+      "difficulty": "Easy",
+      "question": "A thermometer reads 18 °C in cup P and 29 °C in cup Q. What do the readings show?",
+      "option_a": "The cups are at the same temperature.",
+      "option_b": "Cup P is warmer.",
+      "option_c": "The readings show how much water is in each cup.",
+      "option_d": "Cup Q is warmer.",
+      "answer_index": 3,
+      "explanation": "29 °C is a higher temperature than 18 °C. Cup Q is warmer."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=62"
+    ],
+    "indicator": "B6.4.1.2.1"
+  },
+  {
+    "id": 292,
+    "before": "1513fe0b3cf59511d4efa7e0d991603925952919174a6b3a80eda0fb5fdf8727",
+    "after": "1063b12c99c8aa1616392f46944a1ceba5fe1052caa131ecc4fab9e72402163a",
+    "set": {
+      "topic": "ELECTRICITY AND ELECTRONICS",
+      "sub_topic": "Recognising the diagram symbol for one dry cell",
+      "strand": "Forces and Energy",
+      "question": "A simple circuit diagram has a symbol drawn as two parallel lines, one long and one short. Which component does this symbol represent?",
+      "option_a": "One dry cell",
+      "option_b": "A bulb",
+      "option_c": "An open switch",
+      "option_d": "A connecting wire alone",
+      "answer_index": 0,
+      "explanation": "One long and one short parallel line represent a single cell. A battery with several cells can be drawn with several such pairs."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=63"
+    ],
+    "indicator": "B6.4.2.1.2"
+  },
+  {
+    "id": 34227253,
+    "before": "badf99c7dceb9a49b768a455a9f3849520603ca89f3576de362c7a21bee5df9c",
+    "after": "03aadf2fe22c22a832b612c6a2534a292263543f9606f61fa499946764d84926",
+    "set": {
+      "sub_topic": "The Moon as Earth’s natural satellite",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "question": "Why is the Moon called Earth’s natural satellite?",
+      "option_a": "It makes its own light like a star.",
+      "option_b": "It moves around Earth in an orbit.",
+      "option_c": "People built it and put it in space.",
+      "option_d": "It is a planet larger than Earth.",
+      "answer_index": 1,
+      "explanation": "The Moon is a natural body that orbits Earth. That is why it is Earth’s natural satellite."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=60",
+      "https://science.nasa.gov/moon/facts/"
+    ],
+    "indicator": "B6.3.2.1.1"
+  },
+  {
+    "id": 567,
+    "before": "00494d5cd637bf74ab742ebe06c413d3edc122be235b1de829885d51e0d2e253",
+    "after": "78fc812757f0833d06694d90b2c9e60e8e6e64ca3fc88396346294c831717b3e",
+    "set": {
+      "sub_topic": "Lustre: The shiny surface of polished metal",
+      "strand": "Diversity of Matter",
+      "difficulty": "Easy",
+      "question": "A polished metal spoon has a shiny surface. What is the name of this property?",
+      "option_a": "Malleability",
+      "option_b": "Solubility",
+      "option_c": "Lustre",
+      "option_d": "Elasticity",
+      "answer_index": 2,
+      "explanation": "Lustre describes how shiny a surface looks. The polished spoon shows metallic lustre."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=56"
+    ],
+    "indicator": "B6.1.2.1.1"
+  },
+  {
+    "id": 287,
+    "before": "f6a5fc8f1426a20538d617bb25cc577b728da30d032bdc255c3a76169623c48c",
+    "after": "acaa05126fdae1feb10d3065b3f3fcf2e39c0b16b8f454e3533482b239415325",
+    "set": {
+      "sub_topic": "Precipitation: Cloud droplets growing and falling",
+      "strand": "Cycles",
+      "question": "In a warm cloud, some tiny liquid droplets join to make larger drops. Why can the larger drops fall to the ground as rain?",
+      "option_a": "They start making their own light.",
+      "option_b": "Gravity stops acting on the drops.",
+      "option_c": "The drops turn into water vapour first.",
+      "option_d": "Gravity pulls them down when they grow large enough to fall through the air.",
+      "answer_index": 3,
+      "explanation": "Small droplets can stay in the cloud. When they join and grow large enough, gravity pulls them down through the air as rain."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=58",
+      "https://www.usgs.gov/water-science-school/science/precipitation-and-water-cycle"
+    ],
+    "indicator": "B6.2.1.2.1"
+  },
+  {
+    "id": 537,
+    "before": "69b4a8869d63aeb00fe9772a07763ee1cd82433792ced6e74c201ef10cf831e9",
+    "after": "fda117aa7123314d265f70a275ad5cbab79e112dd154063ac6e36ddd458d79af",
+    "set": {
+      "topic": "THE HUMAN BODY SYSTEM",
+      "sub_topic": "Excretion: Sweat leaves through the skin",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "question": "Which organ releases sweat containing water and small amounts of salts?",
+      "option_a": "The skin",
+      "option_b": "The stomach",
+      "option_c": "The heart",
+      "option_d": "The lungs",
+      "answer_index": 0,
+      "explanation": "Sweat glands in the skin release sweat. Sweat contains mostly water and some dissolved salts."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=60",
+      "https://www.ncbi.nlm.nih.gov/sites/books/NBK513244/"
+    ],
+    "indicator": "B6.3.1.1.1"
+  },
+  {
+    "id": 90,
+    "before": "005768c2ce916bd0e4b91b2912aba83dfdd5223479a98248c0ceec60a2b3593a",
+    "after": "7d144b8c274b89f86706423fe123b92137f3f1880fed944f273bde8864654fc0",
+    "set": {
+      "sub_topic": "A fixed pulley changes the direction of pull",
+      "question": "A flagpole has one fixed pulley at the top. A pupil pulls one end of the rope down, and the flag moves up. What does the pulley change in this example?",
+      "option_a": "The weight of the flag.",
+      "option_b": "The direction in which the pull acts.",
+      "option_c": "The length of the rope.",
+      "option_d": "The material the flag is made from.",
+      "explanation": "A fixed pulley changes the direction of a pull. Pulling down on one end of the rope lifts the flag at the other end."
+    },
+    "reason": [
+      "science-primary-24-followon-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ],
+    "indicator": "B6.4.3.2.1"
+  },
+  {
+    "id": 36948885,
+    "before": "ac7f97ea0139e4216d94951b6b545367a9223c4e1a5e09896b42b09c770734c2",
+    "after": "4675cdfbd30b99582c119fe53114c7c7dee7dce05259014fa00e3753da47a8c0",
+    "set": {
+      "topic": "Patterns and Relations",
+      "sub_topic": "Extending a pattern with alternating operations",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=105",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948913,
+    "before": "ffc5c0a9556647d74cb42078640ff902ead23befae25b975cb07b7aa4f5871b0",
+    "after": "4fc89218ba889b67901a231de39288d0f053fe71ca212fe8aecf864d10c792cb",
+    "set": {
+      "topic": "Position and Transformation",
+      "sub_topic": "Translation on a coordinate grid"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=171",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948941,
+    "before": "002e69c4c9492c26ee96c4cf6c4d439b54cbe210497f7815a6def5670e9c00aa",
+    "after": "ace8d271e0a5aac299e06b4bcd9834ed5b6a9cfe6de4ef290a34571570331e36",
+    "set": {
+      "topic": "Position and Transformation",
+      "sub_topic": "Reflecting a point across a vertical line"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=103",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 135,
+    "before": "376b418f4c40d5ac9f68fba33bc30f3c0f52098c08c48d51f8d2b26127ddb6a6",
+    "after": "edf082f135eb799f6b4a9f080ba09b2ef20b10cb5a6b9bdd90703f333210edac",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Unit rates and direct proportion"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=135",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948970,
+    "before": "d8efe171fbc7b582a58dea36e04e984652c5385f905296ab3ddd9a26867663ee",
+    "after": "9d07a1a96c662f208fdd774fa500b38faec3ac9d9226730bdf8d3ec360bd4198",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Unit rates and direct proportion"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=135",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 419,
+    "before": "b18fd9017d71d5f9c56e184555ba3f01d6ba6043da9c90eaad00ff4077537c63",
+    "after": "6594f25d2c4f9bb06c8aeebd7f7bd48ce750d3a0f7f652acceca49af490dbd35",
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Area of a circle",
+      "difficulty": "Easy",
+      "question": "What is the area, in square units, of a circle with radius 5 units?",
+      "explanation": "Use A = πr². The area is π × 5² = 25π square units."
+    },
+    "reason": [
+      "math-followon-exact-existing-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=172",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948968,
+    "before": "96941ba18aabbb9e98c698333065566cced3068956bac6eca13ffc1efd97be1f",
+    "after": "ad9bc3a7d33e621a2b0cc6a589669bfe45e94a31827bde6ab7724b82881c9151",
+    "set": {
+      "topic": "Algebraic Expressions",
+      "sub_topic": "Factoring a common numerical factor",
+      "question": "Factorise 6x + 12 by taking out the greatest common numerical factor."
+    },
+    "reason": [
+      "math-followon-exact-existing-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=150",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948969,
+    "before": "1ffd42449d1ba16fa79f638c353b811ba8530d01f5a9d20ee793b1f66360436c",
+    "after": "fed11d86c71896e6261cebaffbfe4d54f8b4769ba3e5278b0c763a2d704aecfb",
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Pythagorean theorem and its converse",
+      "question": "A 17 m ladder leans against a vertical wall. Its foot is 8 m from the wall on level ground. How high up the wall does it reach?"
+    },
+    "reason": [
+      "math-followon-exact-existing-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=173",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 440,
+    "before": "b5692b552ae7ebb3dde3ea97dbd97d5737bf0f21c96aab3d01401e70e71e11b0",
+    "after": "7f84b67f23b92a462b41f2431a929ca35dc394c2d06755edf5c6c0d0bc190970",
+    "set": {
+      "sub_topic": "Reversing a linear inequality when dividing by a negative number",
+      "strand": "Algebra",
+      "difficulty": "Medium",
+      "question": "Solve −3x ≤ 12 for real x.",
+      "explanation": "Divide both sides by −3. Dividing by a negative number reverses the inequality, giving x ≥ −4.",
+      "option_a": "x ≤ −4",
+      "option_b": "x ≥ −4",
+      "option_c": "x ≥ 4",
+      "option_d": "x ≤ 4"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=220",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 482,
+    "before": "3aaaaebfddf4792816acf8c9d6e781d501aedab9ba521cf815462b4959ad9827",
+    "after": "45026ddf47287bab9e14ad9c87846d354d4723bc13955e1f05ec31aa471eff6c",
+    "set": {
+      "sub_topic": "Representing an open-ended inequality on a number line",
+      "difficulty": "Easy",
+      "question": "Which description represents x > 2 on a number line?",
+      "explanation": "The endpoint 2 is not included, so use an open circle. Values greater than 2 lie to the right.",
+      "option_a": "A filled circle at 2 with an arrow to the right.",
+      "option_b": "An open circle at 2 with an arrow to the left.",
+      "option_c": "An open circle at 2 with an arrow to the right.",
+      "option_d": "A filled circle at 2 with an arrow to the left."
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=220",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1487,
+    "before": "fd54ae2745d24afa9ae6636e6070cee69a9453ede4def45610d5b38942565bf8",
+    "after": "ca04f7415c0d9a9ca9d8e9d937255b6c8d1bac0fdefd39c6230183a7068cfb62",
+    "set": {
+      "sub_topic": "Solving a rational-coefficient linear inequality",
+      "strand": "Algebra",
+      "question": "Solve x/3 + 2 < 7 for real x.",
+      "explanation": "Subtract 2 from both sides to get x/3 < 5. Multiply by positive 3, keeping the direction: x < 15.",
+      "option_a": "x > 15",
+      "option_b": "x < 9",
+      "option_c": "x < 15",
+      "option_d": "x ≤ 15"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=220",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1488,
+    "before": "4651e5432d03cfc7561e0e1163f50f426df75a96c8026b863c4edbac6091ace6",
+    "after": "7e863374b4503b9e0f26e511349250fba43678e7a76c66051fc4c398f72b7ce8",
+    "set": {
+      "sub_topic": "Applying a linear inequality to a spending limit",
+      "strand": "Algebra",
+      "question": "Mina has GH₵26. She spends GH₵5 on bus fare and can buy exercise books for GH₵3 each. What is the greatest number of books she can buy without exceeding her budget?",
+      "explanation": "After the bus fare, GH₵21 remains. Solve 3n ≤ 21 for whole-number n, so n ≤ 7. The greatest possible number is 7.",
+      "option_a": "6 books",
+      "option_b": "8 books",
+      "option_c": "9 books",
+      "option_d": "7 books"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=223",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1490,
+    "before": "e8a93332cc4974ace1f7141265115369951877a228e6ac2a1995601c57cc96b4",
+    "after": "18ab3d4595e1c4e50d78d5d97961fbe8a66fd323d2041f855a1bbc5c946ec8b6",
+    "set": {
+      "sub_topic": "Rearranging a formula with addition and multiplication",
+      "strand": "Algebra",
+      "question": "In the formula P = 2l + 2w, which expression makes w the subject?",
+      "explanation": "Subtract 2l to obtain P − 2l = 2w. Divide the entire left-hand side by 2 to get w = (P − 2l)/2.",
+      "option_a": "w = P − 2l",
+      "option_b": "w = (P − 2l)/2",
+      "option_c": "w = P/2 − 2l",
+      "option_d": "w = (P + 2l)/2"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=213",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1491,
+    "before": "95ec6ca5e288b9873d0fa3fbb08dc9b6388ce17a5b902dc6ef89612d8724a42e",
+    "after": "6e91ce30f7c8395c406958ff5fc5b9026748e5dfdd56b94ba09f3fd50b32e5d3",
+    "set": {
+      "sub_topic": "Substituting a signed value into a formula",
+      "strand": "Algebra",
+      "question": "Evaluate F = 2a² + b when a = −3 and b = 5.",
+      "explanation": "Square a first: (−3)² = 9. Then F = 2 × 9 + 5 = 23.",
+      "option_a": "−13",
+      "option_b": "23",
+      "option_c": "11",
+      "option_d": "13"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=215",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1492,
+    "before": "a523b1046d09f54d6a29fe27e808bff607d1b7a440053d2de5d7499e324e3dd0",
+    "after": "ed70375f583aae4ea8ff6c7f91452b06b7ac86f4090527aaf15cb4970311f0d3",
+    "set": {
+      "sub_topic": "Locating the intersection from coordinates of two lines",
+      "strand": "Algebra",
+      "question": "The first straight line passes through (0, 5), (1, 4) and (2, 3). The second passes through (0, 1), (1, 2) and (2, 3). Where do the two lines intersect?",
+      "explanation": "Only the point (2, 3) appears on both lines. The lines have different slopes, so they cross just once.",
+      "option_a": "(1, 4)",
+      "option_b": "(1, 2)",
+      "option_c": "(0, 5)",
+      "option_d": "(2, 3)"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=211",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944221,
+    "before": "195289cd6f554dd12ff7c1525393a9dde64eb2921d0004e887899a58639e44ad",
+    "after": "178648e23d05cfbd5e25ff627b8d5eea2d284cb8cb6ee083a375b29907cf3e9c",
+    "set": {
+      "sub_topic": "Recognising the y-intercept of a quadratic graph",
+      "strand": "Algebraic Thinking",
+      "question": "At which point does the graph y = x² − 4x + 3 meet the y-axis?",
+      "explanation": "On the y-axis, x = 0. Substitute: y = 0² − 4(0) + 3 = 3. The intersection is (0, 3).",
+      "option_a": "(0, 3)",
+      "option_b": "(3, 0)",
+      "option_c": "(0, −4)",
+      "option_d": "(0, 1)"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=316",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944222,
+    "before": "901c5b173f6396da81b080f7370c3bf9ee6d005439d0e4df63579442e00aeeae",
+    "after": "8fc7b2eb1f1a84bb1db286fd487ba53e1a898769eb301a944f5928ac66452dad",
+    "set": {
+      "sub_topic": "Increasing interval of a quadratic graph",
+      "strand": "Algebraic Thinking",
+      "question": "For which real values of x is y = (x − 2)² + 1 strictly increasing as x moves to the right of its turning point?",
+      "explanation": "The parabola opens upward and has its minimum at x = 2. To the right of 2, the positive distance x − 2 grows, so the squared term grows.",
+      "option_a": "x < 2",
+      "option_b": "x > 2",
+      "option_c": "x > 1",
+      "option_d": "x < 1"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=321",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944267,
+    "before": "8d7cf04013b04d62cef304041a579fb38a212b27bf3b4364eebe3c9a3dc6a573",
+    "after": "2ee9692debf3e2524bef079425403b476f86ced4c1cc46c016ee87651ff23550",
+    "set": {
+      "sub_topic": "Reading where a quadratic is negative",
+      "strand": "Algebraic Thinking",
+      "question": "For which real values of x is y = (x + 1)(x − 4) negative?",
+      "explanation": "The roots are −1 and 4. Between them, x + 1 is positive and x − 4 negative, so their product is negative. At the endpoints it is zero.",
+      "option_a": "x < −1 or x > 4",
+      "option_b": "−1 < x < 4",
+      "option_c": "−1 ≤ x ≤ 4",
+      "option_d": "x = −1 or x = 4"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=321",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944356,
+    "before": "2e40aa97601997101ea096668015118bd35af3c263943ce9728e17d890db6074",
+    "after": "047b9038d4c1a0daf010031ff5b9a8a92572bb7a2ae8400f72538c9b28bf7bed",
+    "set": {
+      "sub_topic": "Determining the number of intersections of a line and a parabola",
+      "strand": "Algebraic Thinking",
+      "difficulty": "Medium",
+      "question": "How many real points are shared by y = x² + 2 and the horizontal line y = 1?",
+      "explanation": "The parabola has a minimum of 2, while the line stays at height 1. Since 1 is below every point of the parabola, there is no intersection.",
+      "option_a": "1",
+      "option_b": "0",
+      "option_c": "2",
+      "option_d": "3"
+    },
+    "reason": [
+      "math-followon-distinct-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=319",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945109,
+    "before": "030a2d1e31e5163791301d9076d2c8797eed8fa0c680b6a05e4955cc82314216",
+    "after": "bc8f0ae156f2aad9d0bd64d55e2a51f3c6db9f5e16aa47bdb32e1b483e130155",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Découvrir l’environnement et la vie sociale",
+      "sub_topic": "Partitive articles: buying a drink",
+      "difficulty": "Medium",
+      "question": "At a shop, you ask for some mineral water. Which partitive article completes « Je voudrais ___ eau minérale »?",
+      "explanation": "« De l’ » comes before the vowel in « eau ». The phrase « de l’eau minérale » asks for an unspecified amount of mineral water.",
+      "answer_index": 2,
+      "option_a": "du",
+      "option_b": "de la",
+      "option_c": "de l’",
+      "option_d": "des"
+    },
+    "reason": [
+      "language-next-batch-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=115",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=114",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/21501/la-grammaire/les-homophones-grammaticaux/les-homophones-du-et-du",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944709,
+    "before": "0fc806ec90fc90f41947fe014dfa358bb7dfe9f331b74f5d7f84244444164ff3",
+    "after": "47a9a2f97c730908d403f8d21a6be85da80d8d3b93546eb0da6b31f31903eb9c",
+    "set": {
+      "topic": "Writing",
+      "strand": "Writing",
+      "sub_topic": "Conditional clauses in instructions",
+      "difficulty": "Medium",
+      "question": "Which instruction makes bringing the chairs inside depend on whether it rains?",
+      "explanation": "“If it rains” gives the condition for bringing the chairs inside. The other instructions either assume rain has started or tell people to move the chairs regardless.",
+      "answer_index": 1,
+      "option_a": "Bring the chairs inside because it is raining.",
+      "option_b": "If it rains, bring the chairs inside.",
+      "option_c": "Bring the chairs inside, rain or shine.",
+      "option_d": "Bring the chairs inside before lunch, even if it does not rain."
+    },
+    "reason": [
+      "language-next-batch-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=145",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944700,
+    "before": "cb92856abbba805f80df8cf5f230a8dd54434cf43d70db39d005f9429e03aa17",
+    "after": "fcbe7299c00ba098b0e9a215b558ef0057c3520fc52f966c24b158a2b7bf8e8a",
+    "set": {
+      "topic": "Writing",
+      "strand": "Writing",
+      "sub_topic": "Argumentative writing: responding to an objection",
+      "difficulty": "Medium",
+      "question": "Nana argues that the school should start a garden. A classmate says it will cost too much. Which reply directly addresses that objection?",
+      "explanation": "The objection concerns cost. Borrowing tools and reusing containers are ways to address that concern; the other replies do not answer it.",
+      "answer_index": 3,
+      "option_a": "Gardens can make a school look attractive.",
+      "option_b": "I would like to grow tomatoes.",
+      "option_c": "Some schools have sports teams.",
+      "option_d": "We could lower the cost by borrowing tools and reusing containers."
+    },
+    "reason": [
+      "language-next-batch-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=150",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944705,
+    "before": "eb3e9f41433610f3bf183b9f66bb8208e394119220a0a024f3fe93a5b254faf6",
+    "after": "d822fe746dcc9c9d709c654c86732afe5fce95ccda505cef176e99fce8d4bab8",
+    "set": {
+      "topic": "Literature",
+      "strand": "Literature",
+      "sub_topic": "Sensory imagery: smell in poetry",
+      "difficulty": "Medium",
+      "question": "Which line from a poem most directly helps the reader imagine a smell?",
+      "explanation": "“A scent of ripe mangoes” appeals to the sense of smell. The other lines appeal to touch, hearing, or sight.",
+      "answer_index": 0,
+      "option_a": "A scent of ripe mangoes drifted down the lane.",
+      "option_b": "The wooden boards felt rough against my hand.",
+      "option_c": "Vendors called out their prices from the stalls.",
+      "option_d": "A red umbrella rose above the crowd."
+    },
+    "reason": [
+      "language-next-batch-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=162",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944722,
+    "before": "bc7459ea8f9ccf0f1f3120fa9d2f9327d13d373acf7a5560a83a01d22ffd6110",
+    "after": "6889c7897da33e8d3c96ceadd96385673bc7ac23a34b738cbdeb902f12d541f7",
+    "set": {
+      "topic": "Vocabulary",
+      "strand": "Grammar",
+      "sub_topic": "Proverbs in context: acting early",
+      "difficulty": "Medium",
+      "question": "The football net has one small tear. Binta says to mend it now before the tear spreads. Which proverb best fits her advice?",
+      "explanation": "“A stitch in time saves nine” means solving a small problem early can prevent more work later. That is why Binta wants to mend the tear now.",
+      "answer_index": 1,
+      "option_a": "Too many cooks spoil the broth.",
+      "option_b": "A stitch in time saves nine.",
+      "option_c": "Birds of a feather flock together.",
+      "option_d": "Two heads are better than one."
+    },
+    "reason": [
+      "language-next-batch-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=201",
+      "https://dictionary.cambridge.org/dictionary/english/stitch-in-time-saves-nine",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944719,
+    "before": "960d34dae76d1398dbfbd0e4fa3d9464f82070556882fc301997de794c9e35c9",
+    "after": "cf5830943e7f1277ef013139d4c6278aab4bcd739168f05797f9e6c86c42ca11",
+    "set": {
+      "topic": "Vocabulary",
+      "strand": "Grammar",
+      "sub_topic": "Complex phrasal verbs: run out of",
+      "difficulty": "Medium",
+      "question": "In “The club stopped printing because it ran out of paper”, what does “ran out of” mean?",
+      "explanation": "To “run out of” something means to use all of it so that none is left. The club could not keep printing without paper.",
+      "answer_index": 2,
+      "option_a": "Went outside to buy",
+      "option_b": "Sorted into piles",
+      "option_c": "Used all its supply of",
+      "option_d": "Gave some away"
+    },
+    "reason": [
+      "language-next-batch-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=201",
+      "https://dictionary.cambridge.org/dictionary/english/run-out",
       "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
     ]
   }

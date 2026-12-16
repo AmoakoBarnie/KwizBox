@@ -20,9 +20,10 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
-        self.assertEqual(len(QUESTIONS), 1227)
+        self.assertEqual(len(QUESTIONS), 1304)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 53)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
+        self.assertTrue(all(count >= 12 for count in pairs.values()))
         for grade in CLASSES:
             for subject in ["Mathematics", "Computing", "Science"] if grade.startswith("B") else ["Mathematics"]:
                 self.assertGreaterEqual(pairs[grade, subject], 12)
@@ -51,7 +52,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         db.execute("CREATE UNIQUE INDEX reviewed_id ON reviewed_questions(id)")
         db.execute((SRC / "learner_questions.sql").read_text())
         db.execute("""CREATE TABLE questions AS SELECT id, source_class AS class_level,
-                   subject, source_question AS question, 1 AS is_active, 'unreviewed' AS option_a,
+                   COALESCE(source_subject, subject) AS subject, source_question AS question, 1 AS is_active, 'unreviewed' AS option_a,
                    99 AS answer_index, 'draft' AS explanation FROM reviewed_questions""")
 
     def test_only_reviewed_content_reaches_learners(self):
@@ -67,7 +68,7 @@ class ReviewedReleaseTests(unittest.TestCase):
     def test_subject_retag_requires_the_matching_original_or_reviewed_payload(self):
         row = self.db.execute(
             "SELECT id, subject, source_question, source_class, question, class_level "
-            "FROM reviewed_questions WHERE source_question <> question LIMIT 1"
+            "FROM reviewed_questions WHERE source_question <> question AND COALESCE(source_subject, subject) = subject AND source_class = class_level LIMIT 1"
         ).fetchone()
         original_subject = row["subject"]
         new_subject = "Reviewed subject"
@@ -109,3 +110,24 @@ class ReviewedReleaseTests(unittest.TestCase):
             db.execute("RELEASE before_change")
         db.execute("DELETE FROM questions WHERE id=?", (q["id"],))
         self.assertIsNone(visible())
+
+    def test_real_alias_and_subject_corrections_use_historical_identities(self):
+        db = self.db
+        elected = db.execute(
+            """SELECT current.subject, current.class_level, src.subject
+               FROM learner_questions current JOIN main.questions src USING (id)
+               WHERE current.id = 36944337"""
+        ).fetchone()
+        self.assertEqual(tuple(elected), ("Elective Mathematics", "S2", "Mathematics"))
+        literal = db.execute(
+            """SELECT current.subject, current.class_level, src.class_level, COUNT(*)
+               FROM learner_questions current JOIN main.questions src USING (id)
+               WHERE src.class_level <> current.class_level
+               GROUP BY current.subject, current.class_level, src.class_level
+               ORDER BY current.subject, current.class_level"""
+        )
+        self.assertEqual([tuple(r) for r in literal], [
+            ("French", "S3", "SHS 3", 4),
+            ("Religious and Moral Education", "S2", "SHS 2", 11),
+            ("Religious and Moral Education", "S3", "SHS 3", 11),
+        ])
