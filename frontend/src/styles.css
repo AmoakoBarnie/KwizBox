@@ -452,3 +452,14 @@
   height: 8%;
   background: radial-gradient(ellipse, rgba(0, 0, 0, 0.35), transparent 70%);
 }
+
+.mascot-walker .sole-shadow {
+  position: absolute;
+  left: 40%;
+  width: 20%;
+  bottom: calc(var(--ground) - 1.65%);
+  height: 3.3%;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #00160f, transparent 71%);
+  opacity: 0;
+}

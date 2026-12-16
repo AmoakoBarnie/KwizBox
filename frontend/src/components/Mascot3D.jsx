@@ -1,7 +1,7 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js'
-import { lazy, useLayoutEffect, useMemo, useState } from 'react'
+import { lazy, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import * as THREE from 'three'
 import { resolveClipName } from '../mascotClips.js'
 import { createWalkRig } from '../walkRig.js'
@@ -52,9 +52,28 @@ function createActor(model, fill, type, gender, walking) {
   return { pivot, camera, mixer }
 }
 
-function Model({ actor, still, walk, clip }) {
+function subscribeVisibility(listener) {
+  document.addEventListener('visibilitychange', listener)
+  return () => document.removeEventListener('visibilitychange', listener)
+}
+
+const hidden = () => document.hidden
+
+function Model({ actor, still, walk, clip, setResolution }) {
+  const budget = useRef({ frames: 0, elapsed: 0 })
   useFrame((_, dt) => {
     if (!still) {
+      // Adjust only after a sustained change, ignoring tab switches.
+      const sample = budget.current
+      if (dt > 0 && dt < 0.5) {
+        sample.elapsed += dt
+        if (++sample.frames === 45) {
+          const fps = sample.frames / sample.elapsed
+          if (fps < 30) setResolution(1)
+          else if (fps > 53) setResolution(current => Math.min(1.5, current + 0.25))
+          sample.elapsed = sample.frames = 0
+        }
+      }
       if (walk) renderStep(actor, walk, performance.now())
       else actor.mixer.update(dt)
     }
@@ -66,7 +85,7 @@ function renderStep(actor, walk, now) {
   const frame = walk.frame(now)
   if (!frame) return
   actor.pivot.rotation.y = frame.body.yaw
-  actor.rig.pose(frame)
+  actor.rig.pose(frame, walk)
 }
 
 export default function Mascot3D({ type, gender, size, state, walk, still, fill = 0.82 }) {
@@ -75,6 +94,8 @@ export default function Mascot3D({ type, gender, size, state, walk, still, fill 
   const walking = Boolean(walk)
   const actor = useMemo(() => createActor(model, fill, type, gender, walking),
     [model, fill, type, gender, walking])
+  const [resolution, setResolution] = useState(1.5)
+  const paused = useSyncExternalStore(subscribeVisibility, hidden)
   const [webgl, setWebgl] = useState(supportsWebGL)
   const wanted = walking ? 'walk' : state === 'thinking' ? 'idle' : state
   const clip = resolveClipName(model.animations.map(a => a.name), wanted)
@@ -90,14 +111,14 @@ export default function Mascot3D({ type, gender, size, state, walk, still, fill 
     return () => { action.stop() }
   }, [actor, model, clip, still])
 
-  const software = <SoftwareMascot actor={actor} size={size} still={still} walk={walk} renderStep={renderStep} clip={clip} />
+  const software = <SoftwareMascot actor={actor} size={size} still={still || paused} walk={walk} renderStep={renderStep} clip={clip} />
   return (
     <div className="mascot-3d" data-anim={clip} data-model={gender} data-stage={type}
          style={{ width: size, height: size }} aria-hidden="true">
       {webgl ? (
         <MascotBoundary fallback={software}>
           <Canvas
-            dpr={[1, 1.5]} frameloop={still ? 'demand' : 'always'}
+            dpr={[1, resolution]} frameloop={still || paused ? 'demand' : 'always'}
             gl={{ alpha: true, antialias: true }}
             camera={actor.camera}
             onCreated={({ gl }) => {
@@ -109,7 +130,7 @@ export default function Mascot3D({ type, gender, size, state, walk, still, fill 
             <hemisphereLight intensity={1.5} color="#fff8ed" groundColor="#19324a" />
             <directionalLight position={[4, 7, 5]} intensity={2.4} color="#fff4df" />
             <directionalLight position={[-3, 3, -4]} intensity={1.0} color="#8ed8ff" />
-            <Model actor={actor} still={still} walk={walk} clip={clip} />
+            <Model actor={actor} still={still || paused} walk={walk} clip={clip} setResolution={setResolution} />
           </Canvas>
         </MascotBoundary>
       ) : software}
