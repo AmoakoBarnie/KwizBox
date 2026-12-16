@@ -2127,19 +2127,26 @@
   {
     "id": 36944310,
     "before": "2a4a6936a4908d8d9ab67396ecd1769a992155f39cbef0793d154eafc387abff",
-    "after": "b79779a9510245bcd16d882391dbd9bf88c18d3c7ba46836bed6d2d630e9dec8",
-    "reason": [
-      "source-backed-rewrite"
-    ],
+    "after": "a1d43b1707fa6ec7a6be7f0734731a8ea6c82a96cc5d3c30edca6b4b69f24f8a",
     "set": {
-      "question": "Which Gospel contains the Beatitudes as part of the Sermon on the Mount?",
+      "topic": "Time Management",
+      "strand": "Time Management",
+      "sub_topic": "Prioritising commitments and planning",
+      "difficulty": "Medium",
+      "question": "Esi has a one-hour homework assignment due tomorrow, and her free hour this evening is the only time she can work on it. Which plan uses that hour best?",
+      "option_a": "Put the homework off until after the deadline.",
+      "option_b": "Use the hour for homework and leave optional entertainment for later.",
+      "option_c": "Do only the easiest part and assume the rest can wait.",
+      "option_d": "Spend the hour making a revision timetable without starting the homework.",
       "answer_index": 1,
-      "explanation": "The Sermon on the Mount appears in Matthew 5–7. Luke 6 contains a related passage commonly referred to as the Sermon on the Plain.",
-      "option_a": "Mark",
-      "option_b": "Matthew",
-      "option_c": "John",
-      "option_d": "Luke"
-    }
+      "explanation": "The assignment is urgent and needs the entire hour. Giving it that time first respects the deadline and leaves optional activities for later."
+    },
+    "reason": [
+      "humanities-same-grade-purpose-written-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=43"
+    ]
   },
   {
     "id": 36944317,
@@ -2270,35 +2277,51 @@
   {
     "id": 36944535,
     "before": "48fcba2f83f94bccc9929f7112e10df1a38d8c996c237ede5eadfbbba1d4bf4a",
-    "after": "9df7898fa0b44e3ffd4ed75fc7ac4a1985567dc4da9cb36212972b3cc0cc1e19",
-    "reason": [
-      "source-backed-rewrite"
-    ],
+    "after": "ca18c5083985d11776f63d14513f7b7ffd2d2f936ef90707d127f99afe217b31",
     "set": {
-      "question": "Which change in land use directly causes deforestation?",
-      "explanation": "Replacing forest with farmland removes forest cover. Ghana’s Cocoa Forest REDD+ Programme identifies agricultural expansion as a driver of forest loss.",
-      "option_a": "Restoring trees along rivers",
-      "option_b": "Planting native trees on degraded land",
-      "option_c": "Clearing forest permanently for farmland",
-      "option_d": "Protecting a forest reserve"
-    }
+      "topic": "The Earth Atmosphere",
+      "strand": "The Earth Atmosphere",
+      "sub_topic": "Relief rainfall",
+      "difficulty": "Medium",
+      "question": "Moist wind is forced up a mountain slope. As the air rises, it cools and clouds produce rain. Which type of rainfall does this describe?",
+      "option_a": "Frontal rainfall caused by a warm air mass meeting a colder air mass",
+      "option_b": "Convectional rainfall caused by heating of the land surface",
+      "option_c": "Rainfall caused by cooling of surface air without ascent",
+      "option_d": "Relief rainfall caused by air rising over high land",
+      "answer_index": 3,
+      "explanation": "In relief, or orographic, rainfall, high land forces moist air to rise. The rising air cools, water vapour condenses, and precipitation can form."
+    },
+    "reason": [
+      "geography-same-grade-purpose-written-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=74",
+      "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/rain"
+    ]
   },
   {
     "id": 36944537,
     "before": "a8f791217867de0964ad90af25f567fedffdc53291977e172bd4e0dc1923e4c3",
-    "after": "eb8522bc5b74463339299d1cbf7162d427f8a4cf16d5a7fbe227503510c364fc",
-    "reason": [
-      "source-backed-rewrite"
-    ],
+    "after": "e6913d0126a4ae094cbca0104d3e0e51ae88ab7b438d0b43f0694e522176fd63",
     "set": {
-      "question": "According to Ghana Statistical Service, which listed mineral product had the highest export value in the second quarter of 2025?",
+      "topic": "Economic Activities",
+      "strand": "Economic Activities",
+      "sub_topic": "Domestic processing and export value",
+      "difficulty": "Medium",
+      "question": "An exporter switches from selling raw nuts abroad to processing and packaging the same nuts locally before export. What is one potential benefit for the local economy?",
+      "option_a": "The cost of producing goods is guaranteed to fall.",
+      "option_b": "Demand from foreign buyers is guaranteed to rise.",
+      "option_c": "Raw nuts are no longer needed as inputs.",
+      "option_d": "Some processing jobs and income can be created locally instead of abroad.",
       "answer_index": 3,
-      "explanation": "Ghana Statistical Service reported that gold bullion led merchandise exports by value in April–June 2025. The comparison uses total export value, not weight.",
-      "option_a": "Manganese",
-      "option_b": "Bauxite",
-      "option_c": "Diamond",
-      "option_d": "Gold bullion"
-    }
+      "explanation": "Local processing can create work and income for local firms and workers. It still requires raw nuts, and neither lower costs nor higher sales is guaranteed."
+    },
+    "reason": [
+      "geography-same-grade-purpose-written-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=118"
+    ]
   },
   {
     "id": 36944571,
@@ -2315,19 +2338,26 @@
   {
     "id": 36944748,
     "before": "f0dc15930263ccda8b95c5b05eaa7c6e47c67169e375d32f92765835e92a46c2",
-    "after": "3e31f7a817722c16fdace0081e3a405485c54e224e6bbd99c06155d2325d1781",
-    "reason": [
-      "source-backed-rewrite"
-    ],
+    "after": "780f506bf62d2f45589a149a2e00133a23a0976ff57b7162c24ad0b3a8930503",
     "set": {
-      "question": "What are the two broad rainfall-season types used to describe Ghana’s climate?",
-      "answer_index": 2,
-      "explanation": "The broad types are rainy and dry. The number and timing of rainy periods vary by region, with one main rainy period in much of the north and major and minor rainy periods in much of the south.",
-      "option_a": "Winter and summer",
-      "option_b": "Spring and autumn",
-      "option_c": "Rainy and dry",
-      "option_d": "Hurricane and snow seasons"
-    }
+      "topic": "Leisure and Recreation",
+      "strand": "Leisure and Recreation",
+      "sub_topic": "Leisure and personal well-being",
+      "difficulty": "Medium",
+      "question": "A student wants a leisure activity that includes both physical exercise and social contact. Which activity best fits both aims?",
+      "option_a": "Playing in a friendly community football session",
+      "option_b": "Watching a film alone at home",
+      "option_c": "Reading a magazine alone during a break",
+      "option_d": "Solving a puzzle alone on a phone",
+      "answer_index": 0,
+      "explanation": "A friendly group sport combines physical movement with interaction. The other examples may be enjoyable, but as described they are solitary and do not provide both benefits."
+    },
+    "reason": [
+      "humanities-same-grade-purpose-written-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=72"
+    ]
   },
   {
     "id": 36944749,
@@ -2365,17 +2395,27 @@
   {
     "id": 36944761,
     "before": "e7cfffb046be9321908e3d542d5e81681a3575a8f3f49547b1f5fef46517e993",
-    "after": "a7280a78d7c773cc3df126f89bacc55eca44b1628062055492b0cb7c6878e311",
-    "reason": [
-      "source-backed-rewrite"
-    ],
+    "after": "a7ab9cb703d4809607e6588e8784f3194c1376028415cc8918cccf49c419afc3",
     "set": {
-      "question": "Two groups ask an impartial person to help them negotiate. That person cannot impose a decision. What is this process called?",
-      "explanation": "A mediator helps the parties communicate and seek a voluntary agreement. Unlike an arbitrator, a mediator does not impose a decision.",
-      "option_a": "Arbitration",
-      "option_c": "A court judgment",
-      "option_d": "Avoiding the dispute"
-    }
+      "topic": "Justice and Legal Frameworks",
+      "strand": "Justice and Legal Frameworks",
+      "sub_topic": "Judicial review of public decisions",
+      "difficulty": "Medium",
+      "question": "A public authority is accused of acting beyond the powers the law gives it. What is the purpose of asking a court for judicial review?",
+      "option_a": "To make the court responsible for every future decision of the authority.",
+      "option_b": "To replace the legal rules with a public opinion poll.",
+      "option_c": "To guarantee that any person who challenges the authority will win.",
+      "option_d": "To ask the court to examine whether the authority acted lawfully.",
+      "answer_index": 3,
+      "explanation": "Judicial review concerns the legality of public decisions and actions. It does not guarantee a particular winner or transfer the authority’s ordinary duties to the court."
+    },
+    "reason": [
+      "humanities-same-grade-purpose-written-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=97",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Social-Studies_LM_Y3_Online.pdf#page=59"
+    ]
   },
   {
     "id": 36944764,
@@ -2534,18 +2574,26 @@
   {
     "id": 36944906,
     "before": "8dfc28742236b99b5533b4f24e5eaead8c98bbee1bccc402b64f97a4d9ee5662",
-    "after": "8a6d0dccc197372a7b8ceca58173b0e308e279e04ea3abecce46423e849a17fb",
-    "reason": [
-      "source-backed-rewrite"
-    ],
+    "after": "e82a0b26f56da180b265e9e93eef92e452d5b91f132c761da9c6b89602f7f345",
     "set": {
-      "question": "What does the age-dependency ratio compare?",
-      "explanation": "The age-dependency ratio compares age groups, not employment status. A common convention compares ages 0–14 and 65 or older with ages 15–64.",
-      "option_a": "People currently working with people currently unemployed.",
-      "option_b": "Children and older people with the population of working age.",
-      "option_c": "Urban residents with rural residents.",
-      "option_d": "Births in a year with deaths in the same year."
-    }
+      "topic": "Environmental Hazards and Their Management",
+      "strand": "Environmental Hazards and Their Management",
+      "sub_topic": "Reducing local flood risk",
+      "difficulty": "Medium",
+      "question": "Rainwater frequently backs up into a neighbourhood because rubbish blocks the storm drains. Which action best addresses the stated cause?",
+      "option_a": "Clear the drains and arrange reliable collection so new rubbish does not accumulate.",
+      "option_b": "Build a rain gauge without doing anything to the drains.",
+      "option_c": "Cover unused permeable ground with concrete so more water runs into the drains.",
+      "option_d": "Add flood warnings while leaving the blockages in place.",
+      "answer_index": 0,
+      "explanation": "Clearing the drains restores the route for runoff, and proper rubbish collection reduces the chance of renewed blockage. A warning may help people prepare but does not remove the cause described."
+    },
+    "reason": [
+      "geography-same-grade-purpose-written-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=94"
+    ]
   },
   {
     "id": 36944951,

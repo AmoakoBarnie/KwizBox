@@ -279,3 +279,12 @@ A separate private paired trial verified that all 822 candidate payloads
 matched the app’s read view before and after a test patch. SQLite integrity
 and rollback passed, with no untouched field changed. The trial is not the
 shipped catalogue; subject coverage remains insufficient for a live rollout.
+
+A further 216 new corrections and six superseding, independently
+reviewed same-grade replacements bring the draft to 1,977 distinct
+source-guarded edits. All edits patched, replayed, and rolled back on the same
+7,890-question disposable database. All 1,044 separately approved candidate
+payloads remained bit-for-bit unchanged at the learner view across the replay.
+This editorial draft does not update the shipped question catalogue. A rehearsal
+kept all 53 class-and-subject selections, but topic-specific breadth still needs
+attention. Do not apply this full editorial patch to production as a release.
