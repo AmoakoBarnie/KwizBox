@@ -29449,5 +29449,1012 @@
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=148"
     ],
     "indicator": "B9.4.4.2.1"
+  },
+  {
+    "id": 36944236,
+    "before": "ff42435a150633517a115681c1d3a4c05c49c6693e9275b454237daf57942f61",
+    "after": "919f797f6bab2ceb6b0e74b173550123db27d54c8e28f9e2679ecc81eb55cb26",
+    "set": {
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "topic": "Alternating Current",
+      "sub_topic": "RMS and Peak Voltage",
+      "question": "A sinusoidal voltage in a circuit model has a peak value of 10√2 V. What is its RMS value?",
+      "option_a": "5 V",
+      "option_b": "10 V",
+      "option_c": "10√2 V",
+      "option_d": "20 V",
+      "explanation": "For a sine wave, the RMS voltage is the peak voltage divided by √2. Here 10√2 ÷ √2 = 10 V."
+    },
+    "reason": [
+      "private-after1469-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=180"
+    ]
+  },
+  {
+    "id": 36944268,
+    "before": "1d41148e42778c6e2fb22fd4cd3bef9034283f5a9e87f6d011b8b2cb3fb1f624",
+    "after": "cccc28eb80170e51c761cbeb3fc342560f1fa6e27d127af6c13dfbdda666a7c7",
+    "set": {
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "topic": "Direct Current",
+      "sub_topic": "Potentiometer as a Variable Voltage Divider",
+      "difficulty": "Easy",
+      "question": "A classroom circuit model needs an adjustable fraction of a fixed input voltage. Which component is designed to provide that fraction through a movable contact?",
+      "option_a": "A fixed resistor with two terminals",
+      "option_b": "An ideal diode used as a switch",
+      "option_c": "A potentiometer used as a voltage divider",
+      "option_d": "A fuse",
+      "explanation": "A potentiometer has a movable contact along a resistance. Moving the contact changes the fraction of the input voltage available at the output.",
+      "answer_index": 2
+    },
+    "reason": [
+      "private-after1469-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=176"
+    ]
+  },
+  {
+    "id": 36944269,
+    "before": "a5aaaf9050e3565e46a8d2304a231291ea4c8b3a2b7b1ff2ac2d6deb6288521b",
+    "after": "6a25acd282f22216757cea988d6e9d0c3bd67b65deb85a6a95ebb9f64a99c225",
+    "set": {
+      "strand": "Energy",
+      "topic": "Thermal Physics",
+      "sub_topic": "Ordering Linear Expansivities",
+      "question": "Three equally long metal strips warm by the same amount. Strip P lengthens by 0.30 mm, Q by 0.10 mm, and R by 0.20 mm. Which lists them from smallest to largest coefficient of linear expansion?",
+      "option_a": "Q, R, P",
+      "option_b": "P, Q, R",
+      "option_c": "R, P, Q",
+      "option_d": "P, R, Q",
+      "explanation": "With the same starting length and temperature rise, the strip that lengthens more has a larger coefficient. The order is Q (0.10 mm), R (0.20 mm), P (0.30 mm).",
+      "answer_index": 0
+    },
+    "reason": [
+      "private-after1469-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=166"
+    ]
+  },
+  {
+    "id": 36944418,
+    "before": "cba6199327c1e277b2dd7fe41adb188ab1afdbcdc331ccadeeab6dc2e8a19430",
+    "after": "a4f8d7a2b0caa118b07ad18bb03f013ec425c9ef76043b88a3a9d0ad59e2876f",
+    "set": {
+      "strand": "Energy",
+      "topic": "Geometrical Optics",
+      "sub_topic": "Image Formed by a Diverging Lens",
+      "question": "A real object is placed in front of a thin diverging lens. What kind of image does the lens form?",
+      "option_a": "Real, inverted and enlarged",
+      "option_b": "Real, upright and reduced",
+      "option_c": "Virtual, upright and enlarged",
+      "option_d": "Virtual, upright and reduced",
+      "explanation": "A diverging lens spreads the emerging rays. Their backward extensions meet on the same side as the object, giving a virtual, upright image smaller than the object.",
+      "answer_index": 3
+    },
+    "reason": [
+      "private-after1469-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=169"
+    ]
+  },
+  {
+    "id": 36944427,
+    "before": "b78195812edde2964d9611084568ead4ad63cc930f01e334e0693f1605b3748a",
+    "after": "7562dd73e0d17d157938348372f1cb8d025fb6c1730916445f1bbc4e20a7c7c5",
+    "set": {
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "topic": "Direct Current",
+      "sub_topic": "Ideal Voltmeter and Circuit Loading",
+      "question": "In an ideal circuit model, why is a voltmeter connected across a component treated as having extremely high resistance?",
+      "option_a": "So that most of the circuit current passes through the voltmeter",
+      "option_b": "So that the voltmeter increases the component’s resistance",
+      "option_c": "So that the voltmeter draws negligible current and scarcely changes the circuit",
+      "option_d": "So that the voltmeter produces the voltage it measures",
+      "explanation": "A high resistance lets very little current flow through the voltmeter. This helps it measure the voltage across a component without appreciably changing that voltage.",
+      "answer_index": 2
+    },
+    "reason": [
+      "private-after1469-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=177"
+    ]
+  },
+  {
+    "id": 36944234,
+    "before": "a36fca22207d8305b4685822b7e97f899b3909a113c9a46b710cfa84dfd116dc",
+    "after": "1b093cba0fbcd91c4f4fa2026bf14be176b3d214ab8be879861fbe9f661e61c5",
+    "set": {
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "topic": "Electrostatics",
+      "sub_topic": "Direction of Field Lines around a Positive Charge",
+      "difficulty": "Easy",
+      "question": "Which way do electric field lines point around an isolated positive point charge?",
+      "option_a": "Outward, away from the charge",
+      "option_b": "Inward, toward the charge",
+      "option_c": "Around the charge in circles",
+      "option_d": "Inward on one side and outward on the other",
+      "explanation": "Field lines show the direction a positive test charge would be pushed. An isolated positive charge repels a positive test charge, so the lines point outward.",
+      "answer_index": 0
+    },
+    "reason": [
+      "private-after1469-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=120"
+    ]
+  },
+  {
+    "id": 36944391,
+    "before": "55d39e95fdbf169ab878261b05a77086c004389e74c39f6f9d2a82643417f8f0",
+    "after": "3dfe8e4606fcf9593249614c36cdefb50597441a97f085f0792de0a43773b6af",
+    "set": {
+      "strand": "Energy",
+      "topic": "Waves",
+      "sub_topic": "Recognising a Transverse Wave",
+      "question": "A wave travels to the right while the particles of its medium move up and down. How is the wave classified by the direction of the particles’ motion?",
+      "option_a": "Longitudinal",
+      "option_b": "Stationary",
+      "option_c": "Ultrasonic",
+      "option_d": "Transverse",
+      "explanation": "The particles move at right angles to the direction the wave travels. That makes it a transverse wave.",
+      "answer_index": 3
+    },
+    "reason": [
+      "private-after1469-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=114"
+    ]
+  },
+  {
+    "id": 36944392,
+    "before": "b83c6cb67d9b6a25d876a713ed8c8f1003d38fa4b0b3ca270927220163da9ccd",
+    "after": "1775a4fa011fcffc7434cdb47b060e3721ae84a53e86489f19f991769f9118b7",
+    "set": {
+      "strand": "Energy",
+      "topic": "Waves and Sound",
+      "sub_topic": "Ultrasound and Human Hearing",
+      "difficulty": "Easy",
+      "question": "A sound wave has a frequency of 25 kHz. Which category does it belong to relative to the usual human hearing range?",
+      "option_a": "Infrasound",
+      "option_b": "Ultrasound",
+      "option_c": "Audible sound",
+      "option_d": "A radio wave",
+      "explanation": "Ultrasound is sound above the usual upper human hearing limit of about 20 kHz. At 25 kHz the wave is ultrasound.",
+      "answer_index": 1
+    },
+    "reason": [
+      "private-after1469-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=116"
+    ]
+  },
+  {
+    "id": 36945268,
+    "before": "ab7052621dcaa16871c251ad3353f0123c4dce564ba3584cb56ab0f076491d12",
+    "after": "8e6dc0c9b8825d4594572fe0da5f0e4d55b2212234af3ac74222c744c283c1ab",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "sub_topic": "Agreement with an intervening phrase",
+      "difficulty": "Medium",
+      "question": "Which verb completes “The box of exercise books ___ on the teacher’s desk” in the present tense?",
+      "option_a": "are",
+      "option_b": "were",
+      "option_c": "is",
+      "option_d": "have been",
+      "answer_index": 2,
+      "explanation": "“Box” is the singular head of the subject. The plural noun “books” is inside an intervening phrase and does not control the verb."
+    },
+    "reason": [
+      "english-s2-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=132",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945274,
+    "before": "147eef6a43053b8cff740902884c511348ccc0cfb10cd4f54eee8cf86285d0c5",
+    "after": "e953f175b4de8fc624a418a1f5d86394922dcd4af2232c390ab4f1b5fe216bb2",
+    "set": {
+      "topic": "Writing",
+      "strand": "Writing",
+      "sub_topic": "Comparison: using the same criterion",
+      "difficulty": "Medium",
+      "question": "You want to compare two ways of getting to school by cost. Which sentence compares them using the same criterion?",
+      "option_a": "The bus costs five cedis each way, while the shared taxi costs eight.",
+      "option_b": "The bus is yellow, while the shared taxi costs eight cedis.",
+      "option_c": "The bus costs five cedis, while the shared taxi is faster.",
+      "option_d": "Many pupils use the bus, and the taxi leaves at seven.",
+      "answer_index": 0,
+      "explanation": "Only the first sentence gives the cost for both options. The other sentences pair different features or do not give two costs."
+    },
+    "reason": [
+      "english-s2-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=150",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945271,
+    "before": "a57c7429d84b05a3bd5fde7724e9bcca0497e3abf90191a9d43313f9f59cdb1f",
+    "after": "03b9b1f626b8857e5ed3737299609e25f39d5fe3d0c5882ecc27fb592e2a0670",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "sub_topic": "Relative clauses: punctuating extra information",
+      "difficulty": "Medium",
+      "question": "You have one bicycle. You want to add that it has a basket, rather than identify which bicycle you mean. Which sentence does this clearly?",
+      "option_a": "My bicycle which has a basket needs a new tyre.",
+      "option_b": "My bicycle, which has a basket, needs a new tyre.",
+      "option_c": "My bicycle which has a basket, needs a new tyre.",
+      "option_d": "My bicycle, which has a basket needs a new tyre.",
+      "answer_index": 1,
+      "explanation": "The basket detail is additional information about an already identified bicycle. A non-defining relative clause in the middle of a sentence is set off by two commas."
+    },
+    "reason": [
+      "english-s2-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=131",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944703,
+    "before": "a613e03d64ddbadbc42c81c6f197e5203ecd3ae3a565ebc12d995b71a9b6f00d",
+    "after": "03f125666465f207cb494f0b50b8ba0d5869b9852e6cd813573f041cb7c64be9",
+    "set": {
+      "topic": "Oral English",
+      "strand": "Oral Language",
+      "sub_topic": "Euphemism in a sensitive conversation",
+      "difficulty": "Easy",
+      "question": "A speaker wants to say gently that a neighbour has died without changing the meaning. Which expression is a conventional euphemism for this?",
+      "option_a": "The neighbour moved away.",
+      "option_b": "The neighbour took a break.",
+      "option_c": "The neighbour missed the meeting.",
+      "option_d": "The neighbour passed away.",
+      "answer_index": 3,
+      "explanation": "“Passed away” is a conventional gentler way to say someone died. The other expressions refer to different events."
+    },
+    "reason": [
+      "english-s2-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=112",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945270,
+    "before": "a5d044c1dc422bb3d8605e50d3c3176b47a44555ac278b9b5c2c12711265ac0b",
+    "after": "2337094346e093c0b6f8582a123a979e299eb783d42ee232e842eb189d297dbe",
+    "set": {
+      "topic": "Oral English",
+      "strand": "Oral Language",
+      "sub_topic": "Affricates: contrasting initial sounds",
+      "difficulty": "Medium",
+      "question": "The first sound in “chair” is /tʃ/. Which word begins with the same sound?",
+      "option_a": "chase",
+      "option_b": "shame",
+      "option_c": "judge",
+      "option_d": "character",
+      "answer_index": 0,
+      "explanation": "“Chase” begins with /tʃ/. “Shame” begins with /ʃ/, “judge” with /dʒ/, and “character” with /k/."
+    },
+    "reason": [
+      "english-s2-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=104",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944287,
+    "before": "0fea7d2a497409564b6c8fca9f0cb78a093a9fc5e8db96fc9bf3cf279c373835",
+    "after": "dbd76cde7b67d513cebbe72c55f4800999d2a467902e1575720b7de4eaf0b66d",
+    "set": {
+      "topic": "Writing",
+      "strand": "Writing",
+      "sub_topic": "Report writing: separating observations from opinions",
+      "difficulty": "Medium",
+      "question": "An inspection report needs to record what was observed in the library. Which sentence is best for the findings section?",
+      "option_a": "The shelves look lovely to me.",
+      "option_b": "The library must buy new shelves immediately.",
+      "option_c": "Two of the six shelves inspected had loose brackets.",
+      "option_d": "The caretaker will probably be upset.",
+      "answer_index": 2,
+      "explanation": "The third sentence records a specific observed result. The other sentences express an opinion, recommend action, or speculate."
+    },
+    "reason": [
+      "english-s2-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=152",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944708,
+    "before": "77dc8b5e055baf3501bbf5a1306635fafc2db8f55951343eede27a0cd37fc253",
+    "after": "bf96b91b4227842243d7c473599e0f283d5d8b1c24a75667e2f625e705df5228",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "sub_topic": "Adverbial clauses of manner",
+      "difficulty": "Medium",
+      "question": "In “Kofi folded the paper as the teacher had shown him”, what does “as the teacher had shown him” describe?",
+      "option_a": "When Kofi folded the paper",
+      "option_b": "How Kofi folded the paper",
+      "option_c": "Where Kofi folded the paper",
+      "option_d": "What Kofi hoped to achieve",
+      "answer_index": 1,
+      "explanation": "The clause tells how Kofi folded the paper: he followed the method the teacher showed him. It expresses manner."
+    },
+    "reason": [
+      "english-s2-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=131",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944707,
+    "before": "8596a4cc33948e80d418d6b76d039023b45ad06e6d2c15579359ac922024a8a5",
+    "after": "604bce6b4e1c2dc8110e4383e24512c2453e66a87269e9caa308847a07a1610e",
+    "set": {
+      "topic": "Reading",
+      "strand": "Reading",
+      "sub_topic": "Story maps: separating problem from solution",
+      "difficulty": "Medium",
+      "question": "A story says, “Sara needed to bring water home, but her bucket had a hole. She borrowed another bucket and returned with water.” What belongs in the problem box on a story map?",
+      "option_a": "Sara borrowed another bucket.",
+      "option_b": "Sara returned with water.",
+      "option_c": "Sara’s bucket had a hole.",
+      "option_d": "The story takes place near Sara’s home.",
+      "answer_index": 2,
+      "explanation": "The hole is the obstacle that stops Sara using her bucket. Borrowing another bucket is the solution, and returning with water is the outcome."
+    },
+    "reason": [
+      "english-s2-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=116",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944775,
+    "before": "1e096e8e254f3c59bd3179845bb1c8c9bb690b8129682fe9d2d7603832059b9f",
+    "after": "32ca1eeb2c055ef52489c701d4ce9f2e74a4b357b03ee19b1f54d56041f6b397",
+    "set": {
+      "sub_topic": "General term of a geometric sequence with a negative ratio",
+      "strand": "Algebraic Thinking",
+      "question": "The geometric sequence 12, −24, 48, −96, … starts at n = 1. Which expression gives its nth term?",
+      "explanation": "The first term is 12 and the common ratio is −24 ÷ 12 = −2. Use first term × common ratio^(n − 1), giving 12 × (−2)^(n − 1).",
+      "option_a": "12 × 2^(n − 1)",
+      "option_b": "12 × (−2)^(n − 1)",
+      "option_c": "12 × (−2)^n",
+      "option_d": "12 − 36 × (n − 1)"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=205",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=206",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945246,
+    "before": "51b5ccaefad5c747f63e4d8d937a775bd8527406c576dc0111465b1a44684a99",
+    "after": "600a5d46e974898e31ba37fbe2840a90802ccd6db146bcd2634ca5634985717b",
+    "set": {
+      "topic": "Ratios and Proportion",
+      "sub_topic": "Solving an inverse-variation model",
+      "strand": "Numbers for Everyday Life",
+      "difficulty": "Medium",
+      "question": "Four identical printers working in parallel take 30 minutes to finish a job. Each printer works at the same constant rate. With enough pages to share the work evenly, how long would six of these printers take to finish the same job?",
+      "explanation": "For a fixed job the number of printers multiplied by the time stays constant. Four printers for 30 minutes give 120 printer-minutes. Six printers take 120 ÷ 6 = 20 minutes.",
+      "option_a": "20 minutes",
+      "option_b": "45 minutes",
+      "option_c": "25 minutes",
+      "option_d": "15 minutes"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=308",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944265,
+    "before": "51dc0cb9cab26c2eedbb22f411270cc1dcb7f7ae3675023ffd2a923e5cce95e2",
+    "after": "37a5e1dd122a824832aa0c29110346ca613ea16eafa5f162bd621f5ea743eb3d",
+    "set": {
+      "sub_topic": "Angles subtended by the same chord in the same segment",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Easy",
+      "question": "Points A, B, C and D lie on a circle. Points C and D are on the same side of chord AB. If angle ACB is 37°, what is the measure of angle ADB?",
+      "explanation": "Angles at the circumference standing on the same chord and in the same segment are equal. Therefore angle ADB equals angle ACB, which is 37°.",
+      "option_a": "37°",
+      "option_b": "74°",
+      "option_c": "143°",
+      "option_d": "53°"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=334",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=336",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945016,
+    "before": "22eed6a6c9adc4e666a076b234dddd03c165f4817fdf51a85fd866c6a6d89717",
+    "after": "e49e0eb43f4937023db59bf1708fa439377e0588f0f42d52f8a50422b4d8b093",
+    "set": {
+      "sub_topic": "Equal tangents from the same external point",
+      "strand": "Geometry and Measurement",
+      "question": "From a point P outside a circle, two tangents touch the circle at A and B. Their lengths are PA = 3x + 2 cm and PB = 5x − 4 cm. What is the length of PA?",
+      "explanation": "Tangents to the same circle from one external point have equal lengths. Set 3x + 2 = 5x − 4 to get x = 3. Then PA = 3 × 3 + 2 = 11 cm.",
+      "option_a": "3 cm",
+      "option_b": "11 cm",
+      "option_c": "7 cm",
+      "option_d": "15 cm"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=343",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945245,
+    "before": "e0931a9ba4f6c918745aa578b7b77354e95e769f69713f28ee6b5fc25570f1fa",
+    "after": "78166fbbb1e16064fb247c0298913ad5181c91547c38147cccb8d6809a8acb99",
+    "set": {
+      "topic": "Geometry",
+      "sub_topic": "Perpendicular bisector as an equidistance locus",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "question": "On a coordinate grid, A is (−2, 1) and B is (4, 1). What is the equation of the locus of all points the same distance from A and B?",
+      "explanation": "The locus is the perpendicular bisector of AB. The midpoint is (1, 1), and AB is horizontal, so its perpendicular bisector is the vertical line x = 1.",
+      "option_a": "x = 1",
+      "option_b": "y = 1",
+      "option_c": "x = 3",
+      "option_d": "y = 3"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=351",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=352",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944587,
+    "before": "3d2dc4aaff21bb2aa7ec54299df46b8c0f06bf0a653121acc599d0e4c267af1b",
+    "after": "0c3216d62d4b9d22e86745004810f6dd0a585285fe460398b095f33f534433eb",
+    "set": {
+      "topic": "Trigonometry",
+      "sub_topic": "Identifying a trigonometric graph equation from quarter-cycle points",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "question": "A trigonometric graph passes through (0°, 0), (90°, 1), (180°, 0), (270°, −1) and (360°, 0). Which of these equations matches the graph?",
+      "explanation": "The graph starts at zero and first rises to 1 at 90°, matching y = sin θ. The negative sine graph first falls; the cosine graphs start at 1 or −1.",
+      "option_a": "y = −sin θ",
+      "option_b": "y = sin θ",
+      "option_c": "y = cos θ",
+      "option_d": "y = −cos θ"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=358",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=360",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=367",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944368,
+    "before": "9a5c43a34ce5c2f9f27198cbdbe00f3bf9df627d99f8375d0bf4f1c7aa7a0bcd",
+    "after": "4b7e57fd66827b9b7b3c0226538c7e6543e02a4a5e9ce3d40bce32c9ceaa3fde",
+    "set": {
+      "sub_topic": "Interpreting an observational scatter plot without a causal claim",
+      "strand": "Making Sense of and Using Data",
+      "question": "A teacher records study time and test score without assigning study time. In the resulting scatter plot, points generally rise from left to right. Which conclusion is best supported?",
+      "explanation": "An upward pattern shows that more study time is associated with higher scores in the observations. Because study time was recorded rather than assigned, the plot alone does not show that study time caused the difference.",
+      "option_a": "The data show a negative association.",
+      "option_b": "The data show a positive association, but do not by themselves establish causation.",
+      "option_c": "The data show that extra study definitely caused the higher scores.",
+      "option_d": "The data show no association."
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=371",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=372",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944359,
+    "before": "b341235977c5cee745a0be2d0ec6ea76c9df7ab4a49065139999c9d0a32f399e",
+    "after": "e680f5c54cbbaced438ad0a2746d7703ef5811d64b9138ea9f1a157085d305ad",
+    "set": {
+      "topic": "Chance or Probability",
+      "sub_topic": "Probability of exactly one of two independent events",
+      "strand": "Making Sense of and Using Data",
+      "difficulty": "Hard",
+      "question": "Two independent delivery attempts have on-time probabilities 3/4 and 2/3. What is the probability that exactly one of the two deliveries arrives on time?",
+      "explanation": "There are two disjoint cases: only the first arrives on time, with probability (3/4)(1/3) = 1/4; or only the second does, with probability (1/4)(2/3) = 1/6. Add them to get 5/12.",
+      "option_a": "1/2",
+      "option_b": "5/12",
+      "option_c": "11/12",
+      "option_d": "1/12"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=384",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945156,
+    "before": "0b9747e810daea5b5f9d064ece068428e4c93323fe330d5920eb6654bff5323c",
+    "after": "4d0e066a63d684c8ab262b0aff3f4312e5c8f09deb43d1963fc97555935e27e9",
+    "set": {
+      "topic": "Logic",
+      "sub_topic": "Drawing a conclusion from a true disjunction and a false alternative",
+      "strand": "Numbers for Everyday Life",
+      "difficulty": "Easy",
+      "question": "The statement “The library is open, the study room is open, or both” is true. The study room is closed. What must follow?",
+      "explanation": "The statement allows either place or both to be open. Since the study room is closed, the library must be open for at least one place to be open.",
+      "option_a": "The library is closed.",
+      "option_b": "The library is open.",
+      "option_c": "The study room is open.",
+      "option_d": "Nothing can be concluded about the library."
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=305",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=306",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 115,
+    "before": "a0ff1346103c52ca0fb22b6b377bc652476d43068e15775c6acc8e163a660d9a",
+    "after": "63709718d56ac2ea6f0163bf367205ccd951b98a63f505b8f819728b8487a9ee",
+    "set": {
+      "topic": "CROP PRODUCTION",
+      "sub_topic": "Plant nutrient sources: Compost versus manufactured mineral fertiliser",
+      "strand": "Cycles",
+      "difficulty": "Easy",
+      "question": "Which pair gives an organic plant-nutrient source first and an inorganic source second?",
+      "option_a": "Manufactured mineral fertiliser, then leaf compost",
+      "option_b": "Leaf compost, then manufactured mineral fertiliser",
+      "option_c": "Leaf compost, then decomposed grass clippings",
+      "option_d": "Manufactured mineral fertiliser, then another manufactured mineral fertiliser",
+      "answer_index": 1,
+      "explanation": "Leaf compost comes from plant material and is an organic nutrient source. A manufactured mineral fertiliser supplies nutrients as minerals and is classified as inorganic here."
+    },
+    "reason": [
+      "science-after1469-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=48"
+    ],
+    "indicator": "B7.2.3.1.1"
+  },
+  {
+    "id": 116,
+    "before": "f012e7b6def3e4ca856f7e66ed97278a8806cda279b5e552fcdc049442f30d0b",
+    "after": "431dca5073e8df6302e569322cc447bf7a7dc6c75d7448bf1b4632f800eb209e",
+    "set": {
+      "topic": "FARMING SYSTEMS",
+      "sub_topic": "Mixed farming: Keeping livestock and growing crops on one farm",
+      "strand": "Systems",
+      "question": "One farm grows maize and keeps goats for sale. Which term best describes the combination of crop production and livestock keeping on that farm?",
+      "option_a": "Mixed cropping",
+      "option_b": "Crop rotation",
+      "option_c": "Land rotation",
+      "option_d": "Mixed farming",
+      "answer_index": 3,
+      "explanation": "Mixed farming combines crop production and livestock keeping. Mixed cropping combines crops, while rotation changes the crops or land used over time."
+    },
+    "reason": [
+      "science-after1469-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=60"
+    ],
+    "indicator": "B7.3.4.1.1"
+  },
+  {
+    "id": 117,
+    "before": "45cf401a8583b91b7410ffe783346fa3a2cc621f48e38d698aa3c4c269ccc1d7",
+    "after": "5dd5937faac55c42d51643efe812949e191068cc4cc99d1ad3a460800251147c",
+    "set": {
+      "topic": "WASTE MANAGEMENT",
+      "sub_topic": "Preventing paper waste before it enters the bin",
+      "strand": "Humans and the Environment",
+      "difficulty": "Easy",
+      "question": "Pupils need the same number of writing spaces for a short exercise. Which change reduces the number of new sheets they use before any paper reaches the bin?",
+      "option_a": "Use only one side and put the sheets in the recycling bin afterwards",
+      "option_b": "Write on both sides instead of using one side only",
+      "option_c": "Use the same number of new sheets but move the bin nearer",
+      "option_d": "Keep the number of new sheets the same and collect them at the end of the week",
+      "explanation": "Writing on both sides gives two writing surfaces per sheet, so fewer new sheets are needed. Moving or collecting the bin does not change how much paper was used."
+    },
+    "reason": [
+      "science-after1469-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=81"
+    ],
+    "indicator": "B7.5.1.1.1"
+  },
+  {
+    "id": 156,
+    "before": "e7d2fced6aef607a9b77dafe4206422a8670513b51bcd7b57f3248e0749b5732",
+    "after": "28723102bb74a72dd6346917e52c7e5814fa9010e9991f6293ae30b5ccb3f0dd",
+    "set": {
+      "sub_topic": "Soil texture: Interpreting gritty and sticky samples",
+      "question": "Two damp garden soil samples feel different. Sample P is gritty and falls apart easily. Sample Q is smooth and sticky and can be rolled into a thin thread. Which conclusion is best supported?",
+      "option_a": "P contains more clay and Q contains more sand",
+      "option_b": "P and Q must have identical proportions of sand and clay",
+      "option_c": "P shows more signs of sandy soil and Q shows more signs of clay-rich soil",
+      "option_d": "The texture observations prove that both samples are loam",
+      "answer_index": 2,
+      "explanation": "Sand grains give a gritty feel and sandy samples do not hold together well. Clay-rich soil tends to feel smooth or sticky when damp and holds its shape better. The observations suggest a difference without proving exact percentages."
+    },
+    "reason": [
+      "science-after1469-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=121"
+    ],
+    "indicator": "B8.5.5.1.1"
+  },
+  {
+    "id": 157,
+    "before": "244c7627431a86e95c12ed3d56e719242c914efcb52620ae1c37c0c388c34367",
+    "after": "ec2dbf5f421245da7abe42d33904b2989d76e77d87445b530a0ccb5fe9b35729",
+    "set": {
+      "topic": "CROP PRODUCTION",
+      "sub_topic": "Planting material: Distinguishing a seedling from a cutting",
+      "difficulty": "Easy",
+      "question": "A pupil has a young tomato plant that sprouted from a seed. It already has roots, a stem and leaves. What kind of planting material is the pupil holding?",
+      "option_a": "A seedling",
+      "option_b": "An unsprouted seed",
+      "option_c": "A piece of stem cut from an older plant",
+      "option_d": "An unopened flower bud",
+      "answer_index": 0,
+      "explanation": "A seedling is a young plant that has grown from a seed. A cutting is a separated piece of an existing plant, which is not how this plant began."
+    },
+    "reason": [
+      "science-after1469-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=97"
+    ],
+    "indicator": "B8.2.3.1.2"
+  },
+  {
+    "id": 185,
+    "before": "61fdefb69c8e78ec9475f4288ad756038b4f33befb7790e6e101c8587f2d576e",
+    "after": "f2ea29de09957241a51da51a9d5f58b2d7a890c63d9237b3a8638981acfb5114",
+    "set": {
+      "topic": "CROP PRODUCTION",
+      "sub_topic": "Crop maturation: Reading observations from two soils",
+      "question": "Groups grow the same bean variety in soil P and soil Q under otherwise matching conditions. On day 42 the first pods appear in P. In Q the first pods appear on day 48. Which statement matches the observations?",
+      "option_a": "First pods appeared six days earlier in Q",
+      "option_b": "Both groups first recorded pods on the same day",
+      "option_c": "Soil P guarantees earlier pods for every crop",
+      "option_d": "First pods appeared six days earlier in P",
+      "answer_index": 3,
+      "explanation": "The first pods were recorded on day 42 in P and day 48 in Q, a difference of six days. These observations apply to the bean groups tested; they do not prove the same result for every crop."
+    },
+    "reason": [
+      "science-after1469-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=133"
+    ],
+    "indicator": "B9.2.3.1.1"
+  },
+  {
+    "id": 186,
+    "before": "6766d006cb4f1c991e63223373fc5489a6da75cb341fd5d6a411673bbf05e2fe",
+    "after": "773f5c048152f2b92ea001178fe9c5ad699742c58d250d1ac9283ea0fdba27f4",
+    "set": {
+      "topic": "ANIMAL PRODUCTION",
+      "sub_topic": "Animal feed ingredients: Identifying dried grass saved as hay",
+      "strand": "Cycles",
+      "difficulty": "Easy",
+      "question": "A farmer sets aside dried grass as a feed ingredient for goats. What is this dried grass usually called?",
+      "option_a": "Grain",
+      "option_b": "Hay",
+      "option_c": "Silage",
+      "option_d": "Mineral supplement",
+      "explanation": "Hay is grass or another forage plant dried for animal feed. Silage is preserved by fermentation rather than by drying, while grain and mineral supplements are different feed ingredients."
+    },
+    "reason": [
+      "science-after1469-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=136"
+    ],
+    "indicator": "B9.2.4.1.1"
+  },
+  {
+    "id": 187,
+    "before": "36adcc1b52629e3c473792c67076526d01f8adfaab43c535771d8a5c32b073bf",
+    "after": "74ef3b45dac2b2c3654f8731e832c3598736ad1f49a875d38d61cdbe86292b1a",
+    "set": {
+      "topic": "WASTE MANAGEMENT",
+      "sub_topic": "Evaluating litter reduction: Comparing like-for-like counts",
+      "question": "A school counts litter in the same playground area at the same time each Friday. It records 40 items before a waste-reduction project and 26 after. What conclusion is supported by these two counts?",
+      "option_a": "There were 14 fewer items in the second count, but two counts alone do not prove the project caused the drop",
+      "option_b": "There were 14 more items in the second count",
+      "option_c": "The project definitely caused all of the reduction",
+      "option_d": "Exactly 26 pieces of litter will be found every Friday from now on",
+      "explanation": "The second count was 40 − 26 = 14 items lower. Comparable observations describe the change, but two counts alone cannot rule out other causes or guarantee a future result."
+    },
+    "reason": [
+      "science-after1469-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=151"
+    ],
+    "indicator": "B9.5.1.2.1"
+  },
+  {
+    "id": 396,
+    "before": "d89d5f5f139f1aae6014a7138e044742d9185c7ae67f1e739dbd03ab4dc1eacd",
+    "after": "0b71d3faa664daddd920a9b1a0699f0cdae8ffc88f8212988e2c75f2637736a6",
+    "set": {
+      "question": "A Word handout contains the words School library timetable. Which feature makes those words open the timetable’s webpage when a reader selects the link?",
+      "topic": "Word Processing",
+      "sub_topic": "Descriptive Hyperlinks",
+      "strand": "Productivity Software",
+      "difficulty": "Easy",
+      "answer_index": 1,
+      "explanation": "A hyperlink associates the selected text with a web address. The descriptive words can stay visible while the link points to the timetable page.",
+      "option_a": "Page break",
+      "option_b": "Hyperlink",
+      "option_c": "Watermark",
+      "option_d": "Spelling check"
+    },
+    "reason": [
+      "followon-computing-after1469-b9-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=74"
+    ]
+  },
+  {
+    "id": 397,
+    "before": "ecba7f8a594fb4388a2497dad6f7e4346ab0f634467c6236368456bb0e835683",
+    "after": "a53d5d0677f7878a0f1e02cc1b752a110fa927c9b781caa117abbe61ea2b943b",
+    "set": {
+      "question": "A pupil wants to illustrate three steps in order in a Word document. Which built-in graphic is designed for that purpose?",
+      "topic": "Word Processing",
+      "sub_topic": "SmartArt Process Layout",
+      "strand": "Productivity Software",
+      "difficulty": "Easy",
+      "answer_index": 0,
+      "explanation": "A SmartArt process diagram can display ordered steps with connected shapes. The other features annotate text, decorate a page or list document sections.",
+      "option_a": "A SmartArt process diagram",
+      "option_b": "A footnote",
+      "option_c": "A page border",
+      "option_d": "A table of contents"
+    },
+    "reason": [
+      "followon-computing-after1469-b9-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=74"
+    ]
+  },
+  {
+    "id": 398,
+    "before": "84bfbeb4181ef92b6cd900317267f95911bce91b4b540d44bcee58b09eb5ee08",
+    "after": "360fbf4b29d551d4790a93df3e00baef8670eab2348fc526b072a14425a5c8ea",
+    "set": {
+      "question": "A pupil wants to show exactly how a practice worksheet looks on the screen inside a Word report. Which tool captures the visible screen as an image?",
+      "topic": "Word Processing",
+      "sub_topic": "Screenshots in Reports",
+      "strand": "Productivity Software",
+      "difficulty": "Easy",
+      "answer_index": 3,
+      "explanation": "A screenshot captures the visible screen or a selected window as an image. The other tools count or edit text, or change page layout.",
+      "option_a": "Word Count",
+      "option_b": "Find and Replace",
+      "option_c": "Page Orientation",
+      "option_d": "Screenshot"
+    },
+    "reason": [
+      "followon-computing-after1469-b9-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=74"
+    ]
+  },
+  {
+    "id": 400,
+    "before": "0a76fdf4cc1aba57cd81fdd2d5b84f50a92a018a131a2f55f49eeaa05ddebf60",
+    "after": "c3125721661671abe6aeb2e1c36d231d8425eab9abdf348cb8b1f8db95d548b8",
+    "set": {
+      "question": "A pupil wants three arrows to appear one at a time on the same PowerPoint slide. Which feature should they apply to the arrows?",
+      "topic": "Presentations",
+      "sub_topic": "Animating Slide Objects",
+      "strand": "Productivity Software",
+      "difficulty": "Medium",
+      "answer_index": 2,
+      "explanation": "Animations can control when individual objects appear on a slide. A transition affects the change from one whole slide to another.",
+      "option_a": "A slide transition",
+      "option_b": "A theme change",
+      "option_c": "Object animations",
+      "option_d": "A slide footer"
+    },
+    "reason": [
+      "followon-computing-after1469-b9-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=75"
+    ]
+  },
+  {
+    "id": 524,
+    "before": "5c570da3bd8b630ef24b2e6555a3712105f13282c30c3dd9a52f427fefbcd97d",
+    "after": "e3cc7de0c4fe3e3e802df34386c0bba398675c58a940d6d4857bebaef5d43ad3",
+    "set": {
+      "question": "An attendance sheet should accept only Present, Absent or Late in the Status cells. Which feature sets up those choices and can reject other entries?",
+      "topic": "Spreadsheet Software",
+      "sub_topic": "Data Validation Lists",
+      "strand": "Productivity Software",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "A data validation list specifies the allowed entries. An error setting can reject entries outside that list. Sorting and formatting do not enforce allowed values.",
+      "option_a": "A cell border",
+      "option_b": "A data validation list",
+      "option_c": "Sort A to Z",
+      "option_d": "A column-width setting"
+    },
+    "reason": [
+      "followon-computing-after1469-b9-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=77",
+      "https://support.microsoft.com/en-us/excel/get-started/apply-data-validation-to-cells"
+    ]
+  },
+  {
+    "id": 611,
+    "before": "f4dd1fca076007d782bdc52b9eee3fe136932368d1a98543a18e1486ecf12e0d",
+    "after": "8acf4d945f984c752bbc4ae65622aa7d48cd7198700004859ccbc197322708ed",
+    "set": {
+      "question": "A club’s blog post is still a draft. After checking how it looks in Preview, which action makes the post available to the blog’s intended readers?",
+      "topic": "Blogging",
+      "sub_topic": "Preview and Publish",
+      "strand": "Communication Networks",
+      "difficulty": "Easy",
+      "answer_index": 3,
+      "explanation": "Preview shows how the draft will look but does not release it. Publish makes the post available according to the blog’s existing visibility settings.",
+      "option_a": "Rename the screen tab",
+      "option_b": "Save another unpublished draft",
+      "option_c": "Close the editing page",
+      "option_d": "Publish the post"
+    },
+    "reason": [
+      "followon-computing-after1469-b9-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=81"
+    ]
+  },
+  {
+    "id": 614,
+    "before": "2656559aa1db08c0403d8f170494b9ba103bd210a482d6b456c103ddc820925d",
+    "after": "bc488adfa581136d93093af45a1cc98e0bc83592bc19f912b80acdd6723011db",
+    "set": {
+      "question": "A teacher uploads recorded lessons that pupils can open later when they have an internet connection. What benefit does this offer compared with a live-only lesson?",
+      "topic": "Digital Learning",
+      "sub_topic": "Asynchronous Study Materials",
+      "strand": "Communication Networks",
+      "difficulty": "Easy",
+      "answer_index": 0,
+      "explanation": "Recorded lessons can be viewed or replayed at a different time from the original lesson. That flexibility does not guarantee access, feedback or equal progress.",
+      "option_a": "Pupils can revisit material at a convenient time",
+      "option_b": "Pupils can use the website without any device",
+      "option_c": "It automatically removes every need for teacher feedback",
+      "option_d": "It guarantees each pupil learns at exactly the same speed"
+    },
+    "reason": [
+      "followon-computing-after1469-b9-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=79"
+    ]
+  },
+  {
+    "id": 635,
+    "before": "d53c84e23fe6463cea28b20c2fe16fb7ab0b1b20aa026104933704acde30fffa",
+    "after": "c202bd88d7bece2dde7b5f1824554d72f64bfb1d29b0c48ad04d3357c4b0cae0",
+    "set": {
+      "question": "Sunlight reflects from a classroom monitor and makes the words hard to read. Which change directly reduces the glare?",
+      "topic": "Health and Safety",
+      "sub_topic": "Glare and Workstation Lighting",
+      "strand": "Introduction to Computing",
+      "difficulty": "Easy",
+      "answer_index": 2,
+      "explanation": "Reducing direct light on the display reduces the reflection. Sound, keyboard position and opening more windows do not fix glare.",
+      "option_a": "Play the computer sound louder",
+      "option_b": "Move the keyboard closer to the screen",
+      "option_c": "Angle the monitor away from the reflection or adjust the blinds",
+      "option_d": "Increase the number of open windows on the computer"
+    },
+    "reason": [
+      "followon-computing-after1469-b9-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=73"
+    ]
+  },
+  {
+    "id": 652,
+    "before": "037a025c80a39f16b4fbaeff04c4b9aabb831096eff7eb60eb30d77dfd4e606a",
+    "after": "01668c0c4d5a76ce23788c847903d6ac088afef86c23d1c345cc94b8b4973570",
+    "set": {
+      "question": "A school wants each class to start its monthly attendance workbook with the same headings and layout, and then enter its own figures. What should they create?",
+      "topic": "Spreadsheet Software",
+      "sub_topic": "Reusable Worksheet Templates",
+      "strand": "Productivity Software",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "A template reuses the workbook structure while allowing each class to enter new figures in its own copy. A picture or fixed chart cannot be used for entering the new figures.",
+      "option_a": "A chart with last month’s figures fixed in it",
+      "option_b": "An attendance template with the headings and layout but no class figures",
+      "option_c": "An image of one completed workbook",
+      "option_d": "One workbook that every class overwrites each month"
+    },
+    "reason": [
+      "followon-computing-after1469-b9-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=78"
+    ]
   }
 ]
