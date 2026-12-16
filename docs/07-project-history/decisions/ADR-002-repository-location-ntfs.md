@@ -4,68 +4,56 @@
 - **Status:** Accepted
 
 ## 1. Context
-The new project home had to be chosen. The owner created
-`/media/stephen/FILES/My Projects/KwizBox` (NTFS internal data drive, 432 GB,
-173 GB free, FUSE-mounted). The orchestrator recommended the NVMe home
-partition (37 GB free, ext4) for the working repo, with FILES as the backup
-target — primarily for performance with many-small-file operations.
+
+The new project home had to be chosen. The owner created `/media/stephen/FILES/My Projects/KwizBox`, on an NTFS internal data drive with 432 GB and 173 GB free, mounted through FUSE. The orchestrator recommended the NVMe home partition, with 37 GB free and ext4, for the working repo and FILES as the backup target. The reason was performance on many-small-file operations.
 
 ## 2. Requirements
-Owner preference for the FILES drive location; capacity headroom; single
-visible project home; acceptable developer experience.
+
+The owner's preference for the FILES drive location. Capacity headroom. One visible project home. An acceptable developer experience.
 
 ## 3. Options considered
-1. **NVMe working repo + FILES backups** (orchestrator recommendation).
-2. **Everything on the FILES drive** at the owner-chosen path (chosen by owner).
 
-## 4–5. Advantages / disadvantages
-Option 2 advantages: matches the owner's mental model ("the project lives
-there"); 173 GB headroom; one location to think about; survives OS reinstalls
-better than the home partition in the owner's setup.
-Option 2 disadvantages: NTFS via FUSE is slower for `npm ci`/venv creation/git
-object walks; Unix permission bits and exec-bit semantics differ (mitigated
-with `core.fileMode=false`); symlink support is weaker (tree verified
-symlink-free); some tools misbehave on FUSE mounts.
+1. NVMe working repo plus FILES backups (the orchestrator's recommendation).
+2. Everything on the FILES drive at the owner-chosen path (chosen by the owner).
 
-## 6. Security implications
-Minor: file permission enforcement is weaker on NTFS; compensate by keeping
-secrets out of shared directories and relying on Git/CI secret scanning
-(gitleaks) — unchanged from before.
+## 4. Advantages and disadvantages of option 2
 
-## 7. Performance implications
-Slower dependency installs and some git operations; app runtime and CI
-(GitHub-hosted) unaffected. `core.untrackedCache=true` set to speed `git status`.
+Option 2 matches the owner's mental model: the project lives there. There is 173 GB of headroom, one location to think about, and it survives OS reinstalls better than the home partition in this setup.
 
-## 8. Cost implications
-Time cost per fresh install (seconds–minutes); no monetary cost. Capacity
-benefit large.
+The disadvantages are real. NTFS through FUSE is slower for `npm ci`, venv creation and git object walks. Unix permission bits and exec-bit semantics differ, which `core.fileMode=false` mitigates. Symlink support is weaker, though the tree was verified symlink-free. Some tools misbehave on FUSE mounts.
 
-## 9. Decision
-Owner's choice stands: the working repository lives at
-`/media/stephen/FILES/My Projects/KwizBox`, with the mitigations:
-`core.fileMode=false`, `core.untrackedCache=true`, venv/node_modules
-regenerated (never copied), symlink-free tree verified.
+## 5. Security implications
 
-## 10. Justification
-The owner's location preference is legitimate (capacity, organization,
-reinstall-resilience); the performance penalty is tolerable for this project's
-size; mitigations address the correctness risks.
+Minor. File permission enforcement is weaker on NTFS. The compensation is to keep secrets out of shared directories and rely on Git and CI secret scanning with gitleaks, the same as before.
 
-## 11. Trade-offs accepted
-Slower installs; weaker Unix permission semantics; occasional tool quirks on
-FUSE mounts.
+## 6. Performance implications
 
-## 12. Consequences
-Documentation must warn contributors about regenerating environments;
-backups (git bundles) should target a different physical location than the
-repo itself (e.g. a separate FILES subfolder, and GitHub as off-machine copy).
+Dependency installs and some git operations are slower. App runtime and CI, which runs on GitHub-hosted runners, are unaffected. `core.untrackedCache=true` is set to speed up `git status`.
 
-## 13. Reversibility
-High — `git clone` to any other location + copy gitignored essentials
-(trivia.db, .env) reproduces the repo elsewhere in minutes (procedure in
-BACKUP_AND_RECOVERY.md).
+## 7. Cost implications
 
-## 14. Review conditions
-Revisit if: dependency installs become a daily pain (>5–10 min routinely),
-git operations corrupt or misbehave on NTFS, or a contributor workflow
-requires true Unix permissions. Moving later is cheap and documented.
+Time per fresh install runs from seconds to minutes. There is no monetary cost, and the capacity benefit is large.
+
+## 8. Decision
+
+The owner's choice stands. The working repository lives at `/media/stephen/FILES/My Projects/KwizBox`, with these mitigations: `core.fileMode=false`, `core.untrackedCache=true`, venv and node_modules regenerated rather than copied, and a symlink-free tree verified.
+
+## 9. Justification
+
+The owner's location preference is legitimate. It rests on capacity, organization and reinstall resilience. The performance penalty is tolerable for a project this size, and the mitigations address the correctness risks.
+
+## 10. Trade-offs accepted
+
+Slower installs, weaker Unix permission semantics, and occasional tool quirks on FUSE mounts.
+
+## 11. Consequences
+
+Documentation has to warn contributors about regenerating environments. Backups, such as git bundles, should target a different physical location than the repo itself, for example a separate FILES subfolder, with GitHub as the off-machine copy.
+
+## 12. Reversibility
+
+High. `git clone` to any other location plus a copy of the gitignored essentials (trivia.db and .env) reproduces the repo elsewhere in minutes. The procedure is in `BACKUP_AND_RECOVERY.md`.
+
+## 13. Review conditions
+
+Revisit if dependency installs become a daily pain (more than 5 to 10 minutes routinely), if git operations corrupt or misbehave on NTFS, or if a contributor workflow needs true Unix permissions. Moving later is cheap and documented.
