@@ -20,7 +20,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
-        self.assertEqual(len(QUESTIONS), 1377)
+        self.assertEqual(len(QUESTIONS), 1409)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 53)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertTrue(all(count >= 12 for count in pairs.values()))
@@ -126,8 +126,4 @@ class ReviewedReleaseTests(unittest.TestCase):
                GROUP BY current.subject, current.class_level, src.class_level
                ORDER BY current.subject, current.class_level"""
         )
-        self.assertEqual([tuple(r) for r in literal], [
-            ("French", "S2", "SHS 2", 4), ("French", "S3", "SHS 3", 7),
-            ("Religious and Moral Education", "S2", "SHS 2", 11),
-            ("Religious and Moral Education", "S3", "SHS 3", 11),
-        ])
+        self.assertEqual([tuple(r) for r in literal], [('Economics', 'S2', 'SHS 2', 7), ('French', 'S2', 'SHS 2', 11), ('French', 'S3', 'SHS 3', 7), ('Geography', 'S2', 'SHS 2', 4), ('Religious and Moral Education', 'S2', 'SHS 2', 11), ('Religious and Moral Education', 'S3', 'SHS 3', 11)])
