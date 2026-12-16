@@ -723,5 +723,1785 @@
       "https://kwizbox-gh.fly.dev/media/questions/body-organs.svg",
       "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems"
     ]
+  },
+  {
+    "id": 1,
+    "before": "dca7fa48821075e9257ad1728871fae305af65484295c6478e59991233d88d65",
+    "after": "ba53f49e40b0e6818f8cff85b1be3d032bd6c8baa5c2ed54084b1cfd0fe7cf65",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Place value of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=25"
+    ]
+  },
+  {
+    "id": 4,
+    "before": "2d969e61d4e740bdcecb8f98eb4e08d33dbc7e35ed0a9eb8a0dd75fae9fc6e04",
+    "after": "9d77e8de68a6884c4d867a9be1eccb30efd47bca7644d51be535b1708bab09e3",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Number Operations",
+      "sub_topic": "Multiplication of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=35"
+    ]
+  },
+  {
+    "id": 5,
+    "before": "fa9c6c5e59cb11cb77ee90b8f0bdc409ab2a5faa27f24530c6591635877a9d96",
+    "after": "31ed3c1679e129ff3f0db45380e5ec53154a9a5353dbf2f383e50ff000d89b7d",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Number Operations",
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=38"
+    ]
+  },
+  {
+    "id": 205,
+    "before": "64dec0e2b53bf7c47d6a4f1287118a12622f5b22b5bdce98d16b00c72e957f2c",
+    "after": "3d9077fb0cec2b49729d016622ab732a8355ead19a5129dfd2af656a59a89f4a",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Number Operations",
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=38"
+    ]
+  },
+  {
+    "id": 737,
+    "before": "16972316b7fced61ab34ca0014074c6487b362336e489c5661fd04df810868b5",
+    "after": "8eb23573a3cd96e15dac0e02a6af886a83a4f86d51be59b1278b48e439f4929c",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=46"
+    ]
+  },
+  {
+    "id": 740,
+    "before": "8f818cfdbf17d769bf7dd728e8ee5e1365c553564504ba9258ef20bde2d55819",
+    "after": "b47c747373c5100c94daa13737b550b4fa25edc3d358ce3853f61e5391f49513",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=46"
+    ]
+  },
+  {
+    "id": 746,
+    "before": "d8786603553b7eae3d41197f9830ffe1c8c6bb82a83174c249487811f548ce2c",
+    "after": "26743f273ab598834b2d5133373f623012714bc5f5b3883d2d7062deddf16b11",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=46"
+    ]
+  },
+  {
+    "id": 747,
+    "before": "c0488e3266769992a74d73c525b4216626e92539699bbe691255cc20785cb1f3",
+    "after": "739088e312443c20fdeb11bbb11bd1ecf33a009cd5a001940f12267e401e5a0f",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=46"
+    ]
+  },
+  {
+    "id": 750,
+    "before": "42fad147caad68bbc8445ef42c97ef5fcad29b8ef7b6faeefca2279328987227",
+    "after": "3d12e8def9dd193c7d631199a680aa1b6393c9849fdc91b3754a811af96dbeeb",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=46"
+    ]
+  },
+  {
+    "id": 752,
+    "before": "b571ab6036b8fb9825806947feca20c2a91f2c1214df2a56302768a12c56e4a2",
+    "after": "a2435091397dfc2514dc771a0bcb21a3a9fafb23c64f9bd60ff081836ccb1dbe",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=46"
+    ]
+  },
+  {
+    "id": 764,
+    "before": "8932de39bdb3e2b81142b7e5f8b1ac62cc33a7edb970fcb71f701f93eaeca266",
+    "after": "4897e783fd0a4fbb4add3915d34c08e38029e98f086860c31d1be5dba6e5e269",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 765,
+    "before": "6821a2df2864986fd002ea304a04c68f973ea79a1f316218de23f9c81fcf3c24",
+    "after": "d899bb98d29da583199a680e3f1b82ab4d4e3d0b1d88da4f67ab0fe682f93bd0",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 768,
+    "before": "a326114c822bcad4f0b1d5a920a8cb2184a54b2fdbc12827939319870845f58b",
+    "after": "1e9aa2f81b33eef2cb814af3135306f4c750ab152bb60e638c889727148fce41",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 771,
+    "before": "0f700bf16d2247614761f7eb89d0e0abb609e06d3481e1f37e118848704fac84",
+    "after": "f13115ad85cdf0a44b0310b616442e6c82d3e59b3c37320d8a9f5c64679236e8",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 836,
+    "before": "219468e997ad8672804c25e7f23859a0e73db44fe8a1419e8e8dc21bf199e922",
+    "after": "df39bcb175b71abf1027c99cf7c3aecd943ec213cf54c49f9e1076420a215f99",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 837,
+    "before": "9e215a8216dd5a8440945d7d673009d8cedd006e57e2c4b76e54914077ad705a",
+    "after": "640908005e9e47bdf6f44146ebc4617e0860c50b301ba244b3be0e6fbb8e06af",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 838,
+    "before": "ed1ee0a616b479d692795a4c805a2805fcf83255bc67add6d71a39ba902befe9",
+    "after": "3393d7139bf833eeca39f5071b68c98780a1b5d055017593888682e403ee63f7",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 839,
+    "before": "3663fce6c5ff8633f184448f2c2d8d870ddc255277c6eb71b872730b48e08dea",
+    "after": "68a64f3346b6497a646fe8a63e1c064ebc14ffa15b991ddd2cb79edaa7276da6",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 840,
+    "before": "cff934f71ad146f2adf38ec6c93e8dd8684193aab6527b7ce933c661864ef5ea",
+    "after": "527742af9da03d2cb3d868335a36309602bad1fde5ffdc4165daeab80af36483",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 841,
+    "before": "685f699f23aa7aa41de21ab8bc5386847eca662f4fa7af3a5a478926153319ba",
+    "after": "642839d7ad8a9282a571f3d4f86891c452930125d32d562cdbb61cde759ea758",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 842,
+    "before": "20a3888db60312f6ab1cb365917660b60d27c90e17ebe272ad1d38e4c7d02931",
+    "after": "dc9549a1ceadc598ebd13cf096f4e97449581027a268c8aad7b55986f6ba0583",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 843,
+    "before": "1d48d47088c38d8cfc83ce38680f175eeb1d4b8368ba9392f2c44179933f9ff2",
+    "after": "8337cb3f4de476e866ef490cef95075ccd655b8fbff40b4661b2d474b535314c",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Convert hours and minutes to minutes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ]
+  },
+  {
+    "id": 1718,
+    "before": "47655938e7106f1ece689aa92ff08dffae23d16bfba0abfcf305017e34207f7f",
+    "after": "c538f32d342f50ffe9365ef9715606b22ba10a0d336d422f0f403bb3480c1783",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=46"
+    ]
+  },
+  {
+    "id": 1721,
+    "before": "0ad386bf50048219fc8c7d02ec0a84d95ebbc283f42387f66b87ec042ae0456d",
+    "after": "35e2027ee77ad69c90b9630d5cccc8288fae59efc8495da39d9d76d7552f5a59",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=46"
+    ]
+  },
+  {
+    "id": 2002,
+    "before": "02ee1f2af441937baf625398899b827fa9d2a4a6fef68874e9de0c93d68eff93",
+    "after": "3a5abfaf28d26568456867e11b4d2598577c9ff074fa815c4b58ff946964c3f3",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Area of a rectangle"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=63"
+    ]
+  },
+  {
+    "id": 2005,
+    "before": "645e211446625c06868944f4fbc51fae9c2282576fbb5dd368eaa6f9bf3962f4",
+    "after": "aa7e9b9320fe3da151d269d3ddcb242d73ddfb01bc6f8ef132e552a661314bbf",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Area of a rectangle"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=63"
+    ]
+  },
+  {
+    "id": 35,
+    "before": "c91d06f590a9f5f5d04d9403236caed69ff98474dcf98bb9eeb9f40261303068",
+    "after": "5a834fceffada1e0c1e3f6185c91b7930f6ab31ae9b9700b8be5c0b64a6e1e78",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 891,
+    "before": "9f352dfaac04c72c581f06889fbaa46398e39a78342dcdf18538a8cfd5f1f00b",
+    "after": "de0bb52d202336bb79d3c99efd6955261c8279032b0c55bc2c6cf7f993026c8e",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=91"
+    ]
+  },
+  {
+    "id": 893,
+    "before": "9e0cd371341ce9a095c4304b3cbb60db28136f8f07fb600eaca52a6515b01438",
+    "after": "ef611b8bc709e87e50d616ea8e404171c9b4911098330f510a097f2da4aa7716",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=91"
+    ]
+  },
+  {
+    "id": 894,
+    "before": "3ddd86e485baf65447a9993410365e471dd3144b126ba49ea3a8f9e859c118ae",
+    "after": "384c41438736fa30874c45f4af39eab6a899ddcf8f8babd4ad3bcaef30e3b450",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=91"
+    ]
+  },
+  {
+    "id": 896,
+    "before": "f2aa1cf5cf27ad30b85efb0beaa644b5cb5d823bbcf7f802393a13bf351a2957",
+    "after": "27bd25da2c3ed105a887b13ac183ea98cae072ff50d8b76a2d2a9dd4848d147e",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=91"
+    ]
+  },
+  {
+    "id": 962,
+    "before": "a10d0a32a3ada981cef6b0e22cc1302d09663cc1cf020d4e5757c9e47919a114",
+    "after": "171bb8ef442de66760cc9a806991c54853454a1c09507b3c0af3c441d3c59970",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=102"
+    ]
+  },
+  {
+    "id": 966,
+    "before": "b0bd7136b8ead7afe958bcd8dc32c5b473407872ffb0fdfcd6feaf3485803259",
+    "after": "66a85af4fac9ddf47665a6dc231f04eb7845591d822f89438a6eb5e5a33c8630",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=102"
+    ]
+  },
+  {
+    "id": 967,
+    "before": "efb16570a9d9a800d15da4a166f5d2571c03fc9e0381131771578750d8f4a7f5",
+    "after": "b3ae4a72fcdfc9318faaab9b7ac8ec2c9748d1831cd779665dee57565cbe0052",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=102"
+    ]
+  },
+  {
+    "id": 973,
+    "before": "8db195211bed8a8d0927f7456c9b3dd3140c3ed3949c4c22b2bde214650dc8c0",
+    "after": "f43b25ff59f54fe7895afe4c347771edd2a2bdf0ff1d29c7f46c3c3014c874a9",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=102"
+    ]
+  },
+  {
+    "id": 975,
+    "before": "6dc9cc8619e0c6d0911a7c7ba52c85a5beeee9036ea7c54ef45b8d5d10c444a7",
+    "after": "7f9209ac1e7b4c8a4dc9776f1ed1e7cdf1cd4f7da5a0975674a16b107acaa5ad",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=102"
+    ]
+  },
+  {
+    "id": 977,
+    "before": "ecd66d554faaf4a2820009a2c3da5ec702bebb567a2535eeca412d078089bc25",
+    "after": "e6b4e87c078a9249b0efc1281c40a5043a84994b7722a357bbabbdd0903a51a3",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=102"
+    ]
+  },
+  {
+    "id": 1727,
+    "before": "ab3e4c7b2f10d7755a3d2cf9b342bdfe1a645c2b4393c4c42aff6fef3d1c16ae",
+    "after": "6b0e3cd620a84d5603a79aa64c3a1819987469e08eb783dcbf72a70297113da4",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 1729,
+    "before": "5f5c53c5f0ef9ca94ac3c2adcdb44fcf4b351a1a42a49eaf97574115f66fba83",
+    "after": "6804efba7c071b7055e0d596ba8097872becd127925dc03a6575dc5e126240ad",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 1731,
+    "before": "bd423dd1750bf5a5778ddba2320f10ecc72d4eb343ceca692619b951fdf29d0a",
+    "after": "f455453678f2c287a40b28370c9eea1197451c735dee350b5fdc21ca581992f9",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 1735,
+    "before": "c5973cf89ad3fe5e33f6909327d1991c7a77a7e3719dd09236967d05fa441185",
+    "after": "6d4bc0999a98b390bc1961123a54896fe7006d58af07fad40a8715745046398b",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 1740,
+    "before": "1fadc9519195e9c540b8108793c3c2c302946e474c6db9234cd05f1ad849fe59",
+    "after": "832f1d06f2c893161cd61efb2d58b9f184f85458d2a6ceccbda4fa70d74f8823",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 1759,
+    "before": "a06e1fe37933f8b6ce52e53fd14a82fae8b1d9893641df6751fef844fb42a36e",
+    "after": "c3254ad17aaf4c27105372b0dcd4dc9c89012e894a0e7f038243ec9d5eea3dde",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 1761,
+    "before": "298d094f787d137d4ad29a3934ce84da6734c3325b81c0614a54c4599e915858",
+    "after": "5654b7500bd6103d3f305c298a05185a226113d235125970567cd9d163a64db8",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 1763,
+    "before": "1c149f34a2072c7d582f470f561933cedd5a2efdb33d64420eb02e0d3a439877",
+    "after": "b4a420df8d6350344b733d5da1abd45f05b2dd595418632654eee51559d91ffe",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 1764,
+    "before": "6913a26f502307a82e1cee6ce8b5d842734c4f5a86a6ae62c3e8e888240a6270",
+    "after": "b4e7e795c2b781095afe0376e4f1a719c1c1cac78f1f8039c323ad63281778ea",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=98"
+    ]
+  },
+  {
+    "id": 36948880,
+    "before": "634f900544f669f7f820d76f569a6572d0ad26c0d4f0bd0897419e8a9c39a695",
+    "after": "79f925770094d7ad984e68f73cacb046136540d85b56f18d80cb9e76d045873c",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Fractions, Decimals and Percentages",
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=102"
+    ]
+  },
+  {
+    "id": 278,
+    "before": "1204230fa34de8e22e2132337723a60120c02b9b1883e406902ee69452f5302b",
+    "after": "9dc5071560b5a7a098f3925964d4edd553f0b3424f022bc37de38e55064113cc",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=148"
+    ]
+  },
+  {
+    "id": 454,
+    "before": "14e80b5e945cf218c814057e1d2df9e148d1d8c61b3238036ee7f167626d40df",
+    "after": "6b0a70543f70dc0acfeaa825430aa1f571e4c8bfef1ed06f4b96f2acc354baae",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=147"
+    ]
+  },
+  {
+    "id": 1072,
+    "before": "e01572721298dc1033a916d50b3b37e5e86fc365763f07746355e280a7f03fb2",
+    "after": "4098fb16d3788865c380fe705265170f1ff3acc06c9daa6dd2c35054a204fc56",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Average speed as a rate"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=158"
+    ]
+  },
+  {
+    "id": 1075,
+    "before": "57d447a62032cd476265e1502b38c74f3e1738c5a90f6e08fefb140766e0663c",
+    "after": "94c3aa2b162e5647c4cb70a2006e5b80ac97a93b0cb60b4856a7fc83b1116bbe",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Average speed as a rate"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=158"
+    ]
+  },
+  {
+    "id": 1076,
+    "before": "d59255a51887bae5d840802ff58ae19f58bf25e7774e1bc9011c8d310016f631",
+    "after": "8b402fb7beaa6076a954614c8dc310e67008d936bcabcbaeaefc08c7b105e544",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Average speed as a rate"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=158"
+    ]
+  },
+  {
+    "id": 1782,
+    "before": "ad6746aebf667e48ae835b41434afd592566b5ca664b810e32ede086f2a3d093",
+    "after": "724bdfff84eae666b8dedaf2167a01d09bb254b55f3aa715988ee59a886e7566",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=148"
+    ]
+  },
+  {
+    "id": 1786,
+    "before": "82be59d985799151aa1b2b4ec75b5b79a12ec14144a21d58573179ba04425f09",
+    "after": "1408a773816800adf006b3c7968acede96a95404d583e5dae17b834324db54a7",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=148"
+    ]
+  },
+  {
+    "id": 1789,
+    "before": "5b6ee54a0d8730ed2c60072fd269ff111a75c7e8049a64bff3652c78e8dfafdb",
+    "after": "68ffde33483a2bdd62d94648ff6298cbb7410427d0a542070da5275a501accfa",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Exact division of whole numbers"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=148"
+    ]
+  },
+  {
+    "id": 105,
+    "before": "50f63e800c834114753398d3a86f0f349afe78505a767cc27e1e09553bffffb4",
+    "after": "58317599abd5dd39dcd919850d123f1951a353c09de0503194b05cfba203de2c",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Linear equations in one variable"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=75"
+    ]
+  },
+  {
+    "id": 112,
+    "before": "9635a1c7f46b6fd4909187895f472755721726497e8ba380e18697be9b47f506",
+    "after": "80e6bb4daabe35577e827de01f14d60f144727c63a1b3b73a6d449d97caf074d",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Median of ungrouped data"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=114"
+    ]
+  },
+  {
+    "id": 306,
+    "before": "31d7e9589db1d5f23d2c4c3f750a3e6c1d9bf1c66bdf011bc00c1dc62f4548b7",
+    "after": "8602dcd0ffb9c51348d6703a36e4a37979469de5016b90f16fd5669d70dd9473",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Linear equations in one variable"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=75"
+    ]
+  },
+  {
+    "id": 309,
+    "before": "34a26f64f653d0710d2554f5ecb5132625b9264ffaff303ab4181b6a73521e9f",
+    "after": "6c603edcebd8b53b3d31cd52fc2ac2de4002277877676072a7b517ffce92f1eb",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Reducing a ratio to lowest terms"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=54"
+    ]
+  },
+  {
+    "id": 312,
+    "before": "7daa24b1ddae0929687e669faf73ed51c6c6008310542b29ff69a2710f0638ce",
+    "after": "b16ba6957d525be5f096b454263278b5d77260f6b5c576026b458d9452bcf848",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Median of ungrouped data"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=114"
+    ]
+  },
+  {
+    "id": 1161,
+    "before": "74465b5212c87184b03fda5582043e483279f968e8f4cd17f7edb87e4dcccfaa",
+    "after": "9dbbb1852976406e75284156848c319c1c2d1b11b194cf0f4d11f23d10b978e5",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Linear equations in one variable"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=75"
+    ]
+  },
+  {
+    "id": 1165,
+    "before": "3dbb6f1eb71e95e75fd910f05322c85eb340c824693168579aec77b8be05291a",
+    "after": "c408bf32a8a64eaa1efb0a2b128f3911bf1292a2e2f39f11db1110c0a156b9cd",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Linear equations in one variable"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=75"
+    ]
+  },
+  {
+    "id": 1166,
+    "before": "d169eaf3e6dc1d7dacecb62d87b943587c50ec819f2401fc3b4ff493887cd215",
+    "after": "9c5667638b4fce12e37b60b701d4464f1000466dafc31015a970294ab1c46aee",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Linear equations in one variable"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=75"
+    ]
+  },
+  {
+    "id": 1167,
+    "before": "1082340ffddc82ba0a2cf21593e50ba27be335a71a32122a53cb288c904dc353",
+    "after": "71aae1131e2f399257291fb6d14a40c44d9089d7f848cf9b9c36cb62ac2a169f",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Linear equations in one variable"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=75"
+    ]
+  },
+  {
+    "id": 1191,
+    "before": "25d4cd790d6a583c8e6dd4867bcc9e5b42bc399573b38e318536b9853d7bc257",
+    "after": "d8a6b4fa0269c37d02a527b279e0ed70b32a5346cae14bcebc04573248480b49",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1193,
+    "before": "f94b5656e4d5d154d2a3de734e5a643a32cbaebb60f88fb92e69f54614d07c11",
+    "after": "d4fa5c61570a47aed3efb437ebb851f30c5d784911f60dd788942c93cf3b4317",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1194,
+    "before": "16201110a6e971978be365849c6324ae723854cbd09a1b94e1b3985bc0e742f7",
+    "after": "acb233b091bcba04e18f2588c09282719acb97a2044c6d76ec9578cd2ee73ebc",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1195,
+    "before": "611d64250e157d212c0e612b1458bd77be65d921bbe3bea466e67c14e058b057",
+    "after": "c903569b71f543bf124979f1d8a79a6b8a2c4c874287cfb65d48f3b62f6f8fca",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1203,
+    "before": "f0e13b48a512764e3f531624082be6fb1902524b97dfb972001ebdcfb14466b3",
+    "after": "9e6c6b0377a0e11aaa8254ff09d7240691f3f79f48f5f18fd90ff5ffc2207e66",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Area of a triangle"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=95"
+    ]
+  },
+  {
+    "id": 1226,
+    "before": "b1ac0ef65ac3a96e9888f4e4573d7285d542feadc71f49970212a45f3c2c4cd2",
+    "after": "de1f14769219508606239f907df70d0f30ec312a4a0d2c0795ba0ccd2b805d2f",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1227,
+    "before": "67ad0a76064862d331c0ae3898b8300112ab22fc7c2581975c9ee125608bca19",
+    "after": "a50135251dc12508944927db91e47f2462c75a5adb2cc89561a3a227f4fb9b61",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1229,
+    "before": "d57e8e0ca80979876dab3b1b5c5e4c259c3bf6e03c244b515bebfbbaf9b2f374",
+    "after": "9a9e6b8919f5dfd130c408b34ea1bf6ba956615e5bde1be7099d05ef607d7c99",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1231,
+    "before": "f5c35dff42e0dac7f93fea51b2a9ad72e1c9ef4447fe039e7f9c8a3cdd63136f",
+    "after": "36557216ee398178d419844ef7e7332885db1b390d45b68d9cd60edbcac23694",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1234,
+    "before": "1a8caf0333351e6f6f221c5839f186dd1ad37d9db7029957c6e747e297b625ff",
+    "after": "d0825d40ea32bd85852a0d81d72cebb7ee998637a2e59d92547c4da5dc6e6a3c",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1235,
+    "before": "7b0f82e322f5e364fd349554f589c6c21da3f55b09be05a99e0c59da1fe8d7db",
+    "after": "b89ddd366c058109e576e5861c3821167c9faf96fdf884b151a62769b0e3668f",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1236,
+    "before": "cc48e47561cc7d58f64111851dcc9119037cca1c3e5425936227757c6b3b6ebc",
+    "after": "04679dcc25426e02b856f027cd40e3736b410f008bffb84c1a3b63e8e15f7b3b",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1238,
+    "before": "63ae94507429b239fb82678799e0807ca245dd9318cefa771f938cde073b5023",
+    "after": "1bf4072770c635927f81231aafcdbeb792187f97111bf096065c3ada8258f049",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1239,
+    "before": "f31b940d431e18fc80458acd07fd60f9b588d653c62f096d3fa3a1077f013d9d",
+    "after": "560c49ec846cd64ced52291b240faba0c1346c585aefcfec07826f5c5210ca75",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1240,
+    "before": "1a35b2038b9f923805df6dde3da42986cdc1aa8f5d3ce5e52b7dab240983eb1f",
+    "after": "a7fe64ce208e1ec7dcbcb47931be7ea8f3e5667a16e499bd9e64677094fb63cb",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1242,
+    "before": "7060d048fd55e7b04fe0754b4751926413493ad460824af54f4d3e3ae302c5b4",
+    "after": "d53cd0fd6f6b994537588e55868fdc811206a4cc53568cf3fbf3f79a0d4af9e2",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1252,
+    "before": "cddf9e00f23b3c7d774e38a90af2a036f44e7db8dbf9fcab894edacb6703b1e2",
+    "after": "fea3a82908b6194ada842655b6eec17147614e528f30a6bd9af576351d8005d0",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1253,
+    "before": "9c6746a611f97525afe12e399b5c3fa3488088fda7ff8953d85c83ec43029c1b",
+    "after": "8c601072cf15d2e62aef51ac4ae6d01573539e0badb6ed1259cc914b1dc6a74a",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1254,
+    "before": "29e050c075561b500af6185c9d6bb92145615c089884a7e97c9b9a679fdaaf16",
+    "after": "305e90d45166ff7fb1afd617bf72e752afb1e6d61f85f26a7701501854e32cfd",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1255,
+    "before": "7abf122a7f75382e0aa772e05b79bbb4c4e51a721ab3652ccdf35a799a554ec6",
+    "after": "cf91c26c96e4d5c4364693a2f424b3b836fa4c91815ef7c90d1ee4af020190c2",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1256,
+    "before": "08ff96b16a2b4160372400d83f6dbdcf6df38b9bc0aff1787d640a02beb34efd",
+    "after": "f91eaabcac8369ef3ee92ffcd634751df3cde0fc82aab573cfda8acc8a349d03",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1257,
+    "before": "ea93e503b5872b7ee9f74a5a69f8e2cbeb41e7d62122d7e4bc7390849c3dd55b",
+    "after": "fa045dddcb5b12ef76f29d88fdab005b3bd791987915732e8fcc36fc9d5f854b",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1258,
+    "before": "d283ef0fac5d85324234cf455bb625604afff376062b6b128245c78bb248b337",
+    "after": "b761bf8fc9a6739da66074e4038344206fb1089da8fbf302e61627c0ed289656",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1259,
+    "before": "e6dc5f242613266218b02c566a172cd0abc9417b451c82d164a5858f31461ff8",
+    "after": "acac792bea3ada925bbd25f0049f9c8b5783c57ae87b6bc863ce3e63996f4217",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1260,
+    "before": "b95794b06d8a92d85911d2ebe833fb07136fa8560535f40e681638b7c24ea047",
+    "after": "4166d6f6d71dbc45c7bdabb75b6106d433dd88b180c5f8d8eeb2905eb5113ad5",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Percentage of a quantity"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=56"
+    ]
+  },
+  {
+    "id": 1815,
+    "before": "6e9d3d8c7c0a3ef5833a06c6e2b765abe92822b94384e7769dec8c5468fd03aa",
+    "after": "4e21b2b9169c3b9cac8ebe372f5d1db262b976b321174cca4a5d140cde5a22d2",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1818,
+    "before": "621f229b70c5c7817a987c00df39d29f9e841f5feeb451b4937859ba7d94442f",
+    "after": "b3bb73230ba8c18e01a23f2d62aceed425ca4c98eb1a7bcb221b484177be1192",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 1819,
+    "before": "11dcabc063a0a58b4efb1fdfa83d1c4cd532c70d36294794c9f7d1db2ecd2f89",
+    "after": "0a3a0f2412fed02445415ccb52a9d514e6ab693ff7475ea88e18172f309691cd",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Converting fractions to decimals"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=47"
+    ]
+  },
+  {
+    "id": 2008,
+    "before": "6f085563eafc044dd1f9d27dac71961481c71a9c3315608809b949d95e6360e8",
+    "after": "b033c06d9fffc7db07df59cfc61895dcbafe2d6d4c43b00741f4b132a42c4260",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Linear equations in one variable"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=75"
+    ]
+  },
+  {
+    "id": 2017,
+    "before": "22d21fedbbfe61b26c250cc7cc8a9a7924999eb6d94fc45377e0b4cb51816f66",
+    "after": "353414de73a75584c3ea341ef8f8c28e0dd970dbde581c78a77c67af6a7b5647",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Area of a triangle"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=95"
+    ]
+  },
+  {
+    "id": 2019,
+    "before": "e172c849ec3d473bc17ef2cef112d823fb66a591784f5b69358e8d6b0646b19d",
+    "after": "c6dfc47ed467b9265d92e65356f1e998668ab011fefd1841bc3ae8b1ebdb87cc",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Area of a triangle"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=95"
+    ]
+  },
+  {
+    "id": 1328,
+    "before": "358fb88484f2bdd37a761d917a18a918f681fbee7141c059008d7b2a7aa48e43",
+    "after": "df16687109fb3898b490db2e8689d367a8d49d495c45855809a3c9de7da0274a",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ]
+  },
+  {
+    "id": 1414,
+    "before": "889d7bb988cebe42af3a51db2bf8885c01d9ac2957ef8e747ab6da2b13e9a69d",
+    "after": "e7ae5f00568f0f6d7fc5e49d903ea3fd30472063ac5b91e6bd8b741b1de03886",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Pythagorean theorem: finding the hypotenuse"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=174"
+    ]
+  },
+  {
+    "id": 1415,
+    "before": "7de003b27611311de836ee62ffd924dac85b32500758ff0623a148bd1b9d73aa",
+    "after": "378923cb75efb33cbb21817a693ffc36be7d37d59054be4776940a1f6487dc30",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Pythagorean theorem: finding the hypotenuse"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=174"
+    ]
+  },
+  {
+    "id": 1416,
+    "before": "4c496ac7be02b9c21e5d1228d5bcd6c513599fb4ea7034ee156ccd2f64239dc3",
+    "after": "2fc770b937e5071bd412e46c88fb349985fc1249d1f8505fc77dcb582c5bc741",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Pythagorean theorem: finding the hypotenuse"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=174"
+    ]
+  },
+  {
+    "id": 1417,
+    "before": "bdbd9e243847f7929cdaafc1a5361341189be4e698c693370bf6e0d0b844a0ee",
+    "after": "2a54a22148f7efa6fb7cb945838eaca83a210721d74e566ea6daac3234e3f126",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Pythagorean theorem: finding the hypotenuse"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=174"
+    ]
+  },
+  {
+    "id": 1418,
+    "before": "f8d3091a901943b227c529c391a9bde1ff5470f63ee35ec91f362e22a281e0ab",
+    "after": "8403696fec49d24f93261394f4504526ab9204f70c005407ddf92b9eb7c7af2f",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Pythagorean theorem: finding the hypotenuse"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=174"
+    ]
+  },
+  {
+    "id": 1419,
+    "before": "1d6e6997746efcc3b2b45802d718034ec9857cab05b708de4a1cc6cfdcd16660",
+    "after": "96023bfa1db67a8e877b673c8e0f5973c58d9cfc06fb00b7a968bd6f172a546e",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Pythagorean theorem: finding the hypotenuse"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=174"
+    ]
+  },
+  {
+    "id": 1420,
+    "before": "155a474ab3b6fad53cb0ddc9b7c6f802b13021c38d89d6b3a1be038520e46a17",
+    "after": "60ccf2a620b59b3a18662c004c35d486ea99816fabc6e92cb13579683a6a355b",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Pythagorean theorem: finding the hypotenuse"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=174"
+    ]
+  },
+  {
+    "id": 1421,
+    "before": "839d3c669f2bb548e81c71010fefeaeb974c64e39e68d39cc907f0015499b63c",
+    "after": "6599892058409c8c0a6146042d0d0da2b44d22335cd1e3051b470f762a018355",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Pythagorean theorem: finding the hypotenuse"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=174"
+    ]
+  },
+  {
+    "id": 1422,
+    "before": "0ec3f68c0ca63c050c56ccd91febaf5dd656c297c62e1f391a395ea433481f7e",
+    "after": "7131306e3df1fd6544fe555a53528038083bc8ce11aeea62e665e1afe8bb0c09",
+    "reason": [
+      "math-playable-exact-nacca-topic-or-subtopic-retag"
+    ],
+    "set": {
+      "sub_topic": "Pythagorean theorem: finding the hypotenuse"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=174"
+    ]
+  },
+  {
+    "id": 36947570,
+    "before": "0b532a61912a2a2f8404c0ffea5951a4cbaa4cbf1003f47979a05baf136e1bb4",
+    "after": "f9d964d6f61f596373838a4fdd607a9470366c403a706ff5348665277ac72878",
+    "reason": [
+      "additional-shs-physics-equivalent-distractor"
+    ],
+    "set": {
+      "option_b": "0.5 m"
+    },
+    "sources": [
+      "https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period"
+    ]
+  },
+  {
+    "id": 36947573,
+    "before": "17f1a267d96de9098398de2c5798c2e846ac0dce2872972f6154d14dcfce13ef",
+    "after": "c416895c183de0dcd3a1636b14166feaf56c05907b8acfac11261d1929a29d68",
+    "reason": [
+      "additional-shs-physics-equivalent-distractor"
+    ],
+    "set": {
+      "option_a": "0.5 m"
+    },
+    "sources": [
+      "https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period"
+    ]
+  },
+  {
+    "id": 36947637,
+    "before": "13f8d1da0b6e0a4714106cfd761bf9e0e6d5a44e24168ca50c12b4ac29553abf",
+    "after": "d736bb76c89414c752c4a3cf11b09c16f0919a14fd6961e1b6690f710d9890c8",
+    "reason": [
+      "additional-shs-physics-equivalent-distractor"
+    ],
+    "set": {
+      "option_a": "0 V"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits"
+    ]
+  },
+  {
+    "id": 36944181,
+    "before": "a9ac461882689a04290aadcf17302483597c815fcef1629c11ffcb44d720ef44",
+    "after": "71ae1412189e64f96a386a33366be6ae10c3d171bbe393505a5e20126489a3e8",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "Two point charges, +3 μC and −3 μC, are 0.1 m apart. Given k = 9 × 10⁹ N·m²/C², what is the magnitude and direction of the electric force between them?",
+      "explanation": "Coulomb’s law gives the magnitude k|q₁q₂|/r² = (9 × 10⁹)(3 × 10⁻⁶)(3 × 10⁻⁶)/(0.1)² = 8.1 N. The charges attract because they have opposite signs."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/18-3-coulombs-law"
+    ]
+  },
+  {
+    "id": 36944408,
+    "before": "5c26647faf7aa3abbbb3301e9e9d3c814b4de26b0cde5c3fc54ee154f24bafc3",
+    "after": "bb0d6c71d1965028dcb64461365bab5bb09e8d3a22dc1502c7bbc16789b2e557",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "A sinusoidal AC voltage peaks at 340 V. What is its root-mean-square (RMS) voltage to the nearest 10 V?",
+      "explanation": "For a sinusoidal voltage, Vᵣₘₛ = Vₚₑₐₖ/√2 = 340/√2 V, approximately 240 V to the nearest 10 V."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/20-5-alternating-current-versus-direct-current"
+    ]
+  },
+  {
+    "id": 36944410,
+    "before": "18852561d24417735c07fb3e9c8e3fca6588bfb91fffc5cc31bffb2a5a298895",
+    "after": "4afdf6ab277742a4e9a5ab8982d406f63037213e6c2358913dc7ac4acf4dacdd",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "A 4 μF capacitor charged to 50 V is connected in parallel, matching polarity, to an uncharged 2 μF capacitor. With no external source connected, what is the final voltage to one decimal place?",
+      "explanation": "The initial charge is 4 μF × 50 V = 200 μC. It is shared across a total parallel capacitance of 6 μF. The final voltage is 200/6 V, about 33.3 V."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/19-6-capacitors-in-series-and-parallel"
+    ]
+  },
+  {
+    "id": 36944601,
+    "before": "49729a80be8fae92458f9637b23946b252c51abe598547874a68105a593c84d5",
+    "after": "1cf7c2d97577b799f0c369eedf210367ce1563c578c099ae03ba83dd24b0af32",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "A constant 10 N force moves an object 5 m in the direction of the force. How much work does that force do?",
+      "explanation": "For a constant force parallel to the displacement, W = Fd = 10 N × 5 m = 50 J."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition"
+    ]
+  },
+  {
+    "id": 36944603,
+    "before": "8a2121a91ed38a74303a64c122bd3b1e3c1b376aac5032677d66459fdfd0de7a",
+    "after": "dd55ed53d98c8b118df6f284b563fc6fb777c8759324254956611bdf9b325f37",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "At its rated voltage of 220 V, a 100 W resistive lamp draws approximately what current?",
+      "explanation": "Use P = VI, so I = P/V = 100 W / 220 V ≈ 0.45 A."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+    ]
+  },
+  {
+    "id": 36944807,
+    "before": "09848320142435d5656cd11073f0ab94f03fc9d2433b5878e3d3ce2c9f66fe8a",
+    "after": "c7f84f8e3374e68f51009d9583f2aa11e34e768ecc02164ecb8be8edb4aa2912",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "A battery of emf 12 V and internal resistance 0.5 Ω supplies 2 A to a load. What is its terminal voltage?",
+      "explanation": "While the battery supplies current, the terminal voltage is emf minus the internal voltage drop: 12 V − (2 A)(0.5 Ω) = 11 V."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/21-2-electromotive-force-terminal-voltage"
+    ]
+  },
+  {
+    "id": 36944988,
+    "before": "a4b37725433fde2411f84b206626e480a50da79cbf9f343bb88e82f412054972",
+    "after": "ecec6475e1e7ae5b5d06c78f97f6d56c9efed3f9dab602adebbb42913fbf171f",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "In the small-angle model, what is the exact period of a simple pendulum 1 m long where g = 10 m/s²?",
+      "explanation": "For small swings, T = 2π√(L/g). Substituting L = 1 m and g = 10 m/s² gives T = 2π/√10 s.",
+      "option_d": "4 s"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum"
+    ]
+  },
+  {
+    "id": 36945066,
+    "before": "8aa212ee38c1b03c180ea4a40aae82bb5e440a18cb5dc33a9de10c58d6b8cc8b",
+    "after": "29da2cde68ce9bfee1ab7098d0fe929648228eb2d1e2c9704282834ed3f87159",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "The same perpendicular force acts on a flat surface. Which change increases the pressure?",
+      "explanation": "Pressure is perpendicular force divided by contact area. At fixed force, a smaller contact area increases pressure.",
+      "option_a": "Contact area increases",
+      "option_b": "Contact area decreases",
+      "option_c": "Contact area stays the same",
+      "option_d": "Only the colour of the surface changes"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/11-3-pressure"
+    ]
+  },
+  {
+    "id": 36945249,
+    "before": "f2da6b547c23561eda83dda4becf5432f44b63b9fd4db468b765b31c694df87b",
+    "after": "77b240d77a4ad406149c738aac881e579ef2c8268396a8555341fe4151e43255",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "Near Earth’s surface, using the standard reference value, what is gravitational acceleration to the nearest 0.1 m/s²?",
+      "explanation": "Standard gravitational acceleration is 9.80665 m/s², which rounds to 9.8 m/s² to the nearest 0.1 m/s².",
+      "option_a": "9.8 m/s²",
+      "option_b": "10.0 m/s²",
+      "option_c": "8.9 m/s²",
+      "option_d": "11.0 m/s²"
+    },
+    "sources": [
+      "https://physics.nist.gov/cgi-bin/cuu/Value?gn="
+    ]
+  },
+  {
+    "id": 36945257,
+    "before": "985765c0eeec8c6eb55ac16224594a9ee8e7b0a8fc7a2d274c010dbbebb44aee",
+    "after": "11528a084ff0c545556d1a1e7377cf54c87e8d5df4fce0c8cf7e0d3fbb552367",
+    "reason": [
+      "playable-physics-explicit-assumptions-and-explanation"
+    ],
+    "set": {
+      "question": "Which expression gives the work done by a constant force F when the displacement d is in the direction of the force?",
+      "explanation": "For a constant force acting parallel to the displacement, work is W = F × d."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition"
+    ]
+  },
+  {
+    "id": 35913750,
+    "before": "c5cb8c8980da66db265979af8cace2a5bdacf71d295eb10a3a3a1fa57f754eed",
+    "after": "cf060b229ed27bbdbe93db7309a3179ba2b11f87b054deace6086dc593e44477",
+    "set": {
+      "question": "Which planet does Titan orbit?",
+      "answer_index": 1,
+      "explanation": "Titan is Saturn’s largest moon."
+    },
+    "reason": [
+      "source-backed exact-stem correction; recheck grade/topic/difficulty before publication"
+    ],
+    "sources": [
+      "https://science.nasa.gov/saturn/moons/titan/facts/"
+    ]
+  },
+  {
+    "id": 36024123,
+    "before": "79d54f6c20c03861cc62478615a35656c9530828d598a9211f7e8c342029ac92",
+    "after": "80e1a99a2cf7e15f5ff4ee3f33c1c5c5906a111d33a4b3fc4e83522d8bc1cfd6",
+    "set": {
+      "question": "About how many days does Earth take to complete one orbit around the Sun?",
+      "answer_index": 0,
+      "explanation": "One orbit takes about 365.25 days, so the closest answer is 365 days.",
+      "option_a": "365 days",
+      "option_b": "30 days",
+      "option_c": "1 day",
+      "option_d": "180 days"
+    },
+    "reason": [
+      "source-backed exact-stem correction; recheck grade/topic/difficulty before publication"
+    ],
+    "sources": [
+      "https://science.nasa.gov/earth/facts/"
+    ]
+  },
+  {
+    "id": 35010392,
+    "before": "89d1f9fcb48355cedf2a3fc6bf037ca05fbcfd13718f4f02cd6aa14052cdb983",
+    "after": "b7982f24ba0bb585a07778c14cdc60828d4161f6ef4e9965811f66ddfabd19ae",
+    "set": {
+      "question": "Which statement about daily water needs is correct?",
+      "answer_index": 0,
+      "explanation": "Daily water needs vary with factors such as activity and climate. Food and drinks both contribute to total water intake.",
+      "option_a": "Water needs vary from person to person, and food and drinks both contribute.",
+      "option_b": "Everyone must drink exactly eight glasses of plain water each day.",
+      "option_c": "Food does not contribute any water.",
+      "option_d": "Everyone needs the same amount of water regardless of activity."
+    },
+    "reason": [
+      "source-backed exact-stem correction; recheck grade/topic/difficulty before publication"
+    ],
+    "sources": [
+      "https://www.nationalacademies.org/read/10925/chapter/6"
+    ]
+  },
+  {
+    "id": 35022225,
+    "before": "472de560dbe7b28f494f0663db8dac95fa2ee1e8b481e69ebc2ccdbc85ca7ef8",
+    "after": "557db1f22cac80a6d039f836c771f0b5a96f38eedf486460ee0b109380d17e5d",
+    "set": {
+      "question": "Which of these is a mental health disorder?",
+      "answer_index": 0,
+      "explanation": "An anxiety disorder involves persistent anxiety that can interfere with everyday life. Occasional anxiety, by itself, is not the same as an anxiety disorder.",
+      "option_a": "An anxiety disorder",
+      "option_b": "A broken bone",
+      "option_c": "Sunburn",
+      "option_d": "A sprained ankle"
+    },
+    "reason": [
+      "source-backed exact-stem correction; recheck grade/topic/difficulty before publication"
+    ],
+    "sources": [
+      "https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad"
+    ]
+  },
+  {
+    "id": 35057132,
+    "before": "fda140df2aeacf02beecd7554907ca4ac20b319204ca5fa1e8789aefdf26623f",
+    "after": "668444af4711f6ab1b924d2ebb31ad764eda6065d143682fe826d5ff98dc0769",
+    "set": {
+      "question": "How much fruit and vegetables does WHO recommend per day for people aged 10 and older?",
+      "answer_index": 0,
+      "explanation": "WHO recommends at least 400 grams of fruit and vegetables per day for people aged 10 and older. The targets differ for younger children.",
+      "option_a": "At least 400 grams",
+      "option_b": "About 50 grams",
+      "option_c": "At least 1 kilogram",
+      "option_d": "About 10 grams"
+    },
+    "reason": [
+      "source-backed exact-stem correction; recheck grade/topic/difficulty before publication"
+    ],
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK594787/"
+    ]
   }
 ]

@@ -243,3 +243,11 @@ standalone. Against the same disposable 7,890-row question projection,
 the combined 830 edits matched, applied and replayed idempotently; SQLite
 integrity and the row count were unchanged. Passing this rehearsal does
 not approve the edited questions for release or apply anything to Fly.
+
+The next draft adds 105 exact-prompt Maths topic or subtopic fixes and
+18 Science and Physics wording, explanation, or distractor fixes. All
+953 proposed edits previewed and replayed on a temporary copy of the
+frozen 7,890-question snapshot. A second application found all edits
+already correct; the question count and database integrity were unchanged,
+and a test rollback restored the original fields. This is repair evidence,
+not approval of the revised catalogue or a live deployment.
