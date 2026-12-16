@@ -24402,5 +24402,446 @@
       "https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php"
     ],
     "indicator": "B9.4.3.1.2"
+  },
+  {
+    "id": 15400913,
+    "before": "380a26f9743170ef7369da4f14b24bb3494b2506d90da735a9f7f36e34dd3a9d",
+    "after": "0d0b0d8cf95f6d1550cbacda3a39fe13ddcf90bf361c9efcea94f49c82b69e2e",
+    "set": {
+      "question": "Which part of a desktop computer displays the pictures and words you can see?",
+      "topic": "Hardware",
+      "sub_topic": "Monitor and Visual Output",
+      "strand": "Introduction to Computing",
+      "difficulty": "Easy",
+      "answer_index": 1,
+      "explanation": "A monitor displays pictures and words. The speaker produces sound, while the keyboard and mouse send input.",
+      "option_a": "A keyboard",
+      "option_b": "A monitor",
+      "option_c": "A speaker",
+      "option_d": "A mouse"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ]
+  },
+  {
+    "id": 15677695,
+    "before": "6f2420d898657609e73c0b0ca5e4b8f8cb1b7fdd77b40c4a263518ed1d273cc3",
+    "after": "8e74cb94d827edc0b2f69bd876af195fc0224e271f91a966c9f69ad553d7dcb8",
+    "set": {
+      "question": "Which input device has a stick you can tilt to steer an object in a computer game?",
+      "topic": "Hardware",
+      "sub_topic": "Joystick Input",
+      "strand": "Introduction to Computing",
+      "difficulty": "Easy",
+      "answer_index": 2,
+      "explanation": "A joystick has a movable stick that sends direction input. A memory stick saves data and cannot steer the game.",
+      "option_a": "A speaker",
+      "option_b": "A USB memory stick",
+      "option_c": "A joystick",
+      "option_d": "A monitor"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ]
+  },
+  {
+    "id": 23855789,
+    "before": "da1fc59bf042bd4ecccfb7c2fb0f0894c578611210688fe042cf1b54c9107ee6",
+    "after": "03c92803fc54e68fc218244f781c0674de7a13ee809fc778a3e5c2c1695d92d6",
+    "set": {
+      "question": "On a desktop computer with separate parts, which part is the case that houses the internal drives and memory?",
+      "topic": "Hardware",
+      "sub_topic": "System Unit and Peripherals",
+      "strand": "Introduction to Computing",
+      "difficulty": "Easy",
+      "answer_index": 0,
+      "explanation": "The system unit is the main case that contains internal components. The other options describe separate peripherals.",
+      "option_a": "The system unit",
+      "option_b": "The monitor",
+      "option_c": "The mouse",
+      "option_d": "The external speaker"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ]
+  },
+  {
+    "id": 25829330,
+    "before": "ba547295b01467364bd3fbbaf2b4cb40407797181b8903ea7cd73eeaf704aeee",
+    "after": "0497cb38dd9c1f1b1615b5e5f85a0267ff1633d7210d1f793f210b24094820d3",
+    "set": {
+      "question": "Which storage item is a round disc that you would put in a computer’s optical drive?",
+      "topic": "Hardware",
+      "sub_topic": "Optical Storage",
+      "strand": "Introduction to Computing",
+      "difficulty": "Easy",
+      "answer_index": 3,
+      "explanation": "An optical drive designed for CDs reads a CD-ROM disc. Memory cards, USB sticks and hard drives use different connections or readers.",
+      "option_a": "Memory card",
+      "option_b": "USB memory stick",
+      "option_c": "Hard disk drive",
+      "option_d": "A CD-ROM disc"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ]
+  },
+  {
+    "id": 36233460,
+    "before": "e920c199429a8a3b87163d1af03f79893f64403faec2acecb90945c00a1f4e71",
+    "after": "0c0ea237b31d515f56d50ec690c2a5b83cef5e7e9c7cae6cd7cc21eacb891f7a",
+    "set": {
+      "question": "A desktop computer needs temporary working space for a drawing that is open but not yet saved. Which memory is used for that working space?",
+      "topic": "Hardware",
+      "sub_topic": "RAM and ROM",
+      "strand": "Introduction to Computing",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "Ordinary working RAM holds data the computer is using now. ROM is not used as the temporary workspace for editing the drawing.",
+      "option_a": "Read-only memory (ROM)",
+      "option_b": "Ordinary working memory (RAM)",
+      "option_c": "An empty CD-ROM",
+      "option_d": "A disconnected memory stick"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ]
+  },
+  {
+    "id": 24149685,
+    "before": "7cfdc4405a62972562ab49a51cc78852952a2ba3fbd1181bde37e217b201d72d",
+    "after": "8609a1174c6edb93f6b4d1dd17543f0d6a9c9f96ec31263e52f04d1560e89d8b",
+    "set": {
+      "question": "A classroom computer has a free USB socket but no memory-card reader or disc drive. Which item can be plugged straight into that socket to carry a saved file to another computer?",
+      "topic": "Hardware",
+      "sub_topic": "Removable USB Storage",
+      "strand": "Introduction to Computing",
+      "difficulty": "Easy",
+      "answer_index": 2,
+      "explanation": "A matching USB memory stick plugs directly into the socket and can store the file. A disc or memory card would require a separate reader.",
+      "option_a": "A paper printout",
+      "option_b": "A CD-ROM disc",
+      "option_c": "A USB memory stick with a matching connector",
+      "option_d": "A loose memory card"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ]
+  },
+  {
+    "id": 165,
+    "before": "05cffb45c64ebd3c9bf455914c947cfcd05edb60a5ea5859024519624faecdd6",
+    "after": "06662128b952940b417425cd26dc7a4ae543aa7a6ca7368f3a508bf5341b3969",
+    "set": {
+      "question": "A quiz program awards exactly 2 marks for every correct answer in every round. Which value is best declared as a constant?",
+      "topic": "Programming",
+      "sub_topic": "Constants in Programs",
+      "strand": "Computational Thinking",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "The marks per correct answer stay at 2 by the stated rule. The running score, answers and round number can change.",
+      "option_a": "The score that increases after each answer",
+      "option_b": "The number of marks per correct answer",
+      "option_c": "The player’s current answer",
+      "option_d": "The current round number"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=66"
+    ]
+  },
+  {
+    "id": 365,
+    "before": "28bbcef9b8ab34ad58170e304096d6239b8d9b3dec14b5d0fda1b43a7b42c737",
+    "after": "b4e96548c4bbe52a4d8fb15227f8ab9886718d6d7c80e48dd301e8b32ac4b564",
+    "set": {
+      "question": "Which of these is an arithmetic expression, rather than an assignment or a complete output instruction?",
+      "topic": "Programming",
+      "sub_topic": "Arithmetic Expressions",
+      "strand": "Computational Thinking",
+      "difficulty": "Easy",
+      "answer_index": 2,
+      "explanation": "The expression 8 + 4 evaluates to a number. SET assigns a value, DISPLAY is an output instruction and STOP ends the program.",
+      "option_a": "SET total TO 9",
+      "option_b": "DISPLAY total",
+      "option_c": "8 + 4",
+      "option_d": "STOP"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=65"
+    ]
+  },
+  {
+    "id": 467,
+    "before": "6e62e7256dac8d68015ee5763d7d642162191fb5c0b40349fd258264ce60090f",
+    "after": "c8b141df4b984adf4ad8f68cd6c702770de2b8260f64a9eac018b370228cb0d7",
+    "set": {
+      "question": "A program stores how many library books pupils returned today. Which variable name best describes that information?",
+      "topic": "Programming",
+      "sub_topic": "Descriptive Variable Names",
+      "strand": "Computational Thinking",
+      "difficulty": "Easy",
+      "answer_index": 0,
+      "explanation": "Books_returned_today states what is counted and when. The other names describe a different kind of information.",
+      "option_a": "books_returned_today",
+      "option_b": "library_address",
+      "option_c": "books_borrowed_last_week",
+      "option_d": "pupil_name"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=66"
+    ]
+  },
+  {
+    "id": 503,
+    "before": "48f4ffc368962ef4556a2e87eccd6b7827b66236cb4bae67c9085315894762f8",
+    "after": "80717b68f597aebd2a416058115c04abdc54f479e1daeebc55818abaecfc2e3d",
+    "set": {
+      "question": "A pupil can join a school club if they have a signed permission form or written approval from a teacher. Either is enough. Which logical operator joins the two conditions?",
+      "topic": "Programming",
+      "sub_topic": "Logical OR",
+      "strand": "Computational Thinking",
+      "difficulty": "Medium",
+      "answer_index": 3,
+      "explanation": "OR is true when at least one condition is true, including when both are true. AND would require both, and NOT reverses one condition.",
+      "option_a": "AND",
+      "option_b": "NOT",
+      "option_c": "Multiplication",
+      "option_d": "OR"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=65"
+    ]
+  },
+  {
+    "id": 600,
+    "before": "f1e29e232d8a40fe11135b4be84e1cb88153e794a884caf4f7ffed947831638e",
+    "after": "e9bc0de2c352ec60c411a8a2f1dfcccbae62b719a6f1b70ab63f5ebd5b710ad5",
+    "set": {
+      "question": "A flowchart must take one path when the water tank is full and another path when it is not. Which type of symbol contains that question?",
+      "topic": "Programming",
+      "sub_topic": "Flowchart Decisions",
+      "strand": "Computational Thinking",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "A decision symbol represents a question or test that splits the flow into alternatives.",
+      "option_a": "A process symbol",
+      "option_b": "A decision symbol",
+      "option_c": "A start/end symbol",
+      "option_d": "An input/output symbol"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=66"
+    ]
+  },
+  {
+    "id": 649,
+    "before": "3cb6b5bc8bae6a332417faabdb3ec0d083e90e46ed2c224f839720bad8baf7e1",
+    "after": "3c1479974cad3dff43f61d7b8e0907f1248b58b003470f69e1e804c6665dfc2f",
+    "set": {
+      "question": "A program starts with n = 1. While n is less than 4, it displays n and adds 1. How many numbers does it display?",
+      "topic": "Programming",
+      "sub_topic": "Counting Loop Iterations",
+      "strand": "Computational Thinking",
+      "difficulty": "Medium",
+      "answer_index": 2,
+      "explanation": "It displays 1, 2 and 3. At 4 the condition is false, so the loop ends before displaying another number.",
+      "option_a": "1",
+      "option_b": "2",
+      "option_c": "3",
+      "option_d": "4"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=66"
+    ]
+  },
+  {
+    "id": 30102112,
+    "before": "9b9590586100176551e1fe735e438295fe9ab82ee40b77e183f3d58c6ce60428",
+    "after": "e14b1e74523159ebfee15c2b06ae88073b7ab08e4920f7ec0604d16c2c9ab708",
+    "set": {
+      "question": "In pseudocode, SET seats TO 12 is followed by SET seats TO 9. If the program now displays seats, what number appears?",
+      "topic": "Programming",
+      "sub_topic": "Assignment and Stored Values",
+      "strand": "Computational Thinking",
+      "difficulty": "Medium",
+      "answer_index": 0,
+      "explanation": "The later assignment replaces the value stored in seats. No addition or subtraction was requested.",
+      "option_a": "9",
+      "option_b": "12",
+      "option_c": "21",
+      "option_d": "3"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=66"
+    ]
+  },
+  {
+    "id": 30457634,
+    "before": "1cb6c4a8bc81f77f957eee96f59d2c4cd3fda05257ffbecc4650e3d539ad78f5",
+    "after": "197cd48e8cc454c535d49e5b3b19ef68701abb8d00321a8a41e3ad8cb95ad803",
+    "set": {
+      "question": "A program asks for a learner’s name, stores it and then displays a greeting using that name. Which sequence does that correctly?",
+      "topic": "Programming",
+      "sub_topic": "Ordering Input and Output",
+      "strand": "Computational Thinking",
+      "difficulty": "Medium",
+      "answer_index": 3,
+      "explanation": "The program must read the name before it can store it and use it in the greeting.",
+      "option_a": "Display the greeting, then read and store the name",
+      "option_b": "Store a blank value, display it, then read the name",
+      "option_c": "Display the learner’s name before asking for it",
+      "option_d": "Read the name, store it, then display the greeting"
+    },
+    "reason": [
+      "computing-closed-topic-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=66"
+    ]
+  },
+  {
+    "id": 36945145,
+    "before": "651fa43f36a50c051fc1016d68a039f6b41afa27086286faa294696073c87755",
+    "after": "8e64715b8210dcc792e65b8a80d3b7bf75a569f8f0a4906c5d93a13a1238b492",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Les moyens de communication et de déplacement",
+      "difficulty": "Medium",
+      "sub_topic": "Travel plans: futur proche",
+      "question": "Which sentence uses the futur proche to announce that the train will leave in five minutes?",
+      "answer_index": 2,
+      "explanation": "« Va partir » uses the present of « aller » followed by the infinitive « partir ». Together they form the futur proche. « Dans cinq minutes » tells when the train will leave.",
+      "option_a": "Le train est parti il y a cinq minutes.",
+      "option_b": "Le train partait à cinq heures.",
+      "option_c": "Le train va partir dans cinq minutes.",
+      "option_d": "Le train ne part pas aujourd’hui."
+    },
+    "reason": [
+      "language-topic-breadth-french-travel-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=211",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=210",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/24122/la-grammaire/le-verbe/temps-grammaticaux/futur/le-futur-proche",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945154,
+    "before": "f4e0e8611e205806789313132f0e231688dfd7050edcf63d46608d7f4378b994",
+    "after": "7c7ab828b3a43baaca91cc65f6cd5da6a555ca768b4223fe145dc709c4b2aacd",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Les moyens de communication et de déplacement",
+      "difficulty": "Medium",
+      "sub_topic": "Route prepositions: origin, transit and destination",
+      "question": "The notice says « Le car part de Koforidua, passe par Accra et arrive à Cape Coast ». Which city does the bus pass through on its way?",
+      "answer_index": 1,
+      "explanation": "« Part de » gives the starting point, « passe par » names a place along the route, and « arrive à » gives the destination. The bus passes through Accra.",
+      "option_a": "Koforidua",
+      "option_b": "Accra",
+      "option_c": "Cape Coast",
+      "option_d": "Tema"
+    },
+    "reason": [
+      "language-topic-breadth-french-travel-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=210",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945113,
+    "before": "9ab4b019a74198779051bc67f79f3ac1a70f04bf63651f5933ab54ef06692d29",
+    "after": "409f26915dffa67fc55e76ea87370747a7ed9a48f8580cc17d0cce2b1f3ca838",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Les moyens de communication et de déplacement",
+      "difficulty": "Medium",
+      "sub_topic": "Reported speech: travel dialogue",
+      "question": "Awa tells her friend « Je prends le bus ». Which sentence reports Awa’s statement in indirect speech from someone else’s point of view?",
+      "answer_index": 0,
+      "explanation": "« Dit que » introduces the reported statement. Before « elle », « que » becomes « qu’ ». « Je » in Awa’s own words becomes « elle » when another person reports what she says.",
+      "option_a": "Awa dit qu’elle prend le bus.",
+      "option_b": "Awa demande si elle prend le bus.",
+      "option_c": "Awa dit qu’elle ne prend pas le bus.",
+      "option_d": "Awa dit que je prends le bus."
+    },
+    "reason": [
+      "language-topic-breadth-french-travel-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=211",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=210",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/23375/la-ponctuation/guillemets/guillemets-et-citation",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945146,
+    "before": "4944e7da011c81de36c499c82d10a90a1f38da4db81e8845965f15a964bea4f6",
+    "after": "a631b528b54852c1724b06a04da351236a1e0e4297d5a9c09cb4ce8db543d38e",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Les moyens de communication et de déplacement",
+      "difficulty": "Medium",
+      "sub_topic": "Interrogatives: asking the departure time",
+      "question": "At a bus station, you know the destination but not the departure time. Which question asks when the bus leaves?",
+      "answer_index": 3,
+      "explanation": "« À quelle heure » asks at what time something happens. The other questions ask about the starting point, destination, or ticket price.",
+      "option_a": "D’où part le car ?",
+      "option_b": "Où arrive le car ?",
+      "option_c": "Combien coûte le billet ?",
+      "option_d": "À quelle heure part le car ?"
+    },
+    "reason": [
+      "language-topic-breadth-french-travel-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=210",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=174",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
   }
 ]

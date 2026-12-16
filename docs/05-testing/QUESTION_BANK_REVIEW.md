@@ -304,3 +304,11 @@ replayed idempotently in the 7,890-question disposable projection and then
 rolled back cleanly. The separately verified private view contained
 1,188 exact payloads before and after the rehearsal. This change does
 not replace the shipped catalogue or deploy any questions.
+
+A topic-coverage review adds 18 new exact corrections and closes additional
+Computing topic gaps and broadens SHS3 French Grammar. This
+brings the editorial draft to 2,130 distinct IDs. All applied and
+replayed idempotently in the 7,890-question disposable projection and then
+rolled back cleanly. The separately verified private view contained
+1,206 exact payloads before and after the rehearsal. This change does
+not replace the shipped catalogue or deploy any questions.
