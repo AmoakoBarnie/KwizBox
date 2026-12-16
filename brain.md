@@ -316,3 +316,19 @@ Use a per-connection TEMP view to keep current availability separate
 from the published question text and key. Never fall back to the editable
 table for an empty production selection. Version saved offline packs with
 each new review.
+
+## 2026-12-16 — The fitted hand is one continuous mesh
+
+waveHand.js shares the intermediate web vertices between adjacent digits
+and grows the thumb from an opening in the palm. Apply smoothing to
+both positions and curl offsets. Each edge should appear in exactly
+two opposite directions. The walking geometry is cached by source.
+The fitted hand uses the original 512 px colour atlas near row 333
+for highlights and folds. This replaces the flat skin sample at 31807
+for the fitted surface. Verify that gradient, the uniform colour and
+the fit of the lining if the source GLB is replaced.
+
+The fully raised hand now flexes slightly as the wrist moves. Check its
+range across both sweeps and the wrist direction instead of expecting
+a constant curl weight. Keep the 267 and 303 px cases in the return
+test because these track widths leave little space for the fingertips.

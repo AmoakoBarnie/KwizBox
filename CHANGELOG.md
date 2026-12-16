@@ -10,6 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-16 — Sculpted 3D hand (deployed)
+
+- The younger girl's waving hand has a shaped palm, a joined thumb
+  and individually curved fingers that relax as her arm comes down.
+- The arm stays closer to her side during the return. A small opening
+  behind the original hand is covered during turns.
+
 ### 2026-12-16 — Question-bank review
 
 - Correct 62 seed records, including mass-number prompts missing neutron counts.

@@ -1544,3 +1544,25 @@ covers the public deployment checks.
   matched the reviewed fields, 3,433 were withheld, integrity returned
   `ok` and the projected audit reported no flags. The script suite passed
   24/24 and the offline practice suite passed 5/5. This was a rehearsal.
+
+## 2026-12-16 — Sculpted hand, PR #17
+
+- `node --test tests/*.test.js` passed 66/66 on the PR and 45/45 on
+  the production branch. The 24 movement tests include paired edges,
+  a connected surface and nonzero triangle areas at five curl weights.
+  The local `phoneqa/digitcheck.mjs` sweep found no triangle crossings
+  in 21 sampled hand shapes from open to relaxed.
+- Both builds and both `node tests/verify-mascot-clips.mjs` runs passed.
+  `node tests/measure-locomotion.mjs` found no clipping at 320 px.
+  `node tests/run-gameplay-browser.mjs` passed all 16 fixture checks.
+  `node tests/e2e-rust-gameplay.mjs` passed all four release scenarios.
+- Local Playwright checks used a 414 × 896 viewport at DPR 2.
+  `phoneqa/iphone.mjs` observed four WebGL reversals in 133 frames and
+  five software reversals in 305 frames per walker with zero clipping.
+  With the girl delayed by 650 ms, `phoneqa/iphonewave.mjs` and
+  `phoneqa/webkitwave.mjs` recorded the raised hand on Chromium and
+  Linux WebKit in both renderers. A physical iPhone remains untested.
+- GitHub Actions 49837728422 passed 11/11 jobs. Production checks
+  with `python live-knee.py` passed 21/21. The public homepage check
+  `phoneqa/livewave.mjs` recorded 168 frames per walker, 4 reversals,
+  no clipping and a raised palm. Forced WebGL loss switched to software.

@@ -16,10 +16,20 @@ packs and offline pack replacement. The [review record](docs/05-testing/QUESTION
 describes the 2,006 eligible questions and the unreviewed remainder.
 No database patch is required for this release.
 
+## 2026-12-16 — Sculpted 3D hand on Fly
+
+[PR #17](https://github.com/AmoakoBarnie/KwizBox/pull/17) merged at
+`69a9b196` after all 11 checks passed. The [production image](docs/06-deployment/RELEASE_2026-12-16_HAND.md)
+uses `bba38cce` on the previous greeting build. The younger girl's
+thumb, palm and fingers now form a single surface. The fingers flex
+slightly during the wave and curl as the arm drops. Physical iPhone 11
+review remains open. Check the first greeting and the relaxed hand
+beside the skirt on the return pass.
+
 ## 2026-12-16 — Open-palm wave on Fly
 
 [PR #13](https://github.com/AmoakoBarnie/KwizBox/pull/13) merged at
-`d4b23fa7`. The [production build](docs/06-deployment/RELEASE_2026-12-16_WAVE.md)
+`d4b23fa7`. The [preceding build](docs/06-deployment/RELEASE_2026-12-16_WAVE.md)
 uses `eff5cea7` on the prior greeting release. The younger girl opens
 her hand, waves from the wrist and relaxes her fingers as she walks.
 All 11 checks passed after retries of the Rust integration job.

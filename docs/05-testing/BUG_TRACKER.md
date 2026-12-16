@@ -3,8 +3,8 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [wave update](../06-deployment/RELEASE_2026-12-16_WAVE.md)
-from `eff5cea7`. It includes both December 16 leg fixes. Physical phone
+**Fly production** serves the [hand update](../06-deployment/RELEASE_2026-12-16_HAND.md)
+from `bba38cce`. It includes both December 16 leg fixes. Physical phone
 review of BUG-067 and BUG-068 is still open.
 
 ## BUG-070 — P1 · Question keys, explanations and class placement · Open
@@ -220,3 +220,10 @@ the fingers curled. The walking copy now has a fitted palm, a separate
 wrist and a relaxed finger pose. Regression tests check the palm
 direction, wrist sweeps, hand clearance and quiz isolation. Visual
 review on a physical iPhone remains open.
+
+BUG-069 follow-up — PR #17 joined the five digits to the palm. The
+earlier hand had overlapping shapes and a uniform curl. The longer
+fingers initially crossed the right edge by 0.21 CSS px at a track
+width of 267 px. Bringing the forearm in during the return fixed the
+clipping test. An inner fabric panel covers the old seam beside the
+lowered hand. Physical device review remains open.

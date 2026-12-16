@@ -317,3 +317,11 @@ documents source material, limitations and the remaining editorial work.
 The Fly database was unchanged.
 Added a reviewed catalogue of 2,006 questions and routed new Fly learner
 packs through it. Verified the SQL on the full practice sample.
+
+## 2026-12-16 — Sculpted 3D hand
+
+Stephen asked for a more realistic hand and confirmation that the work
+is on GitHub. PR #17 joins the palm and fingers on the walking copy,
+uses individual resting bends and covers the former hand seam. Confirmed
+the same four files in the PR and the production source. See the
+[release record](docs/06-deployment/RELEASE_2026-12-16_HAND.md).
