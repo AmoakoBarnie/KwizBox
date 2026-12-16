@@ -1,41 +1,30 @@
 # SCOPE.md
 
-> Part of `docs/01-project-planning/`. What is in and out of scope, and the
-> rule for changing it. Reflects the owner's roadmap (Now/Next/Later/Blocked).
+Part of `docs/01-project-planning/`. What is in and out of scope, and the rule for changing it. This reflects the owner's roadmap (Now, Next, Later, Blocked).
 
-## In scope — current release path (M1–M4)
+## In scope: current release path (M2–M4)
 
-1. **SQLite → Postgres migration** (Supabase) — `migrate_sqlite_to_pg.py`, verify
-   all table counts, run API against Postgres.
-2. **Backend deployment** — Fly.io (Docker multi-stage, `fly.toml`, deploy
-   workflow exists), health check on public URL.
-3. **Android APK rebuild** — point `VITE_API_URL` at the public backend, rebuild
-   debug + release builds.
-4. **Play Store submission** — developer account, listing (screenshots,
-   description, privacy policy), signed release artifact.
-5. **Release hardening completion** — finish REMEDIATION_PLAN/HARDENING_LOG items
-   (P0/P1/P2), CORS finalization for the deployed frontend origin.
-6. **Maintenance of the existing feature set** — auth, quiz, challenges,
-   leaderboards, admin, content tooling.
+1. **Public backend deployment** on Fly.io, with a health check on the public URL and the hardened configuration in place.
+2. **Android APK rebuild** against the public backend, including debug and release builds and a signed release artifact.
+3. **Play Store submission**, with a developer account, listing assets, a privacy policy, and the uploaded build.
+4. **Release hardening completion**: finish the REMEDIATION_PLAN and HARDENING_LOG items (P0, P1, and P2), and finalize CORS for the deployed frontend origin.
+5. **Maintenance of the existing feature set**: auth, quiz, challenges, leaderboards, admin, and content tooling.
 
-## In scope — standing concerns
+## In scope: standing concerns
 
-- Question bank quality and growth (reviewed additions only — e.g. PR #2).
-- Security and privacy of a children's app (OWASP-aligned review stages).
-- Documentation and memory upkeep (the system established 2026-11-10).
+- Question bank quality and growth, with reviewed additions only (for example PR #2).
+- Security and privacy for a children's app, following OWASP-aligned review stages.
+- Documentation and memory upkeep, as established on 2026-11-10.
 
-## Out of scope for now (roadmap "Later" — do not start without approval)
+## Out of scope for now (roadmap "Later", do not start without approval)
 
-- Offline quiz packs beyond the PWA shell (low-connectivity areas).
-- Push notifications (daily reminders, streak alerts).
-- Multi-language (Twi, Ga, Ewe).
-- Analytics dashboards (popular topics, weak areas, engagement).
+- Offline quiz packs beyond the current PWA shell and saved-pack practice, for low-connectivity areas.
+- Push notifications: daily reminders and streak alerts.
+- Multi-language support: Twi, Ga, and Ewe.
+- Analytics dashboards: popular topics, weak areas, and engagement.
 - Adaptive difficulty.
-- Monetization / payments.
+- Monetization and payments.
 
 ## Scope-change rule
 
-Anything moving between these lists is a **decision**, not a drift: it gets an
-ADR if architectural, a REQUIREMENTS.md update with a new REQ-ID, and owner
-approval before work starts. Feature requests during a milestone go to the
-roadmap's "Next" queue, not into the current sprint.
+Anything moving between these lists is a decision, not drift. It gets an ADR if it is architectural, a REQUIREMENTS.md update with a new REQ-ID, and owner approval before work starts. Feature requests during a milestone go to the roadmap's "Next" queue, not into the current sprint.

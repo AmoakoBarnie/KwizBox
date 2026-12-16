@@ -1,84 +1,70 @@
 # ROADMAP.md
 
-> Part of `docs/01-project-planning/`. Milestone view with acceptance criteria.
-> Day-to-day board (Now/Next/Done/Later/Blocked) lives at the repo root
-> `roadmap.md`; append-only history in `project-log.md`.
+Part of `docs/01-project-planning/`. A milestone view with acceptance criteria.
+
+The day-to-day board (Now, Next, Done, Later, Blocked) lives at the repo root in `roadmap.md`. Append-only history is in `project-log.md`.
 
 ## Milestone overview
 
 | ID | Milestone | Status | Depends on |
 |---|---|---|---|
-| M0 | Professional initialization & governance | ✅ Done 2026-11-10 (approval pending) | — |
-| M1 | SQLite → Postgres (Supabase) migration | ❌ Rejected by owner 2026-11-11 | — |
-| M2 | Backend public deployment (Fly.io) | ✅ Done 2026-11-14 — <https://kwizbox-gh.fly.dev> | — |
-| M3 | Android APK rebuild against public backend | Not started | M2 |
+| M0 | Professional initialization and governance | Done 2026-11-10 | — |
+| M1 | SQLite to Postgres (Supabase) migration | Rejected by the owner on 2026-11-11 | — |
+| M2 | Public backend deployment on Fly.io | Done 2026-11-14, at <https://kwizbox-gh.fly.dev> | — |
+| M3 | Android APK rebuild against the public backend | In progress on the M3 branch | M2 |
 | M4 | Play Store submission | Not started | M3, owner accounts |
 | M5 | Post-release stabilization | Not started | M4 |
 
-## M0 — Initialization & governance ✅ (2026-11-10)
+## M0, Initialization and governance, done 2026-11-10
 
-Delivered: authoritative repo at `/media/stephen/FILES/My Projects/KwizBox`;
-full history + branches; gitignored data copied and checksum-verified;
-governance docs (AGENTS/STATUS/HANDOFF/CHANGELOG/CONTRIBUTING + docs tree +
-ADRs + traceability). **Acceptance:** owner approves the initialization
-report. *Not yet approved.*
+Delivered: an authoritative repo at `/media/stephen/FILES/My Projects/KwizBox`; full history and branches; gitignored data copied and checksum-verified; and governance docs (AGENTS, STATUS, HANDOFF, CHANGELOG, CONTRIBUTING, the docs tree, ADRs, and traceability).
 
-## M1 — Database migration to Postgres (Supabase)
+Acceptance: the owner approves the initialization report.
 
-Goal: production database off the SQLite file, zero data loss.
+## M1, Database migration to Postgres, rejected 2026-11-11
 
-Tasks:
-1. Owner provides Supabase connection URI
-   (`Settings ⚙️ → Database → Connection string → URI`, port 5432 — not 6543).
-2. Back up `backend/trivia.db` (see BACKUP_AND_RECOVERY.md).
-3. Run `backend/scripts/migrate_sqlite_to_pg.py "<uri>"` (script already proven
-   on 9,276 rows with 3 bug fixes: VARCHAR, booleans, self-ref FK).
-4. Verify **all 13 tables** match row counts between SQLite and Postgres.
-5. Run the API against Postgres (temporary port, e.g. 8002) and exercise the
-   core loop (guest → pack → submit → leaderboard).
+The original plan was to move production off the SQLite file with zero data loss.
 
-Acceptance criteria:
-- [ ] Row counts identical for all 13 tables (script output recorded).
-- [ ] Smoke test (`smoke-auth.mjs`) passes against the Postgres-backed API.
-- [ ] `/health` returns `{"status":"ok","service":"kwizbox"}`.
-- [ ] Rollback possible: SQLite file untouched + backup exists.
+The steps were:
 
-## M2 — Backend deployment (Fly.io) — ✅ 2026-11-14
+1. The owner provides a Supabase connection URI from Settings, Database, Connection string, URI, on port 5432 rather than 6543.
+2. Back up `backend/trivia.db` using `BACKUP_AND_RECOVERY.md`.
+3. Run `backend/scripts/migrate_sqlite_to_pg.py "<uri>"`. The script had been proven on 9,276 rows with three bug fixes for VARCHAR, booleans, and self-referencing foreign keys.
+4. Verify that all 13 tables match their row counts between SQLite and Postgres.
+5. Run the API against Postgres on a temporary port such as 8002 and exercise the core loop: guest, pack, submit, leaderboard.
 
-Tasks completed: created app `kwizbox-gh` + 1 GB volume in `jnb`; set
-`JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_FULLNAME` and
-`DATABASE_URL` as Fly secrets; deployed via `flyctl deploy --remote-only
---ha=false`; sanitized questions-only seed installed on first boot; same-origin
-frontend served by FastAPI.
+The original acceptance criteria were identical row counts for all 13 tables, a passing `smoke-auth.mjs`, a `/health` response of `{"status":"ok","service":"kwizbox"}`, and a working rollback with the SQLite file untouched and a backup present.
 
-Acceptance criteria:
-- [x] `https://kwizbox-gh.fly.dev/health` returns 200 from the public internet.
-- [x] Rate limits + security headers verified on the public URL (per-client
-      `Fly-Client-IP`; smoke-auth 30/30).
-- [x] Secrets only in Fly secrets — no secrets in `fly.toml`/Git.
+The owner rejected the migration. The app stays on SQLite.
 
-## M3 — Android APK rebuild
+## M2, Backend deployment on Fly.io, done 2026-11-14
 
-Tasks: set `VITE_API_URL` to the public backend; rebuild debug + release;
-emulator sanity check (Android 11 AVD, TCG); sign release build.
+Completed work: created the app `kwizbox-gh` with a 1 GB volume in `jnb`; set `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_FULLNAME`, and `DATABASE_URL` as Fly secrets; deployed with `flyctl deploy --remote-only --ha=false`; installed a sanitized questions-only seed on first boot; and served the same-origin frontend from FastAPI.
+
+Acceptance criteria met:
+
+- `https://kwizbox-gh.fly.dev/health` returns 200 from the public internet.
+- Rate limits and security headers were verified on the public URL, using the per-client `Fly-Client-IP`. `smoke-auth` passed 30 of 30.
+- Secrets exist only in Fly secrets, with none in `fly.toml` or Git.
+
+## M3, Android APK rebuild, in progress
+
+The M3 branch carries the rebuild. Work includes pointing `VITE_API_URL` at the public backend, rebuilding debug and release variants, running an emulator sanity check on the Android 11 AVD in TCG mode, and signing the release build.
 
 Acceptance criteria:
-- [ ] Guest → quiz → submit works in the rebuilt APK against the public backend.
-- [ ] Release artifact signed and archived (with keystore backed up safely).
 
-## M4 — Play Store submission
+- Guest, quiz, and submit work in the rebuilt APK against the public backend.
+- The release artifact is signed and archived, with the keystore backed up safely.
 
-Tasks: developer account ($25, identity verification); listing assets
-(screenshots exist: `~/Desktop/KwizBox` slide PNGs); privacy policy linked;
-upload signed AAB/APK.
+## M4, Play Store submission, not started
+
+Tasks: a developer account ($25, with identity verification), listing assets (screenshots exist as slide PNGs in `~/Desktop/KwizBox`), a linked privacy policy, and upload of a signed AAB or APK.
 
 Acceptance criteria:
-- [ ] Listing submitted and review status recorded in PROJECT_STATUS.
-- [ ] Policy pages reachable from the listing and the app.
 
-## M5 — Post-release stabilization
+- The listing is submitted and its review status is recorded in PROJECT_STATUS.
+- Policy pages are reachable from both the listing and the app.
 
-Hardening remainder (REMEDIATION_PLAN P1/P2), question bank growth via reviewed
-PRs, backup automation for the production DB, then reopen the "Later" queue
-(offline packs, push, multi-language, analytics) — each via the scope-change
-rule.
+## M5, Post-release stabilization, not started
+
+Remaining hardening from the REMEDIATION_PLAN P1 and P2 items, question bank growth through reviewed PRs, and backup automation for the production database. Then reopen the "Later" queue: offline packs, push, multi-language, and analytics, each through the scope-change rule.
