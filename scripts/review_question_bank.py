@@ -233,6 +233,9 @@ def patch_database(path, *, write=False, practice=False, live_review=False):
             filename = "live_review_corrections_2026_12_16.json" if live_review else "practice_corrections_2026_12.json"
             source = HERE / filename
             changes = json.loads(source.read_text(encoding="utf-8"))
+            if live_review:
+                supplement = HERE / "live_review_corrections_2026_12_16_supplement.json"
+                changes.extend(json.loads(supplement.read_text(encoding="utf-8")))
             results = preview_practice(db, changes, write=write)
             # Some retirements rely on another reviewed copy remaining available.
             if write and any(row["status"] in {"missing", "conflict"} for row in results):

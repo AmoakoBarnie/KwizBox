@@ -236,3 +236,10 @@ force and preserve the independently recalculated answer. The expanded
 copy of the full question-only snapshot: 788 matches, 788 changes, 788
 already correct on repeat, and integrity OK. This does not enroll any
 additional database class in the learner app.
+
+The draft supplement adds 16 source-backed humanities repairs and removes
+26 irrelevant or answer-revealing illustrations where the prompt is
+standalone. Against the same disposable 7,890-row question projection,
+the combined 830 edits matched, applied and replayed idempotently; SQLite
+integrity and the row count were unchanged. Passing this rehearsal does
+not approve the edited questions for release or apply anything to Fly.

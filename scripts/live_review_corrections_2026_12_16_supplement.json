@@ -1,0 +1,727 @@
+[
+  {
+    "id": 36948052,
+    "before": "8121fb5aa10d25c830bf15ad892f8a546ee221ae63a27f2c7eb62d75227dff78",
+    "after": "a0eed7b5ec0783223a06887a861ac1b5dc50d52d0952daf0c779b297fc331241",
+    "set": {
+      "question": "Under Article 62 of Ghana’s Constitution, what is the minimum age for election as President?",
+      "answer_index": 2,
+      "explanation": "Article 62(b) requires a person to be at least 40 years old. The Article also specifies other eligibility requirements."
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://www.judicial.gov.gh/index.php/the-executive",
+      "https://www.judicial.gov.gh/index.php/the-legislature"
+    ]
+  },
+  {
+    "id": 36948074,
+    "before": "9515f0eb9975db1942946a7b193b0433171120048f08771cadba937696c4c910",
+    "after": "bb2d98992551a99bf5cb17eb8868ee1820df885c96b80c9f32cc3a7d0a90380c",
+    "set": {
+      "question": "What share of valid votes must a candidate receive to win Ghana’s presidential election at the first ballot?",
+      "answer_index": 0,
+      "explanation": "Article 63(3) requires more than 50% of valid votes. Articles 63(4)–(5) provide for a second election between leading candidates when more than two stood and none reached that threshold.",
+      "option_a": "More than half",
+      "option_b": "A quarter or more",
+      "option_c": "Exactly half",
+      "option_d": "Any plurality, even below half"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://www.judicial.gov.gh/index.php/the-executive",
+      "https://ec.gov.gh/electoral-system/"
+    ]
+  },
+  {
+    "id": 36948048,
+    "before": "c64b08fb795cf1df743f0b6f25f20d608e9962191f526718443d65c0e0c624ca",
+    "after": "82a146221acdbe68356cc37e17aed61cc67aad2088e5504a820fb4beae02cc9b",
+    "set": {
+      "question": "Who was the first Chairman of Ghana’s National Liberation Council after the 1966 change of government?",
+      "explanation": "Joseph Arthur Ankrah was the first chairman of the National Liberation Council. Akwasi Afrifa later succeeded him in 1969.",
+      "option_b": "Joseph Arthur Ankrah"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://mod.gov.gh/heads-of-state/",
+      "https://www.judicial.gov.gh/index.php/after-independence"
+    ]
+  },
+  {
+    "id": 36947842,
+    "before": "d9a0aabb78dafbe906116cc7b4cd7b3ac438204402dd7abf0202375b828c5728",
+    "after": "fc594b407c2bd0970a13ed3d978fbea323c740cbc133c433905914edf86f31f0",
+    "set": {
+      "question": "A Ghana Statistical Service table reports the percentage of employed people working in agriculture. What does that table show?",
+      "answer_index": 0,
+      "explanation": "Employment share compares workers in an industry with all employed workers. The labour force participation rate instead compares people employed or seeking work with the working-age population.",
+      "option_a": "Agriculture’s share of employment",
+      "option_b": "The share of the working-age population in the labour force",
+      "option_c": "The share of the population living in rural communities",
+      "option_d": "Agricultural output as a share of GDP"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://microdata.statsghana.gov.gh/index.php/catalog/132",
+      "https://ghin.statsghana.gov.gh/population-and-society"
+    ]
+  },
+  {
+    "id": 36947886,
+    "before": "f0ef07711f77e01e6b0a3badaef4f30a44efcf9fe8e3a0705a762ca56057e68e",
+    "after": "629c61521411cd2c2cdfa5e22b727dfb5025f2f9867232e6803d6ae2264188be",
+    "set": {
+      "question": "A flood reduces the supply of tomatoes while a campaign increases demand for them. Under the standard supply-and-demand model, what happens to the equilibrium price and quantity?",
+      "explanation": "Lower supply and higher demand both raise price. Lower supply puts downward pressure on quantity while higher demand pushes quantity up, so the net quantity change depends on the two shifts.",
+      "option_a": "Price falls; quantity rises.",
+      "option_b": "Price falls; quantity is unclear.",
+      "option_c": "Price rises; quantity depends on how far the curves shift.",
+      "option_d": "Price is unclear; quantity must rise."
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://openstax.org/books/principles-economics-3e/pages/3-3-changes-in-equilibrium-price-and-quantity-the-four-step-process"
+    ]
+  },
+  {
+    "id": 36947899,
+    "before": "406afda9da36b48e9a0933ded6b36a34f9d0773edb9e296d9827e28adb15c475",
+    "after": "634534c29b767b05d278d1a1321a14094817de28db8f18f1319cf0214295db4f",
+    "set": {
+      "question": "A foreign investor receives profits from a Ghanaian operation. If all other income flows are unchanged, what effect does that payment have on Ghana’s GNI relative to GDP?",
+      "explanation": "GNI equals GDP plus net primary income from abroad. A payment to nonresidents lowers net primary income, holding the other flows constant; that one payment alone does not establish whether total GNI is below GDP.",
+      "option_a": "It raises Ghana’s GNI relative to GDP.",
+      "option_b": "It lowers Ghana’s GNI relative to GDP.",
+      "option_c": "It makes both measures zero.",
+      "option_d": "It adds the same amount to both measures."
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://www.bea.gov/help/glossary/gross-national-income-gni",
+      "https://www.elibrary.imf.org/view/journals/007/2026/006/article-A001-en.xml"
+    ]
+  },
+  {
+    "id": 36947903,
+    "before": "aef0f634d77959f46db49c288e05a708e769573ac39aee266ccbfad65d3181a4",
+    "after": "2d9f3b64f58b3a28c94c55b00663cfe1f72f9e45a4a8e64262361ff30ee4e59c",
+    "set": {
+      "question": "How does a commercial bank normally create a new customer deposit when it makes a loan?",
+      "answer_index": 2,
+      "explanation": "When a bank lends to a non-bank customer it normally records a loan asset and creates a matching deposit liability. Lending still faces capital, liquidity and other constraints.",
+      "option_a": "By printing new currency notes",
+      "option_b": "By drawing directly on a particular saver’s existing deposit",
+      "option_c": "By recording the loan and crediting a matching new deposit",
+      "option_d": "By accepting an existing cash deposit only"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy"
+    ]
+  },
+  {
+    "id": 36947933,
+    "before": "27a9543d9f0442a53f1cde69493c6de83f60291a2d51b7f4bad9adaead51dfcd",
+    "after": "b1f3c8656673acf081bd7e3f945faa6a6130efd24e0b7f2a179ecb82696d4095",
+    "set": {
+      "question": "In which region of Africa is Ghana located?",
+      "answer_index": 3,
+      "explanation": "Ghana is in West Africa, north of the equator, with coastline on the Gulf of Guinea.",
+      "option_a": "Northern Africa",
+      "option_b": "Southern Africa",
+      "option_c": "Eastern Africa",
+      "option_d": "Western Africa"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://london.mfa.gov.gh/ghana/country-profile?lang=en",
+      "https://www.judicial.gov.gh/index.php/territories-of-ghana"
+    ]
+  },
+  {
+    "id": 36947938,
+    "before": "e90d3d36371a37c48e157ce11ca9a34b82f516c0569fd1a1330b8e25ae2409aa",
+    "after": "e07aa37e96da8d112b11c54c2200bc2bc36a3d2fa23d189d9c61aae77041b2cc",
+    "set": {
+      "question": "Which vegetation zone is typical of the Accra coastal area?",
+      "answer_index": 0,
+      "explanation": "The Accra coastal area is part of Ghana’s coastal savanna. Ghana also has inland forest and savanna zones; being in southern Ghana does not by itself imply rainforest.",
+      "option_a": "Coastal savanna",
+      "option_b": "Sahel savanna",
+      "option_c": "Montane forest",
+      "option_d": "Southwestern wet evergreen forest"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://mofa.gov.gh/site/images/pdf/AGRICULTURE%20IN%20GHANA%20%28Facts%20%26%20Figures%29%202021.pdf#page=10",
+      "https://www.meteo.gov.gh/documents/9826/Ghana_Climate_Atlas_Report_2026_WLyLYyL.pdf#page=15"
+    ]
+  },
+  {
+    "id": 36947949,
+    "before": "928aded7d14dcd866d9364318111653e20490c188f0a0e8652b64b1d414d7640",
+    "after": "e28ac078dca42a6165037dc8403d6a67ac98c7e09c4ec675e798fb83b5778f48",
+    "set": {
+      "question": "According to Ghana’s 2021 population census, which region had the highest population density?",
+      "explanation": "Greater Accra had the highest number of residents per square kilometre. Density differs from total regional population.",
+      "option_a": "Ashanti",
+      "option_b": "Greater Accra",
+      "option_c": "Northern",
+      "option_d": "Savannah"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemelist/PRINT_COPY_VERSION_FOUR%2022ND_SEPT_AT_8_30AM.pdf#page=26",
+      "https://ghin.statsghana.gov.gh/population-and-society"
+    ]
+  },
+  {
+    "id": 36947929,
+    "before": "52c0f1ce240b99c181b20ea152d3e31d6446e71081e18078b8b0ee448cf8d00a",
+    "after": "0aad5b1d5f7ab072a1dc4d7863b33ad71ad2b90897680222bff449dc01ca71a4",
+    "set": {
+      "question": "On a 1:50,000 map, what distance on the ground does 1 centimetre represent?",
+      "answer_index": 2,
+      "explanation": "At that scale, 1 cm on the map = 50,000 cm on the ground. Dividing by 100 gives 500 metres.",
+      "option_a": "50 metres",
+      "option_b": "5 kilometres",
+      "option_c": "500 metres",
+      "option_d": "50 kilometres"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://www.usgs.gov/educational-resources/finding-your-way-map-and-compass"
+    ]
+  },
+  {
+    "id": 36947954,
+    "before": "d18f1957ae0a82a30e15eb4c22246284ad721d2fa06cc13e4e4cdd581326ed6f",
+    "after": "40bb2dd0280e51161f4bfd0f711ba30569805aba717e760fc3e29750d1714109",
+    "set": {
+      "question": "Which mountain is promoted by Ghana’s Ministry of Tourism as a hiking attraction near Liati Wote?",
+      "explanation": "Afadja, also known as Afadjato, is the mountain attraction near Liati Wote. This question does not assert that it is Ghana’s highest point.",
+      "option_a": "Mount Afadja (Afadjato)"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://www.motcca.gov.gh/tourist-sites/",
+      "https://www2.statsghana.gov.gh/docfiles/2010_District_Report/Volta/AFADZATO_SOUTH.pdf#page=15"
+    ]
+  },
+  {
+    "id": 36947955,
+    "before": "3f331ff08db353f692392cf11a87fce46b178312ee5a581cd23108697362a690",
+    "after": "b4dfdd212d668ae1aa82ad5baa5330b623b8f32850e61efd1d1046de0e0ab1ff",
+    "set": {
+      "question": "How many administrative regions did Ghana have after six new regions were formally created in 2019?",
+      "explanation": "A December 2018 referendum approved the proposed regions, which were formally created in 2019. The six were Ahafo, Bono East, North East, Oti, Savannah, and Western North."
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://www.ghanamissionun.org/map-regions-in-ghana/",
+      "https://ghalii.org/akn/gh/act/ci/2019/115/eng%402019-02-08/source.pdf#page=2",
+      "https://ghin.statsghana.gov.gh/population-and-society"
+    ]
+  },
+  {
+    "id": 36947978,
+    "before": "f4a65c0c738e6634cc03736383610d05e3419c1393fb7e2c7843a80912322a7d",
+    "after": "a5e0a99ff59f0892fb5c4f86e1c9b98ae56a71e55bed923f6c5c381599a34597",
+    "set": {
+      "question": "Which Ghanaian body has the mandate to manage and conserve forest and wildlife resources?",
+      "answer_index": 2,
+      "explanation": "The Forestry Commission has responsibility for Ghana’s forest and wildlife resources. It is an agency of the Ministry of Lands and Natural Resources.",
+      "option_a": "Bank of Ghana",
+      "option_b": "Ghana Cocoa Board",
+      "option_c": "Ghana Forestry Commission",
+      "option_d": "Ghana Immigration Service"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://mlnr.gov.gh/agency/forestry-commission/",
+      "https://fcghana.org/wp-content/uploads/2024/11/Forestry-Commission-Act.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36948221,
+    "before": "6cb975425e1a6de5862643fd52c6a5e19877099ae5f5de1261804bc1cae2e6d4",
+    "after": "0fab2ca2afc82ade6a9d1efaa556886b407756ac4c6724bf6e6f96dd6704e4f4",
+    "set": {
+      "question": "Which action does Exodus 20:13 prohibit?",
+      "answer_index": 0,
+      "explanation": "Exodus 20:13 forbids murder. The position assigned to this command varies among religious numbering traditions.",
+      "option_a": "Murder",
+      "option_b": "Honouring one’s parents",
+      "option_c": "Keeping the Sabbath",
+      "option_d": "Speaking truthfully"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://bible.usccb.org/bible/exodus/20",
+      "https://reformed.org/historic-confessions/the-childrens-catechism/",
+      "https://www.vatican.va/content/catechism/en/part_three/section_two.index.html"
+    ]
+  },
+  {
+    "id": 36948298,
+    "before": "2378736265d0aa4d146369684a30b0fb7e6353268ddfa4e4eeb1bdcab5c6f35f",
+    "after": "4948e358674e1eae2a1402d9527d4b1ce2878efa4f270f1193289440ae2d5970",
+    "set": {
+      "question": "According to Exodus 20:12, whom should people honour?",
+      "answer_index": 3,
+      "explanation": "Exodus 20:12 calls for honouring one’s father and mother. Different traditions number the commandment differently.",
+      "option_a": "Only civic rulers",
+      "option_b": "Only teachers",
+      "option_c": "Only friends",
+      "option_d": "Their father and mother"
+    },
+    "reason": [
+      "source-backed-additional-humanities-rewrite"
+    ],
+    "sources": [
+      "https://bible.usccb.org/bible/exodus/20",
+      "https://reformed.org/historic-confessions/the-childrens-catechism/",
+      "https://www.vatican.va/content/catechism/en/part_three/section_two.index.html"
+    ]
+  },
+  {
+    "id": 28,
+    "before": "e7f393a12b3ebe5b480e9fecf0d1ef0531f0e86bfa01ccb99bae639177a786f9",
+    "after": "8a2be1185c29ba75b17d1fa9390bffc3536890e01a25a6e67c8ec2a6ba7fe111",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/computer-parts.svg"
+    ]
+  },
+  {
+    "id": 33,
+    "before": "2fe508ea0c7d99c4fe26db774db549d77739312517db2b3a3f0ba75783d6dd5a",
+    "after": "efbc44c04bf8db92f7b96d897afe5940fa907363d4b0ffb1f94aea131c095a67",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/computer-parts.svg"
+    ]
+  },
+  {
+    "id": 21,
+    "before": "f4f0bb32b86ec5644872fdd180b8b46dc95e4e8a236111df634bfb2fe86422a9",
+    "after": "8d81cf8423fb657083b801f0c4fcf6d4aca40db4549f3627e83e84e36d6c2c5a",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/body-organs.svg",
+      "https://www.nidcd.nih.gov/health/smell-disorders"
+    ]
+  },
+  {
+    "id": 215,
+    "before": "1fa11a5fae6d35b5962c82c39b2a099466e2132e17613029e64226eb70e4c208",
+    "after": "b051e8d9f69b640f33941839fc4789bc76a2d00aeddbb1943907d3309452e44c",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/plant-parts.svg"
+    ]
+  },
+  {
+    "id": 227,
+    "before": "747936a38e2b171bec74461b935f2743943267e4510dbc3b68bcb2b52027e576",
+    "after": "ccb60c23bc99051bb34289306cf4c0dcb41187d5aef77fe323219f8730ae67fc",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/open-circuit.svg",
+      "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
+    ]
+  },
+  {
+    "id": 63,
+    "before": "16bb8a922fc3f4e44f5a385938963105e409b0e8c8c5ff2e411d5a25444d84fe",
+    "after": "32f6a97ce96dbc6848485ca4088db2c89a8d76531a411ab73f2760271d843f52",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/computer-parts.svg"
+    ]
+  },
+  {
+    "id": 34321925,
+    "before": "244563c74ba27f9b19c13392ced6d338fcdbdeafa775d3c8caf4ce0b57400ac9",
+    "after": "e92570d87943a39f055d4330efc42992e3aab68bb0f5d025cd62ed7bad0494cd",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/open-circuit.svg"
+    ]
+  },
+  {
+    "id": 66,
+    "before": "c2a74578b1e6148b029956715a60fc9aea67f744ba740db89e6371ea2cbecd11",
+    "after": "2b1a05d9e6146badfe3c02674f6a4cd1c5953b2ae0b6d776f03b96ec583ec2ec",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/desktop-computer.svg",
+      "https://support.microsoft.com/en-us/windows/hardware/input-devices/windows-keyboard-tips-and-tricks"
+    ]
+  },
+  {
+    "id": 65,
+    "before": "6b2117132484ed5af0ccf0cf91449855376256b82d34e7527b0d074032cb512c",
+    "after": "9b1591d0b905222bd4a4a9d7ea59dbde71294e8288a8f1a73baba3123c1114f5",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/computer-parts.svg"
+    ]
+  },
+  {
+    "id": 48,
+    "before": "ad6e0575c975f688d7a7a3baee8eec213a62ca6e700ac382c7a33f5c81036771",
+    "after": "b1488347851537a47c2c23d10aaf4b1d4705c50262ea249cde74715ff9d072da",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/plant-parts.svg",
+      "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems"
+    ]
+  },
+  {
+    "id": 257,
+    "before": "e26c1714192127be488083e8db4694fb1f8423dfa030a6fa74b90586ff39558b",
+    "after": "a6cdcb56b6ba3de3e907afa9da4ff06955e27e71939eba0cc2bc4d41441e7f43",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/water-cycle.svg",
+      "https://www.weather.gov/media/mhx/Weather%20Basics%20Virtual%20Visit%20-%20Interactive%20Updated%20Spring%202020.pdf#page=16"
+    ]
+  },
+  {
+    "id": 34518273,
+    "before": "12ca8e500174fd7a4add77d23b66cb9c534a29f2e5995187a254ba8ca756eb00",
+    "after": "92f003a8dea8ef2d0ccf6c91927283624b7ad91f4bcb4684c698024706b148a7",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/food-chain.svg",
+      "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems"
+    ]
+  },
+  {
+    "id": 585,
+    "before": "a1d46a1372d5ddddf114c5211cb204427866104d2339e727e62bd66f39d433b8",
+    "after": "6785bc212d36ba2f77b6d73c2d2ef265909798d60acc4c50558f79d7cf7cd1e0",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/open-circuit.svg",
+      "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
+    ]
+  },
+  {
+    "id": 87,
+    "before": "d6aaca572f7b216b442f351a497970790617f65bec9165f1e9413a05eb969932",
+    "after": "bce6abbf35765fb8de01223c027ec78fe8135af5b8a833551c6b88e126c0626f",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/plant-parts.svg",
+      "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems"
+    ]
+  },
+  {
+    "id": 483,
+    "before": "2e430340374db8bc2dc427803f2c066087cfeb2105553a56eb35ae65bae2a4a9",
+    "after": "f44cf0457978cc7130426465820e55d954fe70e511bb1b8268d1e65078babfaa",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/water-cycle.svg",
+      "https://openstax.org/books/biology-2e/pages/31-1-nutritional-requirements-of-plants"
+    ]
+  },
+  {
+    "id": 124,
+    "before": "8822eb4a03727407d93497d0982e77d0ac712700cee126eeca80d778c699f8a1",
+    "after": "4e002e71de501ad26c65f665d48f1a3d35169e099976cd33940973c982cb0930",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/body-organs.svg",
+      "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
+    ]
+  },
+  {
+    "id": 129,
+    "before": "fc4d6c541e1c1f174524f9eba6d013143877dfd39f130f84a93fa02419a6be31",
+    "after": "a627e30eb0167e0d52aae5b1e15801e54edba144c2974f4d5800b09cbcd153fd",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/desktop-computer.svg",
+      "https://www.osha.gov/etools/computer-workstations/components/monitors"
+    ]
+  },
+  {
+    "id": 359,
+    "before": "2c5817a44c37edfb00ca65d78d76b28eb30b54c3e890debfe1fb44931e99aa9f",
+    "after": "718434484dddc4c1af7c33861724a44332232bd6e112f1d850f4540db70e7ca2",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/open-circuit.svg",
+      "https://www.vra.com/resources/facts.php"
+    ]
+  },
+  {
+    "id": 352,
+    "before": "e7742c1ccbc83cdc46af83dd673dbe0de784c316cf9d49b4239b4299634f0af5",
+    "after": "f4f88f985180dc4564bb1943e4fe479068b9e83674e18a8fdf6a8a49ff519391",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/open-circuit.svg",
+      "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
+    ]
+  },
+  {
+    "id": 159,
+    "before": "0da3992579d9b37f07c9f9239641225c7dea8f1247b39e281830a44e34e10f39",
+    "after": "50f13711f54446ba46d954331d8fb70d4b409f7612c8c72a6ac809a2eb57ad78",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/open-circuit.svg",
+      "https://www.vra.com/resources/facts.php"
+    ]
+  },
+  {
+    "id": 36474039,
+    "before": "ce186ff9598f9766fecd6da35b607817bc1db0ca41956f0453e0a754b5bef023",
+    "after": "f2a0863febae1436a5a2b1cfff8c6737a3eda86af340ad94fd8f2347a0a040d7",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/food-chain.svg",
+      "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems"
+    ]
+  },
+  {
+    "id": 627,
+    "before": "479309e18df0cbd6b1e916226acb6158751f0b3ce7cb8a5e9ab4d2a3ef7433d1",
+    "after": "833a396dd1d7a81c0a3edf5c8c593fcb0554bd5985025a8b9804030eb67b2955",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/open-circuit.svg",
+      "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
+    ]
+  },
+  {
+    "id": 162,
+    "before": "211f3e500c3095f498fa445daff774d042b3c4bd892743605cb824c7df315254",
+    "after": "caa636952c4ffedd7ff270073c6f60a90c6331045a485971bafde356ac807b34",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/computer-parts.svg",
+      "https://www.cisco.com/c/en/us/products/switches/what-is-a-lan-local-area-network.html"
+    ]
+  },
+  {
+    "id": 152,
+    "before": "754dea19e180e9fa938367177ec1becec663079fc2ccb1836f33b650f9cbefb7",
+    "after": "f2a5d29c7963cd6a9088f63193169c5f856245d60eecc1b0f180476b6017e368",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/open-circuit.svg",
+      "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
+    ]
+  },
+  {
+    "id": 196,
+    "before": "d31a25f514598e8910876ab11053cc14c191ab0ab4c55354ceeb2b5195511790",
+    "after": "fb029e77a0353bfce70f9022a637036af8497b870a3aaead07b470d854cce7ee",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/motherboard-cpu.svg"
+    ]
+  },
+  {
+    "id": 193,
+    "before": "53f0fb24674033964cc1a488ab1fc3dd60a886cf8abeae415ae5f5d3a3fcc29f",
+    "after": "8d972265c7dc1889f67a728161b1c354504ee91610057a7b9dae554abe717d7f",
+    "set": {
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "remove-irrelevant-or-answer-revealing-media"
+    ],
+    "sources": [
+      "https://kwizbox-gh.fly.dev/media/questions/body-organs.svg",
+      "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems"
+    ]
+  }
+]
