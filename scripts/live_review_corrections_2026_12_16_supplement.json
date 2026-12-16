@@ -24843,5 +24843,521 @@
       "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=174",
       "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
     ]
+  },
+  {
+    "id": 95,
+    "before": "e8f7b0d7bc0674aef9dd67777f68d2f292c47275191a12c359fdbdcc6ff90888",
+    "after": "7c42785df8ce834adc3dcb00ffb64d395ecb4d35e004d89693cce56301e13c48",
+    "set": {
+      "question": "A teacher emails Esi and several classmates. Esi wants to ask the teacher a question without messaging the classmates. Which command should she normally use?",
+      "topic": "Email",
+      "sub_topic": "Replying to the Sender",
+      "strand": "Internet and Social Media",
+      "difficulty": "Medium",
+      "answer_index": 2,
+      "explanation": "Reply normally sends a response to the sender. Reply All would also include other visible recipients.",
+      "option_a": "Reply All",
+      "option_b": "Forward to the class",
+      "option_c": "Reply",
+      "option_d": "Delete"
+    },
+    "reason": [
+      "followon-computing-second-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=71"
+    ]
+  },
+  {
+    "id": 457,
+    "before": "7a6316d80596e298052e1c14c093767e2e59249fe3c4081bfd453a701e245e51",
+    "after": "56ffcbeab65432af72043afc382980779396ec6eaf78f611e650a187d44e1a60",
+    "set": {
+      "question": "Cell B2 contains the number of bags and C2 contains the price of one bag. Which formula gives the total price for all the bags?",
+      "topic": "Spreadsheet Software",
+      "sub_topic": "Multiplication Formulas",
+      "strand": "Programming and Databases",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "The total price is quantity multiplied by the price per bag. In a spreadsheet formula the asterisk means multiplication.",
+      "option_a": "=B2+C2",
+      "option_b": "=B2*C2",
+      "option_c": "=C2/B2",
+      "option_d": "=B2-C2"
+    },
+    "reason": [
+      "followon-computing-second-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=62"
+    ]
+  },
+  {
+    "id": 264,
+    "before": "ab468cbcf8b330a3c87398b90a9682185d987ac20a00916d753cb955f72ba332",
+    "after": "18e7638cf586e2ace5c8b4edf0ddc673706ec9439a2f5e83356ab052b64f214f",
+    "set": {
+      "question": "A pupil needs the same project file in both the original folder and a second folder. Which action puts it in the second folder without removing it from the first?",
+      "topic": "File Management",
+      "sub_topic": "Copy versus Move",
+      "strand": "Introduction to Computing",
+      "difficulty": "Medium",
+      "answer_index": 3,
+      "explanation": "Copy and paste creates another copy. Cutting and pasting moves the file and does not leave a copy in the first folder.",
+      "option_a": "Cut the file and paste it in the second folder",
+      "option_b": "Delete the file from the original folder",
+      "option_c": "Rename the original folder",
+      "option_d": "Copy the file and paste it in the second folder"
+    },
+    "reason": [
+      "followon-computing-second-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=34"
+    ]
+  },
+  {
+    "id": 17771669,
+    "before": "2204ff17a510537d7c3e84e6eacefde38388a0bf47d7bd40b4d4eda3fdca080a",
+    "after": "8384a9c80a4cd18c13a385dbe64ee07333e1a87be01835d00dd7e7b6980790cb",
+    "set": {
+      "question": "Which PowerPoint feature controls the visual effect when one whole slide changes to the next?",
+      "topic": "Presentations",
+      "sub_topic": "Slide Transitions",
+      "strand": "Presentation",
+      "difficulty": "Easy",
+      "answer_index": 0,
+      "explanation": "A transition controls the visual change between slides. The other features check text, store speaking notes or position text.",
+      "option_a": "Slide transition",
+      "option_b": "Spell check",
+      "option_c": "Presenter notes",
+      "option_d": "Text alignment"
+    },
+    "reason": [
+      "followon-computing-second-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=38"
+    ]
+  },
+  {
+    "id": 410,
+    "before": "95015dd3e36cba7ad2c39610d817d66b916fd120b4ef1a6ff6fdc56c393864cd",
+    "after": "1cff8c7dcb6a55aa8df96e7796f2f85d79af3811b0678a21e1c31ba284756c4a",
+    "set": {
+      "question": "A classroom database is accidentally damaged. Which step should help restore its information if an undamaged backup was made yesterday?",
+      "topic": "Databases",
+      "sub_topic": "Backing Up and Restoring Data",
+      "strand": "Programming and Databases",
+      "difficulty": "Easy",
+      "answer_index": 1,
+      "explanation": "An undamaged backup preserves the information as of the time it was made. Restoring it recovers that earlier version, not necessarily later changes.",
+      "option_a": "Rename the damaged database",
+      "option_b": "Restore yesterday’s backup",
+      "option_c": "Delete both copies",
+      "option_d": "Turn off the monitor"
+    },
+    "reason": [
+      "followon-computing-second-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=40"
+    ]
+  },
+  {
+    "id": 163,
+    "before": "bd90ecbb30fcf9c528f9d9d612ca85c45a75b34ee73154b1e24e1be7a07f1d4a",
+    "after": "dc5b55a8e36a602e8021f4cf10977ca9239393106a72f9d43bd971b150b3949f",
+    "set": {
+      "question": "A learner who cannot read the text on a screen wants the computer to read an accessible document aloud. Which tool best meets that need?",
+      "topic": "Assistive Technology",
+      "sub_topic": "Screen Readers",
+      "strand": "Introduction to Computing",
+      "difficulty": "Easy",
+      "answer_index": 2,
+      "explanation": "A screen reader can provide spoken output from accessible digital text. The other tools do not read the document aloud.",
+      "option_a": "A webcam",
+      "option_b": "A calculator app",
+      "option_c": "A screen reader",
+      "option_d": "A printer"
+    },
+    "reason": [
+      "followon-computing-second-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=55"
+    ]
+  },
+  {
+    "id": 362,
+    "before": "58712cd2ec03ac6796ebefa429c926fdfb2414144f6ff41dcfe576e11fa5bab2",
+    "after": "c273814e7efd1e9585c286a94338cf3d8b625ccfe4dd394af327866192ca935f",
+    "set": {
+      "question": "Cell D2 contains =C2*$B$1. When copied down one row into D3, which formula keeps the fixed rate in B1?",
+      "topic": "Spreadsheet Software",
+      "sub_topic": "Absolute References",
+      "strand": "Productivity Software",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "The relative reference C2 moves down to C3. The dollar signs lock both parts of $B$1, so the rate reference does not move.",
+      "option_a": "=C2*$B$2",
+      "option_b": "=C3*$B$1",
+      "option_c": "=C3*B2",
+      "option_d": "=D3*$B$1"
+    },
+    "reason": [
+      "followon-computing-second-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=61"
+    ]
+  },
+  {
+    "id": 421,
+    "before": "7f965fa031d30a27beee232b3b3c9540a63113fc040862122fffbf3a196ce561",
+    "after": "944a13c508abe1db74f9d5f92d308d350cb98829419795c179ad2953b2951c0c",
+    "set": {
+      "question": "Cells A2 to A5 contain Yes, No, Yes and Pending. Which formula counts only the cells containing Yes?",
+      "topic": "Spreadsheet Software",
+      "sub_topic": "COUNTIF Function",
+      "strand": "Productivity Software",
+      "difficulty": "Medium",
+      "answer_index": 3,
+      "explanation": "COUNTIF counts values matching the criterion. Two of the cells contain Yes; COUNTA would count all four nonempty cells.",
+      "option_a": "=COUNT(A2:A5)",
+      "option_b": "=COUNTA(A2:A5)",
+      "option_c": "=SUM(A2:A5)",
+      "option_d": "=COUNTIF(A2:A5,\"Yes\")"
+    },
+    "reason": [
+      "followon-computing-second-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=61"
+    ]
+  },
+  {
+    "id": 35994580,
+    "before": "28525cc534642525cfa7235ff640755874940e669db93024367cc2590d2f5f42",
+    "after": "b03a632ad7ea4859519eac12af55d7bce4542752947970d2fed3e47a61a8875c",
+    "set": {
+      "topic": "SOURCES AND FORMS OF ENERGY",
+      "sub_topic": "Pinhole camera: Why the image is inverted",
+      "strand": "Forces and Energy",
+      "difficulty": "Medium",
+      "question": "In a simple pinhole camera, the top of an upright arrow appears near the bottom of the screen. Why?",
+      "option_a": "The screen turns the arrow over after the light reaches it.",
+      "option_b": "Light from the top travels in a straight line through the pinhole to the lower part of the screen.",
+      "option_c": "The top of the arrow stops giving off or reflecting light.",
+      "option_d": "The pinhole acts as a mirror and reflects the whole image upward.",
+      "answer_index": 1,
+      "explanation": "Light travels in straight lines from the arrow through the pinhole. Rays from the top reach the lower part of the screen, while rays from the bottom reach the upper part."
+    },
+    "reason": [
+      "science-round-follow-on-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=145"
+    ],
+    "indicator": "B9.4.1.2.2"
+  },
+  {
+    "id": 15236915,
+    "before": "ee125a1bc4cf0c6fafe6719bb00fb33138f1dc5c63a4793c85a4aa07783e4872",
+    "after": "2bab83f89ba70a1e6e5b155737ffd2e6e76b9645854f47d433cf8ed017a9cba9",
+    "set": {
+      "sub_topic": "Fish adaptation: Gills and life in water",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "question": "Which feature helps a fish get oxygen while living in a river?",
+      "option_a": "Scales covering its body",
+      "option_b": "Fins along its sides",
+      "option_c": "Gills",
+      "option_d": "A tail",
+      "answer_index": 2,
+      "explanation": "A fish uses its gills to take in oxygen dissolved in water. Its fins and tail mainly help it move."
+    },
+    "reason": [
+      "science-round-follow-on-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=46"
+    ],
+    "indicator": "B5.3.3.1.1"
+  },
+  {
+    "id": 34820779,
+    "before": "4299fbefbb602b66a12543ef98663b2ed2b306b6d35527a0eb079e3d0ac91d94",
+    "after": "267933a18e36eb7d4f2b9c550657a5b98e7de916faa72d0953656aa81df30ec8",
+    "set": {
+      "sub_topic": "Human activities that pollute water",
+      "strand": "Cycles",
+      "difficulty": "Easy",
+      "question": "Which action is most likely to make stream water dirtier and less suitable for people to use?",
+      "option_a": "Picking up litter beside the stream.",
+      "option_b": "Keeping a waste bin well away from the bank.",
+      "option_c": "Leaving grasses growing along the bank.",
+      "option_d": "Dumping rubbish directly into the stream.",
+      "answer_index": 3,
+      "explanation": "Rubbish dumped in a stream can pollute its water. Keeping waste out of streams helps protect the water people use."
+    },
+    "reason": [
+      "science-round-follow-on-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=43"
+    ],
+    "indicator": "B5.2.1.5.1"
+  },
+  {
+    "id": 408,
+    "before": "b4f24048fd13b8b644723e9518f96c654c01a318e94654271d871f26a37284a2",
+    "after": "6443085150f58cf5b252232dbcb30a01b90613e63d472169fc29850647991889",
+    "set": {
+      "topic": "MATERIALS",
+      "sub_topic": "Reversible changes: Wax melting and solidifying",
+      "strand": "Diversity of Matter",
+      "question": "A teacher melts some plain candle wax without burning it. How can the wax return to a solid state?",
+      "option_a": "Let the melted wax cool.",
+      "option_b": "Stir it while keeping it hot.",
+      "option_c": "Keep adding heat so it stays melted.",
+      "option_d": "Mix it with salt while it stays hot.",
+      "answer_index": 0,
+      "explanation": "The melted wax solidifies as it cools. The same wax changes state, so melting and solidifying are reversible changes.",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "science-round-follow-on-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=40"
+    ],
+    "indicator": "B5.1.2.2.1"
+  },
+  {
+    "id": 559,
+    "before": "a0d51c0010d86e23c4b65a8dac781590cead4137cc71f9ba2dc9cc65ff69d39b",
+    "after": "b06b2e9901053ae3c28da8063e32d90a5a90f43df1277c696285b4f1aa32b441",
+    "set": {
+      "sub_topic": "Heat gain and rising temperature",
+      "strand": "Forces and Energy",
+      "question": "A metal cup left in sunlight becomes warmer. What causes its temperature to rise?",
+      "option_a": "The metal changes into a different material.",
+      "option_b": "The sunlight removes all the cup’s energy.",
+      "option_c": "The cup absorbs energy from the sunlight.",
+      "option_d": "The cup’s temperature does not really change.",
+      "explanation": "The cup absorbs energy from sunlight. This raises its temperature, so it becomes warmer."
+    },
+    "reason": [
+      "science-round-follow-on-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=48"
+    ],
+    "indicator": "B5.4.1.2.1"
+  },
+  {
+    "id": 523,
+    "before": "091ac3ab17e961e384ee8732ed54639b6cc54a42eae24b10a3972b35008c9ff7",
+    "after": "ae046972ad62465712ffefb105920c131d32ea143feb8af5297f61a47c39e84d",
+    "set": {
+      "topic": "ENERGY",
+      "sub_topic": "Saving electricity when equipment is not used",
+      "strand": "Forces and Energy",
+      "difficulty": "Easy",
+      "question": "Everyone is leaving a classroom for the day. What should the last person do to avoid wasting electricity from the classroom lights?",
+      "option_a": "Turn on every light before leaving.",
+      "option_b": "Switch the lights off if the room will be empty.",
+      "option_c": "Leave half the lights on all night.",
+      "option_d": "Keep the lights on and close the curtains.",
+      "answer_index": 1,
+      "explanation": "Lights use electricity while they are on. Turning them off in an empty room avoids that unnecessary use."
+    },
+    "reason": [
+      "science-round-follow-on-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=47"
+    ],
+    "indicator": "B5.4.1.1.2"
+  },
+  {
+    "id": 49,
+    "before": "3c65761d7eba03ad799dcc0d5ca4c40dcd2131de74e4ab4d91a15f90e3fd609c",
+    "after": "14f3ba742a6353deedd73fc48c648429bc98d0478e2964e0ddc472b61ae6da4c",
+    "set": {
+      "topic": "LIFE CYCLE OF ORGANISMS",
+      "sub_topic": "Bean germination: The first root",
+      "difficulty": "Easy",
+      "question": "A moist bean seed begins to germinate and its seed coat splits. Which part normally starts growing out first?",
+      "option_a": "A flower",
+      "option_b": "The first adult leaves",
+      "option_c": "A fruit",
+      "option_d": "A young root",
+      "answer_index": 3,
+      "explanation": "The young root normally emerges before the shoot, leaves, flowers or fruit. It starts anchoring the seedling and taking in water."
+    },
+    "reason": [
+      "science-round-follow-on-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=44"
+    ],
+    "indicator": "B5.2.2.1.2"
+  },
+  {
+    "id": 36945116,
+    "before": "aa3895f7a5ae125d2d58e2554c10136c6ee696abd913ebb1e07eb6bd816f97e6",
+    "after": "b242de6ab697ce2833035401f21b33dd68fd2cbaeb047ff2490837a56dddc4e7",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Situer les évènements dans le temps",
+      "difficulty": "Medium",
+      "sub_topic": "Conditional past: unconfirmed past events",
+      "question": "A station report says the bus is believed to have already left, but this is not confirmed. Which sentence uses the conditionnel passé to report that?",
+      "answer_index": 2,
+      "explanation": "« Serait parti » combines the present conditional of « être » with the past participle « parti ». In this report it presents a possible past departure without confirming it.",
+      "option_a": "Le car part en ce moment.",
+      "option_b": "Le car partirait plus tard.",
+      "option_c": "Selon des témoins, le car serait parti.",
+      "option_d": "Le car est parti."
+    },
+    "reason": [
+      "language-followon-pack-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=198",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/a-propos-de-la-vitrine-linguistique/les-mots-de-la-vitrine-linguistique",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/24148/la-grammaire/le-verbe/temps-grammaticaux/conditionnel/valeur-modale-du-conditionnel",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944692,
+    "before": "d59810fb5a6d95233d47ee2ac82b22296d38252a1c92871d15b73c79aa85178c",
+    "after": "a301664c5d0b2c9823f7cd555b4c0a6e04644d74c50e02e4a227c7062c29c040",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "difficulty": "Medium",
+      "sub_topic": "Reflexive pronouns: matching subject and object",
+      "question": "Which word completes “Esi looked at ___ in the mirror” to say that Esi looked at her own reflection?",
+      "answer_index": 1,
+      "explanation": "“Herself” refers back to the subject Esi. A reflexive pronoun is used here because the person looking and the person she looks at are the same.",
+      "option_a": "she",
+      "option_b": "herself",
+      "option_c": "hers",
+      "option_d": "her"
+    },
+    "reason": [
+      "language-followon-pack-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=57",
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/pronouns-reflexive-myself-themselves",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945276,
+    "before": "c35facf67651ab7540d6d8d50fb8fcdd9f6f93ab19da036d87eefb1ea09bc67c",
+    "after": "413ef3c9fe6b8c98074402a22e2c3c977308660dc7990baa404ed29c892d7e14",
+    "set": {
+      "topic": "Reading",
+      "strand": "Reading",
+      "difficulty": "Medium",
+      "sub_topic": "Distinguishing the main idea from details",
+      "question": "The community centre moved its reading club from Friday afternoon to Saturday morning. Several students who could not attend on Fridays have joined since the change. The club still meets in the same room. What is the main idea?",
+      "answer_index": 3,
+      "explanation": "The passage links the new meeting time to students joining who could not attend on Fridays. The room staying the same is background information.",
+      "option_a": "The club needs a larger room.",
+      "option_b": "Every student now prefers Saturdays to Fridays.",
+      "option_c": "The club stopped meeting because the room was unavailable.",
+      "option_d": "Moving the club to Saturday allowed more students to join."
+    },
+    "reason": [
+      "language-followon-pack-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=45",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944684,
+    "before": "6226b63c894c74dd26c5c0e6e20c11c5826b52faf72d005dc3507d799f574975",
+    "after": "26cc8916aa0a6d1d5650db87f67e449e5651b301f0a971b3e2e95dab8bc88350",
+    "set": {
+      "topic": "Vocabulary",
+      "strand": "Grammar",
+      "difficulty": "Medium",
+      "sub_topic": "Register: a formal request",
+      "question": "Which opening sentence is most appropriate in a formal email asking the headteacher for a meeting?",
+      "answer_index": 0,
+      "explanation": "The first sentence makes a polite, clearly worded request in a formal register. The other choices use casual greetings, contractions, or conversational phrasing.",
+      "option_a": "I would like to request a meeting at a time convenient for you.",
+      "option_b": "Hey, can we have a quick chat?",
+      "option_c": "Got a minute for me sometime?",
+      "option_d": "Yo, let’s talk when you’re free."
+    },
+    "reason": [
+      "language-followon-pack-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=66",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/05/English-Language_LM_Year-1_Section-6-LV.pdf#page=3",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944696,
+    "before": "5884ef54b4c7dfcacf8bda46d308141b6a547afc011321678c09f1ab03ca74e2",
+    "after": "d0cac5d3f51c710355d19547b79f07371e3e15f259186d746ed2330665f922f3",
+    "set": {
+      "topic": "Writing",
+      "strand": "Grammar",
+      "difficulty": "Medium",
+      "sub_topic": "Punctuation: direct address and questions",
+      "question": "You are speaking to Kojo and asking if he submitted the report. Which sentence is punctuated correctly?",
+      "answer_index": 2,
+      "explanation": "The comma separates the name of the person being addressed, “Kojo”, from the rest of the sentence. The question mark ends the direct question.",
+      "option_a": "Kojo did you submit the report?",
+      "option_b": "Kojo, did you submit the report.",
+      "option_c": "Kojo, did you submit the report?",
+      "option_d": "Kojo? Did you submit the report."
+    },
+    "reason": [
+      "language-followon-pack-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=69",
+      "https://our-languages.canada.ca/en/writing-tips-plus/commas-with-direct-address",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945798,
+    "before": "33b97ca2a3fe8b3d0cb89f68fb539f8660924e9eb63e8ac011e86b0c180385fb",
+    "after": "9d473eca110b865f32465042026fe46c22edaa213ff6d742f3c91576ddb0d9db",
+    "set": {
+      "topic": "Literature",
+      "strand": "Literature",
+      "difficulty": "Medium",
+      "sub_topic": "Drama: distinguishing dialogue from monologue",
+      "question": "A drama script needs an exchange of spoken lines between Abena and Kofi. Which option provides that dialogue?",
+      "answer_index": 0,
+      "explanation": "Dialogue is an exchange between speakers. Only the first option gives both Abena and Kofi lines that respond to each other.",
+      "option_a": "ABENA: “Is the door locked?” KOFI: “Yes, I checked it.”",
+      "option_b": "[Abena checks the door and turns off the light.]",
+      "option_c": "Abena wondered whether Kofi had locked the door.",
+      "option_d": "ABENA: “I’ve checked every door. Now I can finally leave.”"
+    },
+    "reason": [
+      "language-followon-pack-same-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/05/English-Language_LM_Year-1_Section-8-LV.pdf#page=10",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
   }
 ]
