@@ -298,10 +298,14 @@ export function createWalkRig(source, type, gender) {
       0.025 * swing + facing * look + (female ? 1 : -1) * 0.17 * glance,
       nod - 0.022 * Math.cos(phase * 2 - 0.35), 'YXZ')
     if (!canWave) return
-    mesh.morphTargetInfluences[3] = 1 - smooth(wave, 0.08, 0.83)
+    // Let the fingertips follow the wrist with a short delay.
+    const beat = 6.55 * (frame.time - 1.36)
+    const open = 0.94 + 0.06 * Math.sin(beat - 0.62)
+    mesh.morphTargetInfluences[3] = 1 - open * smooth(wave, 0.08, 0.83)
     arm.position.copy(shoulder).applyQuaternion(torso.quaternion).add(torso.position)
-    const rock = Math.sin(6.55 * (frame.time - 1.36))
-    arm.rotation.set(0.15 + 0.205 * wave, 0.53 * wave,
+    const rock = Math.sin(beat)
+    // Keep the forearm close during the lift and return on narrow screens.
+    arm.rotation.set(0.15 + 0.205 * wave, 0.53 * wave - 1.05 * wave * (1 - wave),
       0.13 * Math.sin(phase - 0.22) * (1 - wave) + 1.45 * wave, 'YXZ')
     // Raise the elbow first, then oscillate the open hand about its
     // own wrist. Preserve the palm's direction through both sweeps.
