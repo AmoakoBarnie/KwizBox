@@ -31289,5 +31289,65 @@
     "reason": [
       "exact-final-reviewed-payload"
     ]
+  },
+  {
+    "id": 36944677,
+    "before": "050069fbc522688d251850961f0755c4f920fefa5d601a6f009187a97e542626",
+    "after": "0f169653e633156b41c9a48bc8082bb64a41a63bea2709bea08216615f5c13fc",
+    "set": {
+      "topic": "Web Media",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Captions for Instructional Videos",
+      "difficulty": "Easy",
+      "question": "A prerecorded school video contains spoken instructions. Which addition lets pupils who cannot hear the audio follow each instruction at the moment it is spoken?",
+      "option_a": "A larger video thumbnail",
+      "option_b": "Another recording of the same audio",
+      "option_c": "Captions synchronized with the spoken instructions",
+      "option_d": "A decorative border around the video",
+      "answer_index": 2,
+      "explanation": "Synchronized captions display the words at the time they are spoken, so the instructions can be followed without hearing the audio. A larger thumbnail, extra audio or a border does not provide those words as text."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944751,
+    "before": "33913d1fa86cf892021d13ac7a8443196c592203d257802618dcc15fd32db431",
+    "after": "24d8e11adfc40ce1d951cd2db8b79466c38b63efb74a231311f955374ab38a09",
+    "set": {
+      "topic": "Pan-Africanism and Decolonisation",
+      "strand": "Pan-Africanism and Decolonisation",
+      "sub_topic": "Ghana’s independence and republican status",
+      "question": "Which event took place in Ghana on 6 March 1957?",
+      "option_a": "Ghana became a republic.",
+      "option_b": "Ghana gained independence from British rule.",
+      "option_c": "Ghana adopted its 1992 Constitution.",
+      "option_d": "The first session of the Fourth Republic’s Parliament opened.",
+      "answer_index": 1,
+      "explanation": "Ghana became independent on 6 March 1957. Becoming a republic on 1 July 1960 was a separate constitutional milestone. The 1992 Constitution and the Fourth Republic came much later."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945258,
+    "before": "963d5ac2a6c25e4d83ad096d91d565897f191583a63a2a5f065843519d35487f",
+    "after": "7e8acd20456f7c67ff1e17c30a23dbb032fb4d2a8c4b28661f10ac88294e4818",
+    "set": {
+      "topic": "Desktop Publishing",
+      "strand": "ICTs in the Society",
+      "sub_topic": "WordArt for Display Text",
+      "question": "In Microsoft Publisher, a pupil wants to stack the letters of a short poster title from top to bottom without changing the body text. Which feature can do this?",
+      "option_a": "WordArt",
+      "option_b": "Spell Check",
+      "option_c": "Page numbering",
+      "option_d": "Page margins",
+      "explanation": "Publisher’s vertical WordArt can stack letters from top to bottom in a separate title object. The other features do not apply that text treatment."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
   }
 ]
