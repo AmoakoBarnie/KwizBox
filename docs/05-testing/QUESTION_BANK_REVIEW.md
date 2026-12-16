@@ -251,3 +251,13 @@ frozen 7,890-question snapshot. A second application found all edits
 already correct; the question count and database integrity were unchanged,
 and a test rollback restored the original fields. This is repair evidence,
 not approval of the revised catalogue or a live deployment.
+
+A further 452 draft records contain 340 Maths difficulty/topic/subtopic
+fixes, 84 Computing label-only fixes, and 28 database-only Chemistry
+content fixes. Grade and subject are unchanged. The difficulty labels
+are editorial judgments informed by the NaCCA curriculum, not an
+empirical score. Repeat replay of all 1,405 unique edits on the frozen
+7,890-question disposable projection changed no untouched field;
+a second application found them already correct, SQLite integrity
+passed, and rollback restored the original rows. Nothing here authorizes
+a production patch or a reviewed-only deployment.
