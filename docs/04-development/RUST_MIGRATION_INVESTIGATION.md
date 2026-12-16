@@ -1,4 +1,4 @@
-# KwizBox — Rust Backend Migration: Phase 0 Investigation Report
+# KwizBox, Rust Backend Migration: Phase 0 Investigation Report
 
 | | |
 |---|---|
@@ -6,15 +6,15 @@
 | **Repository** | `/media/stephen/FILES/My Projects/KwizBox` (authoritative; see §0) |
 | **Commit** | `95d1c32` — `docs(testing): record live admin UI re-verification` |
 | **Branch** | `feat/rust-backend-migration` (created; working tree clean) |
-| **Scope** | Phase 0 only — investigation, baseline, contract, risk, plan. No Rust application code written. |
-| **Status** | Phase 0 complete. Phase 1 (Rust infrastructure) proposed and awaiting owner approval. |
+| **Scope** | Phase 0 only: investigation, baseline, contract, risk, and plan. No Rust application code was written. |
+| **Status** | Phase 0 complete. Phase 1, the Rust infrastructure, was proposed and awaited owner approval. |
 | **Artifacts** | `docs/04-development/RUST_MIGRATION_INVESTIGATION.md` (this file), `docs/04-development/RUST_MIGRATION_TRACKER.md`, `/home/stephen/kwizbox_phase0/main-openapi.json`, `/home/stephen/kwizbox_phase0/main-runtime.db` (probe copy), `/home/stephen/kwizbox_phase0/probe_main.py` |
 
 ---
 
 ## 0. Repository correction (read first)
 
-The directive's assumptions match **GitHub `main`**, not the frozen copy at `~/Desktop/KwizBoz Andriod`.
+The directive's assumptions match GitHub `main`, not the frozen copy at `~/Desktop/KwizBoz Andriod`.
 
 - The authoritative working copy is `/media/stephen/FILES/My Projects/KwizBox` (per `AGENTS.md`, ADR-002 repository location, ADR-003 GitHub canonical remote). It is clean on `main` at `95d1c32`.
 - `~/Desktop/KwizBoz Andriod` is a **frozen pre-upgrade snapshot** (7,710 questions, no XP/leagues, no offline endpoint, no duel WebSocket, older governance files). `AGENTS.md` §9 says these historical copies must not be modified or republished. A local branch was created there during the first reconnaissance and has been removed; no source files were changed.
@@ -215,7 +215,7 @@ Not reproduced/changed: no secret leakage found in the tracked tree; `.env`/`tri
 4. **Dead `/join` helper** — backend 405, frontend no longer calls it; remove later.
 5. **Legacy FK violations/sentinel zeros** — 2,101 rows; FK enforcement off. Must be handled before enabling constraints.
 6. **Docs vs DB counts** — `PROJECT_STATUS.md` references 7,890 questions; the dev DB has 7,922. The DB is authoritative; docs need a synced count at cutover. (The production volume is separate and must be counted at deployment.)
-7. **Directive vs main** — the directive's "missing" XP/leagues/offline/duel/middleware are present; its anonymous-pack and `/join` flow issues are fixed on the frontend. Only duplicate scoring, deletion orphans, admin-claim isolation, dead helper, and FK/integrity cleanup remain as confirmed defects.
+7. **Directive versus main:** the directive's missing XP, leagues, offline, duel, and middleware items are present, and its anonymous-pack and `/join` flow issues are fixed on the frontend. Only duplicate scoring, deletion orphans, admin-claim isolation, dead helper, and FK/integrity cleanup remain as confirmed defects.
 8. **Test baseline** — current authoritative backend: **12 passed, 0 failed**; frontend offline unit: **4/4 pass**. The old snapshot's 4 errors/failures were caused by its frozen code/temp-DB setup and are superseded.
 9. **ADR numbering** — `docs/07/.../ADR-002` (repository location) vs `docs/adr/0002` (duel). Clarify in docs to avoid confusion.
 10. **`main.py` startup** runs `init_db()` (create_all + ALTERs + 3 demo inserts) and `seed_super_admin()` (requires `ADMIN_PASSWORD`, exits if absent). Rust bootstrap must replicate only the safe parts and never insert demo rows or require a password to start read-only.
