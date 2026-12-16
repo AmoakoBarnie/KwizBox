@@ -382,6 +382,28 @@ fn shuffle<T>(rng: &mut Rng, values: &mut [T]) {
     }
 }
 
+// Newly released, reviewed questions are available for practice immediately.
+// Keep the existing UTC day's competition pool unchanged on additive rollouts.
+fn reviewed_daily_start_dates() -> &'static HashMap<i64, i64> {
+    static DATES: std::sync::OnceLock<HashMap<i64, i64>> = std::sync::OnceLock::new();
+    DATES.get_or_init(|| {
+        serde_json::from_str(include_str!("reviewed_daily_start_dates.json"))
+            .expect("reviewed daily activation catalogue must be valid JSON")
+    })
+}
+
+fn daily_eligible_pool(
+    pool: &[i64],
+    start_dates: &HashMap<i64, i64>,
+    date: (i32, u32, u32),
+) -> Vec<i64> {
+    let day = i64::from(date.0) * 10_000 + i64::from(date.1) * 100 + i64::from(date.2);
+    pool.iter()
+        .copied()
+        .filter(|id| start_dates.get(id).is_none_or(|start| *start <= day))
+        .collect()
+}
+
 /// Stable hash-based daily selection: SHA-256("<YYYYMMDD>:<question_id>"),
 /// sorted ascending. Same date + same pool => same ids/order on every machine.
 fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64> {
@@ -456,7 +478,12 @@ async fn select_pack_ids(
 ) -> Result<Vec<i64>, AppError> {
     let count = count as usize;
     if daily {
-        return Ok(daily_pack_ids(pool_ids, count, utc_now_date()));
+        let date = utc_now_date();
+        if crate::database::reviewed_only() {
+            let eligible = daily_eligible_pool(pool_ids, reviewed_daily_start_dates(), date);
+            return Ok(daily_pack_ids(&eligible, count, date));
+        }
+        return Ok(daily_pack_ids(pool_ids, count, date));
     }
 
     let mut rng = Rng::new();
@@ -1259,6 +1286,28 @@ pub fn router() -> Router<AppState> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn additive_release_does_not_change_the_in_progress_daily_selection() {
+        let prior = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        let with_additions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 53, 54];
+        let starts = HashMap::from([(53, 20261217), (54, 20261217)]);
+        let today = (2026, 12, 16);
+        let tomorrow = (2026, 12, 17);
+        let today_available = daily_eligible_pool(&with_additions, &starts, today);
+        assert_eq!(today_available, prior);
+        assert_eq!(
+            daily_pack_ids(&today_available, 12, today),
+            daily_pack_ids(&prior, 12, today)
+        );
+        assert_eq!(
+            daily_eligible_pool(&with_additions, &starts, tomorrow),
+            with_additions
+        );
+        // Withdrawn rows cannot be injected by the date filter.
+        assert!(!daily_eligible_pool(&with_additions, &starts, tomorrow).contains(&999));
+        assert!(!reviewed_daily_start_dates().is_empty());
+    }
 
     #[test]
     fn daily_pack_is_stable_and_deterministic() {

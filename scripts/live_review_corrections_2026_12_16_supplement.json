@@ -28157,5 +28157,1297 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=83",
       "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/ECONOMICS-YEAR-2-LV-ONLINE.pdf#page=138"
     ]
+  },
+  {
+    "id": 36944778,
+    "before": "5774d1523cc697a7c9033b943c01b43dba62b056e335f194d9710395573c4487",
+    "after": "d954c921efc8d146106617d80c8a4e9b583ff0c519db6934dd08860e3899a240",
+    "set": {
+      "sub_topic": "Modelling repeated percentage growth",
+      "strand": "Algebraic Thinking",
+      "difficulty": "Medium",
+      "question": "A fictional town has a population of 2,000. For a maths model, assume its population grows by 5% each year. What does the model predict after exactly two years?",
+      "explanation": "Multiply by 1.05 each year: after one year the population is 2,100, and after two years it is 2,100 × 1.05 = 2,205.",
+      "option_a": "2,100",
+      "option_b": "2,205",
+      "option_c": "2,200",
+      "option_d": "2,250"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=208",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944779,
+    "before": "194d8ff441b3bfbb01cf5bd455faba7f87c9af3524fd36d1fbabf7904fa42614",
+    "after": "8d0261771403e34531c9886ff5826274dce1d3922de2b859f0634202eb8e768b",
+    "set": {
+      "topic": "Number and Numeration Systems",
+      "sub_topic": "Currency conversion as a proportional rate",
+      "strand": "Numbers for Everyday Life",
+      "question": "At a fictional exchange counter, GH₵15 buys US$1. The counter deducts a fixed GH₵30 fee from the GH₵780 a customer hands over, then exchanges the rest. How many US dollars does the customer receive?",
+      "explanation": "Subtract the fixed fee first: GH₵780 − GH₵30 = GH₵750. Divide by GH₵15 per dollar: 750 ÷ 15 = US$50.",
+      "option_a": "US$50",
+      "option_b": "US$52",
+      "option_c": "US$48",
+      "option_d": "US$54"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=185",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944350,
+    "before": "c40f264f56b4035c74eaf5ff4fbfe1a02120bede3a2c5aff7c551ac119b14b06",
+    "after": "3f62236a115508defa5ac2aa2a7987792b1a9e0a47a2330d646c1dce592964ff",
+    "set": {
+      "sub_topic": "Modelling prices with simultaneous linear equations",
+      "strand": "Algebraic Thinking",
+      "question": "At a school shop, two identical rulers and three identical notebooks cost GH₵29. Three of those rulers and two of those notebooks cost GH₵31. What does one ruler cost?",
+      "explanation": "Let r be the ruler price and n the notebook price. Then 2r + 3n = 29 and 3r + 2n = 31. Add the equations to get 5r + 5n = 60, so r + n = 12. Substitute n = 12 − r into the first equation to get r = 7.",
+      "option_a": "GH₵7",
+      "option_b": "GH₵5",
+      "option_c": "GH₵6",
+      "option_d": "GH₵8"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=196",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=198",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945010,
+    "before": "2326fab25f1ab9d937f24a0aa0d7dd9a0d6b0e9e085aa8f99a2444fa586e5a94",
+    "after": "73fe33bc3c664055d0739560e6e81d3a3cd984b7effd6cd3a0a08a7f0a75275b",
+    "set": {
+      "sub_topic": "Clockwise rotation of a segment about the origin",
+      "strand": "Geometry and Measurement",
+      "question": "A segment has endpoints A(−3, 2) and B(1, 4). Rotate the segment 90° clockwise about the origin. Where are A′ and B′, respectively?",
+      "explanation": "A 90° clockwise rotation about the origin sends (x, y) to (y, −x). This gives A′(2, 3) and B′(4, −1).",
+      "option_a": "(−2, −3) and (−4, 1)",
+      "option_b": "(2, 3) and (4, −1)",
+      "option_c": "(3, −2) and (−1, −4)",
+      "option_d": "(2, −3) and (4, 1)"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=223",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=225",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944344,
+    "before": "babeb6136cd5565e7399f664d417519d763d797a9ebd483e37b5e9d056c36291",
+    "after": "05dd436fab5355b0be5d9d2182a405536e5f3e3ecc19e50e0b6a554da976bb5e",
+    "set": {
+      "sub_topic": "Scalar multiplication and subtraction of three-dimensional vectors",
+      "strand": "Geometry and Measurement",
+      "question": "Let u = (1, −2, 3) and v = (−2, 1, 4) be three-dimensional vectors. What is 2u − v?",
+      "explanation": "First multiply every component of u by 2: 2u = (2, −4, 6). Then subtract the corresponding components of v: (2 − (−2), −4 − 1, 6 − 4) = (4, −5, 2).",
+      "option_a": "(0, −3, 10)",
+      "option_b": "(4, −5, 2)",
+      "option_c": "(−4, 5, −2)",
+      "option_d": "(6, −6, −2)"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=239",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944777,
+    "before": "78e00a1755a9c58feb488d097a6deb4eadd94158e5efe73f6c6c8153e0b73051",
+    "after": "ccea0f468f50912c31049337ffccc3deb2f0c3de5c4380456e2b61b4324d4f5e",
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Surface area of a closed box with area-unit conversion",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "question": "A closed rectangular box measures 30 cm by 20 cm by 10 cm. What is its total outside surface area in square metres?",
+      "explanation": "The six faces total 2 × (30×20 + 30×10 + 20×10) = 2,200 cm². Since 1 m² = 10,000 cm², the total is 0.22 m².",
+      "option_a": "0.11 m²",
+      "option_b": "0.22 m²",
+      "option_c": "2.2 m²",
+      "option_d": "22 m²"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=252",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=253",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944776,
+    "before": "5f84818c857178f483dd0634e5220dccc45060cf59bb2d82fc120d20db53b113",
+    "after": "a34a3ff7ec0666f042c1ac299ae68977dfe5b5a2126bf6f7393072ac6b1d199f",
+    "set": {
+      "sub_topic": "Coordinates of a less-than cumulative-frequency curve",
+      "strand": "Making Sense of and Using Data",
+      "question": "Recorded journey times are grouped as follows: 0 ≤ t < 10 minutes: 4; 10 ≤ t < 20: 7; 20 ≤ t < 30: 9; 30 ≤ t < 40: 5. Which point belongs on the less-than cumulative frequency curve at t = 30 minutes?",
+      "explanation": "At the upper boundary of 30 minutes, count the three groups with times below 30: 4 + 7 + 9 = 20. Plot (30, 20).",
+      "option_a": "(30, 9)",
+      "option_b": "(30, 20)",
+      "option_c": "(30, 11)",
+      "option_d": "(30, 25)"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=277",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=278",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=279",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944348,
+    "before": "fb519e9e4fb3fcfc5578755ec5a2164684e34a53384e2a043fefaec23480ac49",
+    "after": "9836c3b637a5eb1029a052eac7c3f3619956bc4ad5a3dd01f05d04224fe27ef0",
+    "set": {
+      "sub_topic": "Recognising and avoiding leading survey wording",
+      "strand": "Making Sense of and Using Data",
+      "difficulty": "Easy",
+      "question": "A student council wants to find out how satisfied students are with the library opening hours. Which survey question is least likely to lead students toward a particular answer?",
+      "explanation": "Asking how satisfied or dissatisfied students are allows positive, negative and neutral responses. The other questions assume the hours are excellent, inconvenient or convenient before students answer.",
+      "option_a": "How much do you love the excellent opening hours?",
+      "option_b": "How satisfied or dissatisfied are you with the library opening hours?",
+      "option_c": "Why do you dislike the inconvenient opening hours?",
+      "option_d": "How pleased are you that the opening hours are so convenient?"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=274",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=275",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945248,
+    "before": "f71cb586130291579b608166e87f1708c531245d0e586de5b046128ab9f5942c",
+    "after": "76f4250664fe79ade389107e33d9a1fb92c32c61eb053f9a5b3cc336ed8f4f0b",
+    "set": {
+      "topic": "Algebra",
+      "sub_topic": "Rationalising a monomial surd denominator",
+      "strand": "Numbers for Everyday Life",
+      "difficulty": "Medium",
+      "question": "Which expression is equal to 3/√5 and has a rational denominator?",
+      "explanation": "Multiply the numerator and denominator by √5: (3 × √5)/(√5 × √5) = 3√5/5. The denominator is now the rational number 5.",
+      "option_a": "3√5/5",
+      "option_b": "3√5",
+      "option_c": "√15/5",
+      "option_d": "3/5"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=166",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945272,
+    "before": "8cadc1a21994e15513806aea8bd1d9e048fd0d781d0ab33fe4ad0db5cdcb8799",
+    "after": "1f9f20cc0534080186e29df9f0d4fdec16cd0b1f27fb8c3d3a6f8d9e63e81954",
+    "set": {
+      "topic": "Oral English",
+      "strand": "Oral Language",
+      "sub_topic": "Sentence stress: correcting a contrast",
+      "difficulty": "Medium",
+      "question": "Kofi says, “Ama will bring the blue folder,” but the folder is green. Which word should you stress when repeating the corrected sentence to highlight the change?",
+      "option_a": "Ama",
+      "option_b": "will",
+      "option_c": "bring",
+      "option_d": "green",
+      "answer_index": 3,
+      "explanation": "Stress “green” to contrast the correct colour with “blue”. The person and action are not being corrected."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=167",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944726,
+    "before": "eea6b68a8e073bcace91f4dd98a5cb6cba2bea3cecfede5d7d35ead76ae80bf7",
+    "after": "cc96744bf944310b08edf560d47be1ce71bec99350bfee9a6181ed4e91c2ffd8",
+    "set": {
+      "topic": "Oral English",
+      "strand": "Oral Language",
+      "sub_topic": "Speech delivery: extemporaneous speaking",
+      "difficulty": "Medium",
+      "question": "A speaker plans her argument, brings a card with five key points, and speaks in her own words rather than reading or reciting a script. Which delivery style is this?",
+      "option_a": "Extemporaneous",
+      "option_b": "Impromptu",
+      "option_c": "Memorised",
+      "option_d": "Manuscript reading",
+      "answer_index": 0,
+      "explanation": "Extemporaneous delivery is prepared but not recited word for word. The speaker plans ahead and uses brief notes."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=175",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944720,
+    "before": "35c742ce80d551eedd8e8f2159f0bffa906f2143cdd9111699378c7db4cbe8cc",
+    "after": "6a4b584c2abb182823811dad919c3a9f828a5145e0961802445434c08b918c54",
+    "set": {
+      "topic": "Reading",
+      "strand": "Reading",
+      "sub_topic": "Reciprocal reading: the clarifier",
+      "difficulty": "Medium",
+      "question": "Your reading group assigns a questioner, clarifier, summariser, and predictor. A teammate finds an unfamiliar expression central to the passage. Who should lead the group in working out what it means?",
+      "option_a": "The summariser",
+      "option_b": "The predictor",
+      "option_c": "The clarifier",
+      "option_d": "The questioner",
+      "answer_index": 2,
+      "explanation": "The clarifier identifies and helps resolve unfamiliar words or unclear ideas. The other roles focus on questions, main ideas, or what may come next."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=180",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944723,
+    "before": "8c1d741aef297064b708b5f6ac724dd993e8cccf1ac9e8aab5b39569de958dc9",
+    "after": "e894f910b3494b52cd840770f9bfff2d680bf533d46fee7eea847e6ed69c5942",
+    "set": {
+      "topic": "Reading",
+      "strand": "Reading",
+      "sub_topic": "Collaborative annotation: linking a claim to a detail",
+      "difficulty": "Medium",
+      "question": "A text says, “After the lorry route changed, the stall’s afternoon sales fell. Its prices remained the same.” Which margin note best identifies what the passage supports without assuming a cause?",
+      "option_a": "Higher prices made shoppers stay away.",
+      "option_b": "Sales fell after the route changed, but this does not prove the change caused the decline.",
+      "option_c": "Customers no longer wanted to buy anything.",
+      "option_d": "Sales had already fallen before the route changed.",
+      "answer_index": 1,
+      "explanation": "The passage establishes the order of events and says prices stayed the same. It does not establish why sales fell."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=182",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945269,
+    "before": "c0fac18335846966073bd2236907cc338c1f4361b05fcb90960f9c4c828c234d",
+    "after": "0ff605e2a28c7dc24e71476744f2f8488f0495d9c86e4e586ae5845ac5ef6f26",
+    "set": {
+      "topic": "Reading",
+      "strand": "Reading",
+      "sub_topic": "Extending a narrative from an unresolved event",
+      "difficulty": "Medium",
+      "question": "A story ends: “The spare key was missing. Abena spotted fresh muddy footprints leading from the door to the shed.” Which continuation most directly develops the clue?",
+      "option_a": "Abena announced that the key had never existed.",
+      "option_b": "The narrator listed the names of five nearby towns.",
+      "option_c": "Abena followed the footprints and looked for the key in the shed.",
+      "option_d": "The story described Abena’s favourite meal.",
+      "answer_index": 2,
+      "explanation": "The missing key and the footprints are unresolved details. Following the footprints to search the shed develops both without contradicting the ending."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=183",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945267,
+    "before": "39ec4bfb325c9b383272c33c7ffca05f7154a7dc48544362c763ac439fb2151c",
+    "after": "701676d036f8d8c673172cf831a30fe8cd207681d89a319033076f7aa9257990",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "sub_topic": "Noun clauses as direct objects",
+      "difficulty": "Medium",
+      "question": "In “The technician confirmed that the printer was working”, which words form the clause that tells what the technician confirmed?",
+      "option_a": "The technician",
+      "option_b": "confirmed",
+      "option_c": "the printer",
+      "option_d": "that the printer was working",
+      "answer_index": 3,
+      "explanation": "“That the printer was working” is a noun clause. It functions as the object of “confirmed” by telling us what was confirmed."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=193",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945273,
+    "before": "7c74244744c0f97ade1f8c47ee08b151a2bd2dc961f9c6db7d98606621d470e1",
+    "after": "5fe0539379c888367d760c993912aba4c12785a43bf29d1f1edec96d22f39fdb",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "sub_topic": "Adverbial clauses of concession",
+      "difficulty": "Medium",
+      "question": "In “Although the hall was cold, the meeting continued”, what does the opening clause express?",
+      "option_a": "A concession: the cold did not prevent the meeting",
+      "option_b": "A purpose: the meeting continued to make the hall cold",
+      "option_c": "A result: the hall became cold because the meeting continued",
+      "option_d": "A time: the meeting continued until the hall became cold",
+      "answer_index": 0,
+      "explanation": "“Although” introduces a concession. The meeting continued despite a circumstance that might have been expected to interrupt it."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=193",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945275,
+    "before": "db64e6f24be50abe6c216a1ed55f431402598c5ef735e4e93ebc4ace60c47b2b",
+    "after": "24a17aefd3dbf4ae1f6cb4a2b9418085f9953cd99c0cf40c8d777e05c614f36a",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "sub_topic": "Reported speech: yes-or-no questions",
+      "difficulty": "Medium",
+      "question": "Mariam asks Daniel, “Are you ready?” Which sentence reports her question in indirect speech?",
+      "option_a": "Mariam tells Daniel that he is ready.",
+      "option_b": "Mariam asks Daniel whether he is ready.",
+      "option_c": "Mariam asks Daniel whether she is ready.",
+      "option_d": "Mariam asks Daniel why he is ready.",
+      "answer_index": 1,
+      "explanation": "“Whether” introduces the reported yes-or-no question and “he” refers to Daniel. The embedded clause uses statement order: “he is ready”."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=198",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944712,
+    "before": "8b56473adbbbdb423be1541e12fcf04ccf017f9cab581347c9ca43d850b5fdfa",
+    "after": "f4a5ddd01cefb4135847095fcbe4876b43758e0fb0f2d726cf46deebe186db31",
+    "set": {
+      "topic": "Writing",
+      "strand": "Writing",
+      "sub_topic": "Argumentation: choosing relevant evidence",
+      "difficulty": "Medium",
+      "question": "A student claims that extending library hours would let more learners study after school. Which finding most directly supports the claim?",
+      "option_a": "The library walls were painted last year.",
+      "option_b": "The library has three more dictionaries than before.",
+      "option_c": "In a trial week with later hours, sign-in records showed more students using the library after school.",
+      "option_d": "A student prefers the colour of the new library chairs.",
+      "answer_index": 2,
+      "explanation": "The trial records directly measure after-school library use when hours were extended. The other details do not address access after school."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=210",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944721,
+    "before": "3c7e9c05a78112c5d19cab699db9c0becb05e29803bf5cccdfaf620ec76b380d",
+    "after": "1932f5e3f2299f86f7a9b808611dc2495657dcd8519cab06b2794346b3ead7f4",
+    "set": {
+      "topic": "Writing",
+      "strand": "Writing",
+      "sub_topic": "APA in-text citations for direct quotations",
+      "difficulty": "Medium",
+      "question": "You quote five words verbatim from page 18 of a book by Mensah published in 2022. Which APA parenthetical citation follows the quotation?",
+      "option_a": "(Mensah, p. 18)",
+      "option_b": "(2022, p. 18)",
+      "option_c": "(Mensah, 2022)",
+      "option_d": "(Mensah, 2022, p. 18)",
+      "answer_index": 3,
+      "explanation": "An APA parenthetical citation for a direct quotation from a paginated source includes the author’s surname, publication year, and page number."
+    },
+    "reason": [
+      "english-s3-round-depth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=214",
+      "https://apastyle.apa.org/style-grammar-guidelines/citations/quotations/index",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944893,
+    "before": "dd1be4a92aaf0e54cf90ddf46f535d3caad01907f0eb649fd4f1ddec40ba7df8",
+    "after": "c5d9b177d09d7e6332dc10356d5befb7116a37a98fb3a0d4fa249023f793508c",
+    "set": {
+      "topic": "Ghana in the Community of Nations",
+      "sub_topic": "Parliament’s treaty ratification role",
+      "strand": "Ghana in the Community of Nations",
+      "difficulty": "Easy",
+      "question": "Under Article 75 of Ghana’s Constitution, which institution ratifies a treaty executed by or under the authority of the President?",
+      "option_a": "The Electoral Commission",
+      "option_b": "The Judicial Council",
+      "option_c": "Parliament",
+      "option_d": "The Ministry of Foreign Affairs acting alone",
+      "answer_index": 2,
+      "explanation": "The President may execute a treaty or authorise its execution. Article 75 provides for parliamentary ratification through an Act or a resolution supported by more than half of all members."
+    },
+    "reason": [
+      "government-purpose-written-depth"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=56",
+      "https://www.judicial.gov.gh/index.php/the-executive"
+    ]
+  },
+  {
+    "id": 36944960,
+    "before": "00706cc9fa8044c8b45582fa45a68ecec294bcfca9896c69c6909b2bcfd5de5e",
+    "after": "b94edb32281710bea5ddc0bfbf9db8478822add817526101d1df840815000548",
+    "set": {
+      "topic": "State and Non-State Actors in Ghana",
+      "sub_topic": "Coalition government in party systems",
+      "strand": "State and Non-State Actors in Ghana",
+      "difficulty": "Medium",
+      "question": "In a parliamentary democracy, no party wins enough seats to govern alone. Two parties then agree on a common programme and share ministerial posts. What arrangement does this describe?",
+      "option_a": "A one-party state",
+      "option_b": "A coalition government",
+      "option_c": "The abolition of opposition parties",
+      "option_d": "Two separate legislatures",
+      "answer_index": 1,
+      "explanation": "A coalition government brings parties together to govern. The parties can remain distinct while sharing ministerial responsibility and agreeing on a programme. The scenario does not abolish opposition or create a second legislature."
+    },
+    "reason": [
+      "government-purpose-written-depth"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=53"
+    ]
+  },
+  {
+    "id": 36944961,
+    "before": "dd5a6b37bfb4327913d3d4218b10388245491d18353d6b41f0d2cbd7ffab6d16",
+    "after": "ad05d72adcc0f5ecce0f76edf94ee49f131884dcf71d1506bb8171743f8c5180",
+    "set": {
+      "topic": "Indigenous and Contemporary Governance in Ghana",
+      "sub_topic": "Transparency in public decision-making",
+      "strand": "Indigenous and Contemporary Governance in Ghana",
+      "difficulty": "Medium",
+      "question": "A local authority selects a contractor. Which action best lets residents understand why that contractor was chosen?",
+      "option_a": "Publish the selection criteria and explain how the winning bid met them.",
+      "option_b": "Publish only the completion date of the project.",
+      "option_c": "Release the winning company’s name but withhold the criteria and reasons.",
+      "option_d": "Invite residents to a meeting after the work is finished without discussing the selection.",
+      "answer_index": 0,
+      "explanation": "Transparency means making relevant information and reasons accessible. Publishing the standards and how they were applied lets residents follow the decision, rather than just learn its outcome."
+    },
+    "reason": [
+      "government-purpose-written-depth"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=46"
+    ]
+  },
+  {
+    "id": 36944962,
+    "before": "242b89ecfc0e9483db566bfba7a277720f8504e027cd0437a5d1527d276c32e6",
+    "after": "7d4c4ab98b4e2d8b618624c73c44e6df5046f0ab4f89948b61c85597870ea681",
+    "set": {
+      "topic": "Citizenship and Rights",
+      "sub_topic": "Protection of personal liberty on arrest",
+      "strand": "Citizenship and Rights",
+      "difficulty": "Medium",
+      "question": "Under Article 14(2) of Ghana’s Constitution, what must a person be told when arrested?",
+      "option_a": "Only the place where they will be held",
+      "option_b": "Only the date of a possible trial",
+      "option_c": "The reasons only after the case has been decided",
+      "option_d": "Immediately, in a language they understand, the reasons for the arrest and their right to a lawyer of their choice",
+      "answer_index": 3,
+      "explanation": "Article 14(2) requires immediate information about the reasons and the right to a lawyer of the person’s choice. The information must be in a language the person understands."
+    },
+    "reason": [
+      "government-purpose-written-depth"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=44",
+      "https://judicial.gov.gh/index.php/fundamental-human-rights-and-freedom"
+    ]
+  },
+  {
+    "id": 36945046,
+    "before": "784952c0f7127630e69de0cb9802b8f7f481dfae93653203cbae0c24717b96c1",
+    "after": "21350c02db3cd5ec95fce588de6319a07791e3f3e37b781b8c58b6869b80d834",
+    "set": {
+      "topic": "State and Non-State Actors in Ghana",
+      "sub_topic": "Digital participation and e-governance",
+      "strand": "State and Non-State Actors in Ghana",
+      "difficulty": "Medium",
+      "question": "A public agency already lets people download forms online. Which new feature would most directly add digital participation in decision-making rather than simply another online service?",
+      "option_a": "A faster download link for the same forms",
+      "option_b": "A public consultation tool where people can comment on draft rules and see the agency’s response",
+      "option_c": "An online payment button for an existing fee",
+      "option_d": "A larger archive of forms with no way to comment on proposals",
+      "answer_index": 1,
+      "explanation": "Digital public services make transactions and information accessible. The consultation tool goes further by letting people take part in decisions and see how the public body responds."
+    },
+    "reason": [
+      "government-purpose-written-depth"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=54",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/06/TM-GOVERNMENT-FOR-SHS-YEAR-2_online.pdf#page=84"
+    ]
+  },
+  {
+    "id": 36944898,
+    "before": "a2cdd9b2ea902f1072c5c7eff4648708a06fda2a3afc63defeaf84fb164495ae",
+    "after": "8b2842835d4ba00a56939c857112795109bfccaf7569db51a51fa6a127cc6397",
+    "set": {
+      "topic": "Ghana in the Community of Nations",
+      "sub_topic": "ECOWAS and regional economic integration",
+      "strand": "Ghana in the Community of Nations",
+      "difficulty": "Medium",
+      "question": "Ghana and other West African states agree to reduce barriers that make cross-border trade between them harder. Which objective of ECOWAS does that agreement most directly advance?",
+      "option_a": "A single worldwide electoral authority",
+      "option_b": "The separation of powers within Ghana",
+      "option_c": "The administration of municipal public services",
+      "option_d": "Regional economic cooperation and integration",
+      "answer_index": 3,
+      "explanation": "Reducing obstacles to trade between West African countries advances regional economic cooperation and integration. It does not create a worldwide electoral authority or change the division of domestic government powers."
+    },
+    "reason": [
+      "government-purpose-written-depth"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=75",
+      "https://www.ecowas.int/wp-content/uploads/2022/08/Revised-treaty.pdf#page=10"
+    ]
+  },
+  {
+    "id": 36945140,
+    "before": "b79289cf4936edd6c77a03a71bc310faea4f0acc4494af88ac3959db67345035",
+    "after": "05b5f9e2bb22a6085a15b45e2d2bc71f4c2a18646262f4a46d185f4f73989fed",
+    "set": {
+      "topic": "State and Non-State Actors in Ghana",
+      "sub_topic": "National character of political parties",
+      "strand": "State and Non-State Actors in Ghana",
+      "difficulty": "Medium",
+      "question": "Which membership rule best reflects the national character required of political parties by Article 55(4) of Ghana’s Constitution?",
+      "option_a": "Eligible citizens may join regardless of their region or ethnic or religious background.",
+      "option_b": "Membership is restricted to people born in a single region.",
+      "option_c": "Membership is restricted to people who belong to one religion.",
+      "option_d": "A member loses eligibility on moving from one region to another.",
+      "answer_index": 0,
+      "explanation": "Article 55(4) requires political parties to have a national character and bars membership rules based on ethnic, religious, regional or other sectional divisions."
+    },
+    "reason": [
+      "government-purpose-written-depth"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=72",
+      "https://judicial.gov.gh/jsweb/index.php/jsg-services/libraryservices/statute-on-elections/395-political-parties"
+    ]
+  },
+  {
+    "id": 36945151,
+    "before": "18117be394f7a0dd05488a0afbcccdce4d1c085a4b70d92b84ff55f64e2d95c1",
+    "after": "4796312e2c96773ce3e2672b6cfdb001b02ca750b70290cc4a1f6054ffd1f1a5",
+    "set": {
+      "topic": "State and Non-State Actors in Ghana",
+      "sub_topic": "Secret ballot and voter independence",
+      "strand": "State and Non-State Actors in Ghana",
+      "difficulty": "Medium",
+      "question": "Some voters fear being pressured if others learn how they voted. Which feature of Ghana’s public elections directly protects their choice from being seen when they cast a vote?",
+      "option_a": "A public queue outside the polling station",
+      "option_b": "Voting by secret ballot",
+      "option_c": "Publishing candidate names before polling",
+      "option_d": "Announcing the totals after votes are counted",
+      "answer_index": 1,
+      "explanation": "Article 49(1) provides for a secret ballot in public elections and referendums. Voters can cast an individual choice without making it public. Publishing results totals serves a different purpose."
+    },
+    "reason": [
+      "government-purpose-written-depth"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=72",
+      "https://judicial.gov.gh/jsweb/jsfiles/election_manual.pdf#page=96"
+    ]
+  },
+  {
+    "id": 36944630,
+    "before": "3b5cf447dc26e79c7a0753aac9dc0ce5c7beed7b2ef9f0845c286c4be0d2d5e1",
+    "after": "e39bdf87c9c43fb1166ae59a46a44c94ee93a5828462bdfd51545860b70f5a8a",
+    "set": {
+      "question": "One heading is formatted correctly. Which Word tool copies its appearance to another heading without replacing the second heading’s words?",
+      "topic": "Word Processing",
+      "sub_topic": "Format Painter",
+      "strand": "ICTs in the Society",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "Format Painter copies formatting such as font size and bold without replacing the selected text.",
+      "option_a": "Find and Replace",
+      "option_b": "Format Painter",
+      "option_c": "Insert Table",
+      "option_d": "Spell Check"
+    },
+    "reason": [
+      "followon-computing-after1409-s1-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=28"
+    ]
+  },
+  {
+    "id": 36944632,
+    "before": "afb9f9c8528e738c6f98b1c786d0310519add51ba0e0eaa9aa44abd765a42240",
+    "after": "07ded6717e85de6fcb8e7ec739b79c9159973d5d36dd2f129298ce7bb733ea1f",
+    "set": {
+      "question": "A spelling checker flags the correctly spelled name of a local town. What should an editor do?",
+      "topic": "Word Processing",
+      "sub_topic": "Reviewing Spelling Suggestions",
+      "strand": "ICTs in the Society",
+      "difficulty": "Medium",
+      "answer_index": 2,
+      "explanation": "A spelling checker may not recognize a valid place name. The editor should verify the name rather than accepting an automatic change.",
+      "option_a": "Accept the first suggested spelling automatically",
+      "option_b": "Remove the town name from the document",
+      "option_c": "Check the spelling against a reliable source and keep it if correct",
+      "option_d": "Replace the name with any unflagged word"
+    },
+    "reason": [
+      "followon-computing-after1409-s1-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=28"
+    ]
+  },
+  {
+    "id": 36944633,
+    "before": "03d1b08bd49bc9ae8287a66f8ded8e5f5a43f277cb7e56163d704071b5206f8f",
+    "after": "539a4fd37f293a9415f48554051d313e972c6a692379099eac6d467be7944db5",
+    "set": {
+      "question": "A wide table in a Word document needs a page that is wider than it is tall. Which page orientation provides that shape?",
+      "topic": "Word Processing",
+      "sub_topic": "Landscape Page Orientation",
+      "strand": "ICTs in the Society",
+      "difficulty": "Easy",
+      "answer_index": 1,
+      "explanation": "Landscape orientation makes the page wider than it is tall. Portrait is taller than it is wide; alignment and line spacing do not change the page orientation.",
+      "option_a": "Portrait",
+      "option_b": "Landscape",
+      "option_c": "Justified",
+      "option_d": "Double-spaced"
+    },
+    "reason": [
+      "followon-computing-after1409-s1-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=29",
+      "https://support.microsoft.com/en-us/word/print-with-landscape-orientation-in-word"
+    ]
+  },
+  {
+    "id": 36944634,
+    "before": "88c0614b5d196e4a1ccec517d763ae73ea4486a90c879530ad62fb1a2dc32ebe",
+    "after": "d7019b20e67b9af1b6d8da5e3d64ea57b9e534e62f1edb70b907d0af761ff2d3",
+    "set": {
+      "question": "A six-page report is finished, but only pages 2 and 3 are needed on paper. Which print setting avoids printing the other pages?",
+      "topic": "Word Processing",
+      "sub_topic": "Printing Selected Pages",
+      "strand": "ICTs in the Society",
+      "difficulty": "Easy",
+      "answer_index": 3,
+      "explanation": "A page range tells the program which pages to print. The number of copies controls how many times the chosen pages are printed.",
+      "option_a": "Print all pages",
+      "option_b": "Print only the last page",
+      "option_c": "Set the number of copies to two",
+      "option_d": "Set the page range to 2–3 before printing"
+    },
+    "reason": [
+      "followon-computing-after1409-s1-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=29"
+    ]
+  },
+  {
+    "id": 36944636,
+    "before": "f6c4696963e45716a098c1e6f16322ebf80918ded7c885febee3a30d4c45287e",
+    "after": "f3d73def0f1877380656ecc30c3f23f9f8ea2f11d5525ceb44138702dae7d093",
+    "set": {
+      "question": "A school wants one computer to provide shared files to several computers on its network. What role would the file-providing computer perform?",
+      "topic": "Digital Devices",
+      "sub_topic": "Server and Client Roles",
+      "strand": "ICTs in the Society",
+      "difficulty": "Medium",
+      "answer_index": 0,
+      "explanation": "The computer provides the shared files, so it is the server. The client requests them, and a switch or access point passes network traffic rather than hosting the files.",
+      "option_a": "A server",
+      "option_b": "A client requesting the files",
+      "option_c": "A network switch forwarding the traffic",
+      "option_d": "A wireless access point linking devices"
+    },
+    "reason": [
+      "followon-computing-after1409-s1-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=34"
+    ]
+  },
+  {
+    "id": 36944637,
+    "before": "59bfd0bd3a929092bd9ea859b9e71cf085e36ab97ac16304cada3fe3ea47873c",
+    "after": "1bc155e14003694c6fe95edb0a1a41ea99d650e7e077c25b8522c86c9bae5c28",
+    "set": {
+      "question": "Which device is designed to be worn while counting the wearer’s own steps?",
+      "topic": "Digital Devices",
+      "sub_topic": "Wearable Devices",
+      "strand": "ICTs in the Society",
+      "difficulty": "Easy",
+      "answer_index": 2,
+      "explanation": "A fitness tracker is designed to be worn while measuring activity such as step count. The other devices are designed for photography, media playback or controlling a game.",
+      "option_a": "A digital camera",
+      "option_b": "A portable media player",
+      "option_c": "A fitness tracker",
+      "option_d": "A game controller"
+    },
+    "reason": [
+      "followon-computing-after1409-s1-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=34"
+    ]
+  },
+  {
+    "id": 36944638,
+    "before": "faf4ccd8efd6326c67287ccfdcd8db31c5b3d90a5b25c53aacdf0121846bdb31",
+    "after": "3e613289d3ff17367e0b4668bbc39f9a06cf0a04366836bbec1b7d9fb52f1013",
+    "set": {
+      "question": "Computers in a network diagram connect to one shared main cable. There is no central switch and the cable does not form a loop. Which topology does the diagram show?",
+      "topic": "Networking",
+      "sub_topic": "Bus Topology",
+      "strand": "Network Systems for Transmitting Information",
+      "difficulty": "Medium",
+      "answer_index": 3,
+      "explanation": "A bus topology has a shared backbone cable. A star uses a central device, a ring forms a loop and a full mesh links each device to all the others.",
+      "option_a": "Star",
+      "option_b": "Ring",
+      "option_c": "Full mesh",
+      "option_d": "Bus"
+    },
+    "reason": [
+      "followon-computing-after1409-s1-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=41"
+    ]
+  },
+  {
+    "id": 36944639,
+    "before": "bcff2cfebdd649e70bb9d21d1cc2f3d21501dd3a31693a66e0f8ff6683e1d0ce",
+    "after": "2d5e9fb4c3569dd69543705242e0a237fb2b9af2b417622a00006e6a96637566",
+    "set": {
+      "question": "Which transmission medium sends data as pulses of light through thin strands?",
+      "topic": "Networking",
+      "sub_topic": "Optical Fibre",
+      "strand": "Network Systems for Transmitting Information",
+      "difficulty": "Easy",
+      "answer_index": 0,
+      "explanation": "Optical fibre guides light pulses along thin strands. The copper options carry electrical signals and Bluetooth uses radio waves.",
+      "option_a": "Optical fibre",
+      "option_b": "Copper twisted pair",
+      "option_c": "Bluetooth radio",
+      "option_d": "Copper coaxial cable"
+    },
+    "reason": [
+      "followon-computing-after1409-s1-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=41"
+    ]
+  },
+  {
+    "id": 36944640,
+    "before": "c63bef0e4c682ffdaa4a8028a11c0dc4809b8ec75c6a8ad05b26167ade584d0a",
+    "after": "0db9d1b124dc97b368d1b43d160d2346f9e56f7420ada69c57e1788dd9e76dee",
+    "set": {
+      "question": "A network cable lies across the walkway between desks in a school computer room. What is the most immediate safety risk?",
+      "topic": "Computer Safety",
+      "sub_topic": "Trip Hazards",
+      "strand": "Network Systems for Transmitting Information",
+      "difficulty": "Easy",
+      "answer_index": 1,
+      "explanation": "A loose cable across a walkway can catch someone’s foot and cause a fall. The other choices are not physical hazards caused by that cable position.",
+      "option_a": "The monitor may display a smaller picture",
+      "option_b": "Someone may trip and fall",
+      "option_c": "An email may go to the wrong person",
+      "option_d": "The keyboard may type in the wrong language"
+    },
+    "reason": [
+      "followon-computing-after1409-s1-round-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=45"
+    ]
+  },
+  {
+    "id": 36944179,
+    "before": "705754865b7db154befe286e647c9c0dbb13e6ad44b5d5899efc73fbd510aed8",
+    "after": "bd4ade525ecf4cf99dfb1eb5dae010e8a31767fad7e643be60d2d73b50d300d6",
+    "set": {
+      "strand": "Mechanics and Matter",
+      "topic": "Buoyancy",
+      "sub_topic": "Forces on a Floating Object",
+      "question": "A block floats motionless on water. Its weight is 4 N. What upward force does the water exert on it?",
+      "option_a": "0 N",
+      "option_b": "2 N",
+      "option_c": "4 N",
+      "option_d": "8 N",
+      "explanation": "The floating block is at rest, so the upward force balances its weight. The water exerts an upward force of 4 N.",
+      "answer_index": 2
+    },
+    "reason": [
+      "private-after1409-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=90"
+    ]
+  },
+  {
+    "id": 36944233,
+    "before": "2557807ff69d8cd4f7b5b3b79c83cb52cf66bf75090ed33f5efbb6269506c333",
+    "after": "928abec01ea05bfd4b98479f0407f02784a52d560d4d0754f1b37c74f4d4852c",
+    "set": {
+      "strand": "Mechanics and Matter",
+      "topic": "Elasticity",
+      "sub_topic": "Elastic and Plastic Deformation",
+      "question": "A strip is bent, then released. It stays bent rather than returning to its original shape. What kind of deformation did it undergo?",
+      "option_a": "Elastic deformation",
+      "option_b": "Plastic deformation",
+      "option_c": "Thermal expansion",
+      "option_d": "Rigid-body rotation",
+      "explanation": "Plastic deformation leaves a change in shape after the force is removed. Elastic deformation reverses when the force is removed."
+    },
+    "reason": [
+      "private-after1409-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=96"
+    ]
+  },
+  {
+    "id": 36944396,
+    "before": "97d8503c5430b98787a8bba2f254bc4e2bbf615c357aec883b55b9ebc0510e10",
+    "after": "0f48c57083b95642b12513f412e941fb3fb8b054fb9c97591990a146b88c2212",
+    "set": {
+      "strand": "Energy",
+      "topic": "Waves and Sound",
+      "sub_topic": "Distance from Echo Time",
+      "question": "A sound travels to a flat wall and returns as an echo in 0.40 s. The speed of sound is 340 m/s. How far away is the wall?",
+      "option_a": "34 m",
+      "option_b": "51 m",
+      "option_c": "68 m",
+      "option_d": "136 m",
+      "explanation": "The sound travels 340 × 0.40 = 136 m in total. That is the distance to the wall and back, so the wall is 68 m away.",
+      "answer_index": 2
+    },
+    "reason": [
+      "private-after1409-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=116"
+    ]
+  },
+  {
+    "id": 36944407,
+    "before": "b1d383c592717285ae08843f44ff9fc881b1bb5d5a70626083b822fa27ab37a3",
+    "after": "eae3e40708b854be4afcf03bcb32c3f0d47a678219a4ecc986f059764ee43a0f",
+    "set": {
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "topic": "Capacitance",
+      "sub_topic": "Identical Capacitors in Series",
+      "question": "Two ideal 6 µF capacitors are connected in series in a circuit model. What is their combined capacitance?",
+      "option_a": "1.5 µF",
+      "option_b": "3 µF",
+      "option_c": "6 µF",
+      "option_d": "12 µF",
+      "explanation": "In series, the reciprocal of the combined capacitance is 1/6 + 1/6 = 1/3 per µF. The combined capacitance is 3 µF.",
+      "answer_index": 1
+    },
+    "reason": [
+      "private-after1409-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=122"
+    ]
+  },
+  {
+    "id": 36944238,
+    "before": "5ddc8183c4a85ff1bc5b6689ad58b1d03f73e1af38d619c4d3aefa579b7e9351",
+    "after": "8ef00a08bc3d93bfc09e2a12d95c6c1b5652116c08696eccd212b13d13c33643",
+    "set": {
+      "strand": "Energy",
+      "topic": "Geometrical Optics",
+      "sub_topic": "Magnifier Image Inside Focal Length",
+      "question": "An object is placed between a thin converging lens and its focal point. What kind of image does the lens form?",
+      "option_a": "Virtual, upright and enlarged",
+      "option_b": "Real, inverted and enlarged",
+      "option_c": "Virtual, inverted and reduced",
+      "option_d": "Real, upright and reduced",
+      "explanation": "An object nearer a converging lens than its focal point produces a virtual, upright, enlarged image on the object side.",
+      "answer_index": 0
+    },
+    "reason": [
+      "private-after1409-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=169"
+    ]
+  },
+  {
+    "id": 36944426,
+    "before": "eb01c7a7139bf3307542e5f814400bee82da2528d2008d2bffc4d9d686ce9fe7",
+    "after": "8dca77ac727ad6d3f583513613c2424f28c066d417778935b312d9ad9eb26c0e",
+    "set": {
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "topic": "Direct Current",
+      "sub_topic": "Resistance from a Voltage–Current Graph",
+      "difficulty": "Medium",
+      "question": "The graph of voltage against current for an ohmic resistor passes through the origin. At 0.30 A the voltage is 1.8 V. What is the resistance?",
+      "option_a": "0.17 Ω",
+      "option_b": "0.54 Ω",
+      "option_c": "6.0 Ω",
+      "option_d": "18 Ω",
+      "explanation": "For voltage on the vertical axis and current on the horizontal axis, the slope is V/I. Here 1.8 ÷ 0.30 = 6.0 Ω."
+    },
+    "reason": [
+      "private-after1409-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=175"
+    ]
+  },
+  {
+    "id": 36944821,
+    "before": "f1c48824fa6f76c17a23012c0872c1698018edd2ca61de2dc74778a998dc992e",
+    "after": "a2d1b162b6e08f8a6ca5134634a4a4a76d887e413cc8306254e466e9aee8fcdf",
+    "set": {
+      "strand": "Mechanics and Matter",
+      "topic": "Oscillations",
+      "sub_topic": "Kinetic Energy at Equilibrium in SHM",
+      "difficulty": "Medium",
+      "question": "A mass on a horizontal spring oscillates without damping. As it passes through its equilibrium position, what is true of its kinetic energy?",
+      "option_a": "It is zero.",
+      "option_b": "It is at its maximum.",
+      "option_c": "It is at its minimum but greater than zero.",
+      "option_d": "It is half its maximum value.",
+      "explanation": "The mass moves fastest through equilibrium. Kinetic energy is greatest where speed is greatest."
+    },
+    "reason": [
+      "private-after1409-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=159"
+    ]
+  },
+  {
+    "id": 36945071,
+    "before": "27796cd525fc7c59e098d70b2bb3e8493dec806d88f09bd516866110ba75cf3b",
+    "after": "d3ecee91f3dc4d3fb83b2f03c98b091cc79df6e5f9a02d0952a14139b40e339d",
+    "set": {
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "topic": "Direct Current",
+      "sub_topic": "Current Conservation at a Junction",
+      "question": "In a classroom circuit model, 0.90 A enters a junction. One outgoing branch carries 0.35 A and the other branch is the only other path. What current leaves through that other branch?",
+      "option_a": "0.30 A",
+      "option_b": "0.35 A",
+      "option_c": "0.90 A",
+      "option_d": "0.55 A",
+      "explanation": "Current entering the junction equals the sum of currents leaving it. The other outgoing current is 0.90 − 0.35 = 0.55 A.",
+      "answer_index": 3
+    },
+    "reason": [
+      "private-after1409-physics-exact-same-year"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=177"
+    ]
+  },
+  {
+    "id": 34313091,
+    "before": "36a58a83e15906f8bc635eaf69e6864d83fda331205a08d95642f425d10a9679",
+    "after": "c32b109b0d55a917b74d9bdd9e706707d95f33cab78a0e03ed4316b73e479e63",
+    "set": {
+      "sub_topic": "Everyday devices: Identifying a lamp by its useful light output",
+      "strand": "Forces and Energy",
+      "image_url": null,
+      "question_type": "mcq"
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=64"
+    ],
+    "indicator": "B7.4.1.1.2"
+  },
+  {
+    "id": 148,
+    "before": "4f34ada07e12c373db64008354d5ce723d244fbfac44c51e6b269806beec7440",
+    "after": "4d0bc905a1f7dd340a8d1fd197e2d145c51b93c6d3d7dfd0270b281a136e1da0",
+    "set": {
+      "topic": "EARTH SCIENCE",
+      "sub_topic": "Carbon cycle: Carbon dioxide returned by animal respiration",
+      "difficulty": "Medium",
+      "question": "In a carbon-cycle diagram, an arrow leads from a living goat to carbon dioxide in the air. Which process belongs on that arrow?",
+      "option_a": "Photosynthesis",
+      "option_b": "Feeding",
+      "option_c": "Respiration",
+      "option_d": "Seed germination",
+      "answer_index": 2,
+      "explanation": "As the goat respires, its cells break down food molecules and produce carbon dioxide. The goat breathes out carbon dioxide, returning carbon to the air."
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=94"
+    ],
+    "indicator": "B8.2.1.1.1"
+  },
+  {
+    "id": 149,
+    "before": "3686741c7c8e6d020345fb98fcff98844707c134ae1d269449c85e184a272ca2",
+    "after": "de04377fe8c8ec2744300c421b131a18e9304454962dd66a33f588fc95ed7892",
+    "set": {
+      "topic": "EARTH SCIENCE",
+      "sub_topic": "Carbon cycle: Fallen-leaf carbon entering decomposers",
+      "difficulty": "Medium",
+      "question": "Dry leaves fall to the ground. A carbon-cycle diagram shows an arrow from the dead leaves to fungi feeding on them. What does that arrow show?",
+      "option_a": "Carbon compounds moving from dead leaves into decomposers",
+      "option_b": "Atmospheric carbon dioxide entering green leaves",
+      "option_c": "Carbon from living roots moving into leaves",
+      "option_d": "Carbon dioxide leaving an animal when it breathes out",
+      "answer_index": 0,
+      "explanation": "Fungi can decompose dead leaves and use some of the organic carbon in the leaf material for growth. The arrow from the dead leaves to the fungi shows that transfer."
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=94"
+    ],
+    "indicator": "B8.2.1.1.1"
+  },
+  {
+    "id": 153,
+    "before": "ca4db48a6adeffc672bc3687aef03a7f82afd374b992bccc420f1784bea4bb2f",
+    "after": "ca64426c32f43339239cdb4bf164d8e96fc67ad1f5794b976607db1e535d0bb8",
+    "set": {
+      "sub_topic": "Magnetic force: Why a compass needle turns toward an adjacent magnet",
+      "question": "On a desk, a compass points roughly north. A pupil holds a bar magnet nearby without touching the compass, and the needle turns. What best explains the change?",
+      "option_a": "The magnet heats the compass needle",
+      "option_b": "Air from the magnet pushes the needle",
+      "option_c": "The compass needle becomes heavier on one side",
+      "option_d": "The nearby magnet changes the magnetic field at the compass",
+      "answer_index": 3,
+      "explanation": "A compass needle is itself a small magnet. It turns to line up with the magnetic field at its position, which is changed by the nearby bar magnet."
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=111"
+    ],
+    "indicator": "B8.4.4.1.1"
+  },
+  {
+    "id": 154,
+    "before": "96ea19ffe2dd370f81055eabbf11f3992b06187056e9b11d5f0fdff932418666",
+    "after": "4120cdf19d95ee9cf51a738d4a0580185d174b9f6b8758470f208937358f0d53",
+    "set": {
+      "sub_topic": "Complex machines: Recognising a wheel and axle on a bicycle",
+      "question": "A bicycle combines several simple machines. If the bicycle frame and gears are left out, which simple machine is represented by one wheel and its central rod?",
+      "option_a": "Pulley",
+      "option_b": "Wheel and axle",
+      "option_c": "Wedge",
+      "option_d": "Inclined plane",
+      "explanation": "The large round wheel and the central axle together illustrate a wheel-and-axle arrangement. The wheel rotates about that central axle."
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=112"
+    ],
+    "indicator": "B8.4.4.2.1"
+  },
+  {
+    "id": 155,
+    "before": "0c169dbaf931209d74547695bbb75d09cce13da2035adb5ca22861dfc70dbd41",
+    "after": "70445fcfa4eb1fc9b281bd5a3e56339693eb276de177f4266a506de6115b46df",
+    "set": {
+      "topic": "ECOSYSTEM",
+      "sub_topic": "Feeding relationships: Identifying a secondary consumer",
+      "strand": "Systems",
+      "question": "A food chain in a garden is cabbage → caterpillar → lizard → hawk. Which organism is the secondary consumer in this chain?",
+      "option_a": "Cabbage",
+      "option_b": "Caterpillar",
+      "option_c": "Lizard",
+      "option_d": "Hawk",
+      "answer_index": 2,
+      "explanation": "The caterpillar is the primary consumer because it eats the producer, cabbage. The lizard eats the caterpillar, making the lizard the secondary consumer in this chain."
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=104"
+    ],
+    "indicator": "B8.3.3.1.1"
+  },
+  {
+    "id": 613,
+    "before": "c57133a3f8d86dd359c71919a80b8be57e5d2002297a9485c3f1dba9cd040a73",
+    "after": "1fc88dd05840ef468d350e0eb7920be7b4caefc5531e26dafe844d700196307d",
+    "set": {
+      "sub_topic": "Food-chain interdependence: Predicting the effect of a producer decline",
+      "strand": "Systems",
+      "difficulty": "Medium",
+      "image_url": null,
+      "question_type": "mcq",
+      "question": "A pond food chain is algae → water fleas → small fish. The algae sharply decline, and the water fleas have no other food source. What is the most likely effect on the fish after the water-flea population falls?",
+      "option_a": "More fish can survive because the water fleas have less competition",
+      "option_b": "The fish start replacing the algae as producers",
+      "option_c": "The fish have less of their usual food",
+      "option_d": "The fish have more of their usual food because the water fleas are easier to see",
+      "answer_index": 2,
+      "explanation": "The water fleas depend on algae in this chain. When the water fleas become less abundant, the small fish that feed on them have less of their usual food."
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=141"
+    ],
+    "indicator": "B9.3.3.1.1"
+  },
+  {
+    "id": 182,
+    "before": "a74f1ae3f693ac0427f307c1ebc4730ec37bca842c3f102c94096f5757a1e5bf",
+    "after": "32aea30878aa31c90012780243e49fd7f9182f93ce643fe0e4a7a53c08272b46",
+    "set": {
+      "topic": "SOURCES AND FORMS OF ENERGY",
+      "sub_topic": "Shadows: Why a penumbra is partly lit",
+      "strand": "Forces and Energy",
+      "difficulty": "Medium",
+      "question": "A wide lamp shines on an opaque disk. A spot on a screen behind the disk receives light from only part of the lamp. Which part of the shadow is that spot in?",
+      "option_a": "The penumbra",
+      "option_b": "The umbra",
+      "option_c": "A fully lit area outside the shadow",
+      "option_d": "The surface of the lamp",
+      "answer_index": 0,
+      "explanation": "In the penumbra, the disk blocks some of the light source, but light from another part reaches the spot. In the umbra, the disk blocks the entire source from view."
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=145"
+    ],
+    "indicator": "B9.4.1.2.3"
+  },
+  {
+    "id": 183,
+    "before": "e4ed65011c9ae059c7e661e05d54213f80f96f41138448841f58f1f236a35e5a",
+    "after": "27c7f63ef693a24972b1440e3a4b8f8ffa0f1bcd6cf0036d07471f264aaf006f",
+    "set": {
+      "topic": "ENERGY",
+      "sub_topic": "Electrical energy use: Multiplying kilowatts by hours",
+      "strand": "Forces and Energy",
+      "question": "A school appliance draws 0.5 kW continuously for 4 hours. How much electrical energy does it use?",
+      "option_a": "0.125 kWh",
+      "option_b": "0.5 kWh",
+      "option_c": "4.5 kWh",
+      "option_d": "2 kWh",
+      "answer_index": 3,
+      "explanation": "Electrical energy used equals power multiplied by time. The appliance uses 0.5 kW × 4 h = 2 kWh."
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=144"
+    ],
+    "indicator": "B9.4.1.2.1"
+  },
+  {
+    "id": 184,
+    "before": "73bb7a2d32a905055b08165aa0d39517148932237fe67e031c7af85737a62fa4",
+    "after": "195f9984153bb71c2903d5b9bf21b976b1274aeb3409722e09e226a89f9876b5",
+    "set": {
+      "topic": "FORCE AND MOTION",
+      "sub_topic": "Newton’s third law: Water pushes a swimmer forward",
+      "strand": "Forces and Energy",
+      "difficulty": "Medium",
+      "question": "A swimmer pushes water backwards with a hand. What is the matching force in Newton’s third-law pair?",
+      "option_a": "The swimmer’s weight pulling down on the water",
+      "option_b": "The water pushing forwards on the swimmer’s hand",
+      "option_c": "The swimmer’s other hand pulling water forward",
+      "option_d": "The water pushing backwards on the swimmer’s hand",
+      "explanation": "The hand pushes the water backwards, and the water pushes the hand forwards with an equal force. The forces point in opposite directions and act on different objects."
+    },
+    "reason": [
+      "science-after1409-depth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=148"
+    ],
+    "indicator": "B9.4.4.2.1"
   }
 ]

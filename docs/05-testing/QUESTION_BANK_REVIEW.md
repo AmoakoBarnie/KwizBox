@@ -368,3 +368,25 @@ items for two 12-question rounds. The 18 new historical grade overlays are
 same-year source-bound records reviewed individually; original database rows
 are not rewritten. The editorial-only workflow tracks 2,280 raw draft edits
 that are not applied during deployment.
+
+
+## Continued subject breadth
+
+This additive 60-question candidate brings the bank to 1,469 and preserves the
+1,409 existing reviewed items exactly. SHS2 Government, SHS3 English and SHS1
+ICT now have 24 distinct items each. Six same-year Government mappings are
+bound to their historical source identities; the raw database is not moved or
+patched. The reviewed editorial-only manifest now records 2,334 draft edits.
+
+
+New reviewed questions are available for ordinary practice and friend games
+on release. The day’s scored daily quiz does not change halfway through the
+UTC day: the 60 additions join the daily pool on 2026-12-17 UTC. Withdrawal of
+invalid items is still immediate. Existing attempts and offline packs retain
+their original reviewed contents.
+
+The container build pins the four exact base/frontend manifests from the
+previous verified release (CI run 49893689887), using their public cached
+copies on Google Artifact Registry. The Dockerfile parser, Node, Rust and
+Debian image identities are unchanged; the build no longer depends on
+Docker Hub's token service being available.
