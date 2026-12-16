@@ -357,3 +357,14 @@ distinct 12-question quizzes. Seven French learner items map individually
 verified literal SHS year labels to the same canonical school years; their raw
 records are not changed. The revised editorial-only manifest describes 2,266
 draft edits and is not applied to a live database.
+
+
+## Further vetted additions
+
+This additive cohort brings the compiled catalogue to 1,409. All 1,377
+prior exact vetted payloads stay unchanged. B9 Mathematics, SHS1 Chemistry,
+SHS2 Economics, SHS2 Geography and SHS2 French now each have enough distinct
+items for two 12-question rounds. The 18 new historical grade overlays are
+same-year source-bound records reviewed individually; original database rows
+are not rewritten. The editorial-only workflow tracks 2,280 raw draft edits
+that are not applied during deployment.

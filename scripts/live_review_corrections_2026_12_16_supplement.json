@@ -27840,5 +27840,322 @@
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=188",
       "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
     ]
+  },
+  {
+    "id": 36944464,
+    "before": "5e6efa683a8db093307792f6006eb4abd15b62c61cf38b03016f65fd9927831d",
+    "after": "9c9e0d8ddf7ec86e1993e79b19d09c834091334acdff7d6dea4490b0a2349a73",
+    "set": {
+      "strand": "Chemistry of Carbon Compounds",
+      "topic": "Hydrocarbons",
+      "sub_topic": "First Member of the Alkane Series"
+    },
+    "reason": [
+      "private-after1377-intro-chemistry"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=60"
+    ]
+  },
+  {
+    "id": 36944473,
+    "before": "383422d5e4ea28d43a8d522e8e0b799a79bea3d505a04d9d50ae600d7df6694f",
+    "after": "c720430608b1e5649d9fb0ca3aad6b5e9a0124f54f9b7ea75a36d80a93345be3",
+    "set": {
+      "strand": "Systematic Chemistry of the Elements",
+      "topic": "Chemical Bonding",
+      "sub_topic": "Metallic Bonding and Delocalised Electrons",
+      "question": "Which description best represents bonding within a solid metal?",
+      "option_a": "Separate molecules held together by weak attractions",
+      "option_b": "A lattice of positive metal ions held together by delocalised electrons",
+      "option_c": "Alternating positive metal ions and negative non-metal ions",
+      "option_d": "Pairs of metal atoms held together by shared protons",
+      "explanation": "In a solid metal, delocalised electrons are spread throughout the lattice. Their attraction to positive metal ions holds the metal together."
+    },
+    "reason": [
+      "private-after1377-intro-chemistry"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=53"
+    ]
+  },
+  {
+    "id": 36944835,
+    "before": "77b8dbbbed9bde9d1fa5cde0378bdcd44973c273be280dc3e98209043ee1854b",
+    "after": "70f47bad7efef3f457695d81ee6c89e60452ee1efdc329cc521050cb4dfd8973",
+    "set": {
+      "strand": "Physical Chemistry",
+      "topic": "Atomic Structure",
+      "sub_topic": "Relative Atomic Mass from Isotopes",
+      "difficulty": "Medium",
+      "question": "Use simplified relative isotope masses. A carbon sample is 99% carbon-12 (mass 12) and 1% carbon-13 (mass 13). What is its relative atomic mass?",
+      "option_a": "12.00",
+      "option_b": "12.01",
+      "option_c": "12.50",
+      "option_d": "13.00",
+      "explanation": "Use the isotope abundances as weights: (0.99 × 12) + (0.01 × 13) = 12.01. Relative atomic mass is a weighted average, not the mass number of one atom."
+    },
+    "reason": [
+      "private-after1377-intro-chemistry"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=33"
+    ]
+  },
+  {
+    "id": 36944422,
+    "before": "50952bf306f0b9ea422edbf71a4ed60cdcafd3ab355bfcede4f4e67b76afe298",
+    "after": "2e37e4958effe24c44e06d21bbbbb971c8460ff55015357287bb1b2444be9adc",
+    "set": {
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "topic": "Electronics",
+      "sub_topic": "Ideal Diode in Rectification",
+      "difficulty": "Easy",
+      "question": "In a simple half-wave rectifier model, what does its ideal diode do when it is reverse-biased?",
+      "option_a": "It conducts as easily as when forward-biased.",
+      "option_b": "It blocks current.",
+      "option_c": "It doubles the current.",
+      "option_d": "It changes alternating voltage into a constant voltage by itself.",
+      "explanation": "An ideal diode conducts when forward-biased and blocks current when reverse-biased. This lets a half-wave rectifier pass one half of the input waveform."
+    },
+    "reason": [
+      "private-after1377-intro-chemistry"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=195"
+    ]
+  },
+  {
+    "id": 36944424,
+    "before": "e27e092a89b035476b6f6ad2f2916ce687293a8f721b10e1c1b2e73ecb96ed03",
+    "after": "1ca65c292714947e94216fd42e2c3310a11c2a89eac92e45d5119dfc6aed9379",
+    "set": {
+      "strand": "Mechanics and Matter",
+      "topic": "Momentum",
+      "sub_topic": "Inelastic Collision with Objects Joining",
+      "question": "A 2 kg cart travelling at 3 m/s sticks to a stationary 1 kg cart. With negligible external horizontal force, what is their common speed immediately after impact?",
+      "option_a": "2 m/s",
+      "option_b": "1 m/s",
+      "option_c": "3 m/s",
+      "option_d": "6 m/s",
+      "explanation": "Total momentum before impact is 2 × 3 = 6 kg·m/s. The joined carts have a total mass of 3 kg, so their common speed is 6 ÷ 3 = 2 m/s."
+    },
+    "reason": [
+      "private-after1377-intro-chemistry"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=163"
+    ]
+  },
+  {
+    "id": 36944425,
+    "before": "aeb8dd457af22a03ae58770ce15acb3733bed8e2395eaa8b716e1934e06d43d6",
+    "after": "19949e5638d0f55321955cb07aa271a87620d9ce110c930d81f30338a1c67cc0",
+    "set": {
+      "strand": "Energy",
+      "topic": "Thermal Physics",
+      "sub_topic": "Linear Thermal Expansion",
+      "difficulty": "Medium",
+      "question": "A 2.0 m metal rod warms by 50 °C. Its coefficient of linear expansion is 2.0 × 10⁻⁵ per °C. How much longer does it become?",
+      "option_a": "0.20 mm",
+      "option_b": "1.0 mm",
+      "option_c": "2.0 mm",
+      "option_d": "20 mm",
+      "explanation": "The length change is the expansion coefficient × original length × temperature change. That is (2.0 × 10⁻⁵) × 2.0 × 50 = 0.0020 m, or 2.0 mm."
+    },
+    "reason": [
+      "private-after1377-intro-chemistry"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=166"
+    ]
+  },
+  {
+    "id": 36948998,
+    "before": "b87708b622f6ff088d541547f5fa7d32edc07a685ba8353c95c65ca244f39864",
+    "after": "6cf314b4af5f390c967ea91098880025805b04c9840f011db341cf7dcb0842e2",
+    "set": {
+      "topic": "Position and Transformation",
+      "sub_topic": "Scale factor of a real-life enlargement",
+      "strand": "Geometry and Measurement",
+      "question": "A circular logo is enlarged without changing its shape. Its diameter changes from 8 cm to 12 cm. What is the scale factor of the enlargement?",
+      "explanation": "Compare corresponding lengths. The scale factor is the new diameter divided by the original diameter: 12 ÷ 8 = 3/2.",
+      "option_a": "2/3",
+      "option_b": "9/4",
+      "option_c": "4",
+      "option_d": "3/2"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=240",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948999,
+    "before": "0d37b31351420eb62bec1dab535fccefd28d2379779ff098f8ee5e3f7f63ca83",
+    "after": "35604217f35f32f40964f904017e7ffb9df1e4a67c2e23ad251cdbce0de85612",
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Adding two displacements using the triangle law",
+      "strand": "Geometry and Measurement",
+      "question": "A cyclist travels 4 km east and 3 km north to a junction. From there she travels 1 km west and 2 km north. What is her net displacement from the starting point?",
+      "explanation": "Resolve each stage into east–west and north–south components. The eastward component is 4 − 1 = 3 km, and the northward component is 3 + 2 = 5 km.",
+      "option_a": "5 km east and 5 km north",
+      "option_b": "3 km east and 1 km north",
+      "option_c": "3 km east and 5 km north",
+      "option_d": "3 km west and 5 km north"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=238",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36949001,
+    "before": "38d26fb67f86751724ba85ef7b9d19d9003c896b29994a982d5a17368141f332",
+    "after": "b22043f10bb0f3a7a26813776d8dcffd6e2df2c1e257083f8638ef3136cd9e41",
+    "set": {
+      "topic": "Ratios and Proportion",
+      "sub_topic": "Original price before a discount and tax",
+      "strand": "Number",
+      "difficulty": "Hard",
+      "question": "A school bag’s original price is reduced by 20%. A 10% tax is then charged on the discounted price. After tax, the customer pays GH₵264. What was the price before both changes?",
+      "explanation": "First undo the 10% tax: GH₵264 ÷ 1.10 = GH₵240. This discounted price is 80% of the original, so divide GH₵240 by 0.80 to get GH₵300.",
+      "option_b": "GH₵240",
+      "option_c": "GH₵290.40",
+      "option_d": "GH₵330"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=205",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945203,
+    "before": "5dc56d7d1e993dc6c8c134f6199efeb7944c95a8bc56e1ab1360a18421467aa5",
+    "after": "3752b86c209c84504115fada02e17456836c6f4e61537267a650f21d37b6e675",
+    "set": {
+      "topic": "Data",
+      "sub_topic": "Effect of replacing one observation on the mean and median",
+      "strand": "Handling Data",
+      "difficulty": "Medium",
+      "question": "Five recorded times, in minutes, are 10, 12, 12, 14 and 17. The last time should have been 42 minutes, not 17. After correcting it, how do the mean and median change?",
+      "explanation": "The total rises by 42 − 17 = 25 minutes, shared across five values, so the mean rises by 5 minutes. The middle value is still 12 minutes, so the median is unchanged.",
+      "option_a": "The mean increases by 25 minutes; the median stays the same.",
+      "option_b": "The mean increases by 5 minutes; the median stays the same.",
+      "option_c": "Both the mean and the median increase by 5 minutes.",
+      "option_d": "The mean stays the same; the median increases by 5 minutes."
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=248",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36949003,
+    "before": "155992be5e5f3d7f2562aa92a47a9fb742b400df2cba2908f2c31c6b5d710899",
+    "after": "f0d109e947aa609111adad27eaba407149c8b946e1d770e7766468f9a1a3871d",
+    "set": {
+      "topic": "Chance or Probability",
+      "sub_topic": "Dependent draws without replacement",
+      "strand": "Handling Data",
+      "question": "A bag contains 4 red counters and 3 green counters. Two counters are drawn at random, one after the other, without replacement. What is the probability of drawing a red counter first and a green counter second?",
+      "explanation": "There are 4 red counters among 7 on the first draw. If a red counter is removed, 3 of the 6 remaining counters are green. Multiply 4/7 × 3/6 to get 2/7.",
+      "option_a": "12/49",
+      "option_b": "3/7",
+      "option_c": "2/7",
+      "option_d": "4/7"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=249",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944343,
+    "before": "bb9b6980499bd24a6fda30828ab0f0993bf01a985b048455369f319241c16971",
+    "after": "08a01edafe7e655fca9804f934c801e803d19a56fe7c8d8973e572ba22e7ea3e",
+    "set": {
+      "sub_topic": "Reflection of a triangle in the line y = x",
+      "strand": "Geometry and Measurement",
+      "question": "Triangle PQR has vertices P(−2, 1), Q(1, 3) and R(4, −1). The triangle is reflected in the line y = x. Which option lists the coordinates of P′, Q′ and R′ in that order?",
+      "explanation": "Reflection in y = x interchanges the coordinates of every vertex. Thus P′ = (1, −2), Q′ = (3, 1) and R′ = (−1, 4).",
+      "option_a": "(2, 1), (−1, 3), (−4, −1)",
+      "option_b": "(1, −2), (3, 1), (−1, 4)",
+      "option_c": "(−2, −1), (1, −3), (4, 1)",
+      "option_d": "(−1, 2), (−3, −1), (1, −4)"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=218",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=219",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944772,
+    "before": "6819c9e9b555b2e448ad2c39d6822f74758868904e2196540821d343e8f7784b",
+    "after": "eaf6fe8cab45a78ed9af42a46e6404f7f217b97cdc147e9c2a7488b6b4ce7ddd",
+    "set": {
+      "topic": "Trigonometry",
+      "sub_topic": "Angle of depression from height and horizontal distance",
+      "strand": "Geometry and Measurement",
+      "question": "A lookout platform is 8 m above level ground. A bench is 15 m horizontally from the point directly below the platform. What is the angle of depression from the platform to the bench, to the nearest degree?",
+      "explanation": "The angle is measured down from the horizontal. Its tangent is vertical drop ÷ horizontal distance = 8/15. Take the inverse tangent to obtain about 28.07°, which rounds to 28°.",
+      "option_a": "32°",
+      "option_b": "28°",
+      "option_c": "62°",
+      "option_d": "58°"
+    },
+    "reason": [
+      "math-followon-held-original-distinct-same-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=246",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=248",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945098,
+    "before": "5b46b6019c32fad050dd8e5f1ba164a3986c5d687fee841bc66b58dfae7433df",
+    "after": "c471f277504db796785c1b4c20897a872aafc0d7d9f67472a46e106b1e2c4d4b",
+    "set": {
+      "topic": "Macroeconomic Variables",
+      "sub_topic": "Calculating GDP by value added",
+      "strand": "Macroeconomic Variables",
+      "difficulty": "Medium",
+      "question": "A farmer sells grain to a mill for GH₵100. The mill sells all the flour made from it to households for GH₵160. Assume the farmer buys no intermediate inputs and these are the only two producers in this example. What is their combined contribution to GDP?",
+      "option_a": "GH₵60",
+      "option_b": "GH₵160",
+      "option_c": "GH₵100",
+      "option_d": "GH₵260",
+      "answer_index": 1,
+      "explanation": "The farmer adds GH₵100 and the mill adds GH₵160 minus GH₵100, or GH₵60. Together they add GH₵160. Adding both sale prices instead would count the grain twice."
+    },
+    "reason": [
+      "year2-econ-geo-purpose-written-depth"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=83",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/ECONOMICS-YEAR-2-LV-ONLINE.pdf#page=138"
+    ]
   }
 ]
