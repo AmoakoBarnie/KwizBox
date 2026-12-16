@@ -653,6 +653,7 @@ export default function Quiz() {
           type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
           gender={user?.avatar?.gender || 'female'}
           size={56}
+          reaction={mascot}
           speed={mascot === 'celebrate' ? 1.3 : mascot === 'encourage' ? 0.8 : 1}
           y={8}
           walking={true}

@@ -4,10 +4,11 @@ import { advance, makeTrack } from '../walkMotion.js'
 
 export default function WalkingMascot({
   gender = 'male', type = 'youth', size = 64, speed = 1, y = 0,
-  walking = true, onPass, avatar, classLevel, lane = 0, clock, fill = 0.82,
+  walking = true, onPass, avatar, classLevel, lane = 0, clock, fill = 0.82, reaction,
 }) {
   const still = useStillMascots() || !walking
   const element = useRef(null)
+  const shadows = useRef([])
   const localClock = useRef({ time: 0 })
   const route = useRef(null)
   const lastLetter = useRef(-1)
@@ -25,9 +26,16 @@ export default function WalkingMascot({
         lastLetter.current = letter
         onPass(letter)
       }
-      return { time, body, track, lead: lane === 1 ? -1 : 1 }
+      return { time, body, track, lead: lane === 1 ? -1 : 1, greeting: lane !== 0, reaction }
     },
-  }), [timer, speed, size, lane, onPass])
+    contact(index, x, lift, length) {
+      const shadow = shadows.current[index]
+      if (!shadow) return
+      const scale = route.current.scale
+      shadow.style.transform = `translate3d(${x * scale}px,0,0) scaleX(${length})`
+      shadow.style.opacity = String(0.52 - 2 * lift)
+    },
+  }), [timer, speed, size, lane, onPass, reaction])
 
   useLayoutEffect(() => {
     const node = element.current
@@ -47,6 +55,8 @@ export default function WalkingMascot({
   return (
     <div ref={element} className="mascot-walker"
       style={{ width: size, height: size, bottom: y, '--ground': `${(1 - fill) * 50}%` }}>
+      {!still && [0, 1].map(i => <span key={i} aria-hidden="true" className="sole-shadow"
+        ref={node => { shadows.current[i] = node }} />)}
       <Mascot type={type} size={size} gender={gender} classLevel={classLevel}
         avatar={avatar} fill={fill} walk={still ? null : walk} />
     </div>

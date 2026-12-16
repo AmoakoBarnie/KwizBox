@@ -244,3 +244,68 @@ for (const type of ['youth', 'shs']) {
     })
   }
 }
+
+for (const type of ['youth', 'shs']) {
+  for (const gender of ['male', 'female']) {
+    test(type + ' ' + gender + ' expressions and cloth leave shoes and cached model alone', async () => {
+      const source = await loadModel(type + (gender === 'female' ? '_female' : ''))
+      const before = source.geometry.index.array.slice()
+      const { mesh, pose } = createWalkRig(source, type, gender)
+      const second = createWalkRig(source, type, gender)
+      const track = makeTrack(378, 220, 0.88, 1)
+      const sample = time => ({ time, track, lead: -1, body: track.at(time), greeting: true })
+      const contacts = []
+      pose(sample(1.6), { contact: (...data) => contacts.push(data) })
+      assert.equal(contacts.length, 2)
+      assert.ok(contacts.every(([i, x, lift, size]) => Number.isFinite(x) && lift >= 0 && size > 0))
+      assert.equal(mesh.morphTargetInfluences[1], 1)
+      assert.ok(second.mesh.morphTargetInfluences.every(w => w === 0))
+      pose(sample(gender === 'female' ? 3.96 : 0.76))
+      assert.equal(mesh.morphTargetInfluences[0], 1)
+      assert.deepEqual(source.geometry.index.array, before)
+      const { position } = mesh.geometry.attributes
+      const targets = mesh.geometry.morphAttributes.position
+      for (const morph of targets) {
+        assert.equal(morph.count, position.count)
+        assert.ok(morph.array.some(x => Math.abs(x) > 0.015))
+        for (let i = 0; i < position.count; i++) {
+          if (position.getY(i) < 1.1) assert.equal(new Vector3().fromBufferAttribute(morph, i).length(), 0)
+        }
+      }
+      const frame = { ...sample(8), greeting: false, reaction: 'celebrate' }
+      pose(frame)
+      assert.equal(mesh.morphTargetInfluences[1], 1)
+      assert.ok(mesh.skeleton.bones[11].quaternion.angleTo(second.mesh.skeleton.bones[11].quaternion) < 1e-6)
+    })
+  }
+}
+
+test('the greeting hand lifts clear of the skirt, stays on screen and lowers smoothly', async () => {
+  const source = await loadModel('youth_female')
+  const { mesh, pose } = createWalkRig(source, 'youth', 'female')
+  const { position, skinIndex } = mesh.geometry.attributes
+  const hand = []
+  for (let i = 0; i < position.count; i++) {
+    if (skinIndex.getZ(i) === 11 && position.getY(i) < 2.1) hand.push(i)
+  }
+  assert.ok(hand.length > 400)
+  const p = new Vector3()
+  for (const width of [284, 304, 378]) {
+    const track = makeTrack(width, 220, 0.88, 1)
+    let peak = 0, previous
+    for (let i = 0; i <= 160; i++) {
+      const time = i / 40, body = track.at(time)
+      pose({ time, body, track, lead: -1, greeting: true })
+      mesh.updateMatrixWorld(true)
+      for (const vertex of hand) {
+        mesh.getVertexPosition(vertex, p)
+        const x = body.x + p.x * Math.cos(body.yaw) + p.z * Math.sin(body.yaw)
+        assert.ok(track.center + track.scale * x <= width, 'hand clipped at ' + time)
+        peak = Math.max(peak, p.y)
+      }
+      if (previous) assert.ok(previous.distanceTo(p) < 0.2, 'hand snapped at ' + time)
+      previous = p.clone()
+    }
+    assert.ok(peak > 3.5 && p.y < 2.5)
+  }
+})
