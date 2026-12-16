@@ -1,86 +1,106 @@
-# DATABASE_SCHEMA.md
+# Database schema
 
-> Part of `docs/02-architecture/`. The 13-table schema, verified from
-> `backend/src/models.py` and the live SQLite DB (2026-11-10).
-> Target backend after M1: Supabase Postgres (same schema; see migration notes).
+Part of `docs/02-architecture/`. The 13-table schema, verified from
+`backend/src/models.py` and the live SQLite database on 2026-11-10. After M1 the
+target backend is Supabase Postgres with the same schema; migration notes are below.
 
 ## Conventions
 
-- Primary keys: integer autoincrement (except `system_settings.key`).
-- Timestamps: UTC (`utcnow()` helper).
-- Foreign keys enforced; uniques via named constraints (`uq_*`).
-- Migration style: `database.py` runs **idempotent** `ALTER TABLE ... ADD COLUMN`
-  / `CREATE UNIQUE INDEX` on startup (SQLite `create_all()` never alters
-  existing tables).
+- Primary keys are integer autoincrement, except `system_settings.key`.
+- Timestamps are UTC, produced by the `utcnow()` helper.
+- Foreign keys are enforced, and uniques use named constraints (`uq_*`).
+- Migrations run from `database.py` as idempotent `ALTER TABLE ... ADD COLUMN` and
+  `CREATE UNIQUE INDEX` statements at startup. SQLite `create_all()` never alters
+  an existing table, so a new column has to be added this way.
 
 ## Tables
 
 ### users
-Learner/guest accounts. `nickname` (40), `class_level` (20), `school_code`,
-`is_guest`, `password_hash` (nullable — guests have none), `is_active`,
-**`age` (int 5–99) + `gender` ('male'|'female'|'other')** captured at sign-up,
-lifetime aggregates (`lifetime_score`, `total_questions`, `total_correct`,
-`current_streak`, `longest_streak`, `last_played`), avatar customization
-(`avatar_skin/hat/accessory/gender`), `last_ip`, `last_login`,
-`security_question`/`security_answer_hash` (legacy — reset flow retired),
-`created_at`. Relationships: → quiz_sessions, subject_progress, topic_progress.
+
+Learner and guest accounts. `nickname` runs to 40 characters and `class_level` to
+20. `school_code` is optional. `is_guest` marks a guest row. `password_hash` is
+nullable, because guests have no password, and `is_active` controls login.
+`age` is an integer from 5 to 99 and `gender` is one of 'male', 'female' or 'other';
+both are captured at sign-up. Lifetime aggregates live in `lifetime_score`,
+`total_questions`, `total_correct`, `current_streak`, `longest_streak` and
+`last_played`. Avatar customization uses `avatar_skin`, `avatar_hat`,
+`avatar_accessory` and `avatar_gender`. `last_ip` and `last_login` track recent
+activity. `security_question` and `security_answer_hash` are legacy, since the
+reset flow was retired. `created_at` records sign-up. The table relates to
+`quiz_sessions`, `subject_progress` and `topic_progress`.
 
 ### questions
-The bank: `class_level`, `subject`, `topic`, `sub_topic`, `strand`,
-`difficulty`, `question` text, options `option_a..d`, `answer_index` (0–3),
-`explanation`, `question_type` (`mcq` | `true_false` | `image_mcq`),
-`image_url`, `is_active`, usage stats (`times_answered`, `times_correct`).
-Composite index `(class_level, subject, difficulty)`.
-**Live counts (2026-11-10, after PR #2 import):** 7,890 total — 7,816 mcq,
-74 image_mcq; 16 subjects; 12 class levels (B4–B9, S1–S3, SHS 1–3).
+
+The question bank: `class_level`, `subject`, `topic`, `sub_topic`, `strand`,
+`difficulty`, the question text, options `option_a` through `option_d`,
+`answer_index` (0 to 3), `explanation`, `question_type` (`mcq`, `true_false` or
+`image_mcq`), `image_url`, `is_active`, and usage stats `times_answered` and
+`times_correct`. There is a composite index on `(class_level, subject, difficulty)`.
+
+Live counts (2026-11-10, after the PR #2 import): 7,890 questions in total,
+7,816 of them mcq and 74 image_mcq, across 16 subjects and 12 class levels
+(B4–B9, S1–S3, SHS 1–3).
 
 ### quiz_sessions
-One row per completed quiz: `user_id` FK, filters used, `total`, `correct`,
-`score`, `accuracy`, `duration_seconds`, `max_streak`, `status`,
-`started_at`/`ended_at`, `school_code`, `is_daily`, `challenge_code` FK (nullable).
-**Live: 141 rows.**
+
+One row per completed quiz: a `user_id` foreign key, the filters used, `total`,
+`correct`, `score`, `accuracy`, `duration_seconds`, `max_streak`, `status`,
+`started_at` and `ended_at`, `school_code`, `is_daily`, and a nullable
+`challenge_code` foreign key. Live: 141 rows.
 
 ### subject_progress
-Per user × class × subject: `questions_answered`, `correct`. Unique
-(`user_id`, `class_level`, `subject`).
+
+Per user, class and subject: `questions_answered` and `correct`. The combination
+(`user_id`, `class_level`, `subject`) is unique.
 
 ### topic_progress
-Per user × class × subject × topic: `questions_answered`, `correct`,
-`mastery_score` (float), `mastered` (bool).
+
+Per user, class, subject and topic: `questions_answered`, `correct`,
+`mastery_score` (a float) and `mastered` (a boolean).
 
 ### leaderboard_periods
-Weekly/monthly point buckets: `user_id`, `kind` ('weekly'|'monthly'),
-`period` (string bucket), `points`. Unique per (user, kind, period).
+
+Weekly and monthly point buckets: `user_id`, `kind` ('weekly' or 'monthly'),
+`period` (a string bucket) and `points`. Unique per user, kind and period.
 
 ### school_codes
-Issued codes: `code` (unique), `name`, `school`, `created_by` FK, expiry
-(`expires_at`), `is_active`, `max_uses`, `used_count`.
+
+Issued codes: `code` (unique), `name`, `school`, a `created_by` foreign key, an
+expiry in `expires_at`, `is_active`, `max_uses` and `used_count`.
 
 ### user_question_seen
-No-repeat tracking: unique (user, question), `seen_at`. Drives REQ-QUIZ-005.
+
+No-repeat tracking: unique on (user, question), plus `seen_at`. This drives
+REQ-QUIZ-005.
 
 ### admin_users
-Admin accounts, separate from players: `username` (unique), `password_hash`,
-`role` (`super_admin` | `question_manager` | `school_manager` |
-`moderator` — permission sets defined in `ROLE_PERMISSIONS`),
-`is_active`, `last_login`, `created_by` (self-referencing FK).
+
+Admin accounts, kept separate from players: `username` (unique),
+`password_hash`, `role` (`super_admin`, `question_manager`, `school_manager` or
+`moderator`; the permission sets live in `ROLE_PERMISSIONS`), `is_active`,
+`last_login`, and `created_by`, a self-referencing foreign key.
 
 ### audit_logs
-Admin action trail: `admin_id`/`admin_username`, `action`, `target`,
-`detail`, `ip`, `created_at`.
+
+The admin action trail: `admin_id` and `admin_username`, `action`, `target`,
+`detail`, `ip` and `created_at`.
 
 ### system_settings
-App-wide key/value config: `key` (PK), `value` (Text), `updated_at`,
-`updated_by` FK.
+
+App-wide key/value configuration: `key` (primary key), `value` (Text),
+`updated_at` and an `updated_by` foreign key.
 
 ### challenges
-Head-to-head containers: `code` (6 letters, unique, **PK-like FK target**),
-`creator_id` FK, `class_level`, `subject`, `question_ids` (comma-separated
-string — deliberate denormalization), `expires_at` (24 h), `status`.
+
+Head-to-head containers: `code` (6 letters, unique, and the target of the
+foreign key from `challenge_sessions`), `creator_id`, `class_level`, `subject`,
+`question_ids` as a comma-separated string (deliberate denormalization),
+`expires_at` (24 hours) and `status`.
 
 ### challenge_sessions
-One row per player per challenge: unique (`challenge_code`, `player_id`),
-`score`, `correct`, `wrong`, `total`, `accuracy`, `status`, timestamps.
+
+One row per player per challenge: unique on (`challenge_code`, `player_id`),
+plus `score`, `correct`, `wrong`, `total`, `accuracy`, `status` and timestamps.
 
 ## Entity relationships (summary)
 
@@ -94,20 +114,22 @@ admin_users 1─* audit_logs        admin_users 1─* system_settings (updated_b
 admin_users 1─* admin_users (created_by)
 ```
 
-## Migration to Postgres (M1) — verified notes
+## Migration to Postgres (M1): verified notes
 
-- Script: `backend/scripts/migrate_sqlite_to_pg.py` — proven on a 9,276-row
-  run with 3 fixes (VARCHAR lengths, boolean casting, self-referencing FK).
-- **13 tables** must match row counts after migration (older docs said "14
-  models" — actual class count in `models.py` is 13; discrepancy recorded).
-- Keep `backend/trivia.db` intact as the rollback source; back it up first
-  (BACKUP_AND_RECOVERY.md).
-- `questions.question_ids` string in `challenges` is fine for Postgres as-is.
+- The script is `backend/scripts/migrate_sqlite_to_pg.py`. It has been proven on a
+  9,276-row run with three fixes: VARCHAR lengths, boolean casting, and a
+  self-referencing foreign key.
+- All 13 tables must match their row counts after migration. Older docs said
+  "14 models", but `models.py` actually has 13 classes. The discrepancy is recorded.
+- Keep `backend/trivia.db` intact as the rollback source, and back it up first
+  (see BACKUP_AND_RECOVERY.md).
+- The `questions.question_ids` string in `challenges` works as-is on Postgres.
 
 ## Data-protection notes
 
-- `users.age` and `users.gender`: **child personal data** — minimize, never
-  expose publicly, restrict in admin UI, covered by policy pages.
-- `users.last_ip`: retained; review retention period during M2 hardening.
-- Guest rows are disposable (`DELETE /admin/cleanup/guests`) and excluded from
+- `users.age` and `users.gender` are child personal data. Minimize them, never
+  expose them publicly, restrict them in the admin UI, and cover them in the
+  policy pages.
+- `users.last_ip` is retained. Review its retention period during M2 hardening.
+- Guest rows are disposable (`DELETE /admin/cleanup/guests`) and are excluded from
   leaderboards by design.

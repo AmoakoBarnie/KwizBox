@@ -1,102 +1,102 @@
-# API_DOCUMENTATION.md
+# API documentation
 
-> Part of `docs/02-architecture/`. Endpoint inventory — verified by scanning
-> route decorators (55 decorators incl. 1 WebSocket, 2026-11-13). Interactive
-> docs: run the backend and open `/docs` (FastAPI auto-generates OpenAPI).
+Part of `docs/02-architecture/`. Endpoint inventory, checked by scanning the route
+decorators on 2026-11-13: 55 route decorators, including 1 WebSocket. For interactive
+docs, start the backend and open `/docs`; FastAPI generates the OpenAPI schema.
 
 ## Base URL
 
-- Local dev: `http://localhost:8001` (frontend proxies through `http://localhost:5174`)
-- Production: <https://kwizbox-gh.fly.dev> (same-origin web build; the frontend
-  and API share the origin). Android/Capacitor builds set
+- Local development: `http://localhost:8001`. The frontend dev server proxies to it
+  from `http://localhost:5174`.
+- Production: <https://kwizbox-gh.fly.dev>. The web build is same-origin, so the
+  frontend and the API share one origin. Android and Capacitor builds set
   `VITE_API_URL=https://kwizbox-gh.fly.dev` explicitly.
 
 ## Conventions
 
-- JSON bodies/responses; Pydantic-validated.
-- Auth: the JWT is set at login in the HttpOnly `kwizbox_access` cookie;
-  `Authorization: Bearer <JWT>` is still accepted for scripts/tests. Admin
-  routes need a separate admin token from `POST /admin/token`.
-- Errors: standard HTTP status codes + FastAPI error bodies.
-- **Security invariant:** quiz pack responses never include `answer_index` or
-  `explanation` (REQ-QUIZ-002). The single deliberate exception is
-  `POST /quiz/offline-pack`, which returns the answer key so a saved pack can
-  be graded on-device. Offline results are practice-only: no `QuizSession`,
-  XP, seen-history or leaderboard writes. Daily challenge packs are refused by
-  that endpoint. See `docs/adr/0003-offline-practice-answer-keys.md`.
+- JSON in, JSON out, with Pydantic validation on the schemas.
+- Login puts a JWT in the HttpOnly `kwizbox_access` cookie. `Authorization: Bearer <JWT>`
+  still works for scripts and tests. Admin routes need a separate admin token from
+  `POST /admin/token`.
+- Errors use standard HTTP status codes and FastAPI error bodies.
+- Security invariant: a quiz pack never contains `answer_index` or `explanation`
+  (REQ-QUIZ-002). The one exception is `POST /quiz/offline-pack`, which returns the
+  answer key so a saved pack can be graded on the device. Offline results are
+  practice only: they write no `QuizSession`, XP, seen history or leaderboard
+  entries. Daily challenge packs are refused by that endpoint. See
+  `docs/adr/0003-offline-practice-answer-keys.md`.
 
 ## App-level routes (`main.py`)
 
 | Method & path | Purpose | Auth |
 |---|---|---|
-| `GET /` | Serve the built frontend (SPA entry) | — |
-| `GET /health` | Health check → `{"status":"ok","service":"kwizbox"}` | — |
-| `GET /manifest.webmanifest`, `GET /sw.js`, `GET /workbox-{version}.js` | PWA assets | — |
-| `GET /media/questions/{file}` | Question diagram SVGs | — |
-| `GET /{full_path:path}` | SPA fallback routing | — |
+| `GET /` | Serve the built frontend (SPA entry) | None |
+| `GET /health` | Health check → `{"status":"ok","service":"kwizbox"}` | None |
+| `GET /manifest.webmanifest`, `GET /sw.js`, `GET /workbox-{version}.js` | PWA assets | None |
+| `GET /media/questions/{file}` | Question diagram SVGs | None |
+| `GET /{full_path:path}` | SPA fallback routing | None |
 
-## Auth (`routes/auth.py` — prefix `/auth`)
+## Auth (`routes/auth.py`: prefix `/auth`)
 
 | Method & path | Purpose | Auth |
 |---|---|---|
-| `POST /auth/register` | Create account (nickname, password, class, school code?, age, sex, security fields) → token | — |
-| `POST /auth/login` | Login → JWT | — |
-| `POST /auth/guest` | Guest session token (is_guest=true) | — |
+| `POST /auth/register` | Create account (nickname, password, class, school code?, age, sex, security fields) → token | None |
+| `POST /auth/login` | Login → JWT | None |
+| `POST /auth/guest` | Guest session token (is_guest=true) | None |
 | `GET /auth/me` | Current user profile | Bearer |
 | `DELETE /auth/me` | Delete own account (204) | Bearer |
 | `PUT /auth/me/password` | Change password | Bearer |
 | `PATCH /auth/me/avatar` | Update avatar customization | Bearer |
 | `POST /auth/logout` | Invalidate session/cookie | Bearer/cookie |
-| *(retired)* `POST /auth/reset/question`, `POST /auth/reset/verify` | Password reset — removed (P0-3, `de496c2`) | — |
+| *(retired)* `POST /auth/reset/question`, `POST /auth/reset/verify` | Password reset, removed under P0-3 (`de496c2`) | None |
 
-## Quiz (`routes/quiz.py` — prefix `/quiz`)
+## Quiz (`routes/quiz.py`: prefix `/quiz`)
 
 | Method & path | Purpose | Auth |
 |---|---|---|
-| `POST /quiz/pack` | Question pack by filters (no answers leaked) | Optional (cookie/Bearer) |
-| `POST /quiz/offline-pack` | Practice pack **with** answer key for device-local grading; no session/seen/progress writes; refuses daily packs | Optional (cookie/Bearer) |
-| `POST /quiz/check` | Grade a single answer + feedback | Optional (cookie/Bearer) |
-| `POST /quiz/submit` | Grade + persist a session | Optional (cookie/Bearer) |
-| `GET /quiz/leaderboard?scope=&class_level=&school_code=&limit=` | Leaderboards (global/class/school/weekly/monthly) | — |
-| `GET /quiz/progress` | Per-subject/topic progress + mastery | Bearer |
-| `POST /quiz/challenge/create` | Create head-to-head challenge → 6-letter code | Bearer |
-| `GET /quiz/challenge/{code}/questions` | Same question set for all joiners | Bearer |
-| `POST /quiz/challenge/{code}/submit` | Submit challenge score | Bearer |
-| `GET /quiz/challenge/{code}/compare` | Challenge leaderboard + my rank | — |
+| `POST /quiz/pack` | Question pack by filters, with no answers leaked | Optional (cookie/Bearer) |
+| `POST /quiz/offline-pack` | Practice pack **with** answer key for device-local grading; no session, seen-history or progress writes; refuses daily packs | Optional (cookie/Bearer) |
+| `POST /quiz/check` | Grade a single answer plus feedback | Optional (cookie/Bearer) |
+| `POST /quiz/submit` | Grade the full session and persist it | Optional (cookie/Bearer) |
+| `GET /quiz/leaderboard?scope=&class_level=&school_code=&limit=` | Leaderboards (global, class, school, weekly, monthly) | None |
+| `GET /quiz/progress` | Per-subject and per-topic progress plus mastery | Bearer |
+| `POST /quiz/challenge/create` | Create a head-to-head challenge, returns a 6-letter code | Bearer |
+| `GET /quiz/challenge/{code}/questions` | The same question set for every joiner | Bearer |
+| `POST /quiz/challenge/{code}/submit` | Submit a challenge score | Bearer |
+| `GET /quiz/challenge/{code}/compare` | Challenge leaderboard plus your rank | None |
 
-### Live duel relay (`routes/duel.py` — WebSocket)
+### Live duel relay (`routes/duel.py`: WebSocket)
 
 | Endpoint | Purpose | Auth |
 |---|---|---|
 | `WS /ws/duel/{code}?nickname=…` | Display-only room for a friend challenge: presence, progress and finish events | Session cookie preferred; sanitised nickname fallback |
 
-Messages are JSON and never carry answers or official scores. Accepted client
-types: `progress` (`index`, `total`, `correct`, `score`), `finished`
-(`score`, `correct`, `total`) and `ping`. Server events: `joined`, `presence`,
-`progress`, `finished`, `left`, `pong`. The relay grades nothing — the official
-result is still `POST /quiz/challenge/{code}/submit`. See
-`docs/adr/0002-live-duel-relay.md`.
+Messages are JSON and never carry answers or official scores. The client sends
+`progress` (`index`, `total`, `correct`, `score`), `finished` (`score`, `correct`,
+`total`) and `ping`. The server sends `joined`, `presence`, `progress`, `finished`,
+`left` and `pong`. The relay grades nothing; the official result still comes from
+`POST /quiz/challenge/{code}/submit`. See `docs/adr/0002-live-duel-relay.md`.
 
-## Curriculum (`routes/curriculum.py` — prefix `/curriculum`)
+## Curriculum (`routes/curriculum.py`: prefix `/curriculum`)
 
 | Method & path | Purpose | Auth |
 |---|---|---|
-| `GET /curriculum/manifest` | subjects → class levels → topics → sub-topics | optional |
-| `GET /curriculum/topics` | Topic list for selection UI | optional |
+| `GET /curriculum/manifest` | Subjects to class levels to topics to sub-topics | optional |
+| `GET /curriculum/topics` | Topic list for the selection UI | optional |
 
-## Admin (`routes/admin.py` — prefix `/admin`, admin token required)
+## Admin (`routes/admin.py`: prefix `/admin`, admin token required)
 
 | Method & path | Purpose |
 |---|---|
-| `POST /admin/token` | Admin login → admin JWT (120 min) |
+| `POST /admin/token` | Admin login, returns an admin JWT valid for 120 minutes |
 | `GET /admin/dashboard` | Aggregate stats |
-| `GET /admin/users` / `GET /admin/users/{id}` | User list/detail |
-| `POST /admin/users/{id}/status` | Activate/deactivate user |
-| `GET /admin/questions` / `POST /admin/questions` | List/create questions |
-| `PUT /admin/questions/{qid}` / `DELETE /admin/questions/{qid}` | Update/delete question |
-| `POST /admin/questions/{qid}/active` | Toggle question active |
+| `GET /admin/users` / `GET /admin/users/{id}` | User list and detail |
+| `POST /admin/users/{id}/status` | Activate or deactivate a user |
+| `GET /admin/questions` / `POST /admin/questions` | List and create questions |
+| `PUT /admin/questions/{qid}` / `DELETE /admin/questions/{qid}` | Update or delete a question |
+| `POST /admin/questions/{qid}/active` | Toggle a question active |
 | `GET/POST /admin/school-codes`, `PATCH /admin/school-codes/{id}` | School code management |
-| `GET /admin/leaderboard` | All-scope leaderboard view |
+| `GET /admin/leaderboard` | Leaderboard view across all scopes |
 | `GET /admin/monitor` | Live play activity |
 | `GET /admin/settings` (+ PUT per key) | System settings |
 | `GET /admin/audit` | Audit log |
@@ -106,7 +106,7 @@ result is still `POST /quiz/challenge/{code}/submit`. See
 
 ## Environment variables affecting the API
 
-`DATABASE_URL` (sqlite:// or postgresql://), `JWT_SECRET` (required — no
-default), `ACCESS_TOKEN_EXPIRE_MINUTES` (43200 = 30 days), 
-`ADMIN_TOKEN_EXPIRE_MINUTES` (120), `ALLOWED_ORIGINS` (CORS). Template:
-`backend/.env.example`.
+`DATABASE_URL` takes a sqlite:// or postgresql:// URL. `JWT_SECRET` is required and
+has no default. `ACCESS_TOKEN_EXPIRE_MINUTES` defaults to 43200, which is 30 days.
+`ADMIN_TOKEN_EXPIRE_MINUTES` is 120. `ALLOWED_ORIGINS` configures CORS. The template
+lives in `backend/.env.example`.

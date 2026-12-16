@@ -1,8 +1,8 @@
-# MODULE_DOCUMENTATION.md
+# Module documentation
 
-> Part of `docs/04-development/`. Map of the codebase — where things live and
-> what each module does. Deep technical lore (mascot rigging, meshopt, walk
-> cycle math) lives in `brain.md` + `models/README.md`; this is the index.
+Part of `docs/04-development/`. A map of the codebase: where things live and what
+each module does. Deep technical lore, such as mascot rigging, meshopt and walk
+cycle math, lives in `brain.md` and `models/README.md`. This file is the index.
 
 ## Backend (`backend/`)
 
@@ -29,7 +29,7 @@
 | `scripts/migrate_sqlite_to_pg.py` | The proven SQLite→Postgres migration (M1's engine) |
 | `static/questions/*.svg` | 10 image-question diagrams (served at `/media/questions/`) |
 | `tests/test_question_types.py` | Backend pytest for question types |
-| `trivia.db` | **The live database** — 7,710 questions + user data. Gitignored, precious. |
+| `trivia.db` | **The live database**: 7,890 questions plus user data, counted on 2026-11-10. Gitignored, precious. |
 
 ## Frontend (`frontend/`)
 
@@ -38,7 +38,7 @@
 | `src/main.jsx` | Entry, ErrorBoundary, fonts |
 | `src/App.jsx` | React Router routes + AnimatePresence page transitions |
 | `src/api.js` | The fetch client (all API calls go through this) |
-| `src/auth.jsx` | AuthContext — JWT lifecycle, auto-validation on mount |
+| `src/auth.jsx` | AuthContext: JWT lifecycle, auto-validation on mount |
 | `src/styles.css` | The complete design system (tokens, themes, glass cards, night sky) |
 | `src/subjects.js` | Subject list + badge-subject mapping |
 | `src/badges.js` | 24 badge definitions + evaluation (localStorage) |
@@ -50,12 +50,15 @@
 
 ## Asset pipeline (special attention)
 
-- `models/` = **source library** (masters, clips, previews, manifest with md5s,
-  Blender scripts in `models/scripts/`).
-- Browser loads from `frontend/public/assets/mascots-v2/animated/` — changes in
-  `models/` do nothing until copied there (byte-identical requirement).
-- GLBs are meshopt-compressed; `Mascot3D.jsx` must attach `MeshoptDecoder`.
-- `models/README.md` holds the full rig contract — read it before touching 3D.
+`models/` is the source library. It holds the masters, clips, previews, a manifest
+with md5s, and the Blender scripts in `models/scripts/`.
+
+The browser loads from `frontend/public/assets/mascots-v2/animated/`. Changes in
+`models/` do nothing until they are copied there, and the copy has to be
+byte-identical.
+
+GLBs are meshopt-compressed, and `Mascot3D.jsx` has to attach `MeshoptDecoder`.
+`models/README.md` holds the full rig contract. Read it before touching 3D.
 
 ## Root-level
 

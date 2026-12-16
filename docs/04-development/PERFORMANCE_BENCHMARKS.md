@@ -1,9 +1,9 @@
-# Phase 13 — Performance benchmarks: Python vs Rust
+# Phase 13: performance benchmarks, Python vs Rust
 
-> Method: same seed, temp SQLite DBs, localhost, 60 warmed-then-measured
-> requests per endpoint per server, `backend/venv` uvicorn (Python) vs the
-> `backend-rust/target/debug/kwizbox-backend` (axum). Raw numbers:
-> `docs/04-development/benchmarks/latest.json`.
+Part of `docs/04-development/`. Same seed, temporary SQLite databases, localhost,
+and 60 warmed-then-measured requests per endpoint per server. The Python side runs
+`backend/venv` uvicorn. The Rust side runs `backend-rust/target/debug/kwizbox-backend`
+on axum. Raw numbers are in `docs/04-development/benchmarks/latest.json`.
 
 ## Results (median / p95 ms, requests/sec)
 
@@ -16,17 +16,20 @@
 
 ## Reading the numbers
 
-- The Rust server is consistently ~1.4–1.9× faster on these local,
-  single-request benchmarks; the gap is widest on `quiz/pack` (the endpoint
-  with the most JSON/DB work).
-- These are **microbenchmarks on localhost**, not production: no network
-  latency, no concurrent clients, no cold start, and SQLite on a temp file.
-  They are evidence of the rewrite's baseline, not a capacity claim.
-- `/health` is dominated by the client/HTTP stack in both; the difference is
-  smaller there, as expected.
-- Cold-start and steady-state behaviour under concurrency still need a proper
-  load test (`wrk`/`hey`) before any production claim; the migration's
-  correctness is covered by the 13/13 differential, not this benchmark.
+The Rust server is consistently about 1.4 to 1.9 times faster on these local,
+single-request benchmarks. The gap is widest on `quiz/pack`, which does the most
+JSON and database work.
+
+These are microbenchmarks on localhost, not production. There is no network
+latency, no concurrent clients, no cold start, and SQLite runs on a temporary
+file. They show the rewrite's baseline, not a capacity claim.
+
+`/health` is dominated by the client and HTTP stack on both sides, so the gap is
+smaller there, which is what you would expect.
+
+Cold start and steady-state behaviour under concurrency still need a real load
+test with `wrk` or `hey` before anyone claims a production number. The migration's
+correctness is covered by the 13/13 differential, not by this benchmark.
 
 ## Reproduce
 
