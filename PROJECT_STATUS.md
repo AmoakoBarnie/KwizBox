@@ -1,336 +1,151 @@
-# PROJECT_STATUS.md
+# PROJECT_STATUS
 
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated: 2026-12-11
 
 ## Current development status (2026-11-14)
 
-**KwizBox is live at <https://kwizbox-gh.fly.dev>.** The owner explicitly
-requested a Fly.io deployment on 2026-11-14, superseding the earlier M2
-hosting deferral. The app runs as a single Fly Machine in Johannesburg (`jnb`)
-with a 1 GB persistent volume at `/data` (SQLite). The image is a multi-stage
-Docker build: Vite builds the frontend same-origin, Python 3.12 runs FastAPI on
-port 8080, and an entrypoint installs the sanitized questions-only seed only
-when the volume database is absent. All secrets are Fly secrets, not
-`fly.toml`.
+**KwizBox is live at <https://kwizbox-gh.fly.dev>.** The owner explicitly requested a Fly.io deployment on 2026-11-14, superseding the earlier M2 hosting deferral. The app runs as a single Fly Machine in Johannesburg (`jnb`) with a 1 GB persistent volume at `/data` (SQLite). The image is a multi-stage Docker build: Vite builds the frontend same-origin, Python 3.12 runs FastAPI on port 8080, and an entrypoint installs the sanitized questions-only seed only when the volume database is absent. All secrets are Fly secrets, not `fly.toml`.
 
-**Rust backend production cutover (2026-12-11):** production is on the Rust
-(Axum/SQLx) image (`fly-rust.toml`, `/data` SQLite volume), latest release v9
-(Rust v5 image). The image ships `nacca_manifest.json` + `CURRICULUM_MANIFEST_PATH`
-(fixing `/curriculum/manifest` returning `{"subjects":[]}`), serves the SPA/media
-statics, and passes live smoke: `/health` 200, manifest 140,138/13, user
-register/login/pack/submit (graded) and admin token/settings/dashboard/export/audit
-200. The v3 image incident (manifest empty) was rolled back to Python v4 and
-fixed in v5. `backend/` (FastAPI) is retained for parity/differential tests and
-rollback; the Python v4 image is the rollback target.
+**Rust backend production cutover (2026-12-11):** production is on the Rust (Axum/SQLx) image (`fly-rust.toml`, `/data` SQLite volume), latest release v9 (Rust v5 image). The image ships `nacca_manifest.json` plus `CURRICULUM_MANIFEST_PATH`, which fixes `/curriculum/manifest` returning `{"subjects":[]}`. It serves the SPA and media statics and passes live smoke: `/health` 200, manifest 140,138/13, and user register/login/pack/submit (graded) plus admin token/settings/dashboard/export/audit all 200. The v3 image incident, where the manifest was empty, was rolled back to Python v4 and fixed in v5. `backend/` (FastAPI) is retained for parity and differential tests and for rollback; the Python v4 image is the rollback target.
 
-All owner-approved engagement upgrades are implemented, tested and pushed to
-`main`:
+All owner-approved engagement upgrades are implemented, tested, and pushed to `main`:
 
 | Group | What shipped | Commit |
 |---|---|---|
 | A | Friend-challenge flow repaired end to end (join = deterministic pack, full challenge Quiz, server-authoritative submit, refresh recovery) | `dfb915b` |
 | B | XP levels, weekly leagues, streak calendar, lifetime best streak, Schools leaderboard | `175bbb0`, `92c9fa0` |
-| — | Full E2E pass + same-origin dev cookie auth + Playwright fix | `289d31b` |
-| — | BUG-013 Profile hook-order crash | `1cc6599` |
-| C | 3D mascot clip playback fixed, 3D/2D + gender pickers, 1080×1350 PNG share card | `3a3e087` |
-| D | Live duel WebSocket room (display-only), lobby + in-quiz rival strip, BUG-016 challenge-creation fix | `e80a951` |
-| — | Restore `models/` + `scripts/`; BUG-017 hardcoded admin password removed | `db1da79`, `98b69b9` |
+| (no group) | Full E2E pass plus same-origin dev cookie auth plus Playwright fix | `289d31b` |
+| (no group) | BUG-013 Profile hook-order crash | `1cc6599` |
+| C | 3D mascot clip playback fixed, 3D/2D and gender pickers, 1080×1350 PNG share card | `3a3e087` |
+| D | Live duel WebSocket room (display-only), lobby and in-quiz rival strip, BUG-016 challenge-creation fix | `e80a951` |
+| (no group) | Restore `models/` + `scripts/`; BUG-017 hardcoded admin password removed | `db1da79`, `98b69b9` |
 | E | Offline practice: `POST /quiz/offline-pack`, saved device pack, local grading, practice-only Summary | (offline-practice commit) |
 
-Verification at `e80a951`: backend pytest **7/7**, duel browser e2e **13/13**,
-engagement **18/18**, mascot/share **18/18**, routes **13/13**, register
-**15/15**, production build OK (`npm run build`). Evidence is append-only in
-`docs/05-testing/TEST_RESULTS.md`; bugs BUG-009/012/013/014/015/016 are resolved.
+Verification at `e80a951`: backend pytest **7/7**, duel browser e2e **13/13**, engagement **18/18**, mascot/share **18/18**, routes **13/13**, register **15/15**, and a production build OK (`npm run build`). Evidence is append-only in `docs/05-testing/TEST_RESULTS.md`; bugs BUG-009/012/013/014/015/016 are resolved.
 
-Post-offline full regression (2026-11-13): **11/11 suites green** — backend
-**8/8**, offline unit **4/4**, build OK, routes **13/13**, offline e2e
-**19/19**, register **15/15**, guest **5/5**, engagement **18/18**, mascot/share
-**18/18**, duel **13/13**, full API **37/37**.
+Post-offline full regression (2026-11-13): **11/11 suites green**. Backend **8/8**, offline unit **4/4**, build OK, routes **13/13**, offline e2e **19/19**, register **15/15**, guest **5/5**, engagement **18/18**, mascot/share **18/18**, duel **13/13**, full API **37/37**.
 
-**Next:** M3 (Android APK) when the owner approves. The public backend URL is
-now `https://kwizbox-gh.fly.dev`; `frontend/.env.production` is intentionally
-empty (same-origin web build), so the Capacitor build needs an explicit
-`VITE_API_URL=https://kwizbox-gh.fly.dev`. M1 (Postgres) stays rejected — the
-app runs on SQLite. M2 is now **done** (Fly.io).
+**Next:** M3 (Android APK) when the owner approves. The public backend URL is now `https://kwizbox-gh.fly.dev`; `frontend/.env.production` is intentionally empty (same-origin web build), so the Capacitor build needs an explicit `VITE_API_URL=https://kwizbox-gh.fly.dev`. M1 (Postgres) stays rejected. The app runs on SQLite. M2 is now **done** (Fly.io).
 
 ## Current phase
 
-**Initialization COMPLETE. PR #2 merged & pushed. CI green. Sensitive history
-PURGED. Credentials RESET. Production DEPLOYED (Fly.io, 2026-11-14).** The
-owner approved the initialization, PR #2 merge + push, BUG-007 history purge,
-credential resets, and host-platform teardown. M1 (Postgres) remains rejected
-(2026-11-10/11) — the app stays on SQLite. M2 (hosting) was previously
-deferred/rejected and was **reopened by the owner's explicit Fly.io request on
-2026-11-14**; the deployment is live. Release scope APPROVED: public web +
-Android (Capacitor) + Play Store; M3–M5 continue. **No new work should start
-without the owner's go-ahead.**
-The owner approved the initialization (2026-11-10), the PR #2 merge + push,
-the BUG-007 history purge ("remove password from public" — executed),
-the credential resets (JWT rotated, admin passwords reset after confirming
-"unchanged"), and the host-platform teardown ("delete the host platforms
-not working" — stale Fly app destroyed, 76 platform files removed, Pages /
-flyio branches deleted). M1 remains deferred. **No new work should start
-without the owner's go-ahead.**
+**Initialization COMPLETE. PR #2 merged and pushed. CI green. Sensitive history PURGED. Credentials RESET. Production DEPLOYED (Fly.io, 2026-11-14).** The owner approved the initialization, the PR #2 merge and push, the BUG-007 history purge, credential resets, and host-platform teardown. M1 (Postgres) remains rejected (2026-11-10/11), so the app stays on SQLite. M2 (hosting) was previously deferred or rejected and was **reopened by the owner's explicit Fly.io request on 2026-11-14**; the deployment is live. Release scope APPROVED: public web plus Android (Capacitor) plus Play Store. M3–M5 continue. **No new work should start without the owner's go-ahead.**
 
-## Content QA — 2026-12-11
+The owner approved the initialization (2026-11-10), the PR #2 merge and push, the BUG-007 history purge ("remove password from public", executed), the credential resets (JWT rotated, admin passwords reset after confirming "unchanged"), and the host-platform teardown ("delete the host platforms not working", which destroyed the stale Fly app, removed 76 platform files, and deleted the Pages and flyio branches). M1 remains deferred. **No new work should start without the owner's go-ahead.**
 
-Working bank `backend/trivia.db` corrected and re-verified:
+## Content QA: 2026-12-11
 
-- **111 rows changed** across 112 patch entries (row 34 was restored to its
-  original `2/8` distractor after a false duplicate flag).
-- **85 rows / 92 slots**: removed `(alt N)` generator artifacts, replacing each
-  duplicate of the keyed answer with a plausible wrong distractor.
-- **6 math content rows**: 449/242 answer keys corrected; 305/36945173
-  explanations rebuilt; 234/281 duplicate-option distractors replaced.
-- **9 math relevels**: 419→B9, 429→B7, 431→B9, 440→S2, 463→S1, 464→S3,
-  468→S3, 469→S2, 422→S1.
-- **5 science content rows**: 413 ramp→inclined plane, 201 placeholder replaced,
-  447/451/671 converted to true_false with two options.
+The working bank `backend/trivia.db` was corrected and re-verified:
+
+- **111 rows changed** across 112 patch entries. Row 34 was restored to its original `2/8` distractor after a false duplicate flag.
+- **85 rows / 92 slots**: removed `(alt N)` generator artifacts and replaced each duplicate of the keyed answer with a plausible wrong distractor.
+- **6 math content rows**: 449/242 answer keys corrected; 305/36945173 explanations rebuilt; 234/281 duplicate-option distractors replaced.
+- **9 math relevels**: 419→B9, 429→B7, 431→B9, 440→S2, 463→S1, 464→S3, 468→S3, 469→S2, 422→S1.
+- **5 science content rows**: 413 ramp→inclined plane, 201 placeholder replaced, 447/451/671 converted to true_false with two options.
 - **6 science relevels**: 292→B9, 417→B9, 433→B8, 470/471/472→S3.
-- Final counts: **7,922 rows / 7,858 active** (MCQ 7,761 / image 80 /
-  true-false 17); B9 633, S1 810, S2 362, S3 418.
-- Dedupe: 43 same-class content groups → 64 retired rows deactivated
-  (earliest id kept; 32 probe fixtures untouched). Production seed rebuilt to
-  **7,826** active questions (7,858 − 32 probes), with inactive/probe filtering
-  added to `scripts/build_production_seed.py`.
-- Verification: all 112 patch entries applied (111 effective changes), 0
-  duplicate options, 0 semantic alt duplicates, backend pytest **19/19**, API
-  smoke confirms the three True/False rows pack as two-option questions, and
-  active-only recomputation finds **0 same-class content duplicates**.
-- Duplicate report (pre-dedupe read-only): 157 groups / 929 rows / 772 excess,
-  mostly cross-class; 48 same-class groups; no genuine key conflicts.
-  Same-class content duplicates are now retired; cross-class duplicates remain
-  by design.
-- Note: `backend/trivia.db` is gitignored; these fixes are in the working bank,
-  not committed. Local seed rebuilt to 7,826; production deploy still pending.
+- Final counts: **7,922 rows / 7,858 active** (MCQ 7,761 / image 80 / true-false 17). B9 633, S1 810, S2 362, S3 418.
+- Dedupe: 43 same-class content groups became 64 retired rows that were deactivated (earliest id kept; 32 probe fixtures untouched). The production seed was rebuilt to **7,826** active questions (7,858 minus 32 probes), with inactive and probe filtering added to `scripts/build_production_seed.py`.
+- Verification: all 112 patch entries applied (111 effective changes), 0 duplicate options, 0 semantic alt duplicates, backend pytest **19/19**, API smoke confirms the three True/False rows pack as two-option questions, and an active-only recomputation finds **0 same-class content duplicates**.
+- Duplicate report (pre-dedupe, read-only): 157 groups / 929 rows / 772 excess, mostly cross-class; 48 same-class groups; no genuine key conflicts. Same-class content duplicates are now retired. Cross-class duplicates remain by design.
+- Note: `backend/trivia.db` is gitignored, so these fixes are in the working bank, not committed. The local seed was rebuilt to 7,826; production deploy is still pending.
 
 ## Repository state (verified 2026-11-10)
 
 - **Location:** `/media/stephen/FILES/My Projects/KwizBox` (authoritative working copy)
-- **Remote:** `github.com/AmoakoBarnie/KwizBox` — local `main` **in sync** with
-  `origin/main` (fast-forward pushes only since the purge). **History rewritten
-  2026-11-10** (BUG-007 purge,
-  owner-approved force-push): every pre-purge commit has a new SHA (map kept
-  locally at `.git/filter-repo/commit-map`); safety bundle off-repo
-  (`KwizBox-pre-purge-20261110.bundle`, md5-verified). Working tree: no pending
-  tracked changes (untracked scratch: `frontend/debug-*.mjs`,
-  `INITIALIZATION_REPORT.md`, root `.env.example`).
-- **CI: green.** The gitleaks full-history scan now scans the clean,
-  post-purge history (the sensitive blobs are unreachable).
-- **Fly Deploy workflow (GitHub Actions): still absent** — deployment is manual
-  (`flyctl deploy`) and no `FLY_API_TOKEN` is stored in GitHub. The old stale
-  app `kwizbox-still-bush-3080` remains destroyed and must not be reused.
-- **New production deployment (2026-11-14):** app `kwizbox-gh`, URL
-  <https://kwizbox-gh.fly.dev>, region `jnb`, Machine `867653ce026d28`,
-  volume `kwizbox_data` (1 GB). Config: `Dockerfile`, `fly.toml`,
-  `.dockerignore`, `deploy/entrypoint.sh`; sanitized seed generated by
-  `scripts/build_production_seed.py`. Runtime secrets live in Fly only.
-- `frontend/.env.production` is now `VITE_API_URL=` (same-origin). The old Fly
-  URL is gone from the production bundle.
-- PR #2: **closed as Merged on GitHub** (merge commit recognized).
-- `backend/trivia.db`: **7,922 rows / 7,858 active** (64 retired duplicates;
-  7,710 + 180 from PR #2, plus 32 later added), gitignored, untouched by the
-  purge. Pre-import backup md5-verified.
-- **JWT_SECRET rotated** in the live `backend/.env` (old value was public in
-  a committed tarball since ~2026-10-08).
-- **Admin passwords RESET** (all 4 accounts; live hashes had been identical
-  to the leak). New password in
-  `/media/stephen/FILES/KwizBox-admin-credentials-20261110.txt`; pre-reset
-  backup md5-recorded.
+- **Remote:** `github.com/AmoakoBarnie/KwizBox`, with local `main` **in sync** with `origin/main` (fast-forward pushes only since the purge). **History rewritten 2026-11-10** (BUG-007 purge, owner-approved force-push): every pre-purge commit has a new SHA, with the map kept locally at `.git/filter-repo/commit-map`. The safety bundle is off-repo (`KwizBox-pre-purge-20261110.bundle`, md5-verified). Working tree: no pending tracked changes. Untracked scratch: `frontend/debug-*.mjs`, `INITIALIZATION_REPORT.md`, root `.env.example`.
+- **CI: green.** The gitleaks full-history scan now covers the clean, post-purge history, so the sensitive blobs are unreachable.
+- **Fly Deploy workflow (GitHub Actions): still absent.** Deployment is manual (`flyctl deploy`), and no `FLY_API_TOKEN` is stored in GitHub. The old stale app `kwizbox-still-bush-3080` remains destroyed and must not be reused.
+- **New production deployment (2026-11-14):** app `kwizbox-gh`, URL <https://kwizbox-gh.fly.dev>, region `jnb`, Machine `867653ce026d28`, volume `kwizbox_data` (1 GB). Config: `Dockerfile`, `fly.toml`, `.dockerignore`, `deploy/entrypoint.sh`; the sanitized seed is generated by `scripts/build_production_seed.py`. Runtime secrets live in Fly only.
+- `frontend/.env.production` is now `VITE_API_URL=` (same-origin). The old Fly URL is gone from the production bundle.
+- PR #2: **closed as Merged on GitHub** (the merge commit was recognized).
+- `backend/trivia.db`: **7,922 rows / 7,858 active** (64 retired duplicates; 7,710 plus 180 from PR #2, plus 32 later added), gitignored and untouched by the purge. The pre-import backup is md5-verified.
+- **JWT_SECRET rotated** in the live `backend/.env`; the old value was public in a committed tarball since about 2026-10-08.
+- **Admin passwords RESET** (all 4 accounts; the live hashes had been identical to the leak). The new password is in `/media/stephen/FILES/KwizBox-admin-credentials-20261110.txt`; the pre-reset backup md5 is recorded.
 
 ## Milestones
 
 | ID | Milestone | Status |
 |---|---|---|
-| M0 | Project initialization & governance | ✅ Done & **approved** 2026-11-10 |
-| M0.5 | PR #2 merge + question import | ✅ Done 2026-11-10 (merged, imported, pushed; CI green) |
-| M0.7 | BUG-007 purge (sensitive history removal) | ✅ **Executed 2026-11-10** — 5 paths purged from all branches; JWT rotated; GitHub residue cleanup pending (owner) |
-| M1 | SQLite → Postgres (Supabase) migration | ❌ **Rejected by owner** (confirmed 2026-11-11) — removed from scope; no migration planned |
-| M2 | Backend deployment (hosting) | ✅ **Done 2026-11-14** — live at <https://kwizbox-gh.fly.dev> (Fly Machines, `jnb`, SQLite volume). The 2026-11-11 deferral was superseded by the owner's explicit request. |
-| M3 | Android APK rebuild against public backend | Not started — target `https://kwizbox-gh.fly.dev`; owner approval required |
-| M4 | Play Store submission | Not started; needs $25 developer account + identity verification |
-| M5 | Post-launch stabilization & feature work | Not started |
+| M0 | Project initialization and governance | Done and **approved** 2026-11-10 |
+| M0.5 | PR #2 merge plus question import | Done 2026-11-10 (merged, imported, pushed; CI green) |
+| M0.7 | BUG-007 purge (sensitive history removal) | **Executed 2026-11-10**, 5 paths purged from all branches; JWT rotated; GitHub residue cleanup pending (owner) |
+| M1 | SQLite to Postgres (Supabase) migration | **Rejected by owner** (confirmed 2026-11-11), removed from scope; no migration planned |
+| M2 | Backend deployment (hosting) | **Done 2026-11-14**, live at <https://kwizbox-gh.fly.dev> (Fly Machines, `jnb`, SQLite volume). The 2026-11-11 deferral was superseded by the owner's explicit request. |
+| M3 | Android APK rebuild against public backend | Not started; target `https://kwizbox-gh.fly.dev`; owner approval required |
+| M4 | Play Store submission | Not started; needs a $25 developer account plus identity verification |
+| M5 | Post-launch stabilization and feature work | Not started |
 
 ## Completed this session (2026-11-10)
 
-1. ✅ Discovery audit; identified `~/Desktop/KwizBoz Andriod` as the
-   authoritative superset; migrated repo (history + branches) to
-   `/media/stephen/FILES/My Projects/KwizBox`; gitignored essentials copied
-   and md5-verified; NTFS mitigations applied.
-2. ✅ Governance/documentation system established (commit `70bbd75`):
-   AGENTS/STATUS/HANDOFF/CHANGELOG/CONTRIBUTING + `docs/01`–`07` tree +
-   ADR-001…005 + traceability matrix.
-3. ✅ **Initialization report approved by owner** (five decisions recorded).
-4. ✅ **PR #2 QA**: 180/180 structurally valid (answer letters ↔ indices, 4
-   distinct options, explanations, B4–B9 × Math/Science/Computing × 60);
-   0 intra-batch duplicates; **0 of 180 already in the live DB**; 12-question
-   sample content review passed.
-5. ✅ **PR #2 merged** locally as `40e155d` (clean 'ort' merge, no conflicts).
-6. ✅ **180 questions imported into the live DB**: 7,710 → **7,890** via new
-   `scripts/import_pr2_180.py` (idempotent, normalized-text duplicate guard);
-   pre-import backup taken + md5 recorded; post-import spot-check passed.
-7. ✅ **BUG-007 privacy cleanup planned** (plan only, per owner): Option C —
-   full history purge via `git-filter-repo` + credential rotation, documented
-   in `docs/02-architecture/SECURITY_ARCHITECTURE.md`; execution deferred until
-   push authorization + explicit approval. Prevention in place: `.gitignore`
-   excludes `backend/trivia.db.bak_*`.
-8. ✅ All documentation synchronized to the new reality (7,890 questions,
-   PR #2 merge, BUG-007 plan, evidence log, changelog, project log).
-9. ✅ **Pushed to GitHub** (owner-authorized): 9 commits fast-forward
-   `9077758..e0366a9`; no secrets/DB files in the pushed set (verified
-   pre-push); PR #2 auto-marked Merged on GitHub.
-10. ✅ **Diagnosed and fixed the first-ever CI failures** (both latent
-    workflow bugs, not PR #2 regressions): gitleaks download URL used a
-    nonexistent `linux_amd64` asset (→ `linux_x64`); smoke job lacked
-    `ADMIN_PASSWORD` so `seed_super_admin()` exited the backend at startup
-    (→ throwaway value added). Also upgraded the secret-scan checkout to
-    `fetch-depth: 0` — the default shallow clone would have scanned only the
-    latest commit. Local full-history gitleaks scan first confirmed the
-    pushed history is clean (52 commits, 0 leaks).
-11. ✅ **Gated Fly Deploy to manual-only** (`workflow_dispatch`) per the
-    owner's hosting deferral; verified pushes no longer trigger it.
-12. ✅ **BUG-007 purge EXECUTED** (owner: "remove password from public"):
-    pre-flight scan found 5 sensitive paths (not just the 1 documented —
-    including a 50 MB tarball holding the **live JWT secret**, invisible to
-    gitleaks as a compressed binary); safety bundle taken; all 6 branches
-    rewritten with `git-filter-repo`; force-pushed; verified 0 commits touch
-    any purged path (locally and via the GitHub API); **live `JWT_SECRET`
-    rotated** (old value public since ~2026-10-08).
-13. ✅ **Fly Deploy workflow deleted** (owner: "delete the deployment not
-    working") — it never worked and hosting is deferred (deployment configs
-    were kept at this point; removed later in item 15).
-14. ✅ **Admin passwords RESET** (owner confirmed "unchanged" → all 4 were
-    compromised): verified all 4 live admin hashes were identical to the
-    leaked initial-commit DB (and `mod1`/`qm1` also matched the Aug backup),
-    backed up the DB first (md5 recorded), reset all 4 accounts with bcrypt
-    4.0.1 (the pinned version, rounds 12), verified with `bcrypt.checkpw`;
-    credentials stored off-repo at
-    `/media/stephen/FILES/KwizBox-admin-credentials-20261110.txt`.
-15. ✅ **Host platforms torn down** (owner: "delete the host platforms not
-    working"): discovered the Fly app `kwizbox-still-bush-3080` was **still
-    live** (deployed 2026-11-04, running pre-relocation code with the leaked
-    JWT secret — actively exploitable until now) and **destroyed it** via
-    flyctl (URL verified dead); removed 76 host-platform files from the repo
-    (fly.toml, both Dockerfiles, .dockerignore, railway.toml, .htaccess,
-    dead InfinityFree `_backup/php-backend/`, Vercel configs, stale env
-    backups); deleted the remote `gh-pages` (stale Pages site) and
-    `flyio-new-files` branches (local copies retained); synced all docs.
-16. ✅ **Owner decisions recorded (2026-11-10, confirmed 2026-11-11)**:
-    **M1 (Postgres migration) REJECTED**, **M2 (hosting) REJECTED** — both
-    removed from scope. **Release scope APPROVED**: public web app + Android
-    (Capacitor) + Play Store; M3–M5 continue.
-17. ✅ **Dev environment rebuilt** (second working session, 2026-11-10):
-    `backend/venv` + `frontend/node_modules` regenerated; CORS opened for the
-    Vite dev ports (5173/5174); `e2e-guest.mjs` stale-locator bug fixed.
-    Guest-form submit bug investigated; flow verified working via debug scripts
-    (`[POST /auth/guest] -> 200` + nav to `/play`). No app code defect found.
+1. Discovery audit; identified `~/Desktop/KwizBoz Andriod` as the authoritative superset; migrated the repo (history and branches) to `/media/stephen/FILES/My Projects/KwizBox`; copied and md5-verified the gitignored essentials; applied NTFS mitigations.
+2. Governance and documentation system established (commit `70bbd75`): AGENTS, STATUS, HANDOFF, CHANGELOG, CONTRIBUTING, the `docs/01`–`07` tree, ADR-001 through ADR-005, and a traceability matrix.
+3. **Initialization report approved by owner** (five decisions recorded).
+4. **PR #2 QA**: 180/180 structurally valid (answer letters matched to indices, 4 distinct options, explanations, B4–B9 × Math/Science/Computing × 60), 0 intra-batch duplicates, **0 of 180 already in the live DB**, and a 12-question sample content review passed.
+5. **PR #2 merged** locally as `40e155d` (clean 'ort' merge, no conflicts).
+6. **180 questions imported into the live DB**: 7,710 → **7,890** through new `scripts/import_pr2_180.py` (idempotent, normalized-text duplicate guard). Pre-import backup taken and md5 recorded; post-import spot check passed.
+7. **BUG-007 privacy cleanup planned** (plan only, per owner): Option C, a full history purge through `git-filter-repo` plus credential rotation, documented in `docs/02-architecture/SECURITY_ARCHITECTURE.md`. Execution was deferred until push authorization plus explicit approval. Prevention is in place: `.gitignore` excludes `backend/trivia.db.bak_*`.
+8. All documentation synchronized to the new reality (7,890 questions, PR #2 merge, BUG-007 plan, evidence log, changelog, project log).
+9. **Pushed to GitHub** (owner-authorized): 9 commits fast-forward `9077758..e0366a9`; no secrets or DB files in the pushed set (verified pre-push); PR #2 auto-marked Merged on GitHub.
+10. **Diagnosed and fixed the first-ever CI failures** (both latent workflow bugs, not PR #2 regressions): the gitleaks download URL used a nonexistent `linux_amd64` asset (→ `linux_x64`), and the smoke job lacked `ADMIN_PASSWORD`, so `seed_super_admin()` exited the backend at startup (→ a throwaway value was added). The secret-scan checkout was also upgraded to `fetch-depth: 0`, because the default shallow clone would have scanned only the latest commit. A local full-history gitleaks scan first confirmed the pushed history is clean (52 commits, 0 leaks).
+11. **Gated Fly Deploy to manual-only** (`workflow_dispatch`) per the owner's hosting deferral; verified pushes no longer trigger it.
+12. **BUG-007 purge EXECUTED** (owner: "remove password from public"). The pre-flight scan found 5 sensitive paths, not just the 1 documented, including a 50 MB tarball holding the **live JWT secret**, which gitleaks could not see as a compressed binary. Safety bundle taken; all 6 branches rewritten with `git-filter-repo`; force-pushed; 0 commits touch any purged path, verified locally and through the GitHub API. The live `JWT_SECRET` was rotated (old value public since about 2026-10-08).
+13. **Fly Deploy workflow deleted** (owner: "delete the deployment not working"). It never worked, and hosting was deferred. Deployment configs were kept at this point and removed later in item 15.
+14. **Admin passwords RESET** (owner confirmed "unchanged", so all 4 were compromised). All 4 live admin hashes were identical to the leaked initial-commit DB (`mod1`/`qm1` also matched the Aug backup). The DB was backed up first (md5 recorded), all 4 accounts were reset with bcrypt 4.0.1 (the pinned version, rounds 12), and the resets were verified with `bcrypt.checkpw`. Credentials are stored off-repo at `/media/stephen/FILES/KwizBox-admin-credentials-20261110.txt`.
+15. **Host platforms torn down** (owner: "delete the host platforms not working"). The Fly app `kwizbox-still-bush-3080` was **still live** (deployed 2026-11-04, running pre-relocation code with the leaked JWT secret, actively exploitable until then) and was **destroyed** via flyctl, with the URL verified dead. 76 host-platform files were removed from the repo (fly.toml, both Dockerfiles, .dockerignore, railway.toml, .htaccess, the dead InfinityFree `_backup/php-backend/`, Vercel configs, and stale env backups). The remote `gh-pages` branch (stale Pages site) and `flyio-new-files` branch were deleted, with local copies retained. All docs were synced.
+16. **Owner decisions recorded** (2026-11-10, confirmed 2026-11-11): **M1 (Postgres migration) REJECTED** and **M2 (hosting) REJECTED**, both removed from scope. **Release scope APPROVED**: public web app plus Android (Capacitor) plus Play Store, with M3–M5 continuing.
+17. **Dev environment rebuilt** (second working session, 2026-11-10): `backend/venv` and `frontend/node_modules` regenerated. CORS was opened for the Vite dev ports (5173/5174), and a stale-locator bug in `e2e-guest.mjs` was fixed. The guest-form submit bug was investigated; the flow was verified working through debug scripts (`[POST /auth/guest] -> 200` plus navigation to `/play`). No app code defect was found.
 
-## Completed this session (2026-11-11) — docs sync + E2E verification
+## Completed this session (2026-11-11): docs sync and E2E verification
 
-1. ✅ **E2E test suite run**: route-smoke 13/13 ✅, auth-smoke 28/28 ✅
-   full-e2e 37/37 ✅ (auth, quiz, admin, challenge, security).
-2. ✅ **Core E2E tests pass**: offlinePractice.test.js, all route tests,
-   auth tests, quiz tests all passing.
-3. ✅ **Playwright UI tests**: guest/register tests time out on Playwright
-   version (browser `chromium_headless_shell-1254` not installed — only
-   `chromium_headless_shell-1243` and `-1248` exist). This is a test-harness
-   limitation, not an app defect. Verified via debug scripts that the guest
-   flow works.
-4. ✅ **Docs updated**: AGENTS.md (removed deleted-file references),
-   README.md (question count 7,890; corrected stale facts), PROJECT_STATUS.md
-   (2026-11-11 update), SYSTEM_ARCHITECTURE.md (M1/M2 removed),
-   TECHNOLOGY_STACK.md (M1/M2 removed), TEST_STRATEGY.md (removed M1 test
-   env), docs/README.md (updated to point to current docs).
-5. ✅ **GitHub sync**: remote `origin` confirmed (git@github.com:AmoakoBarnie/
-   KwizBox.git); working tree changes committed and pushed (see COMMITS).
-6. ✅ **Cleanup verified**: backend/venv, frontend/node_modules, models/,
-   scripts/, _backup/, promo_10s/, promo_6s/, debug scripts all removed.
-   App code (backend/src/, frontend/src/, docs/) intact and verified.
-7. ✅ **Five memory layers confirmed**: project identity (README/AGENTS/
-   PROJECT_STATUS), technical (docs/02-architecture), decision history
-   (docs/07-project-history + decisions/), development history
-   (CHANGELOG.md), session continuity (SESSION_HANDOFF.md).
+1. **E2E test suite run**: route smoke 13/13 , auth smoke 28/28 , full-e2e 37/37 (auth, quiz, admin, challenge, security).
+2. **Core E2E tests pass**: `offlinePractice.test.js`, all route tests, auth tests, and quiz tests.
+3. **Playwright UI tests**: guest/register tests time out on the Playwright version because browser `chromium_headless_shell-1254` is not installed (only `chromium_headless_shell-1243` and `-1248` exist). This is a test-harness limitation, not an app defect. Debug scripts verified that the guest flow works.
+4. **Docs updated**: `AGENTS.md` (removed deleted-file references), `README.md` (question count 7,890, corrected stale facts), `PROJECT_STATUS.md` (2026-11-11 update), `SYSTEM_ARCHITECTURE.md` (M1/M2 removed), `TECHNOLOGY_STACK.md` (M1/M2 removed), `TEST_STRATEGY.md` (removed M1 test env), and `docs/README.md` (updated to point to current docs).
+5. **GitHub sync**: remote `origin` confirmed (`git@github.com:AmoakoBarnie/KwizBox.git`); working tree changes were committed and pushed (see COMMITS).
+6. **Cleanup verified**: `backend/venv`, `frontend/node_modules`, `models/`, `scripts/`, `_backup/`, `promo_10s/`, `promo_6s/`, and debug scripts were all removed. App code (`backend/src/`, `frontend/src/`, `docs/`) is intact and verified.
+7. **Five memory layers confirmed**: project identity (`README`/`AGENTS`/`PROJECT_STATUS`), technical (`docs/02-architecture`), decision history (`docs/07-project-history` plus `decisions/`), development history (`CHANGELOG.md`), and session continuity (`SESSION_HANDOFF.md`).
 
 ## Outstanding tasks (all gated on owner decisions)
 
-- [ ] **M3 start** — Android APK rebuild against the public backend
-      `https://kwizbox-gh.fly.dev` (Capacitor). Owner approval required for
-      Capacitor rebuild + local APK build.
-- [ ] **M4 start** — Play Store submission ($25 developer account + identity
-       verification).
-- [ ] **M5 start** — Post-launch stabilization & feature work.
+- [ ] **M3 start**: Android APK rebuild against the public backend `https://kwizbox-gh.fly.dev` (Capacitor). Owner approval is required for the Capacitor rebuild and local APK build.
+- [ ] **M4 start**: Play Store submission ($25 developer account plus identity verification).
+- [ ] **M5 start**: post-launch stabilization and feature work.
 - [ ] **Decide stale-copy handling** (~6 legacy copies; archival recommended).
-- [ ] **Optional cleanups** (owner-approved): debug scripts + INITIALIZATION_
-       REPORT.md + root .env.example (untracked scratch).
+- [ ] **Optional cleanups** (owner-approved): debug scripts, `INITIALIZATION_REPORT.md`, and root `.env.example` (untracked scratch).
+- [ ] **Send the GitHub Support request** (owner approved this; only the owner can submit). The paste-ready draft is at `/media/stephen/FILES/GitHub-support-request-20261110.md`; submit it at https://support.github.com/request. It asks GitHub to drop `refs/pull/1/head`, which still pins the old lineage and keeps the DB backup and tarball downloadable at old SHAs, and to garbage-collect the unreachable commits. The rotated JWT and reset admin passwords already defang the leaks. The remaining residue is bcrypt hashes without contact PII. After sending, verify that the residue is gone (checks are in `TEST_RESULTS`).
+- [ ] **M3 start**: Android APK rebuild against the public backend (Capacitor). Owner approval is required for the Capacitor rebuild and local APK build.
+- [ ] **M4 start**: Play Store submission ($25 developer account plus identity verification).
+- [ ] **M5 start**: post-launch stabilization and feature work.
+- [ ] Decide stale-copy handling (~6 legacy copies; nothing touched). The frozen `~/Desktop/KwizBoz Andriod` copy contains the PRE-PURGE history. Keep it private and never republish it.
+- [ ] App-level tests of the 180 imported questions: none have run yet (a dev environment now exists, built 2026-11-10, so this is runnable; only DB-level verification was done so far). This includes resolving the guest-form submit bug that has been under investigation since 2026-11-10.
+- [ ] (Optional, cosmetic) The GitHub repo description is stale; the owner can update it.
 
-- [ ] **Send the GitHub Support request** (owner approved this; only the owner
-      can submit) — paste-ready draft at
-      `/media/stephen/FILES/GitHub-support-request-20261110.md`; submit at
-      https://support.github.com/request. It asks GitHub to drop
-      `refs/pull/1/head` (which still pins the old lineage, keeping the DB
-      backup + tarball downloadable at old SHAs) and garbage-collect the
-      unreachable commits. The rotated JWT + reset admin passwords already
-      defang the leaks; remaining residue is bcrypt hashes without contact
-      PII. After sending, verify residue is gone (checks in TEST_RESULTS).
-- [ ] **M3 start** — Android APK rebuild against the public backend (Capacitor). Owner approval required for Capacitor rebuild + local APK build.
-- [ ] **M4 start** — Play Store submission ($25 developer account + identity verification).
-- [ ] **M5 start** — Post-launch stabilization & feature work.
-- [ ] Decide stale-copy handling (~6 legacy copies; nothing touched). Note: the frozen `~/Desktop/KwizBoz Andriod` copy contains the PRE-PURGE history — keep private, never republish.
-- [ ] App-level tests of the 180 imported questions — none run yet (a dev
-      environment now exists — built 2026-11-10 — so this is runnable; only
-      DB-level verification done so far). Includes resolving the guest-form
-      submit bug under investigation since 2026-11-10.
-- [ ] (Optional, cosmetic) GitHub repo description is stale — owner can update.
+## Known bugs and issues (see `docs/05-testing/BUG_TRACKER.md`)
 
-## Known bugs / issues (see `docs/05-testing/BUG_TRACKER.md`)
-
-- **BUG-007: RESOLVED 2026-11-10** — sensitive history purged (5 paths, all
-  branches force-pushed), JWT secret rotated, **all 4 admin passwords reset**
-  (live hashes had been identical to the leak). Remaining follow-up: GitHub
-  residue cleanup (owner sends the drafted support request).
-- **BUG-024/025/026: RESOLVED 2026-11-14** during the Fly deployment — per-user
-  rate limits behind the Fly proxy (`FlyClientIPMiddleware`), curriculum
-  manifest path made container-relative, and production CSP/cache-busting
-  tightened. See `docs/05-testing/BUG_TRACKER.md`.
-- Password reset flow retired as a documented dead-end (P0-3, commit `de496c2`);
-  `security_question` columns remain in the schema.
-- `bcrypt` must stay pinned at 4.0.1 (passlib incompatibility).
-- No KVM: emulator TCG only; Android 14 WebView crashes (use Android 11 AVD).
+- **BUG-007: RESOLVED 2026-11-10**: sensitive history purged (5 paths, all branches force-pushed), JWT secret rotated, and **all 4 admin passwords reset** (the live hashes had been identical to the leak). The remaining follow-up is GitHub residue cleanup (the owner sends the drafted support request).
+- **BUG-024/025/026: RESOLVED 2026-11-14** during the Fly deployment: per-user rate limits behind the Fly proxy (`FlyClientIPMiddleware`), a curriculum manifest path that works inside the container, and production CSP and cache-busting tightened. See `docs/05-testing/BUG_TRACKER.md`.
+- The password reset flow is retired as a documented dead end (P0-3, commit `de496c2`); `security_question` columns remain in the schema.
+- `bcrypt` must stay pinned at 4.0.1 because of a passlib incompatibility.
+- No KVM: the emulator runs in TCG only. Android 14 WebView crashes, so use the Android 11 AVD.
 - Legacy stale copies of the project exist on this machine (see PROJECT_DISCOVERY).
 
 ## Technical blockers
 
-- **None.** M2 hosting is deployed on Fly.io with SQLite; M1 (Postgres)
-  remains rejected, so there is no Supabase connection-string blocker. The app
-  runs on a single Machine with a persistent volume.
+- **None.** M2 hosting is deployed on Fly.io with SQLite. M1 (Postgres) remains rejected, so there is no Supabase connection-string blocker. The app runs on a single Machine with a persistent volume.
 
 ## Pending decisions (owner)
 
-1. GitHub residue cleanup: send the drafted support request (recommended)
-   vs delete-and-recreate the repo vs accept the residue (JWT rotated; only
-   bcrypt hashes without contact PII remain downloadable at old SHAs).
+1. GitHub residue cleanup: send the drafted support request (recommended), delete and recreate the repo, or accept the residue (JWT rotated; only bcrypt hashes without contact PII remain downloadable at old SHAs).
 2. Stale-copy handling (~6 legacy copies; archival recommended).
-3. M3 — Android APK rebuild (Capacitor): target the new public backend
-   `https://kwizbox-gh.fly.dev` (`VITE_API_URL` must be set explicitly for the
-   native build) before building.
-4. M4 — Play Store submission: approve and confirm $25 developer account
-   + identity verification.
-5. Production test accounts: the deployment verification created a small
-   number of test users/guests. Approve deleting them (with an md5-verified
-   backup) if a pristine public launch is wanted.
+3. M3, Android APK rebuild (Capacitor): target the new public backend `https://kwizbox-gh.fly.dev` (`VITE_API_URL` must be set explicitly for the native build) before building.
+4. M4, Play Store submission: approve and confirm the $25 developer account plus identity verification.
+5. Production test accounts: the deployment verification created a small number of test users and guests. Approve deleting them (with an md5-verified backup) if a pristine public launch is wanted.
 
 ## Next recommended actions
 
-1. Owner sends the GitHub Support request — paste-ready message at
-   `/media/stephen/FILES/GitHub-support-request-20261110.md` (submit at
-   https://support.github.com/request); old SHAs in
-   `/media/stephen/FILES/KwizBox-prepurge-info-20261110.txt`.
-2. Owner picks today's work (e.g. the unresolved guest-form submit bug from
-   2026-11-10, or M3 planning).
-3. Owner approves M3: Android APK rebuild via Capacitor (update
-   `frontend/android`, set `VITE_API_URL=https://kwizbox-gh.fly.dev`), build
-   APK, test on device.
-4. Owner approves M4: Play Store submission — $25 developer account, identity
-   verification, app listing + APK upload.
-5. Owner approves M5: post-launch stabilization & feature work.
+1. The owner sends the GitHub Support request. The paste-ready message is at `/media/stephen/FILES/GitHub-support-request-20261110.md` (submit at https://support.github.com/request). Old SHAs are in `/media/stephen/FILES/KwizBox-prepurge-info-20261110.txt`.
+2. The owner picks today's work, for example the unresolved guest-form submit bug from 2026-11-10 or M3 planning.
+3. The owner approves M3: Android APK rebuild via Capacitor (update `frontend/android`, set `VITE_API_URL=https://kwizbox-gh.fly.dev`), build the APK, and test it on a device.
+4. The owner approves M4: Play Store submission, with the $25 developer account, identity verification, app listing, and APK upload.
+5. The owner approves M5: post-launch stabilization and feature work.
