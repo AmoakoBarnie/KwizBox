@@ -1486,3 +1486,31 @@ covers the public deployment checks.
   sampled 169 distinct frames per walker on the anonymous homepage.
   Both travelled 184.4 CSS px with four reversals and no clipping in
   22 seconds at 414 × 896. Forced WebGL loss switched to software 3D.
+
+## 2026-12-16 — Open-palm wave, PR #13
+
+- `node --test tests/*.test.js` passed 65/65 on the PR and 44/44 on
+  the production branch, including 23 motion tests. Both Vite builds
+  and both runs of `node tests/verify-mascot-clips.mjs` passed (9/9).
+- `node tests/measure-locomotion.mjs` at 320 px found no clipping in
+  WebGL or software 3D. `node tests/run-gameplay-browser.mjs` passed
+  16/16 fixture checks. `node tests/e2e-rust-gameplay.mjs` passed all
+  four scenarios against local Rust and SQLite on the release build.
+- GitHub Actions run 49767154067 initially failed at e2e-offline-start.mjs
+  line 492 with ERR_INTERNET_DISCONNECTED on the empty practice profile.
+  The second attempt stopped while installing Chromium when a package
+  server returned HTTP 403. The next retry passed on the same commit.
+  All eleven jobs completed successfully.
+- Local Playwright scripts used Chromium at 414 × 896, DPR 2 with touch.
+  `phoneqa/iphone.mjs` saw three youth WebGL reversals and five senior
+  software reversals, with no clipping. `phoneqa/iphonewave.mjs` delayed
+  the girl by 650 ms and captured her open hand above the shoulder in
+  both renderers. `phoneqa/pause.mjs` passed shadows, reduced motion and
+  simulated tab hiding and resumption. A separate WebKit 27.2 Linux
+  run of `phoneqa/webkitwave.mjs` at the same viewport captured the
+  raised hand in WebGL and software 3D. Both covered 184.4 CSS px with
+  zero clipped frames. Physical iPhone review is pending.
+- `python live-knee.py` passed 21/21 checks on production. The read-only
+  `phoneqa/livewave.mjs` sampled 171 frames per walker, 4 reversals,
+  no clipping and the raised hand on the public homepage. Forced WebGL
+  loss switched to software 3D.

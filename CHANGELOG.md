@@ -10,6 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-16 — Open-palm wave (deployed)
+
+- The younger girl waves with five open fingers and a separate wrist
+  bend. She lowers her hand before the first turn.
+- The hero waits up to 1.2 seconds for both walkers to appear so a
+  slower model download is less likely to hide the greeting.
+
 ### 2026-12-16 — 3D greetings and expressions (deployed)
 
 - The walkers greet the learner, blink, smile and glance at one another.

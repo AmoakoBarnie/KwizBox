@@ -300,3 +300,10 @@ The first wave crossed the edge on narrow screens and the forearm
 rotation changed abruptly on return. Fixed both before deployment.
 The release record covers image validation, the snapshot and rollback.
 Physical iPhone 11 review is still open.
+
+## 2026-12-16 — Open-palm wave
+
+Stephen requested a correction to the greeting. PR #13 replaced the
+curled hand on the walking copy and added a wrist joint. The release
+retained the prior backend and all four original model files. See
+[release checks](docs/06-deployment/RELEASE_2026-12-16_WAVE.md).
