@@ -406,7 +406,9 @@ async fn challenge_questions(
     if crate::database::reviewed_only()
         && (qids.is_empty()
             || by_id.len() != qids.len()
-            || by_id.values().any(|q| q.class_level != challenge.class_level))
+            || by_id
+                .values()
+                .any(|q| q.class_level != challenge.class_level))
     {
         return Err(AppError::GoneDetail(
             "Challenge questions changed. Create a new challenge.".to_string(),
