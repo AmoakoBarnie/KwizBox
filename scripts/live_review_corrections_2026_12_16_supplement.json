@@ -26473,5 +26473,1372 @@
       "https://dictionary.cambridge.org/dictionary/english/run-out",
       "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
     ]
+  },
+  {
+    "id": 36948571,
+    "before": "33817506ee3990918b10750bc44ba9daafe84de405b51ce6c9d028f1a4bb581a",
+    "after": "f264e556ee170146426f91a19a57e6df2b75a3bff655c38b2be2548bfb461094",
+    "set": {
+      "topic": "MATERIALS",
+      "sub_topic": "States of matter: Which states can flow",
+      "strand": "Diversity of Matter"
+    },
+    "reason": [
+      "science-b7-b8-next-retags"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=39"
+    ],
+    "indicator": "B7.1.1.1.1"
+  },
+  {
+    "id": 36948581,
+    "before": "c2eec24007b44ff905d2dacb83a0cfee7de83ac44c60833b9d2c77b898bd51cf",
+    "after": "898b2b90aa1e6bf6f882911ebbd224185dfb12dccd9347f7abcb986ed15c31b7",
+    "set": {
+      "topic": "MATERIALS",
+      "sub_topic": "Recognising matter in solid and gaseous examples",
+      "strand": "Diversity of Matter",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "science-b7-b8-next-retags"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=39"
+    ],
+    "indicator": "B7.1.1.1.1"
+  },
+  {
+    "id": 36948783,
+    "before": "8bd32e0f078a95b719a2e911edce0dd968a5788253bdd0639d610de26efe186d",
+    "after": "82228a8e3b9f497e8d7571452e8827dcc57ba53738b0dd965f44f84057e42ecb",
+    "set": {
+      "topic": "CONVERSION AND CONSERVATION OF ENERGY",
+      "sub_topic": "Energy conversions in hydroelectric generation",
+      "strand": "Forces and Energy"
+    },
+    "reason": [
+      "science-b7-b8-next-retags"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=70",
+      "https://www.energy.gov/cmei/water/how-hydropower-works"
+    ],
+    "indicator": "B7.4.3.1.2"
+  },
+  {
+    "id": 36948698,
+    "before": "d7dbb78b6b15f3f6286796af2213c63e9cf7f31dda8ecfece5eeb6e2717e8c59",
+    "after": "3d64d477a964090595456bd7b5bd2168c5544852867688d33d4a624f86bc2429",
+    "set": {
+      "topic": "THE HUMAN BODY SYSTEM",
+      "sub_topic": "Digestion: Pepsin breaks down proteins in the stomach",
+      "strand": "Systems",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "science-b7-b8-next-retags"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=54",
+      "https://pubchem.ncbi.nlm.nih.gov/compound/Pepsin"
+    ],
+    "indicator": "B7.3.1.1.2"
+  },
+  {
+    "id": 492,
+    "before": "ed07a01448e2a59f355a6d82c0f84a9b4b0984476ffbc1416b531c54d116ced3",
+    "after": "612e5fb0dd33fdb4c13f7f06f33c083269632ca4d887e1bfd3ff0a1286b93f8d",
+    "set": {
+      "topic": "SOURCES AND FORMS OF ENERGY",
+      "sub_topic": "Refraction at the water–air boundary",
+      "strand": "Forces and Energy",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "science-b7-b8-next-retags"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=66",
+      "https://openstax.org/books/physics/pages/16-2-refraction"
+    ],
+    "indicator": "B7.4.1.3.1"
+  },
+  {
+    "id": 35928283,
+    "before": "58c65a744366a8349ca173f72fa1d3c434b8e6a80247245a3068021128c9846a",
+    "after": "68b6eecff4ab8a314ffe2d875690a6f66e948f98f9b32da4f7a8cdb55cba67ed",
+    "set": {
+      "sub_topic": "Mercury and Venus: Inner planets without natural moons",
+      "strand": "Systems",
+      "question": "Which two planets in our solar system have no natural moons?",
+      "option_a": "Earth and Mars",
+      "option_b": "Jupiter and Saturn",
+      "option_c": "Mercury and Venus",
+      "option_d": "Uranus and Neptune",
+      "answer_index": 2,
+      "explanation": "Mercury and Venus are the two planets with no natural moons. Every other planet in our solar system has at least one."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=57",
+      "https://science.nasa.gov/solar-system/solar-system-facts/"
+    ],
+    "indicator": "B7.3.2.1.2"
+  },
+  {
+    "id": 35938178,
+    "before": "8068dc1e769e7ea13ce1b78f19383e884e4b9768dd870a1fd95ed1c996a3b9be",
+    "after": "639eafac0e180a7eb5f1c19c68978adebd529d308a676b962fe887b00fbcb095",
+    "set": {
+      "sub_topic": "Outer planet positions: Neptune is farthest from the Sun",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "question": "Of the eight planets, which has the most distant orbit from the Sun?",
+      "option_a": "Jupiter",
+      "option_b": "Uranus",
+      "option_c": "Saturn",
+      "option_d": "Neptune",
+      "answer_index": 3,
+      "explanation": "Neptune is the eighth planet from the Sun. It orbits farther out than Jupiter, Saturn or Uranus."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=103",
+      "https://science.nasa.gov/neptune/neptune-facts/"
+    ],
+    "indicator": "B8.3.2.1.1"
+  },
+  {
+    "id": 35888240,
+    "before": "551c74e4c5bb6dc4bc8c2fd4bd1634ba1b0d29680c1501df11ca8113d1f0a88d",
+    "after": "96ae7d3f106af669c586d82ef8168596c45d84a9a9d05f5307539144ab267a11",
+    "set": {
+      "sub_topic": "Uranus: Its highly tilted spin axis",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "question": "Which outer planet spins almost on its side because its axis is tilted so far?",
+      "option_a": "Saturn",
+      "option_b": "Uranus",
+      "option_c": "Jupiter",
+      "option_d": "Neptune",
+      "answer_index": 1,
+      "explanation": "Uranus has a tilt of about 98 degrees. Its spin axis lies almost sideways compared with its path around the Sun."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=103",
+      "https://science.nasa.gov/uranus/facts/"
+    ],
+    "indicator": "B8.3.2.1.1"
+  },
+  {
+    "id": 34240195,
+    "before": "ece6d58012ffbecf9ac4f36afeebe2082e88952114d5fa1cdb1435abb6a86f96",
+    "after": "7440b2b15fe6c6b7ef0cb6afb632da06450f511085099c7c67e2c50eb8a35d93",
+    "set": {
+      "sub_topic": "Gas giants and ice giants: Classifying outer planets",
+      "strand": "Systems",
+      "difficulty": "Medium",
+      "question": "Which pair of outer planets is usually grouped together as the ice giants?",
+      "option_a": "Uranus and Neptune",
+      "option_b": "Jupiter and Saturn",
+      "option_c": "Jupiter and Uranus",
+      "option_d": "Saturn and Neptune",
+      "explanation": "Uranus and Neptune are called ice giants because of their different composition. Jupiter and Saturn are classed as gas giants."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=103",
+      "https://science.nasa.gov/solar-system/planets/"
+    ],
+    "indicator": "B8.3.2.1.1"
+  },
+  {
+    "id": 533,
+    "before": "c217f7f1d02cc166cbbe7085992281b045b4b89c7ee101cf162e9bee4026d82f",
+    "after": "f661b1b6d114f8069fc072900ab081386572819e0f0fe5caaedb8e0f81a3b567",
+    "set": {
+      "sub_topic": "Atomic structure: Where electrons are found",
+      "strand": "Diversity of Matter",
+      "difficulty": "Medium",
+      "question": "In a simple model of a neutral atom, which particles belong outside the nucleus rather than inside it?",
+      "option_a": "Protons only",
+      "option_b": "Neutrons only",
+      "option_c": "Electrons only",
+      "option_d": "Protons and neutrons together",
+      "answer_index": 2,
+      "explanation": "Electrons are found outside the nucleus. In this model the nucleus holds the protons and, in atoms that have them, neutrons."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=91"
+    ],
+    "indicator": "B8.1.1.2.1"
+  },
+  {
+    "id": 355,
+    "before": "abbed6bcaf9ed4207c693c18f483293702e28663ac385926a2c46a0651038f92",
+    "after": "94c336d263122f42975f683cf7617807b7b3f0c147e169384442555e912e161c",
+    "set": {
+      "sub_topic": "Suspensions: Recognising solid particles that settle",
+      "strand": "Diversity of Matter",
+      "question": "Fine chalk powder is stirred into water. The mixture looks cloudy, and some powder settles at the bottom after it stands. What kind of mixture is it?",
+      "option_a": "A solution, because the powder has dissolved completely.",
+      "option_b": "A suspension, because undissolved particles can settle.",
+      "option_c": "An element, because it contains only one substance.",
+      "option_d": "A gas, because the cloudiness is trapped air.",
+      "explanation": "A suspension has undissolved solid particles dispersed in a liquid. These chalk particles can settle rather than staying dissolved."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=89"
+    ],
+    "indicator": "B8.1.1.1.1"
+  },
+  {
+    "id": 3195999,
+    "before": "e326c312685193982e0e5f465704761e20655a24636c3fb83be1e3610bada193",
+    "after": "ce1b65af6fd8fc0fe8470348581ef364422fa18235bd0ac8f4bf12c87a2f80ee",
+    "set": {
+      "sub_topic": "Comparing seedbeds: Keeping roots above standing water",
+      "strand": "Cycles",
+      "difficulty": "Medium",
+      "question": "A school garden floods briefly after heavy rain. Which type of seedbed is most likely to keep seedlings’ roots above the shallow standing water?",
+      "option_a": "A sunken bed below the footpath.",
+      "option_b": "A hollow where runoff collects.",
+      "option_c": "A flat bed at the same low level as the surrounding soil.",
+      "option_d": "A well-drained raised bed above the surrounding soil.",
+      "answer_index": 3,
+      "explanation": "A well-drained raised bed lifts the root zone above low, wet ground. A sunken or low bed is more likely to collect water after rain."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=97",
+      "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/raised-bed-gardening/"
+    ],
+    "indicator": "B8.2.3.1.1"
+  },
+  {
+    "id": 36948548,
+    "before": "903ef9cf99f3ea30767b5b24fc6b9827a7d076df1c8240c45234a11ccccdd7ea",
+    "after": "75617dcbea71f6247e404067699c080067918541a4fcd15e8dafed7e261c5889",
+    "set": {
+      "topic": "ANIMAL PRODUCTION",
+      "sub_topic": "Comparing protein percentages on animal-feed labels",
+      "strand": "Cycles",
+      "difficulty": "Medium",
+      "question": "Four sample feed labels list 12%, 18%, 15% and 10% protein. Which label shows the highest proportion of protein?",
+      "option_a": "The label showing 18%.",
+      "option_b": "The label showing 15%.",
+      "option_c": "The label showing 12%.",
+      "option_d": "The label showing 10%.",
+      "answer_index": 0,
+      "explanation": "18% is the largest of the four percentages. This shows the highest protein proportion among these samples, not which feed is best for every animal."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=99"
+    ],
+    "indicator": "B8.2.4.1.1"
+  },
+  {
+    "id": 6448024,
+    "before": "a0f98d2c5afaed3125a52e35c74d32f755929163d870eaa51359c0459292a8ab",
+    "after": "2e4e488cfc7cb33af22c7d91829c1d8a749b10b2c3746ce84da656b2c663dc2a",
+    "set": {
+      "sub_topic": "Sorting school paper for a community recycling programme",
+      "strand": "Humans and the Environment",
+      "difficulty": "Medium",
+      "question": "A local recycling programme accepts clean, dry paper. A school has separate piles of used paper, food scraps, plastic and glass. What should pupils put in that programme’s paper bin?",
+      "option_a": "All the waste together.",
+      "option_b": "The used paper that is clean and dry.",
+      "option_c": "Food scraps and glass.",
+      "option_d": "Plastic only.",
+      "answer_index": 1,
+      "explanation": "Paper collected for recycling should go in the paper stream when it matches the programme’s rules. Keeping it separate from other waste helps it be recycled."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=114",
+      "https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables"
+    ],
+    "indicator": "B8.5.1.1.2"
+  },
+  {
+    "id": 545,
+    "before": "e1d8dfc6a83b1ebd09741bc5eaf5a554470a38f2d620a50b35a1465fa59992e7",
+    "after": "da2e9c90a7299f519d01a625b6c0cfb4cf31a980aae61a6a38c33983171df38c",
+    "set": {
+      "sub_topic": "Food webs: More than one feeding pathway",
+      "strand": "Systems",
+      "difficulty": "Medium",
+      "question": "In a field, a lizard eats both grasshoppers and beetles, and a small bird also eats grasshoppers. What makes these connections a food web rather than just one food chain?",
+      "option_a": "All the animals eat only one kind of food.",
+      "option_b": "The lizard and bird get their food directly from sunlight.",
+      "option_c": "Several feeding pathways are linked by shared organisms.",
+      "option_d": "Energy never moves from one organism to another.",
+      "answer_index": 2,
+      "explanation": "A food web links several food chains. Here, grasshoppers are eaten by more than one animal, and the lizard has more than one food source."
+    },
+    "reason": [
+      "science-b7-b8-next-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=104"
+    ],
+    "indicator": "B8.3.3.1.1"
+  },
+  {
+    "id": 36945103,
+    "before": "8357b23dd59fcd9365dc944fff0e9d49f8ac6eeb69a2ae40ef816b0dea0762b6",
+    "after": "c63c72e50bdeb9ac1a94ea254a92e88e60d9dc7d7134ccba9ef960e99e1b1192",
+    "set": {
+      "topic": "Maps: Their Elements and Analyses",
+      "strand": "Maps: Their Elements and Analyses",
+      "sub_topic": "Finding ground area from map scale",
+      "difficulty": "Medium",
+      "question": "On a 1:20,000 map, a rectangular field is 3 cm long and 2 cm wide. What area does it cover on the ground?",
+      "option_a": "0.024 km²",
+      "option_b": "0.24 km²",
+      "option_c": "0.60 km²",
+      "option_d": "2.40 km²",
+      "answer_index": 1,
+      "explanation": "On the ground, 1 cm represents 200 m. The field is 600 m by 400 m, so its area is 240,000 m². Dividing by 1,000,000 gives 0.24 km²."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=77"
+    ]
+  },
+  {
+    "id": 36945042,
+    "before": "e1f2f3341dae97bede0de039929493af5c38248a3c6422c348a0b15e418adef6",
+    "after": "5fd02b24515c7f0e087fd3669d4f63ecc71ba3291b23f53f14691526ba3abaa3",
+    "set": {
+      "topic": "Production of Goods and Services",
+      "strand": "Production of Goods and Services",
+      "sub_topic": "Marginal product of labour",
+      "difficulty": "Medium",
+      "question": "A bakery produces 90 loaves a day with five workers and 105 with six. Keeping equipment and other inputs fixed, what is the marginal product of hiring the sixth worker?",
+      "option_a": "15 loaves per day",
+      "option_b": "17.5 loaves per day",
+      "option_c": "18 loaves per day",
+      "option_d": "105 loaves per day",
+      "answer_index": 0,
+      "explanation": "Marginal product is the change in total output from one more unit of the variable input. Here it is 105 minus 90, or 15 loaves per day. The fractional option is an average, not the increase."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=70"
+    ]
+  },
+  {
+    "id": 36944954,
+    "before": "8092255ff1a3d742db8d19aec9089aa72f5dc8a836cbbeb31c0b8f0c15822ed5",
+    "after": "b5a59678f0e11a8beb7f74fa8ae6c79349a490e0cd3d17aca5acbbaaf54c2fc4",
+    "set": {
+      "topic": "Macroeconomic Variables",
+      "strand": "Macroeconomic Variables",
+      "sub_topic": "The simple expenditure multiplier",
+      "difficulty": "Medium",
+      "question": "In a simple fixed-price model without taxes or imports, the marginal propensity to consume is 0.75. If autonomous investment rises by GH₵20 million, by how much does equilibrium output rise in this model?",
+      "option_a": "GH₵15 million",
+      "option_b": "GH₵25 million",
+      "option_c": "GH₵60 million",
+      "option_d": "GH₵80 million",
+      "answer_index": 3,
+      "explanation": "The multiplier is 1 divided by 1 minus 0.75, which equals 4. An increase of GH₵20 million in autonomous spending therefore raises modelled output by 4 × GH₵20 million = GH₵80 million. The result depends on the stated model assumptions."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=116",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/ECONOMICS-YEAR-3-LV-ONLINE.pdf"
+    ]
+  },
+  {
+    "id": 36945137,
+    "before": "de2e457e6142ba0efa71507325ee659100093d580f8fea6911557bf40c84fbc2",
+    "after": "59d70c4ffa34343d27ae0b7f9dd198c88fec14d6fb75a56c0a1476c69e5fb329",
+    "set": {
+      "topic": "Money, Financial Institutions and Public Finance",
+      "strand": "Money, Financial Institutions and Public Finance",
+      "sub_topic": "Dividing the burden of a per-unit tax",
+      "difficulty": "Medium",
+      "question": "A product costs buyers GH₵10 per unit before a tax. After a new GH₵2 per-unit tax, buyers pay GH₵11.50 and sellers keep GH₵9.50 after tax. How is the tax burden shared per unit, compared with the initial price?",
+      "option_a": "Buyers bear GH₵0.50 and sellers bear GH₵1.50.",
+      "option_b": "Buyers bear GH₵1.50 and sellers bear GH₵0.50.",
+      "option_c": "Buyers and sellers each bear GH₵1.00.",
+      "option_d": "Buyers bear GH₵2.00 and sellers bear none.",
+      "answer_index": 1,
+      "explanation": "Buyers pay GH₵1.50 more than before, while sellers keep GH₵0.50 less. Together those burdens equal the GH₵2 tax. Who sends the payment to government does not by itself determine the economic burden."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=119",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/ECONOMICS-YEAR-3-LV-ONLINE.pdf"
+    ]
+  },
+  {
+    "id": 36944740,
+    "before": "f57e477e028b05dbc533c4de6c9b29f79bfc03a1ebe2b4b2f50f012931b3e94b",
+    "after": "76c58593d830b45a5832741de4e846a17b3cf9e13153ab153b7407803a972976",
+    "set": {
+      "topic": "Civilisations of Africa",
+      "strand": "Civilisations of Africa",
+      "sub_topic": "Evidence of specialised economic roles",
+      "difficulty": "Medium",
+      "question": "Which finding would best support the idea that people in an ancient African town specialised in different kinds of work?",
+      "option_a": "Many similar cooking hearths with no evidence of different production activities",
+      "option_b": "A road passing the town with no records of how residents earned a living",
+      "option_c": "Separate work areas with metalworking tools, pottery kilns and evidence of trade between producers",
+      "option_d": "A map showing the town’s distance from the sea, without descriptions of jobs",
+      "answer_index": 2,
+      "explanation": "Different work areas and specialised tools suggest that people performed distinct tasks. Evidence of exchange adds support that different producers supplied one another. The other finds do not directly establish specialisation."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=39"
+    ]
+  },
+  {
+    "id": 36944741,
+    "before": "0b91f5857087a9a6cc7cd50380bdb22cc5079dda9c361adf1f20b061a1911297",
+    "after": "21fdd3589d66982d5551258ab8b44a3d6584b91054f3253e59f54c00e51a5caa",
+    "set": {
+      "topic": "The Industrial Revolution",
+      "strand": "The Industrial Revolution",
+      "sub_topic": "Mechanisation and demand for inputs",
+      "difficulty": "Medium",
+      "question": "The output of textile factories rises as they adopt machines, and the amount of raw cotton used per unit of cloth does not change. What is the most direct effect on the factories’ total demand for raw cotton at that higher output?",
+      "option_a": "It rises because more cloth requires more cotton in total.",
+      "option_b": "It falls because using machines always eliminates raw-material inputs.",
+      "option_c": "It stays fixed because each unit still uses the same quantity of cotton.",
+      "option_d": "It cannot change unless workers produce a different kind of cloth.",
+      "answer_index": 0,
+      "explanation": "Total cotton used equals the amount per unit multiplied by the number of units. A higher volume of cloth at unchanged cotton per unit requires more cotton. This is a possible economic link between industrial expansion and demand for raw materials."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=42"
+    ]
+  },
+  {
+    "id": 36944750,
+    "before": "0095ae4bea22eb07c924ad5c60144a7e0c80ac225db7559f3f8b5c5846af82f7",
+    "after": "d2440e0efa26bf82f1a3702cfa7c0c8d8f17ba7fc10c47838243b73af78f3751",
+    "set": {
+      "topic": "European Colonialism in Africa",
+      "strand": "European Colonialism in Africa",
+      "sub_topic": "The meaning of the partition of Africa",
+      "difficulty": "Easy",
+      "question": "What does the partition of Africa refer to in the study of European colonialism?",
+      "option_a": "The voluntary creation of a single independent government for the whole continent",
+      "option_b": "The creation of local trading markets within already independent towns",
+      "option_c": "The shift of factories from the countryside to coastal cities",
+      "option_d": "The division of African territories among competing European colonial powers",
+      "answer_index": 3,
+      "explanation": "In this historical context, partition means European powers claiming and dividing territories for colonial control. It does not mean the voluntary formation of one African state or changes in where trade and industry occurred."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=65"
+    ]
+  },
+  {
+    "id": 36944753,
+    "before": "4928992dd14bbcfb4913061b7ca1c29191f73d0ca21d4cc37debb8ab1f6ced14",
+    "after": "7edc5c776eb4e665d2d4c8194756ef9b1e6c88e353d84f5cee7ae73e94611f2d",
+    "set": {
+      "topic": "The Scientific Revolution",
+      "strand": "The Scientific Revolution",
+      "sub_topic": "Repeatable observations and testing explanations",
+      "difficulty": "Medium",
+      "question": "Two scholars give different explanations for a natural event. Which practice best reflects an enduring contribution of the Scientific Revolution?",
+      "option_a": "Accept the explanation of the more famous scholar and stop investigating.",
+      "option_b": "Compare the predictions of both explanations with repeatable observations.",
+      "option_c": "Choose the explanation with the longest history without checking it.",
+      "option_d": "Decide which explanation is preferable before collecting any evidence.",
+      "answer_index": 1,
+      "explanation": "Comparable, repeatable observations can support one explanation over another or show that both need revision. Reputation and tradition alone are not substitutes for evidence."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=75"
+    ]
+  },
+  {
+    "id": 36944756,
+    "before": "60bad91a6c36721fc4d06bb686a197baed6cd24fd068a61baa928edb1725c8ca",
+    "after": "3083f37d32513c10e4701bdd6007571024dedb1e56b6ad53c96197785816df61",
+    "set": {
+      "topic": "Consumer Responsibilities",
+      "strand": "Consumer Responsibilities",
+      "sub_topic": "Choosing durable, repairable products",
+      "difficulty": "Medium",
+      "question": "Two bottles hold the same amount and are equally convenient. A household wants to reduce waste specifically from replacing worn parts. One bottle’s cap can be replaced without discarding the bottle; the other must be thrown away if its cap wears out. Which choice best meets that goal?",
+      "option_a": "The bottle with a replaceable cap, because the main bottle can stay in use.",
+      "option_b": "The bottle with a fixed cap, because replacing the entire bottle creates no waste.",
+      "option_c": "Both bottles equally, because capacity alone determines replacement waste.",
+      "option_d": "Neither bottle, because the ability to repair a part cannot affect whole-product disposal.",
+      "answer_index": 0,
+      "explanation": "Replacing only the cap can extend the useful life of the bottle. Given the goal and conditions stated, that avoids throwing the entire item away when only one part wears out."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=85"
+    ]
+  },
+  {
+    "id": 36944767,
+    "before": "6f2c4248d16e067cad5a94c92bc26cf4db9d71d357a335a7e078c7b0e3b5f87e",
+    "after": "323b64886b48b437777851384e1a325a6b2788a0215946780047b37d1e221cf7",
+    "set": {
+      "topic": "Neo-colonialism in Africa",
+      "strand": "Neo-colonialism in Africa",
+      "sub_topic": "Formal independence and external economic control",
+      "difficulty": "Medium",
+      "question": "Which hypothetical situation most clearly illustrates the economic concern described by neo-colonialism?",
+      "option_a": "An independent country sells goods abroad under a contract either side can leave.",
+      "option_b": "Two independent countries jointly manage a research project on equal terms.",
+      "option_c": "A domestic regulator changes consumer rules after a public hearing.",
+      "option_d": "A formally independent country faces outside pressure that effectively gives a foreign power control over its economic decisions.",
+      "answer_index": 3,
+      "explanation": "Neo-colonialism describes indirect outside control despite formal independence. Ordinary trade or cooperation is not enough on its own; the decisive feature here is loss of meaningful control over domestic decisions."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=99"
+    ]
+  },
+  {
+    "id": 36944769,
+    "before": "b31b95ffb79490386a567e3a4e4c19627ec94de8df5382080039d8d24276d505",
+    "after": "ac8c28fe947521f29ef5c009cb567de76a87788d1a586abd2a2722ede9830394",
+    "set": {
+      "topic": "Environmental Laws and Policies",
+      "strand": "Environmental Laws and Policies",
+      "sub_topic": "Evidence in environmental enforcement",
+      "difficulty": "Medium",
+      "question": "A regulator must check whether several businesses obey a discharge limit. Which approach most directly addresses the need for reliable evidence of compliance?",
+      "option_a": "Ask only the businesses with the best reputations whether they meet the limit.",
+      "option_b": "Collect comparable samples using an agreed procedure and keep records for follow-up.",
+      "option_c": "Assume all discharges comply whenever the receiving water looks clear.",
+      "option_d": "Compare complaints alone without checking measurements or investigating the source.",
+      "answer_index": 1,
+      "explanation": "Comparable samples provide evidence that can be checked against the limit. Documented results support follow-up. Appearance, reputation and complaints may inform an inquiry, but do not establish compliance by themselves."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=90"
+    ]
+  },
+  {
+    "id": 36945222,
+    "before": "228d4029dcfe375278ae1821444132cd26f7fd3d742b401e69240f375e42d0fc",
+    "after": "704c7558baaa8b8f2f72e8e56332f2f4cb4b626b3f5b9bfe36b4c26f8ddc2737",
+    "set": {
+      "topic": "Global Conflicts and Africa",
+      "strand": "Global Conflicts and Africa",
+      "sub_topic": "The nature of the Cold War",
+      "difficulty": "Easy",
+      "question": "Which description best identifies the Cold War as a historical period?",
+      "option_a": "A single battle between the United States and the Soviet Union that ended their rivalry",
+      "option_b": "A period when the two powers no longer competed for influence abroad",
+      "option_c": "A prolonged political and ideological rivalry centred on the United States and the Soviet Union",
+      "option_d": "A trade dispute restricted to one European border crossing",
+      "answer_index": 2,
+      "explanation": "The Cold War was a sustained rivalry between the United States and the Soviet Union and their respective allies. It affected many regions and was not limited to one battle or trade dispute."
+    },
+    "reason": [
+      "humanities-later-depth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=94",
+      "https://history.state.gov/milestones/1969-1976/detente"
+    ]
+  },
+  {
+    "id": 199,
+    "before": "254dbc13e5a067c9f9613539c0f55f962a7cc60d44c6deaca38ebe66ef74d483",
+    "after": "38802bfe2bf886ea8d13832a04291cb4fd5aa515b11f7dff391d80e4be8a64f5",
+    "set": {
+      "question": "Which binary number represents the decimal number 13?",
+      "topic": "Data Representation",
+      "sub_topic": "Decimal to Binary",
+      "strand": "Computational Thinking",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "The binary place values are 8, 4, 2 and 1. To make 13, select 8, 4 and 1: 1101₂.",
+      "option_a": "1011₂",
+      "option_b": "1101₂",
+      "option_c": "1110₂",
+      "option_d": "1001₂"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=82"
+    ]
+  },
+  {
+    "id": 200,
+    "before": "d1fed4730b0d4a88c74358ad5cfb3ac66e3a8448db6209cc6a328447f90ba841",
+    "after": "d695ad56712a7b722a57e83816daecace22b723ef16808051e102aa927c0019c",
+    "set": {
+      "question": "A worksheet lists one row per book loan and a Class column. Which tool quickly groups the rows by class and counts the loans in each group?",
+      "topic": "Spreadsheet Software",
+      "sub_topic": "Pivot Tables",
+      "strand": "Productivity Software",
+      "difficulty": "Medium",
+      "answer_index": 2,
+      "explanation": "A pivot table can group the loan records by Class and count how many rows belong to each group, without changing each original record.",
+      "option_a": "A spelling checker",
+      "option_b": "A slide transition",
+      "option_c": "A pivot table",
+      "option_d": "A page margin setting"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=78"
+    ]
+  },
+  {
+    "id": 395,
+    "before": "8f134cb8df1e349b14ba8e92d558aee58356e73662325f2e685a8dc85c2f0e06",
+    "after": "6e923671443318c3e77e6e65ebc45f98f5f9bac32f87073e307ac7bdc94fc71b",
+    "set": {
+      "question": "A club prints a flyer to invite pupils to an open day. Which text should be prominent so readers can tell when and where to attend?",
+      "topic": "Desktop Publishing",
+      "sub_topic": "Flyer Content and Layout",
+      "strand": "Productivity Software",
+      "difficulty": "Easy",
+      "answer_index": 3,
+      "explanation": "A flyer needs to communicate the event details quickly. The title, date, time and venue help readers decide whether and where to attend.",
+      "option_a": "Only the colours used in the design",
+      "option_b": "The name of the printer and the file size",
+      "option_c": "The names of everyone who edited the file",
+      "option_d": "The event title, date, time and venue"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=76"
+    ]
+  },
+  {
+    "id": 36944194,
+    "before": "2fd9841b949f3430da29cdb6f3d3a50c2185b960d6521b1508d6a3ebbcc60ccd",
+    "after": "caa555684ad848f6313651904e97659a2947d3a1a1b4f56ded3be765ee1cead8",
+    "set": {
+      "question": "A student wants to keep the original report and save an edited copy under a new name. Which command should the student choose?",
+      "topic": "Word Processing",
+      "sub_topic": "Save As",
+      "strand": "ICTs in the Society",
+      "difficulty": "Medium",
+      "answer_index": 0,
+      "explanation": "Save As creates a file with the new name. Saving to the current filename instead could overwrite the original report.",
+      "option_a": "Save As",
+      "option_b": "Print",
+      "option_c": "Close without saving",
+      "option_d": "Save to the current filename"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=29"
+    ]
+  },
+  {
+    "id": 36944627,
+    "before": "408f8a8ace373cda97599fc0c2df853c2b4b9b4173a8fb1b8d5edb913c9fe956",
+    "after": "968e4a3f34c4619cd3edfa159b40ca0c70fb8872187795b8238b4d71f5501de8",
+    "set": {
+      "question": "A learner is writing five instructions in the order they should be followed. Which word-processing feature numbers the steps automatically?",
+      "topic": "Word Processing",
+      "sub_topic": "Numbered Lists",
+      "strand": "ICTs in the Society",
+      "difficulty": "Easy",
+      "answer_index": 1,
+      "explanation": "A numbered list shows the intended order and can automatically renumber the steps if the learner adds or removes an item.",
+      "option_a": "A watermark",
+      "option_b": "A numbered list",
+      "option_c": "A page border",
+      "option_d": "A bulleted list with no numbers"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=29"
+    ]
+  },
+  {
+    "id": 36944628,
+    "before": "98725242b74573f4c48890446d46a5b4162fb5043b94f3c9c738f6dc03d5a73d",
+    "after": "9bb7554e373630999d354325a6dead9ff954efc04683068f2c9a7f3c3b0e0be4",
+    "set": {
+      "question": "Which Word feature puts the same school name at the top of every page of a report?",
+      "topic": "Word Processing",
+      "sub_topic": "Page Headers",
+      "strand": "ICTs in the Society",
+      "difficulty": "Medium",
+      "answer_index": 2,
+      "explanation": "A page header occupies the top area of the page and can repeat on pages in the same section. A footnote or margin does not do that job.",
+      "option_a": "A picture caption",
+      "option_b": "A footnote",
+      "option_c": "A page header",
+      "option_d": "A bottom margin"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=29"
+    ]
+  },
+  {
+    "id": 36944253,
+    "before": "b3ed82c418fc7e054441533ced03f70edb0bfbb21599ff09c791d403e31560ed",
+    "after": "70ce9a0713bada79aac10ea510610ff568a0e41bd08fe37293170a8072177b0a",
+    "set": {
+      "question": "One pie chart will show the shares of surveyed pupils who chose exactly one of four sports. What must the four shares add up to?",
+      "topic": "Spreadsheet Software",
+      "sub_topic": "Charts for Parts of a Whole",
+      "strand": "ICTs in the Society",
+      "difficulty": "Easy",
+      "answer_index": 3,
+      "explanation": "The categories cover the whole surveyed group, so their shares total 100 percent. The pie has 360 degrees, not 360 percent.",
+      "option_a": "25 percent",
+      "option_b": "50 percent",
+      "option_c": "360 percent",
+      "option_d": "100 percent"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=50"
+    ]
+  },
+  {
+    "id": 36944255,
+    "before": "4f7548277f2dd5d066a03645c99650f68fc9f22dbe8ecb459cc79f32c5159ce1",
+    "after": "8570a186c016dbd7bf54175cc0de012ac7eb32c0a8242b20368d6ad606140eec",
+    "set": {
+      "question": "Two classroom computers each share files directly with the other. Neither is a dedicated server. Which network model does this illustrate?",
+      "topic": "Networking",
+      "sub_topic": "Peer-to-Peer Networks",
+      "strand": "Network Systems for Transmitting Information",
+      "difficulty": "Medium",
+      "answer_index": 0,
+      "explanation": "In peer-to-peer sharing, each participating computer can request and provide resources directly to another. A dedicated server is not required.",
+      "option_a": "Peer-to-peer",
+      "option_b": "Client–server with one dedicated server",
+      "option_c": "A file stored offline on one computer",
+      "option_d": "A computer used only for printing"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=62"
+    ]
+  },
+  {
+    "id": 36944277,
+    "before": "1bf17f63b6d2c149445267aaf410c3792dab673b73694a756ef8b552ae66ebf8",
+    "after": "59c279b172d48ce2ee08c14d7d16d56f22deb69e992f1657acab6551922da423",
+    "set": {
+      "question": "A desktop-published programme needs rows for activities and columns for times and venues. Which tool best keeps these details aligned?",
+      "topic": "Desktop Publishing",
+      "sub_topic": "Tables in Publications",
+      "strand": "ICTs in the Society",
+      "difficulty": "Medium",
+      "answer_index": 1,
+      "explanation": "The rows and columns of a table align each activity with its own time and venue. The other tools change appearance or crop an image.",
+      "option_a": "Text shadow",
+      "option_b": "Insert Table",
+      "option_c": "Page background colour",
+      "option_d": "Crop Picture"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=72"
+    ]
+  },
+  {
+    "id": 36944278,
+    "before": "4da6a14d94c0905767aa1b22058fa9552a00cf20728e7e6481fe28f1e771afe2",
+    "after": "62751ed179982db404ad17ed96c1e5270bd63a16f7d88d03209c65c39f321e6b",
+    "set": {
+      "question": "A school webpage needs to play a spoken announcement without showing moving pictures. Which media type fits this purpose?",
+      "topic": "Digital Communication",
+      "sub_topic": "Audio and Video on Websites",
+      "strand": "ICTs in the Society",
+      "difficulty": "Easy",
+      "answer_index": 2,
+      "explanation": "An audio recording contains sound without moving pictures. The other options can display content but cannot play the recorded speech.",
+      "option_a": "A still photograph",
+      "option_b": "A diagram",
+      "option_c": "An audio recording",
+      "option_d": "A text table"
+    },
+    "reason": [
+      "followon-computing-after1304-variety-same_grade_replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/ICT-Curriculum.pdf#page=79"
+    ]
+  },
+  {
+    "id": 36944183,
+    "before": "115224c8cd67d5f0387504f8fe097a3cf1cdb1bd530a273f69618c9559d70bad",
+    "after": "61bb4cfc32bb168696fd8dcb1f7d137dd0e9947bd6efd4d25e23d509e23423a8",
+    "set": {
+      "topic": "Chemical Bonding",
+      "sub_topic": "Ionic Bonding in Sodium Chloride",
+      "strand": "Systematic Chemistry of the Elements",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "after-1304-s1-chemistry-exact-metadata"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=52"
+    ]
+  },
+  {
+    "id": 36944458,
+    "before": "5bdac3d797d0e6fc74561c145c158e69c4019cac3a8979cd798e4c0dfe89bc11",
+    "after": "1dba704582b0214e5f657bdaaa6a7f7e2eb2237da98b5c63cae44ce9adc3d7e9",
+    "set": {
+      "topic": "Atomic Structure",
+      "sub_topic": "Atomic Number and Proton Count",
+      "strand": "Physical Chemistry"
+    },
+    "reason": [
+      "after-1304-s1-chemistry-exact-metadata"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/LM-Chemistry-section-1-TVersion.pdf#page=38"
+    ]
+  },
+  {
+    "id": 36944461,
+    "before": "8c113835042bc64fc0d529161c6caed72a9724950b4347e3f1953b06bf350b1e",
+    "after": "ee965edfc3ed9daf0810a78f6d3f4fbbf2d198262b91cd117df48c214846a85f",
+    "set": {
+      "topic": "Gas Laws",
+      "sub_topic": "Charles’s Law at Constant Pressure",
+      "strand": "Physical Chemistry",
+      "question": "When a fixed amount of an ideal gas is warmed at constant pressure, what happens to its volume?",
+      "explanation": "Charles’s law says the volume of a fixed amount of ideal gas is proportional to its absolute temperature at constant pressure. As the gas gets warmer, its volume increases."
+    },
+    "reason": [
+      "after-1304-s1-chemistry-exact-small-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=41"
+    ]
+  },
+  {
+    "id": 36944463,
+    "before": "f4f9b34425522d4cfd93118801ee20820619de40473e1ad0c927af170d480a45",
+    "after": "a07fe6b6469deeac25e6a12ad5e8dca5dfa77f4be88e3a6b1b3ebc4f8047335b",
+    "set": {
+      "topic": "Chemical Equations",
+      "sub_topic": "Conservation of Atoms and Mass",
+      "strand": "Physical Chemistry",
+      "difficulty": "Easy",
+      "explanation": "A balanced chemical equation has the same number of atoms of each element on both sides. The total mass is conserved, but the number of molecules need not stay the same."
+    },
+    "reason": [
+      "after-1304-s1-chemistry-exact-small-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=37"
+    ]
+  },
+  {
+    "id": 36944472,
+    "before": "e79c0a497bb2340f7559149d1583818f02d02c9fb49fea0f66919b956bfbcaf1",
+    "after": "bd906b89ecfd2ecfdfe4b43d5155ca5719dbfbb9e8d9e8676c277ded0f28c91c",
+    "set": {
+      "topic": "Periodic Table",
+      "sub_topic": "Group 1 Alkali Metals",
+      "strand": "Systematic Chemistry of the Elements",
+      "difficulty": "Easy",
+      "explanation": "The Group 1 metals are the alkali metals. Hydrogen is also placed in Group 1, but it is not an alkali metal."
+    },
+    "reason": [
+      "after-1304-s1-chemistry-exact-small-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=48",
+      "https://iupac.org/what-we-do/periodic-table-of-elements/"
+    ]
+  },
+  {
+    "id": 36944610,
+    "before": "5f79cea9a605e501cb98322b6d8693ad6746fa0bf37dfb19bfe34a1f7b529c5d",
+    "after": "4c8f2f34388acf1195935f55c80e24d160cb3f87d60c3bbaa0fab6c72c57f8bf",
+    "set": {
+      "topic": "Gas Laws",
+      "sub_topic": "Boyle’s Law at Constant Temperature",
+      "strand": "Physical Chemistry",
+      "difficulty": "Easy",
+      "question": "For a fixed amount of an ideal gas at constant temperature, how are its pressure P and volume V related?",
+      "explanation": "Boyle’s law says the product PV is constant for a fixed amount of ideal gas at constant temperature. The pressure is inversely proportional to the volume."
+    },
+    "reason": [
+      "after-1304-s1-chemistry-exact-small-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=41"
+    ]
+  },
+  {
+    "id": 36944831,
+    "before": "1aa5ce2f5b93807738a7f0a26ba65770c13211d01e9f93c3e92dd008c35eecc3",
+    "after": "b6b2d9af100e29f25acf0729ef7363bce62ceb8d0d02555b85daf594cd28efba",
+    "set": {
+      "topic": "Chemical Bonding",
+      "sub_topic": "Ionic Attraction and Melting Point",
+      "strand": "Systematic Chemistry of the Elements",
+      "difficulty": "Easy",
+      "question": "Which property of solid sodium chloride is explained by the strong attraction between its oppositely charged ions?",
+      "explanation": "It takes substantial energy to overcome ionic attractions in the sodium chloride lattice, so sodium chloride has a high melting point."
+    },
+    "reason": [
+      "after-1304-s1-chemistry-exact-small-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=52"
+    ]
+  },
+  {
+    "id": 36944836,
+    "before": "82e12fb6d45ae8ac1fb835d46583fc786550bf1e1fb2054a1c6f88e67e32f38a",
+    "after": "02d27f76b9eeac51b92c5a5b85eb96c9e2e27d31962026225850bfb9cc613572",
+    "set": {
+      "topic": "Amount of Substance",
+      "sub_topic": "Avogadro Constant and Entity Count",
+      "strand": "Physical Chemistry",
+      "difficulty": "Easy",
+      "question": "Approximately how many specified entities are in 1 mole?",
+      "explanation": "A mole contains exactly 6.02214076 × 10²³ specified entities, such as atoms or molecules. That rounds to 6.02 × 10²³."
+    },
+    "reason": [
+      "after-1304-s1-chemistry-exact-small-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=36",
+      "https://www.bipm.org/en/si-base-units/mole"
+    ]
+  },
+  {
+    "id": 36945233,
+    "before": "bed5c4407680472bdf5a60c67505b484f849dd979a0b3f99446549eaa1b48aa8",
+    "after": "36629d2234151c9dc05b142e244c49e105e0fadd23141d9346ad068349f6abb6",
+    "set": {
+      "topic": "Atomic Structure",
+      "sub_topic": "Electric Charge of the Neutron",
+      "strand": "Physical Chemistry",
+      "difficulty": "Easy",
+      "question": "Which of these subatomic particles is electrically neutral?"
+    },
+    "reason": [
+      "after-1304-s1-chemistry-exact-small-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/LM-Chemistry-section-1-TVersion.pdf#page=39"
+    ]
+  },
+  {
+    "id": 36944165,
+    "before": "f380a32cccd99cbb757c1f4975a6f9e3d0d1bf5e7744d4ce84a119f48d85f70a",
+    "after": "9714ea2f9626ba3688bdc61d934de51e06bb8c08ecc23fe5a6f99c7fd1fa002c",
+    "set": {
+      "sub_topic": "Linear equations with brackets and a fractional solution",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=65",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944319,
+    "before": "0b8985ed35795084a5a6b62e5cb38831365844099d54c47be575dbb850eeba3e",
+    "after": "a2be95c079c719ee77fd3fa017fb6f6dac6ff5bd3067dc727bb81072dc51d45d",
+    "set": {
+      "sub_topic": "Factorising a monic quadratic with two negative constants",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=58",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948878,
+    "before": "8d3752f9e5fc309d84fb6bc80ef08f8d95430f66d011a5176b4f508df295f9ba",
+    "after": "2915d0c67f58e36472840e702c12f6896736f1958b5c16c3eb05b55fea3aee53",
+    "set": {
+      "topic": "Fractions, Decimals and Percentages",
+      "sub_topic": "Adding and subtracting decimal lengths",
+      "difficulty": "Medium",
+      "strand": "Number"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 565,
+    "before": "ba9464d9f7096b465c2068bb248f1f1898092518ffb8ae6d781a6f936ca1d440",
+    "after": "a7eb450311b8d62f1284f07c56e00649646ae949100751b7503cebecfb9f854d",
+    "set": {
+      "sub_topic": "Adding unlike-denominator fractions"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=94",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36,
+    "before": "17a4eda107708ccb5fcd3f83ce8abb1d384275c11329af8be83f1f5f19712615",
+    "after": "5f8653a4af8a945ba31005f27696ea85e30577663b3e85fd62edef0430dda6e7",
+    "set": {
+      "topic": "Fractions, Decimals and Percentages",
+      "sub_topic": "Comparing decimals by place value"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=99",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 617,
+    "before": "67562f3f0d13f425e3052eaf105a66e98c1346a59516a3ebcbaa84e1327a40aa",
+    "after": "12e3a17fbad462f91b21ab21bb30dd6a5ba2af70cf0b66d1533d1885f591cfc4",
+    "set": {
+      "sub_topic": "Equivalent fractions",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=93",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948879,
+    "before": "325967f35c928fff777b3f481db7c590eadd393945deaeddf9c8b221f956a1fb",
+    "after": "e0af6a4ce332dfa0fa320681d61320ef4f1561d4e69fa83de865fdd07e32b00e",
+    "set": {
+      "topic": "Fractions, Decimals and Percentages",
+      "sub_topic": "Expressing a terminating decimal as a common fraction",
+      "difficulty": "Easy",
+      "strand": "Number"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=99",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 655,
+    "before": "7b8c409c30074efda0c9619dd37562e970333ce5a2c6bd8e1b148010b8d1ad5c",
+    "after": "06174c8ceb9f508ead953fcda53905a1761147a4127720b611e4e61fc12e98b2",
+    "set": {
+      "sub_topic": "Multiplying two two-digit numbers",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=88",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 448,
+    "before": "e099e13a7bac7df5ab3250a73211f619e579efc7df81c099e1dcd24fc054aba5",
+    "after": "bb78c352fae847f0faa7cf704ef35b759b2a6a5f7cc331b98265636a157db811",
+    "set": {
+      "sub_topic": "Rounding whole numbers to the nearest ten",
+      "difficulty": "Easy",
+      "strand": "Number"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=79",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 575,
+    "before": "bc022a40203cfa2f90ff75ade84b53a78910478b40cc116acbe65d35eb01e3e0",
+    "after": "459c967fac649fcf8472a04ee25b756fcff17ff8b81cb5e05d829e4579829234",
+    "set": {
+      "sub_topic": "Identifying a number divisible by two specified numbers",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=85",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 314,
+    "before": "655936b4b9561a5f09a683fcf42628138cca3a52b07c9a33398b2ecc64ee28fa",
+    "after": "47d996d79c4797d872cc30d4a30c6331e97d1215af26759e36870baa031f2886",
+    "set": {
+      "sub_topic": "Adding mixed fractions with regrouping",
+      "difficulty": "Medium",
+      "strand": "Number",
+      "explanation": "Convert to improper fractions: 2 1/4 = 9/4 and 1 3/4 = 7/4. Add them: 9/4 + 7/4 = 16/4 = 4."
+    },
+    "reason": [
+      "math-followon-exact-existing-clarification"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=49",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=50",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 660,
+    "before": "f401414e9b9a779498486ab25c3fc64d3ef90e442449f06a3b19d608bacdfdd8",
+    "after": "cd4c7a8be85d7a9cba23ba5111396c8fe2198feb625715456af91d460dc0eb32",
+    "set": {
+      "sub_topic": "Comparing common fractions",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=49",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948939,
+    "before": "b4298a79e71d7b5f761a4c5f33374da066cea2e3f0009a8712a592dc65585d4d",
+    "after": "2dd0e603fe7a40f1c91ad3aa4d66097658daed61b54b8ad7923de8bc11820362",
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Solving a linear equation with x on both sides",
+      "strand": "Algebra"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=76",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948851,
+    "before": "30138f26f5aa8a48b4d3b590b550d40dcdc98f73ed8967be1c5dd56b864ac086",
+    "after": "d3351b18ad2accd2a50326f0f9e969ed81b2c7cc2d8c82e7e8325542a9a74dd4",
+    "set": {
+      "topic": "Fractions, Decimals and Percentages",
+      "sub_topic": "Decimal subtraction in cedi change",
+      "strand": "Number"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=48",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948855,
+    "before": "9a79a2b7b409ccb0d92c29325358c92281d7feb7274df31a1eb6b890df502fb6",
+    "after": "476a7abfd66f0a1b0adee3b687a6a907ef56dde550e4a376bfaefe2953bbbf2b",
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Finding a missing rectangular side from perimeter",
+      "difficulty": "Medium",
+      "strand": "Geometry and Measurement"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=62",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948853,
+    "before": "24a12de085b5849d6c64e594f51c151310ee7b2a10ed55b50f4ecdd512ed1b6e",
+    "after": "f7340d65e3743b7fecfbeff8645fc2e61a4c7cfb13bbfc8f414a82fdd40ee744",
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Elapsed time using clock times",
+      "strand": "Geometry and Measurement"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948847,
+    "before": "b1e98ee3c9aa58d0f3c671620d60d008cf8cf3b438ad6914fc20e4cf00f9979b",
+    "after": "b71c47c6b669e2cefc71fa72078fbfa8c5112e6d30d6a483ffd228093c3feccc",
+    "set": {
+      "topic": "Number Operations",
+      "sub_topic": "Multi-step whole-number word problems",
+      "difficulty": "Medium",
+      "strand": "Number"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=39",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948908,
+    "before": "c27b3dff3141e7a1c9f79884b5a996948b54565ad883e753eb89e5b75dd65230",
+    "after": "8a18c68f1c71b1a7a035f1a360746d9823b7f5a484bca481c5ee62d9806187a7",
+    "set": {
+      "topic": "Number and Numeration Systems",
+      "sub_topic": "Comparing and ordering signed integers",
+      "strand": "Number",
+      "question": "Three temperatures are recorded: A = 1°C, B = 3°C and C = −3°C. Which order is lowest to highest?"
+    },
+    "reason": [
+      "math-followon-exact-existing-clarification"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=149",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 561,
+    "before": "505a570ef1b85be06d319c0d886461950ddee271c8d0ad935a0870b68f7034ec",
+    "after": "04d234037a944162735cfac57176a3cd5d13ab9067376ea0f35aff0a9b95d0b8",
+    "set": {
+      "sub_topic": "Highest common factor",
+      "difficulty": "Easy",
+      "explanation": "Prime factorise: 12 = 2 × 2 × 3 and 18 = 2 × 3 × 3. Their shared prime factors are one 2 and one 3, so the highest common factor is 2 × 3 = 6."
+    },
+    "reason": [
+      "math-followon-exact-existing-clarification"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=142",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 491,
+    "before": "340a7d78632cc31a62c6feea8b3325c6b537aed5f44487fb49f6cb0c51bc1fcf",
+    "after": "4f270924f3b80bfb9be8770eb1e42828aa4d162d44d0a3567c56339b23bf3786",
+    "set": {
+      "sub_topic": "Median of ungrouped data",
+      "difficulty": "Easy",
+      "strand": "Handling Data"
+    },
+    "reason": [
+      "math-followon-exact-existing"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=188",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
   }
 ]

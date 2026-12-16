@@ -347,3 +347,13 @@ blanket relabeling or raw production data edit. One superseded raw draft
 entry is omitted because the exact historic source identity is needed by its
 reviewed overlay. The editorial draft now covers 2,200 distinct row edits;
 the broader manifest is not a production release input.
+
+
+## Further reviewed depth and variety
+
+This additive candidate contains 1,377 vetted questions and preserves all prior
+1,304 served records exactly. SHS3 French and B8 Science can now offer two
+distinct 12-question quizzes. Seven French learner items map individually
+verified literal SHS year labels to the same canonical school years; their raw
+records are not changed. The revised editorial-only manifest describes 2,266
+draft edits and is not applied to a live database.
