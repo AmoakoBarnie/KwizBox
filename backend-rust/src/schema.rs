@@ -129,6 +129,8 @@ const TABLES: &[(&str, &[&str])] = &[
     ),
 ];
 
+const CHALLENGE_VERSION_COLUMNS: &[&str] = &["challenge_code", "pack_digest"];
+
 const ATTEMPT_COLUMNS: &[&str] = &[
     "attempt_id",
     "user_id",
@@ -158,7 +160,14 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
             .await
             .map_err(|err| AppError::Schema(format!("schema migration failed: {err}")))?;
         verify_schema(pool).await?;
-        verify_tables(pool, &[("quiz_attempts", ATTEMPT_COLUMNS)]).await?;
+        verify_tables(
+            pool,
+            &[
+                ("quiz_attempts", ATTEMPT_COLUMNS),
+                ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+            ],
+        )
+        .await?;
         Ok(SchemaStatus::Fresh)
     } else {
         verify_tables(pool, TABLES).await?;
@@ -169,9 +178,21 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         sqlx::raw_sql(include_str!("../migrations/0002_quiz_attempts.sql"))
             .execute(&mut *tx)
             .await?;
+        sqlx::raw_sql(include_str!(
+            "../migrations/0003_challenge_question_versions.sql"
+        ))
+        .execute(&mut *tx)
+        .await?;
         tx.commit().await?;
         verify_schema(pool).await?;
-        verify_tables(pool, &[("quiz_attempts", ATTEMPT_COLUMNS)]).await?;
+        verify_tables(
+            pool,
+            &[
+                ("quiz_attempts", ATTEMPT_COLUMNS),
+                ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+            ],
+        )
+        .await?;
         Ok(SchemaStatus::Existing)
     }
 }

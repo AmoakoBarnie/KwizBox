@@ -8,6 +8,15 @@
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-16 — Matching hands on Fly
+
+The [release record](docs/06-deployment/RELEASE_2026-12-16_FINGERS.md) identifies the running image, the rollback
+digest and the source at `067e32b6`. PR #19 is on main at `7b22d129`.
+Preserve the finger joints and the original bag grip in future builds.
+For physical verification, open the youth homepage in the ChatGPT browser
+on an iPhone 11 with motion enabled. Watch both wrist sweeps on the first
+pass, then check the thumb and fingertips as the hand lowers by the skirt.
+
 ## 2026-12-16 — Question bank
 
 Deploy the Rust image and frontend together using `fly-rust.toml`. Verify

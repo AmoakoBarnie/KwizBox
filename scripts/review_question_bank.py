@@ -223,19 +223,13 @@ def preview_practice(db, changes, *, write):
     return results
 
 
-def patch_database(path, *, write=False, practice=False, live_review=False):
-    if practice and live_review:
-        raise ValueError("Choose a single correction batch.")
+def patch_database(path, *, write=False, practice=False):
     with closing(open_database(path, writable=write)) as db, db:
         # Match and update under the same lock. Read-only runs use a stable snapshot.
         db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
-        if practice or live_review:
-            filename = "live_review_corrections_2026_12_16.json" if live_review else "practice_corrections_2026_12.json"
-            source = HERE / filename
+        if practice:
+            source = HERE / "practice_corrections_2026_12.json"
             changes = json.loads(source.read_text(encoding="utf-8"))
-            if live_review:
-                supplement = HERE / "live_review_corrections_2026_12_16_supplement.json"
-                changes.extend(json.loads(supplement.read_text(encoding="utf-8")))
             results = preview_practice(db, changes, write=write)
             # Some retirements rely on another reviewed copy remaining available.
             if write and any(row["status"] in {"missing", "conflict"} for row in results):
@@ -257,25 +251,21 @@ def main():
     source.add_argument("--database", type=Path, help="Read-only SQLite snapshot")
     patch_parser = commands.add_parser("patch")
     patch_parser.add_argument("--database", type=Path, required=True)
-    batch = patch_parser.add_mutually_exclusive_group()
-    batch.add_argument("--practice", action="store_true", help="Use the earlier practice snapshot batch")
-    batch.add_argument("--live-review", action="store_true", help="Use the 16 December content-repair batch")
+    patch_parser.add_argument("--practice", action="store_true", help="Use the live practice snapshot batch")
     patch_parser.add_argument("--apply", action="store_true", help="Commit matched corrections")
     export_parser = commands.add_parser("export")
     export_parser.add_argument("--database", type=Path, required=True)
-    export_parser.add_argument("--include-inactive", action="store_true", help="Export every question from an authorized snapshot")
     args = parser.parse_args()
 
     if args.command == "patch":
-        report = patch_database(args.database, write=args.apply, practice=args.practice, live_review=args.live_review)
+        report = patch_database(args.database, write=args.apply, practice=args.practice)
     elif args.command == "audit" and args.bank:
         report = audit(json.loads(args.bank.read_text(encoding="utf-8")))
     else:
         with closing(open_database(args.database)) as db:
-            where = "" if args.command == "export" and args.include_inactive else " WHERE is_active = 1"
             rows = (
                 dict(row) for row in db.execute(
-                    f"SELECT {', '.join(EXPORT_COLUMNS)} FROM questions{where} ORDER BY id"
+                    f"SELECT {', '.join(EXPORT_COLUMNS)} FROM questions WHERE is_active = 1 ORDER BY id"
                 )
             )
             report = list(rows) if args.command == "export" else audit(rows)

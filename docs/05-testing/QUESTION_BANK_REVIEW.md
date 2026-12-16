@@ -312,3 +312,13 @@ replayed idempotently in the 7,890-question disposable projection and then
 rolled back cleanly. The separately verified private view contained
 1,206 exact payloads before and after the rehearsal. This change does
 not replace the shipped catalogue or deploy any questions.
+
+## Reviewed serving release
+
+The production add-only release compiles 1,206 exact vetted question payloads.
+It keeps every previously offered class-and-subject selection. The broader
+2,130-change editorial manifest is not a production database patch; held
+items are not served and no original question or completed score is deleted.
+Earlier saved offline packs require a new download after the client updates.
+An existing open friend code without an exact stored question version may
+require recreation; completed scores remain available.

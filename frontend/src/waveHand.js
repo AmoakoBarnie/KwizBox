@@ -10,41 +10,51 @@ export const armZ = -0.62
 const circle = (n, fn) => Array.from({ length: n }, (_, j) =>
   fn(j, Math.cos(2 * Math.PI * j / n), Math.sin(2 * Math.PI * j / n)))
 
-// Centre, lateral spread, knuckle height below wrist, free length,
-// radius and resting flexion. The little finger curls the furthest.
-const fingers = [
-  [0.089, 0.054, 0.228, 0.202, 0.029, 0.86],
-  [0.027, 0.009, 0.233, 0.224, 0.030, 1.03],
-  [-0.033, -0.033, 0.224, 0.205, 0.028, 1.23],
-  [-0.087, -0.071, 0.209, 0.158, 0.024, 1.41],
+// Match the short, rounded digits and thick wrist of the bag hand.
+// The palm and the joints use the same local frame and proportions.
+const width = 1.06, length = 0.89, thickness = 1.18
+const fingerShapes = [
+  // name, root X, start, length, radius, resting bend, spread
+  ['index', 0.090, 0.228, 0.183, 0.030, 1.25, 0.20],
+  ['middle', 0.027, 0.233, 0.198, 0.030, 1.48, 0.038],
+  ['ring', -0.033, 0.224, 0.185, 0.028, 1.66, -0.105],
+  ['little', -0.087, 0.209, 0.147, 0.025, 1.85, -0.255],
 ]
 
-// Round the thumb web after joining it to the palm. Use the same
-// neighbours for the base and the offset so both poses stay smooth.
-function softenWeb(triangles, rim, positions, curl) {
+// Round the thumb web after joining it to the palm.
+function softenWeb(triangles, rim, positions) {
   const links = new Map(rim.map(id => [id, []]))
   for (let i = 0; i < triangles.length; i++) {
     links.get(triangles[i])?.push(triangles[i % 3 === 2 ? i - 2 : i + 1])
   }
-  for (const data of [positions, curl]) {
-    for (let pass = 0; pass < 4; pass++) {
-      const before = data.slice()
-      for (const [id, adjacent] of links) {
-        for (let axis = 0; axis < 3; axis++) {
-          const mean = adjacent.reduce((sum, j) => sum + before[3 * j + axis], 0) / adjacent.length
-          data[id * 3 + axis] += 0.55 * (mean - before[id * 3 + axis])
-        }
+  for (let pass = 0; pass < 4; pass++) {
+    const before = positions.slice()
+    for (const [id, adjacent] of links) {
+      for (let axis = 0; axis < 3; axis++) {
+        const mean = adjacent.reduce((sum, j) => sum + before[3 * j + axis], 0) / adjacent.length
+        positions[id * 3 + axis] += 0.55 * (mean - before[id * 3 + axis])
       }
     }
   }
 }
 
 export function waveHand() {
-  const positions = [], triangles = [], curl = [], tones = []
-  function point(x, d, z, tone = 0.58, dx = 0, dd = 0, dz = 0) {
-    positions.push(armX + x, wristHeight - d, armZ + z)
-    curl.push(dx, -dd, dz)
+  const positions = [], triangles = [], tones = [], digits = []
+  function point(x, d, z, tone = 0.58) {
+    const taper = Math.max(0, Math.min(1, (d + 0.13) / 0.13))
+    positions.push(armX + x * (1 + (width - 1) * taper),
+      wristHeight - (d > 0 ? length * d : d), armZ + z * (1 + (thickness - 1) * taper))
     return tones.push(tone) - 1
+  }
+  // Record one continuous strip per digit. Its root ring blends into
+  // the palm, then the other rings follow their two nearest joints.
+  function digit(name, pivots, bend, spread) {
+    const weights = [], start = tones.length
+    digits.push({ name, start, weights, bend, spread,
+      pivots: pivots.map(([x, d, z]) => [x * width, -d * length, z * thickness]) })
+    return weight => {
+      while (weights.length < tones.length - start) weights.push(weight)
+    }
   }
   function join(a, b, socket = false) {
     for (let j = 0; j < a.length; j++) {
@@ -112,75 +122,67 @@ export function waveHand() {
     ...palm[5].slice(0, 5).reverse(), ...palm[5].slice(38).reverse(),
     palm[4][38], palm[3][38], palm[2][38]]
   const rim = [...thumb]
-  for (const [x, d, z, r, tilt] of [
-    [0.13, 0.112, 0.029, 0.044, 0.20], [0.151, 0.138, 0.052, 0.038, 0.59],
-    [0.162, 0.16, 0.062, 0.035, 0.78], [0.173, 0.18, 0.064, 0.036, 0.86],
-    [0.181, 0.19, 0.068, 0.032, 0.91], [0.195, 0.212, 0.074, 0.032, 1],
-    [0.201, 0.225, 0.076, 0.029, 1.1], [0.206, 0.234, 0.077, 0.024, 1.15],
-    [0.21, 0.242, 0.078, 0.015, 1.15],
+  const thumbWeights = digit('thumb', [[0.088, 0.098, 0.025], [0.15, 0.14, 0.048],
+    [0.18, 0.19, 0.068]])
+  for (const [x, d, z, r, tilt, weight] of [
+    [0.13, 0.112, 0.029, 0.044, 0.20, 0.72], [0.151, 0.138, 0.052, 0.038, 0.59, 1.45],
+    [0.162, 0.16, 0.062, 0.035, 0.78, 1.93], [0.173, 0.18, 0.064, 0.036, 0.86, 2.12],
+    [0.181, 0.19, 0.068, 0.032, 0.91, 2.5], [0.195, 0.212, 0.074, 0.032, 1, 2.97],
+    [0.201, 0.225, 0.076, 0.029, 1.1, 3], [0.206, 0.234, 0.077, 0.024, 1.15, 3],
+    [0.21, 0.242, 0.078, 0.015, 1.15, 3],
   ]) {
-    const flex = Math.max(0, (d - 0.12) / 0.128)
     thumb = join(thumb, circle(20, j => {
       const a = (j - 3) * Math.PI / 10
       const u = r * Math.cos(a), v = r * Math.sin(a)
-      const turn = 0.38 * flex
-      return point(x + u * Math.sin(tilt), d - u * Math.cos(tilt), z + v,
-        0.6 + 0.18 * Math.sin(a), -0.061 * flex + u * (Math.sin(tilt + turn) - Math.sin(tilt)),
-        0.03 * flex + u * (Math.cos(tilt) - Math.cos(tilt + turn)), 0.050 * flex)
+      return point(x + u * Math.sin(tilt), d - u * Math.cos(tilt), z + v, 0.62 + 0.18 * Math.sin(a))
     }))
+    thumbWeights(weight)
     if (d <= 0.138) rim.push(...thumb)
   }
-  cap(thumb, point(0.213, 0.248, 0.078, 0.72, -0.061, 0.03, 0.05))
+  cap(thumb, point(0.213, 0.248, 0.078, 0.72))
+  thumbWeights(3)
 
   // Share each web between adjacent finger loops, including its edge
   // on the back of the hand. No separate cylinders inside the palm.
   const webs = [[ring[2], ring[1], ring[0], ring[39], ring[38]]]
   for (const j of [6, 10, 14]) {
-    const x = positions[3 * ring[j]] - armX
-    const d = wristHeight - positions[3 * ring[j] + 1]
+    const x = (positions[3 * ring[j]] - armX) / width
+    const d = (wristHeight - positions[3 * ring[j] + 1]) / length
     webs.push([ring[j], point(x, d + 0.004, 0.018, 0.36), point(x, d + 0.006, 0, 0.26),
       point(x, d + 0.004, -0.018, 0.36), ring[40 - j]])
   }
   webs.push(ring.slice(18, 23))
 
-  fingers.forEach(([root, spread, base, length, radius, flexion], i) => {
+  fingerShapes.forEach(([name, root, base, size, radius, bend, spread], i) => {
     const j = 2 + 4 * i
     let loop = [...webs[i].slice(0, 3).reverse(), ...ring.slice(j + 1, j + 4),
       ...webs[i + 1], ...ring.slice(37 - j, 40 - j), webs[i][4], webs[i][3]]
-    let last = 0, restD = 0, restZ = 0
-    // Rows give distance along the digit, girth and fraction of total bend.
-    for (const [u, width, flex] of [
-      [0.135, 1, 0.22], [0.26, 0.92, 0.22], [0.385, 0.96, 0.22], [0.44, 0.94, 0.43],
-      [0.505, 0.88, 0.69], [0.635, 0.84, 0.69], [0.70, 0.85, 0.83], [0.765, 0.79, 1],
-      [0.84, 0.8, 1], [0.89, 0.76, 1], [0.94, 0.64, 1], [0.98, 0.41, 1], [1, 0, 1],
+    const fingerWeights = digit(name, [0, 0.44, 0.70].map(u =>
+      [root, base + u * size, 0.004]), bend, spread)
+    // Distance, radius and joint coordinate (0 wrist, 1 knuckle,
+    // 2 middle joint, 3 end joint). Blend across the creases.
+    for (const [u, girth, weight] of [
+      [0.135, 1, 0.88], [0.26, 0.98, 1], [0.36, 0.99, 1.08], [0.44, 0.98, 1.5],
+      [0.53, 0.94, 1.95], [0.61, 0.91, 2], [0.70, 0.91, 2.5], [0.78, 0.89, 2.93],
+      [0.84, 0.88, 3], [0.90, 0.8, 3], [0.955, 0.59, 3], [0.985, 0.35, 3],
     ]) {
-      // Fold each segment about its own joint in the relaxed pose.
-      const bend = flexion * flex
-      restD += length * (u - last) * Math.cos(bend)
-      restZ += length * (u - last) * Math.sin(bend)
-      last = u
-      function sample(c, s) {
-        const r = radius * width
-        const fan = spread * (u + 0.19 * Math.sin(Math.PI * u))
-        const x = root + fan + r * c
-        const d = base + u * length
-        const z = 0.004 + (0.014 + i * 0.007) * u ** 2 + r * s
+      loop = join(loop, circle(16, (_, c, s) => {
+        const r = radius * girth
         const crease = (u === 0.44 || u === 0.70) && s > 0
-        const nail = u >= 0.74 && u < 0.98 && s < -0.67
+        const nail = u >= 0.78 && u < 0.98 && s < -0.67
         const tone = (nail ? 0.97 : 0.59 + 0.18 * s) - (crease ? 0.27 : 0)
-        return point(x, d, z, tone, 0.14 * spread * u - fan,
-          base + restD - r * s * Math.sin(bend) - d,
-          0.004 + restZ + r * s * Math.cos(bend) - z)
-      }
-      if (width) loop = join(loop, circle(16, (_, c, s) => sample(c, s)))
-      else cap(loop, sample(0, 0))
+        return point(root + r * c, base + u * size, 0.004 + r * s * 0.87, tone)
+      }))
+      fingerWeights(weight)
     }
+    cap(loop, point(root, base + size, 0.004))
+    fingerWeights(3)
   })
 
-  softenWeb(triangles, rim, positions, curl)
+  softenWeb(triangles, rim, positions)
   const shape = new BufferGeometry()
   shape.setAttribute('position', new Float32BufferAttribute(positions, 3))
   shape.setIndex(triangles)
   shape.computeVertexNormals()
-  return { shape, curl, tones }
+  return { shape, digits, tones }
 }

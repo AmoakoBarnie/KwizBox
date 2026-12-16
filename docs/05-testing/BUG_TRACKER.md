@@ -3,9 +3,13 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [hand update](../06-deployment/RELEASE_2026-12-16_HAND.md)
-from `bba38cce`. It includes both December 16 leg fixes. Physical phone
-review of BUG-067 and BUG-068 is still open.
+**Fly production** serves the [matching hands update](../06-deployment/RELEASE_2026-12-16_FINGERS.md)
+from `067e32b6`. It includes both December 16 leg fixes. Physical phone
+review of BUG-067, BUG-068 and BUG-069 is still open.
+
+BUG-069 follow-up — PR #19 replaces the lighter skin sample and long,
+uniformly curled fingers with the bag hand's texture, shorter rounded
+digits and separate joints. The bag grip and the original GLB are intact.
 
 ## BUG-070 — P1 · Question keys, explanations and class placement · Open
 

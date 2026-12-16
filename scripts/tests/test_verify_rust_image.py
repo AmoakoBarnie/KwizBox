@@ -139,6 +139,8 @@ class ImageVerifierTests(unittest.TestCase):
             with sqlite3.connect(database) as connection:
                 connection.executescript((verifier.REPOSITORY /
                     "backend-rust/migrations/0002_quiz_attempts.sql").read_text())
+                connection.executescript((verifier.REPOSITORY /
+                    "backend-rust/migrations/0003_challenge_question_versions.sql").read_text())
             with redirect_stdout(io.StringIO()):
                 verifier.verify_migration(database, original)
             with sqlite3.connect(database) as connection:

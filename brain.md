@@ -332,3 +332,17 @@ The fully raised hand now flexes slightly as the wrist moves. Check its
 range across both sweeps and the wrist direction instead of expecting
 a constant curl weight. Keep the 267 and 303 px cases in the return
 test because these track widths leave little space for the fingertips.
+
+## 2026-12-16 — Independent joints for the greeting
+
+PR #19 replaces the fourth curl morph and the fixed atlas row mentioned
+above. The free arm samples the UVs of the bag hand's vertices 2256 and
+4230. Check those landmarks again if the source model or atlas changes.
+Only the younger girl's fitted walking mesh adds bones 14–28. The thumb,
+index, middle, ring and little finger each have three joints. Bind data
+can be cached, while each walker owns its pose.
+
+Large rotations at the base of the thumb folded its web through the
+palm in the resting pose. Keep most of that bend in the outer two
+joints. Check the skinned surface during opening and closing as well
+as the fully raised pose. A sealed surface can still intersect itself.

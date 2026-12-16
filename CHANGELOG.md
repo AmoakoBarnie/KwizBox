@@ -10,6 +10,12 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-16 — Matching hands (deployed)
+
+- The younger girl waves with a rounder hand that matches the colour and
+  proportions of her original bag hand. Her fingers spread and bend
+  individually as her wrist turns, then relax as she walks.
+
 ### 2026-12-16 — Sculpted 3D hand (deployed)
 
 - The younger girl's waving hand has a shaped palm, a joined thumb

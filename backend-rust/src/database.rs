@@ -89,20 +89,36 @@ mod tests {
         let options = options_for(&dir.path().join("questions.db"), true);
         let pool = connect_with_options(options, true).await?;
         let mut first = pool.acquire().await?;
-        sqlx::raw_sql(
+        let catalogue: serde_json::Value =
+            serde_json::from_str(include_str!("reviewed_questions.json")).unwrap();
+        let item = catalogue
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|item| item["option_c"].is_string())
+            .expect("reviewed catalogue needs at least one four-choice item");
+        let expected = (
+            item["id"].as_i64().unwrap(),
+            item["option_c"].as_str().unwrap().to_string(),
+            item["answer_index"].as_i64().unwrap(),
+        );
+        sqlx::query(
             "CREATE TABLE questions AS SELECT id, subject, source_question AS question, \
-             source_class AS class_level, 1 AS is_active FROM reviewed_questions WHERE id = 15; \
-             INSERT INTO questions VALUES (999999999, 'Science', 'Unknown', 'B4', 1);",
+             source_class AS class_level, 1 AS is_active FROM reviewed_questions WHERE id = ?1",
         )
+        .bind(expected.0)
         .execute(&mut *first)
         .await?;
+        sqlx::query("INSERT INTO questions VALUES (999999999, 'Science', 'Unknown', 'B4', 1)")
+            .execute(&mut *first)
+            .await?;
         let mut second = pool.acquire().await?;
         for conn in [&mut first, &mut second] {
             let rows: Vec<(i64, String, i64)> =
                 sqlx::query_as("SELECT id, option_c, answer_index FROM learner_questions")
                     .fetch_all(&mut **conn)
                     .await?;
-            assert_eq!(rows, vec![(15, "Goat".to_string(), 2)]);
+            assert_eq!(rows, vec![expected.clone()]);
         }
         Ok(())
     }
