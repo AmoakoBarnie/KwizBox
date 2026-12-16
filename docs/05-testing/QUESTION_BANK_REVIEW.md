@@ -189,3 +189,26 @@ Quiz attempts retain issued snapshots, friend challenges can use current
 keys, and downloaded practice content may remain cached until refreshed.
 Verify fresh packs after rollout. Merging these files alone does not change
 the Fly database.
+
+## Follow-up: December 16 live correction batch
+
+A read-only scan returned 5,439 distinct active questions across the nine
+fresh-play class codes. All nine pools were exhausted and rechecked.
+Separate SHS database labels, inactive rows, and historical/offline device
+snapshots are not part of that public-pack inventory.
+
+The follow-up manifest stages content repairs and source-backed rewrites
+for exact live rows. It contains only the edits and row digests, not a
+production export. Preview against an authorized **disposable copy**:
+
+```bash
+python scripts/review_question_bank.py patch --live-review --database /path/to/copy.db
+python scripts/review_question_bank.py export --include-inactive --database /path/to/copy.db
+```
+
+The preview makes no changes. Apply only on the disposable copy after every
+row matches; an unexpected row rolls back the write. This manifest does not
+publish a question or change which IDs are in the reviewed catalogue.
+Review the resulting question, source, class, subtopic and difficulty
+before admitting it to that catalogue. Keep the full private export out
+of Git and validate the paired frontend/backend release before rollout.

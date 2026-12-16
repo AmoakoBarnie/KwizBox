@@ -1,0 +1,2432 @@
+[
+  {
+    "id": 25,
+    "before": "e30930599a51cf27d114ea05aca4e0c33416842d1641c13a6ffe7007482944c4",
+    "after": "5b21b87ed1b52970d2ed4b35186fb124a8a64548c40e555e08282b4db5516544",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question_type": "mcq",
+      "image_url": null
+    }
+  },
+  {
+    "id": 43,
+    "before": "1f2c02eb42f299d3a8dc44ec6b559cce0af33cc88df6eaeef2f64ddabe6ae688",
+    "after": "a2bc84bf4a4b56c807c0c684305c49f355252745f83f46adc4b8a3996ff22c4e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question_type": "mcq",
+      "image_url": null
+    }
+  },
+  {
+    "id": 242,
+    "before": "0585c67c84fe4682b1f87ed0894981dd2c475727c9a3e1402622eed951f3112e",
+    "after": "f87752050d2768dd30e76374657d200aba1a6d00cd589e22dfb725362ecdbd99",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 272,
+    "before": "104f24942b595604fe34913decba3e2204f0709fa9338cc167b7919a9845b390",
+    "after": "454d9cc2078e1ddda4f092b3b9dbc8146fc97a34d588e76f4d9cbd92de2e746a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question": "How many lines of symmetry does a non-square rectangle have?",
+      "explanation": "It has two lines of symmetry: one through the midpoints of its longer sides and one through the midpoints of its shorter sides."
+    }
+  },
+  {
+    "id": 305,
+    "before": "c73ff640c0535172540503f77b7dab101e8c308c0a4b6cfa1024a0f556568646",
+    "after": "871c27ebf44eb434c8d3d90cb47b11c06d62f445ca56c06589e4e57578b1e499",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 449,
+    "before": "543e0ce9d4d5b3eaa554955c37eba715f6892888627df0f0614d16e125701274",
+    "after": "a443b66524270adf5ab00cfa971fab4d7f81be3c8f95c62e0b2787d2c8ca830c",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 475,
+    "before": "8348907bb9bbd85fbc7f1ff6215f7947e092d37a2f548355e71f1d20933a72ce",
+    "after": "acb3ff90d38668422504d5ceb026800f7cb4c6c7c4bbe59e027b8793954592dc",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question": "Two identical resistors are connected in series with a battery. One resistor is removed, leaving a gap. What is the current through the remaining resistor?",
+      "answer_index": 3,
+      "explanation": "A series circuit has one path. Removing a resistor and leaving an open gap breaks that path, so no current flows."
+    }
+  },
+  {
+    "id": 701,
+    "before": "d8b2a8e498836176ef6eaa681074d4bb56629181f656e89c1afe2164e63ea7aa",
+    "after": "4cb99d8f4e672e40c5648db3454cb96462d23ccfb26f2fc5151d056cc8f330ee",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 704,
+    "before": "dcc743e0815ad101a7d4330d9ddcc598fc160d207de08036534ded651c9a0b64",
+    "after": "82b402b57c563d6f2be45b5973a01a04cff1679aa3aee60bd329fbd4e33ec565",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 713,
+    "before": "33ea3a2637599c910ce9b37aab430888c433be4705f35e1f16f07b9e2c18e26c",
+    "after": "a71da127717de887e4f45acc1010cbd7e820a7ddb3d1a77bd89a02f5e597314e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 728,
+    "before": "296a41d3c98f16436f5adc60f17e8ec35055e227a3c6df640cb8f2b98887abde",
+    "after": "1fbcf01a6105c005b30eaf88a2eee3fa18b05af08a74489875aa8a9c9b918a73",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 734,
+    "before": "f743c40ace89d76c50f646cc787874ece805684bf3ec31503fcb77b4afef9966",
+    "after": "e6d83ce43404f1565ddbd5208189f63944604ba9158e11f9735bf6fa7082427c",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 735,
+    "before": "fd84a46a14345b5d97cde416c08dd23733e8d0f231464fd211c0db4e52fb9d1c",
+    "after": "cae114d65503b355b22e1b0c99d35bc9283441e7e4ea88d45cf16b067b9ba57b",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 802,
+    "before": "21a7baa3291b2f5bece2cdd295f89651ceb491e6867a1b9536a8f36bbd7bdadc",
+    "after": "971adad00cf60d433dd3a3e04bb13f3f8337ce1ba2f5ee4ea6e37dd131ad73da",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 806,
+    "before": "b1f296916f19cbf97f675b7f75f9af9c30dd197169faf3aa27ffed5a78fbe405",
+    "after": "c0ed2d36a8a45f9c541255f60456f39feb21ba0999c5cb8f0d1487015eed1f44",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 818,
+    "before": "f6ea5ddd635b868264fe4000ef74430302a6ee62f91133b1e289b3b3045935e0",
+    "after": "3f1a825e147661cb071a982957a3b680a4fdd36e35b09e1a16742060ddaad2c4",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 878,
+    "before": "84ecb86dd53aabc8ad2394f6b5dd5d85ae73d3240c56a40910a136fce43518f1",
+    "after": "1556f970e7215d73e184e6432314c7abe8d127280e1496860448a470d2e3668e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 887,
+    "before": "18cd53fa4e3795bee0bce3b9c5695f3f4fcdc3b45b41d183c74e099cb64a7948",
+    "after": "1da048d3a1d20589beb8ad2032e6744b0ef5001451ebb5581039f50be1d960c9",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 901,
+    "before": "37a7bf471765c36fc89a148c6e73a9a8bbddb8f1d3acbab8aa6f02437b4cee81",
+    "after": "0c7f35abe4c637f91a9f7f0c6a805c2d09aa92e83170c9593bb5886351b761c6",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 902,
+    "before": "4874a4e160d3c3261c033dee0d058c31f04d64cd7438c41fcfc5ab80f63367e0",
+    "after": "ef32fcf1bf28dd45ed419f7f18dbad18b2679341cc2ca22c335771250f3d7b6f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 905,
+    "before": "2d659fc323a90743e891368c74c4258a4af804211ae84a29476378b7468cc8c0",
+    "after": "15f37804bccfc17dcc4b773566a7ece442fdf50a4895126d2821dd586a09c81b",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 943,
+    "before": "0d920b05240f32047f2f5f6c53ae91f0773f9e04a599697e52023c2ab4d2444f",
+    "after": "01cf42393c0be46d9908a004e6b9b1a526966bfc9ab8b85f21d9119395d8a856",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 952,
+    "before": "4f13c2237f5d0c9b0f212192a34e0af91e66d4c8b18563b538e82ef564454973",
+    "after": "4d99968c1b13a5000c81d10703c34da5a8c700c9f3db177bc8b81de1bb614ffd",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 956,
+    "before": "ed127f914c66a4f1b8e450c63ffe407f0e433dca7ae505fd2bea4504ef421a1b",
+    "after": "3c8e2e32a40ce2c66bd59be8b9f6efe86505348b92c379077a4210b65accc447",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 958,
+    "before": "ad60de1042c28adb513723d3be937184b6f0e8d45613dc5f955b0a6b045bc04d",
+    "after": "8915716f888c326b255cf77ba47e3dde07af8cace1d9ba9dc4c531f251aebf9b",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 991,
+    "before": "53c271d2a04c5ceb1ee375532120e736d6254cb61e87c95401ace1d4d2bf0482",
+    "after": "1a929b7229d99c0a2f4bb3f689462a08e21e7a8eeb6a67a64df6a604d56e6703",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 993,
+    "before": "7cc4140ef32b6a6b401abda4c5c52514bc8bda9a91b1a08dfaf6bcab6ce4dc97",
+    "after": "0b80148a7387afae3e664c261857f0b9c9cf577a06ae824696125b27609fce58",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 994,
+    "before": "0c7d1da08f8ed847f0294b734c4d69d047ab1d7e1f8812c2abe217c0f51acbbf",
+    "after": "ed71668468c39c0ea510b9f2fb5bf0b6df5cfead26b6e73f3aa805709c23619c",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1017,
+    "before": "c178ef7f7ccc6d74ca93b3da0c34a217213bb99fe9d2a992c8a094d6718e56e4",
+    "after": "9871e4f3aa945fa14b089e5589ef6f3673cce3962e71d8646f45fb316ca3f2d4",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1021,
+    "before": "671f80bd9ea364cac37249a159b94448d042af7c4c7ad368fc51d66d1accdbac",
+    "after": "cdaea3f555d13e9c9aa096dd80be509aaf937e738f5711f02298bdf1c916c3af",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1022,
+    "before": "7e387984326d6a98bdcb04c271fd8d3e5b4d747d82da4bdf4a6d2844897dc41d",
+    "after": "f76da9c3f2a36d96706840d3270db3816e8052259cd6f3c31b413016afd42d60",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1032,
+    "before": "7655f3ab0f10b4ea7084fde24f6f2db94d8e4fcc5a188747bb0a86a3c769d5a1",
+    "after": "c272e86a7df73124c42b5eb976cb3cbf021971454da27078b5fe52913cfb3d51",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1034,
+    "before": "fcc3beb54740d9578b4b66cae3b0757951e3430e076dad402e8fbd662f23bfdb",
+    "after": "98b65f962f2d1c5b5580ef1aa2e838929cc3e331aff64fef81f9762e0681c5c9",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1041,
+    "before": "27c53672ce1d80597de28fb0b18b6c8f0c276dcf7822598c1cf39fefd3d104c4",
+    "after": "faa513f1479f25ae9034f4686dbe4e9f55b277d9284519b49ba8e68f3f36dca6",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1058,
+    "before": "52a96f062764e954287dd4909634f56b3bf55a9ca7cafa2f274c2b274318ac83",
+    "after": "b9e10d09707f111a20226db972b263c07e5f6aa81ad469778bd49f6edacbe8ed",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1059,
+    "before": "b55eea06b4c4498bb4291f2216fffa7f7cf50b19a6b6c92b84cf821743f65fda",
+    "after": "3aa2cf8557c936f27b4f1dd835acdc982f3ef33143cf1060213cd45369d76b36",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1060,
+    "before": "16e3d8d0ed6a846314a9ff2f9a6533bbf6da856ade9ee772fe9627ae1069a8cc",
+    "after": "6619ef46a44940f5fbfca24fd7940e8eda4894afe42bdc5259a5880385088d54",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1065,
+    "before": "aee20ef9f6b9b06c1f4f4a196ff1bc06a00f3f44f01307da2b3436b2b0614e58",
+    "after": "5c1736d237a969c0177801ac96b62f81d1ff0d6ed3f3c185e401c7899cc5dbdd",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1109,
+    "before": "ffc3f8bb5efcaaaaf53a086a280537bdc2eb8baa53108cb4968d93744f84ce16",
+    "after": "97a3e7297ce29e223791397f8e24a1c257d06a69b0ddf4689df3afaaff089757",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1112,
+    "before": "6188d4261806883cee7999a24cd9d9f4c9346c529ed3da8ff4688b748a01c741",
+    "after": "d747fe1871399b20e3d7f5df3b42869a724f7d138078e63d7228ef5914f8a7b2",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1117,
+    "before": "bc7503424cae5c5a5c93707af88875392d0a50fb17cc9538c5b42d135c430371",
+    "after": "b70fc831df4b9ea75d16c7b050f25b320e7817f7d2252155e2203757cdea5f18",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1119,
+    "before": "b249869d6b88d4d1e200cb73b7c6ac4c7f18bfa0fa5c6426d65ca7c6417ec242",
+    "after": "27db660fe23a706f91223e136ad4dcce600a183783b25543206820305839d08e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1122,
+    "before": "bf44419500bfa32d51c0485ed6ddd43b64086667a4da596569b22cb272f552eb",
+    "after": "79380c4d61046b8fe796528ecf9a245712142cac5b71e93f6f28190e2dfd2d9b",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1132,
+    "before": "e0c99b58326eac0ef1f0c875abc29119febda217e8aeb083c3b3f40b2b174fbc",
+    "after": "cc5a6a75d070d689c7efc00be614c22caa31a6a7ac81f31c81f562c2a5b5a7ca",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1149,
+    "before": "e945c8b7f8edd059e727a1f1d841152ab044ed31d75b8473277a1e58e20c50e9",
+    "after": "ba0aeda46f5ca63787eff7c4ed03b9e52084ad0289328380293b785b3deb4577",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1173,
+    "before": "eb22f01d9db034c341bc9e0f3558f4b442d4e4f2dcea5cfa1818c833a6cd2f98",
+    "after": "6f116a2ba8e33c317602ca9ec63b758eb4f7cc46a2cf2f8ad6d22486cb01e7b2",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1174,
+    "before": "67082c65c0fc76c5fab483bbdcbd1e4ebf2da97b3100fa2756718b40bfba019f",
+    "after": "8fe9432ee412f1f5c19a346f2c0662d07d88bc77bdb208e52de704cb5b224f9c",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1177,
+    "before": "b8943d33e2c744de4f56f96deff92abc8ab08e26804be1ccb24efba7b4d10dbb",
+    "after": "5b30d5040908ed667f6b51b316e8e20b6d165823b0ca2f70ea38c100afb42d43",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1178,
+    "before": "c9ef38440f11266fc94be470363f2dfa78f2d8701cb8919a44484e5b5f0e7ce9",
+    "after": "3903cfdca214997baf2d6f2dc50431d48a2bae4b12464b4527ad3d61e9945834",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1201,
+    "before": "e2236594c6ea609ab4aae0d80a7449f076b6e6dca25824446ce8893d3ed6e2b6",
+    "after": "a1f78eb366072ddceef3895814447b2b3da75e2ac4261327904c929e4be50f76",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1246,
+    "before": "349ff841190335372cbd0983af7c673a9f13a4316202aac5d69313d72bbd71ff",
+    "after": "247cbf6ce88a4525ae7d5d4f5e6284ad50102e66a187e9958a282b4eff87920a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1261,
+    "before": "78fede0345191402f92bccf590e6e597d0d032cb49158b809272f9887be3d50c",
+    "after": "e34b964fab21e1dd5077ca3ee44b6eda57ad6ecfb6ef52df569c314140fb5e3f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1262,
+    "before": "5b4116fd41792222bd3824c55f8277d1089051349864a03a1177af3b783c31e4",
+    "after": "c7306435a32ea92290d1ec2f34d01fc4d9e969075d9a3522f543b776d9124667",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1263,
+    "before": "18323e178123ddb73e743a6db507ffc51e6facd072e7ea880ab58dc565bfb666",
+    "after": "8067a81fdb83a6a60aff82dde9932aff74edf70a40a0598e9ff8b47e327e5e0c",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1264,
+    "before": "db08bdf2f2bc2100c6d2dfe4db1f22c21bdb67b2f53c8934193a8ba74d48ce5d",
+    "after": "c3721534fb994ab18eed16a7f9399f1ecf1d8e872adf10405275748ae12f807f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1267,
+    "before": "81ac608951ca1e25edcda3456201b12776a42d9e342def938a22728bdf887583",
+    "after": "92043032072cabfde26b8f6d66137a33de61730152112997f7c51dd094e8bf5f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1269,
+    "before": "bd1e19c00cb342cc80c47a2cae3df7a6602cb7931e7318e573696c663dda0c98",
+    "after": "1355b1c1182c8894a2cbd6e4794fbb0b05dbe3d00f555b2513ba802d5f8bb4b6",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1274,
+    "before": "37968e1765b35146293e956a538715a9dc85cd89607631975a2e6dbf9d847ce6",
+    "after": "1118fbdbda2e90232f0421a64d6a2772ec0cedeab69289a4968c9d229b6d2000",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1284,
+    "before": "92c069d78e8c498dcbf39dbb5894b0f41e919d688aea4e12529d7589d415e732",
+    "after": "df4e46c954ac26c41ec18877ba676a293dc36e11b399d2456bf27e771b073128",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1292,
+    "before": "ea960cfb12c144e69eb25d74de59a50d40efd31ed48a81203ef8f04d740387f8",
+    "after": "40d3d2f21f7be25f1fba74c741796399c77ed6d4c173c9c4103f20059a323e89",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1295,
+    "before": "3be8f8aa90962f2946a8aa5a9b16f51f5f4e2a0cb472113e0f90cfeb283448c5",
+    "after": "f8c702e6a625d049f733b9bc6a58f5a89f44cc02eec463267ba7ebeb6261cbd9",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1308,
+    "before": "c8a6c6b75122517e618e6adc4e634ae736162046e831c6f2ad7e78969b8764e4",
+    "after": "9cde8e3416955f1964613fe1a8c7a5664d4996b0144f8dcfe884d1802c8b4096",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1309,
+    "before": "926c88ba288858369c30c98877e5c4d85ec6ca8adcf3b1621c10cd0c0415299c",
+    "after": "908d96a8725de87d2494ae2f376e0ea3bb180953b4df8ae7b12c6c45064823c2",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1310,
+    "before": "89e2727705ffbb0afcc301a965fa4ccc25a2227b04d5bcb9fd8f8f6d65d94ba4",
+    "after": "f6f81c0e492c2abdae0ad5a605991bc8cc03b474e9bc9aafb1b425d2614097a4",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1314,
+    "before": "305b978e33ec893a7c61a2950b924af20feb7a61d50ed4acb86bb7b948bef4c0",
+    "after": "4bbe16928439fa1258bba76ed3cb0b37a6d6bd64032b476866c367ee1bad548e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1325,
+    "before": "8333a6d89c456d32992c47ad83514bd208fc4ef58b7dcc0a76b7c99d2b11a893",
+    "after": "549033f3f1fb460b89fd177dba5176778e6a86feeb52338bc6ac7e4a1ceb03b8",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1331,
+    "before": "0919df80b235786687d3a2f293cbbc942cf84f6a2edba6b7caf96726ba42990b",
+    "after": "0617f47e667d94a120a14a45b2ffa2a3ae1d784b6ec75786f847b2a49e511a4a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1332,
+    "before": "28c232ae3de4c275b78d3e75ca89ea75c5ea37430ea3af8f0c0f09f5d7298c1d",
+    "after": "2351ab1d4764e1ea941e05a4431b180fd2e09024143eb1712d8a777bc72e9a47",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1334,
+    "before": "7017963594a8277a761623a3db3145440658af78ddf72897d6984a608c217734",
+    "after": "6f7ca0e068047717252c8ebe0d1c9eb21e17a872090586e54aa72d4be72931bf",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1338,
+    "before": "71901f15296a39d055ec360a1a5698aa7854073d5d492f177026008c97052215",
+    "after": "a8101d53106070c0545201d163db313274f65e32056ec9493837869be151dbff",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1343,
+    "before": "8052bdac9d5e6828ef5a6e9b0a6906cf185a470aaacbd37f9eebdeebe6dc845e",
+    "after": "89c346a361d4db4b5b0ae1c48693b2b4fba70d875ca7214398f10a379b6f8535",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1346,
+    "before": "89ab378aa27de06654abfcfc3d14728cf71d7f3910f1b2da754c230be62a4ecf",
+    "after": "998ce686e04d8d8a78a312ac442a38770689b407d6197e5d81ba8d0dc7c16f7a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1347,
+    "before": "c88540f8d852f0d869ec74b57f38ea28ba81129271bb6804c910ccbcaf936acd",
+    "after": "a1093e2de588683b5914ad2b8fdd35bcb9431083438d58611e406f0be85f6801",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1354,
+    "before": "827845b0da1cdaa8c3a21f4f083e7ed9c88b517e95c3d6a15c0970a808d6e455",
+    "after": "c2be97633fb029fe7efd0232cfff38499334c3cc80f170486e7ee2008e7eba97",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1356,
+    "before": "3aac682d988058649154d3128cb65ca8d6c79eab63933d6393ea922019213298",
+    "after": "c87a45d32a95615e97966fe3a5fdd51bff0542b04382e6bcc2f9ad097a14b46a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1361,
+    "before": "be53aeacf9dc9d8466286183433410d5e4079c431650f3c8046e7199959637b4",
+    "after": "f2aff4149825ea88f3f65a48ad01626b23bd1786b9ba100454f574ac2f3dfaf6",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1363,
+    "before": "eb52c8e7af3b98928d06534c092699045cbfb2ff034c474a1dc96e1c2bccd31b",
+    "after": "583560595aec7cb6ab88b8143fed7ab56270011e684605512c0223679a315ac9",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1372,
+    "before": "ea5e481033c6125fff6af09c7222d159c6d69fa6936d8f8f3255ef26ca88061c",
+    "after": "b7b4d111edff16c110079b1239bd3a83065843bcf3340c446f8e748c7bd78982",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1376,
+    "before": "eb44c1959f166a3a6b788fc517ef9c7f7178e4d50b01f6502efdc3e360942bb2",
+    "after": "98f27d67ce2733344f4650bd050064de7ad4d107dbe25961135ec8928951cec7",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1377,
+    "before": "8bbf1810cf885816f1cfeb98d7e89102e08e8e967e75986043634dd967d88e6b",
+    "after": "ed8b496f7208bb2b40458ab309ffba767720026a180e3b08a7f16b6d8cf19642",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1379,
+    "before": "e57fc029ea996b505764d15e015c888870e0c4a9718c855af8ab9dab26e715ce",
+    "after": "5d566fb43ef6f120136e0483d0721fba4a6de1e38360d97e4f272b9c9103e3a3",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1386,
+    "before": "56c70cabe7f38482dbdd961a8b34a87e37dd1e173baabf11747c70a620dd28d5",
+    "after": "9613438159224de0c40a1d0187cf5484925e5d335137d1da6ca3efc8233eb2f6",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1400,
+    "before": "9907ef689ee91418ec837cb4a4907b9b244858ab6c2ad04726f80738b59e3029",
+    "after": "e0690448b8779e9ea437d6af6cface8eecca063973a5aa6850094899ebfa92e7",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1402,
+    "before": "fbdb50b239dc78722457f236b7b3f8d209e99d848fa7b795122a3b5759d7fee3",
+    "after": "70bdb3ad7a5c77c625473d0880bbf2f0ab5f83dabe00cae7da4bc3c0ce14bf6f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1405,
+    "before": "ce7185aa5fe3468ecd4122a1b82888c28b4c422ac34ce8cff8a55d62e36c0989",
+    "after": "99a7f9bd3bbec4ca8a36d77228ce967ef27600ba840316112e4653bf190324c5",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1408,
+    "before": "1ec51dfe472a385d17a6410c552d56abf2973f9389e64ae13897171cfeccfee3",
+    "after": "e2df64b286c964e59e14452f4c494bb030c6395b9bd3d019ba32ee1913ee3fb4",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1410,
+    "before": "11e996c3597b92787c1925997ab7d237e0531a4d761faf465d9eadf3fc3fd957",
+    "after": "7c62f4de5265594eae14a94dba14c2ca8c01a7b36ad340ba2d61aaeec4101968",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1412,
+    "before": "ae3c7986764d56bf5cb74a9b4761a0ecec825ea9396d7394b64f2bbe70d2cc50",
+    "after": "bee39171739d11197190881a9598a78b43ea6a275e873780bf6b083f8fd28831",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1424,
+    "before": "372c5f28e5bfe3a0e4790ebb8e36d1a0b43d60443712941e3b422c552a276a85",
+    "after": "50c7f55cff0eb880fd02cf1f4564e8b2088b358fa986da8ff8f7f2b6499c9b0e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1431,
+    "before": "c4d013098fd7aed2efcef38296ed065f53c442b213b1cb8f3bb2429f396c7c6f",
+    "after": "7dee737e755bdcf42c8c306f1994aae6f5e867cc4a174c58f5ea1039cce76f98",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1433,
+    "before": "dd0726342eeff5a5f3465b9e22743041b5783c6f4c5ed63d700c2a0c253240f6",
+    "after": "4827acc3c9474dc58fa49f6846951f1043f079c1842486fd013a3a9186b0f123",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1438,
+    "before": "43eb34c7e7eef80516ba3dc963c8cbdb1c044ae7ba5a04e8dad81f0bfa3768ac",
+    "after": "62b7519a8e3d000b127be6e84715382df1f27e0fd260fcc1c0fd05f4cb16eca1",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1439,
+    "before": "35a05ae9f76a0d2a0dc24dbc8f1714a5a486385cafca8ebfbb7a4fdd8b949b2e",
+    "after": "5726c1a212e632a3835664fb93d9bf7cd388bd43143a4afbe89592616ecd6350",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1442,
+    "before": "b3153e892619d01156ff258e926b2ec39251f563482515c3a7f83794531d6ba4",
+    "after": "bde6c8088c583538d848e637970facb4c2a17fae68b4ffa8a008150ac8d2b3e6",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1443,
+    "before": "5a65a8184a177d27263948d752e73231e4755d7314a27516df21aa34c02089e4",
+    "after": "10e39a7969504fe501782635c02a56affe4d42eebd0a80635db21e3cbacd677e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1449,
+    "before": "3f306262f8fd964cb16665fc1583908e93954c0c120154e379419cea9b8d661e",
+    "after": "00913e5e00aa0bf6ddc263995f9dca9d7cf618b1f3e108d06074936cba82a6b3",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1478,
+    "before": "dc26b3e1bb89a9c94ebebe518bbfccbf68d9aee2307cf6d220c3e8044efba7a5",
+    "after": "cfefd81124196ae74e867413ff137b3d3a8cff5dfb3cd72275d9425e573107d8",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1484,
+    "before": "56c123789fe59385dff3c3d9b88580377474c201242261ab63ac8f568b1fb4ea",
+    "after": "1144ac00808219dcb83e40539990278fcf827e98b92b4ccad0021b3f692a5f7a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1486,
+    "before": "9a174b9696a8ab32436aa3105312ec198f107646413e9d7b0dc44d52abdc276b",
+    "after": "ab3ff6ede000b9beeb3953137c42133f05c2ebb382288f9ff5b1fc42431dbafe",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1489,
+    "before": "32dd7945beee5c88b7a9fee6cbc08e5bb0b1b17b303f64d4c70a77f812cabc29",
+    "after": "a2f9d12ddc0874bb1625c56a513d2a9cdab622e757e7376c52f5062b5169025d",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1494,
+    "before": "a869a96f6a318e4e0d75f68c8e62b7cb2c300901db9fbf060a4127381675de01",
+    "after": "37aae361e0491f79e3c0b6fb8b4443a9359690dd0fd2e2aff64b801a68c71122",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1504,
+    "before": "30eb866d019c757c7315024ae50a81bcd9213325ee9b391c80032c6be400325e",
+    "after": "6bb844026d64d322213c522e092864de016a9a6b9b0c077a3fb9f0996ae82059",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1510,
+    "before": "f97460ea281f85bda9ba5446b75cd7420ac5ef7f0374b7888257e34ae67794ba",
+    "after": "664b2b3ac9d07a533396028abf889dcbceef37cabedec6a883348fa9e7bf5fa8",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1512,
+    "before": "2e9f051d687083f06cdc85abc49ffcdbac43b3403d11479ec9b0eb837f34c509",
+    "after": "04bab1eeaf1fd92428a2451331702886ebd57f71508b1bc2e73d766527c5b57f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1514,
+    "before": "c5ce3f4258e3bbd4d004dd6aa6a71a0c6f5e40add536faf053e3b812de6b205b",
+    "after": "9a0f674688e8b62cd904ccd1c4d8ca9484c6afa6af69a08f7beb97cb8475cf7f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1517,
+    "before": "241f9fc64a24d1b166b94a0e5d3acdff6ae5def3898503a2725be9d4b36e5e28",
+    "after": "4f3bb6c3d8225c1b85a5add75e285f87c5377072ab26b0e68a301e49331c0cee",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1522,
+    "before": "410f6e09eff71f835dc23d88bb5127dfd1ef3a5e6486c10bcb180e9cc25cbbfc",
+    "after": "5da67da44640fe76ffb86074819f6011a760fa27b8ff36bdf3c9d711fb55be6c",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1524,
+    "before": "7179b01a1ad1ac7095bf83ce42e982334f2cd16c82bcc4e8ddc93bcdd10fe4d4",
+    "after": "f2b42a6949e257f5f322e2c1017463ab3a47d6938bf3fbb68526f084c0f7f66f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1525,
+    "before": "3c058c7610e7ad551abb7f2ac667a3ab98dbac64b5b492d253b91ab9bdf3fcf3",
+    "after": "0915661c78ab42355a2c40f3e7e9b0de87857bbfdcda60472b364a618bee34a9",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1528,
+    "before": "aadd6c78292cf911712752e2e00c1cbd77c75376cd949c06d764f4e6d83ce234",
+    "after": "4a9660618d1799ef8e4d658970d006e23cf2a3cae7c0ed3c085cb30a12418de0",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1529,
+    "before": "20d6f4f7185c82c4d50ab4aa9a8270b27928ea6656cd9a992ed8092a17bba4dc",
+    "after": "3d6a4b546430c2fb3b11eeaccdfa42e8ca9e9c1dcda580b3ab7aa1257a7283a3",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1543,
+    "before": "80ab836f5579fadee2b3a4174f22294030a7a9eb59dd1c248a2bef4f476f6c40",
+    "after": "52afe96e130e43791a4efc1b4590cea13644d272b03ee13a5255de415deba280",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1552,
+    "before": "e20f00c12435ebf2129a35a9588209f80d995c679623daf0ea2f8afe7a5ae6f8",
+    "after": "f52ef2a36804089d878ab7607ab78263f927c8aae761783999cbf2c8ac991017",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1557,
+    "before": "f80de2d21f711cddaf8e89ddd06133047f4566498ca02bf3ed41011f1f3176d8",
+    "after": "3d898fc685b9a269affd120844932102ce110f8577ee01eef5fe64d8475fc40f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1560,
+    "before": "5a922de2adff621ecf48e3d758e833ed54333c13912742e7f1ef6a226be7983b",
+    "after": "5b6f6e01bcd75ea3b2e457315e1aa2994533c62527bfe12fa16382439600659d",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1561,
+    "before": "2842a1afe0ca7a1eab6d1931c94450660fd9150b89a48163942c9f729fdc9515",
+    "after": "990cffec5bb65e71b64c6b18965e08a00899fec40a51453e8425149f1bb0275a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1562,
+    "before": "bef5a8f2751e10069eba26aa04f7972ff10757e0fa38ca40a2fe2ba170ad79d9",
+    "after": "b5b9e5855fe023b4dee7c337eade5b8814fa10010cf0b7899120ae27f7ab1034",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1575,
+    "before": "ad59d47e22785d1ab70d570e8c3affa940724101d498f4a7383e797ca173fbe9",
+    "after": "288fcf38c4f0e525291db5ce707fb688f74b5eb716c8ac38b2168c71026d6776",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1580,
+    "before": "deef01dbd6163cc7865ed2d3c2167395dd2816a73d3f14add3c04ea885679733",
+    "after": "05ce3ef23de06dea9c808d74b038cf2a49e51a1d4ee8d66d7e735566f3c42115",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1582,
+    "before": "3c6fd16faf377fd9857dfac47fae7a97b60f06fcb02450fadb7ce7735255e20a",
+    "after": "00e012fd76c048c13dcb7f4a352d9c0dd942beb4826323e0498d6b8d3b86c720",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1595,
+    "before": "5548fe8d5737516e3d5758c0d0cb5b7917a60031b0b8fd81245f97a2bc1a175f",
+    "after": "29aa0221d89878953005a8ed74d0a065bea3d7c19016f5f684407b145d70aa42",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1596,
+    "before": "dfa450dfda7f71ecbe4d06a443786e056e795260acdd9bcdc5b3feb51f0eaafd",
+    "after": "7878166a93b50668053fdd00dbb350949f9e1c472b7c693decadea2ad25214f5",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1597,
+    "before": "287f54efe369d6f857201650daaa49c6034cbbfeb70368ca4c00e6c3ca22a4eb",
+    "after": "07e6a80d7007b23e9af8772b0846f2efceef70784a785e1203a82a66b8d21df2",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1600,
+    "before": "e538eca091dbe6b5eccba9e5fece471f67ea485adb9c714ddadfdd4ddc4e4597",
+    "after": "a437c110b301034e21a847b84b1f0b59fa3dc6f67e59777c8ea12ba5f9125343",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1608,
+    "before": "ad1bbda6137227239f792c2c953a6985d4ba66699fd831b64c7049b37b14f30d",
+    "after": "90dba714392ebf9670a3fde306b84fc5214fde52d710616f154baf62dda4b9f8",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1611,
+    "before": "675bc431e2dea7699a0494fc52b2e976eb798349b3782963d596c9d0a2987b2a",
+    "after": "5ec0fe8d126e338e02bfdb64096f55a0075e34898a462b6d0883ba9277ba5e72",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1617,
+    "before": "bd6beb0af135043d810ffa653ea02dbdb18e3a7a82639cda7d9acdd01699ff25",
+    "after": "72dd0aaade7e02ef972089e13eb1249bedc8b214ed9f22fac1c91a1b0be99055",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1619,
+    "before": "41c6f0b7e529b5573cbf3f60072ee2f6b641b14691707d7c0461556296094e6b",
+    "after": "9cbd617e79404f38a36c62fdd24d84ef613d335604c6ab83deefebf155ddb956",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1640,
+    "before": "4f8334ae9d991964c03a4d2009fe7e344bb70d68d93032dc52aee9b2dbef6056",
+    "after": "f99781e927bbdcf8b882edcada921979371876d6ed8fcdfc6583b26865b0c165",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1644,
+    "before": "3eff0936e35e0689fcff7e3c05b3833b48e44ed43921e095e143b238d7f6c952",
+    "after": "73539e7e01d82f50d3feb6346765c7fc568f305ed260b100fdeab97d149d201f",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1649,
+    "before": "86ce060d3f59ef024d78e7f8c843c016c074ca18dcb1f7eccd5380f4c3ad222a",
+    "after": "7e605d797bc272c74ba59251ee36b60209d6a759e755a72eb9264d495f31985c",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1652,
+    "before": "4b0daa77da93f0be25031d0eb98ad90cf2dc8b7ba2ee5be0e4ee28a9730e83c1",
+    "after": "25683c309c7820fc9e46b0d3230f2fbf6afebed65c436881da3ab1ccec129d89",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1660,
+    "before": "8a85de65e0570c741862c5e46568efda84062d646be944dbaff35c6a1520df3f",
+    "after": "538d02da2f39b5f6e1d2281491e6fb4905833740e10a446257224c2ec94e8967",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1664,
+    "before": "1ced1b9023b526dea0170ece3c801d2bd4dd52a09c8d8c017abd7dfeef758c71",
+    "after": "6de40bf23bb0e495dc6209a68dd2c6fa0b5dba32e702a985730a34786e055370",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1665,
+    "before": "251c3e74f94f3340fbb7ad882fdfdc6d7f73c6fa1e775de635dad3cb4514194e",
+    "after": "6ca545fcacb7f511c378eaa02ad9cc70bb16884d23569c85edee6b319502dac2",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1668,
+    "before": "c69bc098600d9abcc6fc20a82ba76abf5d2e18b6e0b31c10fcf7c382f13ea2e5",
+    "after": "d97e689497fe6e563a017b5f8a491bcf7063223a4e02a9a550951d91fda411dd",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1669,
+    "before": "76b1207bbae9cccd0354eefdfffa708a1c22fd745e5f462c5330a1239327ebfe",
+    "after": "8243f012f02127da341cf3c11e0e4e94248bcec42bdc7461e00d7628b59e7156",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1689,
+    "before": "adb9a91caa4cb0df2eb95fa6632f4a836508adbcb15e29e5f532f09c4844065f",
+    "after": "5d889b7bf2e8463052e517cdd9cf18669b499091112eeb18bdfb5c95e5da0854",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1690,
+    "before": "1fec776dd3d51a6b8e966d4e6db50d717f1d123295187248072ccd7db8564e89",
+    "after": "19f845a4e2dc7ece63ba5cb48adf0386c082bf6411438bc561747683facfac11",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1691,
+    "before": "a305d0bcba5b1dc8d1114f9cbdba77b9a45bec2aeecbb2dd32208c63ee4d162d",
+    "after": "ed51acce4f75d22cbc6dfdd02896a3905dfc92e0e0e4667d512d20b81a85aa32",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1697,
+    "before": "381819bf9516550f2b922e11edd0488ce6f61d7d3d48cb29f646a692724f059a",
+    "after": "10590e090d3319e85f13eaef46370d2bbb4c1761a349a3e2fa296fc712c6f1bd",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1700,
+    "before": "bb5dfc03a6fe027237679eba1cfc9247bf05e8bcf51d86da94e2d8565fcc99ca",
+    "after": "69fd2593c53991708b2cbe257988eea088b552ed7a4a8375bf80987db9c5336a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1757,
+    "before": "016c7d9db9bcae58c9030f54ae2a6064223a0931c75f94f0f8063c8461a87be0",
+    "after": "ec4d593beab8494383b99e85963e939e129c9d9e5c6da60b5a8ff41410d68f77",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1776,
+    "before": "ffb3d1816707af06ab33daab659927a0399e60a46df23db2240e9c9870f616fb",
+    "after": "24dd0f789c5d88296a9a38339a928652089126655bf510744e90ada18fe9a756",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1779,
+    "before": "a6a8be0190d97d0bb4a0d9e6ae7d03c370eeef4a9cfbbdd1fb2c6e0f45729dd9",
+    "after": "0dc3569a932e1b2548c261446b0b52fb1665536912d89c758968da0887e274aa",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1803,
+    "before": "d93ff27aa6c45a1593c9254f90c2de6ea7821b3b8914e92fe01e17d38de2ce58",
+    "after": "f37f4f0060b5f614d68f52258fbe47bb388a9483f5e10b6809b3c79587a42bf0",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1806,
+    "before": "371c028aaae4b6c569b400c840526d3c57884a3a5d0f471ddc6f034aa4012bb7",
+    "after": "e4f60ac0d8637000c91c38ba59594fefc12b892f7e6af35e7fe3e54ac3d50d91",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1808,
+    "before": "6836e7654e7e910487f843c20445903cb51ae2df7e2107e410b42b23f71ee95d",
+    "after": "235427bcdefa0a9288b257bf4f8df9d05794941a39ccf7099c492503faff7410",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1809,
+    "before": "949f399a0762492a778c01f3b8542a103272d1d39c690e7ecef0537e49c46e21",
+    "after": "fb28461b1a3c6e381dc9d90671df078e29d7ae90a1f2e2253646ac035a087470",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1810,
+    "before": "f43579270eb7d1f483b318e9c78458303f4bcf26349e49e27cb677b8db73dcf4",
+    "after": "852fcb1885e39afbf0c539f50a990a7c1879a320f6af63bcced76da7f81bfd59",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1812,
+    "before": "ce1216a883478294660b1c6a45755a11cd398c2ca25ead80d9f8542ef936b7ba",
+    "after": "bc8994be2bba01a6bd5763820b98488decacb3881a5eff2da1fe73a36f31b2b1",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1813,
+    "before": "31c4f0507ca5e81a98950675395b7bdebd730c536d259e0e21352cff65ff2046",
+    "after": "0a72a064da09515731736c28c32f3dd57e93e21ee36bd2e6954aad3603c858f1",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1823,
+    "before": "0238ff22c52696e390e53e784bfc26ea861f743e3fdb9fd2c824e9929b38bd1d",
+    "after": "aaccc1327684330f7bedac97d299ff38663e7660c3ee4dd5625bd82ac2d80da5",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1826,
+    "before": "4860d8d1934a3e9404e231b09c68915410971390864c7fab4cba6d2cf8b31160",
+    "after": "dbf7b7891c599c1c0f27c76d2e896e40cb8c555279f698cf0eaa4b88c02f976c",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1831,
+    "before": "992d16fae9c66dd4397638d5468e7808dd6d6b76c2e67ea75b162907d2b85b5e",
+    "after": "164804ee5a76e9629639814c9f7cc861d05a2cbbaec3c23ef0971c853f9e259e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1832,
+    "before": "410343579f23fd2a69c3595cc28f81af7dbfdc0dc318b9dfa3def0127ff517a0",
+    "after": "5f18fb8ec473654bd5f12fbd30476e71cb4be8bc814704372820a972fea3d6db",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1834,
+    "before": "f232d41e2da5e76a60bdd9cf47a3fa007a96e83e2dcd50cc8a0fd0f530710c51",
+    "after": "d6e46b7b8bf26ebb2fdc229e50927b62eb777c77ddbb92575d5f2ae543cd9223",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1836,
+    "before": "ff32334dac1aaf9f8319500e24fc3680b5b9e4b089a7cac5211c0f876f0bff59",
+    "after": "21e2dd76f296e77d1caad42d74bde533bb125f4402f8fc92d0a792be9ddc6754",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1839,
+    "before": "abd8f6a2fef8287d84c8d5f9405358ba1e7f3f3fe51881c0d09a0a1150e8b179",
+    "after": "1c27a58788e5ef82c85c2b51ea90d179c9f3425e2ecf4b590e21d3becf25e7b1",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1840,
+    "before": "b8f7e6e523f8e27a75354a2613ff667ee98a3f51b97d6bf460fc41df2f34c8e1",
+    "after": "891d973b0a47275cf91903b47b041416e58ac44cc8713943bdcd4200fae0df4a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1860,
+    "before": "5de07d12be8ab18c9a1e3c71193e392a2358c262d2cbe8de953c6ff5fbae56af",
+    "after": "0540d2b03e6858c523a81c0f1a41c6e1ca688a0bcfc62a75437babcfe7cd6a8b",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1863,
+    "before": "8a22e04262fe446ef0a79225771b7f87ff15a607564ef14f4c8ef49fd5159c64",
+    "after": "2f5e506cdd1feb6423e3ddaa31cab7f2fc8dd53b8f83606ad2021cea9604d789",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1869,
+    "before": "601ff37a3d0d6f92aa4d7fa938fdbc2b4ce7175114a4cb0a162c93fc29d63919",
+    "after": "4505a93aa06b5af61ec718ca8f8e1f0e89e7bb495efa0d4b89fc50d5671840c0",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1871,
+    "before": "213c2a0400f0bfb26f38f6cc3537d6045fd85aa1adfac94c5835e65e622300bf",
+    "after": "3410243e808287d2461fab31626c07ded4021706629396ad90b9ea78990a8a6a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1874,
+    "before": "bbfdd3e48e3f05ad6a641bb6450546d08d6d6771b1513509a1a2f801bc4b2133",
+    "after": "9001bca4d2c5ecd5005b9d234d4a4077f1ff55a21caebef4db3573b32ed5ffe9",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1882,
+    "before": "05e64050ff712621ba43b65e4722736d050b9cde5a40a87bf4e0c421ad9e332a",
+    "after": "72adc470898c0e79c72bad0110a19892a0fc70f5947f0e7199fe8e0dad0ad583",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1888,
+    "before": "14d3d100b96df8c44abd5b43ad9b71744652c4edcf557c12a2e5c4f45a2146d9",
+    "after": "a13f34d634174a76250af80758db6b8d14c32c453bdcea2475f97a7fe0c4c671",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1894,
+    "before": "f2eff81ad5cef34a1884f10e37aac744fd5220e5f64ce74906a08269383a22c7",
+    "after": "20db95766123516a387a4dd04bbe0a37a5ac4da1810ed9c58b0f0a488ed79acb",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1896,
+    "before": "202347a9af23291ed0db2cae45f1dac4bc2b03937e2625a1fc656e1375efa9ab",
+    "after": "9ddf56d6a8c7a58114dde74b2d13e5f1fb927e75b93371f8af697838300e200e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1899,
+    "before": "1482df70a44668295c1fb41bf419c48ba460becaeea01257cd74a5861db424cc",
+    "after": "c37f23844977ac8f666b6b8bf1882320fab70af564c9c53ff9a46d82959dc5f3",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1950,
+    "before": "ab5dc23bd6b30d05217810fcafccaea6d34334f426a680b2566e175f6eaf05d0",
+    "after": "a1af6bbcf049a5538ff8356a22f8a2341624c635e31406097310c75754ab8907",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 1976,
+    "before": "71d4924e1613eb19e97b7d8c1d64fb0ce00c844126e576f50301a776835e7a57",
+    "after": "0bc5a654c24fc9ad5e7f6a84efa08c65f21f542b94aeae820ee72c406224fb04",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1984,
+    "before": "205d75911a8a3c82950e0f72e8df289d226cc43d1ede3f8d08f77ea040164129",
+    "after": "0258476783e444988eb74c3e8d2f2eb2619cb229cd021c976b68f3cf011ca13e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 1985,
+    "before": "eb7bb5a00ed56f92b468942853c021ebd7b707117de063232c789109b842a8fb",
+    "after": "3c48a4fd0942c2940cefa9a2ee96248bebffc650974c286da6e30884b9ceac9a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 1987,
+    "before": "d6dbc657c4e206b4de58a71bd10f4ae4aad58e54b41e49ed97733c77cbf938b3",
+    "after": "31761d287446989ad12094977d9c21b36b4755e8dce344a648fd825fe1f0153a",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 1989,
+    "before": "5ce1fc14630e3647705843c9a83bc8af6da13d1e6d0b049b1cbbade7054dd3d2",
+    "after": "ceae952ede31389d6d7388eed1a4797a6f3ccc94bf259a0c1a2cb9eb4a600daa",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 3
+    }
+  },
+  {
+    "id": 2014,
+    "before": "8aaf0fc0d41e688da6701fe0e7667b454ccda18c10706fcaef3316d0512d9f96",
+    "after": "c83bd8607e9d65622e37045894c19f99081c930b819e590d1e2342d6531d2539",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 2
+    }
+  },
+  {
+    "id": 2020,
+    "before": "59921ce709456e170dad457375eccffc3cc5aba61a4f3c1c281cd34bb7a6a37d",
+    "after": "c23169150d972e05563a87ded8e042e5900d5c407e31046e34ec5ac5a39a0f00",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 0
+    }
+  },
+  {
+    "id": 2025,
+    "before": "35b4f8b19329b3730a56464943cc739f0a4e65241a05d9ef082f57a8f50e3646",
+    "after": "44ea820219d9d467652183845b4eacee74317224e0d44def5f542a67d292f942",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1
+    }
+  },
+  {
+    "id": 36482555,
+    "before": "0319867b57c68ac135b0d1e2148099baa0f9e5cab3fc12e79b5d41056e3f8e55",
+    "after": "1e7502ec94ccab3fdd96b0b5e923a2dcc3148261a508292eaad5567aa1ab72c4",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question": "In the chain grass → rabbit → fox, which animal is the secondary consumer?",
+      "explanation": "The rabbit is the primary consumer because it eats grass. The fox eats the rabbit, making it the secondary consumer.",
+      "question_type": "mcq",
+      "image_url": null
+    }
+  },
+  {
+    "id": 36944205,
+    "before": "05f2d33b217c035b45782bd2a9025d356514d06177878b1e18b1f73c51c516a9",
+    "after": "1fb50983f8b561a220fa0ee767f42ba841f83d1caa0ec727d1da3c61ba8a708c",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "explanation": "The first term is 3 and the common difference is 4. The 10th term is 3 + (10 − 1) × 4 = 39."
+    }
+  },
+  {
+    "id": 36944310,
+    "before": "2a4a6936a4908d8d9ab67396ecd1769a992155f39cbef0793d154eafc387abff",
+    "after": "b79779a9510245bcd16d882391dbd9bf88c18d3c7ba46836bed6d2d630e9dec8",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Which Gospel contains the Beatitudes as part of the Sermon on the Mount?",
+      "answer_index": 1,
+      "explanation": "The Sermon on the Mount appears in Matthew 5–7. Luke 6 contains a related passage commonly referred to as the Sermon on the Plain.",
+      "option_a": "Mark",
+      "option_b": "Matthew",
+      "option_c": "John",
+      "option_d": "Luke"
+    }
+  },
+  {
+    "id": 36944317,
+    "before": "a18761713114feab7ed47f9bd3d50c3c82109d55954bac00edb5d0033f2ca680",
+    "after": "1a957da525e7ece477d75e946b7eb257af5364ff81ddc6e8e9f4d6fa2a6003c9",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "Expand to 6x − 2 = 4x + 6. Subtract 4x and add 2 to obtain 2x = 8, so x = 4."
+    }
+  },
+  {
+    "id": 36944346,
+    "before": "0d547ca49e18669eb5c406625d9b63234f8662b72b5a928ad8253f8e16bcd18d",
+    "after": "7a80ae15d38e641221f5d67c44989ad8bce9a730f80c6532d311eb49104e0129",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question": "One card is drawn uniformly at random from a standard 52-card deck. What is the probability it is a heart?",
+      "explanation": "There are 13 hearts among 52 equally likely cards, so the probability is 13/52 = 1/4.",
+      "option_d": "1/2"
+    }
+  },
+  {
+    "id": 36944353,
+    "before": "453dd3331ef65a5e18ff8c6e52a8107c89cc5e6ce5d081d96f94d1e350a257cc",
+    "after": "3ae4d5a6bc90facb54391d83a32c20e73fb8816f9d45dd8fca5b6da562eafb06",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question": "Find the area under y = x² and above the x-axis from x = 0 to x = 2.",
+      "explanation": "The function is nonnegative on the interval. The integral of x² from 0 to 2 is [x³/3] evaluated from 0 to 2, which equals 8/3."
+    }
+  },
+  {
+    "id": 36944518,
+    "before": "09e2b0d6db7a060d6731bc8db33a1bed87b8b4fadfe7d3f921cdff9cd82b62e6",
+    "after": "72bfe152177ef5329209d075c6cf8742423121aed7b9bd73c9409598d6cb8f78",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "A country’s net exports, net primary income and net secondary income add up to a negative number. What does this mean?",
+      "answer_index": 2,
+      "explanation": "The current-account balance includes net exports, net primary income and net secondary income. A negative total is a current-account deficit.",
+      "option_a": "The current account is in surplus.",
+      "option_b": "The current account is balanced.",
+      "option_c": "The current account is in deficit.",
+      "option_d": "Exports must be greater than imports."
+    }
+  },
+  {
+    "id": 36944535,
+    "before": "48fcba2f83f94bccc9929f7112e10df1a38d8c996c237ede5eadfbbba1d4bf4a",
+    "after": "9df7898fa0b44e3ffd4ed75fc7ac4a1985567dc4da9cb36212972b3cc0cc1e19",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Which change in land use directly causes deforestation?",
+      "explanation": "Replacing forest with farmland removes forest cover. Ghana’s Cocoa Forest REDD+ Programme identifies agricultural expansion as a driver of forest loss.",
+      "option_a": "Restoring trees along rivers",
+      "option_b": "Planting native trees on degraded land",
+      "option_c": "Clearing forest permanently for farmland",
+      "option_d": "Protecting a forest reserve"
+    }
+  },
+  {
+    "id": 36944537,
+    "before": "a8f791217867de0964ad90af25f567fedffdc53291977e172bd4e0dc1923e4c3",
+    "after": "eb8522bc5b74463339299d1cbf7162d427f8a4cf16d5a7fbe227503510c364fc",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "According to Ghana Statistical Service, which listed mineral product had the highest export value in the second quarter of 2025?",
+      "answer_index": 3,
+      "explanation": "Ghana Statistical Service reported that gold bullion led merchandise exports by value in April–June 2025. The comparison uses total export value, not weight.",
+      "option_a": "Manganese",
+      "option_b": "Bauxite",
+      "option_c": "Diamond",
+      "option_d": "Gold bullion"
+    }
+  },
+  {
+    "id": 36944571,
+    "before": "99fbfff1ee7ea70eb01ac3b1719e056b6daf4b661a55dc198dd212416c201faa",
+    "after": "89406bde9a10e9798416a6e585512ffaec0e3f26a3d1a8d51132df321e63c697",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question": "If θ is acute and cos θ = 12/13, what is tan θ?",
+      "explanation": "For an acute angle, use a right triangle with adjacent side 12 and hypotenuse 13. The opposite side is 5, so tan θ = 5/12."
+    }
+  },
+  {
+    "id": 36944748,
+    "before": "f0dc15930263ccda8b95c5b05eaa7c6e47c67169e375d32f92765835e92a46c2",
+    "after": "3e31f7a817722c16fdace0081e3a405485c54e224e6bbd99c06155d2325d1781",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "What are the two broad rainfall-season types used to describe Ghana’s climate?",
+      "answer_index": 2,
+      "explanation": "The broad types are rainy and dry. The number and timing of rainy periods vary by region, with one main rainy period in much of the north and major and minor rainy periods in much of the south.",
+      "option_a": "Winter and summer",
+      "option_b": "Spring and autumn",
+      "option_c": "Rainy and dry",
+      "option_d": "Hurricane and snow seasons"
+    }
+  },
+  {
+    "id": 36944749,
+    "before": "532053a79dd244938f1383cc3fa7e7903b2ff0767811556db054ddbc05db0c38",
+    "after": "0564040f32284415008ec09bb81b71649ea1504ec2d3d096e82a8b44b856fc4d",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Which freedom does Article 21(1)(c) of Ghana’s Constitution protect?",
+      "explanation": "Article 21(1)(c) protects freedom to practise any religion and to manifest that practice, subject to the Constitution.",
+      "option_a": "A right to compel others to adopt a religion.",
+      "option_b": "Freedom to practise a religion and manifest that practice.",
+      "option_c": "A requirement to belong to a state religion.",
+      "option_d": "A right to exclude people from public services because of their religion."
+    }
+  },
+  {
+    "id": 36944754,
+    "before": "0490bbae346e56ed5d3468410388ca0b470ca0d354b01e26e72828030734c943",
+    "after": "27fc6dd06d2d237465eb8929d0bbb50a9df6345442a6bc82ea04062922785dee",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Ghana’s 1992 Constitution established which numbered republic?",
+      "answer_index": 0,
+      "explanation": "Ghana returned to constitutional rule under the Fourth Republic in 1993. Earlier constitutions, including the 1957 independence arrangements, are distinct from the numbering of republics.",
+      "option_a": "Fourth Republic",
+      "option_b": "First Republic",
+      "option_c": "Third Republic",
+      "option_d": "Second Republic"
+    }
+  },
+  {
+    "id": 36944761,
+    "before": "e7cfffb046be9321908e3d542d5e81681a3575a8f3f49547b1f5fef46517e993",
+    "after": "a7280a78d7c773cc3df126f89bacc55eca44b1628062055492b0cb7c6878e311",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Two groups ask an impartial person to help them negotiate. That person cannot impose a decision. What is this process called?",
+      "explanation": "A mediator helps the parties communicate and seek a voluntary agreement. Unlike an arbitrator, a mediator does not impose a decision.",
+      "option_a": "Arbitration",
+      "option_c": "A court judgment",
+      "option_d": "Avoiding the dispute"
+    }
+  },
+  {
+    "id": 36944764,
+    "before": "24a20b90e1953a012daf975caf1a3433f28c9e1b296871d346ca35bac71b3bc3",
+    "after": "185f975bd7a7a5b77d5dc77a2a526dfa88777dea698857398e2a1998bda092e6",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Which of these is a natural hazard?",
+      "explanation": "An earthquake is a geophysical hazard. It becomes a disaster when it causes serious disruption, losses or harm to an exposed community.",
+      "option_a": "A rise in food prices",
+      "option_b": "An earthquake",
+      "option_c": "A road traffic jam",
+      "option_d": "A factory power outage caused by faulty wiring"
+    }
+  },
+  {
+    "id": 36944894,
+    "before": "4e7f80cf1a4f56eeb873be355757109d398d9eb016e817c4b16eddf061d9e542",
+    "after": "35b59fb2f59fb30a6deb89ac41ffa20aee34bba5585b3e3155a1ef19ef123ce0",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Under Article 243 of Ghana’s Constitution, who is responsible for the day-to-day executive and administrative functions of a District Assembly?",
+      "explanation": "Article 243 assigns those functions to the District Chief Executive. The Presiding Member chairs meetings of the Assembly under Article 244.",
+      "option_d": "Presiding Member"
+    }
+  },
+  {
+    "id": 36944897,
+    "before": "b20b9003dadb288a2bb28eb512eff20e02cc8a4611dbc71e1be183e290d0be6a",
+    "after": "fb849d320a6b313edb72cd24258e1266012d2b3f87e6379f3ab9063ea0a5534a",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "What is the official title of the United Nations treaty abbreviated CEDAW?",
+      "answer_index": 3,
+      "explanation": "CEDAW is the Convention on the Elimination of All Forms of Discrimination against Women, adopted by the UN General Assembly in 1979.",
+      "option_a": "Convention on Equal Access to Development and Work",
+      "option_b": "Convention on the Rights of the Child",
+      "option_c": "Convention on the Political Rights of Women",
+      "option_d": "Convention on the Elimination of All Forms of Discrimination against Women"
+    }
+  },
+  {
+    "id": 36944900,
+    "before": "5baacb34eb721872bce969d80a2386a57e4aa6c16a8746ead9c56e4509fea7b9",
+    "after": "8a78f913ff95cd4a7d51d587285f160db3fdcd51b508b62e6cece405a1263d0f",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Under Article 1 of the Convention on the Rights of the Child, a child is generally below what age, unless majority is attained earlier under applicable law?",
+      "answer_index": 2,
+      "explanation": "Article 1 uses age 18 as the general threshold and provides the earlier-majority exception.",
+      "option_b": "14 years",
+      "option_c": "18 years",
+      "option_d": "21 years"
+    }
+  },
+  {
+    "id": 36944901,
+    "before": "0d5dae1f6ccd047e6fb98c8f5735924ad984c9b35524cb0002482dadc7d2c79c",
+    "after": "81fd55dcf4723a9e9ed52067c21a73bb6d9470fedc9d8a0c35c48afcb211a2c0",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "In a first-past-the-post election for a single seat, which candidate wins?",
+      "answer_index": 0,
+      "explanation": "The winner is the candidate with more votes than any other candidate. An absolute majority is not required.",
+      "option_a": "The one who receives the most votes.",
+      "option_b": "Only a candidate who receives two-thirds of the votes.",
+      "option_c": "The one ranked second on the largest number of ballots.",
+      "option_d": "The one appointed by the outgoing representative."
+    }
+  },
+  {
+    "id": 36944906,
+    "before": "8dfc28742236b99b5533b4f24e5eaead8c98bbee1bccc402b64f97a4d9ee5662",
+    "after": "8a6d0dccc197372a7b8ceca58173b0e308e279e04ea3abecce46423e849a17fb",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "What does the age-dependency ratio compare?",
+      "explanation": "The age-dependency ratio compares age groups, not employment status. A common convention compares ages 0–14 and 65 or older with ages 15–64.",
+      "option_a": "People currently working with people currently unemployed.",
+      "option_b": "Children and older people with the population of working age.",
+      "option_c": "Urban residents with rural residents.",
+      "option_d": "Births in a year with deaths in the same year."
+    }
+  },
+  {
+    "id": 36944951,
+    "before": "0a49c5a60291ca9072c9e7536ae147b22654359afa95bbc85dbd1740c7dd7c98",
+    "after": "a086a493c6298bb2c198c4b321247ddb63d646d7a6bd43e058b1528050e7a730",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Which adjustment takes gross domestic product (GDP) to gross national income (GNI), the closely related national measure historically called GNP?",
+      "answer_index": 0,
+      "explanation": "GNI equals GDP plus primary income receivable from abroad minus primary income payable abroad. Economic residence, not citizenship, determines which units count as residents.",
+      "option_a": "Add net primary income received from abroad.",
+      "option_b": "Add imports of goods and services.",
+      "option_c": "Subtract all domestic business profits.",
+      "option_d": "Add only income paid to nonresidents."
+    }
+  },
+  {
+    "id": 36944956,
+    "before": "7514359b3c98640944d984ad6f81657a3770473b4d280fa4853ad95f6cdbe18f",
+    "after": "4913e83d5737076e8643722d0b01a6a4dfeafe79cffb167cc171eb8422dd4447",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "A Ghanaian exporter keeps a product’s price fixed at GH¢120. If the exchange rate changes from GH¢10 per US$1 to GH¢12 per US$1, what happens to its US dollar price?",
+      "answer_index": 2,
+      "explanation": "Divide GH¢120 by each exchange rate: 120 ÷ 10 is US$12, and 120 ÷ 12 is US$10. This result assumes the exporter keeps the cedi price fixed.",
+      "option_a": "It rises from US$10 to US$12.",
+      "option_b": "It stays at US$12.",
+      "option_c": "It falls from US$12 to US$10.",
+      "option_d": "It rises from US$12 to US$20."
+    }
+  },
+  {
+    "id": 36944984,
+    "before": "9cfe2b119bc113ac69e24a5cd0a457e148f1f402f13b87529bacd3e6f964d188",
+    "after": "695e68e6da5f5fde886e88a358144343a9095e8c6222af0747c8b8c563f1461e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question": "Find the general antiderivative of (2x + 3)² with respect to x.",
+      "explanation": "Expand to 4x² + 12x + 9 and integrate each term to get 4x³/3 + 6x² + 9x + c.",
+      "option_a": "(2x+3)³/9 + c"
+    }
+  },
+  {
+    "id": 36945043,
+    "before": "d85756e25ed95f7c1b97db61ff24291d560eda59e25faa79c78539a481892e23",
+    "after": "bdf00228bd3f7f214fa56c0014a97bd58ecdad0465f5b88396bbe461acf1cb3d",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "What does the adult literacy rate measure?",
+      "answer_index": 0,
+      "explanation": "The adult literacy rate applies to the population aged 15 and above. It records the proportion who can read and write with understanding, not employment or school attendance.",
+      "option_a": "The percentage of people aged 15 and above who can read and write with understanding.",
+      "option_b": "The percentage of people aged 15 and above who attend university.",
+      "option_c": "The percentage of children who finish primary school.",
+      "option_d": "The number of adults who have paid jobs."
+    }
+  },
+  {
+    "id": 36945101,
+    "before": "8638025d0f4da2da59eb289553553f79550c4892d48169affec7cf3f5e48c8f9",
+    "after": "748f21359f799e48b988f773a2519678f71d3475d383810665b58c6ac4144fae",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Under Article 31 of the Vienna Convention, a diplomatic agent generally has immunity from whose criminal jurisdiction?",
+      "answer_index": 2,
+      "explanation": "Article 31 grants immunity from the receiving state’s criminal jurisdiction, not the sending state’s. Under Article 32, the sending state can expressly waive immunity.",
+      "option_a": "Every country, including their sending state.",
+      "option_b": "Only their sending state.",
+      "option_c": "The receiving state.",
+      "option_d": "Only international courts."
+    }
+  },
+  {
+    "id": 36945127,
+    "before": "08454e12184a2a0fce84396815b9e4e3ca13a5c8ef24af52e10600c5f00b2341",
+    "after": "a4bed6fef550b17961ad51c7dd9334556e984bd086b4aa4ef1055462ac0078ae",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "question": "What is the sum of the integers from 1 to 10 inclusive?",
+      "explanation": "Pair 1+10, 2+9, 3+8, 4+7 and 5+6. The five pairs each sum to 11, giving 55."
+    }
+  },
+  {
+    "id": 36945149,
+    "before": "2521a238c8bfc9ad6ad8c3d609cc4737335e2db9605272df54246da7d9fa5468",
+    "after": "75e15708185fc15d698201d51299f9dc9c3efc167235eae5668719b92277e117",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "What is the exact value of the price elasticity of perfectly inelastic demand?",
+      "answer_index": 2,
+      "explanation": "With perfectly inelastic demand, quantity demanded does not change when price changes. The percentage change in quantity demanded is zero, so elasticity is zero.",
+      "option_a": "0.5",
+      "option_b": "1",
+      "option_c": "0",
+      "option_d": "2"
+    }
+  },
+  {
+    "id": 36945150,
+    "before": "90df6078b283dee3707b593a9af77e428e1f8e17882cc237c6e5aaef33fab32a",
+    "after": "feee6cbd39f6d1c92095e0e03acac768c54fdbbf689ffbf9bec38e533d6fb275",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "What is a firm’s economic profit if its revenue exactly covers all explicit and implicit costs?",
+      "answer_index": 0,
+      "explanation": "Economic profit subtracts both explicit and implicit costs. When revenue covers both exactly, economic profit is zero; the owners earn a normal return on their resources.",
+      "option_a": "Zero economic profit",
+      "option_b": "Negative economic profit",
+      "option_c": "Positive economic profit",
+      "option_d": "Zero accounting profit in every case"
+    }
+  },
+  {
+    "id": 36945152,
+    "before": "4a9f20bfaa21b348f1a949e2a8dfd596c9456deb9a6887c8c4f108bd703cf33d",
+    "after": "f7f49503be14d5bfc986b4c53910f96640e3edd174595566aee487f4618b083d",
+    "reason": [
+      "source-backed-rewrite"
+    ],
+    "set": {
+      "question": "Which activity can transmit HIV?",
+      "answer_index": 3,
+      "explanation": "HIV can be transmitted when certain fluids from a person with HIV reach the bloodstream or susceptible tissue. HIV does not spread through ordinary touching, shared meals or sitting together.",
+      "option_a": "Shaking hands",
+      "option_b": "Sitting next to someone on a bus",
+      "option_c": "Sharing a meal",
+      "option_d": "Sharing injection needles that contain blood with HIV"
+    }
+  },
+  {
+    "id": 36948907,
+    "before": "18fcc20f5a6ab4bf7d2ed483351873faae4463aa0510a229fbab2d8f780e4c57",
+    "after": "95cb9539b2ba596257a8d79f67bcda7faa424d539b5db1b5c8c607846141994e",
+    "reason": [
+      "verified-live-content-repair"
+    ],
+    "set": {
+      "explanation": "Write 0.6 as 60/100. The fraction 60/100 is 60%."
+    }
+  }
+]
