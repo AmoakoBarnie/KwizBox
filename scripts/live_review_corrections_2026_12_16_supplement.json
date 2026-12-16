@@ -30456,5 +30456,838 @@
     "sources": [
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=78"
     ]
+  },
+  {
+    "id": 36944187,
+    "before": "9e41c90aeed7b2184038c24f8a60f811d25c67bb50381031419699d945934532",
+    "after": "a8928399a455eb3e24c937287d98e621e3c56bf257c2ada05481260f30f00b2a",
+    "set": {
+      "topic": "Thermochemistry",
+      "strand": "Physical Chemistry",
+      "sub_topic": "Applying Hess’s Law to Successive Steps",
+      "difficulty": "Medium",
+      "question": "In a hypothetical energy cycle, the enthalpy change from state A to B is +30 kJ/mol, and from B to C is −50 kJ/mol. What is the overall enthalpy change from A to C?",
+      "option_a": "−20 kJ/mol",
+      "option_b": "+20 kJ/mol",
+      "option_c": "−80 kJ/mol",
+      "option_d": "+80 kJ/mol",
+      "explanation": "By Hess’s law, add the enthalpy changes along the path: +30 + (−50) = −20 kJ/mol. The result depends on the initial and final states."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944241,
+    "before": "63aa9a65e16df47ac05bd8fa5ee6c30b6acd7bae5cd304e077f85e5916549019",
+    "after": "18dda3c4bf222382a4cef047710319dc796ad72bc835eb85628ccba1eb7ad15b",
+    "set": {
+      "topic": "Chemical Kinetics",
+      "strand": "Physical Chemistry",
+      "sub_topic": "Average Disappearance Rate",
+      "question": "In a model reaction, the concentration of substance A falls from 0.80 mol/L to 0.50 mol/L in 10 s. What is its average rate of disappearance over this interval?",
+      "option_a": "0.0030 mol/(L·s)",
+      "option_b": "−0.030 mol/(L·s)",
+      "option_c": "0.030 mol/(L·s)",
+      "option_d": "0.30 mol/(L·s)",
+      "explanation": "The concentration decreases by 0.30 mol/L in 10 s. Its average rate of disappearance is the decrease divided by the time: 0.030 mol/(L·s)."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944394,
+    "before": "891dc39fd89b2d30dbd7764aa01be643436f1f74b8a4ee4b4d02791f40eb623a",
+    "after": "efa4f3d5e4a5b6644f2797dd906ae8ccf749edbbd3031c3135f67626f5a03d2c",
+    "set": {
+      "topic": "Elasticity",
+      "strand": "Mechanics and Matter",
+      "sub_topic": "Elastic Energy from a Force–Extension Graph",
+      "question": "The force needed to stretch an ideal spring rises uniformly from 0 N to 8 N over an extension of 0.20 m. How much elastic energy is stored at that extension?",
+      "option_a": "0.40 J",
+      "option_b": "0.80 J",
+      "option_c": "1.60 J",
+      "option_d": "4.0 J",
+      "answer_index": 1,
+      "explanation": "The stored energy equals the area under the force–extension graph. The area is a triangle: ½ × 0.20 × 8 = 0.80 J."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944406,
+    "before": "4ac75eb440ab60aea8708258a072c99b7be0bea63454e10fa20303cb25aeed27",
+    "after": "f17e16151a3867506e780816cb9a4cad7c535a82748b9144dc7dbee802bd0b6b",
+    "set": {
+      "topic": "Thermal Physics",
+      "strand": "Energy",
+      "sub_topic": "Identifying a Poor Thermal Conductor",
+      "difficulty": "Easy",
+      "question": "Four rods have the same dimensions and are made of different materials. Which material conducts heat least readily at ordinary temperatures?",
+      "option_a": "Copper",
+      "option_b": "Aluminium",
+      "option_c": "Dry wood",
+      "option_d": "Iron",
+      "answer_index": 2,
+      "explanation": "Dry wood is a poor thermal conductor compared with these three metals. Heat passes through it much less readily."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944476,
+    "before": "6b15056ea4da8f71ac47cb313e4cd5a912d3a9d94fbe8638c522724f7159b0c7",
+    "after": "0c6ecd4d67ddc4eea308200a7c01a9143059f4afd5c63fafaaac50d8b28b9645",
+    "set": {
+      "topic": "Hydrocarbons",
+      "strand": "Chemistry of Carbon Compounds",
+      "sub_topic": "Formula of an Open-Chain Alkene",
+      "difficulty": "Easy",
+      "question": "What is the general molecular formula of an open-chain hydrocarbon that has exactly one carbon–carbon double bond and no other multiple bonds?",
+      "explanation": "A single double bond reduces the hydrogen count by two compared with an open-chain alkane, CₙH₂ₙ₊₂. The formula becomes CₙH₂ₙ, with n at least 2."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944653,
+    "before": "f86c64c41b761bf297aafcf0a0fd19d1292a4974d7cb05c3147a25166ef1ee6d",
+    "after": "9f50f52945c6c6bd9c36daeeead67c7707e3114f821a413a398ca0eadb40042d",
+    "set": {
+      "topic": "Spreadsheet Software",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Formula Bar",
+      "difficulty": "Easy",
+      "question": "A selected Excel cell displays 42. Where can a learner read the underlying formula that produced that number without editing the cell?",
+      "option_a": "The status bar",
+      "option_b": "The formula bar",
+      "option_c": "The worksheet tab",
+      "option_d": "The page margin",
+      "explanation": "Selecting a cell displays its contents in the formula bar, including its formula. The worksheet cell can show just the calculated result."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944654,
+    "before": "e47ca8e2b3f802a747a6c9e0fed730c95cc83ec3103eca35a8e7e9aa120d7e81",
+    "after": "67eb381def502d135a7dab41422ae0321dd827c7f94eb2e3f82ee3dbcab26c0e",
+    "set": {
+      "topic": "Spreadsheet Software",
+      "strand": "ICTs in the Society",
+      "sub_topic": "IF Function and a Boundary Value",
+      "difficulty": "Medium",
+      "question": "Cell B4 contains 50. What does =IF(B4>=50,\"Pass\",\"Try again\") display?",
+      "option_a": "Pass",
+      "option_b": "Try again",
+      "option_c": "50",
+      "option_d": "An empty cell",
+      "explanation": "The condition is true because 50 is equal to 50. The IF function returns Pass when its condition is true."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944655,
+    "before": "7051417854b06e88a808c908ec962fed503a6919bb0762ad594ecf001db9bf2b",
+    "after": "13a11c2ff24c905ba98b95e8da1ce659db074f86f780236b29d33e093a3fbe13",
+    "set": {
+      "topic": "Spreadsheet Software",
+      "strand": "ICTs in the Society",
+      "sub_topic": "MIN Function",
+      "difficulty": "Easy",
+      "question": "A worksheet lists morning bus arrival delays of 7, 2, 12 and 5 minutes. Which function returns the shortest delay from that range?",
+      "option_a": "MAX",
+      "option_b": "SUM",
+      "option_c": "AVERAGE",
+      "option_d": "MIN",
+      "answer_index": 3,
+      "explanation": "MIN returns the smallest number in the range, which is 2 minutes. MAX returns the largest, SUM adds them and AVERAGE finds the mean."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944659,
+    "before": "a45ee15cb311ea7322ae2556bd7fb49d387e28f05f55069c0ae038fe297cd45f",
+    "after": "55331a4a37750dfcc154351f94b9455d37bdd0472ae8403459baa5ad2a42ab66",
+    "set": {
+      "topic": "Spreadsheet Software",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Sorting Rows and Keeping Records Together",
+      "difficulty": "Medium",
+      "question": "A table has Name and Score columns. The teacher wants the highest score first without mismatching names and scores. What should the teacher do?",
+      "option_a": "Select the whole table and sort by Score from largest to smallest",
+      "option_b": "Sort only the Name column A to Z",
+      "option_c": "Filter out every score except the highest",
+      "option_d": "Sort only the score cells, leaving the names in their current order",
+      "answer_index": 0,
+      "explanation": "Sorting the whole table moves each row together, so every score keeps its name. Descending order puts the highest score first."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944661,
+    "before": "5cf34bdf7a9f8e176a06cefaa51e227db15be94fdfb2f3f684ebd5fadf76609d",
+    "after": "e79b758754ac9fdd7f95762ac0cb9cab9e2caacd94b998838d0e98039156a410",
+    "set": {
+      "topic": "Spreadsheet Software",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Worksheet Print Preview",
+      "question": "Before printing a worksheet, a learner wants to check whether its final column spills onto a second printed page. Which feature shows this without printing?",
+      "option_a": "The formula bar",
+      "option_b": "Find and Replace",
+      "option_c": "The worksheet-tab colour setting",
+      "option_d": "Print Preview",
+      "answer_index": 3,
+      "explanation": "Print Preview shows the expected page layout and page breaks, so the learner can adjust the settings before using paper."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944662,
+    "before": "bdc68853bfb6dcb2ce18b4abe034458ac582fb888f04e7c77887dfa56f7c3776",
+    "after": "584d30d26fd396ac31b1eed5f223c3d13ba9d07e858c6926c3037364f8edcbca",
+    "set": {
+      "topic": "Applications of ICT",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Digital Information in Transport",
+      "difficulty": "Easy",
+      "question": "Which use of technology would help passengers decide whether to keep waiting at a bus stop when a service is delayed?",
+      "option_a": "Using a printer to create yesterday’s timetable",
+      "option_b": "Showing updated bus arrival estimates on a display",
+      "option_c": "Changing the font in an office spreadsheet",
+      "option_d": "Using a calculator to add last year’s passengers",
+      "explanation": "Updated estimated arrivals give passengers relevant information about the service they are waiting for. Old data or unrelated office tasks do not answer that question."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944664,
+    "before": "ad7188fd383b29f00f4b08fc6b7d8a0cd88e862795ea3ac9252177979b9c5c20",
+    "after": "6c1896749306eddf7b1ce691d582725d37c17037130fb0e4f0c4d1b6897b9062",
+    "set": {
+      "topic": "Web Literacy",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Parts of a Web Address",
+      "difficulty": "Medium",
+      "question": "In the address https://example.org/library, which part is the path to the library page within the site?",
+      "option_a": "https",
+      "option_b": "example.org",
+      "option_c": "/library",
+      "option_d": "://",
+      "answer_index": 2,
+      "explanation": "The path is /library. The scheme is https and the host name is example.org."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944665,
+    "before": "b746a70825274bd7937a2a3fa4647cd1d212151de6da9eedb199fe8035b83110",
+    "after": "ebea63ebf1bbcc80e009adf367fbc61f6777509f71c385f399debeddaa070829",
+    "set": {
+      "topic": "Web Literacy",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Video for Demonstrations",
+      "question": "A class website needs to show both a teacher’s hand movements during a drawing demonstration and the spoken instructions. Which media type conveys both directly?",
+      "option_a": "A video with sound",
+      "option_b": "An audio-only recording",
+      "option_c": "A single still image",
+      "option_d": "A plain text heading",
+      "answer_index": 0,
+      "explanation": "A video with sound records the sequence of movements and the teacher’s voice together. The other options omit moving pictures, sound or both."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944666,
+    "before": "8607f354eb98cb23fe92a044a6c65ab93891fd745da7f6cce830716ab1b34a83",
+    "after": "9e7c398ff84fe66aaeadfb8d6ccf7d7c8e766df33f1797cbb9e7f438851ab72e",
+    "set": {
+      "topic": "Communication Networks",
+      "strand": "Network Systems for Transmitting Information",
+      "sub_topic": "Bluetooth for Nearby Devices",
+      "difficulty": "Easy",
+      "question": "A pupil wants wire-free headphones to play sound from a nearby tablet in class. Which technology directly supports that short-range connection?",
+      "option_a": "SMTP",
+      "option_b": "A wired Ethernet cable",
+      "option_c": "An HDMI cable",
+      "option_d": "Bluetooth",
+      "answer_index": 3,
+      "explanation": "Bluetooth can send audio wirelessly between compatible nearby devices. SMTP transfers email, and the proposed Ethernet and HDMI links require cables."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944742,
+    "before": "5a84b7d5c835cfbba216331762bded0ee0c16292cb995c05898795c5790b899d",
+    "after": "b1b0a0bf49eb0cef618f71df4feba7fee6c00ed3e01607544389afb78da0af72",
+    "set": {
+      "topic": "Road Safety",
+      "strand": "Road Safety",
+      "sub_topic": "Reducing distraction while driving",
+      "difficulty": "Medium",
+      "question": "A driver needs to read new directions sent to a phone. Which action directly addresses the risk of distraction while the vehicle is moving?",
+      "option_a": "Read part of the message at a time while continuing to drive.",
+      "option_b": "Ask a passenger to read the directions, or park in a safe place before checking the phone personally.",
+      "option_c": "Hold the phone lower so it is less visible to passengers.",
+      "option_d": "Drive closer to the vehicle in front to follow it instead of looking at the directions.",
+      "explanation": "Using a passenger’s help or parking in a safe place removes the need for the driver to handle or read the phone while moving. Concealing the phone or reading it in shorter bursts does not remove the distraction."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944806,
+    "before": "b6f50012975b070ae289f22055ab6f9ebe3940664d059b0005039d92722b6b3a",
+    "after": "75deaa10f6d4342a85668874eda4453c19f16922a9a72d039c3bc6f90d81704b",
+    "set": {
+      "strand": "Energy",
+      "sub_topic": "Wavelength from the Spacing of Crests",
+      "question": "On a position graph of a travelling wave at one instant, two neighbouring crests are at 0.25 m and 0.85 m. What is the wavelength?",
+      "option_a": "0.25 m",
+      "option_b": "0.30 m",
+      "option_c": "0.85 m",
+      "option_d": "0.60 m",
+      "answer_index": 3,
+      "explanation": "One wavelength is the distance between adjacent crests. Here it is 0.85 − 0.25 = 0.60 m."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944944,
+    "before": "8597531e34be54d87818a9ece18a18fa51bfd6ea0ac3482a51499781a0f5cb0b",
+    "after": "7d8e0657236879ff2844ea2a1cacf168d1fa17d47288101d515a323301dc8cd4",
+    "set": {
+      "topic": "Matrices",
+      "strand": "Modelling with Algebra",
+      "sub_topic": "Composing a rotation and reflection using matrices",
+      "difficulty": "Medium",
+      "question": "A point is first rotated 90° anticlockwise about the origin, then reflected in the x-axis. Which matrix gives the combined transformation of column vectors? A semicolon separates the two rows.",
+      "option_a": "[0, 1; 1, 0]",
+      "option_b": "[0, −1; −1, 0]",
+      "option_c": "[0, −1; 1, 0]",
+      "option_d": "[1, 0; 0, −1]",
+      "explanation": "The rotation sends (x, y) to (−y, x). The reflection changes the sign of its second coordinate, so the final vector is (−y, −x). Its matrix has rows (0, −1) and (−1, 0)."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944945,
+    "before": "a14692da50daa24160caccf25faa5853e00943ecaa7ae87b11129dc1ca86c37c",
+    "after": "e1aa200bba20133c018da9d4ba5e170bc0f0d40afcdb6f4aa2d921567be50928",
+    "set": {
+      "topic": "Matrices",
+      "strand": "Modelling with Algebra",
+      "sub_topic": "Finding a point from its image under a linear transformation",
+      "difficulty": "Medium",
+      "question": "The transformation T sends (x, y) to (2x + y, x + y). Which point is mapped to (7, 4)?",
+      "option_a": "(3, 1)",
+      "option_b": "(1, 3)",
+      "option_c": "(2, 2)",
+      "option_d": "(4, 3)",
+      "explanation": "The image coordinates give 2x + y = 7 and x + y = 4. Subtract to get x = 3, then y = 1. Checking gives T(3, 1) = (7, 4)."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944946,
+    "before": "e56dadad63f911aeda989c4f36e9d6e95375b15db9407f6f5e1176582a50bb3d",
+    "after": "655b38ea50dac2c81e5ef7021c4aaff8503d3bc6966c47eb0b0c0ce0f04d34f2",
+    "set": {
+      "strand": "Handling Data",
+      "sub_topic": "Binomial upper-tail probability by complement",
+      "question": "On each of 4 independent basketball free throws, a player has probability 1/4 of scoring. What is the probability the player scores on at least two of the throws?",
+      "option_a": "27/128",
+      "option_b": "67/256",
+      "option_c": "175/256",
+      "option_d": "81/256",
+      "explanation": "Subtract the probabilities of zero and one score from 1. They are (3/4)⁴ = 81/256 and 4(1/4)(3/4)³ = 108/256. The result is 1 − (81 + 108)/256 = 67/256."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944947,
+    "before": "56108a93536128004aec51992368cc26fea5980116e23232bde7c6731e9ff78b",
+    "after": "e438bd7bff6e41711255cba9a2320bea457aa8dff02ba271054492eb893bef28",
+    "set": {
+      "topic": "Calculus",
+      "strand": "Calculus",
+      "sub_topic": "Area enclosed by a line and a parabola",
+      "difficulty": "Hard",
+      "question": "What is the area of the region enclosed by y = 2x and y = x²?",
+      "option_a": "4/3 square units",
+      "option_b": "8/3 square units",
+      "option_c": "4 square units",
+      "option_d": "20/3 square units",
+      "explanation": "The curves meet where 2x = x², so x = 0 or 2. Between them, 2x is above x². Integrate their difference from 0 to 2: [x² − x³/3]₀² = 4 − 8/3 = 4/3 square units."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944948,
+    "before": "310edec13e82fa1bbbf9b93bf360205429137100bad8f01f137210b6e5af1b97",
+    "after": "94405ad10bcd2446aae456af49d1907a04db7874d666e6a22b7e3cac3b10574a",
+    "set": {
+      "topic": "Probability and Counting",
+      "strand": "Handling Data",
+      "sub_topic": "Restricted unordered selection from two disjoint groups",
+      "question": "A shop stocks 4 different novels and 5 different non-fiction books. It makes a display by choosing 2 different novels and 2 different non-fiction books. The order of the books does not matter. How many different selections are possible?",
+      "option_a": "16",
+      "option_b": "60",
+      "option_c": "120",
+      "option_d": "126",
+      "explanation": "Choose the novels in C(4,2) = 6 ways and the non-fiction books in C(5,2) = 10 ways. Each novel pair can be combined with each non-fiction pair, giving 6 × 10 = 60 selections."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945025,
+    "before": "de282ed638d16d9919755a94aa892d4e979a427df27698f2afce4bd448671597",
+    "after": "200b961ba9a2f146fcd32b65840a8787060c1430db4ffa3913b492180a78c5c1",
+    "set": {
+      "topic": "Electrostatics",
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "sub_topic": "Potential Difference as Energy per Charge",
+      "difficulty": "Medium",
+      "question": "In an ideal circuit model, 12 J of energy is transferred when 3 C of charge passes through a component. What is the potential difference across the component?",
+      "option_a": "4 V",
+      "option_b": "9 V",
+      "option_c": "15 V",
+      "option_d": "36 V",
+      "answer_index": 0,
+      "explanation": "Potential difference is the energy transferred per unit charge. Dividing 12 J by 3 C gives 4 J/C, which is 4 V."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945065,
+    "before": "abb6221cbe7562d67ca7857f682a5d0cd41e974d0df91864454b1190cae4efcf",
+    "after": "05eb226f27f31c76e708a09400a39483390656bc992eaaa5d6fadedea97c80df",
+    "set": {
+      "topic": "Magnetism",
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "sub_topic": "Force between Parallel Currents",
+      "question": "In an ideal circuit model, two straight parallel conductors carry current in the same direction. What magnetic force acts between them?",
+      "option_a": "They repel one another.",
+      "option_b": "They attract one another.",
+      "option_c": "Each is pushed along its length in the direction of its current.",
+      "option_d": "They exert no magnetic force on each other.",
+      "explanation": "Parallel currents in the same direction attract. If the currents run in opposite directions, the conductors repel."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945148,
+    "before": "458766c4e1649546899c49b6a3f3bbcec839c1e9c40f342dfffa94fca8e5a3d4",
+    "after": "6ad116c085c66ad478be2dc9d170b8eeff9d24b711f7f69a95641a6df4a27048",
+    "set": {
+      "topic": "Calculus",
+      "strand": "Calculus",
+      "sub_topic": "Disk method for volume about the x-axis",
+      "difficulty": "Hard",
+      "question": "The region below y = √x and above the x-axis, from x = 0 to x = 3, is rotated once about the x-axis. What is the volume of the resulting solid?",
+      "option_a": "2√3π cubic units",
+      "option_b": "9π/2 cubic units",
+      "option_c": "6π cubic units",
+      "option_d": "9π cubic units",
+      "explanation": "At x, the disk radius is √x, so its area is π(√x)² = πx. Integrate from 0 to 3: π[x²/2]₀³ = 9π/2 cubic units."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945155,
+    "before": "ff8e9e798108b3a283c85de5b6c04b8b02aea962d6a358433cdb727fd6738c0e",
+    "after": "0427befba21299e7800b80c985b11e0e97199daba05b38cbdd0ffd7b040e42ef",
+    "set": {
+      "topic": "Statistics",
+      "strand": "Handling Data",
+      "sub_topic": "Spearman rank correlation without tied ranks",
+      "question": "Five students are ranked in two events with no ties. In the first event their ranks are 1, 2, 3, 4, 5. In student order, their ranks in the second event are 2, 1, 4, 5, 3. What is Spearman’s rank correlation coefficient?",
+      "option_a": "0.60",
+      "option_b": "0.40",
+      "option_c": "−0.60",
+      "option_d": "0.80",
+      "explanation": "The rank differences are −1, 1, −1, −1 and 2, so their squares sum to 8. With 5 students, Spearman’s coefficient is 1 − (6 × 8)/(5(5² − 1)) = 0.60."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944668,
+    "before": "27f68d1f9c4185aa3b5bd27f4937aa8db8e73b7f428dce32a04c0de65be40341",
+    "after": "a55ddcf210d1d0cda17a70a5f3b7fc07726e9e3d3da99483e46c38502afbaa75",
+    "set": {
+      "topic": "Presentations",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Formatting Table Headers",
+      "difficulty": "Easy",
+      "question": "A presentation slide has a timetable table. Which formatting change makes it easiest to distinguish the column headings from the timetable entries?",
+      "option_a": "Delete the headings",
+      "option_b": "Make every row look exactly the same",
+      "option_c": "Give the heading row a distinct style while keeping the text readable",
+      "option_d": "Move the headings into notes the audience cannot see",
+      "answer_index": 2,
+      "explanation": "A distinct, readable header row helps the audience identify the meaning of each column without removing necessary labels."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944669,
+    "before": "cbe10690bb1945c62c3ab7b5df75ea6a700c9dc2b1f4d3c9d35322a1814b1ba5",
+    "after": "7831fc7ad59d884bd5feaa9b95a08ee008c04f30327ce165574a0ac828773d11",
+    "set": {
+      "topic": "Presentations",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Choosing a Chart for Category Comparisons",
+      "difficulty": "Easy",
+      "question": "A presentation needs to compare how many pupils chose drama, football and music. Which visual makes it easiest to compare the three counts side by side?",
+      "option_a": "A column chart with one labelled bar per club",
+      "option_b": "An unlabelled photograph of the school",
+      "option_c": "A slide transition between three blank slides",
+      "option_d": "A single total for all clubs with no breakdown",
+      "answer_index": 0,
+      "explanation": "Separate labelled bars show each club's count on the same scale, so the audience can compare the categories directly."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944670,
+    "before": "d9e7e1db38f8ae5700a514b1916f577dca51a987a39c9f245c8d2f9b0ec47841",
+    "after": "d14a91840809b647d122540dff9641d875f54a789e7b32604bbd91cc6de9beac",
+    "set": {
+      "topic": "Desktop Publishing",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Saving an Editable Publication",
+      "difficulty": "Medium",
+      "question": "A club wants to share a PDF of its newsletter but also change its individual text boxes next month. Which file should it keep for later editing?",
+      "option_a": "Only a screenshot of the newsletter",
+      "option_b": "Only a printed copy",
+      "option_c": "Only the exported PDF",
+      "option_d": "The original editable desktop publishing file",
+      "answer_index": 3,
+      "explanation": "The original publication keeps editable layout objects such as text boxes. The PDF is useful for sharing, but it is not a reliable substitute for the source layout."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944671,
+    "before": "33b4a392d8e02949489d60c03700a209d5d0027907daa340bf28566747021013",
+    "after": "58ae98ccc3690112dc828bf7c7ac64dc215629a9650ef9ec8cb3dabfc4f828b8",
+    "set": {
+      "topic": "Desktop Publishing",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Using Picture Frames",
+      "difficulty": "Easy",
+      "question": "A publisher wants to reserve the same rectangular space on each page and replace the photograph in it without shifting the text. Which tool is designed to hold that image?",
+      "option_a": "A page number",
+      "option_b": "A picture frame",
+      "option_c": "A spell checker",
+      "option_d": "A footer note",
+      "explanation": "A picture frame provides a defined area for an image. Replacing the image can keep the frame's position and size in the layout."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944672,
+    "before": "5ea503382a464c90bd0c1ee2b56eb050a55b3fbef9ba4042699951087039afa6",
+    "after": "2d6b060b99f0c729c224e17f77ab757cf714e2f40c15f5ff73ef28cffe0de754",
+    "set": {
+      "topic": "Desktop Publishing",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Accessible Text Layout",
+      "difficulty": "Easy",
+      "question": "A school notice will be read by people with low vision. Which design change makes the printed instructions easier to read?",
+      "option_a": "Use tiny decorative lettering",
+      "option_b": "Use pale gray text on a white background",
+      "option_c": "Use larger, clear lettering with strong contrast against the background",
+      "option_d": "Replace all instructions with a patterned background",
+      "answer_index": 2,
+      "explanation": "Clear, larger text with strong contrast is easier to distinguish from the background. Low contrast, small decorative letters and busy backgrounds make reading harder."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944674,
+    "before": "e115ad144a49348cbe722acb1c372b2bc5636625e61611fb6eb232f5a5b584fb",
+    "after": "9e9bb6308ac86ec893efa5f5d59a6ebc64cbfd2739a3e6c8cc3f6404ec409add",
+    "set": {
+      "topic": "Digital Communication",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Choosing a Microphone for an Online Meeting",
+      "question": "During a practice online meeting, learners can see a pupil but cannot hear them. Which meeting setting is most relevant to check first?",
+      "option_a": "The size of the video window",
+      "option_b": "The colour of the meeting background",
+      "option_c": "The title of the meeting",
+      "option_d": "Whether the microphone is muted or the correct microphone is selected",
+      "answer_index": 3,
+      "explanation": "The microphone is the source of the pupil's outgoing voice. Checking mute and the selected microphone directly addresses missing sound from that pupil."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944675,
+    "before": "36029a7d5c103d611d47fa8144516829693822acdd1dbf38cdfb9ae8f59ecef6",
+    "after": "b9a4bbe04c143fab501edee3de3e275f9e34bce0816201376c68eda68a3c4fa8",
+    "set": {
+      "topic": "Web Literacy",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Recognising E-commerce Sites",
+      "difficulty": "Easy",
+      "question": "Which website feature most clearly identifies an e-commerce site rather than an informational site?",
+      "option_a": "A shopping cart and a checkout for placing orders",
+      "option_b": "A list of school opening hours",
+      "option_c": "An article about regional weather",
+      "option_d": "A page displaying the school’s location on a map",
+      "explanation": "A shopping cart and checkout support ordering goods or services online. The other options provide information without a purchase function."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944676,
+    "before": "defa54a7aaf297f8670e7dd5e37b451721cf4f3b834e91fdcb226707d65c811c",
+    "after": "44e40f22a3fa37dfc0aedfc595e56bba969781b94698040e20dd500bc086351e",
+    "set": {
+      "topic": "Digital Collaboration",
+      "strand": "ICTs in the Society",
+      "sub_topic": "Working on a Shared Document",
+      "difficulty": "Easy",
+      "question": "Several pupils have been editing separate copies of the same report. Which digital tool best reduces the need to combine conflicting copies by hand?",
+      "option_a": "A new filename for every version emailed to the group",
+      "option_b": "A shared document editor that lets the group work on one copy",
+      "option_c": "A photo of each pupil’s draft",
+      "option_d": "A calculator for counting the number of drafts",
+      "explanation": "A shared editor lets the pupils work in one document, so they do not have to merge separately edited copies simply to bring their work together."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944763,
+    "before": "ae2d656a5dce266ba3e8e84d1819eada5ec762a917294e03166ac8f78998fe45",
+    "after": "0824efd109daf143b15faabc9f7cb33a52b36e438e97a19dc8d36de49f622e3a",
+    "set": {
+      "topic": "Entrepreneurship",
+      "strand": "Entrepreneurship",
+      "sub_topic": "Sequencing tasks in a business implementation plan",
+      "difficulty": "Medium",
+      "question": "A learner has confirmed demand for a small printing service. The service needs a usable printer and supplies before it can accept orders. Which plan puts the first implementation steps in a sensible order?",
+      "option_a": "Promise same-day printing before checking which supplies the printer uses.",
+      "option_b": "Buy the largest stock of paper available before checking whether the printer works.",
+      "option_c": "Take advance orders for every service before checking turnaround times or costs.",
+      "option_d": "Check the printer’s capacity and costs, obtain compatible supplies, then accept orders the service can fulfil.",
+      "answer_index": 3,
+      "explanation": "An implementation plan accounts for prerequisites. Checking capacity and cost helps the learner obtain the right inputs and make promises they can keep once the service is ready."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944957,
+    "before": "b9b254395b9c0882cf3628b491818959fe17fc8ec50ba9339aa310989c0f2115",
+    "after": "5dd017677297247952f210a6c3ba5745e50efda7392b38dbe4f6299edaf4bc6e",
+    "set": {
+      "topic": "Production of Goods and Services",
+      "strand": "Production of Goods and Services",
+      "sub_topic": "Price discrimination across buyer groups",
+      "difficulty": "Medium",
+      "question": "A cinema charges students less than other customers for the same seat type and screening. Serving either group costs the cinema the same. Which concept best describes the different prices?",
+      "option_a": "Economies of scale",
+      "option_b": "Price discrimination",
+      "option_c": "An increase in production costs",
+      "option_d": "A government-imposed price ceiling",
+      "explanation": "The seller charges different buyer groups different prices for the same service without a matching difference in costs. That is price discrimination in the economic sense."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944975,
+    "before": "61882b3aa1b927a4e9cbf79bc694e21126c4c62513effe02befb1c03bb5d6dd5",
+    "after": "d3cf6cf9461f33b021d4245b18eb21d00ad56f53b706bc3b648e3c6dedd98520",
+    "set": {
+      "topic": "Crop Sales Records",
+      "strand": "Farming for Jobs and Incomes",
+      "sub_topic": "Calculating gross receipts from two bean sales",
+      "question": "A class sold 12 kg of beans at GH₵8 per kilogram in the morning and 5 kg at GH₵10 per kilogram in the afternoon. What total should it record as sales revenue before expenses?",
+      "option_a": "GH₵136",
+      "option_b": "GH₵146",
+      "option_c": "GH₵153",
+      "option_d": "GH₵170",
+      "explanation": "The morning sale brought in 12 × GH₵8 = GH₵96. The afternoon sale brought in 5 × GH₵10 = GH₵50. Total sales revenue was GH₵146 before expenses."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945036,
+    "before": "a55f39677f755a8e7adf4e55ac31df9ba9728e087eb08a7678650b6c83d53167",
+    "after": "32a03c07c3220f65b6d895746633bdb8461666c38ac26135e3a15605b29075c5",
+    "set": {
+      "topic": "Spreadsheet Software",
+      "strand": "ICTs in the Society",
+      "sub_topic": "DATE Function Arguments",
+      "difficulty": "Medium",
+      "question": "A learner wants a spreadsheet formula that creates the date 12 April 2025. In which formula are the year, month and day in the correct order for DATE?",
+      "option_a": "=DATE(2025,12,4)",
+      "option_b": "=DATE(2025,4,12)",
+      "option_c": "=DATE(4,12,2025)",
+      "option_d": "=DATE(12,4,2025)",
+      "explanation": "DATE takes the year first, the month second and the day third. April is month 4, so the arguments are 2025, 4 and 12."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945125,
+    "before": "b5298d4f0defdb6c6c384bb808a448a77dd594bffca9912e047a8a4b4ee86517",
+    "after": "983f9a06665a06a76ac4e6e2a778e0bce0b596e276aa1f18dbc3dcf8881dfaca",
+    "set": {
+      "topic": "Agricultural Extension",
+      "strand": "Mobilisation of Resources and Networks",
+      "sub_topic": "Mass media versus individual and group extension methods",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945138,
+    "before": "9e31e3b912db74639d4cf1b23c821af02bb7087fa6613524a5ef4301fea9494a",
+    "after": "d078c49f593050c0f4d4836564c2f55054b7a28b286dab60a285620860083aa2",
+    "set": {
+      "topic": "Money, Financial Institutions and Public Finance",
+      "strand": "Money, Financial Institutions and Public Finance",
+      "sub_topic": "Capital versus recurrent government expenditure",
+      "question": "A public budget distinguishes payments to create long-lived assets from ordinary operating expenses. Which payment is capital expenditure on that basis?",
+      "option_a": "Paying for electricity used in a public office this month",
+      "option_b": "Paying routine salaries for the month",
+      "option_c": "Buying paper for regular office use",
+      "option_d": "Constructing an additional classroom block at a public school",
+      "answer_index": 3,
+      "explanation": "Constructing a classroom block creates a long-lived asset. Monthly salaries, electricity and ordinary supplies cover current operations and are recurrent expenses in this example."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945143,
+    "before": "61489cff1e1d07ca2cf556c486fb0dc5818da6533cc866a038401050c1ec1064",
+    "after": "93f64c149a7139120590ea663e17dde0779b83a79c82c03d2313aa73ab468443",
+    "set": {
+      "topic": "Orchard Field Records",
+      "strand": "Farming for Jobs and Incomes",
+      "sub_topic": "Comparing the same fruit trees across visits",
+      "question": "Pupils visit a school orchard monthly to compare changes in fruit counts on individual trees. Which field record would let them compare the same tree across visits?",
+      "option_a": "Visit date and the combined fruit count for the orchard",
+      "option_b": "Tree label and a fruit count with no visit date",
+      "option_c": "Visit date, tree label and that tree’s fruit count",
+      "option_d": "Visit date, row number and an average fruit count for the row",
+      "answer_index": 2,
+      "explanation": "Dates show when each observation was made, tree labels identify the same tree across visits, and the fruit count supplies the measurement to compare. Orchard totals or row averages do not isolate individual trees."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945144,
+    "before": "3a0ed7b6cdccce7c26af4545467f27f3e8e4055ff543b56d3216d36b70c4966a",
+    "after": "e3353cb10829e1d6b4632187073235ca1e4c8a072ca0d3bafa84c10a494dd805",
+    "set": {
+      "topic": "Fruit Post-Harvest Handling",
+      "strand": "Farming for Jobs and Incomes",
+      "sub_topic": "Choosing packaging that protects ripe fruit during stacking",
+      "difficulty": "Medium",
+      "question": "A school orchard sends ripe fruit to market in containers stacked on top of one another. Which packing choice best protects the bottom fruit from compression by the upper containers?",
+      "option_a": "Flexible sacks stacked directly on one another",
+      "option_b": "Open baskets filled above the rim before stacking",
+      "option_c": "Cardboard cartons packed so high that the lids rest on the fruit",
+      "option_d": "Rigid stackable crates filled below their rims",
+      "answer_index": 3,
+      "explanation": "Suitable rigid crates support the load of upper crates through their frames rather than through the fruit. Keeping fruit below the rim helps stop the crate above from pressing directly on it."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945153,
+    "before": "1bffc0780d57632432c265e6c6611f7a0448d4233d66c10fe3f0d34bb9895050",
+    "after": "2e1b8e852df7e53d814323651eb8b569068642cd0b738b9f2061f1720d48d0d4",
+    "set": {
+      "topic": "Rural Credit",
+      "strand": "Mobilisation of Resources and Networks",
+      "sub_topic": "Reading a repayment record: Outstanding principal",
+      "question": "A school farm exercise lists an initial loan of GH₵600 and two repayments of GH₵150 each. There is no interest and there are no fees. What loan balance remains after the two payments?",
+      "option_a": "GH₵450",
+      "option_b": "GH₵300",
+      "option_c": "GH₵150",
+      "option_d": "GH₵900",
+      "explanation": "The two payments total GH₵300. With no interest or fees, they reduce the GH₵600 balance to GH₵300."
+    },
+    "reason": [
+      "exact-final-reviewed-payload"
+    ]
   }
 ]
