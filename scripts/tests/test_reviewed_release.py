@@ -20,7 +20,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
-        self.assertEqual(len(QUESTIONS), 1524)
+        self.assertEqual(len(QUESTIONS), 1585)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 53)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertTrue(all(count >= 12 for count in pairs.values()))
@@ -126,4 +126,16 @@ class ReviewedReleaseTests(unittest.TestCase):
                GROUP BY current.subject, current.class_level, src.class_level
                ORDER BY current.subject, current.class_level"""
         )
-        self.assertEqual([tuple(r) for r in literal], [('Economics', 'S2', 'SHS 2', 7), ('English', 'S2', 'SHS 2', 1), ('French', 'S2', 'SHS 2', 11), ('French', 'S3', 'SHS 3', 7), ('Geography', 'S2', 'SHS 2', 4), ('Geography', 'S3', 'SHS 3', 7), ('Government', 'S2', 'SHS 2', 5), ('Government', 'S3', 'SHS 3', 6), ('Religious and Moral Education', 'S2', 'SHS 2', 11), ('Religious and Moral Education', 'S3', 'SHS 3', 11)])
+        self.assertEqual([tuple(r) for r in literal], [('Economics', 'S2', 'SHS 2', 7), ('Economics', 'S3', 'SHS 3', 6), ('English', 'S2', 'SHS 2', 1), ('French', 'S2', 'SHS 2', 11), ('French', 'S3', 'SHS 3', 7), ('Geography', 'S2', 'SHS 2', 4), ('Geography', 'S3', 'SHS 3', 9), ('Government', 'S2', 'SHS 2', 5), ('Government', 'S3', 'SHS 3', 6), ('Religious and Moral Education', 'S2', 'SHS 2', 11), ('Religious and Moral Education', 'S3', 'SHS 3', 11), ('Social Studies', 'S1', 'SHS 1', 7), ('Social Studies', 'S3', 'SHS 3', 1)])
+
+
+    def test_shs3_elective_identity_remains_catalogue_only(self):
+        row = self.db.execute("""
+            SELECT current.subject, current.class_level, src.subject, src.class_level
+            FROM learner_questions current JOIN main.questions src USING (id)
+            WHERE current.id IN (36944592, 36944783, 36944784) ORDER BY current.id
+        """).fetchall()
+        self.assertEqual(
+            [tuple(r) for r in row],
+            [("Elective Mathematics", "S3", "Mathematics", "S3")] * 3,
+        )

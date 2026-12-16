@@ -402,3 +402,29 @@ database identity. Newly admitted content is available immediately in practice
 and uses next-UTC-day daily eligibility so in-progress daily quizzes keep
 the previous group of vetted choices. The 2,376-entry review manifest is not
 a live database input.
+
+
+## Further 35-question review cohort
+
+The 1,559-question catalogue preserves all prior 1,524 serving payloads.
+All 53 grade/subject groups can fill 12 questions; 37 can fill two distinct
+rounds. The additions cover SHS2 Physics, Chemistry and ICT, SHS1 Social
+Studies and SHS3 Geography and Elective Mathematics. The ICT question
+that requires an actual accessible chart stays out until that media exists.
+Ten individually proven source mappings (including one Core-to-Elective
+SHS3 correction) preserve historical IDs and are catalogue-only. The
+editorial manifest keeps 2,401 proposed exact row corrections and is not
+a production deployment input.
+
+
+## Additional 26 vetted questions
+
+The 1,585-question catalogue preserves the previous 1,559 locally reviewed
+serving payloads, and all 1,524 identities in the preceding release candidate.
+The two privately checked cohorts can be released together as 61 additions.
+All 53 groups can still fill one quiz; 39 can fill two distinct rounds.
+The next group contributes SHS2/SHS3 ICT and Agricultural Science,
+SHS3 Economics and Social Studies, and SHS3 Elective Mathematics.
+Seven exact same-year label mappings and two subject-specific Elective
+Mathematics mappings are catalogue-only. Original IDs remain untouched.
+The 2,418-row guarded editorial draft is not a production input.
