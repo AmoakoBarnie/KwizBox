@@ -15,7 +15,7 @@
 | Type | mcq 511 · true_false 22 · image_mcq 10 |
 | Empty explanations | 0 |
 | Inactive | 0 |
-| Missing options | 22 — **all** true_false with empty C/D (the app expects 2 options; this is not a defect) |
+| Missing options | 22, all true_false with empty C/D (the app expects 2 options; this is not a defect) |
 | `answer_index` out of range | 0 |
 | image_mcq files | 10/10 present under `backend/static/questions/`, and labels match keys |
 
@@ -40,7 +40,7 @@ SHS or university topics on the live B4–B9 bank. Deactivate them unless you de
 - **468** i² complex numbers (B9 Math)
 - **463** log₂(8) (B8 Math)
 - **422** sine = opp/hyp (B9 Math)
-- **470** Planck / quantum (B9 Science) — also ambiguous between A and B
+- **470** Planck / quantum (B9 Science): also ambiguous between A and B
 - **471** E=mc² relativity (B9 Science)
 - **472** ML = Machine Learning (B9 Computing)
 - **469** standard deviation (B9 Math)
@@ -69,16 +69,16 @@ A large **201–400 paraphrase wave** restates many 1–200 items (kidney, 3-4-5
 
 ## 10 worst (fix first)
 
-1. 449 — 100−37 keyed 73
-2. 234 — 2.5+1.5 keyed 4.5
-3. 242 — 80−15 keyed 75
-4. 305 — 5x−3=22 keyed 6
-5. 413 — ramp = wedge (false; no correct option)
-6. 200 — answer-key dump in the explanation
-7. 440 — calculus on B9
-8. 470 — quantum/Planck
-9. 468 — complex numbers
-10. 281 — two-correct MCQ
+1. 449: 100−37 keyed 73
+2. 234: 2.5+1.5 keyed 4.5
+3. 242: 80−15 keyed 75
+4. 305: 5x−3=22 keyed 6
+5. 413: ramp = wedge (false; no correct option)
+6. 200: answer-key dump in the explanation
+7. 440: calculus on B9
+8. 470: quantum/Planck
+9. 468: complex numbers
+10. 281: two-correct MCQ
 
 ## What was and wasn’t done
 

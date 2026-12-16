@@ -2,7 +2,7 @@
 
 > Append-only record of what was asked, decided, and shipped. Newest entries sit at the bottom. Git history and `CHANGELOG.md` carry the detailed diff.
 
-## 2026-11-14 — Fly.io production launch
+## 2026-11-14: Fly.io production launch
 
 - Owner request: set up on Fly.io and launch this project as an app in the stephen-amoako organization, following `https://fly.io/agent-ready.md`.
 - Decision: use **Fly Machines** (not Sprites), one Machine with a 1 GB persistent volume, SQLite (no Postgres migration), and a sanitized questions-only seed. All secrets go through `fly secrets`; none in `fly.toml` or Git.

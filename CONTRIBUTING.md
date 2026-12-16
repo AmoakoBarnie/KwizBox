@@ -4,10 +4,10 @@ How to contribute to KwizBox. The rules are the same for a human developer and a
 
 ## Read first
 
-1. `AGENTS.md` — operating rules, and they apply to humans too.
-2. `PROJECT_STATUS.md` — where the project stands right now.
-3. `docs/04-development/CODING_STANDARDS.md` — code style.
-4. `docs/02-architecture/` — the as-built architecture you must stay consistent with.
+1. `AGENTS.md`: operating rules, and they apply to humans too.
+2. `PROJECT_STATUS.md`: where the project stands right now.
+3. `docs/04-development/CODING_STANDARDS.md`: code style.
+4. `docs/02-architecture/`: the as-built architecture you must stay consistent with.
 
 ## Workflow for any significant change
 

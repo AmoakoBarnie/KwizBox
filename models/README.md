@@ -34,10 +34,10 @@ Total ~28 MB: 4 masters at about 5.4 MB, 10 clips at about 13 MB, and 12 renders
 
 | Slug | Class level | Gender | Rigged | Joints | Clips |
 |---|---|---|---|---|---|
-| `shs_male` | SHS | male | ✅ | 14 | 5 |
-| `shs_female` | SHS | female | ✅ | 14 | 5 |
-| `youth_male` | JHS / Primary | male | ✅ | 14 | 5 |
-| `youth_female` | JHS / Primary | female | ✅ | 14 | 5 |
+| `shs_male` | SHS | male | yes | 14 | 5 |
+| `shs_female` | SHS | female | yes | 14 | 5 |
+| `youth_male` | JHS / Primary | male | yes | 14 | 5 |
+| `youth_female` | JHS / Primary | female | yes | 14 | 5 |
 
 > **The female characters are now rigged.** They originally shipped unrigged, with no skin and no clips, so `Mascot3D.jsx` rendered them as a frozen pose. A missing clip is a silent no-op, not an error. `scripts/rig_female.py` transfers the male armature and skin weights onto each female mesh, then `scripts/make_realistic_walk.py` adds the walk cycle.
 
