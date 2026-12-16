@@ -385,8 +385,20 @@ UTC day: the 60 additions join the daily pool on 2026-12-17 UTC. Withdrawal of
 invalid items is still immediate. Existing attempts and offline packs retain
 their original reviewed contents.
 
+
 The container build pins the four exact base/frontend manifests from the
 previous verified release (CI run 49893689887), using their public cached
 copies on Google Artifact Registry. The Dockerfile parser, Node, Rust and
 Debian image identities are unchanged; the build no longer depends on
 Docker Hub's token service being available.
+
+## Continued review coverage
+
+This additive 55-question cohort contains 1,524 vetted questions and preserves
+all 1,469 preceding reviewed payloads exactly. All 53 class-and-subject groups
+can fill one 12-question quiz and 34 can fill two distinct quizzes. Thirteen
+additional source-bound same-year overlays keep their original historical
+database identity. Newly admitted content is available immediately in practice
+and uses next-UTC-day daily eligibility so in-progress daily quizzes keep
+the previous group of vetted choices. The 2,376-entry review manifest is not
+a live database input.
