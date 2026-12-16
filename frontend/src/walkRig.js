@@ -2,6 +2,8 @@ import {
   Bone, Float32BufferAttribute, MathUtils, Quaternion, Skeleton, SkinnedMesh,
   Uint16BufferAttribute, Vector3,
 } from 'three'
+import { freeArm } from './greetingArm.js'
+import { expression, fitExpressions } from './mascotExpression.js'
 import { footprint } from './walkMotion.js'
 
 // The GLBs share a short 14-joint skeleton with no ankles. Fit the walking
@@ -67,10 +69,16 @@ function soleProfile(geometry, leg, shoeIndex) {
   }
 }
 
-function skin(source, fit) {
+function skin(source, fit, type, gender) {
   if (walkingGeometry.has(source)) return walkingGeometry.get(source)
   const geometry = source.clone()
+  const youngGirl = fit === fits.youth.female
+  const free = youngGirl ? freeArm(geometry) : null
+  fitExpressions(geometry, type, gender)
   const points = geometry.attributes.position
+  const drapeMotion = new Float32BufferAttribute(new Float32Array(points.count * 3), 3)
+  drapeMotion.name = 'followThrough'
+  geometry.morphAttributes.position.push(drapeMotion)
   const joints = new Uint16BufferAttribute(new Uint16Array(points.count * 4), 4)
   const weights = new Float32BufferAttribute(new Float32Array(points.count * 4), 4)
   for (let i = 0; i < points.count; i++) {
@@ -84,24 +92,38 @@ function skin(source, fit) {
     const outer = smooth(Math.abs(lateral), 0, 0.3)
     let body = seam * (1 - outer) + outer * smooth(y, fit.seam - 0.1, fit.hip + 0.06)
     let blend = 0
+    let hem = 0
     if (fit.skirt) {
       // The hem and knee overlap in height. Inside the knee radius keep
       // the calf on its own leg. Farther out, let the fabric share both
       // thighs and follow the pelvis lower down. All lengths are GLB units.
       const { knee } = lateral > 0 ? fit.left : fit.right
       const cloth = smooth(Math.hypot(x - knee[0], z - knee[1]), 0.21, 0.38)
+      hem = cloth * smooth(y, fit.knee - 0.13, fit.seam) * (1 - smooth(y, fit.seam, fit.hip + 0.1))
       const drape = smooth(y, fit.knee - 0.33 * cloth, fit.seam + 0.22 - 0.19 * cloth)
       body = 0.65 * drape + 0.35 * smooth(y, fit.seam, fit.seam + 0.36)
       blend = smooth(y, fit.knee - 0.04, fit.seam + 0.15 - 0.21 * cloth)
     }
     const upper = smooth(y, fit.knee - 0.25, fit.knee + 0.25)
-    // Keep hands on the straps and in pockets. Only the free hand swings.
-    const arm = fit === fits.youth.female
-      ? smooth(z, 0.46, 0.76) * smooth(y, 1.85, 2.26) * (1 - smooth(y, 3, 3.42)) : 0
-    const head = smooth(y, 3.46, 3.78)
-    if (body === 1) {
-      joints.setXYZW(i, 0, 1, 8, 0)
-      weights.setXYZW(i, 1 - head - arm, head, arm, 0)
+    // Fit secondary motion to the lower bag, loose fabric and ponytail.
+    // Keep the shoulder straps and the knee vertices on the existing rig.
+    const bag = type === 'shs'
+      ? (1 - smooth(x, -0.61, -0.31)) * smooth(y, 2.36, 2.75) * (1 - smooth(y, 3, 3.73))
+      : smooth(z, 0.48, 0.72) * smooth(y, 1.8, 2.13) * (1 - smooth(y, 2.56, 3.05))
+    const hair = youngGirl ? (1 - smooth(x, -0.48, -0.3)) * smooth(y, 3.25, 3.45) * (1 - smooth(y, 3.6, 4.4)) : 0
+    const arm = free?.[i] || 0
+    if (!arm) drapeMotion.setXYZ(i, -0.042 * hem + 0.029 * bag,
+      0.035 * bag + 0.009 * hem, 0.037 * hem + 0.082 * hair + 0.018 * bag)
+    const collar = type === 'shs' ? 3.74 + 0.12 * smooth(Math.abs(z), 0.2, 0.46) : 3.46
+    const head = Math.max(smooth(y, collar, collar + (type === 'shs' ? 0.22 : 0.32)), hair)
+    if (arm) {
+      const shoulder = smooth(y, 2.76, 3.06)
+      const elbow = 1 - smooth(y, 2.57, 2.85)
+      joints.setXYZW(i, 0, 8, 11, 0)
+      weights.setXYZW(i, shoulder, (1 - shoulder) * (1 - elbow), (1 - shoulder) * elbow, 0)
+    } else if (body === 1) {
+      joints.setXYZW(i, 0, 1, 0, 0)
+      weights.setXYZW(i, 1 - head, head, 0, 0)
     } else if (y > fit.knee - 0.25) {
       // Keep both thighs influencing the shared hem. The remaining two
       // slots interpolate from shin to kneecap to thigh. The cap follows
@@ -166,7 +188,7 @@ function makeLeg(mesh, fit, side, sole) {
   const hip = new Vector3(), knee = new Vector3(), axis = new Vector3(), bend = new Vector3()
   // Keep a small amount of flex even at full extension.
   const reach = upper.length + lower.length - 0.012
-  let turn = 0
+  let turn = 0, lift = 0
 
   function place({ track, time, body, lead }, sway, twist) {
     const foot = footprint(track, time, side, body, lead, fit.turnWidth)
@@ -178,6 +200,7 @@ function makeLeg(mesh, fit, side, sole) {
     hip.set(side * twist, 0, side * 0.255 + sway)
     // A planted shoe stays facing its footprint while the body turns.
     // Steer the knee in that same direction, with a small outward bias.
+    lift = foot.lift
     turn = foot.yaw
     const heading = turn - side * 0.055
     bend.set(Math.cos(heading), 0, -Math.sin(heading))
@@ -201,22 +224,36 @@ function makeLeg(mesh, fit, side, sole) {
     cap.position.copy(knee)
     cap.quaternion.slerpQuaternions(thigh.quaternion, shin.quaternion, 0.5)
   }
-  return { place, bendKnee, cap }
+  function shadow(walk, yaw) {
+    // Project the midpoint of the actual sole. Its apparent length
+    // shortens as the walker faces the camera during a pivot.
+    const forward = Math.cos(yaw + turn)
+    const center = shoe.position.x * Math.cos(yaw) + shoe.position.z * Math.sin(yaw)
+    walk.contact(side === 1 ? 0 : 1, center + 0.16 * forward, lift, 0.54 + 0.56 * Math.abs(forward))
+  }
+  return { place, bendKnee, cap, shadow }
 }
 
 export function createWalkRig(source, type, gender) {
   const fit = fits[type][gender]
-  const { geometry, leftSole, rightSole } = skin(source.geometry, fit)
+  const { geometry, leftSole, rightSole } = skin(source.geometry, fit, type, gender)
   const mesh = new SkinnedMesh(geometry, source.material)
   const torso = joint(mesh, fit.center, fit.hip, -0.08)
   const head = joint(mesh, 0, 3.62, 0)
   const left = makeLeg(mesh, fit, 1, leftSole), right = makeLeg(mesh, fit, -1, rightSole)
-  const arm = joint(mesh, 0, 3.22, 0.56)
+  const arm = joint(mesh, -0.03, 3.12, -0.53)
   mesh.add(left.cap, right.cap)
+  const forearm = joint(arm, 0.01, -0.41, -0.09)
+  const shoulder = arm.position.clone().sub(torso.position)
+  const raised = new Quaternion()
+  const upright = new Vector3(0, 0, 1)
+  const relative = new Quaternion()
+  const across = new Vector3(1, 0, 0)
+  const wristAxis = new Vector3(0.22, -0.75, -0.11).normalize()
   mesh.updateMatrixWorld(true)
-  mesh.bind(new Skeleton([...mesh.children]))
+  mesh.bind(new Skeleton([...mesh.children, forearm]))
   mesh.frustumCulled = false
-  function pose(frame) {
+  function pose(frame, walk) {
     const phase = Math.PI * (frame.time + (frame.lead === -1 ? 1 : 0))
     const swing = Math.sin(phase)
     // The pelvis leads with the stepping leg while the shoulders counter-rotate.
@@ -226,15 +263,42 @@ export function createWalkRig(source, type, gender) {
     // between soles without a hard knee lock at double support.
     const a = left.place(frame, sway, twist), b = right.place(frame, sway, twist)
     const height = (a + b - Math.hypot(a - b, 0.04)) / 2
+    if (walk?.contact) {
+      left.shadow(walk, frame.body.yaw)
+      right.shadow(walk, frame.body.yaw)
+    }
     left.bendKnee(height)
     right.bendKnee(height)
     const drop = height - fit.hip
+    const female = gender === 'female'
+    const { blink, smile, hello, wave, glance } = expression(
+      frame.time, female, frame.track.steps, frame.greeting, frame.reaction)
+    mesh.morphTargetInfluences[0] = blink
+    mesh.morphTargetInfluences[1] = smile
+    mesh.morphTargetInfluences[2] = 0.73 * Math.sin(phase - 0.8) + 0.27 * Math.cos(2 * phase - 1.15)
+    const breath = Math.sin(frame.time * 0.89 + (female ? 0 : 2))
+    const facing = -Math.PI / 2 - frame.body.yaw
+    const look = Math.max(0.62 * hello, 0.46 * glance)
     torso.position.set(0, height, sway)
-    torso.rotation.set(0.03 * Math.cos(phase), 0.09 * swing, -0.025)
-    head.position.set(0.04 - fit.center, 3.62 + drop, 0.08 + sway * 0.65)
-    head.rotation.y = 0.025 * swing
-    arm.position.set(0.04 - fit.center, 3.22 + drop, 0.64 + sway)
-    arm.rotation.z = 0.18 * Math.sin(phase - 0.22)
+    torso.rotation.set(0.03 * Math.cos(phase), 0.09 * swing + facing * look * 0.24, -0.025 + 0.009 * breath)
+    head.position.set(0.04 - fit.center, 3.62 + drop + 0.013 * breath, 0.08 + sway * 0.65)
+    const support = frame.reaction === 'encourage' ? 0.075 * Math.sin(phase) : 0
+    const nod = hello * Math.sin((frame.time - 1.1) * 4) * 0.085 + support
+    head.rotation.set((female ? -1 : 1) * 0.055 * smile,
+      0.025 * swing + facing * look + (female ? 1 : -1) * 0.17 * glance,
+      nod - 0.022 * Math.cos(phase * 2 - 0.35), 'YXZ')
+    arm.position.copy(shoulder).applyQuaternion(torso.quaternion).add(torso.position)
+    arm.rotation.set(0.08 + 0.48 * wave, 0.35 * wave,
+      0.13 * Math.sin(phase - 0.22) * (1 - wave) + 1.16 * wave, 'YXZ')
+    // Wave from the elbow, steering the forearm above the hand's
+    // resting direction in chest space. The shoulder carries the elbow.
+    const rock = Math.sin(8.8 * frame.time)
+    raised.setFromAxisAngle(upright, 2.57 + 0.18 * rock)
+    relative.copy(arm.quaternion).invert().multiply(raised)
+      .multiply(raised.setFromAxisAngle(across, 0.15 + 0.34 * rock))
+    forearm.quaternion.identity().slerp(relative, wave)
+      .multiply(raised.setFromAxisAngle(wristAxis, -1.4 * wave))
+    arm.quaternion.premultiply(torso.quaternion)
   }
   return { mesh, pose }
 }
