@@ -32,7 +32,7 @@ use axum::{
 use serde::Deserialize;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use sqlx::SqlitePool;
+use sqlx::{Sqlite, SqlitePool};
 
 use crate::auth::{self, UserRow};
 use crate::error::AppError;
@@ -288,13 +288,16 @@ fn parse_question_ids(raw: &str) -> Vec<i64> {
         .collect()
 }
 
-async fn fetch_challenge(pool: &SqlitePool, code: &str) -> Result<Option<ChallengeRow>, AppError> {
+async fn fetch_challenge<'e, E>(executor: E, code: &str) -> Result<Option<ChallengeRow>, AppError>
+where
+    E: sqlx::Executor<'e, Database = Sqlite>,
+{
     let challenge = sqlx::query_as::<_, ChallengeRow>(
         "SELECT code, creator_id, class_level, subject, question_ids, created_at, \
          expires_at, status FROM challenges WHERE code = ?1",
     )
     .bind(code)
-    .fetch_optional(pool)
+    .fetch_optional(executor)
     .await?;
     Ok(challenge)
 }
@@ -454,7 +457,8 @@ async fn submit_challenge_score(
     Json(answers): Json<Vec<SubmitAnswer>>,
 ) -> Result<Json<Value>, AppError> {
     let code = code.trim().to_uppercase();
-    let challenge = fetch_challenge(&state.pool, &code)
+    let mut tx = state.pool.begin_with("BEGIN IMMEDIATE").await?;
+    let challenge = fetch_challenge(&mut *tx, &code)
         .await?
         .ok_or_else(|| AppError::NotFoundDetail("Challenge not found".to_string()))?;
     ensure_open(&challenge)?;
@@ -465,13 +469,13 @@ async fn submit_challenge_score(
     )
     .bind(&code)
     .bind(auth.user.id)
-    .fetch_optional(&state.pool)
+    .fetch_optional(&mut *tx)
     .await?;
     if let Some(session_id) = existing_session {
         let status: String =
             sqlx::query_scalar("SELECT status FROM challenge_sessions WHERE id = ?1")
                 .bind(session_id)
-                .fetch_one(&state.pool)
+                .fetch_one(&mut *tx)
                 .await?;
         if status == "completed" {
             return Err(AppError::ConflictDetail(
@@ -502,8 +506,38 @@ async fn submit_challenge_score(
         )));
     }
 
-    let rows = fetch_questions_by_ids(&state.pool, &challenge_qids).await?;
+    // Every challenge question must be answered once. Membership alone lets a
+    // repeated correct answer inflate the score or an empty array finish play.
+    let submitted_ids: HashSet<i64> = answers.iter().map(|answer| answer.question_id).collect();
+    if challenge_qids.is_empty() || challenge_qid_set.len() != challenge_qids.len() {
+        return Err(AppError::GoneDetail(
+            "Challenge questions are unavailable. Create a new challenge.".to_string(),
+        ));
+    }
+    if answers.len() != challenge_qids.len()
+        || submitted_ids.len() != answers.len()
+        || submitted_ids != challenge_qid_set
+    {
+        return Err(AppError::BadRequestDetail(
+            "Submit exactly one answer for every challenge question".to_string(),
+        ));
+    }
+
+    let rows = fetch_questions_by_ids(&mut *tx, &challenge_qids).await?;
     let questions: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
+    if questions.len() != challenge_qids.len() {
+        return Err(AppError::GoneDetail(
+            "Challenge questions changed. Create a new challenge.".to_string(),
+        ));
+    }
+    for answer in &answers {
+        let question = &questions[&answer.question_id];
+        if answer.selected_index < 0 || answer.selected_index as usize >= question.options().len() {
+            return Err(AppError::BadRequestDetail(
+                "Invalid answer option".to_string(),
+            ));
+        }
+    }
 
     let total = answers.len() as i64;
     let mut correct_count = 0i64;
@@ -549,7 +583,7 @@ async fn submit_challenge_score(
     .bind(duration_seconds)
     .bind(&now)
     .bind(&code)
-    .fetch_one(&state.pool)
+    .fetch_one(&mut *tx)
     .await?;
 
     match existing_session {
@@ -559,7 +593,7 @@ async fn submit_challenge_score(
             )
             .bind(&now)
             .bind(session_id)
-            .execute(&state.pool)
+            .execute(&mut *tx)
             .await?;
         }
         None => {
@@ -573,7 +607,7 @@ async fn submit_challenge_score(
             .bind(&code)
             .bind(auth.user.id)
             .bind(&now)
-            .execute(&state.pool)
+            .execute(&mut *tx)
             .await?;
         }
     }
@@ -584,15 +618,16 @@ async fn submit_challenge_score(
          WHERE challenge_code = ?1 AND status = 'completed'",
     )
     .bind(&code)
-    .fetch_one(&state.pool)
+    .fetch_one(&mut *tx)
     .await?;
     if completed_players >= 2 {
         sqlx::query("UPDATE challenges SET status = 'completed' WHERE code = ?1")
             .bind(&code)
-            .execute(&state.pool)
+            .execute(&mut *tx)
             .await?;
     }
 
+    tx.commit().await?;
     Ok(Json(json!({
         "score": score,
         "correct": correct_count,

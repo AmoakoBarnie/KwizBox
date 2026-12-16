@@ -5,7 +5,6 @@ import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import { clearOfflinePack } from '../offlinePractice.js'
 import Mascot from '../components/Mascot.jsx'
-import Mascot3D from '../components/Mascot3D.jsx'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -39,7 +38,7 @@ function Toast({ msg, type = 'info', onDone }) {
 }
 
 export default function Settings() {
-  const { user, token, logout } = useAuth()
+  const { user, token, logout, loggingOut, logoutError, deleteAccount } = useAuth()
   const nav = useNavigate()
 
   const [tab, setTab] = useState('account')
@@ -64,7 +63,7 @@ export default function Settings() {
   }
 
   const isSHS = user.class_level && ['S1', 'S2', 'S3'].includes(user.class_level)
-  const MascotComp = Mascot3D
+  const MascotComp = Mascot
 
   async function handleChangePassword(e) {
     e.preventDefault()
@@ -84,8 +83,8 @@ export default function Settings() {
     if (!delConfirm) return
     if (!user.is_guest && !delPassword) { setToast({ msg: 'Enter your password', type: 'error' }); return }
     try {
-      await api.deleteAccount({ password: delPassword }, token)
-      logout(); nav('/')
+      await deleteAccount({ password: delPassword })
+      nav('/')
     } catch (err) {
       setToast({ msg: err.message || 'Failed to delete account', type: 'error' })
     }
@@ -267,7 +266,7 @@ export default function Settings() {
                 <h3 className="section-title">Clear Local Data</h3>
               </div>
               <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 14 }}>
-                Remove cached data from this browser. Your account progress is safe on the server.
+                Remove downloaded practice and preferences from this browser. Public app files stay available for offline reopening. Your account progress is safe on the server.
               </p>
               <button className="btn" onClick={async () => {
                 localStorage.removeItem('kwizbox_badges')
@@ -329,7 +328,11 @@ export default function Settings() {
 
       {!user.is_guest && (
         <div className="row" style={{ marginTop: 8 }}>
-          <button className="link" onClick={() => { logout(); nav('/') }}>Log out</button>
+          <button className="link" disabled={loggingOut}
+            onClick={() => logout().then(() => nav('/')).catch(() => {})}>
+            {loggingOut ? 'Logging out…' : 'Log out'}
+          </button>
+          {logoutError && <p className="err" role="alert">{logoutError}</p>}
         </div>
       )}
 

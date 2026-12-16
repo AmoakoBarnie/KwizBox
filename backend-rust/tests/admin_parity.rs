@@ -253,6 +253,11 @@ async fn admin_auth_and_permission_matrix() {
 #[tokio::test]
 async fn dashboard_counts_and_recent_activity() {
     let env = AdminEnv::new().await;
+    // The captured oracle seed remains historical (2026-12-11). Move only
+    // this test's last-played window to the current UTC clock so its original
+    // three active registered players stay meaningful on later CI runs.
+    sqlx::query("UPDATE users SET last_played = CASE WHEN id IN (1,5,7) THEN CURRENT_TIMESTAMP ELSE datetime('now','-7 days') END WHERE last_played IS NOT NULL")
+        .execute(&env.pool).await.unwrap();
     let token = env.super_token().await;
     let (status, _, body) = env
         .call("GET", "/admin/dashboard", Some(&token), None)
@@ -949,6 +954,22 @@ async fn school_codes_crud_and_count_clamp() {
 #[tokio::test]
 async fn leaderboard_scopes_filters_and_quirks() {
     let env = AdminEnv::new().await;
+    // Keep the historical fixture unchanged. Align this test's original
+    // daily/weekly/monthly membership to today without changing scores,
+    // players, filters, or expected ranking; fixed dates otherwise age out.
+    sqlx::query("UPDATE quiz_sessions SET created_at = CASE WHEN id IN (1,2,3,4) THEN CURRENT_TIMESTAMP ELSE datetime('now','-2 days') END")
+        .execute(&env.pool).await.unwrap();
+    for (kind, period) in [
+        ("weekly", kwizbox_backend::timeutil::week_period()),
+        ("monthly", kwizbox_backend::timeutil::month_period()),
+    ] {
+        sqlx::query("UPDATE leaderboard_periods SET period = ?1 WHERE kind = ?2")
+            .bind(period)
+            .bind(kind)
+            .execute(&env.pool)
+            .await
+            .unwrap();
+    }
     let token = env.super_token().await;
 
     let (status, _, body) = env
@@ -1319,6 +1340,16 @@ async fn cleanup_guests_dry_run_and_execution() {
     let env = AdminEnv::new().await;
     let token = env.super_token().await;
 
+    // Nullable session references permit retained/migrated attempts. Cleanup
+    // must delete only the stale guest's attempts, even without FK cascades.
+    for (key, user_id) in [("a", Some(6)), ("b", Some(1)), ("c", None)] {
+        sqlx::query("INSERT INTO quiz_attempts(attempt_id,user_id,config_json,questions_json,created_at,expires_at) VALUES(?1,?2,'{}','[]',0,1)")
+            .bind(key.repeat(64)).bind(user_id)
+            .execute(&env.pool).await.unwrap();
+    }
+    sqlx::raw_sql("CREATE TRIGGER require_attempt_cleanup BEFORE DELETE ON users WHEN EXISTS(SELECT 1 FROM quiz_attempts WHERE user_id=OLD.id) BEGIN SELECT RAISE(ABORT,'attempts must be deleted first'); END;")
+        .execute(&env.pool).await.unwrap();
+
     // Default is a dry run; frank (id 6) is the only sessionless old guest.
     // carol (id 3) is old but has an abandoned session, so she is kept.
     let (status, _, body) = env
@@ -1357,6 +1388,12 @@ async fn cleanup_guests_dry_run_and_execution() {
     assert_eq!(body["ids"], Value::Null);
     assert!(!env.user_nicknames().await.contains(&"frank".to_string()));
     assert!(env.user_nicknames().await.contains(&"carol".to_string()));
+    let attempt_owners: Vec<Option<i64>> =
+        sqlx::query_scalar("SELECT user_id FROM quiz_attempts ORDER BY attempt_id")
+            .fetch_all(&env.pool)
+            .await
+            .unwrap();
+    assert_eq!(attempt_owners, vec![Some(1), None]);
     assert!(
         env.audit_actions()
             .await

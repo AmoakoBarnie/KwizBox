@@ -6,10 +6,13 @@ The relay is deliberately independent of the database: cookie-less callers use
 the sanitised nickname query value, so these tests need no seeded DB and never
 touch trivia.db.
 """
+import json
+import math
 import sys
 from pathlib import Path
 
-from fastapi import FastAPI
+import anyio
+from fastapi import FastAPI, WebSocketDisconnect
 from fastapi.testclient import TestClient
 
 BACKEND = Path(__file__).resolve().parents[1]
@@ -182,3 +185,101 @@ def test_invalid_room_code_is_rejected():
                 raise AssertionError("invalid code should close the socket")
         except Exception as exc:  # starlette raises WebSocketDisconnect on close
             assert getattr(exc, "code", None) == 1008 or "1008" in str(exc) or "Invalid" in str(exc)
+
+
+class _CleanupPeer:
+    """A surviving socket with cancellable sends and an optional stalled write."""
+
+    def __init__(self):
+        self.messages = []
+        self.stall = False
+        self.deadline = None
+        self.stall_cancelled = False
+
+    async def send_text(self, data):
+        if self.stall:
+            self.deadline = anyio.current_effective_deadline()
+            # Fail promptly when cleanup has no deadline, rather than hanging
+            # this regression test on the same defect it is meant to detect.
+            if not math.isfinite(self.deadline):
+                return
+            try:
+                await anyio.sleep_forever()
+            except anyio.get_cancelled_exc_class():
+                self.stall_cancelled = True
+                raise
+        else:
+            # Actual cancellation checkpoint, like TestClient's memory stream.
+            await anyio.lowlevel.checkpoint()
+            self.messages.append(json.loads(data))
+
+
+class _DisconnectingSocket:
+    """Disconnect only after the handler has sent its initial room snapshot."""
+
+    cookies = {}
+    query_params = {"nickname": "Beta"}
+
+    def __init__(self, before_disconnect):
+        self.before_disconnect = before_disconnect
+
+    async def accept(self):
+        await anyio.lowlevel.checkpoint()
+
+    async def send_text(self, data):
+        await anyio.lowlevel.checkpoint()
+
+    async def receive_text(self):
+        self.before_disconnect()
+        await anyio.lowlevel.checkpoint()
+        raise WebSocketDisconnect()
+
+
+def test_cancelled_disconnect_delivers_departure_and_propagates_cancellation():
+    async def exercise():
+        code = "CANCEL1"
+        peer = _CleanupPeer()
+        duel._rooms[code] = {-1: {"ws": peer, "nickname": "Alpha", "progress": None}}
+        try:
+            with anyio.CancelScope() as scope:
+                def cancel_after_join():
+                    peer.messages.clear()
+                    scope.cancel()
+
+                await duel.duel_room(_DisconnectingSocket(cancel_after_join), code)
+
+            assert scope.cancelled_caught, "handler must propagate cancellation"
+            assert peer.messages == [
+                {"type": "left", "nickname": "Beta"},
+                {"type": "presence", "code": code, "players": ["Alpha"], "count": 1},
+            ]
+            assert list(duel._rooms[code]) == [-1]
+        finally:
+            duel._rooms.pop(code, None)
+
+    anyio.run(exercise)
+
+
+def test_stalled_peer_cannot_block_disconnect_cleanup(monkeypatch):
+    # Shorten the real deadline; the peer never completes voluntarily. There
+    # are no scheduling sleeps or retries to make this pass.
+    monkeypatch.setattr(duel, "DISCONNECT_BROADCAST_TIMEOUT", 0.05, raising=False)
+
+    async def exercise():
+        code = "BOUNDED"
+        peer = _CleanupPeer()
+        duel._rooms[code] = {-1: {"ws": peer, "nickname": "Alpha", "progress": None}}
+        try:
+            def stall_after_join():
+                peer.messages.clear()
+                peer.stall = True
+
+            await duel.duel_room(_DisconnectingSocket(stall_after_join), code)
+
+            assert peer.deadline is not None and math.isfinite(peer.deadline)
+            assert peer.stall_cancelled, "the cleanup deadline must cancel a stalled send"
+            assert list(duel._rooms[code]) == [-1]
+        finally:
+            duel._rooms.pop(code, None)
+
+    anyio.run(exercise)

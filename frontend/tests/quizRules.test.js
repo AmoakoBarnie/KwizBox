@@ -1,0 +1,107 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { baseQuestionPoints, questionPoints, resolveCurriculumSelection } from '../src/quizRules.js'
+
+const vectors = [
+  [
+    "Easy",
+    null,
+    1,
+    10
+  ],
+  [
+    "Easy",
+    5,
+    1,
+    15
+  ],
+  [
+    "Medium",
+    5,
+    1,
+    20
+  ],
+  [
+    "Hard",
+    5,
+    1,
+    30
+  ],
+  [
+    "Easy",
+    5,
+    2,
+    16
+  ],
+  [
+    "Easy",
+    5,
+    3,
+    19
+  ],
+  [
+    "Easy",
+    5,
+    4,
+    22
+  ],
+  [
+    "Easy",
+    5,
+    5,
+    30
+  ],
+  [
+    "Easy",
+    5,
+    50,
+    30
+  ],
+  [
+    "Hard",
+    36,
+    2,
+    28
+  ],
+  [
+    "Medium",
+    60,
+    5,
+    30
+  ],
+  [
+    "Easy",
+    24,
+    1,
+    12
+  ],
+  [
+    "Easy",
+    0,
+    1,
+    10
+  ],
+  [
+    "Hard",
+    12,
+    4,
+    45
+  ]
+]
+test('quiz presentation and offline scoring match Rust rounding and streak vectors', () => {
+  for (const [difficulty, seconds, streak, expected] of vectors) {
+    assert.equal(questionPoints(difficulty, seconds, streak), expected, JSON.stringify([difficulty, seconds, streak]))
+  }
+})
+test('challenge points exclude speed and streak bonuses', () => {
+  assert.deepEqual(['Easy', 'Medium', 'Hard'].map(baseQuestionPoints), [10, 15, 25])
+})
+test('valid deep-link selections survive curriculum load, invalid ones fall back', () => {
+  const curriculum = {"Numbers":["Addition","Fractions"],"Geometry":["Angles","Shapes"]}
+  for (const [topic, subTopic, expectedTopic, expectedSubTopic] of [["Numbers","Fractions","Numbers","Fractions"],["Numbers","invalid","Numbers","Addition"],["invalid","invalid","Geometry","Angles"],["","","Geometry","Angles"]]) {
+    const selection = resolveCurriculumSelection(curriculum, topic, subTopic)
+    assert.equal(selection.topic, expectedTopic)
+    assert.equal(selection.subTopic, expectedSubTopic)
+  }
+  assert.deepEqual(resolveCurriculumSelection({}, 'X', 'Y'), { topics: [], topic: '', subTopics: [], subTopic: '' })
+})

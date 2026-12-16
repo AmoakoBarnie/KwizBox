@@ -1,10 +1,14 @@
 # TEST_RESULTS.md
 
-> Part of `docs/05-testing/`. Evidence log: commands run, date, actual outcome. Never record an expectation as a result. Append only.
+> Part of `docs/05-testing/`. **Evidence log** — commands run, date, actual
+> outcome. Never record an expectation as a result. Append only.
 
-## 2026-11-10: Initialization session
+## 2026-11-10 — Initialization session
 
-No application tests were run this session. The runtime environment (`backend/venv`, `frontend/node_modules`) was deliberately not carried to the new repository home, so it has to be regenerated per ENVIRONMENT_SETUP.md before the first run. What the session did verify was repository-level:
+*No application tests were run this session* — the runtime environment
+(`backend/venv`, `frontend/node_modules`) was deliberately not carried to the
+new repository home (regenerate per ENVIRONMENT_SETUP.md before first run).
+The session's verifications were repository-level:
 
 | Check | Command | Result |
 |---|---|---|
@@ -16,424 +20,1469 @@ No application tests were run this session. The runtime environment (`backend/ve
 | DB facts for docs | `python3 -c "import sqlite3 …"` | 7,710 questions; 38 users; 141 sessions; 16 subjects; 12 class levels; 13 model classes in `models.py` |
 | Loose work capture | `git add … && git commit` | `cf1d9be`, 5 files, tree clean |
 
-## 2026-11-10: PR #2 review, merge, and question import
+## 2026-11-10 — PR #2 review, merge, and question import
 
 | Check | Command | Result |
 |---|---|---|
 | PR branch structural QA (180 questions) | `python3` analysis of extracted branch JSON | 180/180 valid: answer letters match `answer_index`, 4 distinct options, explanations present, classes B4–B9, subjects Math/Science/Computing |
 | Intra-batch duplicates | normalized-text comparison | 0 duplicates |
 | Cross-DB duplicates (vs live bank) | normalized text vs all DB questions | 0 of 180 already present (bank was 7,710) |
-| Content sample review | 12 random questions read | all correct and curriculum-aligned; explanations match answers; Ghanaian context present |
-| Merge PR #2 | `git merge --no-ff origin/manus/add-180-questions-546-725` | clean merge (commit `40e155d`), 3,241 insertions in `scripts/questions.json`, no conflicts |
+| Content sample review | 12 random questions read | all correct & curriculum-aligned; explanations match answers; Ghanaian context present |
+| Merge PR #2 | `git merge --no-ff origin/manus/add-180-questions-546-725` | clean 'ort' merge (commit `40e155d`), 3,241 insertions in `scripts/questions.json`, no conflicts |
 | Pre-import backup (mandatory) | `cp trivia.db trivia.db.bak_20261110_110311_pre_pr2` + `md5sum` | identical hashes `510732c34ee9893b65723a218d121bb9` |
-| Import into live DB | `python3 scripts/import_pr2_180.py` | before 7,710, added 180, skipped 0, after 7,890; all 180 verified present; distribution B4–B9 ×30, Math/Science/Computing ×60 |
-| Post-import spot-check | direct row query (id 36948846) | options mapped in order, `answer_index` 0 = "7,402", explanation intact, `is_active`=1, `question_type`='mcq' |
-| New bank totals | DB queries | 7,890 questions: mcq 7,816 + image_mcq 74; Math 3,395, Science 1,415, Computing 724; B4 559, B5 586, B6 595, B7 900, B8 574, B9 644 |
+| Import into live DB | `python3 scripts/import_pr2_180.py` | before 7,710 → added 180, skipped 0 → after **7,890**; all 180 verified present; distribution B4–B9 ×30, Math/Science/Computing ×60 |
+| Post-import spot-check | direct row query (id 36948846) | options mapped in order, `answer_index` 0 = "7,402" ✓, explanation intact, `is_active`=1, `question_type`='mcq' |
+| New bank totals | DB queries | **7,890 questions** — mcq 7,816 + image_mcq 74; Math 3,395 · Science 1,415 · Computing 724; B4 559 · B5 586 · B6 595 · B7 900 · B8 574 · B9 644 |
 
-Note: app-level tests, meaning the backend serving the new questions, were not run. No runtime environment exists yet (M1 deferred by owner), so this was DB-level verification only. Run `smoke-auth.mjs` and a quiz-pack spot check when M1 environment setup is authorized.
+> Note: app-level tests (backend serving the new questions) were **not** run —
+> no runtime environment exists yet (M1 deferred by owner). DB-level
+> verification only. Run `smoke-auth.mjs` + a quiz-pack spot check when M1
+> environment setup is authorized.
 
-## 2026-11-10: First GitHub push, first CI run, CI repair
+## 2026-11-10 — First GitHub push, first CI run, CI repair
 
 | Check | Command / method | Result |
 |---|---|---|
 | Push 9 local commits to GitHub | `git push origin main` (after pre-flight: ahead 9 / behind 0, no `.env`/DB files in diff) | fast-forward `9077758..e0366a9`; local `main` = `origin/main` |
-| PR #2 state on GitHub | PR page check | auto-marked Merged (closed) once `40e155d` landed, so no manual close was needed |
-| CI run #1 (first-ever run of `ci.yml`) | Actions run `42805071620` on `e0366a9` | failure: `frontend` build passed; `secret-scan` failed at "Install gitleaks" (0s); `smoke` failed at "Start backend" (~41s health-poll timeout) |
-| gitleaks asset name | GitHub release API for v8.18.0 | no `linux_amd64` asset exists, so the download 404s; the actual asset is `linux_x64` |
-| smoke root cause | code read: `seed_admin.py` plus the `ci.yml` env block | `seed_super_admin()` calls `sys.exit(1)` when `ADMIN_PASSWORD` is unset. The job set only `DATABASE_URL` and `JWT_SECRET`, so the backend exited at startup and the health poll exhausted its 40×1s |
-| Local gitleaks full-history scan | `/tmp/opencode/gitleaks detect --source . -v` (binary sha256 `6e19050a…` verified against official checksums; v8.18.0) | 52 commits scanned, no leaks found, exit 0. The pushed history contains no gitleaks-detectable secrets |
-| Shallow-checkout scan coverage | depth-1 clone plus the same gitleaks command | only 1 commit scanned, so CI needs `fetch-depth: 0` (now added) or the gate covers just the latest commit |
-| Fly Deploy run #1 (first-ever run) | Actions run `42805071750` | failed after 14s because the `FLY_API_TOKEN` repo secret was never configured. Nothing was deployed; it failed at auth, before deploy |
+| PR #2 state on GitHub | PR page check | auto-marked **Merged** (closed) once `40e155d` landed — no manual close needed |
+| CI run #1 (first-ever run of `ci.yml`) | Actions run `42805071620` on `e0366a9` | **failure** — `frontend` ✅ build; `secret-scan` ❌ at "Install gitleaks" (0s); `smoke` ❌ at "Start backend" (~41s health-poll timeout) |
+| gitleaks asset name | GitHub release API for v8.18.0 | no `linux_amd64` asset exists → download 404; actual asset is `linux_x64` |
+| smoke root cause | code read: `seed_admin.py` + `ci.yml` env block | `seed_super_admin()` calls `sys.exit(1)` when `ADMIN_PASSWORD` unset; job set only `DATABASE_URL` + `JWT_SECRET` → backend exited at startup, health poll exhausted its 40×1s |
+| Local gitleaks full-history scan | `/tmp/opencode/gitleaks detect --source . -v` (binary sha256 `6e19050a…` verified against official checksums; v8.18.0) | **52 commits scanned, no leaks found**, exit 0 — pushed history contains no gitleaks-detectable secrets |
+| Shallow-checkout scan coverage | depth-1 clone + same gitleaks command | only **1 commit** scanned → CI checkout needs `fetch-depth: 0` (added) or the gate covers just the latest commit |
+| Fly Deploy run #1 (first-ever run) | Actions run `42805071750` | failed after 14s — `FLY_API_TOKEN` repo secret never configured; **nothing was deployed** (failed at auth, pre-deploy) |
 | Workflow YAML validity after edits | `python3 -c "yaml.safe_load(…)"` | both `ci.yml` and `fly-deploy.yml` valid |
-| CI run #2 (fix commits `b2dd269` + `a3a32b2`) | Actions run `42805908080` | success in 32s, all 3 jobs green: frontend build, smoke (backend started with a throwaway `ADMIN_PASSWORD`, all smoke checks passed), secret-scan (gitleaks installed and full scan clean) |
-| Fly Deploy gate effective | Actions API: runs of `fly-deploy.yml` | push of `a3a32b2` triggered no deploy run, because the workflow is now manual-only (`workflow_dispatch`) |
+| CI run #2 (fix commits `b2dd269` + `a3a32b2`) | Actions run `42805908080` | **success** in 32s — all 3 jobs green: frontend build ✅; smoke ✅ (backend started with throwaway `ADMIN_PASSWORD`, all smoke checks passed); secret-scan ✅ (gitleaks installed + full scan clean) |
+| Fly Deploy gate effective | Actions API: runs of `fly-deploy.yml` | push of `a3a32b2` triggered **no** deploy run (workflow is now manual-only, `workflow_dispatch`) |
 
-Fixes shipped as `b2dd269` (ci.yml: `linux_x64` asset name, `fetch-depth: 0`, throwaway `ADMIN_PASSWORD` for the smoke job) and `a3a32b2` (fly-deploy.yml gated to `workflow_dispatch`, with hosting deferred by the owner). Both CI failures were latent workflow bugs, not regressions from the PR #2 merge. These workflows had never run before this push, and nothing reads `scripts/questions.json` at backend startup, as a code read confirmed.
+> Fixes shipped as `b2dd269` (ci.yml: `linux_x64` asset name, `fetch-depth: 0`,
+> throwaway `ADMIN_PASSWORD` for the smoke job) and `a3a32b2` (fly-deploy.yml
+> gated to `workflow_dispatch` — hosting deferred by owner). Both CI failures
+> were **latent workflow bugs, not regressions from the PR #2 merge**: these
+> workflows had never run before this push, and nothing reads
+> `scripts/questions.json` at backend startup (verified by code read).
 
-## 2026-11-10: BUG-007 history purge (owner-approved "remove password from public")
+## 2026-11-10 — BUG-007 history purge (owner-approved "remove password from public")
 
 | Check | Command / method | Result |
 |---|---|---|
-| Full-history sensitive-path scan (pre-flight) | `git log --all --name-only` filtered for db/bak/env plus large-blob listing | found 5 sensitive paths, not 1: the known Aug backup, `_backup/backend/trivia.db` (user plus 4 admin hashes, 1,701 audit rows), a `_backup/` duplicate of the Aug backup, `backend_deploy.tar.gz` (50 MB), and root `trivia.db` (empty) |
-| Tarball content inspection | `git cat-file blob` then `tar tzf` / extract | the tarball contains `backend/.env` with `JWT_SECRET` byte-identical to the live secret (md5 match) plus a copy of the Aug DB backup. It was committed 2026-10-08, and gitleaks never saw it because it is a compressed binary |
+| Full-history sensitive-path scan (pre-flight) | `git log --all --name-only` filtered for db/bak/env + large-blob listing | found 5 sensitive paths, not 1: the known Aug backup, `_backup/backend/trivia.db` (user + 4 admin hashes, 1,701 audit rows), a `_backup/` duplicate of the Aug backup, `backend_deploy.tar.gz` (50 MB), root `trivia.db` (empty) |
+| Tarball content inspection | `git cat-file blob` → `tar tzf` / extract | tarball contains `backend/.env` with `JWT_SECRET` **byte-identical to the live secret** (md5 match) + a copy of the Aug DB backup; committed 2026-10-08 — gitleaks never saw it (compressed binary) |
 | Other env files in history | `git cat-file blob` on every `.env*` blob | all templates or `VITE_API_URL`-only (public URLs); no other secrets |
-| Secret-in-text check | `git grep <JWT value> $(git rev-list --all)` | no matches, so the secret existed only inside the tarball |
-| Safety bundle | `git bundle create … --all` plus `git bundle verify` plus md5 | complete history, 85 MB, md5 `7f9f31d5e242430fe10f0f6479f553cd` (off-repo) |
-| History rewrite | `git filter-repo v2.47.0 --sensitive-data-removal --replace-refs delete-no-add --invert-paths --path ×5` | completed; 63 commits preserved; 6 branches rewritten (gh-pages kept its SHA, so the lineage stays clean) |
-| Local post-purge verification | `git log --all --oneline -- <5 paths>`; `git cat-file -e <3 blobs>` | all empty and all blobs unreachable; live `trivia.db` plus `backend/.env` untouched on disk |
-| Force-push (approved) | `git push origin --force --all` | all 5 rewritten branches landed: `main` `d0dd420`→`5d906a1`, feature/question-types-tf-image→`2d7fd7b`, flyio-new-files→`d29729a`, manus/…→`d23a339`, mascot…→`1d61b55`; gh-pages was a no-op |
-| GitHub-side verification | API `commits?path=backend/trivia.db.bak_20260819_081244` | 0 commits touch the purged path |
-| JWT rotation | new 256-bit hex in gitignored `backend/.env` (temp copy removed) | the old secret, public for about a month, is now invalid; format validated; `git status` confirms .env untracked |
-| Residue check | raw.githubusercontent at old SHAs plus API commit lookups | `refs/pull/2/head` is clean (404 on purged paths), but `refs/pull/1/head` still pins the old lineage, so the DB backup and tarball are downloadable at `8c0dd77` (HTTP 200). GitHub Support request pending (owner) |
+| Secret-in-text check | `git grep <JWT value> $(git rev-list --all)` | no matches — the secret existed only inside the tarball |
+| Safety bundle | `git bundle create … --all` + `git bundle verify` + md5 | complete history, 85 MB, md5 `7f9f31d5e242430fe10f0f6479f553cd` (off-repo) |
+| History rewrite | `git filter-repo v2.47.0 --sensitive-data-removal --replace-refs delete-no-add --invert-paths --path ×5` | completed; 63 commits preserved; 6 branches rewritten (gh-pages kept its SHA — clean lineage) |
+| Local post-purge verification | `git log --all --oneline -- <5 paths>`; `git cat-file -e <3 blobs>` | all empty / all blobs unreachable; live `trivia.db` + `backend/.env` untouched on disk |
+| Force-push (approved) | `git push origin --force --all` | all 5 rewritten branches landed (`main` `d0dd420`→`5d906a1`, feature/question-types-tf-image→`2d7fd7b`, flyio-new-files→`d29729a`, manus/…→`d23a339`, mascot…→`1d61b55`; gh-pages no-op) |
+| GitHub-side verification | API `commits?path=backend/trivia.db.bak_20260819_081244` | **0 commits** touch the purged path |
+| JWT rotation | new 256-bit hex in gitignored `backend/.env` (temp copy removed) | old secret (public ~1 month) now invalid; format validated; `git status` confirms .env untracked |
+| Residue check | raw.githubusercontent at old SHAs + API commit lookups | `refs/pull/2/head` clean (404 on purged paths); **`refs/pull/1/head` still pins old lineage — DB backup + tarball downloadable at `8c0dd77` (HTTP 200)** → GitHub Support request pending (owner) |
 
-Also this session: the Fly Deploy workflow was deleted, at the owner's direction to "delete the deployment not working". The file never worked, because `FLY_API_TOKEN` was never configured and nothing ever deployed. Hosting is deferred. Deployment configs (`Dockerfile`, `fly.toml`) were kept for M2.
+> Also this session: Fly Deploy workflow deleted (owner: "delete the
+> deployment not working") — the file never worked (FLY_API_TOKEN never
+> configured; nothing ever deployed) and hosting is deferred. Deployment
+> configs (`Dockerfile`, `fly.toml`) kept for M2.
 
-## 2026-11-10: Admin password reset and host-platform teardown (owner directives)
+## 2026-11-10 — Admin password reset + host-platform teardown (owner directives)
 
 | Check | Command / method | Result |
 |---|---|---|
-| Compromise confirmation (live vs leaked) | direct hash comparison of the live DB against both leaked DB blobs, extracted from the pre-purge bundle | all 4 live admin hashes (`admin`, `mod1`, `qm1`, `Pblack`) identical to the leaked initial-commit DB, and `mod1`/`qm1` also identical to the Aug backup, so all 4 were compromised |
-| Pre-reset backup (mandatory) | `cp trivia.db trivia.db.bak_20261110_114608_pre_admin_reset` + `md5sum` | identical `07ae3e4669ab1d7b808f88d83c1e9a22`, so the pre-reset state is preserved. The file is gitignored |
-| Password reset | sqlite UPDATE via python plus system bcrypt 4.0.1 (the pinned version), rounds=12 | 4 accounts reset to one new strong password, and `bcrypt.checkpw` was verified against the on-disk DB for all 4 |
-| Credentials stored off-repo | `/media/stephen/FILES/KwizBox-admin-credentials-20261110.txt` | written, not committed. The DB itself is gitignored |
-| Stale Fly deployment discovered | `curl https://kwizbox-still-bush-3080.fly.dev/health` | 200: a live KwizBox backend was still running, deployed 2026-11-04 with pre-relocation code and the pre-rotation JWT secret, so tokens were forgeable. No volumes, so no data was at risk |
-| Fly app destroyed (owner: "delete the host platforms not working") | `flyctl apps destroy kwizbox-still-bush-3080 --yes` (flyctl authenticated as owner) | "Destroyed app kwizbox-still-bush-3080", and the URL is dead now (curl 000). A suspended `fly-builder-*` app remains, which is harmless Fly infrastructure |
-| Host-platform artifacts removed from repo | `git rm` (76 files) | `fly.toml`, root `Dockerfile`, `backend/Dockerfile`, `.dockerignore`, `railway.toml`, root `.htaccess`, `_backup/php-backend/` (dead InfinityFree/PHP platform, its domain no longer resolves), `_backup/vercel.json`, `frontend/.env.production.bak_kwizbox`, `frontend/.env.production.lan_bak` |
-| Dead-platform URL checks | curl | infinityfree.io returns 000 (dead); fly.dev is destroyed, it was 200 before |
-| Host-platform remote branches deleted | `git push origin --delete gh-pages flyio-new-files` | both deleted, with local copies retained. gh-pages had served a stale pre-rename "KwizBoz" build through GitHub Pages |
-| Docs synced to removal | DEPLOYMENT_GUIDE, brain.md, CLAUDE.md updated | no doc still claims Fly or Railway configs exist |
+| Compromise confirmation (live vs leaked) | direct hash comparison live DB vs both leaked DB blobs (extracted from the pre-purge bundle) | ALL 4 live admin hashes (`admin`, `mod1`, `qm1`, `Pblack`) **identical to the leaked initial-commit DB**; `mod1`/`qm1` also identical to the Aug backup → all 4 compromised |
+| Pre-reset backup (mandatory) | `cp trivia.db trivia.db.bak_20261110_114608_pre_admin_reset` + `md5sum` | identical `07ae3e4669ab1d7b808f88d83c1e9a22` (pre-reset state preserved; gitignored) |
+| Password reset | sqlite UPDATE via python + system bcrypt **4.0.1** (the pinned version), rounds=12 | 4 accounts reset to one new strong password; `bcrypt.checkpw` verified against the on-disk DB for all 4 |
+| Credentials stored off-repo | `/media/stephen/FILES/KwizBox-admin-credentials-20261110.txt` | written (not committed; DB itself is gitignored) |
+| Stale Fly deployment discovered | `curl https://kwizbox-still-bush-3080.fly.dev/health` | **200 — a live KwizBox backend was still running**, deployed 2026-11-04 (pre-relocation code, pre-rotation JWT secret → forgeable tokens); no volumes (no data at risk) |
+| Fly app destroyed (owner: "delete the host platforms not working") | `flyctl apps destroy kwizbox-still-bush-3080 --yes` (flyctl authenticated as owner) | "Destroyed app kwizbox-still-bush-3080"; URL now dead (curl 000). A suspended `fly-builder-*` app remains (harmless Fly infrastructure) |
+| Host-platform artifacts removed from repo | `git rm` (76 files) | `fly.toml`, root `Dockerfile`, `backend/Dockerfile`, `.dockerignore`, `railway.toml`, root `.htaccess`, `_backup/php-backend/` (dead InfinityFree/PHP platform — its domain no longer resolves), `_backup/vercel.json`, `frontend/.env.production.bak_kwizbox`, `frontend/.env.production.lan_bak` |
+| Dead-platform URL checks | curl | infinityfree.io: 000 (dead); fly.dev: destroyed (was 200) |
+| Host-platform remote branches deleted | `git push origin --delete gh-pages flyio-new-files` | both deleted (local copies retained; gh-pages served a stale pre-rename "KwizBoz" build via GitHub Pages) |
+| Docs synced to removal | DEPLOYMENT_GUIDE, brain.md, CLAUDE.md updated | no doc still claims Fly/Railway configs exist |
 
-## Historical results (from git and brain.md evidence, not re-run today)
+## Historical results (from git/brain.md evidence — not re-run today)
 
 | Claim | Evidence | Date |
 |---|---|---|
-| Full E2E flow (guest, quiz, submit, leaderboard) verified | commit `59cae97` "Add full-app end-to-end smoke test" plus roadmap Done | 2026 (pre-relocation) |
+| Full E2E flow (guest → quiz → submit → leaderboard) verified | commit `59cae97` "Add full-app end-to-end smoke test" + roadmap Done | 2026 (pre-relocation) |
 | Mascot locomotion: traverse span, facing flips, bob amplitude measured | `measure-locomotion.mjs` (asserts in script) | 2026 |
 | Reduced-motion: mascots hold still | `verify-reduced-motion.mjs` | 2026 |
-| SQLite to Postgres migration script proven (9,276 rows, 3 bugs fixed) | roadmap Done plus `migrate_sqlite_to_pg.py` | 2026 |
-| Emulator full guest, quiz, submit flow (Android 11, TCG) | roadmap Done | 2026 |
-| CI green with smoke plus gitleaks | `.github/workflows/ci.yml` (verify the last run on GitHub before relying on it) | n/a |
+| SQLite→Postgres migration script proven (9,276 rows, 3 bugs fixed) | roadmap Done + `migrate_sqlite_to_pg.py` | 2026 |
+| Emulator full guest→quiz→submit flow (Android 11, TCG) | roadmap Done | 2026 |
+| CI green with smoke + gitleaks | `.github/workflows/ci.yml` (verify last run on GitHub before relying on it) | — |
 
-Rule for future sessions: every test run gets a row here with the exact command, the date, and the real outcome, including failures. Screenshots and logs for release milestones may be committed under `docs/05-testing/artifacts/`.
+> **Rule for future sessions:** every test run gets a row here with the exact
+> command, the date, and the real outcome (including failures). Screenshots/
+> logs for release milestones may be committed under `docs/05-testing/artifacts/`.
 
-## 2026-11-11: Environment repair, concurrent-agent audit, early e2e findings
-
-| Check | Command | Result |
-|---|---|---|
-| Dev env rebuilt (after a concurrent agent deleted venv/node_modules) | `backend/venv/bin/pip install -r requirements.txt` | OK, with fastapi 0.115.0 and the bcrypt 4.0.1 pin honored |
-| Backend started | `ADMIN_PASSWORD=<throwaway> ./venv/bin/python -m uvicorn src.main:app --host 0.0.0.0 --port 8001` | UP on 8001, and `/health` returned `{"status":"ok","service":"KwizBox"}`. Docs record "kwizbox", a case mismatch that is cosmetic |
-| DB backup before e2e | `cp trivia.db trivia.db.bak_20261111_091514_pre_e2e`, then md5 | md5 `c22ca0788cae366550f7ab3fbbb54952`, matching the live DB: 3,489,792 bytes, 7,890 questions, 4 admin accounts verified present |
-| Backend pytest | `ADMIN_PASSWORD=<throwaway> ./venv/bin/python -m pytest tests/ -q` | 4/4 FAILED. `/quiz/pack` and `/quiz/submit` return 401 "Not authenticated" to cookie-less callers, and a live curl confirms submit 401. One response-shape mismatch (`KeyError: 'correct'`). The tests also need `pytest` and `httpx` installed manually, because they are absent from requirements.txt. This is a probable link to the 2026-11-10 guest-form submit bug, BUG-009. Full e2e paused at the owner's request |
-| Concurrent agent (Hermes) audit | `~/.hermes/logs/process-results/*.json`, `git status`, `stat` | Purge ran 08:52–08:57 (284 tracked files in 4 batches: venv/node_modules/DB backups, then `_backup models scripts`, then root docs, then `.agents .hermes .vite`). It re-executed 09:01–09:21 after restore. It deleted both DB safety backups plus the untracked `INITIALIZATION_REPORT.md` and 5 `frontend/debug-*.mjs`, and broke host system-Python fastapi by stamping user-site files at 09:09:23. The working tree was restored to `89cbee7` twice via `git restore .`, recovering all 281–284 tracked deletions, and it committed nothing |
-| System Python integrity | `/usr/bin/python3 -c "import fastapi"` | BROKEN: `ImportError: cannot import name 'PYDANTIC_V2'` from `~/.local/lib/python3.12/site-packages` (BUG-008). The repo venv was unaffected |
-| Protected-files verification | `for f in README.md AGENTS.md … scripts/questions.json models/README.md _backup/preview …` | all OK after the second restore |
-
-## 2026-11-11: Engagement upgrade session (owner approved all 6), Group A challenge-flow fix
-
-The owner approved all six engagement upgrades. A pre-flight DB backup was taken before any backend change, with md5 verified. The Playwright browser was still unavailable because of a version mismatch (BUG-012), so verification was live-server curl chains plus `npm run build` plus synthetic unit checks.
+## 2026-11-11 — Environment repair, concurrent-agent audit, early e2e findings
 
 | Check | Command | Result |
 |---|---|---|
-| DB backup before engagement work | `cp backend/trivia.db backend/trivia.db.bak_20261111_115214_pre_engagement`, then `md5sum` both | md5 `445abb45c02fbf8b511ff6971efddf5b`, matching the live DB at 3,489,792 bytes |
-| Frontend production build (all Group A client edits) | `npm run build` (frontend/) | OK: 1058 modules, built in 19.77 s, with the pre-existing >500 kB chunk warning unchanged |
+| Dev env rebuilt (after concurrent agent deleted venv/node_modules) | `backend/venv/bin/pip install -r requirements.txt` | OK — fastapi 0.115.0, **bcrypt 4.0.1 pin honored** |
+| Backend started | `ADMIN_PASSWORD=<throwaway> ./venv/bin/python -m uvicorn src.main:app --host 0.0.0.0 --port 8001` | UP on 8001; `/health` → `{"status":"ok","service":"KwizBox"}` (docs record `"kwizbox"` — case mismatch, cosmetic) |
+| DB backup before e2e | `cp trivia.db → trivia.db.bak_20261111_091514_pre_e2e`; md5 | md5 `c22ca0788cae366550f7ab3fbbb54952` (matches live DB; 3,489,792 bytes; 7,890 questions, 4 admin accounts verified present) |
+| Backend pytest | `ADMIN_PASSWORD=<throwaway> ./venv/bin/python -m pytest tests/ -q` | **4/4 FAILED** — `/quiz/pack` and `/quiz/submit` return **401 "Not authenticated"** to cookie-less callers (live curl confirms submit 401); one response-shape mismatch (`KeyError: 'correct'`); tests also need `pytest`+`httpx` installed manually (absent from requirements.txt). Probable link to the 2026-11-10 guest-form submit bug → BUG-009. Full e2e paused at owner request |
+| Concurrent agent (Hermes) audit | `~/.hermes/logs/process-results/*.json`, `git status`, `stat` | Purge 08:52–08:57 (284 tracked files in 4 batches: venv/node_modules/DB backups → `_backup models scripts` → root docs → `.agents .hermes .vite`); **re-executed 09:01–09:21 after restore**; deleted both DB safety backups + untracked `INITIALIZATION_REPORT.md` + 5 `frontend/debug-*.mjs`; broke host system-Python fastapi (user-site files stamped 09:09:23). Working tree restored to `89cbee7` **twice** via `git restore .` (all 281–284 tracked deletions recovered; nothing committed by it) |
+| System Python integrity | `/usr/bin/python3 -c "import fastapi"` | **BROKEN** — `ImportError: cannot import name 'PYDANTIC_V2'` from `~/.local/lib/python3.12/site-packages` (BUG-008). Repo venv unaffected. |
+| Protected-files verification | `for f in README.md AGENTS.md … scripts/questions.json models/README.md _backup/preview …` | All OK after second restore |
+
+## 2026-11-11 — Engagement upgrade session (owner approved all 6): Group A challenge-flow fix
+
+Context: owner approved all six engagement upgrades. Pre-flight DB backup taken before any
+backend change (md5 verified). Playwright browser still unavailable (version mismatch —
+BUG-012), so verification = live-server curl chains + `npm run build` + synthetic unit checks.
+
+| Check | Command | Result |
+|---|---|---|
+| DB backup before engagement work | `cp backend/trivia.db backend/trivia.db.bak_20261111_115214_pre_engagement`; `md5sum` both | md5 `445abb45c02fbf8b511ff6971efddf5b` — **matches live DB** (3,489,792 bytes) |
+| Frontend production build (all Group A client edits) | `npm run build` (frontend/) | **OK** — 1058 modules, built in 19.77 s (pre-existing >500 kB chunk warning, unchanged) |
 | Backend imports with Group A edits | `venv/bin/python -c "import src.main"` | OK |
-| Challenge chain e2e, pack determinism | curl: `POST /auth/register` ×2 users, `POST /quiz/challenge/create` (B4/Science, code `73MSSD`), `GET /quiz/challenge/{code}/questions` as both users | both players get the same 12 question IDs in the same order, with no `answer_index` leak in the payload; 12 questions returned |
-| Challenge chain e2e, server-authoritative grading and duplicate guard | curl: `/quiz/check` per question (client flow), `POST /quiz/challenge/73MSSD/submit` ×2 players, resubmit | B scored 12/12 for 150 points (session 480); A scored 7/12 for 95 points (session 481); a second submit by the same player returned HTTP 409; `GET /compare` ranks both, 150 over 95 |
-| Challenge completion flip (autoflush bug fix) | curl chain on fresh code `746MAV` after the `db.flush()` fix; DB inspected with `python3 -c "import sqlite3 …"` | before the fix, 2 players completed but `challenges.status` stayed `open`, because the pending `existing_cs.status` was invisible to the count query with `autoflush=False`. After the fix, a second submit flips the status to `completed` in the DB and in `/compare` |
-| Challenge T/F option packing | synthetic `Question(question_type='true_false', option_c='', option_d='')` through `q_to_public_dict` | returns `['True','False']`, 2 options, matching `/quiz/pack` packing; mcq returns 4 options. The live DB has 0 T/F rows (BUG-004), so this was verified synthetically |
-| Backend pytest regression check | `git stash`, then `pytest tests/ -q`, then `git stash pop` | 4 errors both with and without the changes (TestClient lifespan `CancelledError`, environment-level), pre-existing and not caused by Group A. `pytest` and `httpx` were installed into the venv for this check only; requirements.txt was untouched |
-| System Python (BUG-008 recheck) | `/usr/bin/python3 -c "import fastapi, pydantic"` | OK now: fastapi 0.162.4 and pydantic 2.9.2 import cleanly. The broken user-site install was repaired by the concurrent session, so BUG-008 is marked Resolved |
-| Test-users cleanup | admin status endpoint | Two `e2e-chal-a/b-*` users and 4 quiz sessions (480–483) were left in the dev DB. This is dev-only data and harmless; the admin users screen can delete them if the owner wants them gone |
+| Challenge chain e2e — pack determinism | curl: `POST /auth/register` ×2 users, `POST /quiz/challenge/create` (B4/Science → code `73MSSD`), `GET /quiz/challenge/{code}/questions` as both users | Both players get the **same 12 question IDs in the same order**; no `answer_index` leak in payload; 12 questions returned |
+| Challenge chain e2e — server-authoritative grading + duplicate guard | curl: `/quiz/check` per question (client flow), `POST /quiz/challenge/73MSSD/submit` ×2 players, resubmit | B: 12/12 correct → **150 pts** (session 480); A: 7/12 → **95 pts** (session 481); second submit by same player → **HTTP 409**; `GET /compare` ranks both (150 > 95) |
+| Challenge completion flip (autoflush bug fix) | curl chain on fresh code `746MAV` after `db.flush()` fix; DB inspected via `python3 -c "import sqlite3 …"` | Before fix: 2 players completed but `challenges.status` stayed `open` (pending `existing_cs.status` invisible to the count query — `autoflush=False`). After fix: second submit flips status → **`completed`** in DB and `/compare` |
+| Challenge T/F option packing | synthetic `Question(question_type='true_false', option_c='', option_d='')` through `q_to_public_dict` | `['True','False']` (2 options) — matches `/quiz/pack` packing; mcq → 4 options. Live DB has 0 T/F rows (BUG-004), so verified synthetically |
+| Backend pytest regression check | `git stash` → `pytest tests/ -q` → `git stash pop` | **4 errors both with and without my changes** (TestClient lifespan `CancelledError`, environment-level) — pre-existing, not caused by Group A. `pytest`+`httpx` were installed into the venv for this check only (requirements.txt untouched) |
+| System Python (BUG-008 recheck) | `/usr/bin/python3 -c "import fastapi, pydantic"` | **OK now** — fastapi 0.162.4 / pydantic 2.9.2 imports clean (the broken user-site install was repaired by the concurrent session; BUG-008 marked Resolved) |
+| Test-users cleanup | admin status endpoint | Two `e2e-chal-a/b-*` users + 4 quiz sessions (480–483) left in dev DB — dev-only data, harmless; delete via admin users screen if the owner wants them gone |
 
-## 2026-11-12: Full end-to-end test pass (owner request: "test the app end to end")
+## 2026-11-12 — Full end-to-end test pass (owner request: "test the app end to end")
 
-Group B (XP, levels, leagues, streak calendar, school leaderboard, avatar fix) was code-complete but unverified in a browser. Playwright was unblocked by installing the matching headless-shell build. Dev API access moved to the same-origin Vite proxy (`VITE_API_URL=` empty), because Chrome drops the cross-site `Secure` cookie between `localhost:5174` and `127.0.0.1:8001`, which made the app appear to register but leave it with no session.
+Context: Group B (XP/levels/leagues, streak calendar, school leaderboard, avatar fix) was
+code-complete but unverified in a browser. Playwright was unblocked by installing the
+matching headless-shell build. Dev API access moved to the **same-origin Vite proxy**
+(`VITE_API_URL=` empty) because Chrome drops the cross-site `Secure` cookie between
+`localhost:5174` and `127.0.0.1:8001` — the app appeared to register but had no session.
 
 | Check | Command | Result |
 |---|---|---|
-| Backend test suite | `backend/venv/bin/python -m pytest tests/ -q` | 4 passed (5 warnings). BUG-009 regression coverage is now green |
-| Frontend production build | `npm run build` (frontend/) | OK, 1,371.13 kB JS and 38.91 kB CSS, with only the pre-existing >500 kB chunk warning |
-| Route smoke, all pages render with no fatal errors | `node tests/route-smoke.mjs http://localhost:5174` | 13/13 routes: landing, chooser, play, challenge, quiz, summary, leaderboard, profile, settings, admin, and 3 policy pages |
-| UI journey, register through play to summary | `node tests/e2e-register.mjs http://localhost:5174` | 15/15 PASS: sign-up with class, age and sex, `/auth/me` cookie session, 9 questions answered, summary rendered |
-| UI journey, guest | `node tests/e2e-guest.mjs http://localhost:5174` | 5/5 PASS: guest session, age and gender persisted, `is_guest` |
-| UI journey, engagement surfaces | `node tests/e2e-engagement.mjs http://localhost:5174` | 18/18 PASS: Best-streak card plus day-streak chip; Profile XP bar at `20 / 100 pts → Level 2`; Bronze league chip; 56-cell streak calendar with today lit; new badges listed; avatar PATCH 200 with `skin=deep` persisted and selected after reload; 5 leaderboard tabs; Schools board rows; 0 page errors |
-| API end-to-end | `KWIZBOX_ADMIN_USERNAME=Pblack KWIZBOX_ADMIN_PASSWORD=… node tests/full-e2e.mjs` | 37/37 PASS: register and login cookies (HttpOnly, Secure, SameSite=Strict), `/auth/me`, guest, anonymous 401 guard, 7 security headers, register rate-limit 429, quiz pack and check, admin token with good and bad credentials, and a full challenge create, questions, submit and compare |
-| Dev-cookie origin fix | `curl -X POST http://localhost:5174/auth/register` | 200 through the Vite proxy with `Set-Cookie: ***; HttpOnly; SameSite=strict; Secure`, so the session is stored first-party and the browser `/auth/me` returns 200 |
-| New bug found during the pass | Playwright page-error capture | BUG-013: `/profile` crashed with "Rendered more hooks than during the previous render" because `useState` calls sat below the `if (!user) return` early exit. The fix hoisted avatar state above the return and synced it from `user.avatar`. The engagement suite was re-run at 18/18 |
-| Suite re-run after the fix | route-smoke plus all 4 UI/API suites plus build plus pytest | all green, as recorded above |
+| Backend test suite | `backend/venv/bin/python -m pytest tests/ -q` | **4 passed** (5 warnings) — BUG-009 regression coverage now green |
+| Frontend production build | `npm run build` (frontend/) | **OK**, 1,371.13 kB JS / 38.91 kB CSS (pre-existing >500 kB chunk warning only) |
+| Route smoke — all pages render, no fatal errors | `node tests/route-smoke.mjs http://localhost:5174` | **13/13 routes** (landing, chooser, play, challenge, quiz, summary, leaderboard, profile, settings, admin, 3 policy pages) |
+| UI journey — register → play → summary | `node tests/e2e-register.mjs http://localhost:5174` | **15/15 PASS** — sign-up with class/age/sex, `/auth/me` cookie session, 9 questions answered, summary rendered |
+| UI journey — guest | `node tests/e2e-guest.mjs http://localhost:5174` | **5/5 PASS** — guest session, age/gender persisted, `is_guest` |
+| UI journey — engagement surfaces | `node tests/e2e-engagement.mjs http://localhost:5174` | **18/18 PASS** — Best-streak card + day-streak chip; Profile XP bar (`20 / 100 pts → Level 2`), Bronze league chip, 56-cell streak calendar with today lit; new badges listed; avatar PATCH 200 + persisted `skin=deep` + selected after reload; 5 leaderboard tabs; Schools board rows; **0 page errors** |
+| API end-to-end | `KWIZBOX_ADMIN_USERNAME=Pblack KWIZBOX_ADMIN_PASSWORD=… node tests/full-e2e.mjs` | **37/37 PASS** — register/login cookies (HttpOnly/Secure/SameSite=Strict), `/auth/me`, guest, anonymous 401 guard, 7 security headers, register rate-limit 429, quiz pack/check, admin token (good + bad creds), full challenge create→questions→submit→compare |
+| Dev-cookie origin fix | `curl -X POST http://localhost:5174/auth/register` | 200 through the Vite proxy with `Set-Cookie: kwizbox_access=…; HttpOnly; SameSite=strict; Secure` — session stored first-party, browser `/auth/me` 200 |
+| New bug found during the pass | Playwright page-error capture | **BUG-013**: `/profile` crashed with *"Rendered more hooks than during the previous render"* — `useState` calls sat below the `if (!user) return` early exit. Fixed by hoisting avatar state above the return and syncing it from `user.avatar`; re-ran the engagement suite 18/18 |
+| Suite re-run after the fix | route-smoke + all 4 UI/API suites + build + pytest | All green as recorded above |
 
 Notes:
+- Admin credentials are no longer hardcoded in `full-e2e.mjs`; supply `KWIZBOX_ADMIN_USERNAME` / `KWIZBOX_ADMIN_PASSWORD`. The dev DB's `admin` account has an older local password, so the run used the `Pblack` super-admin account from the 2026-11-10 reset.
+- Rate-limited suites need a ~60 s quiet window before re-running (register 10/min, admin token 5/min).
+- Test users created this session: `e2e_mwdo…`, `e2e_eng_…`, `dbg…`, `proxytest_…` in the dev DB (harmless; dev-only).
 
-- Admin credentials are no longer hardcoded in `full-e2e.mjs`. Supply `KWIZBOX_ADMIN_USERNAME` and `KWIZBOX_ADMIN_PASSWORD`. The dev DB's `admin` account has an older local password, so the run used the `Pblack` super-admin account from the 2026-11-10 reset.
-- Rate-limited suites need a quiet window of about 60 s before re-running, because the register limit is 10/min and the admin token limit is 5/min.
-- Test users created this session were `e2e_mwdo…`, `e2e_eng_…`, `dbg…` and `proxytest_…` in the dev DB. They are harmless and dev-only.
+## 2026-11-12 — Engagement Group C: mascot animation/style/gender + PNG share card
 
-## 2026-11-12: Engagement Group C, mascot animation, style and gender plus the PNG share card
-
-The GLB clips were inspected directly before coding. The exports name clips `idle_youth_Mascot_Rig`, `celebrate_shs_Mascot_Rig`, and so on, while only `walk` is bare. That explains why every non-walking 3D mascot was T-posed (BUG-015).
-
-| Check | Command | Result |
-|---|---|---|
-| Clip-name resolver unit checks | `node tests/verify-mascot-clips.mjs` | 9/9 PASS: exact `walk`, suffix `idle`, `celebrate` and `encourage`, the `Armature\|idle` style, case-insensitivity, and null/empty safety |
-| GLB clip inventory | GLB JSON-chunk parse | `walk`; `idle_*_Mascot_Rig`; `celebrate_*`; `encourage_*`; and `blink_*` in all four models, youth and shs, male and female |
-| Group C browser e2e | `node tests/e2e-mascot-share.mjs http://localhost:5174` | 18/18 PASS: 3D resolves `idle_youth_Mascot_Rig`; the 2D toggle unmounts canvases and persists `kwiz_mascot_style=2d` across reload; switching back to 3D works; a gender PATCH returns 200 with server `female`, and reload uses `data-model="female"`; the Summary walking clip is `walk`; Save PNG downloads `kwizbox-<nick>-2026-11-12.png`, 658,479 bytes, a valid PNG signature, 1080×1350; Share Image falls back to download where File Share is unsupported; 0 page errors |
-| Summary refresh fallback (new bug BUG-014) | browser repro plus rerun | After seeding `kwizbox_last_result` and opening `/summary`, the page previously rendered "No results to show." because the component called `setTriedStorage()` during render, which discarded the tree, and its effects sat below the early return. The fix uses a lazy `useState` read plus unconditional effects. The page now renders, and the PNG test above passes |
-| Regression, engagement UI | `node tests/e2e-engagement.mjs` | 18/18 PASS |
-| Regression, routes | `node tests/route-smoke.mjs` | 13/13 PASS |
-| Regression, register journey | `node tests/e2e-register.mjs` | 15/15 PASS |
-| Regression, backend | `./venv/bin/python -m pytest tests/ -q` | 4 passed |
-| Production build | `npm run build` | OK, with the same pre-existing chunk warning |
-
-## 2026-11-12: Engagement Group D, live duel room with a display-only WebSocket
-
-A duel reuses the existing challenge code and the deterministic question pack. The new `/ws/duel/{code}` relay carries presence, progress and finish only. Scores remain server-authoritative through `/quiz/challenge/{code}/submit`, as `docs/adr/0002-live-duel-relay.md` describes.
+Context: the GLB clips were inspected directly before coding — the exports name
+clips `idle_youth_Mascot_Rig`, `celebrate_shs_Mascot_Rig`, … while only `walk`
+is bare — confirming why every non-walking 3D mascot T-posed (BUG-015).
 
 | Check | Command | Result |
 |---|---|---|
-| Duel relay backend tests | `./venv/bin/python -m pytest tests/test_duel_ws.py -q` | 3/3 PASS: two clients share presence; progress and finished are relayed to the rival only; numeric fields are clamped; a late `progress` cannot un-finish a player; the `joined` snapshot includes peers' last progress; `<script> Ada` sanitises to `script Ada`; an invalid room code closes with 1008 |
-| Full backend suite | `./venv/bin/python -m pytest tests/ -q` | 7 passed (4 existing plus 3 duel) |
-| Two-player browser e2e | `node tests/e2e-duel.mjs http://localhost:5174` | 13/13 PASS: two isolated contexts register; the creator makes code `39EJQE`; the creator lobby goes live and waits; the joiner sees the creator; the creator sees the joiner arrive; 2 lobby avatars; both enter the quiz and see each other in `.duel-strip`; the rival advance reads `1/12`; after the joiner answers all 12 and reaches Summary, the creator sees the finish banner reading `Finished · 8/12`; 0 page errors |
-| Dev transport | Vite proxy `/ws` to `ws://127.0.0.1:8001` with `ws: true` | the handshake is same-origin, so the HttpOnly `kwizbox_access` cookie authenticates the room, and the nickname comes from the account rather than the query string |
-| New bug found (BUG-016) | browser repro | the creator page showed "Not signed in" despite a valid cookie session, because `Challenge.jsx` still checked the now-always-null `token` state. The guard was removed, and the creator flow is green in the e2e above |
-| Regression, engagement UI | `node tests/e2e-engagement.mjs` | 18/18 PASS |
-| Regression, mascot and share UI | `node tests/e2e-mascot-share.mjs` | 18/18 PASS |
-| Regression, routes | `node tests/route-smoke.mjs` | 13/13 PASS |
-| Regression, register journey | `node tests/e2e-register.mjs` | 15/15 PASS, exit 0 |
-| Production build | `npm run build` | OK, with the same pre-existing >500 kB chunk warning |
+| Clip-name resolver unit checks | `node tests/verify-mascot-clips.mjs` | **9/9 PASS** — exact `walk`, suffix `idle`/`celebrate`/`encourage`, `Armature|idle` style, case-insensitivity, null/empty safety |
+| GLB clip inventory | GLB JSON-chunk parse | `walk`; `idle_*_Mascot_Rig`; `celebrate_*`; `encourage_*`; `blink_*` in all four models (youth/shs × male/female) |
+| Group C browser e2e | `node tests/e2e-mascot-share.mjs http://localhost:5174` | **18/18 PASS** — 3D resolves `idle_youth_Mascot_Rig`; 2D toggle unmounts canvases, persists `kwiz_mascot_style=2d` across reload; back to 3D; gender PATCH 200 + server `female` + reload uses `data-model="female"`; Summary walking clip = `walk`; **Save PNG** downloads `kwizbox-<nick>-2026-11-12.png`, 658,479 bytes, signature PNG, **1080×1350**; **Share Image** falls back to download where File Share is unsupported; 0 page errors |
+| Summary refresh fallback (new bug BUG-014) | browser repro + rerun | Seeded `kwizbox_last_result` then opened `/summary`: previously rendered “No results to show.” because the component called `setTriedStorage()` during render (tree discarded) and its effects sat below the early return. Fixed with a lazy `useState` read + unconditional effects. Now renders and the PNG test above passes |
+| Regression — engagement UI | `node tests/e2e-engagement.mjs` | **18/18 PASS** |
+| Regression — routes | `node tests/route-smoke.mjs` | **13/13 PASS** |
+| Regression — register journey | `node tests/e2e-register.mjs` | **15/15 PASS** |
+| Regression — backend | `./venv/bin/python -m pytest tests/ -q` | **4 passed** |
+| Production build | `npm run build` | **OK** (same pre-existing chunk warning) |
+
+
+
+## 2026-11-12 — Engagement Group D: live duel room (display-only WebSocket)
+
+Context: a duel reuses the existing challenge code and deterministic question
+pack. The new `/ws/duel/{code}` relay carries presence/progress/finish only;
+scores remain server-authoritative via `/quiz/challenge/{code}/submit` (see
+`docs/adr/0002-live-duel-relay.md`).
+
+| Check | Command | Result |
+|---|---|---|
+| Duel relay backend tests | `./venv/bin/python -m pytest tests/test_duel_ws.py -q` | **3/3 PASS** — two clients share presence; progress/finished relayed to the rival only; numeric fields clamped; a late `progress` cannot un-finish a player; `joined` snapshot includes peers' last progress; `<script> Ada` sanitises to `script Ada`; invalid room code closes with 1008 |
+| Full backend suite | `./venv/bin/python -m pytest tests/ -q` | **7 passed** (4 existing + 3 duel) |
+| Two-player browser e2e | `node tests/e2e-duel.mjs http://localhost:5174` | **13/13 PASS** — two isolated contexts register; creator makes code `39EJQE`; creator lobby goes live and waits; joiner sees creator; creator sees joiner arrive; 2 lobby avatars; both enter the quiz and see each other in `.duel-strip`; rival advance reads `1/12`; after the joiner answers all 12 and reaches Summary the creator sees `🏁 … Finished · 8/12`; **0 page errors** |
+| Dev transport | Vite proxy `/ws → ws://127.0.0.1:8001` (`ws: true`) | Handshake is same-origin so the HttpOnly `kwizbox_access` cookie authenticates the room; nickname comes from the account, not the query string |
+| New bug found (BUG-016) | browser repro | Creator page showed **“Not signed in”** despite a valid cookie session: `Challenge.jsx` still checked the now-always-null `token` state. Guard removed; creator flow green in the e2e above |
+| Regression — engagement UI | `node tests/e2e-engagement.mjs` | **18/18 PASS** |
+| Regression — mascot/share UI | `node tests/e2e-mascot-share.mjs` | **18/18 PASS** |
+| Regression — routes | `node tests/route-smoke.mjs` | **13/13 PASS** |
+| Regression — register journey | `node tests/e2e-register.mjs` | **15/15 PASS**, exit 0 |
+| Production build | `npm run build` | **OK** (same pre-existing >500 kB chunk warning) |
 
 Notes:
+- Restart the backend after deploying: the relay lives in process memory and is
+  registered in `main.py`. Restart Vite after editing `vite.config.js` so the
+  `/ws` proxy is active.
+- Rooms are single-worker by design; a multi-worker deployment would need a
+  shared pub/sub layer (documented in the ADR).
+- Test users from this pass: `e2e_duel_a_…`, `e2e_duel_b_…`, `dbg_duel_…`
+  (dev-only, harmless).
 
-- Restart the backend after deploying. The relay lives in process memory and is registered in `main.py`. Restart Vite after editing `vite.config.js` so the `/ws` proxy is active.
-- Rooms are single-worker by design. A multi-worker deployment would need a shared pub/sub layer, as documented in the ADR.
-- Test users from this pass were `e2e_duel_a_…`, `e2e_duel_b_…` and `dbg_duel_…`. They are dev-only and harmless.
+## 2026-11-13 — Restore `models/` + `scripts/` and documentation sync
 
-## 2026-11-13: Restore `models/` and `scripts/` and documentation sync
-
-The owner decided to restore the two documented source libraries from before `e013937`, while leaving the unrelated `.agents/skills` deletions deleted.
+Owner decision: restore the two documented source libraries from before
+`e013937` (the unrelated `.agents/skills` deletions stay deleted).
 
 | Check | Command | Result |
 |---|---|---|
-| Restored file count | `git checkout e013937^ -- models scripts` | 70 files (26 MB of models plus 2.4 MB of scripts), staged as additions, with no other paths touched |
-| Manifest integrity | `models/README.md` verification one-liner | 26/26 assets OK, after recording the committed md5 and bytes for the four masters and preserving the export checksums as `source_md5` and `source_bytes` |
-| Runtime copy parity | `cmp models/models/<slug>.glb frontend/public/assets/mascots-v2/animated/<shipped>` | 4/4 identical (`shs_male`, `shs_female`, `youth_male`, `youth_female`) |
-| Docs reference check | grep for `models/`, `scripts/`, `VITE_API_URL`, `localStorage` auth and the Fly URL | all restored paths resolve. Dev guides now describe cookie auth and the same-origin proxy. Only the known `.env.production` Fly URL remains, flagged for M3/M4 |
-| Code impact | none, assets and docs only | no backend or frontend source changed, so the earlier Group A–D results remain valid |
+| Restored file count | `git checkout e013937^ -- models scripts` | **70 files** (26 MB models + 2.4 MB scripts), staged as additions; no other paths touched |
+| Manifest integrity | `models/README.md` verification one-liner | **26/26 assets OK** — after recording the committed md5/bytes for the four masters and preserving the export checksums as `source_md5`/`source_bytes` |
+| Runtime copy parity | `cmp models/models/<slug>.glb frontend/public/assets/mascots-v2/animated/<shipped>` | **4/4 identical** (`shs_male`, `shs_female`, `youth_male`, `youth_female`) |
+| Docs reference check | grep for `models/`, `scripts/`, `VITE_API_URL`, `localStorage` auth, Fly URL | All restored paths resolve; dev guides now describe cookie auth + same-origin proxy; only the known `.env.production` Fly URL remains, flagged for M3/M4 |
+| Code impact | none — assets/docs only | No backend/frontend source changed; earlier Group A–D test results remain valid |
 
 Notes:
+- `scripts/seed.py` was never at the repo root; it lives at `backend/scripts/seed.py`
+  and resolves `../scripts/questions.json`, which is back.
+- `frontend/.env.production` still points at the retired Fly URL; replacing it
+  requires an approved production backend URL.
 
-- `scripts/seed.py` was never at the repo root. It lives at `backend/scripts/seed.py` and resolves `../scripts/questions.json`, which is back.
-- `frontend/.env.production` still points at the retired Fly URL. Replacing it requires an approved production backend URL.
-
-### Follow-up: hardcoded admin password scrub (BUG-017)
+### Follow-up — hardcoded admin password scrub (BUG-017)
 
 | Check | Command | Result |
 |---|---|---|
-| Hardcoded password gone | `grep -rn "Admin@1234" backend/curriculum` | no matches. 8 scripts now use `admin_auth.admin_token()` or `ADMIN_PASSWORD`, and the docs table was replaced with a no-credentials note. The value appears only in BUG-017's description |
-| Helper compiles | `python -m py_compile admin_auth.py check_*.py update_topics.py push_questions.py` | OK, 9 files |
-| Graceful failure | inspect `admin_auth.admin_token()` | raises `SystemExit("Set KWIZBOX_ADMIN_PASSWORD…")` when the env var is missing, with no default secret |
-| Docs | `docs/APP_DOCUMENTATION.md`, `docs/UPGRADE_PLAN_AVATAR_CHALLENGE.md` | plaintext test-account passwords removed |
+| Hardcoded password gone | `grep -rn "Admin@1234" backend/curriculum` | **No matches** — 8 scripts now use `admin_auth.admin_token()` / `ADMIN_PASSWORD`; docs table replaced with a no-credentials note (the value appears only in BUG-017's description) |
+| Helper compiles | `python -m py_compile admin_auth.py check_*.py update_topics.py push_questions.py` | **OK** (9 files) |
+| Graceful failure | inspect `admin_auth.admin_token()` | Raises `SystemExit("Set KWIZBOX_ADMIN_PASSWORD…")` when the env var is missing; no default secret |
+| Docs | `docs/APP_DOCUMENTATION.md`, `docs/UPGRADE_PLAN_AVATAR_CHALLENGE.md` | Plaintext test-account passwords removed |
 
-The `password123` string still appears as a distractor option inside a quiz question (`scripts/incoming_204_303.json`). It is question content, not a credential.
+The `password123` string still appears as a distractor option inside a quiz
+question (`scripts/incoming_204_303.json`); it is question content, not a
+credential.
 
-## 2026-11-13: Full end-to-end regression after the restore
+## 2026-11-13 — Full end-to-end regression (post-restore)
 
-Environment: the dev stack at `98b69b9`, with the backend on `:8001` against the SQLite dev DB and Vite on `:5174` with the same-origin proxy and `/ws`. Suites ran sequentially with 65 s gaps so the register rate limit of 10/min reset between them. Admin checks used `KWIZBOX_ADMIN_USERNAME=Pblack` plus `KWIZBOX_ADMIN_PASSWORD` from the local credentials file.
+Environment: dev stack at `98b69b9` — backend `:8001` (SQLite dev DB), Vite
+`:5174` with the same-origin proxy and `/ws`. Suites were run sequentially with
+65 s gaps so the register rate limit (10/min) reset between them. Admin checks
+used `KWIZBOX_ADMIN_USERNAME=Pblack` + `KWIZBOX_ADMIN_PASSWORD` from the local
+credentials file.
 
 | # | Check | Command | Result |
 |---|---|---|---|
-| 1 | Backend unit and relay tests | `./venv/bin/python -m pytest tests/ -q` | 7 passed (3.61 s) |
-| 2 | Production build | `npm run build` | OK (17.04 s, only the pre-existing >500 kB chunk warning) |
-| 3 | Route smoke | `node tests/route-smoke.mjs http://localhost:5174` | 13/13 routes, no fatal errors |
-| 4 | Register, quiz and summary | `node tests/e2e-register.mjs http://localhost:5174` | 15/15 PASS, 0 page errors |
-| 5 | Guest journey | `node tests/e2e-guest.mjs http://localhost:5174` | 5/5 PASS: cookie session, age and gender persisted, `is_guest` |
-| 6 | Engagement surfaces | `node tests/e2e-engagement.mjs http://localhost:5174` | 18/18 PASS, 0 page errors |
-| 7 | Mascot and PNG share | `node tests/e2e-mascot-share.mjs http://localhost:5174` | 18/18 PASS, 0 page errors |
-| 8 | Live duel with two contexts | `node tests/e2e-duel.mjs http://localhost:5174` | 13/13 PASS; challenge `8YJZ7S`; lobby presence, rival strip `1/12`, `Finished`; 0 page errors |
-| 9 | Full API e2e | `KWIZBOX_TEST_URL=http://127.0.0.1:8001 node tests/full-e2e.mjs` | 37 passed, 0 failed, printing "FULL APP END-TO-END PASSED" across auth and cookie handling, headers, rate limits, quiz, admin and challenge compare |
+| 1 | Backend unit/relay tests | `./venv/bin/python -m pytest tests/ -q` | **7 passed** (3.61 s) |
+| 2 | Production build | `npm run build` | **OK** (17.04 s; only the pre-existing >500 kB chunk warning) |
+| 3 | Route smoke | `node tests/route-smoke.mjs http://localhost:5174` | **13/13 routes**, no fatal errors |
+| 4 | Register → quiz → summary | `node tests/e2e-register.mjs http://localhost:5174` | **15/15 PASS**, 0 page errors |
+| 5 | Guest journey | `node tests/e2e-guest.mjs http://localhost:5174` | **5/5 PASS** (cookie session, age/gender persisted, `is_guest`) |
+| 6 | Engagement surfaces | `node tests/e2e-engagement.mjs http://localhost:5174` | **18/18 PASS**, 0 page errors |
+| 7 | Mascot + PNG share | `node tests/e2e-mascot-share.mjs http://localhost:5174` | **18/18 PASS**, 0 page errors |
+| 8 | Live duel (two contexts) | `node tests/e2e-duel.mjs http://localhost:5174` | **13/13 PASS**; challenge `8YJZ7S`; lobby presence, rival strip `1/12`, `Finished`; 0 page errors |
+| 9 | Full API e2e | `KWIZBOX_TEST_URL=http://127.0.0.1:8001 node tests/full-e2e.mjs` | **37 passed, 0 failed** — “FULL APP END-TO-END PASSED” (auth/cookie, headers, rate limits, quiz, admin, challenge compare) |
 
-Outcome: 9/9 suites green, with no new bugs. BUG-017 remains the only change since the last full pass. Test users created during this run were `e2e_mwestgyd`, `e2e_eng_mwesxmou`, `e2e_mascot_mwet07ud`, the duel pair `e2e_duel_*`, and full-e2e `fullci_*`. All are in the dev DB only and harmless.
+**Outcome:** 9/9 suites green, no new bugs found (BUG-017 remains the only
+change since the last full pass). Test users created during this run:
+`e2e_mwestgyd`, `e2e_eng_mwesxmou`, `e2e_mascot_mwet07ud`, duel pair
+`e2e_duel_*`, plus full-e2e `fullci_*` (dev DB only, harmless).
 
 Raw log: `/tmp/opencode/e2e-2026-11-13.log` (local, not committed).
 
-## 2026-11-13: Offline practice with device-local packs and local grading
+## 2026-11-13 — Offline practice (device-local packs + local grading)
 
-Environment: the dev stack with the offline changes, backend on `:8001` against the SQLite dev DB and Vite on `:5174` with the same-origin proxy including `/quiz/offline-pack`. The backend test suite uses an isolated temp SQLite DB, so the live dev DB is untouched.
+Environment: dev stack with the offline changes — backend `:8001` (SQLite dev
+DB), Vite `:5174` (same-origin proxy incl. `/quiz/offline-pack`). The backend
+test suite uses an isolated temp SQLite DB, so the live dev DB is untouched.
 
 | Check | Command | Result |
 |---|---|---|
-| Backend suite including the new offline test | `./venv/bin/python -m pytest tests/ -q` | 8 passed (5.94 s on the first run, 2.06 s in the regression) |
-| Answer key only on the offline endpoint | `test_offline_pack_returns_answer_key_without_side_effects` | `/quiz/pack` has no `answer_index` or `explanation`; `/quiz/offline-pack` returns `answer_index=2` plus an explanation and 4 options |
-| No live side effects | same test, with DB assertions | 0 `QuizSession` rows and 0 `UserQuestionSeen` rows after an authenticated download |
-| Daily challenge refusal | same test with `daily: true` | HTTP 400 |
-| Frontend unit tests | `node --test tests/offlinePractice.test.js` | 4/4 pass: scoring parity (base, speed and streak), result shape, unknown-question rejection and storage fallback |
-| Production build | `npm run build` | OK (7.55 s on the first run, 5.25 s in the regression, only the pre-existing >500 kB chunk warning) |
-| Offline browser e2e | `node tests/e2e-offline.mjs http://127.0.0.1:5174` | 19/19 PASS |
-| Live endpoint spot check | `curl POST /quiz/offline-pack` | 200, with keys including `answer_index` and `explanation`; `/quiz/pack` still leaks neither |
+| Backend suite (incl. new offline test) | `./venv/bin/python -m pytest tests/ -q` | **8 passed** (5.94 s first run; 2.06 s in the regression) |
+| Answer key only on the offline endpoint | `test_offline_pack_returns_answer_key_without_side_effects` | `/quiz/pack` has no `answer_index`/`explanation`; `/quiz/offline-pack` returns `answer_index=2` + explanation + 4 options |
+| No live side effects | same test, DB assertions | **0** `QuizSession` and **0** `UserQuestionSeen` rows after an authenticated download |
+| Daily challenge refusal | same test, `daily: true` | **HTTP 400** |
+| Frontend unit tests | `node --test tests/offlinePractice.test.js` | **4/4 pass** — scoring parity (base/speed/streak), result shape, unknown-question rejection, storage fallback |
+| Production build | `npm run build` | **OK** (7.55 s first run; 5.25 s in the regression; only the pre-existing >500 kB chunk warning) |
+| Offline browser e2e | `node tests/e2e-offline.mjs http://127.0.0.1:5174` | **19/19 PASS** |
+| Live endpoint spot check | `curl POST /quiz/offline-pack` | 200; keys include `answer_index` + `explanation`; `/quiz/pack` still leaks neither |
 
-The offline e2e ran in headless Chromium at 412×915 with one context:
-
-1. `/choose-quiz` renders the offline card, and saving downloads exactly one pack.
-2. The selected topic, B4 Mathematics on Algebraic Expressions, had 9 questions, so the test asserts against the actual pack size rather than a hardcoded 12.
-3. `context.setOffline(true)` switches the card status to offline. The saved pack starts at `/quiz?offline=true` and shows the device-only banner.
-4. All 9 questions are answered and graded locally. Summary shows the offline banner, lists all 9 reviews, shows a score (a sample run returned 20 pts), hides the leaderboard action, and stores `offline: true`, `session_id: 0` and `total: 9`.
-5. Zero `/quiz/*` or `/auth/*` requests were made after going offline, and there were no uncaught page errors.
+Offline e2e details (headless Chromium, 412×915, one context):
+1. `/choose-quiz` renders the offline card; save downloads exactly one pack.
+2. The selected topic (B4 Mathematics / Algebraic Expressions) had **9**
+   questions, so the test asserts against the actual pack size, not a hardcoded
+   12.
+3. `context.setOffline(true)` switches the card status to offline; the saved
+   pack starts at `/quiz?offline=true` and shows the device-only banner.
+4. All 9 questions are answered and graded locally; Summary shows the offline
+   banner, lists all 9 reviews, shows a score (sample run: 20 pts), hides the
+   leaderboard action, and stores `offline: true` / `session_id: 0` / `total: 9`.
+5. **Zero** `/quiz/*` or `/auth/*` requests were made after going offline; no
+   uncaught page errors.
 
 Notes:
+- Storage: IndexedDB `kwizbox-offline-practice` / store `packs` / key `active`;
+  localStorage fallback `kwizbox_offline_practice_pack`; media cache
+  `kwizbox-offline-media` (removed by “Remove”).
+- Pack size is capped at 12 but depends on the pool; a topic may yield fewer.
+- Web caveat: with the PWA service worker disabled, an offline page reload needs
+  a connection even though an open app keeps working. Native/Capacitor bundles
+  the shell.
+- No product bugs found. The first e2e run failed only because the test assumed
+  12 questions; the assertion now uses the real pack size.
 
-- Storage: IndexedDB `kwizbox-offline-practice` with store `packs` and key `active`, a `localStorage` fallback named `kwizbox_offline_practice_pack`, and a media cache named `kwizbox-offline-media` that "Remove" clears.
-- Pack size is capped at 12 but depends on the pool, so a topic may yield fewer.
-- Web caveat: with the PWA service worker disabled, an offline page reload needs a connection even though an open app keeps working. Native and Capacitor bundles include the shell.
-- No product bugs were found. The first e2e run failed only because the test assumed 12 questions; the assertion now uses the real pack size.
+## 2026-11-13 — Full end-to-end regression (offline practice)
 
-## 2026-11-13: Full end-to-end regression for offline practice
-
-Environment: the dev stack with the offline changes, backend on `:8001` against the SQLite dev DB, and Vite on `:5174` with the same-origin proxy including `/quiz/offline-pack` and `/ws`. Suites ran sequentially with 65 s gaps so the register rate limit of 10/min reset. Admin checks used `KWIZBOX_ADMIN_USERNAME=Pblack` plus `KWIZBOX_ADMIN_PASSWORD` from the local credentials file.
+Environment: dev stack with the offline changes — backend `:8001` (SQLite dev
+DB), Vite `:5174` with the same-origin proxy incl. `/quiz/offline-pack` and
+`/ws`. Suites ran sequentially with 65 s gaps so the register rate limit
+(10/min) reset. Admin checks used `KWIZBOX_ADMIN_USERNAME=Pblack` +
+`KWIZBOX_ADMIN_PASSWORD` from the local credentials file.
 
 | # | Check | Command | Result |
 |---|---|---|---|
-| 1 | Backend unit, relay and offline tests | `./venv/bin/python -m pytest tests/ -q` | 8 passed (2.06 s) |
-| 2 | Offline unit tests | `node --test tests/offlinePractice.test.js` | 4/4 pass (63 ms) |
-| 3 | Production build | `npm run build` | OK (5.25 s, only the pre-existing >500 kB chunk warning) |
-| 4 | Route smoke | `node tests/route-smoke.mjs http://localhost:5174` | 13/13 routes, no fatal errors |
-| 5 | Offline practice e2e | `node tests/e2e-offline.mjs http://localhost:5174` | 19/19 PASS: download, `setOffline(true)`, a 9-question pack played, a Summary device-only banner, and zero quiz or auth requests offline |
-| 6 | Register, quiz and summary | `node tests/e2e-register.mjs http://localhost:5174` | 15/15 PASS, 0 page errors (`e2e_mweulfm2`) |
-| 7 | Guest journey | `node tests/e2e-guest.mjs http://localhost:5174` | 5/5 PASS: cookie session, age and gender persisted, `is_guest` |
-| 8 | Engagement surfaces | `node tests/e2e-engagement.mjs http://localhost:5174` | 18/18 PASS, 0 page errors (`e2e_eng_mweupll7`) |
-| 9 | Mascot and PNG share | `node tests/e2e-mascot-share.mjs http://localhost:5174` | 18/18 PASS, 0 page errors (`e2e_mascot_mweus9k1`) |
-| 10 | Live duel with two contexts | `node tests/e2e-duel.mjs http://localhost:5174` | 13/13 PASS; challenge `AAGXHE`; lobby presence, rival strip and `Finished`; 0 page errors |
-| 11 | Full API e2e | `KWIZBOX_TEST_URL=http://127.0.0.1:8001 node tests/full-e2e.mjs` | 37 passed, 0 failed, printing "FULL APP END-TO-END PASSED" |
+| 1 | Backend unit/relay/offline tests | `./venv/bin/python -m pytest tests/ -q` | **8 passed** (2.06 s) |
+| 2 | Offline unit tests | `node --test tests/offlinePractice.test.js` | **4/4 pass** (63 ms) |
+| 3 | Production build | `npm run build` | **OK** (5.25 s; only the pre-existing >500 kB chunk warning) |
+| 4 | Route smoke | `node tests/route-smoke.mjs http://localhost:5174` | **13/13 routes**, no fatal errors |
+| 5 | Offline practice e2e | `node tests/e2e-offline.mjs http://localhost:5174` | **19/19 PASS** — download, `setOffline(true)`, 9-question pack played, Summary device-only banner, zero quiz/auth requests offline |
+| 6 | Register → quiz → summary | `node tests/e2e-register.mjs http://localhost:5174` | **15/15 PASS**, 0 page errors (`e2e_mweulfm2`) |
+| 7 | Guest journey | `node tests/e2e-guest.mjs http://localhost:5174` | **5/5 PASS** (cookie session, age/gender persisted, `is_guest`) |
+| 8 | Engagement surfaces | `node tests/e2e-engagement.mjs http://localhost:5174` | **18/18 PASS**, 0 page errors (`e2e_eng_mweupll7`) |
+| 9 | Mascot + PNG share | `node tests/e2e-mascot-share.mjs http://localhost:5174` | **18/18 PASS**, 0 page errors (`e2e_mascot_mweus9k1`) |
+| 10 | Live duel (two contexts) | `node tests/e2e-duel.mjs http://localhost:5174` | **13/13 PASS**; challenge `AAGXHE`; lobby presence, rival strip, `Finished`; 0 page errors |
+| 11 | Full API e2e | `KWIZBOX_TEST_URL=http://127.0.0.1:8001 node tests/full-e2e.mjs` | **37 passed, 0 failed** — “FULL APP END-TO-END PASSED” |
 
-Outcome: 11/11 suites green, with no new bugs. Test users created this run were `e2e_mweulfm2`, `e2e_eng_mweupll7`, `e2e_mascot_mweus9k1`, the duel pair `e2e_duel_*`, and full-e2e `fullci_*`. All are dev DB only and harmless.
+**Outcome:** 11/11 suites green; no new bugs. Test users created this run:
+`e2e_mweulfm2`, `e2e_eng_mweupll7`, `e2e_mascot_mweus9k1`, duel pair
+`e2e_duel_*`, plus full-e2e `fullci_*` (dev DB only, harmless).
 
 Raw log: `/tmp/opencode/e2e-offline-2026-11-13.log` (local, not committed).
 
-## 2026-11-14: Extra verification suites for policy, storage and mascot
+## 2026-11-14 — Extra verification suites (policy, storage, mascot)
 
-Environment: the dev stack (backend on `:8001`, Vite on `:5174`) after the BUG-018, 019, 020 and 021 fixes. Playwright Chromium with SwiftShader, and each script run from `frontend/`.
+Environment: dev stack (backend `:8001`, Vite `:5174`) after BUG-018/019/020/021
+fixes. Playwright Chromium with SwiftShader; each script run from `frontend/`.
 
 | Check | Command | Result |
 |---|---|---|
-| Policy pages render | `node tests/policy-check.mjs` | 3/3 pages: 10, 11 and 14 sections, 886, 840 and 748 words, Back button present, 0 page errors |
-| Policy claims match code | `node tests/policy-facts.mjs` | 30/30 PASS: cookie name, flags and expiry, real localStorage keys, offline IndexedDB and Cache Storage, SQLite, B4–S3, minors |
-| Policy Back buttons | `node tests/back-button.mjs` | 3/3 PASS: each policy returns to `/`, and footer links are correct |
-| Settings, clear cache | `node tests/settings-clear.mjs` | 6/6 PASS: guest session, with 9 localStorage keys plus an IndexedDB pack and media cache seeded, all removed, and a success toast shown |
-| 3D mascot render | `node tests/mascot-render-check.mjs` | PASS: 2 WebGL2 canvases, 4 GLBs returning HTTP 200, 143 of 1123 sampled pixels non-blank, and no failed requests |
-| Walk clip playing | `node tests/verify-walk-plays.mjs` | 2/2 canvases ANIMATING, with 25 distinct frames each |
-| Reduced motion | `node tests/verify-reduced-motion.mjs` | 2/2 mascots STILL, with the `no-motion` class applied |
-| Stride geometry | `node tests/stride-geometry.mjs` | PASS: male leg band 7px plus silhouette 113.3 cells; female silhouette 108.8 cells, because the dress hides leg width |
-| Stride silhouette | `node tests/stride-shape.mjs` | PASS: 140 frames, with 16.0% of silhouette changes over half a cycle |
-| Mascot clip resolver | `node tests/verify-mascot-clips.mjs` | 9/9 PASS |
+| Policy pages render | `node tests/policy-check.mjs` | **3/3 pages** — 10/11/14 sections, 886/840/748 words, Back button present, 0 page errors |
+| Policy claims match code | `node tests/policy-facts.mjs` | **30/30 PASS** — cookie name/flags/expiry, real localStorage keys, offline IndexedDB/Cache Storage, SQLite, B4–S3, minors |
+| Policy Back buttons | `node tests/back-button.mjs` | **3/3 PASS** — each policy returns to `/`; footer links correct |
+| Settings → Clear Cache | `node tests/settings-clear.mjs` | **6/6 PASS** — guest session; 9 localStorage keys + IndexedDB pack + media cache seeded, all removed, success toast shown |
+| 3D mascot render | `node tests/mascot-render-check.mjs` | **PASS** — 2 WebGL2 canvases, 4 GLBs HTTP 200, 143/1123 sampled pixels non-blank; no failed requests |
+| Walk clip playing | `node tests/verify-walk-plays.mjs` | **2/2 canvases ANIMATING** (25 distinct frames each) |
+| Reduced motion | `node tests/verify-reduced-motion.mjs` | **2/2 mascots STILL**, `no-motion` class applied |
+| Stride geometry | `node tests/stride-geometry.mjs` | **PASS** — male leg band 7px + silhouette 113.3 cells; female silhouette 108.8 cells (dress hides leg width) |
+| Stride silhouette | `node tests/stride-shape.mjs` | **PASS** — 140 frames; 16.0% of silhouette changes over half a cycle |
+| Mascot clip resolver | `node tests/verify-mascot-clips.mjs` | **9/9 PASS** |
 
-Two test-script corrections were needed. `mascot-render-check.mjs` now reads the WebGL framebuffer directly, because the old `drawImage()` path returned a blank bitmap. `stride-geometry.mjs` accepts either a leg-band swing or a silhouette deformation, because the female model's dress masks leg width. Both were false failures, and app code was not changed. See BUG-021.
+**Test-script corrections:** `mascot-render-check.mjs` now reads the WebGL
+framebuffer directly (the old `drawImage()` path returned a blank bitmap), and
+`stride-geometry.mjs` accepts either a leg-band swing or silhouette deformation
+(the female model's dress masks leg width). Both were false failures; app code
+was not changed. Details: BUG-021.
 
 Raw logs: `/tmp/opencode/{policy-check,policy-facts,back-button,settings-clear,mascot-render-check,verify-walk-plays,verify-reduced-motion,stride-geometry,stride-shape,verify-mascot-clips}.log` (local, not committed).
 
-## 2026-11-14: Final full end-to-end regression, all green
+## 2026-11-14 — Final full end-to-end regression (all green)
 
-Environment: the dev stack (backend on `:8001`, Vite on `:5174`) with Playwright Chromium and SwiftShader, 65 s between suites so IP rate limits reset. Admin checks used `KWIZBOX_ADMIN_USERNAME=Pblack` plus `KWIZBOX_ADMIN_PASSWORD` from the local credentials file.
+Environment: dev stack (backend `:8001`, Vite `:5174`), Playwright Chromium
+with SwiftShader, 65 s between suites so IP rate limits reset. Admin checks used
+`KWIZBOX_ADMIN_USERNAME=Pblack` + `KWIZBOX_ADMIN_PASSWORD` from the local
+credentials file.
 
-The first run that day was 10/11. The duel journey failed 9/10 while waiting for the rival strip to advance to `1/12`. The root cause was a duplicate WebSocket, from reconnect or StrictMode, resetting the opponent's progress, which is BUG-022. After the relay fix, backend tests passed 9/9, the duel journey passed 13/13 on three consecutive runs, and the full regression was rerun clean.
+First run this day was **10/11**: the duel journey failed 9/10 while waiting for
+the rival strip to advance to `1/12`. Root cause was a duplicate WebSocket
+(reconnect/StrictMode) resetting the opponent's progress — **BUG-022**. After
+the relay fix, backend tests passed **9/9**, the duel journey passed **13/13 on
+three consecutive runs**, and the full regression was rerun clean:
 
 | # | Check | Command | Result |
 |---|---|---|---|
-| 1 | Backend unit, relay and offline tests | `./venv/bin/python -m pytest tests/ -q` | 9 passed (1.62 s), including the new reconnect test |
-| 2 | Offline unit tests | `node --test tests/offlinePractice.test.js` | 4/4 pass |
-| 3 | Production build | `npm run build` | OK, only the pre-existing >500 kB chunk warning |
-| 4 | Route smoke | `node tests/route-smoke.mjs http://localhost:5174` | 13/13 routes, no fatal errors |
-| 5 | Offline practice e2e | `node tests/e2e-offline.mjs http://localhost:5174` | 19/19 PASS |
-| 6 | Register, quiz and summary | `node tests/e2e-register.mjs http://localhost:5174` | 15/15 PASS, 0 page errors (`e2e_mwg1x8rv`) |
-| 7 | Guest journey | `node tests/e2e-guest.mjs http://localhost:5174` | 5/5 PASS |
-| 8 | Engagement surfaces | `node tests/e2e-engagement.mjs http://localhost:5174` | 18/18 PASS, 0 page errors |
-| 9 | Mascot and PNG share | `node tests/e2e-mascot-share.mjs http://localhost:5174` | 18/18 PASS, 0 page errors |
-| 10 | Live duel with two contexts | `node tests/e2e-duel.mjs http://localhost:5174` | 13/13 PASS; challenge `FULGM4`; 0 page errors |
-| 11 | Full API e2e | `KWIZBOX_TEST_URL=http://127.0.0.1:8001 node tests/full-e2e.mjs` | 37 passed, 0 failed, printing "FULL APP END-TO-END PASSED" |
-| 12 | Security smoke, run last because it trips limits | `node tests/smoke-auth.mjs` | 28 passed, 0 failed: cookie flags, `/auth/me`, headers, 429s and bad admin credentials |
+| 1 | Backend unit/relay/offline tests | `./venv/bin/python -m pytest tests/ -q` | **9 passed** (1.62 s) — includes the new reconnect test |
+| 2 | Offline unit tests | `node --test tests/offlinePractice.test.js` | **4/4 pass** |
+| 3 | Production build | `npm run build` | **OK** (only the pre-existing >500 kB chunk warning) |
+| 4 | Route smoke | `node tests/route-smoke.mjs http://localhost:5174` | **13/13 routes**, no fatal errors |
+| 5 | Offline practice e2e | `node tests/e2e-offline.mjs http://localhost:5174` | **19/19 PASS** |
+| 6 | Register → quiz → summary | `node tests/e2e-register.mjs http://localhost:5174` | **15/15 PASS**, 0 page errors (`e2e_mwg1x8rv`) |
+| 7 | Guest journey | `node tests/e2e-guest.mjs http://localhost:5174` | **5/5 PASS** |
+| 8 | Engagement surfaces | `node tests/e2e-engagement.mjs http://localhost:5174` | **18/18 PASS**, 0 page errors |
+| 9 | Mascot + PNG share | `node tests/e2e-mascot-share.mjs http://localhost:5174` | **18/18 PASS**, 0 page errors |
+| 10 | Live duel (two contexts) | `node tests/e2e-duel.mjs http://localhost:5174` | **13/13 PASS**; challenge `FULGM4`; 0 page errors |
+| 11 | Full API e2e | `KWIZBOX_TEST_URL=http://127.0.0.1:8001 node tests/full-e2e.mjs` | **37 passed, 0 failed** — “FULL APP END-TO-END PASSED” |
+| 12 | Security smoke (last, trips limits) | `node tests/smoke-auth.mjs` | **28 passed, 0 failed** — cookie flags, `/auth/me`, headers, 429s, bad admin creds |
 
-Outcome: 11/11 regression suites plus 12/12 including the security smoke. All the extra policy, storage and mascot suites recorded above are green on the same code, and no product failures remain.
+**Outcome:** 11/11 regression suites + 12/12 including the security smoke; all
+extra policy/storage/mascot suites recorded above are green on the same code.
+No product failures remain.
 
-Test isolation: backend pytest ran against its throwaway SQLite DB. The live dev DB question count stayed at 7,922, including the 32 probe rows from the earlier isolation bug, and probe users stayed at 4. E2E journeys added test accounts to the dev DB as expected, leaving 270 users total after the runs.
+**Test isolation:** backend pytest ran against its throwaway SQLite DB.
+Live dev DB question count stayed **7,922** (including the 32 probe rows from
+the earlier isolation bug); probe users stayed at **4**. E2E journeys added
+test accounts to the dev DB as expected (270 users total after the runs).
 
-Raw logs: `/tmp/opencode/e2e-final-2026-11-14.log`, `/tmp/opencode/e2e-full-2026-11-14.log` (the first 10/11 run), `/tmp/opencode/smoke-auth.log` and `/tmp/opencode/duel-rerun*.log`, all local and not committed.
+Raw logs: `/tmp/opencode/e2e-final-2026-11-14.log`,
+`/tmp/opencode/e2e-full-2026-11-14.log` (first 10/11 run),
+`/tmp/opencode/smoke-auth.log`, `/tmp/opencode/duel-rerun*.log` (local, not
+committed).
 
-## 2026-11-14: Static-build CSP fix (BUG-023)
+## 2026-11-14 — Static-build CSP fix (BUG-023)
 
-The backend-served build on `:8001` showed both hero mascots as untextured gray figures. The diagnosis was that GLTFLoader decodes embedded textures to `blob:` URLs, but the API's CSP allowed only `img-src 'self' data:` and `connect-src 'self'`, so the browser blocked every texture, along with the Google Fonts stylesheets. Vite dev on `:5174` was unaffected because it does not send the API CSP.
+The backend-served build at `:8001` showed both hero mascots as untextured gray
+figures. Diagnosis: GLTFLoader decodes embedded textures to `blob:` URLs, but
+the API's CSP allowed only `img-src 'self' data:` / `connect-src 'self'`; the
+browser blocked every texture (and the Google Fonts stylesheets). Vite dev at
+`:5174` was unaffected because it does not send the API CSP.
 
-The fix allows `blob:` for `img-src`, `connect-src` and `worker-src`, and allows `fonts.googleapis.com` and `fonts.gstatic.com`. Verification:
+Fix: allow `blob:` for `img-src`, `connect-src`, and `worker-src`, and allow
+`fonts.googleapis.com` / `fonts.gstatic.com`. Verified:
 
 | Check | Result |
 |---|---|
-| Backend tests | 9 passed |
-| Mascot colours on `:8001` | Restored: the screenshot shows skin tones, a white and blue uniform, a brown bag and striped socks, with no blob or connect CSP errors and no failed requests |
-| Routes on `:8001` | 13/13 |
-| Guest journey on `:8001` | 5/5 |
-| Security smoke | 30 passed, 0 failed, including new assertions that CSP allows blob textures and Google Fonts |
+| Backend tests | **9 passed** |
+| Mascot colours at `:8001` | **Restored** — screenshot shows skin tones, white/blue uniform, brown bag, striped socks; no blob/connect CSP errors, no failed requests |
+| Routes at `:8001` | **13/13** |
+| Guest journey at `:8001` | **5/5** |
+| Security smoke | **30 passed, 0 failed** — includes new assertions that CSP allows blob textures and Google Fonts |
 
-Raw logs: `/tmp/opencode/smoke-auth-csp.log`, `/tmp/opencode/route-smoke-8001.log` and `/tmp/opencode/guest-8001.log`. Screenshots: `/tmp/opencode/mascot-5174.png` (correct dev), `mascot-8001.png` (gray before the fix) and `mascot-csp-fixed.png` (correct after the fix).
+Raw logs: `/tmp/opencode/smoke-auth-csp.log`,
+`/tmp/opencode/route-smoke-8001.log`, `/tmp/opencode/guest-8001.log`;
+screenshots `/tmp/opencode/mascot-5174.png` (correct dev), `mascot-8001.png`
+(gray before fix), `mascot-csp-fixed.png` (correct after fix).
 
-## 2026-11-14: Fly.io production deployment
+## 2026-11-14 — Fly.io production deployment
 
-Result: LIVE at <https://kwizbox-gh.fly.dev>. Fly Machine `867653ce026d28` in `jnb`, `shared-cpu-1x` with 512 MB, volume `kwizbox_data` (1 GB) mounted at `/data`, image 75 MB, and a health check passing 1/1. The deployment command was `flyctl deploy --app kwizbox-gh --remote-only --ha=false`.
+**Result: LIVE at <https://kwizbox-gh.fly.dev>.** Fly Machine
+`867653ce026d28` in `jnb`, `shared-cpu-1x` / 512 MB, volume
+`kwizbox_data` (1 GB) mounted at `/data`, image 75 MB, health check 1/1
+passing. Deployment command:
+`flyctl deploy --app kwizbox-gh --remote-only --ha=false`.
 
 ### Sanitized seed
 
-`scripts/build_production_seed.py` built `deploy/trivia-seed.db` from `backend/trivia.db`:
+`scripts/build_production_seed.py` built `deploy/trivia-seed.db` from
+`backend/trivia.db`:
 
 | Check | Result |
 |---|---|
-| Questions in seed | 7,890, with the 32 probe rows excluded |
-| Probe topics remaining | 0 |
-| Users, admins, sessions, audit logs and school codes | 0 each |
+| Questions in seed | **7,890** (32 probe rows excluded) |
+| Probe topics remaining | **0** |
+| Users / admins / sessions / audit logs / school codes | **0 each** |
 | Settings | `maintenance_mode=false`, `max_class_level=B9` |
 | Answer counters | reset to 0 |
-| SQLite integrity | ok |
+| SQLite integrity | **ok** |
 | Seed size | 2.9 MiB |
 
-The entrypoint installs this seed only when `/data/trivia.db` is absent. Startup then seeds the super-admin from Fly secrets. The public dashboard after first boot showed 7,890 questions and 0 registered users.
+The entrypoint installs this seed only when `/data/trivia.db` is absent.
+Startup then seeds the super-admin from Fly secrets. Public dashboard after
+first boot: **7,890 questions, 0 registered users**.
 
 ### Pre-deploy simulation (local, `:8090`, production seed)
 
 | Check | Result |
 |---|---|
-| Backend pytest, including 3 new middleware tests | 12 passed |
-| Admin login | 200, role `super_admin` |
-| Curriculum manifest | 13 subjects |
-| Routes, production build | 13/13 |
-| Guest journey | 5/5 |
-| Rate limits with 11 distinct `Fly-Client-IP` values | 11 × 200, and `last_ip` matched each header |
-| Playwright | both mascots animate, with full colours and no CSP or font errors |
+| Backend pytest (incl. 3 new middleware tests) | **12 passed** |
+| Admin login | **200**, role `super_admin` |
+| Curriculum manifest | **13 subjects** |
+| Routes (production build) | **13/13** |
+| Guest journey | **5/5** |
+| Rate limits with 11 distinct `Fly-Client-IP` values | **11 × 200**; `last_ip` matched each header |
+| Playwright | both mascots animate; full colours; no CSP/font errors |
 
 ### Public verification
 
 | Check | Result |
 |---|---|
-| `GET /health` | 200, returning `{"status":"ok","service":"KwizBox"}` |
-| `/admin` and policies | 200, 200, 200 and 200 |
-| Admin login (`Pblack`) | 200, role `super_admin` |
-| `/curriculum/manifest` | 13 subjects |
-| Security headers | CSP, HSTS, XFO, COOP and COEP all present |
-| Routes | 13/13 |
-| Guest journey | 5/5 |
-| Security smoke (`smoke-auth.mjs`) | 30 passed, 0 failed |
-| Full API e2e | 37/37. The first run was 35/37 only because `KWIZBOX_ADMIN_PASSWORD` was unset; the rerun with it passed 37/37 |
-| Register UI e2e | 15/15 |
-| Duel WebSocket e2e | 13/13 (challenge `8TPQTM`) |
-| Playwright home page | 2 canvases, both mascots on `walk`, full colour, with only the expected signed-out `/auth/me` 401 |
-| Machine restart | volume persisted, 26 test users and 7,890 questions before and after, with no re-seed and health 200 |
+| `GET /health` | **200** `{"status":"ok","service":"KwizBox"}` |
+| `/admin` + policies | **200 / 200 / 200 / 200** |
+| Admin login (`Pblack`) | **200**, role `super_admin` |
+| `/curriculum/manifest` | **13 subjects** |
+| Security headers | CSP, HSTS, XFO, COOP, COEP all present |
+| Routes | **13/13** |
+| Guest journey | **5/5** |
+| Security smoke (`smoke-auth.mjs`) | **30 passed, 0 failed** |
+| Full API e2e | **37/37** (first run 35/37 only because `KWIZBOX_ADMIN_PASSWORD` was unset; rerun with it passed 37/37) |
+| Register UI e2e | **15/15** |
+| Duel WebSocket e2e | **13/13** (challenge `8TPQTM`) |
+| Playwright home page | 2 canvases, both mascots `walk`, full colour; only expected signed-out `/auth/me` 401 |
+| Machine restart | volume persisted: **26 test users / 7,890 questions** before and after; no re-seed; health 200 |
 
-Deployment fixes found during verification:
+### Deployment fixes found during verification
 
-- BUG-024: `FlyClientIPMiddleware` restores per-client rate limits and `last_ip` behind the Fly proxy.
-- BUG-025: the curriculum manifest path was container-relative, so the manifest is copied into the image.
-- BUG-026: asset cache-busting now rewrites every built JS and CSS URL, and the CSP includes the inline SW-kill script hash.
+- **BUG-024:** `FlyClientIPMiddleware` restores per-client rate limits and
+  `last_ip` behind the Fly proxy.
+- **BUG-025:** curriculum manifest path made container-relative; manifest
+  copied into the image.
+- **BUG-026:** asset cache-busting now rewrites every built JS/CSS URL; CSP
+  includes the inline SW-kill script hash.
 
 ### Test data note
 
-The verification suites intentionally create accounts, because the full e2e fires a 15-call register burst to prove rate limiting. The public dashboard after all runs showed 26 registered test users and 5 games played. They are test artifacts. Removing them requires owner approval plus an md5-verified SQLite backup, as described in `PROJECT_STATUS.md`.
+The verification suites intentionally create accounts (the full e2e fires a
+15-call register burst to prove rate limiting). Public dashboard after all
+runs: **26 registered test users, 5 games played**. They are test artifacts;
+removing them requires owner approval plus an md5-verified SQLite backup (see
+`PROJECT_STATUS.md`).
 
-Raw logs: `/tmp/opencode/fly-deploy.log`, `/tmp/opencode/uvicorn_8090.log`, `/tmp/opencode/route-smoke-8090.log`, `/tmp/opencode/guest-8090.log`, `/tmp/opencode/public-route-smoke.log`, `/tmp/opencode/public-guest.log`, `/tmp/opencode/public-smoke-auth.log`, `/tmp/opencode/public-full-e2e-2.log`, `/tmp/opencode/public-e2e-register-2.log`, `/tmp/opencode/public-e2e-duel-2.log` and `/tmp/opencode/public-dashboard-after.json` (all local, not committed). Screenshots: `/tmp/opencode/prod-sim-home.png` and `/tmp/opencode/public-home.png`.
+Raw logs: `/tmp/opencode/fly-deploy.log`,
+`/tmp/opencode/uvicorn_8090.log`, `/tmp/opencode/route-smoke-8090.log`,
+`/tmp/opencode/guest-8090.log`, `/tmp/opencode/public-route-smoke.log`,
+`/tmp/opencode/public-guest.log`, `/tmp/opencode/public-smoke-auth.log`,
+`/tmp/opencode/public-full-e2e-2.log`,
+`/tmp/opencode/public-e2e-register-2.log`,
+`/tmp/opencode/public-e2e-duel-2.log`,
+`/tmp/opencode/public-dashboard-after.json` (local, not committed).
+Screenshots: `/tmp/opencode/prod-sim-home.png`, `/tmp/opencode/public-home.png`.
 
-## 2026-11-14: Admin UI token fix (BUG-027)
+## 2026-11-14 — Admin UI token fix (BUG-027)
 
-The owner reported that the production admin login was not working. The API was healthy (`POST /admin/token` returned 200), but the browser returned to the login screen:
+The owner reported that the production admin login “not working”. The API was
+healthy (`POST /admin/token` 200), but the browser returned to the login screen:
 
-- `GET /admin/me` with the freshly issued token returned 401 Not authenticated.
-- Cause: `frontend/src/api.js` had stopped sending its `token` argument after user auth moved to the HttpOnly cookie, so admin requests carried no `Authorization` header.
-- Fix: send `Authorization: Bearer <token>` when a token is passed, while the backend still prefers the user cookie. Download CSVs with an authenticated `fetch` and a Blob instead of an `<a href>`.
+- `GET /admin/me` with the freshly issued token → **401 Not authenticated**
+- Cause: `frontend/src/api.js` had stopped sending its `token` argument after
+  user auth moved to the HttpOnly cookie, so admin requests carried no
+  `Authorization` header.
+- Fix: send `Authorization: Bearer <token>` when a token is passed (the backend
+  still prefers the user cookie), and download CSVs with an authenticated
+  `fetch` + Blob instead of an `<a href>`.
 
-Verification, with Playwright on `:5174` and admin and API requests forwarded to the live backend:
+Verification (Playwright, frontend on `:5174`, admin/API requests forwarded to
+the live backend):
 
 | Check | Result |
 |---|---|
-| Admin login to dashboard | Pass: 26 registered users and 7,890 questions |
-| Admin tabs (Users, Questions, Schools, Leaderboards, Monitor, Settings, Audit, Admins) | 8/8 load |
-| Leaderboard CSV export | Pass: `leaderboard-global.csv`, 65 bytes |
-| Only HTTP errors | the expected signed-out `/auth/me` 401 |
-| Production build | Pass (`vite build`, exit 0) |
+| Admin login → dashboard | **Pass** — 26 registered users, 7,890 questions |
+| Admin tabs (Users, Questions, Schools, Leaderboards, Monitor, Settings, Audit, Admins) | **8/8 load** |
+| Leaderboard CSV export | **Pass** — `leaderboard-global.csv` (65 bytes) |
+| Only HTTP errors | expected signed-out `/auth/me` 401 |
+| Production build | **Pass** (`vite build`, exit 0) |
 
-The app was redeployed to Fly (`kwizbox-gh`, image `deployment-01M7CT6JANFVJSKH6CZKGZ8PAG`) and re-verified against <https://kwizbox-gh.fly.dev> with a real browser:
+Redeployed to Fly (`kwizbox-gh`, image `deployment-01M7CT6JANFVJSKH6CZKGZ8PAG`)
+and re-verified against <https://kwizbox-gh.fly.dev> with a real browser:
 
-- Admin login reaches the dashboard: 26 registered users and 7,890 questions.
-- All 8 admin tabs load, and the audit log records the `Pblack` login.
-- Leaderboard Export CSV downloads `leaderboard-global.csv`, 65 bytes.
-- Volume data survived the redeploy, with the same 26 test users and no re-seed.
+- Admin login reaches the dashboard: **26 registered users, 7,890 questions**.
+- All 8 admin tabs load; the audit log records the `Pblack` login.
+- Leaderboard **Export CSV** downloads `leaderboard-global.csv` (65 bytes).
+- Volume data survived the redeploy (same 26 test users; no re-seed).
+
+
+## 2026-12-13 — Gameplay audit repair (review branch)
+
+Base: `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`. No production database writes, deployment or live gameplay performed by this change.
+
+| Check | Outcome |
+|---|---|
+| Pure shared scoring vectors | 14/14 assertions passed in the editing JavaScript runtime using the exact helper functions emitted into quizRules.js (including Rust half-even ties). |
+| Curriculum selection vectors | 5/5 passed in the same runtime, including empty curriculum. |
+| Node repository regression tests | Added quizRules.test.js; existing offlinePractice.test.js retained; not executed in repository runtime (GitHub clone unavailable in this environment). |
+| Browser regression | Added e2e-gameplay-audit.mjs with mocked local API failure, retry, frozen timer, two-answer submit and deep-link selection; not run. |
+| Build / full suite | Not run locally; require CI and real Rust-backed browser tests before merge. |
+
+Acceptance commands from frontend/: `node --test tests/quizRules.test.js tests/offlinePractice.test.js`, `npm run build`, `node tests/e2e-gameplay-audit.mjs http://127.0.0.1:5174`, and existing `e2e-offline.mjs`, `e2e-guest.mjs`, `e2e-duel.mjs` against an isolated test instance. Run with supported Node/npm dependencies and installed Playwright Chromium. Verify no quiz check failure can change question index, point preview matches final feedback in normal and challenge modes, and offline practice is device-local. Full browser-offline cold start remains open (BUG-035); separately verify service-worker migration, auth/API bypass, asset caching, and Rust/Python rollback before implementing it.
+
+## 2026-12-13 — second audit and follow-up validation
+
+Source: main `ae0c9aa5959b3e55e4e3aefbff98a0330692cd9e`; earlier repair head `a44a89aa1eccc784c5dd7aa0594ab7523e7a68c7`. Full methods, reproduction and limits: [GAMEPLAY_AUDIT_2026-12-13.md](GAMEPLAY_AUDIT_2026-12-13.md).
+
+- Live browser: homepage returned a global React error for failed WebGL context creation, reproduced on one reload. This is conditional on WebGL failure, not a claim that every device fails.
+- Live direct routes: `/quiz` and `/admin` each returned HTTP 404 with `{"detail":"Not Found"}`.
+- Actual command in fetched PR frontend snapshot: `node --test tests/quizRules.test.js tests/offlinePractice.test.js` — **7 passed, 0 failed**, exit 0. This supersedes the earlier “Node test runner not run” status for those two files.
+- [CI run 49100148040](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49100148040) completed successfully: frontend build, Python authentication smoke and gitleaks. The earlier “build not run” referred to this editing runtime; GitHub has now built the exact repair commit successfully.
+- `node frontend_audit/probe.mjs` — exit 0, reproduced actual Profile effect TypeError; actual badge evaluator omitted cumulative awards after 120 correct answers/1500 lifetime points; actual share-text builder used day streak 1 instead of best answer streak 12 and a legacy destination.
+- `node logout-probe.mjs` — exit 0, actual AuthProvider body with hook/API stubs made zero logout API calls; remount restored the synthetic account. Not a live-cookie test.
+- `python3 backend_audit/probes.py` — exit 0, five isolated source/SQL probes. Exact Rust SQL on in-memory baseline schema: identical 15-point result twice created sessions 1/2 and 30 lifetime points; exact nickname lookup chose an older guest. Equivalent challenge/daily algorithms showed duplicate answer credit and a daily pack changed by exclusions. Optional-auth source inspection confirmed missing revocation/active guards. **No Rust HTTP route was executed.**
+- `python3 routing_audit/path-containment-probe.py` — exit 0, temporary synthetic marker outside dist passed the current join/file-read algorithm; production path reachability untested.
+- `node --check routing_audit/sw-kill.js` — exit **1**, `SyntaxError: Unexpected token ';'`. This expected failure demonstrates the Rust BUG-026 regression; it is not a passing regression test.
+- Official Axum 0.8.4 layer semantics checked against router ordering; HTML/static header verification still pending.
+- Audit diagnostic runtime: Node v24.24.0. Diagnostic scripts used temporary source snapshots and are not shipped CI tests.
+- **Not run:** gameplay browser regression, Rust build/integration suite, authenticated live journey, actual mobile device tests, production scoring/security probes, whole-bank content validation.
+- **Changes in this follow-up:** documentation only; BUG-036–051 open, BUG-026 Rust regression reopened. No application fixes, merge, deployment, accounts, messages to users, or production data writes.
+
+## 2026-12-13 — implemented repair batch: final local validation
+
+Starting snapshot: `13b27daca65762267ba9807c9bba245e6465afda` on
+`fix/gameplay-audit-2026-12-13`. This entry supersedes the previous audit's
+“not run” status for the explicitly listed checks. Every database/browser
+fixture here is isolated; production data and production accounts were not used.
+
+### Executed gates
+
+| Gate | Actual command / environment | Outcome |
+|---|---|---|
+| Rust formatting | `cd backend-rust && cargo fmt --all -- --check` | Passed, exit 0 |
+| Rust static warnings | `cargo clippy --locked --all-targets -- -D warnings` | Passed, exit 0 |
+| Complete Rust test targets | `cargo test --locked --all-targets` | **169 passed, 0 failed, 0 ignored**, across 20 target reports (including the zero-test main target); exit 0 |
+| Rust server build | `cargo build --locked --bin kwizbox-backend` | Passed, exit 0; debug test server used below |
+| Frontend helper/recovery tests | `cd frontend && node --test tests/*.test.js` | **17 passed, 0 failed**, exit 0 |
+| Built frontend | `npm run build` | Passed, exit 0. Vite still reports a non-fatal large lazy 3D chunk warning. |
+| Frontend browser journeys with fixture API | `node tests/run-gameplay-browser.mjs` | **14/14 scenarios passed**: seven gameplay audit and seven UI cases; exit 0 |
+| Built frontend + actual Rust HTTP + temporary SQLite | `node tests/e2e-rust-gameplay.mjs` | **4/4 scenarios passed**, exit 0, including the final refresh guard, real leaderboard UI and corrected default token lifetime. |
+| Patch whitespace | `git diff --check` | Clean |
+
+Local runtime: Rust **1.100.1**, Node **24.24.0**, exact npm lockfile. Playwright's
+browser download was unavailable in this environment; an external temporary
+Chromium **158.0.8127.0** binary was used via
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium`. It is not a project dependency
+or committed binary. Browser launch used the ordinary `--no-sandbox` option;
+no disabled web-security setting was used. One scenario deliberately disabled
+WebGL. CI installs Chromium from the locked Playwright package instead.
+
+### What the Rust tests prove
+
+The complete count includes the existing library, authentication, admin,
+curriculum, duel, offline, progress, scoring/parity and maintenance targets.
+The new integrity target and expanded targets exercise the actual Axum router
+with disposable SQLite:
+
+- A repeated or simultaneous identical normal submission returns the stored result and credits one bound session. Two open packs cannot complete one another's sessions. Wrong owner, altered/reordered/missing IDs, changed configuration, invalid options/times and changed replay are rejected.
+- A valid issued snapshot keeps grading/feedback stable after bank edits or deletion. An injected write failure rolls back usage, session, progress, period and completion writes. Anonymous results do not credit an account; registered guests retain their existing behavior.
+- Initial attempt expiry is enforced. An identical completed retry remains available after expiry. Daily packs ignore exclusions, including populated history.
+- Challenge duplicate/empty/partial/extra/invalid-option sets fail before scored writes. Concurrent completions cannot create two scored sessions for one player.
+- Revoked, changed-epoch and disabled credentials do not resolve an account through optional auth. Cookie logout expires the cookie and tolerates repeat/anonymous calls; registered login bypasses an older same-nickname guest. Account/guest deletion cleans owned attempts.
+- Root, quiz, admin and Profile documents plus assets/API errors get the intended headers. Static lookup rejects parent/encoded/absolute/backslash/NUL and escaping-symlink fixtures. These requests target only a test-owned marker, never a production file.
+- Fresh and existing schema paths preserve existing application data while adding attempts. Maintenance counts them, reports orphan references, leaves valid anonymous references alone, and can inspect a legacy database read-only without migrating it.
+- Public leaderboard routes work under `/quiz` and `/api/quiz`, preserve public field/filter/period contracts and school eligibility, and share their existing alias rate quotas. The new target reports eight passes (seven new route cases plus the shared fixture check).
+
+### What the frontend browser tests prove
+
+The Vite runner binds loopback, disables backend proxies, pins requests to the
+fixture origin and fails if an API request escapes the mock handlers. It starts
+Vite and browser children in one network namespace and closes them afterwards.
+
+- Failed/delayed answer checks do not skip a question or lose its original timing. A failed submission is retried with the identical serialized body after further time passes. Independent scoring expectations are 15+16 for the normal vector and 10+25 for the challenge vector.
+- Daily mode sends no exclusions after earlier free play demonstrably populated history; chooser deep links remain selected; normal checks/submissions carry their issued attempt ID; challenge submission sends an array.
+- A terminal 410 check offers restart, performs no submission, and does not offer an endless connection retry.
+- A registered learner reaches a saved Summary while progress refresh is still pending, with one submission. Releasing the authoritative progress crosses the cumulative badge threshold. An older delayed refresh cannot replace newer Profile totals; the latter test reproduced 1200 reverting to 505 before the request-sequence guard and passes afterwards.
+- Fresh/reloaded homepage works without WebGL; a later renderer failure is contained locally. Logout failure keeps identity visible, then retry and reload stay signed out. Guest signup failure preserves the form/guest, then success opens the signed-in flow.
+- First-badge Summary-to-Profile remains usable. Share text/streak and a real PNG download are checked. At 412×915, Close is normally clickable after fixing the overflowing action row. Profile shows a refresh error and recovers on retry. Successful account deletion clears UI identity without a redundant logout of the deleted account.
+
+### Built-app / Rust integration details
+
+`e2e-rust-gameplay.mjs` starts the compiled Rust server with a new temporary
+SQLite file, the built frontend, and test-only credentials. It does not accept
+a deployed base URL. The seed begins as the legacy schema, so startup also
+executes the additive upgrade path.
+
+1. The real built homepage remains usable with WebGL disabled; its title is KwizBox. Root, quiz, admin and Profile document requests return HTML with CSP.
+2. The browser receives a real 64-character attempt header. A twelve-question result commits on the server, then the test interrupts only response delivery. The UI retries the identical payload, gets the original session/score, and the account still has twelve answered questions and one quiz's points. The test observes the application's own progress response, navigates within the same SPA to Profile, deliberately fails Profile's extra refresh, and verifies that the context already contains the updated totals. The actual public player board displays the score and the school endpoint returns its expected empty fixture state.
+3. The real challenge flow sends twelve unique answers as an array and receives an official 120-point result, without the unofficial fallback.
+4. A real registered cookie is HttpOnly/Secure with the corrected default `Max-Age=2592000`. The Profile logout button expires it; reload stays signed out and the actual `/auth/me` returns 401.
+
+These are controlled local fault injections around the actual Rust server,
+not production tests. The two intentional faults are lost response delivery
+and the later Profile refresh error.
+
+### Verification adjustments and deliberate compatibility changes
+
+Two existing admin parity assertions aged out because their captured seed was
+fixed at December 11 while the routes use the current UTC day/week/month.
+Comparison confirmed the affected production functions and seed were unchanged
+from the starting snapshot; exact SQLite queries reproduced the date dependence.
+Only those test setups now align period membership to today, with captured data
+files and expected counts/scores preserved. A two-second auth-test timeout also
+caused one bcrypt-backed test to time out under parallel load; the test fixture
+now uses the existing production default of 15 seconds. Production timeout
+behavior was not changed.
+
+The recovery script intentionally has new bytes, so the strict security-parity
+CSP expectation was updated to its new hash. Independent Node tests parse the
+actual Rust string, compute its hash and execute cleanup/query-preservation
+behavior. They retain device-local offline media and avoid reload loops on
+cleanup failure.
+
+Old unbound normal submissions and the historical partial challenge submission
+are intentionally rejected. Captured Python fixtures remain unchanged; test
+expectations explicitly document these stricter contracts. Historical scoring
+vectors use a clearly marked disposable-snapshot ordering helper; separate
+integrity tests use untouched issued order and reject client reordering. No
+regression tests were ignored or removed to obtain a pass.
+
+### Limits and remote status
+
+This validates the checked source and isolated local runtime. It does not claim
+a production rollout, real Android/iOS hardware acceptance, a container/release
+image build, a whole-bank content audit, challenge-key snapshots, or web offline
+cold-start support. BUG-035 remains open. The new attempt retention policy is
+explicitly undefined beyond preserving stored retries; no purge was run.
+
+The expanded workflow now adds Rust and browser gates while retaining Python
+smoke and gitleaks. Remote CI for the new repair commit is pending publication;
+older successful runs cover only their earlier commit snapshots. Append the
+actual new run URL and result after it finishes.
+
+## 2026-12-13 — remote repair CI and production-image preparation
+
+Repair source: `eb14a762caceacff85edfa7efd11da12b5673007` on
+`fix/gameplay-audit-2026-12-13`, [PR #4](https://github.com/AmoakoBarnie/KwizBox/pull/4).
+The prior entry's remote-CI-pending statement is historical.
+
+| Check | Evidence | Actual result |
+|---|---|---|
+| Remote repair CI | [Run 49103506047](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49103506047) | All four jobs completed successfully: `secret-scan`, `frontend`, `rust`, `smoke`. |
+| Rust job | Same run, job 151046759632 | Repository-pinned toolchain, fmt, clippy, all-target tests, server/frontend builds and built-frontend/Rust/SQLite browser integration all passed. |
+| Frontend job | Same run, job 151046759612 | Locked dependencies, frontend build, helper/recovery tests and isolated browser regressions all passed. |
+| Clean-checkout image review | `backend-rust/Dockerfile`, repository tree and Rust startup | Found an absent, unused `deploy/trivia-seed.db` COPY (BUG-056). Removed it; no production database or seed is added to Git or the image. |
+| New verifier syntax/CLI | `python3 -m py_compile scripts/verify_rust_image.py`; `python3 scripts/verify_rust_image.py --help` | Both exited 0. The verifier accepts only an already-built local image and creates its own disposable database. |
+| New verifier fixture/assertions | Synthetic 13-table fixture plus migration 0002 using local Python SQLite | Legacy rows, resulting table set, indexes and foreign-key assertions passed. This validates fixture/assertion logic, not container execution. |
+| Production container execution | New `rust-image` CI job | Pending on the next published head. Docker is unavailable in the editing environment; no local container pass is claimed. |
+| Live release | Owner explicitly authorized deployment | Not yet deployed. Fly sign-in, a verified production backup, final image CI and live acceptance remain required. |
+
+The image job builds `backend-rust/Dockerfile` for `linux/amd64` with locked
+dependencies, then exercises the actual runtime on loopback with a temporary
+legacy database. Its intended assertions cover unchanged old rows, additive
+attempt migration, built SPA routes/assets, the recovery-script CSP hash,
+curriculum manifest, a real registered quiz and exact replay with one credit,
+backup/verify/restore helpers and restart persistence. These are planned image
+checks until the corresponding CI execution is recorded.
+
+## 2026-12-13 — final image CI, legacy restoration and merge
+
+**Application/image source:** `0ce4cf24ef45331ad5b3a90362a9cc3c1fd30786`.
+[CI run 49104432143](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143)
+completed with **all five jobs successful**. This supersedes the preceding
+image-CI-pending entry. PR #4 was then merged into main as
+`6e0817920f2b367bcde05e7a15cf7a4f5a589564`.
+
+| Job | ID | Result |
+|---|---|---|
+| Rust | 151049680517 | Passed fmt, clippy, all-target tests, builds and built-frontend/actual-Rust/SQLite browser journeys. |
+| Frontend | 151049680676 | Passed build, helper/recovery tests and isolated browser journeys. |
+| Secret scan | 151049680713 | Passed full-history gitleaks scan. |
+| Production Rust image | 151049680813 | Passed clean linux/amd64 build and all actual-container assertions. |
+| Python smoke | 151049680883 | Passed retained parity/rollback smoke checks. |
+
+The image job's log records these actual passes: original legacy rows preserved
+while adding attempts; built SPA routes, JS/CSS assets, recovery CSP hash and
+manifest; real issued quiz/check/submit; identical replay, changed-replay
+rejection and exactly one credit; runtime helper backup/verify/restore and
+overwrite refusal; completed-result persistence after restart.
+The tested CI image ID was
+`sha256:ad13806d507ce700ff3e9b6e2ce8536e8dfd72c0ec037fb560a8f343815c9ac0`.
+This is the isolated CI image, not a claim about the currently deployed image.
+
+Separately, freshly built `cargo build --locked --bin kwizbox-db-maintenance`
+was copied and stripped of debug sections for a potential temporary upload.
+The tested copy's SHA-256 was
+`fd6cf0940c348a5d5a6f09adb9779e1e64ca6e3404a3e2bbf74037c73b6e55fb`.
+On a synthetic legacy WAL database, read-only-source verify and backup passed,
+the original file bytes and all rows were unchanged, legacy restore preserved
+all 13 tables and rows, and an existing restore destination was refused.
+An independent Python SQLite backup-API restore also preserved the complete
+schema and rows. **The earlier claim that legacy restore requires
+`quiz_attempts` was incorrect.** `verify_schema` accepts the legacy schema;
+`ensure_schema` separately installs/requires the new table on server startup.
+
+Release access checks established that the authenticated Fly account cannot
+access the requested `kwizbox-gh` app and its visible app listing identifies a
+different app. No temporary helper was uploaded, no production backup was made,
+and no production image/database or billing configuration was changed. The
+remaining gate is correct app access, followed by the actual backup, rollout
+and public-site verification. No production pass is claimed by these results.
+
+## 2026-12-13 — target access resolved and verified artifact delivery
+
+- Main documentation head `0d55cfa3022cf6b2e665f4a7ae3d4b1f99892b71` passed all five jobs in [run 49105084987](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49105084987). Application/image code remained identical to the previously tested release.
+- The owner supplied the correct account and authentication completed. Fly inventory confirmed app `kwizbox-gh`, release v9, one started Machine `867653ce026d28` in `jnb`, and existing encrypted `kwizbox_data` volume `vol_vp20l98md2w9mqw4` at `/data`. Machine, image inventory and release history agreed on preceding image digest `sha256:d1e5ddef6ff86b135873c73c90e849188747e99b03c902dec6e43d9f3e4d53a6`.
+- Read-only HTTPS Machine execution confirmed x86-64, GLIBC 2.36, a nonempty 3,047,424-byte database and adequate free volume space. The official Machines API's `command`/`stdin` round-trip passed with public probe text. This is not an integrity or backup result.
+- Native Fly build-only attempts failed at the BuildKit HTTP/2 upgrade with HTTP 502. No serving image was replaced. The existing GitHub image job now freezes the built image ID, tests it, and exports that same ID plus metadata/checksums only after success. The new export/upload steps still require CI execution.
+- Before pushing/deploying an exported artifact, verify its source SHA and checksums, validate archive layers, and compare actual raw config and ordered uncompressed layer digests with the tested inspect metadata. Treat the engine image ID as opaque; an index ID is not necessarily the config digest. Record the Fly destination digest separately after verification.
+
+## 2026-12-13 — image export, registry verification and interrupted backup preparation
+
+Release artifact source `8fe1064302f3d73d38a2dc3660382afed07776da` passed all
+five jobs in [run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581).
+The source application and Dockerfile remain identical to the previously tested
+application release; the subsequent workflow change exports the tested image.
+
+| Check | Actual result |
+|---|---|
+| `rust-image`, job 151055638158 | Actual-container verifier, immutable image export and artifact upload all passed. |
+| `rust`, job 151055638314 | Formatting, clippy, tests, builds and built-app/Rust/SQLite browser integration passed. |
+| `secret-scan`, job 151055638340 | Passed. |
+| `smoke`, job 151055638432 | Passed retained Python smoke checks. |
+| `frontend`, job 151055638512 | Build, helper/recovery and isolated browser checks passed. |
+| Downloaded artifact 16672812577 | ZIP 39,870,649 bytes; SHA-256 `fd3ff881e5230ad7c90bed5f7985bcb0ac2bd59bfd6eba593ba478d1463b865e` matched GitHub metadata. Expected five files only; all four internal checksums and source SHA matched. |
+| Independent archive inspection | All 15 blob hashes/sizes, Linux/amd64 platform, exact runtime config and nine decompressed layer diffIDs matched the archive and Docker inspect. Full `crane validate --tarball image.tar` passed, without `--fast`. |
+| Fly registry push and read-back | Original tested OCI index `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28` uploaded. Immutable index, runtime manifest and raw config read-back matched the archive byte-for-byte. |
+| Bounded transfer probe | Read-only exact stdin/output round-trip passed at 262,144 raw bytes (349,528 base64 bytes), within the utility's 512 KiB request/response caps. This was a synthetic transport probe, not database verification. |
+| Temporary helper upload | 85 of 104 earlier small chunks confirmed; the resumed process reported workspace policy blocking `https://api.machines.dev:443`. Full helper assembly, verification and execution did not occur. An interrupted chunk's remote presence is unconfirmed. |
+| Production backup / restore rehearsal | **Not performed.** No new production backup was created and no real database recovery result is claimed. |
+| Production rollout / live acceptance | **Not performed.** The uploaded registry image is a deployment candidate, not evidence of a serving release. |
+
+No source or Fly credentials were sent to Depot. A previous automatic approval
+review rejected that optional builder; the verified image was instead delivered
+through the existing GitHub workflow, workspace and Fly registry. No Fly
+credential was uploaded to GitHub. The later Machines API policy block is a
+separate, unresolved execution-access issue; correct account authentication is
+already resolved.
+
+Full identities, captured production baseline and remaining gates are in the
+[release checkpoint](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+
+## 2026-12-13 — CI implementation and dependency repairs: pre-CI execution
+
+Starting source: `0cbcef288d784fcad2044809e3719dbeeeee8c22`, branch
+`fix/rust-ci-hardening-2026-12-13`. These results concern the revised working
+tree and disposable local data, not the production site.
+
+| Check / command | Actual result |
+|---|---|
+| Rust 1.100.1 `cargo fmt --all -- --check` | Passed. |
+| `cargo clippy --locked --all-targets -- -D warnings` | Passed, exit 0. |
+| Initial `cargo test --locked --all-targets --no-fail-fast` | Test linking stopped with “No space left on device”; not a passing test run. Only reproducible target output was cleaned. A local rerun disables debug info/incremental output and limits build jobs to 2; no source test was removed. Final result is recorded subsequently. |
+| Python `python -m pytest -q tests` | **19/19 passed** with patched FastAPI/Starlette/PyJWT dependencies and conftest-owned SQLite. |
+| `python backend-rust/tests/differential/run_differential.py` | **14/14 live comparisons passed**, including full manifest, populated fixtures, known score15/totals515,101,81, Rust unbound-submit rejection and bidirectional Python/Rust user/admin HS256 compatibility. |
+| Differential `unittest discover` | **8/8 passed**: matching-error rejection, extra keys/types, malformed/empty/leaking packs, local-only transport and failed-start/cleanup behavior. |
+| `node frontend/tests/smoke-auth.mjs` | **37/37 passed against Python and 37/37 against Rust**, each on its own disposable database. Final loopback/strict-token-field version rerun. |
+| Image-verifier `unittest discover` | **5/5 passed**: preserved synthetic fixture, failed Docker create cleanup, cleanup failure behavior, token-safe diagnostics and fail-closed auth assertions. |
+| Native execution of image verifier's HTTP/schema assertions | Passed actual Rust migration, admin success/denial, exact cookie, grading/replay, built frontend/assets/CSP, SVG/PWA/API404 and empty schema/migration-history checks. Uses random loopback ports and synthetic SQLite; **not Docker packaging evidence**. |
+| Clean frontend `npm ci` | Passed; checked-in Capacitor compatibility patch applied successfully. |
+| `VITE_API_URL= npm run build` | Passed with Vite6.4.6. Existing large-chunk warnings remain advisory; no runtime build error. |
+| `node --test tests/*.test.js` | **21/21 passed**, including the real Capacitor Android/Cordova template extraction, literal and explicit-glob cleanup, and refusal of five unsafe smoke target forms. |
+| Disposable `cap copy android` | Passed with current built assets and a separate copy of tracked native source; no tracked Android file was changed. No APK/signing/device acceptance is claimed. |
+| cargo-audit0.23.0 | **0 vulnerabilities, no warnings**, 242 locked dependencies; RustSec revision `9af89d8dc6de67777f9d58b78106c8add835ea2b`. Cargo manifest/lock unchanged. |
+| npm audit, all runtime and development dependencies | Baseline17 affected package entries (2critical/6high/8moderate/1low); final **0 at every severity**, 329 dependency entries. No advisory ignores. |
+| pip-audit2.10.1 `--strict -r backend/requirements-dev.txt` | Baseline advisories in four packages; final **0 known vulnerabilities across42 resolved packages**. The baseline feed contained duplicate advisory entries, so it is not reported as36 unique vulnerabilities. |
+| Gitleaks8.30.1, pinned release checksum | Baseline full reachable history: **122 commits, zero leaks**. Final candidate scan is performed after committing. |
+| Actionlint1.7.12, pinned release checksum | Passed workflow syntax/expression validation. It exposed a duplicate case-insensitive NO_PROXY/no_proxy environment entry, which was removed before the successful rerun. |
+| Aggregate-gate failure probes | All-success returned0; injected failed, skipped and cancelled prerequisite each returned1. Needs list covers every other job, including the dependency matrix. |
+| Independent code review | Preserved previous browser/runtime/image coverage and intentional API differences; loopback guard and Docker patch ordering checked. Both Dockerfiles now copy patches before npmci. |
+
+Local toolchain: Rust1.100.1, Node24.24.0 and Python3.12.16. Full browser and
+container acceptance remain GitHub Actions gates: no local Docker daemon is
+available, the local Chromium launcher has no executable, and Playwright's CDN
+download returned403. No alternate route around that restriction was attempted.
+
+The source tests did not contact Fly, use a production database, create live
+accounts or submit live scores. Historical public smoke results elsewhere in
+this log remain historical evidence; the repaired burst smoke now refuses
+non-loopback origins. The current implementation and release boundaries are
+in [RUST_CI_IMPLEMENTATION.md](RUST_CI_IMPLEMENTATION.md).
+
+### Completed local Rust rerun and candidate scan
+
+- With local-only `CARGO_PROFILE_DEV_DEBUG=0`, `CARGO_PROFILE_TEST_DEBUG=0`,
+  `CARGO_INCREMENTAL=0` and `CARGO_BUILD_JOBS=2`, the complete
+  `cargo test --locked --all-targets --no-fail-fast` run passed **169 tests**
+  across 20 targets: **0 failed, 0 ignored**. `cargo build --locked --bins`
+  then passed for the server and maintenance CLI. The combined command exited0.
+- The standard-profile formatting and warning-denying Clippy checks had already
+  passed. The reduced debug output is a local disk accommodation; the CI
+  workflow retains its ordinary pinned-toolchain compilation profile.
+- Gitleaks8.30.1 scanned the first complete repair candidate and its reachable
+  history: **123 commits, 22.97MB, no leaks**, exit0. Git CLI push lacked an
+  authenticated username; repository writes use the already-authorized GitHub
+  connection instead, with no password/token requested or stored locally.
+
+## 2026-12-13 — first hosted CI execution and shell-lint correction
+
+Implementation [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5) was
+published at head `6ba7885fe91f86f0622f9462565ba357133d7e1e` with a Git tree
+identical to the locally tested tree. GitHub [run 49109102549](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109102549)
+tests PR merge source `2520f62bba2a4fe101ce076114473b19025743a4`.
+
+- The frontend job passed clean install, production build, 21 helper tests and
+  both seven-case isolated browser journey groups.
+- The Python job passed 19 pytest regressions and all 37 cookie/security smoke
+  checks. The differential job passed its eight failure-path tests and all 14
+  live Python/Rust shared-contract checks.
+- Rust, npm and Python dependency audits passed with zero known vulnerabilities;
+  full-history secret scanning also passed.
+- The actual production Docker image built and passed all image-verifier
+  groups: legacy preservation/migration, emitted frontend/media/PWA/security,
+  admin access/export/audit, bound gameplay and replay, maintenance backup and
+  restore, restart persistence and independent empty-schema startup. Export
+  and upload passed; artifact `16674027370` belongs to this test-merge source.
+  It is **not an approved release artifact while the full pipeline is failing**.
+- Hosted Actionlint failed because ShellCheck reported two ambiguous empty
+  `VITE_API_URL` assignments (SC1007) and four combined `export`/command
+  substitutions (SC2155). Local Actionlint had validated syntax/expressions,
+  but ShellCheck was not installed locally. The workflow now quotes the empty
+  value, assigns secrets before exporting them, and explicitly checks
+  `shellcheck --version` before Actionlint. No lint suppression was added.
+- The hosted runner was `2.338.2`. To remove the obsolete embedded Node 20 action
+  runtime, the follow-up pins checkout 7.0.1, setup-node 7.2.0, setup-python
+  7.1.0 and upload-artifact 7.0.2 to independently verified commit SHAs. Each
+  exact `action.yml` declares `node24`; existing used inputs and archived-image
+  upload behavior are retained. See the dependency register for the versions.
+
+This initial run is not recorded as a passing pipeline. The follow-up must
+pass every job, including `kwizbox-ci-required`, before merge. Its final status
+is available in PR #5's checks and review record. No production operation was
+performed by either local or hosted CI.
+
+
+## 2026-12-13 — production v10 deployment and acceptance completed
+
+This entry records the completed outcome after the earlier access-blocked
+checkpoint. Normal existing Fly CLI and Machines HTTPS API access resumed;
+no network override, proxy, tunnel or policy bypass was used. Authentication
+and the owner's deployment authorization were already established.
+
+### Release and image identity
+
+- Artifact source: `8fe1064302f3d73d38a2dc3660382afed07776da`; all five jobs passed
+  in [run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581).
+  The later documentation-only `0cbcef28` also passed all five jobs in
+  [run 49107432474](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49107432474).
+- Tested/uploaded OCI index:
+  `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28`.
+- Actual serving Linux/amd64 child manifest:
+  `sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca`.
+  Fly selected the verified child of the tested index; this was not a rebuild.
+- `flyctl deploy` used `fly-rust.toml`, the immutable image, immediate strategy,
+  `--ha=false`, `--update-only` and the existing Machine. It exited 0. Fly
+  release **v10** completed; health passed at **12:14:18 UTC**.
+- Same Machine `867653ce026d28`, region `jnb`, and volume
+  `vol_vp20l98md2w9mqw4` mounted at `/data`. Both deployed Rust executable
+  hashes matched the independently inspected image.
+- The CLI skipped its direct DNS-resolver probe because that resolver was
+  inaccessible. Subsequent public HTTPS and browser checks succeeded; the
+  skipped probe itself is not counted as a pass.
+
+### Actual production backup, restore and preservation
+
+The live source was opened read-only, checked and backed up consistently with
+SQLite `VACUUM INTO`. Fresh authoritative backups remained unchanged; helper
+verification used disposable copies because its WAL initialization cannot
+write to a read-only fresh DELETE-mode backup. Private downloaded bytes
+matched remote hashes. No database files, credentials, account records or
+response bodies are published with this evidence.
+
+| Check | Actual result |
+|---|---|
+| Source integrity, foreign keys, logical orphan checks | Passed; zero violations/orphan groups. |
+| Pre-deployment backup | `/data/kwizbox-predeploy-20261213-8fe10643.db`, 3,051,520 bytes; SHA-256 `e6f7379423ffa8fab812a47d6f1e741eaf1f614242bf8d9b24c482c215cfa713`. |
+| Local restoration rehearsal | Restored to a new file with SQLite's backup API; integrity, foreign keys, complete schema and every row matched. Original backup bytes unchanged. |
+| Post-deployment snapshot, before browser QA | `/data/kwizbox-postdeploy-20261213-8fe10643.db`, 3,072,000 bytes; SHA-256 `92e427f7c991214b34de701367796d51396d223ad95c0c47bc355517ee8615a4`. |
+| All 13 legacy application tables | Every row/value/type/multiplicity unchanged, including all 7,890 question rows; not merely a count comparison. |
+| Schema inventory | All 49 pre-existing objects unchanged; exactly five reviewed attempt-table/index objects added; no SQLx migration ledger. |
+| New `quiz_attempts` at comparison boundary | Empty, as expected before browser acceptance. |
+| Snapshot inspection | Integrity and foreign keys passed; immutable read-only inputs, hashes unchanged, no WAL/SHM/journal sidecars. |
+
+The snapshot comparison preceded the intentional QA guest and quiz writes.
+Its equal before/after counts do not imply that production has remained frozen.
+
+### Public HTTP acceptance — 15/15 passed
+
+At **12:16:21 UTC**, read-only checks passed for `/health`, `/ready`, five SPA
+routes (`/`, `/quiz`, `/profile`, `/leaderboard`, `/admin`), all four emitted
+JavaScript/CSS bundles, and both player/school leaderboard endpoints under
+`/quiz` and `/api/quiz` with `limit=3`.
+
+Verified exact health/readiness responses, deployed HTML and bundle bytes,
+MIME/cache/security headers and the recovery script's exact CSP hash. Player
+leaderboards each returned two schema-valid rows; school leaderboards returned
+schema-valid empty arrays, so no nonempty school row was exercised live. The
+checker used no cookies, authentication, redirects or writes and retained no
+player names or response bodies.
+
+### Live browser acceptance — passed within the recorded scope
+
+One clearly named QA guest completed B4 → Mathematics → Algebraic Expressions
+→ General in cloud Chrome. The selected topic supplied nine questions. Answer
+feedback and progression worked, and the timer stayed frozen after selection.
+The Summary showed **297 points, 9/9 correct, 100% accuracy and best answer
+streak 9**. The breakdown `20 + 22 + 25 + 30 + (5 × 40)` equals 297.
+
+- Share dialog matched the score/streak and Close worked.
+- Reload retained the Summary and result.
+- “Create account & continue” reached signup with the guest-progress notice;
+  leaving that form preserved the same guest. No registered account was created.
+- Profile showed the same 297 points, nine questions and nine correct answers.
+  With 3D unavailable, its explicit 2D fallback kept the page usable.
+- Logout completed; after reload and settling, guest/login/signup controls were
+  present and the signed-in logout control was absent.
+
+One QA guest and its result remain. Registered public leaderboards exclude
+guests. This live check did not exercise registered-account creation/login,
+physical Android/iOS hardware, production exploit attempts or deliberate
+lost-response/concurrency fault injection. Those automated scenarios remain
+separately described by their isolated CI evidence.
+
+Two minor existing copy issues were found and retained as open follow-ups:
+BUG-057 (chooser promises 12 when a sparse topic provides nine) and BUG-058
+(Settings labels B4 as JHS). Actual gameplay/scoring and stored class values
+were correct. BUG-035 offline cold-start also remains open. The live question
+bank was preserved, not reseeded or content-synchronized.
+
+Full reproducible source/image identities, snapshot counts, command, rollback
+reference and boundaries are in the
+[completed release record](../06-deployment/RELEASE_CHECKPOINT_2026-12-13.md).
+
+## 2026-12-13 — completed initial run and concurrent-main reconciliation
+
+The first CI run 49109102549 finished with **nine of ten independent job
+instances passed**. The only independent failure was workflow lint; the
+aggregate correctly failed with `{"workflow-lint":"failure"}`. Rust completed
+**169 tests, zero failed/ignored**, formatting, Clippy, both binary builds,
+lockfile preservation and **4/4 built-app/Rust/SQLite browser scenarios**.
+Together with the frontend job's fourteen mocked browser scenarios, eighteen
+browser scenarios passed. This does not change the initial pipeline's failure
+status.
+
+Before the follow-up could run, main advanced to
+`a3b854267dd51b0c4f79944f0e3ad287829a8845`, documenting a separate successful
+v10 deployment and live acceptance. GitHub could not generate a PR merge ref
+until overlapping documentation was reconciled. Both evidence streams and the
+complete new release checkpoint are retained. The older blocked-release status
+in the initial CI session is superseded by the actual v10 evidence above.
+
+The incoming main commit changes documentation only. V10 serves source
+`8fe1064302f3d73d38a2dc3660382afed07776da`; it does not include PR #5's later
+CI/dependency changes. No production test, backup or deployment was performed
+by this CI reconciliation. The reconciled candidate must pass every required
+job; its exact final run is recorded in PR #5's checks and review record.
+
+## 2026-12-13 — reproduce and repair cancellation during Python duel cleanup
+
+Reconciled PR head `1eecc6427f1b87fc2cc0ae82cce8aa004a6a4413`, test-merge
+`63e7e185cf79fd2d9bdd067c1f425b596a269cce`, ran in
+[49109939735](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49109939735).
+Nine independent jobs passed, including hosted ShellCheck, every dependency
+scan, full Rust tests/browser integration and actual image verification/export.
+No deprecated Node 20 action-runtime warning appeared in those completed logs.
+The Python job stalled in pytest, so neither it nor the aggregate had passed.
+
+The earlier hosted Python suite had finished 19 tests in 2.05 seconds. One
+bounded local diagnostic run also passed 19 in 3.47 seconds. A single in-memory
+scheduling probe then inserted a cancellation checkpoint before the existing
+Gamma departure broadcast: cleanup was interrupted by `CancelledError`, and
+faulthandler showed the first duel test waiting in `alpha.receive_json()`.
+The diagnostic was stopped by its 15-second process bound, exit 124. This
+reproduced a real cancellation defect capable of causing the observed stall;
+it does not claim that the unavailable hosted stack was captured.
+
+| Regression / validation | Actual result |
+|---|---|
+| Two new deterministic tests against the old application code | **Both failed** in 0.96 seconds: missing departure notifications and no finite cleanup deadline. The failures themselves were bounded. |
+| Same tests after the repair | **2/2 passed** in 0.88 seconds. |
+| Complete Python suite, original 19 tests plus the two regressions | **21/21 passed** in 2.83 seconds; no skips or retries. |
+| Exact CI invocation used locally | `timeout --signal=TERM --kill-after=10s 120s ./venv/bin/python -m pytest -vv -o faulthandler_timeout=30 tests` |
+| Runtime used locally | Python 3.12.16, FastAPI 0.135.4, Starlette 1.3.1, AnyIO 4.16.0; hosted Python 3.11 remains a required gate. |
+| Independent source/test review | No blocking finding. Synchronous room removal precedes final notifications; the shield has an aggregate one-second deadline, and cancellation still propagates. |
+
+BUG-062 uses `anyio.move_on_after(..., shield=True)` only around final departure
+and presence notifications. A stalled peer's send is actually cancelled by the
+regression's shortened deadline. AnyIO 4.16.0 is now declared directly, matching
+the version already resolved and audited; this is not a dependency downgrade or
+an advisory exception. The workflow emits individual test names and a stack
+dump after 30 seconds, and fails a process that exceeds 120 seconds plus its
+10-second termination grace. The stalled run is not a successful pipeline;
+the follow-up must pass every required job before merge.
+
+## 2026-12-13 — BUG-035 isolated offline cold-start candidate
+
+**Source and scope:** current-main base `291453e016211f51b23cf7406915592e87cc322a`, branch `fix/bug-035-secure-offline-start`, uncommitted isolated implementation. Main was confirmed unchanged during final review. No push/PR/merge/deployment or production data operation. The earlier December 13 CI/release successes belong to their recorded source, not this candidate.
+
+| Executed check | Actual result |
+|---|---|
+| `VITE_API_URL='' npm run build` in `frontend` | Passed; emitted manifest, stable HTML, bundles and real worker. Existing >500kB chunk warning remains. |
+| `node --test tests/*.test.js` after final build | **42 passed, 0 failed, 0 skipped.** Includes atomic install failures, exact emitted integrity, API/private/mutation/Authorization/Range bypass, scoped cleanup, media cache isolation, readiness races and bounded cache-eviction recovery. |
+| `cargo test --offline --locked --test static_gameplay_audit --test security_parity --test auth --test gameplay_integrity --test challenge_parity --test quiz_parity_live` | **67 passed, 0 failed/ignored**: static 7, security 14, auth 17, integrity 14, challenge 5, quiz/offline-pack 10. Disposable test databases only. |
+| `python3 -m unittest discover -s scripts/tests -p 'test_verify_rust_image.py' -v` | **9 passed**. Includes actual-image verifier failure handling and new worker/manifest/CSP/static-byte expectations. This is not a Docker execution result. |
+| Updated `verify_frontend(api, dist)` through an actual local Rust executable and generated production build | Passed exact HTML/assets/worker/manifest/icon bytes, MIME/no-store/scope/security/CSP, curriculum/diagram and JSON404 contracts. Synthetic legacy migration/data-preservation checks passed and frontend verification left fixture rows unchanged. |
+| `cargo fmt --all -- --check` | Passed. |
+| `node --check` for new auth/cold-start and updated Rust-gameplay runners | Passed. The auth probe's actual JSX/module transformation through Vite also passed. |
+| `git diff --check` | Passed. |
+
+**Initial failing regression:** the worker initially hashed a JavaScript chunk before Vite's final rewriting. The test comparing the worker's SRI entries with actual emitted bytes failed. Moving hashing to `writeBundle` repaired the mismatch; the final test passes. A new Rust HTTP case also caught encoded/leading-dot API-prefix normalization and passed after correction. Review found and repaired an offline/challenge socket path, a pending-logout/connectivity race, and missing-cache recovery after registration survives eviction.
+
+### Authored but not executed browser acceptance
+
+- `node tests/e2e-offline-start.mjs`: 9 scenario groups using a private Rust server, synthetic SQLite, private build copy and persistent Chromium profiles. Covers real chooser download; complete install; cache eviction repair; full process shutdown/restart offline; preserved query/hash and diagrams; no cached identity/private/API replay; no official DB/badge writes; held `/auth/me`; valid/revoked reconnect; official attempt scoring; waiting update; no-pack recovery; legacy root-worker migration preserving other registrations/caches.
+- `node tests/auth-offline.mjs`: 7 real React AuthProvider scenarios for offline startup, reconnect, reordered identity responses, login/logout races, disconnect/reconnect while logout is pending, and failed logout/confirmed retry.
+- The runner reached synthetic-fixture/Rust setup, then browser launch failed: `/usr/bin/chromium` is a wrapper but `/usr/lib/chromium/chromium` is missing. Playwright's cache has no executable. Standard `npx playwright install chromium` returned HTTP 403 / Site Unavailable. No browser assertions ran, no browser pass is claimed, and no download/policy bypass was attempted.
+- Both new suites are included in CI with five-minute per-step limits. Existing browser suites remain. **Actual Docker build/container execution, full hosted CI and physical Android/iOS acceptance were not performed for this candidate.**
+
+### Reproduction and limits
+
+The working environment reused already installed dependencies only after verifying its `package-lock.json` was byte-identical to this main. `npm ci --offline` failed with `ENOTCACHED` for a missing tarball; no package or lockfile was altered. CI/coding-agent acceptance still requires clean `npm ci` and all required pipeline jobs. Rust used the repository-pinned 1.100.1 toolchain and a separate target directory. Build outputs, dependency links, browser profiles and fixture databases are excluded from the patch.
+
+Do not close BUG-035 until real browser acceptance passes. Do not push or deploy without the owner's explicit approval. Commands, review files and paired-release/rollback requirements are in [the implementation guide](BUG_035_OFFLINE_IMPLEMENTATION.md) and [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md).
+
+## 2026-12-13 — BUG-035 approved publication; hosted result pending
+
+The owner approved commit, push and draft PR creation after the isolated review
+above. [Draft PR #6](https://github.com/AmoakoBarnie/KwizBox/pull/6) publishes
+head `544ac4c994108abefca31a3a0a9b9d9e0a6349c8`; its tree is
+`21c1d92c1d37c51436c1e799db3c2f1164d8eb8c`, matching the reviewed local tree.
+The published commit is distinct from any GitHub-generated test-merge SHA.
+
+[CI run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+was initially queued. This entry records publication and the run identity only;
+it claims no hosted job, browser assertion or container pass. The local 42 Node,
+67 targeted Rust and 9 verifier results, plus Chromium/Docker limits, retain
+their original scope. Record actual hosted outcomes against their exact final
+candidate separately before accepting BUG-035.
+
+Publication approval does not authorize merge or deployment. Neither occurred,
+and no production data operation was performed. The v10 release evidence remains
+unchanged.
+
+## 2026-12-13 — BUG-035 first hosted run fails no-pack recovery
+
+[Run 49116756969](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49116756969)
+completed with **failure**. PR head was
+`544ac4c994108abefca31a3a0a9b9d9e0a6349c8`; GitHub tested synthetic merge
+`15fb1c3b5bd411912722c1645d0f404575c5d160`. Its verified tree
+`21c1d92c1d37c51436c1e799db3c2f1164d8eb8c` matched the reviewed head. Nine
+independent jobs passed; the Rust job failed in its new offline browser step,
+and the required aggregate failed. Earlier queued/local-blocked entries above
+remain historical checkpoints.
+
+| Hosted check | Actual outcome on the initial tree |
+|---|---|
+| Rust all-targets suite | **173 passed, 0 ignored**; Rust formatting and Clippy also passed. |
+| Existing built frontend/real Rust browser suite | **4/4 passed**. |
+| Frontend job | **42 Node tests**, both existing mocked browser suites **7/7 each**, and new AuthProvider race suite **7/7 passed**. |
+| New offline browser suite before its failure | Passed real chooser download, complete install/eviction repair, full browser shutdown/reopen offline, preserved diagrams/local scores and unchanged official DB state, sensitive API isolation, valid/revoked HttpOnly reconnect, official attempt scoring, and waiting update with preserved caches. |
+| No saved pack: Back to selection | **Failed**: expected `/choose-quiz`, observed `/play`. The existing recovery path stopped at the intermediate online menu. |
+| Legacy root-worker migration | **Not reached** after the preceding failure; no migration pass is claimed. |
+| Image-verifier unit tests | **9/9 passed**. |
+| Actual production image | **7 verification groups passed**: legacy migration, exact frontend/PWA/security/media, admin authorization, issued-quiz/replay integrity, maintenance backup/restore, restart preservation, and empty-volume schema. |
+
+The image job exported artifact `16676419620`, with tested image ID
+`sha256:34f53536c34ec349d1eb4353389e5bfd52c52b796f299a13cac53d188abb4e43`.
+This successful image job does not override the failed aggregate and does not
+make the artifact an approved release. No merge, deployment or production data
+operation followed.
+
+The follow-up changes only the Quiz error button's destination:
+`nav(offline ? '/choose-quiz' : '/play')`. The no-pack regression assertion is
+unchanged. Its production build, emitted-precache integrity case (**1/1**) and
+diff check passed locally; complete hosted acceptance of the follow-up remains
+pending. Require the full pipeline, including no-pack recovery and the
+previously unreached migration scenario, on the next exact candidate before
+accepting BUG-035.
+
+## 2026-12-13 — BUG-035 second hosted failure; migration protocol correction
+
+[Run 49117484183](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49117484183)
+tested head `3a61b2b6378cc9b10744d0142d9a4b7649173add` (head tree
+`818e5fda54fe026334b8e7e0e1e8c5922b8d95e4`) through GitHub test merge
+`081867d21569530c559496f8d340947a249c281a`. The run **failed**: nine other
+independent jobs succeeded, while the Rust job failed in the new offline
+browser step and the required aggregate failed. The first failure and original
+local environment limits above remain historical evidence.
+
+- Rust all-targets again passed **173 tests, 0 ignored**, with format/Clippy
+  passing. Existing built frontend/real Rust browser scenarios passed **4/4**.
+- Frontend helpers passed **42**, AuthProvider race cases **7/7**, and the
+  existing frontend suites passed. The actual-image and all dependency/security
+  jobs succeeded; their success does not override the failed aggregate.
+- The offline suite passed install/repair, true offline process restart,
+  local practice/media preservation, sensitive-path isolation, real cookie
+  revalidation/revocation, official scoring, and waiting-update checks.
+- **The no-pack correction passed its unchanged assertion.** The preceding
+  `/play` versus `/choose-quiz` defect is no longer the observed blocker.
+- **Legacy migration failed** at the first offline `page.goto('/choose-quiz')`
+  after closing/reopening the browser, with `net::ERR_FAILED` at test line 476.
+  The final **9/9** suite summary was not reached and is not claimed.
+
+The migration test had waited for the new worker's `waiting.state` to become
+`installed`; it had not checked the active worker's version or full shell
+readiness. It captured no lifecycle inventory at failure, so the precise
+runtime cause is **unproven**. Existing runtime copy already instructs users to
+reopen while connected; offline availability is promised only at ready.
+
+The follow-up corrects the acceptance protocol and adds diagnostics: verify
+waiting/not-ready guidance, fully close and reopen online, assert the new active
+version, no waiting worker, every precache entry, ready state and scoped cleanup,
+then **fully close again** and navigate offline, requiring a service-worker
+response and preserved practice. This retains the strict offline cold-start
+check. Runtime code is unchanged for this follow-up. A complete hosted rerun is
+pending; no complete-pipeline, physical-device, merge or deployment success is
+claimed. Production v10 is unchanged.
+
+## 2026-12-13 — BUG-035 complete hosted acceptance on the tested draft head
+
+[Run 49118239870](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870)
+completed **successfully: all 11 jobs passed**, including `kwizbox-ci-required`.
+It tested implementation/test head
+`2c4cc78883cc92b8d4113aceea3bd35f09288146`, head tree
+`1b5226dc10b4346e2c35298eff90740052d03bd8`, through GitHub test merge
+`438eb94ed788fb615b7a8b8090b9fb3f661b26d5` against main `291453e`.
+This entry identifies the tested source; the subsequent documentation-only
+commit is not attributed to this run. Both preceding failures and the original
+local Chromium/Docker limits remain recorded above.
+
+| Final hosted gate | Executed result |
+|---|---|
+| Rust all-targets | **173 passed; 0 failed; 0 ignored**. Format, Clippy and both binary builds passed. |
+| Existing built frontend / real Rust / SQLite browser suite | **4/4 passed**. |
+| New built-worker / real Rust offline suite | **9/9 passed**, including actual browser shutdown/reopen offline, saved diagrams/local-only scoring, pending-auth/mixed-challenge isolation, sensitive API bypass, real cookie revalidation/revocation, official attempts, waiting updates, no-pack recovery and legacy migration. |
+| Frontend Node suite | **42 passed; 0 failed; 0 skipped**. |
+| Existing mocked browser suites | **7/7 gameplay audit** and **7/7 gameplay UI** passed. |
+| AuthProvider race suite | **7/7 passed**. |
+| Image verifier | **9/9 unit tests** and all **7 actual-image verification groups** passed. |
+| Remaining gates | Smoke/Python regressions, Rust/Python differential checks, all three dependency audits, secret scan, workflow lint and required aggregate passed. |
+
+Migration diagnostics show the new worker version `1b53ee32e3838e164e55` active
+after the connected reopen, with no waiting/installing worker. The exact legacy
+root-scope Workbox cache was removed; saved media, unrelated caches and the
+unrelated registration survived. The test verified all generated precache
+entries and the ready message, then fully closed the browser again and passed
+offline navigation with a service-worker response and saved media intact.
+The earlier immediate waiting-to-offline failure's precise cause remains
+unproven; this success verifies the documented **ready-state contract**, not
+offline availability while an update is still waiting. Runtime code was
+unchanged for the migration-protocol correction.
+
+The verified production-image candidate is
+`sha256:e89804854ef156ce497ae828fa23e196454efd9efc10ad0a253feffd3bb5cdfb`,
+exported as [artifact 16677543484](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49118239870/artifacts/16677543484).
+Its seven groups cover legacy migration/data preservation, exact public
+frontend/PWA/security/media, admin authorization, issued-quiz/replay integrity,
+maintenance backup/restore, restart preservation and fresh empty schema.
+
+BUG-035 is **source fixed and CI verified in draft PR #6; merge/release pending**.
+Physical Android/iOS acceptance is unrun. Merge and deployment remain
+unauthorized; no production operation occurred and v10 is unchanged.
+
+## 2026-12-13 — exact-main CI/security release v11 accepted live
+
+The owner requested “Update live”. Source `291453e016211f51b23cf7406915592e87cc322a`
+was selected from current main; [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652)
+passed all 11 jobs, including the aggregate check and actual-image export.
+This completes the hosted CI result that older PR #5 entries left pending;
+the earlier failed/stalled runs remain historical failures.
+
+| Gate | Actual result |
+|---|---|
+| Exact image artifact | Artifact 16675151622, 39,880,889-byte ZIP, SHA-256 `68bb3dc882708226b6c5c20d5a550265be84beb63b113cd5d9a0f9c158997fab`; all internal checksums/source matched. |
+| Independent image inspection | All 15 blobs/descriptors and nine uncompressed layers matched; runtime config/Docker inspect and platform were consistent; full `crane validate --tarball image.tar` passed. |
+| Registry publication/read-back | Tested index `sha256:bea3e48f6ed32e1e33c47de09dfa3c0c3eb39792ac4e89b46800cefcbe048637` and its platform/config bytes matched the archive. |
+| Live preflight | Existing Machine, full config, v10 image and mounted volume unchanged before rollout. The two existing Rust binary hashes matched both tested images. |
+| Real pre-deployment backup | Consistent `VACUUM INTO` snapshot, 3,104,768 bytes, SHA-256 `48e09822fc24349c11414ddbfbdfc5d1382304e546a91fd353b640fc9a542b05`; live source read-only; disposable-copy verification passed. |
+| Restoration rehearsal | New local destination, SQLite backup API; all 14 tables/full rows/storage types/multiplicity and all 54 schema objects matched; integrity/FK passed; original snapshot unchanged. |
+| Rollout | `flyctl deploy` with `fly-rust.toml`, exact immutable index, immediate strategy, `--ha=false --update-only --only-machines 867653ce026d28 --depot=false`; exit 0. |
+| Actual release | Fly v11 complete; same Machine and volume; health passing 13:53:58.857 UTC. Serving manifest `sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92` is the verified Linux/amd64 child. |
+| Actual pre/post preservation | All 14 tables/every row and 54 schema objects identical, no additions/deletions/changes. Snapshots also byte-identical at the same size/hash above; integrity/FK clean. |
+| Public acceptance | 15/15 fixed-origin GET checks passed: health/readiness, five SPA routes, four exact app bundles, both player/school leaderboards and `/api` aliases. HTML/CSP/MIME/cache/security checks passed. Two player rows and empty school arrays were valid. No credentials, redirects, write requests, player names or response bodies retained. |
+| Live browser | Fresh guest completed nine questions for 297 points and 9/9 correct; best answer streak 9. Feedback, timer freeze/reset, progression, sharing/Close, Summary reload, signup navigation/return, My Progress/Profile and logout through reload/network idle passed. |
+
+The first question's selected timer remained at six seconds; subsequent question
+timers reset. Summary arithmetic was `20 + 22 + 25 + 30 + (5 × 40) = 297`.
+Profile showed matching totals and an explicit usable 2D fallback where 3D was
+unavailable. One new QA guest and its quiz result remain; no registered account
+was created. The snapshot comparison preceded those intentional writes.
+
+The CLI's direct DNS-resolver probe was skipped because the resolver was
+inaccessible; subsequent HTTPS/browser access passed. It is not counted as a
+passed DNS probe. A browser form-label locator mismatch was resolved using the
+observed controls; it did not submit twice or establish an application failure.
+
+Rust executable bytes, schema, content and attempt/session contracts are
+unchanged from v10. This release ships the merged frontend dependency/build
+changes. Python repairs remain CI/parity/rollback coverage. Draft offline
+PR #6, new mascot behavior, Android publication, whole-bank synchronization,
+physical-device testing and production fault injection were not performed.
+
+Exact backup paths, object identities, row counts and rollback:
+[v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+
+## 2026-12-13 — BUG-035 final draft validation and concurrent v11 reconciliation
+
+Before reconciliation, draft head
+`9528557f7ed751dffd096e3e2010f1d137399e01` passed **all 11 jobs** in
+[run 49119053528](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528),
+including the required aggregate. GitHub tested merge
+`d508aa7a22f3f546512e6bff316c7d2b3bdc9b0f`. This is a separate successful run
+on that exact draft head, following the complete acceptance and both failed
+runs recorded above. It includes the **9/9 offline browser**, **7/7 auth race**
+and **173 Rust** results; the prior evidence remains unchanged.
+
+Its verified image candidate is
+`sha256:3e2f18053403d5e3e6eb04873ee61b7e11313fb103ed6299245b0c511ce14aee`,
+exported as [artifact 16677349540](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49119053528/artifacts/16677349540).
+This tested artifact is not a production deployment or release authorization.
+
+Main subsequently advanced to
+`b003e811f8cee49d753ba04bb1823c9a25a7b99b`, a documentation-only update
+recording the separately authorized, completed **v11** CI/security deployment
+from source `291453e016211f51b23cf7406915592e87cc322a`. The incoming v11
+backup, restoration, data-preservation and live-acceptance evidence is retained
+in full above. It supersedes the older BUG-035 checkpoints' view that v10 was
+the current production release; those checkpoints remain historical records.
+V11 does not contain the BUG-035 draft changes.
+
+The reconciliation preserves both append-only histories. Application source,
+tests and workflow are unchanged by integrating this documentation-only main
+update, but **hosted CI for the new combined candidate remains pending**.
+Do not attribute the preceding run or image to a new merge commit. This local
+integration into the draft branch does not merge PR #6 into main, authorize a
+BUG-035 deployment, or perform any production operation. BUG-035 merge and
+release still require explicit owner approval.
+
+## 2026-12-13 — 3D-only mascots, PR #7
+
+Local Chromium 158 and Node 24 on the tree of `31fa03cf`, based on merged
+`8bb3c132`. Browser checks used loopback origins and isolated account data.
+Run from `frontend/` with the local Chromium executable configured.
+
+- `VITE_API_URL='' npm run build` passed. Vite retained the large chunk warning for the lazy Three.js bundle.
+- `node --test tests/*.test.js` passed 42/42. `node tests/verify-mascot-clips.mjs` passed 9/9.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` against Vite preview passed. At 320 px the two characters each produced 70 distinct WebGL frames and 74 distinct software frames over 8.5 seconds per renderer. No sampled character was clipped. Forcing loss of one context switched only that actor to software rendering.
+- `node tests/run-gameplay-browser.mjs` passed 7/7 gameplay and 9/9 UI checks. On switching to the merged offline branch an earlier run failed with a React useMemo error during Vite dependency re-optimization. Starting with a fresh Vite dependency cache passed. Coverage includes stale preferences, no WebGL, renderer initialization failure, SHS gender changes with account fields preserved, and one missing GLB.
+- All four public GLBs matched their masters. Each had 14 joints and five animations. Physical phones were not tested.
+
+[PR #7 CI](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008521)
+passed all eleven jobs before merge `74171f96`. All 34 frontend files in
+the image matched the local build. The extracted Rust server passed 4/4
+gameplay and 9/9 offline browser scenarios with isolated databases.
+
+## 2026-12-14 — Walking on the original 3D meshes
+
+- From `frontend/`, `node --test tests/*.test.js` passed 48/48 on Node 24. Six new tests cover the quiz clock, paired paths, and the four model geometries. Sampled sole vertices moved under 0.1 CSS pixels during support, including turns. The opposite foot cleared the floor.
+- `node tests/verify-mascot-clips.mjs` passed 9/9. `VITE_API_URL='' npm run build` passed with Vite chunk size warnings. `node tests/run-gameplay-browser.mjs` passed 7 gameplay and 9 UI checks.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` against the production preview passed on Chromium 158 at 320 px. Travel was 90.4 px per character without clipping. WebGL recorded 68 and 65 distinct frames. Software recorded 138 each over 8.5 seconds. Context loss switched only the affected actor. Initial WebGL readback captured cleared buffers, so this test requests buffer preservation only in its own browser context.
+- Inspected poses for all four models at eight points including contact, swing and turns. No physical device was tested.
+- The built frontend against the Rust executable from the verified PR #7 image passed `node tests/e2e-rust-gameplay.mjs` (4/4) and `node tests/e2e-offline-start.mjs` (9/9) on disposable databases.
+
+## 2026-12-14 — 3D walk CI and Fly v12
+
+The initial PR #8 Rust parity run failed four checks on the week 50/51
+boundary. Test-only commit `6f746394` derives expected leaderboard labels
+from the session date. [All 11 checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49183401946)
+then passed. The merged tree equals the verified PR tree.
+
+The separate [v12 release](../06-deployment/RELEASE_2026-12-14_3D_WALK.md)
+on the production baseline passed its 27 unit checks, 16 browser checks,
+four real-server tests on disposable data, two-renderer movement checks
+and 21 public read-only checks. Verified 3D travel both ways on the live
+homepage. A Fly volume snapshot completed. No live row audit or database
+restore rehearsal was performed for this frontend release.
+
+## 2026-12-14 — Leg and shoe refinement (BUG-065)
+
+- From `frontend/`, `node --test tests/*.test.js` passed 52/52. The four new tests load real GLBs, walk with either foot leading and check projected shoe separation, floor clearance, knee flexion and short fabric edges. The original planted-sole and movement tests remain in place.
+- Compared enlarged WebGL poses at heel strike, mid-stride and both turns. A separate sweep of shoes up to bind height 0.32 sampled every sixteenth of a step at widths 283, 376, 400 and 624 px. The old feet overlapped during turns. The fitted feet cleared one another throughout the sample.
+- `node tests/verify-mascot-clips.mjs` passed 9/9. `VITE_API_URL='' npm run build` passed with the existing chunk size warning. `node tests/run-gameplay-browser.mjs` passed all 16 scenarios.
+- Two initial WebGL runs overlapping other local browser checks recorded 75.3 px on one walker, short of the 80 px travel threshold. Reran `node tests/measure-locomotion.mjs http://127.0.0.1:4291` in isolation without changing it. Both WebGL and software 3D showed 90.4 px per walker with zero clipped samples at 320 px. WebGL context loss recovery passed.
+- `node tests/e2e-rust-gameplay.mjs` passed 4/4. `node tests/e2e-offline-start.mjs` passed 9/9 with disposable data. These cover the main branch. The separate Fly release keeps the v12 server and frontend baseline. Physical phone testing remains open.
+
+## 2026-12-14 — Heel and toe contact (BUG-066)
+
+From `frontend/`, `node --test tests/walkMotion.test.js` passed 10/10.
+The sole tests include the lowest heel and toe points 0.59 step units
+either side of mid-stance, including turns. A local sweep checked both
+directions and both leads every 1/16 step at 240, 284, 376 and 640 px.
+An early hard knee transition distorted two hems. Continuous weights
+passed the original short-edge tests. Reviewed eleven enlarged WebGL
+poses of all four meshes. Physical handset verification remains open.
+
+On the v13 release baseline, the build, 31 unit tests, nine clip checks
+and `node tests/measure-locomotion.mjs http://127.0.0.1:4291` passed.
+The 320 px preview measured over 86 px travel for each WebGL walker
+and 90.4 px on software 3D with zero clipped samples.
+
+## 2026-12-14 — Rolling contact release
+
+All 11 [PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49261438402)
+passed. Locally the first unit run lacked the generated service worker.
+After building, all 52 unit and 9 clip checks passed on the PR tree.
+A timed 320 px WebGL run measured 70.9 px against the 80 px threshold.
+An unchanged isolated rerun measured 90.0 px on WebGL and 90.4 px on
+software 3D without clipping. Both the PR and release builds passed the
+16 browser gameplay and UI scenarios. The release also passed all four
+Rust gameplay scenarios with the v13 executable and disposable SQLite.
+The [Fly v14 record](../06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md)
+covers the public deployment checks.
+
+## 2026-12-14 — BUG-067, direction changes on small screens
+
+- Compared the public v14 site to the release build. All 21 read-only checks
+  passed, including the JavaScript bundles and four animated GLBs.
+- In `frontend`, the four new `knees and shins` cases failed against v14.
+  With this fix, `VITE_API_URL='' npm run build` passed, `node --test tests/*.test.js`
+  passed 56/56, `node tests/verify-mascot-clips.mjs` passed 9/9 and
+  `node tests/run-gameplay-browser.mjs` passed 16/16.
+- A separate numerical sweep of the four models at 320, 360, 390, 412 and
+  430 CSS px covered both home lanes and the quiz, 40 samples per step
+  for a full circuit. In 92,800 poses per version the peak projected angle
+  between knee bend and calibrated shoe direction fell from 76.41° to
+  7.63° or less. Peak shin-to-shoe twist was below 7.25°. No reversed
+  knees or crossed knee positions. Drift was below 0.001 CSS px across
+  3,060,460 flat-stance vertex samples per version, before rasterization.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` on the built
+  candidate measured 90.4 px travel on both renderers at 320 px with no
+  clipping. An additional Chromium touch emulation at DPR 3 covered B4
+  WebGL at 390×844 and S2 software 3D at 412×915. One concurrent run
+  recorded only one reversal at 390 px. An unchanged isolated run saw
+  two and three reversals respectively, 160.4 and 182.4 px travel and
+  no clipping. These checks measure coverage, not handset frame rate.
+- Running `node tests/e2e-rust-gameplay.mjs` from main against the live
+  backend binary failed the HTML equality assertion. That binary injects
+  the legacy worker cleanup which main has retired. An isolated v14
+  worktree with just the rig and test changes passed the build, all 35
+  unit tests and 4/4 Rust browser scenarios using the same binary and
+  disposable SQLite. Main's matched server is covered separately by CI.
+- Physical device review is pending. No release was made.
+
+## 2026-12-14 — BUG-068, knee shape during swing
+
+- A portrait iPhone 11 recording of v14 in the ChatGPT browser showed
+  the youth girl’s leg bending near the sock during the advancing step
+  around 17.7 and 25 seconds. The footage showed the youth pair only.
+- Both added knee surface tests failed on the earlier PR #11 rig.
+  At 378 px track width, 40 poses per step, the largest 3D distance
+  from the skin around the knee to its expected kneecap position
+  fell from 13.31 to 0.50 CSS px or less for youth and from 5.93 to
+  0.62 CSS px or less for SHS. These are simulated distances scaled
+  to the landing page. They are independent of phone capture quality.
+- The two male rigs retained identical skin indices, weights and joint
+  matrices across 640 sampled poses each compared with the first draft.
+- From `frontend`, `VITE_API_URL='' npm run build` succeeded,
+  `node --test tests/*.test.js` passed 58/58, `node tests/verify-mascot-clips.mjs`
+  passed 9/9 and `node tests/run-gameplay-browser.mjs` passed 16/16.
+  `node tests/measure-locomotion.mjs http://127.0.0.1:4291` measured
+  90.4 px travel and no clipping on both renderers at 320 px.
+- Chromium touch emulation at 414 × 896, DPR 2, measured 184.4 px of
+  travel with no clipping. Both youth WebGL walkers reversed twice
+  and both SHS software walkers reversed five times in 22 seconds.
+  Review of this revision on physical hardware is still outstanding.
+
+## 2026-12-16 — BUG-067 and BUG-068 production verification
+
+- The 11 CI jobs passed on `526a712f` before the merge. The isolated
+  release build passed 37 unit tests and 4 Rust browser scenarios.
+- `bash phoneqa/iphone.sh trial` in the release workspace exercised
+  414 × 896 touch emulation at DPR 2. The WebGL youth pair made four
+  reversals each. The SHS software 3D pair made five each. Both pairs
+  crossed 184.4 CSS px without clipping.
+- `crane validate --remote` passed on the deployed digest. Both
+  `python live.py` before and `python live-knee.py` after the update
+  passed 21/21 public checks including health, readiness, curriculum,
+  route HTML, CSP hashes and the complete set of built assets.
+- `node --use-env-proxy --use-system-ca phoneqa/live.mjs https://kwizbox-gh.fly.dev/ live`
+  ran in Chromium with public GET requests relayed via Node. In 22 s
+  both guest walkers rendered 163 distinct frames each, traversed
+  184.4 CSS px and reversed four times without clipping. WebGL loss
+  triggered software 3D. A baseline run exceeded the 5 s limit while
+  loading that renderer. Baseline and deployed versions passed with
+  the network timeout raised to 45 s. No 2D mascot appeared.
+- The deployment scripts were temporary workspace checks. These are
+  emulated results. No new physical phone recording was available.
+
+## 2026-12-16 — 3D greetings and secondary motion
+
+- From frontend, `node --test tests/*.test.js` passed 63/63 and
+  `node tests/verify-mascot-clips.mjs` passed 9/9. New tests cover each
+  model's facial morphs, fixed shoes, shadow coordinates and separation
+  of cached geometry from instance state. A hand continuity test caught
+  a sudden rotation at step 2.25. Applying wrist rotation after elbow
+  interpolation fixed it. The test samples the hand on three track widths.
+- `VITE_API_URL='' npm run build` passed. `node tests/run-gameplay-browser.mjs`
+  passed both suites, 16/16, using local fixtures.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` first
+  caught a clipped wave at 320 px. Lowering the hand earlier on short
+  tracks fixed it. Both renderers then covered 90.4 px without clipping.
+- The isolated production source at `84eb9f2c` passed the build, 42/42
+  unit tests, 9/9 clip checks and 4/4 `node tests/e2e-rust-gameplay.mjs`
+  scenarios using the deployed Rust binary and disposable SQLite.
+- Two temporary release checks used Chromium touch emulation at 414 × 896,
+  DPR 2. `bash phoneqa/iphone.sh trial` measured 184.4 px of travel and no
+  clipping. Both youth walkers reversed twice in WebGL. Both SHS walkers
+  reversed five times in software 3D. `node phoneqa/pause.mjs` verified
+  still positions under reduced motion, active foot shadows and pause
+  and resume on simulated visibility changes in both renderers.
+- Results concern animation geometry and browser behaviour. Battery use
+  and the revised animation on a physical iPhone have not been measured.
+- GitHub Actions run 49762726150 passed 11/11 jobs. After deployment,
+  `python live-knee.py` passed 21/21 checks against the new production
+  distribution, including readiness, curriculum, CSP and asset bytes.
+  `node --use-env-proxy --use-system-ca phoneqa/live.mjs https://kwizbox-gh.fly.dev/ liveGreeting`
+  sampled 169 distinct frames per walker on the anonymous homepage.
+  Both travelled 184.4 CSS px with four reversals and no clipping in
+  22 seconds at 414 × 896. Forced WebGL loss switched to software 3D.

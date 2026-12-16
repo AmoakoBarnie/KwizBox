@@ -1,5 +1,5 @@
 /**
- * Group C end-to-end: mascot animation playback, 3D/2D style preference,
+ * Group C end-to-end: mascot animation playback, legacy style recovery,
  * gender picker persistence, and the PNG share card in Summary.
  *
  * Run against the live dev stack:
@@ -43,23 +43,14 @@ try {
   const idleClip = await page.locator('.mascot-3d[data-anim]').first().getAttribute('data-anim')
   check(/idle/i.test(idleClip || ''), `3D idle clip resolved (${idleClip})`)
 
-  // ---------- 2. 2D style toggle persists ----------
-  await page.getByRole('button', { name: /2D/ }).click()
-  await page.waitForTimeout(500)
-  check(await page.locator('.mascot-2d').count() > 0, 'switching to 2D renders the SVG mascot')
-  check(await page.locator('.mascot-3d').count() === 0, '3D canvases unmounted in 2D mode')
-  const storedStyle = await page.evaluate(() => localStorage.getItem('kwiz_mascot_style'))
-  check(storedStyle === '2d', `kwiz_mascot_style persisted (${storedStyle})`)
-
+  // ---------- 2. A stale local preference cannot select the retired SVG ----------
+  check(await page.getByRole('button', { name: /2D/ }).count() === 0, 'no 2D selector')
+  await page.evaluate(() => localStorage.setItem('kwiz_mascot_style', '2d'))
   await page.reload({ waitUntil: 'load' })
-  await page.waitForTimeout(1200)
-  check(await page.locator('.mascot-2d').count() > 0, '2D style survives reload')
+  await page.waitForSelector('.mascot-3d[data-anim] canvas', { timeout: 30000 })
+  check(await page.locator('.mascot-2d').count() === 0, 'saved 2D style is ignored')
 
-  // ---------- 3. Back to 3D + gender picker ----------
-  await page.getByRole('button', { name: /3D/ }).click()
-  await page.waitForSelector('.mascot-3d[data-anim]', { timeout: 30000 })
-  check(true, 'switched back to 3D and a clip is playing')
-
+  // ---------- 3. Gender picker ----------
   const patchPromise = page.waitForResponse(
     (r) => r.url().includes('/auth/me/avatar') && r.request().method() === 'PATCH',
     { timeout: 15000 },

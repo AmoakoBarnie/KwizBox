@@ -27,8 +27,9 @@ const CROSS_ORIGIN_OPENER_POLICY: HeaderName =
 const CROSS_ORIGIN_EMBEDDER_POLICY: HeaderName =
     HeaderName::from_static("cross-origin-embedder-policy");
 
-const CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-eval' \
-'sha256-laK5M79dU2kmEnu28ZXHl2GAeyZFGa7Je8au6HKNqpk='; \
+// The public app shell uses external scripts only. Keep the existing renderer
+// permissions, but do not retain an exception for the removed SW-kill script.
+const CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-eval'; \
 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
 img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; \
 connect-src 'self' blob: https://fonts.googleapis.com https://fonts.gstatic.com; \
@@ -54,6 +55,11 @@ pub fn build(state: AppState) -> Router {
             header::ORIGIN,
             X_REQUESTED_WITH,
         ])
+        .expose_headers([
+            HeaderName::from_static("x-quiz-attempt-id"),
+            HeaderName::from_static("x-session-id"),
+            HeaderName::from_static("x-question-ids"),
+        ])
         .allow_credentials(true);
 
     let router: Router<crate::state::AppState> = Router::new()
@@ -71,6 +77,7 @@ pub fn build(state: AppState) -> Router {
             "/media/questions",
             ServeDir::new(config.static_questions.clone()),
         )
+        .fallback(static_files::fallback)
         .layer(middleware::from_fn_with_state(
             state.clone(),
             rate_limit::middleware,
@@ -81,8 +88,7 @@ pub fn build(state: AppState) -> Router {
             Duration::from_secs(config.request_timeout_secs),
         ))
         .layer(DefaultBodyLimit::max(config.max_body_bytes))
-        .layer(middleware::from_fn(security_headers))
-        .fallback(static_files::fallback);
+        .layer(middleware::from_fn(security_headers));
 
     router
         .with_state(state)

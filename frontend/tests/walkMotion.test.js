@@ -1,0 +1,311 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { readFile } from 'node:fs/promises'
+import { Vector3, MeshBasicMaterial } from 'three'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import { advance, makeTrack } from '../src/walkMotion.js'
+import { createWalkRig } from '../src/walkRig.js'
+
+test('quiz speed changes integrate from the current stride, even after a pause', () => {
+  const clock = { time: 0 }
+  advance(clock, 10000, 1)
+  for (let i = 1; i <= 5; i++) advance(clock, 10000 + 106 * i, 1)
+  assert.ok(Math.abs(clock.time - 1) < 1e-6)
+  assert.equal(advance(clock, 10530, 1.3), 1)
+  assert.ok(Math.abs(advance(clock, 10636, 1.3) - 1.26) < 1e-6)
+  assert.ok(advance(clock, 20000, 0.8) < 1.5)
+})
+
+test('paired walkers turn together and keep their spacing across phone and desktop widths', () => {
+  for (const width of [240, 284, 354, 640]) {
+    const [a, b] = [-1, 1].map(lane => makeTrack(width, 220, 0.88, lane))
+    let last
+    for (let i = 0; i <= (a.steps + 2) * 100; i++) {
+      const time = i / 50
+      const pose = a.at(time)
+      assert.equal(pose.x, b.at(time).x)
+      assert.ok(b.center - a.center >= 95)
+      if (last) {
+        assert.ok(Math.abs(pose.yaw - last.yaw) < 0.04)
+        assert.ok(Math.abs(pose.x - last.x) * a.scale < 1.5)
+      }
+      last = pose
+    }
+    assert.ok(a.at(a.steps).x * a.scale - a.at(0).x * a.scale >= width - 194)
+  }
+})
+
+// Exercise the real skinned vertices. Ignore the embedded WebP material
+// because this check needs only the geometry and joint positions.
+async function loadModel(name) {
+  const file = await readFile(new URL('../public/assets/mascots-v2/animated/' + name + '_mascot.glb', import.meta.url))
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+  loader.register(() => ({ name: 'skipTexture', loadMaterial() {
+    return Promise.resolve(new MeshBasicMaterial())
+  } }))
+  const data = await loader.parseAsync(file.buffer.slice(file.byteOffset, file.byteOffset + file.length), '')
+  return data.scene.getObjectByProperty('isSkinnedMesh', true)
+}
+
+for (const type of ['youth', 'shs']) {
+  for (const gender of ['male', 'female']) {
+    test(type + ' ' + gender + ' planted soles hold through a stride and a turn', async () => {
+      const source = await loadModel(type + (gender === 'female' ? '_female' : ''))
+      const { mesh, pose } = createWalkRig(source, type, gender)
+      assert.notEqual(mesh.geometry, source.geometry)
+      const { position, skinIndex } = mesh.geometry.attributes
+      const lead = gender === 'male' ? 1 : -1
+      const track = makeTrack(284, 220, 0.88, -lead)
+      const p = new Vector3()
+      for (const side of [-1, 1]) {
+        const sole = []
+        for (let i = 0; i < position.count; i++) {
+          if (position.getY(i) < 0.06 && skinIndex.getW(i) === (side > 0 ? 4 : 7)) sole.push(i)
+        }
+        assert.ok(sole.length > 30)
+        const shoe = mesh.skeleton.bones[side > 0 ? 4 : 7]
+        const outsole = []
+        for (let i = 0; i < position.count; i++) {
+          if (position.getY(i) < 0.17 && skinIndex.getW(i) === (side > 0 ? 4 : 7)) outsole.push(i)
+        }
+        for (let step = side === lead ? 0 : 1; step < 2 * (track.steps + 2); step += 2) {
+          // At the end of support the toe still touches while the heel
+          // rises. On arrival, the heel carries the weight first.
+          for (const direction of [-1, 1]) {
+            const time = step + direction * 0.59
+            const yaw = track.at(step).yaw - track.at(time).yaw
+            pose({ time, body: track.at(time), track, lead })
+            mesh.updateMatrixWorld(true)
+            let ground = Infinity, contact
+            for (const i of outsole) {
+              mesh.getVertexPosition(i, p)
+              if (p.y < ground) {
+                ground = p.y
+                contact = (p.x - shoe.position.x) * Math.cos(yaw) - (p.z - shoe.position.z) * Math.sin(yaw)
+              }
+            }
+            assert.ok(Math.abs(ground) < 0.001, 'shoe must roll along the ground')
+            assert.ok(direction > 0 ? contact > 0.22 : contact < 0, 'wrong end of shoe in contact')
+          }
+          let anchor
+          for (const offset of [-0.5, -0.25, 0, 0.25, 0.5, 1]) {
+            const time = step + offset
+            const body = track.at(time)
+            pose({ time, body, track, lead })
+            mesh.rotation.y = body.yaw
+            mesh.position.x = body.x
+            mesh.updateMatrixWorld(true)
+            let bottom = Infinity
+            const xs = sole.map(i => {
+              mesh.getVertexPosition(i, p).applyMatrix4(mesh.matrixWorld)
+              bottom = Math.min(bottom, p.y)
+              return p.x * track.scale
+            })
+            if (offset === 1) assert.ok(bottom > 0.15, 'swing foot clears ground')
+            else {
+              anchor ??= xs
+              assert.ok(Math.abs(bottom) < 0.025, 'supporting foot reaches floor')
+              assert.ok(xs.every((x, i) => Math.abs(x - anchor[i]) < 0.1), 'visible shoe slides during contact')
+            }
+          }
+        }
+      }
+    })
+  }
+}
+
+// A correct skeleton can still leave the visible knee behind when the
+// hem pulls the skin toward the pelvis. Track the original ring of skin
+// through both swings and turns at the iPhone 11 landing page width.
+for (const type of ['youth', 'shs']) {
+  test(type + ' female knee surface stays with the kneecap under the skirt', async () => {
+    const { mesh, pose } = createWalkRig(await loadModel(type + '_female'), type, 'female')
+    const { position } = mesh.geometry.attributes
+    const track = makeTrack(378, 220, 0.88, 1)
+    const rings = mesh.skeleton.bones.slice(9, 11).map(cap => {
+      const points = []
+      for (let i = 0; i < position.count; i++) {
+        const offset = new Vector3().fromBufferAttribute(position, i).sub(cap.position)
+        if (Math.abs(offset.y) < 0.02 && offset.length() < 0.235) points.push({ i, offset })
+      }
+      assert.ok(points.length >= 15, 'missing knee geometry')
+      return { cap, points }
+    })
+    assert.equal(rings.length, 2)
+    const expected = new Vector3(), actual = new Vector3()
+    for (let frame = 0; frame < 2 * (track.steps + 2) * 40; frame++) {
+      const time = frame / 40
+      pose({ time, track, body: track.at(time), lead: -1 })
+      mesh.updateMatrixWorld(true)
+      for (const { cap, points } of rings) {
+        for (const { i, offset } of points) {
+          expected.copy(offset).applyQuaternion(cap.quaternion).add(cap.position)
+          mesh.getVertexPosition(i, actual)
+          assert.ok(actual.distanceTo(expected) * track.scale < 1, 'knee surface displaced at step ' + time)
+        }
+      }
+    }
+  })
+}
+
+// From above, a gap on any axis proves the two shoes do not intersect.
+// Project the actual skinned vertices, including the toes, past the ankles.
+function separated(left, right) {
+  for (let i = 0; i < 36; i++) {
+    const angle = Math.PI * i / 36
+    const x = Math.sin(angle), z = Math.cos(angle)
+    let low = Infinity, high = -Infinity
+    for (const p of left) {
+      const d = p.x * x + p.z * z
+      low = Math.min(low, d)
+      high = Math.max(high, d)
+    }
+    if (right.every(p => p.x * x + p.z * z < low) ||
+        right.every(p => p.x * x + p.z * z > high)) return true
+  }
+  return false
+}
+
+for (const type of ['youth', 'shs']) {
+  for (const gender of ['male', 'female']) {
+    test(type + ' ' + gender + ' knees and shins follow the shoes through both turns', async () => {
+      const source = await loadModel(type + (gender === 'female' ? '_female' : ''))
+      const { mesh, pose } = createWalkRig(source, type, gender)
+      const straight = makeTrack(376, 220, 0.88, -1)
+      const legs = [2, 5].map((joint, i) => {
+        // Measure each shoe and shin in its own flat, straight-ahead stance.
+        // The four GLBs have different foot angles in the source geometry.
+        const time = 2 - i
+        pose({ track: straight, lead: 1, time, body: straight.at(time) })
+        const [hip, shin, shoe] = mesh.skeleton.bones.slice(joint, joint + 3)
+        const local = (bone, x, z) => new Vector3(x, 0, z).applyQuaternion(bone.quaternion.clone().invert())
+        return { hip, shin, shoe, forward: local(shoe, 1, 0), soleSide: local(shoe, 0, 1), shinSide: local(shin, 0, 1) }
+      })
+
+      const limit = Math.PI / 18 // 10 degrees of misalignment, allowing for toe-out and roll
+      for (const lane of [-1, 1, 0]) {
+        const track = lane ? makeTrack(284, 220, 0.88, lane) : makeTrack(390, 56, 0.82)
+        for (let sample = 0; sample < 40 * (track.steps + 2); sample++) {
+          const time = sample / 20
+          pose({ track, lead: lane === 1 ? -1 : 1, time, body: track.at(time) })
+          for (const { hip, shin, shoe, forward, soleSide, shinSide } of legs) {
+            // Compare the knee bend around the whole leg, then isolate
+            // twisting around the shin so normal heel lift doesn't count.
+            const axis = shoe.position.clone().sub(hip.position).normalize()
+            const bend = shin.position.clone().sub(hip.position).projectOnPlane(axis)
+            const toe = forward.clone().applyQuaternion(shoe.quaternion).projectOnPlane(axis)
+            assert.ok(bend.angleTo(toe) < limit, 'knee points away from toes at step ' + time)
+            axis.subVectors(shoe.position, shin.position).normalize()
+            const ankle = soleSide.clone().applyQuaternion(shoe.quaternion).projectOnPlane(axis)
+            const calf = shinSide.clone().applyQuaternion(shin.quaternion).projectOnPlane(axis)
+            assert.ok(ankle.angleTo(calf) < limit, 'shin twists away from shoe at step ' + time)
+          }
+        }
+      }
+    })
+
+    test(type + ' ' + gender + ' knees flex forward, shoes clear each other and hems stay intact', async () => {
+      const source = await loadModel(type + (gender === 'female' ? '_female' : ''))
+      const { mesh, pose } = createWalkRig(source, type, gender)
+      const { position, skinIndex } = mesh.geometry.attributes
+      const rest = Array.from({ length: position.count }, (_, i) => new Vector3().fromBufferAttribute(position, i))
+      const points = rest.map(p => p.clone())
+      const shoes = [4, 7].map(joint => points.filter((p, i) => p.y < 0.32 && skinIndex.getW(i) === joint))
+      const index = mesh.geometry.index.array
+      const track = makeTrack(376, 220, 0.88, -1)
+      for (const lead of [1, -1]) {
+        for (let sample = 0; sample < 16 * (track.steps + 2); sample++) {
+          const time = sample / 8
+          pose({ track, lead, time, body: track.at(time) })
+          mesh.updateMatrixWorld(true)
+          const checkEdges = sample % 4 === 0
+          for (let i = 0; i < points.length; i++) {
+            if (rest[i].y <= (checkEdges ? 2.4 : 0.32)) mesh.getVertexPosition(i, points[i])
+          }
+          assert.ok(separated(...shoes), 'shoes overlap at step ' + time)
+          for (const shoe of shoes) assert.ok(shoe.every(p => p.y >= -0.001), 'shoe sinks into floor')
+          for (const joint of [2, 5]) {
+            const [hip, knee, ankle] = mesh.skeleton.bones.slice(joint, joint + 3).map(b => b.position)
+            const thigh = knee.clone().sub(hip), shin = ankle.clone().sub(knee)
+            const angle = thigh.angleTo(shin)
+            assert.ok(angle > 0.1 && angle < 1.3 && thigh.cross(shin).z < 0, 'knee locked or reversed')
+          }
+          if (!checkEdges) continue
+          for (let i = 0; i < index.length; i++) {
+            const a = index[i], b = index[i % 3 === 2 ? i - 2 : i + 1]
+            if (rest[a].y > 2.4 || rest[b].y > 2.4) continue
+            const edge = rest[a].distanceTo(rest[b])
+            // Catch short edges stretched into spikes at connected seams.
+            if (edge < 0.04) assert.ok(points[a].distanceTo(points[b]) < edge + 0.05, 'distorted seam')
+          }
+        }
+      }
+    })
+  }
+}
+
+for (const type of ['youth', 'shs']) {
+  for (const gender of ['male', 'female']) {
+    test(type + ' ' + gender + ' expressions and cloth leave shoes and cached model alone', async () => {
+      const source = await loadModel(type + (gender === 'female' ? '_female' : ''))
+      const before = source.geometry.index.array.slice()
+      const { mesh, pose } = createWalkRig(source, type, gender)
+      const second = createWalkRig(source, type, gender)
+      const track = makeTrack(378, 220, 0.88, 1)
+      const sample = time => ({ time, track, lead: -1, body: track.at(time), greeting: true })
+      const contacts = []
+      pose(sample(1.6), { contact: (...data) => contacts.push(data) })
+      assert.equal(contacts.length, 2)
+      assert.ok(contacts.every(([i, x, lift, size]) => Number.isFinite(x) && lift >= 0 && size > 0))
+      assert.equal(mesh.morphTargetInfluences[1], 1)
+      assert.ok(second.mesh.morphTargetInfluences.every(w => w === 0))
+      pose(sample(gender === 'female' ? 3.96 : 0.76))
+      assert.equal(mesh.morphTargetInfluences[0], 1)
+      assert.deepEqual(source.geometry.index.array, before)
+      const { position } = mesh.geometry.attributes
+      const targets = mesh.geometry.morphAttributes.position
+      for (const morph of targets) {
+        assert.equal(morph.count, position.count)
+        assert.ok(morph.array.some(x => Math.abs(x) > 0.015))
+        for (let i = 0; i < position.count; i++) {
+          if (position.getY(i) < 1.1) assert.equal(new Vector3().fromBufferAttribute(morph, i).length(), 0)
+        }
+      }
+      const frame = { ...sample(8), greeting: false, reaction: 'celebrate' }
+      pose(frame)
+      assert.equal(mesh.morphTargetInfluences[1], 1)
+      assert.ok(mesh.skeleton.bones[11].quaternion.angleTo(second.mesh.skeleton.bones[11].quaternion) < 1e-6)
+    })
+  }
+}
+
+test('the greeting hand lifts clear of the skirt, stays on screen and lowers smoothly', async () => {
+  const source = await loadModel('youth_female')
+  const { mesh, pose } = createWalkRig(source, 'youth', 'female')
+  const { position, skinIndex } = mesh.geometry.attributes
+  const hand = []
+  for (let i = 0; i < position.count; i++) {
+    if (skinIndex.getZ(i) === 11 && position.getY(i) < 2.1) hand.push(i)
+  }
+  assert.ok(hand.length > 400)
+  const p = new Vector3()
+  for (const width of [284, 304, 378]) {
+    const track = makeTrack(width, 220, 0.88, 1)
+    let peak = 0, previous
+    for (let i = 0; i <= 160; i++) {
+      const time = i / 40, body = track.at(time)
+      pose({ time, body, track, lead: -1, greeting: true })
+      mesh.updateMatrixWorld(true)
+      for (const vertex of hand) {
+        mesh.getVertexPosition(vertex, p)
+        const x = body.x + p.x * Math.cos(body.yaw) + p.z * Math.sin(body.yaw)
+        assert.ok(track.center + track.scale * x <= width, 'hand clipped at ' + time)
+        peak = Math.max(peak, p.y)
+      }
+      if (previous) assert.ok(previous.distanceTo(p) < 0.2, 'hand snapped at ' + time)
+      previous = p.clone()
+    }
+    assert.ok(peak > 3.5 && p.y < 2.5)
+  }
+})

@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
-import { useMascotStyle } from '../mascotPrefs.js'
 import Mascot from '../components/Mascot.jsx'
 
 const fadeUp = {
@@ -44,7 +43,7 @@ function BadgeToast({ badge, onDone }) {
 
 export default function Profile() {
   const nav = useNavigate()
-  const { user, isAuthed, logout, updateAvatar } = useAuth()
+  const { user, isAuthed, logout, loggingOut, logoutError, updateAvatar, refreshUser } = useAuth()
   const [earned, setEarned] = useState(() => loadBadges())
   const [toast, setToast] = useState(null)
   // Avatar state must be declared here — BEFORE the `!user` early return below.
@@ -54,8 +53,8 @@ export default function Profile() {
   const [avatar, setAvatar] = useState(() => user?.avatar || { skin: 'warm', hat: 'none', accessory: 'none', gender: 'male' })
   const [saving, setSaving] = useState(false)
   const [saveErr, setSaveErr] = useState('')
-  // Device-local 3D/2D preference (localStorage: kwiz_mascot_style).
-  const [mascotStyle, setMascotStylePref] = useMascotStyle()
+  const [progressError, setProgressError] = useState('')
+  const [progressRetry, setProgressRetry] = useState(0)
 
   // Pull the server's saved avatar in once the session loads (or after a save).
   useEffect(() => {
@@ -65,21 +64,35 @@ export default function Profile() {
   useEffect(() => { saveBadges(earned) }, [earned])
 
   useEffect(() => {
-    const result = window.__lastQuizResult
-    if (!result) return
-    const cfg = window.__lastQuizCfg
-    if (!cfg) return
-    const { newEarned, newlyAwarded } = evaluateBadges(result, cfg, earned)
-    if (newEarned.length > earned.length) {
-      setEarned(newEarned)
-      levelUp()
-      const latest = newlyAwarded[newlyAwarded.length - 1]
-      const badge = BADGES.find((b) => b.id === latest)
-      if (badge) setToast(badge)
-    }
+    if (!user) return
+    let active = true
+    setProgressError('')
+    refreshUser().catch(() => {
+      if (active) setProgressError('Could not refresh your progress. Showing the last saved information.')
+    })
+    return () => { active = false }
+  }, [user?.id, refreshUser, progressRetry])
+
+  useEffect(() => {
+    if (!user || !isAuthed) return
+    const sameUser = window.__lastQuizUserId === user.id
+    const result = sameUser ? window.__lastQuizResult || null : null
+    const cfg = sameUser ? window.__lastQuizCfg : null
+    const existing = loadBadges()
+    const { newBadges, newlyAwarded } = evaluateBadges(result, cfg, existing, user.progress)
+    setEarned(newBadges)
+    saveBadges(newBadges)
+    if (newlyAwarded.length) levelUp()
+    const queued = sameUser ? window.__lastQuizBadgeIds || [] : []
+    const awards = [...queued, ...newlyAwarded]
+    const latest = awards[awards.length - 1]
+    const badge = BADGES.find((b) => b.id === latest)
+    if (badge) setToast(badge)
     delete window.__lastQuizResult
     delete window.__lastQuizCfg
-  }, [])
+    delete window.__lastQuizBadgeIds
+    delete window.__lastQuizUserId
+  }, [user?.id, user?.progress, isAuthed])
 
   if (!user) {
     return (
@@ -89,9 +102,6 @@ export default function Profile() {
       </div>
     )
   }
-
-  const isSHS = ['S1', 'S2', 'S3'].includes(user.class_level)
-  const MascotComp = Mascot
 
   const p = user.progress
   const overall = p?.overall
@@ -178,11 +188,15 @@ export default function Profile() {
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
 
       <button className="back" onClick={() => nav('/')}>‹ Back</button>
+      {progressError && <div role="alert">
+        <p className="err">{progressError}</p>
+        <button className="btn small" onClick={() => setProgressRetry((n) => n + 1)}>Retry progress refresh</button>
+      </div>}
 
       {/* ---- Header card ---- */}
       <motion.div className="profile-header" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
         <div className="profile-avatar-ring">
-          <MascotComp avatar={avatar} size={130} state="thinking" classLevel={user.class_level || (isSHS ? 'S2' : 'B7')} />
+          <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
         </div>
         <div className="profile-identity">
           <h2 className="profile-name">{user.nickname}</h2>
@@ -245,7 +259,7 @@ export default function Profile() {
 
         <div className="avatar-preview-card">
           <div className="avatar-preview-inner">
-            <MascotComp avatar={avatar} size={130} state="thinking" classLevel={user.class_level || (isSHS ? 'S2' : 'B7')} />
+            <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
             <AnimatePresence>
               {saving && (
                 <motion.span className="saving-dot"
@@ -259,25 +273,11 @@ export default function Profile() {
             </AnimatePresence>
           </div>
           <p className="hint" style={{ textAlign: 'center', margin: '6px 0 0' }}>
-            Tap the mascot to react
+            Choose your 3D mascot
           </p>
           {saveErr && (
             <p className="avatar-save-err" role="alert">⚠️ {saveErr}</p>
           )}
-        </div>
-
-        <div className="avatar-group">
-          <span className="avatar-group-label">Mascot style</span>
-          <div className="avatar-group-options">
-            <button
-              className={`avatar-text-btn${mascotStyle === '3d' ? ' selected' : ''}`}
-              onClick={() => setMascotStylePref('3d')}
-            >🧊 3D</button>
-            <button
-              className={`avatar-text-btn${mascotStyle === '2d' ? ' selected' : ''}`}
-              onClick={() => setMascotStylePref('2d')}
-            >🎨 2D</button>
-          </div>
         </div>
 
         <div className="avatar-group">
@@ -297,50 +297,54 @@ export default function Profile() {
           </div>
         </div>
 
-        <div className="avatar-group">
-          <span className="avatar-group-label">Skin tone</span>
-          <div className="avatar-group-options">
-            {AVATAR_SKINS.map(s => (
-              <button key={s.value}
-                className={`avatar-swatch-btn${avatar.skin === s.value ? ' selected' : ''}`}
-                onClick={() => pickSkin(s.value)}
-                title={s.label}
-                style={{ '--swatch': s.color }}
-              >
-                <span className="avatar-swatch-dot" />
-                <span className="avatar-swatch-label">{s.label}</span>
-              </button>
-            ))}
+        <details>
+          <summary>Saved avatar details</summary>
+          <p className="hint">These preferences stay on your account. The 3D models have fixed skin tones, uniforms and accessories.</p>
+          <div className="avatar-group">
+            <span className="avatar-group-label">Skin tone</span>
+            <div className="avatar-group-options">
+              {AVATAR_SKINS.map(s => (
+                <button key={s.value}
+                  className={`avatar-swatch-btn${avatar.skin === s.value ? ' selected' : ''}`}
+                  onClick={() => pickSkin(s.value)}
+                  title={s.label}
+                  style={{ '--swatch': s.color }}
+                >
+                  <span className="avatar-swatch-dot" />
+                  <span className="avatar-swatch-label">{s.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="avatar-group">
-          <span className="avatar-group-label">Hat</span>
-          <div className="avatar-group-options">
-            {AVATAR_HATS.map(h => (
-              <button key={h.value}
-                className={`avatar-text-btn${avatar.hat === h.value ? ' selected' : ''}`}
-                onClick={() => pickHat(h.value)}
-              >
-                {h.label}
-              </button>
-            ))}
+          <div className="avatar-group">
+            <span className="avatar-group-label">Hat</span>
+            <div className="avatar-group-options">
+              {AVATAR_HATS.map(h => (
+                <button key={h.value}
+                  className={`avatar-text-btn${avatar.hat === h.value ? ' selected' : ''}`}
+                  onClick={() => pickHat(h.value)}
+                >
+                  {h.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="avatar-group">
-          <span className="avatar-group-label">Accessory</span>
-          <div className="avatar-group-options">
-            {AVATAR_ACCESSORIES.map(a => (
-              <button key={a.value}
-                className={`avatar-text-btn${avatar.accessory === a.value ? ' selected' : ''}`}
-                onClick={() => pickAcc(a.value)}
-              >
-                {a.label}
-              </button>
-            ))}
+          <div className="avatar-group">
+            <span className="avatar-group-label">Accessory</span>
+            <div className="avatar-group-options">
+              {AVATAR_ACCESSORIES.map(a => (
+                <button key={a.value}
+                  className={`avatar-text-btn${avatar.accessory === a.value ? ' selected' : ''}`}
+                  onClick={() => pickAcc(a.value)}
+                >
+                  {a.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </details>
       </motion.div>
 
       {/* ---- Stats ---- */}
@@ -443,8 +447,10 @@ export default function Profile() {
       <div className="row">
         <motion.button className="btn primary" onClick={() => nav('/play')} whileTap={{ scale: 0.96 }}>Play ▶</motion.button>
         <motion.button className="btn" onClick={() => nav('/leaderboard')} whileTap={{ scale: 0.96 }}>Leaderboard</motion.button>
-        {isAuthed && <button className="link" onClick={logout}>Log out</button>}
+        {isAuthed && <button className="link" disabled={loggingOut}
+          onClick={() => logout().then(() => nav('/')).catch(() => {})}>{loggingOut ? 'Logging out…' : 'Log out'}</button>}
       </div>
+      {logoutError && <p className="err" role="alert">{logoutError}</p>}
 
       <AnimatePresence>
         {toast && <BadgeToast badge={toast} onDone={() => setToast(null)} />}

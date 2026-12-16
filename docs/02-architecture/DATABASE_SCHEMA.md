@@ -1,135 +1,262 @@
-# Database schema
+# DATABASE_SCHEMA.md
 
-Part of `docs/02-architecture/`. The 13-table schema, verified from
-`backend/src/models.py` and the live SQLite database on 2026-11-10. After M1 the
-target backend is Supabase Postgres with the same schema; migration notes are below.
+> Part of `docs/02-architecture/`. Updated 2026-12-13 from the Rust SQL schema
+> and gameplay repair source. The candidate schema contains **14 application
+> tables**: the 13-table historical baseline plus `quiz_attempts`. SQLite
+> internals and SQLx migration bookkeeping are not included in that count.
+> This reference does not establish production migration or row counts.
 
-## Conventions
+## Sources and conventions
 
-- Primary keys are integer autoincrement, except `system_settings.key`.
-- Timestamps are UTC, produced by the `utcnow()` helper.
-- Foreign keys are enforced, and uniques use named constraints (`uq_*`).
-- Migrations run from `database.py` as idempotent `ALTER TABLE ... ADD COLUMN` and
-  `CREATE UNIQUE INDEX` statements at startup. SQLite `create_all()` never alters
-  an existing table, so a new column has to be added this way.
+The schema sources are
+[0001_initial_sqlite_schema.sql](../../backend-rust/migrations/0001_initial_sqlite_schema.sql),
+[0002_quiz_attempts.sql](../../backend-rust/migrations/0002_quiz_attempts.sql)
+and [schema.rs](../../backend-rust/src/schema.rs). The Python ORM and earlier
+migration captures remain historical compatibility references.
+
+- The Rust runtime uses SQLite with WAL and a five-second busy timeout.
+- Most legacy primary keys are integers. `system_settings.key` and the new
+  `quiz_attempts.attempt_id` are text primary keys.
+- Legacy timestamps are UTC date/time values. Attempt lifecycle timestamps
+  are integer Unix seconds; snapshot and request/response documents are JSON
+  stored as text.
+- Foreign-key declarations exist, but **runtime enforcement is configurable**.
+  `ENABLE_FOREIGN_KEYS` defaults to false. Do not infer enforcement from the
+  DDL or assume an existing production database has already been cleaned.
+- Unique constraints/indexes prevent duplicate progress buckets, seen rows and
+  player/challenge membership. SQLite type declarations and application
+  validation have different responsibilities; a `VARCHAR(n)` declaration is
+  not evidence of application length validation.
+
+Sources: [database.rs](../../backend-rust/src/database.rs),
+[config.rs](../../backend-rust/src/config.rs).
 
 ## Tables
 
 ### users
 
-Learner and guest accounts. `nickname` runs to 40 characters and `class_level` to
-20. `school_code` is optional. `is_guest` marks a guest row. `password_hash` is
-nullable, because guests have no password, and `is_active` controls login.
-`age` is an integer from 5 to 99 and `gender` is one of 'male', 'female' or 'other';
-both are captured at sign-up. Lifetime aggregates live in `lifetime_score`,
-`total_questions`, `total_correct`, `current_streak`, `longest_streak` and
-`last_played`. Avatar customization uses `avatar_skin`, `avatar_hat`,
-`avatar_accessory` and `avatar_gender`. `last_ip` and `last_login` track recent
-activity. `security_question` and `security_answer_hash` are legacy, since the
-reset flow was retired. `created_at` records sign-up. The table relates to
-`quiz_sessions`, `subject_progress` and `topic_progress`.
+Learner and guest accounts. Identity fields include `nickname`, `class_level`,
+`school_code`, `is_guest`, `password_hash`, `is_active`, `age`, `gender`, legacy
+contact/security fields and avatar settings. Progress aggregates are
+`lifetime_score`, `total_questions`, `total_correct`, `current_streak`,
+`longest_streak` and `last_played`. `created_at`, `last_login` and `last_ip`
+record account/activity metadata. A guest has no password hash. Current auth
+routes validate sign-up age/gender and distinguish registered nickname lookup
+from guest rows.
 
 ### questions
 
-The question bank: `class_level`, `subject`, `topic`, `sub_topic`, `strand`,
-`difficulty`, the question text, options `option_a` through `option_d`,
-`answer_index` (0 to 3), `explanation`, `question_type` (`mcq`, `true_false` or
-`image_mcq`), `image_url`, `is_active`, and usage stats `times_answered` and
-`times_correct`. There is a composite index on `(class_level, subject, difficulty)`.
-
-Live counts (2026-12-11): 7,922 questions in total, 7,858 active. Of the
-total, 7,816 are mcq and 74 image_mcq, across 16 subjects and 12 class levels
-(B4–B9, S1–S3, SHS 1–3). The 64 retired duplicates stay in the file but are inactive.
+Question-bank rows hold `class_level`, `subject`, `topic`, `sub_topic`, `strand`,
+`difficulty`, question text, `option_a` through `option_d`, `answer_index`,
+`explanation`, `question_type`, `image_url`, `is_active`, `times_answered` and
+`times_correct`. Types include `mcq`, `true_false` and `image_mcq`; true/false
+output exposes two options. The class/subject/difficulty composite index
+supports pack filtering. Normal attempts retain their issued content separately,
+so later bank edits/deletions do not change those attempts' grading.
 
 ### quiz_sessions
 
-One row per completed quiz: a `user_id` foreign key, the filters used, `total`,
-`correct`, `score`, `accuracy`, `duration_seconds`, `max_streak`, `status`,
-`started_at` and `ended_at`, `school_code`, `is_daily`, and a nullable
-`challenge_code` foreign key. Live: 141 rows.
+Authenticated normal pack issuance opens an `active` row. Finalization changes
+that exact row to `completed`; multiple tabs have different bound sessions.
+Legacy `abandoned` rows also exist. Columns include owner, selection, totals,
+score, accuracy, duration, streak, status, timestamps, school code, `is_daily`
+and nullable `challenge_code`.
+
+Friend challenge completion creates its own completed quiz-session row. The
+baseline stores `challenge_code` as a nullable association; unlike the challenge
+membership table, the checked baseline DDL does not declare a foreign key for
+this column. Maintenance still audits that association. Anonymous normal
+practice has an attempt but no quiz-session row.
+
+### quiz_attempts
+
+Added by migration `0002`; there is no historical Python counterpart.
+
+| Column | Storage and invariant |
+|---|---|
+| `attempt_id` | Text primary key, non-null, length exactly 64; runtime generates 32 random bytes and encodes them as hex |
+| `user_id` | Nullable user reference; null represents anonymous practice |
+| `session_id` | Nullable, unique quiz-session reference; authenticated normal packs bind their own session |
+| `config_json` | Non-null issued class, subject, difficulty, topic, sub-topic and daily selection |
+| `questions_json` | Non-null ordered snapshot containing all grading and feedback data, including answer keys/options/difficulty/topic |
+| `created_at` | Non-null Unix issuance timestamp |
+| `expires_at` | Non-null Unix timestamp, issuance plus 24 hours |
+| `request_json` | Canonical serialized typed submission; null until completion |
+| `response_json` | Stored response for identical retries; null until completion |
+| `completed_at` | Unix completion timestamp; null until completion |
+
+A `CHECK` constraint requires all three completion fields to be null together
+or non-null together. Foreign keys on `user_id` and `session_id` declare
+`ON DELETE CASCADE`. Explicit owner cleanup also exists in account deletion
+and stale-guest cleanup because legacy databases may have enforcement disabled.
+Indexes cover `user_id` and `expires_at`; the unique session reference prevents
+multiple attempt rows from binding one session.
+
+The snapshot is intentionally not a question-table foreign key. It must survive
+an in-flight question edit/deletion. If the bank row has been deleted, normal
+completion still grades its snapshot and awards its valid account progress,
+but does not insert a dangling `user_question_seen` reference.
+
+An initial finalization and every `/quiz/check` must be before `expires_at`.
+A completed identical `/quiz/submit` retry returns its stored response even
+after expiry, with owner validation still applied. Expiry does not delete the
+row or automatically abandon its quiz session. **No retention duration or
+scheduled purge has been specified or implemented.** Completed responses and
+expired pending attempts remain stored; a future cleanup design must define
+its effect on retry guarantees.
+
+See [ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
+and [quiz routes](../../backend-rust/src/routes/quiz.rs).
 
 ### subject_progress
 
-Per user, class and subject: `questions_answered` and `correct`. The combination
-(`user_id`, `class_level`, `subject`) is unique.
+One row per user, class and subject. `questions_answered` and `correct` are
+protected by the unique `(user_id, class_level, subject)` constraint.
 
 ### topic_progress
 
-Per user, class, subject and topic: `questions_answered`, `correct`,
-`mastery_score` (a float) and `mastered` (a boolean).
+One row per user, class, subject and topic. Stores `questions_answered`,
+`correct`, `mastery_score` and `mastered`, with the corresponding four-column
+unique constraint. Normal finalization updates this from its frozen snapshot.
 
 ### leaderboard_periods
 
-Weekly and monthly point buckets: `user_id`, `kind` ('weekly' or 'monthly'),
-`period` (a string bucket) and `points`. Unique per user, kind and period.
+Weekly/monthly point buckets: `user_id`, `kind`, `period` and `points`.
+`(user_id, kind, period)` is unique. Normal attempt finalization adds points in
+the same transaction as the completed session and stored response, preventing
+an identical retry from adding them again.
+
+The restored public leaderboard routes read these existing aggregates; they
+add no tables. Individual weekly/monthly rankings use the current UTC bucket
+and keep their historical response-field naming. School rankings sum positive
+current-month buckets for active registered players grouped by their non-empty
+school code, with names resolved from `school_codes`. Public results expose
+only the documented display/statistic fields. See
+[the API contract](API_DOCUMENTATION.md#public-leaderboards) and
+[leaderboard.rs](../../backend-rust/src/routes/leaderboard.rs).
 
 ### school_codes
 
-Issued codes: `code` (unique), `name`, `school`, a `created_by` foreign key, an
-expiry in `expires_at`, `is_active`, `max_uses` and `used_count`.
+Issued codes with unique `code`, display `name`/`school`, optional creator,
+creation/expiry timestamps, `is_active`, `max_uses` and `used_count`.
 
 ### user_question_seen
 
-No-repeat tracking: unique on (user, question), plus `seen_at`. This drives
-REQ-QUIZ-005.
+Unique `(user_id, question_id)` references plus `seen_at`, used for normal
+unseen-first/recycling selection. Daily selection ignores browser exclusions.
+Offline practice does not write these rows.
 
 ### admin_users
 
-Admin accounts, kept separate from players: `username` (unique),
-`password_hash`, `role` (`super_admin`, `question_manager`, `school_manager` or
-`moderator`; the permission sets live in `ROLE_PERMISSIONS`), `is_active`,
-`last_login`, and `created_by`, a self-referencing foreign key.
+Separate administrator accounts: unique `username`, password hash, role,
+active flag, timestamps and optional self-referencing `created_by`. Permission
+sets are implemented in the Rust authentication module.
 
 ### audit_logs
 
-The admin action trail: `admin_id` and `admin_username`, `action`, `target`,
-`detail`, `ip` and `created_at`.
+Administrator action metadata: `admin_id`, `admin_username`, `action`, `target`,
+`detail`, `ip` and `created_at`. Historical nullable orphan references are
+handled only by the reviewed maintenance cleanup policy.
 
 ### system_settings
 
-App-wide key/value configuration: `key` (primary key), `value` (Text),
-`updated_at` and an `updated_by` foreign key.
+Text primary key `key`, text `value`, update timestamp and optional admin
+`updated_by`. Besides application settings, the current auth implementation
+stores token epochs/revocations under its `auth.epoch.*` and `auth.rev.*` keys.
 
 ### challenges
 
-Head-to-head containers: `code` (6 letters, unique, and the target of the
-foreign key from `challenge_sessions`), `creator_id`, `class_level`, `subject`,
-`question_ids` as a comma-separated string (deliberate denormalization),
-`expires_at` (24 hours) and `status`.
+Friend-challenge containers with integer ID, unique six-character share code,
+creator, class, subject, comma-separated `question_ids`, creation/expiry time
+and status. Share codes may contain letters and digits. Current creation
+selects 12 questions and gives the challenge a 24-hour lifetime.
+
+**Snapshot limitation:** these rows contain IDs, not immutable answer/key or
+option snapshots. Challenge checks and grading still use the current bank;
+the normal-attempt repair does not freeze a friend's challenge content.
 
 ### challenge_sessions
 
-One row per player per challenge: unique on (`challenge_code`, `player_id`),
-plus `score`, `correct`, `wrong`, `total`, `accuracy`, `status` and timestamps.
+One row per player/challenge, enforced by a unique `(challenge_code, player_id)`
+index. Contains player and challenge references, status and lifecycle timestamps,
+plus legacy score/count columns. The current Rust route leaves those legacy
+score columns at their initial values and stores the official score in
+`quiz_sessions`; challenge comparison reads the completed quiz sessions.
+Completion now validates one answer per stored challenge question and commits
+quiz/membership/challenge status changes together.
 
-## Entity relationships (summary)
+## Relevant relationships
 
+| Parent / record | Related record | Contract |
+|---|---|---|
+| User | Quiz sessions | One user may have several active/completed sessions |
+| User | Quiz attempts | Many owned attempts; anonymous attempts have no user |
+| Normal quiz session | Quiz attempt | At most one attempt per session through the unique reference |
+| Quiz attempt | Issued questions | Ordered JSON snapshot, not live-row foreign keys |
+| User | Subject/topic progress and period buckets | Unique aggregate keys described above |
+| User and question | Seen row | Unique pair; both references must remain meaningful |
+| Challenge | Player memberships | One row per challenge/player |
+| Completed challenge score | Quiz session | Associated by `challenge_code`; comparison reads this score |
+
+## Additive upgrade and read-only inspection
+
+For a fresh database, `ensure_schema` runs the SQLx migrations and verifies all
+required tables. For an existing database, it first verifies the 13 legacy
+tables/critical columns, then applies only the idempotent `0002` DDL inside a
+transaction and verifies that `quiz_attempts` exists before serving requests.
+Existing user, question, session and progress rows are not rewritten.
+
+The existing-database path neither replays `0001` nor invents SQLx baseline
+history for Python-era databases. `CREATE TABLE/INDEX IF NOT EXISTS` makes this
+specific additive step repeatable; it is not a general promise that arbitrary
+future migrations can be rerun safely.
+
+`verify_schema` and maintenance inspection can still inspect a pre-upgrade
+legacy database without installing the attempt table. When present,
+`verify_schema` validates the attempt table's required columns. Maintenance
+includes its row count and reports non-null owner/session references that no
+longer resolve; `maintenance::audit` does not call `verify_schema`. Valid
+anonymous null references are not orphans. Unknown attempt orphans block the
+existing cleanup plan rather than being silently removed.
+
+Sources: [schema.rs](../../backend-rust/src/schema.rs),
+[maintenance.rs](../../backend-rust/src/maintenance.rs),
+[account deletion](../../backend-rust/src/routes/auth.rs),
+[guest cleanup](../../backend-rust/src/routes/admin.rs).
+
+## Historical migration/count evidence
+
+The earlier November 2026 reference described 13 Python tables and reported
+7,890 question rows and 141 quiz sessions. Those were dated captures, not
+current production counts. They have not been re-measured for this change.
+
+The Python `migrate_sqlite_to_pg.py` rehearsal and its 13-table count checks are
+historical. The owner rejected that deployment direction; see
+[ADR-004](../07-project-history/decisions/ADR-004-postgres-supabase-migration.md)
+and [ADR-006](../07-project-history/decisions/ADR-006-fly-machines-sqlite-deployment.md).
+A future database port would have to account for `quiz_attempts`, its JSON
+snapshot/retry semantics and transactional invariants explicitly. The old
+13-table checks do not validate the new schema.
+
+## Reproducible checks and data handling
+
+From the repository root, with the required Rust toolchain installed:
+
+```bash
+cd backend-rust
+cargo test --test schema --test maintenance --test gameplay_integrity
+cargo test --test admin_parity --test auth
+cargo test --test public_leaderboards
 ```
-users 1─* quiz_sessions          users 1─* subject_progress
-users 1─* topic_progress          users 1─* leaderboard_periods
-users 1─* user_question_seen *─1 questions
-users 1─* challenges (creator)    challenges 1─* challenge_sessions
-users 1─* quiz_sessions *─? challenges (challenge_code)
-admin_users 1─* audit_logs        admin_users 1─* system_settings (updated_by)
-admin_users 1─* admin_users (created_by)
-```
 
-## Migration to Postgres (M1): verified notes
+These test targets use disposable databases; this document does not claim a
+full suite, remote CI or production migration succeeded. Actual execution
+results belong in [TEST_RESULTS.md](../05-testing/TEST_RESULTS.md).
+Before a real migration/release, use the established
+[backup/recovery procedure](../06-deployment/BACKUP_AND_RECOVERY.md) and verify a
+restored copy. Do not replace the production database with a fixture or seed.
 
-- The script is `backend/scripts/migrate_sqlite_to_pg.py`. It has been proven on a
-  9,276-row run with three fixes: VARCHAR lengths, boolean casting, and a
-  self-referencing foreign key.
-- All 13 tables must match their row counts after migration. Older docs said
-  "14 models", but `models.py` actually has 13 classes. The discrepancy is recorded.
-- Keep `backend/trivia.db` intact as the rollback source, and back it up first
-  (see BACKUP_AND_RECOVERY.md).
-- The `questions.question_ids` string in `challenges` works as-is on Postgres.
-
-## Data-protection notes
-
-- `users.age` and `users.gender` are child personal data. Minimize them, never
-  expose them publicly, restrict them in the admin UI, and cover them in the
-  policy pages.
-- `users.last_ip` is retained. Review its retention period during M2 hardening.
-- Guest rows are disposable (`DELETE /admin/cleanup/guests`) and are excluded from
-  leaderboards by design.
+Account metadata, answers and attempt ownership are private application data.
+The answer-key snapshot and attempt capability are not public leaderboard or
+share-card fields. Account deletion removes owned attempts; broader retention
+for abandoned/expired attempts remains an explicit unresolved policy.

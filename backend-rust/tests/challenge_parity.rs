@@ -207,16 +207,44 @@ async fn seed_fixture(env: &Env) -> HashMap<&'static str, String> {
 }
 
 #[tokio::test]
-async fn live_challenge_scenario_matches_python_oracle() {
+async fn live_challenge_scenario_matches_oracle_except_rejected_partial_submit() {
     let env = Env::new().await;
     let tokens = seed_fixture(&env).await;
 
     let scenario: Value = serde_json::from_str(SCENARIO).expect("parse scenario fixture");
-    let steps = scenario["steps"]
+    let mut steps = scenario["steps"]
         .as_array()
         .expect("scenario has steps")
         .clone();
     assert_eq!(steps.len(), 23, "scenario capture has 23 steps");
+
+    // BUG-043 intentionally rejects the oracle's three-answer submission to
+    // a twelve-question challenge. Keep the captured fixture immutable, but
+    // spell out its changed response and the absence of its downstream rows.
+    // All other request/response fields and database rows remain compared.
+    let mut partial_rejected = false;
+    for step in &mut steps {
+        if step["name"] == "submit_second_without_join" {
+            partial_rejected = true;
+            step["response"]["status"] = serde_json::json!(400);
+            step["response"]["body"] = serde_json::json!({"detail":"Submit exactly one answer for every challenge question"});
+        }
+        if partial_rejected {
+            for table in ["challenge_sessions", "quiz_sessions"] {
+                step["db"][table]
+                    .as_array_mut()
+                    .expect("fixture table")
+                    .retain(|row| row["id"] != 3);
+            }
+            if matches!(
+                step["name"].as_str(),
+                Some("compare_second_user2" | "compare_expired_user3")
+            ) {
+                step["response"]["body"]["leaderboard"] = serde_json::json!([]);
+                step["response"]["body"]["player_count"] = serde_json::json!(0);
+            }
+        }
+    }
 
     let mut codes: Vec<String> = Vec::new();
     let mut failures: Vec<String> = Vec::new();

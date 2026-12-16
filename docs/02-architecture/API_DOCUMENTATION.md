@@ -1,112 +1,340 @@
-# API documentation
+# API_DOCUMENTATION.md
 
-Part of `docs/02-architecture/`. Endpoint inventory, checked by scanning the route
-decorators on 2026-11-13: 55 route decorators, including 1 WebSocket. For interactive
-docs, start the backend and open `/docs`; FastAPI generates the OpenAPI schema.
+> Part of `docs/02-architecture/`. Updated 2026-12-13 from the Rust source for
+> the gameplay repair. This is an implementation reference for the candidate
+> revision, not evidence that it has been deployed or passed remote CI. The
+> earlier 55-route inventory and FastAPI `/docs` instructions were historical
+> Python observations.
 
-## Base URL
+## Base URL and conventions
 
-- Local development: `http://localhost:8001`. The frontend dev server proxies to it
-  from `http://localhost:5174`.
-- Production: <https://kwizbox-gh.fly.dev>. The web build is same-origin, so the
-  frontend and the API share one origin. Android and Capacitor builds set
-  `VITE_API_URL=https://kwizbox-gh.fly.dev` explicitly.
+- Local Rust backend default: `http://localhost:8001`. Vite commonly uses
+  `5173` or `5174` and proxies API requests.
+- Production origin: <https://kwizbox-gh.fly.dev>. Check deployment evidence
+  separately before assuming that a candidate contract is live there.
+- The same-origin web build uses an empty `VITE_API_URL`. Other builds may
+  configure their backend origin explicitly.
+- Request bodies are deserialized with Serde/Axum. Application errors usually
+  return `{"detail":"..."}`; clients must also handle HTTP status and non-JSON
+  extractor errors. Rust does not expose FastAPI-generated `/docs`.
+- User credentials normally travel in the HttpOnly, Secure, SameSite=Strict
+  `kwizbox_access` cookie. Bearer credentials remain supported; the user
+  credential resolver prefers the cookie. Admin routes require an admin
+  credential from `POST /admin/token`.
+- Optional authentication resolves an invalid, expired, revoked or disabled
+  user's credential as anonymous. It does not grant access to an attempt
+  owned by the former user.
 
-## Conventions
+Sources: [application routing](../../backend-rust/src/app.rs),
+[configuration](../../backend-rust/src/config.rs),
+[authentication](../../backend-rust/src/auth.rs).
 
-- JSON in, JSON out, with Pydantic validation on the schemas.
-- Login puts a JWT in the HttpOnly `kwizbox_access` cookie. `Authorization: Bearer <JWT>`
-  still works for scripts and tests. Admin routes need a separate admin token from
-  `POST /admin/token`.
-- Errors use standard HTTP status codes and FastAPI error bodies.
-- Security invariant: a quiz pack never contains `answer_index` or `explanation`
-  (REQ-QUIZ-002). The one exception is `POST /quiz/offline-pack`, which returns the
-  answer key so a saved pack can be graded on the device. Offline results are
-  practice only: they write no `QuizSession`, XP, seen history or leaderboard
-  entries. Daily challenge packs are refused by that endpoint. See
-  `docs/adr/0003-offline-practice-answer-keys.md`.
+## Online quiz attempts
 
-## App-level routes (`main.py`)
+The normal online flow is **pack → check answers → submit the issued attempt**.
+The server binds an immutable question snapshot to its owner, selection and
+specific quiz session. See
+[ADR-007](../07-project-history/decisions/ADR-007-server-issued-quiz-attempts.md)
+and [the attempt schema](DATABASE_SCHEMA.md#quiz_attempts).
 
-| Method & path | Purpose | Auth |
+### `POST /quiz/pack`
+
+| Request field | Contract |
+|---|---|
+| `class_level` | Required: `B4`–`B9` or `S1`–`S3` |
+| `subject` | Required subject; `Mixed` selects across subjects |
+| `difficulty` | Optional `Easy`, `Medium` or `Hard` |
+| `topic`, `sub_topic` | Optional filters |
+| `count` | Integer 1–20; default 12; a smaller eligible bank may return fewer |
+| `exclude_ids` | Optional array, honored for free play and ignored for daily packs |
+| `daily` | Boolean, default false; deterministic selection for the UTC date and eligible pool |
+
+The response remains a JSON **array of public question objects**. It does not
+include `answer_index` or `explanation`. Public fields are `id`, `class_level`,
+`subject`, `topic`, `sub_topic`, `strand`, `difficulty`, `question`, `options`,
+`question_type` and `image_url`.
+
+| Response header | Meaning |
+|---|---|
+| `X-Quiz-Attempt-Id` | Present for every successful online pack, including anonymous practice; 64 hexadecimal characters generated from 32 random bytes |
+| `X-Session-Id` | Present for authenticated users, including guests; identifies the session created for this pack |
+| `X-Question-Ids` | Present with that session; ascending IDs for compatibility, not the public question-array order |
+
+CORS exposes all three headers. The official client uses
+`api.packWithAttempt()` to obtain `{questions, attemptId}`; `api.pack()` retains
+its legacy array return value. Answers must follow the **public array order**.
+The attempt identifier is a capability and should not appear in share links or
+analytics.
+
+Issuance stores the full question/key/options/difficulty/topic snapshot,
+selection metadata and owner. For an authenticated user, the active quiz
+session and attempt are created in one transaction. Anonymous issuance creates
+an attempt without a user or quiz-session row. Daily selection ignores browser
+exclusions; a changed eligible question bank or selection can still change the
+pack.
+
+### `POST /quiz/check`
+
+Normal online requests send the attempt ID with the selected answer:
+
+```json
+{
+  "attempt_id": "<value from X-Quiz-Attempt-Id>",
+  "question_id": 301,
+  "selected_index": 1
+}
+```
+
+The ID in this example is illustrative; use a question from the actual issued
+pack. With an attempt ID, the server validates owner, expiry, question membership
+and option bounds. It returns `question_id`, `selected_index`, `correct_index`,
+`is_correct` and `explanation` from the frozen snapshot. A later edit or deletion
+of the question-bank row does not change this feedback.
+
+An attempt expires **24 hours after issuance**. `/check` always enforces that
+expiry, even if the result has already been finalized. A terminal HTTP 410
+requires a new quiz, not a connection retry.
+
+Checks without `attempt_id` remain available for the friend-challenge and
+legacy practice flow. Those checks read the current question bank. This does
+not provide an unbound normal-submission fallback.
+
+### `POST /quiz/submit`
+
+| Request field | Contract |
+|---|---|
+| `attempt_id` | Required non-empty identifier issued for this pack |
+| `class_level`, `subject`, `difficulty`, `topic`, `sub_topic`, `daily` | Must match the issued selection; optional fields retain their null/default-false semantics |
+| `question_ids` | Every issued question exactly once, in the original public array order |
+| `answers` | Same IDs and order; each item contains `question_id`, `selected_index`, and optional `seconds_taken` |
+| `duration_seconds` | Optional non-negative integer |
+| `seconds_taken` | If present, finite and non-negative; remains client-reported timing |
+
+Per-answer `max_streak` is accepted for compatibility but is not trusted for
+scoring. The server computes score and streak. Unknown JSON fields are ignored
+by the typed deserializer; they are not idempotency inputs.
+
+Finalization reads the attempt under `BEGIN IMMEDIATE`. The bound session,
+account totals, subject/topic mastery, period points, question usage, seen
+records and stored result are committed in one SQLite transaction. The route
+does not choose the user's latest open session. Failure of any write rolls back
+all finalization writes.
+
+An identical retry returns the stored response without additional credit.
+Equality uses the deserialized and serialized request, so JSON whitespace and
+object-key order do not matter. Recognized answer fields, timing, selection and
+array order do matter. The client must retain its entire first submission
+payload rather than recomputing elapsed time on retry.
+
+First finalization must occur before expiry. A completed identical submission
+retry remains readable **after** expiry, subject to the same ownership check.
+Its response is historical: `lifetime_score` is the value from that original
+completion, even if the player has subsequently played another quiz.
+
+Response fields remain `session_id`, `total`, `correct`, `accuracy`, `score`,
+`streak`, `points_breakdown`, `feedback`, `points_breakdown_list`, `best_streak`,
+`daily_streak` and `lifetime_score`. Anonymous practice returns `session_id: 0`
+and zero account totals. Its result and once-only question usage are stored,
+but no user, quiz session or account credit is created.
+
+| Condition | HTTP result |
+|---|---|
+| Missing attempt | 400: `This quiz cannot be saved. Reload the page and start a new quiz.` |
+| Unknown attempt or wrong owner | 404 |
+| First finalization or check after expiry | 410 |
+| Changed replay of a completed attempt | 409 |
+| Changed selection, question set/order, duplicate/missing answers, invalid option or negative time | 400 |
+| Invalid class/difficulty | 422 |
+| Identical completed retry | 200 with the stored response |
+
+Malformed JSON or incompatible field types may be rejected by Axum before the
+handler. Structural guards also run before the attempt lookup, so a malformed
+replay may receive its validation error before a completed-attempt conflict.
+Sources: [quiz routes](../../backend-rust/src/routes/quiz.rs),
+[client API](../../frontend/src/api.js), [quiz UI](../../frontend/src/pages/Quiz.jsx).
+
+### Coordinated release and old clients
+
+Release the additive migration, Rust attempt contract and updated frontend
+together. The old frontend does not send `attempt_id`; the new frontend requires
+the issuance header. An already-open old tab must **reload the full page and
+start a new quiz**. Navigating between screens inside its old JavaScript bundle
+is insufficient. The former unbound submission path is intentionally rejected.
+
+No automatic attempt purge is implemented. Completed responses remain stored
+for retries; expired pending attempts also remain. Retention duration, cleanup
+scheduling and the retry guarantee after any future purge are unspecified.
+
+## Quiz and challenge endpoints
+
+| Method & path | Purpose | Authentication |
 |---|---|---|
-| `GET /` | Serve the built frontend (SPA entry) | None |
-| `GET /health` | Health check → `{"status":"ok","service":"kwizbox"}` | None |
-| `GET /manifest.webmanifest`, `GET /sw.js`, `GET /workbox-{version}.js` | PWA assets | None |
-| `GET /media/questions/{file}` | Question diagram SVGs | None |
-| `GET /{full_path:path}` | SPA fallback routing | None |
+| `POST /quiz/pack` | Issue an online pack and attempt | Optional user |
+| `POST /quiz/offline-pack` | Device-local practice pack with answer keys; no attempt/session/progress/seen writes; refuses daily packs | Optional user |
+| `POST /quiz/check` | Grade one answer, using its frozen snapshot when an attempt is supplied | Optional user |
+| `POST /quiz/submit` | Finalize the bound normal attempt | Optional user, matching the issued owner |
+| `GET /quiz/progress` | Subject/topic progress and mastery | User |
+| `GET /quiz/leaderboard` | Public individual lifetime or period leaderboard | None |
+| `GET /quiz/leaderboard/schools` | Public school ranking for the current month | None |
+| `POST /quiz/challenge/create` | Create a 12-question friend challenge | User |
+| `GET /quiz/challenge/{code}/questions` | Retrieve shared questions; an authenticated request also joins | Optional user |
+| `POST /quiz/challenge/{code}/submit` | Finalize the complete challenge answer set | User |
+| `GET /quiz/challenge/{code}/compare` | Challenge leaderboard and rank information | Optional user |
 
-## Auth (`routes/auth.py`: prefix `/auth`)
+Normal quiz routes are also mounted under `/api/quiz`. Friend challenge routes
+are mounted only under `/quiz`. Offline answer keys are the deliberate exception
+to the public online-pack key restriction; see
+[the offline-practice decision](../adr/0003-offline-practice-answer-keys.md).
 
-| Method & path | Purpose | Auth |
-|---|---|---|
-| `POST /auth/register` | Create account (nickname, password, class, school code?, age, sex, security fields) → token | None |
-| `POST /auth/login` | Login → JWT | None |
-| `POST /auth/guest` | Guest session token (is_guest=true) | None |
-| `GET /auth/me` | Current user profile | Bearer |
-| `DELETE /auth/me` | Delete own account (204) | Bearer |
-| `PUT /auth/me/password` | Change password | Bearer |
-| `PATCH /auth/me/avatar` | Update avatar customization | Bearer |
-| `POST /auth/logout` | Invalidate session/cookie | Bearer/cookie |
-| *(retired)* `POST /auth/reset/question`, `POST /auth/reset/verify` | Password reset, removed under P0-3 (`de496c2`) | None |
+### Friend challenge submission
 
-## Quiz (`routes/quiz.py`: prefix `/quiz`)
+The HTTP body is an **array of answer objects**, not `{code, answers}`. Each
+object contains `question_id` and `selected_index`. The frontend adapter accepts
+`{code, answers}` locally, puts the code in the URL and sends only the array.
+Every stored challenge question must appear exactly once, with a valid option.
+Challenge order does not affect its fixed per-question points.
 
-| Method & path | Purpose | Auth |
-|---|---|---|
-| `POST /quiz/pack` | Question pack by filters, with no answers leaked | Optional (cookie/Bearer) |
-| `POST /quiz/offline-pack` | Practice pack **with** answer key for device-local grading; no session, seen-history or progress writes; refuses daily packs | Optional (cookie/Bearer) |
-| `POST /quiz/check` | Grade a single answer plus feedback | Optional (cookie/Bearer) |
-| `POST /quiz/submit` | Grade the full session and persist it | Optional (cookie/Bearer) |
-| `GET /quiz/leaderboard?scope=&class_level=&school_code=&limit=` | Leaderboards (global, class, school, weekly, monthly) | None |
-| `GET /quiz/progress` | Per-subject and per-topic progress plus mastery | Bearer |
-| `POST /quiz/challenge/create` | Create a head-to-head challenge, returns a 6-letter code | Bearer |
-| `GET /quiz/challenge/{code}/questions` | The same question set for every joiner | Bearer |
-| `POST /quiz/challenge/{code}/submit` | Submit a challenge score | Bearer |
-| `GET /quiz/challenge/{code}/compare` | Challenge leaderboard plus your rank | None |
+Invalid sets return 400 before score writes. Missing question-bank rows or an
+unavailable/expired challenge return 410. Submission and completion are atomic;
+a completed player cannot create another scored session. A complete valid
+submission without a prior authenticated join is accepted as join-and-complete.
+This route does not offer the normal-attempt stored-response retry contract:
+repeat completion is rejected with 409, or 410 when the challenge itself is
+closed.
 
-### Live duel relay (`routes/duel.py`: WebSocket)
+**Remaining limitation:** friend challenges store question IDs, not immutable
+question/key snapshots. Their checks and final grading use the current bank.
+An answer-key or difficulty edit during an open challenge can change grading.
+The normal-attempt snapshot repair does not address that separate case.
+Challenge scores are stored in completed `quiz_sessions`; this route does not
+add the normal quiz's lifetime, mastery or period credits.
 
-| Endpoint | Purpose | Auth |
-|---|---|---|
-| `WS /ws/duel/{code}?nickname=…` | Display-only room for a friend challenge: presence, progress and finish events | Session cookie preferred; sanitised nickname fallback |
+Source: [challenge routes](../../backend-rust/src/routes/challenge.rs).
 
-Messages are JSON and never carry answers or official scores. The client sends
-`progress` (`index`, `total`, `correct`, `score`), `finished` (`score`, `correct`,
-`total`) and `ping`. The server sends `joined`, `presence`, `progress`, `finished`,
-`left` and `pong`. The relay grades nothing; the official result still comes from
-`POST /quiz/challenge/{code}/submit`. See `docs/adr/0002-live-duel-relay.md`.
+### Live duel relay
 
-## Curriculum (`routes/curriculum.py`: prefix `/curriculum`)
+`WS /ws/duel/{code}?nickname=…` relays presence, progress and finish events for
+display. Client `progress`/`finished` messages may contain score counters, but
+these are not authoritative scoring inputs. The official result comes from the
+challenge submission route. See [relay source](../../backend-rust/src/routes/duel.rs)
+and the historical [relay decision](../adr/0002-live-duel-relay.md).
 
-| Method & path | Purpose | Auth |
-|---|---|---|
-| `GET /curriculum/manifest` | Subjects to class levels to topics to sub-topics | optional |
-| `GET /curriculum/topics` | Topic list for the selection UI | optional |
+## Public leaderboards
 
-## Admin (`routes/admin.py`: prefix `/admin`, admin token required)
+BUG-054 restores the public Rust routes used by the leaderboard screen. Both
+`GET /quiz/leaderboard` and `GET /quiz/leaderboard/schools` also exist under
+`/api/quiz`. They require no authentication and do not mutate progress.
+Each endpoint has its own per-IP, per-process limit of 20 requests per minute;
+its two URL prefixes share that endpoint's rate-limit bucket.
+Excess requests return HTTP 429 with
+`{"error":"Rate limit exceeded: 20 per 1 minute"}`.
+
+### Individual ranking: `GET /quiz/leaderboard`
+
+The default `scope` is `global` and the default `limit` is 50. The scope/filter
+behavior follows the Python source contract:
+
+| `scope` | Ranked value and filters |
+|---|---|
+| `global` | Positive lifetime scores; ignores `class_level` and `school_code` |
+| `class` | Positive lifetime scores; optional non-empty `class_level` filter |
+| `school` | Positive lifetime scores; optional non-empty `school_code` filter |
+| `weekly` | Current UTC ISO-week points; optional non-empty `class_level`; ignores `school_code` |
+| `monthly` | Current UTC month points; optional non-empty `class_level`; ignores `school_code` |
+| Any other value | Global lifetime behavior |
+
+All scopes require `users.is_guest = 0`; true or null guest flags are excluded.
+For compatibility, individual rankings include inactive registered accounts.
+Weekly/monthly scopes keep zero or negative period points when such a bucket
+exists, while lifetime scopes require a positive lifetime total. They do not
+merge old/future periods into the current bucket.
+
+Each entry contains exactly `rank`, `nickname`, nullable `class_level`,
+`lifetime_score`, `total_questions`, `accuracy` and `is_guest: false`.
+For weekly/monthly scopes, the compatibility field `lifetime_score` holds that
+period's points. `total_questions` and the accuracy ratio remain lifetime
+statistics; accuracy is rounded to four decimal places, with a denominator of
+one when the question count is zero. Ties use user ID as a stable internal
+ordering, but that ID is not returned. `rank` is the one-based result position.
+
+### School ranking: `GET /quiz/leaderboard/schools`
+
+The default `limit` is 20. This board sums **positive current-month points**
+for active registered players with a non-null, non-empty school code. It
+excludes inactive accounts, guests and non-positive monthly contributions.
+Each school entry contains `rank`, `school_code`, `school_name`, `points`,
+`players`, `top_player` and `period`. `players` counts contributing players;
+`top_player` contains only `nickname` and `points`. The period is the current
+UTC month string.
+
+The display name comes from `school_codes.name`, falling back to the code when
+the record/name is missing or empty. School-code record activity itself does
+not determine eligibility. Equal school totals are ordered by school code;
+equal top-player points are ordered by user ID.
+
+Both routes preserve the existing SQLite limit convention: `limit=0` returns
+an empty array, and a negative limit is unbounded. A malformed integer limit
+returns HTTP 422 with `{"detail":"Invalid leaderboard query"}`. Responses omit
+account IDs, contact details, age/gender, password hashes, answer data and
+attempt capabilities.
+
+Sources: [Rust public leaderboard routes](../../backend-rust/src/routes/leaderboard.rs),
+[shared rate limits](../../backend-rust/src/rate_limit.rs),
+[historical Python contract](../../backend/src/routes/quiz.py),
+[disposable HTTP regressions](../../backend-rust/tests/public_leaderboards.rs).
+
+## Other Rust routes
 
 | Method & path | Purpose |
 |---|---|
-| `POST /admin/token` | Admin login, returns an admin JWT valid for 120 minutes |
-| `GET /admin/dashboard` | Aggregate stats |
-| `GET /admin/users` / `GET /admin/users/{id}` | User list and detail |
-| `POST /admin/users/{id}/status` | Activate or deactivate a user |
-| `GET /admin/questions` / `POST /admin/questions` | List and create questions |
-| `PUT /admin/questions/{qid}` / `DELETE /admin/questions/{qid}` | Update or delete a question |
-| `POST /admin/questions/{qid}/active` | Toggle a question active |
-| `GET/POST /admin/school-codes`, `PATCH /admin/school-codes/{id}` | School code management |
-| `GET /admin/leaderboard` | Leaderboard view across all scopes |
-| `GET /admin/monitor` | Live play activity |
-| `GET /admin/settings` (+ PUT per key) | System settings |
-| `GET /admin/audit` | Audit log |
-| `GET/POST /admin/admins`, `POST /admin/admins/{id}/status` | Admin management |
-| `DELETE /admin/cleanup/guests` | Purge guest users |
-| `GET /admin/export/questions|users|leaderboard|game-history` | CSV exports |
+| `GET /health`, `GET /ready` | Process health and SQLite readiness |
+| `GET /`, `/quiz`, `/admin`, other client routes | Built frontend/SPA entry when its distribution is present |
+| `GET /manifest.webmanifest`, `/sw.js`, `/workbox-*.js` | Minimal manifest and disabled-worker recovery assets |
+| `GET /media/questions/{file}` | Question media |
+| `POST /auth/register`, `/auth/login`, `/auth/guest` | Account, login and guest credentials |
+| `GET /auth/me`, `PATCH /auth/me/avatar`, `PUT /auth/me/password` | Current user, avatar and password |
+| `DELETE /auth/me` | Delete own account and owned attempts; 204 with an expired session cookie |
+| `POST /auth/logout` | Revoke the presented user credential when applicable and expire the cookie; safe to repeat |
+| `GET /curriculum/manifest`, `/curriculum/topics` | Curriculum selection data |
+| `POST /admin/token`, `/admin/logout`; `GET /admin/me` | Admin authentication/session |
+| `GET /admin/dashboard`, `/admin/monitor` | Admin aggregates and activity |
+| `GET /admin/users`, `/admin/users/{id}`; `POST /admin/users/{id}/status` | User administration |
+| `GET/POST /admin/questions`; `PUT/DELETE /admin/questions/{id}`; `POST /admin/questions/{id}/active` | Question administration |
+| `GET/POST /admin/school-codes`; `PATCH /admin/school-codes/{id}` | School-code administration |
+| `GET /admin/leaderboard`, `/admin/settings`, `/admin/audit`; `PUT /admin/settings/{key}` | Admin reports/settings |
+| `GET/POST /admin/admins`; `POST /admin/admins/{id}/status` | Admin management |
+| `DELETE /admin/cleanup/guests` | Dry run by default; remove sufficiently old sessionless guests and their owned attempts |
+| `GET /admin/export/questions`, `/admin/export/users`, `/admin/export/leaderboard`, `/admin/export/game-history` | CSV exports |
 
-## Environment variables affecting the API
+Unknown API subroutes and missing built assets return JSON 404 responses.
+Static files are constrained to the configured distribution root. Sources:
+[auth routes](../../backend-rust/src/routes/auth.rs),
+[admin routes](../../backend-rust/src/routes/admin.rs),
+[static fallback](../../backend-rust/src/static_files.rs).
 
-`DATABASE_URL` takes a sqlite:// or postgresql:// URL. `JWT_SECRET` is required and
-has no default. `ACCESS_TOKEN_EXPIRE_MINUTES` defaults to 43200, which is 30 days.
-`ADMIN_TOKEN_EXPIRE_MINUTES` is 120. `ALLOWED_ORIGINS` configures CORS. The template
-lives in `backend/.env.example`.
+## Configuration and reproducible checks
+
+The Rust backend uses SQLite. Relevant settings include `DATABASE_URL`, required
+`JWT_SECRET`, `PORT`, `ALLOWED_ORIGINS`, `REQUEST_TIMEOUT_SECS`, `MAX_BODY_BYTES`,
+`ENABLE_FOREIGN_KEYS`, `FRONTEND_DIST`, `STATIC_QUESTIONS_DIR`,
+`ACCESS_TOKEN_EXPIRE_MINUTES` and `ADMIN_TOKEN_EXPIRE_MINUTES`.
+The prepared BUG-055 correction defaults the user token lifetime to 43,200
+minutes (30 days), converting minutes to seconds once; the admin default is
+120 minutes. See [config.rs](../../backend-rust/src/config.rs). This describes
+source defaults, not an inspected production environment value.
+
+From the repository root, with the required Rust toolchain installed:
+
+```bash
+cd backend-rust
+cargo test --test gameplay_integrity --test quiz_parity_live --test challenge_parity
+cargo test --test schema --test maintenance --test admin_parity
+cargo test --test public_leaderboards
+```
+
+These suites use disposable fixtures and do not require production traffic.
+Historical Python fixture captures remain historical. Explicitly labeled test
+adjustments cover the stricter attempt and complete-answer contracts without
+restoring their former unsafe acceptance behavior. Consult
+[TEST_RESULTS.md](../05-testing/TEST_RESULTS.md) for commands actually run against
+a candidate revision; listing commands here is not a full-suite or CI claim.

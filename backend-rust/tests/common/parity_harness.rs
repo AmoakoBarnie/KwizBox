@@ -26,7 +26,7 @@ use kwizbox_backend::{
     rate_limit::RateLimiter,
     schema,
     state::AppState,
-    timeutil::{month_period, week_period},
+    timeutil::{iso_week, month_period, parse_date, week_period},
 };
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -715,6 +715,21 @@ fn normalize_ids(value: &mut Value) {
 pub fn assert_fixture_snapshot(actual: &Value, fixture: &Value) {
     let mut actual = actual.clone();
     let mut expected = fixture.clone();
+    // These single-submit snapshots were recorded in December 2026. Check
+    // the exact calendar keys for this submission, keeping the fixture's
+    // period kinds, points, row counts and user IDs intact.
+    let (year, month, day) = actual["quiz_sessions"][0]["ended_at"]
+        .as_str()
+        .and_then(parse_date)
+        .expect("completed quiz date");
+    let (iso_year, week) = iso_week(year, month, day);
+    for row in expected["leaderboard_periods"].as_array_mut().unwrap() {
+        row["period"] = match row["kind"].as_str() {
+            Some("weekly") => json!(format!("{iso_year}-W{week:02}")),
+            Some("monthly") => json!(format!("{year}-{month:02}")),
+            _ => panic!("unexpected leaderboard period kind"),
+        };
+    }
     normalize_value(&mut actual);
     normalize_value(&mut expected);
     // Isolated harness databases auto-increment from 1, while the fixture
@@ -991,15 +1006,14 @@ pub async fn scenario_pack_headers(env: &Env) {
     );
     assert!(env.seen_ids(2).await.is_empty(), "pack must not mark seen");
 
-    // Submit all four with q9 first (the fixture's first-pack order), so the
-    // least-recently-seen recycle starts with it. The next pack must include
-    // q9 plus two recycled questions and the unseen q6.
-    let mut submit_order = user_ids.clone();
-    submit_order.sort_by_key(|id| if *id == 9 { 0 } else { 1 });
+    // Submit in the actual issued order; the server now binds that order to
+    // the attempt. The next pack must include unseen q6 and three recycled.
+    let submit_order = user_ids.clone();
     let answers = correct_answers(&submit_order);
     let (status, _, body) = env
         .submit(
             json!({
+                "attempt_id": header_lower(&headers, "x-quiz-attempt-id").unwrap(),
                 "class_level": "B9",
                 "subject": "Mathematics",
                 "topic": "ParityProbe",
@@ -1024,8 +1038,8 @@ pub async fn scenario_pack_headers(env: &Env) {
     assert_eq!(header_lower(&headers, "x-session-id").as_deref(), Some("3"));
     let recycle_ids = ids_of(&recycle);
     assert!(
-        recycle_ids.contains(&9),
-        "recycle should include unseen q9: {recycle_ids:?}"
+        recycle_ids.contains(&6),
+        "recycle should include unseen q6: {recycle_ids:?}"
     );
     let recycled = recycle_ids
         .iter()
@@ -1060,6 +1074,43 @@ fn parse_id_header(headers: &HeaderMap, name: &str) -> Vec<i64> {
         .collect()
 }
 
+/// These historical Python scoring vectors assume a fixed question order,
+/// whereas /pack shuffles. Pin only the disposable fixture's issued snapshot
+/// order before replaying a vector; assert the set and content are unchanged.
+/// No production fallback accepts unbound submissions. The independent
+/// gameplay_integrity suite tests unmodified HTTP pack -> submit behavior and
+/// rejects reordered answers. This helper is solely a scoring-fixture setup.
+async fn pin_scoring_fixture_order(env: &Env, headers: &HeaderMap, ids: &[i64]) -> String {
+    let attempt = header_lower(headers, "x-quiz-attempt-id").expect("attempt header");
+    let raw: String = sqlx::query_scalar(
+        "SELECT questions_json FROM quiz_attempts WHERE attempt_id=?1 AND completed_at IS NULL",
+    )
+    .bind(&attempt)
+    .fetch_one(&env.pool)
+    .await
+    .expect("pending fixture attempt");
+    let rows: Vec<Value> = serde_json::from_str(&raw).expect("snapshot");
+    let mut by_id: HashMap<i64, Value> = rows
+        .into_iter()
+        .map(|row| (row["id"].as_i64().unwrap(), row))
+        .collect();
+    assert_eq!(by_id.len(), ids.len());
+    let ordered: Vec<Value> = ids
+        .iter()
+        .map(|id| by_id.remove(id).expect("same fixture question set"))
+        .collect();
+    assert!(by_id.is_empty());
+    sqlx::query(
+        "UPDATE quiz_attempts SET questions_json=?1 WHERE attempt_id=?2 AND completed_at IS NULL",
+    )
+    .bind(serde_json::to_string(&ordered).unwrap())
+    .bind(&attempt)
+    .execute(&env.pool)
+    .await
+    .expect("pin fixture order");
+    attempt
+}
+
 pub async fn scenario_submit_guest(env: &Env) {
     let token = env.guest("FixtureGuest").await;
 
@@ -1082,7 +1133,9 @@ pub async fn scenario_submit_guest(env: &Env) {
     );
 
     // Replay the fixture submission order [9,7,4,5] with the fixture answers.
+    let attempt = pin_scoring_fixture_order(env, &headers, &[9, 7, 4, 5]).await;
     let submit = json!({
+        "attempt_id": attempt,
         "class_level": "B9",
         "subject": "Mathematics",
         "topic": "ParityProbe",
@@ -1131,7 +1184,9 @@ pub async fn scenario_submit_user(env: &Env) {
     );
 
     // Replay the fixture submission order [5,6,4,7].
+    let attempt = pin_scoring_fixture_order(env, &headers, &[5, 6, 4, 7]).await;
     let submit = json!({
+        "attempt_id": attempt,
         "class_level": "B9",
         "subject": "Mathematics",
         "topic": "ParityProbe",
@@ -1153,7 +1208,10 @@ pub async fn scenario_submit_user(env: &Env) {
 
 pub async fn scenario_submit_missing(env: &Env) {
     let token = env.guest("FixtureGuest2").await;
+    let (status,headers,_) = env.pack(json!({"class_level":"B9","subject":"Mathematics","topic":"ParityProbe","count":1,"exclude_ids":[5,6,7,9]}),Some(&token)).await;
+    assert_eq!(status, 200);
     let submit = json!({
+        "attempt_id":header_lower(&headers,"x-quiz-attempt-id").unwrap(),
         "class_level": "B9",
         "subject": "Mathematics",
         "topic": "ParityProbe",
@@ -1165,17 +1223,24 @@ pub async fn scenario_submit_missing(env: &Env) {
         "duration_seconds": 20
     });
     let (status, _, body) = env.submit(submit, Some(&token)).await;
-    assert_eq!(status, 200);
-    assert_eq!(body, load_fixture("submit_missing_question.json")["body"]);
-
-    assert_fixture_snapshot(
-        &env.snapshot_user(1).await,
-        &load_fixture("db_missing_guest.json"),
-    );
+    // Intentional security divergence from the old Python oracle: a caller
+    // cannot append a nonexistent ID to an issued pack and get any credit.
+    assert_eq!(status, 400, "{body}");
+    assert_eq!(env.sessions_for(1).await[0]["status"], "active");
+    assert!(env.seen_ids(1).await.is_empty());
+    let answered: i64 = sqlx::query_scalar("SELECT SUM(times_answered) FROM questions")
+        .fetch_one(&env.pool)
+        .await
+        .unwrap();
+    assert_eq!(answered, 0);
 }
 
 pub async fn scenario_submit_anonymous(env: &Env) {
+    let (status,headers,_) = env.pack(json!({"class_level":"B9","subject":"Mathematics","topic":"ParityProbe","count":3,"exclude_ids":[5,9]}),None).await;
+    assert_eq!(status, 200);
+    let attempt = pin_scoring_fixture_order(env, &headers, &[4, 6, 7]).await;
     let submit = json!({
+        "attempt_id":attempt,
         "class_level": "B9",
         "subject": "Mathematics",
         "topic": "ParityProbe",

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildOfflineResult, offlineQuestionPoints } from '../src/offlinePractice.js'
+import { buildOfflineResult, offlineQuestionPoints, offlineMediaUrls } from '../src/offlinePractice.js'
 
 const questions = [
   {
@@ -90,5 +90,33 @@ test('a saved offline pack can be loaded and removed using the storage fallback'
   } finally {
     if (originalStorage === undefined) delete globalThis.localStorage
     else Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: originalStorage })
+  }
+})
+
+test('downloaded diagrams are read only from the practice media cache', async () => {
+  const originalCache = globalThis.caches
+  const originalLocation = globalThis.location
+  const opened = []
+  globalThis.location = { origin: 'https://kwizbox.test' }
+  globalThis.caches = {
+    async match() { assert.fail('Must not search unrelated caches') },
+    async open(name) {
+      opened.push(name)
+      return { async match(href) {
+        assert.equal(href, 'https://kwizbox.test/media/questions/q.svg')
+        return new Response('<svg xmlns="http://www.w3.org/2000/svg"/>', { headers: { 'Content-Type': 'image/svg+xml' } })
+      } }
+    },
+  }
+  try {
+    const urls = await offlineMediaUrls([{ id: 4, image_url: '/media/questions/q.svg' }])
+    assert.match(urls[4], /^blob:/)
+    URL.revokeObjectURL(urls[4])
+    assert.deepEqual(opened, ['kwizbox-offline-media'])
+  } finally {
+    if (originalCache === undefined) delete globalThis.caches
+    else globalThis.caches = originalCache
+    if (originalLocation === undefined) delete globalThis.location
+    else globalThis.location = originalLocation
   }
 })

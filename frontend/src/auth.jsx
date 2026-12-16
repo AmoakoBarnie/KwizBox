@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { api } from './api.js'
 
 const AuthContext = createContext(null)
@@ -7,41 +7,121 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [token, setToken] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [loggingOut, setLoggingOut] = useState(false)
+  const [logoutError, setLogoutError] = useState('')
+  // A response started before login/logout must not restore the old identity.
+  const sessionVersion = useRef(0)
+  // Quiz completion and Profile can refresh concurrently for one identity.
+  // Only the newest request may replace that identity's cached progress.
+  const refreshSequence = useRef(0)
+  const logoutRequest = useRef(null)
 
-  // On mount, validate the session (cookies are read server-side, never by JS).
+  const refreshUser = useCallback(async () => {
+    if (navigator.onLine === false) throw new Error('Connect to refresh your account.')
+    const version = sessionVersion.current
+    const sequence = ++refreshSequence.current
+    const me = await api.me()
+    if (version === sessionVersion.current && sequence === refreshSequence.current) setUser(me)
+    return me
+  }, [])
+
+  // A saved app shell is public, not a saved login. Offline startup must never
+  // wait for a server or restore an identity from device storage. Revalidate
+  // the HttpOnly cookie on reconnect; older responses cannot undo logout or
+  // replace a newer login. Keep loading initial-only so reconnecting cannot
+  // restart an in-progress quiz.
   useEffect(() => {
     let active = true
     async function load() {
+      if (navigator.onLine === false) {
+        goOffline()
+        return
+      }
+      const version = sessionVersion.current
+      const sequence = ++refreshSequence.current
+      const current = () => active && version === sessionVersion.current
+        && sequence === refreshSequence.current
       try {
         const me = await api.me()
-        if (active) setUser(me)
+        if (current()) setUser(me)
       } catch (_) {
-        if (active) setUser(null)
+        if (current()) setUser(null)
       } finally {
         if (active) setLoading(false)
       }
     }
+    function goOffline() {
+      // Invalidate identity reads, not a pending server-confirmed logout.
+      // Connectivity cannot cancel the latest authentication mutation.
+      refreshSequence.current += 1
+      setUser(null)
+      setToken(null)
+      setLoading(false)
+    }
+    window.addEventListener('online', load)
+    window.addEventListener('offline', goOffline)
     load()
-    return () => { active = false }
+    return () => {
+      active = false
+      window.removeEventListener('online', load)
+      window.removeEventListener('offline', goOffline)
+    }
   }, [])
 
   function persist(usr) {
-    setUser(usr)
+    // Also invalidate revalidation that began while login/logout was pending.
+    // A pre-revocation /me response must not restore a successfully logged-out
+    // identity after the logout response has already been accepted.
+    sessionVersion.current += 1
+    setUser(navigator.onLine === false ? null : usr)
     setToken(null)
+    setLogoutError('')
+  }
+
+  async function authenticate(method, data) {
+    const version = ++sessionVersion.current
+    const r = await api[method](data)
+    if (version === sessionVersion.current) persist(r.user)
+    return r
+  }
+
+  function logout() {
+    if (logoutRequest.current) return logoutRequest.current
+    const version = ++sessionVersion.current
+    setLoggingOut(true)
+    setLogoutError('')
+    logoutRequest.current = (async () => {
+      try {
+        await api.logout()
+        if (version === sessionVersion.current) persist(null)
+      } catch (error) {
+        setLogoutError('Could not confirm logout. Check your connection and try again.')
+        throw error
+      } finally {
+        setLoggingOut(false)
+        logoutRequest.current = null
+      }
+    })()
+    return logoutRequest.current
   }
 
   const value = {
-    user, token, loading,
+    user, token, loading, refreshUser, logout, loggingOut, logoutError,
     isAuthed: !!user && !user.is_guest,
     isGuest: !!user && user.is_guest,
-    async register(data) { const r = await api.register(data); persist(r.user); return r },
-    async login(data) { const r = await api.login(data); persist(r.user); return r },
-    async guestLogin(data) { const r = await api.guest(data); persist(r.user); return r },
-    logout() { persist(null, null) },
+    register: (data) => authenticate('register', data),
+    login: (data) => authenticate('login', data),
+    guestLogin: (data) => authenticate('guest', data),
+    async deleteAccount(data) {
+      const version = ++sessionVersion.current
+      await api.deleteAccount(data)
+      if (version === sessionVersion.current) persist(null)
+    },
     // Upgrade 8: update avatar customization
     async updateAvatar(data) {
+      const version = sessionVersion.current
       const r = await api.updateAvatar(data)
-      if (r) persist(r)
+      if (r && version === sessionVersion.current) persist(r)
       return r
     },
   }

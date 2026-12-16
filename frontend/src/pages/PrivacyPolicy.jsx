@@ -6,7 +6,7 @@ export default function PrivacyPolicy() {
     <div className="policy-page">
       <div className="policy-hero">
         <h1 className="policy-title">Privacy Policy</h1>
-        <p className="policy-sub">KwizBox — last updated 13 November 2026</p>
+        <p className="policy-sub">KwizBox — last updated 13 December 2026</p>
       </div>
 
       <div className="policy-body">
@@ -100,8 +100,10 @@ export default function PrivacyPolicy() {
               tracking, or third-party cookies.</li>
             <li>No analytics, advertising, or tracking scripts (Google Analytics, Meta
               Pixel, Mixpanel, Hotjar, Segment, and similar) are loaded.</li>
-            <li>No third-party service worker or tracking SDK is registered. The
-              Progressive Web App / service worker feature is currently disabled.</li>
+            <li>No third-party service worker or tracking SDK is registered. KwizBox's
+              own service worker saves only public app files for offline reopening.
+              Authentication, account data, admin data and official quiz API responses
+              are excluded. Saved practice stays on this device and is not uploaded.</li>
             <li>No device fingerprinting, no cross-site tracking, no location data, and no
               browsing history.</li>
             <li>No email address, phone number, or government identifier is requested or

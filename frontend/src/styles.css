@@ -401,7 +401,11 @@
 .tabs-5 .tab{font-size:12px;padding:9px 4px}
 .avatar-save-err{margin:6px 0 0;text-align:center;font-size:12.5px;color:#ff6b7a;font-weight:700}
 
-/* ---- Engagement Group C: PNG share card + mascot style picker ---- */
+/* ---- Engagement Group C: PNG share card ---- */
+.share-modal{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}
+.share-actions{flex-wrap:wrap}
+.share-action{flex:1 1 130px;min-width:0}
+.share-action.ghost{flex:1 1 100%}
 .share-action:disabled{opacity:.6;cursor:wait}
 .share-png-err{margin:10px 0 0;text-align:center;font-size:13px;font-weight:700;color:#ff6b7a}
 
@@ -426,3 +430,36 @@
 .duel-waiting{font-weight:600;color:var(--muted);font-size:12.5px}
 .duel-waiting b{color:var(--gold);letter-spacing:.5px}
 .duel-offline{font-size:11px;font-weight:700;color:var(--red);margin-left:auto}
+
+/* Only transparent canvas margins may extend beyond the walk area. */
+.hero-stage .mascot-track {
+  height: 220px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mascot-walker {
+  left: 0;
+  will-change: transform;
+  position: absolute;
+  bottom: 0;
+}
+.mascot-walker::before {
+  content: '';
+  position: absolute;
+  left: 28%;
+  width: 44%;
+  bottom: calc(var(--ground) - 4%);
+  height: 8%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.35), transparent 70%);
+}
+
+.mascot-walker .sole-shadow {
+  position: absolute;
+  left: 40%;
+  width: 20%;
+  bottom: calc(var(--ground) - 1.65%);
+  height: 3.3%;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #00160f, transparent 71%);
+  opacity: 0;
+}

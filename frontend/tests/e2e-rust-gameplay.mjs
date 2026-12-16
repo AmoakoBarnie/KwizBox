@@ -1,0 +1,229 @@
+// Exercise the built frontend and the real Rust HTTP server together. This
+// runner creates its own temporary database and uses only a loopback test URL;
+// there is deliberately no option to point it at a deployed application.
+import assert from 'node:assert/strict'
+import { spawn, spawnSync } from 'node:child_process'
+import { once } from 'node:events'
+import { mkdtemp, readFile, rm, access } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { createServer } from 'node:net'
+import { fileURLToPath } from 'node:url'
+import { setTimeout as delay } from 'node:timers/promises'
+import { chromium } from 'playwright'
+import { expect } from '@playwright/test'
+
+const frontend = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const repository = resolve(frontend, '..')
+const binary = resolve(process.env.KWIZBOX_RUST_BINARY || join(repository, 'backend-rust/target/debug/kwizbox-backend'))
+await access(binary)
+await access(join(frontend, 'dist/index.html'))
+const temporary = await mkdtemp(join(tmpdir(), 'kwizbox-rust-browser-'))
+const database = join(temporary, 'isolated.sqlite')
+let server
+let browser
+let log = ''
+try {
+  const initialSchema = await readFile(join(repository, 'backend-rust/migrations/0001_initial_sqlite_schema.sql'), 'utf8')
+  // A disposable Python-era schema also exercises Rust's additive migration.
+  const seeded = spawnSync(process.env.PYTHON || 'python3', ['-c', `
+import json, sqlite3, sys
+db = sqlite3.connect(sys.argv[1])
+db.executescript(sys.stdin.read())
+for question_id in range(1, 13):
+    db.execute("""INSERT INTO questions
+      (id,class_level,subject,topic,strand,difficulty,question,option_a,option_b,
+       option_c,option_d,answer_index,explanation,is_active,question_type)
+      VALUES (?, 'B4','Mathematics','Numbers','Number','Easy',?,
+              'Correct answer','Second choice','Third choice','Fourth choice',
+              0,'This is an isolated browser fixture.',1,'mcq')""",
+      (question_id, f'Fixture question {question_id}'))
+db.commit()
+db.close()
+`, database], { input: initialSchema, encoding: 'utf8' })
+  assert.equal(seeded.status, 0, seeded.stderr)
+
+  const reservation = createServer()
+  reservation.listen(0, '127.0.0.1')
+  await once(reservation, 'listening')
+  const port = reservation.address().port
+  await new Promise((resolve, reject) => reservation.close(error => error ? reject(error) : resolve()))
+  const base = `http://127.0.0.1:${port}`
+  const runtimeEnv = { ...process.env, PORT: String(port), DATABASE_URL: `sqlite://${database}`,
+      JWT_SECRET: 'isolated-browser-test-secret-not-a-production-key',
+      ALLOWED_ORIGINS: base, FRONTEND_DIST: join(frontend, 'dist'),
+      STATIC_QUESTIONS_DIR: join(temporary, 'media'), ENABLE_FOREIGN_KEYS: 'true',
+      REQUEST_TIMEOUT_SECS: '15', RUST_LOG: 'warn' }
+  // Verify the actual implicit lifetime, regardless of the caller's settings.
+  delete runtimeEnv.ACCESS_TOKEN_EXPIRE_MINUTES
+  server = spawn(binary, [], {
+    cwd: temporary,
+    env: runtimeEnv,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  server.stdout.on('data', data => { log = (log + data).slice(-12000) })
+  server.stderr.on('data', data => { log = (log + data).slice(-12000) })
+  server.on('error', error => { log += error.message })
+  let ready = false
+  for (let attempt = 0; attempt < 150; attempt++) {
+    if (server.exitCode !== null) throw new Error(`Rust server exited: ${log}`)
+    try {
+      if ((await fetch(`${base}/health`)).ok) { ready = true; break }
+    } catch {}
+    await delay(100)
+  }
+  assert.ok(ready, `Rust server did not become ready: ${log}`)
+  browser = await chromium.launch({
+    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
+    args: ['--no-sandbox', '--disable-webgl'],
+  })
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 } })
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  const root = await page.goto(base)
+  assert.equal(root.status(), 200)
+  assert.ok(root.headers()['content-security-policy'])
+  assert.equal(await root.text(), await readFile(join(frontend, 'dist/index.html'), 'utf8'))
+  for (const [path, contentType] of [['sw.js', 'javascript'], ['manifest.webmanifest', 'manifest+json']]) {
+    const response = await context.request.get(`${base}/${path}`)
+    assert.equal(response.status(), 200, path)
+    assert.ok(response.headers()['content-type'].includes(contentType), path)
+    assert.match(response.headers()['cache-control'], /no-cache/, path)
+    assert.equal(await response.text(), await readFile(join(frontend, 'dist', path), 'utf8'), path)
+  }
+  const indexAgain = await context.request.get(`${base}/index.html`)
+  assert.equal(await indexAgain.text(), await root.text(), 'Stable build URLs must not receive per-request cache busting or worker-kill injection')
+  assert.equal(await page.title(), 'KwizBox')
+  await expect(page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+  await expect(page.locator('.mascot-3d canvas[data-renderer="software"]')).toHaveCount(2, { timeout: 15000 })
+  await expect(page.locator('.mascot-2d')).toHaveCount(0)
+  for (const path of ['/quiz', '/admin', '/profile']) {
+    const response = await context.request.get(`${base}${path}`)
+    assert.equal(response.status(), 200, path)
+    assert.match(response.headers()['content-type'], /text\/html/)
+    assert.ok(response.headers()['content-security-policy'])
+  }
+  console.log('PASS built pages and software 3D rendering through the Rust server')
+
+  const registration = await context.request.post(`${base}/auth/register`, {
+    headers: { Origin: base },
+    data: { nickname: 'Isolated browser learner', password: 'test-only-password-123', class_level: 'B4' },
+  })
+  assert.equal(registration.status(), 200, await registration.text())
+  assert.match(registration.headers()['set-cookie'], /HttpOnly/)
+  assert.match(registration.headers()['set-cookie'], /Secure/)
+  assert.match(registration.headers()['set-cookie'], /Max-Age=2592000(?:;|$)/)
+  const cookies = await context.cookies()
+  assert.ok(cookies.some(cookie => cookie.name === 'kwizbox_access' && cookie.httpOnly))
+
+  const submissions = []
+  let committedResult
+  await page.route(`${base}/quiz/submit`, async route => {
+    submissions.push(route.request().postDataJSON())
+    if (submissions.length === 1) {
+      // The actual backend commits; only the response delivery is interrupted.
+      const response = await route.fetch()
+      assert.equal(response.status(), 200, await response.text())
+      committedResult = await response.json()
+      await route.abort('failed')
+    } else {
+      await route.continue()
+    }
+  })
+  const packResponse = page.waitForResponse(response => response.url() === `${base}/quiz/pack` && response.status() === 200)
+  await page.goto(`${base}/quiz?class_level=B4&subject=Mathematics`)
+  assert.match((await packResponse).headers()['x-quiz-attempt-id'], /^[a-f0-9]{64}$/)
+  for (let index = 1; index <= 12; index++) {
+    await expect(page.locator('.qcount')).toHaveText(`${index}/12`)
+    await page.locator('button.option').first().click()
+    await page.locator('.next-btn').click()
+  }
+  await expect(page.getByRole('button', { name: 'Retry saving result', exact: true })).toBeVisible()
+  assert.equal(submissions.length, 1)
+  assert.equal(committedResult.correct, 12)
+  assert.ok(committedResult.score > 0)
+  await delay(1100)
+  // Listen to the page's own refresh. An APIRequestContext read alone would
+  // prove server totals but could not detect a missing AuthContext refresh.
+  const browserRefresh = page.waitForResponse(response =>
+    response.url() === `${base}/auth/me` && response.request().method() === 'GET')
+  await page.getByRole('button', { name: 'Retry saving result', exact: true }).click()
+  await expect(page).toHaveURL(`${base}/summary`)
+  assert.equal(submissions.length, 2)
+  assert.deepEqual(submissions[1], submissions[0])
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_last_result')))
+  assert.equal(saved.session_id, committedResult.session_id)
+  assert.equal(saved.score, committedResult.score)
+  const refreshResponse = await browserRefresh
+  assert.equal(refreshResponse.status(), 200)
+  const me = await refreshResponse.json()
+  assert.equal(me.total_questions, 12)
+  assert.equal(me.lifetime_score, committedResult.score)
+  assert.equal(me.progress.overall.questions_answered, 12)
+  // Preserve the SPA context and fail Profile's separate refresh. The displayed
+  // totals must therefore have come from the quiz's successful background fetch.
+  const failProfileRefresh = route => route.fulfill({ status: 503, json: { detail: 'Isolated progress refresh failure' } })
+  await page.route(`${base}/auth/me`, failProfileRefresh)
+  await page.getByRole('button', { name: 'Leaderboard', exact: false }).click()
+  await expect(page.locator('.board-row').filter({ hasText: 'Isolated browser learner' }).locator('.pts')).toHaveText(`${committedResult.score} pts`)
+  const schoolsResponse = page.waitForResponse(response => response.url().startsWith(`${base}/quiz/leaderboard/schools?`))
+  await page.getByRole('button', { name: /Schools/ }).click()
+  assert.equal((await schoolsResponse).status(), 200)
+  await expect(page.getByText('No school scores yet this month', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: '‹ Back', exact: true }).click()
+  await page.getByRole('button', { name: 'My Progress', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Could not refresh your progress')
+  await expect(page.locator('.stat-card').filter({ hasText: 'Total points' }).locator('.stat-card-value')).toHaveText(String(committedResult.score))
+  await expect(page.locator('.stat-card').filter({ hasText: 'Questions done' }).locator('.stat-card-value')).toHaveText('12')
+  await page.unroute(`${base}/auth/me`, failProfileRefresh)
+  console.log('PASS real lost-response retry credits one quiz and refreshes progress')
+
+  const challengeResponse = await context.request.post(`${base}/quiz/challenge/create`, {
+    headers: { Origin: base }, data: { class_level: 'B4', subject: 'Mathematics' },
+  })
+  assert.equal(challengeResponse.status(), 200, await challengeResponse.text())
+  const challenge = await challengeResponse.json()
+  let challengeBody
+  page.on('request', request => {
+    if (request.url() === `${base}/quiz/challenge/${challenge.code}/submit`) {
+      challengeBody = request.postDataJSON()
+    }
+  })
+  await page.goto(`${base}/quiz?challenge=${challenge.code}`)
+  for (let index = 1; index <= 12; index++) {
+    await expect(page.locator('.qcount')).toHaveText(`${index}/12`)
+    await page.locator('button.option').first().click()
+    await page.locator('.next-btn').click()
+  }
+  await expect(page).toHaveURL(`${base}/summary`)
+  assert.ok(Array.isArray(challengeBody))
+  assert.equal(challengeBody.length, 12)
+  const challengeResult = await page.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_last_result')))
+  assert.equal(challengeResult.unofficial, undefined)
+  assert.equal(challengeResult.correct, 12)
+  assert.equal(challengeResult.score, 120)
+  console.log('PASS real challenge UI sends the complete answers array and receives an official score')
+
+  await page.goto(`${base}/profile`)
+  await page.getByRole('button', { name: 'Log out', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+  assert.equal((await context.request.get(`${base}/auth/me`)).status(), 401)
+  assert.ok(!(await context.cookies()).some(cookie => cookie.name === 'kwizbox_access'))
+  assert.deepEqual(errors, [])
+  console.log('PASS real logout expires the HttpOnly cookie and remains signed out on reload')
+  console.log('PASS 4/4 built-app/Rust/SQLite browser scenarios')
+} catch (error) {
+  if (log) console.error(log)
+  throw error
+} finally {
+  await browser?.close()
+  if (server && server.exitCode === null) {
+    server.kill('SIGTERM')
+    await Promise.race([once(server, 'exit'), delay(3000)])
+    if (server.exitCode === null) server.kill('SIGKILL')
+  }
+  await rm(temporary, { recursive: true, force: true })
+}

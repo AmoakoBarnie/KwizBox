@@ -68,6 +68,27 @@ async fn count(pool: &SqlitePool, sql: &'static str) -> Result<i64, AppError> {
     Ok(sqlx::query_scalar(sql).fetch_one(pool).await?)
 }
 
+async fn has_quiz_attempts(pool: &SqlitePool) -> Result<bool, AppError> {
+    Ok(count(
+        pool,
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='quiz_attempts'",
+    )
+    .await?
+        != 0)
+}
+
+async fn quiz_attempt_orphans(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, AppError> {
+    if !has_quiz_attempts(pool).await? {
+        return Ok(Vec::new());
+    }
+    Ok(vec![
+        ("quiz_attempts.user_id -> users", count(pool,
+            "SELECT COUNT(*) FROM quiz_attempts a WHERE a.user_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM users u WHERE u.id=a.user_id)").await?),
+        ("quiz_attempts.session_id -> quiz_sessions", count(pool,
+            "SELECT COUNT(*) FROM quiz_attempts a WHERE a.session_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM quiz_sessions s WHERE s.id=a.session_id)").await?),
+    ])
+}
+
 async fn table_counts(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, AppError> {
     use sqlx::{QueryBuilder, Sqlite};
 
@@ -78,11 +99,17 @@ async fn table_counts(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, App
         let count: i64 = builder.build_query_scalar().fetch_one(pool).await?;
         counts.push((*table, count));
     }
+    if has_quiz_attempts(pool).await? {
+        counts.push((
+            "quiz_attempts",
+            count(pool, "SELECT COUNT(*) FROM quiz_attempts").await?,
+        ));
+    }
     Ok(counts)
 }
 
 async fn orphan_audit_counts(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, AppError> {
-    Ok(vec![
+    let mut counts = vec![
         (
             "audit_logs.admin_id -> admin_users",
             count(
@@ -195,7 +222,9 @@ async fn orphan_audit_counts(pool: &SqlitePool) -> Result<Vec<(&'static str, i64
             )
             .await?,
         ),
-    ])
+    ];
+    counts.extend(quiz_attempt_orphans(pool).await?);
+    Ok(counts)
 }
 
 pub async fn audit(pool: &SqlitePool) -> Result<AuditReport, AppError> {
@@ -268,7 +297,7 @@ pub async fn cleanup_plan(pool: &SqlitePool) -> Result<CleanupPlan, AppError> {
     )
     .await?;
 
-    let blocked_other = vec![
+    let mut blocked_other: Vec<(&'static str, i64)> = vec![
         (
             "quiz_sessions.user_id -> users",
             count(
@@ -329,6 +358,13 @@ pub async fn cleanup_plan(pool: &SqlitePool) -> Result<CleanupPlan, AppError> {
     .into_iter()
     .filter(|(_, count)| *count > 0)
     .collect();
+
+    blocked_other.extend(
+        quiz_attempt_orphans(pool)
+            .await?
+            .into_iter()
+            .filter(|(_, count)| *count > 0),
+    );
 
     Ok(CleanupPlan {
         nullable_nulls,

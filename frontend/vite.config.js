@@ -1,13 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { VitePWA } from 'vite-plugin-pwa'
+import { offlineShellPlugin } from './build/offlineShellPlugin.js'
 
 export default defineConfig({
   plugins: [
     react(),
-    // VitePWA disabled temporarily — PWA service worker intercepts API calls
-    // causing "Failed to fetch" on localhost:8001. Re-enable with proper
-    // navigateFallbackDenylist after verifying login works.
+    offlineShellPlugin(),
   ],
   server: {
   port: 5173,

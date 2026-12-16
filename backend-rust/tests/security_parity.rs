@@ -28,8 +28,9 @@ const PYTHON_DEFAULT_ORIGINS: &[&str] = &[
     "capacitor://localhost",
 ];
 
-const CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-eval' \
-'sha256-laK5M79dU2kmEnu28ZXHl2GAeyZFGa7Je8au6HKNqpk='; \
+// BUG-035 removes the inline worker-removal script and its now-unused hash.
+// Every other policy directive retains the existing rendering/auth posture.
+const CSP: &str = "default-src 'self'; script-src 'self' 'unsafe-eval'; \
 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
 img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; \
 connect-src 'self' blob: https://fonts.googleapis.com https://fonts.gstatic.com; \

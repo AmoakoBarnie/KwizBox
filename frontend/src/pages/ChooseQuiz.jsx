@@ -4,8 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import { SUBJECTS } from '../subjects.js'
+import { resolveCurriculumSelection } from '../quizRules.js'
 import Mascot from '../components/Mascot.jsx'
 import { cacheOfflineMedia, clearOfflinePack, getOfflinePack, saveOfflinePack } from '../offlinePractice.js'
+import { getOfflineShellStatus, offlineShellMessages, refreshOfflineShellStatus, subscribeOfflineShell } from '../offlineShell.js'
 import '../offlinePractice.css'
 
 const CLASSES = ['B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'S1', 'S2', 'S3']
@@ -25,62 +27,47 @@ export default function ChooseQuiz() {
   const [topic, setTopic] = useState(params.get('topic') || '')
   const [subTopic, setSubTopic] = useState(params.get('sub_topic') || '')
   const [daily, setDaily] = useState(params.get('daily') === 'true')
-  const [topics, setTopics] = useState([])
-  const [subTopics, setSubTopics] = useState([])
-  const [loadingTopics, setLoadingTopics] = useState(false)
-  const [loadingSubTopics, setLoadingSubTopics] = useState(false)
+  const [curriculum, setCurriculum] = useState(null)
+  const [curriculumError, setCurriculumError] = useState('')
+  const [curriculumRetry, setCurriculumRetry] = useState(0)
+  const curriculumKey = JSON.stringify([cls, subject])
+  const loaded = curriculum?.key === curriculumKey
+  const byTopic = loaded ? curriculum.byTopic : {}
+  const topics = Object.keys(byTopic).sort()
+  const subTopics = (byTopic[topic] || []).slice().sort()
+  const loadingTopics = Boolean(cls && subject && !loaded && !curriculumError)
   const [open, setOpen] = useState(null) // 'class' | 'subject' | 'topic' | 'subtopic'
   const [offlinePack, setOfflinePack] = useState(null)
   const [offlineBusy, setOfflineBusy] = useState(false)
   const [offlineMessage, setOfflineMessage] = useState('')
+  const [shellStatus, setShellStatus] = useState(getOfflineShellStatus)
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine))
+  useEffect(() => {
+    const unsubscribe = subscribeOfflineShell(setShellStatus)
+    refreshOfflineShellStatus().then(setShellStatus)
+    return unsubscribe
+  }, [])
 
-  // Load topics when class+subject change
+  // One curriculum request per class/subject. Preserve valid deep-link
+  // selections and ignore obsolete responses from rapid selection changes.
   useEffect(() => {
     let cancelled = false
-    setLoadingTopics(true); setTopics([]); setTopic(''); setSubTopic(''); setSubTopics([])
-    if (!cls || !subject) { setLoadingTopics(false); return }
+    setCurriculumError('')
+    if (!cls || !subject) return
     api.curriculum.topics()
       .then(data => {
         if (cancelled) return
-        const sd = data?.[subject]
-        if (!sd) return
-        const cd = sd?.[cls]
-        if (!cd) return
-        const list = Object.keys(cd).sort()
-        setTopics(list)
-        if (list.length) {
-          setTopic(list[0])
-          const subs = (cd[list[0]] || []).slice().sort()
-          setSubTopics(subs)
-          if (subs.length) setSubTopic(subs[0])
-        }
+        const next = data?.[subject]?.[cls] || {}
+        const selection = resolveCurriculumSelection(next, topic, subTopic)
+        setTopic(selection.topic)
+        setSubTopic(selection.subTopic)
+        setCurriculum({ key: curriculumKey, byTopic: next })
       })
-      .catch(() => { setTopics([]); setSubTopics([]) })
-      .finally(() => { if (!cancelled) setLoadingTopics(false) })
-    return () => { cancelled = true }
-  }, [cls, subject])
-
-  // Load sub-topics when topic changes
-  useEffect(() => {
-    if (!topic) { setSubTopics([]); setSubTopic(''); return }
-    let cancelled = false
-    setLoadingSubTopics(true)
-    api.curriculum.topics()
-      .then(data => {
-        if (cancelled) return
-        const sd = data?.[subject]
-        if (!sd) return
-        const cd = sd?.[cls]
-        if (!cd || !cd[topic]) { setSubTopics([]); return }
-        const subs = cd[topic].slice().sort()
-        setSubTopics(subs)
-        if (subTopic && !subs.includes(subTopic)) setSubTopic(subs[0] || '')
+      .catch(() => {
+        if (!cancelled) setCurriculumError('Could not load topics. Check your connection and retry.')
       })
-      .catch(() => setSubTopics([]))
-      .finally(() => { if (!cancelled) setLoadingSubTopics(false) })
     return () => { cancelled = true }
-  }, [topic, subject, cls])
+  }, [cls, subject, curriculumRetry])
 
   // Load any pack saved on this device and track connection changes.
   useEffect(() => {
@@ -105,7 +92,7 @@ export default function ChooseQuiz() {
   }
 
   function start() {
-    if (!cls || !subject) return
+    if (!ready || !online) return
     const p = new URLSearchParams({ class_level: cls, subject })
     if (topic) p.set('topic', topic)
     if (subTopic) p.set('sub_topic', subTopic)
@@ -113,7 +100,7 @@ export default function ChooseQuiz() {
     nav(`/quiz?${p.toString()}`)
   }
 
-  const ready = cls && subject
+  const ready = Boolean(cls && subject && loaded)
 
   function offlineConfig() {
     const config = { class_level: cls, subject }
@@ -137,7 +124,7 @@ export default function ChooseQuiz() {
       await saveOfflinePack(saved)
       try { await cacheOfflineMedia(questions) } catch {}
       setOfflinePack(saved)
-      setOfflineMessage(`${questions.length} questions saved on this device. You can practise without data.`)
+      setOfflineMessage(`${questions.length} questions saved on this device for practice only.`)
     } catch (e) {
       setOfflineMessage(`Could not save an offline pack: ${e.message}`)
     } finally {
@@ -194,7 +181,7 @@ export default function ChooseQuiz() {
               <button
                 key={c}
                 className={`inline-chip${cls === c ? ' selected' : ''}`}
-                onClick={() => { setCls(c); setOpen(null) }}
+                onClick={() => { if (c !== cls) { setCurriculum(null); setCurriculumError(''); setTopic(''); setSubTopic(''); setCls(c) } setOpen(null) }}
                 style={{ width: '100%', textAlign: 'left' }}
               >
                 {c}
@@ -225,7 +212,7 @@ export default function ChooseQuiz() {
               <button
                 key={s}
                 className={`inline-chip${subject === s ? ' selected' : ''}`}
-                onClick={() => { setSubject(s); setOpen(null) }}
+                onClick={() => { if (s !== subject) { setCurriculum(null); setCurriculumError(''); setTopic(''); setSubTopic(''); setSubject(s) } setOpen(null) }}
                 style={{ width: '100%', textAlign: 'left' }}
               >
                 {s}
@@ -261,7 +248,7 @@ export default function ChooseQuiz() {
               <button
                 key={t}
                 className={`inline-chip${topic === t ? ' selected' : ''}`}
-                onClick={() => { setTopic(t); setOpen(null) }}
+                onClick={() => { if (t !== topic) { setTopic(t); setSubTopic((byTopic[t] || []).slice().sort()[0] || '') } setOpen(null) }}
                 style={{ width: '100%', textAlign: 'left' }}
               >
                 {t}
@@ -305,7 +292,6 @@ export default function ChooseQuiz() {
                 {subTopic === st && <span className="popup-check">✓</span>}
               </button>
             ))}
-            {loadingSubTopics && <div className="hint" style={{ textAlign: 'center', padding: '8px' }}>Loading…</div>}
           </div>
         </div>
       </motion.div>
@@ -382,7 +368,7 @@ export default function ChooseQuiz() {
         </div>
 
         {/* Sub-topic */}
-        {topic && (
+        {loaded && topic && (
           <div className="section-row">
             <button className="section-row-btn" onClick={() => toggle('subtopic')}>
               <div className="section-row-label">
@@ -401,6 +387,9 @@ export default function ChooseQuiz() {
         )}
       </div>
 
+      {loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
+      {curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
+
       {/* Offline practice — save a pack while connected, then play with no data */}
       <motion.div
         className="offline-practice-card"
@@ -412,9 +401,11 @@ export default function ChooseQuiz() {
           <div className="offline-practice-icon" aria-hidden="true">📥</div>
           <div>
             <h3>Offline practice</h3>
-            <p>Save up to 12 questions for this class, subject and topic. Practise with no data — results stay on this device.</p>
+            <p>Save up to 12 questions for this class, subject and topic. Once offline reopening is ready, you can close KwizBox and return to your saved practice without data. Practice does not earn account points.</p>
           </div>
         </div>
+
+        <p className="offline-shell-status hint" role="status" data-offline-shell={shellStatus}>{offlineShellMessages[shellStatus]}</p>
 
         {offlinePack?.questions?.length ? (
           <p className="offline-pack-summary">
@@ -442,9 +433,9 @@ export default function ChooseQuiz() {
 
         <p className={`offline-practice-status${!online ? ' offline' : ''}`} role="status">
           {!online
-            ? 'You are offline — saved packs work while the app stays open. Reconnect to download a new one.'
+            ? 'You are offline. Use your saved pack, or reconnect to download a new one.'
             : offlineMessage || (offlinePack?.questions?.length
-                ? 'Ready for offline practice.'
+                ? 'Your saved pack is ready for practice on this device.'
                 : 'Download a pack before you lose signal.')}
         </p>
       </motion.div>
@@ -477,7 +468,7 @@ export default function ChooseQuiz() {
         {!online
           ? 'You are offline — use a saved pack above.'
           : !ready
-            ? 'Pick a class and subject to begin'
+            ? (cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
             : `${cls} · ${subject}${topic ? ` · ${topic}` : ''} — 12 questions`}
       </p>
     </div>

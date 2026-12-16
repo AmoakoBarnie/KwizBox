@@ -10,6 +10,10 @@
 | [ADR-004](decisions/ADR-004-postgres-supabase-migration.md) | Migrate SQLite to Postgres on Supabase | 2026-11-10 | Rejected by owner 2026-11-11 |
 | [ADR-005](decisions/ADR-005-governance-system.md) | Adopt the professional governance/documentation system | 2026-11-10 | Accepted |
 | [ADR-006](decisions/ADR-006-fly-machines-sqlite-deployment.md) | Deploy on Fly Machines with SQLite on a persistent volume | 2026-11-14 | Accepted |
+| [ADR-007](decisions/ADR-007-server-issued-quiz-attempts.md) | Bind normal quiz scoring to immutable server-issued attempts and atomic replay | 2026-12-13 | Accepted for repair; release pending |
+| [ADR-009](decisions/ADR-009-rust-ci-security-gates.md) | Apply current Rust CI gates and repair security dependency findings | 2026-12-13 | Implemented at owner request; validation tracked separately |
+| [ADR-010](decisions/ADR-010-secure-offline-cold-start.md) | Cache only the public app shell for secure offline cold-start | 2026-12-13 | Source/CI verified on `2c4cc788` in draft PR #6; all 11 jobs passed in run `49118239870`; merge/release pending and unauthorized |
+| [ADR-011](decisions/ADR-011-3d-mascots.md) | Use the same rigged 3D assets with and without WebGL 2 | 2026-12-13 | Implemented at owner request |
 
 ## Pre-existing implicit decisions (recorded for traceability; predates ADRs)
 

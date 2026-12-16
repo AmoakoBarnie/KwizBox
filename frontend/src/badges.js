@@ -42,7 +42,8 @@ const BADGE_KEY = 'kwizbox_badges'
 /** Load earned badge IDs from localStorage (survives sessions). */
 export function loadBadges() {
   try {
-    return JSON.parse(localStorage.getItem(BADGE_KEY) || '[]')
+    const saved = JSON.parse(localStorage.getItem(BADGE_KEY) || '[]')
+    return Array.isArray(saved) ? saved : []
   } catch {
     return []
   }
@@ -55,10 +56,12 @@ export function saveBadges(earned) {
 
 /**
  * Evaluate which new badges should be awarded based on a quiz result.
- * Returns an array of newly-earned badge objects (already shown).
+ * Progress comes from /auth/me after a successful submit. Never add feedback
+ * counts locally: replaying a saved result must not duplicate achievements.
+ * Returns { newBadges, newlyAwarded }, both arrays of badge IDs.
  */
-export function evaluateBadges(result, cfg, earned) {
-  const { total, correct, accuracy, score, streak } = result
+export function evaluateBadges(result, cfg, earned, progress) {
+  const { total = 0, accuracy = 0, score = 0, streak = 0 } = result || {}
   const pct = Math.round(accuracy * 100)
   // Engagement fields (backend QuizResultResponse): best_streak = best
   // in-quiz answer streak, daily_streak = consecutive days played AFTER this
@@ -66,10 +69,12 @@ export function evaluateBadges(result, cfg, earned) {
   // day streak, so the in-quiz streak badges must read best_streak (falling
   // back to `streak` for client-graded challenge results where it holds the
   // client-tracked best streak).
-  const bestInQuiz = result.best_streak ?? streak
-  const dayStreak = result.daily_streak ?? 0
-  const lifetime = result.lifetime_score ?? score
+  const bestInQuiz = result?.best_streak ?? streak
+  const dayStreak = result?.daily_streak ?? progress?.overall?.current_streak ?? 0
+  const lifetime = result?.lifetime_score ?? progress?.overall?.lifetime_score ?? score
   const newEarned = [...earned]
+
+  if (result?.offline || result?.unofficial) return { newBadges: newEarned, newlyAwarded: [] }
 
   function grant(id) {
     if (!newEarned.includes(id)) {
@@ -77,16 +82,16 @@ export function evaluateBadges(result, cfg, earned) {
     }
   }
 
-  if (total >= 1) grant('first_quiz')
+  if (total >= 1 || progress?.overall?.questions_answered >= 1) grant('first_quiz')
   if (bestInQuiz >= 3) grant('streak_3')
   if (bestInQuiz >= 5) grant('streak_5')
   if (bestInQuiz >= 8) grant('streak_8')
   if (pct === 100 && total >= 12) grant('perfect_12')
-  if (score >= 500) grant('score_500')
-  if (score >= 1000) grant('score_1000')
-  if (pct >= 90) grant('accuracy_90')
-  if (cfg?.class_level === 'B4') grant('class_b4')
-  if (cfg?.class_level === 'B9') grant('class_b9')
+  if (lifetime >= 500) grant('score_500')
+  if (lifetime >= 1000) grant('score_1000')
+  if (Math.round((progress?.overall?.accuracy ?? accuracy) * 100) >= 90) grant('accuracy_90')
+  if (total >= 1 && cfg?.class_level === 'B4') grant('class_b4')
+  if (total >= 1 && cfg?.class_level === 'B9') grant('class_b9')
 
   // Streak calendar: consecutive days played (server-computed on submit)
   if (dayStreak >= 3) grant('day_streak_3')
@@ -94,12 +99,12 @@ export function evaluateBadges(result, cfg, earned) {
   if (dayStreak >= 14) grant('day_streak_14')
   if (dayStreak >= 30) grant('day_streak_30')
   // Daily challenge participation
-  if (cfg?.daily) grant('daily_player')
+  if (total >= 1 && cfg?.daily) grant('daily_player')
   // XP levels (thresholds mirror backend/src/xp.py: lvl 5 = 1000, lvl 10 = 4500)
   if (lifetime >= 1000) grant('level_5')
   if (lifetime >= 4500) grant('level_10')
 
-  // Subject badges: count correct answers per subject across all feedback
+  // Subject achievements accumulate across classes in authoritative progress.
   const subjectBadgeMap = {
     mathematics: 'subject_math',
     science: 'subject_sci',
@@ -117,10 +122,11 @@ export function evaluateBadges(result, cfg, earned) {
     arabic: 'subject_ar',
   }
   const subjectCounts = {}
-  result.feedback?.forEach((f) => {
-    if (f.is_correct) {
-      const subj = (cfg?.subject || '').toLowerCase()
-      if (subj) subjectCounts[subj] = (subjectCounts[subj] || 0) + 1
+  ;(progress?.subjects || []).forEach((entry) => {
+    const subject = String(entry.subject || '').trim().toLowerCase()
+    const correct = Number(entry.correct)
+    if (subject && Number.isFinite(correct) && correct > 0) {
+      subjectCounts[subject] = (subjectCounts[subject] || 0) + correct
     }
   })
   Object.entries(subjectBadgeMap).forEach(([subj, badgeId]) => {
