@@ -1505,3 +1505,9 @@ covers the public deployment checks.
 - The corrected basic and senior seeds contained 635 and 523 active rows
   respectively, with zero flags. No Fly database was accessed. See the
   [review record](QUESTION_BANK_REVIEW.md) for the scope of these checks.
+- Updated the shared Python/Rust test data after the B6 lever change. The
+  stale B4 prompt caused Python to add one more demo during startup.
+  `python -m unittest discover -s backend-rust/tests/differential -p 'test_*.py' -v`
+  passed 8/8. A disposable SQLite check compared all 11 question rows on
+  the two seed paths, confirmed both B6 Science prompts and verified that
+  a deliberately stale B4 class triggered the new fixture check.
