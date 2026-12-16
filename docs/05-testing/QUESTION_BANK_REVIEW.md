@@ -322,3 +322,13 @@ items are not served and no original question or completed score is deleted.
 Earlier saved offline packs require a new download after the client updates.
 An existing open friend code without an exact stored question version may
 require recreation; completed scores remain available.
+
+
+## Additive question expansion
+
+This follow-on adds 21 fully checked questions without modifying any existing
+reviewed question, for 1,227 in the proposed serving catalogue. B5, B6 and B8
+Computing, B5 and B9 Science, and SHS1 English each reach 24 distinct
+questions. SHS3 French Grammar reaches 12. Previous reviewed offline packs
+remain valid. The complete editorial audit patch now has 2,151 distinct IDs;
+it is not a production database patch.
