@@ -54,7 +54,7 @@ export function expression(time, female, steps, greeting, reaction) {
   const hello = greeting ? pulse(time, 0.35, 1.23, 2.57, 3.54) : 0
   // On compact tracks lower the hand before the first pivot.
   const wave = female && greeting && steps >= 3
-    ? pulse(time, 0.48, 1.27, steps === 3 ? 1.71 : 2.47, steps === 3 ? 2.52 : 3.35) : 0
+    ? pulse(time, 0.45, 1.31, steps === 3 ? 1.95 : 2.99, steps === 3 ? 2.87 : 3.97) : 0
   const u = time % (steps + 2)
   const glance = pulse(u, steps - 0.42, steps + 0.69, steps + 1.27, steps + 2)
   const smile = Math.max(hello, 0.68 * glance, reaction === 'celebrate' ? 1 : 0.15)

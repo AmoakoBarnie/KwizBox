@@ -3,6 +3,11 @@ import { questionPoints } from './quizRules.js'
 const DB_NAME = 'kwizbox-offline-practice'
 const STORE_NAME = 'packs'
 const ACTIVE_PACK_KEY = 'active'
+const REVIEW_RELEASE = '2026-12-reviewed-1'
+
+function currentPack(record) {
+  return record?.release === REVIEW_RELEASE ? record.pack : null
+}
 const FALLBACK_KEY = 'kwizbox_offline_practice_pack'
 const MEDIA_CACHE = 'kwizbox-offline-media'
 
@@ -23,7 +28,7 @@ function openDatabase() {
 function readFallback() {
   try {
     const saved = globalThis.localStorage?.getItem(FALLBACK_KEY)
-    return saved ? JSON.parse(saved) : null
+    return saved ? currentPack(JSON.parse(saved)) : null
   } catch {
     return null
   }
@@ -48,7 +53,7 @@ export async function getOfflinePack() {
       } finally {
         db.close()
       }
-      return pack || readFallback()
+      return currentPack(pack) || readFallback()
     }
   } catch {
     // Fall back to localStorage for browsers where IndexedDB is unavailable or blocked.
@@ -61,13 +66,14 @@ export async function saveOfflinePack(pack) {
     throw new Error('There are no questions to save for offline practice.')
   }
 
+  const record = { release: REVIEW_RELEASE, pack }
   try {
     const db = await openDatabase()
     if (db) {
       try {
         await new Promise((resolve, reject) => {
           const transaction = db.transaction(STORE_NAME, 'readwrite')
-          transaction.objectStore(STORE_NAME).put(pack, ACTIVE_PACK_KEY)
+          transaction.objectStore(STORE_NAME).put(record, ACTIVE_PACK_KEY)
           transaction.oncomplete = resolve
           transaction.onerror = () => reject(transaction.error || new Error('Could not save offline pack'))
           transaction.onabort = () => reject(transaction.error || new Error('Could not save offline pack'))
@@ -82,7 +88,7 @@ export async function saveOfflinePack(pack) {
   }
 
   try {
-    globalThis.localStorage?.setItem(FALLBACK_KEY, JSON.stringify(pack))
+    globalThis.localStorage?.setItem(FALLBACK_KEY, JSON.stringify(record))
     if (!globalThis.localStorage) throw new Error('Local storage is unavailable')
   } catch {
     throw new Error('This browser could not save the offline pack. Check device storage and try again.')

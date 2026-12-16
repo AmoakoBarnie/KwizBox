@@ -128,7 +128,7 @@ async fn topics(
 
     let mut builder: sqlx::QueryBuilder<Sqlite> = sqlx::QueryBuilder::new(
         "SELECT subject, class_level, topic, sub_topic \
-         FROM questions \
+         FROM learner_questions \
          WHERE is_active = 1 AND topic <> ''",
     );
     if let Some(subject) = subject.as_deref() {

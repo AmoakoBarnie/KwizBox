@@ -83,6 +83,8 @@ test('a saved offline pack can be loaded and removed using the storage fallback'
   try {
     const { clearOfflinePack, getOfflinePack, saveOfflinePack } = await import('../src/offlinePractice.js')
     const saved = { config: { class_level: 'B9', subject: 'Mathematics' }, questions }
+    values.set('kwizbox_offline_practice_pack', JSON.stringify(saved))
+    assert.equal(await getOfflinePack(), null, 'pre-review packs must be downloaded again')
     await saveOfflinePack(saved)
     assert.deepEqual(await getOfflinePack(), saved)
     await clearOfflinePack()

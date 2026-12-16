@@ -11,10 +11,23 @@ rehearsal revised 1,423 and made 663 inactive. Production remains unchanged.
 The review of individual facts, grade placement and separate SHS class codes
 is still open.
 
+The Rust Fly build selects only the 2,006 entries in the reviewed catalogue.
+Deployment and live pack verification are pending.
+
+## 2026-12-16 — Open-palm wave on Fly
+
+[PR #13](https://github.com/AmoakoBarnie/KwizBox/pull/13) merged at
+`d4b23fa7`. The [production build](docs/06-deployment/RELEASE_2026-12-16_WAVE.md)
+uses `eff5cea7` on the prior greeting release. The younger girl opens
+her hand, waves from the wrist and relaxes her fingers as she walks.
+All 11 checks passed after retries of the Rust integration job.
+Physical iPhone 11 review remains open. Reload the homepage on a youth
+profile with motion enabled to see the greeting on the first pass.
+
 ## 2026-12-16 — 3D greetings on Fly
 
 [PR #12](https://github.com/AmoakoBarnie/KwizBox/pull/12) merged at
-`1643aaac`. The [current production image](docs/06-deployment/RELEASE_2026-12-16_GREETINGS.md)
+`1643aaac`. The [previous image](docs/06-deployment/RELEASE_2026-12-16_GREETINGS.md)
 uses `84eb9f2c` on the prior knee release. The Machine retains label 14.
 Use the digest to identify the running build. The separate offline
 startup work on main stays outside this release.

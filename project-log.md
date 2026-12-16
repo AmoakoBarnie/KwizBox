@@ -301,6 +301,13 @@ rotation changed abruptly on return. Fixed both before deployment.
 The release record covers image validation, the snapshot and rollback.
 Physical iPhone 11 review is still open.
 
+## 2026-12-16 — Open-palm wave
+
+Stephen requested a correction to the greeting. PR #13 replaced the
+curled hand on the walking copy and added a wrist joint. The release
+retained the prior backend and all four original model files. See
+[release checks](docs/06-deployment/RELEASE_2026-12-16_WAVE.md).
+
 ## 2026-12-16 — Question-bank review
 
 Screened 5,439 active practice questions from B4–B9 and S1–S3. Revised
@@ -308,3 +315,5 @@ repository seeds, question generators and the legacy answer fixer. Rehearsed
 2,086 proposed edits on temporary SQLite data. The [review record](docs/05-testing/QUESTION_BANK_REVIEW.md)
 documents source material, limitations and the remaining editorial work.
 The Fly database was unchanged.
+Added a reviewed catalogue of 2,006 questions and routed new Fly learner
+packs through it. Verified the SQL on the full practice sample.

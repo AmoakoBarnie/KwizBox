@@ -289,6 +289,21 @@ mascotExpression.js. Refit the arm ranges along the skin / uniform
 boundary and check the cap sample UVs. The count guards disable the wave
 on an incompatible mesh. Re-run the gesture, sole and clipping tests.
 
+## 2026-12-16 — Fitting the waving hand
+
+The original youth girl holds a fist against her uniform. A rotation
+alone cannot uncurl the fingers. greetingArm.js keeps the sleeve and
+closes the dress on the walking copy. waveHand.js fits a tapered arm
+and five digits in model coordinates. The wrist and half-angle elbow
+use bones 12 and 13 only on this fitted mesh. The fourth relative
+morph target relaxes the fingers at rest. Compare a posed resting
+arm against a posed quiz arm because the bind pose has a straight elbow.
+
+After a model change, inspect the skin sample at vertex 31807 and the
+uniform at 24863. Test both renderers at the inward sweep near the
+braids, the outward sweep and the return. A delayed second download
+also needs testing because the walkers share a clock.
+
 ## 2026-12-16 — Question-bank review
 
 Seed IDs can differ from database IDs. For the public practice snapshot,
@@ -296,3 +311,8 @@ guard each ID with a content digest that excludes usage counts. Check the
 surviving row before retiring a duplicate. A practice pack omits inactive
 rows and class codes that the quiz route does not accept. A clean structural
 audit cannot certify the facts or grade alignment in free-text questions.
+
+Use a per-connection TEMP view to keep current availability separate
+from the published question text and key. Never fall back to the editable
+table for an empty production selection. Version saved offline packs with
+each new review.

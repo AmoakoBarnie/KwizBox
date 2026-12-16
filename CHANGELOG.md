@@ -17,6 +17,15 @@ does not use semantic versioning yet (pre-1.0, unreleased).
   practice classes. Production data changes require a separate rollout.
 - Fix maths generation, avoid duplicate senior choices, and replace the old
   bulk answer rewriter with guarded review tools.
+- Limit new Fly practice, daily quizzes and challenges to 2,006 reviewed
+  questions and retire older saved packs when the new frontend loads.
+
+### 2026-12-16 — Open-palm wave (deployed)
+
+- The younger girl waves with five open fingers and a separate wrist
+  bend. She lowers her hand before the first turn.
+- The hero waits up to 1.2 seconds for both walkers to appear so a
+  slower model download is less likely to hide the greeting.
 
 ### 2026-12-16 — 3D greetings and expressions (deployed)
 

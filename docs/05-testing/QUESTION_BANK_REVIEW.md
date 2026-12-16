@@ -1,6 +1,77 @@
 # Question bank review — 16 December 2026
 
-## What was checked
+## Reviewed release for Fly
+
+The [release catalogue](../../backend-rust/src/reviewed_questions.json)
+contains 2,006 questions selected from the 5,439 retrieved. It withholds
+3,433, including items that passed the structural audit. This is an
+AI-assisted editorial and mathematical review. It has no independent
+teacher sign-off. Subject coverage varies.
+
+| Class | Eligible in the rehearsal |
+| --- | ---: |
+| B4 | 194 |
+| B5 | 250 |
+| B6 | 224 |
+| B7 | 324 |
+| B8 | 245 |
+| B9 | 307 |
+| S1 | 344 |
+| S2 | 63 |
+| S3 | 55 |
+
+- **Calculation** covers 1,538 items in reviewed maths templates. Recompute
+  each answer and check that all four choices are numerically distinct.
+- **Isotope** covers 20 items. Add the proton and neutron counts and check
+  the key. Atomic number alone cannot identify an isotope.
+- **Editorial** covers 448 selected questions, including reworked science,
+  computing and senior subjects. The release includes further clarifications
+  such as independent fair coin tosses, the standard ABO inheritance model
+  and French accents. Items requiring a diagram remain outside this release.
+
+For grade and subject context consult the [Ghana Ministry of Education
+curriculum materials](https://curriculumresources.edu.gh/) and the NaCCA
+references below. Additional checks include the [presidential term](https://www.judicial.gov.gh/index.php/the-executive),
+[fundamental rights](https://judicial.gov.gh/index.php/fundamental-human-rights-and-freedom),
+[UDHR](https://www.un.org/en/about-us/universal-declaration-of-human-rights),
+[HDI](https://hdr.undp.org/data-center/human-development-index),
+[DNA replication](https://openstax.org/books/biology-2e/pages/14-3-basics-of-dna-replication),
+[comparative advantage](https://openstax.org/books/principles-economics-3e/pages/33-key-concepts-and-summary),
+[Matthew 5](https://bible.usccb.org/bible/matthew/5) and the
+[five pillars](https://www.metmuseum.org/ja/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-one/the-five-pillars-of-islam).
+
+### Rollout and withdrawal
+
+Deploy the Rust and frontend build together with `fly-rust.toml`. No
+production SQL patch is needed. The Fly app name or the presence of
+`KWIZBOX_REVIEWED_ONLY` activates the catalogue on every pooled connection.
+Other local builds can use synthetic questions for development and parity.
+The separate Python backend does not implement this production filter.
+
+The active database ID, subject and original or reviewed class/stem pair
+must match. The catalogue supplies every displayed field and the grading
+key. New or edited drafts do not enter the release automatically. For
+immediate withdrawal set the row inactive. An option-only edit leaves the
+previously reviewed choices in use. To publish changes review the full
+question, explanation, distractors, class and evidence, update the
+catalogue, bump the saved-pack release in `frontend/src/offlinePractice.js`
+and rerun the tests. Keep the source class and stem for matching.
+
+Verify the current snapshot before rollout. After deploying compare fresh
+offline packs with the catalogue for every class. Check that normal packs
+omit keys, daily selections agree between browsers and unknown questions
+are unavailable. Each Basic class has at least 12 questions in each
+subject in the rehearsal. Senior subjects with fewer than 12 support short
+practice packs and cannot start a 12-question friend challenge. Existing
+attempts keep their issued snapshots. Older devices must load the updated
+frontend before it can reject previous offline packs.
+
+## Earlier database correction rehearsal
+
+The broader patch below is separate maintenance work. Passing that audit
+does not admit a question to the reviewed release.
+
+### What was checked
 
 KwizBox serves active questions from SQLite. The tracked JSON files are
 partial seeds. Using the ordinary offline practice download with Mixed

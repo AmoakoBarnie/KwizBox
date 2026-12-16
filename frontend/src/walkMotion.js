@@ -71,7 +71,15 @@ export function footprint(track, time, side, body, lead = 1, turnWidth = 0.45) {
   }
 }
 
-export function advance(clock, now, speed) {
+export function advance(clock, now, speed, lane = 0) {
+  // Wait briefly for both hero meshes to draw their first frame. Otherwise
+  // a faster download can use up the greeting before the hand is visible.
+  if (lane && !clock.started) {
+    clock.firstLane ??= lane
+    clock.firstFrame ??= now
+    if (clock.firstLane === lane && now - clock.firstFrame < 1200) return clock.time
+    clock.started = true
+  }
   // A backgrounded tab or a late frame must not teleport a walker.
   const dt = Math.min(130, Math.max(0, now - (clock.last ?? now)))
   clock.last = Math.max(now, clock.last ?? now)

@@ -1,0 +1,80 @@
+"""Exercise the same reviewed content and SQLite projection as the Fly build."""
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import sqlite3
+import unittest
+
+from scripts.question_math import expected_value, numeric
+from scripts.review_question_bank import audit, CLASSES, OPTIONS
+
+SRC = Path(__file__).resolve().parents[2] / "backend-rust" / "src"
+RELEASE = (SRC / "reviewed_questions.json").read_text(encoding="utf-8")
+QUESTIONS = json.loads(RELEASE)
+
+
+class ReviewedReleaseTests(unittest.TestCase):
+    def test_catalogue_content_and_coverage(self):
+        self.assertEqual(audit(QUESTIONS)["issues"], [])
+        self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
+        self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
+        self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
+        pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
+        for grade in CLASSES:
+            for subject in ["Mathematics", "Computing", "Science"] if grade.startswith("B") else ["Mathematics"]:
+                self.assertGreaterEqual(pairs[grade, subject], 12)
+
+    def test_recalculate_keys_and_check_all_choices(self):
+        for q in QUESTIONS:
+            self.assertIn(q["review"], {"calculation", "isotope", "editorial"})
+            if q["review"] == "editorial":
+                continue
+            if q["review"] == "calculation":
+                result = expected_value(q["question"])
+            else:
+                protons, neutrons = map(int, re.findall(r"\d+", q["question"]))
+                result = protons + neutrons
+            self.assertIsNotNone(result, q["id"])
+            choices = [numeric(q[key]) for key in OPTIONS]
+            self.assertNotIn(None, choices, q["id"])
+            self.assertEqual(len(set(choices)), 4, q["id"])
+            self.assertEqual(choices[q["answer_index"]], result, q["id"])
+
+    def setUp(self):
+        db = self.db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.row_factory = sqlite3.Row
+        db.execute((SRC / "reviewed_questions.sql").read_text(), (RELEASE,))
+        db.execute("CREATE UNIQUE INDEX reviewed_id ON reviewed_questions(id)")
+        db.execute((SRC / "learner_questions.sql").read_text())
+        db.execute("""CREATE TABLE questions AS SELECT id, source_class AS class_level,
+                   subject, source_question AS question, 1 AS is_active, 'unreviewed' AS option_a,
+                   99 AS answer_index, 'draft' AS explanation FROM reviewed_questions""")
+
+    def test_only_reviewed_content_reaches_learners(self):
+        db = self.db
+        db.execute("INSERT INTO questions SELECT -1, 'B4', 'Science', 'New', 1, 'draft', 0, 'draft'")
+        rows = list(db.execute("SELECT * FROM learner_questions ORDER BY id"))
+        self.assertEqual(len(rows), len(QUESTIONS))
+        for row, q in zip(rows, sorted(QUESTIONS, key=lambda q: q["id"])):
+            self.assertEqual({k: row[k] for k in q if k != "review"},
+                             {k: v for k, v in q.items() if k != "review"})
+        self.assertEqual(db.execute("SELECT min(answer_index) FROM questions WHERE id > 0").fetchone()[0], 99)
+
+    def test_class_moves_withdrawals_and_reused_ids(self):
+        db = self.db
+        q = next(q for q in QUESTIONS if q["source_class"] != q["class_level"])
+        def visible():
+            return db.execute("SELECT class_level FROM learner_questions WHERE id = ?", (q["id"],)).fetchone()
+        self.assertEqual(visible()[0], q["class_level"])
+        db.execute("UPDATE questions SET question=:question, class_level=:class_level WHERE id=:id", q)
+        self.assertEqual(visible()[0], q["class_level"])
+        for change in ["class_level='X'", "subject='Other'", "question='New'", "is_active=0"]:
+            db.execute("SAVEPOINT before_change")
+            db.execute(f"UPDATE questions SET {change} WHERE id=?", (q["id"],))
+            self.assertIsNone(visible(), change)
+            db.execute("ROLLBACK TO before_change")
+            db.execute("RELEASE before_change")
+        db.execute("DELETE FROM questions WHERE id=?", (q["id"],))
+        self.assertIsNone(visible())

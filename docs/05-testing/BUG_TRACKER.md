@@ -3,11 +3,11 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [greeting update](../06-deployment/RELEASE_2026-12-16_GREETINGS.md)
-from `84eb9f2c`. It includes both December 16 leg fixes. Physical phone
+**Fly production** serves the [wave update](../06-deployment/RELEASE_2026-12-16_WAVE.md)
+from `eff5cea7`. It includes both December 16 leg fixes. Physical phone
 review of BUG-067 and BUG-068 is still open.
 
-## BUG-069 — P1 · Question keys, explanations and class placement · Open
+## BUG-070 — P1 · Question keys, explanations and class placement · Open
 
 The old answer fixer treated rectangle dimensions as area before checking
 for perimeter and confused digits with their values. The maths generator
@@ -15,6 +15,8 @@ assumed the first share was smaller. A science import mixed stems, options
 and explanations across topics. The [review and SQLite rehearsal](QUESTION_BANK_REVIEW.md)
 cover the proposed corrections. Production rollout and further editorial
 review are pending.
+The Fly build limits new packs to the reviewed catalogue. Keep this
+issue open until live verification and the remaining content review.
 
 ## Open
 
@@ -211,3 +213,10 @@ Use the distance from the fitted knee to distinguish cloth from leg.
 The new joint-surface tests fail against the initial turn correction
 and pass with the updated weights. Physical verification of the fix
 remains open.
+
+BUG-069 (P2) — Deployed 2026-12-16 from PR #13. The younger girl's
+closed hand shared geometry with her skirt. Rotating the forearm left
+the fingers curled. The walking copy now has a fitted palm, a separate
+wrist and a relaxed finger pose. Regression tests check the palm
+direction, wrist sweeps, hand clearance and quiz isolation. Visual
+review on a physical iPhone remains open.

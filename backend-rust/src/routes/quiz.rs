@@ -173,7 +173,7 @@ pub struct OfflineQuestionOut {
 #[derive(sqlx::FromRow, Clone, Deserialize, Serialize)]
 pub struct QuestionRow {
     pub id: i64,
-    class_level: String,
+    pub(crate) class_level: String,
     subject: String,
     topic: String,
     sub_topic: Option<String>,
@@ -239,7 +239,7 @@ async fn fetch_question(pool: &SqlitePool, id: i64) -> Result<Option<QuestionRow
     let row = sqlx::query_as::<_, QuestionRow>(
         "SELECT id, class_level, subject, topic, sub_topic, strand, difficulty, question, \
          option_a, option_b, option_c, option_d, answer_index, explanation, question_type, \
-         image_url FROM questions WHERE id = ?1",
+         image_url FROM learner_questions WHERE id = ?1",
     )
     .bind(id)
     .fetch_optional(pool)
@@ -258,7 +258,7 @@ where
         return Ok(Vec::new());
     }
     let mut qb: QueryBuilder<Sqlite> = QueryBuilder::new(format!(
-        "SELECT {QUESTION_COLUMNS} FROM questions WHERE id IN ("
+        "SELECT {QUESTION_COLUMNS} FROM learner_questions WHERE id IN ("
     ));
     for (index, id) in ids.iter().enumerate() {
         if index > 0 {
@@ -407,7 +407,7 @@ fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64>
 
 async fn pool_ids(state: &AppState, body: &PackRequest) -> Result<Vec<i64>, AppError> {
     let mut qb: QueryBuilder<Sqlite> =
-        QueryBuilder::new("SELECT id FROM questions WHERE class_level = ");
+        QueryBuilder::new("SELECT id FROM learner_questions WHERE class_level = ");
     qb.push_bind(&body.class_level);
     qb.push(" AND is_active = 1");
     if body.subject != "Mixed" {
