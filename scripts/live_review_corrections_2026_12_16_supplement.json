@@ -23671,5 +23671,736 @@
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=106"
     ]
+  },
+  {
+    "id": 1301,
+    "before": "b17171734ac24cf859b032b22c9a6f3c3051eb3a3b5c21b9ce7bf6de8f92a58e",
+    "after": "d9958ac93a0c3d21446995e5c101727079d96b0b9e596044f25c45e19eae61e2",
+    "set": {
+      "sub_topic": "Mean of ungrouped data",
+      "explanation": "Add the five values: 7 + 10 + 11 + 16 + 24 = 68. Divide the sum by 5: 68 ÷ 5 = 13.6."
+    },
+    "reason": [
+      "math-final-topic-key-or-explanation-exact-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=113",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=188"
+    ]
+  },
+  {
+    "id": 1980,
+    "before": "2e1c634054671233db9819f77f272dc577c26aea90297a9877fb60c473a031c1",
+    "after": "1f8b25691c3e73fd8c28a49cc854efa4e50c3cff33476088d9ab61d491fe645c",
+    "set": {
+      "sub_topic": "Mean of ungrouped data",
+      "explanation": "Add the five values: 9 + 17 + 21 + 22 + 26 = 95. Divide the sum by 5: 95 ÷ 5 = 19."
+    },
+    "reason": [
+      "math-final-topic-key-or-explanation-exact-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=113",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=188"
+    ]
+  },
+  {
+    "id": 109,
+    "before": "f660b8b2d97ac9a796e37ad49db93d41955126b9fb5a1c2d893cae904c65d89c",
+    "after": "f759c5fb4c6815c26e3f78fff8129f1cb9c59714d346f4f3aa096aed3aa0c1c1",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Reducing a ratio to lowest terms",
+      "question": "Write the ratio 8:12 in its lowest terms.",
+      "explanation": "Divide both terms by their greatest common factor, 4: 8 ÷ 4 : 12 ÷ 4 = 2:3.",
+      "option_d": "3:5"
+    },
+    "reason": [
+      "math-topic-depth-exact-equivalent-distractor-repair"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=54",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1265,
+    "before": "0ec698f171acc4fe2567ec6ca48632874c99a9e2fd50eedea896d8da98d20ae4",
+    "after": "00c19a220bb0aceeb5cbf70a374b04eaedcdf4552c30022400e6c94edb0e1eab",
+    "set": {
+      "sub_topic": "Writing a part-to-whole ratio",
+      "question": "A bag has 15 red counters and 25 blue counters. What is the ratio of red counters to all counters in lowest terms?",
+      "answer_index": 1,
+      "explanation": "There are 15 + 25 = 40 counters in total. The ratio red to total is 15:40. Divide both terms by 5 to get 3:8.",
+      "option_a": "3:5",
+      "option_b": "3:8",
+      "option_c": "5:8",
+      "option_d": "8:3"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=54",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1266,
+    "before": "0d283806150ce18745f10b0871e3e27998c062147d244361ee65220e26aa3dd6",
+    "after": "49485cd30bad4aa2e629b71827daf97b67df068edbe72712838aaf084336a3b1",
+    "set": {
+      "sub_topic": "Comparing unit prices",
+      "question": "Shop A sells 4 identical notebooks for GH₵18. Shop B sells 6 of the same notebooks for GH₵24. Which shop charges less per notebook?",
+      "answer_index": 1,
+      "explanation": "Shop A charges GH₵18 ÷ 4 = GH₵4.50 each. Shop B charges GH₵24 ÷ 6 = GH₵4 each, so Shop B is cheaper per notebook.",
+      "option_a": "Shop A, at GH₵4 per notebook.",
+      "option_b": "Shop B, at GH₵4 per notebook.",
+      "option_c": "The shops charge the same per notebook.",
+      "option_d": "Shop A, at GH₵4.50 per notebook."
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=54",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1268,
+    "before": "c89dadb0d422e9328f1318e074989c09c0fdbbbed2634f7ec4a6a4310be23dc9",
+    "after": "dd94f0776719bb6f0f691f63cd248b520b43e92acab8e29e6cf46f4ee8e7e5e4",
+    "set": {
+      "sub_topic": "Missing term in a proportion",
+      "question": "Both ratios 5:8 and 15:x describe the same proportion. Find x.",
+      "answer_index": 2,
+      "explanation": "The first term is multiplied by 3, from 5 to 15. Multiply 8 by the same factor to get x = 24.",
+      "option_a": "18",
+      "option_b": "20",
+      "option_c": "24",
+      "option_d": "40"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=56",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1830,
+    "before": "d59f487be49731d943756741a7a4bd7424f776e89c51691fdba9b6a80ab5c1f6",
+    "after": "a9256f5f63e429927ad73319c0892b53530135eb915a1169e33fede8632fceee",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Original price from a percentage discount",
+      "question": "After a 25% discount, a school bag costs GH₵90. What was its original price?",
+      "explanation": "The sale price is 75% of the original. Divide GH₵90 by 0.75 to get GH₵120.00.",
+      "option_a": "GH₵67.50",
+      "option_b": "GH₵112.50",
+      "option_c": "GH₵115.00",
+      "option_d": "GH₵120.00"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=56",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 1837,
+    "before": "50e46f2d024636195931baaf0cef47af066d411adc187a0ba44fcebc06da1418",
+    "after": "d9270b4fe39e201a25b488b9068b56ef78a7fc7a7f45515a593101a21bbb32af",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Simple interest for one year",
+      "question": "A savings account pays 4% simple interest per year. How much interest does GH₵350 earn in one year?",
+      "answer_index": 0,
+      "explanation": "The interest is 4% of GH₵350: 350 × 4/100 = GH₵14. This does not include the original deposit.",
+      "option_a": "GH₵14",
+      "option_b": "GH₵35",
+      "option_c": "GH₵140",
+      "option_d": "GH₵364"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=56",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 2191,
+    "before": "01ee7d74f013d3f42bb7b10dcb0586a0f404fd9df4629303db2eda9cd2c5c00b",
+    "after": "2f23363e0005b1408c721a59662fede2f05843b7be903e9aa3dadd60b69c7c7d",
+    "set": {
+      "topic": "Shape and Space",
+      "sub_topic": "Alternate interior angles",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "question": "Two parallel lines are crossed by a transversal. One acute interior angle is 68°. What is the measure of its alternate interior angle?",
+      "answer_index": 1,
+      "explanation": "Alternate interior angles formed by a transversal of parallel lines are equal. The other angle is therefore 68°.",
+      "option_a": "22°",
+      "option_b": "68°",
+      "option_c": "112°",
+      "option_d": "136°"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=153",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944547,
+    "before": "77f37778a67b16084f03feed713b48b8d87011d6dd5a1a048bb6ba14855bb9bc",
+    "after": "5892267d793470b3f1cc86b39433c71a191aac300d06b15f3ae8735e83d79adb",
+    "set": {
+      "sub_topic": "Co-interior angles along a transversal",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "question": "Two parallel lines are cut by a transversal. One interior angle is 113°. What is the interior angle on the same side of the transversal at the other intersection?",
+      "answer_index": 1,
+      "explanation": "The two same-side interior angles are supplementary. Subtract 113° from 180° to get 67°.",
+      "option_a": "57°",
+      "option_b": "67°",
+      "option_c": "113°",
+      "option_d": "123°"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=93",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944325,
+    "before": "8e0f1d0dc117057eda3ce3f56ea0057caeaacdfd1739a08a776eedbb98dd58a8",
+    "after": "bc092f05b7837111637d9246d50928eef380030735702a5f4b1bb0dc8d59223e",
+    "set": {
+      "sub_topic": "Exterior angle theorem of a triangle",
+      "strand": "Geometry and Measurement",
+      "question": "An exterior angle of a triangle is 125°. One non-adjacent interior angle is 48°. What is the other non-adjacent interior angle?",
+      "explanation": "A triangle’s exterior angle equals the sum of its two non-adjacent interior angles. The missing angle is 125° − 48° = 77°.",
+      "option_a": "48°",
+      "option_b": "55°",
+      "option_c": "77°",
+      "option_d": "83°"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=95",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944549,
+    "before": "8052c175b0433dd347198e0c2b1aa429dcb80e167b882bfeb4cfca86ba675066",
+    "after": "930a052d9d9bcf09cc284c4b5476978b675a93e50a1ea2a578b49d0e3cfc9fc2",
+    "set": {
+      "sub_topic": "Pythagorean theorem in a practical setting",
+      "strand": "Geometry and Measurement",
+      "question": "A level rectangular courtyard is 15 m long and 8 m wide. What is the straight-line distance from one corner to the opposite corner?",
+      "answer_index": 0,
+      "explanation": "The courtyard’s sides form a right angle. The diagonal is the hypotenuse, so its length is √(15² + 8²) = √289 = 17 m.",
+      "option_a": "17 m",
+      "option_b": "19 m",
+      "option_c": "23 m",
+      "option_d": "25 m"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=97",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944554,
+    "before": "0586c9d17d0df42a2c91f6c1182a92049602d954256b60452d312db460feec6e",
+    "after": "86a54749355cc2a8feb8a03bc0ad1e214f47d19cbe6f2ab1c3838f0b3d10ece4",
+    "set": {
+      "sub_topic": "Vector components from coordinates",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "question": "Point A is (−2, 3) and point B is (4, −1). What are the components of the vector from A to B?",
+      "answer_index": 2,
+      "explanation": "Subtract the coordinates of A from those of B: (4 − (−2), −1 − 3) = (6, −4).",
+      "option_a": "(2, 2)",
+      "option_b": "(−6, 4)",
+      "option_c": "(6, −4)",
+      "option_d": "(6, 4)"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=113",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944555,
+    "before": "63df50f0776ca307128ec209f76a463d3931774ec78d99780c096678642cbbba",
+    "after": "cb94e070b548bf872abc039651c0e44330d696605d5db76ef93340dd0ce50d3b",
+    "set": {
+      "sub_topic": "Signs of trigonometric ratios by quadrant",
+      "strand": "Geometry and Measurement",
+      "question": "Which statement correctly describes sine and cosine for an angle of 150° in standard position?",
+      "answer_index": 3,
+      "explanation": "150° is in the second quadrant. Its point on the unit circle has positive y-coordinate and negative x-coordinate. Sine is positive and cosine is negative.",
+      "option_a": "Both are positive.",
+      "option_b": "Sine is negative and cosine is positive.",
+      "option_c": "Both are negative.",
+      "option_d": "Sine is positive and cosine is negative."
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=119",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944209,
+    "before": "798bee38ccc8021247bf5058257515eeb98f5e9a4feceb4f633bec728947b854",
+    "after": "a1211af68b2e674f443f8bcba47c88d3b3539577e102ca8d3251a104275ea820",
+    "set": {
+      "sub_topic": "Area of a trapezium in context",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "question": "A trapezium-shaped garden has parallel sides of 8 m and 14 m. Their perpendicular separation is 5 m. What is the garden’s area?",
+      "answer_index": 1,
+      "explanation": "Average the parallel sides: (8 + 14)/2 = 11 m. Multiply by the perpendicular height, 5 m, to get 55 m².",
+      "option_a": "30 m²",
+      "option_b": "55 m²",
+      "option_c": "70 m²",
+      "option_d": "110 m²"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=125",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944211,
+    "before": "3d665672ee736ed330907951ab117281dd7a59f6c598d5b63ef08724312e8219",
+    "after": "f886f01933443226424e5bb67d818b10404fd852482bf26cedc1df42af4abbc1",
+    "set": {
+      "sub_topic": "Volume of a triangular prism",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "question": "A triangular prism has a triangular end with base 6 cm and perpendicular height 4 cm. The prism is 10 cm long. What is its volume?",
+      "answer_index": 1,
+      "explanation": "The triangular cross-section has area ½ × 6 × 4 = 12 cm². Multiply by the prism length, 10 cm, to get 120 cm³.",
+      "option_a": "60 cm³",
+      "option_b": "120 cm³",
+      "option_c": "240 cm³",
+      "option_d": "24 cm³"
+    },
+    "reason": [
+      "math-topic-depth-same-grade-purpose-written"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=126",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948946,
+    "before": "160c2b6f2fe8b2cdb7d72464c3b0696eade4d21450e615b3e9e6e67d9be48a83",
+    "after": "f5b768081137b820c2e539a5bcbd8651c47f27fad73dbbc6263d2cc89ce3a33e",
+    "set": {
+      "topic": "LIVING CELLS",
+      "sub_topic": "Cell membrane: Regulating entry and exit",
+      "strand": "Diversity of Matter"
+    },
+    "reason": [
+      "basic-science-closed-topic-retags"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=42",
+      "https://www.genome.gov/genetics-glossary/Cell-Membrane"
+    ],
+    "indicator": "B7.1.2.1.1"
+  },
+  {
+    "id": 36948479,
+    "before": "58b03495257433934c4d2dc60aefd596b770c2cb1e1b32d6e47ba5448260edfc",
+    "after": "dd17f351dfa1a10d6b148833410950571920c4ea3bd54be382fceab4552c580b",
+    "set": {
+      "topic": "LIVING CELLS",
+      "sub_topic": "Lysosomes: Breaking down worn-out cell parts",
+      "strand": "Diversity of Matter"
+    },
+    "reason": [
+      "basic-science-closed-topic-retags"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=42",
+      "https://www.genome.gov/genetics-glossary/Lysosome"
+    ],
+    "indicator": "B7.1.2.1.1"
+  },
+  {
+    "id": 36948476,
+    "before": "b326d20917a705e7d818b51e8161f5a67ff2830aa10aa1930ca77711a0d15b90",
+    "after": "871df5a0889de877bea2e8d8f94c172d32d697b91d090c76d3b35b233b5a6524",
+    "set": {
+      "topic": "LIVING CELLS",
+      "sub_topic": "Microscopy: Observing cells in onion tissue",
+      "strand": "Diversity of Matter",
+      "question": "A pupil wants to see the outlines of individual cells in a thin piece of onion tissue. Which instrument is best suited to this task?",
+      "option_a": "A telescope",
+      "option_b": "A light microscope",
+      "option_c": "A spring balance",
+      "option_d": "A thermometer",
+      "explanation": "A light microscope magnifies the tissue so the pupil can see the outlines of individual onion cells."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=43"
+    ],
+    "indicator": "B7.1.2.1.2"
+  },
+  {
+    "id": 36948627,
+    "before": "ba0e4a7fc57c0b69ccf0cab191c2c146d574b94fdd4927e57e4880c2e194732e",
+    "after": "ebca31e157c5d2fa588451d09d88832f2f9f9e63b0ab0af3f129e9eba23fbf53",
+    "set": {
+      "topic": "LIVING CELLS",
+      "sub_topic": "Chloroplasts: Where photosynthesis occurs",
+      "strand": "Diversity of Matter",
+      "difficulty": "Easy",
+      "question": "In a green leaf cell, which structure contains chlorophyll and carries out photosynthesis?",
+      "option_a": "The central vacuole",
+      "option_b": "The nucleus",
+      "option_c": "A chloroplast",
+      "option_d": "A ribosome",
+      "explanation": "Chloroplasts contain chlorophyll. In green leaf cells, chloroplasts use light energy during photosynthesis."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=43",
+      "https://www.energy.gov/science/bes/articles/growth-and-repair-carbon-dioxide-air"
+    ],
+    "indicator": "B7.1.2.1.2"
+  },
+  {
+    "id": 36948475,
+    "before": "b44f255409bd3ec5fcef8a2dea47d0b05f35f34298257328316a0db976d9f5a4",
+    "after": "98ee0d61fc4e30a44bc586c7171faeba34e23769a053b487d801c881aaf59a1f",
+    "set": {
+      "topic": "LIVING CELLS",
+      "sub_topic": "Mitochondria: Releasing usable energy from food",
+      "strand": "Diversity of Matter",
+      "question": "Which structures in a typical animal cell release much of the energy the cell can use from food?",
+      "option_a": "Mitochondria",
+      "option_b": "Ribosomes",
+      "option_c": "Lysosomes",
+      "option_d": "Cell membranes",
+      "answer_index": 0,
+      "explanation": "Mitochondria help transfer energy from food into a form the cell can use. They do not create energy from nothing."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=42",
+      "https://www.genome.gov/genetics-glossary/Mitochondria"
+    ],
+    "indicator": "B7.1.2.1.1"
+  },
+  {
+    "id": 36948477,
+    "before": "2186e6c285fb46102b35fd0a63c5b48cf2c3ba76a01c81706794794576ebdf77",
+    "after": "dc5b42bea3d4a406e679a4b3c790d9426c4e12cb01f8a28121fd42797d45db87",
+    "set": {
+      "topic": "LIVING CELLS",
+      "sub_topic": "Plant cell walls: Support and shape",
+      "strand": "Diversity of Matter",
+      "question": "Which rigid layer outside a plant cell’s membrane helps it keep its shape?",
+      "option_a": "A chloroplast",
+      "option_b": "The cell wall",
+      "option_c": "The nucleus",
+      "option_d": "The cytoplasm",
+      "answer_index": 1,
+      "explanation": "The cell wall is a rigid layer outside the cell membrane. It supports the plant cell and helps maintain its shape."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=43"
+    ],
+    "indicator": "B7.1.2.1.2"
+  },
+  {
+    "id": 36948481,
+    "before": "c958af4bfef77e9fcab1566e293cbf337a29d10acd6e69001b0c83bce171bf7e",
+    "after": "9ad0481986409b5c80e018ed325fd42d76ee90f043e9fb9d6b4365648c856a69",
+    "set": {
+      "topic": "LIVING CELLS",
+      "sub_topic": "Central vacuole: Water storage in a plant cell",
+      "strand": "Diversity of Matter",
+      "question": "Which large compartment inside a mature plant cell stores much of its water?",
+      "option_a": "A ribosome",
+      "option_b": "The cell wall",
+      "option_c": "The central vacuole",
+      "option_d": "The nucleus",
+      "explanation": "The central vacuole holds cell sap, which contains water and dissolved substances. It is often the largest compartment in a mature plant cell."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=43"
+    ],
+    "indicator": "B7.1.2.1.2"
+  },
+  {
+    "id": 36948635,
+    "before": "500a7fab051e6cf406e58ebea524bfe48c0f7988e67d70639fdc3af01b48cbec",
+    "after": "1d7cf6f3f19d4cb94030fa76d78d533d41c693d3199654b36a87a29b9ccbe18a",
+    "set": {
+      "topic": "LIVING CELLS",
+      "sub_topic": "Cytoplasm: Material around the nucleus and organelles",
+      "strand": "Diversity of Matter",
+      "question": "On a model of an animal cell, which label goes on the material inside the cell membrane but outside the nucleus, where other organelles sit?",
+      "option_a": "Nucleus",
+      "option_b": "Cell membrane",
+      "option_c": "Cell wall",
+      "option_d": "Cytoplasm",
+      "answer_index": 3,
+      "explanation": "The cytoplasm is the material inside the cell membrane, outside the nucleus. It includes the fluid and the structures suspended in it."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=42"
+    ],
+    "indicator": "B7.1.2.1.1"
+  },
+  {
+    "id": 390,
+    "before": "f9f052cd842924949b8a024758ef0e66b58110b71a1b0bd0ebc74ad4be854f5e",
+    "after": "618b0d5de7869d7736cfb556098b7d8675ec9eb6e6b11719136a484a9fb5155b",
+    "set": {
+      "topic": "CONVERSION AND CONSERVATION OF ENERGY",
+      "sub_topic": "Solar photovoltaic cells: Light to electricity",
+      "strand": "Forces and Energy",
+      "question": "What is the useful energy conversion in a solar panel that powers a calculator?",
+      "option_a": "Electrical energy to light energy",
+      "option_b": "Light energy to electrical energy",
+      "option_c": "Thermal energy to sound energy",
+      "option_d": "Mechanical energy to chemical energy",
+      "answer_index": 1,
+      "explanation": "The calculator’s solar cell converts some of the incoming light energy into electrical energy that runs the calculator."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics"
+    ],
+    "indicator": "B9.4.3.1.2"
+  },
+  {
+    "id": 650,
+    "before": "34ffe2dd99aa49fe329cbef544b8a71156632661f87cd1f85e61e32535747588",
+    "after": "a68ad2b9b30c491e8875df705398a68ddd2d2959e7e8890b3a1a2253c2542e48",
+    "set": {
+      "topic": "CONVERSION AND CONSERVATION OF ENERGY",
+      "sub_topic": "Electric fan: Electrical energy to motion",
+      "strand": "Forces and Energy",
+      "difficulty": "Easy",
+      "question": "An electric fan turns its blades to move air. What useful energy conversion makes the blades turn?",
+      "option_a": "Electrical energy to kinetic energy",
+      "option_b": "Kinetic energy to electrical energy",
+      "option_c": "Sound energy to electrical energy",
+      "option_d": "Light energy to thermal energy",
+      "explanation": "The fan motor transfers electrical energy into the movement of the blades. That movement is kinetic energy."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147"
+    ],
+    "indicator": "B9.4.3.1.2"
+  },
+  {
+    "id": 34377379,
+    "before": "95989f9c3b910c3e642c328fffe5281b48ef5d8cc43e517798210a0740c88edf",
+    "after": "91a9c51a093250b939bd96f6a35ed93e760bc968f9a3f7c27be1033031b5f92d",
+    "set": {
+      "sub_topic": "Electric kettle: Electrical energy to heating",
+      "strand": "Forces and Energy",
+      "difficulty": "Easy",
+      "question": "Which useful energy transfer heats the water in an ordinary plug-in electric kettle?",
+      "option_a": "Heat energy to electrical energy",
+      "option_b": "Chemical energy to sound energy",
+      "option_c": "Electrical energy to thermal energy",
+      "option_d": "Light energy to mechanical energy",
+      "answer_index": 2,
+      "explanation": "Electrical energy supplied to the kettle is transferred as thermal energy that heats the water."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://www.eia.gov/energyexplained/what-is-energy/laws-of-energy.php"
+    ],
+    "indicator": "B9.4.3.1.2"
+  },
+  {
+    "id": 1627491,
+    "before": "25d3b7804188d8201f6c45a9ca6e7763a75f1d693e66c6ac53d9b06391c6a51f",
+    "after": "6700b4f4cf7881c32ffaf435c21c0d3e8f6362f1319715a967acde5e919cb827",
+    "set": {
+      "sub_topic": "Bicycle brakes: Motion energy dissipated as heat",
+      "strand": "Forces and Energy",
+      "question": "A bicycle slows when its brake pads rub against the wheel. The pads warm up. What happens to some of the bicycle’s kinetic energy?",
+      "option_a": "It becomes chemical energy in the rider’s food.",
+      "option_b": "It is destroyed and ceases to exist.",
+      "option_c": "It is converted mainly into light from the brake pads.",
+      "option_d": "It is transferred as thermal energy to the pads and wheel.",
+      "answer_index": 3,
+      "explanation": "Friction between the brakes and wheel transfers some of the bicycle’s kinetic energy to thermal energy. The pads and wheel warm up."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147"
+    ],
+    "indicator": "B9.4.3.1.2"
+  },
+  {
+    "id": 36728180,
+    "before": "34a1feaa57e86ea67b7adfcc0c0e8ccf3f703b869ca397752a67b3229b5bfbaf",
+    "after": "c6da237da066e89acafd3baf002d2984835fcb4018a05db20cf9163c41b60fb6",
+    "set": {
+      "topic": "CONVERSION AND CONSERVATION OF ENERGY",
+      "sub_topic": "Hydropower: Energy transfer from stored water to electrical output",
+      "strand": "Forces and Energy",
+      "difficulty": "Medium",
+      "question": "Water stored behind a dam flows down and turns a turbine connected to a generator. Which order shows the useful energy changes?",
+      "option_a": "Electrical → gravitational potential → kinetic",
+      "option_b": "Gravitational potential → kinetic → electrical",
+      "option_c": "Chemical → electrical → gravitational potential",
+      "option_d": "Kinetic → chemical → electrical",
+      "answer_index": 1,
+      "explanation": "Water high behind the dam has gravitational potential energy. When it flows, some becomes kinetic energy. The turbine and generator turn part of that energy into electricity."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://www.energy.gov/cmei/water/how-hydropower-works"
+    ],
+    "indicator": "B9.4.3.1.2"
+  },
+  {
+    "id": 470,
+    "before": "362513cb9712d3c1e9ae66f79a9d9a336974327706109c545e08f55b497cf91f",
+    "after": "0a033cfe81ee42ac3e6bde908589341a733f1d4f8559f05940839bd6b040b44b",
+    "set": {
+      "topic": "CONVERSION AND CONSERVATION OF ENERGY",
+      "sub_topic": "Hand-crank torch: Mechanical input to a generator",
+      "strand": "Forces and Energy",
+      "difficulty": "Medium",
+      "question": "You turn the handle of a hand-crank torch. What energy goes into its generator before electrical energy reaches the lamp?",
+      "option_a": "Thermal energy from the lamp",
+      "option_b": "Chemical energy from an added battery",
+      "option_c": "Sound energy from the crank",
+      "option_d": "Mechanical energy from the turning handle",
+      "answer_index": 3,
+      "explanation": "Turning the handle supplies mechanical energy to the generator. The generator transfers some of it into electrical energy that powers the lamp."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=188"
+    ],
+    "indicator": "B9.4.3.1.2"
+  },
+  {
+    "id": 36949010,
+    "before": "90d9dd6a1b8da03a95a772db233d1a3e31bfdd7c939ddbb98338eb93f1727c20",
+    "after": "5e7cc5e29d95c9ba65c5b3de4ef3474de1d094f461696a1a6faa579c090cce4b",
+    "set": {
+      "topic": "CONVERSION AND CONSERVATION OF ENERGY",
+      "sub_topic": "Energy accounting: Useful light and heating",
+      "strand": "Forces and Energy",
+      "question": "A lamp receives 100 J of electrical energy. It gives 40 J as useful light. Assume all the rest warms the surroundings. How much energy warms the surroundings?",
+      "option_a": "40 J",
+      "option_b": "100 J",
+      "option_c": "60 J",
+      "option_d": "140 J",
+      "explanation": "The output energies add up to the 100 J input. Subtract the useful light energy: 100 J − 40 J = 60 J warms the surroundings."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147"
+    ],
+    "indicator": "B9.4.3.1.1"
+  },
+  {
+    "id": 423,
+    "before": "9fbc53873ffa288649d08a2b18fe0dcfe223ca44c49fc7446de8639231d92143",
+    "after": "ff68fac5c60f0552257962c4ec91ea4e41ccedf12e6448afdad7296b54ceefcf",
+    "set": {
+      "topic": "CONVERSION AND CONSERVATION OF ENERGY",
+      "sub_topic": "Battery energy storage and electrical output",
+      "strand": "Forces and Energy",
+      "difficulty": "Easy",
+      "question": "What form of energy is stored in a fresh dry cell before it is connected to a circuit?",
+      "option_a": "Chemical energy",
+      "option_b": "Sound energy",
+      "option_c": "Electrical energy moving in the circuit",
+      "option_d": "Kinetic energy of moving parts",
+      "answer_index": 0,
+      "explanation": "A dry cell stores chemical energy. When the cell supplies a current, some of that stored energy is transferred to the circuit electrically."
+    },
+    "reason": [
+      "basic-science-closed-topic-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php"
+    ],
+    "indicator": "B9.4.3.1.2"
   }
 ]

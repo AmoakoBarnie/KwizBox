@@ -147,13 +147,21 @@
   {
     "id": 701,
     "before": "d8b2a8e498836176ef6eaa681074d4bb56629181f656e89c1afe2164e63ea7aa",
-    "after": "4cb99d8f4e672e40c5648db3454cb96462d23ccfb26f2fc5151d056cc8f330ee",
-    "reason": [
-      "verified-live-content-repair"
-    ],
+    "after": "a4ffb9b89c1460a0c2bc0c7575b5c86e82f8ab7d39b6dd597f01533e36846c6f",
     "set": {
+      "sub_topic": "Place value of whole numbers",
+      "difficulty": "Easy",
       "answer_index": 3
-    }
+    },
+    "reason": [
+      "math-final-topic-key-or-explanation-exact-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=25",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=77",
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=136"
+    ]
   },
   {
     "id": 704,

@@ -296,3 +296,11 @@ replayed idempotently in the 7,890-question disposable projection and then
 rolled back cleanly. The separately verified private view contained
 1,155 exact payloads before and after the rehearsal. This change does
 not replace the shipped catalogue or deploy any questions.
+
+A topic-coverage review adds 32 new exact corrections and closes additional
+full topic packs without changing existing approved rows. This
+brings the editorial draft to 2,112 distinct IDs. All applied and
+replayed idempotently in the 7,890-question disposable projection and then
+rolled back cleanly. The separately verified private view contained
+1,188 exact payloads before and after the rehearsal. This change does
+not replace the shipped catalogue or deploy any questions.
