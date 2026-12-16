@@ -368,3 +368,12 @@ items for two 12-question rounds. The 18 new historical grade overlays are
 same-year source-bound records reviewed individually; original database rows
 are not rewritten. The editorial-only workflow tracks 2,280 raw draft edits
 that are not applied during deployment.
+
+
+## Continued subject breadth
+
+This additive 60-question candidate brings the bank to 1,469 and preserves the
+1,409 existing reviewed items exactly. SHS2 Government, SHS3 English and SHS1
+ICT now have 24 distinct items each. Six same-year Government mappings are
+bound to their historical source identities; the raw database is not moved or
+patched. The reviewed editorial-only manifest now records 2,334 draft edits.
