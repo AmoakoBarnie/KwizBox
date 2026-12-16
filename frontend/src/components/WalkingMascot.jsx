@@ -17,7 +17,7 @@ export default function WalkingMascot({
     frame(now) {
       const track = route.current
       if (!track || !element.current) return
-      const time = advance(timer.current, now, speed)
+      const time = advance(timer.current, now, speed, lane)
       const body = track.at(time)
       const x = track.center + body.x * track.scale
       element.current.style.transform = `translate3d(${x - size / 2}px, 0, 0)`
