@@ -1,65 +1,67 @@
-# ADR-005: Adopt a professional governance and documentation system
+# ADR-005: Adopt the professional governance/documentation system
 
 - **Date:** 2026-11-10
 - **Status:** Accepted
 
 ## 1. Context
 
-The project's knowledge lived in scattered, partly stale files. The README claimed 3,230 questions when the real count was 7,710, and the run paths pointed at directories from two moves ago. The owner's master prompt called for a professional system: documentation, memory, decision records, quality control, traceability, and agent operating rules.
+The project's knowledge lived in scattered, partly stale files. `README.md` claimed 3,230 questions when the database held 7,710, and run paths pointed at directories from two moves ago. The owner's master prompt required a professional system covering documentation, memory, decision records, quality control, traceability, and agent operating rules.
 
 ## 2. Requirements
 
-Continuity across AI sessions and human handoffs. Decisions recorded with their trade-offs. Requirements traceable to tests. No duplication. Teach, don't just list.
+Continuity across AI sessions and human handoffs. Decisions recorded with their trade-offs. Requirements traceable to tests. No duplication. Teach, rather than just list.
 
 ## 3. Options considered
 
-1. Keep the organic system (`brain.md`, `CLAUDE.md`, `README`) and update it.
-2. Dump the master prompt's full directory tree, including empty files.
-3. Adapt the professional system to the existing repo and integrate the organic files (chosen).
+1. Keep the organic system (brain.md plus CLAUDE.md plus README) and just update it.
+2. Apply the full template dump of the master prompt's directory tree, including the empty files.
+3. Adapted professional system: the master prompt's structure fitted to the existing repo, with the organic files integrated (chosen).
 
-## 4–5. Advantages and disadvantages
+## 4. Advantages and disadvantages
 
-1. Least work. But there is no requirements, ADR, or traceability discipline, and staleness has already been demonstrated.
-2. Box-ticking. Empty files break the master prompt's own "no empty files" rule, and they add noise.
-3. Real content everywhere, with the organic memory preserved and the gaps closed. The cost is some deliberate deviation from the letter of the template, documented below.
+Option 1 is the least work, but it offers no requirements, ADR or traceability discipline. Staleness has already been demonstrated.
 
-## 6. Security implications
+Option 2 is tick-box compliance. The empty files violate the master prompt's own rule against empty files, and they add noise.
 
-Positive: the system documents secret-handling rules, a child-data policy, and an incident procedure. The risk is that docs drift from code. `AGENTS.md` verification rules and the TRACEABILITY discipline are the counterweight.
+Option 3 puts real content everywhere and preserves the organic memory, closing the gaps. The disadvantage is some intentional deviation from the letter of the template, documented below.
 
-## 7. Performance implications
+## 5. Security implications
 
-None, since this is documentation. There is a small per-task overhead for agents (required reads), which is deliberate: it buys correctness.
+Positive: the system documents secret-handling rules, the child-data policy and the incident procedure. The risk is that docs drift from code. AGENTS.md verification rules and the traceability discipline are meant to counter that.
 
-## 8. Cost implications
+## 6. Performance implications
 
-About one session of setup, then a few minutes per feature for doc upkeep.
+None, because this is documentation. There is a slight per-task overhead for agents from the required reads. That is deliberate: it buys correctness.
 
-## 9. Decision
+## 7. Cost implications
 
-Adopt the system: root operating files (`AGENTS`, `PROJECT_STATUS`, `SESSION_HANDOFF`, `CHANGELOG`, `CONTRIBUTING`) plus the `docs/01`–`07` tree, ADRs, and traceability, with these adaptations to the master-prompt template:
+About a session of setup, then a few minutes per feature for doc upkeep.
 
-- `PROJECT_DISCOVERY.md` lives in `docs/01`, not duplicated at the root.
-- The roadmap is split: the milestone plan (`docs/01/ROADMAP.md`) versus the owner's day-to-day board (root `roadmap.md`). Each is canonical at its own level.
-- No empty `src/`, `tests/`, or `assets/` scaffolding at the root. The repo has real `backend/`, `frontend/`, `scripts/`, and `frontend/tests/`.
-- The root `.env.example` is replaced by per-app templates. `backend/.env.example` existed; `frontend/.env.example` was added.
+## 8. Decision
 
-## 10. Justification
+Adopt the system: root operating files (AGENTS, STATUS, HANDOFF, CHANGELOG, CONTRIBUTING), a `docs/01` through `docs/07` tree, ADRs and traceability. The master-prompt template gets these adaptations:
 
-The master prompt's own escape hatch ("adapt the structure... do not create duplicate documentation or empty files") exists precisely for cases like this. Integration beats replacement: the owner's organic memory (`brain.md`) is good and stays canonical for technical lore.
+- `PROJECT_DISCOVERY.md` lives in `docs/01` and is not duplicated at the root.
+- The roadmap is split into a milestone plan (`docs/01/ROADMAP.md`) and the owner's day-to-day board (root `roadmap.md`). Both are canonical at their own altitude.
+- No empty `src/`, `tests/` or `assets/` scaffolding at the root, because the repo already has real `backend/`, `frontend/`, `scripts/` and `frontend/tests/` directories.
+- The root `.env.example` is replaced by per-app templates. `backend/.env.example` already existed, and `frontend/.env.example` was added.
 
-## 11. Trade-offs accepted
+## 9. Justification
 
-Two roadmap artifacts at different granularity, cross-referenced. Legacy root docs coexist with the `docs/` tree, cross-referenced rather than duplicated in content.
+The master prompt's own escape hatch, which says to adapt the structure and not create duplicate documentation or empty files, exists precisely for cases like this. Integration beats replacement. The owner's organic memory (brain.md) is good and stays canonical for technical lore.
 
-## 12. Consequences
+## 10. Trade-offs accepted
 
-Every future session must follow `AGENTS.md`: the read-first protocol, the workflow, and the update duties. Documentation updates are part of Definition of Done.
+Two roadmap artifacts at different granularity, cross-referenced. Legacy root docs coexist with the docs tree, cross-referenced rather than duplicated in content.
 
-## 13. Reversibility
+## 11. Consequences
 
-High. Files can be reorganized cheaply; the discipline is the valuable part.
+Every future session has to follow AGENTS.md, including the read-first protocol, the workflow and the update duties. Documentation updates are part of Definition of Done.
 
-## 14. Review conditions
+## 12. Reversibility
 
-Revisit if agents routinely skip the read-first protocol (tighten or shorten the docs), if duplication emerges between the root and `docs/` (prune), or if the owner finds the upkeep cost outweighs the continuity value at this scale.
+High. Files can be reorganized cheaply. The discipline is the valuable part.
+
+## 13. Review conditions
+
+Revisit if agents routinely skip the read-first protocol, which would mean tightening or shortening the docs; if duplication emerges between the root and `docs/`, which would call for pruning; or if the owner finds the upkeep cost outweighs the continuity value at this scale.

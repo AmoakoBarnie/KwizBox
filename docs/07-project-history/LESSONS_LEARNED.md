@@ -4,7 +4,7 @@
 
 ## Repository & data management
 
-### 2026-11-10 — `git clone` does not carry gitignored data
+### 2026-11-10: `git clone` does not carry gitignored data
 
 Relocating a repo by clone alone would have silently lost `backend/trivia.db` (the whole question bank plus user data), `backend/.env`, and `frontend/.env`.
 
@@ -12,7 +12,7 @@ Git deliberately ignores ignored files. "The repo" and "the project" are differe
 
 Before any relocation, run `git status --ignored` and diff the file list against what actually matters. Copy ignored-but-precious files explicitly, then verify by checksum with `md5sum` on both sides.
 
-### 2026-11-10 — Verify which copy is authoritative before trusting any of them
+### 2026-11-10: Verify which copy is authoritative before trusting any of them
 
 About six copies of KwizBox existed across the machine, and two looked equally plausible. Choosing by recency alone could have lost four commits of hardening.
 
@@ -20,7 +20,7 @@ About six copies of KwizBox existed across the machine, and two looked equally p
 
 Evidence beats intuition. Compare commit graphs, not folder dates.
 
-### 2026-11-10 — A clone's branch tracking can be wrong; fix it immediately
+### 2026-11-10: A clone's branch tracking can be wrong; fix it immediately
 
 Local `main` was tracking `origin/mascot-3d-and-models`, a feature branch, which made `git status` report misleading ahead and behind numbers.
 
@@ -28,7 +28,7 @@ The fix was `git branch --set-upstream-to=origin/main main`.
 
 ## Filesystems & performance
 
-### 2026-11-10 — NTFS/FUSE costs on developer workflows
+### 2026-11-10: NTFS/FUSE costs on developer workflows
 
 The repo now lives on an NTFS data drive mounted through FUSE. Large file copies are fine. Operations over thousands of tiny files (npm installs, venv creation, git object walks) run noticeably slower than on ext4.
 
