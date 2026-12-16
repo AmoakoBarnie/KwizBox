@@ -79,7 +79,7 @@ The FastAPI app is split into modular routers: `routes/auth.py`,
 
 - Today, SQLite. Development uses `backend/trivia.db`; production uses
   `/data/trivia.db` on the Fly volume `kwizbox_data`. There are 13 tables and
-  7,890 curated questions, plus live users and sessions. The live data and the
+  7,922 curated questions (7,858 active), plus live users and sessions. The live data and the
   question bank share one file.
 - Target: none. The Postgres/Supabase migration (M1) was rejected by the owner.
   The schema is documented in `DATABASE_SCHEMA.md`.

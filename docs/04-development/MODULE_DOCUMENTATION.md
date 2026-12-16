@@ -29,7 +29,7 @@ cycle math, lives in `brain.md` and `models/README.md`. This file is the index.
 | `scripts/migrate_sqlite_to_pg.py` | The proven SQLite→Postgres migration (M1's engine) |
 | `static/questions/*.svg` | 10 image-question diagrams (served at `/media/questions/`) |
 | `tests/test_question_types.py` | Backend pytest for question types |
-| `trivia.db` | **The live database**: 7,890 questions plus user data, counted on 2026-11-10. Gitignored, precious. |
+| `trivia.db` | **The live database**: 7,922 questions (7,858 active) plus user data, counted on 2026-12-11. Gitignored, precious. |
 
 ## Frontend (`frontend/`)
 

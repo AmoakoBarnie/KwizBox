@@ -62,7 +62,7 @@ and image questions.
 |---|---|---|---|
 | REQ-CURR-001 manifest | `GET /curriculum/manifest` | `route-smoke.mjs` | Yes |
 | REQ-CURR-002 topics | `GET /curriculum/topics` | route-smoke | Yes |
-| REQ-CURR-003 bank coverage | DB verified 7,890 Q / 16 subjects / 12 levels | DB counts (recorded 2026-11-10, incl. PR #2 import) | Yes |
+| REQ-CURR-003 bank coverage | DB verified 7,922 Q / 16 subjects / 12 levels | DB counts (recorded 2026-12-11, incl. the 32 later additions) | Yes |
 | REQ-CONT-001 question types | `question_types.py` + `backend/tests/test_question_types.py` | pytest | Yes |
 | REQ-CONT-002 explanations | `questions.explanation` (NOT NULL) | schema | Yes |
 | REQ-CONT-003 image questions | `/media/questions/*.svg` | e2e image question rendering Partial | Partial |

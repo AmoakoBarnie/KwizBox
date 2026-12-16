@@ -7,7 +7,7 @@
 
 KwizBox is a mobile-first STEM trivia app for Ghanaian learners, built to the NaCCA curriculum. Learners pick a class level and a subject, answer quiz rounds of usually 12 questions, and earn points through streaks, combos, and badges. They climb leaderboards and challenge friends head-to-head with shareable codes. A 3D mascot reacts to their answers.
 
-The question bank holds 7,890 reviewed questions. It grew from 3,230 to 7,710 and then to 7,890. PR #2's 180 questions were merged on 2026-11-10.
+The question bank holds 7,922 questions, 7,858 of them active. It grew from 3,230 to 7,710, then to 7,890 when PR #2's 180 were merged on 2026-11-10, and to 7,922 after 32 later additions. The 64 retired duplicates remain in the file but are inactive.
 
 ## Why we are building it
 

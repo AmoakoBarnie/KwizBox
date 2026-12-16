@@ -37,9 +37,9 @@ The question bank: `class_level`, `subject`, `topic`, `sub_topic`, `strand`,
 `image_mcq`), `image_url`, `is_active`, and usage stats `times_answered` and
 `times_correct`. There is a composite index on `(class_level, subject, difficulty)`.
 
-Live counts (2026-11-10, after the PR #2 import): 7,890 questions in total,
-7,816 of them mcq and 74 image_mcq, across 16 subjects and 12 class levels
-(B4–B9, S1–S3, SHS 1–3).
+Live counts (2026-12-11): 7,922 questions in total, 7,858 active. Of the
+total, 7,816 are mcq and 74 image_mcq, across 16 subjects and 12 class levels
+(B4–B9, S1–S3, SHS 1–3). The 64 retired duplicates stay in the file but are inactive.
 
 ### quiz_sessions
 
