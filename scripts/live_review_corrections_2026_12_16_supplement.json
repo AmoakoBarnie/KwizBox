@@ -12539,5 +12539,4021 @@
       "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
       "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
     ]
+  },
+  {
+    "id": 36948701,
+    "before": "7d3b1f8baf0ec92da7dd59fe42c3e4b8074f4a891e144c721a3da49c24e24aa7",
+    "after": "461aa05081bdbe9da9f5b249914db089771a6895d6e91e564915436e8dff6703",
+    "set": {
+      "question": "What single cell forms when a sperm cell fertilises an egg cell?",
+      "option_b": "Follicle",
+      "option_c": "Ovary",
+      "option_d": "Unfertilised egg",
+      "answer_index": 0,
+      "explanation": "Fertilisation joins genetic material from the two cells to form a zygote."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/43-7-fertilization-and-early-embryonic-development"
+    ]
+  },
+  {
+    "id": 36948717,
+    "before": "55148b47befbf0129937ebce37498a719dfd42bff5b084cd227197c5cbc2a82a",
+    "after": "4560620f8dc7c53b42a7dd098ddd9e509a58df8488eee83bcd8e3ef2adec1c56",
+    "set": {
+      "question": "What is a large system of stars, gas and dust held together by gravity called?",
+      "option_b": "Constellation",
+      "option_c": "Comet",
+      "option_d": "Galaxy",
+      "answer_index": 3,
+      "explanation": "A galaxy contains many stars as well as gas and dust. The Milky Way is one example."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://science.nasa.gov/universe/galaxies/"
+    ]
+  },
+  {
+    "id": 36948720,
+    "before": "20eb1b6c6dab5699eca2fb57e8d2f0ea362f210020c9316ab90cd7b4629489ec",
+    "after": "6da3369dcb92f845067368c823fe1c5e597b1da6a096df6806b95d4f66e8ed85",
+    "set": {
+      "question": "Which structure allows a typical fish to take oxygen from water?",
+      "option_a": "Swim bladder",
+      "option_b": "Gills",
+      "option_c": "Scales",
+      "option_d": "Fins",
+      "answer_index": 1,
+      "explanation": "Water flows over the gills, where dissolved oxygen passes into the fish’s blood."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/29-2-fishes"
+    ]
+  },
+  {
+    "id": 36948733,
+    "before": "e2cb8c1df92089667fada26429f6d42aa8c3a88c05b818ba49d195e3133c9695",
+    "after": "d79b6bbde00125b2a48f99f4812d902ac6751facff55c194f5f4f41c20c8c73a",
+    "set": {
+      "question": "What type of crop pest control is crop rotation?",
+      "option_a": "Biological control using natural enemies",
+      "option_b": "Cultural control through farming practices",
+      "option_c": "Chemical control with pesticides",
+      "option_d": "Physical trapping",
+      "answer_index": 1,
+      "explanation": "Crop rotation is cultural control: changing the crop grown can interrupt pest life cycles."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://www.fao.org/4/i1645e/i1645e00.pdf#page=103"
+    ]
+  },
+  {
+    "id": 36948735,
+    "before": "d92e114710dc29af6c79253d69710e33d43b65261a11bf2aec8811dacadceabc",
+    "after": "13dbc01161068b571ce5ba7408caacbf7ab1cde9d53683f172da9c4db9b5d0af",
+    "set": {
+      "question": "Which practice removes plant residues that could otherwise return organic matter to the soil?",
+      "option_a": "Covering the soil with plant mulch",
+      "option_b": "Burning crop residues after harvest",
+      "option_c": "Adding mature compost",
+      "option_d": "Leaving cut cover crops to break down",
+      "explanation": "Repeated burning removes vegetation that could return organic matter to the soil and can leave the soil exposed."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://www.fao.org/4/a0100e/a0100e07.htm"
+    ]
+  },
+  {
+    "id": 36948741,
+    "before": "f89ce04dd9609cc579efce4fde09d10a2abee1af10295cfecbf311457454ceab",
+    "after": "5c02900a3f362ad531822d28bc1a720d57a09939d1fdecdf351b798393583567",
+    "set": {
+      "question": "Which pair consists only of non-renewable energy sources?",
+      "option_a": "Coal and sunlight",
+      "option_b": "Wind and uranium",
+      "option_c": "Sunlight and wind",
+      "option_d": "Coal and uranium",
+      "answer_index": 3,
+      "explanation": "Coal and uranium are mined from finite reserves. Sunlight and wind are naturally replenished."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php"
+    ]
+  },
+  {
+    "id": 36948750,
+    "before": "b755690ce6c76c9a5b3e83e60e10870b3b96975dc2227bb109456a60cf1c6250",
+    "after": "0f511cf7eb7ee1b36c791e97394bc63f546e96fb131d624cd3844504fb3abc91",
+    "set": {
+      "question": "What does the sharp shadow of an opaque object illustrate about light in this simple setup?",
+      "option_a": "It moves around all obstacles",
+      "option_b": "It travels in straight lines",
+      "option_c": "It is reflected by every surface",
+      "option_d": "It changes into sound",
+      "answer_index": 1,
+      "explanation": "Light travels in straight lines in this setup. The object blocks rays from reaching the region behind it, creating a shadow."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/25-1-the-ray-aspect-of-light"
+    ]
+  },
+  {
+    "id": 36948752,
+    "before": "fae50a02408e3264250fd9ae7a9933071dbced9f14b2efcca3979b21653faab5",
+    "after": "5fb746deb8a19734b4e675d924901f8b36f89cca3cc39c0862048cc473d9355f",
+    "set": {
+      "question": "What is the change from water vapour to liquid water called?",
+      "option_b": "Condensation",
+      "option_c": "Evaporation",
+      "option_d": "Boiling",
+      "explanation": "Condensation is the change of state from gas to liquid."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat"
+    ]
+  },
+  {
+    "id": 36948759,
+    "before": "6681e9e3ca2f62af28438215ce95e305873b07b3e1047c47310ec4b4a0322447",
+    "after": "70657bdaf01e0ceaf3843ee7c0c6a4653804947bcdb51e7545371793322699ef",
+    "set": {
+      "question": "Which property of light explains why an opaque object casts a shadow in a simple ray model?",
+      "option_a": "Light travels around all obstacles",
+      "option_b": "Light travels in straight lines",
+      "option_c": "Light travels only in water",
+      "option_d": "Light cannot travel through air",
+      "answer_index": 1,
+      "explanation": "In the ray model, light travels in straight lines. An opaque object blocks rays, leaving a region with less light behind it."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/25-1-the-ray-aspect-of-light"
+    ]
+  },
+  {
+    "id": 36948760,
+    "before": "fc4a045dec99a09505ed00633bd20efaafa8f81589db3ad92e5ea96ec6fa84d0",
+    "after": "6c9d0cc58adbf9216760bd269c0ac0e3f01c6c4c878d896f2311f2df6f456f2f",
+    "set": {
+      "question": "The screen stays fixed inside a pinhole camera. Which change makes the image of the same object larger?",
+      "option_a": "Move the object farther from the pinhole",
+      "option_b": "Make the pinhole smaller",
+      "option_c": "Move the object closer to the pinhole",
+      "option_d": "Use a wider screen without moving it",
+      "answer_index": 2,
+      "explanation": "The image-to-object height ratio equals the screen-to-pinhole distance divided by the object-to-pinhole distance. With the screen fixed, a closer object produces a larger image."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/25-1-the-ray-aspect-of-light"
+    ]
+  },
+  {
+    "id": 36948765,
+    "before": "5bd2ece7c728133353ff4fa56b406f0abc14312ac8544367c75b7f005829473a",
+    "after": "fcdf6cf16748ec827a8d15ec50a99de6b2b2f06408469c73ea892a7d7b1d1f2e",
+    "set": {
+      "question": "Which natural phenomenon shows white light being separated into colours?",
+      "option_b": "A lunar eclipse",
+      "option_c": "A rainbow",
+      "option_d": "A shadow",
+      "answer_index": 2,
+      "explanation": "Water droplets separate white sunlight into colours because different wavelengths refract by different amounts."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/25-5-dispersion-the-rainbow-and-prisms"
+    ]
+  },
+  {
+    "id": 36948770,
+    "before": "48e7ceca5f3f7465ccd1dc441e0161fb20e2bb9eed636925cbd5533b7a00c06f",
+    "after": "c879ebf4d65f3834e0186ba83b19332ec235774f919e7fdd813b7ee3babe7744",
+    "set": {
+      "question": "What are the majority charge carriers in a p-type semiconductor?",
+      "option_a": "Anions",
+      "option_b": "Electrons",
+      "option_c": "Holes",
+      "option_d": "Neutrons",
+      "answer_index": 2,
+      "explanation": "In a p-type semiconductor, holes are the majority charge carriers."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductors-and-doping"
+    ]
+  },
+  {
+    "id": 36948773,
+    "before": "4f726d00df299dbc9a3551f69577614d270416c3f3d393a8d98afe5a74ddc106",
+    "after": "63104f10a989bd3e1f963dedb13bba578f85b72ec4cf7ef806eee3f2893d1832",
+    "set": {
+      "question": "What type of semiconductor forms the base of an NPN transistor?",
+      "option_a": "N-type",
+      "option_b": "Intrinsic",
+      "option_c": "Metallic",
+      "option_d": "P-type",
+      "answer_index": 3,
+      "explanation": "The middle letter in NPN denotes the base: p-type material lies between the two n-type regions."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices"
+    ]
+  },
+  {
+    "id": 36948779,
+    "before": "c74705b2e8a0b271f8119d2cef86fecf37b8f1f11e904c060c539a73d25837bd",
+    "after": "9d08b9d193c453907db71a5767bfa367dfbd631fd334a4e498b7e920c545237d",
+    "set": {
+      "question": "Which appliances are designed to convert electrical energy to thermal energy? I. Electric iron II. Electric kettle III. Electric water heater",
+      "option_d": "II and III only",
+      "answer_index": 2,
+      "explanation": "All three use electrical heating elements to transfer thermal energy to an object or water."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy"
+    ]
+  },
+  {
+    "id": 36948785,
+    "before": "c0c3a57f668dee602193fde86763050372a3a3218f0309188892acecd66d8915",
+    "after": "ef237092c23e6ca4948662b40c8c512467fa7ae4ab00b84947e10236d3f246a3",
+    "set": {
+      "question": "What type of energy is drawn from your skin as sweat evaporates?",
+      "option_b": "Thermal energy",
+      "option_d": "Nuclear energy",
+      "explanation": "Evaporation requires energy. Sweat takes in thermal energy from the skin as it evaporates, which helps cool the skin."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat"
+    ]
+  },
+  {
+    "id": 36948790,
+    "before": "15f04a09bc9f5767a1aac38751eb69530a75c612e3b94f8fb2a6c3e564a6cb4d",
+    "after": "c66a2d022a6262ae2db7d69390d7fe2b4c6f3161409bfb5ade98a86514bc8929",
+    "set": {
+      "question": "How does a real machine’s useful output energy compare with its total input energy when some input is dissipated as heat?",
+      "option_a": "Its useful output is equal to its input",
+      "option_b": "Its useful output is less than its input",
+      "option_c": "Its useful output is greater than its input",
+      "option_d": "Its useful output is always zero",
+      "answer_index": 1,
+      "explanation": "Some of the input is dissipated rather than appearing as useful output, so the useful output is less than the input."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
+    ]
+  },
+  {
+    "id": 36948792,
+    "before": "cb225360455cf0f3528b2f9bf7f7f646eb205914c83d29503dd57128d2eb78e4",
+    "after": "0d328ab705d186edf9a6927466f6c6904a8aa0fcb5e2720e8a14fd75ed50ecab",
+    "set": {
+      "question": "A lever lifts a fixed load. Which arrangement gives an ideal mechanical advantage greater than one?",
+      "option_a": "The effort arm is shorter than the load arm",
+      "option_b": "The effort arm is longer than the load arm",
+      "option_c": "The effort arm is the same length as the load arm",
+      "option_d": "Both arms are removed",
+      "explanation": "For an ideal lever, mechanical advantage equals effort-arm length divided by load-arm length. It exceeds one when the effort arm is longer."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
+    ]
+  },
+  {
+    "id": 36948794,
+    "before": "6df57de5f6384d16b6fd0f4edbffb3e1163fa0fdccdbd5209d6a4f085e197229",
+    "after": "d57b8628682762557975758890ca8afe740adb7a97d678393282eacd47e00b0a",
+    "set": {
+      "question": "What allows water to rise through the small spaces in a dry paper towel?",
+      "option_a": "Diffusion alone",
+      "option_b": "Magnetic attraction",
+      "option_c": "Capillary action",
+      "option_d": "Osmosis across a membrane",
+      "answer_index": 2,
+      "explanation": "Water adheres to the fibres and is drawn through the narrow spaces by capillary action."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action"
+    ]
+  },
+  {
+    "id": 36948796,
+    "before": "59a8e1d2c9c31c16dc2bd18e7ac350deb9c339ea93ea91e60fd371aac9354be1",
+    "after": "1eea6c24d0094d70a0f07fa4d39e38c21e0c835dcc4610fe605598fbdc0da535",
+    "set": {
+      "question": "What is the name for the inward component of the net force that keeps an object moving in a circle?",
+      "option_b": "Electrostatic force in every case",
+      "option_c": "Gravitational force in every case",
+      "option_d": "Magnetic force in every case",
+      "answer_index": 0,
+      "explanation": "Centripetal force describes the net inward force. Gravity, tension, or another interaction can supply it in different situations."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force"
+    ]
+  },
+  {
+    "id": 36948800,
+    "before": "6c23d16aa3a4873027d74aa1359124b344ea5d547696a1f13239b5405f152211",
+    "after": "2b4db831d3d8f02820b8eda8c752278bbafa7aafa6e3041dd1a84f5e81d98590",
+    "set": {
+      "question": "Which quantity can a force meter measure?",
+      "option_a": "Mass in kilograms",
+      "option_b": "Temperature in degrees Celsius",
+      "option_c": "Weight in newtons",
+      "option_d": "Work in joules",
+      "explanation": "Weight is a force measured in newtons, so it can be measured with a force meter."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system"
+    ]
+  },
+  {
+    "id": 36948801,
+    "before": "49f6f907926e6eccff72eb0b24226a9afe7e40358e17ba77ead6bba52dc735c0",
+    "after": "c2c27b1c2a3726385ea5270d771c72fa64aae8db54011c78d7bcdbe07f3d13cd",
+    "set": {
+      "question": "Which is a first-class lever when used in the way described?",
+      "option_a": "A bottle opener with the cap between the pivot and effort",
+      "option_b": "A bar with the pivot between the effort and load",
+      "option_c": "A wheelbarrow with the load between the wheel and effort",
+      "option_d": "A fishing rod where effort is applied between the pivot and load",
+      "answer_index": 1,
+      "explanation": "In a first-class lever, the pivot lies between the effort and the load."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
+    ]
+  },
+  {
+    "id": 36948802,
+    "before": "67d27a0a1f25d13ab142e46a1aa20ec8cbbc8a52a1c4eaca51babe0554ee1d22",
+    "after": "6a6360f340740b783017be64ce06d524f8a7f76744961cae58ee340959c058f6",
+    "set": {
+      "question": "What is one health risk of drinking a canned beverage that has spoiled?",
+      "option_a": "Food poisoning",
+      "option_b": "Hearing loss",
+      "option_c": "Suffocation from lack of air",
+      "option_d": "Poor blood circulation caused by the can’s colour",
+      "answer_index": 0,
+      "explanation": "A spoiled beverage may contain harmful microorganisms or their products, which can cause foodborne illness."
+    },
+    "reason": [
+      "repair-confirmed-jhs-science-import-key-or-explanation-defect"
+    ],
+    "sources": [
+      "https://www.cdc.gov/food-safety/prevention/index.html"
+    ]
+  },
+  {
+    "id": 451,
+    "before": "6b8e363d163ad410773820feaaa73ff51019adf0caf1219419ea8ef0f1eafc58",
+    "after": "70c250ea30909bc8740dc76db58a0b69c454b5782464876925cb46da7d7a67e8",
+    "set": {
+      "question": "Which of these is a flightless bird?",
+      "option_a": "Penguin",
+      "option_b": "Sparrow",
+      "option_c": "Eagle",
+      "option_d": "Swallow",
+      "explanation": "A penguin is a bird, but its wings are adapted for swimming rather than for flight."
+    },
+    "reason": [
+      "primary-science-clear-complete-accuracy-repair"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/29-5-birds"
+    ]
+  },
+  {
+    "id": 486,
+    "before": "548124e0f4805ba7526fbae792707e4408798c154ce9ed233ef0a9c26aa8ec08",
+    "after": "85718a8f328e891560e10356690ac2dccb2afc11e7476f8ef07ed08dd21d9727",
+    "set": {
+      "question": "Which simple machine lets you roll a load up a fixed sloping surface?",
+      "explanation": "The slope is an inclined plane. For a given height, a gentler, longer slope can require less force when friction is small."
+    },
+    "reason": [
+      "primary-science-clear-complete-accuracy-repair"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
+    ]
+  },
+  {
+    "id": 36945163,
+    "before": "85d03c2ac2fa56f86592f9683e3652c315dd44df430b777c4db92cc3f06c56ec",
+    "after": "5b3dd7bb02e65e78acc16e51eb8e4adcbf4cc73814808847f78390dc6b7662d7",
+    "set": {
+      "question": "A ball falls through the air. If air resistance is negligible, which energy change occurs as the ball speeds up?",
+      "option_a": "Gravitational potential energy changes to kinetic energy",
+      "option_b": "Kinetic energy changes to gravitational potential energy",
+      "option_c": "Thermal energy changes to light energy",
+      "option_d": "Chemical energy changes to electrical energy",
+      "explanation": "As the ball falls its height decreases and its speed increases, so gravitational potential energy decreases and kinetic energy increases."
+    },
+    "reason": [
+      "primary-science-clear-complete-accuracy-repair"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 36945165,
+    "before": "d35125d75440b5def699afc9127d4761e93e08237a5d3ae3f2ca6f4de40bf98d",
+    "after": "b3984fb3035e158e495e234984f9c136d55d86b58de56b1a449184fb5c526fc9",
+    "set": {
+      "question": "Two plants of the same kind receive the same amounts of water. What difference could explain why one grows more than the other?",
+      "option_a": "They receive different amounts of sunlight",
+      "option_b": "They are grown in the same soil",
+      "option_c": "They are kept at the same temperature",
+      "option_d": "They receive the same amount of water",
+      "explanation": "Plants need light for photosynthesis. Different exposure to sunlight can affect growth even when water and other conditions are similar."
+    },
+    "reason": [
+      "primary-science-clear-complete-accuracy-repair"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"
+    ]
+  },
+  {
+    "id": 36945168,
+    "before": "5e6e563b34d4abcaa5ebe39248e58cdd649a13dc4a1ad8609122681f18f388f9",
+    "after": "02c46993d7d4ec61bcb0a3cc1f47fc788b9210123d84704ff1ca4fb94748837f",
+    "set": {
+      "question": "A student changes how many hours of light seedlings get each day. What result should the student record to compare seedling growth?",
+      "option_a": "How much each seedling’s height changes",
+      "option_b": "How many hours of light were supplied",
+      "option_c": "How many pots were used",
+      "option_d": "When the classroom door was opened",
+      "explanation": "The hours of light are the condition the student changes. The change in seedling height is a measurable result that helps compare growth."
+    },
+    "reason": [
+      "primary-science-clear-complete-accuracy-repair"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"
+    ]
+  },
+  {
+    "id": 17,
+    "before": "b2f00feb67a0b1c31fbe03a6ef78afa5886575831bd38877b425264183a90421",
+    "after": "bd9c93e40a0f7b0088189032bd53df738e82d960a441dc3933ec98f34b39401d",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Heat and Changes of State",
+      "sub_topic": "Evaporation of Water",
+      "difficulty": "Easy",
+      "strand": "Forces and Energy",
+      "explanation": "Evaporation is when liquid water changes into water vapour at its surface. Warmth can speed it up."
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=32",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 22,
+    "before": "cf336932275b533452b6a006cac0b59f3b141c45eb330975df3f1e3571f21d29",
+    "after": "37acece2b292b57640dc0f9ed122ae3d24d2fe5ef6c314772b71cbab079cf001",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Human Health",
+      "sub_topic": "Dental Hygiene"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=35",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 26,
+    "before": "cba488f263581cd9bf3be3cf8d39c37a7d919e6d4f7a2ebd2d9cb1b68097146d",
+    "after": "0e9eaf99e0591e6af71d69b0620e2979f956002441f4f661fc861eeffdc324bb",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Waste Management",
+      "sub_topic": "Safe Disposal of Litter"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=35",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 224,
+    "before": "20fb2f5cae0a3b63c043a50466645dc64998caa64fe0ca65fe053dc2a8cf49fc",
+    "after": "6754229da36b4726897db3993836c154a5a2231ba954327cb4fa46a49bca2a9c",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Human Health",
+      "sub_topic": "Handwashing Before Eating"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=35",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 34273186,
+    "before": "4e253c23e66717276c7844610ad4eb6999c9fa629125648c5af853f472006c6f",
+    "after": "64a5c4269576d5db8a4fee749ec88819748c03553034b2f3c52cadf8a94e3093",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "The Solar System",
+      "sub_topic": "The Sun as a Star",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=30",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 36948856,
+    "before": "ce9ff68eec5663b50404f57e4556476cb1b24997f841725fce0c8f5af336928e",
+    "after": "e9c7e8eaadfc4493a9f442bf299bee0089b8a10994e95097d6e3988c6bf1f854",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Plant Parts and Functions",
+      "sub_topic": "Stem Support and Water Transport"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=29",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 54,
+    "before": "810ded3720d07875c7ffec5214c80ca27727244390aaccd56243c75ff86435d3",
+    "after": "92e5337be0bd55f8bb54f515fbe849ae88e2c45e62b1874ef8f4f8b16feee511",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "The Water Cycle",
+      "sub_topic": "Condensation and Clouds",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=43",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 251,
+    "before": "02d6c67a47369d9ab470f297347c77a05e2c1879660e10911cc270485d3a2a84",
+    "after": "9d71f609ac9a16a9b7448535079e6a5e5c9d8a880e2fb0f3a0ad717122a5e9a4",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Materials",
+      "sub_topic": "Melting as a Change of State"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=40",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 255,
+    "before": "fc71192195d0f6dad7f45d7ef3d4c8906eda280a36b08434d0bf639297d5bfae",
+    "after": "6992b9b109ecc8cc8b0eb01086e492ad6601c87c2bf10f7678ee13f2225143e5",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Force and Motion",
+      "sub_topic": "Friction and Heating",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=50",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 260,
+    "before": "1d38a61329b282e831c7b58acf5043da5d7112016be75bde45326f29029f6376",
+    "after": "eb606642423a2defe758a684bc81bc777e8a0e3998dbac4525ba76cec732db61",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Plant Parts and Functions",
+      "sub_topic": "Root Uptake of Water and Nutrients"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=44",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 14026816,
+    "before": "96056eecc2370c5e6bdb8407fd44a4e327d270f6d20fb12654ae6cab276d68df",
+    "after": "29d62a732fea45f0ccdc3c237e149a67892c679c617505124e35e89bcae34dfe",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Human Body Systems",
+      "sub_topic": "Gas Exchange in the Lungs",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=45",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 34213149,
+    "before": "adfd46aee79dd3dc0fcf306326cff6b8a3111b7b7f72f8ad4ce9f2faffb236e6",
+    "after": "69d624791b7bee2b440a6ce6028bafc98151c412ba56b28e9e202169ef63f23e",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "The Solar System",
+      "sub_topic": "Number of Planets",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=45",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 34273696,
+    "before": "1702440e7c5506117960d818874aa1b714f42ca95a59824f3ddc8e08d92246ad",
+    "after": "66b650b73d0e63865d2859cf5eb2086e8f04edb4472e30c67d6bbc27fc443980",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "The Solar System",
+      "sub_topic": "The Sun as a Star",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=45",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 34490402,
+    "before": "552e41c282ac0222167c5bd17cfe1fdd27b22e38bd48025c029051d648e5abde",
+    "after": "70583f7f4e4ceefc7c7384651ea492a08b42fc50de77754820bec35722a0e5cd",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Living and Nonliving Things",
+      "sub_topic": "Recognising Nonliving Objects",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=39",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 36614539,
+    "before": "1488e28904089257e7303781337ff3bd519d9884da5c73cb22037956075b9b8d",
+    "after": "6cc34d6d896577ac96551c35acff0c55957d41058c054804cba99ae2e7dfdee0",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Human Body Systems",
+      "sub_topic": "Oxygen Intake in Breathing",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=45",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 36948886,
+    "before": "b7141a8752656ce32bcdf7b2ef3afe42821021f00c8dfd03db354cab00bdab01",
+    "after": "891455c749b78f626cbd1c4c9108ce72d11873bd36e26777d4a8524f3c15c1f1",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Plant Growth",
+      "sub_topic": "Water and Seed Germination",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=44",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 36948888,
+    "before": "aa5f82371be61db4f8c8736d70ca2b66b0b7d22ee7e3690d963095d24f9d8bf1",
+    "after": "498b9052932d24ecc0c26009860dc7f0b96173599e8659e112b89b3c8c97119b",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "The Water Cycle",
+      "sub_topic": "Cooling and Condensation",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=43",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 284,
+    "before": "61703094307dc00f089b6ab53b6c55857882903345f01f70a6993722ec6a9eaf",
+    "after": "3565f1f061af709a7c2f08431046e4d0aad38c54db5c7a4a08f1a9b38e40e43b",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Measurement of Energy and Temperature",
+      "sub_topic": "What a Thermometer Measures",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=62",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 414,
+    "before": "e75ca3251790d5f815057dcc5b6e782b21d98565caea3c18575e3b6314f7853d",
+    "after": "5b69f03d0235fe7cb3fa1ed4362cb665d146f2de56572c47cc585191f4880d40",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Ecosystems",
+      "sub_topic": "Meaning of a Food Chain",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=61",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 432,
+    "before": "11b8dab171a629629979502b9ee8e3ef57cd27ffccf6f904bb564eea10c5876b",
+    "after": "5d7dac54d5dcab28a69a8dc3ccd30c5aa37afdd9c64c95f2919de85c251752ec",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "The Solar System",
+      "sub_topic": "Number of Planets",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=60",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 582,
+    "before": "9bb6b25279f04b1030b23c968b70eb50655bdbd3c46371ed29d47511d596787f",
+    "after": "95e3e0b738bca997ffc4a1c66e3f3b99336536a9bdd51e923a9a2d1be1c52f1d",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Plant Growth",
+      "sub_topic": "Light as a Requirement for Plant Growth",
+      "difficulty": "Medium",
+      "strand": "Cycles",
+      "question": "Two bean seedlings have the same soil, water and air. One receives daylight; the other is kept dark. What requirement is missing for the second seedling?",
+      "option_a": "Light",
+      "option_b": "Water",
+      "option_c": "Air",
+      "option_d": "Soil",
+      "explanation": "The second seedling has the same soil, water and air, but it lacks light. A green seedling needs light to make sugars."
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=59",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 4787211,
+    "before": "89f6e138a37b3ca06f499f796ee1705a46d6d47edae1cfc1e8999629dd7815bf",
+    "after": "ae08bed971d01a100ea709f62388e960778f16398d81c153f9cba6f825611f3c",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Renewable Energy",
+      "sub_topic": "Sources of Renewable Energy",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=62",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 34279859,
+    "before": "d507eac9a2e2ed4183ded969db825eeffd8d48d12ecf8165c73f4cf9f42d8e64",
+    "after": "0d0dcf9887bccd4c81cf51e8811d67fa91e554b14be072fe176ca1e2faf22a5d",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "The Solar System",
+      "sub_topic": "The Sun as a Star"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=60",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 36719197,
+    "before": "60284471795d2d36a72b9971b831c236e6c7620135021a47ac4d30cdc14fc32c",
+    "after": "86e6fa8761f9f3bda1fa6db05c8817990ee4b17fade4dc5c61d056a0b73811f9",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Energy Resources",
+      "sub_topic": "Recognising Non-Renewable Energy",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=62",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 36948916,
+    "before": "b93b391279cc3d45bd58c918c2d78e7a6a751a648a7c1e7002947733bb2d4118",
+    "after": "8d732d87dc06eea15b5e40828287bba6043e7e05e100e57f0d30c9e6c421fb97",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Force and Motion",
+      "sub_topic": "Levers in Everyday Tools",
+      "strand": "Forces and Energy",
+      "explanation": "A bottle opener acts as a lever. It pivots where it contacts the cap while lifting the cap."
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=65",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 36948917,
+    "before": "3d791af28f5b4e961d3265cf0a6230b2f45187ce032936dc446651c386d8e498",
+    "after": "6bcaf0c5d311d824d71586c5ed6d5e53a43f924861a62d132790cfebcc551348",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Electric Circuits",
+      "sub_topic": "Electrical Conductors and Insulators"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=63",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 36948918,
+    "before": "554a3f26a2eaa60ff7ba03e7afbdad0fe508c4d497eca98158da79608ef86393",
+    "after": "574369904822ce5b567fd45f91f77e6445b88c8300a4c5499ccd3a530231a5c8",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Electric Circuits",
+      "sub_topic": "A Complete Circuit Through a Bulb",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=63",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 36948921,
+    "before": "941b26edf5cacd9f00f88c8893a0d0d380527a5fc28558ad6cb0100f763556af",
+    "after": "c9e1cb998405060980744d2fa87df82cd964ee5616beccb80e7eaaf8101fb301",
+    "reason": [
+      "exact-primary-science-coverage-metadata"
+    ],
+    "set": {
+      "topic": "Ecosystems",
+      "sub_topic": "Predators and Prey Population Changes"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=61",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/GENERAL-SCIENCE-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 222,
+    "before": "af85490a0ebf9405af46692598326ac73f67fd946f8adcddfea30478a96f480a",
+    "after": "fe3ab956833b2cc756f49fed2e6e60874844660e88c56337c577e4be5c16c19c",
+    "set": {
+      "question": "Which object normally returns to its original shape after a small stretch?",
+      "explanation": "A rubber band behaves elastically for a small stretch. It returns to its original shape when the pulling force is removed.",
+      "topic": "Force and Motion",
+      "sub_topic": "Elastic change of shape",
+      "strand": "Forces and Energy",
+      "difficulty": "Easy",
+      "answer_index": 0,
+      "option_a": "A rubber band",
+      "option_b": "A dry twig that breaks",
+      "option_c": "A lump of modelling clay",
+      "option_d": "A sheet of foil stretched until it stays longer"
+    },
+    "reason": [
+      "same-grade-b4-new-payload-for-held-source"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=34"
+    ],
+    "indicator": "B4.4.3.1.1"
+  },
+  {
+    "id": 404,
+    "before": "e56e166e582408c2425edb707265942f851782d577ecabb9c584501b4600c6d1",
+    "after": "41c6e86cb79400f159e2ffa661895b5aa8e7ab92d35da6fb1fce934061ea61dd",
+    "set": {
+      "question": "Which part of a typical green plant takes in light so the plant can make sugars?",
+      "explanation": "The leaves spread out to capture light. Green leaves use light energy to make sugars.",
+      "topic": "Plant Parts and Functions",
+      "sub_topic": "Leaves and light",
+      "strand": "Cycles",
+      "difficulty": "Easy",
+      "answer_index": 1,
+      "option_a": "The roots",
+      "option_b": "The leaves",
+      "option_c": "The flowers",
+      "option_d": "The dry seed coat"
+    },
+    "reason": [
+      "same-grade-b4-new-payload-for-held-source"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=29"
+    ],
+    "indicator": "B4.2.2.1.1"
+  },
+  {
+    "id": 490,
+    "before": "b9a9c23273cae08dbfa248fcbe73c4a2b7b2b6a2c52a6e25191207bd7333ba1a",
+    "after": "68246e61f1e2b1f34b5013480b0bfbd69ba80e408cb2281a468b46b69c504a8c",
+    "set": {
+      "question": "Which part of a pond ecosystem is nonliving?",
+      "explanation": "Water is not a living organism. It is part of the environment the pond organisms depend on.",
+      "topic": "Ecosystems",
+      "sub_topic": "Living and nonliving pond components",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "answer_index": 3,
+      "option_a": "A frog",
+      "option_b": "An aquatic plant",
+      "option_c": "A snail",
+      "option_d": "The pond water"
+    },
+    "reason": [
+      "same-grade-b4-new-payload-for-held-source"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=31"
+    ],
+    "indicator": "B4.3.3.1.1"
+  },
+  {
+    "id": 34382127,
+    "before": "42005a278db8ad5622371ded6b2ebca71d1cf0a33e71d1fd19fe1516a040e2ad",
+    "after": "df51b14ace650209951a8d800f4cae59e14171889558029ce52cf6715bbf6533",
+    "set": {
+      "question": "Which part provides electrical energy in a simple battery-powered circuit?",
+      "explanation": "The dry cell supplies electrical energy. A wire carries current in a complete circuit; it is not the energy source.",
+      "topic": "Electric Circuits",
+      "sub_topic": "Identifying the dry cell",
+      "strand": "Forces and Energy",
+      "difficulty": "Easy",
+      "answer_index": 2,
+      "option_a": "The connecting wire",
+      "option_b": "The open switch",
+      "option_c": "The dry cell",
+      "option_d": "The lamp holder"
+    },
+    "reason": [
+      "same-grade-b4-new-payload-for-held-source"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=33"
+    ],
+    "indicator": "B4.4.2.2.1"
+  },
+  {
+    "id": 127,
+    "before": "e6745eb4a31cd2640a2e08631d8c08dcbd98109f1e06b5dd18a4282d71a48516",
+    "after": "57df1f575339d8fe057f2d06979936d64c44a1704f923f22d25dc5551665ae37",
+    "set": {
+      "topic": "EARTH SCIENCE",
+      "sub_topic": "Water cycle: Condensation",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=44",
+      "https://www.usgs.gov/glossary/glossary-water-cycle-terms"
+    ]
+  },
+  {
+    "id": 317,
+    "before": "bc1fca98faaf54df5fb52d3074d2cbfd35c734772f68ec5001a3d491e90d81d7",
+    "after": "2b0357b1ae7486b3aba1e27d259aff8a166d995165b6456eae368f6d75b2fd18",
+    "set": {
+      "sub_topic": "Nucleus and control of cell activities",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=42",
+      "https://www.genome.gov/genetics-glossary/Nucleus"
+    ]
+  },
+  {
+    "id": 594,
+    "before": "f9a719ae1bdc7457c4a17b72f7acacf2fc33e18ce1622167d7d337be7f8b17c4",
+    "after": "129e2e951c107e9518c504a7c941e0bb918f77d4172cb092582e7dfe2553b2b6",
+    "set": {
+      "sub_topic": "Heat transfer: Conduction in metals",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=65"
+    ]
+  },
+  {
+    "id": 34169649,
+    "before": "3218dbb8c35f886fb9141df77861015435dd098ae06f5d69e437459a8cce9b04",
+    "after": "06b42c0d9b6537460722ba16709c392271396b9b944d2261857588afa685659b",
+    "set": {
+      "sub_topic": "Inner Planets: Mars"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=56",
+      "https://science.nasa.gov/mars/facts/"
+    ]
+  },
+  {
+    "id": 34955321,
+    "before": "e50569672b26d0ea2cf65805d759c4019931648c969b6b0c60d83291cb45dd2c",
+    "after": "7372220745fb755803cc8d74658b33fa4baeed41031bd0200b247e2c2d252c1a",
+    "set": {
+      "sub_topic": "Ribosomes and protein synthesis"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=42",
+      "https://www.genome.gov/genetics-glossary/Ribosome"
+    ]
+  },
+  {
+    "id": 35159507,
+    "before": "444303531b5f06e254e45f858e025a93c13feb5a0b54f74bf37c19c2e8d389c2",
+    "after": "3e4a52a33b5bbd92ccb8f110567348e749e05595b2e2b35818dfb8e0a2a4456d",
+    "set": {
+      "sub_topic": "Digestion in the small intestine"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=54",
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+    ]
+  },
+  {
+    "id": 36948472,
+    "before": "bc42fb7115d825dd014f8143c7f202bd02d502cc93c6ae9a1d8a301e03f6489d",
+    "after": "5cc4f47b83d5084a9aa2dbd86ce1a0286876a3b1b1e5134cc4d4e3e16f56bd5a",
+    "set": {
+      "topic": "EARTH SCIENCE",
+      "sub_topic": "Water cycle: Transpiration"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=44",
+      "https://www.usgs.gov/water-science-school/science/evapotranspiration-and-water-cycle?qt-science_center_objects=0"
+    ]
+  },
+  {
+    "id": 36948588,
+    "before": "491a1c1780fe1226995bafd5844b7110a21b4631ebb89d5ee367960ef815c8d5",
+    "after": "5d4caae4b7ccf8675b9e86660768bd56fe8a05a262a38e53fafce57e65d41ee4",
+    "set": {
+      "sub_topic": "Magnetic separation of solid mixtures",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=75"
+    ]
+  },
+  {
+    "id": 36948950,
+    "before": "370b0fefe4b8efa246cdd03aa0865e1a06af5401cb56c09f8c5eb909edfad71d",
+    "after": "ff1867eae53513ec2a7c0faa1d2df2f9aa1ecc6d52ca5b7ef448e72a654a93cf",
+    "set": {
+      "sub_topic": "Wind turbine energy transformations"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=70",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=67",
+      "https://www.energy.gov/cmei/systems/how-do-wind-turbines-work"
+    ]
+  },
+  {
+    "id": 527,
+    "before": "31e6b7913edb45049966373e46561ba8a47353ec7e27cd50d00db7b4e9fb9538",
+    "after": "6ab5046751c0899f23077c2623088ec7dbe16e9bfbfb87428753d8d9b5f2e9e0",
+    "set": {
+      "sub_topic": "Atomic structure: Atomic and mass numbers",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=91",
+      "https://physics.nist.gov/PhysRefData/Handbook/Tables/carbontable1.htm"
+    ]
+  },
+  {
+    "id": 4161483,
+    "before": "d30d4c72fde71c83805d38c1d07ad1d0228702dbaa42296eac22756f09300329",
+    "after": "da59b8371d3886841bf2c8b5ef9b76cd01eb1eb8453705fff2581253589cc2a2",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=119",
+      "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf#page=178"
+    ]
+  },
+  {
+    "id": 7619131,
+    "before": "a4d2db027879d2b6a4636992a960488eab2f1eb2b1640ec974e4a6b5c1912dde",
+    "after": "ebcc4136745fdfe93412f969b291aed5579e109de9173d6bc647be5fc0e9346c",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=100"
+    ]
+  },
+  {
+    "id": 34176090,
+    "before": "dcae8dd22f64a0ae4764e0a6416e1c84fdbe475ff6b9e3c82e1ac308e2d0f44b",
+    "after": "f4e9c5336c4556dc5b1d20762f9a83ad7dae3fb8b877e2ddffe7d9ef92b2c54f",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=103",
+      "https://science.nasa.gov/jupiter/jupiter-facts/"
+    ]
+  },
+  {
+    "id": 34848807,
+    "before": "5439d3f8a7a81fde868875891f044b0f0138b358bc2f7489aba33fee8697cd97",
+    "after": "c7e694c355720b69605b6fcb738c254d61e398faaf4e2bba010fba9bfc6a32d9",
+    "set": {
+      "sub_topic": "Outer Planets: Jupiter’s Great Red Spot",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=103",
+      "https://science.nasa.gov/jupiter/jupiter-facts/"
+    ]
+  },
+  {
+    "id": 36824675,
+    "before": "649d87a38c5ab8c7875127dc065a4b01094aff298ac29a74a52d054889cc9a5b",
+    "after": "342f8b8f40eeaa68860a6c48c43255d9ab1aee27c0103c11fdb2c5b7f1c6aa77",
+    "set": {
+      "sub_topic": "Igneous rocks and formation from magma",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=122",
+      "https://www.usgs.gov/faqs/what-are-igneous-rocks"
+    ]
+  },
+  {
+    "id": 196973,
+    "before": "c8178b34ca9fb583de8db1626010030c1d9029622888f0180dd2129c5e544d8a",
+    "after": "35810e71ebc4a621090be2b61a83df5c9aeef96c62ec9dbd1cf935874b952ce7",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=159"
+    ]
+  },
+  {
+    "id": 3818316,
+    "before": "b259cd38b2a52b65cd9ad246074f2df5f87f10ec8d6db3b7b575250d8f0b931b",
+    "after": "479931ecfa564f8e8b8125e554577de657cd53396e76d1a41a06907fbd04990b",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=157",
+      "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf#page=178"
+    ]
+  },
+  {
+    "id": 13301755,
+    "before": "ad9f9ebe44c290497f8977595d19bcebecf9d9cdcfd5eed21cf7a7f7201b997b",
+    "after": "dcdbbbf8831b43eb46b342bb6add6bc599a599ce0c2cee74917930bdc77f5576",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=139",
+      "https://www.nhlbi.nih.gov/health/heart"
+    ]
+  },
+  {
+    "id": 34340854,
+    "before": "4075f3b68ebb51fb5d83d07980a73403b6902b1ecf976fc4c4686caa54df2c89",
+    "after": "41561e32a42723c563f20ee4f9050d7130c637140e00fd682f3336fe858cf85c",
+    "set": {
+      "sub_topic": "Electrical-to-sound energy in a speaker",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=76"
+    ]
+  },
+  {
+    "id": 36949009,
+    "before": "3b2342991a28339812d99b3faa902c03072bc7c0810ec86d413a7a63e4f43721",
+    "after": "41c2449fb6b17355920b4114928f26f5669703d61be91f5f4319e1956531982c",
+    "set": {
+      "sub_topic": "Alveolar gas exchange: oxygen and carbon dioxide"
+    },
+    "reason": [
+      "jhs-science-exact-cover-gap-metadata-only"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=139",
+      "https://www.nhlbi.nih.gov/health/lungs/respiratory-system"
+    ]
+  },
+  {
+    "id": 34335073,
+    "before": "efff55a091acc6616d1d65f96bc94422cf75eaf9e966ed3ecd016d79a1a5ce01",
+    "after": "6de98abd350bb47ede8355171280829ea0ee02a554912573a2cc2d14d7306bd4",
+    "set": {
+      "sub_topic": "Photosynthesis: Light energy stored as chemical energy",
+      "difficulty": "Easy",
+      "explanation": "Plants use light energy to make sugars from carbon dioxide and water. The sugars store chemical energy."
+    },
+    "reason": [
+      "jhs-science-proven-content-repair-exact-coverage"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=94",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=104",
+      "https://www.energy.gov/documents/theharnessedatomteacherseditionweb26feb2016pdf#page=27",
+      "https://www.energy.gov/science/bes/articles/growth-and-repair-carbon-dioxide-air"
+    ]
+  },
+  {
+    "id": 34315771,
+    "before": "8bd92ecb956dfc86583d88cfeb686c7c8e89b01e698fb4c4639448734f64a758",
+    "after": "9a5537b70a973659d45836ebd42d86f6b959c11c2e3f294755f4a32c401594c4",
+    "set": {
+      "sub_topic": "Engine energy transformations and useful output",
+      "difficulty": "Medium",
+      "question": "Which useful energy change helps a petrol-powered car start moving?",
+      "explanation": "The engine burns petrol. Expanding gases push pistons, transferring some of the fuel’s chemical energy to the motion of the car. Some energy is released as heat."
+    },
+    "reason": [
+      "jhs-science-proven-content-repair-exact-coverage"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics",
+      "https://www.energy.gov/documents/doe-hdbk-1122-2009-cn1-tocpart4pdf#page=93"
+    ]
+  },
+  {
+    "id": 2497426,
+    "before": "07459b05f08160dbfc90833c1149273aba60e67d591ef0abdc9f264962c774b8",
+    "after": "e5f277311e383af304fe3fd09bceb66aa44cce09ef235d7eeb7ea33022cddcfa",
+    "set": {
+      "sub_topic": "Seedbed preparation for directly sown crops",
+      "difficulty": "Easy",
+      "question": "Before sowing carrot seeds directly in a seedbed, which step prepares the bed for planting?",
+      "option_a": "Loosen the soil and remove large clods.",
+      "explanation": "Carrots grow best in loose, well-drained soil. Breaking up large clods prepares the seedbed before sowing."
+    },
+    "reason": [
+      "jhs-science-proven-content-repair-exact-coverage"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=97",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=97",
+      "https://extension.umd.edu/resource/growing-carrots-home-garden",
+      "https://web.extension.illinois.edu/hortanswers/plantdetail.cfm?PlantID=665&PlantTypeID=9"
+    ]
+  },
+  {
+    "id": 10586779,
+    "before": "1e82404ec4ae9b56995fddde77ee62a25c517bfe6580d38b0b99f393bfc522ea",
+    "after": "7a1be04c46d1783c37e5bf884304dfea5acc9c7d050ed3e8df3fe7fb9578324d",
+    "set": {
+      "sub_topic": "Food poisoning prevention: Handwashing before food preparation",
+      "difficulty": "Easy",
+      "question": "Before preparing a meal, which action reduces the chance of food poisoning from germs on your hands?",
+      "option_a": "Wash your hands with soap and clean water.",
+      "option_b": "Wipe your hands on your apron.",
+      "option_c": "Rinse your hands only after you finish cooking.",
+      "option_d": "Wear the same gloves you used to handle rubbish.",
+      "explanation": "Washing your hands with soap and clean water before preparing food helps stop germs on your hands from getting into the food."
+    },
+    "reason": [
+      "jhs-science-proven-content-repair-exact-coverage"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=117",
+      "https://www.cdc.gov/food-safety/prevention/index.html"
+    ]
+  },
+  {
+    "id": 2018012,
+    "before": "bbebc62fd11e34b750659992e3aec0382b65d34b37dd79f5446b5fe4862aec47",
+    "after": "c9208c8fdba52bca99c67903d662c9bbdc7a5d66407e6e56f1ce60ca614fb934",
+    "set": {
+      "sub_topic": "Conservation of mechanical energy in an ideal pendulum",
+      "difficulty": "Medium",
+      "question": "A pendulum swings with negligible air resistance and friction. Which quantity stays the same throughout the swing?",
+      "option_a": "The sum of its kinetic and gravitational potential energies.",
+      "option_b": "Its kinetic energy alone.",
+      "option_c": "Its gravitational potential energy alone.",
+      "option_d": "Its speed.",
+      "explanation": "As the pendulum swings, kinetic and gravitational potential energy change into each other. With negligible energy losses, their sum stays the same."
+    },
+    "reason": [
+      "jhs-science-proven-content-repair-exact-coverage"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=147",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/LM-Physics-book-3LVersion-.pdf#page=388"
+    ]
+  },
+  {
+    "id": 167,
+    "before": "e4cb4d88c92ddd0ec79ec60d39ad261bfab3b1d83390b68ad22d899c5f857629",
+    "after": "f4cd2c2605e8b9f79db0e39e724d05f22f7d85c7d57c21165b6bb9e1ca0024a7",
+    "set": {
+      "sub_topic": "Rational versus irrational numbers",
+      "difficulty": "Easy",
+      "explanation": "A rational number is a quotient of two integers with a nonzero denominator. Here 1 and 2 are integers and 2 is nonzero, so 1/2 is rational."
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=201",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 178,
+    "before": "04dfdcaa3de6ab1575286511fcbabe00fa064008eaf3e910e9897a48caed39a4",
+    "after": "cff80cc2d374ada6bd371d1749a98de80e99c5eee6b3272e32aba701863265ac",
+    "set": {
+      "topic": "Ratios and Proportion",
+      "sub_topic": "Successive percentage discount and tax"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=205",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 631,
+    "before": "49ed91b0e3205fe707b6332aafa1652b4b20011e08157ddb3d705130ee3e8e3e",
+    "after": "8add9a6c0d0d45e951fff4aecf4b80b66cdf1cb204e52ca545a5f11fa5eb4d35",
+    "set": {
+      "sub_topic": "Solving simultaneous linear equations",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=212",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948996,
+    "before": "a04b5c0865e0d451c6019e8dd5be7739655c66854c344c7ccadce32d58ba7795",
+    "after": "87d06e84d25832aea4549a5e42d220f4a6db85b80a68b62b84e7f6413f93a186",
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Solving simultaneous linear equations",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=212",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36948997,
+    "before": "8c9b4e9d419b3e0ce24f725527927242a5e964da9581342149bd456675a8a123",
+    "after": "6002a08dc1ee6402d2561b877212389ec0e620c154cd8248c243490a797ecbb3",
+    "set": {
+      "topic": "Algebraic Expressions",
+      "sub_topic": "Factoring out a common monomial",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=216",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36949002,
+    "before": "c54481426f5b545db3a7b8aa6df49414583bf39379f8022cb75979e3899a73e9",
+    "after": "27ca03fea1ce58d2306a2a355719ef7f470b25a971e49866594ba7480a866345",
+    "set": {
+      "topic": "Data",
+      "sub_topic": "Range of ungrouped data",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=247",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36949004,
+    "before": "73a0714a4e3a9b09a3ad2274f42564d6f1c28e9d1e4a732dc0f3f7b7359fb8a3",
+    "after": "809afb0541649dfc8e62b1bb3d2e07eac3ece404d177dd71b800f7f8b5428ca0",
+    "set": {
+      "topic": "Ratios and Proportion",
+      "sub_topic": "Scaling a mix then finding a fractional share"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=205",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36949005,
+    "before": "10b01a2fa91b61b297b89a0b9cd392682ee1b8e173591c9cb5f592b4bdbf105c",
+    "after": "38e0d7299d21e23af6a1f7c25b716f3161a368642393b9e3f4876719a02bab43",
+    "set": {
+      "topic": "Variables and Equations",
+      "sub_topic": "Rearranging and substituting in a formula",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=213",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944293,
+    "before": "161cf3693d1ff4127282edfcbe16c3a801f2f571f755cc8c3aa55672c12180bd",
+    "after": "0bf9512af9f79491624e3c4bf3ddf637a96aa9b3a5dd0a9eb7a12e7644e391cb",
+    "set": {
+      "sub_topic": "Compound-angle identities",
+      "difficulty": "Medium",
+      "explanation": "Apply the angle-sum and angle-difference identities to 45° + 30° and 45° − 30°. The sine values are (√6 + √2)/4 and (√6 − √2)/4. Their product is (6 − 2)/16 = 1/4."
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=367",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944938,
+    "before": "71a285104e415fd43db9c103c5707d7b4604ea484c0ab3384d22420ee8fd069b",
+    "after": "6e5b02aff9bdd7a7841cf16a26117e062277cd3c64ebce93b1fac431d866a7e6",
+    "set": {
+      "sub_topic": "Compound-angle identities",
+      "difficulty": "Medium",
+      "explanation": "Since 75° = 45° + 30°, sin 75° = sin 45° cos 30° + cos 45° sin 30° = (√6 + √2)/4."
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=367",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944939,
+    "before": "363b7e79e172d1b6f24464fe300b1d6c57780cf0095a2b84a5b2c8a4617085da",
+    "after": "1645d947fbef750e9698ecc749a0f8cffed832a497632b24b00fc61818cd5172",
+    "set": {
+      "sub_topic": "Derivative of secant using the reciprocal rule",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=382",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944940,
+    "before": "4ed297b760c56a90cd604611a9348253757c8e6eb878bc481cb71e401f15b6ba",
+    "after": "d7b70a73fe692f45291cc533a8add5c70407287c594d9318440f7ffb552f6024",
+    "set": {
+      "sub_topic": "Angle between two vectors",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=353",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944334,
+    "before": "e545b2da72e1399982e872a9a2e4c70ef4b3495cc06aba1fc8c4e99fa3b66f15",
+    "after": "a10ab7948a1b001655efb8fdc7a7c0f5b211fcd1c053773c8d4d8af53ff40979",
+    "set": {
+      "sub_topic": "Finding an angle using an inverse trigonometric ratio",
+      "difficulty": "Easy",
+      "question": "If θ is acute and tan θ = 1, what is θ?",
+      "explanation": "For acute angles, tangent is strictly increasing. Since tan 45° = 1, θ = 45°."
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=247",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944568,
+    "before": "74f0547bbc17dc62f41157ad8b4d35d75adbe3d29cf0696baac8cfd1a0374d57",
+    "after": "504ddf6a812a3af336e5e1d00fbbbab04c56415e87167614b5c5d0e77ea8e9a0",
+    "set": {
+      "sub_topic": "Simplifying a square-root surd"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=166",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944569,
+    "before": "5ab6a16a1ab94f638d53d2560ba110fff7fd9f30934dfdace4b526065228d626",
+    "after": "58a66cd80e4e5bff727aadd5163c67a3b5dac3b33e8bf25efd6a7e1166db1313",
+    "set": {
+      "sub_topic": "Adding like surds"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=166",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945007,
+    "before": "5f7ca187fc6853f6052928549de48a8295354d4c3a9b6c0697e35d52d1d3435e",
+    "after": "a526db857f6a84b0574cfa7f44533e1328285d5f2ee8914126a06a1d9d271f06",
+    "set": {
+      "sub_topic": "Solving simultaneous linear equations",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=196",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945008,
+    "before": "bbb9d376a09447ec5010782f2277c59b691fe91b06eaa5b1daa36ad9bc71f3b6",
+    "after": "329898a06b67dd17a6fa22e47f7443dfc0845a112f3c589596c4e754f0c53ecd",
+    "set": {
+      "sub_topic": "Properties of similar triangles",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=183",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945009,
+    "before": "e0f6aeec1352215d240f777c3e1ea116e0f7a4a21a9f7c63af089e61e7faff7c",
+    "after": "a3fb733bfa6db648ddae6b6d98815a252298d69044718f59b54dbb7d6627ef81",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=277",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944294,
+    "before": "4eddb535eb7146af36eb60fb1888703771ac2dae7da9af73725e06c08f413f95",
+    "after": "775e0e34fe28207708dfe32f14b58e2a4fceaa7e3580b0194f325b990510d30b",
+    "set": {
+      "sub_topic": "Exponential and trigonometric integrals",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=514",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944507,
+    "before": "eb5bb4f3b0c1162999cf15db49de7fd5c1c5936d15800a13726c46324b42d0d6",
+    "after": "d7c0cd744a5e273f1686858c697ae652c6c47860dc426342f1d77f2f8adb1d76",
+    "set": {
+      "sub_topic": "Conditional probability",
+      "difficulty": "Easy",
+      "question": "If P(B) > 0, what is the conditional probability P(A|B)?",
+      "explanation": "Within B, the outcomes also in A form A∩B. Divide P(A∩B) by P(B), which must be greater than zero."
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=558",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944512,
+    "before": "556b9c3a465723d6bfa63a322c95a9a8ecb41cce7c2dab2272c2b021001c9441",
+    "after": "95b8577f3b3a90cd0bf12c48ac373fa84e2d5ff8c9cfe636c4da226282cf0eb8",
+    "set": {
+      "sub_topic": "Least-squares linear regression",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=549",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944943,
+    "before": "4bb7a1b03c4569e6d7e72d02d2d91b70735bc3e5c68d5b481cdf845834ada2bd",
+    "after": "18518e76f0adc4fdf815f51e3caabad8c9e2f74779873d6e04e49997286a4b90",
+    "set": {
+      "sub_topic": "Exponential and trigonometric integrals"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=514",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945147,
+    "before": "a564ced7fdd23c1313cee24953702019f64d40126597554848db395805400695",
+    "after": "7241b05d15e6567c5b52dec2ab01af2bb19507d22f0e63c3dcaa72048c614aeb",
+    "set": {
+      "sub_topic": "Exponential and trigonometric integrals",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=514",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944352,
+    "before": "c819e1f83e9365de11c7b903f51753fc6a4697ab790fe0c76da0b1ee5d62dd1a",
+    "after": "d7f9724a765be01751e8ae8f046103e01285503539bdfb7a47022fbcffb3e27b",
+    "set": {
+      "topic": "Algebra",
+      "sub_topic": "Maximum and minimum values of quadratic functions",
+      "difficulty": "Medium",
+      "explanation": "Write f(x) = 9 − (x − 2)². The squared term is smallest at x = 2, so the parabola has its highest point at (2, 9). The maximum value is 9.",
+      "strand": "Algebraic Thinking"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=316",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944578,
+    "before": "abd8d43fe0abc06a8adcb109c7b18ed7453c407aac00b98dd8b63147e149e364",
+    "after": "de9b17969c67755a0a99e6449475a8ad037e341e1b080086b392e4995812eb08",
+    "set": {
+      "topic": "Algebra",
+      "sub_topic": "Maximum and minimum values of quadratic functions",
+      "difficulty": "Medium",
+      "explanation": "Write f(x) = (x − 3)² − 4. The squared term is smallest at x = 3, so the parabola has its lowest point at (3, −4). The minimum value is −4.",
+      "strand": "Algebraic Thinking"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=316",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944781,
+    "before": "b8fccefc2b3595b9e2d2da83c01b8de3f58e493b6a0c47383d04f0d0fb9498b6",
+    "after": "4ad76499f0824f4be7f4a4be8c4c1386ea1c7d69b83d2a14971139ae349134c0",
+    "set": {
+      "topic": "Algebra",
+      "sub_topic": "Maximum and minimum values of quadratic functions",
+      "difficulty": "Medium",
+      "strand": "Algebraic Thinking"
+    },
+    "reason": [
+      "math-exact-coverage-retag-repair"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=316",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945202,
+    "before": "dc18f199cee9785cfa3eb7919068eec682724c24a74c8ebaaf0fa5d8058d0180",
+    "after": "84acb2a19d164b669735317c30e6f680824c46bb82302d504f6d87e9923367ae",
+    "set": {
+      "question": "At a market, 2 pens and 1 notebook cost GH₵17. One pen and one notebook cost GH₵11. What does one pen cost?",
+      "explanation": "Subtract the second purchase total from the first. The notebooks cancel and one pen remains: GH₵17 − GH₵11 = GH₵6.",
+      "topic": "Variables and Equations",
+      "sub_topic": "Simultaneous linear equations",
+      "strand": "Algebra",
+      "difficulty": "Medium",
+      "option_a": "GH₵5",
+      "option_b": "GH₵8",
+      "option_c": "GH₵6",
+      "option_d": "GH₵11"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=212",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945206,
+    "before": "508e140f1dbb781a1ae78fba18a5d22aba3a134e01140410fb79e698a9fbb369",
+    "after": "9f5ec921870b451249c7a43d5812b3b2f9c62a834f7dbc8e103eb25ad476df24",
+    "set": {
+      "question": "A calculator costs GH₵200. Its price is reduced by 15%, then 5% tax is added to the discounted price. What is the final price?",
+      "explanation": "The discounted price is GH₵200 × 0.85 = GH₵170. The tax is 5% of GH₵170, or GH₵8.50. The final price is GH₵178.50.",
+      "topic": "Ratios and Proportion",
+      "sub_topic": "Discount then tax on the discounted price",
+      "strand": "Number",
+      "option_a": "GH₵170.00",
+      "option_b": "GH₵178.50",
+      "option_c": "GH₵180.00",
+      "option_d": "GH₵210.00"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=205",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945201,
+    "before": "b7fbd5095f4788b69877b6645703bb87d1b1a3998bc6fee0974a0938ff134883",
+    "after": "edd1d9e2c74cc908dc159aab5251b70d08c1499637d368c10cceca11f070270e",
+    "set": {
+      "question": "A cylinder has volume V = πr²h. Its volume is 144π cm³ and its radius is 3 cm. What is its height?",
+      "explanation": "Make h the subject: h = V/(πr²). Substitute to get h = 144π/(9π) = 16 cm.",
+      "topic": "Variables and Equations",
+      "sub_topic": "Changing the subject of a geometric formula",
+      "strand": "Algebra",
+      "option_a": "9 cm",
+      "option_b": "24 cm",
+      "option_c": "16 cm",
+      "option_d": "48 cm"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=213",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945208,
+    "before": "d794effdc8eb44fb3d936d873efeca21c16c068473f5d1b4ce7e8b8992719dca",
+    "after": "c474317eb586a436a98844ede831fef947688d6aa25d5a44ae4fb482426b6404",
+    "set": {
+      "question": "Class A recorded scores of 9, 13, 15 and 18. Class B recorded scores of 11, 12, 14 and 16. How much greater is the range for Class A?",
+      "explanation": "Class A’s range is 18 − 9 = 9 points and Class B’s is 16 − 11 = 5 points. The difference is 9 − 5 = 4 points.",
+      "topic": "Data",
+      "sub_topic": "Comparing ranges of ungrouped data",
+      "strand": "Handling Data",
+      "option_a": "4 points",
+      "option_b": "5 points",
+      "option_c": "7 points",
+      "option_d": "9 points"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=247",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944572,
+    "before": "3306c83d152460ee37f0aa68a8f2d4e945fb5913c0bd5530814b95ebf5d16107",
+    "after": "76ff0f0fffdd849bf57ed855acf61f070293f0180cfe69ce0eb3fa5de6632700",
+    "set": {
+      "question": "Evaluate log₂(8) + log₂(4) − log₂(2).",
+      "explanation": "Each logarithm is the exponent to which 2 is raised: the three terms are 3, 2 and 1. Thus 3 + 2 − 1 = 4.",
+      "topic": "Number and Numeration Systems",
+      "sub_topic": "Combining logarithms with a common base",
+      "strand": "Numbers for Everyday Life",
+      "difficulty": "Medium",
+      "option_a": "4",
+      "option_b": "3",
+      "option_c": "5",
+      "option_d": "16"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=168",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944573,
+    "before": "94bdbf8b8cbf8a18d8d0cd431f6e7666e7fd40628e992d17e7ceffe357b58cb0",
+    "after": "7e7e5aa26ac8571610bf5c090ba6d97b3acda207742eca2f643b210865fec79e",
+    "set": {
+      "question": "A 12-hour clock shows 8 o’clock. What hour will it show 17 hours later?",
+      "explanation": "Add 8 + 17 = 25. After two complete 12-hour cycles, the remainder is 1, so the hour shown is 1.",
+      "topic": "Number and Numeration Systems",
+      "sub_topic": "Clock arithmetic modulo 12",
+      "strand": "Numbers for Everyday Life",
+      "option_a": "1 o’clock",
+      "option_b": "3 o’clock",
+      "option_c": "5 o’clock",
+      "option_d": "11 o’clock"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=173",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944574,
+    "before": "8b27c4d51b07b1fda133b24e46e3659f45a1ac0d31872e4e50cfefde97caeae1",
+    "after": "e42d4a8af3e2f9a99bdbc6e3aa6c76253f811bb47160426047a3154412f9ce03",
+    "set": {
+      "question": "What is the sum of the first eight terms of 4, 7, 10, 13, … if the common difference remains 3?",
+      "explanation": "The eighth term is 4 + 7 × 3 = 25. The sum is 8 × (4 + 25)/2 = 116.",
+      "topic": "Algebra",
+      "sub_topic": "Finite sums of arithmetic progressions",
+      "strand": "Algebraic Thinking",
+      "difficulty": "Medium",
+      "option_a": "100",
+      "option_b": "116",
+      "option_c": "112",
+      "option_d": "120"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=205",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944575,
+    "before": "f042e61a22b8f7e58769f70387a1bbc7f92a9847ad4ff956faaf305dd22d0682",
+    "after": "30b294edc61dd8b14ea75b4166bc1937f6ad159d835bb626e162f63cc7de0c93",
+    "set": {
+      "question": "A cylindrical container has radius 5 cm and height 20 cm. Using π = 3.14, what is its capacity in litres? Use 1 L = 1,000 cm³.",
+      "explanation": "Its volume is πr²h = 3.14 × 25 × 20 = 1,570 cm³. Divide by 1,000 to get 1.57 L.",
+      "topic": "Measurement",
+      "sub_topic": "Volume and capacity of a cylinder",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "option_a": "0.157 L",
+      "option_b": "1.57 L",
+      "option_c": "3.14 L",
+      "option_d": "15.7 L"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=259",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944576,
+    "before": "36b85790a7901a8bb8768e56caf30452d4716350969fec8c868f13d351c631e8",
+    "after": "f4156f2e5214c7863c6f7c3f4b531f90cf63c757a0c4a472d2b716eecff3eff5",
+    "set": {
+      "question": "Two score distributions have the same mean. Group A has standard deviation 2, and Group B has standard deviation 7. Which group’s scores are more spread out around the mean?",
+      "explanation": "Standard deviation measures spread around the mean. Group B’s larger standard deviation indicates greater spread by that measure.",
+      "topic": "Statistics",
+      "sub_topic": "Interpreting standard deviation",
+      "strand": "Making Sense of and Using Data",
+      "difficulty": "Easy",
+      "option_a": "Group A, because 2 is less than 7.",
+      "option_b": "Group B, because 7 is greater than 2.",
+      "option_c": "They have the same spread because the means match.",
+      "option_d": "Spread cannot be compared from standard deviations."
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=283",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944773,
+    "before": "ed500314449caea560fda362cbeeaf10d4bfbc56d35c4189f073e8d98f6ef0aa",
+    "after": "65db77a785d339ea716429b2b5b1dd7be6816577549bd846aa8fd39feaf7d373",
+    "set": {
+      "question": "Two similar triangles have corresponding sides of 6 cm and 9 cm. A different side of the smaller triangle is 10 cm. What is the corresponding length on the larger triangle?",
+      "explanation": "The scale factor from the smaller triangle to the larger is 9/6 = 3/2. So the corresponding side is 10 × 3/2 = 15 cm.",
+      "topic": "Geometry",
+      "sub_topic": "Unknown side lengths in similar triangles",
+      "strand": "Numbers for Everyday Life",
+      "option_a": "13 cm",
+      "option_b": "15 cm",
+      "option_c": "12 cm",
+      "option_d": "18 cm"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=183",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944980,
+    "before": "2d7281f45d9dfdeb1ad63870da07e1f738b3d59d9b7f0855e4aed1bb641cd5b4",
+    "after": "7ca94d8dad1c559932492f19aadaf484fc0f78c234bef97a7da431631d75cd01",
+    "set": {
+      "question": "Find all real solutions of x² − 7x + 10 = 0.",
+      "explanation": "Factor as (x − 2)(x − 5) = 0. Use the zero-product rule: x = 2 or x = 5.",
+      "topic": "Algebra",
+      "sub_topic": "Solving a quadratic equation by factoring",
+      "strand": "Algebraic Thinking",
+      "difficulty": "Medium",
+      "option_a": "2 and 5",
+      "option_b": "−2 and −5",
+      "option_c": "1 and 10",
+      "option_d": "−1 and −10"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=314",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944981,
+    "before": "b1c09f34708f0140c27809fc3565f1a200d31abba970bda977af07bbef2110ff",
+    "after": "78073234901902ccb158cd56cedc0c979d014ff2836c52f33dffc0f50da2ab43",
+    "set": {
+      "question": "Find all real roots of 2x² − x − 6 = 0.",
+      "explanation": "Factor as (2x + 3)(x − 2) = 0. Thus x = −3/2 or x = 2.",
+      "sub_topic": "Solving a quadratic equation with a non-unit leading coefficient",
+      "strand": "Algebraic Thinking",
+      "difficulty": "Medium",
+      "option_a": "−3/2 and 2",
+      "option_b": "−2 and 3/2",
+      "option_c": "−3 and 2",
+      "option_d": "−3/2 and −2"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=314",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944982,
+    "before": "cccb21bf623dad0eee53a7fd9867e556cbbb3cb6e525faabf71328c944bb0ab1",
+    "after": "98525900a354912008cbb1345cf6015d98d1625c4879593c39465d697456ccbf",
+    "set": {
+      "question": "Statement P is true and statement Q is false. What is the truth value of “P and Q”?",
+      "explanation": "A conjunction is true only if both statements are true. Q is false, so P and Q is false.",
+      "topic": "Logic",
+      "sub_topic": "Truth value of a conjunction",
+      "strand": "Numbers for Everyday Life",
+      "difficulty": "Easy",
+      "option_a": "True",
+      "option_b": "Both true and false",
+      "option_c": "Cannot be determined from P and Q",
+      "option_d": "False"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=305",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944983,
+    "before": "194376c6bbb0dd71d3ed610b8805ecc93ddb09469064f6fdc12a9c5a281f3292",
+    "after": "6a2d4fbe033a1a93231570da5ae746aa7d2499127d14e7b41ef9fd5146bca860",
+    "set": {
+      "question": "Which truth-value pairing makes the inclusive statement “P or Q” false?",
+      "explanation": "Inclusive “or” is true when at least one statement is true. It is false only when both P and Q are false.",
+      "topic": "Logic",
+      "sub_topic": "Truth value of an inclusive disjunction",
+      "strand": "Numbers for Everyday Life",
+      "option_a": "P false, Q false",
+      "option_b": "P true, Q true",
+      "option_c": "P true, Q false",
+      "option_d": "P false, Q true"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=307",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945017,
+    "before": "90504f3e3c03e8da95b8288e456ad6f6cbf0ec8546cf1e4d00235afe079a3160",
+    "after": "ca628a18fcc05115086bbfbc8ea1660afe2f9cfdbff6a9ed54fa7636700d135a",
+    "set": {
+      "question": "What is the logical negation of “The light is on and the door is open”?",
+      "explanation": "A conjunction fails when either component fails. Negating P and Q therefore gives not P or not Q, with inclusive “or”.",
+      "topic": "Logic",
+      "sub_topic": "Negating a compound statement",
+      "strand": "Numbers for Everyday Life",
+      "difficulty": "Medium",
+      "option_a": "The light is not on or the door is not open.",
+      "option_b": "The light is not on and the door is not open.",
+      "option_c": "The light is on or the door is open.",
+      "option_d": "The light is on and the door is not open."
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=309",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944985,
+    "before": "c961767aa8c77af70abebb8ccd07d6c950d99df24c4339416924dfe623462112",
+    "after": "82d6d7086099ba062781a12ef71c80fe2ce23f1aae581fe0363623d6da51a5dd",
+    "set": {
+      "question": "The quantity P varies jointly with x and y. If P = 36 when x = 3 and y = 4, find P when x = 2 and y = 5.",
+      "explanation": "Joint variation means P = kxy. From the first values, k = 36/(3 × 4) = 3. Then P = 3 × 2 × 5 = 30.",
+      "topic": "Ratios and Proportion",
+      "sub_topic": "Joint variation",
+      "strand": "Numbers for Everyday Life",
+      "difficulty": "Medium",
+      "option_a": "24",
+      "option_b": "30",
+      "option_c": "36",
+      "option_d": "60"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=309",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945012,
+    "before": "2a53102cdac249349bcbaf1f69fbcc7989048f9249d5dc67186f2718f347d65e",
+    "after": "832c339b5431a559b1d34e3e3e98a8b666af8c5eead2d5880e4535a37bca4015",
+    "set": {
+      "question": "Where do the graphs y = x² and y = x + 2 intersect?",
+      "explanation": "At an intersection, x² = x + 2, so (x + 1)(x − 2) = 0. The x-values are −1 and 2, giving y-values 1 and 4.",
+      "topic": "Algebra",
+      "sub_topic": "Intersections of a line and a parabola",
+      "strand": "Algebraic Thinking",
+      "option_a": "(1, 1) and (2, 4)",
+      "option_b": "(-1, 1) and (2, 4)",
+      "option_c": "(-2, 4) and (1, 1)",
+      "option_d": "(-1, -1) and (2, 2)"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=319",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945013,
+    "before": "f048d5a737d664e44163e9e2210f8409d2730809cd1d7b747a0023ba7e3be1e1",
+    "after": "012c260e8c09114742677b122ec76a8083baaded0a94850565b3f8ccafd99ff1",
+    "set": {
+      "question": "What is the equation of the axis of symmetry of y = (x − 4)² + 6?",
+      "explanation": "Points equally far to either side of x = 4 have the same squared distance and y-value. The axis is the vertical line x = 4.",
+      "topic": "Algebra",
+      "sub_topic": "Axis of symmetry of a parabola",
+      "strand": "Algebraic Thinking",
+      "difficulty": "Easy",
+      "option_a": "x = 4",
+      "option_b": "x = −4",
+      "option_c": "y = 6",
+      "option_d": "x = 6"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=319",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945014,
+    "before": "0d673299de2a72db4a646588c08541d24679102d295cbf3a8dee58fc39eb3a52",
+    "after": "79a3b69678bfb35bba583be222481a9a5f9b2a6b66cf9ae1c77b2b26e94314d4",
+    "set": {
+      "question": "A ball’s height is h = −(t − 3)² + 12 metres, where t is time in seconds with 0 ≤ t ≤ 6. At what time is the ball highest?",
+      "explanation": "The negative squared term is largest when the square is zero. That happens at t = 3 seconds, which is in the stated time interval.",
+      "topic": "Algebra",
+      "sub_topic": "Applying a quadratic model to find a maximum",
+      "strand": "Algebraic Thinking",
+      "difficulty": "Medium",
+      "option_a": "0 seconds",
+      "option_b": "3 seconds",
+      "option_c": "6 seconds",
+      "option_d": "12 seconds"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=321",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944292,
+    "before": "f487f8df98b19ac0cce4d669f435b447eb3f8aef513343a2193a8b04f6b2ed2a",
+    "after": "48c5184647b78fedf9e8d82023867eef67dd9504ab8ae0b73a158573aecee8cd",
+    "set": {
+      "question": "A = [[2, 1], [1, 1]]. What is A⁻¹?",
+      "explanation": "The determinant is 2 × 1 − 1 × 1 = 1. Swap the diagonal entries, change the signs off the diagonal, and divide by 1.",
+      "topic": "Matrices",
+      "sub_topic": "Inverse of a two-by-two matrix",
+      "difficulty": "Medium",
+      "option_a": "[[1, −1], [−1, 2]]",
+      "option_b": "[[2, −1], [−1, 1]]",
+      "option_c": "[[1, 1], [1, 2]]",
+      "option_d": "[[2, 1], [1, 1]]"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=324",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944502,
+    "before": "c2a52c8a06656cb99441655a2ba07c983cf408c0dd89a1c4dc63a2dcf3c4a672",
+    "after": "1be0c20fd1289cf611bc8e5a375f28bd4c7932266c613e86c2af651c41bdadf1",
+    "set": {
+      "question": "For what value of k are the vectors (2, k) and (3, 4) perpendicular?",
+      "explanation": "Perpendicular nonzero vectors have dot product zero. Thus 2 × 3 + 4k = 0, giving k = −6/4 = −3/2.",
+      "topic": "Vectors",
+      "sub_topic": "Dot product and perpendicular vectors",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Medium",
+      "option_a": "3/2",
+      "option_b": "−3/2",
+      "option_c": "−2/3",
+      "option_d": "2/3"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=353",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944503,
+    "before": "1578826c06f3fc4ddc3d7507e67a9abbaae8c34ff6c068ef853661a31f0290d4",
+    "after": "45e0811bbf302bfa1cbcbeea215d57037a8e572578d58d924afb9e37aa943b99",
+    "set": {
+      "question": "Two sides of a triangle are 5 cm and 7 cm, and their included angle is 60°. What is the side opposite that angle?",
+      "explanation": "Use the cosine rule: c² = 5² + 7² − 2 × 5 × 7 × cos 60° = 74 − 35 = 39. The positive length is √39 cm.",
+      "topic": "Trigonometry",
+      "sub_topic": "Cosine rule for a missing side",
+      "strand": "Geometry and Measurement",
+      "difficulty": "Hard",
+      "option_a": "√74 cm",
+      "option_b": "√39 cm",
+      "option_c": "√109 cm",
+      "option_d": "6 cm"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=369",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944504,
+    "before": "8b2a0acb4bd299140a9459cf3c90f77de0a8da8b9d0be303daeeb91b0e440cce",
+    "after": "945b829587e0e69c4d4645ccc156104af6759246bced66a739ad290b2fa88e02",
+    "set": {
+      "question": "The augmented matrix [[2, 1, 8], [1, −1, 1]] represents equations in x and y, in that order. What solution does it represent?",
+      "explanation": "The rows represent 2x + y = 8 and x − y = 1. Replace row 1 by row 1 plus row 2 to get 3x = 9. Then x = 3 and y = 2.",
+      "sub_topic": "Solving simultaneous equations with matrix rows",
+      "strand": "Algebra",
+      "difficulty": "Hard",
+      "option_a": "x = 2, y = 3",
+      "option_b": "x = 3, y = 2",
+      "option_c": "x = 4, y = 0",
+      "option_d": "x = 1, y = 2"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=327",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944937,
+    "before": "4e15d7a2d9f17eaecf50a0daebcc65067d3214f9f7c75d322a52528c590a83da",
+    "after": "9ebc15de73d91cee48f16254aae81b263bec90a830679f1189519c1ae4be622f",
+    "set": {
+      "question": "Find d/dx of x² sin x, with x in radians.",
+      "explanation": "Apply the product rule to x² and sin x: (2x)sin x + x²cos x.",
+      "topic": "Calculus",
+      "sub_topic": "Differentiating a product",
+      "strand": "Calculus",
+      "option_a": "2x sin x + x² cos x",
+      "option_b": "2x cos x + x² sin x",
+      "option_c": "2x cos x",
+      "option_d": "2x sin x − x² cos x"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=382",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944941,
+    "before": "02d91461f974da260f08a4e5c3c69371a08f1e68e17c98e065fc2e80dd024b37",
+    "after": "75cc65ee4392ba414e43e75cd84accee41b09edc68c93c01454a6f76bad60a27",
+    "set": {
+      "question": "A club has 8 members. How many different 3-member committees can it form if the committee has no assigned roles?",
+      "explanation": "There are 8 × 7 × 6 ordered selections. Each committee has 3! orderings, so divide by 6: 336/6 = 56.",
+      "topic": "Probability and Counting",
+      "sub_topic": "Combinations without regard to order",
+      "strand": "Handling Data",
+      "option_a": "24",
+      "option_b": "56",
+      "option_c": "112",
+      "option_d": "336"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=430",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944295,
+    "before": "74e5a778e36f9891a26dd5c8ab95ac3dc174edb5716cd29ccf0f6a053dc37b46",
+    "after": "5a794c1951db0662cbf0eba5c818ac23ee39518439dc26b204024043bcd9413d",
+    "set": {
+      "question": "A class has 15 girls and 10 boys. Six of the girls wear glasses, and four of the boys wear glasses. A learner is selected uniformly from the class and is known to wear glasses. What is the probability that this learner is a girl?",
+      "explanation": "There are 6 + 4 = 10 learners who wear glasses, and six of those are girls. The conditional probability is 6/10 = 3/5.",
+      "topic": "Probability",
+      "sub_topic": "Conditional probability from subgroup counts",
+      "strand": "Handling Data",
+      "option_a": "3/5",
+      "option_b": "2/5",
+      "option_c": "6/25",
+      "option_d": "3/10"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=559",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944505,
+    "before": "2313564e79213716bf3098d0075d6a2516fb525cb3f7bca14f7ebe887feed1d6",
+    "after": "1e03a7831a46692c319e1b6885444bf2935c82f960434f12a52175b763427e86",
+    "set": {
+      "question": "A fair coin is tossed independently three times. What is the probability of getting exactly two heads?",
+      "explanation": "There are three qualifying sequences, HHT, HTH and THH. Each has probability 1/8, so the total is 3/8.",
+      "topic": "Probability",
+      "sub_topic": "Binomial probability of exactly two successes",
+      "strand": "Handling Data",
+      "option_a": "3/8",
+      "option_b": "1/8",
+      "option_c": "1/2",
+      "option_d": "3/4"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=560",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944506,
+    "before": "a4530469eb09dbd8070fb1818ce8243f88f621d75bddfb449bbd668d2b520c58",
+    "after": "40f7835a2857597739f89404f8b2b8fb938afbe7f140951fdd8ac6eb12d2a897",
+    "set": {
+      "question": "A science club has seven members. How many ways can the club choose a president and a secretary if one person cannot hold both positions?",
+      "explanation": "There are seven choices for president and six of the remaining members can be secretary. Multiply 7 × 6 = 42.",
+      "topic": "Probability and Counting",
+      "sub_topic": "Permutations for distinct offices",
+      "strand": "Handling Data",
+      "option_a": "21",
+      "option_b": "42",
+      "option_c": "14",
+      "option_d": "49"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=563",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944508,
+    "before": "c353fd33cb8d56c70516613a2e6facd0616acfe3225bb3c214b68f720022d2c0",
+    "after": "db51fecbc8efe724889dda95da1e9a2937cd0b3ebb089e9eab0a57d364b77adb",
+    "set": {
+      "question": "What is the negation of “Every class member submitted the project”?",
+      "explanation": "To make the universal claim false, at least one member must be a counterexample: someone who did not submit.",
+      "topic": "Logic",
+      "sub_topic": "Negating a universal statement",
+      "strand": "Numbers for Everyday Life",
+      "difficulty": "Medium",
+      "option_a": "No class member submitted the project.",
+      "option_b": "At least one class member did not submit the project.",
+      "option_c": "At least one class member submitted the project.",
+      "option_d": "Every class member submitted the project late."
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=439",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944509,
+    "before": "96ed6bc70fdeed84b40b25edac08a3a07d6669df9c50a6132e7bfa28a0d71134",
+    "after": "d967a4f8a71191caae8bf8308199d44cb34ba554383a30108104888fdb299a21",
+    "set": {
+      "question": "When is the expression “not P and Q” true?",
+      "explanation": "For both terms of the conjunction to be true, not P must be true and Q must be true. Therefore P is false and Q is true.",
+      "topic": "Logic",
+      "sub_topic": "Truth table for a compound proposition",
+      "strand": "Numbers for Everyday Life",
+      "option_a": "P is false and Q is true.",
+      "option_b": "P is true and Q is false.",
+      "option_c": "P is true and Q is true.",
+      "option_d": "P is false and Q is false."
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=447",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944510,
+    "before": "7840070cd0476e93ee1456ba765bbcba3cb97e5179fc4b3acde004d39dd21a80",
+    "after": "39d2c37592af1607cb416ea70c6c5fc9892fa5104a2d9534f44ffaccba445acf",
+    "set": {
+      "question": "Evaluate ∫₀¹ 2x(x² + 1)² dx.",
+      "explanation": "Set u = x² + 1 so du = 2x dx. The limits become 1 and 2. Evaluate [u³/3]₁² = (8 − 1)/3 = 7/3.",
+      "topic": "Calculus",
+      "sub_topic": "Definite integration by substitution",
+      "strand": "Calculus",
+      "difficulty": "Hard",
+      "option_a": "7/3",
+      "option_b": "8/3",
+      "option_c": "3/2",
+      "option_d": "2"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=512",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944511,
+    "before": "8f34665d3b8b339991106c98167ab663f987197f4eb8baa08e7ed3c03478a83b",
+    "after": "642b34ae6bbb5991968f69feb183ec8f61778531f26dccd7911c7041b6355095",
+    "set": {
+      "question": "Evaluate ∫₀¹ 3e^(3x) dx.",
+      "explanation": "An antiderivative of 3e^(3x) is e^(3x). Evaluate at 1 and 0: e³ − e⁰ = e³ − 1.",
+      "sub_topic": "Definite integration of an exponential function",
+      "difficulty": "Medium",
+      "option_a": "e³ − 1",
+      "option_b": "e³",
+      "option_c": "3e³ − 1",
+      "option_d": "(e³ − 1)/3"
+    },
+    "reason": [
+      "math-purpose-written-assigned-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf#page=514",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944201,
+    "before": "6e600d72f7cea761d46d6a8a4d32f5cee5b43c9ad8a3ccbb6abac17e23a214a3",
+    "after": "ff6ab9efbe18c7c51c4fc42a535f6f4cddbd782a44e950a46dac9a8513639236",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=80",
+      "https://owl.purdue.edu/owl/general_writing/academic_writing/essay_writing/narrative_essays.html",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944280,
+    "before": "4265ef83dd206ddab98af8a36dc1cb97bee3a4ff10475cfb1cb49656441bcf90",
+    "after": "4053a99e93f5a31fd2ff50c16a0d7be04354308ab1f7cfc0c86594948d6b006c",
+    "set": {
+      "explanation": "A complex sentence has one independent clause and one or more dependent clauses. Here, “Although it rained” is dependent and “we went out” is independent."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/English-Language_LM_Year-3_-LV.pdf#page=86",
+      "https://dictionary.cambridge.org/grammar/british-grammar/sentence-types",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944281,
+    "before": "54508978b51afc7f7c036a510476d177f914df3d65f261e2697f905b8a0300b6",
+    "after": "47390e0c1f6ac9edf0b28dab120e6e85e83de85d5b8b3a6ce8f2d5cbc2707322",
+    "set": {
+      "difficulty": "Easy",
+      "question": "Which device gives the wind a human action in “The wind whispered through the trees”?",
+      "option_b": "Oxymoron",
+      "explanation": "Whispering is a human action. Describing the wind as if it could whisper is personification."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=204",
+      "https://dictionary.cambridge.org/dictionary/english/personification",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/English-Language_LM_Year-3_-LV.pdf#page=86"
+    ]
+  },
+  {
+    "id": 36944308,
+    "before": "b1bfb154850c33e2bb2cb9ac5b8c12cbc3fcae46f2ed0afc4b02baecc75d31c1",
+    "after": "cf70a5d1eb40bb775343f2843740fe38e0542b4aa0be35833a342b8afbf38ca7",
+    "set": {
+      "difficulty": "Medium",
+      "sub_topic": "Definite articles: housing",
+      "question": "Mariam is talking about a particular house. Choose the definite article to complete « Elle visite ___ maison ».",
+      "explanation": "« Maison » is feminine singular. For the particular house Mariam is discussing, the definite article is « la »: « la maison »."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=123",
+      "https://www.dictionnaire-academie.fr/article/A9M0242",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944681,
+    "before": "3b51f86b905b6b4ec1dcfb36b9db5c8f5e0a993ab0b0ecd88d38415549010974",
+    "after": "3af83d5cd70594ad0be5c378f3583bd7d0d67e55cef78dcbf18d594469b99053",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=58",
+      "https://dictionary.cambridge.org/grammar/british-grammar/table-of",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944686,
+    "before": "dc86eeb81dc19ff43e3e7574a39360d6f68e33270b92c99b74fdf64566e56838",
+    "after": "570a70de6c4c92bb63fc3d8046a1dd5ec273f323e88658e45fc0215ec4a57a8b",
+    "set": {
+      "question": "Which is a useful default structure for a developed expository paragraph?",
+      "option_c": "Several unrelated main ideas",
+      "explanation": "A developed expository paragraph often uses a topic sentence to state its main idea and supporting details to explain or illustrate it."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=80",
+      "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944689,
+    "before": "be7ab1b5839ec59a91ca65b7e935e9686fa8de1ff6947db6ab43fa8501eb3f9b",
+    "after": "b8b94ffde17ee297b7cef19f4eb4965a905502ef943759db99998bdd297af727",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=49",
+      "https://dictionary.cambridge.org/dictionary/english/infer",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944690,
+    "before": "ed1a1e087d419a838cfa0c17ca515b0ea3d638e0be59562888fe4469078efd44",
+    "after": "4ea889ab0c40398b9f444c301aaa31d4820f5e314ff0c2c8f8d059ec1804358f",
+    "set": {
+      "difficulty": "Easy",
+      "question": "In “The sun winked at the village”, which device gives the sun a human action?",
+      "option_c": "Hyperbole",
+      "option_d": "Onomatopoeia",
+      "explanation": "Winking is a human action. Describing the sun as if it could wink is personification."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=81",
+      "https://dictionary.cambridge.org/dictionary/english/personification",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944697,
+    "before": "c3f5a04c6a803dff808d80d2bb5efa3f143feac1f4fc3bed4bed34bce9b3e543",
+    "after": "82f36fe2ca8b11e808c445d691ea7918d3ff96f3b14055931b2e719470307358",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=59",
+      "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-contrasting",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944701,
+    "before": "af2925670310bc7aead53fd705c251bf0be6fd0460d897866e39ca3e90c87ae2",
+    "after": "508c8b1e464924412bf6acdc21096718c3fef5d84197258c871078970415ad4b",
+    "set": {
+      "difficulty": "Easy",
+      "question": "What is the main purpose of the conclusion in an informative school essay?",
+      "option_a": "Introduce a new main idea",
+      "option_b": "Bring the main points together",
+      "option_c": "Repeat the introduction word for word",
+      "option_d": "List the sources without comment",
+      "explanation": "The conclusion brings together the main points and shows how they connect to the essay’s central idea."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=149",
+      "https://owl.purdue.edu/owl/general_writing/common_writing_assignments/essays_for_exams.html",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944702,
+    "before": "9bf3f19dc28bf3168c5ea8f0c57c5c103779b22f591e7daa3f0862cedba17cec",
+    "after": "b9140ad5971eb150f0a07d805366e59aad71d6291c923fc5586e45e7b791d252",
+    "set": {
+      "difficulty": "Easy",
+      "question": "In “The room was unheated, so we kept our coats on”, what does “un-” mean in “unheated”?",
+      "explanation": "Here “un-” means “not”: an unheated room is a room that is not heated."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=119",
+      "https://dictionary.cambridge.org/grammar/british-grammar/prefixes%2B",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944704,
+    "before": "ff9c04562353931eb8bd924ee7fa7a2318eac251e8f833a353a55ede2f59e57f",
+    "after": "b29b58b81473ec6e07745baabf3f110777a329860750a93e8b5360e3634db89b",
+    "set": {
+      "question": "A poem describes a farmer who keeps planting after repeated setbacks. Which phrase best expresses a theme of the poem?",
+      "option_a": "The farmer",
+      "option_b": "Perseverance through setbacks",
+      "option_c": "A field in spring",
+      "option_d": "One failed harvest",
+      "explanation": "Perseverance is the idea that connects the farmer’s actions across the poem. The other choices name a character, a setting, or an individual event."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=162",
+      "https://dictionary.cambridge.org/dictionary/english/theme",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944710,
+    "before": "d97711549db6a161ff157a2b07457a06091c05ffe157e3a3af2094c8d1529851",
+    "after": "3f596acd1063591d329f5f68b178af1203f1a30d4b20dd85a6cd09b92b4cf272",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=142",
+      "https://dictionary.cambridge.org/grammar/british-grammar/discourse-markers-so-right-okay",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944711,
+    "before": "a058d57aeee4557eee67aed9ce456c572bafdd9db31857fc143bf939042e9c90",
+    "after": "797e877e3b548151a87a7f8f072cd49ff294e4dfb756f97d1df0cd8d761f714d",
+    "set": {
+      "difficulty": "Medium",
+      "question": "At the first club meeting, Ama told a joke to break the ice. What does “break the ice” mean here?",
+      "option_a": "Help people feel relaxed and start talking",
+      "option_b": "Destroy something in the room",
+      "option_c": "Make someone feel cold",
+      "option_d": "End the meeting",
+      "explanation": "To break the ice is to help people feel more comfortable so they can talk to one another."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=138",
+      "https://dictionary.cambridge.org/dictionary/english/break-the-ice",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944713,
+    "before": "c9847b6cb8f3bb08a97b7a17d7fe0629471d37e33d4c4050018dba5bf59e743f",
+    "after": "3c025c4ff10e13c99cf541b919f83cababde93ae0600c0e07fe6b077c924feac",
+    "set": {
+      "difficulty": "Medium",
+      "question": "Which option turns “Ama hoped the rain would stop soon” into a spoken line for Ama in a stage script?",
+      "option_a": "Ama hoped the rain would stop soon.",
+      "option_b": "AMA: I hope the rain stops soon.",
+      "option_c": "[Rain falls outside.]",
+      "option_d": "SCENE 1: A room on a rainy day.",
+      "explanation": "A script labels a character’s spoken words with the character’s name. The option beginning “AMA:” lets Ama express her hope aloud."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=217",
+      "https://dictionary.cambridge.org/dictionary/english/dialogue",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944718,
+    "before": "8cce721cb33228c5bcd475cea7b5770c05aac46590b26b6dbdb4816f41380166",
+    "after": "4de2ae7a9ab129595c27e75f4fa0a69a998e4e3ec1332e10dcd585e2c712c512",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=194",
+      "https://dictionary.cambridge.org/grammar/british-grammar/relative-clauses-defining-and-non-defining",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944926,
+    "before": "dbb00a333de925e9dcf892149a34d433eb5cac29f9847158c2a5213369c306b5",
+    "after": "9ef37d4e3badf2e6eac23fe18495f0274bb494712291659804163324f52e9f07",
+    "set": {
+      "sub_topic": "Numbers: shopping quantities",
+      "question": "In « Je voudrais vingt mangues, s’il vous plaît », how many mangoes are requested?",
+      "option_a": "Ten",
+      "option_b": "Twenty",
+      "option_c": "Two hundred",
+      "option_d": "Two",
+      "explanation": "« Vingt » means twenty, so the customer asks for twenty mangoes."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=115",
+      "https://www.dictionnaire-academie.fr/article/A9V0851",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944927,
+    "before": "9a5729bfb1594c9b882ce20c20e057b06cca6f0c873b25ddda279db078860c3f",
+    "after": "e75e6f8b7805fdadfea4aa1b1ee5b76fe907953ea62bdfec24511bb24d9e7647",
+    "set": {
+      "sub_topic": "Adjective agreement",
+      "question": "Choose the adjective that completes « une fille ___ ».",
+      "option_a": "grand",
+      "option_b": "grande",
+      "option_c": "grands",
+      "option_d": "grandes",
+      "explanation": "« Fille » is feminine singular, so the adjective « grand » takes the feminine singular form « grande »."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=95",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/23299/la-grammaire/ladjectif/accord-de-ladjectif/cas-particuliers-daccord-de-ladjectif-en-phrase/accord-des-adjectifs-introduits-par-de",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944928,
+    "before": "ab5d7a3f04cff677b57e86d6264ac121f62ffc36c85c599d5d0c6c12feaf8a7b",
+    "after": "3984216f7381b63f949eeaa1c5c0e53d75a78479e7b3aa4788bb7e5453f92091",
+    "set": {
+      "difficulty": "Easy",
+      "sub_topic": "Food: shopping quantities",
+      "question": "At a bakery, Aya says « Je voudrais une tranche de pain ». What does she ask for?",
+      "option_a": "A glass of milk",
+      "option_b": "A slice of bread",
+      "option_c": "A bottle of water",
+      "option_d": "A piece of meat",
+      "explanation": "« Pain » means bread and « une tranche de pain » means “a slice of bread”."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=115",
+      "https://www.dictionnaire-academie.fr/article/A9T1828",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944929,
+    "before": "c89af45b3561f776ed2e25624ca7e2bed7bf1459058bf6b93a66839463493ddf",
+    "after": "7c16539148bccc753166940a25e03ac1a44e53c0c60343c7e2fe22f68d4d7647",
+    "set": {
+      "difficulty": "Medium",
+      "sub_topic": "Negation: ne… pas",
+      "question": "Which sentence is the standard written negative form of « Je suis d’accord »?",
+      "option_a": "Je ne suis d’accord pas.",
+      "option_b": "Je ne suis pas d’accord.",
+      "option_c": "Je suis ne pas d’accord.",
+      "option_d": "Je n’est pas d’accord.",
+      "answer_index": 1,
+      "explanation": "In standard written French, « ne » comes before « suis » and « pas » comes after it: « Je ne suis pas d’accord. »"
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=102",
+      "https://www.academie-francaise.fr/hesitez-pas-utiliser-une-negation-complete",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944931,
+    "before": "dc5cd5e42a84e1886b8e4066f343a0ce0d8e3e93583674a498539a50360eca56",
+    "after": "56fff9903f562b71bb27024dd5297221dbc752d0716d7786db2e3fb3a463874b",
+    "set": {
+      "difficulty": "Easy",
+      "sub_topic": "Past tense: passé composé",
+      "question": "Which tense is used in « J’ai mangé »?",
+      "option_a": "Présent",
+      "option_b": "Passé composé",
+      "option_c": "Imparfait",
+      "option_d": "Futur simple",
+      "explanation": "« Ai » is the present form of « avoir » used with « je ». Together with the past participle « mangé », it forms the passé composé."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=211",
+      "https://www.dictionnaire-academie.fr/conjuguer/A9M0490",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944932,
+    "before": "bce86075e4300b26a6b9a3be2576cfd9e2189fc02a00d05e21b090cced0f4efa",
+    "after": "54db617d5ba9f70847037b703c9f17d2f0098d7e5c60521f1888182af0f8d9e6",
+    "set": {
+      "difficulty": "Easy",
+      "sub_topic": "Travel: tickets",
+      "question": "In « J’achète un billet de train », what is « un billet de train »?",
+      "option_b": "A train ticket",
+      "option_d": "A banknote",
+      "explanation": "« Un billet de train » is a train ticket. The words « de train » specify the travel meaning of « billet »."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=210",
+      "https://www.dictionnaire-academie.fr/article/A9B1124",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945105,
+    "before": "5b79812e1978aa6262b03c2cc775199b66a00d464a99f7c2c38d0a9d2f38cb7b",
+    "after": "5a11cf72978091a4541bc9aa63ce208b672fdf453ee722e973460da99939ed55",
+    "set": {
+      "sub_topic": "Clothing colours",
+      "question": "In « Sa chemise est rouge », what colour is the shirt?",
+      "explanation": "« Rouge » means “red”, so the shirt is red."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=95",
+      "https://www.dictionnaire-academie.fr/article/A9R3054",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945106,
+    "before": "a392668092140e0eab6d06eba819a266e1827680ce245bab565909b1b001f338",
+    "after": "677a0aea5fc9c92af9fd2c66802d7d93d4c7f26f119728f4645cefab7f6bdf95",
+    "set": {
+      "difficulty": "Easy",
+      "sub_topic": "Calendar: future plans",
+      "question": "In « Nous irons au marché lundi prochain », which day is mentioned?",
+      "explanation": "« Lundi prochain » means “next Monday”; « lundi » is Monday."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=150",
+      "https://www.dictionnaire-academie.fr/article/A9L1355",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945107,
+    "before": "e10ecca4a06b702038fe45e58da7323e11364dea93f680ccd45b1e9042b17d3b",
+    "after": "28b1cd6537c342d9bc7a4e1c89965b7c7d030e30b01f3576a8df36871ac73ff2",
+    "set": {
+      "difficulty": "Easy",
+      "sub_topic": "Present tense: être",
+      "question": "In « Elle est triste », what is the infinitive of « est »?",
+      "option_a": "aller",
+      "option_b": "être",
+      "option_c": "avoir",
+      "option_d": "faire",
+      "explanation": "« Est » is the third-person singular present form of « être », meaning “to be”."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=100",
+      "https://www.dictionnaire-academie.fr/conjuguer/A9E2986",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945111,
+    "before": "a9b540cd6d3539fbd07d64b0de9664b7ce158de7094c9abfa6bc90aacd9fb35d",
+    "after": "039aa067df9eff3b798d261522eb5552340824b8174c267b19c1f7ea258c8866",
+    "set": {
+      "difficulty": "Easy",
+      "sub_topic": "Past tense: imparfait",
+      "question": "Which tense is used in « Il mangeait »?",
+      "option_a": "Présent",
+      "option_b": "Imparfait",
+      "option_c": "Futur simple",
+      "option_d": "Passé simple",
+      "explanation": "« Mangeait » is the third-person singular imperfect of « manger ». Here, « Il mangeait » can mean “He was eating”."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=211",
+      "https://www.dictionnaire-academie.fr/conjuguer/A9M0490",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945112,
+    "before": "30b157ae2a7024139b685c3ded06548003a024cfb7d262bc2ceafce3587aaae1",
+    "after": "82611ef8f4df836d02d9ea238f333b139cc6bca186c2eecd80ee711b9219741d",
+    "set": {
+      "difficulty": "Easy",
+      "sub_topic": "Professions: healthcare appointments",
+      "question": "In an appointment message, you read « Le médecin vous examinera à dix heures ». Who will examine you?",
+      "option_a": "A teacher",
+      "option_b": "A doctor",
+      "option_c": "A lawyer",
+      "option_d": "An engineer",
+      "explanation": "« Le médecin » means “the doctor”. The message says the doctor will examine you at ten o’clock."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=174",
+      "https://www.dictionnaire-academie.fr/article/A9M1492",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945115,
+    "before": "23bab18e726868859e1a51302d91d90305e2cd5f6d931a95bf8f3f0078b08bff",
+    "after": "60dfa8efa7487198aae6aeeb83354111ebde366d3bd2488aadd643384c0deb07",
+    "set": {
+      "difficulty": "Easy",
+      "sub_topic": "Prepositions: chez with appointments",
+      "question": "In « J’ai rendez-vous chez le dentiste », where is the appointment?",
+      "option_a": "At the dental office",
+      "option_b": "At the school",
+      "option_c": "At the train station",
+      "option_d": "At the market",
+      "explanation": "Here « chez » means “at the premises of”; « chez le dentiste » means “at the dentist’s office”."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=174",
+      "https://www.dictionnaire-academie.fr/article/A9C1972",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945126,
+    "before": "7d287a53737b80f09617df2d7324ed81fdc3c9e68e52ae5bd4408aa4ce47cefb",
+    "after": "7b82916688c53a04913adcc53e39209933cc1551b95e13d9ac60357716d63dcc",
+    "set": {
+      "difficulty": "Easy",
+      "sub_topic": "Conditional: conditionnel présent",
+      "question": "In « Si j’avais du temps, je voyagerais », which form is « voyagerais »?",
+      "option_a": "Imparfait",
+      "option_b": "Conditionnel présent",
+      "option_c": "Subjonctif présent",
+      "option_d": "Impératif",
+      "explanation": "« J’avais » is in the imparfait and states the condition. « Je voyagerais » is in the conditionnel présent and expresses the hypothetical result."
+    },
+    "reason": [
+      "exact-language-coverage-payload"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/French-Curriculum.pdf#page=198",
+      "https://www.academie-francaise.fr/sybille-l-france",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944514,
+    "before": "d13562907542b2cd78024c3e00c0ae1e5c2c1d3ddea8227dce1fc79016a05224",
+    "after": "f1fd301326592d789b15dd39df6f6614606b8bac9d8b213bfbfc6d0970f0dda8",
+    "set": {
+      "topic": "Market Analysis",
+      "sub_topic": "Perfect competition"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=77",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/ECONOMICS-YEAR-2-LV-ONLINE.pdf#page=95",
+      "https://openstax.org/books/principles-economics-3e/pages/8-2-how-perfectly-competitive-firms-make-output-decisions"
+    ]
+  },
+  {
+    "id": 36945040,
+    "before": "0343f83cea248360d8949854eebcafc083e90d4ec35ef33fa311a1a877c7b827",
+    "after": "be4140a47081a558ab73a6f062515b7daec819346b74ca7bf40fd32da9a2c746",
+    "set": {
+      "topic": "Macroeconomic Variables",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=50",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/ECONOMICS-YEAR-2-LV-ONLINE.pdf#page=8",
+      "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/inflation"
+    ]
+  },
+  {
+    "id": 36945096,
+    "before": "0a04b96f9bad64a72b4236d69b22213016c24410496a663dfef2b986f9b652f6",
+    "after": "f911bd0dbcaa17af8be65f6eb4ca67258553f18e370c458132ea7ef6d121632b",
+    "set": {
+      "topic": "Demand for Goods and Services",
+      "sub_topic": "Demand curve shifts",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=65",
+      "https://openstax.org/books/principles-microeconomics-3e/pages/3-2-shifts-in-demand-and-supply-for-goods-and-services"
+    ]
+  },
+  {
+    "id": 36944299,
+    "before": "723921ae796003a571dd2a7c588139c32920f3a8252b6f3f88e7fe32abdcdb81",
+    "after": "7dddb22414bf75b41a4ab09a3d678317222a81c2886d000b55f961ec8346d230",
+    "set": {
+      "topic": "International Trade",
+      "sub_topic": "Comparative advantage",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=90",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/ECONOMICS-YEAR-3-LV-ONLINE.pdf#page=175",
+      "https://openstax.org/books/principles-economics-3e/pages/33-1-absolute-and-comparative-advantage"
+    ]
+  },
+  {
+    "id": 36944520,
+    "before": "a1742258800354b9368a7b4bdc9734ca8e7ca66ef0ab8004b0a3e4d3dea78679",
+    "after": "a039617fa663d5f9820a03cd84859cfa002f3ab0e23236e0ab01fb8488c360d7",
+    "set": {
+      "topic": "Price and Equilibrium Analysis",
+      "sub_topic": "Minimum wage as a price floor"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=111",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/ECONOMICS-YEAR-3-LV-ONLINE.pdf#page=109",
+      "https://openstax.org/books/principles-microeconomics-3e/pages/4-1-demand-and-supply-at-work-in-labor-markets"
+    ]
+  },
+  {
+    "id": 36944959,
+    "before": "2fb88624e8d8bc0b3ac28d1ca1859b6b85fe4035a7f76843b9ea0c441cbc97d0",
+    "after": "e050c429352aba0ecad74e31709864ddb3ceb5a385f0306e292823b4204c1c10",
+    "set": {
+      "topic": "Money, Financial Institutions and Public Finance",
+      "sub_topic": "Government debt instruments"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=119",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/ECONOMICS-YEAR-3-LV-ONLINE.pdf#page=149",
+      "https://www.bog.gov.gh/notice/guidelines-for-the-government-securities-market-primary-dealers-and-bond-market-specialists/",
+      "https://www.bog.gov.gh/treasury-and-the-markets/",
+      "https://www.mofep.gov.gh/public-debt/bond-issuance"
+    ]
+  },
+  {
+    "id": 36944903,
+    "before": "025cec51145b4b651893b55e0d18aa75a27857958f67d17bc896b6275f9bb402",
+    "after": "b29119e16e48df079fcafdfa7deb879b28e33b8bbff6d15bb9bf908236f89df5",
+    "set": {
+      "topic": "The Earth Atmosphere",
+      "sub_topic": "Convectional rainfall",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=74",
+      "https://www.meteo.gov.gh/documents/4836/State_of_the_climate_Ghana_2024.pdf#page=19",
+      "https://www.weather.gov/jetstream/tstorms/tstrmintro"
+    ]
+  },
+  {
+    "id": 36944966,
+    "before": "3622ea0a014f68b384c4321ce7ac85c94e40406ac6d12b92d5ccf7e16b1baaa7",
+    "after": "cf86867361fefe8f2b715805d2df336ff01f7e3038b9f39a2b2a0ff461c42e5a",
+    "set": {
+      "topic": "Environmental Degradation",
+      "sub_topic": "Soil erosion control"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=91",
+      "https://www.fao.org/sustainable-forest-management-toolbox/modules/forest-and-water"
+    ]
+  },
+  {
+    "id": 36944967,
+    "before": "0a8a7cf14e57631e0f5a0c89eeb130d61184d80df9f669e1c5b362a1d514d26b",
+    "after": "192fe2e2bf986d58b43cc2183cccca4f13b7eeb9ce4ea23f6375384c00a57872",
+    "set": {
+      "topic": "Maps: Their Elements and Analyses",
+      "sub_topic": "Representative fraction and ground distance",
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=77",
+      "https://www.usgs.gov/educational-resources/finding-your-way-map-and-compass"
+    ]
+  },
+  {
+    "id": 36945142,
+    "before": "78d3cee59e123cb18f44ec123ce865ec9658a0e6fd68a49f2618f5492ebfdd86",
+    "after": "c288ba84d082fd2e46df1402c45f26c6458721db9193da8a51361fd601c9e26b",
+    "set": {
+      "topic": "The Earth and Its Features",
+      "sub_topic": "River landforms: oxbow lakes",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=98",
+      "https://eros.usgs.gov/earthshots/oxbow-lakes"
+    ]
+  },
+  {
+    "id": 36945044,
+    "before": "5e179b5ac522d2e6ffcb3f8eae4c8b3122d2ae9d272e0fc2c5954876053b31e5",
+    "after": "2bee82c83bfc435b034d9e1e0e753526303f543e5cec1d54836631f74430c6fb",
+    "set": {
+      "topic": "State and Non-State Actors in Ghana",
+      "sub_topic": "Electoral Commission independence"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=53",
+      "https://ec.gov.gh/about-us/",
+      "https://ec.gov.gh/electoral-system/",
+      "https://judicial.gov.gh/jsweb/index.php/representation-of-the-people"
+    ]
+  },
+  {
+    "id": 36944895,
+    "before": "594f256c81fbed72af4ac43147ed541dac7ab42c66de5b1b13ee5f6f17e38a8f",
+    "after": "94873d6277e5f318d22a6bbd6d69042fdfd3fbb454944315c027c2df55e804ca",
+    "set": {
+      "topic": "Constitution and Organs of Government",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=68",
+      "https://press-pubs.uchicago.edu/founders/documents/v1ch17s9.html"
+    ]
+  },
+  {
+    "id": 36944899,
+    "before": "55f25263543659c3aae0d76910f6af66851fe027d1b52a17b96a619f8a670fe6",
+    "after": "70c700fdcadb04df4c1edfef222b055f3b5e3e5254bf97e082f33d9acaa342e1",
+    "set": {
+      "topic": "Basics of Government",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=63",
+      "https://www.canada.ca/en/intergovernmental-affairs/services/federation/federalism-canada.html"
+    ]
+  },
+  {
+    "id": 36945139,
+    "before": "7284827be7e6df1a0d433f15a620e07e95b9ae290814f0ad5d533ad4fcfda25e",
+    "after": "b48ebbebb3587286373542a6f54c9474f928ddc865ea208a63cce6fe385aca04",
+    "set": {
+      "topic": "State and Non-State Actors in Ghana",
+      "sub_topic": "District Assembly development functions",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=72",
+      "https://judicial.gov.gh/index.php/decentralization-and-local-government",
+      "https://www.mlgrd.gov.gh/index.php/media2/news/79-mmdas-to-ensure-value-for-money-dan-botwe"
+    ]
+  },
+  {
+    "id": 36944752,
+    "before": "72173a23e22f2b23faea704c73e7dab5f18bf0a9efef8b87c58d892ffb582200",
+    "after": "119d1a61c01159cb9edda37bd13a281042947bcce89c29fbe72c34c531549507",
+    "set": {
+      "topic": "Environmental Literacy and Sustainability",
+      "difficulty": "Easy",
+      "option_b": "Meet present needs without limiting future generations’ ability to meet theirs",
+      "explanation": "Sustainable development addresses present needs while protecting the ability of future generations to meet their own needs."
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=58",
+      "https://digitallibrary.un.org/record/139811",
+      "https://sustainabledevelopment.un.org/content/documents/5987our-common-future.pdf#page=41",
+      "https://www.un.org/sustainabledevelopment/blog/2023/08/what-is-sustainable-development/"
+    ]
+  },
+  {
+    "id": 36944515,
+    "before": "a0011f7dbc9e946dc9d151052d42fa782017c079aea69a07dbba66c79f6e84a1",
+    "after": "ada40f306e076cb34aa7fa8b2cce279b405d07c12a2156e12ff6a2a6a65384fe",
+    "set": {
+      "topic": "Macroeconomic Variables",
+      "sub_topic": "Fiscal policy instruments",
+      "difficulty": "Easy",
+      "question": "Which two tools does a government use to carry out fiscal policy?"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=82",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/ECONOMICS-YEAR-2-LV-ONLINE.pdf#page=132",
+      "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/fiscal-policy"
+    ]
+  },
+  {
+    "id": 36944296,
+    "before": "3d65b7fd3d7299061145dfa31246cc24633659b396fa20b3ff99ca925abffaf9",
+    "after": "94f60f88a620e19ac2812fa02e0687c20984758c3c1af69d7455475242576ede",
+    "set": {
+      "topic": "Demand for Goods and Services",
+      "sub_topic": "Law of demand",
+      "question": "Other things being equal, what happens to quantity demanded along a downward-sloping demand curve when the good’s own price rises?",
+      "explanation": "The higher own price reduces quantity demanded along the same curve. Other influences on demand are held constant."
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=31",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/ECONOMICS-YEAR-2-LV-ONLINE.pdf#page=23",
+      "https://openstax.org/books/principles-microeconomics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services"
+    ]
+  },
+  {
+    "id": 36945041,
+    "before": "2ac7d16b848caf73c820445ee793b6105fe3fc05fa45137c433cbb00a676447e",
+    "after": "fe640d2b36bbb1b673ad174f6abe6dcca125eb72bc0bd437736857d8f575b090",
+    "set": {
+      "topic": "Supply of Goods and Services",
+      "sub_topic": "Law of supply",
+      "question": "Other things being equal, what happens to quantity supplied along an upward-sloping supply curve when the good’s own price rises?",
+      "explanation": "Quantity supplied rises along the existing curve; the other factors affecting supply are unchanged."
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=41",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/ECONOMICS-YEAR-2-LV-ONLINE.pdf#page=83",
+      "https://openstax.org/books/principles-microeconomics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services"
+    ]
+  },
+  {
+    "id": 36944297,
+    "before": "343cdef1027fbd2f2a58ef287ac2ec6a65fe50744e5ab1198ce6c500b4e822ea",
+    "after": "2e3ee373620a663942cb5222372053be628b35441763045f0925cf5bbb2c1e68",
+    "set": {
+      "topic": "Macroeconomic Variables",
+      "sub_topic": "Gross domestic product: abbreviation",
+      "difficulty": "Easy",
+      "explanation": "GDP stands for gross domestic product."
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://bea.gov/help/glossary/gross-domestic-product-gdp",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=50",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/ECONOMICS-YEAR-2-LV-ONLINE.pdf#page=7"
+    ]
+  },
+  {
+    "id": 36944950,
+    "before": "e12b181d041fa43d1fbb67053c526e8a597fbe39b3b216fc454bd801f6e6fcf6",
+    "after": "309faf427e0127835c2bd5a87f3e657584941ff7792d5954bb83531a7cad5ba3",
+    "set": {
+      "topic": "Macroeconomic Variables",
+      "sub_topic": "GDP: territorial final output",
+      "question": "What does gross domestic product (GDP) measure?",
+      "answer_index": 0,
+      "explanation": "GDP counts final production within the country during a period. It is not restricted to exports or government purchases.",
+      "option_a": "The market value of final goods and services produced within a country during a given period",
+      "option_b": "The income earned abroad by everyone holding the country’s citizenship",
+      "option_c": "The value of goods exported by the country during a given period",
+      "option_d": "Government spending on goods and services only"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://bea.gov/help/glossary/gross-domestic-product-gdp",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=50",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/ECONOMICS-YEAR-2-LV-ONLINE.pdf#page=135",
+      "https://www.bea.gov/help/glossary/final-product"
+    ]
+  },
+  {
+    "id": 36945122,
+    "before": "1fc2a65ba33df1b82204863351760c909093d90e3a1461c23d3f4de9787988ff",
+    "after": "96cfb47e423d800d79a0cd15c6c1ce7580cc82a09ce012457d3befe31c9a06b9",
+    "set": {
+      "topic": "Macroeconomic Variables",
+      "sub_topic": "Short-run Phillips curve",
+      "difficulty": "Easy",
+      "question": "Which two variables are related in the standard short-run Phillips curve?",
+      "explanation": "The short-run Phillips curve relates inflation and unemployment. The curve can shift, and it does not imply a permanent long-run trade-off."
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=115",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/ECONOMICS-YEAR-3-LV-ONLINE.pdf#page=124",
+      "https://www.federalreserve.gov/newsevents/speech/waller20230331a.htm"
+    ]
+  },
+  {
+    "id": 36944949,
+    "before": "152feea4d18f7827a04c1be55ab5ec8feea77bcfa3c6f0858d3ac1f30c62efdd",
+    "after": "1e8664849db82f8fa9fdf73e4e90f0264edb347860ff181b0432bc932670f378",
+    "set": {
+      "topic": "Production of Goods and Services",
+      "sub_topic": "Fixed and variable costs",
+      "question": "A bakery pays the same rent each month, regardless of output. It uses more flour, packaging and hourly baking labour for every extra batch. Which cost is fixed at this output range?",
+      "answer_index": 3,
+      "explanation": "The monthly rent stays unchanged when output changes over the relevant range; the other named costs rise with each additional batch.",
+      "option_a": "Flour",
+      "option_b": "Packaging",
+      "option_c": "Hourly baking labour",
+      "option_d": "Monthly rent"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=70",
+      "https://openstax.org/books/principles-microeconomics-3e/pages/7-3-costs-in-the-short-run",
+      "https://openstax.org/books/principles-microeconomics-3e/pages/7-5-costs-in-the-long-run"
+    ]
+  },
+  {
+    "id": 36944891,
+    "before": "89a5ac5daa9176261bcbe3d2a716b76a412fa29297790e3b5f8fd60ed7df224e",
+    "after": "eaeffbc5c987c5b40b137442f7b7101bac8ae8cebe8f04307f77d2601e25d6f1",
+    "set": {
+      "topic": "Citizenship and Rights",
+      "sub_topic": "Ghanaian citizenship by birth",
+      "question": "Under Article 6(2) of Ghana’s Constitution, which fact qualifies a child born abroad in 2008 for Ghanaian citizenship at birth?",
+      "explanation": "Article 6(2) applies to people born in or outside Ghana after the Constitution came into force, subject to the Constitution. A qualifying parent or grandparent is sufficient.",
+      "option_a": "The child’s parents own property in Ghana",
+      "option_b": "One of the child’s grandparents was a Ghanaian citizen",
+      "option_c": "One parent was a tourist in Ghana once",
+      "option_d": "One parent plans to look for work in Ghana"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=43",
+      "https://judicial.gov.gh/jsweb/index.php/citizenship",
+      "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/act-changes/rules-2025.html",
+      "https://www.judicial.gov.gh/index.php/citizenship"
+    ]
+  },
+  {
+    "id": 36945100,
+    "before": "6414132e8651646add53934d0cbe132f5e553b5c782f1f04cda0f21611a1b98f",
+    "after": "1bae84edf73682021d5b6ea80c74d11ef7548aa1f68f8bb756cca83294c0a37e",
+    "set": {
+      "topic": "Citizenship and Rights",
+      "sub_topic": "Freedom of speech and constitutional limits",
+      "question": "Which statement describes freedom of speech under Ghana’s Constitution?",
+      "explanation": "Article 21(1)(a) protects speech, expression and press freedom. Article 21(4) permits specified restrictions that meet constitutional requirements.",
+      "option_a": "It applies only to journalists",
+      "option_b": "It is guaranteed but may be subject to constitutionally permitted restrictions",
+      "option_c": "It ends whenever someone criticises the government",
+      "option_d": "It does not cover expression in the press"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=43",
+      "https://judicial.gov.gh/index.php/fundamental-human-rights-and-freedom"
+    ]
+  },
+  {
+    "id": 36944530,
+    "before": "a1996889970d41ecdc4259d4d137e15bb38ace52ab608d0dd1af8057beb88636",
+    "after": "c3d8296e4a93d90915d55529a5a08b732469d6d2186f77f2169e5addb1b24a3f",
+    "set": {
+      "topic": "Ghana in the Community of Nations",
+      "sub_topic": "Foreign policy of good neighbourliness",
+      "difficulty": "Easy",
+      "question": "Which principle describes Ghana’s policy of promoting peaceful cooperation with neighbouring states?",
+      "explanation": "Good neighbourliness emphasises maintaining peaceful, cooperative relations with neighbouring states.",
+      "option_a": "Diplomatic isolation",
+      "option_b": "Good neighbourliness",
+      "option_c": "Trade protectionism",
+      "option_d": "Territorial expansion"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=75",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/GOVERNMENT-YEAR-3-TV-ONLINE-1.pdf#page=55",
+      "https://mfa.gov.gh/index.php/ghana-participates-in-non-aligned-movement-mid-term-ministerial-review-meeting/",
+      "https://presidency.gov.gh/president-mahama-demands-bold-un-security-council-reform-urges-nam-to-shift-from-declarations-to-action/",
+      "https://www.parliament.gh/floor?dis=105"
+    ]
+  },
+  {
+    "id": 36944963,
+    "before": "bdb534934e3f83e99afc0c8f31caa379f03ec6d7344068c92f90e86c74250033",
+    "after": "f87aeb2e491ed3967b8a4cbfa34df833e7a1631807dcfa79f59058015b504a9e",
+    "set": {
+      "topic": "Constitution and Organs of Government",
+      "difficulty": "Easy",
+      "question": "What is a main purpose of checks and balances between branches of government?",
+      "explanation": "Checks and balances let branches limit one another’s exercise of power. They reduce the risk that one branch will dominate the others.",
+      "option_a": "To remove the need for courts",
+      "option_b": "To limit the concentration of power in one branch",
+      "option_c": "To prevent branches from ever disagreeing",
+      "option_d": "To give one branch final control over every decision"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=68",
+      "https://www.idea.int/sites/default/files/2023-08/a-practical-guide-to-constitution-building.pdf#page=93"
+    ]
+  },
+  {
+    "id": 36944758,
+    "before": "ed01566f198dc0fb4c6e9fbcae89ced05c5c4bfc53a2571062b930d949206350",
+    "after": "7ef28622e157722da24aff571d79a55795bc0fbb4eb334efb7dfe6ad5ffba5b8",
+    "set": {
+      "topic": "Globalisation and National Development",
+      "sub_topic": "Cross-border connections",
+      "difficulty": "Medium",
+      "question": "Which example most directly illustrates economic globalisation?",
+      "answer_index": 2,
+      "explanation": "Economic globalisation involves increasing connections between economies. Inputs sourced in one country and goods sold in another illustrate trade links across borders.",
+      "option_a": "A family buys vegetables from a neighbour",
+      "option_b": "A school opens a second classroom",
+      "option_c": "A Ghanaian business buys materials from Côte d’Ivoire and sells finished goods to customers in Kenya",
+      "option_d": "A district fixes a road used exclusively by its residents"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=113",
+      "https://www.imf.org/en/publications/fandd/issues/2024/06/b2b-globalization-today-adam-jakubik-and-elizabeth-van-heuvelen"
+    ]
+  },
+  {
+    "id": 36944730,
+    "before": "b33dbf6e7b522f5b86b5c56ba6699c1311b2b92193fcab8e5c4e82900ed6c794",
+    "after": "9bf7b5142e1caa992ac64899ac4d9990241b0f12ec0aab639808a99635e7f7c6",
+    "set": {
+      "topic": "Ethics and Human Values",
+      "sub_topic": "Recognising ethical values",
+      "question": "Which pair contains two ethical values that help people build trust?",
+      "answer_index": 0,
+      "explanation": "Being honest means telling the truth, and fairness means treating people without bias. Both help build trust.",
+      "option_a": "Honesty and fairness",
+      "option_b": "Deception and cheating",
+      "option_c": "Bribery and favouritism",
+      "option_d": "Dishonesty and unfairness"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://assets.openstax.org/oscms-prodcms/media/documents/CollegeSuccessConcise.pdf#page=153",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Section-4_TV.pdf#page=4",
+      "https://openstax.org/books/introduction-sociology-3e/pages/3-2-elements-of-culture",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=36"
+    ]
+  },
+  {
+    "id": 36944902,
+    "before": "34ea9e3b43a84ba5e1a219d4d9cf1b87722552afaa52317877a722d650c57c8d",
+    "after": "6616aa0cab237da45c2536f3065d327e59ff5d01be26fd1c6e402e262bdd3b09",
+    "set": {
+      "topic": "The Earth Atmosphere",
+      "sub_topic": "Temperature and weather instruments"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=74",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/Geography_YEAR-2-1.pdf#page=159",
+      "https://www.weather.gov/media/mhx/Weather%20Basics%20Virtual%20Visit%20-%20Interactive%20Updated%20Spring%202020.pdf#page=16"
+    ]
+  },
+  {
+    "id": 36945104,
+    "before": "42df2be584b9ac09e954ca7244d1a9d2639efa4b2e138ae8948e31e6eea850c5",
+    "after": "8fa551b11a15782f9801391eb3a23225a2e45a170670ca4ce2a1e718f9dadd3e",
+    "set": {
+      "topic": "The Earth Atmosphere",
+      "sub_topic": "Evaporation in the water cycle"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=74",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/10/Geography_YEAR-2-1.pdf#page=167",
+      "https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle"
+    ]
+  },
+  {
+    "id": 36944889,
+    "before": "39102e6e1532fbec13b664b5fb8d80cb90cb53b0a663e6fbc11b6d64ff633c27",
+    "after": "fab7f50006a8aebbff636d2134fedfb79792a049d000dba7ecc4dad97b7b1992",
+    "set": {
+      "topic": "Citizenship and Rights",
+      "sub_topic": "Supremacy of Ghana’s Constitution",
+      "difficulty": "Easy",
+      "question": "Under Article 1(2) of Ghana’s Constitution, what is the supreme law of Ghana?",
+      "explanation": "The 1992 Constitution is Ghana’s supreme law. A law that conflicts with it is void to the extent of the inconsistency.",
+      "option_a": "An ordinary Act of Parliament",
+      "option_b": "The 1992 Constitution itself",
+      "option_c": "A foreign treaty",
+      "option_d": "A standing order of Parliament"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=34",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/06/TM-GOVERNMENT-FOR-SHS-YEAR-2_online.pdf#page=21",
+      "https://www.judicial.gov.gh/index.php/the-constitution",
+      "https://www.parliament.uk/site-information/glossary/parliamentary-sovereignty/"
+    ]
+  },
+  {
+    "id": 36944762,
+    "before": "78ef47fe0b0192c812d62bd6b17e927acdce87b0def9064a33980412984501ed",
+    "after": "cbdcf0e8a4cff9d8989d1a26d6667961846cc72337ae962ec35aa401fb1c9821",
+    "set": {
+      "topic": "Democratic Governance",
+      "sub_topic": "Decentralisation and local decision-making",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=103",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Social-Studies_LM_Y3_Online.pdf#page=204",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Social-Studies_LM_Y3_Online.pdf#page=217",
+      "https://judicial.gov.gh/index.php/decentralization-and-local-government",
+      "https://judicial.gov.gh/jsweb/index.php/decentralization-and-local-government"
+    ]
+  },
+  {
+    "id": 36944765,
+    "before": "2e85040a66db18cab4fc3f7a63ccd29d78bac955e639aa3e5145c56e84046dc1",
+    "after": "e745dff50f00f4db7bee91807b8ca0e8bbf124c8bc5c406c4210e3ec9ae773b3",
+    "set": {
+      "topic": "Globalisation and National Development",
+      "sub_topic": "ECOWAS and regional cooperation",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=113",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Social-Studies_LM_Y3_Online.pdf#page=87",
+      "https://www.ecowas.int/basic-information/",
+      "https://www.ecowas.int/creation-history/"
+    ]
+  },
+  {
+    "id": 36944768,
+    "before": "1ebe17ed828c32c777c3a95c1a3b5fd0456e3b12c6ab392aacf43be94d9f4ee2",
+    "after": "5faca544b1394789a74f87eefe161b695948d7330a71870a071d772fa1938205",
+    "set": {
+      "topic": "Justice and Legal Frameworks",
+      "sub_topic": "Rule of law and fair trials",
+      "difficulty": "Easy",
+      "question": "Which statement captures the rule of law in Ghana?",
+      "answer_index": 1,
+      "explanation": "Under the rule of law, public officials and private individuals are subject to the law. Fair courts help apply the law and hold officials accountable.",
+      "option_a": "Public officials may ignore the law when it is inconvenient",
+      "option_b": "Everyone, including public officials, is subject to the law",
+      "option_c": "Judges may decide cases without applying the law",
+      "option_d": "A government agency can punish anyone without legal authority"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=61",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Social-Studies_LM_Y3_Online.pdf#page=65",
+      "https://www.judicial.gov.gh/index.php/the-constitution",
+      "https://www.un.org/ruleoflaw/en/what-is-the-rule-of-law"
+    ]
+  },
+  {
+    "id": 36944770,
+    "before": "de8e7c41f37a0283c631de9af5d92ebd3f8f55f8f574c939b450f058a7b8587d",
+    "after": "72e2645ec9b5e78c74f22f5536c136fc82eff2679e627ea2b2963e52e0c4875a",
+    "set": {
+      "topic": "Globalisation and National Development",
+      "sub_topic": "Migration and diaspora communities",
+      "difficulty": "Medium",
+      "question": "Which example illustrates a Ghanaian diaspora community?",
+      "answer_index": 2,
+      "explanation": "A diaspora consists of people living outside their homeland who maintain connections to it. The example describes people settled abroad with continuing links to Ghana.",
+      "option_a": "Students who move from Kumasi to Accra for school",
+      "option_b": "Residents of one town who form a local market association",
+      "option_c": "Ghanaians living abroad who maintain social or cultural links with Ghana",
+      "option_d": "Tourists who visit Ghana for a week and return home"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=113",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Social-Studies_LM_Y3_Online.pdf#page=178",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Social-Studies_LM_Y3_Online.pdf#page=217",
+      "https://publications.iom.int/books/international-migration-law-ndeg34-glossary-migration"
+    ]
+  },
+  {
+    "id": 36944516,
+    "before": "9c8ec1ba9b44eebb73bce9318f569496455fd44112d2e44905ebbb0019777afa",
+    "after": "283c56d6eca62d7cdc069be8ad83deaf4dd539d6bd0fdeb20e76d5822a2fa1bb",
+    "set": {
+      "topic": "Money, Financial Institutions and Public Finance",
+      "sub_topic": "Transaction motive for holding money",
+      "difficulty": "Medium",
+      "question": "Kofi keeps cash available because he knows he will need to pay his bus fare every school day. Which motive for holding money does this show?",
+      "answer_index": 2,
+      "explanation": "The transaction motive means holding money for expected purchases and regular expenses. Kofi knows he will need to pay the fare.",
+      "option_a": "Precautionary motive",
+      "option_b": "Speculative motive",
+      "option_c": "Transaction motive",
+      "option_d": "No motive for holding money"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=53",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/ECONOMICS-YEAR-2-TV-ONLINE.pdf#page=158",
+      "https://www.stlouisfed.org/open-vault/2021/december/what-is-money"
+    ]
+  },
+  {
+    "id": 36944952,
+    "before": "171f5318bbe22bc66795ec29e8d0b49811d94e60eda4c14574dc60d0ab83786c",
+    "after": "3b317df7346dafc6d23ef935b1d6403f9678c7c4e3bc6399ad09534887d52fa9",
+    "set": {
+      "topic": "Money, Financial Institutions and Public Finance",
+      "sub_topic": "Precautionary motive for holding money",
+      "difficulty": "Medium",
+      "question": "A shopkeeper keeps some cash aside in case the shop’s refrigerator suddenly breaks down. Which motive for holding money does this show?",
+      "answer_index": 3,
+      "explanation": "The precautionary motive means holding money to meet an unexpected expense. A possible sudden repair is not a planned payment or investment opportunity.",
+      "option_a": "Transaction motive",
+      "option_b": "Speculative motive",
+      "option_c": "No motive for holding money",
+      "option_d": "Precautionary motive"
+    },
+    "reason": [
+      "humanities-exact-year-post-edit-proof"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=53",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/ECONOMICS-YEAR-2-TV-ONLINE.pdf#page=158",
+      "https://www.stlouisfed.org/open-vault/2021/december/what-is-money"
+    ]
   }
 ]

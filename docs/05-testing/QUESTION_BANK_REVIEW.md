@@ -271,3 +271,11 @@ The complete 1,553-edit suite matched and reapplied idempotently against
 all 7,890 frozen question rows in a disposable SQLite projection, with
 unchanged fields, passing integrity, and a verified rollback. This draft
 does not change the production question store or the learner catalogue.
+
+The next draft adds 208 new exact repairs and extends four earlier edits with
+reviewed metadata without changing their existing repairs. All 1,761 edits
+applied and replayed idempotently on the 7,890-question disposable projection.
+A separate private paired trial verified that all 822 candidate payloads
+matched the app’s read view before and after a test patch. SQLite integrity
+and rollback passed, with no untouched field changed. The trial is not the
+shipped catalogue; subject coverage remains insufficient for a live rollout.
