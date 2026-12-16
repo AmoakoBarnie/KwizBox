@@ -261,3 +261,13 @@ empirical score. Repeat replay of all 1,405 unique edits on the frozen
 a second application found them already correct, SQLite integrity
 passed, and rollback restored the original rows. Nothing here authorizes
 a production patch or a reviewed-only deployment.
+
+This next draft contains 148 additional repairs: 51 grade-preserving
+rounding rewrites tied to specific primary Maths indicators, 57 Science
+content rewrites, 23 Computing factual/wording repairs, and 17 Physics
+difficulty retags with assigned-year evidence. The old nearest-whole
+rounding variants must not inherit approval from the legacy catalogue.
+The complete 1,553-edit suite matched and reapplied idempotently against
+all 7,890 frozen question rows in a disposable SQLite projection, with
+unchanged fields, passing integrity, and a verified rollback. This draft
+does not change the production question store or the learner catalogue.

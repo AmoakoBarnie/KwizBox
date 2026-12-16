@@ -9771,5 +9771,2773 @@
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=61",
       "https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel"
     ]
+  },
+  {
+    "id": 23,
+    "before": "ef8f92c9742b041a593a42c36b474c2bbe5b266b501ca2f82aadfd917b39ffac",
+    "after": "2c7523deb4763358e3b20c92818e46d537d64fd94a994015c5fe5e04d6f55e3a",
+    "set": {
+      "explanation": "Kenkey and rice are high in starch, a carbohydrate that supplies energy. This is why they belong to the energy-giving group in this question."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://mofa.gov.gh/site/images/pdf/Ghana_Food_Based_Dietary_Guidelines_2023.pdf#page=50"
+    ]
+  },
+  {
+    "id": 219,
+    "before": "5ab4c3250247631299783b58185e69b76efb989a9202dd0b79fab1699171098e",
+    "after": "cef0b3211be0b0e6d9c7fbe4f6e54bf5682890508e7e3e1419be6459105a9462",
+    "set": {
+      "question": "Which of these produces its own light when in use?",
+      "option_b": "An unlit stick",
+      "option_c": "The Moon",
+      "option_d": "A lit candle",
+      "explanation": "The flame of a lit candle emits light. The Moon is visible mainly because it reflects sunlight."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/25-1-the-ray-aspect-of-light",
+      "https://science.nasa.gov/moon/moonlight/"
+    ]
+  },
+  {
+    "id": 843284,
+    "before": "19c5b0778659aaa28af7384a927ffa0f71be182b020ca80545947dc55a5b921b",
+    "after": "42a4a1a5af24a8d491226fd3e66f38099ed28cfac0432a042c1378254028ab69",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 860252,
+    "before": "79d07930e9cabd51776875207e19a7bd6984cf152da4769fe12468abddef541e",
+    "after": "6460bce04eb079a3500b014ae250723d50607b4d0e4e097a4bf326182713acdf",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 868776,
+    "before": "0f7784b2e5a420346eef291a36fdee6d291a5eb1a77bdfff9f78f503d6de02d2",
+    "after": "bff3a297ab8ebd4d3bce56dc3ef3a67fd4eba92fbee8d8a297ef9c2c3e53acdf",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 954075,
+    "before": "7d2b3ef81c368d23c5655c07955aa579a5c5eeb19cb7297c668eac0867090e9a",
+    "after": "1457aba0ee709bd993503843e2a3c8c78dfd76a321ed3e2982eeeeb53fe89181",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 976377,
+    "before": "43c2adffba3b19f901ca55e8b4ec1a7f50f075e1a5018a7125d5eab5251ce493",
+    "after": "eb02164d7b0e4dd5d7f293e763380d0bb7420f32b1d06cf6a2a5cd2a74892835",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1021580,
+    "before": "5bf29dd552c1566cede7901c28947d00570673305768261d176e808c92baaa14",
+    "after": "633f6fedd4d0cd538b5fee078e69bff42de4f68e30bbf222253a7f80fcf87d13",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1024899,
+    "before": "4d8c423c13baf752d30e00319c260eef083d0d5078cd65349804901f0c9b15c0",
+    "after": "543f64342ca2744bee430f30faa34801c21a4fd1e05e5609236180924fd9863c",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1108861,
+    "before": "eed1ba9947e78b9bb43ae2d3c3316c05eb9613947164ca5ef9d5e93cf759248f",
+    "after": "99ed23d2abb4f922ffca7cc7c820b3d9559b9981f4466a604013ecf0655dd5f4",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1114429,
+    "before": "198b512f07bc5fd453d823aa32a40dfe906199da8102d8199357cc410a994733",
+    "after": "06b13d74666f4bbd3b7a81202add77591362de73142e78fbd321923b5ffc1b39",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1166154,
+    "before": "9d1e923baacc021c11a3d62b3b30c2a6f9754137689256808922397256dfc985",
+    "after": "5e501a32c1729afaec5af883cada9eb12119104d141f573eb65a7665ff49e821",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1246228,
+    "before": "73f309255e324ee501412433f15a24d7df27ad1068b62a129f356aa14220d3f7",
+    "after": "7050943a663ba54d401af3880acb416e59e035606fffbc2528d3ce45e8e3c12a",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1302745,
+    "before": "8d3da754e09ff19520899758970b892ae22ee29ceb7326e5b6b7d3929f152657",
+    "after": "1b811ee6efb12505ca835695e0f79f598d6391e00e12933cd42c5b936b5b8ba7",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1363641,
+    "before": "26106e3d305ae38eafad9c84720551352d002894f3811ac8e4ceb6d35c07e004",
+    "after": "66a0240699c500765327d01582a88686fda3ee5deda8625862c161214a02351e",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1365141,
+    "before": "f8435ff89debb4538a9fc2d825d74fe56d2ea58c650335ed8f9f8fdec85c9b79",
+    "after": "d3210dd3917ccd57889dc3807e24a758bae605fbc1a3a8ec748a9b2b8d3d0d67",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 1451240,
+    "before": "bd79ee2f652aa7ac93ccedd2cb4f38ff57211ed484db0de12dbb44efeb5b1358",
+    "after": "78964012ccc033f142a2d5047276419ef7e985a6f0b88a832957993a9835192e",
+    "set": {
+      "question": "Which statement follows the law of conservation of energy?",
+      "option_a": "Energy can transfer between objects or change form.",
+      "option_b": "Energy disappears whenever an object stops moving.",
+      "option_c": "Energy is created when a battery powers a circuit.",
+      "option_d": "Heating an object destroys some energy.",
+      "explanation": "Energy is not created or destroyed. It can move from one object to another or change form, while the total energy of an isolated system stays constant."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 5399515,
+    "before": "49af63e8986256d4cc69968c9fdc159a61c7cc21add806239d33e5a83e952149",
+    "after": "980230fad7c8f5d29de8552d6bbfae589e862c389ba583d99913ac1409e80c74",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 5495460,
+    "before": "009d4507b5aff8084d139fd69c64d78f275b1a17deef380f8fae613b916bfb79",
+    "after": "4ca2cf1f1ab1c01e71af9083b6803a423f0768c96f8786d883d97ff24c257feb",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 5545289,
+    "before": "fc4b1e90e37f881eb11b883b06a34673586fc38550291ff19d7e634361db9229",
+    "after": "e6a93d82fc916a865a84073c9c1ba5b1b918148efb884f35f321c8e9d0c76bcc",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 5580726,
+    "before": "790dcd1cf2ffb6a9e970924e88fbc6f1e071bc59b926e9552f868c1738945bb3",
+    "after": "b30f2d97f4198610de1314b2f1dd9dd3d5b7697fe7913d673aec0f4afdca33ee",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 5606525,
+    "before": "426dccfa259b722eae946e59279626c7d9478215902a2e7ef815ee76cccbe3fc",
+    "after": "c62d612b9ae9849ccbe06ec3309bcb2073271a00ba70010c7d6cadc6a9b905c1",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 5659387,
+    "before": "64255bde306dbf1961efb134dc4fb1b1cf37c94910d85f435155de8e3efd1cce",
+    "after": "aed7f5f5ea79f0383fd80bdadaf29d3696f247c5342568758702b3755d87ecd8",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 5730803,
+    "before": "2a26f9caeaa91f2d0bfa04a83b9c2318aadcf9b733e6dc80a8436c2376e1328c",
+    "after": "092465d83c4900c81f7cd0f2d71e44c34e2dde8fb80864ffe1208572e1efe138",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 5812132,
+    "before": "24271a4350f0332981c032fa602d5d01ba5e0b3b7653bc2720c44c73ae5a2248",
+    "after": "3a3e42a144d550e91536d01ec168374c70e7e9f7bf77a19f337db2ca42f6fd6e",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 5892746,
+    "before": "054b4debf74b59704e446617726e1dfc76632298cc5e6970fabe57cc26a9467b",
+    "after": "dc8ec4dbf9ab91049cbf4882b11f0add4da1c364c6418ea8159334f18c536def",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 5924924,
+    "before": "fa799a283dc5d6f5fe49ad7c224c3d7160605dd8da250c579675041b43e463ed",
+    "after": "c9df98426394f4475ced5e4d632b21c81fab893a022d10d81524b55105f97491",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 6004550,
+    "before": "86280ff45f547bca2579c222dc0a5caff0eb8a19f7c92cb51c21a05d6ce93612",
+    "after": "e2b0f5ecdf0331ab8a8c07ce5e9dfb3e7da5360701783e83938cf03ad1781e59",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 6028419,
+    "before": "2e87711f55e2c832334c8585a81a50fc6c99646cbe00bbbf9faec476baf09a14",
+    "after": "f50cdf23662f0f5d9943e899842dc9ee9c4d71033438328b7a0764a1e421ce53",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 6073694,
+    "before": "9bd1f0bd0d04226d0feee39256635d72119e42fd20b855a56c422020cc402e8f",
+    "after": "295e883e7983dd9ae6dc3cacc1b4da513b06783ddd1b9e8dbffa17bec838c814",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 6084970,
+    "before": "648d51fd060ee0fd1fb9e265cafd4465e0a65998f9da78f88d452cadb37ed275",
+    "after": "f60807fe398203b3c288c5490741b401ee9ad89395c97fa7787bd57c87094557",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 6142266,
+    "before": "00256f3840c964893504a7e6da4582aae9679c224e00479a51404e8eca7d3a50",
+    "after": "9d291eca7e589cd941f63e9f129a8213c69307ae7fadb55402fb2062182e1010",
+    "set": {
+      "question": "What is a useful way to handle fruit and vegetable scraps at home when composting is available?",
+      "option_a": "Compost them.",
+      "option_b": "Burn them in the open.",
+      "option_c": "Throw them into a drain.",
+      "option_d": "Dump them into a river.",
+      "explanation": "Composting breaks suitable food scraps down into compost, a material that adds organic matter to soil."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.epa.gov/recycle/composting-home"
+    ]
+  },
+  {
+    "id": 12549819,
+    "before": "9c0e881f0cea8ce34bc0b1d4a079fb6655bc39a35da7304be98fe8101db14ef5",
+    "after": "fa3740d2aa8ea12c0244b31ef9f51d27f10c5d8e18d521390afe7870f06e54e6",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 12628053,
+    "before": "bd7652d2aaa8fba9d998312b25b9e4973c9f748b3f0a7283f2b1c192f250f17a",
+    "after": "c1af53cf04716a13a2c83c11e59e475992d3fbaf1a6c1a1fb90c54113f245572",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 12709542,
+    "before": "bb3da5893bed0938e65c383fbf90f95c37c47e7b9904933f226a143889723b4b",
+    "after": "a96f84f458ad7eeb376c6481089dc6243fb6dce2ddf9da8db68930b321b2763e",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 12714979,
+    "before": "688a9397bd37c0c7b15aefbea3d76d14947a6327bc565318a9376cf28fc1a771",
+    "after": "7a9a4694f3941b5a54f2ef93db7dae33735dd22d5424865fc7521d33d57d796f",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 12810152,
+    "before": "2db1f92576c67085284d26673ea1a77400684aef6360d72e7af8fcad857a68ae",
+    "after": "44a0c8e1d0086efadddef7966f85018eddee4f8ef81da5bf8c4e8f7702a2635d",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 12821469,
+    "before": "412de6f4f2288ef5f1fb6eef6f4d42a1ff63cde008bc61737debea7a772e3f2d",
+    "after": "2d69a62c7b83706256d717d23d199e3c28dba63551c9e528daec060874b95905",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 12877835,
+    "before": "3a5a8225b881957b9b402ee1d484aeea0293663078eace2bbb0927844368869e",
+    "after": "ca98ee53f1b6e76597e3d543387447bee73e135246f7ffb0a52f0b999e0e238a",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 12908338,
+    "before": "0412129106efd22427a3b1b6d66921c613eba0d66dec9e663562c609fbb16f6b",
+    "after": "2699317eebd9c207914be3322603af1f82b326a72382c86c67faf0c00b5d16a3",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 12977525,
+    "before": "8a387c60f132e29f5fdcd79ede7a9436c285e3cf7d7670e8b2747b03bef23017",
+    "after": "dc57463d0fdc9ef6f574c4e54011f26d53659fd1c191f5e48d5259d1630c1d85",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 12998072,
+    "before": "a4fb9e67136d33de6827cb57a5e58d5f8e32ebabc9955218e4c3d9659dbc3457",
+    "after": "bcd8aa53eebdf3a3471de9746964a18efcf8689410a9f5c4f72fd5f3194264e8",
+    "set": {
+      "question": "What is the main purpose of commercial farming?",
+      "option_a": "To produce crops or raise animals mainly for sale",
+      "option_b": "To produce food only for the farmer’s household",
+      "option_c": "To avoid all use of farm tools",
+      "option_d": "To avoid growing crops",
+      "explanation": "Commercial farming is mainly market-oriented. Subsistence farming mainly meets the household’s needs, even though a subsistence farm may sell some surplus."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://www.fao.org/4/w7365e/w7365e05.htm",
+      "https://www.fao.org/4/i3227e/i3227e.pdf#page=25"
+    ]
+  },
+  {
+    "id": 14337084,
+    "before": "4878e4c3cb8bb931788cf198b0575b405126877fa2cb88e47cbefd8160aea31c",
+    "after": "800669a7f870c67c8977fa15182ad394416ee0d1f7c4550f3668c89257e2651b",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14432844,
+    "before": "ef3aa5bcfd9ed0e494dd475878c6daf01693ea20b2509e856af7f7b41eaf3e05",
+    "after": "81cee5feb327e0a7a0064328644002bee4d1aa06bcf2537d8891eb54e4a0c688",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14454158,
+    "before": "823f0f6d208044d19fdec50f2f7c88c7b0ba9b7a15c4661a32e67561aa0775d9",
+    "after": "486ce57044126370e67b32476330866a31b452ae3c33b0d5b293a2c7ab8aa713",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14520585,
+    "before": "3d82796e3104acef73633498330c96e090548808f7aab00c9d3a9b0b1e2424a4",
+    "after": "c7d2e914b761203c6a2907620088f4e1d394fcf43d68145935937bf9aec2d0bf",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14570133,
+    "before": "3f504c25e9b92a8dd2262fa3a4b85581bf6c6d28eb0f524a84a7c8021a02fbc8",
+    "after": "97de4d68d6a9e2b01c0b39367c6982571d0628075cdd915731d1221ee4772c5d",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14662279,
+    "before": "21755041425ac1286fc2694ac735ce83c1f8639e94e2831184dbc83dfad7b277",
+    "after": "6fe247609979e290805b62e1c22c49c9295e2c2b5dc688f3a6a2f84df6b6d28b",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14666359,
+    "before": "29db36c17b8929c85bf86d23655efc8c6f7b1635bf47c55a8a544173c2764dd4",
+    "after": "e46fc552d64f1a47c0f76ba29f5f3af3c4edfbb7c3331b86bf33e72fc1686050",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14727328,
+    "before": "32e4b34c2f150cba13407a54412d6a8f70f2be2cec86e3510e6dd4871f7ec446",
+    "after": "d336a58fcb2f41aef68e12a8d62371a0e2ffb19283f28eee86b64037e5b93d91",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14800946,
+    "before": "3aff95f68fd2ebf2ad1a1261c25b13524eca9c4c086dd4ac82510d4346bb83fe",
+    "after": "b54df2c12edc347f432e32ca94a8e167c0e476c45c5fc0642a19aafbfd21da9e",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14895384,
+    "before": "17f30d472f5029475b52d6f189ab95b35acd1589aa3f73f6a91d1565c51b9329",
+    "after": "5a8f54b593fff2bfa592676f8ec0dae992c4230865f00dcd507977ecda5b7de4",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14912445,
+    "before": "74e92dd005077dc01bace043b5614d268a59630beed873d9e485fd4b82be1079",
+    "after": "878fa7e4ef0ea346536758dedb05a5b1bc64bef45d13a3b7ace1bb99ff12f257",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14964723,
+    "before": "0b82529a6bd9a285ae31fc87800faf1d12441c82e0d8ba87af732446ee4900ce",
+    "after": "700366f0b7516e9f9b7cf586e03bd5df31523fac443390552fe22625025572cd",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 14967605,
+    "before": "6c9887d0f760af3b29cb3d61b4f736f8c2d0d1c3fd458196706c4691a89ab28c",
+    "after": "03b6458822747a5be735d9d91fbec9055bc7e877658e4102457c76b08ef5d3ce",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 15029221,
+    "before": "916ffa18d567b7d6e33cb36defdc92233a84dc462371bf73f669129bc961d21b",
+    "after": "bb9e997e81faad232c50d155de7cd62d12de05a8aa0ef39ed4ecc34cb5e4dc49",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 15056690,
+    "before": "c10fb1be435c47b606092d37b12e8190883cdb115042b0ae24203d39bdc882f9",
+    "after": "4f47d876b68ee503fb3b0d30e5f607daa50d4aea0d12c270af8d642660ff6882",
+    "set": {
+      "question": "In a food chain, what are organisms that make their own food called?",
+      "explanation": "Producers make organic food from simpler materials. Green plants are examples: they use energy from sunlight to make sugars by photosynthesis."
+    },
+    "reason": [
+      "science-exact-family-factual-and-wording-clarity"
+    ],
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 36944232,
+    "before": "685539904c91ccc733ff50e9184af1724ba8b2bfb0e50509fec8493241f425f1",
+    "after": "4c5d032ac039424fb6a5db5f086e06553ba72320ae5b42daaf67cef4fefa774d",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=101",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944237,
+    "before": "10ed0133e3db076c14bc989e93217cd90d3b2e692c3bbcbabfeb9df575d3fa5f",
+    "after": "527e017a55ce9096531800526af6b678a67dc40cbe7409e969124e2e57742d61",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=204",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944372,
+    "before": "84e4904b033fb97337ef53e3d88c4616642a8f76ab64782f4b95e5faeceac369",
+    "after": "bdc6b370d526dc69c76a6c2d426b7121f7dff8548fd5cc75edbfd74a6d82cf07",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=38",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944374,
+    "before": "ee850bb58b393a89fdfeeb6493597e9ce1c4ca14c24b4155d2e398399378799f",
+    "after": "b564e6cef08bd67087d67e9aa36599d3970fdf0414cd80c58b9d7a363f868eb4",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=38",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944402,
+    "before": "cc9af9fad0ae339bc7deacd6c88f8086748594068e1ae35907e1c4feca788999",
+    "after": "40039dd1df5de51dd7fb5b71c87ade5b418f89520c189b207141e0afaff48c3d",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=145",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944403,
+    "before": "ea9f104ce29c56fc177a916c4ff68782d7eb27ba75025dd4c72012c41c708f71",
+    "after": "3d3c7400a1e9292a2b31ba2dd5a848c8934922555c0ed656b62f6e79e7fac042",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=103",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944411,
+    "before": "129dae8160fdc7c442304b2472661a382b92afc0647089173e34e851a7237ae4",
+    "after": "75a9556445e02ade53bd3a3c6bb3453f6d3983afe132ce3b7d3ad025f159abd7",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=188",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944412,
+    "before": "0f8f8006163dcb864a7d625ac3ab76595fd5a4517e5eb0f747c0d36cd3623692",
+    "after": "6a4a094f52eb902232450ca6129b5736d61d623f80482613488ec8e92fce337c",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=190",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944419,
+    "before": "ef057508b6e148e6d6b5cbaacc8a5a1e6ec58d9d3e518283172d57a6c1ca1d13",
+    "after": "46dbeb36ec3a7d9b93b3dc27cbbc4af4b6e0dfb982a584cac97d0e05e3d18d8a",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=159",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944598,
+    "before": "3a6aa81843bc172665b10d69a391d330cd1e148eaf99f2a370cf07ce0b25e74f",
+    "after": "f6a80a10a40c08406701ff9a1d76b24ad3c7751f76da08aca5fc5a31e38c9103",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=38",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944795,
+    "before": "6fb9814d041ac4333d580f8a367752ded14f4ad10a139f92a79853dec569c5d7",
+    "after": "d18916f8989021c9e997af1a6db499c9006f307ea4425b022064d36a327db776",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=38",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944805,
+    "before": "350e38ba6828e4ba239b6d83394a5ba0897356693163879cb0a58a6c3e7cc041",
+    "after": "d009c220b0802abf99eef3174e274cb04dc8cb11089f69337863b3c2f72f44d9",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=111",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944815,
+    "before": "9555719f837a4bb8edaa333d2a1b1bc0294f23b4a3cb0aefbebb813b173dddac",
+    "after": "6d853b5a5e1c3e57b6bdb5afded56ba74b72df1eec5cc6a6af2012fea0d9c746",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=177",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36944991,
+    "before": "d72af1ea91ab43bdfa7f47f8abe23425e1be39051a31f6907af08a51be81d3fb",
+    "after": "655be492d65f171c77e141aa0c739fb79624de52bb214aa41d93e828d45180d4",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=187",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945054,
+    "before": "eff3bca9443401ab634d9940063df09ed3e28e9e1beecf9819e07a0344184c6c",
+    "after": "a76901e66711584ba40fddb5bac50fbe89e6c21928b158458aa5343fa8645ec6",
+    "set": {
+      "difficulty": "Medium"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=38",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945251,
+    "before": "02209a4ef0aa13ee4f560d1f3b5763cf476276796690f87d1a4c0e314a2b03db",
+    "after": "19c51ea2cfaef12e66894f661665b18ad58b1a51c1e53c1564d4799de9b2c1f1",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=175",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 36945253,
+    "before": "3c5ed3211732a6e47b08cfd0cfea075544c21fbd6054352edc2d760e5a5d3ac5",
+    "after": "2ac8bea36f8111679810f9b2c5288fe55b5a29d0bf06d803362d9ee44d794b51",
+    "set": {
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "physics-exact-year-editorial-difficulty-only"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=163",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Physics-Curriculum.pdf#page=18"
+    ]
+  },
+  {
+    "id": 166,
+    "before": "0a34e3ef20b0092c94cbcd3ad59557088646905c0b31654c71956aadf3b3f169",
+    "after": "c171aebc6ac36a9c4c78e3c8bad1a40f5b6de865d90521e3a27912312d8d2cef",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "Which approach generally makes an account password harder to guess?",
+      "explanation": "A long, unpredictable password is harder to guess. Using a different password for each account also limits the impact if one password is exposed.",
+      "option_c": "Use a long, unpredictable password that you do not reuse"
+    },
+    "sources": [
+      "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ]
+  },
+  {
+    "id": 265,
+    "before": "17f77dd451856a3c4b681a347a990e8ff4c36a4f434d981b01e926b05e5379bf",
+    "after": "2b21656f0b6e625425a58d7521aaf496f6e3fef902eb17f973da13ad9bf51a61",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "What are the vertical sets of cells in a spreadsheet called?",
+      "explanation": "Columns run vertically; rows run horizontally. A cell is where a row and column meet."
+    },
+    "sources": [
+      "https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel"
+    ]
+  },
+  {
+    "id": 424,
+    "before": "30e7757021a7c7ce10f3a7f942e1432cbed9b2013f0f0888638ec0d021d6c819",
+    "after": "baa2d602a4b974ef7f43ded6f039b38645acee93c74a3c537e8a4d3138077608",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "Which description best matches cloud computing?",
+      "explanation": "Cloud computing makes resources such as storage, servers, and applications available over a network on demand. A cloud need not use the public internet.",
+      "option_b": "Accessing shared computing resources over a network on demand"
+    },
+    "sources": [
+      "https://csrc.nist.gov/pubs/sp/800/145/final"
+    ]
+  },
+  {
+    "id": 452,
+    "before": "e0f5e810f3ab4bed143bea16c91e79495ffa281362a1a0276aa82ff03291f4a9",
+    "after": "b36a579e5388d4553d7dbd0dad50d3acbabf761f89c5b4205afbe6938994d035",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "What is a computer file?",
+      "explanation": "A file is a named unit of stored data. It can contain text, an image, a program, or other information.",
+      "option_b": "A named unit of stored data",
+      "option_c": "A network address",
+      "option_a": "A keyboard shortcut",
+      "option_d": "A monitor"
+    },
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/cim-logicalfile"
+    ]
+  },
+  {
+    "id": 496,
+    "before": "344ad83b173b550a5e7bda7c4cbf6452f35903b2264d5c4bfba1c990d5ab4486",
+    "after": "27b8541ac05280e9d64ea56811a5910c18ec8e24b20720adfc018eeabddedc3b",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "Which habit is most likely to produce a strong password?",
+      "explanation": "A long, unpredictable password unique to the account is safer than a short pattern, a familiar phrase, or personal information.",
+      "option_b": "Use a long, unpredictable password that is unique to the account"
+    },
+    "sources": [
+      "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ]
+  },
+  {
+    "id": 35496660,
+    "before": "ee6ba1238fecd4ef41e7944fa2abaf17b5170b01572c3724feabd85027652622",
+    "after": "a81692d9322bd10cfa267fa6d68edb7d50be28976a3efc3054056e1e541effdd",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "What is ransomware?",
+      "explanation": "Ransomware blocks access to data or a system, often by encrypting files. Attackers demand payment to restore access, but paying does not guarantee recovery.",
+      "option_a": "Malicious software that blocks access to data or systems and demands payment"
+    },
+    "sources": [
+      "https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf"
+    ]
+  },
+  {
+    "id": 36333368,
+    "before": "16e0bed6a3325bdd7ce2d489d4c1c386d32e89d573e7b3f92077882ab29ef4e1",
+    "after": "90260e38c88a0697eff987e898692f1d7c2a96f5aa6f2bdaca66d084528d0023",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "Which kind of signal carries data through copper twisted-pair Ethernet cable?",
+      "explanation": "Copper twisted-pair Ethernet carries changes in electrical signals. Fibre-optic Ethernet uses light instead.",
+      "option_d": "Pulses of water"
+    },
+    "sources": [
+      "https://www.cisco.com/c/en/us/td/docs/switches/lan/cisco_ie3010/hardware/installation/guide/IE3010_hig/higcable.html",
+      "https://www.cisco.com/site/us/en/learn/topics/networking/optical-networking.html"
+    ]
+  },
+  {
+    "id": 36944162,
+    "before": "7a0b29d96217ad598e33fde8c6a01f1472d9f6eb6e76f94046aa4d8c514dce73",
+    "after": "91ec725b30e9c1563ac9b4694597454bd37d8486f05157e44bfd02d3a2092729",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "Which of these is a suite of network protocols?",
+      "explanation": "TCP/IP is the name for a suite of networking protocols, including the Internet Protocol and the Transmission Control Protocol."
+    },
+    "sources": [
+      "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13769-5.html"
+    ]
+  },
+  {
+    "id": 36944198,
+    "before": "25caecfd3e36de9d2aa695a9eb8d6b0018383fa2d9c37f1b5424e1969c936443",
+    "after": "57fe1764242cb9acc502b0b01052afdfa563e928c683efe16a4e4a68c538bfaf",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "Which HTML element, given an href attribute, makes visible text in the page body into a hyperlink?",
+      "explanation": "An anchor element (<a>) with href wraps the visible text or other page content that becomes a link. <link> commonly describes a relationship to an external resource."
+    },
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element",
+      "https://html.spec.whatwg.org/multipage/links.html#links"
+    ]
+  },
+  {
+    "id": 36944631,
+    "before": "2f2ed2d3e658668157558ee78e32e78ce1aee2abd7b040d5e6b88085e0f2ccc2",
+    "after": "94ec351470f2cc4cd1158b8e30236c0ba6740ed7312fcea2d73d737fca3bae74",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "In current HTML, which element is defined to draw attention to text without marking it as more important?",
+      "explanation": "Use <b> to draw attention without adding importance. Use <strong> for strong importance. CSS controls the visual font weight.",
+      "option_d": "<p>"
+    },
+    "sources": [
+      "https://html.spec.whatwg.org/",
+      "https://html.spec.whatwg.org/multipage/rendering.html"
+    ]
+  },
+  {
+    "id": 36944646,
+    "before": "c3ffff569b393fcb83aa31cdc8c4bb22392e2193bc0c175147f84f4df9dfe0ca",
+    "after": "e8b8f17b57644758251f338705682fea2e69c986739720c570a7dd6f5f05fb16",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "Which HTML element represents the highest-rank heading?",
+      "explanation": "<h1> is the highest-ranking heading. CSS can set the visual size separately from the heading level."
+    },
+    "sources": [
+      "https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements"
+    ]
+  },
+  {
+    "id": 36944650,
+    "before": "b29ba6f9c45052f6de8bfaa2c8b13920598d7dc7925db8cc287ed63f3b189c76",
+    "after": "ad1eae77333e95ecb58f467b5df382c9d5696fbfda4e0fd75c3dc1b0a9764912",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "What does a unicast IP address normally identify in a network?",
+      "explanation": "A unicast IP address normally identifies an interface in its network context. One device can have several interfaces or addresses.",
+      "option_b": "A network interface in its network context"
+    },
+    "sources": [
+      "https://datatracker.ietf.org/doc/html/rfc4291#section-2.1"
+    ]
+  },
+  {
+    "id": 36944663,
+    "before": "7f464fff684e8ced194f84ecb4dd397a07f8a170571a3efba02464586219b9d2",
+    "after": "2653babea90a154d6c7186b2e17027afd95bc3d04dd3457fefa22e8267932b2a",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "Conventional DRAM used as a computer’s main working memory is what type of memory?",
+      "explanation": "Conventional DRAM is volatile: it does not retain its contents when power is removed. Some other forms of random-access memory can be nonvolatile."
+    },
+    "sources": [
+      "https://www.ibm.com/think/topics/primary-storage",
+      "https://www.nist.gov/publications/magnetic-random-access-memory"
+    ]
+  },
+  {
+    "id": 36945172,
+    "before": "02d512039596e11357004c352226b3fd895ebe13d62290a2abd951a798608c6e",
+    "after": "0a391d4a6c5a8a856e8cb9f9b9b8003bbefc86d9583081136f9c91f3cbb45bc0",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "A program displays “Pass” only if a student’s mark is 50 or more. Which programming concept lets it choose whether to display the message?",
+      "explanation": "Selection lets a program choose which action to take based on whether a condition is true."
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    ]
+  },
+  {
+    "id": 36945179,
+    "before": "4034dbfdbea4b1b31d44d40bef51770dbbc46cdfd862e67002304127dcb7ee5a",
+    "after": "8a7bdd425c5b4f951bbfe4a569ce9417e0db30dd910960ca32c53df1f1412fff",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "A student gets an email asking for their password. Its link looks different from the school’s usual website. What should the student do?",
+      "explanation": "Avoid the link and independently check the request with the school using a contact method or address you already trust. Do not send a password."
+    },
+    "sources": [
+      "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+    ]
+  },
+  {
+    "id": 36945180,
+    "before": "1c439da5d3df44b01f6297977fb059c4682d553c8debb2abee6612f0a022c39f",
+    "after": "5739b723c2ada03aed8481bc9f7a2f9a4e0669e594395b3814a0c8ab6d8cc938",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "School records include students’ names, classes, and birth dates. Which new field would best identify each student uniquely?",
+      "explanation": "Several students can have the same name, class, or age. A student ID assigned uniquely to each student can distinguish the records.",
+      "option_c": "A unique student ID"
+    },
+    "sources": [
+      "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS"
+    ]
+  },
+  {
+    "id": 36945181,
+    "before": "465345a658c21554c570246ab23e9e8ef69cd9cc6842122fbcf3704417e2a814",
+    "after": "80aa0d7edcbda87b0d7bcf3dc22ea20596bd3f0b3aa4eaa90aedcacfedf6069b",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "An algorithm passes nine of ten test cases but fails whenever its input is zero. What should the programmer investigate first?",
+      "explanation": "The pattern points to the case where the input equals zero. Check the logic for that case and retest it after any change."
+    },
+    "sources": [
+      "https://docs.python.org/3/library/unittest.html"
+    ]
+  },
+  {
+    "id": 36945182,
+    "before": "b2e80866c57c0b4b71e0415dbbdf18a0cdb205cdb2c5cfa134eec60b3f7e4480",
+    "after": "ad716276ba913c9f252dba22b2bc9e6a19784405cc53ac7e9354840b38eecc8a",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "A program allows entry only when a student is both registered and present. Which logical operation represents this condition?",
+      "explanation": "AND is true only when both conditions are true: the student is registered and is present."
+    },
+    "sources": [
+      "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/Boolean.html",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    ]
+  },
+  {
+    "id": 36945183,
+    "before": "e5bd212526586b6e3957c2427f7e8aed0d0e5f9267ddecab6d7ed6b2bc6dd606",
+    "after": "a58c71577ac8a49b51a5fe292896293bc4b3db634c8307c0978b4687a01fb2cf",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "A program stores a student’s score and changes it while running. Which programming concept represents the named value that changes?",
+      "explanation": "A variable is a name that refers to a value. A program can assign a new value to that variable while it runs."
+    },
+    "sources": [
+      "https://docs.python.org/3/reference/executionmodel.html#binding-of-names",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    ]
+  },
+  {
+    "id": 36945198,
+    "before": "2e1558137d32ad799b2f5b1decb8dd2daf9aa2a20e158fc2280e49bec41bf966",
+    "after": "e718f11c0ff40162f7d5cdd8a9953ec17f703a52fc193cacba21b50626fac377",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "A researcher wants to describe the heights of 500 students but records only the first 20. What problem could this cause?",
+      "explanation": "The first 20 may not represent the whole group. This can make conclusions about all 500 students unreliable."
+    },
+    "sources": [
+      "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/nonprob/5214898-eng.htm"
+    ]
+  },
+  {
+    "id": 36945199,
+    "before": "548b740222bea5da6ea521864b91b1c880a184d646e90a1b2216de055669efd4",
+    "after": "21df304e28924a0858abcbb96e04a235ea535850c7d07dea3acf6d2bf01ea965",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "After one change to a program, another part stops working. What should the programmer do first?",
+      "explanation": "Test the failing behavior and trace the recent change to see whether it introduced an error."
+    },
+    "sources": [
+      "https://docs.python.org/3/library/unittest.html"
+    ]
+  },
+  {
+    "id": 36945200,
+    "before": "4a6b012c7b63a948f27d7fd5d8c1e6f3c13344d57e31eb3569d44634e431dd79",
+    "after": "cf6c2ae581e82c310dd72b1f5ad581990249314453698f41dfdf07d99280a906",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "A student breaks event planning into smaller tasks such as booking a venue, preparing invitations, and arranging equipment. What problem-solving technique is this?",
+      "explanation": "Decomposition means breaking a complex problem into smaller, more manageable parts."
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    ]
+  },
+  {
+    "id": 36945266,
+    "before": "b3612e72e438d2f22135b3178aa1c61868c4bd677fd8e42755e8b46ab7b76881",
+    "after": "7dc7e0737c835d23de02068003a523b5af0b60225e22f159008ddd42ac55bd1f",
+    "reason": [
+      "computing-clear-exact-question-factual-defect"
+    ],
+    "set": {
+      "question": "Which option has an @ separating the name from a domain that ends in .com?",
+      "explanation": "In user@domain.com, user is the name before @ and domain.com is after it. The question asks for this specific domain format, not every valid address."
+    },
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc5322.html#section-3.4.1"
+    ]
+  },
+  {
+    "id": 703,
+    "before": "e94d442959e3e72f44243b04943b8ef99f7cc33156ccf538b59a16fad1880e4a",
+    "after": "20d662d6643c7b17e5acb21bee7c6c60ec38387c2693905da514423291892526",
+    "set": {
+      "question": "Round 88.77 to the nearest tenth.",
+      "explanation": "The hundredths digit is 7, so round up to 88.8.",
+      "sub_topic": "Rounding decimals to the nearest tenth",
+      "difficulty": "Easy",
+      "option_a": "88.7",
+      "option_b": "88.9",
+      "option_c": "89.0",
+      "option_d": "88.8"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=47",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 710,
+    "before": "dc4ab5a9d4799e24f8d16d4d7fec9bd3e0d49668e3026dd0ae526e584131fb84",
+    "after": "5897b00b039a3380dade4bdd9e10bf7fd0b676a8aa4bcddf70e27945ef693d1b",
+    "set": {
+      "question": "Round 62.12 to the nearest tenth.",
+      "explanation": "The hundredths digit is 2, so round down to 62.1.",
+      "sub_topic": "Rounding decimals to the nearest tenth",
+      "difficulty": "Easy",
+      "option_a": "62.0",
+      "option_b": "62.2",
+      "option_c": "62.3",
+      "option_d": "62.1"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=47",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 825,
+    "before": "153c55dea96331bf4a518280915709c4f5c8e51b02b0d86f0f673c01a433cc8d",
+    "after": "e2f37293af7a08b89dba61d983cf704de4576d8f73ed93e169a311adb7f1848d",
+    "set": {
+      "question": "Round 49.98 to the nearest tenth.",
+      "explanation": "The hundredths digit is 8, so round up to 50.0.",
+      "sub_topic": "Rounding decimals to the nearest tenth",
+      "difficulty": "Easy",
+      "option_a": "49.9",
+      "option_b": "50.1",
+      "option_c": "50.2",
+      "option_d": "50.0"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=47",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 861,
+    "before": "9f0b5c983cc582160127b5100a625dd07f9323cdd575f5b5e0f8cfc3884bba6b",
+    "after": "86e2acc4600e5670aadac55e990c6be7c19c7ae0a3ab8c317becb31e8256d7b1",
+    "set": {
+      "question": "Round 89.423 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 3, so round down to 89.42.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "89.41",
+      "option_b": "89.42",
+      "option_c": "89.43",
+      "option_d": "89.44"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 864,
+    "before": "0a520cd16e7cee5927d00178a6d6b922787df4b4acc75d7446a0e0eb2808ea42",
+    "after": "87e052771d5cdc85622455c98469083b033ba04704670a10fcd7dec023f97acc",
+    "set": {
+      "question": "Round 97.754 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 4, so round down to 97.75.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "97.75",
+      "option_b": "97.74",
+      "option_c": "97.76",
+      "option_d": "97.77"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 865,
+    "before": "791fdfcdf1d4ec73cabaa5332ece62f910750383312fc3b09344dbfe914852e6",
+    "after": "7099e3d2aeb337d40f8d4f1dd7710325022098b4355f891940a5e773f1d77e7c",
+    "set": {
+      "question": "Round 27.916 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 6, so round up to 27.92.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "27.91",
+      "option_b": "27.93",
+      "option_c": "27.94",
+      "option_d": "27.92"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 866,
+    "before": "13b4352e010e89476723381aa1b6f09ffa3506ea9d587b68a22499cea2049cf7",
+    "after": "0b1fa3463d8afe881ed82f8f3a81b692f5fb251d7fcebe3430960a6dd6bd132e",
+    "set": {
+      "question": "Round 74.229 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 9, so round up to 74.23.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "74.22",
+      "option_b": "74.24",
+      "option_c": "74.23",
+      "option_d": "74.25"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 870,
+    "before": "dd7dcc9576aa23fde5880586ea343a71182a71b59645f7b130094a49b8677dc0",
+    "after": "fbcff0a0d22bdee1d8511cd3cad3c6e730b196376605e4e0865c2339e77d9df7",
+    "set": {
+      "question": "Round 83.951 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 1, so round down to 83.95.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "83.94",
+      "option_b": "83.96",
+      "option_c": "83.97",
+      "option_d": "83.95"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 873,
+    "before": "6996788988459c825411b3887e1a2f8d13660ad1a07570db79fa4b9134bda228",
+    "after": "0b45d41c9a2dd733c65995fc71eb7f29e09dfb10ae19653cce325f097d90ab72",
+    "set": {
+      "question": "Round 56.687 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 7, so round up to 56.69.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "56.69",
+      "option_b": "56.68",
+      "option_c": "56.70",
+      "option_d": "56.71"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 875,
+    "before": "fbc9c6f1f16d10075ff9795136a197784151effe2e871a23d67c5ee604669036",
+    "after": "8b7af5da03479138613a3f5b369ed2db8e2b7fb32d5a15be989b4ead1de15c70",
+    "set": {
+      "question": "Round 94.732 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 2, so round down to 94.73.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "94.72",
+      "option_b": "94.73",
+      "option_c": "94.74",
+      "option_d": "94.75"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 879,
+    "before": "aeb64fb7fcafa65a510f8e6320e3f9d8ca68e185db2c223ef8ae71d459ee460d",
+    "after": "02b859e0f137ed4162ff76c2d3a416964a49223f815ea1074a5fed99277496a5",
+    "set": {
+      "question": "Round 19.838 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 8, so round up to 19.84.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "19.83",
+      "option_b": "19.85",
+      "option_c": "19.86",
+      "option_d": "19.84"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 880,
+    "before": "54b291a4b630bfdef513bc5a4ee1d983566f847f33f778cbd1ac5dc9aa8f39e2",
+    "after": "7e3a28ee14d935a6d343de026cc789efeeb46c0d593ec612961802453de1758b",
+    "set": {
+      "question": "Round 14.723 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 3, so round down to 14.72.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "14.71",
+      "option_b": "14.73",
+      "option_c": "14.72",
+      "option_d": "14.74"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 883,
+    "before": "c4827be9749af1596f26c80433a9fbc22ad9fe628ce170121feeaad6304d8046",
+    "after": "c934e9b9d0233debb3203e7283facfe9f9b34b2151576991c2c0e44207b9ec2e",
+    "set": {
+      "question": "Round 47.614 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 4, so round down to 47.61.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "47.60",
+      "option_b": "47.61",
+      "option_c": "47.62",
+      "option_d": "47.63"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 899,
+    "before": "ec77ab1f8a7ca118742cbce254be8527901eb50f85a01f5de7bca5ec908858e9",
+    "after": "62ad28eba38a6371af4c6a007c6af992ad096b882e85f3659f86cd85d75153e7",
+    "set": {
+      "question": "Round 56.196 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 6, so round up to 56.20.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "56.19",
+      "option_b": "56.21",
+      "option_c": "56.22",
+      "option_d": "56.20"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 903,
+    "before": "e45772b286a2bb28f26ed38ae4be3d71475bb0e4ce0ce264f1eafc4712842869",
+    "after": "10b7b9e9bb406e1bc68260a9580a28214e588031cb5b06be8211d5d4998f72fe",
+    "set": {
+      "question": "Round 78.929 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 9, so round up to 78.93.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "78.93",
+      "option_b": "78.92",
+      "option_c": "78.94",
+      "option_d": "78.95"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 945,
+    "before": "de8b0ebee3926eedef13485e0d298abd3b83d4434891aefe9b7155350ed21418",
+    "after": "ec553d7fe9505cd5b3b7aa226a10ed12d628169249e4887b916f9d678cdeee57",
+    "set": {
+      "question": "Round 22.491 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 1, so round down to 22.49.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "22.48",
+      "option_b": "22.50",
+      "option_c": "22.49",
+      "option_d": "22.51"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 946,
+    "before": "1cdc142ea0561d5a4b5608d63cb081e6c2c57657f18c8ce19ae8b5d8ca3c47af",
+    "after": "595fa21466ac284b4562c46a622a3786c5f167033c911349d0bd3911e6daa2ed",
+    "set": {
+      "question": "Round 49.127 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 7, so round up to 49.13.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "49.12",
+      "option_b": "49.14",
+      "option_c": "49.13",
+      "option_d": "49.15"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 948,
+    "before": "8ca861a65284957a31b155025a6164a29bf905f7a8b7749d2b78dbb9fee2d0de",
+    "after": "47d8e40583120582f3102418eca9582286d3f9f613655746931ec730c31d1d08",
+    "set": {
+      "question": "Round 37.412 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 2, so round down to 37.41.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "37.41",
+      "option_b": "37.40",
+      "option_c": "37.42",
+      "option_d": "37.43"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 954,
+    "before": "e0171e306ffba9ea0fa0eb46981e53a6845725baa2f16d95d3965a365fd70cac",
+    "after": "5346ad6924c863369227b800a7ba90f280400bdbc55241c0ddad17776c48c40b",
+    "set": {
+      "question": "Round 32.748 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 8, so round up to 32.75.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "32.74",
+      "option_b": "32.75",
+      "option_c": "32.76",
+      "option_d": "32.77"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 957,
+    "before": "79b650b27069c912e2fa9799eb31ea873c32f2ab350adde3f35f6037ccbccf44",
+    "after": "badc057f095e45aa077ac7635e6291484115468a2dde1a0a2cfffea11bdf5bea",
+    "set": {
+      "question": "Round 68.233 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 3, so round down to 68.23.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "68.23",
+      "option_b": "68.22",
+      "option_c": "68.24",
+      "option_d": "68.25"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 979,
+    "before": "7f4eea45fcc25ddc6dddc3d11b7c34140743f83d96d2b002ecf8d80297c04e5d",
+    "after": "7b63a7cb04205d775b736dbbd78b722f63d761bd41a6ac610010a0b69a444da8",
+    "set": {
+      "question": "Round 28.884 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 4, so round down to 28.88.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "28.87",
+      "option_b": "28.89",
+      "option_c": "28.88",
+      "option_d": "28.90"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 980,
+    "before": "3cef3054e26cf2c4618bad7fbdb877239fbcea94dfeb6633b82fe7f2ed55c508",
+    "after": "1cddb2040a576af090fc2675a9def65c0b67e3524e617f32f24669d05c3f3904",
+    "set": {
+      "question": "Round 83.226 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 6, so round up to 83.23.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "83.23",
+      "option_b": "83.22",
+      "option_c": "83.24",
+      "option_d": "83.25"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 981,
+    "before": "bbe558f12808696c616cb722fe99a9433510ef37f0cdfe81254094042612cfc6",
+    "after": "923fb97143a7e09b26f427ae678b5000586ad4f4401662b065032ec43b41bed9",
+    "set": {
+      "question": "Round 39.129 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 9, so round up to 39.13.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "39.12",
+      "option_b": "39.13",
+      "option_c": "39.14",
+      "option_d": "39.15"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 982,
+    "before": "5355913d14451857ce5be145ea5343b91233c4a0eab6342362eecec499684c2d",
+    "after": "506b0b7ad2d7676381b0b8eaa1c7a2b0c6951e7ff7232ed56cc0696644f36c60",
+    "set": {
+      "question": "Round 96.641 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 1, so round down to 96.64.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "96.63",
+      "option_b": "96.64",
+      "option_c": "96.65",
+      "option_d": "96.66"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 983,
+    "before": "248bb7a7a1c774e5fd8f1f65f1bfc055c9941060d40924c257d6f80ab64b48b9",
+    "after": "80f038e34356f212dd0383d6ff1405ae02707f88ff9153647cd7722152d000d9",
+    "set": {
+      "question": "Round 32.477 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 7, so round up to 32.48.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "32.47",
+      "option_b": "32.48",
+      "option_c": "32.49",
+      "option_d": "32.50"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 995,
+    "before": "ec865e673eb4e59538b50a5d2ab166eb60004571c4932699ff5557498c537822",
+    "after": "c613617b3d1fe04cdf35657e7d28b390ccf79a9abfc0b355ee9423bee6d7602f",
+    "set": {
+      "question": "Round 67.742 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 2, so round down to 67.74.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "67.73",
+      "option_b": "67.75",
+      "option_c": "67.76",
+      "option_d": "67.74"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 996,
+    "before": "4faa0985b5aa94d4d39c4f95884f176bbedde97e9c808dafccae77874aebaa65",
+    "after": "4045f336b66255738ff0ceca95bd595d64ad32481c4666a8b274f3caa1d6608a",
+    "set": {
+      "question": "Round 17.808 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 8, so round up to 17.81.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "17.80",
+      "option_b": "17.82",
+      "option_c": "17.83",
+      "option_d": "17.81"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1019,
+    "before": "2102056cfa29ea3789225596c478c760fb5fbcab081325649369dc9026640dbb",
+    "after": "3c3bcd588e12b03505bfd00605619a5a6804999af722eebaa4207a105e0d1c55",
+    "set": {
+      "question": "Round 15,546 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 5, so round up to 20,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "10,000",
+      "option_b": "20,000",
+      "option_c": "15,000",
+      "option_d": "16,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1020,
+    "before": "1671e4c55a04f2d3db806f20d6ab1e7717e7e4cf869eadf80346ca1c9154c5c0",
+    "after": "afad9be382aebc7c37faa264295c695b39c0c293200aa29a128c3d80420714fc",
+    "set": {
+      "question": "Round 17,286 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 7, so round up to 20,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "20,000",
+      "option_b": "10,000",
+      "option_c": "17,000",
+      "option_d": "30,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1023,
+    "before": "65583abbf92a650eb375465005d7bd89314820a5ff3e54127dd1a37fa1d88557",
+    "after": "2095cda0f739f1d36f07f05bec7a27da2953042668ebb389014235430100842d",
+    "set": {
+      "question": "Round 19,028 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 9, so round up to 20,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "20,000",
+      "option_b": "10,000",
+      "option_c": "19,000",
+      "option_d": "30,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1025,
+    "before": "6098fee4beb56adefbad7ee9a78a4f111a67a22d7973851c741ddc71af0f581b",
+    "after": "a0582f7037586111448335f98ab803dde02418e9978521d894d2017f07781996",
+    "set": {
+      "question": "Round 20,769 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 0, so round down to 20,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "20,000",
+      "option_b": "10,000",
+      "option_c": "21,000",
+      "option_d": "30,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1027,
+    "before": "fe82920dde8d3fa027853398dadf8ccdf87b898eedc7ad44947ce3f8b70fc9cf",
+    "after": "d68ba0cc1c56a1e554e4e6fbf63f3ed5e8da6d3c1a74b117247454b30e73e56f",
+    "set": {
+      "question": "Round 22,510 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 2, so round down to 20,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "10,000",
+      "option_b": "22,000",
+      "option_c": "23,000",
+      "option_d": "20,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1028,
+    "before": "960041a301e9d2685ce34c57feb4bdeef12b85c5486e0b5d25d28aeaa3a7acb4",
+    "after": "06305acd9d952553844485bfa8efaaac1cb3865dff34f85ea7e4d8365861a1b3",
+    "set": {
+      "question": "Round 24,250 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 4, so round down to 20,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "10,000",
+      "option_b": "24,000",
+      "option_c": "30,000",
+      "option_d": "20,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1030,
+    "before": "ac85864a30a4d3f9c72c2a57492f771cd7163f5878f4deddcafe4aeebf685745",
+    "after": "1af26119f2900168ad6441d1b94bf2f3b53d8679aed4acb8e3f1259d394c45ff",
+    "set": {
+      "question": "Round 25,991 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 5, so round up to 30,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "10,000",
+      "option_b": "20,000",
+      "option_c": "25,000",
+      "option_d": "30,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1033,
+    "before": "c83ecde89ef1c59178d6da56d99690103b9ccc4e5a6f2588d8c26ed3acb52ae2",
+    "after": "0c6c7eeeae3349b23b19daa7096008bca73a57ee07d104364133a9ae98872a4b",
+    "set": {
+      "question": "Round 27,733 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 7, so round up to 30,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "10,000",
+      "option_b": "20,000",
+      "option_c": "27,000",
+      "option_d": "30,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1035,
+    "before": "10333933f6ffebbdf38340b2dcc44c97d1f0b4d153cf4241c6d6cda3d76e6bc5",
+    "after": "838406e2ff44fc3ee815559e4ad67838b406fe239e79857a2068ffe1683da4ea",
+    "set": {
+      "question": "Round 29,474 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 9, so round up to 30,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "10,000",
+      "option_b": "20,000",
+      "option_c": "29,000",
+      "option_d": "30,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1036,
+    "before": "cfad46465d9d879df3cbb84f08c709ac44f895cbd62728f59e33194d2e6e259c",
+    "after": "12ce7f390d5eae086fb8f6ad417a0778bf201afd7c2083236fffd40a946d56a4",
+    "set": {
+      "question": "Round 31,214 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 1, so round down to 30,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "10,000",
+      "option_b": "20,000",
+      "option_c": "30,000",
+      "option_d": "31,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1053,
+    "before": "cea7fac33c9ec1fee0f4446a25a2bf29cdc504649cd55b7ec6d3a6a50e7075cc",
+    "after": "10ca6bfcc9267ee42fcdb1e3260f23482803c56d59fe2e94e402ea1b5092e2d1",
+    "set": {
+      "question": "Round 32,970 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 2, so round down to 30,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "10,000",
+      "option_b": "30,000",
+      "option_c": "20,000",
+      "option_d": "32,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1054,
+    "before": "c4548f0ba3a8bb38c60eaa278caec1b47aece0e6e307dbfd127e3ad3df77450f",
+    "after": "c5231f06e4eab03b39090e9d6acb501cd53b30ce1196cf6bca25bf765c406952",
+    "set": {
+      "question": "Round 34,710 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 4, so round down to 30,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "10,000",
+      "option_b": "20,000",
+      "option_c": "34,000",
+      "option_d": "30,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1057,
+    "before": "3bad429d78079a2f23ed997587eddb5d40b540c6a332b85b889e2f9cf64f4e04",
+    "after": "6b359fde8f9da202fd34be4d4b761de636dee98949db4fbc063f86e8ef778387",
+    "set": {
+      "question": "Round 36,452 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 6, so round up to 40,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "40,000",
+      "option_b": "20,000",
+      "option_c": "30,000",
+      "option_d": "36,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1068,
+    "before": "9ea3c64d641b0f377f6d8abc12813c7e84d9a2247c84b96621e0c30348f1d62f",
+    "after": "effbcac4a65623cf906e92458d0b114360ae916f9f5ddb094940b39726fb739a",
+    "set": {
+      "question": "Round 38,202 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 8, so round up to 40,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "20,000",
+      "option_b": "40,000",
+      "option_c": "30,000",
+      "option_d": "38,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1097,
+    "before": "319f82b795c21b3335035bce284618cddf2cdefb004696195360b364f2e23e7b",
+    "after": "df702b73bbb43532e1d89333d01aeb21193c9190ca0df4ff2d9264e8ad8374b3",
+    "set": {
+      "question": "Round 39,970 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 9, so round up to 40,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "20,000",
+      "option_b": "30,000",
+      "option_c": "40,000",
+      "option_d": "39,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1098,
+    "before": "d88bac88e8b3845d71db5ad268dafcc3348333a4c6ba55fa710c90a833811e6c",
+    "after": "ab39331255fdba217a5c33e4f724936efda5606a04ce32b0ba271d1cce089902",
+    "set": {
+      "question": "Round 41,710 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 1, so round down to 40,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "20,000",
+      "option_b": "40,000",
+      "option_c": "30,000",
+      "option_d": "41,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1101,
+    "before": "3e46d366d927d709f1921dd9000feaa52716bc0925c99742ebec1520e1fbb341",
+    "after": "1fb7d15e58a49521c2fb37c6733f9a7c1a82c5460a63cec7086b01f68541552a",
+    "set": {
+      "question": "Round 43,085 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 3, so round down to 40,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "20,000",
+      "option_b": "30,000",
+      "option_c": "40,000",
+      "option_d": "43,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1102,
+    "before": "845c6d6540e91143bad614cbc4b3a878a4e533a962322c9350ee0a038cd2284c",
+    "after": "698d509af1349420aa2161f8aea0f7629ee2c793c8f42483882d0d759f363076",
+    "set": {
+      "question": "Round 44,825 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 4, so round down to 40,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "20,000",
+      "option_b": "30,000",
+      "option_c": "40,000",
+      "option_d": "44,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1138,
+    "before": "d65f257436c94075f063badc42a89334bdc72b9103771d5621348dc2305c94a8",
+    "after": "f964b0ce8de391dce1794fe94a0d48f9f30bffe023b53e9265c23c5fe914c9f6",
+    "set": {
+      "question": "Round 46,600 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 6, so round up to 50,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "30,000",
+      "option_b": "40,000",
+      "option_c": "50,000",
+      "option_d": "46,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1151,
+    "before": "969521ee45b71834c7921218c13c88d83092b73821fd3ecfc5f6a5cd5610f831",
+    "after": "f479f144b19e6fbff1b18b4a73011219428a0f07883a20771f04178d6a466d8b",
+    "set": {
+      "question": "Round 48,352 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 8, so round up to 50,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "30,000",
+      "option_b": "50,000",
+      "option_c": "40,000",
+      "option_d": "48,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1152,
+    "before": "43423b285cb084d7cac2722677f4806914957c898637789a5fcf4fc4bdeb4ef4",
+    "after": "80295d9500cff5440dbadbb7ec4f44642d98022900f6bd4a5480692ab3f50682",
+    "set": {
+      "question": "Round 50,092 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 0, so round down to 50,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "30,000",
+      "option_b": "40,000",
+      "option_c": "50,000",
+      "option_d": "60,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1155,
+    "before": "a927abc7e541cac6605c6951a617cd4c936cca6465f2cb3dc2780db9b0e777ac",
+    "after": "c8c3074f39226953f5baeae07174be497921b771fae1011b2ecdbd182d29afb1",
+    "set": {
+      "question": "Round 51,834 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 1, so round down to 50,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "30,000",
+      "option_b": "40,000",
+      "option_c": "51,000",
+      "option_d": "50,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 1778,
+    "before": "1490536aa0c26febe1571af337e5bbeee39890c356e84372680926212c974b65",
+    "after": "b65b6d5abc001768f97eb7cac033615c2fa7a8ea819329e061ab1527c961f143",
+    "set": {
+      "question": "Round 53,829 to the nearest ten thousand.",
+      "explanation": "The thousands digit is 3, so round down to 50,000.",
+      "sub_topic": "Rounding whole numbers to the nearest ten thousand",
+      "difficulty": "Easy",
+      "option_a": "50,000",
+      "option_b": "30,000",
+      "option_c": "40,000",
+      "option_d": "53,000"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=139",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
+  },
+  {
+    "id": 2012,
+    "before": "e15fb56a232d26e4528ac5cb80312b2d5c9724bbe0b7067f98457dbd8eba9833",
+    "after": "54ee5dfc222db39ed70ee48f767d821d3654207d0c68d30f5fead683523e8db9",
+    "set": {
+      "question": "Round 73.658 to the nearest hundredth.",
+      "explanation": "The thousandths digit is 8, so round up to 73.66.",
+      "sub_topic": "Rounding decimals to the nearest hundredth",
+      "difficulty": "Easy",
+      "option_a": "73.65",
+      "option_b": "73.67",
+      "option_c": "73.68",
+      "option_d": "73.66"
+    },
+    "reason": [
+      "same-grade-exact-rounding-indicator-rewrite"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=100",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=19"
+    ]
   }
 ]
