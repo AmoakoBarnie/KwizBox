@@ -3,6 +3,15 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-16.
 
+## 2026-12-16 — Matching hands on Fly
+
+[PR #19](https://github.com/AmoakoBarnie/KwizBox/pull/19) merged at
+`7b22d129`. The younger girl's greeting uses her bag hand's skin
+texture and rounded proportions. Each digit now has three moving joints.
+The [live build](docs/06-deployment/RELEASE_2026-12-16_FINGERS.md) uses `067e32b6` on the previous production
+baseline. The question-bank and offline startup releases remain separate.
+A physical iPhone 11 check is still open.
+
 ## 2026-12-16 — Question-bank review
 
 The [review](docs/05-testing/QUESTION_BANK_REVIEW.md) covers all 5,439

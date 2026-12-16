@@ -1566,3 +1566,27 @@ covers the public deployment checks.
   with `python live-knee.py` passed 21/21. The public homepage check
   `phoneqa/livewave.mjs` recorded 168 frames per walker, 4 reversals,
   no clipping and a raised palm. Forced WebGL loss switched to software.
+
+## 2026-12-16 — Matching hands, PR #19
+
+- `node --test tests/*.test.js` passed 67/67 on the PR and 46/46 on the
+  live baseline with this change. The 25 tests in `walkMotion.test.js`
+  cover all 15 joints, their influence on separate fingertips, bag hand
+  texture samples, the skinned surface, wrist motion and screen clearance.
+  The local `node phoneqa/allframes.mjs` triangle check found no hand
+  self-intersections in 184 poses sampled every 0.02 animation units.
+- `npm run build` and `node tests/verify-mascot-clips.mjs` passed on both
+  branches (9/9 clip checks each). On the PR, `measure-locomotion.mjs`
+  recorded zero clipping in both renderers at 320 px.
+  `run-gameplay-browser.mjs` passed 7/7 and 9/9 fixture scenarios.
+  On the release build, `e2e-rust-gameplay.mjs` passed 4/4 with local
+  Rust and disposable SQLite.
+- Local `phoneqa/iphonewave.mjs` and `phoneqa/webkitwave.mjs` exercised
+  the release at 414 × 896 CSS px, DPR 2. Both Chromium and Linux WebKit
+  showed a raised hand with no clipping in WebGL 2 and software 3D.
+  These checks did not run on a physical iPhone.
+- [GitHub Actions](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49852687452)
+  passed all 11 jobs. Live `python live-knee.py` passed 21/21 health,
+  route and asset checks. `phoneqa/livewave.mjs` on the public homepage
+  captured 177 distinct frames for the girl, 4 reversals, a raised palm
+  and no clipping. Forced loss of WebGL switched to software 3D.

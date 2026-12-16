@@ -325,3 +325,11 @@ is on GitHub. PR #17 joins the palm and fingers on the walking copy,
 uses individual resting bends and covers the former hand seam. Confirmed
 the same four files in the PR and the production source. See the
 [release record](docs/06-deployment/RELEASE_2026-12-16_HAND.md).
+
+## 2026-12-16 — Matching hands and joint movement
+
+The owner asked for the original hand style and more freedom in the
+wave. PR #19 keeps the original bag grip and gives the waving hand
+15 joints with individual timing. The [release](docs/06-deployment/RELEASE_2026-12-16_FINGERS.md) at `067e32b6`
+changes only frontend files on the previous live build. Browser checks
+passed. A physical iPhone 11 check is outstanding.
