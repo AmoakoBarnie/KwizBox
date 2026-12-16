@@ -3048,7 +3048,7 @@
     "topic": "Algebra",
     "strand": "Algebra",
     "difficulty": "Medium",
-    "question": "Factorize: 4x + 8.",
+    "question": "Factorise 4x + 8 by taking out its greatest common factor.",
     "options": [
       "2(2x + 4)",
       "4(x + 2)",
@@ -3587,7 +3587,7 @@
     "subject": "Computing",
     "topic": "Web Technologies",
     "strand": "Web Technologies",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "question": "How does the World Wide Web (WWW) relate to the internet?",
     "options": [
       "They are exactly the same thing",
@@ -3597,7 +3597,7 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "The internet is the global network of connected computers, while the World Wide Web is a system of linked websites and pages that we access using that network. Answer Key (Quick Reference) Q Ans Q Ans Q Ans Q Ans Q Ans 1 C 2 C 3 B 4 B 5 C 6 C 7 A 8 C 9 B 10 D 11 B 12 B 13 C 14 C 15 C 16 B 17 B 18 B 19 B 20 B 21 C 22 C 23 A 24 B 25 B 26 C 27 B 28 B 29 A 30 C 31 B 32 B 33 B 34 B 35 C 36 A 37 C 38 C 39 B 40 C 41 B 42 C 43 C 44 B 45 B 46 D 47 C 48 B 49 C 50 B 51 B 52 C 53 B 54 B 55 B 56 C 57 B 58 C 59 A 60 B 61 B 62 B 63 A 64 B 65 A 66 B 67 B 68 C 69 B 70 C 71 D 72 C 73 C 74 C 75 C 76 C 77 B 78 B 79 C 80 C 81 A 82 D 83 B 84 A 85 B 86 B 87 C 88 B 89 C 90 B 91 B 92 B 93 B 94 A 95 B 96 A 97 B 98 B 99 A 100 B 101 B 102 D 103 A 104 A 105 B 106 C 107 B 108 B 109 B 110 B 111 C 112 B 113 C 114 C 115 A 116 B 117 B 118 C 119 B 120 B 121 B 122 B 123 A 124 B 125 C 126 B 127 B 128 B 129 A 130 A 131 A 132 D 133 A 134 B 135 C 136 C 137 A 138 C 139 B 140 C 141 C 142 C 143 C 144 B 145 C 146 B 147 C 148 B 149 B 150 B 151 B 152 B 153 B 154 B 155 A 156 A 157 C 158 A 159 C 160 B 161 B 162 B 163 A 164 B 165 A 166 C 167 A 168 C 169 C 170 B 171 A 172 C 173 B 174 B 175 C 176 B 177 C 178 B 179 B 180 A 181 D 182 C 183 B 184 B 185 B 186 B 187 A 188 A 189 C 190 C 191 B 192 B 193 C 194 B 195 A 196 B 197 B 198 A 199 B 200 B Next steps for the content pipeline: tag each question with a Learning Indicator code once you’ve mapped them to the official NaCCA documents, and consider commissioning simple diagrams for the simple-machines, computer-parts, and body-systems questions flagged above."
+    "explanation": "The internet is a network of connected networks. The Web is a system of linked pages and other resources that people access over the internet."
   },
   {
     "id": 201,
@@ -3610,11 +3610,11 @@
     "options": [
       "70",
       "75",
-      "75",
+      "65",
       "80"
     ],
-    "answer": "C",
-    "answer_index": 2,
+    "answer": "B",
+    "answer_index": 1,
     "explanation": "50 + 25 = 75"
   },
   {
@@ -3894,16 +3894,16 @@
     "topic": "Living Things",
     "strand": "Living Things",
     "difficulty": "Medium",
-    "question": "What do plants need to grow?",
+    "question": "Which pair helps a young green plant grow after it has formed leaves?",
     "options": [
-      "Only air",
-      "Water and sunlight",
-      "Only soil",
-      "Only darkness"
+      "Darkness and smoke",
+      "Water and light",
+      "Salt and oil",
+      "Sand and darkness"
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Plants need water, sunlight, and soil to grow"
+    "explanation": "A green plant needs light to make food. It also needs water to make food and carry dissolved minerals."
   },
   {
     "id": 218,
@@ -4002,16 +4002,16 @@
     "topic": "Cycles",
     "strand": "Cycles",
     "difficulty": "Medium",
-    "question": "What happens to water when it is heated by the sun?",
+    "question": "What happens to some of the water in a puddle on a warm, sunny day?",
     "options": [
-      "It freezes",
-      "It turns into steam",
-      "It becomes heavy",
-      "It disappears"
+      "It freezes.",
+      "It evaporates into water vapour.",
+      "It turns into soil.",
+      "It turns into salt."
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Heat from the sun causes water to evaporate into steam"
+    "explanation": "Water at the surface changes into water vapour. This process is called evaporation."
   },
   {
     "id": 224,
@@ -4056,16 +4056,16 @@
     "topic": "Environment",
     "strand": "Environment",
     "difficulty": "Easy",
-    "question": "Where do plants get water from?",
+    "question": "A bean plant grows in a pot of soil. After you water the soil, where do the roots take up water from?",
     "options": [
-      "From the sun",
-      "From the soil",
-      "From the air",
-      "From animals"
+      "The sunlight",
+      "The damp soil",
+      "The petals",
+      "The dry pot rim"
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Plant roots absorb water from the soil"
+    "explanation": "Roots absorb water from the damp soil around them."
   },
   {
     "id": 227,
@@ -4092,7 +4092,7 @@
     "topic": "Hardware",
     "strand": "Hardware",
     "difficulty": "Easy",
-    "question": "What is the main part of a computer you can see and touch?",
+    "question": "What is the name for the physical parts of a computer, such as its keyboard and monitor?",
     "options": [
       "Software",
       "A program",
@@ -4101,7 +4101,7 @@
     ],
     "answer": "C",
     "answer_index": 2,
-    "explanation": "Hardware refers to the physical parts you can touch"
+    "explanation": "Hardware is the set of physical parts you can touch, including the keyboard and monitor."
   },
   {
     "id": 229,
@@ -4207,8 +4207,8 @@
       "4.5",
       "5"
     ],
-    "answer": "C",
-    "answer_index": 2,
+    "answer": "B",
+    "answer_index": 1,
     "explanation": "2.5 + 1.5 = 4.0"
   },
   {
@@ -4351,9 +4351,9 @@
       "GHS 75",
       "GHS 95"
     ],
-    "answer": "C",
-    "answer_index": 2,
-    "explanation": "80 - 15 = 65"
+    "answer": "B",
+    "answer_index": 1,
+    "explanation": "Subtract the discount from the original price: GH₵80 − GH₵15 = GH₵65."
   },
   {
     "id": 243,
@@ -4627,21 +4627,21 @@
   },
   {
     "id": 258,
-    "class_level": "B5",
+    "class_level": "B7",
     "subject": "Science",
     "topic": "Health",
     "strand": "Health",
-    "difficulty": "Medium",
-    "question": "Which food group helps build strong bones?",
+    "difficulty": "Easy",
+    "question": "Which mineral helps build and maintain strong bones?",
     "options": [
-      "Carbohydrates",
-      "Fats",
-      "Proteins and calcium",
-      "Sugars"
+      "Fibre",
+      "Starch",
+      "Calcium",
+      "Vitamin C"
     ],
     "answer": "C",
     "answer_index": 2,
-    "explanation": "Calcium and proteins help build strong bones"
+    "explanation": "Calcium is a mineral that gives bones strength. Vitamin C is a vitamin, while starch and fibre are carbohydrates."
   },
   {
     "id": 259,
@@ -5045,17 +5045,17 @@
     "subject": "Mathematics",
     "topic": "Fractions",
     "strand": "Fractions",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "question": "What is 3/4 × 2/3?",
     "options": [
       "1/2",
       "5/12",
-      "6/12 (or 1/2)",
+      "6/7",
       "3/4"
     ],
-    "answer": "C",
-    "answer_index": 2,
-    "explanation": "(3 × 2) ÷ (4 × 3) = 6/12 = 1/2"
+    "answer": "A",
+    "answer_index": 0,
+    "explanation": "Multiply the numerators and the denominators: 3/4 × 2/3 = 6/12 = 1/2."
   },
   {
     "id": 282,
@@ -5253,7 +5253,8 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Red light has the longest visible wavelength"
+    "explanation": "Red light has the longest visible wavelength",
+    "is_active": false
   },
   {
     "id": 293,
@@ -5485,9 +5486,9 @@
       "6",
       "7"
     ],
-    "answer": "C",
-    "answer_index": 2,
-    "explanation": "5x = 22 + 3 = 25; x = 25 ÷ 5 = 5... wait, let me recalculate: 5x = 25; x = 5. Hmm, actually 5(5) - 3 = 22; 25 - 3 = 22. Yes, but let me check option C: if x = 6, then 5(6) - 3 = 30 - 3 = 27. Not 22. Let me recalculate: 5x - 3 = 22; 5x = 25; x = 5. So the answer should be 5, not 6. But I listed C. Let me verify: if x = 5, then 5(5) - 3 = 25 - 3 = 22 ✓. So x = 5 is correct, which is option B"
+    "answer": "B",
+    "answer_index": 1,
+    "explanation": "Add 3 to both sides to get 5x = 25. Divide both sides by 5 to get x = 5."
   },
   {
     "id": 306,
@@ -5532,7 +5533,7 @@
     "topic": "Geometry",
     "strand": "Geometry",
     "difficulty": "Easy",
-    "question": "Parallel lines are lines that...",
+    "question": "Which statement describes two distinct parallel lines in the same plane?",
     "options": [
       "Cross at 90°",
       "Meet at a point",
@@ -6288,16 +6289,16 @@
     "topic": "Electricity",
     "strand": "Electricity",
     "difficulty": "Medium",
-    "question": "What controls current flow in a circuit?",
+    "question": "A lamp, a battery and a switch are connected in series. Which component can you operate to complete the circuit without moving the wires?",
     "options": [
       "Battery",
       "Switch",
-      "Bulb",
+      "Lamp",
       "Wire"
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "A switch opens or closes a circuit"
+    "explanation": "Closing the switch completes the conducting path. Current can then flow through the lamp."
   },
   {
     "id": 352,
@@ -6603,7 +6604,8 @@
     ],
     "answer": "C",
     "answer_index": 2,
-    "explanation": "3 × x + 3 × 4 = 3x + 12"
+    "explanation": "3 × x + 3 × 4 = 3x + 12",
+    "is_active": false
   },
   {
     "id": 370,
@@ -6621,7 +6623,8 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "GCF of 4x and 8 is 4; 4(x + 2)"
+    "explanation": "GCF of 4x and 8 is 4; 4(x + 2)",
+    "is_active": false
   },
   {
     "id": 371,
@@ -6783,7 +6786,8 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "45,000 = 4.5 × 10⁴"
+    "explanation": "45,000 = 4.5 × 10⁴",
+    "is_active": false
   },
   {
     "id": 380,
@@ -6801,7 +6805,8 @@
     ],
     "answer": "A",
     "answer_index": 0,
-    "explanation": "Add exponents: 2² × 2³ = 2⁵"
+    "explanation": "Add exponents: 2² × 2³ = 2⁵",
+    "is_active": false
   },
   {
     "id": 381,
@@ -7354,12 +7359,12 @@
     "options": [
       "1",
       "2",
-      "Many",
+      "Infinitely many",
       "None"
     ],
     "answer": "C",
     "answer_index": 2,
-    "explanation": "A circle has infinite lines of symmetry"
+    "explanation": "Every line through the centre divides a circle into mirror-image halves. There are infinitely many such lines."
   },
   {
     "id": 412,
@@ -7385,17 +7390,17 @@
     "subject": "Science",
     "topic": "Energy",
     "strand": "Energy",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "question": "Which simple machine is a ramp?",
     "options": [
       "Lever",
       "Pulley",
-      "Wedge",
-      "Screw"
+      "Inclined plane",
+      "Wheel and axle"
     ],
     "answer": "C",
     "answer_index": 2,
-    "explanation": "A ramp is an example of a wedge"
+    "explanation": "A ramp is an inclined plane. Its sloping surface lets you move an object to a higher level gradually."
   },
   {
     "id": 414,
@@ -7467,7 +7472,8 @@
     ],
     "answer": "D",
     "answer_index": 3,
-    "explanation": "Violet has the shortest visible wavelength"
+    "explanation": "Violet has the shortest visible wavelength",
+    "is_active": false
   },
   {
     "id": 418,
@@ -7493,8 +7499,8 @@
     "subject": "Mathematics",
     "topic": "Geometry",
     "strand": "Geometry",
-    "difficulty": "Hard",
-    "question": "What is the area of a circle with radius 5?",
+    "difficulty": "Medium",
+    "question": "What is the area of a circle of radius 5 cm, in square centimetres?",
     "options": [
       "25π",
       "10π",
@@ -7503,7 +7509,7 @@
     ],
     "answer": "A",
     "answer_index": 0,
-    "explanation": "Area = πr² = π(5²) = 25π"
+    "explanation": "The area is πr². With a radius of 5 cm, the area is π × 25 = 25π cm²."
   },
   {
     "id": 420,
@@ -7543,12 +7549,12 @@
   },
   {
     "id": 422,
-    "class_level": "B9",
+    "class_level": "B8",
     "subject": "Mathematics",
     "topic": "Trigonometry",
     "strand": "Trigonometry",
-    "difficulty": "Hard",
-    "question": "What does sine represent in a right triangle?",
+    "difficulty": "Easy",
+    "question": "In a right-angled triangle, which ratio gives the sine of an acute angle?",
     "options": [
       "Opposite/Hypotenuse",
       "Adjacent/Hypotenuse",
@@ -7557,7 +7563,7 @@
     ],
     "answer": "A",
     "answer_index": 0,
-    "explanation": "Sine = Opposite side / Hypotenuse"
+    "explanation": "Divide the length of the side opposite the chosen angle by the length of the hypotenuse."
   },
   {
     "id": 423,
@@ -7673,17 +7679,17 @@
     "subject": "Science",
     "topic": "Human Body",
     "strand": "Human Body",
-    "difficulty": "Hard",
-    "question": "How many bones does an adult human have?",
+    "difficulty": "Easy",
+    "question": "Which organs take in oxygen from the air when you breathe?",
     "options": [
-      "150",
-      "186",
-      "206",
-      "250"
+      "Kidneys",
+      "Stomach",
+      "Lungs",
+      "Heart"
     ],
     "answer": "C",
     "answer_index": 2,
-    "explanation": "Adults have 206 bones"
+    "explanation": "The lungs bring oxygen from the air into the blood and remove carbon dioxide."
   },
   {
     "id": 430,
@@ -7719,7 +7725,8 @@
     ],
     "answer": "C",
     "answer_index": 2,
-    "explanation": "Quartiles divide data into 4 equal parts"
+    "explanation": "Quartiles divide data into 4 equal parts",
+    "is_active": false
   },
   {
     "id": 432,
@@ -7755,7 +7762,8 @@
     ],
     "answer": "A",
     "answer_index": 0,
-    "explanation": "HTML = HyperText Markup Language"
+    "explanation": "HTML = HyperText Markup Language",
+    "is_active": false
   },
   {
     "id": 434,
@@ -7881,7 +7889,8 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "A derivative shows the rate of change"
+    "explanation": "A derivative shows the rate of change",
+    "is_active": false
   },
   {
     "id": 441,
@@ -7980,7 +7989,7 @@
     "topic": "Senses",
     "strand": "Senses",
     "difficulty": "Easy",
-    "question": "Which sense helps us taste?",
+    "question": "Which part of your body has taste buds that help you taste food?",
     "options": [
       "Eyes",
       "Ears",
@@ -7998,16 +8007,15 @@
     "topic": "Input",
     "strand": "Input",
     "difficulty": "Easy",
-    "question": "A mouse is an input device. True or False?",
+    "question": "A mouse is an input device.",
     "options": [
-      "False",
       "True",
-      "Sometimes",
-      "Never"
+      "False"
     ],
-    "answer": "B",
-    "answer_index": 1,
-    "explanation": "A mouse is an input device"
+    "answer": "A",
+    "answer_index": 0,
+    "explanation": "A mouse sends your movements and clicks to the computer.",
+    "question_type": "true_false"
   },
   {
     "id": 448,
@@ -8041,8 +8049,8 @@
       "73",
       "83"
     ],
-    "answer": "C",
-    "answer_index": 2,
+    "answer": "B",
+    "answer_index": 1,
     "explanation": "100 - 37 = 63"
   },
   {
@@ -8070,16 +8078,15 @@
     "topic": "Animals",
     "strand": "Animals",
     "difficulty": "Easy",
-    "question": "Penguins are birds. True or False?",
+    "question": "Penguins are birds.",
     "options": [
-      "False",
       "True",
-      "Sometimes",
-      "Rarely"
+      "False"
     ],
-    "answer": "B",
-    "answer_index": 1,
-    "explanation": "Penguins are flightless birds"
+    "answer": "A",
+    "answer_index": 0,
+    "explanation": "Penguins are birds with feathers. They swim and cannot fly.",
+    "question_type": "true_false"
   },
   {
     "id": 452,
@@ -8160,16 +8167,16 @@
     "topic": "Ecosystems",
     "strand": "Ecosystems",
     "difficulty": "Medium",
-    "question": "What do producers need to make food?",
+    "question": "Which two substances does green grass use to make sugars when it receives enough light?",
     "options": [
-      "Other organisms",
-      "Sunlight and nutrients",
-      "Other plants",
-      "Animals"
+      "Oxygen and starch",
+      "Water and carbon dioxide",
+      "Soil and oxygen",
+      "Sugar and water"
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Producers use sunlight and nutrients"
+    "explanation": "Grass uses light energy to make sugars from water and carbon dioxide. This process is photosynthesis."
   },
   {
     "id": 457,
@@ -8295,7 +8302,8 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "2³ = 8, so log₂(8) = 3"
+    "explanation": "2³ = 8, so log₂(8) = 3",
+    "is_active": false
   },
   {
     "id": 464,
@@ -8313,7 +8321,8 @@
     ],
     "answer": "D",
     "answer_index": 3,
-    "explanation": "2×3 matrix has 2 rows and 3 columns = 6 elements"
+    "explanation": "2×3 matrix has 2 rows and 3 columns = 6 elements",
+    "is_active": false
   },
   {
     "id": 465,
@@ -8385,7 +8394,8 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "The imaginary unit i² = -1"
+    "explanation": "The imaginary unit i² = -1",
+    "is_active": false
   },
   {
     "id": 469,
@@ -8403,7 +8413,8 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Standard deviation measures data spread"
+    "explanation": "Standard deviation measures data spread",
+    "is_active": false
   },
   {
     "id": 470,
@@ -8421,7 +8432,8 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Planck's constant is fundamental in quantum mechanics"
+    "explanation": "Planck's constant is fundamental in quantum mechanics",
+    "is_active": false
   },
   {
     "id": 471,
@@ -8439,7 +8451,8 @@
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "E=mc² relates energy to mass"
+    "explanation": "E=mc² relates energy to mass",
+    "is_active": false
   },
   {
     "id": 472,
@@ -8447,17 +8460,17 @@
     "subject": "Computing",
     "topic": "Machine Learning",
     "strand": "Machine Learning",
-    "difficulty": "Hard",
-    "question": "What does ML stand for?",
+    "difficulty": "Medium",
+    "question": "Which example shows a computer using machine learning?",
     "options": [
-      "Memory Location",
-      "Machine Learning",
-      "Modern Language",
-      "Markup Logic"
+      "It follows a fixed rule to sort names alphabetically.",
+      "It learns to recognise cats after seeing many labelled examples.",
+      "It shows the current time on the screen.",
+      "It copies a file to another folder."
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "ML = Machine Learning"
+    "explanation": "A machine-learning system can learn patterns from examples. Here, labelled pictures help it recognise cats in new pictures."
   },
   {
     "id": 546,
@@ -11001,19 +11014,19 @@
     "id": 687,
     "class_level": "B8",
     "subject": "Computing",
-    "topic": "HTML structure",
+    "topic": "Web search",
     "strand": "Computing and Digital Citizenship",
     "difficulty": "Easy",
-    "question": "Where does visible paragraph text go in HTML?",
+    "question": "How can you ask a search engine to find the exact phrase Lake Volta?",
     "options": [
-      "Inside <head>.",
-      "Inside the <body> section.",
-      "After </html>.",
-      "Inside <title>."
+      "Type Lake and Volta in separate searches.",
+      "Put quotation marks around Lake Volta.",
+      "Search only for Lake.",
+      "Put a plus sign at the end of the search."
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Visible paragraph content belongs inside the HTML body; the head and title store page metadata."
+    "explanation": "Quotation marks ask the search engine to look for those words together in that order."
   },
   {
     "id": 688,
@@ -11541,19 +11554,19 @@
     "id": 717,
     "class_level": "B9",
     "subject": "Computing",
-    "topic": "HTML links",
+    "topic": "Blogging",
     "strand": "Computing and Digital Citizenship",
     "difficulty": "Easy",
-    "question": "Which HTML code is a working, descriptive timetable link?",
+    "question": "Which action helps readers find the science club’s announcements on its blog?",
     "options": [
-      "<p href=\"timetable.html\">View timetable</p>",
-      "<a>View timetable</a>",
-      "<a href=\"timetable.html\">View the class timetable</a>",
-      "<a href=\"timetable.html\">Click here</a>"
+      "Give every post the same title.",
+      "Use an empty title for each announcement.",
+      "Give each announcement a clear title that says what it is about.",
+      "Put every announcement in the comments of an unrelated post."
     ],
     "answer": "C",
     "answer_index": 2,
-    "explanation": "The anchor element with href supplies the destination, and descriptive text tells the reader it opens the class timetable."
+    "explanation": "A clear title tells readers what an announcement covers and helps them find it later."
   },
   {
     "id": 718,

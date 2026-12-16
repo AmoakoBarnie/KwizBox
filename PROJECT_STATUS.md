@@ -3,6 +3,17 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-16.
 
+## 2026-12-16 — Question-bank review
+
+The [review](docs/05-testing/QUESTION_BANK_REVIEW.md) covers all 5,439
+questions returned by the nine public practice classes. A disposable SQLite
+rehearsal revised 1,423 and made 663 inactive. Production remains unchanged.
+The review of individual facts, grade placement and separate SHS class codes
+is still open.
+
+The Rust Fly build selects only the 2,006 entries in the reviewed catalogue.
+Deployment and live pack verification are pending.
+
 ## 2026-12-16 — Open-palm wave on Fly
 
 [PR #13](https://github.com/AmoakoBarnie/KwizBox/pull/13) merged at

@@ -8,6 +8,14 @@
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-16 — Question bank
+
+Deploy the Rust image and frontend together using `fly-rust.toml`. Verify
+a current snapshot, the reviewed selection across B4–B9 and S1–S3, daily
+packs and offline pack replacement. The [review record](docs/05-testing/QUESTION_BANK_REVIEW.md)
+describes the 2,006 eligible questions and the unreviewed remainder.
+No database patch is required for this release.
+
 ## 2026-12-16 — Open-palm wave on Fly
 
 [PR #13](https://github.com/AmoakoBarnie/KwizBox/pull/13) merged at

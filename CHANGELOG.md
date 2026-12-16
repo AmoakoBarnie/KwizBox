@@ -10,6 +10,16 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-16 — Question-bank review
+
+- Correct 62 seed records, including mass-number prompts missing neutron counts.
+- Add a previewable SQLite patch for 2,086 questions sampled from all nine
+  practice classes. Production data changes require a separate rollout.
+- Fix maths generation, avoid duplicate senior choices, and replace the old
+  bulk answer rewriter with guarded review tools.
+- Limit new Fly practice, daily quizzes and challenges to 2,006 reviewed
+  questions and retire older saved packs when the new frontend loads.
+
 ### 2026-12-16 — Open-palm wave (deployed)
 
 - The younger girl waves with five open fingers and a separate wrist

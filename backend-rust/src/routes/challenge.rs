@@ -202,7 +202,7 @@ async fn pick_questions(
     count: usize,
 ) -> Result<Vec<i64>, AppError> {
     let ids: Vec<i64> = sqlx::query_scalar(
-        "SELECT id FROM questions \
+        "SELECT id FROM learner_questions \
          WHERE class_level = ?1 AND subject = ?2 AND is_active = 1 \
          ORDER BY difficulty, id",
     )
@@ -400,6 +400,21 @@ async fn challenge_questions(
         .ok_or_else(|| AppError::NotFoundDetail("Challenge not found".to_string()))?;
     ensure_open(&challenge)?;
 
+    let qids = parse_question_ids(&challenge.question_ids);
+    let rows = fetch_questions_by_ids(&state.pool, &qids).await?;
+    let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
+    if crate::database::reviewed_only()
+        && (qids.is_empty()
+            || by_id.len() != qids.len()
+            || by_id
+                .values()
+                .any(|q| q.class_level != challenge.class_level))
+    {
+        return Err(AppError::GoneDetail(
+            "Challenge questions changed. Create a new challenge.".to_string(),
+        ));
+    }
+
     // P0-6: bind the player to the challenge at join time (logged-in only).
     if let Some(user) = &user {
         let existing: Option<i64> = sqlx::query_scalar(
@@ -425,10 +440,7 @@ async fn challenge_questions(
         }
     }
 
-    let qids = parse_question_ids(&challenge.question_ids);
-    let rows = fetch_questions_by_ids(&state.pool, &qids).await?;
-    let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
-    // Missing question rows are skipped, but the challenge order is preserved.
+    // Preserve the order chosen when the challenge was created.
     let questions: Vec<Value> = qids
         .iter()
         .filter_map(|id| {

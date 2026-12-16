@@ -1514,3 +1514,33 @@ covers the public deployment checks.
   `phoneqa/livewave.mjs` sampled 171 frames per walker, 4 reversals,
   no clipping and the raised hand on the public homepage. Forced WebGL
   loss switched to software 3D.
+
+## 2026-12-16 — Question-bank review and SQLite rehearsal
+
+- `python -m unittest discover -s scripts/tests -v` passed 20/20. Eleven
+  question-bank tests cover source files, grade filters, keys, generators,
+  conflicting edits, rollback, duplicate safeguards and idempotence.
+- Recreated the 5,439 active practice rows in a disposable SQLite database
+  using the Rust migration and synthetic usage counters. The initial audit
+  flagged 735 distinct rows. A practice preview reported 2,086 matches.
+  Applying the patch updated 2,086 rows. Repeating it reported 2,086 already
+  correct and no writes. Every content digest matched the expected result.
+- The database integrity check returned `ok`. IDs, counters and all
+  class/subject pairs were preserved. The 4,776 active questions had zero
+  mechanical flags, with exact numeric checks on 1,882 maths prompts.
+- Compared all three demo questions with the patched practice snapshot.
+  Prompts, classes, choices, keys, question types and image references matched.
+- The corrected basic and senior seeds contained 635 and 523 active rows
+  respectively, with zero flags. No Fly database was accessed. See the
+  [review record](QUESTION_BANK_REVIEW.md) for the scope of these checks.
+- Updated the shared Python/Rust test data after the B6 lever change. The
+  stale B4 prompt caused Python to add one more demo during startup.
+  `python -m unittest discover -s backend-rust/tests/differential -p 'test_*.py' -v`
+  passed 8/8. A disposable SQLite check compared all 11 question rows on
+  the two seed paths, confirmed both B6 Science prompts and verified that
+  a deliberately stale B4 class triggered the new fixture check.
+- Ran the shipped review SQL against all 5,439 original pack records
+  in a disposable database with the Rust schema. All 2,006 selected rows
+  matched the reviewed fields, 3,433 were withheld, integrity returned
+  `ok` and the projected audit reported no flags. The script suite passed
+  24/24 and the offline practice suite passed 5/5. This was a rehearsal.

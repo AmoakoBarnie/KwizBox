@@ -14,8 +14,40 @@ fn options_for(path: &Path, enforce_foreign_keys: bool) -> SqliteConnectOptions 
         .foreign_keys(enforce_foreign_keys)
 }
 
-async fn connect_with_options(options: SqliteConnectOptions) -> Result<SqlitePool, sqlx::Error> {
+pub(crate) fn reviewed_only() -> bool {
+    std::env::var_os("KWIZBOX_REVIEWED_ONLY").is_some()
+        || std::env::var("FLY_APP_NAME").as_deref() == Ok("kwizbox-gh")
+}
+
+async fn connect_with_options(
+    options: SqliteConnectOptions,
+    reviewed: bool,
+) -> Result<SqlitePool, sqlx::Error> {
+    // Keep production question selection independent of editable admin data.
+    // Both the catalogue and the view are local to each SQLite connection.
     let pool = SqlitePoolOptions::new()
+        .after_connect(move |conn, _| {
+            Box::pin(async move {
+                if reviewed {
+                    sqlx::query(include_str!("reviewed_questions.sql"))
+                        .bind(include_str!("reviewed_questions.json"))
+                        .execute(&mut *conn)
+                        .await?;
+                    sqlx::query("CREATE UNIQUE INDEX reviewed_id ON reviewed_questions(id)")
+                        .execute(&mut *conn)
+                        .await?;
+                    sqlx::query(include_str!("learner_questions.sql"))
+                        .execute(&mut *conn)
+                        .await?;
+                } else {
+                    // Local fixtures and the Python comparison use a synthetic bank.
+                    sqlx::query("CREATE TEMP VIEW learner_questions AS SELECT * FROM questions")
+                        .execute(&mut *conn)
+                        .await?;
+                }
+                Ok(())
+            })
+        })
         .max_connections(5)
         .acquire_timeout(Duration::from_secs(5))
         .connect_with(options)
@@ -36,7 +68,7 @@ pub async fn connect(
         .journal_mode(SqliteJournalMode::Wal)
         .busy_timeout(Duration::from_secs(5))
         .foreign_keys(enforce_foreign_keys);
-    connect_with_options(options).await
+    connect_with_options(options, reviewed_only()).await
 }
 
 /// Open a database by filesystem path (used by integration tests).
@@ -44,5 +76,34 @@ pub async fn connect_path(
     path: &Path,
     enforce_foreign_keys: bool,
 ) -> Result<SqlitePool, sqlx::Error> {
-    connect_with_options(options_for(path, enforce_foreign_keys)).await
+    connect_with_options(options_for(path, enforce_foreign_keys), reviewed_only()).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn reviewed_bank_is_installed_on_every_connection() -> Result<(), sqlx::Error> {
+        let dir = tempfile::tempdir().unwrap();
+        let options = options_for(&dir.path().join("questions.db"), true);
+        let pool = connect_with_options(options, true).await?;
+        let mut first = pool.acquire().await?;
+        sqlx::raw_sql(
+            "CREATE TABLE questions AS SELECT id, subject, source_question AS question, \
+             source_class AS class_level, 1 AS is_active FROM reviewed_questions WHERE id = 15; \
+             INSERT INTO questions VALUES (999999999, 'Science', 'Unknown', 'B4', 1);",
+        )
+        .execute(&mut *first)
+        .await?;
+        let mut second = pool.acquire().await?;
+        for conn in [&mut first, &mut second] {
+            let rows: Vec<(i64, String, i64)> =
+                sqlx::query_as("SELECT id, option_c, answer_index FROM learner_questions")
+                    .fetch_all(&mut **conn)
+                    .await?;
+            assert_eq!(rows, vec![(15, "Goat".to_string(), 2)]);
+        }
+        Ok(())
+    }
 }

@@ -138,8 +138,8 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Test image-verifier failure handling
-        run: python3 -m unittest discover -s scripts/tests -p 'test_verify_rust_image.py' -v
+      - name: Test question-bank tools and image-verifier failure handling
+        run: python3 -m unittest discover -s scripts/tests -v
 
       - name: Build the production Rust image
         run: docker build --pull --platform linux/amd64 --file backend-rust/Dockerfile --tag kwizbox-rust:ci .

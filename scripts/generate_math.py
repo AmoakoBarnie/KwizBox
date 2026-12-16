@@ -4,11 +4,14 @@ Generates infinite curriculum-aligned math questions for Ghana B4–B9.
 No API key needed — answers are computed, not guessed.
 """
 
-import sqlite3, random, math, os, json
+from decimal import Decimal, ROUND_HALF_UP
+from fractions import Fraction
+import math
+import random
+import sqlite3
 from pathlib import Path
 
 DB_PATH = Path(__file__).resolve().parent.parent / "backend" / "trivia.db"
-random.seed(42)
 
 # ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -22,25 +25,19 @@ def lcm(a, b):
 
 def shuffled_options(correct, distractors, explain=None):
     """Build 4 MCQ options with correct answer at a random position."""
-    opts = [correct] + distractors[:3]
-    seen = set()
-    unique = []
-    for o in opts:
-        if o not in seen:
-            seen.add(o)
-            unique.append(o)
-    # pad if we somehow got < 4 unique
-    while len(unique) < 4:
-        pad = random.randint(1, 100)
-        if pad not in seen:
-            seen.add(pad)
-            unique.append(pad)
-    opts = unique[:4]
-    random.shuffle(opts)
-    ans = opts.index(correct)
-    letters = ["A", "B", "C", "D"]
-    opt_strs = [f"{letters[i]}. {opts[i]}" for i in range(4)]
-    return opt_strs, ans
+    choices = {}
+    for option in [correct, *distractors]:
+        text = str(option)
+        choices.setdefault(Fraction(text), text)
+    # Generate a nearby wrong number if two common mistakes coincide.
+    offset = 1
+    while len(choices) < 4:
+        candidate = int(Fraction(str(correct))) + offset
+        choices.setdefault(Fraction(candidate), str(candidate))
+        offset += 1
+    options = list(choices.values())[:4]
+    random.shuffle(options)
+    return options, options.index(str(correct))
 
 def fmt(n):
     """Format a number: integer if whole, else 2 d.p."""
@@ -143,8 +140,8 @@ def t_fraction_simplify():
     g = gcd(num, den)
     correct_num = num // g
     correct_den = den // g
-    correct = f"{correct_num}/{correct_den}"
-    distractors = [f"{num}/{den}", f"{correct_num + 1}/{correct_den}",
+    correct = str(Fraction(num, den))
+    distractors = [f"{num + 1}/{den}", f"{correct_num + 1}/{correct_den}",
                    f"{correct_num}/{correct_den + 1}"]
     opts, ans = shuffled_options(correct, distractors)
     explain = f"The greatest common divisor of {num} and {den} is {g}. So {num}/{den} = {correct}."
@@ -172,20 +169,21 @@ def t_percentage_of():
     return f"What is {pct}% of {total}?", opts, ans, explain
 
 def t_ratio_share():
-    a, b = random.randint(1, 5), random.randint(1, 5)
-    total = (a + b) * random.randint(5, 20)
-    share_a = total * a / (a + b)
-    share_b = total * b / (a + b)
-    correct = fmt(share_a)
-    distractors = [fmt(share_b), fmt(total - share_a + random.randint(1, 10)),
-                   fmt(share_a + random.randint(1, 10))]
-    opts, ans = shuffled_options(correct, distractors)
-    explain = f"Share {total} in ratio {a}:{b} → total parts = {a}+{b} = {a+b}. One part = {total}/{a+b} = {total/(a+b):.0f}. {a} parts = {a} × {total/(a+b):.0f} = {correct}."
+    a, b = random.sample(range(1, 6), 2)
+    unit = random.randint(5, 20)
+    total = (a + b) * unit
+    smaller = min(a, b)
+    correct = smaller * unit
+    opts, ans = shuffled_options(correct, [total - correct, correct + 1, correct - 1])
+    explain = (
+        f"There are {a} + {b} = {a + b} parts. Each part is {total} ÷ {a + b} = {unit}. "
+        f"The smaller share is {smaller} × {unit} = {correct}."
+    )
     return f"Share {total} in the ratio {a}:{b}. How much is the smaller share?", opts, ans, explain
 
-def t_algebra_solve():
+def t_algebra_solve(*, simple=False):
     # x + a = b  or  ax + b = c
-    if random.random() < 0.5:
+    if simple or random.random() < 0.5:
         a = random.randint(1, 20)
         correct = random.randint(1, 20)
         b = correct + a
@@ -238,7 +236,8 @@ def t_mean():
     distractors = [fmt(correct + 1), fmt(correct - 1), fmt(sum(nums))]
     opts, ans = shuffled_options(correct_str, distractors)
     nums_str = ", ".join(str(n) for n in nums)
-    explain = f"Mean = ({nums_str}) ÷ 5 = {sum(nums)} ÷ 5 = {correct_str}."
+    total = " + ".join(map(str, nums))
+    explain = f"Mean = ({total}) ÷ 5 = {sum(nums)} ÷ 5 = {correct_str}."
     return f"What is the mean of these numbers: {nums_str}?", opts, ans, explain
 
 def t_mode():
@@ -256,7 +255,7 @@ def t_mode():
 
 def t_rounding():
     n = round(random.uniform(10, 100), random.randint(2, 3))
-    correct = round(n)
+    correct = int(Decimal(str(n)).to_integral_value(rounding=ROUND_HALF_UP))
     distractors = [math.ceil(n), math.floor(n), round(n, 1)]
     opts, ans = shuffled_options(correct, distractors)
     explain = f"{n} rounded to the nearest whole number is {correct}."
@@ -306,7 +305,8 @@ def t_exponent():
 
 def t_speed():
     dist = random.randint(20, 200)
-    time = random.randint(1, 5)
+    time = random.choice([n for n in range(2, 6) if dist % n == 0] or [2])
+    dist -= dist % time
     correct = dist / time
     correct_str = fmt(correct)
     distractors = [fmt(dist * time), fmt(dist + time), fmt(dist - time)]
@@ -331,7 +331,8 @@ def t_time_minutes():
     distractors = [hours * 60, hours * 60 + 30, hours + mins]
     opts, ans = shuffled_options(correct, distractors)
     explain = f"{hours} hours = {hours * 60} minutes. {hours * 60} + {mins} = {correct} minutes."
-    return f"How many minutes are there in {hours} hours {mins} minutes?", opts, ans, explain
+    unit = "hour" if hours == 1 else "hours"
+    return f"How many minutes are there in {hours} {unit} {mins} minutes?", opts, ans, explain
 
 # ── TOPIC → TEMPLATES MAP ────────────────────────────────────────────────────
 # Each (class, topic, strand, difficulty) maps to a list of template functions
@@ -347,10 +348,10 @@ TOPIC_MAP = {
     "Algebra":         [t_algebra_solve],
     "Geometry":        [t_area_rectangle, t_perimeter_rectangle, t_area_triangle, t_angles_shape],
     "Measurement":     [t_speed, t_time_minutes, t_money_total],
-    "Statistics":      [t_mean, t_mode, t_rounding],
+    "Statistics":      [t_mean, t_mode],
     "Exponents":       [t_exponent],
     "Pythagoras":      [t_pythagoras],
-    "Number":          [t_place_value, t_rounding, t_addition_easy, t_multiplication_easy],
+    "Number":          [t_place_value, t_rounding],
     "Data":            [t_mean, t_mode],
     "Money":           [t_money_total],
     "Time":            [t_time_minutes],
@@ -366,12 +367,39 @@ CLASS_TOPICS = {
     "B9": ["Algebra", "Geometry", "Trigonometry", "Exponents", "Pythagoras", "Statistics", "Data", "Ratio"],
 }
 
-# For topics not explicitly mapped, fall back to a generic arithmetic pool
-FALLBACK_TOPICS = ["Addition", "Subtraction", "Multiplication", "Division", "Number"]
+# A topic must be supported both by the generator and by the selected class.
+TOPIC_ALIASES = {
+    "number and numeration systems": "Number",
+    "number: ratios and proportion": "Ratio",
+    "variables and equations": "Algebra",
+    "shape and space": "Geometry",
+}
+MIN_GRADE = {
+    t_rounding: 4, t_area_triangle: 7, t_angles_shape: 7,
+    t_mean: 7, t_mode: 7, t_speed: 7, t_pythagoras: 8,
+}
+MAX_GRADE = {
+    t_place_value: 7, t_rounding: 7, t_money_total: 6, t_time_minutes: 6,
+}
+EASY = {t_addition_easy, t_subtraction_easy, t_multiplication_easy,
+        t_division_easy, t_place_value, t_mode, t_rounding}
+
+
+def templates_for(cls, topic):
+    name = topic.strip().casefold()
+    for key in CLASS_TOPICS.get(cls, []):
+        if key.casefold() == name or TOPIC_ALIASES.get(name) == key:
+            grade = int(cls[1:])
+            return [
+                fn for fn in TOPIC_MAP.get(key, [])
+                if MIN_GRADE.get(fn, 4) <= grade <= MAX_GRADE.get(fn, 9)
+            ]
+    return []
+
 
 def generate_questions(target_per_topic=10, max_questions=5000):
     """Generate math questions for thin topics and insert into the DB."""
-    db = sqlite3.connect(DB_PATH)
+    db = sqlite3.connect(f"{Path(DB_PATH).resolve().as_uri()}?mode=rw", uri=True)
     db.row_factory = sqlite3.Row
 
     # Find thin math topics (< target_per_topic questions)
@@ -387,7 +415,9 @@ def generate_questions(target_per_topic=10, max_questions=5000):
     print(f"Found {len(gaps)} math topics with < {target_per_topic} questions each")
 
     generated = 0
-    seen_questions = set()  # avoid duplicates within this run
+    seen_questions = set(map(tuple, db.execute(
+        "SELECT class_level, question FROM questions WHERE subject = 'Mathematics'"
+    ).fetchall()))
 
     for gap in gaps:
         cls = gap["class_level"]
@@ -399,16 +429,9 @@ def generate_questions(target_per_topic=10, max_questions=5000):
         if need <= 0:
             continue
 
-        # Find matching templates
-        templates = TOPIC_MAP.get(topic)
+        templates = templates_for(cls, topic)
         if not templates:
-            # Try partial match
-            for key in TOPIC_MAP:
-                if key.lower() in topic.lower() or topic.lower() in key.lower():
-                    templates = TOPIC_MAP[key]
-                    break
-        if not templates:
-            templates = TOPIC_MAP.get("Number", [t_addition_easy])
+            continue
 
         print(f"  {cls} | {topic} [{strand}]: have {current_n}, need {need} more")
 
@@ -417,13 +440,14 @@ def generate_questions(target_per_topic=10, max_questions=5000):
         while need > 0 and attempts < max_attempts:
             attempts += 1
             tpl = random.choice(templates)
-            try:
+            if tpl is t_algebra_solve and cls == "B6":
+                q_text, opts, ans_idx, explain = tpl(simple=True)
+            else:
                 q_text, opts, ans_idx, explain = tpl()
-            except Exception as e:
-                continue
+            difficulty = "Easy" if tpl in EASY else "Medium"
 
             # Skip duplicates
-            if q_text in seen_questions:
+            if (cls, q_text) in seen_questions:
                 continue
 
             # Validate: all options present, answer_index valid
@@ -432,7 +456,7 @@ def generate_questions(target_per_topic=10, max_questions=5000):
             if ans_idx >= len(opts):
                 continue
 
-            seen_questions.add(q_text)
+            seen_questions.add((cls, q_text))
             need -= 1
             generated += 1
 
@@ -442,7 +466,7 @@ def generate_questions(target_per_topic=10, max_questions=5000):
                  question, option_a, option_b, option_c, option_d,
                  answer_index, explanation, question_type, image_url, is_active)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'mcq', NULL, 1)
-            """, (cls, "Mathematics", topic, strand, "Medium",
+            """, (cls, "Mathematics", topic, strand, difficulty,
                   q_text, opts[0], opts[1], opts[2], opts[3],
                   ans_idx, explain))
 

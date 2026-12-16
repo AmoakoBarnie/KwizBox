@@ -41,30 +41,18 @@ def _other(items, item, idx):
 
 def _shuffle_opts(q_dict):
     """Take a dict with 'correct' and 'wrong' keys, shuffle into 4 options."""
-    opts = [q_dict["correct"]] + q_dict["wrong"][:3]
-    seen = set()
-    unique_opts = []
-    for o in opts:
-        key = str(o).strip().lower()
-        if key not in seen:
-            seen.add(key)
-            unique_opts.append(o)
-    i = 1
-    while len(unique_opts) < 4:
-        candidate = f"{q_dict['correct']} (alt {i})"
-        if str(candidate).strip().lower() not in seen:
-            seen.add(str(candidate).strip().lower())
-            unique_opts.append(candidate)
-        i += 1
-    random.shuffle(unique_opts)
-    ans = unique_opts.index(q_dict["correct"])
+    options = [q_dict["correct"], *q_dict["wrong"][:3]]
+    if len({" ".join(str(option).split()) for option in options}) != 4:
+        raise ValueError(f"Expected four distinct choices: {q_dict['question']}")
+    random.shuffle(options)
+    ans = options.index(q_dict["correct"])
     return {
         "class_level": q_dict["class_level"], "subject": q_dict["subject"],
         "topic": q_dict["topic"], "sub_topic": q_dict["sub_topic"],
         "strand": q_dict["strand"], "difficulty": q_dict["difficulty"],
         "question": q_dict["question"],
-        "option_a": unique_opts[0], "option_b": unique_opts[1],
-        "option_c": unique_opts[2], "option_d": unique_opts[3],
+        "option_a": options[0], "option_b": options[1],
+        "option_c": options[2], "option_d": options[3],
         "answer_index": ans,
         "explanation": q_dict["explanation"],
         "question_type": q_dict["question_type"],
@@ -119,7 +107,7 @@ TOPIC_GENERATORS = {
             "difficulty": "Easy" if a < 10 else ("Medium" if a < 20 else "Hard"),
             "question": f"Solve for x: {a}x + {b} = {c}.",
             "correct": f"x = {(c-b)//a}",
-            "wrong": [f"x = {(c-b)//a+1}", f"x = {(c-b)//a-1}" if (c-b)//a > 1 else f"x = {(c-b)//a+2}", f"x = {(c-b)//a+2}"],
+            "wrong": [f"x = {(c-b)//a+1}", f"x = {(c-b)//a-1}", f"x = {(c-b)//a+2}"],
             "explanation": f"Subtract {b} from both sides: {a}x = {c-b}. Divide by {a}: x = {(c-b)//a}.",
             "question_type": "mcq", "image_url": None, "is_active": True,
         } for a, b, c in _params(n, "algebra")],
@@ -165,9 +153,9 @@ TOPIC_GENERATORS = {
             "wrong": [
                 str(sorted(union_set + [max(union_set)+1])),
                 str(sorted(union_set[:-1])),
-                str(sorted([x for x in union_set if random.random() > 0.5]) or [union_set[0]]),
+                str(sorted(union_set + [max(union_set)+2])),
             ],
-            "explanation": f"A {op} B = {{{', '.join(map(str, union_set))}}}. {'All elements in both sets.' if op=='union' else 'Elements common to both sets.' if op=='intersection' else 'Elements in A but not in B.'}",
+            "explanation": f"A {op} B = {{{', '.join(map(str, union_set))}}}. {'All elements in either set.' if op=='union' else 'Elements common to both sets.' if op=='intersection' else 'Elements in A but not in B.'}",
             "question_type": "mcq", "image_url": None, "is_active": True,
         }
         for _a in range(2, 8)
@@ -185,7 +173,7 @@ TOPIC_GENERATORS = {
             "difficulty": "Easy" if mass < 10 else "Medium",
             "question": f"A force of {force} N acts on a mass of {mass} kg. Calculate the acceleration produced.",
             "correct": f"{force//mass} m/s²",
-            "wrong": [f"{force//mass+1} m/s²", f"{force//mass-1} m/s²" if force//mass > 1 else f"{force//mass+2} m/s²", f"{force//mass+2} m/s²"],
+            "wrong": [f"{force//mass+1} m/s²", f"{force//mass-1} m/s²", f"{force//mass+2} m/s²"],
             "explanation": f"Using Newton's second law: a = F/m = {force}/{mass} = {force//mass} m/s².",
             "question_type": "mcq", "image_url": None, "is_active": True,
         } for mass, force in _params(n, "mechanics")],
@@ -199,7 +187,7 @@ TOPIC_GENERATORS = {
             "correct": f"{wavelength} m",
             "wrong": [
                 f"{wavelength+1} m",
-                f"{wavelength-1} m" if wavelength > 1 else f"{wavelength+2} m",
+                f"{wavelength-1} m",
                 f"{wavelength+2} m",
             ],
             "explanation": f"Wave speed v = fλ, so λ = v/f = {speed}/{freq} = {wavelength} m.",
@@ -220,7 +208,7 @@ TOPIC_GENERATORS = {
             "correct": f"{voltage} V",
             "wrong": [
                 f"{voltage+1} V",
-                f"{voltage-1} V" if voltage > 1 else f"{voltage+2} V",
+                f"{voltage-1} V",
                 f"{voltage+2} V",
             ],
             "explanation": f"By Ohm's law: V = IR = {current} × {resistance} = {voltage} V.",
@@ -393,7 +381,7 @@ TOPIC_GENERATORS = {
         for name, p, ne in ELEMENTS
         for q_format, correct_ans, wrong_ans, explanation in [
             (
-                f"Given that {name} has atomic number {p}, what is its mass number?",
+                f"An atom of {name.lower()} has atomic number {p} and {ne} neutron{'s' if ne != 1 else ''}. What is its mass number?",
                 str(p + ne),
                 [str(p + ne + 1), str(p + ne - 1) if p + ne > 1 else str(p + ne + 2), str(p + ne + 2)],
                 f"Mass number = protons + neutrons = {p} + {ne} = {p + ne}.",
@@ -401,17 +389,17 @@ TOPIC_GENERATORS = {
             (
                 f"How many protons does {name} have if its mass number is {p + ne}?",
                 str(p),
-                [str(p + 1), str(p - 1) if p > 1 else str(p + 2), str(p + 2)],
-                f"The atomic number equals the number of protons. {name} has atomic number {p}, so it has {p} protons.",
+                [str(p + 1), str(p - 1), str(p + 2)],
+                f"The atomic number equals the number of protons. {name} has atomic number {p}, so it has {p} proton{'s' if p != 1 else ''}.",
             ),
             (
                 f"How many neutrons does {name} have if its atomic number is {p} and mass number is {p + ne}?",
                 str(ne),
-                [str(ne + 1), str(ne - 1) if ne > 1 else str(ne + 2), str(ne + 2)],
+                [str(ne + 1), str(ne - 1), str(ne + 2)],
                 f"Neutrons = Mass number - Atomic number = {p + ne} - {p} = {ne}.",
             ),
             (
-                f"An atom of {name} has {p} protons and {ne} neutrons. What is its mass number?",
+                f"An atom of {name} has {p} proton{'s' if p != 1 else ''} and {ne} neutron{'s' if ne != 1 else ''}. What is its mass number?",
                 str(p + ne),
                 [str(p + ne + 1), str(p + ne - 1) if p + ne > 1 else str(p + ne + 2), str(p + ne + 2)],
                 f"Mass number = protons + neutrons = {p} + {ne} = {p + ne}.",
@@ -420,7 +408,7 @@ TOPIC_GENERATORS = {
                 f"Which subatomic particle determines the identity of {name}?",
                 "Proton",
                 ["Neutron", "Electron", "Nucleus"],
-                f"The number of protons (atomic number) determines the element's identity. {name} has {p} protons.",
+                f"The number of protons (atomic number) determines the element's identity. {name} has {p} proton{'s' if p != 1 else ''}.",
             ),
         ]
     ][:n],
