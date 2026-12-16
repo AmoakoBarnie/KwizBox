@@ -1,5 +1,19 @@
 [
   {
+    "id": 20,
+    "before": "701ce0997bf972f1dc5b435832ecbd57c932f73b92b5050ddc97d5c93e3b75c8",
+    "after": "a48ed75ba569abaff84d60d1c8af6b22474f2676356ac0ff8d9b126abf39121a",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Dogs are mammals because they have hair and feed their young with milk. Most mammals give birth to live young, but monotremes such as the platypus lay eggs."
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/29-6-mammals"
+    ]
+  },
+  {
     "id": 25,
     "before": "e30930599a51cf27d114ea05aca4e0c33416842d1641c13a6ffe7007482944c4",
     "after": "5b21b87ed1b52970d2ed4b35186fb124a8a64548c40e555e08282b4db5516544",
@@ -58,6 +72,21 @@
     }
   },
   {
+    "id": 413,
+    "before": "8a2616938889a977994d047e172f6251b6a4cc32135cf37a0adf548aadc32039",
+    "after": "e98e8769f6eb0b81693849aaf23f78697a294102709f6772b99286ecf59269fa",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "A ramp is an inclined plane. Its sloping surface lets a load be raised over a longer distance.",
+      "option_c": "Inclined plane"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines"
+    ]
+  },
+  {
     "id": 449,
     "before": "543e0ce9d4d5b3eaa554955c37eba715f6892888627df0f0614d16e125701274",
     "after": "a443b66524270adf5ab00cfa971fab4d7f81be3c8f95c62e0b2787d2c8ca830c",
@@ -80,6 +109,40 @@
       "answer_index": 3,
       "explanation": "A series circuit has one path. Removing a resistor and leaving an open gap breaks that path, so no current flows."
     }
+  },
+  {
+    "id": 498,
+    "before": "4da95aaf23f7da309e6377df1bccc0cb132d4509670803513e33bdede9a50e10",
+    "after": "f19eadc15a19d0f2b12dd87a7cadb4ca4103c2f8d7040367b2e91bed27d858d0",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Complete combustion of a hydrocarbon produces carbon dioxide and water. Incomplete combustion can also produce carbon monoxide or soot.",
+      "question": "Which two substances form when a hydrocarbon burns completely in oxygen?"
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions"
+    ]
+  },
+  {
+    "id": 505,
+    "before": "47dbcbdf50f97fd4af222a212641d994a2e9b4157e2feee08d6966ae8d154e04",
+    "after": "75061d53eaf48129fb91866e31f9e7bce9e604b09d619ecd1b5b461666f31b5a",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "At the top of a vertical throw, speed is momentarily zero. Neglecting drag, the mechanical energy relative to the launch point is gravitational potential energy.",
+      "question": "A ball is thrown vertically upward. Neglect air resistance. At the highest point, what form is its mechanical energy in?",
+      "option_a": "Kinetic energy only",
+      "option_b": "Gravitational potential energy only",
+      "option_c": "Equal amounts of kinetic and gravitational potential energy",
+      "option_d": "No mechanical energy"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
   },
   {
     "id": 701,
@@ -1974,6 +2037,39 @@
     }
   },
   {
+    "id": 34610005,
+    "before": "b569146df15bb4a22faece7814c3b63d443168f767219278828fcfd1245077ea",
+    "after": "f4ca17fa9602de2cffd3b7cfba5a9264d44c45133fabc716a37078ce41b8fab4",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Climate change can raise sea levels, shift habitats and increase some weather extremes. It does not generally make seasons more stable.",
+      "question": "Which of these is NOT a typical effect of current climate change?"
+    },
+    "sources": [
+      "https://www.epa.gov/climatechange-science/basics-climate-change"
+    ]
+  },
+  {
+    "id": 34836776,
+    "before": "bd9fd26a9169bfe82b282414d7bf67577ed06c9949eab313d087bbd596642093",
+    "after": "0596fd4b90de20d61326c1967b9333262d62239d54f45d61c763c62d04a548e0",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "NASA reported 293 confirmed Saturnian moons in August 2026, more than any other Solar System planet at that date.",
+      "question": "According to NASA’s August 2026 tally, which planet had the most confirmed moons?"
+    },
+    "sources": [
+      "https://science.nasa.gov/saturn/moons/",
+      "https://science.nasa.gov/jupiter/jupiter-moons/"
+    ]
+  },
+  {
     "id": 36482555,
     "before": "0319867b57c68ac135b0d1e2148099baa0f9e5cab3fc12e79b5d41056e3f8e55",
     "after": "1e7502ec94ccab3fdd96b0b5e923a2dcc3148261a508292eaad5567aa1ab72c4",
@@ -1997,6 +2093,36 @@
     "set": {
       "explanation": "The first term is 3 and the common difference is 4. The 10th term is 3 + (10 − 1) × 4 = 39."
     }
+  },
+  {
+    "id": 36944249,
+    "before": "f909e8c681cde344df1eb785ad4052b43a7773ada04571998affa54b52fce724",
+    "after": "1245954b4cee0ebc158de3b206e1fe50789a3504bcb1aaf1f2eff39dbd72baa0",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "A protein-coding gene is transcribed into a messenger RNA precursor in a eukaryotic cell. Other genes encode other types of RNA.",
+      "question": "During expression of a protein-coding gene, which RNA carries the coding information towards translation?"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription"
+    ]
+  },
+  {
+    "id": 36944270,
+    "before": "40ccd3484b9834a01aa3b67bc48cc10dfbcfddc0c9635a5daafa0ded48d23de5",
+    "after": "b15e36162d76733e0eb96150ef0744e6e41f1d334b6ba7badca2e99acb404885",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Use positive object and image distances. For a real image twice as tall, v = 2u. The lens equation is 1/10 = 1/u + 1/(2u), giving u = 15 cm."
+    },
+    "sources": [
+      "https://openstax.org/books/physics/pages/16-key-equations",
+      "https://openstax.org/books/college-physics/pages/25-6-image-formation-by-lenses"
+    ]
   },
   {
     "id": 36944310,
@@ -2051,6 +2177,78 @@
       "question": "Find the area under y = x² and above the x-axis from x = 0 to x = 2.",
       "explanation": "The function is nonnegative on the interval. The integral of x² from 0 to 2 is [x³/3] evaluated from 0 to 2, which equals 8/3."
     }
+  },
+  {
+    "id": 36944377,
+    "before": "baba588a17751f637259a9412a5f7bbfe5a10174b17a2b5f53efa4d4236cebd4",
+    "after": "5c1adb2919154eec455e6a89be15ae635d1d9c9c39cd696a2df3ba6a58926312",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "For a constant force, work is force multiplied by the component of displacement in the force direction. Use W = Fd cos θ when d is the total displacement magnitude."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition"
+    ]
+  },
+  {
+    "id": 36944436,
+    "before": "4b6ba1bd811887bf7fd9d001fffd86da5d2e197753dd05b00b8c61e779d3deaa",
+    "after": "1420c340f7147c5b5ebfa1df148bb79bd95d410e7670eb60bb0285890291ead5",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Under complete dominance, one copy of a dominant allele is sufficient to express its phenotype.",
+      "question": "Under complete dominance, what is the minimum number of copies of the dominant allele needed for its phenotype?",
+      "option_a": "One",
+      "option_b": "Two",
+      "option_c": "Three",
+      "option_d": "Zero"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+    ]
+  },
+  {
+    "id": 36944478,
+    "before": "5ccb32eca78cbe3931e4e86f3109b6ef3d07edcc30c310994fc19c9ff0e45cb0",
+    "after": "c4ce91c3bd56b465f9d73ef843dec1ee29f4b11b618f8f5763bfd30a41889357",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "For the reaction as written, Kc = [C][D] divided by [A][B] at equilibrium. If Kc = 1, the two products are equal, but individual concentrations need not match.",
+      "question": "For A + B ⇌ C + D, what does Kc = 1 imply at equilibrium?",
+      "option_a": "[C] equals [A] necessarily",
+      "option_b": "The reaction has stopped completely",
+      "option_c": "[C][D] equals [A][B]",
+      "option_d": "The concentrations of all four species are equal"
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+    ]
+  },
+  {
+    "id": 36944484,
+    "before": "75ddb0b273efe81054c9b2014162993e1c5818847e3b5316f2552a200c2fec6c",
+    "after": "85a49d5da519df23d9ffa3215f9210171f305370f788c73e5a62659b13861adf",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "IUPAC recommends a standard pressure of 1 bar. Values are often tabulated at 298.15 K, but standard state does not specify one temperature.",
+      "question": "What pressure is used for the modern IUPAC standard state?",
+      "option_a": "1 bar",
+      "option_b": "1 kPa",
+      "option_c": "10 bar",
+      "option_d": "1 Pa"
+    },
+    "sources": [
+      "https://goldbook.iupac.org/terms/view/S05921",
+      "https://goldbook.iupac.org/terms/view/S05927"
+    ]
   },
   {
     "id": 36944518,
@@ -2196,6 +2394,73 @@
     }
   },
   {
+    "id": 36944804,
+    "before": "c12cdeda1ebd53c5a16fbdf6241dd4fd9dba6ebef49623bb393670c56cebcdde",
+    "after": "3637adc7254afa0ef4dde4be4c3d12a0c05bfb186de2f187aca7855d9fa3d4f4",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Extension is proportional to force only in the linear range, up to the proportional limit. The elastic limit concerns recovery of shape, which may extend beyond that range.",
+      "question": "Up to which limit is extension proportional to force under Hooke’s law?",
+      "option_b": "Proportional limit"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/5-3-elasticity-stress-and-strain"
+    ]
+  },
+  {
+    "id": 36944824,
+    "before": "bdc7a97ed912d8672f399d5d2d58a92c82e5cfdd33f455379aa2447eb1d5bfdd",
+    "after": "8c1c045448acdef5d7cf3f25f8ab22a4dd2c31c0ff62fdc9308164528d118dcb",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "The becquerel (Bq) is the SI unit of radioactive activity and equals one decay per second. The curie is a traditional non-SI unit.",
+      "question": "What is the SI unit of radioactive activity?",
+      "option_c": "Joule"
+    },
+    "sources": [
+      "https://www.nrc.gov/reading-rm/basic-ref/glossary/curie-ci.html"
+    ]
+  },
+  {
+    "id": 36944838,
+    "before": "69ef88731656c3371e0db80d986fa4926d747675d5757ff5bf259ef7e37ac420",
+    "after": "19695effc8a8588558050c2ad6e78becc1c34e4313cf43baf661c38c6b9be596",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "An endothermic process absorbs heat at constant pressure, so its enthalpy change is positive.",
+      "question": "Which pair correctly describes an endothermic reaction?",
+      "option_a": "Releases heat and ΔH is positive",
+      "option_b": "Absorbs heat and ΔH is negative",
+      "option_c": "Releases heat and ΔH is zero",
+      "option_d": "Absorbs heat and ΔH is positive"
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+    ]
+  },
+  {
+    "id": 36944875,
+    "before": "6534badaffabdb235b569567a84f72eef66627cba6ff599435921f6000a2a5d5",
+    "after": "f472a06323f15b9a9032764e7270a8c914b116ad7948aa3c64588fab6e0b9317",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "A population is a group of individuals of one species in the same area.",
+      "question": "All individuals of one fish species in a pond form which ecological group?"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/45-1-population-demography"
+    ]
+  },
+  {
     "id": 36944894,
     "before": "4e7f80cf1a4f56eeb873be355757109d398d9eb016e817c4b16eddf061d9e542",
     "after": "35b59fb2f59fb30a6deb89ac41ffa20aee34bba5585b3e3155a1ef19ef123ce0",
@@ -2339,6 +2604,40 @@
     }
   },
   {
+    "id": 36945058,
+    "before": "4dd9a1049616391295e85534089c859761d0f2b3309a575c7f236094a43bf5bb",
+    "after": "6a8a74d48d3b770ae4d828620733415189de07ac6180bf2fce411ad84cefbe0f",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Friction acts against relative sliding, or the tendency to slide, between contacting surfaces. Its direction does not necessarily oppose the whole object's motion.",
+      "question": "What does friction oppose at a contact between two surfaces?",
+      "option_a": "All motion in the direction of gravity",
+      "option_b": "Relative sliding or attempted sliding",
+      "option_c": "The mass of each object",
+      "option_d": "Random motion in any direction"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/5-1-friction"
+    ]
+  },
+  {
+    "id": 36945085,
+    "before": "d130ad8e93f6c938d026b21d434733f96f3629d71eb5bb5082fa398bc3a1ee33",
+    "after": "8b99c2a42319d83111c27f1b4a790bf7f411fc5f9797aa8ecc91bf094d0c4f58",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Common inherited red–green colour vision deficiency is usually X-linked recessive. Other forms of colour vision deficiency can have different inheritance patterns.",
+      "question": "Which inheritance pattern is usual for common inherited red–green colour vision deficiency?"
+    },
+    "sources": [
+      "https://medlineplus.gov/genetics/condition/color-vision-deficiency/"
+    ]
+  },
+  {
     "id": 36945101,
     "before": "8638025d0f4da2da59eb289553553f79550c4892d48169affec7cf3f5e48c8f9",
     "after": "748f21359f799e48b988f773a2519678f71d3475d383810665b58c6ac4144fae",
@@ -2417,6 +2716,1300 @@
       "option_c": "Sharing a meal",
       "option_d": "Sharing injection needles that contain blood with HIV"
     }
+  },
+  {
+    "id": 36945764,
+    "before": "fb06078d3f0c641f0fa75e27cb6b5230a7b4687b12373bc1573c881e1758e547",
+    "after": "8c67437faea99df3cfa22cfb5fc60fcc81b580b798851668d0e6dbf411268235",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of hydrogen has atomic number 1 and 1 neutron. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 1 + 1 = 2."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945765,
+    "before": "235c03cb38c898e2289cbe56d052d43d4cdc2fc210ff61a84d3ad87b3f45a045",
+    "after": "a5241c6600c1d25a9b0ea69b9c4c3edd99d790d2bd1d88103dfd8c17c53d3aab",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of helium has atomic number 2 and 2 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 2 + 2 = 4."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945766,
+    "before": "1e71e5e9190a9daf8fcbf7b46157ef22bd4647350f737ccca36010ad82730762",
+    "after": "5c0b4be9b71dbd7b6dc57390fe18dded73f9eef24693a613f166289e5240ae80",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of lithium has atomic number 3 and 4 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 3 + 4 = 7."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945767,
+    "before": "7a4bb63fced834e57ed50b7b5dd8360022c794fcd056e7d01982f0e26d308249",
+    "after": "0bb81e6525d436c997a08540f154f661cd61a91f90093cb901fe71dbf551402e",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of beryllium has atomic number 4 and 5 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 4 + 5 = 9."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945768,
+    "before": "a9c2cd5aa891f115647636300d63b93532ee902717aec9d3206ce62776a050e7",
+    "after": "0a62608d30bd3a55ec83644ad7d902708b691ba5fd9e41cf3339be9aaa888f7e",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of boron has atomic number 5 and 6 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 5 + 6 = 11."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945769,
+    "before": "c38b4130605b6b53d891f1bd4069d751bf87732bb4e661a40f7bd829b757e3d6",
+    "after": "2028eda118bcbf58315f45fc39e55085da15b0dc8b32fa64bc7377fd2bf2ea8a",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of carbon has atomic number 6 and 6 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 6 + 6 = 12."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945770,
+    "before": "a63fc5f2cc3cfd840534132cab1b2db908e57c2ca1a18ffcc7c392674a0cf73f",
+    "after": "810672053176d7e5a337daf1457c385eebf88ab35fbaaca7369654e51a35c468",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of nitrogen has atomic number 7 and 8 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 7 + 8 = 15."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945771,
+    "before": "9a691abea4f87cf6e52a10485ca9304ad90b12c572891f2b2d62ca50b694127b",
+    "after": "681aaf33f21ffc0a1d0b4669117b057dc5b13587a3c96dee0dc54b16f9b9a12d",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of oxygen has atomic number 8 and 8 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 8 + 8 = 16."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945772,
+    "before": "634edd3675efe29ea4bace81f88bcb5082db07f646e71d7de35d771a23390356",
+    "after": "acb3f7218cf710e0f93c89917a7efb36177ea33d9a95993133bc58d7a0b36de9",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of fluorine has atomic number 9 and 10 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 9 + 10 = 19."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945773,
+    "before": "18d4ce74f5ac2ac8ae73058254e0c6aedc4f48856de912b44d769946c092d7db",
+    "after": "9290817176c7c3c55303ced5b1b27eec145e30aacbcbd04eaa4b75819eb6b86f",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of neon has atomic number 10 and 10 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 10 + 10 = 20."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945774,
+    "before": "12218a6e8fe3a2f49eed5636f77c35bc1ae8a9d4f2d2d47682912f89835fdbc0",
+    "after": "46eb3496610e1dc9c9c7df8c09af24b67360c4595cb7558f760f1a16919e757f",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of sodium has atomic number 11 and 12 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 11 + 12 = 23."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945775,
+    "before": "78a747241df755176b1f88e41296ddbd484227aa2db3a90e904b45f269414032",
+    "after": "9860f2ee05afc126b3286b1ba708d5757d585b647864ba3196d4b02b7a5081c2",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of magnesium has atomic number 12 and 12 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 12 + 12 = 24."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945776,
+    "before": "88b56c908742dd2b17d0ea80ac1efc32d0746cd628b8a03ed3e5140ca83ec2d0",
+    "after": "016365063bf8358f6313342c475f6fed7d92f0952c110519d8bb7b3ebcdfd088",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of aluminium has atomic number 13 and 14 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 13 + 14 = 27."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945777,
+    "before": "c321842405047bb88b259cd0a3fc44c8d6572b457be0eeda33a515a08b9c9159",
+    "after": "250ab58e589da57013fc78c9dae548ec5efd1a9d5542950c7102bccf3a3452e3",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of silicon has atomic number 14 and 14 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 14 + 14 = 28."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945778,
+    "before": "585ee65220301c0c9aefd2c623e8e6896ce898bf7162bce968a72f1f9a9b4230",
+    "after": "7a8693a29e78415d6d68da1726ee997d1466beefbbab6342d04df8050b14bf9b",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of phosphorus has atomic number 15 and 16 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 15 + 16 = 31."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945779,
+    "before": "8bca853fcfc7174073039061975ba127c39c0123d62475aff7af0609709688ba",
+    "after": "d7ea33df0ba722e2eb631bc6422754410ec8c9dc5fb670d37b4fbbd9ad3f0eb3",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of sulfur has atomic number 16 and 16 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 16 + 16 = 32."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945780,
+    "before": "e526359336df5bd80e7405d1fe6c39254ce68af0bd11e309fae0e17e14a5270d",
+    "after": "86339484c7e4c5e8612c60b384ffc9d52894fe896b4802943177aae917ace8e6",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of chlorine has atomic number 17 and 18 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 17 + 18 = 35."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945781,
+    "before": "794ebc6b1d1de59e657271cda05cf8904d9401b3ab16710514548d235b74f0a9",
+    "after": "082ab45ae0734f5b94cffb5ae4bd78bb91670ee2e51c48cc76010852956800f4",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of argon has atomic number 18 and 18 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 18 + 18 = 36."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945782,
+    "before": "99b80d56a94eee6be9d5a3d81ade63f8d4c249203b8f4d9ed9d2f7317dde7607",
+    "after": "79efa710c5435390a00e5adb9678a25c9b64d7a65147ef960daed4a4315c8ff0",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of potassium has atomic number 19 and 20 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 19 + 20 = 39."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945783,
+    "before": "d0eb1dc05aea4e882d0414ae3bb7c31058354bc2b5e5d3c29fc4bf980b5fd34d",
+    "after": "43350ec746240ccc4c8a565bd67098ef453ed8f306e378d5069762d939ff4f29",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "question": "An atom of calcium has atomic number 20 and 20 neutrons. What is its mass number?",
+      "explanation": "Mass number is the total count of protons and neutrons: 20 + 20 = 40."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36945787,
+    "before": "46faba31a54ae4a7c4be28acaeff1f3032af6e8e0dcbde74b028315a2e31774d",
+    "after": "3eaf9b25bbabab666cf93ab7abbbf6f35ee5b2b2c51e83101623dea4d9b66052",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Vacuoles store water and dissolved materials; they do not produce the stored water.",
+      "question": "Which organelle can store water and other substances in a plant cell?"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    ]
+  },
+  {
+    "id": 36948484,
+    "before": "d16362ccd1663034e4f6146eb3cd3e3abd48fd4e52dfd742eb2bf0aebe2ff799",
+    "after": "09c9f003de4f146ab63bf135174b1607ea3d6831ddb45d9802c046538a141f6d",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Phloem carries dissolved sugars from sources such as leaves to other tissues. Xylem mainly carries water and minerals.",
+      "question": "Which plant tissue transports sugars from leaves to other parts of a plant?",
+      "option_a": "Xylem",
+      "option_b": "Epidermis",
+      "option_c": "Phloem",
+      "option_d": "Root hairs"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/30-1-the-plant-body"
+    ]
+  },
+  {
+    "id": 36948494,
+    "before": "b6cde8983a26bc694f45624ab9636a1b7d40c790be403aa6731028991ab59c40",
+    "after": "004381b80f71b4a21e2fa2bde64627ef4dd9124a6f9f92b7dbc7fa125cb39d6b",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "A bird's muscular gizzard mechanically grinds food.",
+      "question": "Which part of a chicken's digestive system grinds its food?",
+      "option_a": "Crop",
+      "option_b": "Beak",
+      "option_c": "Gizzard",
+      "option_d": "Small intestine"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/29-5-birds"
+    ]
+  },
+  {
+    "id": 36948501,
+    "before": "eccde0fb5976f277abeb9cd32c90c173ebeb924ba7fb72b06f3d93e83f77c3c7",
+    "after": "e5276fcb81c9ddb74377bb7840e5ed47c92372e6f74de97618101cbe20876c25",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Most digested nutrients are absorbed across the wall of the small intestine.",
+      "question": "In which part of the digestive tract are most digested nutrients absorbed?",
+      "option_a": "Oesophagus",
+      "option_b": "Stomach",
+      "option_c": "Small intestine",
+      "option_d": "Large intestine"
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+    ]
+  },
+  {
+    "id": 36948518,
+    "before": "c758cc49ec9b7becc917fb08041b9015cc6876d7828a81b15d89ebafadff49fb",
+    "after": "52e5796cc578840e3a11e07b092bd1b5d674427801540311842e2355f6ea58fe",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "The oesophagus, also called the food pipe, carries swallowed food from the throat to the stomach.",
+      "question": "Which body part is also called the food pipe?",
+      "option_a": "Trachea",
+      "option_b": "Diaphragm",
+      "option_c": "Oesophagus",
+      "option_d": "Bronchiole"
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+    ]
+  },
+  {
+    "id": 36948528,
+    "before": "dd31cc339d96f84bdc91fdca371d6c6dd1df3b562877921de1463bcdb1f8deea",
+    "after": "54c2ecfe6acd8337a0980953b5fcb6c88726d1fe53305fbf028a5e9cf28bc8a6",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "The epiglottis helps cover the opening of the airway during swallowing.",
+      "question": "Which flap helps keep food out of the airway when you swallow?",
+      "option_a": "Diaphragm",
+      "option_b": "Tongue",
+      "option_c": "Epiglottis",
+      "option_d": "Eardrum"
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system"
+    ]
+  },
+  {
+    "id": 36948534,
+    "before": "769fe132a61442b245d91877fc76004f75b7e052e0c581231f3771fc8307f10a",
+    "after": "e7b266289943f1c7d8d0d779042f76dbacd89624c5c3f292814a92795f13cdfe",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Red blood cells carry most oxygen in blood using haemoglobin.",
+      "question": "Which component of human blood carries most oxygen?",
+      "option_a": "Platelets",
+      "option_b": "White blood cells",
+      "option_c": "Red blood cells",
+      "option_d": "Plasma"
+    },
+    "sources": [
+      "https://www.nhlbi.nih.gov/health/blood-tests"
+    ]
+  },
+  {
+    "id": 36948537,
+    "before": "6c109bc9108110bc079f18754059bfc22b3339ca817ffd1a8663723bae068356",
+    "after": "03791b216ecc957b9f2c4f1220dc51de105484062f6f0e077f208702fe8cf3c5",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "The joule is the SI unit of work. One joule equals one newton metre of work.",
+      "question": "What is the SI unit of work done by a force?",
+      "option_a": "Watt",
+      "option_b": "Pascal",
+      "option_c": "Joule",
+      "option_d": "Volt"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 36948557,
+    "before": "31375df050c837c4d04534d61d35dba034741f409c88d1ca86e9d88789a562da",
+    "after": "e47a3904fa66dca644ac491aa695e86ae67d5dd3de647132a03a19680d679d8b",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "The human heart has four chambers: two atria and two ventricles.",
+      "question": "How many chambers does a typical human heart have?",
+      "option_a": "Two",
+      "option_b": "Three",
+      "option_c": "Four",
+      "option_d": "Five"
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels"
+    ]
+  },
+  {
+    "id": 36948560,
+    "before": "cea54e88995c3f310c377a5935d440688997ad0633fd4c182fd3cf1fc9a91eee",
+    "after": "539a498def620239d8f072b1ee6f84cd652820441db282b1c726ed4cfeca6331",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "The trachea is the windpipe. It carries air from the throat towards the lungs.",
+      "question": "Which structure is also called the windpipe?",
+      "option_a": "Oesophagus",
+      "option_b": "Trachea",
+      "option_c": "Diaphragm",
+      "option_d": "Nostril"
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system"
+    ]
+  },
+  {
+    "id": 36948579,
+    "before": "4578ef08b1e48f4579197d5afd775d3255e2a43aaafb462bd9ea3bfc7d5a4586",
+    "after": "0506ea48b20e055659fa3076dc2d770272753362646d095c44d55a5faf040164",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Beryllium and boron are both in Period 2. Boron and aluminium are both in Group 13 but in different periods.",
+      "question": "Which pair of elements belongs to the same period in the periodic table?",
+      "option_d": "B and Al"
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-5-the-periodic-table"
+    ]
+  },
+  {
+    "id": 36948599,
+    "before": "c589321514b27284d458ddae7228af44e5017189e9a2a9e8e83da52693dc81b6",
+    "after": "1d4c1ebc0440382f6cceb291ef2b6fcb604b782510096b53a6d0fc315fa01faa",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "A neutral calcium atom loses two electrons to form Ca²⁺.",
+      "question": "Which ion can form when a neutral atom loses two electrons?",
+      "option_a": "K⁺",
+      "option_b": "S²⁻",
+      "option_c": "Ca²⁺",
+      "option_d": "F⁻"
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+    ]
+  },
+  {
+    "id": 36948621,
+    "before": "5069c2be3acffeeb6f087f762d71181e51fc233cd3f42be5e6352d3fc6091581",
+    "after": "d38895b1be9df1785e58ed52a1ddf89929c6717f47f0d95352bd6ed532f229dd",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Gas particles are generally farther apart than particles in a solid. The spaces between them can be reduced by compression."
+    },
+    "sources": [
+      "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+    ]
+  },
+  {
+    "id": 36948630,
+    "before": "7300adcbfc7b1c7042961bbea268cdf3d4937c749820b1fb9f83f9d4aedbd9d8",
+    "after": "7093ff88bc8c7401bcc5ea4897d4c61a598e7fd815b210450af727876f432f53",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 0,
+      "explanation": "Cellulose is a structural polysaccharide that reinforces plant cell walls.",
+      "question": "Which plant cell structure contains cellulose as a major structural material?"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    ]
+  },
+  {
+    "id": 36948636,
+    "before": "04215b59ede24768ca6e37c7dcda307ec2cad56cf2a0bce2d3452bc0afcb031c",
+    "after": "e6ddbce9f10bfa9a10a791d5b0eabce1e754a03c26463f432b3f3fdbe8f36b35",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "Chlorophyll is the green pigment in chloroplasts that captures light energy for photosynthesis."
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"
+    ]
+  },
+  {
+    "id": 36948647,
+    "before": "c81550aa33d2f5551094a1d1ef7587988002daa91a0d29709d32331b520a4fb8",
+    "after": "dc3b1ca1ccaec54633cc6b106b94273596f2decc5b02601f373de8c822a147bb",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Photosynthesis takes up carbon dioxide and incorporates carbon into organic compounds.",
+      "question": "Which process removes carbon dioxide from the atmosphere?",
+      "option_a": "Aerobic respiration",
+      "option_b": "Burning fuels",
+      "option_c": "Decomposition that releases carbon dioxide",
+      "option_d": "Photosynthesis"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles"
+    ]
+  },
+  {
+    "id": 36948655,
+    "before": "4d1009db9e62fa5932529c55eac114b50226c33670587c67447a709331191443",
+    "after": "25bedcee0e3d6099bd00dae951ea398a74657ebe955ca6ebaee1fdfaa640ba3f",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "Nitrogen deficiency commonly causes older leaves to become pale green and then yellow.",
+      "question": "Which of these is a common early sign of nitrogen deficiency in older crop leaves?",
+      "option_a": "Leaves become larger",
+      "option_b": "Leaves turn pale green or yellow",
+      "option_c": "Leaves turn glossy black",
+      "option_d": "Flowers develop extra petals"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/31-1-nutritional-requirements-of-plants"
+    ]
+  },
+  {
+    "id": 36948659,
+    "before": "c20ede8656cbce82dba427ce3c647b7299aafe7f0bec66e568eaca3940840b17",
+    "after": "1f5f2dbc6f1be7371be1a39a5a34e02ade70d1e839646b287eefe6a75e98f761",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "Pruning removes selected branches. Staking supports plants without removing branches.",
+      "question": "What is the removal of excess branches from a growing plant called?"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf"
+    ]
+  },
+  {
+    "id": 36948680,
+    "before": "f3f5d307a4214585a74842071374cd04df7203cf11f260b3693199a30a23b1c7",
+    "after": "80e9f5f55227c181ece7019a89a6dde3a80896b87dfa6db7dbac22ebf8b06511",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Urea contains nitrogen that becomes available to plants after transformations in the soil.",
+      "question": "Which nutrient does urea fertilizer primarily supply?"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/31-1-nutritional-requirements-of-plants"
+    ]
+  },
+  {
+    "id": 36948688,
+    "before": "075f8b43979da65e52b73b5c29276a87ce6929ff3238236bcee9169191c8a6c1",
+    "after": "1d18646f6942bff71215ac2e1f249f0e4aedb8da3094369670bbc88a141dd363",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Salivary amylase starts breaking down rice starch in the mouth.",
+      "question": "Where does digestion of the starch in rice begin in humans?",
+      "option_b": "Oesophagus",
+      "option_c": "Stomach",
+      "option_d": "Mouth"
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+    ]
+  },
+  {
+    "id": 36948693,
+    "before": "6659081e5fbd0f1a392c42552de5a743e2692283da51e2c268686fb93318e12a",
+    "after": "7aedec7e5cdd8cc8cb729ba16d71cae76d08d4c7a0a99c6a2f4258e370eb0d22",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Digestive enzymes break many dietary triglycerides down primarily into free fatty acids and monoglycerides.",
+      "question": "What are the main products of triglyceride digestion in the human small intestine?",
+      "option_b": "Glucose",
+      "option_c": "Maltose",
+      "option_d": "Free fatty acids and monoglycerides"
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+    ]
+  },
+  {
+    "id": 36948703,
+    "before": "73654abc001526c4302723d0e011353afd98690f430e4353927e2a2c50d577af",
+    "after": "23cc1387c6600dfba26b231d3842cb64b165daec8ac52fbc7037b79985698110",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Platelets gather at damaged blood vessels and help form clots. Most oxygen is carried by red blood cells.",
+      "question": "How do platelets help when a small blood vessel is damaged?",
+      "option_a": "They transport oxygen",
+      "option_b": "They digest food",
+      "option_c": "They make bile",
+      "option_d": "They help form a clot"
+    },
+    "sources": [
+      "https://www.nhlbi.nih.gov/health/blood-tests"
+    ]
+  },
+  {
+    "id": 36948705,
+    "before": "b195dc41f5563798e641a1deea89134b6c52e038a62523eaff6a869857a75fe8",
+    "after": "bfae0a528fdf70a36b4007ef2dc4a139ade67abdbe3b500e9b5f1822d450e939",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Arteries carry blood away from the heart; veins return blood toward it. Direction, not the oxygen level, distinguishes them.",
+      "question": "What distinguishes arteries from veins?",
+      "option_a": "Arteries always carry oxygen-rich blood",
+      "option_b": "Arteries carry blood away from the heart",
+      "option_c": "Arteries carry blood towards the heart",
+      "option_d": "Arteries have no muscular walls"
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels"
+    ]
+  },
+  {
+    "id": 36948707,
+    "before": "7095f8e163d1405a91f077be57804325816e60b89d63e7c0ce17e75918538b7e",
+    "after": "7a83f1a15c4d1571f8290fd663f01c5eb9bab4c0f64f065e8b0716057c4139d1",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Enamel is the hard outer covering of the crown of a tooth.",
+      "question": "What is the hard outer covering of the crown of a tooth?"
+    },
+    "sources": [
+      "https://www.ada.org/resources/ada-library/oral-health-topics/home-oral-care/"
+    ]
+  },
+  {
+    "id": 36948708,
+    "before": "4ae82397c77b7835f8335a9b849e877e18e3ffa8d45082db50dc9ae4f4b14943",
+    "after": "8c4cfd8d94f5a3babd442d4760981e7a9784fd0be5014d8f9e25d465afa69dc1",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Protein digestion starts in the stomach and continues in the small intestine, where its products are absorbed."
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+    ]
+  },
+  {
+    "id": 36948710,
+    "before": "9ec92a351ddaefe788df49734c70a62a2ab607c9918260f225c170c2e3a03517",
+    "after": "f1e9028957ce0728db6e03e87c0d264981579543523d178ca04313b6aefb5478",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Alveoli are tiny air sacs where oxygen and carbon dioxide move between the air and blood."
+    },
+    "sources": [
+      "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+    ]
+  },
+  {
+    "id": 36948713,
+    "before": "9450c57135104bbc482041d1cd86658d98c3cbffaae3fed89a445884dd391557",
+    "after": "d8344099e0042a0068126a75520b49c567caff4f61f7bd75cd6c0f183cefe20f",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "Aerobic respiration oxidizes glucose and produces carbon dioxide and water. Carbon dioxide is carbon(IV) oxide.",
+      "question": "Which gas is a product of aerobic respiration using glucose?",
+      "option_a": "Carbon monoxide",
+      "option_b": "Carbon dioxide",
+      "option_c": "Oxygen",
+      "option_d": "Nitrogen"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/7-1-energy-in-living-systems"
+    ]
+  },
+  {
+    "id": 36948714,
+    "before": "d28eb0441da30ae76e47c3128e17428a08ab56bc363ee21c06b93e0ca4ab7a0f",
+    "after": "7c6e96f89d01b224b917a4eea311f5cd84ee907d87aaaa54823c66bfdc638591",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Mercury is the closest planet to the Sun."
+    },
+    "sources": [
+      "https://science.nasa.gov/mercury/facts/"
+    ]
+  },
+  {
+    "id": 36948718,
+    "before": "e0dafa7e28e1ee279341d307d21cded3cce54400f5f6e8ea9190279e5c103f1a",
+    "after": "eff47caa5cd89d8fede007f71ba4f75d420cd8fe473e56ebdff97f645c6bd30c",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Mercury and Venus both orbit closer to the Sun than Earth does.",
+      "question": "Which two planets orbit closer to the Sun than Earth?"
+    },
+    "sources": [
+      "https://science.nasa.gov/solar-system/planets/"
+    ]
+  },
+  {
+    "id": 36948723,
+    "before": "138671b173598ca5fc9936285027a4fa7ee20c91316431b86d8c425f5cebe6d6",
+    "after": "5a5c73a8e704cf0ee02420a5cd7ba57c3da1c08c3d9ec3d2099a6340ef3fa899",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Streamlining helps reduce drag by allowing water to flow more smoothly around the fish.",
+      "question": "Which body shape helps many fish move through water with less resistance?"
+    },
+    "sources": [
+      "https://github.com/AmoakoBarnie/KwizBox/blob/84abf76/docs/05-testing/QUESTION_BANK_REVIEW.md"
+    ]
+  },
+  {
+    "id": 36948724,
+    "before": "bc6dba821e039fb32a965be6bfa96b69d5e4f369d9b973b1230eea1ba8c2c300",
+    "after": "f5f6f3294649ab561953c97da57901d5534dd72b26bd87f8bb9d2ee46e4d1cb4",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 0,
+      "explanation": "Green plants are producers because they make sugars by photosynthesis.",
+      "question": "What are green plants called in a grazing food chain because they make their own food?"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems"
+    ]
+  },
+  {
+    "id": 36948725,
+    "before": "6c6ce2c6e654660d54e3e4cc6ea4737c7a6519dbcb380e33bf8e9a0c3edccf8e",
+    "after": "00ce8fb87c6df59898a7fff52ef99f328d90a040203ca608ab5c62624874cd31",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Most bony fish extract dissolved oxygen from water through their gills.",
+      "question": "Which structure do most bony fish use to take up oxygen from water?",
+      "option_a": "Nostrils",
+      "option_b": "Lungs",
+      "option_c": "Gills",
+      "option_d": "Scales"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/29-2-fishes"
+    ]
+  },
+  {
+    "id": 36948727,
+    "before": "fc09ad9d466a15ae5107e13b23f4432a9373239ee96cd246a2ec885a8f9a2666",
+    "after": "b3e153f1e1df49ffbd885139e794a8b9c28bd495829085374cae44ad3cd4ef46",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Shedding leaves reduces the surface from which water can be lost by transpiration.",
+      "question": "How can shedding leaves help a plant during a dry season?"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/30-1-the-plant-body"
+    ]
+  },
+  {
+    "id": 36948734,
+    "before": "473b207fd7a794cd8821bbf6d91b1ef049a12966b8fcd6ca03089c676b7503ad",
+    "after": "5891d4af91c35fae0177b4f9d29ad1013c79cf2fddf6d792475585eebffb845e",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Land left uncultivated for a time is said to be fallow. A fallow period can help it recover.",
+      "question": "What is the period during which farmland is deliberately left without crops?"
+    },
+    "sources": [
+      "https://www.fao.org/4/j0628e/J0628E53.htm"
+    ]
+  },
+  {
+    "id": 36948744,
+    "before": "3abf0867a65b9e29c59b31c61cc5aed889daffeeaeb66939b4304a45c475ae01",
+    "after": "f13c5a936f079a6e16f2910f1f89afdbbca141e2fb58721f36ca0f5842b83199",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "Thermal energy travels through the solid metal ladle by conduction, from the hot end toward the handle.",
+      "question": "A metal ladle is left in hot soup and its handle warms up. Which process carries energy along the metal?",
+      "option_a": "Evaporation",
+      "option_b": "Conduction",
+      "option_c": "Convection",
+      "option_d": "Condensation"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/14-5-conduction"
+    ]
+  },
+  {
+    "id": 36948748,
+    "before": "8afbe9d037976657cbdc54842cd8df3135b9f0f2e97eabed08228fc894b92634",
+    "after": "87af2c953fcad4c08fbdd1c94af2930c2a97bcc58362efda48df07dacec8de25",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Thermal radiation travels as electromagnetic waves, so it does not need a material medium.",
+      "question": "Which form of heat transfer can carry energy through a vacuum?"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/14-7-radiation"
+    ]
+  },
+  {
+    "id": 36948753,
+    "before": "91171c5a05615a70b0cc611124bef1e8291eacaa0ffb49d53859323b2a7d70fc",
+    "after": "de5b764f6b4899eaa39b09158ae1005db26516292c431a6234eef9f206cc8150",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "When an oblique ray enters a medium with higher refractive index, its angle to the normal becomes smaller.",
+      "question": "An oblique ray enters a medium of higher refractive index. How does its direction change?",
+      "option_a": "It bends away from the normal",
+      "option_b": "It becomes perpendicular to the incident ray",
+      "option_c": "It continues without bending",
+      "option_d": "It bends towards the normal"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction"
+    ]
+  },
+  {
+    "id": 36948754,
+    "before": "5b36a42b449c60217e83aa0ab29add31b951bf0290d71e4f71c63f6477ffe8b1",
+    "after": "566e28bd5fea96574a6219d061101daf27bf1b85b3adc770c8716a1d8f358ef8",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Gravitational potential energy relative to the starting level is mgh = 70 kg × 10 N/kg × 15 m = 10,500 J."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 36948755,
+    "before": "0c60b76527f380067511a7168ec81ee01debd645c2e3699cf7a2465795fd96a2",
+    "after": "8a23a198f5cd2f67b35cdfce10b4c9466a1f19a5c2684e6a16d8597acb2f1b93",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Glow-worms produce their own light. The Moon mostly reflects sunlight, and torches and lanterns are manufactured.",
+      "question": "Which of these is a natural object or organism that produces its own visible light?"
+    },
+    "sources": [
+      "https://science.nasa.gov/sun/facts/",
+      "https://science.nasa.gov/earth/facts/"
+    ]
+  },
+  {
+    "id": 36948756,
+    "before": "2f2c95290684e90670d975aa0f48bf30624167255075c366232683de5a4e0371",
+    "after": "b8d76ed41b696958bf4912399a99004dcf93b996ffe0987a0de4bb588f4f68b1",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "The gravitational potential energy lost is mgh = 50 kg × 10 N/kg × 5 m = 2,500 J."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy"
+    ]
+  },
+  {
+    "id": 36948757,
+    "before": "ff6d6ed399728662c43b33d63c6fb1106aaf0836d29b4cfd279bdeed9c245923",
+    "after": "c267719d2a45bb64be5d07d5f3c36bee2e42aa1ddf60709036aec22bd29968d7",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "Rays reflected by a plane mirror appear to come from behind the mirror. The image is virtual and upright."
+    },
+    "sources": [
+      "https://openstax.org/books/physics/pages/16-1-reflection"
+    ]
+  },
+  {
+    "id": 36948758,
+    "before": "52025170aa98687a943b64d596ae183cb7aafc78d4d50e7f34cc57a355ae46e2",
+    "after": "95618275eefea8c57e2a5f67e27a3927545cb09dcc0a504092afc8c86cc82d81",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "The normal is at 90° to the surface. A light ray at 30° to the surface is at 90° − 30° = 60° to the normal.",
+      "question": "A ray makes an angle of 30° with a flat surface. What is its angle of incidence?",
+      "option_a": "120°",
+      "option_b": "210°",
+      "option_c": "90°",
+      "option_d": "60°"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction"
+    ]
+  },
+  {
+    "id": 36948764,
+    "before": "638b2b8457d407b07b35096eb3bae277862e1d43a077879c4eab6b9505f960dc",
+    "after": "16dd41769770a4991e5c2c9d178d7428dc285b3fb5e26e815ab1fa9610292a66",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "A lunar eclipse can happen when Earth comes between the Sun and the Moon and its shadow falls on the Moon."
+    },
+    "sources": [
+      "https://science.nasa.gov/eclipses/types/"
+    ]
+  },
+  {
+    "id": 36948769,
+    "before": "cfc31b17e39b947709d809a05ad1750ea8051a8bff4b986d9c6955e37c30a2a3",
+    "after": "c1a7db8b90c933ff0bd270dde3251d2d365fbb050ac27e1db975bbd21db1c45b",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "The volt is the unit of potential difference. One volt means one joule per coulomb of charge."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits"
+    ]
+  },
+  {
+    "id": 36948774,
+    "before": "9d6e2aaa746ea499b701daa33f34f1abd883fcf1a0150cc969a242763bf9987d",
+    "after": "fc0ace3a0394f62a1d67914d6f8841a5243f71e4fde91ca19b626f1face1b519",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Ohm’s law gives V = IR = 3 A × 4 Ω = 12 V.",
+      "question": "A current of 3 A flows through a 4 Ω resistor. What is the potential difference across it?",
+      "option_a": "0.74 V",
+      "option_b": "7 V",
+      "option_c": "12 V",
+      "option_d": "1.33 V"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits"
+    ]
+  },
+  {
+    "id": 36948781,
+    "before": "efc244214c1e0b42b03325f1b28a9e05e20b0034c88aa30724e097b6fb776ffe",
+    "after": "58bc3f91e40542852db45ee59bf30ae525645503b3772f5026185024064303d2",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 1,
+      "explanation": "A photovoltaic cell transforms some incoming light energy into electrical energy.",
+      "question": "What energy conversion takes place in a photovoltaic solar cell?"
+    },
+    "sources": [
+      "https://www.eia.gov/energyexplained/renewable-sources/"
+    ]
+  },
+  {
+    "id": 36948784,
+    "before": "ea1cd8f7845d15943331fd36508df86cd43d4a95702bb750416008774a8454c0",
+    "after": "a42a47570698c14484cae7baa2293fa405497a1aab0abad7f9acc896c4684594",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 0,
+      "explanation": "Friction in the brakes converts some of the bicycle’s kinetic energy into thermal energy.",
+      "question": "What main energy conversion makes bicycle brakes warm while slowing a moving bicycle?"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy",
+      "https://openstax.org/books/college-physics-2e/pages/5-1-friction"
+    ]
+  },
+  {
+    "id": 36948791,
+    "before": "823d1743ed94fa796ca8e56e91549f25c567600e6f5bbc0dae53645e7fc83d10",
+    "after": "d958d80fd37e14edad4ea1adffbcf4e4f07fa8f007503b00f076f5dd7d13567f",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 0,
+      "explanation": "The column of liquid above a deeper point is taller, so hydrostatic pressure increases with depth.",
+      "question": "How does pressure in a stationary liquid of uniform density change as depth increases?",
+      "option_a": "It increases",
+      "option_b": "It decreases",
+      "option_c": "It does not change",
+      "option_d": "It becomes zero"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/11-3-pressure"
+    ]
+  },
+  {
+    "id": 36948799,
+    "before": "11b92ba09eb66e50fc676767a1e070f199e2d1e6d6db0c004a47b2f9cbae6d29",
+    "after": "9ac660c4cee632c7194573cd4c63ad5906cf382a5842a876d098adb7c755994a",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Gravity is the force that pulls the ripe mango toward Earth."
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/4-3-newtons-second-law-of-motion-concept-of-a-system"
+    ]
+  },
+  {
+    "id": 36948803,
+    "before": "e7854cf16b85f40741cf7e7c0911242159fab15f9184dc9abdc9be514579a0b3",
+    "after": "5f5879858ef39b8c19193b0d9472227d148c5062ac2f36086071ef1ac8ecb1a1",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Dietary protein supplies the amino acids the body uses to build and repair tissues.",
+      "question": "Which nutrient supplies amino acids for growth and tissue repair?"
+    },
+    "sources": [
+      "https://openstax.org/books/biology-2e/pages/3-4-proteins"
+    ]
+  },
+  {
+    "id": 36948820,
+    "before": "0a6c2b16dad42f10864af6227c6d3d2ff255d39e29c78dd411ed9144872232c9",
+    "after": "46bc95150ff56a3b5f7f2500c998d549fe88945ee9670e7fd1ae4af0df3a0db4",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "Leaching moves dissolved substances, including plant nutrients, downward with water percolating through the soil.",
+      "question": "What does leaching of soil nutrients mean?"
+    },
+    "sources": [
+      "https://www.fao.org/4/a0100e/a0100e07.htm"
+    ]
+  },
+  {
+    "id": 36948829,
+    "before": "c4e0426cab7fe1aaaf601f65e00affb3ee3f0e8854e1935881dd338fc1aa46c5",
+    "after": "c95d804f80fb90513a7dc4e44f3839c9bd162aebdc0a7ea0e01fce4549024f26",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "The stone’s volume is 20 cm³, the volume of water displaced. Density is 40 g ÷ 20 cm³ = 2 g/cm³.",
+      "question": "A fully submerged stone displaces 20 cm³ of water and has a mass of 40 g. What is its density?",
+      "option_a": "60 g/cm³",
+      "option_b": "40 g/cm³",
+      "option_c": "2 g/cm³",
+      "option_d": "0.5 g/cm³"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/11-2-density"
+    ]
+  },
+  {
+    "id": 36948830,
+    "before": "35e2b00fd47f0e2888b14d070831be14a0df55b336e4020847abea8e4be0328d",
+    "after": "99bdb2f63ea49fdf9aed7b0f2ca471c17b09113319ebe1662f2b3249a6f91cd2",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Volume equals mass divided by density: 1.0 kg ÷ 10 kg/m³ = 0.10 m³.",
+      "question": "A block has mass 1.0 kg and density 10 kg/m³. What is its volume?",
+      "option_a": "0.01 m³",
+      "option_b": "0.10 m³",
+      "option_c": "1.00 m³",
+      "option_d": "10.0 m³"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/11-2-density"
+    ]
+  },
+  {
+    "id": 36948831,
+    "before": "e151ac8a57aed52bc346c3dc2c7360fe31551bf7c7933bf52d1dab534697b8c1",
+    "after": "f29ec6d4d53f0be32ab3b09374a15e1054fa0b1cd2d4507e3bf7eb40af965665",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "Volume measures the amount of three-dimensional space an object or substance occupies.",
+      "question": "What is the name for the space occupied by an object?"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/11-2-density"
+    ]
+  },
+  {
+    "id": 36948833,
+    "before": "96b8c2e70cb3c2f719691c542c02da84ab424592b5d866f657f35f21ae5e787b",
+    "after": "9e9f0bffec5560c39ce5fb0744626b9fa07c4702c383f4669bcfcfc8d2215976",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 2,
+      "explanation": "A barometer measures atmospheric pressure. A force meter measures force and an anemometer measures wind speed."
+    },
+    "sources": [
+      "https://www.weather.gov/jetstream/pressure"
+    ]
+  },
+  {
+    "id": 36948839,
+    "before": "0111e3d1c895426ea0312deb7f3850e140427258212dc1db1e86e0e6e2e2d7bf",
+    "after": "0701cfa5977990eb4d7facccda48be477f9c6a8ef6b9a8015220ae49136ad45b",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "explanation": "Density equals mass divided by volume: 10,000 kg ÷ 200 m³ = 50 kg/m³.",
+      "question": "A mixture has mass 10,000 kg and volume 200 m³. What is its density?",
+      "option_a": "800 kg/m³",
+      "option_b": "200 kg/m³",
+      "option_c": "50 kg/m³",
+      "option_d": "10,200 kg/m³"
+    },
+    "sources": [
+      "https://openstax.org/books/college-physics-2e/pages/11-2-density"
+    ]
+  },
+  {
+    "id": 36948840,
+    "before": "36f9d24b93e43e45d33c9d540ec0084c752091d173d27d52ec36f779e5edc34f",
+    "after": "c5e51b09fa111ad5ab3037a4c1ad4cab4afed6f2fbf29e786471f3898769115b",
+    "reason": [
+      "source-backed-science-repair"
+    ],
+    "set": {
+      "answer_index": 3,
+      "explanation": "The area of a rectangle is length times breadth, so the floor area is 20 m × 15 m = 300 m².",
+      "question": "A rectangular room is 20 m long and 15 m wide. What is its floor area?",
+      "option_a": "35 m²",
+      "option_b": "200 m²",
+      "option_c": "250 m²",
+      "option_d": "300 m²"
+    },
+    "sources": [
+      "https://github.com/AmoakoBarnie/KwizBox/blob/84abf76/docs/05-testing/QUESTION_BANK_REVIEW.md"
+    ]
   },
   {
     "id": 36948907,

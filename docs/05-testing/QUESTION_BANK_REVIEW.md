@@ -212,3 +212,16 @@ publish a question or change which IDs are in the reviewed catalogue.
 Review the resulting question, source, class, subtopic and difficulty
 before admitting it to that catalogue. Keep the full private export out
 of Git and validate the paired frontend/backend release before rollout.
+
+Science repairs in the follow-up batch are bound to the snapshot's exact
+original payload. They do not certify the untouched class, topic, subtopic
+or difficulty. A reviewed row can explicitly retain its original subject
+for database matching while serving a different reviewed subject. Both
+identity pairs still require the matching class and prompt; a third
+subject is not eligible.
+
+After a paired rollout, sample fresh packs against the deployed
+catalogue with `python scripts/verify_reviewed_learner_packs.py
+https://kwizbox-gh.fly.dev`. It reports IDs and differing fields without
+printing answer keys. The smoke check is not a full inventory or a
+substitute for daily, challenge, and cached-pack checks.

@@ -3,6 +3,8 @@
 CREATE TEMP VIEW learner_questions AS
 SELECT r.*, q.is_active
 FROM reviewed_questions AS r JOIN main.questions AS q ON q.id = r.id
-WHERE q.is_active = 1 AND q.subject = r.subject
-  AND ((q.class_level = r.source_class AND q.question = r.source_question)
-    OR (q.class_level = r.class_level AND q.question = r.question))
+WHERE q.is_active = 1
+  AND ((q.subject = COALESCE(r.source_subject, r.subject)
+        AND q.class_level = r.source_class AND q.question = r.source_question)
+    OR (q.subject = r.subject
+        AND q.class_level = r.class_level AND q.question = r.question))
