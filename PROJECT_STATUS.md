@@ -7,7 +7,7 @@
 
 The [review](docs/05-testing/QUESTION_BANK_REVIEW.md) covers all 5,439
 questions returned by the nine public practice classes. A disposable SQLite
-rehearsal revised 1,408 and made 663 inactive. Production remains unchanged.
+rehearsal revised 1,423 and made 663 inactive. Production remains unchanged.
 The review of individual facts, grade placement and separate SHS class codes
 is still open.
 

@@ -1494,12 +1494,14 @@ covers the public deployment checks.
   conflicting edits, rollback, duplicate safeguards and idempotence.
 - Recreated the 5,439 active practice rows in a disposable SQLite database
   using the Rust migration and synthetic usage counters. The initial audit
-  flagged 735 distinct rows. A practice preview reported 2,071 matches.
-  Applying the patch updated 2,071 rows. Repeating it reported 2,071 already
+  flagged 735 distinct rows. A practice preview reported 2,086 matches.
+  Applying the patch updated 2,086 rows. Repeating it reported 2,086 already
   correct and no writes. Every content digest matched the expected result.
 - The database integrity check returned `ok`. IDs, counters and all
   class/subject pairs were preserved. The 4,776 active questions had zero
   mechanical flags, with exact numeric checks on 1,882 maths prompts.
+- Compared all three demo questions with the patched practice snapshot.
+  Prompts, classes, choices, keys, question types and image references matched.
 - The corrected basic and senior seeds contained 635 and 523 active rows
   respectively, with zero flags. No Fly database was accessed. See the
   [review record](QUESTION_BANK_REVIEW.md) for the scope of these checks.

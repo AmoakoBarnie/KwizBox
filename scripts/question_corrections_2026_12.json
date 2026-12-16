@@ -1376,5 +1376,145 @@
       "option_d": "18",
       "answer_index": 1
     }
+  },
+  {
+    "seed_id": 217,
+    "subject": "Science",
+    "reason": "Describe two needs of a green plant without implying that soil is essential in every growing system.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "question": "What do plants need to grow?",
+      "class_level": "B4",
+      "answer_index": 1,
+      "explanation": "Plants need water, sunlight, and soil to grow",
+      "option_a": "Only air",
+      "option_b": "Water and sunlight",
+      "option_c": "Only soil",
+      "option_d": "Only darkness"
+    },
+    "after": {
+      "question": "Which pair helps a young green plant grow after it has formed leaves?",
+      "class_level": "B4",
+      "answer_index": 1,
+      "explanation": "A green plant needs light to make food. It also needs water to make food and carry dissolved minerals.",
+      "option_a": "Darkness and smoke",
+      "option_b": "Water and light",
+      "option_c": "Salt and oil",
+      "option_d": "Sand and darkness"
+    }
+  },
+  {
+    "seed_id": 226,
+    "subject": "Science",
+    "reason": "Specify a plant growing in soil so the source of water is unambiguous.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "question": "Where do plants get water from?",
+      "class_level": "B4",
+      "answer_index": 1,
+      "explanation": "Plant roots absorb water from the soil",
+      "option_a": "From the sun",
+      "option_b": "From the soil",
+      "option_c": "From the air",
+      "option_d": "From animals"
+    },
+    "after": {
+      "question": "A bean plant grows in a pot of soil. After you water the soil, where do the roots take up water from?",
+      "class_level": "B4",
+      "answer_index": 1,
+      "explanation": "Roots absorb water from the damp soil around them.",
+      "option_a": "The sunlight",
+      "option_b": "The damp soil",
+      "option_c": "The petals",
+      "option_d": "The dry pot rim"
+    }
+  },
+  {
+    "seed_id": 228,
+    "subject": "Computing",
+    "reason": "Hardware describes a group of physical parts, rather than a single main component.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ],
+    "before": {
+      "question": "What is the main part of a computer you can see and touch?",
+      "class_level": "B4",
+      "answer_index": 2,
+      "explanation": "Hardware refers to the physical parts you can touch",
+      "option_a": "Software",
+      "option_b": "A program",
+      "option_c": "Hardware",
+      "option_d": "Code"
+    },
+    "after": {
+      "question": "What is the name for the physical parts of a computer, such as its keyboard and monitor?",
+      "class_level": "B4",
+      "answer_index": 2,
+      "explanation": "Hardware is the set of physical parts you can touch, including the keyboard and monitor.",
+      "option_a": "Software",
+      "option_b": "A program",
+      "option_c": "Hardware",
+      "option_d": "Code"
+    }
+  },
+  {
+    "seed_id": 351,
+    "subject": "Science",
+    "reason": "Specify the component that opens and closes the path. Other components also affect current.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=68"
+    ],
+    "before": {
+      "question": "What controls current flow in a circuit?",
+      "class_level": "B8",
+      "answer_index": 1,
+      "explanation": "A switch opens or closes a circuit",
+      "option_a": "Battery",
+      "option_b": "Switch",
+      "option_c": "Bulb",
+      "option_d": "Wire"
+    },
+    "after": {
+      "question": "A lamp, a battery and a switch are connected in series. Which component can you operate to complete the circuit without moving the wires?",
+      "class_level": "B8",
+      "answer_index": 1,
+      "explanation": "Closing the switch completes the conducting path. Current can then flow through the lamp.",
+      "option_a": "Battery",
+      "option_b": "Switch",
+      "option_c": "Lamp",
+      "option_d": "Wire"
+    }
+  },
+  {
+    "seed_id": 456,
+    "subject": "Science",
+    "reason": "Identify the two raw materials and distinguish them from the source of energy.",
+    "sources": [
+      "https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis"
+    ],
+    "before": {
+      "question": "What do producers need to make food?",
+      "class_level": "B6",
+      "answer_index": 1,
+      "explanation": "Producers use sunlight and nutrients",
+      "option_a": "Other organisms",
+      "option_b": "Sunlight and nutrients",
+      "option_c": "Other plants",
+      "option_d": "Animals"
+    },
+    "after": {
+      "question": "Which two substances does green grass use to make sugars when it receives enough light?",
+      "class_level": "B6",
+      "answer_index": 1,
+      "explanation": "Grass uses light energy to make sugars from water and carbon dioxide. This process is photosynthesis.",
+      "option_a": "Oxygen and starch",
+      "option_b": "Water and carbon dioxide",
+      "option_c": "Soil and oxygen",
+      "option_d": "Sugar and water"
+    }
   }
 ]

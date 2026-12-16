@@ -12,9 +12,9 @@ files were collected.
 
 | Class | Downloaded | Active after rehearsal |
 | --- | ---: | ---: |
-| B4 | 559 | 449 |
-| B5 | 586 | 498 |
-| B6 | 595 | 478 |
+| B4 | 559 | 447 |
+| B5 | 586 | 496 |
+| B6 | 595 | 482 |
 | B7 | 900 | 674 |
 | B8 | 574 | 524 |
 | B9 | 644 | 576 |
@@ -32,8 +32,8 @@ accepted codes. Do not infer a total production row count from them.
 ## Decisions
 
 The [practice manifest](../../scripts/practice_corrections_2026_12.json)
-revises 1,408 questions. Changes include 299 answer index changes, 191
-class moves, 521 difficulty changes and 761 explanation edits. These
+revises 1,423 questions. Changes include 299 answer index changes, 195
+class moves, 526 difficulty changes and 775 explanation edits. These
 counts overlap. A changed answer index may reflect rewritten choices.
 The manifest also sets `is_active = 0` on 663 questions, without deleting rows.
 
@@ -45,7 +45,7 @@ The manifest also sets `is_active = 0` on 663 questions, without deleting rows.
 | Unconfirmed grade | 13 | Hold for a confirmed curriculum indicator or an appropriate rewrite. |
 
 The [seed manifest](../../scripts/question_corrections_2026_12.json) records
-57 overlapping changes to repository sources, including 15 inactive items
+62 overlapping changes to repository sources, including 15 inactive items
 and 20 chemistry questions that now state neutron counts. Each entry
 records original and revised content, the decision and supporting sources.
 
@@ -65,6 +65,7 @@ are editorial and have not been calibrated against learner results.
 | 377 class-specific applications | Replace basic calculations in JHS with [B7 number operations](https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=38), [B8 standard form and significant figures](https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=121) and [B9 decimal operations and rounding](https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=199). |
 | 419, 422 and data questions | Keep circle area and sine at [B8.3.2.1](https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=176). Use [B7.4.1.2](https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=113) for the mean and mode exercises moved from primary. |
 | 36948987, 36949017 and storage units | Use B8 web search and B9 school blogs from [NaCCA Computing](https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf). Distinguish binary KiB and MiB from decimal prefixes using [NIST](https://pml.nist.gov/cuu/Units/binary.html). |
+| 671, 672 and food-chain diagrams | Apply the lever example at [B6.4.3.2.1](https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=65). Ask about the grass, grasscutter and hawk in the supplied diagram. See [B6 ecosystem interactions](https://nacca.gov.gh/wp-content/uploads/2019/06/TEACHER-RESOURCE-PACK-P1-P6.pdf#page=166) and [OpenStax on energy flow](https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems). |
 | 36948462, 36948535, 36948774 | Match refraction and electrical calculations to [B9 Science](https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=145). The lamp uses 25 W × 8 h = 200 Wh = 0.2 kWh. |
 | 36948500, 36948703, 36948714 | Correct the roles of the liver and platelets and identify the innermost planet. See [B7 Science](https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=53), [B9 circulation](https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=139), [NIDDK digestion](https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works), [NHLBI blood components](https://www.nhlbi.nih.gov/health/blood-tests) and [NASA](https://science.nasa.gov/venus/venus-facts/). |
 | 36948595, 36945764 and related items | Calcium has two outer electrons. Mass number equals protons plus neutrons. See [RSC electron configuration](https://edu.rsc.org/download?ac=515571) and [OpenStax on atoms and isotopes](https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks). |

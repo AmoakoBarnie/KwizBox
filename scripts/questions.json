@@ -3894,16 +3894,16 @@
     "topic": "Living Things",
     "strand": "Living Things",
     "difficulty": "Medium",
-    "question": "What do plants need to grow?",
+    "question": "Which pair helps a young green plant grow after it has formed leaves?",
     "options": [
-      "Only air",
-      "Water and sunlight",
-      "Only soil",
-      "Only darkness"
+      "Darkness and smoke",
+      "Water and light",
+      "Salt and oil",
+      "Sand and darkness"
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Plants need water, sunlight, and soil to grow"
+    "explanation": "A green plant needs light to make food. It also needs water to make food and carry dissolved minerals."
   },
   {
     "id": 218,
@@ -4056,16 +4056,16 @@
     "topic": "Environment",
     "strand": "Environment",
     "difficulty": "Easy",
-    "question": "Where do plants get water from?",
+    "question": "A bean plant grows in a pot of soil. After you water the soil, where do the roots take up water from?",
     "options": [
-      "From the sun",
-      "From the soil",
-      "From the air",
-      "From animals"
+      "The sunlight",
+      "The damp soil",
+      "The petals",
+      "The dry pot rim"
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Plant roots absorb water from the soil"
+    "explanation": "Roots absorb water from the damp soil around them."
   },
   {
     "id": 227,
@@ -4092,7 +4092,7 @@
     "topic": "Hardware",
     "strand": "Hardware",
     "difficulty": "Easy",
-    "question": "What is the main part of a computer you can see and touch?",
+    "question": "What is the name for the physical parts of a computer, such as its keyboard and monitor?",
     "options": [
       "Software",
       "A program",
@@ -4101,7 +4101,7 @@
     ],
     "answer": "C",
     "answer_index": 2,
-    "explanation": "Hardware refers to the physical parts you can touch"
+    "explanation": "Hardware is the set of physical parts you can touch, including the keyboard and monitor."
   },
   {
     "id": 229,
@@ -6289,16 +6289,16 @@
     "topic": "Electricity",
     "strand": "Electricity",
     "difficulty": "Medium",
-    "question": "What controls current flow in a circuit?",
+    "question": "A lamp, a battery and a switch are connected in series. Which component can you operate to complete the circuit without moving the wires?",
     "options": [
       "Battery",
       "Switch",
-      "Bulb",
+      "Lamp",
       "Wire"
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "A switch opens or closes a circuit"
+    "explanation": "Closing the switch completes the conducting path. Current can then flow through the lamp."
   },
   {
     "id": 352,
@@ -8167,16 +8167,16 @@
     "topic": "Ecosystems",
     "strand": "Ecosystems",
     "difficulty": "Medium",
-    "question": "What do producers need to make food?",
+    "question": "Which two substances does green grass use to make sugars when it receives enough light?",
     "options": [
-      "Other organisms",
-      "Sunlight and nutrients",
-      "Other plants",
-      "Animals"
+      "Oxygen and starch",
+      "Water and carbon dioxide",
+      "Soil and oxygen",
+      "Sugar and water"
     ],
     "answer": "B",
     "answer_index": 1,
-    "explanation": "Producers use sunlight and nutrients"
+    "explanation": "Grass uses light energy to make sugars from water and carbon dioxide. This process is photosynthesis."
   },
   {
     "id": 457,

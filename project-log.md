@@ -305,6 +305,6 @@ Physical iPhone 11 review is still open.
 
 Screened 5,439 active practice questions from B4–B9 and S1–S3. Revised
 repository seeds, question generators and the legacy answer fixer. Rehearsed
-2,071 proposed edits on temporary SQLite data. The [review record](docs/05-testing/QUESTION_BANK_REVIEW.md)
+2,086 proposed edits on temporary SQLite data. The [review record](docs/05-testing/QUESTION_BANK_REVIEW.md)
 documents source material, limitations and the remaining editorial work.
 The Fly database was unchanged.
