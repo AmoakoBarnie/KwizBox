@@ -332,3 +332,18 @@ Computing, B5 and B9 Science, and SHS1 English each reach 24 distinct
 questions. SHS3 French Grammar reaches 12. Previous reviewed offline packs
 remain valid. The complete editorial audit patch now has 2,151 distinct IDs;
 it is not a production database patch.
+
+
+## Further additive coverage
+
+This 77-question vetted cohort preserves the prior 1,227 serving records
+unchanged. All 53 class-and-subject selections now have at least 12 choices.
+Each admitted historic SHS2/SHS3 RME or SHS3 French question was checked
+against its exact assigned year, and only its explicit reviewed ID is routed
+from a literal source label to the canonical grade. An assigned-year chain-rule
+question is routed to SHS2 Elective Mathematics instead of Core. Each mapping
+is catalogue-only, with the original question identity retained; there is no
+blanket relabeling or raw production data edit. One superseded raw draft
+entry is omitted because the exact historic source identity is needed by its
+reviewed overlay. The editorial draft now covers 2,200 distinct row edits;
+the broader manifest is not a production release input.
