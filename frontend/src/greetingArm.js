@@ -46,8 +46,9 @@ export function freeArm(geometry) {
   const remap = new Uint16Array(count)
   original.forEach((id, i) => { remap[id] = i })
   const next = keep.map(id => remap[id])
-  const { shape, curl } = waveHand()
-  const base = original.length + 3 * patches.length
+  const { shape, curl, tones } = waveHand()
+  const lining = original.length + 3 * patches.length
+  const base = lining + 4
   const n = base + shape.attributes.position.count
   const mask = new Uint8Array(n)
   original.forEach((id, i) => { mask[i] = arm[id] })
@@ -64,10 +65,13 @@ export function freeArm(geometry) {
       const { i } = patches[Math.floor(j / 3)]
       copy(original.length + j, name === 'uv' ? 24863 : indices[i + j % 3])
     }
+    for (let i = lining; i < base; i++) copy(i, 24863)
     if (shape.attributes[name]) array.set(shape.attributes[name].array, base * size)
-    else for (let i = base; i < n; i++) copy(i, 31807) // Forearm colour sample.
+    else if (name !== 'uv') for (let i = base; i < n; i++) copy(i, 31807)
     geometry.setAttribute(name, new BufferAttribute(array, size, attr.normalized))
   }
+  // Skin gradient from the model atlas. Sample at texel centres.
+  tones.forEach((tone, i) => geometry.attributes.uv.setXY(base + i, (261.5 + 9 * tone) / 512, 333 / 512))
   for (let k = 0; k < patches.length; k++) {
     const { i, elbow } = patches[k]
     for (let j = 0; j < 3; j++) {
@@ -79,6 +83,15 @@ export function freeArm(geometry) {
       else geometry.attributes.position.setXYZ(slot, 0.19, 1.95, -0.65)
     }
   }
+  // The original fist hid an unstitched UV seam. Line the opening
+  // just inside the fabric so it stays closed through the turn.
+  const { position: points, normal } = geometry.attributes
+  points.setXYZ(lining, -0.12, 2.13, -0.594)
+  points.setXYZ(lining + 1, 0.32, 2.13, -0.578)
+  points.setXYZ(lining + 2, 0.32, 1.78, -0.64)
+  points.setXYZ(lining + 3, -0.12, 1.78, -0.69)
+  for (let i = lining; i < base; i++) normal.setXYZ(i, -0.25, 0.16, -0.95)
+  next.push(lining, lining + 1, lining + 2, lining, lining + 2, lining + 3)
   for (const i of shape.index.array) next.push(base + i)
   geometry.setIndex(next)
   const relaxed = new Float32BufferAttribute(new Float32Array(n * 3), 3)

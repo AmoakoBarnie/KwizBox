@@ -5,6 +5,7 @@ import { Vector3, MeshBasicMaterial } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { advance, makeTrack } from '../src/walkMotion.js'
+import { waveHand } from '../src/waveHand.js'
 import { createWalkRig } from '../src/walkRig.js'
 
 test('quiz speed changes integrate from the current stride, even after a pause', () => {
@@ -333,17 +334,20 @@ test('the open palm faces the viewer through both wrist sweeps and relaxes after
   const track = makeTrack(378, 220, 0.88, 1)
   const wrist = mesh.skeleton.bones[12]
   const up = new Vector3(0, 1, 0)
-  const angles = []
+  const angles = [], curls = []
   for (let i = 132; i < 299; i++) {
     const time = i / 100, body = track.at(time)
     pose({ time, track, body, lead: -1, greeting: true })
     mesh.updateMatrixWorld(true)
-    assert.equal(mesh.morphTargetInfluences[3], 0)
+    curls.push(mesh.morphTargetInfluences[3])
     const palm = new Vector3(0, 0, 1).transformDirection(wrist.matrixWorld).applyAxisAngle(up, body.yaw)
     const fingers = new Vector3(0, -1, 0).transformDirection(wrist.matrixWorld)
     assert.ok(palm.z > 0.93 && fingers.y > 0.8, 'palm turned away at ' + time)
     angles.push(wrist.rotation.z)
   }
+  // Stay open with a small amount of flex as the wrist changes direction.
+  assert.ok(Math.max(...curls) <= 0.121 && Math.min(...curls) < 0.001)
+  assert.ok(Math.max(...curls) - Math.min(...curls) > 0.11)
   const peaks = angles.filter((a, i) => a > angles[i - 1] && a > angles[i + 1])
   assert.equal(peaks.length, 2)
   assert.ok(Math.max(...angles) - Math.min(...angles) > 0.52)
@@ -351,5 +355,38 @@ test('the open palm faces the viewer through both wrist sweeps and relaxes after
     pose({ time, track, body: track.at(time), lead: -1, greeting: true })
     assert.equal(mesh.morphTargetInfluences[3], 1)
     assert.equal(Math.abs(wrist.rotation.z), 0)
+  }
+})
+
+test('the arm, thumb and fingers share one closed surface without collapsed faces', () => {
+  const { shape, curl, tones } = waveHand()
+  const { position } = shape.attributes
+  const triangles = shape.index.array
+  assert.equal(tones.length, position.count)
+  assert.equal(curl.length, 3 * position.count)
+  const adjacent = Array.from({ length: position.count }, () => new Set())
+  for (let i = 0; i < triangles.length; i++) {
+    const a = triangles[i], b = triangles[i % 3 === 2 ? i - 2 : i + 1]
+    assert.ok(!adjacent[a].has(b), 'duplicated or inverted triangle')
+    adjacent[a].add(b)
+  }
+  const reached = new Set([0])
+  for (const a of reached) {
+    for (const b of adjacent[a]) {
+      assert.ok(adjacent[b].has(a), 'unsealed edge')
+      reached.add(b)
+    }
+  }
+  assert.equal(reached.size, position.count, 'disconnected finger')
+  const ab = new Vector3(), ac = new Vector3()
+  for (const weight of [0, 0.25, 0.5, 0.75, 1]) {
+    const vertices = Array.from({ length: position.count }, (_, i) =>
+      new Vector3().fromBufferAttribute(position, i).addScaledVector(new Vector3().fromArray(curl, i * 3), weight))
+    for (let i = 0; i < triangles.length; i += 3) {
+      const a = vertices[triangles[i]]
+      ab.subVectors(vertices[triangles[i + 1]], a)
+      ac.subVectors(vertices[triangles[i + 2]], a)
+      assert.ok(ab.cross(ac).lengthSq() > 1e-12, 'collapsed face at curl ' + weight)
+    }
   }
 })
