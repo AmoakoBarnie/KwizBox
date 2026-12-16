@@ -3,6 +3,7 @@ SELECT
     value ->> '$.id' AS id,
     value ->> '$.source_class' AS source_class,
     value ->> '$.source_question' AS source_question,
+    value ->> '$.source_subject' AS source_subject,
     value ->> '$.class_level' AS class_level,
     value ->> '$.subject' AS subject,
     value ->> '$.topic' AS topic,

@@ -189,3 +189,136 @@ Quiz attempts retain issued snapshots, friend challenges can use current
 keys, and downloaded practice content may remain cached until refreshed.
 Verify fresh packs after rollout. Merging these files alone does not change
 the Fly database.
+
+## Follow-up: December 16 live correction batch
+
+A read-only scan returned 5,439 distinct active questions across the nine
+fresh-play class codes. All nine pools were exhausted and rechecked.
+Separate SHS database labels, inactive rows, and historical/offline device
+snapshots are not part of that public-pack inventory.
+
+The follow-up manifest stages content repairs and source-backed rewrites
+for exact live rows. It contains only the edits and row digests, not a
+production export. Preview against an authorized **disposable copy**:
+
+```bash
+python scripts/review_question_bank.py patch --live-review --database /path/to/copy.db
+python scripts/review_question_bank.py export --include-inactive --database /path/to/copy.db
+```
+
+The preview makes no changes. Apply only on the disposable copy after every
+row matches; an unexpected row rolls back the write. This manifest does not
+publish a question or change which IDs are in the reviewed catalogue.
+Review the resulting question, source, class, subtopic and difficulty
+before admitting it to that catalogue. Keep the full private export out
+of Git and validate the paired frontend/backend release before rollout.
+
+Science repairs in the follow-up batch are bound to the snapshot's exact
+original payload. They do not certify the untouched class, topic, subtopic
+or difficulty. A reviewed row can explicitly retain its original subject
+for database matching while serving a different reviewed subject. Both
+identity pairs still require the matching class and prompt; a third
+subject is not eligible.
+
+After a paired rollout, sample fresh packs against the deployed
+catalogue with `python scripts/verify_reviewed_learner_packs.py
+https://kwizbox-gh.fly.dev`. It reports IDs and differing fields without
+printing answer keys. The smoke check is not a full inventory or a
+substitute for daily, challenge, and cached-pack checks.
+
+An authorized questions-only export later reconciled **7,890** rows: all
+5,439 sampled learner IDs and 2,451 additional active entries with separate
+SHS class labels. No player/account rows are in this change. The added
+maths repairs replace equivalent choices, use set notation, and clarify
+union. The added physics repairs state that the given force is the net
+force and preserve the independently recalculated answer. The expanded
+788-row draft was previewed, applied and re-previewed on a disposable
+copy of the full question-only snapshot: 788 matches, 788 changes, 788
+already correct on repeat, and integrity OK. This does not enroll any
+additional database class in the learner app.
+
+The draft supplement adds 16 source-backed humanities repairs and removes
+26 irrelevant or answer-revealing illustrations where the prompt is
+standalone. Against the same disposable 7,890-row question projection,
+the combined 830 edits matched, applied and replayed idempotently; SQLite
+integrity and the row count were unchanged. Passing this rehearsal does
+not approve the edited questions for release or apply anything to Fly.
+
+The next draft adds 105 exact-prompt Maths topic or subtopic fixes and
+18 Science and Physics wording, explanation, or distractor fixes. All
+953 proposed edits previewed and replayed on a temporary copy of the
+frozen 7,890-question snapshot. A second application found all edits
+already correct; the question count and database integrity were unchanged,
+and a test rollback restored the original fields. This is repair evidence,
+not approval of the revised catalogue or a live deployment.
+
+A further 452 draft records contain 340 Maths difficulty/topic/subtopic
+fixes, 84 Computing label-only fixes, and 28 database-only Chemistry
+content fixes. Grade and subject are unchanged. The difficulty labels
+are editorial judgments informed by the NaCCA curriculum, not an
+empirical score. Repeat replay of all 1,405 unique edits on the frozen
+7,890-question disposable projection changed no untouched field;
+a second application found them already correct, SQLite integrity
+passed, and rollback restored the original rows. Nothing here authorizes
+a production patch or a reviewed-only deployment.
+
+This next draft contains 148 additional repairs: 51 grade-preserving
+rounding rewrites tied to specific primary Maths indicators, 57 Science
+content rewrites, 23 Computing factual/wording repairs, and 17 Physics
+difficulty retags with assigned-year evidence. The old nearest-whole
+rounding variants must not inherit approval from the legacy catalogue.
+The complete 1,553-edit suite matched and reapplied idempotently against
+all 7,890 frozen question rows in a disposable SQLite projection, with
+unchanged fields, passing integrity, and a verified rollback. This draft
+does not change the production question store or the learner catalogue.
+
+The next draft adds 208 new exact repairs and extends four earlier edits with
+reviewed metadata without changing their existing repairs. All 1,761 edits
+applied and replayed idempotently on the 7,890-question disposable projection.
+A separate private paired trial verified that all 822 candidate payloads
+matched the app’s read view before and after a test patch. SQLite integrity
+and rollback passed, with no untouched field changed. The trial is not the
+shipped catalogue; subject coverage remains insufficient for a live rollout.
+
+A further 216 new corrections and six superseding, independently
+reviewed same-grade replacements bring the draft to 1,977 distinct
+source-guarded edits. All edits patched, replayed, and rolled back on the same
+7,890-question disposable database. All 1,044 separately approved candidate
+payloads remained bit-for-bit unchanged at the learner view across the replay.
+This editorial draft does not update the shipped question catalogue. A rehearsal
+kept all 53 class-and-subject selections, but topic-specific breadth still needs
+attention. Do not apply this full editorial patch to production as a release.
+
+A topic-coverage review adds 103 new exact corrections and reconciles
+seven existing draft IDs, one of which already matched the final digest. This
+brings the editorial draft to 2,080 distinct IDs. All applied and
+replayed idempotently in the 7,890-question disposable projection and then
+rolled back cleanly. The separately verified private view contained
+1,155 exact payloads before and after the rehearsal. This change does
+not replace the shipped catalogue or deploy any questions.
+
+A topic-coverage review adds 32 new exact corrections and closes additional
+full topic packs without changing existing approved rows. This
+brings the editorial draft to 2,112 distinct IDs. All applied and
+replayed idempotently in the 7,890-question disposable projection and then
+rolled back cleanly. The separately verified private view contained
+1,188 exact payloads before and after the rehearsal. This change does
+not replace the shipped catalogue or deploy any questions.
+
+A topic-coverage review adds 18 new exact corrections and closes additional
+Computing topic gaps and broadens SHS3 French Grammar. This
+brings the editorial draft to 2,130 distinct IDs. All applied and
+replayed idempotently in the 7,890-question disposable projection and then
+rolled back cleanly. The separately verified private view contained
+1,206 exact payloads before and after the rehearsal. This change does
+not replace the shipped catalogue or deploy any questions.
+
+## Reviewed serving release
+
+The production add-only release compiles 1,206 exact vetted question payloads.
+It keeps every previously offered class-and-subject selection. The broader
+2,130-change editorial manifest is not a production database patch; held
+items are not served and no original question or completed score is deleted.
+Earlier saved offline packs require a new download after the client updates.
+An existing open friend code without an exact stored question version may
+require recreation; completed scores remain available.

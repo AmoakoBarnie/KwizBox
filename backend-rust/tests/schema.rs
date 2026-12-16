@@ -17,7 +17,7 @@ async fn raw_db() -> (tempfile::TempDir, SqlitePool) {
 }
 
 #[tokio::test]
-async fn fresh_schema_creates_legacy_tables_and_quiz_attempts() {
+async fn fresh_schema_creates_legacy_and_gameplay_tables() {
     let (dir, pool) = empty_db().await;
     let _ = &dir;
 
@@ -34,7 +34,7 @@ async fn fresh_schema_creates_legacy_tables_and_quiz_attempts() {
     .fetch_one(&pool)
     .await
     .expect("table count");
-    assert_eq!(tables, 14);
+    assert_eq!(tables, 15);
 }
 
 #[tokio::test]
@@ -67,6 +67,11 @@ async fn existing_legacy_database_gets_additive_attempt_table_without_data_rewri
         .await
         .expect("attempt table");
     assert_eq!(attempts, 0);
+    let versions: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM challenge_question_versions")
+        .fetch_one(&pool)
+        .await
+        .expect("challenge version table");
+    assert_eq!(versions, 0, "legacy codes must not be marked as reviewed");
 }
 
 #[tokio::test]

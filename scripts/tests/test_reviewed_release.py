@@ -20,6 +20,8 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
+        self.assertEqual(len(QUESTIONS), 1206)
+        self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 53)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         for grade in CLASSES:
             for subject in ["Mathematics", "Computing", "Science"] if grade.startswith("B") else ["Mathematics"]:
@@ -62,9 +64,38 @@ class ReviewedReleaseTests(unittest.TestCase):
                              {k: v for k, v in q.items() if k != "review"})
         self.assertEqual(db.execute("SELECT min(answer_index) FROM questions WHERE id > 0").fetchone()[0], 99)
 
+    def test_subject_retag_requires_the_matching_original_or_reviewed_payload(self):
+        row = self.db.execute(
+            "SELECT id, subject, source_question, source_class, question, class_level "
+            "FROM reviewed_questions WHERE source_question <> question LIMIT 1"
+        ).fetchone()
+        original_subject = row["subject"]
+        new_subject = "Reviewed subject"
+        self.db.execute(
+            "UPDATE reviewed_questions SET source_subject = ?, subject = ? WHERE id = ?",
+            (original_subject, new_subject, row["id"]),
+        )
+
+        def served_subject():
+            current = self.db.execute(
+                "SELECT subject FROM learner_questions WHERE id = ?", (row["id"],)
+            ).fetchone()
+            return current[0] if current else None
+
+        self.assertEqual(served_subject(), new_subject)
+        self.db.execute("UPDATE questions SET subject = ? WHERE id = ?", ("Unreviewed subject", row["id"]))
+        self.assertIsNone(served_subject())
+        self.db.execute(
+            "UPDATE questions SET subject = ?, question = ?, class_level = ? WHERE id = ?",
+            (new_subject, row["question"], row["class_level"], row["id"]),
+        )
+        self.assertEqual(served_subject(), new_subject)
+
     def test_class_moves_withdrawals_and_reused_ids(self):
         db = self.db
-        q = next(q for q in QUESTIONS if q["source_class"] != q["class_level"])
+        # Make a synthetic grade correction; the shipped catalogue may not contain one.
+        q = QUESTIONS[0] | {"class_level": "S3" if QUESTIONS[0]["source_class"] != "S3" else "B4"}
+        db.execute("UPDATE reviewed_questions SET class_level=:class_level WHERE id=:id", q)
         def visible():
             return db.execute("SELECT class_level FROM learner_questions WHERE id = ?", (q["id"],)).fetchone()
         self.assertEqual(visible()[0], q["class_level"])

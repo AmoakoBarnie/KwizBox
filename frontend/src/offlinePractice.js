@@ -3,7 +3,7 @@ import { questionPoints } from './quizRules.js'
 const DB_NAME = 'kwizbox-offline-practice'
 const STORE_NAME = 'packs'
 const ACTIVE_PACK_KEY = 'active'
-const REVIEW_RELEASE = '2026-12-reviewed-1'
+const REVIEW_RELEASE = '2026-12-reviewed-2'
 
 function currentPack(record) {
   return record?.release === REVIEW_RELEASE ? record.pack : null
