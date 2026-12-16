@@ -225,3 +225,14 @@ catalogue with `python scripts/verify_reviewed_learner_packs.py
 https://kwizbox-gh.fly.dev`. It reports IDs and differing fields without
 printing answer keys. The smoke check is not a full inventory or a
 substitute for daily, challenge, and cached-pack checks.
+
+An authorized questions-only export later reconciled **7,890** rows: all
+5,439 sampled learner IDs and 2,451 additional active entries with separate
+SHS class labels. No player/account rows are in this change. The added
+maths repairs replace equivalent choices, use set notation, and clarify
+union. The added physics repairs state that the given force is the net
+force and preserve the independently recalculated answer. The expanded
+788-row draft was previewed, applied and re-previewed on a disposable
+copy of the full question-only snapshot: 788 matches, 788 changes, 788
+already correct on repeat, and integrity OK. This does not enroll any
+additional database class in the learner app.
