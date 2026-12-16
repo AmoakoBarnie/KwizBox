@@ -2,6 +2,7 @@ import {
   Bone, Float32BufferAttribute, MathUtils, Quaternion, Skeleton, SkinnedMesh,
   Uint16BufferAttribute, Vector3,
 } from 'three'
+import { armX, armZ, elbowHeight, wristHeight } from './waveHand.js'
 import { freeArm } from './greetingArm.js'
 import { expression, fitExpressions } from './mascotExpression.js'
 import { footprint } from './walkMotion.js'
@@ -79,6 +80,7 @@ function skin(source, fit, type, gender) {
   const drapeMotion = new Float32BufferAttribute(new Float32Array(points.count * 3), 3)
   drapeMotion.name = 'followThrough'
   geometry.morphAttributes.position.push(drapeMotion)
+  if (free) geometry.morphAttributes.position.push(free.relaxed)
   const joints = new Uint16BufferAttribute(new Uint16Array(points.count * 4), 4)
   const weights = new Float32BufferAttribute(new Float32Array(points.count * 4), 4)
   for (let i = 0; i < points.count; i++) {
@@ -111,16 +113,22 @@ function skin(source, fit, type, gender) {
       ? (1 - smooth(x, -0.61, -0.31)) * smooth(y, 2.36, 2.75) * (1 - smooth(y, 3, 3.73))
       : smooth(z, 0.48, 0.72) * smooth(y, 1.8, 2.13) * (1 - smooth(y, 2.56, 3.05))
     const hair = youngGirl ? (1 - smooth(x, -0.48, -0.3)) * smooth(y, 3.25, 3.45) * (1 - smooth(y, 3.6, 4.4)) : 0
-    const arm = free?.[i] || 0
+    const arm = free?.mask[i] || 0
     if (!arm) drapeMotion.setXYZ(i, -0.042 * hem + 0.029 * bag,
       0.035 * bag + 0.009 * hem, 0.037 * hem + 0.082 * hair + 0.018 * bag)
     const collar = type === 'shs' ? 3.74 + 0.12 * smooth(Math.abs(z), 0.2, 0.46) : 3.46
     const head = Math.max(smooth(y, collar, collar + (type === 'shs' ? 0.22 : 0.32)), hair)
     if (arm) {
-      const shoulder = smooth(y, 2.76, 3.06)
-      const elbow = 1 - smooth(y, 2.57, 2.85)
-      joints.setXYZW(i, 0, 8, 11, 0)
-      weights.setXYZW(i, shoulder, (1 - shoulder) * (1 - elbow), (1 - shoulder) * elbow, 0)
+      // Blend the wrist over two rings. A half-angle elbow joint
+      // preserves the outside of the bend as the palm rises.
+      const shoulder = smooth(y, 2.99, 3.07)
+      const wrist = 1 - smooth(y, wristHeight - 0.05, wristHeight + 0.055)
+      const lower = 1 - smooth(y, elbowHeight - 0.13, elbowHeight + 0.13)
+      const hinge = 2 * Math.min(lower, 1 - lower)
+      const end = y > elbowHeight ? 0 : 12
+      joints.setXYZW(i, end, 8, 11, 13)
+      weights.setXYZW(i, shoulder + wrist, Math.max(0, 1 - 2 * lower) - shoulder,
+        Math.max(0, 2 * lower - 1) - wrist, hinge)
     } else if (body === 1) {
       joints.setXYZW(i, 0, 1, 0, 0)
       weights.setXYZW(i, 1 - head, head, 0, 0)
@@ -145,6 +153,7 @@ function skin(source, fit, type, gender) {
   geometry.setAttribute('skinWeight', weights)
   const skin = {
     geometry,
+    canWave: !!free,
     leftSole: soleProfile(geometry, fit.left, 4),
     rightSole: soleProfile(geometry, fit.right, 7),
   }
@@ -236,22 +245,23 @@ function makeLeg(mesh, fit, side, sole) {
 
 export function createWalkRig(source, type, gender) {
   const fit = fits[type][gender]
-  const { geometry, leftSole, rightSole } = skin(source.geometry, fit, type, gender)
+  const { geometry, leftSole, rightSole, canWave } = skin(source.geometry, fit, type, gender)
   const mesh = new SkinnedMesh(geometry, source.material)
   const torso = joint(mesh, fit.center, fit.hip, -0.08)
   const head = joint(mesh, 0, 3.62, 0)
   const left = makeLeg(mesh, fit, 1, leftSole), right = makeLeg(mesh, fit, -1, rightSole)
   const arm = joint(mesh, -0.03, 3.12, -0.53)
   mesh.add(left.cap, right.cap)
-  const forearm = joint(arm, 0.01, -0.41, -0.09)
+  const forearm = joint(arm, armX - arm.position.x, elbowHeight - arm.position.y, armZ - arm.position.z)
+  const wrist = canWave && joint(forearm, 0, wristHeight - elbowHeight, 0)
+  const elbow = canWave && joint(arm, ...forearm.position.toArray())
   const shoulder = arm.position.clone().sub(torso.position)
-  const raised = new Quaternion()
-  const upright = new Vector3(0, 0, 1)
-  const relative = new Quaternion()
-  const across = new Vector3(1, 0, 0)
-  const wristAxis = new Vector3(0.22, -0.75, -0.11).normalize()
+  const raised = new Quaternion(), yaw = new Quaternion(), inverse = new Quaternion()
+  const zAxis = new Vector3(0, 0, 1), yAxis = new Vector3(0, 1, 0)
   mesh.updateMatrixWorld(true)
-  mesh.bind(new Skeleton([...mesh.children, forearm]))
+  const bones = [...mesh.children, forearm]
+  if (canWave) bones.push(wrist, elbow)
+  mesh.bind(new Skeleton(bones))
   mesh.frustumCulled = false
   function pose(frame, walk) {
     const phase = Math.PI * (frame.time + (frame.lead === -1 ? 1 : 0))
@@ -278,7 +288,7 @@ export function createWalkRig(source, type, gender) {
     mesh.morphTargetInfluences[2] = 0.73 * Math.sin(phase - 0.8) + 0.27 * Math.cos(2 * phase - 1.15)
     const breath = Math.sin(frame.time * 0.89 + (female ? 0 : 2))
     const facing = -Math.PI / 2 - frame.body.yaw
-    const look = Math.max(0.62 * hello, 0.46 * glance)
+    const look = Math.max(0.62 * hello, 0.73 * wave, 0.46 * glance)
     torso.position.set(0, height, sway)
     torso.rotation.set(0.03 * Math.cos(phase), 0.09 * swing + facing * look * 0.24, -0.025 + 0.009 * breath)
     head.position.set(0.04 - fit.center, 3.62 + drop + 0.013 * breath, 0.08 + sway * 0.65)
@@ -287,17 +297,21 @@ export function createWalkRig(source, type, gender) {
     head.rotation.set((female ? -1 : 1) * 0.055 * smile,
       0.025 * swing + facing * look + (female ? 1 : -1) * 0.17 * glance,
       nod - 0.022 * Math.cos(phase * 2 - 0.35), 'YXZ')
+    if (!canWave) return
+    mesh.morphTargetInfluences[3] = 1 - smooth(wave, 0.08, 0.83)
     arm.position.copy(shoulder).applyQuaternion(torso.quaternion).add(torso.position)
-    arm.rotation.set(0.08 + 0.48 * wave, 0.35 * wave,
-      0.13 * Math.sin(phase - 0.22) * (1 - wave) + 1.16 * wave, 'YXZ')
-    // Wave from the elbow, steering the forearm above the hand's
-    // resting direction in chest space. The shoulder carries the elbow.
-    const rock = Math.sin(8.8 * frame.time)
-    raised.setFromAxisAngle(upright, 2.57 + 0.18 * rock)
-    relative.copy(arm.quaternion).invert().multiply(raised)
-      .multiply(raised.setFromAxisAngle(across, 0.15 + 0.34 * rock))
-    forearm.quaternion.identity().slerp(relative, wave)
-      .multiply(raised.setFromAxisAngle(wristAxis, -1.4 * wave))
+    const rock = Math.sin(6.55 * (frame.time - 1.36))
+    arm.rotation.set(0.15 + 0.205 * wave, 0.53 * wave,
+      0.13 * Math.sin(phase - 0.22) * (1 - wave) + 1.45 * wave, 'YXZ')
+    // Raise the elbow first, then oscillate the open hand about its
+    // own wrist. Preserve the palm's direction through both sweeps.
+    forearm.rotation.set(0.045, 0, 0.23)
+    raised.setFromAxisAngle(zAxis, Math.PI - 0.48 + 0.09 * rock)
+    raised.premultiply(yaw.setFromAxisAngle(yAxis, -frame.body.yaw - torso.rotation.y - 0.1))
+    raised.premultiply(inverse.copy(arm.quaternion).invert())
+    forearm.quaternion.slerp(raised, wave)
+    elbow.quaternion.identity().slerp(forearm.quaternion, 0.5)
+    wrist.rotation.set(-0.10 * wave, 0.07 * wave, (0.32 + 0.29 * rock) * wave)
     arm.quaternion.premultiply(torso.quaternion)
   }
   return { mesh, pose }

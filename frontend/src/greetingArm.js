@@ -1,9 +1,10 @@
-import { BufferAttribute } from 'three'
+import { BufferAttribute, Float32BufferAttribute } from 'three'
+import { waveHand } from './waveHand.js'
 
 // Inclusive vertex ranges of the free arm on youth_female_mascot.glb.
 // Fitted along the skin / uniform colour boundary on the welded mesh.
 // The hand and elbow both share faces with the dress. Reassign those
-// faces to close each side separately before moving the arm.
+// faces to close the uniform before fitting the articulated arm.
 const armRanges = [
   24999, 24999, 25007, 25013, 28545, 28545, 28547, 28549, 28552, 28620, 28818, 28819,
   28821, 28821, 28823, 28828, 28830, 28830, 28832, 28835, 28838, 28839, 28842, 28843,
@@ -22,58 +23,66 @@ export function freeArm(geometry) {
   const { position } = geometry.attributes
   const count = position.count
   const arm = new Uint8Array(count)
-  if (count !== 32130) return arm
+  if (count !== 32130) return null
   for (let i = 0; i < armRanges.length; i += 2) {
     arm.fill(1, armRanges[i], armRanges[i + 1] + 1)
   }
-  // Four small caps, one on either side of each point of contact.
-  const patches = []
+  // Keep the sleeve and close the two openings in the dress. The old
+  // fist is welded to the skirt and has no usable extended fingers.
   const indices = geometry.index.array
+  const keep = [], patches = []
   for (let i = 0; i < indices.length; i += 3) {
     const a = indices[i], b = indices[i + 1], c = indices[i + 2]
     const sum = arm[a] + arm[b] + arm[c]
-    if (!sum || sum === 3) continue
     const y = Math.min(position.getY(a), position.getY(b), position.getY(c))
-    if (y >= 2.7) continue // Preserve the sleeve and shoulder seam.
-    const side = sum === 2 ? 1 : 0
-    const corner = arm[a] !== side ? 0 : arm[b] !== side ? 1 : 2
-    patches.push({ i, corner, side, elbow: y > 2.25 })
+    if (sum === 0 || y >= 2.96) keep.push(a, b, c)
+    else if (sum === 1 && y < 2.7) patches.push({ i, elbow: y > 2.25 })
   }
-  if (patches.length !== 110) return arm.fill(0)
-  // Cap faces need separate UVs. Otherwise the new edges cut across
-  // unrelated islands of the texture atlas. Reuse a local colour sample.
-  const n = count + patches.length * 3
+  if (patches.length !== 46) return null
+
+  // Reindex the walking copy, keeping the cached GLB intact. Both
+  // renderers consume one mesh with the same material and UV atlas.
+  const original = [...new Set(keep)]
+  const remap = new Uint16Array(count)
+  original.forEach((id, i) => { remap[id] = i })
+  const next = keep.map(id => remap[id])
+  const { shape, curl } = waveHand()
+  const base = original.length + 3 * patches.length
+  const n = base + shape.attributes.position.count
   const mask = new Uint8Array(n)
-  mask.set(arm)
+  original.forEach((id, i) => { mask[i] = arm[id] })
+  mask.fill(1, base)
   for (const [name, attr] of Object.entries(geometry.attributes)) {
+    if (name === 'skinWeight' || name === 'skinIndex') continue
     const size = attr.itemSize
     const array = new attr.array.constructor(n * size)
-    array.set(attr.array)
-    for (let k = 0; k < patches.length; k++) {
-      const { i, corner, side } = patches[k]
-      for (let j = 0; j < 3; j++) {
-        const sample = side ? 31807 : 24863
-        const index = name === 'uv' || j === corner ? sample : indices[i + j]
-        const start = index * size
-        array.set(attr.array.subarray(start, start + size), (count + k * 3 + j) * size)
-      }
+    function copy(to, from) {
+      for (let j = 0; j < size; j++) array[to * size + j] = attr.array[from * size + j]
     }
+    original.forEach((id, i) => copy(i, id))
+    for (let j = 0; j < patches.length * 3; j++) {
+      const { i } = patches[Math.floor(j / 3)]
+      copy(original.length + j, name === 'uv' ? 24863 : indices[i + j % 3])
+    }
+    if (shape.attributes[name]) array.set(shape.attributes[name].array, base * size)
+    else for (let i = base; i < n; i++) copy(i, 31807) // Forearm colour sample.
     geometry.setAttribute(name, new BufferAttribute(array, size, attr.normalized))
   }
-  const { position: p, normal } = geometry.attributes
   for (let k = 0; k < patches.length; k++) {
-    const { i, corner, side, elbow } = patches[k]
-    const base = count + k * 3
-    mask.fill(side, base, base + 3)
-    indices.set([base, base + 1, base + 2], i)
-    // The new inside surface of the arm faces the dress (+Z).
-    // Smooth the shading across the entire patch, including UV seams.
-    const sign = side ? 1 : -1
+    const { i, elbow } = patches[k]
     for (let j = 0; j < 3; j++) {
-      normal.setXYZ(base + j, 0, 0, sign)
+      const slot = original.length + k * 3 + j
+      next.push(slot)
+      geometry.attributes.normal.setXYZ(slot, 0, 0, -1)
+      if (!arm[indices[i + j]]) continue
+      if (elbow) geometry.attributes.position.setXYZ(slot, 0.04, 2.46, -0.56)
+      else geometry.attributes.position.setXYZ(slot, 0.19, 1.95, -0.65)
     }
-    if (elbow) p.setXYZ(base + corner, 0.04, 2.46, side ? -0.59 : -0.56)
-    else p.setXYZ(base + corner, 0.19, 1.95, side ? -0.675 : -0.65)
   }
-  return mask
+  for (const i of shape.index.array) next.push(base + i)
+  geometry.setIndex(next)
+  const relaxed = new Float32BufferAttribute(new Float32Array(n * 3), 3)
+  relaxed.name = 'relaxFingers'
+  relaxed.array.set(curl, base * 3)
+  return { mask, relaxed }
 }

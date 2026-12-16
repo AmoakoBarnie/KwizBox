@@ -272,9 +272,14 @@ for (const type of ['youth', 'shs']) {
           if (position.getY(i) < 1.1) assert.equal(new Vector3().fromBufferAttribute(morph, i).length(), 0)
         }
       }
-      const frame = { ...sample(8), greeting: false, reaction: 'celebrate' }
+      const frame = { ...sample(1.6), greeting: false, reaction: 'celebrate' }
       pose(frame)
+      second.pose({ ...frame, reaction: undefined })
       assert.equal(mesh.morphTargetInfluences[1], 1)
+      if (type === 'youth' && gender === 'female') {
+        assert.equal(mesh.morphTargetInfluences[3], 1)
+        assert.equal(mesh.skeleton.bones[12].rotation.z, 0)
+      }
       assert.ok(mesh.skeleton.bones[11].quaternion.angleTo(second.mesh.skeleton.bones[11].quaternion) < 1e-6)
     })
   }
@@ -290,7 +295,7 @@ test('the greeting hand lifts clear of the skirt, stays on screen and lowers smo
   }
   assert.ok(hand.length > 400)
   const p = new Vector3()
-  for (const width of [284, 304, 378]) {
+  for (const width of [267, 284, 303, 304, 320, 378]) {
     const track = makeTrack(width, 220, 0.88, 1)
     let peak = 0, previous
     for (let i = 0; i <= 160; i++) {
@@ -307,5 +312,44 @@ test('the greeting hand lifts clear of the skirt, stays on screen and lowers smo
       previous = p.clone()
     }
     assert.ok(peak > 3.5 && p.y < 2.5)
+  }
+})
+
+test('a late hero sees the greeting and a missing partner cannot stall the walk', () => {
+  for (const first of [-1, 1]) {
+    const clock = { time: 0.35 }
+    for (let i = 0; i < 10; i++) assert.equal(advance(clock, i * 100, 1, first), 0.35)
+    assert.equal(advance(clock, 950, 1, -first), 0.35)
+    assert.ok(advance(clock, 1000, 1, first) > 0.35)
+    const solo = { time: 0.35 }
+    for (let i = 0; i < 15; i++) advance(solo, i * 100, 1, first)
+    assert.ok(solo.time > 0.35)
+  }
+})
+
+test('the open palm faces the viewer through both wrist sweeps and relaxes after one greeting', async () => {
+  const source = await loadModel('youth_female')
+  const { mesh, pose } = createWalkRig(source, 'youth', 'female')
+  const track = makeTrack(378, 220, 0.88, 1)
+  const wrist = mesh.skeleton.bones[12]
+  const up = new Vector3(0, 1, 0)
+  const angles = []
+  for (let i = 132; i < 299; i++) {
+    const time = i / 100, body = track.at(time)
+    pose({ time, track, body, lead: -1, greeting: true })
+    mesh.updateMatrixWorld(true)
+    assert.equal(mesh.morphTargetInfluences[3], 0)
+    const palm = new Vector3(0, 0, 1).transformDirection(wrist.matrixWorld).applyAxisAngle(up, body.yaw)
+    const fingers = new Vector3(0, -1, 0).transformDirection(wrist.matrixWorld)
+    assert.ok(palm.z > 0.93 && fingers.y > 0.8, 'palm turned away at ' + time)
+    angles.push(wrist.rotation.z)
+  }
+  const peaks = angles.filter((a, i) => a > angles[i - 1] && a > angles[i + 1])
+  assert.equal(peaks.length, 2)
+  assert.ok(Math.max(...angles) - Math.min(...angles) > 0.52)
+  for (const time of [0.35, 4, 2 * (track.steps + 2) + 1.6]) {
+    pose({ time, track, body: track.at(time), lead: -1, greeting: true })
+    assert.equal(mesh.morphTargetInfluences[3], 1)
+    assert.equal(Math.abs(wrist.rotation.z), 0)
   }
 })
