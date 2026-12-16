@@ -288,3 +288,11 @@ facial landmarks before using the fitted data in greetingArm.js and
 mascotExpression.js. Refit the arm ranges along the skin / uniform
 boundary and check the cap sample UVs. The count guards disable the wave
 on an incompatible mesh. Re-run the gesture, sole and clipping tests.
+
+## 2026-12-16 — Question-bank review
+
+Seed IDs can differ from database IDs. For the public practice snapshot,
+guard each ID with a content digest that excludes usage counts. Check the
+surviving row before retiring a duplicate. A practice pack omits inactive
+rows and class codes that the quiz route does not accept. A clean structural
+audit cannot certify the facts or grade alignment in free-text questions.

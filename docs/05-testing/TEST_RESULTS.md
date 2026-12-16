@@ -1486,3 +1486,20 @@ covers the public deployment checks.
   sampled 169 distinct frames per walker on the anonymous homepage.
   Both travelled 184.4 CSS px with four reversals and no clipping in
   22 seconds at 414 × 896. Forced WebGL loss switched to software 3D.
+
+## 2026-12-16 — Question-bank review and SQLite rehearsal
+
+- `python -m unittest discover -s scripts/tests -v` passed 20/20. Eleven
+  question-bank tests cover source files, grade filters, keys, generators,
+  conflicting edits, rollback, duplicate safeguards and idempotence.
+- Recreated the 5,439 active practice rows in a disposable SQLite database
+  using the Rust migration and synthetic usage counters. The initial audit
+  flagged 735 distinct rows. A practice preview reported 2,071 matches.
+  Applying the patch updated 2,071 rows. Repeating it reported 2,071 already
+  correct and no writes. Every content digest matched the expected result.
+- The database integrity check returned `ok`. IDs, counters and all
+  class/subject pairs were preserved. The 4,776 active questions had zero
+  mechanical flags, with exact numeric checks on 1,882 maths prompts.
+- The corrected basic and senior seeds contained 635 and 523 active rows
+  respectively, with zero flags. No Fly database was accessed. See the
+  [review record](QUESTION_BANK_REVIEW.md) for the scope of these checks.

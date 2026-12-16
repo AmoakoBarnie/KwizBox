@@ -300,3 +300,11 @@ The first wave crossed the edge on narrow screens and the forearm
 rotation changed abruptly on return. Fixed both before deployment.
 The release record covers image validation, the snapshot and rollback.
 Physical iPhone 11 review is still open.
+
+## 2026-12-16 — Question-bank review
+
+Screened 5,439 active practice questions from B4–B9 and S1–S3. Revised
+repository seeds, question generators and the legacy answer fixer. Rehearsed
+2,071 proposed edits on temporary SQLite data. The [review record](docs/05-testing/QUESTION_BANK_REVIEW.md)
+documents source material, limitations and the remaining editorial work.
+The Fly database was unchanged.

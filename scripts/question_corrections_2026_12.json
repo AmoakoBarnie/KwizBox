@@ -1,0 +1,1380 @@
+[
+  {
+    "seed_id": 170,
+    "subject": "Mathematics",
+    "reason": "Specify the greatest common factor so only one factorisation meets the prompt.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=214"
+    ],
+    "before": {
+      "question": "Factorize: 4x + 8.",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "Factorise 4x + 8 by taking out its greatest common factor.",
+      "class_level": "B9"
+    }
+  },
+  {
+    "seed_id": 200,
+    "subject": "Computing",
+    "reason": "Remove the appended answer key. Explaining the relationship is a comprehension item.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf",
+      "https://www.w3.org/WWW/"
+    ],
+    "before": {
+      "difficulty": "Hard",
+      "explanation": "The internet is the global network of connected computers, while the World Wide Web is a system of linked websites and pages that we access using that network. Answer Key (Quick Reference) Q Ans Q Ans Q Ans Q Ans Q Ans 1 C 2 C 3 B 4 B 5 C 6 C 7 A 8 C 9 B 10 D 11 B 12 B 13 C 14 C 15 C 16 B 17 B 18 B 19 B 20 B 21 C 22 C 23 A 24 B 25 B 26 C 27 B 28 B 29 A 30 C 31 B 32 B 33 B 34 B 35 C 36 A 37 C 38 C 39 B 40 C 41 B 42 C 43 C 44 B 45 B 46 D 47 C 48 B 49 C 50 B 51 B 52 C 53 B 54 B 55 B 56 C 57 B 58 C 59 A 60 B 61 B 62 B 63 A 64 B 65 A 66 B 67 B 68 C 69 B 70 C 71 D 72 C 73 C 74 C 75 C 76 C 77 B 78 B 79 C 80 C 81 A 82 D 83 B 84 A 85 B 86 B 87 C 88 B 89 C 90 B 91 B 92 B 93 B 94 A 95 B 96 A 97 B 98 B 99 A 100 B 101 B 102 D 103 A 104 A 105 B 106 C 107 B 108 B 109 B 110 B 111 C 112 B 113 C 114 C 115 A 116 B 117 B 118 C 119 B 120 B 121 B 122 B 123 A 124 B 125 C 126 B 127 B 128 B 129 A 130 A 131 A 132 D 133 A 134 B 135 C 136 C 137 A 138 C 139 B 140 C 141 C 142 C 143 C 144 B 145 C 146 B 147 C 148 B 149 B 150 B 151 B 152 B 153 B 154 B 155 A 156 A 157 C 158 A 159 C 160 B 161 B 162 B 163 A 164 B 165 A 166 C 167 A 168 C 169 C 170 B 171 A 172 C 173 B 174 B 175 C 176 B 177 C 178 B 179 B 180 A 181 D 182 C 183 B 184 B 185 B 186 B 187 A 188 A 189 C 190 C 191 B 192 B 193 C 194 B 195 A 196 B 197 B 198 A 199 B 200 B Next steps for the content pipeline: tag each question with a Learning Indicator code once you’ve mapped them to the official NaCCA documents, and consider commissioning simple diagrams for the simple-machines, computer-parts, and body-systems questions flagged above.",
+      "question": "How does the World Wide Web (WWW) relate to the internet?",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "How does the World Wide Web (WWW) relate to the internet?",
+      "class_level": "B9",
+      "difficulty": "Medium",
+      "explanation": "The internet is a network of connected networks. The Web is a system of linked pages and other resources that people access over the internet."
+    }
+  },
+  {
+    "seed_id": 201,
+    "subject": "Mathematics",
+    "reason": "Give the correct sum once.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "option_a": "70",
+      "option_b": "75",
+      "option_c": "75",
+      "option_d": "80",
+      "answer_index": 2,
+      "question": "What is 50 + 25?",
+      "class_level": "B4"
+    },
+    "after": {
+      "question": "What is 50 + 25?",
+      "class_level": "B4",
+      "option_a": "70",
+      "option_b": "75",
+      "option_c": "65",
+      "option_d": "80",
+      "answer_index": 1
+    }
+  },
+  {
+    "seed_id": 223,
+    "subject": "Science",
+    "reason": "Describe surface evaporation without requiring boiling.",
+    "sources": [
+      "https://www.usgs.gov/water-science-school/science/precipitation-and-water-cycle"
+    ],
+    "before": {
+      "class_level": "B4",
+      "explanation": "Heat from the sun causes water to evaporate into steam",
+      "option_a": "It freezes",
+      "option_b": "It turns into steam",
+      "option_c": "It becomes heavy",
+      "option_d": "It disappears",
+      "question": "What happens to water when it is heated by the sun?"
+    },
+    "after": {
+      "class_level": "B4",
+      "explanation": "Water at the surface changes into water vapour. This process is called evaporation.",
+      "option_a": "It freezes.",
+      "option_b": "It evaporates into water vapour.",
+      "option_c": "It turns into soil.",
+      "option_d": "It turns into salt.",
+      "question": "What happens to some of the water in a puddle on a warm, sunny day?"
+    }
+  },
+  {
+    "seed_id": 234,
+    "subject": "Mathematics",
+    "reason": "Two and a half plus one and a half is four.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=99"
+    ],
+    "before": {
+      "option_a": "3.5",
+      "option_b": "4",
+      "option_c": "4.5",
+      "option_d": "5",
+      "answer_index": 2,
+      "question": "What is 2.5 + 1.5?",
+      "class_level": "B5"
+    },
+    "after": {
+      "question": "What is 2.5 + 1.5?",
+      "class_level": "B5",
+      "option_a": "3.5",
+      "option_b": "4",
+      "option_c": "4.5",
+      "option_d": "5",
+      "answer_index": 1
+    }
+  },
+  {
+    "seed_id": 242,
+    "subject": "Mathematics",
+    "reason": "Subtract the discount from the original price.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "explanation": "80 - 15 = 65",
+      "option_a": "GHS 55",
+      "option_b": "GHS 65",
+      "option_c": "GHS 75",
+      "option_d": "GHS 95",
+      "answer_index": 2,
+      "question": "A dress costs GHS 80. It is discounted by GHS 15. What is the new price?",
+      "class_level": "B5"
+    },
+    "after": {
+      "question": "A dress costs GHS 80. It is discounted by GHS 15. What is the new price?",
+      "class_level": "B5",
+      "explanation": "Subtract the discount from the original price: GH₵80 − GH₵15 = GH₵65.",
+      "option_a": "GHS 55",
+      "option_b": "GHS 65",
+      "option_c": "GHS 75",
+      "option_d": "GHS 95",
+      "answer_index": 1
+    }
+  },
+  {
+    "seed_id": 258,
+    "subject": "Science",
+    "reason": "Calcium is a mineral rather than a food group. B7.3.1.1 addresses food and nutrition.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=53"
+    ],
+    "before": {
+      "class_level": "B5",
+      "difficulty": "Medium",
+      "question": "Which food group helps build strong bones?",
+      "explanation": "Calcium and proteins help build strong bones",
+      "option_a": "Carbohydrates",
+      "option_b": "Fats",
+      "option_c": "Proteins and calcium",
+      "option_d": "Sugars",
+      "answer_index": 2
+    },
+    "after": {
+      "question": "Which mineral helps build and maintain strong bones?",
+      "class_level": "B7",
+      "difficulty": "Easy",
+      "explanation": "Calcium is a mineral that gives bones strength. Vitamin C is a vitamin, while starch and fibre are carbohydrates.",
+      "option_a": "Fibre",
+      "option_b": "Starch",
+      "option_c": "Calcium",
+      "option_d": "Vitamin C",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": 281,
+    "subject": "Mathematics",
+    "reason": "Give one correct product. This is a single written fraction operation.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "difficulty": "Hard",
+      "explanation": "(3 × 2) ÷ (4 × 3) = 6/12 = 1/2",
+      "option_a": "1/2",
+      "option_b": "5/12",
+      "option_c": "6/12 (or 1/2)",
+      "option_d": "3/4",
+      "answer_index": 2,
+      "question": "What is 3/4 × 2/3?",
+      "class_level": "B6"
+    },
+    "after": {
+      "question": "What is 3/4 × 2/3?",
+      "class_level": "B6",
+      "difficulty": "Medium",
+      "explanation": "Multiply the numerators and the denominators: 3/4 × 2/3 = 6/12 = 1/2.",
+      "option_a": "1/2",
+      "option_b": "5/12",
+      "option_c": "6/7",
+      "option_d": "3/4",
+      "answer_index": 0
+    }
+  },
+  {
+    "seed_id": 292,
+    "subject": "Science",
+    "reason": "The visible-spectrum fact is correct. Withhold wavelength ordering pending a confirmed grade indicator.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf",
+      "https://science.nasa.gov/ems/09_visiblelight/"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "What colour of light has the longest wavelength?",
+      "class_level": "B6"
+    },
+    "after": {
+      "question": "What colour of light has the longest wavelength?",
+      "class_level": "B6",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 305,
+    "subject": "Mathematics",
+    "reason": "The two-step equation has solution x = 5.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    ],
+    "before": {
+      "explanation": "5x = 22 + 3 = 25; x = 25 ÷ 5 = 5... wait, let me recalculate: 5x = 25; x = 5. Hmm, actually 5(5) - 3 = 22; 25 - 3 = 22. Yes, but let me check option C: if x = 6, then 5(6) - 3 = 30 - 3 = 27. Not 22. Let me recalculate: 5x - 3 = 22; 5x = 25; x = 5. So the answer should be 5, not 6. But I listed C. Let me verify: if x = 5, then 5(5) - 3 = 25 - 3 = 22 ✓. So x = 5 is correct, which is option B",
+      "option_a": "4",
+      "option_b": "5",
+      "option_c": "6",
+      "option_d": "7",
+      "answer_index": 2,
+      "question": "Solve: 5x - 3 = 22",
+      "class_level": "B7"
+    },
+    "after": {
+      "question": "Solve: 5x - 3 = 22",
+      "class_level": "B7",
+      "explanation": "Add 3 to both sides to get 5x = 25. Divide both sides by 5 to get x = 5.",
+      "option_a": "4",
+      "option_b": "5",
+      "option_c": "6",
+      "option_d": "7",
+      "answer_index": 1
+    }
+  },
+  {
+    "seed_id": 308,
+    "subject": "Mathematics",
+    "reason": "Define parallel lines in a plane and finish the stem.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    ],
+    "before": {
+      "class_level": "B7",
+      "question": "Parallel lines are lines that..."
+    },
+    "after": {
+      "class_level": "B7",
+      "question": "Which statement describes two distinct parallel lines in the same plane?"
+    }
+  },
+  {
+    "seed_id": 369,
+    "subject": "Mathematics",
+    "reason": "Retire the later copy of an equivalent question in the same class.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "Expand: 3(x + 4)",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "Expand: 3(x + 4)",
+      "class_level": "B9",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 370,
+    "subject": "Mathematics",
+    "reason": "Retire the later copy of an equivalent question in the same class.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "Factorize: 4x + 8",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "Factorize: 4x + 8",
+      "class_level": "B9",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 379,
+    "subject": "Mathematics",
+    "reason": "Retire the later copy of an equivalent question in the same class.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "Write 45,000 in standard form",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "Write 45,000 in standard form",
+      "class_level": "B9",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 380,
+    "subject": "Mathematics",
+    "reason": "Retire the later copy of an equivalent question in the same class.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "Simplify: 2² × 2³",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "Simplify: 2² × 2³",
+      "class_level": "B9",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 411,
+    "subject": "Mathematics",
+    "reason": "A circle has a line of symmetry through each diameter.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    ],
+    "before": {
+      "class_level": "B6",
+      "explanation": "A circle has infinite lines of symmetry",
+      "option_a": "1",
+      "option_b": "2",
+      "option_c": "Many",
+      "option_d": "None",
+      "question": "How many lines of symmetry does a circle have?"
+    },
+    "after": {
+      "class_level": "B6",
+      "explanation": "Every line through the centre divides a circle into mirror-image halves. There are infinitely many such lines.",
+      "option_a": "1",
+      "option_b": "2",
+      "option_c": "Infinitely many",
+      "option_d": "None",
+      "question": "How many lines of symmetry does a circle have?"
+    }
+  },
+  {
+    "seed_id": 413,
+    "subject": "Science",
+    "reason": "A ramp is an inclined plane. Identifying a common machine is B6 recall.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=65"
+    ],
+    "before": {
+      "difficulty": "Hard",
+      "explanation": "A ramp is an example of a wedge",
+      "option_a": "Lever",
+      "option_b": "Pulley",
+      "option_c": "Wedge",
+      "option_d": "Screw",
+      "answer_index": 2,
+      "question": "Which simple machine is a ramp?",
+      "class_level": "B6"
+    },
+    "after": {
+      "question": "Which simple machine is a ramp?",
+      "class_level": "B6",
+      "difficulty": "Easy",
+      "explanation": "A ramp is an inclined plane. Its sloping surface lets you move an object to a higher level gradually.",
+      "option_a": "Lever",
+      "option_b": "Pulley",
+      "option_c": "Inclined plane",
+      "option_d": "Wheel and axle",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": 417,
+    "subject": "Science",
+    "reason": "The visible-spectrum fact is correct. Withhold wavelength ordering pending a confirmed grade indicator.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf",
+      "https://science.nasa.gov/ems/09_visiblelight/"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "Which colour has the shortest wavelength?",
+      "class_level": "B7"
+    },
+    "after": {
+      "question": "Which colour has the shortest wavelength?",
+      "class_level": "B7",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 419,
+    "subject": "Mathematics",
+    "reason": "B8.3.2.1 covers area of circles. Apply the radius formula at B8.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=175"
+    ],
+    "before": {
+      "class_level": "B8",
+      "difficulty": "Hard",
+      "explanation": "Area = πr² = π(5²) = 25π",
+      "question": "What is the area of a circle with radius 5?"
+    },
+    "after": {
+      "class_level": "B8",
+      "difficulty": "Medium",
+      "explanation": "The area is πr². With a radius of 5 cm, the area is π × 25 = 25π cm².",
+      "question": "What is the area of a circle of radius 5 cm, in square centimetres?"
+    }
+  },
+  {
+    "seed_id": 422,
+    "subject": "Mathematics",
+    "reason": "Use the definition of sine from B8.3.2.1 for an acute angle.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=176"
+    ],
+    "before": {
+      "class_level": "B9",
+      "difficulty": "Hard",
+      "explanation": "Sine = Opposite side / Hypotenuse",
+      "question": "What does sine represent in a right triangle?"
+    },
+    "after": {
+      "class_level": "B8",
+      "difficulty": "Easy",
+      "explanation": "Divide the length of the side opposite the chosen angle by the length of the hypotenuse.",
+      "question": "In a right-angled triangle, which ratio gives the sine of an acute angle?"
+    }
+  },
+  {
+    "seed_id": 429,
+    "subject": "Science",
+    "reason": "Replace an adult bone-count question with the B5.3.1.1.1 respiratory-system indicator.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "difficulty": "Hard",
+      "question": "How many bones does an adult human have?",
+      "explanation": "Adults have 206 bones",
+      "option_a": "150",
+      "option_b": "186",
+      "option_c": "206",
+      "option_d": "250",
+      "answer_index": 2,
+      "class_level": "B5"
+    },
+    "after": {
+      "question": "Which organs take in oxygen from the air when you breathe?",
+      "class_level": "B5",
+      "difficulty": "Easy",
+      "explanation": "The lungs bring oxygen from the air into the blood and remove carbon dioxide.",
+      "option_a": "Kidneys",
+      "option_b": "Stomach",
+      "option_c": "Lungs",
+      "option_d": "Heart",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": 431,
+    "subject": "Mathematics",
+    "reason": "Quartiles go beyond the upper-primary data work specified here. Withhold pending exact curriculum mapping.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "Quartiles divide data into how many parts?",
+      "class_level": "B6"
+    },
+    "after": {
+      "question": "Quartiles divide data into how many parts?",
+      "class_level": "B6",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 433,
+    "subject": "Computing",
+    "reason": "The B4–B6 Computing curriculum does not place HTML authoring at B6.",
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "What does HTML stand for?",
+      "class_level": "B6"
+    },
+    "after": {
+      "question": "What does HTML stand for?",
+      "class_level": "B6",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 440,
+    "subject": "Mathematics",
+    "reason": "Derivatives are part of the secondary Additional Mathematics curriculum.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "What does derivative represent?",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "What does derivative represent?",
+      "class_level": "B9",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 446,
+    "subject": "Science",
+    "reason": "Ask for the organ that contains taste buds.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "class_level": "B4",
+      "question": "Which sense helps us taste?"
+    },
+    "after": {
+      "class_level": "B4",
+      "question": "Which part of your body has taste buds that help you taste food?"
+    }
+  },
+  {
+    "seed_id": 447,
+    "subject": "Computing",
+    "reason": "Assess identifying a common input device as a two-choice B4 item.",
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ],
+    "before": {
+      "question": "A mouse is an input device. True or False?",
+      "explanation": "A mouse is an input device",
+      "option_a": "False",
+      "option_b": "True",
+      "option_c": "Sometimes",
+      "option_d": "Never",
+      "answer_index": 1,
+      "question_type": "mcq",
+      "class_level": "B4"
+    },
+    "after": {
+      "question": "A mouse is an input device.",
+      "class_level": "B4",
+      "explanation": "A mouse sends your movements and clicks to the computer.",
+      "option_a": "True",
+      "option_b": "False",
+      "option_c": "",
+      "option_d": "",
+      "answer_index": 0,
+      "question_type": "true_false"
+    }
+  },
+  {
+    "seed_id": 449,
+    "subject": "Mathematics",
+    "reason": "One hundred minus thirty-seven is sixty-three.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "option_a": "57",
+      "option_b": "63",
+      "option_c": "73",
+      "option_d": "83",
+      "answer_index": 2,
+      "question": "100 - 37 = ?",
+      "class_level": "B5"
+    },
+    "after": {
+      "question": "100 - 37 = ?",
+      "class_level": "B5",
+      "option_a": "57",
+      "option_b": "63",
+      "option_c": "73",
+      "option_d": "83",
+      "answer_index": 1
+    }
+  },
+  {
+    "seed_id": 451,
+    "subject": "Science",
+    "reason": "Use two choices for the proposition about birds.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    ],
+    "before": {
+      "question": "Penguins are birds. True or False?",
+      "explanation": "Penguins are flightless birds",
+      "option_a": "False",
+      "option_b": "True",
+      "option_c": "Sometimes",
+      "option_d": "Rarely",
+      "answer_index": 1,
+      "question_type": "mcq",
+      "class_level": "B5"
+    },
+    "after": {
+      "question": "Penguins are birds.",
+      "class_level": "B5",
+      "explanation": "Penguins are birds with feathers. They swim and cannot fly.",
+      "option_a": "True",
+      "option_b": "False",
+      "option_c": "",
+      "option_d": "",
+      "answer_index": 0,
+      "question_type": "true_false"
+    }
+  },
+  {
+    "seed_id": 463,
+    "subject": "Mathematics",
+    "reason": "Logarithms are part of the secondary Additional Mathematics curriculum.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "log₂(8) = ?",
+      "class_level": "B8"
+    },
+    "after": {
+      "question": "log₂(8) = ?",
+      "class_level": "B8",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 464,
+    "subject": "Mathematics",
+    "reason": "Matrices are part of the secondary Additional Mathematics curriculum.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "A 2×3 matrix has how many elements?",
+      "class_level": "B8"
+    },
+    "after": {
+      "question": "A 2×3 matrix has how many elements?",
+      "class_level": "B8",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 468,
+    "subject": "Mathematics",
+    "reason": "Complex numbers need a confirmed senior-year curriculum mapping.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "What is i² (where i is imaginary)?",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "What is i² (where i is imaginary)?",
+      "class_level": "B9",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 469,
+    "subject": "Mathematics",
+    "reason": "Standard deviation needs a confirmed senior-year curriculum mapping.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/Additional-Mathematics-Curriculum.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "What is standard deviation?",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "What is standard deviation?",
+      "class_level": "B9",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 470,
+    "subject": "Science",
+    "reason": "The item presupposes quantum mechanics and offers overlapping answers. Keep it out of B9.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "What is Planck's constant used for?",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "What is Planck's constant used for?",
+      "class_level": "B9",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 471,
+    "subject": "Science",
+    "reason": "Mass–energy equivalence lacks a matching B9 science indicator.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    ],
+    "before": {
+      "is_active": 1,
+      "question": "Einstein's E=mc² relates what?",
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "Einstein's E=mc² relates what?",
+      "class_level": "B9",
+      "is_active": 0
+    }
+  },
+  {
+    "seed_id": 472,
+    "subject": "Computing",
+    "reason": "B9 Artificial Intelligence includes an example of machine learning. Ask about the example instead of an unexplained abbreviation.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    ],
+    "before": {
+      "difficulty": "Hard",
+      "question": "What does ML stand for?",
+      "explanation": "ML = Machine Learning",
+      "option_a": "Memory Location",
+      "option_b": "Machine Learning",
+      "option_c": "Modern Language",
+      "option_d": "Markup Logic",
+      "answer_index": 1,
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "Which example shows a computer using machine learning?",
+      "class_level": "B9",
+      "difficulty": "Medium",
+      "explanation": "A machine-learning system can learn patterns from examples. Here, labelled pictures help it recognise cats in new pictures.",
+      "option_a": "It follows a fixed rule to sort names alphabetically.",
+      "option_b": "It learns to recognise cats after seeing many labelled examples.",
+      "option_c": "It shows the current time on the screen.",
+      "option_d": "It copies a file to another folder.",
+      "answer_index": 1
+    }
+  },
+  {
+    "seed_id": 687,
+    "subject": "Computing",
+    "reason": "B8.3.4.1.1 teaches effective web searches, including exact phrases.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    ],
+    "before": {
+      "question": "Where does visible paragraph text go in HTML?",
+      "explanation": "Visible paragraph content belongs inside the HTML body; the head and title store page metadata.",
+      "topic": "HTML structure",
+      "option_a": "Inside <head>.",
+      "option_b": "Inside the <body> section.",
+      "option_c": "After </html>.",
+      "option_d": "Inside <title>.",
+      "answer_index": 1,
+      "class_level": "B8"
+    },
+    "after": {
+      "question": "How can you ask a search engine to find the exact phrase Lake Volta?",
+      "class_level": "B8",
+      "explanation": "Quotation marks ask the search engine to look for those words together in that order.",
+      "topic": "Web search",
+      "option_a": "Type Lake and Volta in separate searches.",
+      "option_b": "Put quotation marks around Lake Volta.",
+      "option_c": "Search only for Lake.",
+      "option_d": "Put a plus sign at the end of the search.",
+      "answer_index": 1
+    }
+  },
+  {
+    "seed_id": 717,
+    "subject": "Computing",
+    "reason": "B9.3.4.1.2 includes developing a school or club blog.",
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    ],
+    "before": {
+      "question": "Which HTML code is a working, descriptive timetable link?",
+      "explanation": "The anchor element with href supplies the destination, and descriptive text tells the reader it opens the class timetable.",
+      "topic": "HTML links",
+      "option_a": "<p href=\"timetable.html\">View timetable</p>",
+      "option_b": "<a>View timetable</a>",
+      "option_c": "<a href=\"timetable.html\">View the class timetable</a>",
+      "option_d": "<a href=\"timetable.html\">Click here</a>",
+      "answer_index": 2,
+      "class_level": "B9"
+    },
+    "after": {
+      "question": "Which action helps readers find the science club’s announcements on its blog?",
+      "class_level": "B9",
+      "explanation": "A clear title tells readers what an announcement covers and helps them find it later.",
+      "topic": "Blogging",
+      "option_a": "Give every post the same title.",
+      "option_b": "Use an empty title for each announcement.",
+      "option_c": "Give each announcement a clear title that says what it is about.",
+      "option_d": "Put every announcement in the comments of an unrelated post.",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-1",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Hydrogen (atomic number 1)?",
+      "class_level": "S1",
+      "option_a": "3",
+      "option_b": "4",
+      "option_c": "1",
+      "option_d": "2",
+      "answer_index": 3
+    },
+    "after": {
+      "question": "An atom of hydrogen has atomic number 1 and 1 neutron. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "3",
+      "option_b": "4",
+      "option_c": "1",
+      "option_d": "2",
+      "answer_index": 3
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-10",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Neon (atomic number 10)?",
+      "class_level": "S1",
+      "option_a": "20",
+      "option_b": "19",
+      "option_c": "21",
+      "option_d": "22",
+      "answer_index": 0
+    },
+    "after": {
+      "question": "An atom of neon has atomic number 10 and 10 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "20",
+      "option_b": "19",
+      "option_c": "21",
+      "option_d": "22",
+      "answer_index": 0
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-11",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Sodium (atomic number 11)?",
+      "class_level": "S1",
+      "option_a": "23",
+      "option_b": "24",
+      "option_c": "25",
+      "option_d": "22",
+      "answer_index": 0
+    },
+    "after": {
+      "question": "An atom of sodium has atomic number 11 and 12 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "23",
+      "option_b": "24",
+      "option_c": "25",
+      "option_d": "22",
+      "answer_index": 0
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-12",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Magnesium (atomic number 12)?",
+      "class_level": "S1",
+      "option_a": "26",
+      "option_b": "25",
+      "option_c": "24",
+      "option_d": "23",
+      "answer_index": 2
+    },
+    "after": {
+      "question": "An atom of magnesium has atomic number 12 and 12 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "26",
+      "option_b": "25",
+      "option_c": "24",
+      "option_d": "23",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-13",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Aluminium (atomic number 13)?",
+      "class_level": "S1",
+      "option_a": "26",
+      "option_b": "27",
+      "option_c": "28",
+      "option_d": "29",
+      "answer_index": 1
+    },
+    "after": {
+      "question": "An atom of aluminium has atomic number 13 and 14 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "26",
+      "option_b": "27",
+      "option_c": "28",
+      "option_d": "29",
+      "answer_index": 1
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-14",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Silicon (atomic number 14)?",
+      "class_level": "S1",
+      "option_a": "30",
+      "option_b": "29",
+      "option_c": "28",
+      "option_d": "27",
+      "answer_index": 2
+    },
+    "after": {
+      "question": "An atom of silicon has atomic number 14 and 14 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "30",
+      "option_b": "29",
+      "option_c": "28",
+      "option_d": "27",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-15",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Phosphorus (atomic number 15)?",
+      "class_level": "S1",
+      "option_a": "33",
+      "option_b": "30",
+      "option_c": "32",
+      "option_d": "31",
+      "answer_index": 3
+    },
+    "after": {
+      "question": "An atom of phosphorus has atomic number 15 and 16 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "33",
+      "option_b": "30",
+      "option_c": "32",
+      "option_d": "31",
+      "answer_index": 3
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-16",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Sulfur (atomic number 16)?",
+      "class_level": "S1",
+      "option_a": "32",
+      "option_b": "33",
+      "option_c": "34",
+      "option_d": "31",
+      "answer_index": 0
+    },
+    "after": {
+      "question": "An atom of sulfur has atomic number 16 and 16 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "32",
+      "option_b": "33",
+      "option_c": "34",
+      "option_d": "31",
+      "answer_index": 0
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-17",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Chlorine (atomic number 17)?",
+      "class_level": "S1",
+      "option_a": "34",
+      "option_b": "37",
+      "option_c": "35",
+      "option_d": "36",
+      "answer_index": 2
+    },
+    "after": {
+      "question": "An atom of chlorine has atomic number 17 and 18 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "34",
+      "option_b": "37",
+      "option_c": "35",
+      "option_d": "36",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-18",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Argon (atomic number 18)?",
+      "class_level": "S1",
+      "option_a": "37",
+      "option_b": "38",
+      "option_c": "36",
+      "option_d": "35",
+      "answer_index": 2
+    },
+    "after": {
+      "question": "An atom of argon has atomic number 18 and 18 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "37",
+      "option_b": "38",
+      "option_c": "36",
+      "option_d": "35",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-19",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Potassium (atomic number 19)?",
+      "class_level": "S1",
+      "option_a": "41",
+      "option_b": "38",
+      "option_c": "39",
+      "option_d": "40",
+      "answer_index": 2
+    },
+    "after": {
+      "question": "An atom of potassium has atomic number 19 and 20 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "41",
+      "option_b": "38",
+      "option_c": "39",
+      "option_d": "40",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-2",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Helium (atomic number 2)?",
+      "class_level": "S1",
+      "option_a": "4",
+      "option_b": "6",
+      "option_c": "3",
+      "option_d": "5",
+      "answer_index": 0
+    },
+    "after": {
+      "question": "An atom of helium has atomic number 2 and 2 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "4",
+      "option_b": "6",
+      "option_c": "3",
+      "option_d": "5",
+      "answer_index": 0
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-20",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Calcium (atomic number 20)?",
+      "class_level": "S1",
+      "option_a": "42",
+      "option_b": "40",
+      "option_c": "39",
+      "option_d": "41",
+      "answer_index": 1
+    },
+    "after": {
+      "question": "An atom of calcium has atomic number 20 and 20 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "42",
+      "option_b": "40",
+      "option_c": "39",
+      "option_d": "41",
+      "answer_index": 1
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-3",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Lithium (atomic number 3)?",
+      "class_level": "S1",
+      "option_a": "7",
+      "option_b": "8",
+      "option_c": "6",
+      "option_d": "9",
+      "answer_index": 0
+    },
+    "after": {
+      "question": "An atom of lithium has atomic number 3 and 4 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "7",
+      "option_b": "8",
+      "option_c": "6",
+      "option_d": "9",
+      "answer_index": 0
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-4",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Beryllium (atomic number 4)?",
+      "class_level": "S1",
+      "option_a": "11",
+      "option_b": "10",
+      "option_c": "9",
+      "option_d": "8",
+      "answer_index": 2
+    },
+    "after": {
+      "question": "An atom of beryllium has atomic number 4 and 5 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "11",
+      "option_b": "10",
+      "option_c": "9",
+      "option_d": "8",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-5",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Boron (atomic number 5)?",
+      "class_level": "S1",
+      "option_a": "11",
+      "option_b": "12",
+      "option_c": "13",
+      "option_d": "10",
+      "answer_index": 0
+    },
+    "after": {
+      "question": "An atom of boron has atomic number 5 and 6 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "11",
+      "option_b": "12",
+      "option_c": "13",
+      "option_d": "10",
+      "answer_index": 0
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-6",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Carbon (atomic number 6)?",
+      "class_level": "S1",
+      "option_a": "12",
+      "option_b": "13",
+      "option_c": "14",
+      "option_d": "11",
+      "answer_index": 0
+    },
+    "after": {
+      "question": "An atom of carbon has atomic number 6 and 6 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "12",
+      "option_b": "13",
+      "option_c": "14",
+      "option_d": "11",
+      "answer_index": 0
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-7",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Nitrogen (atomic number 7)?",
+      "class_level": "S1",
+      "option_a": "14",
+      "option_b": "17",
+      "option_c": "15",
+      "option_d": "16",
+      "answer_index": 2
+    },
+    "after": {
+      "question": "An atom of nitrogen has atomic number 7 and 8 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "14",
+      "option_b": "17",
+      "option_c": "15",
+      "option_d": "16",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-8",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Oxygen (atomic number 8)?",
+      "class_level": "S1",
+      "option_a": "18",
+      "option_b": "17",
+      "option_c": "16",
+      "option_d": "15",
+      "answer_index": 2
+    },
+    "after": {
+      "question": "An atom of oxygen has atomic number 8 and 8 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "18",
+      "option_b": "17",
+      "option_c": "16",
+      "option_d": "15",
+      "answer_index": 2
+    }
+  },
+  {
+    "seed_id": "shs-chemistry-9",
+    "subject": "Chemistry",
+    "reason": "Atomic number gives the proton count. Supply the neutron count to identify the atom’s mass number.",
+    "sources": [
+      "https://openstax.org/books/biology/pages/2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+      "https://nacca.gov.gh/secondary-education-curriculum/"
+    ],
+    "before": {
+      "question": "What is the mass number of Fluorine (atomic number 9)?",
+      "class_level": "S1",
+      "option_a": "20",
+      "option_b": "19",
+      "option_c": "21",
+      "option_d": "18",
+      "answer_index": 1
+    },
+    "after": {
+      "question": "An atom of fluorine has atomic number 9 and 10 neutrons. What is its mass number?",
+      "class_level": "S1",
+      "option_a": "20",
+      "option_b": "19",
+      "option_c": "21",
+      "option_d": "18",
+      "answer_index": 1
+    }
+  }
+]

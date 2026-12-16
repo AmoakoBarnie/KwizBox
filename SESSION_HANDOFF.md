@@ -8,6 +8,14 @@
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-16 — Question bank
+
+Use the [review record](docs/05-testing/QUESTION_BANK_REVIEW.md) to preview
+the practice corrections on a current authorized backup. The seed and
+practice patches overlap, so select the one matching the data source. Check
+the 182 items held for content or grade review and the remaining unverified
+items. No production write or deployment has taken place.
+
 ## 2026-12-16 — 3D greetings on Fly
 
 [PR #12](https://github.com/AmoakoBarnie/KwizBox/pull/12) merged at

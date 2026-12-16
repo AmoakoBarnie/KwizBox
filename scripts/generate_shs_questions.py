@@ -10,7 +10,6 @@ from pathlib import Path
 
 DB_PATH = "/home/stephen/Desktop/MY APP/backend/trivia.db"
 OUTPUT_DIR = "/home/stephen/Desktop/MY APP/scripts/shs_generation"
-os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 random.seed(42)  # Reproducible
 
@@ -153,7 +152,7 @@ def gen_chemistry_atomic_s1():
             "class_level": "S1", "subject": "Chemistry",
             "topic": "Atomic structure", "sub_topic": None, "strand": "Atomic structure",
             "difficulty": "Easy",
-            "question": f"What is the mass number of {name} (atomic number {atomic})?",
+            "question": f"An atom of {name.lower()} has atomic number {atomic} and {neutrons} neutron{'s' if neutrons != 1 else ''}. What is its mass number?",
             "option_a": opts[0], "option_b": opts[1],
             "option_c": opts[2], "option_d": opts[3],
             "answer_index": ans,
@@ -392,6 +391,7 @@ def generate_shs_questions():
     print(f"\n=== Total generated: {len(all_questions)} questions ===")
 
     # Save to JSON
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
     output_file = os.path.join(OUTPUT_DIR, "shs_questions.json")
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(all_questions, f, ensure_ascii=False, indent=2)

@@ -7,6 +7,15 @@
 from `84eb9f2c`. It includes both December 16 leg fixes. Physical phone
 review of BUG-067 and BUG-068 is still open.
 
+## BUG-069 — P1 · Question keys, explanations and class placement · Open
+
+The old answer fixer treated rectangle dimensions as area before checking
+for perimeter and confused digits with their values. The maths generator
+assumed the first share was smaller. A science import mixed stems, options
+and explanations across topics. The [review and SQLite rehearsal](QUESTION_BANK_REVIEW.md)
+cover the proposed corrections. Production rollout and further editorial
+review are pending.
+
 ## Open
 
 | ID | Sev | Status | Issue |

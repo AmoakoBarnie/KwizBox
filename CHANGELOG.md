@@ -10,6 +10,14 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-16 — Question-bank review
+
+- Correct 57 seed records, including mass-number prompts missing neutron counts.
+- Add a previewable SQLite patch for 2,071 questions sampled from all nine
+  practice classes. Production data changes require a separate rollout.
+- Fix maths generation, avoid duplicate senior choices, and replace the old
+  bulk answer rewriter with guarded review tools.
+
 ### 2026-12-16 — 3D greetings and expressions (deployed)
 
 - The walkers greet the learner, blink, smile and glance at one another.
