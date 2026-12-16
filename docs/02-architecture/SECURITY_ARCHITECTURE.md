@@ -17,7 +17,7 @@ because that is what makes the competition fair.
 
 | Control | Where | Evidence |
 |---|---|---|
-| Password hashing | `auth.py` — passlib/bcrypt (pinned 4.0.1) | code |
+| Password hashing | `auth.py`: passlib/bcrypt (pinned 4.0.1) | code |
 | JWT auth, secret **required** from env (no default) | `config.py` | code + `.env.example` |
 | Token expiry (30 d player / 120 min admin) | `config.py` | `.env.example` |
 | Answer-key non-leak in packs | `routes/quiz.py` (no `answer_index`/`explanation` in `QuestionOut`) | CLAUDE.md verified convention |
@@ -126,7 +126,7 @@ and password hashes plus school codes should not be publicly downloadable.
 | C | **Full history purge plus credential rotation** | **Recommended**, steps below |
 | D | C plus notifying affected users | Not feasible directly, since no contact data exists. An in-app notice is possible later if it is judged necessary. |
 
-### Option C — execution steps (on approval)
+### Option C: execution steps (on approval)
 
 1. Safety first: `git bundle create <external-path>/kwizbox-pre-purge.bundle --all`
    (a full backup of all refs outside the repo, per BACKUP_AND_RECOVERY.md).
@@ -137,7 +137,11 @@ and password hashes plus school codes should not be publicly downloadable.
    (this rewrites every branch and tag so the file is gone from all history).
 4. Re-add the remote, then force-push all branches and tags in one coordinated
    window: `git push --force --all && git push --force --tags`.
+<<<<<<< HEAD
    ⚠️ Destructive operation, so explicit owner approval is required (AGENTS.md §9).
+=======
+   Destructive operation, so explicit owner approval is required (AGENTS.md §9).
+>>>>>>> docs/human-voice-b
    No one clones during the window.
 5. Verify on GitHub: `git log --all -- backend/trivia.db.bak_20260819_081244`
    is empty, and the repo has **0 forks** (verified 2026-11-10). Exposure is then
@@ -162,7 +166,7 @@ inside `main`'s history. The feature branch itself becomes disposable after the
 purge and push. Running the purge during the first authorized push window avoids a
 second force-push later.
 
-### Execution record — 2026-11-10
+### Execution record: 2026-11-10
 
 **Scope expansion found at pre-flight.** A full-history scan (paths matching
 db/bak/env patterns plus all large blobs) turned up more than the one documented

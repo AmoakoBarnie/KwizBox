@@ -59,7 +59,7 @@ Challenge (/challenge)
   create: class + subject → POST /quiz/challenge/create → 6-letter code
   share code out-of-band (chat, voice)
   friend joins with code → GET /quiz/challenge/{code}/questions
-      (identical question set — deterministic selection)
+      (identical question set: deterministic selection)
   both play → POST /quiz/challenge/{code}/submit
   → GET /quiz/challenge/{code}/compare → ranked leaderboard
   codes expire after 24 h
@@ -74,7 +74,7 @@ codes last 24 hours.
 ## 4. Administrator
 
 ```
-Admin (/admin) — POST /admin/token (admin account, 120-min token)
+Admin (/admin): POST /admin/token (admin account, 120-min token)
   Dashboard: users/questions/sessions/activity stats
   Users: search, activate/deactivate, set class/school
   Questions: CRUD, activate/deactivate, filter, search

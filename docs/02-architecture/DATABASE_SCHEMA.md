@@ -114,7 +114,7 @@ admin_users 1─* audit_logs        admin_users 1─* system_settings (updated_b
 admin_users 1─* admin_users (created_by)
 ```
 
-## Migration to Postgres (M1) — verified notes
+## Migration to Postgres (M1): verified notes
 
 - The script is `backend/scripts/migrate_sqlite_to_pg.py`. It has been proven on a
   9,276-row run with three fixes: VARCHAR lengths, boolean casting, and a

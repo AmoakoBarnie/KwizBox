@@ -82,7 +82,11 @@ API, and an Android wrapper reuses the same frontend.
 - Target: none. The Postgres/Supabase migration (M1) was rejected by the owner.
   The schema is documented in `DATABASE_SCHEMA.md`.
 
+<<<<<<< HEAD
 ## Data flow — the core quiz loop
+=======
+## Data flow: the core quiz loop
+>>>>>>> docs/human-voice-b
 
 1. The client requests a pack with `POST /quiz/pack`, passing class, subject and
    topic filters.
