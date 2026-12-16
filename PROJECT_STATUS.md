@@ -1,7 +1,18 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated 2026-12-14. See the heel contact entry for the current release.
+> Last updated 2026-12-16.
+
+## 2026-12-16 — 3D knee and turn corrections on Fly
+
+[PR #11](https://github.com/AmoakoBarnie/KwizBox/pull/11) merged at
+`5f29e44e`. Production serves the mascot-only build from `238e06b4`.
+The [deployment record](docs/06-deployment/RELEASE_2026-12-16_KNEE_FIT.md) lists
+the running image and rollback digest. The Machine still reports release
+label 14 after an image-only update. Check the digest before deploying.
+The separate offline startup work on main remains outside this build.
+The public site passed 21 checks and the 414 × 896 touch simulation.
+A fresh physical phone recording is still needed for BUG-067 and BUG-068.
 
 ## 2026-12-14 — Knee shape under the uniform (BUG-068)
 
@@ -15,7 +26,7 @@ the two female meshes around the knee. The revised walk passed the
 The proposed rig steers the knee and rotates the thigh and shin with
 each shoe. Automated tests cover both turns on all four models. Browser
 emulation passed at 320, 390 and 412 px. Phone review is open. Fly v14
-continues to serve the previous rig.
+served the previous rig until December 16.
 
 ## 2026-12-14 — Heel contact and knee shape
 

@@ -10,12 +10,12 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
-### 2026-12-14 — Knee shape during a stride (pending review)
+### 2026-12-16 — Knee shape during a stride (deployed)
 
 - Keep the girls’ knees bending above the calves as they walk. Let the
   skirt move across the legs without pulling the visible knees back.
 
-### 2026-12-14 — Turning steps (pending review)
+### 2026-12-16 — Turning steps (deployed)
 
 - Keep the knees and shins aligned with the shoes when the four 3D walkers
   change direction on the landing and quiz screens.

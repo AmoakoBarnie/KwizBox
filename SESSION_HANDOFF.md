@@ -2,11 +2,23 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated 2026-12-14. See the heel contact entry for the current release.
+> Last updated 2026-12-16.
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## 2026-12-16 — 3D knee and turn corrections on Fly
+
+[PR #11](https://github.com/AmoakoBarnie/KwizBox/pull/11) merged at
+`5f29e44e`. Production serves the mascot-only build from `238e06b4`.
+The [deployment record](docs/06-deployment/RELEASE_2026-12-16_KNEE_FIT.md) lists
+the running image and rollback digest. The Machine still reports release
+label 14 after an image-only update. Check the digest before deploying.
+The separate offline startup work on main remains outside this build.
+Review the updated walk in the iPhone 11 ChatGPT browser. Watch the
+front leg under the skirt at mid-swing and both feet through each turn.
+The existing phone recording covers only the previous build.
 
 ## 2026-12-14 — Turn alignment (BUG-067)
 

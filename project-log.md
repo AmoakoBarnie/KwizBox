@@ -285,3 +285,10 @@ Reviewed an owner-provided v14 recording. Adjusted the skirt and knee
 weights for both female meshes on PR #11. The male weights and poses
 match the preceding draft. The recording stays private. The update
 has been tested locally and has not been deployed.
+
+## 2026-12-16 — Deployed the knee and turn fixes
+
+Verified the registry digest and a fresh Fly volume snapshot. Updated
+only the existing Machine image. Health, 21 public checks and the
+homepage walk passed. Confirm both fixes on a physical iPhone 11.
+See docs/06-deployment/RELEASE_2026-12-16_KNEE_FIT.md.

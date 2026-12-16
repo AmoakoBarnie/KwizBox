@@ -1432,3 +1432,25 @@ covers the public deployment checks.
   travel with no clipping. Both youth WebGL walkers reversed twice
   and both SHS software walkers reversed five times in 22 seconds.
   Review of this revision on physical hardware is still outstanding.
+
+## 2026-12-16 — BUG-067 and BUG-068 production verification
+
+- The 11 CI jobs passed on `526a712f` before the merge. The isolated
+  release build passed 37 unit tests and 4 Rust browser scenarios.
+- `bash phoneqa/iphone.sh trial` in the release workspace exercised
+  414 × 896 touch emulation at DPR 2. The WebGL youth pair made four
+  reversals each. The SHS software 3D pair made five each. Both pairs
+  crossed 184.4 CSS px without clipping.
+- `crane validate --remote` passed on the deployed digest. Both
+  `python live.py` before and `python live-knee.py` after the update
+  passed 21/21 public checks including health, readiness, curriculum,
+  route HTML, CSP hashes and the complete set of built assets.
+- `node --use-env-proxy --use-system-ca phoneqa/live.mjs https://kwizbox-gh.fly.dev/ live`
+  ran in Chromium with public GET requests relayed via Node. In 22 s
+  both guest walkers rendered 163 distinct frames each, traversed
+  184.4 CSS px and reversed four times without clipping. WebGL loss
+  triggered software 3D. A baseline run exceeded the 5 s limit while
+  loading that renderer. Baseline and deployed versions passed with
+  the network timeout raised to 45 s. No 2D mascot appeared.
+- The deployment scripts were temporary workspace checks. These are
+  emulated results. No new physical phone recording was available.

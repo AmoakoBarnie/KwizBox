@@ -3,9 +3,8 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly v14** serves the heel contact update from `b37e67a7`.
-See the [v14 release record](../06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md).
-The proposed turn alignment in BUG-067 is pending review.
+**Fly production** serves the [December 16 walk update](../06-deployment/RELEASE_2026-12-16_KNEE_FIT.md)
+from `238e06b4`. Both fixes await physical phone review.
 
 ## Open
 
@@ -188,7 +187,7 @@ a short period of double support and an intermediate knee rotation.
 
 ## 2026-12-14 — Leg alignment when changing direction
 
-BUG-067 (P2) — Candidate fix, physical phone check pending. The knee
+BUG-067 (P2) — Deployed 2026-12-16, physical phone check pending. The knee
 followed the torso while the shoe stayed planted or faced the next
 step. Turn the bend plane with the shoe and swivel the two leg segments
 about their fitted axes. The v14 rig fails all four new alignment tests.
@@ -196,7 +195,7 @@ See TEST_RESULTS for the limits of the simulation.
 
 ## 2026-12-14 — Apparent bend above the sock
 
-BUG-068 (P2) — Candidate fix on PR #11. The skirt’s height-based
+BUG-068 (P2) — Deployed 2026-12-16 from PR #11. The skirt’s height-based
 weights pulled the visible knee toward the pelvis during swing.
 Use the distance from the fitted knee to distinguish cloth from leg.
 The new joint-surface tests fail against the initial turn correction
