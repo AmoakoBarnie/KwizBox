@@ -318,32 +318,39 @@
   {
     "id": 28,
     "before": "e7f393a12b3ebe5b480e9fecf0d1ef0531f0e86bfa01ccb99bae639177a786f9",
-    "after": "8a2be1185c29ba75b17d1fa9390bffc3536890e01a25a6e67c8ec2a6ba7fe111",
+    "after": "40c52c33284311772e15dc532dfdf28c9b4d4ac47b97b93649033da4ec20673f",
     "set": {
-      "image_url": null,
-      "question_type": "mcq"
+      "sub_topic": "Keyboard and Text Input",
+      "question_type": "mcq",
+      "image_url": null
     },
     "reason": [
-      "remove-irrelevant-or-answer-revealing-media"
+      "computing-topic-breadth-exact"
     ],
     "sources": [
-      "https://kwizbox-gh.fly.dev/media/questions/computer-parts.svg"
-    ]
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ],
+    "merge_with_existing_draft": true,
+    "prior_draft_after": "8a2be1185c29ba75b17d1fa9390bffc3536890e01a25a6e67c8ec2a6ba7fe111"
   },
   {
     "id": 33,
     "before": "2fe508ea0c7d99c4fe26db774db549d77739312517db2b3a3f0ba75783d6dd5a",
-    "after": "efbc44c04bf8db92f7b96d897afe5940fa907363d4b0ffb1f94aea131c095a67",
+    "after": "5bdf19d26df7cb9e7caf519bf5fb09c7bd93d16c78c001d9113771fa5bb7500f",
     "set": {
-      "image_url": null,
-      "question_type": "mcq"
+      "sub_topic": "Word Processing",
+      "difficulty": "Easy",
+      "question_type": "mcq",
+      "image_url": null
     },
     "reason": [
-      "remove-irrelevant-or-answer-revealing-media"
+      "computing-topic-breadth-exact"
     ],
     "sources": [
-      "https://kwizbox-gh.fly.dev/media/questions/computer-parts.svg"
-    ]
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+    ],
+    "merge_with_existing_draft": true,
+    "prior_draft_after": "efbc44c04bf8db92f7b96d897afe5940fa907363d4b0ffb1f94aea131c095a67"
   },
   {
     "id": 21,
@@ -9036,12 +9043,14 @@
       "sub_topic": "Creating Documents with Text and Images"
     },
     "reason": [
-      "computing-playable-exact-nacca-labels-only"
+      "computing-topic-breadth-exact"
     ],
     "sources": [
       "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=39",
       "https://support.microsoft.com/en-us/word/training/create-a-document-in-word"
-    ]
+    ],
+    "merge_with_existing_draft": true,
+    "prior_draft_after": "66d988d18861ec217aa04d31fa1404228ba9085c4d42771c4c17d7dc1871be3e"
   },
   {
     "id": 28086206,
@@ -11345,18 +11354,25 @@
   {
     "id": 36945183,
     "before": "e5bd212526586b6e3957c2427f7e8aed0d0e5f9267ddecab6d7ed6b2bc6dd606",
-    "after": "a58c71577ac8a49b51a5fe292896293bc4b3db634c8307c0978b4687a01fb2cf",
-    "reason": [
-      "computing-clear-exact-question-factual-defect"
-    ],
+    "after": "ad987141d6c84d4d6ebf40dcb782e796bb368e3e29926b6212cd42dc0b6e8d5c",
     "set": {
+      "topic": "Programming",
+      "sub_topic": "Variables and Assignment",
+      "strand": "Computational Thinking",
+      "difficulty": "Easy",
       "question": "A program stores a student’s score and changes it while running. Which programming concept represents the named value that changes?",
       "explanation": "A variable is a name that refers to a value. A program can assign a new value to that variable while it runs."
     },
+    "reason": [
+      "computing-topic-breadth-exact"
+    ],
     "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=65",
       "https://docs.python.org/3/reference/executionmodel.html#binding-of-names",
       "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
-    ]
+    ],
+    "merge_with_existing_draft": true,
+    "prior_draft_after": "a58c71577ac8a49b51a5fe292896293bc4b3db634c8307c0978b4687a01fb2cf"
   },
   {
     "id": 36945198,
@@ -21573,5 +21589,2087 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Biology-Year-3-LM-LV.pdf#page=214"
     ],
     "scope": "replacements"
+  },
+  {
+    "id": 36944170,
+    "before": "1274258c6d06cd5021bcd25bdeb98cd853f49d094aaa6f38dc812caf507c0bc3",
+    "after": "52f5b7422e7681605bc6fb0a0ca3c507189d17f4af2cfb4d0e6c1d2fb06e2da9",
+    "set": {
+      "sub_topic": "Calculating polygon interior-angle sums"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 36945480,
+    "before": "ec7d50159c9a5a29e2f925e5594d8935988f350b5f86be626ecadf96cc017abd",
+    "after": "6a0b0b40dc35164e5581a6c2d51601deecfd7575c7a457bc2afd9105070b580e",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of a triangle is 80°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945490,
+    "before": "ee447b8fa6b59b189a7f1802cfacbc39e093f445b853d10482ffc18b7e648312",
+    "after": "b1603cc791e82855a1b5a3ee56c3533a072bb5f5e388504f47210659afa7136d",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of a quadrilateral is 30°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945500,
+    "before": "67ee1bd26baadc4789c6ace294817c6f0c983a623d35fe3d176568c6af220635",
+    "after": "bcd4a5f660c01fc0771689fdc35819068b026d081f50fda81b0f3d58f79ea9d6",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of a quadrilateral is 130°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945510,
+    "before": "3cd2c8a70ba28c773b642d5183534dd1ad570f0a80cae1bb3b6ba68d7b52cf98",
+    "after": "7d70180288b3a0c9ca246bff5c3b7a1af5ecb5f1e6fc959a92655e48503a9a9d",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of a pentagon is 80°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945511,
+    "before": "2512bd8eb61bf00a6e74af34b34a7ea2cd2ad3c01910a56c09dcd53dfce3a14a",
+    "after": "16485c5658185543118c40cdf7046538de2953d7100b669173a7b8baee837107",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of a pentagon is 90°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945520,
+    "before": "764794ab2f9c1bd50fa8f516b4ac230ad00cbbbd7764e76bce697b1d9f7ea34e",
+    "after": "bf2b2b14a6dcbc4d36a06fe8a9b63e92c0eb132a30cc451ade4324d6e8d3d2bf",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of a hexagon is 30°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945530,
+    "before": "01cb893ff570547056c7a42a247e4ecdebe3ec47a55e8f97673edbb48546e807",
+    "after": "7ac48da5c05211186102c8cfd9968b71fbb21c8333a11e027bddaed5a8744314",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of a hexagon is 130°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945540,
+    "before": "eb8df93aa69f444191c0cc53a0c98e8390d0b903153f061143d3a0b77bb41d68",
+    "after": "79e4b3f938ca0442c5720f007c7aebdf631f0c41bdeae124a440440ae44911d6",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of a heptagon is 80°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945541,
+    "before": "08b696b97328563a7877721169efeff827cb30ceeefb553a41df56eaefcbe42d",
+    "after": "2b275ca1ee612a967226988bed35de5f728b503ad203d89182d906e6fb673a81",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of a heptagon is 90°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945550,
+    "before": "34e84a3794a94d3fe213c0bd137f77994d41af65c99f6b5fe234858d5ff9f121",
+    "after": "4b2fc0ab39833ff125ba8fe9ec4862efabfea7ca2b08d3e4310db69c7929b603",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of an octagon is 30°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36945560,
+    "before": "d1278024b3ff5b71be3e863e02ae416baf5bdf62d466a6b8254f56ffc5306819",
+    "after": "df9deb6c5d57c15a5d0dcd94b1a70c2a07923404e233fa00913d2fc1049906e0",
+    "set": {
+      "sub_topic": "Interior-angle sums of polygons",
+      "difficulty": "Medium",
+      "question": "One interior angle of an octagon is 130°. What is the sum of the remaining interior angles?"
+    },
+    "sources": [
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=101",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18",
+      "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=154"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 79,
+    "before": "335dc5719b932143e654738ee4c8346ce83b040514f4113bd988ef23cae0fef7",
+    "after": "66633c055340cfb64063b2a78b84c86bc7ac5511f7aa3424242ce12ed961dea9",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Finding an unknown quantity by proportional reasoning",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=158",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 270,
+    "before": "fa7bf41a70dc2d64bd1e7489a606a8fc2bdae28e133a87ef8c47fbd845988055",
+    "after": "d4a9104afd4a9bce19e0b223b5c5d0dc98b6d27493778b097a5eefc30e400b0e",
+    "set": {
+      "sub_topic": "Finding an unknown quantity by proportional reasoning",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=158",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 584,
+    "before": "80af0287e78d9ffefa48e56e249dd25432d133e1b46cc1081417a3bcc149bebe",
+    "after": "9f9ce276251702915a1ab17708688d7ec7cfc1a495d7ddcfa648f79130d55144",
+    "set": {
+      "sub_topic": "Finding an unknown quantity by proportional reasoning",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=158",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 620,
+    "before": "aeb81d0bc6f94c209c54de315e8e1fa163263d9d8c7ed5b49cf088973fd95065",
+    "after": "bb000f553411dc3190915a8925186406fdf2331b337d0e2c2e24affecd52bb33",
+    "set": {
+      "sub_topic": "Finding an unknown quantity by proportional reasoning",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=158",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 36948906,
+    "before": "d3bc12a2ebf1fc0cc4546200fb53c948d56ffa789016208a811fea90edc29003",
+    "after": "f77c79530218113ac5d9b4db12549157d12bffdcdb2901deb65d4eace710373a",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Finding an unknown quantity by proportional reasoning",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=158",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 1105,
+    "before": "649abfa49a436d31814d01157fec8bb636a65e501b966a13a97eaab577196e08",
+    "after": "b69969654117dc2c5b87c0db2d8d7a5b39dae3d211d831d0d0618cedbaab619b",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Sharing quantities in a ratio"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=156",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 1110,
+    "before": "b7351f019df83f250e4b22fda51f8f4c8502367ee99015367f79ad04e87ad33c",
+    "after": "3e0c734bf140aa215f5dcf8d5c81e8ede7083ea5c1b2e26e61f6664801677f6e",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Sharing quantities in a ratio"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=156",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 1142,
+    "before": "5f0770c52160db2e7ffb254b63d27a236a15da51a98ee200ecbf720900d0a79e",
+    "after": "2ac8e41fd45f3364fcfbd1445cef06fed3a93006eb548732faa65a3862771db1",
+    "set": {
+      "sub_topic": "Sharing quantities in a ratio"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=156",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 1143,
+    "before": "c569c502fa4a8186d0ab91739ae7c10739b44d08d6c005584b48e5e85ced82af",
+    "after": "e23c694b31cb974cbf4982bceeb674a2cf7bc215800e297aef9c4a5bf24d3fb3",
+    "set": {
+      "sub_topic": "Sharing quantities in a ratio"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=156",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 1144,
+    "before": "b2e43f68b6f8391bc58fa02f89c6d6a771e0a02928e7150f7e15a23084f97bb4",
+    "after": "7e0af747706841ee1ab0f9505f14b0b87aad8d13d9f92d8a0f41cfe2ad2bbdb6",
+    "set": {
+      "sub_topic": "Sharing quantities in a ratio"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=156",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 1145,
+    "before": "69502787f1acdce2f93bd5e8000cb7a8ea4a85957ad90264b695a8fbda0cc094",
+    "after": "f46fd592f9571358c32952d16b48f631bb901b5f19be9d370e264dc6a1649f80",
+    "set": {
+      "sub_topic": "Sharing quantities in a ratio"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=156",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 1148,
+    "before": "e73780ec553e333ee15650b29b1aa3b154bca43cb6385d9823ad343ffbd3b9f9",
+    "after": "8592b8f0ec38c7f41f46475302f6f3eb6d527b8255d48c82fa878302436a73e3",
+    "set": {
+      "sub_topic": "Sharing quantities in a ratio"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=156",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 6,
+    "before": "d18d6ae67953cb80d841247931471ab57edb68b90d752b1b77ba396ffa59ca99",
+    "after": "f110feacd3d73b618bfc3e0404e9dee571010e3ddbd26969b9dd21ea99bd79c9",
+    "set": {
+      "sub_topic": "Recognising a shaded unit fraction"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=40",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 7,
+    "before": "d98b46fcd29d7a03f83873d9567b73d45a19b690fe60ca1d73f647e14504b41c",
+    "after": "d6e3c8a49a1026089fa3ff224f851d05d4c14a2f2d678890b5247382ea810a9e",
+    "set": {
+      "sub_topic": "Comparing common fractions using equivalent parts",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=44",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 573,
+    "before": "ccd42a0005833167e3022d32f082c1d0d5609ac57e5e45171350edf4faa40b6b",
+    "after": "b973a4f2700e8e1a086788e5068f5d6d29b26e10fa0cf0ec4a52eb21512d572f",
+    "set": {
+      "sub_topic": "Adding or subtracting like-denominator fractions",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=44",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 36948852,
+    "before": "35c8124da42e91c95319224418b5059e46f653ed89c419b1c70bbd41d3f6a37c",
+    "after": "1301538a0d528b91302fc3c6d7480c6d55ed72014417e74d0a29e4b8fa8d5b48",
+    "set": {
+      "topic": "Fractions, Decimals and Percentages",
+      "sub_topic": "Comparing decimals through hundredths",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=50",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 666,
+    "before": "4223bb3d9317201afca9e160e377fda5ab998db52fec3c8ba04f66ef0a1deb94",
+    "after": "8cd02f9776945381c9cb99d05abe3b25e30b002f9367a8f93a353d83d7ba2ffb",
+    "set": {
+      "topic": "Number and Numeration Systems",
+      "sub_topic": "Using factors and multiples to identify a number",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=32",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 36948846,
+    "before": "4dd1f4d9f6d275abbdb032e74c8fc7b6991ef64bab067f45f6cf73183f13229e",
+    "after": "30431b4440a5af2a90a50d48a5268ecda4fe3149c2024ccd44c8387d4d4aa89f",
+    "set": {
+      "topic": "Number and Numeration Systems",
+      "sub_topic": "Composing a whole number from place-value parts"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=25",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 40,
+    "before": "d86c8e5b1205235819be52f95272bead35aa89d0b4e6ee9d7bb2389725b75540",
+    "after": "bb14795942a323c0aae97a52e5d732102151f8e78be93f92e3be767e3c39a8e6",
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Perimeter of a rectangle"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=119",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 578,
+    "before": "1c736699cba5ca192484a1f7f1d5a8f1b16f3d3f4c7fcc532d289a56079343fc",
+    "after": "f2222f17450950f90d3b58f45bda42f818973b0bb734a84b8cf3f7b3ee827045",
+    "set": {
+      "sub_topic": "Perimeter of a rectangle",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=119",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 39,
+    "before": "e298d1a193330214e0c28db708a9136a1a7dfdb44d76bda667b898081ab21784",
+    "after": "a603aaf25ec895563a0e12e174616091eb63d7f27760974ff1989c816e0d4d1d",
+    "set": {
+      "sub_topic": "Classifying angles by their measures",
+      "difficulty": "Easy",
+      "question": "What is an angle greater than 0° and less than 90° called?",
+      "explanation": "An acute angle is greater than 0° and less than 90°."
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=125",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 36948881,
+    "before": "b9c76738243656c19e2970e0cefc7f3cea61c497c39e4a67147d20088ff73b94",
+    "after": "e96c510fda6b9ee77f95ceaf0ae6675bceac211f9805acf1e09f1f9216f98869",
+    "set": {
+      "topic": "Shape and Space",
+      "sub_topic": "Classifying angles by their measures",
+      "difficulty": "Easy"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=125",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 68,
+    "before": "f566145ec0c2d3e35928cbd41f4c4212aa4dc30a044394e72f1d9df1abbef4a3",
+    "after": "aceeb0fc2f07beed6bf85c2fbc776425d2b602d4355e695ebbb2be3a465ca802",
+    "set": {
+      "topic": "Fractions, Decimals and Percentages",
+      "sub_topic": "Converting fractional values to percentages"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=152",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 268,
+    "before": "88b44cadc5c85face03a189276fe565c78adef7554756535037154baa0cf220e",
+    "after": "2611c8136271d8d366bf55a3f74296661f91253aeaca0c1d637c4152e6908db4",
+    "set": {
+      "sub_topic": "Converting fractional values to percentages"
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=152",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 104,
+    "before": "46d165fc27adfb8640ec0371c073369f7a7d9e4d68779b5529baee27e0c55d40",
+    "after": "bbcdf282de5dab00086670ecd56bc7a80a37eae295598eb5ec28f97aadfc5b45",
+    "set": {
+      "sub_topic": "Collecting like terms"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=66",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 304,
+    "before": "097fe69a0461ecd9a80f3c1422a4a0611999915f1571b25c489f492ace1f3816",
+    "after": "ea5d13762c70fc6820cd27aea4419a8c4977712ac6f5430c94f4d583534353f5",
+    "set": {
+      "topic": "Algebraic Expressions",
+      "sub_topic": "Collecting like terms"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=66",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 36948938,
+    "before": "d247aca99988b664c871f85341b3dd62435c89929ed98880f600f8a21c3512d1",
+    "after": "2873996db1986c08c0fd35dddbd7faf3bc8ebdefc944a179bacd3a65facd956c",
+    "set": {
+      "topic": "Algebraic Expressions",
+      "sub_topic": "Substituting into a linear expression",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=69",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 593,
+    "before": "075453daf72ec281412f0af3f7b7960067a5b1689348bae4fa0f44ebdde6943e",
+    "after": "f8f34a72d66de98426db05ea7f169ce184c0895b7f54e5fd46a9f7604c5d7244",
+    "set": {
+      "sub_topic": "Arithmetic mean of ungrouped observations",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=113",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 36948944,
+    "before": "5f70a4f04085b28c5247f78bebfb7d9496dc386ea9ed127908566fe3f697ae87",
+    "after": "88c03ce42ab625f2bc848681825283eef38b768ee93457f6320ea973d7feb949",
+    "set": {
+      "topic": "Measurement",
+      "sub_topic": "Area and perimeter of a composite rectilinear shape",
+      "question": "A 12 m by 9 m rectangle has a 4 m by 3 m rectangle cut out at one corner, with the cut-out aligned to its sides. What are the remaining area and perimeter?",
+      "explanation": "Subtract the area removed: 12 × 9 − 4 × 3 = 96 m². The cut removes outer boundary segments of 4 m and 3 m but adds inner boundary segments of the same lengths. The perimeter stays 2(12 + 9) = 42 m."
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=70",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-minor-clarification"
+    ]
+  },
+  {
+    "id": 110,
+    "before": "3af871ba07e91923ad3a5a8c90628c903790f8f15a0baa275ceda106c02724e1",
+    "after": "24b93abc18842551bdae5a360cc0d2609342ea1047b84ecca7fc05265aa9c87e",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Finding a unit price then scaling"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=54",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 310,
+    "before": "dd21ceb0a9c581c5291a7194f4d3b827e206a1f4dbed4440e383a1dda0cdcb80",
+    "after": "a4557f5a0dd49cf3cea291d9e22847c428935b921614c7358677e98e1ccdff41",
+    "set": {
+      "sub_topic": "Finding a unit price then scaling"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=54",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 552,
+    "before": "cc3d57b3b869697685d5cf8e3d71fa380ce273be0fc89708f92e65f8f82fa9af",
+    "after": "a31c5334c7a90e59cd7fb97e7c4d4d1cc29a8f62a56c75d2a3be10ec96187d4e",
+    "set": {
+      "sub_topic": "Using a map's scale as a unit rate",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=54",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 645,
+    "before": "9feb1c3b44eb3615743db631922a115c09f35b7cdffa389597dbce5aacbe3e48",
+    "after": "35f269543c302cd6d0c4a9289e216502a68d7ec4abb5e346bb7f13d3cb1e31a7",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Percentage discount and sale price",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=56",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 36948942,
+    "before": "d861833d3fd6c8390991ea328c46cb54e540de141d16f068450084102653fd34",
+    "after": "2103527acf07ae3e1920dd551bb764cc307b2ce69e587a3c53b72ba550826737",
+    "set": {
+      "topic": "Number: Ratios and Proportion",
+      "sub_topic": "Percentage discount and sale price"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=56",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 36948974,
+    "before": "5de1d1c5e65adcadf1e38451c05db2d3337c171d968f7e9fdc7a17b3aef27acc",
+    "after": "a2f2b844f71fbba0a24503f92e63edcda2609ef56630e7c633d6fe66a0728397",
+    "set": {
+      "topic": "Shape and Space",
+      "sub_topic": "From interior-angle sum to number of sides",
+      "difficulty": "Medium"
+    },
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=154",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata"
+    ]
+  },
+  {
+    "id": 418,
+    "before": "3172ea3898a4cb9f1a3f5698c07d65b437add46f0dc73889925790e10e4333c4",
+    "after": "7ba32c07bfc7c06eab6e7259a2bf52979a41604ed88cdd15c07fdd9b4f2dbc9c",
+    "set": {
+      "sub_topic": "Variables",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "computing-topic-breadth-exact"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=49"
+    ],
+    "merge_with_existing_draft": false,
+    "prior_draft_after": null
+  },
+  {
+    "id": 36945797,
+    "before": "a757517da81b90b892b755f8a5e4acfe40c2a5c8a4f33cfefdc6bbf484a19bb8",
+    "after": "5ff8e506d14d35b124e09e6787c228299f7e93a759f941fd60c056c30ab428e5",
+    "set": {
+      "sub_topic": "Common nouns in context"
+    },
+    "reason": [
+      "exact-retained-language-topic-breadth"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=55",
+      "https://dictionary.cambridge.org/dictionary/english/book"
+    ]
+  },
+  {
+    "id": 36944693,
+    "before": "412553dd6c3ad222a1f5cadad622e6bf0975dccf885225f9b6c5db525159c9d8",
+    "after": "0b0bbf72f0e31533110875d01109fb7c66e61c19c706fefd106c5a0167e1f573",
+    "set": {
+      "sub_topic": "Personal pronouns: subject forms",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "exact-retained-language-topic-breadth"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=57",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/10/English-Language_LM_Year-1_Section-3-TV.pdf#page=12",
+      "https://dictionary.cambridge.org/uk/grammar/british-grammar/pronouns-personal-it"
+    ]
+  },
+  {
+    "id": 36944685,
+    "before": "2e060559361793c090d1bf551f54ea5373c4c1b0bcb74b46794c9243feea245c",
+    "after": "04881f240ed4bca55cee68026d16a1abd5eff1d4fe006ec7be6dcd8cb9dcfb00",
+    "set": {
+      "topic": "Grammar",
+      "sub_topic": "Possessive determiners: their and theirs",
+      "strand": "Grammar",
+      "difficulty": "Easy",
+      "explanation": "“Their” is a possessive determiner before the noun “house”. Use the possessive pronoun “theirs” without a following noun, as in “The house is theirs”."
+    },
+    "reason": [
+      "exact-retained-language-topic-breadth"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=60",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/10/English-Language_LM_Year-1_Section-3-LV.pdf#page=14",
+      "https://dictionary.cambridge.org/grammar/british-grammar/possessive-pronouns"
+    ]
+  },
+  {
+    "id": 36945795,
+    "before": "e4552b89914f9e0994f435eaadc5cb0b8766e54faedb7d4f5473a27ae233356c",
+    "after": "2be0b838775f883e62407d261a12574afc9b4a69848bae08d16ceb24461262f6",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "difficulty": "Medium",
+      "sub_topic": "Genitives: regular plural nouns",
+      "question": "The notebooks belong to three girls. Which phrase uses an apostrophe to show this?",
+      "answer_index": 2,
+      "explanation": "The regular plural “girls” already ends in s. Add the apostrophe after that s to show that the notebooks belong to the girls.",
+      "option_a": "girls notebooks",
+      "option_b": "girl’s notebooks",
+      "option_c": "girls’ notebooks",
+      "option_d": "girls’s notebooks"
+    },
+    "reason": [
+      "language-topic-breadth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=56",
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=55",
+      "https://dictionary.cambridge.org/grammar/british-grammar/possession",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36944695,
+    "before": "2d2129e9c184b94eeb180f089f84921ac9c2bf324f12301722c6c3a337b1584f",
+    "after": "af5773579cd558359648cc5fbf42cca3c897edeed4c1cb494487372de5829867",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "difficulty": "Medium",
+      "sub_topic": "Comparative adjectives in context",
+      "question": "Which word correctly completes “The road through town is ___ than the road by the river”?",
+      "answer_index": 3,
+      "explanation": "“Shorter” is the comparative form of “short”. The sentence uses “than” to compare the two roads.",
+      "option_a": "short",
+      "option_b": "shortest",
+      "option_c": "more shorter",
+      "option_d": "shorter"
+    },
+    "reason": [
+      "language-topic-breadth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=58",
+      "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/comparative-adjectives",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945796,
+    "before": "8768de76ea58cd315898ef267663056ec15bb9370eff1ca551dd7b475bece517",
+    "after": "c4a4c0475d6628edbccfcbfffb522406a71be7c13093b5ea319267cdb1283e4b",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "difficulty": "Medium",
+      "sub_topic": "Correlative conjunctions: either ... or",
+      "question": "Which pair completes “You can ___ wait here ___ meet us at the gate” to present the two actions as alternatives?",
+      "answer_index": 0,
+      "explanation": "“Either … or” presents alternatives. “Both … and” and “not only … but also” include both actions, while “neither … nor” rejects both.",
+      "option_a": "either / or",
+      "option_b": "both / and",
+      "option_c": "neither / nor",
+      "option_d": "not only / but also"
+    },
+    "reason": [
+      "language-topic-breadth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=59",
+      "https://dictionary.cambridge.org/grammar/british-grammar/either-or",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 36945799,
+    "before": "6a346a9bbb0ba8325ef086f540c4b4da0af31680551adf483053ef43fa66985c",
+    "after": "b5481208f441e99651eb80ec51c3a662fb05cc7c242199132e9b2faab12fad2d",
+    "set": {
+      "topic": "Grammar",
+      "strand": "Grammar",
+      "difficulty": "Medium",
+      "sub_topic": "Dependent and independent clauses",
+      "question": "In “While Adjoa prepared dinner, her brother set the table”, which words form the dependent clause?",
+      "answer_index": 1,
+      "explanation": "“While Adjoa prepared dinner” has a subject and a verb, but “while” makes it depend on the main clause. “Her brother set the table” can stand alone.",
+      "option_a": "her brother",
+      "option_b": "While Adjoa prepared dinner",
+      "option_c": "her brother set the table",
+      "option_d": "set the table"
+    },
+    "reason": [
+      "language-topic-breadth-same-grade-replacement"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2025/04/English-Language-Curriculum.pdf#page=62",
+      "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-subordinating",
+      "https://www.apa.org/ed/precollege/topss/assessment-guide.pdf#page=9"
+    ]
+  },
+  {
+    "id": 34351084,
+    "before": "b1ac84a99c39dc22ba32b0b17d0b80fc9d75a58c2d6fb8723a0ac2529bc2cbe3",
+    "after": "2d5a4402adb6c13a06ff66f3db919271bf5e7e78a1525aee2082bedc936215e8",
+    "set": {
+      "sub_topic": "Generator: Mechanical energy to electrical energy",
+      "strand": "Forces and Energy",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "basic-science-topic-breadth-retags"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=47",
+      "https://www.energy.gov/cmei/systems/how-do-wind-turbines-work"
+    ],
+    "indicator": "B5.4.1.1.1"
+  },
+  {
+    "id": 36948570,
+    "before": "7b2d4b89e8552c392b22b935a42b5732a62acd95a5cfdd43a5be84a3ea6db429",
+    "after": "316cf0ce7b0c600445fd62721fba4854833ceccab6ea410f3cc5e4c03d536cd8",
+    "set": {
+      "sub_topic": "Periodic table: Increasing atomic number",
+      "strand": "Diversity of Matter",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "basic-science-topic-breadth-retags"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=41"
+    ],
+    "indicator": "B7.1.1.2.1"
+  },
+  {
+    "id": 3781925,
+    "before": "3759b922f7f9691c0fb14a05a731168f32b087798683dc78dc4bb992a07de384",
+    "after": "94ef169a932be0db9bd3f74448e35433ffc9d6f6785c3e52ac68eb18d8e5e7d7",
+    "set": {
+      "topic": "FARMING SYSTEMS",
+      "sub_topic": "Crop rotation and maintaining soil fertility",
+      "strand": "Systems",
+      "difficulty": "Easy"
+    },
+    "reason": [
+      "basic-science-topic-breadth-retags"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=62"
+    ],
+    "indicator": "B7.3.4.1.3"
+  },
+  {
+    "id": 35914823,
+    "before": "2e31732b9493f8c585e44a74b72fc44f157e45e1ce83cbd938bc78f03159ca36",
+    "after": "982959c08de777cb94d3af6d8b47531b891da991b06887b0c2a6a96fe68d77c0",
+    "set": {
+      "sub_topic": "The Sun at the centre of the solar system",
+      "strand": "Systems",
+      "question": "In a simple model of our solar system, which object should go at the centre with the planets moving around it?",
+      "option_a": "Earth",
+      "option_b": "The Moon",
+      "option_c": "The Sun",
+      "option_d": "Mars",
+      "answer_index": 2,
+      "explanation": "The Sun is at the centre of our solar system. Earth and the other planets orbit it."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=30",
+      "https://science.nasa.gov/solar-system/"
+    ],
+    "indicator": "B4.3.2.1.1"
+  },
+  {
+    "id": 35145619,
+    "before": "442cbffb17cf26c6ad7dbb70c49a4593ff1e39a62ff2d72d658045295301282c",
+    "after": "0a885921c7e10ea41592830675fded8fe0af2bb721f2863191e876050781f291",
+    "set": {
+      "sub_topic": "The mouth and chewing in digestion",
+      "strand": "Systems",
+      "question": "What do your teeth do to food when it first enters your mouth?",
+      "option_a": "Chew it into smaller pieces.",
+      "option_b": "Carry it directly into the blood.",
+      "option_c": "Move it straight to the large intestine.",
+      "option_d": "Turn it into air.",
+      "explanation": "Teeth chew food and break it into smaller pieces. This is one of the first steps of digestion."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=30",
+      "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+    ],
+    "indicator": "B4.3.1.1.1"
+  },
+  {
+    "id": 216,
+    "before": "c3237c29030eacd355c936bdbb0a7b330dc1f916c8bc5686539470df5b4d3da8",
+    "after": "fee72a82ea2351177482a3816735ea694136f376e18c825efed35e58ae73d956",
+    "set": {
+      "sub_topic": "Immiscible liquids: Oil and water",
+      "strand": "Diversity of Matter",
+      "question": "Cooking oil and water are shaken together, then left alone. What will you see after the liquids settle?",
+      "option_a": "The oil disappears completely.",
+      "option_b": "The liquids form two separate layers.",
+      "option_c": "Both liquids turn solid.",
+      "option_d": "The container fills with foam that never settles.",
+      "answer_index": 1,
+      "explanation": "Cooking oil and water do not stay mixed. They separate into two layers after standing."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=26"
+    ],
+    "indicator": "B4.1.2.2.1"
+  },
+  {
+    "id": 36857886,
+    "before": "1322bb0a2296259768512bd25c75ff3a1636f1a78cc84218c3659f675dc341fd",
+    "after": "d67935b1f3623e115b159b6f9dacd2ee9230333c3126fb690384e9cba20df83b",
+    "set": {
+      "sub_topic": "Interactions between pond organisms",
+      "strand": "Systems",
+      "difficulty": "Medium",
+      "question": "The fish in a pond feed mainly on tiny water insects. If there are far fewer of these insects, what is most likely to happen first?",
+      "option_a": "The fish get more food.",
+      "option_b": "The fish no longer need food.",
+      "option_c": "The pond immediately turns into dry land.",
+      "option_d": "The fish have less of their usual food.",
+      "answer_index": 3,
+      "explanation": "The fish depend on the insects for food. When there are fewer insects, there is less of that food for the fish."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=31"
+    ],
+    "indicator": "B4.3.3.1.1"
+  },
+  {
+    "id": 34681089,
+    "before": "81bf8d7fd7009994c799847d2d49c408b678fdc79838619ac0f643f7f78df10f",
+    "after": "7a84b671b2950499165b2b56fff35e0be72e0ee80db3103f47f9cc2ed8f908fd",
+    "set": {
+      "sub_topic": "Sorting paper and plastic before disposal",
+      "strand": "Humans and the Environment",
+      "question": "A classroom has one labelled bin for paper and another for plastic. Where does an empty plastic water bottle belong?",
+      "option_a": "The paper bin because it once held water.",
+      "option_b": "The plastic bin because it is made of plastic.",
+      "option_c": "Under a desk because it is empty.",
+      "option_d": "In a sink because it once held water.",
+      "answer_index": 1,
+      "explanation": "A plastic bottle belongs in the labelled plastic bin. Sort waste by what it is made from."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=35"
+    ],
+    "indicator": "B4.5.1.1.2"
+  },
+  {
+    "id": 34630901,
+    "before": "ed19eba56ee40a2e5c547c79825521cda6c4582dc1af97d86dfa084289d69e01",
+    "after": "7c1d340d0901b6c3ded93cd814e92668bd44f1d63bb075956197a942465b2d81",
+    "set": {
+      "sub_topic": "Deforestation and carbon dioxide uptake",
+      "strand": "Humans and the Environment",
+      "question": "How can cutting down many trees make climate change worse?",
+      "option_a": "It stops all rain across Earth.",
+      "option_b": "It causes each remaining tree to absorb all the extra carbon dioxide.",
+      "option_c": "It leaves fewer trees to absorb carbon dioxide from the air.",
+      "option_d": "It removes carbon dioxide from the air immediately.",
+      "answer_index": 2,
+      "explanation": "Growing trees absorb carbon dioxide. With fewer trees, the forest takes up less carbon dioxide, leaving more of this greenhouse gas in the atmosphere than otherwise."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=54",
+      "https://www.energy.gov/science/doe-explainsthe-carbon-cycle"
+    ],
+    "indicator": "B5.5.4.1.1"
+  },
+  {
+    "id": 36650314,
+    "before": "cc4135d56b3c78d208e196bb1af4b2d012641507ed51eac5ce04f65865c83575",
+    "after": "31b086ca7832a7a82466fd5a640e370bcf670a1876c84f4bbba4beba8a6f5610",
+    "set": {
+      "sub_topic": "Respiratory organs: Trachea",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "question": "What is another name for the trachea?",
+      "option_b": "The voice box",
+      "option_c": "The diaphragm",
+      "option_d": "A lung",
+      "explanation": "The trachea is the windpipe. It carries air from the larynx to the bronchi that lead to the lungs."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=45",
+      "https://www.nhlbi.nih.gov/health/lungs/respiratory-system"
+    ],
+    "indicator": "B5.3.1.1.1"
+  },
+  {
+    "id": 59,
+    "before": "395c79163b73b62190b8c1084f5d9db96709288751946ead4df32d1c938f9c66",
+    "after": "d0d40c82661eea0f2c9317bbdd0236e99d3a131080adbdb7a9c590e1ab050e21",
+    "set": {
+      "sub_topic": "Evaporating water to recover dissolved salt",
+      "difficulty": "Medium",
+      "question": "A teacher wants to recover the salt dissolved in a small dish of salt water. What change leaves the salt behind?",
+      "option_a": "Freezing the dish until all the salt disappears.",
+      "option_b": "Pouring it through an ordinary sieve.",
+      "option_c": "Letting the water evaporate.",
+      "option_d": "Stirring until the salt turns into water.",
+      "answer_index": 2,
+      "explanation": "When the water evaporates, the dissolved salt remains in the dish. An ordinary sieve does not separate dissolved salt from water."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=41"
+    ],
+    "indicator": "B5.1.2.3.1"
+  },
+  {
+    "id": 35972461,
+    "before": "d70884f823bc83e0f4b98ce64f7c1b67a0934509650c35148a963f74583ad8f4",
+    "after": "0edc53085c1e8c8e5d9c99a5e4becd3c34acf0c06124f655807a6be7a3d609fb",
+    "set": {
+      "sub_topic": "Comparing the sizes of the Sun and Earth",
+      "strand": "Cycles",
+      "difficulty": "Easy",
+      "question": "In a model that shows the true relative sizes of the Sun and Earth, which object should be much larger?",
+      "option_a": "Earth",
+      "option_b": "The two should be equal in size.",
+      "option_c": "The Sun",
+      "option_d": "Neither can be represented larger.",
+      "answer_index": 2,
+      "explanation": "The Sun is much larger than Earth. A model that compares their true relative sizes must show that difference."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=58",
+      "https://science.nasa.gov/sun/facts/"
+    ],
+    "indicator": "B6.2.1.1.1"
+  },
+  {
+    "id": 621,
+    "before": "d3e99d37acff9d071a853699a63c4ce290705543decd5ecaa9cf34b8a9b33f44",
+    "after": "8a84637040c1b92983e4886663405fef9f1912e97825f798f904bc55220b305a",
+    "set": {
+      "sub_topic": "Kidneys and removal of wastes",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "question": "Which organs remove wastes from the blood and help make urine?",
+      "option_a": "The lungs",
+      "option_b": "The kidneys",
+      "option_c": "The stomach",
+      "option_d": "The heart",
+      "answer_index": 1,
+      "explanation": "The kidneys remove wastes and excess water from blood to make urine."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=60",
+      "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work"
+    ],
+    "indicator": "B6.3.1.1.1"
+  },
+  {
+    "id": 283,
+    "before": "04601778a47a72ca2cd9da98a2afd58bdd04c1787ba2a4c26f3d7ca6b193562f",
+    "after": "e770a25d150b670ea243b9d4acef8d1b7eac3bf67b5a74916da97ce5008d3325",
+    "set": {
+      "sub_topic": "Malleability: Shaping aluminium into a sheet",
+      "strand": "Diversity of Matter",
+      "difficulty": "Easy",
+      "question": "Which property lets aluminium be rolled into a thin sheet without breaking?",
+      "option_a": "It is transparent.",
+      "option_b": "It dissolves in water.",
+      "option_c": "It is attracted strongly to an ordinary magnet.",
+      "option_d": "It is malleable.",
+      "answer_index": 3,
+      "explanation": "A malleable material can be pressed or rolled into a sheet without breaking. Aluminium is malleable."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=56"
+    ],
+    "indicator": "B6.1.2.1.1"
+  },
+  {
+    "id": 8818633,
+    "before": "c7b1ebc4e3371fe242410d24ceba921d12b9b4b6926046ddb4b9fe83f057b33d",
+    "after": "61adf9af6eeacf82a8eea593278bcbdc8259d9051d9c5fce131702303bf3e2c7",
+    "set": {
+      "sub_topic": "Saving water by closing a tap",
+      "strand": "Cycles",
+      "difficulty": "Easy",
+      "question": "Which action saves water while you brush your teeth at a sink?",
+      "option_a": "Close the tap while brushing and open it only when you need to rinse.",
+      "option_b": "Keep the tap running the whole time.",
+      "option_c": "Open a second tap so more water flows.",
+      "option_d": "Use the running tap to rinse the sink after every brush stroke.",
+      "explanation": "Closing the tap when you do not need the water reduces how much flows away unused."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=59"
+    ],
+    "indicator": "B6.2.1.4.1"
+  },
+  {
+    "id": 34646178,
+    "before": "45d76871cc9b208aacecabe5dc4ce0b9b03ac0673f8e3aec8ac00d23b8cd472f",
+    "after": "9ea9e886e15b2069304fdcd616242e469aff527ab43f6c26e45cdd6c993dc9d8",
+    "set": {
+      "sub_topic": "Reducing waste through reuse",
+      "strand": "Humans and the Environment",
+      "difficulty": "Easy",
+      "question": "A pupil has a clean, empty jar. Which action prevents it from becoming waste right away?",
+      "option_a": "Put it in a drain.",
+      "option_b": "Smash it and throw it away.",
+      "option_c": "Use it again to hold pencils.",
+      "option_d": "Drop it in the school yard.",
+      "answer_index": 2,
+      "explanation": "Using the jar again keeps it in use instead of immediately turning it into waste."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=66"
+    ],
+    "indicator": "B6.5.1.1.2"
+  },
+  {
+    "id": 15293034,
+    "before": "bbac98668b521e54619510d737aafda99c57163c2a98c2fde691282d29bf2e28",
+    "after": "c445c4929be03a628be5c5c2e9c1be2577be6509147c486f8691124655d62cd9",
+    "set": {
+      "sub_topic": "Biotic and abiotic parts of a pond",
+      "strand": "Systems",
+      "question": "Which pair names an abiotic part of a pond first and a biotic part second?",
+      "option_a": "A frog, then a fish.",
+      "option_b": "Water, then a frog.",
+      "option_c": "A fish, then water.",
+      "option_d": "A stone, then sunlight.",
+      "answer_index": 1,
+      "explanation": "Water is nonliving, so it is abiotic. A frog is a living member of the pond, so it is biotic."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=59"
+    ],
+    "indicator": "B7.3.3.1.1"
+  },
+  {
+    "id": 36948777,
+    "before": "6c078b93152c1665be9db95744421d84e112be906f41f6787577af1ad5aa2d37",
+    "after": "c2433d916a0a7dd77801c2abce8d8873fff05355b39df57016d5c6a326299ff4",
+    "set": {
+      "topic": "ELECTRICITY AND ELECTRONICS",
+      "sub_topic": "Switches in simple battery-powered circuits",
+      "strand": "Forces and Energy",
+      "difficulty": "Easy",
+      "question": "In a complete battery-powered circuit with a lit bulb, what happens if the switch is opened?",
+      "option_a": "The bulb becomes brighter.",
+      "option_b": "The battery starts charging.",
+      "option_c": "The bulb keeps glowing because the wire is still present.",
+      "option_d": "The bulb goes out because the conducting path is broken.",
+      "answer_index": 3,
+      "explanation": "An open switch breaks the path around the circuit. Current stops flowing through the bulb, so it goes out."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=68"
+    ],
+    "indicator": "B7.4.2.2.2"
+  },
+  {
+    "id": 36948739,
+    "before": "149b3bb054dd7335b56f903be3b62c0ee883320a610d3c20cdfd37b99e005d96",
+    "after": "342c2fac99c61c1508fcc41446e647f50e6313989e7268e49b15d89eacbe67f7",
+    "set": {
+      "topic": "ENERGY",
+      "sub_topic": "Convection in heated water",
+      "strand": "Forces and Energy",
+      "question": "A teacher warms water from below. Warmer water rises and cooler water sinks. What is this transfer of heat by moving water called?",
+      "option_d": "Evaporation",
+      "explanation": "Convection transfers heat as a fluid moves. Warm water rises while cooler water sinks, setting up a current."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=65"
+    ],
+    "indicator": "B7.4.1.2.1"
+  },
+  {
+    "id": 34885247,
+    "before": "20dab311a5d14bd39ceaaf75d1bcebaa27e84333d0958335648f9555785e2f80",
+    "after": "275847804a063d2afcb2a8e4877596150444a040d6a8b509f49c83e04537225f",
+    "set": {
+      "sub_topic": "Outer planets: Saturn’s bright rings",
+      "strand": "Systems",
+      "difficulty": "Easy",
+      "question": "Which outer planet is especially known for its wide, bright ring system?",
+      "option_a": "Jupiter",
+      "option_b": "Uranus",
+      "option_c": "Saturn",
+      "option_d": "Neptune",
+      "answer_index": 2,
+      "explanation": "Saturn is famous for its broad, bright rings. The other outer planets also have rings, but their rings are much less prominent."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=103",
+      "https://science.nasa.gov/saturn/facts/"
+    ],
+    "indicator": "B8.3.2.1.1"
+  },
+  {
+    "id": 438,
+    "before": "5c950319c1db60ce08fb6ae0b4ecd2b8419fa4109eb42dbe2e6a0b3b9b65de35",
+    "after": "c8d10af64448b02b6266afc9248c6183f0688e12df6c5f65a8d6aa8ec60ed048",
+    "set": {
+      "sub_topic": "Using distillation to collect water from a solution",
+      "strand": "Diversity of Matter",
+      "difficulty": "Medium",
+      "question": "A teacher heats salt water and cools the vapour in a second container. Which separation method collects the water this way?",
+      "option_a": "Filtration",
+      "option_b": "Distillation",
+      "option_c": "Sieving",
+      "option_d": "Magnetic separation",
+      "explanation": "Distillation turns the water into vapour and then cools it back into a liquid in another container. The dissolved salt is left behind."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=90"
+    ],
+    "indicator": "B8.1.1.1.2"
+  },
+  {
+    "id": 539,
+    "before": "d15d86d34b129e9b0522184337e8cbaee44a85f6b3443146888c8f0b9bfbe272",
+    "after": "9260ae1e9643d455453851fc690a31855bc91522ac0df736e5fd72a061ff4938",
+    "set": {
+      "sub_topic": "Newton’s second law: Same force, different masses",
+      "strand": "Forces and Energy",
+      "difficulty": "Medium",
+      "question": "Two carts experience the same net force. Cart P has less mass than cart Q. Which cart has the greater acceleration?",
+      "option_a": "Cart P, because it has less mass.",
+      "option_b": "Cart Q, because it has more mass.",
+      "option_c": "Both have the same acceleration because both feel the same force.",
+      "option_d": "Neither accelerates because their masses differ.",
+      "answer_index": 0,
+      "explanation": "At the same net force, the cart with less mass accelerates more. Newton’s second law gives acceleration as net force divided by mass."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=111"
+    ],
+    "indicator": "B8.4.4.1.2"
+  },
+  {
+    "id": 35896866,
+    "before": "28ba48e987c93473d5bd8dcd44e87c199e7748ccc6b31da1f3665f4f39353436",
+    "after": "3d4e6fec0312fbb4a46ab660f8202fcd0e1bac90bfc4dda24dc8d9a7950230d9",
+    "set": {
+      "sub_topic": "Comets as Sun-orbiting non-planetary bodies",
+      "strand": "Systems",
+      "difficulty": "Medium",
+      "question": "A comet is far from Earth and is following its usual path through the solar system. What object is it orbiting?",
+      "option_a": "Earth",
+      "option_b": "Mars",
+      "option_c": "The Moon",
+      "option_d": "The Sun",
+      "answer_index": 3,
+      "explanation": "A comet is a small Solar System body that usually travels around the Sun. We often see its tail when it approaches the Sun."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=140",
+      "https://science.nasa.gov/solar-system/comets/"
+    ],
+    "indicator": "B9.3.2.1.1"
+  },
+  {
+    "id": 35086752,
+    "before": "ff8d2ba789938a4570fb4c5f10e07e89652636fb772a657b28495a2b35abd889",
+    "after": "aa6f03c5c738c1192da99f52adcca6c27918a23c25a283818680ef6966b2ed7f",
+    "set": {
+      "sub_topic": "Adding mature plant compost to sandy soil",
+      "strand": "Systems",
+      "difficulty": "Medium",
+      "question": "Why might a farmer mix mature leaf compost into sandy soil before planting?",
+      "option_a": "To add organic matter and help the soil hold water.",
+      "option_b": "To stop soil from holding any water.",
+      "option_c": "To remove all nutrients from the soil.",
+      "option_d": "To turn the soil into rock at once.",
+      "explanation": "Mature leaf compost adds organic matter to soil. In sandy soil, this can help hold water that would otherwise drain quickly."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=142",
+      "https://www.epa.gov/recycle/composting-home"
+    ],
+    "indicator": "B9.3.4.1.1"
+  },
+  {
+    "id": 384,
+    "before": "928b656c97f2f9831239f67e1e8fed8939aeeb64746c38f46dbe95950060e21e",
+    "after": "72b8d6844b880f69c1e8f098db79dd4a339cd5ad203818e4c1b2a130bcb68ad7",
+    "set": {
+      "sub_topic": "Distinguishing a habitat from an ecosystem",
+      "strand": "Systems",
+      "difficulty": "Medium",
+      "question": "A pond is the place where a frog lives. Which description treats the pond as an ecosystem rather than just as the frog’s habitat?",
+      "option_a": "Only the space the frog needs to hide.",
+      "option_b": "The frog’s usual resting spot.",
+      "option_c": "The pond organisms interacting with each other and with the water, air and soil.",
+      "option_d": "Only the place where the frog lays its eggs.",
+      "answer_index": 2,
+      "explanation": "A habitat is the place where an organism lives. An ecosystem includes interacting organisms and the nonliving conditions around them."
+    },
+    "reason": [
+      "basic-science-topic-breadth-content-repairs"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=141"
+    ],
+    "indicator": "B9.3.3.1.1"
+  },
+  {
+    "id": 36944907,
+    "before": "644d59a860c9a5f055db0e87fda33b5c394910bb1b8671aa69b099c789b84068",
+    "after": "d3e8bf78d162c649e61224558cba05a46310108e600af43fda3a728d63770dc2",
+    "set": {
+      "topic": "The Earth and Its Features",
+      "strand": "The Earth and Its Features",
+      "sub_topic": "Deposition and formation of plains",
+      "difficulty": "Medium",
+      "question": "A river repeatedly floods a wide valley floor and leaves layers of silt behind as floodwater recedes. Which process is building the flat plain?",
+      "option_a": "Weathering of rock at the top of the valley",
+      "option_b": "Deposition of sediment by floodwater",
+      "option_c": "Uplift of a block between faults",
+      "option_d": "Erosion of the valley floor by a glacier",
+      "answer_index": 1,
+      "explanation": "Sediment settles out of slowing or receding water. Repeated deposits build up the flat floodplain rather than wearing it away."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=68"
+    ]
+  },
+  {
+    "id": 36944965,
+    "before": "a3f83a1ca9d1bf6e587a266e2eb80e01fc5c713f1b312df453b62d8342cfb61b",
+    "after": "22c4b78be6754505e36e8add7b4ea2951d8a389dcdbd87db87f2b516ab344516",
+    "set": {
+      "topic": "The Earth Atmosphere",
+      "strand": "The Earth Atmosphere",
+      "sub_topic": "Tropical rainforest vegetation",
+      "difficulty": "Medium",
+      "question": "An area stays warm and receives abundant rain throughout the year. Which vegetation structure is most characteristic of natural tropical rainforest in such conditions?",
+      "option_a": "Mostly isolated bushes separated by bare ground",
+      "option_b": "A single short grass layer with no trees",
+      "option_c": "Tall, layered tree cover with a dense canopy",
+      "option_d": "Low, widely spaced plants adapted to permanently frozen ground",
+      "answer_index": 2,
+      "explanation": "Year-round heat and moisture support tall trees and several vegetation layers in a tropical rainforest. Desert scrub, open grass and tundra have different structures."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=74"
+    ]
+  },
+  {
+    "id": 36944968,
+    "before": "eb36e230cac10922445bf8124801a59acd2d57d0a11b6ee6aae20e47cdd43431",
+    "after": "1791a5516ea59017ba58a19b1b5c265e1bac64c02193f3e13048c1a64fcd8bf9",
+    "set": {
+      "topic": "The Earth Atmosphere",
+      "strand": "The Earth Atmosphere",
+      "sub_topic": "Altitude and air temperature",
+      "difficulty": "Medium",
+      "question": "Two weather stations lie at nearly the same latitude. One is on a high plateau and the other is in a nearby lowland. All else being comparable, which factor best explains lower average temperatures at the plateau station?",
+      "option_a": "The plateau station has a greater elevation.",
+      "option_b": "The two stations are at almost the same latitude.",
+      "option_c": "The lowland station has fewer metres of rock below it.",
+      "option_d": "The plateau station’s thermometer is read in degrees Celsius.",
+      "answer_index": 0,
+      "explanation": "Altitude affects temperature. Air temperatures generally decrease with elevation in the lower atmosphere, other things being comparable. Similar latitude and the units used cannot explain the difference."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=74"
+    ]
+  },
+  {
+    "id": 36945047,
+    "before": "79b0fe2fa32ce9b0e53f8ae78ca0d811137f2a19d73900ed1c146f67e9e60daa",
+    "after": "794f77f54715f766817a51675064e24417a5a76954bcf3e0e8a2a2b77c8269ce",
+    "set": {
+      "topic": "The Earth Atmosphere",
+      "strand": "The Earth Atmosphere",
+      "sub_topic": "Hail versus liquid precipitation",
+      "difficulty": "Easy",
+      "question": "Which form of precipitation falls as lumps or balls of ice rather than drops of liquid water?",
+      "option_a": "Drizzle",
+      "option_b": "Rain",
+      "option_c": "Freezing rain",
+      "option_d": "Hail",
+      "answer_index": 3,
+      "explanation": "Hail falls as separate pieces of ice. Freezing rain falls as liquid droplets that freeze on contact with a surface. Rain and drizzle also fall as liquid drops."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=74",
+      "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/hail"
+    ]
+  },
+  {
+    "id": 36945048,
+    "before": "33196179bc5dfa5f933e3d5b4f1ad627c83afbfc412b3e525ee9350087ffa021",
+    "after": "fa678d339dc29ff132abb6cd9ef38a6e4574438a8fdcd18383e56a110f46f0b1",
+    "set": {
+      "topic": "Geospatial Data Collection, Representation and Interpretation",
+      "strand": "Geospatial Data Collection, Representation and Interpretation",
+      "sub_topic": "GPS field data collection",
+      "difficulty": "Medium",
+      "question": "A field team needs the geographic coordinates of each new water point while visiting it. Which tool is best suited to recording those locations on site?",
+      "option_a": "A temperature logger",
+      "option_b": "A GPS-enabled receiver",
+      "option_c": "A rain gauge",
+      "option_d": "A barometer",
+      "answer_index": 1,
+      "explanation": "A receiver can use Global Positioning System satellite signals to estimate geographic position. The other tools measure weather variables, not coordinates."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=81"
+    ]
+  },
+  {
+    "id": 36945049,
+    "before": "ed8d5ef3d1be0fbd0ab57681e7dad4d5bca8dab94aafd575c552f220feb1fec2",
+    "after": "10a9f4b27ffb2cff818fcf1c039311a2c556fb78896300b010fec4519d2e54a3",
+    "set": {
+      "topic": "Maps: Their Elements and Analyses",
+      "strand": "Maps: Their Elements and Analyses",
+      "sub_topic": "Calculating average gradient",
+      "difficulty": "Medium",
+      "question": "A path gains 60 m in elevation over a horizontal distance of 300 m. What is its average gradient, expressed as a percentage?",
+      "option_a": "2%",
+      "option_b": "5%",
+      "option_c": "20%",
+      "option_d": "50%",
+      "answer_index": 2,
+      "explanation": "Percentage gradient is vertical rise divided by horizontal distance, multiplied by 100. Here 60 ÷ 300 × 100 = 20%."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=78"
+    ]
+  },
+  {
+    "id": 36945102,
+    "before": "e2f849e705b092d39bb4659d7df435ec4478087bf0c2f402ed979b093609109c",
+    "after": "d9c2c2e743cfd8e1fad7c0671ee68620770c214cbb31d5731c50336a3fc4a945",
+    "set": {
+      "topic": "Environmental Hazards and Their Management",
+      "strand": "Environmental Hazards and Their Management",
+      "sub_topic": "Planning water use during drought",
+      "difficulty": "Medium",
+      "question": "A town expects an unusually long dry period. Which action most directly reduces demand on its limited treated-water supply while preserving water for essential uses?",
+      "option_a": "Repair leaks and postpone nonessential uses such as washing paved areas.",
+      "option_b": "Do not repair leaks, but measure the water loss more often.",
+      "option_c": "Increase nonessential watering before the shortage starts.",
+      "option_d": "Wait until the supply runs out before changing consumption.",
+      "answer_index": 0,
+      "explanation": "Leak repairs reduce losses, and delaying nonessential use reserves more water for essential needs during the dry period. Monitoring alone does not reduce water use."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=94"
+    ]
+  },
+  {
+    "id": 36944972,
+    "before": "a11665ce575c896d28e45ea9cf627db8cac757a0838e14c58d8eb710a04a75ee",
+    "after": "bc9604ddfd48aef27b4095e1cfe61e1d8d5b936a12489c84f931133e627d478a",
+    "set": {
+      "topic": "Economic Activities",
+      "strand": "Economic Activities",
+      "sub_topic": "Tourism planning at a fragile site",
+      "difficulty": "Medium",
+      "question": "Visitors support local guides at a fragile wetland but are trampling plants near the water. Which action best retains the economic benefit while addressing the damage?",
+      "option_a": "Widen every route through the wetland so no part remains undisturbed.",
+      "option_b": "Stop the guides from working but let visitors walk anywhere.",
+      "option_c": "Advertise unrestricted access to the most fragile area.",
+      "option_d": "Keep local guided visits and direct visitors along marked paths away from sensitive areas.",
+      "answer_index": 3,
+      "explanation": "Keeping guided visits supports local employment. Marked routes protect sensitive plants by directing visitors away from them. Neither banning the guides alone nor opening more fragile land addresses both aims."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=118"
+    ]
+  },
+  {
+    "id": 36945124,
+    "before": "4487545375c61b47f5c5dbac1bef83702d077bf6cdbd8c870cf0a67121abb985",
+    "after": "6fdbde7672589524cb149abe5db393b257f757e8240333488029af187defc05f",
+    "set": {
+      "topic": "Rocks, Weathering, Soil and Mass Wasting",
+      "strand": "Rocks, Weathering, Soil and Mass Wasting",
+      "sub_topic": "Impacts of mass wasting on transport",
+      "difficulty": "Medium",
+      "question": "A hillside slide leaves debris across the only road used by a village to reach its market. Which is the most direct economic effect?",
+      "option_a": "Lower travel costs for sellers who use that road",
+      "option_b": "Interrupted deliveries and reduced market access",
+      "option_c": "An immediate increase in the number of transport routes",
+      "option_d": "The appearance of new market stalls on the hillside",
+      "answer_index": 1,
+      "explanation": "The debris blocks the route, so people and goods cannot move between the village and market normally. That disrupts trade and can increase transport costs."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=101"
+    ]
+  },
+  {
+    "id": 36945141,
+    "before": "7ea9de96a9f8ccf49e58384d45164b533e90bd2ba83268c30af0985d08f03734",
+    "after": "2c1e2967136edcf7ec63435550b4f36a9981b04cd8878c8a1032c0beaae5265d",
+    "set": {
+      "topic": "Environmental Degradation",
+      "strand": "Environmental Degradation",
+      "sub_topic": "Effects of improper waste disposal",
+      "difficulty": "Medium",
+      "question": "A community regularly dumps rubbish beside a stream. After rain, the stream carries pieces of the rubbish to farmland farther downstream. What does the example illustrate?",
+      "option_a": "The waste affects only the spot where it was originally dumped.",
+      "option_b": "The rubbish is fully treated when it enters the stream.",
+      "option_c": "Pollution can spread beyond a dumping site through moving water.",
+      "option_d": "The rubbish was properly contained after disposal.",
+      "answer_index": 2,
+      "explanation": "Runoff can carry waste into a stream, and the stream can move it downstream. Improper disposal can therefore affect other places as well as the original dumping site."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=122"
+    ]
+  },
+  {
+    "id": 36944513,
+    "before": "dc5bc5e509769e94be5530e3a4d1752fe715b270aa56a0be0aaa1f768b35529a",
+    "after": "01d69961febe94a7aeff01da8feca27c617f27a7eb4486c5758f8f0c060294ee",
+    "set": {
+      "topic": "Demand for Goods and Services",
+      "strand": "Demand for Goods and Services",
+      "sub_topic": "Movement along demand versus a shift",
+      "difficulty": "Medium",
+      "question": "The price of oranges falls, and shoppers buy more oranges. Their incomes, tastes and other prices have not changed. How is the change shown on a standard demand diagram?",
+      "option_a": "A move along the original demand curve to a lower price and higher quantity",
+      "option_b": "A rightward shift of the demand curve at every price",
+      "option_c": "A leftward shift of the demand curve at every price",
+      "option_d": "An upward move along the original demand curve to a higher price",
+      "answer_index": 0,
+      "explanation": "A change in oranges’ own price changes quantity demanded along the same curve. A demand-curve shift requires a change in a different determinant, such as income or tastes."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=65"
+    ]
+  },
+  {
+    "id": 36944953,
+    "before": "eab25463033cefd8275f668c0d7a44996de837c1b7dfa30327d6510cdba798fe",
+    "after": "4a1253c375207a1a4c5a8b8de475900845e32d42093f64319a6ccbcd008624d1",
+    "set": {
+      "topic": "International Trade",
+      "strand": "International Trade",
+      "sub_topic": "Identifying cross-border flows of services",
+      "difficulty": "Medium",
+      "question": "A firm in Ghana pays a company based in another country to provide accounting services remotely. How should the purchase be classified from Ghana’s perspective?",
+      "option_a": "A domestic purchase of goods",
+      "option_b": "An export of a service",
+      "option_c": "An import of goods",
+      "option_d": "An import of a service",
+      "answer_index": 3,
+      "explanation": "The buyer is in Ghana and the service provider is abroad, so the transaction is a service import from Ghana’s perspective. It does not involve the purchase of a physical product."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=90"
+    ]
+  },
+  {
+    "id": 36945097,
+    "before": "c1af4bf33a6186fda5886f2980dcb55217e04daa93bd2741767dcc0b38a527f5",
+    "after": "baf780d938ba270c9811d5efa132710d481c55e028e99b51c0bce4f04f0d63d9",
+    "set": {
+      "topic": "Money, Financial Institutions and Public Finance",
+      "strand": "Money, Financial Institutions and Public Finance",
+      "sub_topic": "Progressive taxation",
+      "difficulty": "Medium",
+      "question": "In a simplified tax system, a lower-income group pays 5% of its total income in tax and a higher-income group pays 12%. How does this tax pattern classify across these groups?",
+      "option_a": "Regressive, because the tax share falls as income rises",
+      "option_b": "Progressive, because the tax share rises as income rises",
+      "option_c": "Proportional, because both groups pay a positive percentage",
+      "option_d": "A flat cash charge, because percentages determine each bill",
+      "answer_index": 1,
+      "explanation": "The average tax rate rises from 5% to 12% as income rises, so the pattern is progressive across the two groups. A proportional pattern would have the same average rate for both."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=85"
+    ]
+  },
+  {
+    "id": 36944955,
+    "before": "29fd043d874f541de61a782c41eda414f44374bfc03ed73b7a3ea5c340a759c5",
+    "after": "2ef29827190d957d5b23d4a7813cb6069a15fdcc31e5082f9b33bd4167f743b7",
+    "set": {
+      "topic": "Macroeconomic Variables",
+      "strand": "Macroeconomic Variables",
+      "sub_topic": "Interest rates and the cost of borrowing",
+      "difficulty": "Medium",
+      "question": "A lender raises the interest rate on a new fixed-principal loan. The loan amount, repayment schedule, fees and method of calculating interest stay the same. What is the direct effect for a new borrower taking that loan?",
+      "option_a": "The amount borrowed must fall.",
+      "option_b": "The lender’s fee must rise.",
+      "option_c": "The borrower pays more interest over the same repayment period.",
+      "option_d": "The borrower must earn less income during repayment.",
+      "answer_index": 2,
+      "explanation": "For the same principal and repayment schedule, a higher interest rate raises the cost of borrowing. It does not by itself change the contractual loan amount, stated fees or the borrower’s income."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=115",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/ECONOMICS-YEAR-3-LV-ONLINE.pdf#page=123"
+    ]
+  },
+  {
+    "id": 36945045,
+    "before": "82d34f3b00ae3843a852c958a91c455de434d988a95c2cc6141f5e63ad914681",
+    "after": "d62c58fad4af281bef445ac6efd3a2aa5a25f5b137aca85329a9daa661d85f90",
+    "set": {
+      "topic": "Citizenship and Rights",
+      "strand": "Citizenship and Rights",
+      "sub_topic": "Judicial protection when a right is breached",
+      "difficulty": "Medium",
+      "question": "A person in Ghana believes a constitutional right has been violated. Which institution can hear a claim for judicial enforcement of that right?",
+      "option_a": "A court with jurisdiction",
+      "option_b": "The political party the person supports",
+      "option_c": "A media outlet publishing the complaint",
+      "option_d": "A private business that mediates employment disputes",
+      "answer_index": 0,
+      "explanation": "The Constitution provides for judicial enforcement of fundamental rights. Other organisations may publicise or discuss a complaint, but they do not exercise the court’s authority."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=44",
+      "https://judicial.gov.gh/index.php/fundamental-human-rights-and-freedom"
+    ]
+  },
+  {
+    "id": 36945099,
+    "before": "9a7e46b55db51d516c90befe654d90af629e75966bda48b266386aa0fb653e94",
+    "after": "b0dbbe2805792ccb5c2de2f7a38468c970165a0bb8fc0c73b47e2aafdbb4bf4c",
+    "set": {
+      "topic": "Constitution and Organs of Government",
+      "strand": "Constitution and Organs of Government",
+      "sub_topic": "Legislative oversight",
+      "difficulty": "Medium",
+      "question": "In a democratic state, legislators call a minister to explain how a government programme used public funds. Which function are the legislators exercising?",
+      "option_a": "Judicial trial of a criminal offence",
+      "option_b": "Oversight of the executive",
+      "option_c": "Administration of the programme’s day-to-day work",
+      "option_d": "Appointment of civil servants to carry out the programme",
+      "answer_index": 1,
+      "explanation": "Legislators exercise oversight when they question the executive and ask it to account for its actions. They are not administering the programme or determining criminal liability."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=48",
+      "https://www.judicial.gov.gh/index.php/the-legislature"
+    ]
+  },
+  {
+    "id": 36944896,
+    "before": "01ae28d964c07bc102dd6784191769906d56bd15c870db151357aa60b4f1b4d4",
+    "after": "ed38bde2631232cb6748f99de73d030bf344401f749cd79c965b5a941ddd12cb",
+    "set": {
+      "topic": "Constitution and Organs of Government",
+      "strand": "Constitution and Organs of Government",
+      "sub_topic": "Judicial independence and separation of powers",
+      "difficulty": "Medium",
+      "question": "A minister tells a judge to decide a pending case in the government’s favour. Which principle requires the judge not to take that direction?",
+      "option_a": "Collective cabinet responsibility",
+      "option_b": "The secrecy of voting in elections",
+      "option_c": "Judicial independence from executive direction",
+      "option_d": "Delegation of administrative tasks to local officials",
+      "answer_index": 2,
+      "explanation": "Judicial independence requires courts to decide cases under law, free from executive direction about outcomes. Article 127 protects the exercise of judicial power from such control."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=68",
+      "https://judicial.gov.gh/index.php/the-judiciary"
+    ]
+  },
+  {
+    "id": 36944964,
+    "before": "28893a5b8a66fff629ecc2b4b93f6854f6ced70ca11b5d7ef72abcef4fc41647",
+    "after": "bc59f5fc53e21b053de19b8fa3c2c8a0e6b393a005f2807aea4be8a3ec985a16",
+    "set": {
+      "topic": "Ghana in the Community of Nations",
+      "strand": "Ghana in the Community of Nations",
+      "sub_topic": "Cooperation through the African Union",
+      "difficulty": "Easy",
+      "question": "Which organisation provides a continent-wide forum primarily for cooperation among African states?",
+      "option_a": "Economic Community of West African States",
+      "option_b": "European Union",
+      "option_c": "United Nations",
+      "option_d": "African Union",
+      "answer_index": 3,
+      "explanation": "The African Union is the continent-wide organisation for African states. ECOWAS serves West Africa, the European Union is European, and the United Nations has global membership."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=75",
+      "https://au.int/en/constitutive-act"
+    ]
+  },
+  {
+    "id": 36945123,
+    "before": "aa1b5265bce581a99040ede76a1bda758baa2604cdc14517db122ec9863dfdc7",
+    "after": "87e3af1e54ae344630e0381c5e7f6df70c0af78f2ba904f897ef970c68076990",
+    "set": {
+      "topic": "State and Non-State Actors in Ghana",
+      "strand": "State and Non-State Actors in Ghana",
+      "sub_topic": "Decentralisation and responsiveness to local needs",
+      "difficulty": "Medium",
+      "question": "A district assembly consults residents before choosing which local footbridge to repair. Which intended benefit of decentralisation does this illustrate?",
+      "option_a": "Decisions can be informed by people directly affected by them.",
+      "option_b": "All local decisions are automatically funded by the central government.",
+      "option_c": "Local officials no longer need to explain their decisions.",
+      "option_d": "Residents gain the right to make national laws through the district assembly.",
+      "answer_index": 0,
+      "explanation": "Local decision-making can bring residents’ knowledge and priorities into development decisions. It does not guarantee funding or abolish accountability or national law-making procedures."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=72"
+    ]
+  },
+  {
+    "id": 36944738,
+    "before": "f6908f36530660e8cf3bc45a6b4489421e6f05a71b606253a1c74a92f23e9722",
+    "after": "3c1e868727845ed24f67b377725bf886c3cb81d5f0c08214e5eafee821872018",
+    "set": {
+      "topic": "Consumer Rights and Protection",
+      "strand": "Consumer Rights and Protection",
+      "sub_topic": "Using evidence to raise a consumer complaint",
+      "difficulty": "Medium",
+      "question": "A buyer notices a fault shortly after purchasing a household item. Which action most directly helps the seller investigate the complaint?",
+      "option_a": "Discard the receipt and wait for the fault to worsen.",
+      "option_b": "Bring proof of purchase and describe the fault to the seller.",
+      "option_c": "Ask people who never saw the item to guess what happened.",
+      "option_d": "Report a different item and leave the original fault unexplained.",
+      "answer_index": 1,
+      "explanation": "Proof of purchase links the product to the transaction, and a clear account helps the seller investigate the fault. This does not assume that a particular remedy is automatic."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=48"
+    ]
+  },
+  {
+    "id": 36944739,
+    "before": "9bacc085fa2d0c9137dde9b5710c319e456f69f322c751a924aafc0ec7a6ca3e",
+    "after": "23b52ac6a8410c7b35395f5d3b99ee9a307bec3ec55959309437138d4a3451e6",
+    "set": {
+      "topic": "Indigenous Technologies",
+      "strand": "Indigenous Technologies",
+      "sub_topic": "Metalworking and agricultural tools",
+      "difficulty": "Medium",
+      "question": "An early community develops the ability to shape iron into durable hoe blades. Which change does that technology most directly make possible?",
+      "option_a": "Moving crops to a different climate without travelling",
+      "option_b": "Measuring rainfall without an instrument",
+      "option_c": "Making tools for preparing land",
+      "option_d": "Making soil fertile without applying any other method",
+      "answer_index": 2,
+      "explanation": "Shaping iron into hoe blades produces implements for working the soil. It does not change rainfall, climate or soil fertility by itself."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=34"
+    ]
+  },
+  {
+    "id": 36944755,
+    "before": "fc314693ccfe3ee59f062e52a80ef2332e0cbb608edd8d894816145adce55fec",
+    "after": "379b4007b6738e71b4ada23e0c8c522e385d3b10dc8e48ab62005d7535b6d899",
+    "set": {
+      "topic": "Environmental Literacy and Sustainability",
+      "strand": "Environmental Literacy and Sustainability",
+      "sub_topic": "Protecting water bodies from human impacts",
+      "difficulty": "Medium",
+      "question": "A community notices that disturbed soil from the edge of a stream is washed into the water whenever it rains. Which action most directly reduces this impact?",
+      "option_a": "Maintain a strip of vegetation between the disturbed ground and the stream.",
+      "option_b": "Remove all plants from the streambank.",
+      "option_c": "Push more loose soil onto the edge each week.",
+      "option_d": "Move loose soil closer to the water immediately before rain.",
+      "answer_index": 0,
+      "explanation": "A vegetated buffer slows surface runoff and traps some sediment before it reaches the stream. Adding loose soil or removing plant cover makes it easier for soil to wash into the water."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=58"
+    ]
+  },
+  {
+    "id": 36944766,
+    "before": "80221077283182b552e9bef9d8e39a9696b8fbc95e648f8dee2ae4db8c5f68bc",
+    "after": "8c72012404634da3740dec8a6f1bcd5279db14ff560c187ffbdf3648b2e4c1bd",
+    "set": {
+      "topic": "Media and Society",
+      "strand": "Media and Society",
+      "sub_topic": "Media and public accountability",
+      "difficulty": "Medium",
+      "question": "A radio station compares public records about a community project with observations on site and asks officials to explain a discrepancy. Which democratic role is the station carrying out?",
+      "option_a": "Organising the purchase of materials for the project",
+      "option_b": "Scrutinising public decisions and supporting accountability",
+      "option_c": "Deciding the court case against an official",
+      "option_d": "Approving the government budget on behalf of Parliament",
+      "answer_index": 1,
+      "explanation": "Checking records and asking officials to explain discrepancies makes public decisions easier to scrutinise. The station is not exercising legislative, executive or judicial powers."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=106"
+    ]
   }
 ]

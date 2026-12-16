@@ -288,3 +288,11 @@ payloads remained bit-for-bit unchanged at the learner view across the replay.
 This editorial draft does not update the shipped question catalogue. A rehearsal
 kept all 53 class-and-subject selections, but topic-specific breadth still needs
 attention. Do not apply this full editorial patch to production as a release.
+
+A topic-coverage review adds 103 new exact corrections and reconciles
+seven existing draft IDs, one of which already matched the final digest. This
+brings the editorial draft to 2,080 distinct IDs. All applied and
+replayed idempotently in the 7,890-question disposable projection and then
+rolled back cleanly. The separately verified private view contained
+1,155 exact payloads before and after the rehearsal. This change does
+not replace the shipped catalogue or deploy any questions.

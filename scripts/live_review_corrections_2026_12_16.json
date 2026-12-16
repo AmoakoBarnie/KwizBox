@@ -2362,18 +2362,26 @@
   {
     "id": 36944749,
     "before": "532053a79dd244938f1383cc3fa7e7903b2ff0767811556db054ddbc05db0c38",
-    "after": "0564040f32284415008ec09bb81b71649ea1504ec2d3d096e82a8b44b856fc4d",
-    "reason": [
-      "source-backed-rewrite"
-    ],
+    "after": "f815d8f659069cad5aa89dd0310ebba0da17d703f3b362b4aff7faa00014a18e",
     "set": {
-      "question": "Which freedom does Article 21(1)(c) of Ghana’s Constitution protect?",
-      "explanation": "Article 21(1)(c) protects freedom to practise any religion and to manifest that practice, subject to the Constitution.",
-      "option_a": "A right to compel others to adopt a religion.",
-      "option_b": "Freedom to practise a religion and manifest that practice.",
-      "option_c": "A requirement to belong to a state religion.",
-      "option_d": "A right to exclude people from public services because of their religion."
-    }
+      "topic": "Personal and National Identity",
+      "strand": "Personal and National Identity",
+      "sub_topic": "False identity and trust",
+      "difficulty": "Medium",
+      "question": "Someone applies for a youth programme using another person’s name and achievements. What is one direct risk of this false identity?",
+      "option_a": "Their own record becomes more accurate.",
+      "option_b": "Other applicants automatically become ineligible.",
+      "option_c": "The programme can no longer use application forms.",
+      "option_d": "The organisers may make a decision based on information that is not the applicant’s.",
+      "answer_index": 3,
+      "explanation": "Presenting someone else’s achievements as one’s own misleads decision-makers. They may assess the application on a false record instead of the applicant’s actual qualifications."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=54"
+    ]
   },
   {
     "id": 36944754,
@@ -2624,19 +2632,27 @@
   {
     "id": 36944956,
     "before": "7514359b3c98640944d984ad6f81657a3770473b4d280fa4853ad95f6cdbe18f",
-    "after": "4913e83d5737076e8643722d0b01a6a4dfeafe79cffb167cc171eb8422dd4447",
-    "reason": [
-      "source-backed-rewrite"
-    ],
+    "after": "46a7fda9053a33b584cacf4dc72223d4427a33788cbe41252b480bbbd028bc9a",
     "set": {
-      "question": "A Ghanaian exporter keeps a product’s price fixed at GH¢120. If the exchange rate changes from GH¢10 per US$1 to GH¢12 per US$1, what happens to its US dollar price?",
-      "answer_index": 2,
-      "explanation": "Divide GH¢120 by each exchange rate: 120 ÷ 10 is US$12, and 120 ÷ 12 is US$10. This result assumes the exporter keeps the cedi price fixed.",
-      "option_a": "It rises from US$10 to US$12.",
-      "option_b": "It stays at US$12.",
-      "option_c": "It falls from US$12 to US$10.",
-      "option_d": "It rises from US$12 to US$20."
-    }
+      "topic": "International Trade",
+      "strand": "International Trade",
+      "sub_topic": "Calculating the domestic cost of an import",
+      "difficulty": "Medium",
+      "question": "An importer must pay a supplier US$200. The exchange rate changes from GH₵10 to GH₵12 per US dollar before payment. With no fees and the dollar price unchanged, what happens to the cedi cost?",
+      "option_a": "It falls from GH₵2,400 to GH₵2,000.",
+      "option_b": "It stays at GH₵2,000.",
+      "option_c": "It rises by GH₵200.",
+      "option_d": "It rises by GH₵400.",
+      "answer_index": 3,
+      "explanation": "The cedi cost rises from 200 × 10 = GH₵2,000 to 200 × 12 = GH₵2,400. The difference is GH₵400. These are hypothetical exchange rates."
+    },
+    "reason": [
+      "humanities-topic-breadth-purpose-written"
+    ],
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=124",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/ECONOMICS-YEAR-3-LV-ONLINE.pdf#page=179"
+    ]
   },
   {
     "id": 36944984,
@@ -12038,12 +12054,19 @@
   {
     "id": 36948907,
     "before": "18fcc20f5a6ab4bf7d2ed483351873faae4463aa0510a229fbab2d8f780e4c57",
-    "after": "95cb9539b2ba596257a8d79f67bcda7faa424d539b5db1b5c8c607846141994e",
-    "reason": [
-      "verified-live-content-repair"
-    ],
+    "after": "0a27cd7001c9fa688c7d15835c12b819b26fcf4473daf85ad97f816dc1af0566",
     "set": {
+      "topic": "Fractions, Decimals and Percentages",
+      "sub_topic": "Converting decimals to percentages",
       "explanation": "Write 0.6 as 60/100. The fraction 60/100 is 60%."
-    }
+    },
+    "sources": [
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=152",
+      "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf#page=18"
+    ],
+    "reason": [
+      "math-exact-topic-coverage-metadata",
+      "precise-decimal-percent-conversion"
+    ]
   }
 ]
