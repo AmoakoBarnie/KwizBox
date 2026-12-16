@@ -80,7 +80,6 @@ function skin(source, fit, type, gender) {
   const drapeMotion = new Float32BufferAttribute(new Float32Array(points.count * 3), 3)
   drapeMotion.name = 'followThrough'
   geometry.morphAttributes.position.push(drapeMotion)
-  if (free) geometry.morphAttributes.position.push(free.relaxed)
   const joints = new Uint16BufferAttribute(new Uint16Array(points.count * 4), 4)
   const weights = new Float32BufferAttribute(new Float32Array(points.count * 4), 4)
   for (let i = 0; i < points.count; i++) {
@@ -149,11 +148,23 @@ function skin(source, fit, type, gender) {
       weights.setXYZW(i, body, (1 - body) * upper, (1 - body) * (1 - upper - shoe), (1 - body) * shoe)
     }
   }
+  // Bones 12 and 13 are the wrist and elbow helper. Each digit adds
+  // a three-joint chain, sharing the palm at its first ring.
+  free?.digits.forEach(({ start, weights: strip }, digit) => {
+    const first = 14 + digit * 3
+    strip.forEach((coordinate, k) => {
+      const i = free.base + start + k
+      const lower = Math.min(2, Math.floor(coordinate))
+      const blend = coordinate - lower
+      joints.setXYZW(i, lower ? first + lower - 1 : 12, first + lower, 0, 0)
+      weights.setXYZW(i, 1 - blend, blend, 0, 0)
+    })
+  })
   geometry.setAttribute('skinIndex', joints)
   geometry.setAttribute('skinWeight', weights)
   const skin = {
     geometry,
-    canWave: !!free,
+    digits: free?.digits,
     leftSole: soleProfile(geometry, fit.left, 4),
     rightSole: soleProfile(geometry, fit.right, 7),
   }
@@ -243,9 +254,41 @@ function makeLeg(mesh, fit, side, sole) {
   return { place, bendKnee, cap, shadow }
 }
 
+// Each actor owns the joint transforms. Only the bind data is shared.
+function rigFingers(wrist, digits, bones) {
+  const chains = digits.map(({ name, pivots }) => {
+    let parent = wrist
+    return pivots.map(([x, y, z], i) => {
+      const [px, py, pz] = pivots[i - 1] ?? [0, 0, 0]
+      parent = joint(parent, x - px, y - py, z - pz)
+      parent.name = name + (i + 1)
+      bones.push(parent)
+      return parent
+    })
+  })
+  return (wave, beat) => {
+    const [base, knuckle, end] = chains[0]
+    const tuck = 1 - smooth(wave, 0.07, 0.75)
+    base.rotation.set(-0.04 * tuck, -0.12 * tuck, -0.10 * tuck + 0.065 * wave * Math.sin(beat))
+    knuckle.rotation.z = -0.31 * tuck - 0.05 * wave * Math.cos(beat)
+    end.rotation.x = -0.30 * tuck - 0.065 * wave * (1 + Math.cos(beat - 0.4))
+    // The index opens first. The little finger folds first on return.
+    for (let i = 1; i < chains.length; i++) {
+      const { spread, bend } = digits[i]
+      const [root, middle, tip] = chains[i]
+      const open = smooth(wave, 0.08 + i * 0.042, 0.73 + i * 0.047)
+      const lag = beat - 0.28 * i
+      const flex = bend * (1 - open) + open * (0.13 + 0.035 * i - 0.12 * Math.sin(lag))
+      root.rotation.set(-0.28 * flex, 0, spread * (0.16 + open * (0.82 + 0.12 * Math.cos(lag))), 'ZXY')
+      middle.rotation.x = -0.46 * flex
+      tip.rotation.x = -0.26 * flex - 0.035 * open * Math.cos(lag)
+    }
+  }
+}
+
 export function createWalkRig(source, type, gender) {
   const fit = fits[type][gender]
-  const { geometry, leftSole, rightSole, canWave } = skin(source.geometry, fit, type, gender)
+  const { geometry, leftSole, rightSole, digits } = skin(source.geometry, fit, type, gender)
   const mesh = new SkinnedMesh(geometry, source.material)
   const torso = joint(mesh, fit.center, fit.hip, -0.08)
   const head = joint(mesh, 0, 3.62, 0)
@@ -253,14 +296,15 @@ export function createWalkRig(source, type, gender) {
   const arm = joint(mesh, -0.03, 3.12, -0.53)
   mesh.add(left.cap, right.cap)
   const forearm = joint(arm, armX - arm.position.x, elbowHeight - arm.position.y, armZ - arm.position.z)
-  const wrist = canWave && joint(forearm, 0, wristHeight - elbowHeight, 0)
-  const elbow = canWave && joint(arm, ...forearm.position.toArray())
+  const wrist = digits && joint(forearm, 0, wristHeight - elbowHeight, 0)
+  const elbow = digits && joint(arm, ...forearm.position.toArray())
   const shoulder = arm.position.clone().sub(torso.position)
   const raised = new Quaternion(), yaw = new Quaternion(), inverse = new Quaternion()
   const zAxis = new Vector3(0, 0, 1), yAxis = new Vector3(0, 1, 0)
-  mesh.updateMatrixWorld(true)
   const bones = [...mesh.children, forearm]
-  if (canWave) bones.push(wrist, elbow)
+  if (digits) bones.push(wrist, elbow)
+  const fingers = digits && rigFingers(wrist, digits, bones)
+  mesh.updateMatrixWorld(true)
   mesh.bind(new Skeleton(bones))
   mesh.frustumCulled = false
   function pose(frame, walk) {
@@ -297,11 +341,10 @@ export function createWalkRig(source, type, gender) {
     head.rotation.set((female ? -1 : 1) * 0.055 * smile,
       0.025 * swing + facing * look + (female ? 1 : -1) * 0.17 * glance,
       nod - 0.022 * Math.cos(phase * 2 - 0.35), 'YXZ')
-    if (!canWave) return
+    if (!fingers) return
     // Let the fingertips follow the wrist with a short delay.
     const beat = 6.55 * (frame.time - 1.36)
-    const open = 0.94 + 0.06 * Math.sin(beat - 0.62)
-    mesh.morphTargetInfluences[3] = 1 - open * smooth(wave, 0.08, 0.83)
+    fingers(wave, beat)
     arm.position.copy(shoulder).applyQuaternion(torso.quaternion).add(torso.position)
     const rock = Math.sin(beat)
     // Keep the forearm close during the lift and return on narrow screens.
@@ -310,12 +353,15 @@ export function createWalkRig(source, type, gender) {
     // Raise the elbow first, then oscillate the open hand about its
     // own wrist. Preserve the palm's direction through both sweeps.
     forearm.rotation.set(0.045, 0, 0.23)
-    raised.setFromAxisAngle(zAxis, Math.PI - 0.48 + 0.09 * rock)
-    raised.premultiply(yaw.setFromAxisAngle(yAxis, -frame.body.yaw - torso.rotation.y - 0.1))
+    raised.setFromAxisAngle(zAxis, Math.PI - 0.39 + 0.12 * rock)
+    raised.premultiply(yaw.setFromAxisAngle(yAxis, -frame.body.yaw - torso.rotation.y - 0.08 + 0.11 * Math.cos(beat - 0.3)))
     raised.premultiply(inverse.copy(arm.quaternion).invert())
     forearm.quaternion.slerp(raised, wave)
     elbow.quaternion.identity().slerp(forearm.quaternion, 0.5)
-    wrist.rotation.set(-0.10 * wave, 0.07 * wave, (0.32 + 0.29 * rock) * wave)
+    // Forearm rotation turns the palm. The wrist flexes and sweeps
+    // sideways, lagging the elbow slightly at each change of direction.
+    wrist.rotation.set((-0.075 + 0.10 * Math.cos(beat)) * wave, 0,
+      (0.18 + 0.27 * Math.sin(beat - 0.17)) * wave)
     arm.quaternion.premultiply(torso.quaternion)
   }
   return { mesh, pose }
