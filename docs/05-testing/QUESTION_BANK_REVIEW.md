@@ -377,3 +377,10 @@ This additive 60-question candidate brings the bank to 1,469 and preserves the
 ICT now have 24 distinct items each. Six same-year Government mappings are
 bound to their historical source identities; the raw database is not moved or
 patched. The reviewed editorial-only manifest now records 2,334 draft edits.
+
+
+New reviewed questions are available for ordinary practice and friend games
+on release. The day’s scored daily quiz does not change halfway through the
+UTC day: the 60 additions join the daily pool on 2026-12-17 UTC. Withdrawal of
+invalid items is still immediate. Existing attempts and offline packs retain
+their original reviewed contents.
