@@ -32998,5 +32998,43 @@
     "reason": [
       "exact-second-pass-reviewed-payload"
     ]
+  },
+  {
+    "id": 36944682,
+    "before": "5f6bc3acf031f94e8b652a48e35c08fadca6d581d58f09e84075d52c13e36d0a",
+    "after": "6b4f56dcc513267deee2ea823ca903e9e5de3504ee1f1efb3aaf5bf358429c15",
+    "set": {
+      "sub_topic": "Present perfect: a result that still matters",
+      "difficulty": "Medium",
+      "question": "Which completion uses the present perfect to explain why Esi cannot enter now: “Esi ___ her key, so she cannot open the door”?",
+      "option_a": "has lost",
+      "option_b": "had lost",
+      "option_c": "will lose",
+      "option_d": "is losing",
+      "explanation": "“Has lost” uses “has” and the past participle “lost”. It presents an earlier loss with a result that matters now."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944687,
+    "before": "e2f465cdbf9f8db20d89eb28127e33c336c7249fe15e925b374b5b5dc7eff58a",
+    "after": "f7ee8601e6aab5ee60dc9fe75ac4f1294b707ad6aec0e0906631ff820d66a17c",
+    "set": {
+      "strand": "Grammar",
+      "sub_topic": "Punctuation: a question reported in a statement",
+      "difficulty": "Medium",
+      "question": "Which sentence is correctly punctuated as a statement reporting a question?",
+      "option_a": "Kojo asked whether the bus had left?",
+      "option_b": "Kojo asked whether the bus had left.",
+      "option_c": "Kojo asked whether, the bus had left.",
+      "option_d": "Kojo asked whether the bus had left!",
+      "answer_index": 1,
+      "explanation": "The whole sentence reports a question but is itself a statement. A full stop ends it; the embedded question does not need a question mark."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
   }
 ]
