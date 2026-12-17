@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFile } from 'node:fs/promises'
-import { Vector3, MeshBasicMaterial } from 'three'
+import { Box3, Ray, Vector3, MeshBasicMaterial } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { advance, makeTrack } from '../src/walkMotion.js'
@@ -534,3 +534,69 @@ for (const type of ['youth', 'shs']) {
     })
   }
 }
+
+test('fingers and thumb web stay clear of one another as the hand closes', async () => {
+  const { mesh, pose } = createWalkRig(await loadModel('youth_female'), 'youth', 'female', true)
+  const track = makeTrack(378, 220, 0.88, 1)
+  const { shape } = waveHand()
+  const start = mesh.geometry.attributes.position.count - shape.attributes.position.count
+  const vertices = Array.from({ length: shape.attributes.position.count }, () => new Vector3())
+  const triangles = []
+  for (let i = 0; i < shape.index.count; i += 3) {
+    const ids = Array.from(shape.index.array.subarray(i, i + 3))
+    if (ids.every(id => shape.attributes.position.getY(id) > wristHeight)) continue
+    triangles.push({ points: ids.map(id => vertices[id]), bounds: new Box3() })
+  }
+  const ray = new Ray(), hit = new Vector3()
+  function pierces(edges, face) {
+    for (let i = 0; i < 3; i++) {
+      const a = edges[i], b = edges[(i + 1) % 3]
+      if (face.includes(a) || face.includes(b)) continue
+      ray.origin.copy(a)
+      ray.direction.subVectors(b, a).normalize()
+      if (ray.intersectTriangle(...face, false, hit) && a.distanceTo(hit) < a.distanceTo(b) - 1e-7) return true
+    }
+    return false
+  }
+  for (let step = 0; step <= 12; step++) {
+    const time = 10 + step / 6, tap = step / 12
+    pose({ time, track, body: track.at(time), lead: -1, attention: { tap } })
+    mesh.updateMatrixWorld(true)
+    vertices.forEach((v, i) => mesh.getVertexPosition(start + i, v))
+    // Cull disjoint boxes before checking the actual edges of each face.
+    for (const f of triangles) f.bounds.setFromPoints(f.points)
+    triangles.sort((a, b) => a.bounds.min.x - b.bounds.min.x)
+    for (let i = 0; i < triangles.length; i++) {
+      const a = triangles[i]
+      for (let j = i + 1; j < triangles.length; j++) {
+        const b = triangles[j]
+        if (b.bounds.min.x > a.bounds.max.x) break
+        if (!a.bounds.intersectsBox(b.bounds)) continue
+        assert.ok(!pierces(a.points, b.points) && !pierces(b.points, a.points), 'hand folds through itself at ' + tap)
+      }
+    }
+  }
+})
+
+test('hand contours keep the original wrist scale and tint only the free arm', async () => {
+  const source = await loadModel('youth_female')
+  const { mesh, dispose } = createWalkRig(source, 'youth', 'female', true)
+  const { position, color } = mesh.geometry.attributes
+  const base = position.count - waveHand().tones.length
+  // The original grip's wrist is about 0.175 units across in model space.
+  const wrist = []
+  for (let i = base; i < position.count; i++) {
+    if (Math.abs(position.getY(i) - wristHeight) < 1e-5) wrist.push(position.getX(i))
+  }
+  const width = Math.max(...wrist) - Math.min(...wrist)
+  assert.ok(width > 0.166 && width < 0.185)
+  assert.ok(color.array.subarray(0, 3 * base).every(x => x === 1))
+  assert.ok(color.array.subarray(3 * base).some(x => x > 1.2))
+  assert.ok(color.array.every(x => x > 0 && x < 2))
+  assert.ok(mesh.material.vertexColors)
+  assert.equal(source.material.vertexColors, false)
+  let disposed = false
+  mesh.material.addEventListener('dispose', () => { disposed = true })
+  dispose()
+  assert.ok(disposed)
+})

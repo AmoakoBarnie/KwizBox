@@ -102,7 +102,7 @@ export default function Mascot3D({ type, gender, size, state, walk, still, fill 
   const clip = resolveClipName(model.animations.map(a => a.name), wanted)
 
   useLayoutEffect(() => {
-    if (actor.rig) return () => actor.rig.mesh.skeleton.dispose()
+    if (actor.rig) return actor.rig.dispose
     const animation = THREE.AnimationClip.findByName(model.animations, clip)
     if (!animation) return
     const action = actor.mixer.clipAction(animation).reset().play()
