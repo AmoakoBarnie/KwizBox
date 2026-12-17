@@ -33688,5 +33688,304 @@
     "reason": [
       "exact-second-pass-reviewed-payload"
     ]
+  },
+  {
+    "id": 36944315,
+    "before": "0ce6ab37d554df3753a3aded60b9830c8320f0b964254f352aae1bc8064e8f8c",
+    "after": "be2116e77977765d0d93a628e3c5feb577f6731db366aec13db8273c6dbc91a9",
+    "set": {
+      "strand": "Algebraic Reasoning",
+      "sub_topic": "Moving variable terms across both sides of a linear equation",
+      "explanation": "Subtract 2x and then 3 from both sides: 2x = 8. Dividing by 2 gives x = 4."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944166,
+    "before": "9957e57f5d5d0040bf34a3c323bdef1d470429139ed2ce7ef3de7f39c389e555",
+    "after": "ae4e75bc9c912cef72fdfc158c3dfda7c58d88b37acef75ea2484062beb443f9",
+    "set": {
+      "strand": "Algebraic Reasoning",
+      "sub_topic": "Factoring a difference of two squared binomials",
+      "difficulty": "Medium",
+      "question": "Which expression is the factorization of (x + 1)² − (x − 2)²?",
+      "option_a": "3(2x + 3)",
+      "option_b": "(2x − 1)²",
+      "option_c": "3(2x − 1)",
+      "option_d": "(2x − 1)(2x − 3)",
+      "explanation": "Subtracting the two binomials gives (x + 1) − (x − 2) = 3. Adding them gives 2x − 1. Multiply these using A² − B² = (A − B)(A + B)."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944318,
+    "before": "49a43a5c5cc69987c6711262b1c6d33b529b4e84f949c371b20b8e36b1c017b3",
+    "after": "0586ae4030233e48eaa9298c37ec5bc35a38a4d53b29cc5df7505a874c13100d",
+    "set": {
+      "strand": "Algebraic Reasoning",
+      "sub_topic": "Simplifying an algebraic fraction while preserving its domain",
+      "difficulty": "Hard",
+      "question": "Which simplification keeps exactly the same values and domain as (x² − 9)/(x − 3)?",
+      "option_a": "x + 3 for all real x",
+      "option_b": "x − 3, with x ≠ 3",
+      "option_c": "x + 3, with x ≠ 3",
+      "option_d": "x + 3, with x ≠ −3",
+      "explanation": "Factor the numerator as (x − 3)(x + 3). Cancel x − 3 only where it is nonzero. The result is x + 3 with x ≠ 3, since the original denominator vanishes at 3."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944207,
+    "before": "ebf9098b9e27375aede501ebcde90abce2ff4db24eb03bcd9003c6546e000269",
+    "after": "217a3a697b459ea7dbc08881c9f34ffd6dc989ec2aed87442c8ea2e9892f57b8",
+    "set": {
+      "topic": "Number and Numeration Systems",
+      "strand": "Numbers for Everyday Life",
+      "sub_topic": "Counting exactly one membership in three sets",
+      "difficulty": "Hard",
+      "question": "In a survey, clubs A, B and C have 12, 11 and 10 learners. The pairwise overlaps A and B, A and C, and B and C are 4, 3 and 3, respectively. Two learners belong to all three and are counted in each pairwise overlap. How many learners belong to exactly one club?",
+      "option_a": "25",
+      "option_b": "19",
+      "option_c": "23",
+      "option_d": "13",
+      "explanation": "Subtract the two pairwise overlaps from each club, then add back the triple overlap once because it was subtracted twice. The counts in A only, B only and C only are 7, 6 and 6. Add them to get 19."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944208,
+    "before": "993890033ff01e9b8ca581c868ee7f1beccd8eaebd59ccdf39114f17f7334595",
+    "after": "3a42f8e97f2f66f8f5b5c15610cf7d294dc7cab63fe4f638c9d4efc084777790",
+    "set": {
+      "topic": "Number and Numeration Systems",
+      "strand": "Numbers for Everyday Life",
+      "sub_topic": "Applying De Morgan’s law to complements of sets",
+      "question": "Let U be all learners in a class, F those who play football, and V those who play volleyball. Which set describes learners who play neither sport? A prime mark (′) means complement in U.",
+      "option_a": "F′ ∪ V′",
+      "option_b": "F′ ∩ V′",
+      "option_c": "F ∩ V",
+      "option_d": "F ∪ V",
+      "explanation": "A learner must be outside F and outside V. That is F′ ∩ V′, also written (F ∪ V)′."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944330,
+    "before": "357765fdacca9fa5812bc2733fb71b54e9f24236ff20af27e0783249c08d7d1c",
+    "after": "7a6c17dc73d8ffbe1a8d73d9fec98b8cc2182b17a5d0cf2265eea2eb744197e9",
+    "set": {
+      "topic": "Number and Numeration Systems",
+      "strand": "Numbers for Everyday Life",
+      "sub_topic": "Using a counterexample for closure under subtraction",
+      "question": "Which example shows that the positive integers are not closed under subtraction?",
+      "option_a": "5 − 2 = 3",
+      "option_b": "2 − 5 = −3",
+      "option_c": "8 − 3 = 5",
+      "option_d": "9 − 2 = 7",
+      "explanation": "Closure would mean that subtracting any two positive integers always gives another positive integer. The result −3 in 2 − 5 is not positive, so one counterexample disproves closure."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944331,
+    "before": "c9256a657149c03fc53e0e00be8b1ebf7839302a0ccdae99b0e8514de9cebd41",
+    "after": "6e7c0af926fcf31aee8457b2f39e5d80ffd68be87372dcfaf842dcbd57f7809b",
+    "set": {
+      "topic": "Number and Numeration Systems",
+      "strand": "Numbers for Everyday Life",
+      "sub_topic": "Connecting a recurring decimal to its exact fraction",
+      "question": "Which common fraction equals the recurring decimal 0.272727… in which 27 repeats forever?",
+      "option_a": "3/11",
+      "option_b": "27/100",
+      "option_c": "27/90",
+      "option_d": "27/11",
+      "explanation": "Let x = 0.272727…. Then 100x = 27.272727…. Subtract the first equation from the second to get 99x = 27, so x = 27/99 = 3/11."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944204,
+    "before": "98b641ca5a8bce018ef05470993de0ae2ad772b753a0cf697ae78554a61730dd",
+    "after": "4cdcb1ea806f0cd8151b9f41ae68ecbfd52c5bf2b42da7031cd3b2e1ccdd4c4e",
+    "set": {
+      "strand": "Algebraic Reasoning",
+      "sub_topic": "Distinguishing a function from a nonfunction using paired inputs",
+      "difficulty": "Medium",
+      "question": "Which relation is not a function from its given inputs to its outputs?",
+      "option_a": "{(1, 2), (2, 2), (3, 2)}",
+      "option_b": "{(1, 2), (1, 4), (2, 5)}",
+      "option_c": "{(1, 2), (2, 4), (3, 6)}",
+      "option_d": "{(1, 3), (2, 3), (3, 1)}",
+      "explanation": "A function assigns each input exactly one output. In the first relation, input 1 has outputs 2 and 4, which is not allowed. Different inputs may share an output."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944206,
+    "before": "dfb857208bdcef44b03ce4ec09313cf4bf1509c9ea2f89f163550f207169ccb6",
+    "after": "8fbe73c3243428097510b332fb8a69a11a77dbe9e6829128d00a0fa0dd1546be",
+    "set": {
+      "strand": "Algebraic Reasoning",
+      "sub_topic": "Interpreting the vertical intercept of a cost model",
+      "difficulty": "Easy",
+      "question": "A printing shop models its price as y = 2x + 12 cedis for x pages, with the same start-up fee for every job. What does the 12 represent?",
+      "option_a": "The GH₵12 cost per page",
+      "option_b": "The GH₵12 start-up fee",
+      "option_c": "Twelve pages included free",
+      "option_d": "The maximum cost of any job",
+      "explanation": "The term 2x is the charge for the pages. The 12 is added regardless of how many pages are printed, so it is the fixed start-up fee, or vertical intercept."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944326,
+    "before": "6ea946bbacf8791bd32eb473fc615b5b89f62e82de947eb6426e35fe95488673",
+    "after": "af92c2fbcbfa8c290bfc5d05719eb76c247c2b7835dcf9c26f313a9e411b94f7",
+    "set": {
+      "topic": "Algebra",
+      "strand": "Algebraic Reasoning",
+      "sub_topic": "Finding the midpoint of a segment by averaging coordinates",
+      "difficulty": "Medium",
+      "question": "What is the midpoint of the line segment from (−3, 4) to (7, −2)?",
+      "option_a": "(4, 2)",
+      "option_b": "(5, −3)",
+      "option_c": "(2, 1)",
+      "option_d": "(−2, −1)",
+      "explanation": "Average the coordinates separately: (−3 + 7)/2 = 2 and (4 − 2)/2 = 1. The midpoint is (2, 1)."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944327,
+    "before": "346b5ca77160688bcaf7bc09e41950888c3414fe488ff80a1d2d4e79d1556f23",
+    "after": "1dabf0bdc48d78eb190b3adfdf56e69431d5f67380b5556f076af1f3a22dd10a",
+    "set": {
+      "strand": "Geometry Around Us",
+      "sub_topic": "Area of a rhombus from its two diagonals",
+      "question": "A rhombus-shaped garden has diagonals of 12 m and 7 m. What is its area?",
+      "option_a": "84 m²",
+      "option_b": "42 m²",
+      "option_c": "19 m²",
+      "option_d": "38 m²",
+      "explanation": "The area of a rhombus is half the product of its diagonals. So its area is ½ × 12 × 7 = 42 m²."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944212,
+    "before": "4ef9bdde189d19ef63df98eb581d918741c75e3a838aa2cd38c8d2f77bc7761a",
+    "after": "d63aeb09bec90e2feb52fc0695e2c49dc264b18a51425cccbc21a2f06672146f",
+    "set": {
+      "strand": "Making Sense of and Using Data",
+      "sub_topic": "Estimating a grouped mean using class midpoints",
+      "difficulty": "Hard",
+      "question": "Waiting times are grouped into 0–under 10 min (2 people), 10–under 20 min (3 people) and 20–under 30 min (5 people). Using class midpoints, what is the estimated mean?",
+      "option_a": "15 min",
+      "option_b": "18 min",
+      "option_c": "13 min",
+      "option_d": "20 min",
+      "explanation": "The class midpoints are 5, 15 and 25. Multiply each by its frequency and divide the sum by the number of people: (5×2 + 15×3 + 25×5)/10 = 18 minutes."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944213,
+    "before": "e1d31275dc6c3f5eea1d7d4c89d2821bcd73bb844c1159449b42b3608bc52d64",
+    "after": "dd6cce292b6999ceec675705ec13ec904db05ad6dd5bd1ff004e876d00251675",
+    "set": {
+      "strand": "Making Sense of and Using Data",
+      "sub_topic": "Estimating a grouped median by cumulative frequency and interpolation",
+      "difficulty": "Hard",
+      "question": "A grouped table gives reading times from 0–under 12 min (4 learners), 12–under 24 min (12 learners) and 24–under 36 min (8 learners). Assuming even spread within the median class, what is the estimated median?",
+      "option_a": "18 min",
+      "option_b": "20 min",
+      "option_c": "24 min",
+      "option_d": "12 min",
+      "explanation": "The halfway position is 24 ÷ 2 = 12. Four learners are before the 12–under 24 class, so go 8 of the 12 places into that class: 12 + (8/12) × 12 = 20 minutes."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944328,
+    "before": "dcf290954b76f16bcee2b49297ad39a25fb705e54e2e286e9d2ac41120587473",
+    "after": "db1c002bdbc5b172ae3b8d91556f9636a2f2df36ad7b8b03cf8665ed203aa60c",
+    "set": {
+      "strand": "Making Sense of and Using Data",
+      "sub_topic": "Estimating the mode of equal-width grouped data",
+      "difficulty": "Hard",
+      "question": "A grouped table gives masses in kg: 30–under 38 has frequency 3, 38–under 46 has frequency 8, and 46–under 54 has frequency 5. Use the standard grouped-data mode formula. What is the estimated mode?",
+      "option_a": "42 kg",
+      "option_b": "43 kg",
+      "option_c": "46 kg",
+      "option_d": "39 kg",
+      "explanation": "The modal class is 38–under 46, of width 8. The frequency differences from its neighbours are 8 − 3 = 5 and 8 − 5 = 3. The grouped estimate is 38 + 8 × 5/(5+3) = 43 kg."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944329,
+    "before": "375a6340d93f480cb07c86ac92f82015d135bfb5978fd031354729c6b4be343e",
+    "after": "957eaf4b795339c2229819a0348efbe29975b2419dc7aad1fa449e0af703e2bb",
+    "set": {
+      "strand": "Making Sense of and Using Data",
+      "sub_topic": "Distinguishing categorical ordinal data from nominal and numerical types",
+      "question": "A survey records satisfaction as “dissatisfied,” “neutral” or “satisfied.” How should these responses be classified?",
+      "option_a": "Nominal categorical",
+      "option_b": "Discrete numerical",
+      "option_c": "Ordinal categorical",
+      "option_d": "Continuous numerical",
+      "explanation": "The labels are categories with a natural order from dissatisfied to satisfied. Ordered categories are ordinal, even though their differences are not numerical measurements."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944557,
+    "before": "2e0ec18632f97c8bd1a6c7f7e79a6cacba8bc1b6fbdea860e29ea8c9845261da",
+    "after": "9c0eb1c573ac93e9eca1dd7ae5049f3ccab55f3c79c1b51970839c665056c814",
+    "set": {
+      "topic": "Probability",
+      "strand": "Making Sense of and Using Data",
+      "sub_topic": "Using complement to find at least one success in independent trials",
+      "difficulty": "Hard",
+      "question": "Two independent garden timers have probabilities 1/4 and 1/3 of starting correctly. What is the probability at least one starts correctly?",
+      "option_a": "1/2",
+      "option_b": "7/12",
+      "option_c": "1/12",
+      "option_d": "11/12",
+      "explanation": "Both fail with probability (3/4)(2/3) = 1/2. The complement, at least one works, therefore has probability 1 − 1/2 = 1/2."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
   }
 ]
