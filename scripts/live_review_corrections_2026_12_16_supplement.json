@@ -32631,5 +32631,372 @@
     "reason": [
       "exact-second-pass-reviewed-payload"
     ]
+  },
+  {
+    "id": 233,
+    "before": "17ebc58e23c4931b245e71ac78d6101300c416df8a9a19690e5fd688b6c80324",
+    "after": "e8e2faa6bd8186b81ce6727f5ad255ed5ea76488d9c267eebd2f7c2afedc8005",
+    "set": {
+      "topic": "Desktop",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Changing the Desktop Background",
+      "difficulty": "Easy",
+      "question": "A pupil wants a class drawing to appear behind the icons on the Windows desktop. Which setting should they change?",
+      "option_a": "Text alignment",
+      "option_b": "Desktop background",
+      "option_c": "Speaker volume",
+      "option_d": "Date and time",
+      "answer_index": 1,
+      "explanation": "The desktop background is the picture or colour behind the desktop icons. Changing it does not move the icons or change sound."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 447,
+    "before": "a00d85c918b75e9f95c8bc8c8789a94bb358a2ff37b306046c608335c8d3ad9c",
+    "after": "d4f4c0296b454de035aed011589eeab00c01d73fe4a7d366f34faba1ae95b268",
+    "set": {
+      "topic": "File Management",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Renaming an Existing Folder",
+      "difficulty": "Medium",
+      "question": "A learner has saved drawings in a folder called New Folder. Which action changes that folder’s name to Art without moving its contents?",
+      "option_a": "Create an empty folder called Art and leave the old folder as it is",
+      "option_b": "Open one drawing and rename only the drawing",
+      "option_c": "Rename New Folder to Art",
+      "option_d": "Delete New Folder",
+      "answer_index": 2,
+      "explanation": "Rename changes the name of the existing folder. Its drawings stay inside it; no new folder or file move is needed."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 572,
+    "before": "981bb8c03513e8683f7fc5f3eac100e211b1864e65418ac33ecf9d2c7542071e",
+    "after": "efb411e19691e6b2e442134e886b156e1bc63fe4a9519171384a7ce47f57b94e",
+    "set": {
+      "topic": "Data Collection",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Using a Checklist",
+      "difficulty": "Medium",
+      "question": "A class needs to record whether each classroom window is open or closed. Which tool makes it easiest to mark one answer for every window?",
+      "option_a": "A checklist listing each window with Open and Closed boxes",
+      "option_b": "A drawing of one window with no labels",
+      "option_c": "An alphabet list with no locations",
+      "option_d": "A blank presentation slide that no one records on",
+      "answer_index": 0,
+      "explanation": "A checklist gives the learners a place to record an observation for each window. The other options do not record a separate result for every window."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 15945616,
+    "before": "06dca05b0eb1cde07e0ed2751c4f66e9dda2f6f2270c0cec0ac78815e6c90d45",
+    "after": "82cab0a3db9dea68456c00ba1aae89c0964e2f070f9aa2ad92c21f46db172be1",
+    "set": {
+      "topic": "Technology in the Community",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Energy-Efficient Lighting",
+      "question": "The school is choosing a new bulb that gives the same amount of light as the old one. Which choice uses less electricity for the same hours of lighting?",
+      "option_a": "A bulb that uses more watts",
+      "option_b": "A bulb that uses the same number of watts",
+      "option_c": "Any bulb with a different colour",
+      "option_d": "A bulb that uses fewer watts",
+      "answer_index": 3,
+      "explanation": "With the same light output and operating time, a bulb that draws fewer watts uses less electrical energy."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 16396605,
+    "before": "c167a4bd602ccdefa3db4cf7cdd2c5a25569e2147675e44f2e22c1d31ca65142",
+    "after": "c92ed709f4c8d255f0ce809b3a8b78716a02cfea30c8dec5d9a93333130ce4d8",
+    "set": {
+      "topic": "Presentations",
+      "strand": "Presentation",
+      "sub_topic": "Adding a New Slide",
+      "difficulty": "Easy",
+      "question": "A pupil wants to add another slide to the presentation that is already open in PowerPoint. Which Home tab command should they choose?",
+      "option_a": "New Slide",
+      "option_b": "Delete Slide",
+      "option_c": "Font Size",
+      "option_d": "Replace",
+      "explanation": "New Slide adds a slide to the open presentation. The other commands remove a slide or change something already present."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 16950534,
+    "before": "c6218c13835afd1239e26ea371a7708f040bbcf8c90ee80ebd8dfb9cce67f2cd",
+    "after": "c4ba44ce9f2473ce36ed9c23c080ffe6e6b8ea8abe0d72d1389b6d9ef491c973",
+    "set": {
+      "topic": "Word Processing",
+      "strand": "Word Processing",
+      "sub_topic": "Centred Paragraph Alignment",
+      "difficulty": "Easy",
+      "question": "A learner wants a heading to sit halfway between the two side margins in a Word document. Which alignment should they choose?",
+      "option_a": "Align Left",
+      "option_b": "Align Right",
+      "option_c": "Centre",
+      "option_d": "Justify",
+      "answer_index": 2,
+      "explanation": "Centre alignment positions the heading between the two side margins. Left, right and justified alignment place or spread the text differently."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 262,
+    "before": "c23bebb1d8fc59e47d0af908f4383cb84207dae482a5d1617e51e67f3f542d27",
+    "after": "fa154fe6a1271c21bbdb8efd20b121da57e5ee31414b6e97ef316e76135cc27c",
+    "set": {
+      "topic": "Desktop and File Management",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Desktop Shortcuts",
+      "question": "A learner wants to open a program from the desktop without moving the installed program there. What should they add to the desktop?",
+      "option_a": "An empty folder with the program’s name",
+      "option_b": "A shortcut to the program",
+      "option_c": "A screenshot of the program",
+      "option_d": "A printed list of its menus",
+      "explanation": "A shortcut points to the program and can open it. It does not require moving or copying the installed program itself."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 263,
+    "before": "cc5008b45914ee4ef6106390d36e8bc65e1abbe51b2f147251e5dbc0230b2fcc",
+    "after": "e35dd967cf2931510f2ffa2c11b1b74e7b9b16a60f8dfc240884ca26ae87d239",
+    "set": {
+      "topic": "Data and Information",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Secondary Sources",
+      "question": "A pupil studies last year’s school fair. Which source is secondary because its author summarized other people’s accounts later?",
+      "option_a": "A diary written by a pupil at the fair",
+      "option_b": "A photo taken at the fair",
+      "option_c": "An interview with someone who saw the fair happen",
+      "option_d": "An article written later using other people’s accounts",
+      "answer_index": 3,
+      "explanation": "The later article retells evidence gathered by other people. The diary, photo and witness interview give firsthand evidence of the event."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 430,
+    "before": "9d03a07bad3378d2927ae3be18f50b5b86bb030d69fab607dc16aa72f1814978",
+    "after": "798ef7c5672cfc73fe46959c590bebf46feaad0c1fa3098a26e12354cf51c99b",
+    "set": {
+      "topic": "Data and Information",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Whole-Number Data",
+      "difficulty": "Medium",
+      "question": "A classroom record stores the exact number of desks in each room. Which type is suitable for values such as 18, 20 and 23?",
+      "option_a": "Integer",
+      "option_b": "Photograph",
+      "option_c": "Audio clip",
+      "option_d": "Fractional measurement with a decimal part",
+      "answer_index": 0,
+      "explanation": "An integer stores a whole number. A count of desks does not need a fractional part, picture or audio recording."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 541,
+    "before": "da1ce76556ef8dec0be7449d996b4380782887b31cd7364a480317f1f2d5016f",
+    "after": "f5db49806b7743e84001d2e2bdb7731579dd8a4ea4d93f62712d5d3c08b282a6",
+    "set": {
+      "topic": "Word Processing",
+      "strand": "Word Processing",
+      "sub_topic": "Inserting Pictures",
+      "difficulty": "Easy",
+      "question": "A Word report is open. Which tab should a learner use to place a saved photograph into the report?",
+      "option_a": "Review",
+      "option_b": "View",
+      "option_c": "Insert",
+      "option_d": "Help",
+      "explanation": "The Insert tab provides the Pictures command. It adds an image to the open report."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 577,
+    "before": "62f8ce6e7a163e44d9843c6a1c4b27009f8c976996321ccd6a30dba444b5e1f9",
+    "after": "6c53fa81d890966053247877897e6367ff4d45d67a04259b6584edde5809ada9",
+    "set": {
+      "topic": "Web Browsers",
+      "strand": "Internet and Social Media",
+      "sub_topic": "Bookmarks and Favourites",
+      "difficulty": "Medium",
+      "question": "A teacher wants pupils to keep a link to the school calendar so they can find it again next week. Which browser feature saves that link?",
+      "option_a": "The zoom control",
+      "option_b": "Bookmarks or Favourites",
+      "option_c": "The volume control",
+      "option_d": "The print button",
+      "answer_index": 1,
+      "explanation": "A bookmark, also called a favourite, stores a link for later use. Zoom, volume and printing do not save a link in the browser’s bookmarks."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 619,
+    "before": "6835fe4ef89e7df26d7e6d07cbced6d05b933e786c6fe7783d7edc2ecb8f258a",
+    "after": "4640653926d0273bac6cdab869b235446abc6155efc009b9f60f2884f1df269c",
+    "set": {
+      "topic": "Connected Devices",
+      "strand": "Internet and Social Media",
+      "sub_topic": "Temperature Sensors",
+      "difficulty": "Medium",
+      "question": "A connected classroom thermometer reports the room’s temperature. Which part measures the temperature before the reading is sent?",
+      "option_a": "A loudspeaker",
+      "option_b": "The title on the display",
+      "option_c": "A printer tray",
+      "option_d": "A temperature sensor",
+      "answer_index": 3,
+      "explanation": "The temperature sensor measures the room temperature. Other components can display or transmit the reading, but the sensor makes the measurement."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 97,
+    "before": "8b9d082b5ac405b1bbbdabdd53122c8430c13e8ced1c920eccf33037eb0ac27b",
+    "after": "b47235b1bc6ccb12f6e05aaa4f67601413083b66addfcb1aca5caee619c09f93",
+    "set": {
+      "topic": "File Management",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Restoring a Deleted File",
+      "question": "A pupil accidentally deletes a worksheet, and Windows still shows it in the Recycle Bin. Which action returns the file to its original folder?",
+      "option_a": "Choose Restore for that file",
+      "option_b": "Choose Empty Recycle Bin",
+      "option_c": "Create an empty worksheet with the same name",
+      "option_d": "Rename the Recycle Bin",
+      "answer_index": 0,
+      "explanation": "Restore returns a selected file from the Recycle Bin to its original location. Emptying the bin would remove the file from it."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 295,
+    "before": "0443810258862df072a5693f646b7603df0065b59ab492c858073c0c6ff217ea",
+    "after": "400a90123439c1181e57d4a0f5737c6cea420c2d79d881be1e68548324a68693",
+    "set": {
+      "topic": "File Management",
+      "strand": "Introduction to Computing",
+      "sub_topic": "File Explorer Navigation Pane",
+      "difficulty": "Easy",
+      "question": "In Windows File Explorer, which area lists locations such as folders and drives so a pupil can switch between them?",
+      "option_a": "The document’s status text",
+      "option_b": "The speaker volume slider",
+      "option_c": "The navigation pane",
+      "option_d": "The clock on the taskbar",
+      "answer_index": 2,
+      "explanation": "The navigation pane lists common locations, folders and drives. Selecting a location shows its contents in File Explorer."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 297,
+    "before": "ff717bf78b637bfe645474ffceb2b6b514b4d423c67700b3978319567eb153d2",
+    "after": "38f204d3f1d5149b90cc2f423db6f3fde6db12efdb1300c2b9e74910aba2877b",
+    "set": {
+      "topic": "Databases",
+      "strand": "Programming and Databases",
+      "sub_topic": "Records in Tables",
+      "question": "A database table has one row for each library book and columns called Title, Author and Year. What does one complete row represent?",
+      "option_a": "The names of all the columns",
+      "option_b": "The records for every book in the library",
+      "option_c": "A single value such as one author’s name",
+      "option_d": "One book’s record with its title, author and year",
+      "answer_index": 3,
+      "explanation": "In the stated table, one row combines the related values for one book. The columns represent types of information, and one cell contains a single value."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 298,
+    "before": "006f18e496a58412734a58f968fad762ba6881b685af133c887f083e5cf51ef6",
+    "after": "7f2b4dcb3a07d071ae96f2431024f3fa2d4cc29fe3bd3737eda2e35c7fd93a68",
+    "set": {
+      "topic": "Spreadsheet Software",
+      "strand": "Programming and Databases",
+      "sub_topic": "Changing Worksheet Appearance",
+      "question": "An Excel table has an amount of 250. Which change makes the cell display 250.00 while keeping the amount the same for calculations?",
+      "option_a": "Replace the value with the text Two hundred and fifty",
+      "option_b": "Set its number format to show two decimal places",
+      "option_c": "Multiply the value by 100",
+      "option_d": "Delete the value and type 0.25",
+      "answer_index": 1,
+      "explanation": "Number formatting can display two decimal places without changing the stored numeric value. The other choices change what the cell contains or what it represents."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 299,
+    "before": "4091b37b76651f16cb3c9d6ba26ddb03b84e432c8b8522b2df1b677503e068e2",
+    "after": "09e4f725370d40503da0bc85ec3ee730718b88c22f985d417305b6c3ae693d56",
+    "set": {
+      "topic": "Web Browsers",
+      "strand": "Internet and Social Media",
+      "sub_topic": "Find on Page",
+      "difficulty": "Medium",
+      "question": "A long webpage is already open. A learner wants to locate every mention of the word timetable on that page. Which browser feature should they use?",
+      "option_a": "Print the page",
+      "option_b": "Save the page as a bookmark",
+      "option_c": "Find on Page",
+      "option_d": "Open a new browser window",
+      "answer_index": 2,
+      "explanation": "Find on Page searches the text of the page that is already open. Printing, bookmarking and opening a window do not search that text."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 300,
+    "before": "40ed75f77890a607a2598101afbaa217de0d66823337cb583d9f2961f701bafe",
+    "after": "6dc44c26f43575bc1171c02039d0aeba9a1ca9ea0c2d6a6aea0c1e624ab0c3a0",
+    "set": {
+      "topic": "Email",
+      "strand": "Internet and Social Media",
+      "sub_topic": "Forwarding a Received Message",
+      "question": "A teacher emails a timetable to Kojo and asks him to pass the message to the class captain, who was not an original recipient. Which email command sends the received message to the class captain?",
+      "option_a": "Forward",
+      "option_b": "Reply",
+      "option_c": "Reply All",
+      "option_d": "Delete",
+      "explanation": "Forward sends the received message onward to a new recipient that Kojo specifies. Reply and Reply All address people in the original message."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
   }
 ]
