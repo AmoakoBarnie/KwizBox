@@ -8,6 +8,15 @@
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-17 — Mobile wave and landing screen
+
+[PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) is [live](docs/06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md). The phone recording covers the earlier
+release. For follow-up, check a tap as the girl approaches the right
+edge, then watch the sleeve and navy pleats through a leftward stride.
+Check the background and Saved practice in both themes. The emulated
+checks passed. Physical verification of the new build remains open.
+Finish any active quiz before closing old tabs to activate the update.
+
 ## 2026-12-17 — Matching the waving hand to the original grip
 
 [PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) is [live](docs/06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md). The reference grip is closed around the

@@ -10,6 +10,14 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-17 — Mobile wave and landing screen (deployed)
+
+- The girl keeps her waving fingers farther from her face on a tight
+  turn. The younger girl's sleeve follows her arm and her skirt no
+  longer shows the old hand's skin texture.
+- The background glow fades at its edges. Saved practice has clearer
+  text. The admin shortcut sits above the landing page actions.
+
 ### 2026-12-17 — Waving hand texture and curl (deployed)
 
 - The younger girl's raised palm uses a patch of skin from her original

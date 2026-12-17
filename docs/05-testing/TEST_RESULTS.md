@@ -1682,3 +1682,41 @@ passed, including Rust gameplay, offline restart and worker migration.
   with zero clipping.
   Forced WebGL loss switched to software 3D. A physical iPhone 11 test
   remains open.
+
+## 2026-12-17 — Mobile wave and landing screen
+
+[PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) merged at [`fceb8741`](https://github.com/AmoakoBarnie/KwizBox/commit/fceb87417de1ae290f4e6b677a556809c963ee4f) after all 11 pull request checks passed.
+
+- In `frontend`, `node --test tests/*.test.js` passed 78/78 and
+  `node tests/verify-mascot-clips.mjs` passed 9/9. Coverage includes
+  sleeve attachment, cloth texture bounds and turn clearance.
+  `VITE_API_URL='' npm run build` succeeded with the existing chunk size
+  warning. `node tests/run-gameplay-browser.mjs` passed 7 audit and 10
+  gameplay UI cases using local fixtures, including both themes.
+  `node tests/auth-offline.mjs` passed 7/7 authentication race cases.
+  The first PR run failed a layout assertion. Locally a 320 px viewport
+  briefly showed a wrapped row after resizing from 414 px. The revised
+  test polls for the settled dimensions and reports each constraint.
+  The production assets were unchanged by the test correction.
+- Reviewed a phone recording of the prior release. Compared close-up
+  Three.js renders of the same poses. Sampled fingertips remained
+  on screen for all four walkers at track widths of 240, 267, 303,
+  320, 378 and 640 CSS pixels. A separate 432-frame simulation per
+  walker at 414 px viewport width alternated tap requests every 1.2 s.
+  All arm vertices stayed inside the track. The minimum margins for the
+  two girls were 6.52 and 6.27 CSS pixels. All six leg transforms per
+  walker matched a control without taps throughout the simulation.
+- Chromium and WebKit ran the built frontend at 414 × 896, DPR 2.
+  B4 and S2 pairs passed WebGL and software 3D checks. Taps, keyboard
+  greetings, reduced motion and clipping checks passed. Chromium
+  recovered from forced WebGL loss. At 320 px,
+  `node tests/measure-locomotion.mjs http://127.0.0.1:4295` measured
+  73 distinct WebGL and 153 software frames per walker without clipping.
+- The [release](../06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md)
+  passed 41 public GET checks before and after deployment, including
+  health, readiness, curriculum, five routes and public files. Chromium
+  tapped both live walkers. Each mascot produced 122 distinct frames
+  over three reversals without clipping. Forced WebGL loss switched to software 3D.
+  WebKit opened the live page at 414 × 740 and checked the landing
+  screen in both themes. Physical iPhone verification of the new
+  build remains open.

@@ -3,6 +3,12 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-17.
 
+## 2026-12-17 — Mobile wave and landing screen
+
+[PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) merged at [`fceb8741`](https://github.com/AmoakoBarnie/KwizBox/commit/fceb87417de1ae290f4e6b677a556809c963ee4f). The [live update](docs/06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md) addresses the
+original phone recording. Chromium and WebKit passed the mobile checks.
+A physical iPhone check of the revised build is still open.
+
 ## 2026-12-17 — Matching the waving hand to the original grip
 
 [PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) merged at `fbd189f6`. The [live frontend](docs/06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md) preserves

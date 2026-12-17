@@ -3,8 +3,23 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [updated hand texture](../06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md)
-at `fbd189f6`. Physical phone review of BUG-067, BUG-068 and BUG-069 remains open.
+**Fly production** serves the [mobile wave and landing fix](../06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md)
+at [`fceb8741`](https://github.com/AmoakoBarnie/KwizBox/commit/fceb87417de1ae290f4e6b677a556809c963ee4f). A physical recheck of BUG-067, BUG-068, BUG-069 and BUG-071 is open.
+
+## BUG-071 — Mobile background and landing controls · Fixed on Fly, phone review pending
+
+The phone recording showed rectangular glow boundaries and low contrast
+over the gold glow. The admin shortcut covered the account card. Missing
+font, radius and gradient variables also invalidated styles. [PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) restores
+those values, uses gradients that fade inside their bounds and moves the
+shortcut above the cards. Both themes have browser regression coverage.
+
+## BUG-069 follow-up — Mobile wave
+
+The original skin texture remained on pleats next to the old elbow and
+fist. The cut sleeve could show a gap as the new arm rose. [PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) remaps
+the exposed cloth and joins the sleeve to the upper arm. Projecting the
+elbow into screen space keeps the compact tap wave farther from the face.
 
 BUG-069 texture follow-up — A single line of texture samples, glossy
 finger pads and a long palm crease made the new hand stand out from

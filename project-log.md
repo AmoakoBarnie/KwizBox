@@ -355,3 +355,11 @@ The owner asked for the waving hand to look like the original bag hand
 after a side-by-side review. [PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) adjusted the skin mapping, shading,
 palm, thumb and finger curl. See the [release record](docs/06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md) and
 [test log](docs/05-testing/TEST_RESULTS.md). A physical iPhone check is open.
+
+## 2026-12-17 — Mobile wave and landing screen
+
+The owner provided a phone recording and asked for visible mistakes to
+be fixed. [PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) corrected the compact wave, sleeve and skirt, restored
+missing style values and improved mobile readability. See the
+[release record](docs/06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md) and [test log](docs/05-testing/TEST_RESULTS.md).
+The original recording stayed private. A repeat physical test is open.

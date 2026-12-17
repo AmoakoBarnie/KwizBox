@@ -385,3 +385,18 @@ The rest of the mesh has zero there. The walking material applies this
 limit after Three.js reads the roughness map. Recheck the shader hooks
 when updating Three.js and compare both renderers. The software path
 uses the same geometry and skin colors with diffuse lighting.
+
+## 2026-12-17 — Clothing seams and right-edge waves
+
+The younger girl's former elbow and fist are still visible in the atlas
+around the two cutouts. Give the bordering faces private texture coordinates
+inside a clean pleat. Preserve normals at the folds and keep the sleeve
+rim attached to the shirt. Recheck the 25 sleeve edges and 46 skirt edges
+if the source mesh changes. The upper arm moves relative to the rotating
+torso, so guide the compact wave from the projected elbow. Measuring
+distance from the track edge alone misses fingers crossing the cheek.
+
+Use radial gradients that fade within their own bounds. A large moving
+blur had visible rectangular edges on the recorded phone. Verify computed
+styles with remote fonts blocked because missing CSS variables can
+invalidate whole declarations.
