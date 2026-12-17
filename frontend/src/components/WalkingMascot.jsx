@@ -4,7 +4,7 @@ import { advance, makeTrack } from '../walkMotion.js'
 
 export default function WalkingMascot({
   gender = 'male', type = 'youth', size = 64, speed = 1, y = 0,
-  walking = true, onPass, avatar, classLevel, lane = 0, clock, fill = 0.82, reaction,
+  walking = true, onPass, avatar, classLevel, lane = 0, clock, fill = 0.82, reaction, interaction,
 }) {
   const still = useStillMascots() || !walking
   const element = useRef(null)
@@ -14,6 +14,7 @@ export default function WalkingMascot({
   const lastLetter = useRef(-1)
   const timer = clock || localClock
   const walk = useMemo(() => ({
+    interactive: Boolean(interaction),
     frame(now) {
       const track = route.current
       if (!track || !element.current) return
@@ -26,7 +27,8 @@ export default function WalkingMascot({
         lastLetter.current = letter
         onPass(letter)
       }
-      return { time, body, track, lead: lane === 1 ? -1 : 1, greeting: lane !== 0, reaction }
+      const attention = interaction?.sample(lane, time, now, x, 0.18 * size, track.steps)
+      return { time, body, track, attention, lead: lane === 1 ? -1 : 1, greeting: lane !== 0, reaction }
     },
     contact(index, x, lift, length) {
       const shadow = shadows.current[index]
@@ -35,7 +37,7 @@ export default function WalkingMascot({
       shadow.style.transform = `translate3d(${x * scale}px,0,0) scaleX(${length})`
       shadow.style.opacity = String(0.52 - 2 * lift)
     },
-  }), [timer, speed, size, lane, onPass, reaction])
+  }), [timer, speed, size, lane, onPass, reaction, interaction])
 
   useLayoutEffect(() => {
     const node = element.current
@@ -59,6 +61,11 @@ export default function WalkingMascot({
         ref={node => { shadows.current[i] = node }} />)}
       <Mascot type={type} size={size} gender={gender} classLevel={classLevel}
         avatar={avatar} fill={fill} walk={still ? null : walk} />
+      {interaction && !still && (
+        <button type="button" className="mascot-greet"
+          aria-label={gender === 'female' ? 'Wave to the girl' : 'Wave to the boy'}
+          onClick={() => interaction.greet(lane, timer.current.time)} />
+      )}
     </div>
   )
 }

@@ -5,6 +5,7 @@ import { Vector3, MeshBasicMaterial } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { advance, makeTrack } from '../src/walkMotion.js'
+import { createHeroMotion } from '../src/heroMotion.js'
 import { waveHand, wristHeight } from '../src/waveHand.js'
 import { createWalkRig } from '../src/walkRig.js'
 
@@ -439,3 +440,97 @@ test('the arm, thumb and fingers share one closed surface without collapsed face
     }
   }
 })
+
+test('each tap gets one reply, preserves the other walker and can be replayed', () => {
+  const pair = createHeroMotion()
+  const at = (lane, time) => pair.sample(lane, time, time * 530, 100, 40, 6)
+  at(-1, 0)
+  at(1, 0)
+  pair.greet(-1, 1)
+  assert.equal(at(-1, 1.35).nod, 1)
+  assert.equal(at(1, 1.8).tap, 0)
+  assert.equal(at(-1, 1.8).tap, 1)
+  pair.greet(-1, 2)
+  assert.equal(at(-1, 4.2).tap, 0)
+  pair.greet(-1, 4.2)
+  assert.equal(at(-1, 5).tap, 1)
+})
+
+test('eyes follow a local target, ease back after touch expiry and yield to greetings', () => {
+  const pair = createHeroMotion()
+  const at = now => pair.sample(1, now / 530, now, 200, 40, 6)
+  at(0)
+  pair.point(500, -200, 850)
+  const right = at(100)
+  assert.ok(right.gazeX > 0 && right.gazeX < 1 && right.gazeY > 0)
+  assert.ok(at(850).gazeX < right.gazeX)
+  pair.point(0, 200)
+  const left = at(1000)
+  assert.ok(left.gazeX < 0 && left.gazeY < 0)
+  pair.greet(1, 2)
+  assert.equal(Math.abs(at(1590).gazeX), 0)
+  pair.clear()
+  for (let i = 1700; i <= 3100; i += 100) at(i)
+  assert.ok(at(3200).focus < 0.001)
+})
+
+test('the pair exchanges looks and staggered nods at turns, alternating who leads', () => {
+  for (const lane of [1, -1]) {
+    const pair = createHeroMotion()
+    const turn = lane === 1 ? 6 : 14
+    const at = (side, t) => pair.sample(side, turn + t, t * 530, 100, 40, 6)
+    assert.equal(at(lane, 0.7).meet, 0)
+    at(-lane, 0.7)
+    const first = at(lane, 0.86)
+    const other = at(-lane, 0.86)
+    assert.equal(first.gazeX, -lane)
+    assert.ok(first.reply > other.reply && other.gazeX * lane > 0)
+    assert.equal(at(-lane, 1.16).reply, 1)
+    assert.equal(at(lane, 1.9).meet, 0)
+    assert.equal(pair.sample(lane, turn + 8.86, 5000, 100, 40, 6).meet, 0)
+  }
+})
+
+for (const type of ['youth', 'shs']) {
+  for (const gender of ['male', 'female']) {
+    test(type + ' ' + gender + ' interactive rig breathes, looks and waves within both edges', async () => {
+      const lane = gender === 'male' ? -1 : 1
+      const source = await loadModel(type + (lane === 1 ? '_female' : ''))
+      const { mesh, pose } = createWalkRig(source, type, gender, true)
+      const quiz = createWalkRig(source, type, gender)
+      assert.notEqual(mesh.geometry, quiz.mesh.geometry)
+      assert.equal(quiz.mesh.morphTargetInfluences.length, 3)
+      const [, , , across, up, chest] = mesh.geometry.morphAttributes.position
+      assert.ok(across.array.some(x => x < -0.005) && up.array.some(y => y > 0.003))
+      assert.ok(chest.array.some(y => y > 0.02))
+      const { digits, tones } = waveHand()
+      const base = mesh.geometry.attributes.position.count - tones.length
+      const tips = digits.map(d => base + d.start + d.weights.length - 1)
+      const p = new Vector3()
+      for (const width of [240, 267, 378, 640]) {
+        const track = makeTrack(width, 220, 0.88, lane)
+        for (let t = 0; t < 2 * (track.steps + 2); t += 0.125) {
+          const time = t + 0.35, body = track.at(time)
+          const frame = { time, body, track, lead: -lane, greeting: true }
+          quiz.pose(frame)
+          for (const tap of [0, 0.25, 0.5, 0.75, 0.9, 1]) {
+            pose({ ...frame, attention: { tap, gazeX: 0.5, gazeY: -0.25 } })
+            mesh.rotation.y = body.yaw
+            mesh.updateMatrixWorld(true)
+            assert.equal(mesh.morphTargetInfluences[3], 0.5 * (1 - mesh.morphTargetInfluences[0]))
+            for (const joint of [2, 3, 4, 5, 6, 7]) {
+              const a = mesh.skeleton.bones[joint], b = quiz.mesh.skeleton.bones[joint]
+              assert.ok(a.position.equals(b.position) && a.quaternion.equals(b.quaternion))
+            }
+            for (const tip of tips) {
+              mesh.getVertexPosition(tip, p).applyMatrix4(mesh.matrixWorld)
+              const x = track.center + (body.x + p.x) * track.scale
+              assert.ok(x >= 0 && x <= width, 'fingertip outside the track')
+              if (tap === 1 && tip === tips[2]) assert.ok(p.y > 3.6, 'middle finger above shoulder')
+            }
+          }
+        }
+      }
+    })
+  }
+}
