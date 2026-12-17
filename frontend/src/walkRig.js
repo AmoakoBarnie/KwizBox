@@ -3,6 +3,7 @@ import {
   Uint16BufferAttribute, Vector3,
 } from 'three'
 import { armX, armZ, elbowHeight, wristHeight } from './waveHand.js'
+import { sleeveFits } from './sleeveFits.js'
 import { freeArm } from './greetingArm.js'
 import { expression, fitExpressions } from './mascotExpression.js'
 import { footprint } from './walkMotion.js'
@@ -37,7 +38,7 @@ const fits = {
   },
 }
 const smooth = MathUtils.smoothstep
-const walkingGeometry = new WeakMap()
+const walkingGeometry = new WeakMap(), heroGeometry = new WeakMap()
 
 // Tabulate the ankle height needed to touch the floor at each shoe pitch.
 // A forward roll moves the contact from metatarsals to toes. Integrating
@@ -70,16 +71,32 @@ function soleProfile(geometry, leg, shoeIndex) {
   }
 }
 
-function skin(source, fit, type, gender) {
-  if (walkingGeometry.has(source)) return walkingGeometry.get(source)
+function skin(source, fit, type, gender, interactive) {
+  const cache = interactive ? heroGeometry : walkingGeometry
+  if (cache.has(source)) return cache.get(source)
   const geometry = source.clone()
   const youngGirl = fit === fits.youth.female
-  const free = youngGirl ? freeArm(geometry) : null
-  fitExpressions(geometry, type, gender)
+  const sleeve = interactive && !youngGirl ? sleeveFits[gender === 'male' ? type : 'shs_female'] : null
+  const free = youngGirl || sleeve ? freeArm(geometry, sleeve) : null
+  const offset = sleeve?.offset ?? [0, 0, 0]
+  const eyes = fitExpressions(geometry, type, gender, interactive)
   const points = geometry.attributes.position
   const drapeMotion = new Float32BufferAttribute(new Float32Array(points.count * 3), 3)
   drapeMotion.name = 'followThrough'
   geometry.morphAttributes.position.push(drapeMotion)
+  if (interactive) {
+    const chest = new Float32BufferAttribute(new Float32Array(points.count * 3), 3)
+    chest.name = 'inhale'
+    const collar = type === 'shs' ? 3.77 : 3.51
+    for (let i = 0; i < points.count; i++) {
+      const x = points.getX(i), y = points.getY(i), z = points.getZ(i)
+      const lift = smooth(y, fit.hip + 0.2, collar - 0.36) * (1 - smooth(y, collar, collar + 0.22))
+      // Expand the ribs and lift the shoulders without moving the hips.
+      if (free?.mask[i]) chest.setY(i, 0.023)
+      else chest.setXYZ(i, 0.048 * (x - fit.center) * lift, 0.023 * lift, 0.013 * z * lift)
+    }
+    geometry.morphAttributes.position.push(...eyes, chest)
+  }
   const joints = new Uint16BufferAttribute(new Uint16Array(points.count * 4), 4)
   const weights = new Float32BufferAttribute(new Float32Array(points.count * 4), 4)
   for (let i = 0; i < points.count; i++) {
@@ -120,11 +137,12 @@ function skin(source, fit, type, gender) {
     if (arm) {
       // Blend the wrist over two rings. A half-angle elbow joint
       // preserves the outside of the bend as the palm rises.
-      const shoulder = smooth(y, 2.99, 3.07)
-      const wrist = 1 - smooth(y, wristHeight - 0.05, wristHeight + 0.055)
-      const lower = 1 - smooth(y, elbowHeight - 0.13, elbowHeight + 0.13)
+      const localY = y - offset[1]
+      const shoulder = smooth(localY, 2.99, 3.07)
+      const wrist = 1 - smooth(localY, wristHeight - 0.05, wristHeight + 0.055)
+      const lower = 1 - smooth(localY, elbowHeight - 0.13, elbowHeight + 0.13)
       const hinge = 2 * Math.min(lower, 1 - lower)
-      const end = y > elbowHeight ? 0 : 12
+      const end = localY > elbowHeight ? 0 : 12
       joints.setXYZW(i, end, 8, 11, 13)
       weights.setXYZW(i, shoulder + wrist, Math.max(0, 1 - 2 * lower) - shoulder,
         Math.max(0, 2 * lower - 1) - wrist, hinge)
@@ -164,11 +182,11 @@ function skin(source, fit, type, gender) {
   geometry.setAttribute('skinWeight', weights)
   const skin = {
     geometry,
-    digits: free?.digits,
+    digits: free?.digits, offset,
     leftSole: soleProfile(geometry, fit.left, 4),
     rightSole: soleProfile(geometry, fit.right, 7),
   }
-  walkingGeometry.set(source, skin)
+  cache.set(source, skin)
   return skin
 }
 
@@ -286,16 +304,16 @@ function rigFingers(wrist, digits, bones) {
   }
 }
 
-export function createWalkRig(source, type, gender) {
+export function createWalkRig(source, type, gender, interactive = false) {
   const fit = fits[type][gender]
-  const { geometry, leftSole, rightSole, digits } = skin(source.geometry, fit, type, gender)
+  const { geometry, leftSole, rightSole, digits, offset: [dx, dy, dz] } = skin(source.geometry, fit, type, gender, interactive)
   const mesh = new SkinnedMesh(geometry, source.material)
   const torso = joint(mesh, fit.center, fit.hip, -0.08)
   const head = joint(mesh, 0, 3.62, 0)
   const left = makeLeg(mesh, fit, 1, leftSole), right = makeLeg(mesh, fit, -1, rightSole)
-  const arm = joint(mesh, -0.03, 3.12, -0.53)
+  const arm = joint(mesh, -0.03 + dx, 3.12 + dy, -0.53 + dz)
   mesh.add(left.cap, right.cap)
-  const forearm = joint(arm, armX - arm.position.x, elbowHeight - arm.position.y, armZ - arm.position.z)
+  const forearm = joint(arm, armX + 0.03, elbowHeight - 3.12, armZ + 0.53)
   const wrist = digits && joint(forearm, 0, wristHeight - elbowHeight, 0)
   const elbow = digits && joint(arm, ...forearm.position.toArray())
   const shoulder = arm.position.clone().sub(torso.position)
@@ -325,22 +343,35 @@ export function createWalkRig(source, type, gender) {
     right.bendKnee(height)
     const drop = height - fit.hip
     const female = gender === 'female'
-    const { blink, smile, hello, wave, glance } = expression(
+    const { blink, smile, hello, wave: autoWave, glance } = expression(
       frame.time, female, frame.track.steps, frame.greeting, frame.reaction)
+    const { tap = 0, nod = 0, meet = 0, reply = 0, focus = 0, gazeX = 0, gazeY = 0 } =
+      interactive ? frame.attention ?? {} : {}
+    const wave = Math.max(tap, type === 'youth' ? autoWave : 0)
+    const expressionSmile = Math.max(smile, tap, meet)
     mesh.morphTargetInfluences[0] = blink
-    mesh.morphTargetInfluences[1] = smile
+    mesh.morphTargetInfluences[1] = expressionSmile
     mesh.morphTargetInfluences[2] = 0.73 * Math.sin(phase - 0.8) + 0.27 * Math.cos(2 * phase - 1.15)
     const breath = Math.sin(frame.time * 0.89 + (female ? 0 : 2))
+    if (interactive) {
+      mesh.morphTargetInfluences[3] = gazeX * (1 - blink)
+      mesh.morphTargetInfluences[4] = gazeY * (1 - blink)
+      mesh.morphTargetInfluences[5] = breath
+    }
     const facing = -Math.PI / 2 - frame.body.yaw
-    const look = Math.max(0.62 * hello, 0.73 * wave, 0.46 * glance)
+    const look = Math.max(0.62 * hello, 0.73 * wave, 0.46 * glance, 0.93 * tap,
+      0.94 * meet, 0.68 * focus)
     torso.position.set(0, height, sway)
-    torso.rotation.set(0.03 * Math.cos(phase), 0.09 * swing + facing * look * 0.24, -0.025 + 0.009 * breath)
+    torso.rotation.set(0.03 * Math.cos(phase),
+      0.09 * swing + facing * (0.24 * look + 0.22 * tap), -0.025 + 0.009 * breath)
     head.position.set(0.04 - fit.center, 3.62 + drop + 0.013 * breath, 0.08 + sway * 0.65)
     const support = frame.reaction === 'encourage' ? 0.075 * Math.sin(phase) : 0
-    const nod = hello * Math.sin((frame.time - 1.1) * 4) * 0.085 + support
-    head.rotation.set((female ? -1 : 1) * 0.055 * smile,
-      0.025 * swing + facing * look + (female ? 1 : -1) * 0.17 * glance,
-      nod - 0.022 * Math.cos(phase * 2 - 0.35), 'YXZ')
+    const pitch = hello * Math.sin((frame.time - 1.1) * 4) * 0.085 + support
+    const glanceYaw = (female ? 1 : -1) * 0.17 * glance * (1 - meet) * (1 - tap)
+    const aim = facing * look + glanceYaw + gazeX * (0.23 + 0.28 * meet)
+    head.rotation.set((female ? -1 : 1) * 0.055 * expressionSmile,
+      0.025 * swing + MathUtils.clamp(aim, -1.2, 1.2),
+      pitch + 0.15 * gazeY - 0.14 * nod - 0.17 * reply - 0.022 * Math.cos(phase * 2 - 0.35), 'YXZ')
     if (!fingers) return
     // Let the fingertips follow the wrist with a short delay.
     const beat = 6.55 * (frame.time - 1.36)
@@ -348,12 +379,16 @@ export function createWalkRig(source, type, gender) {
     arm.position.copy(shoulder).applyQuaternion(torso.quaternion).add(torso.position)
     const rock = Math.sin(beat)
     // Keep the forearm close during the lift and return on narrow screens.
-    arm.rotation.set(0.15 + 0.205 * wave, 0.53 * wave - 1.05 * wave * (1 - wave),
+    const margin = (frame.track.width - frame.track.center) / frame.track.scale - frame.body.x
+    const tight = 1 - smooth(margin, 1.15, 1.9)
+    const reach = 0.53 * wave - 1.05 * wave * (1 - wave)
+    const tapYaw = facing - torso.rotation.y + 0.8 - 0.28 * tight
+    arm.rotation.set(0.15 + 0.205 * wave, reach + tap * (tapYaw - reach),
       0.13 * Math.sin(phase - 0.22) * (1 - wave) + 1.45 * wave, 'YXZ')
     // Raise the elbow first, then oscillate the open hand about its
     // own wrist. Preserve the palm's direction through both sweeps.
     forearm.rotation.set(0.045, 0, 0.23)
-    raised.setFromAxisAngle(zAxis, Math.PI - 0.39 + 0.12 * rock)
+    raised.setFromAxisAngle(zAxis, Math.PI - 0.39 + 0.12 * rock + (0.41 + 0.015 * facing - 0.10 * rock) * tight * tap)
     raised.premultiply(yaw.setFromAxisAngle(yAxis, -frame.body.yaw - torso.rotation.y - 0.08 + 0.11 * Math.cos(beat - 0.3)))
     raised.premultiply(inverse.copy(arm.quaternion).invert())
     forearm.quaternion.slerp(raised, wave)
@@ -363,6 +398,8 @@ export function createWalkRig(source, type, gender) {
     wrist.rotation.set((-0.075 + 0.10 * Math.cos(beat)) * wave, 0,
       (0.18 + 0.27 * Math.sin(beat - 0.17)) * wave)
     arm.quaternion.premultiply(torso.quaternion)
+    const tuck = tight * Math.sin(Math.PI * tap)
+    arm.quaternion.premultiply(yaw.setFromAxisAngle(yAxis, -0.61 * tuck))
   }
   return { mesh, pose }
 }

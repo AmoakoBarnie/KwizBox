@@ -19,13 +19,26 @@ const armRanges = [
   31999, 32009, 32011, 32012, 32014, 32014, 32017, 32098,
 ]
 
-export function freeArm(geometry) {
+// Continue the senior girl's backpack strap through the section
+// previously covered by her fist. The ends tuck underneath the buckles.
+const strapRows = [
+  // height, front, inner and outer edge
+  [3.34, 0.269, -0.34, -0.46],
+  [3.41, 0.383, -0.32, -0.47],
+  [3.53, 0.438, -0.31, -0.47],
+  [3.64, 0.462, -0.30, -0.46],
+  [3.72, 0.391, -0.30, -0.46],
+  [3.82, 0.237, -0.31, -0.44],
+]
+
+export function freeArm(geometry, fit) {
   const { position } = geometry.attributes
   const count = position.count
   const arm = new Uint8Array(count)
-  if (count !== 32130) return null
-  for (let i = 0; i < armRanges.length; i += 2) {
-    arm.fill(1, armRanges[i], armRanges[i + 1] + 1)
+  if (count !== (fit?.count ?? 32130)) return null
+  const ranges = fit?.ranges ?? armRanges
+  for (let i = 0; i < ranges.length; i += 2) {
+    arm.fill(1, ranges[i], ranges[i + 1] + 1)
   }
   // Keep the sleeve and close the two openings in the dress. The old
   // fist is welded to the skirt and has no usable extended fingers.
@@ -35,10 +48,18 @@ export function freeArm(geometry) {
     const a = indices[i], b = indices[i + 1], c = indices[i + 2]
     const sum = arm[a] + arm[b] + arm[c]
     const y = Math.min(position.getY(a), position.getY(b), position.getY(c))
-    if (sum === 0 || y >= 2.96) keep.push(a, b, c)
+    if (sum === 0 || (!fit && y >= 2.96)) keep.push(a, b, c)
+    else if (fit && sum === 1) {
+      // Close each cut edge onto its own fabric panel, keeping the
+      // shoulder opening under the new arm and away from the pocket.
+      const front = (position.getX(a) + position.getX(b) + position.getX(c)) / 3
+      const anchor = fit.strap ? (front > 0.15 && fit.strap) : (y < 2.75 && fit.pocket)
+      if (anchor) patches.push({ i, anchor })
+      else patches.push({ i, anchor: [fit.offset[0] - 0.06, 2.98 + fit.offset[1], -0.585] })
+    }
     else if (sum === 1 && y < 2.7) patches.push({ i, elbow: y > 2.25 })
   }
-  if (patches.length !== 46) return null
+  if (patches.length !== (fit?.edges ?? 46)) return null
 
   // Reindex the walking copy, keeping the cached GLB intact. Both
   // renderers consume one mesh with the same material and UV atlas.
@@ -48,7 +69,8 @@ export function freeArm(geometry) {
   const next = keep.map(id => remap[id])
   const { shape, digits, tones } = waveHand()
   const lining = original.length + 3 * patches.length
-  const base = lining + 4
+  const base = lining + (fit?.strap ? strapRows.length * 4 : fit ? 0 : 4)
+  if (fit) shape.translate(...fit.offset)
   const n = base + shape.attributes.position.count
   const mask = new Uint8Array(n)
   original.forEach((id, i) => { mask[i] = arm[id] })
@@ -63,40 +85,65 @@ export function freeArm(geometry) {
     original.forEach((id, i) => copy(i, id))
     for (let j = 0; j < patches.length * 3; j++) {
       const { i } = patches[Math.floor(j / 3)]
-      copy(original.length + j, name === 'uv' ? 24863 : indices[i + j % 3])
+      copy(original.length + j, name === 'uv' ? (fit?.fabric ?? 24863) : indices[i + j % 3])
     }
-    for (let i = lining; i < base; i++) copy(i, 24863)
+    for (let i = lining; i < base; i++) copy(i, fit?.strap ? 28354 : 24863)
     if (shape.attributes[name]) array.set(shape.attributes[name].array, base * size)
-    else if (name !== 'uv') for (let i = base; i < n; i++) copy(i, 31807)
+    else if (name !== 'uv') for (let i = base; i < n; i++) copy(i, fit?.fabric ?? 31807)
     geometry.setAttribute(name, new BufferAttribute(array, size, attr.normalized))
   }
-  // Sample the bag hand itself. These landmarks span the shadow
-  // beside its strap, the knuckles and the outer edge of its wrist.
   const atlas = geometry.attributes.uv
-  const shade = remap[2256], light = remap[4230]
-  const u = atlas.getX(shade), v = atlas.getY(shade)
-  const du = atlas.getX(light) - u, dv = atlas.getY(light) - v
-  tones.forEach((tone, i) => atlas.setXY(base + i, u + tone * du, v + tone * dv))
+  if (fit) {
+    const [x, y, span] = fit.ramp
+    tones.forEach((t, i) => atlas.setXY(base + i, (x + 0.5 + span * t) / 512, (y + 0.5) / 512))
+  } else {
+    // The younger girl's original bag hand supplies both landmarks.
+    const shade = remap[2256], light = remap[4230]
+    const u = atlas.getX(shade), v = atlas.getY(shade)
+    const du = atlas.getX(light) - u, dv = atlas.getY(light) - v
+    tones.forEach((tone, i) => atlas.setXY(base + i, u + tone * du, v + tone * dv))
+  }
   for (let k = 0; k < patches.length; k++) {
-    const { i, elbow } = patches[k]
+    const { i, elbow, anchor } = patches[k]
     for (let j = 0; j < 3; j++) {
       const slot = original.length + k * 3 + j
       next.push(slot)
-      geometry.attributes.normal.setXYZ(slot, 0, 0, -1)
+      if (fit?.strap) geometry.attributes.normal.setXYZ(slot, 0.95, 0, -0.3)
+      else geometry.attributes.normal.setXYZ(slot, 0, 0, -1)
       if (!arm[indices[i + j]]) continue
-      if (elbow) geometry.attributes.position.setXYZ(slot, 0.04, 2.46, -0.56)
+      if (anchor) geometry.attributes.position.setXYZ(slot, ...anchor)
+      else if (elbow) geometry.attributes.position.setXYZ(slot, 0.04, 2.46, -0.56)
       else geometry.attributes.position.setXYZ(slot, 0.19, 1.95, -0.65)
     }
   }
-  // The original fist hid an unstitched UV seam. Line the opening
-  // just inside the fabric so it stays closed through the turn.
-  const { position: points, normal } = geometry.attributes
-  points.setXYZ(lining, -0.12, 2.13, -0.594)
-  points.setXYZ(lining + 1, 0.32, 2.13, -0.578)
-  points.setXYZ(lining + 2, 0.32, 1.78, -0.64)
-  points.setXYZ(lining + 3, -0.12, 1.78, -0.69)
-  for (let i = lining; i < base; i++) normal.setXYZ(i, -0.25, 0.16, -0.95)
-  next.push(lining, lining + 1, lining + 2, lining, lining + 2, lining + 3)
+  if (!fit) {
+    // The original fist hid an unstitched UV seam. Line the opening
+    // just inside the fabric so it stays closed through the turn.
+    const { position: points, normal } = geometry.attributes
+    points.setXYZ(lining, -0.12, 2.13, -0.594)
+    points.setXYZ(lining + 1, 0.32, 2.13, -0.578)
+    points.setXYZ(lining + 2, 0.32, 1.78, -0.64)
+    points.setXYZ(lining + 3, -0.12, 1.78, -0.69)
+    for (let i = lining; i < base; i++) normal.setXYZ(i, -0.25, 0.16, -0.95)
+    next.push(lining, lining + 1, lining + 2, lining, lining + 2, lining + 3)
+  }
+  if (fit?.strap) {
+    const { position: points, normal } = geometry.attributes
+    strapRows.forEach(([y, x, inner, outer], row) => {
+      for (let column = 0; column < 4; column++) {
+        const i = lining + 4 * row + column
+        if (column === 3) {
+          points.setXYZ(i, x - 0.136, y, outer + 0.02)
+          normal.setXYZ(i, 0, 0, -1)
+        } else {
+          points.setXYZ(i, x - 0.018 * column + (column === 1 ? 0.012 : 0), y,
+            inner + (outer - inner) * column / 2)
+          normal.setXYZ(i, 0.94, (row - 2) * 0.12, -0.27 * column)
+        }
+        if (row && column) next.push(i - 5, i - 4, i, i - 5, i, i - 1)
+      }
+    })
+  }
   for (const i of shape.index.array) next.push(base + i)
   geometry.setIndex(next)
   return { mask, base, digits }

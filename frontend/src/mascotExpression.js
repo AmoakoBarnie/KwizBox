@@ -18,7 +18,7 @@ const pulse = (t, start, up, down, end) => smooth(t, start, up) * (1 - smooth(t,
 
 // Build relative morphs once per source mesh. Both WebGL and the CPU
 // renderer apply these displacements before skinning the skeleton.
-export function fitExpressions(geometry, type, gender) {
+export function fitExpressions(geometry, type, gender, interactive) {
   const [left, right, mouth] = faces[type][gender]
   const p = geometry.attributes.position
   const target = name => {
@@ -27,6 +27,8 @@ export function fitExpressions(geometry, type, gender) {
     return a
   }
   const blink = target('blink'), smile = target('smile')
+  const across = interactive && target('lookAcross')
+  const up = interactive && target('lookUp')
   const tilt = (left[1] - right[1]) / (left[0] - right[0])
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i)
@@ -38,6 +40,14 @@ export function fitExpressions(geometry, type, gender) {
     // Bring the upper lid down farther than the lower lid rises.
     const eye = front * falloff(lateral, 0.8, 1.48) * falloff(vertical / width, 0.69, 1.58)
     blink.setXYZ(i, -0.012 * eye, -eye * (0.955 * vertical + width * (0.13 - 0.1 * lateral * lateral)), 0)
+    // The eyes are painted onto the head. Move the central eye
+    // surface with a smooth falloff before the eyelids and brows.
+    if (interactive) {
+      const iris = front * falloff(lateral, 0.38, 1.05) * falloff(vertical / width, 0.25, 0.88)
+      const shift = width * 0.22 * iris
+      across.setXYZ(i, shift * Math.sign(center) * 0.18, -tilt * shift, -shift)
+      up.setXYZ(i, 0, 0.64 * shift, 0)
+    }
     const u = (z - mouth[0]) / mouth[2]
     const v = y - mouth[1] - tilt * (z - mouth[0])
     const cheek = front * falloff(u, 1, 1.87) * falloff(v, 0.036, 0.118)
@@ -45,6 +55,7 @@ export function fitExpressions(geometry, type, gender) {
   }
   geometry.morphTargetsRelative = true
   geometry.morphAttributes.position = [blink, smile]
+  return interactive ? [across, up] : []
 }
 
 export function expression(time, female, steps, greeting, reaction) {

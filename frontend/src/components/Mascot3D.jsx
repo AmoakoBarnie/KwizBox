@@ -24,7 +24,7 @@ const MODEL_PATHS = {
 
 // A viewport owns its skeleton, mixer and camera. The geometry and textures
 // are shared by drei's loader cache, including when the renderer changes.
-function createActor(model, fill, type, gender, walking) {
+function createActor(model, fill, type, gender, walking, interactive) {
   if (walking) {
     // Orthographic projection keeps a planted sole at a fixed screen pixel
     // throughout a turn, including when the foot is closer to the camera.
@@ -34,7 +34,7 @@ function createActor(model, fill, type, gender, walking) {
     camera.position.z = 8
     camera.updateMatrixWorld()
     const pivot = new THREE.Group()
-    const rig = createWalkRig(model.scene.getObjectByProperty('isSkinnedMesh', true), type, gender)
+    const rig = createWalkRig(model.scene.getObjectByProperty('isSkinnedMesh', true), type, gender, interactive)
     rig.mesh.position.y = -HEIGHT / 2
     pivot.add(rig.mesh)
     return { pivot, camera, rig }
@@ -92,8 +92,9 @@ export default function Mascot3D({ type, gender, size, state, walk, still, fill 
   // All four models use meshopt. Load only the requested model, without Draco.
   const model = useGLTF(MODEL_PATHS[type][gender], false, true)
   const walking = Boolean(walk)
-  const actor = useMemo(() => createActor(model, fill, type, gender, walking),
-    [model, fill, type, gender, walking])
+  const interactive = walk?.interactive
+  const actor = useMemo(() => createActor(model, fill, type, gender, walking, interactive),
+    [model, fill, type, gender, walking, interactive])
   const [resolution, setResolution] = useState(1.5)
   const paused = useSyncExternalStore(subscribeVisibility, hidden)
   const [webgl, setWebgl] = useState(supportsWebGL)
