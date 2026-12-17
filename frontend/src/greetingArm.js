@@ -1,5 +1,5 @@
-import { BufferAttribute } from 'three'
-import { waveHand } from './waveHand.js'
+import { BufferAttribute, MathUtils, Vector2 } from 'three'
+import { armX, waveHand, wristHeight } from './waveHand.js'
 
 // Inclusive vertex ranges of the free arm on youth_female_mascot.glb.
 // Fitted along the skin / uniform colour boundary on the welded mesh.
@@ -100,12 +100,41 @@ export function freeArm(geometry, fit) {
     const [x, y, span] = fit.ramp
     tones.forEach((t, i) => atlas.setXY(base + i, (x + 0.5 + span * t) / 512, (y + 0.5) / 512))
   } else {
-    // The younger girl's original bag hand supplies both landmarks.
-    const shade = remap[2256], light = remap[4230]
-    const u = atlas.getX(shade), v = atlas.getY(shade)
-    const du = atlas.getX(light) - u, dv = atlas.getY(light) - v
-    tones.forEach((tone, i) => atlas.setXY(base + i, u + tone * du, v + tone * dv))
+    // Transfer the original grip's skin island from knuckles to wrist.
+    // Keep both coordinates inside the four landmarks, clear of the bag.
+    const [knuckle, outer, wrist, heel] = [2256, 4230, 2248, 2200].map(id =>
+      new Vector2().fromBufferAttribute(atlas, remap[id]))
+    const top = new Vector2(), bottom = new Vector2()
+    const points = shape.attributes.position
+    tones.forEach((tone, i) => {
+      const x = points.getX(i) - armX
+      const y = points.getY(i) - wristHeight
+      const across = MathUtils.clamp(0.22 + 0.55 * tone + 1.62 * x, 0, 1)
+      const along = MathUtils.clamp(0.64 + 1.54 * y - 0.82 * x, 0, 1)
+      top.lerpVectors(knuckle, outer, across)
+      bottom.lerpVectors(wrist, heel, across)
+      top.lerp(bottom, along)
+      atlas.setXY(base + i, top.x, top.y)
+    })
   }
+  // The tight curves of the fingers catch much sharper highlights than
+  // the grip. Store a minimum roughness only on the new arm, blending
+  // the forearm into the palm over the width of the wrist.
+  const finish = new Uint8Array(n)
+  for (let i = 0; i < tones.length; i++) {
+    const y = shape.attributes.position.getY(i) - (fit?.offset[1] ?? 0)
+    const hand = 1 - MathUtils.smoothstep(y, wristHeight - 0.1, wristHeight + 0.075)
+    finish[base + i] = Math.round(255 * (0.46 + 0.105 * hand))
+    // The center of the younger girl's grip is warmer than its wrist.
+    // Compensate for the cooler texels as the new palm turns toward us.
+    if (!fit) {
+      const offset = 3 * (base + i)
+      color[offset] *= 1 + 0.082 * hand
+      color[offset + 1] *= 1 + 0.019 * hand
+      color[offset + 2] *= 1 - 0.085 * hand
+    }
+  }
+  geometry.setAttribute('skinFinish', new BufferAttribute(finish, 1, true))
   for (let k = 0; k < patches.length; k++) {
     const { i, elbow, anchor } = patches[k]
     for (let j = 0; j < 3; j++) {

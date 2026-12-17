@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFile } from 'node:fs/promises'
-import { Box3, Ray, Vector3, MeshBasicMaterial } from 'three'
+import { Box3, Ray, Vector2, Vector3, MeshBasicMaterial, ShaderLib } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { advance, makeTrack } from '../src/walkMotion.js'
@@ -359,17 +359,37 @@ test('the open palm faces the viewer through both wrist sweeps and relaxes after
   }
 })
 
-test('the waving hand uses the original bag hand texture and independent finger joints', async () => {
+test('the waving hand samples an area inside the original grip texture', async () => {
+  const source = await loadModel('youth_female')
+  const { mesh, dispose } = createWalkRig(source, 'youth', 'female', true)
+  const original = source.geometry.attributes.uv
+  const corners = [2256, 4230, 2200, 2248].map(i => new Vector2().fromBufferAttribute(original, i))
+  const { position, uv } = mesh.geometry.attributes
+  const start = position.count - waveHand().tones.length
+  const point = new Vector2(), edge = new Vector2(), relative = new Vector2()
+  // Test every edge of the convex skin patch. A single line of samples
+  // cannot cover a significant fraction of the patch in both directions.
+  for (const [j, a] of corners.entries()) {
+    edge.subVectors(corners[(j + 1) % 4], a)
+    let low = Infinity, high = -Infinity
+    for (let i = start; i < position.count; i++) {
+      point.fromBufferAttribute(uv, i)
+      const distance = edge.cross(relative.subVectors(point, a)) / edge.length()
+      assert.ok(distance >= -1e-6, 'texture outside grip at vertex ' + i)
+      low = Math.min(low, distance)
+      high = Math.max(high, distance)
+    }
+    assert.ok((high - low) * 512 > 6, 'insufficient coverage across edge ' + j)
+  }
+  dispose()
+})
+
+test('the waving hand has independently weighted finger joints', async () => {
   const source = await loadModel('youth_female')
   const { mesh, pose } = createWalkRig(source, 'youth', 'female')
   const { digits, tones } = waveHand()
-  const { position, uv, skinWeight } = mesh.geometry.attributes
-  const original = source.geometry.attributes.uv
+  const { position, skinWeight } = mesh.geometry.attributes
   const start = position.count - tones.length
-  for (const axis of ['getX', 'getY']) {
-    const a = original[axis](2256), b = original[axis](4230)
-    tones.forEach((t, i) => assert.ok(Math.abs(uv[axis](start + i) - (a + t * (b - a))) < 1e-6))
-  }
   assert.deepEqual(digits.map(d => d.name), ['thumb', 'index', 'middle', 'ring', 'little'])
   const track = makeTrack(378, 220, 0.88, 1)
   const tips = digits.map(d => start + d.start + d.weights.length - 1)
@@ -581,7 +601,7 @@ test('fingers and thumb web stay clear of one another as the hand closes', async
 test('hand contours keep the original wrist scale and tint only the free arm', async () => {
   const source = await loadModel('youth_female')
   const { mesh, dispose } = createWalkRig(source, 'youth', 'female', true)
-  const { position, color } = mesh.geometry.attributes
+  const { position, color, skinFinish } = mesh.geometry.attributes
   const base = position.count - waveHand().tones.length
   // The original grip's wrist is about 0.175 units across in model space.
   const wrist = []
@@ -593,6 +613,15 @@ test('hand contours keep the original wrist scale and tint only the free arm', a
   assert.ok(color.array.subarray(0, 3 * base).every(x => x === 1))
   assert.ok(color.array.subarray(3 * base).some(x => x > 1.2))
   assert.ok(color.array.every(x => x > 0 && x < 2))
+  assert.ok(skinFinish.normalized)
+  assert.ok(skinFinish.array.subarray(0, base).every(x => x === 0))
+  assert.ok(skinFinish.getX(base) > 0.44 && skinFinish.getX(base) < 0.5)
+  assert.ok(skinFinish.getX(position.count - 1) > 0.55)
+  const { vertexShader, fragmentShader } = ShaderLib.standard
+  const shader = { vertexShader, fragmentShader }
+  mesh.material.onBeforeCompile(shader)
+  assert.match(shader.vertexShader, /vFinish = skinFinish/)
+  assert.match(shader.fragmentShader, /max\(roughnessFactor, vFinish\)/)
   assert.ok(mesh.material.vertexColors)
   assert.equal(source.material.vertexColors, false)
   let disposed = false
