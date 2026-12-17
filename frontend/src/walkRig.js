@@ -287,17 +287,20 @@ function rigFingers(wrist, digits, bones) {
   return (wave, beat) => {
     const [base, knuckle, end] = chains[0]
     const tuck = 1 - smooth(wave, 0.07, 0.75)
-    base.rotation.set(-0.04 * tuck, -0.12 * tuck, -0.10 * tuck + 0.065 * wave * Math.sin(beat))
-    knuckle.rotation.z = -0.31 * tuck - 0.05 * wave * Math.cos(beat)
-    end.rotation.x = -0.30 * tuck - 0.065 * wave * (1 + Math.cos(beat - 0.4))
+    // Rotate the thumb across the palm before curling its two smaller joints.
+    base.rotation.set(-0.10 * tuck, -0.23 * tuck, -0.18 * tuck + 0.065 * wave * Math.sin(beat))
+    knuckle.rotation.z = -0.33 * tuck - 0.05 * wave * Math.cos(beat)
+    end.rotation.x = -0.22 * tuck - 0.065 * wave * (1 + Math.cos(beat - 0.4))
     // The index opens first. The little finger folds first on return.
     for (let i = 1; i < chains.length; i++) {
       const { spread, bend } = digits[i]
       const [root, middle, tip] = chains[i]
       const open = smooth(wave, 0.08 + i * 0.042, 0.73 + i * 0.047)
       const lag = beat - 0.28 * i
-      const flex = bend * (1 - open) + open * (0.13 + 0.035 * i - 0.12 * Math.sin(lag))
-      root.rotation.set(-0.28 * flex, 0, spread * (0.16 + open * (0.82 + 0.12 * Math.cos(lag))), 'ZXY')
+      // The outer fingers keep a little more curl even in the open pose.
+      const relaxed = 0.105 + 0.044 * i + 0.012 * (i - 1) ** 2
+      const flex = bend * (1 - open) + open * (relaxed - 0.12 * Math.sin(lag))
+      root.rotation.set(-0.28 * flex, 0, spread * (0.18 + open * (0.78 + 0.12 * Math.cos(lag))), 'ZXY')
       middle.rotation.x = -0.46 * flex
       tip.rotation.x = -0.26 * flex - 0.035 * open * Math.cos(lag)
     }
@@ -307,7 +310,10 @@ function rigFingers(wrist, digits, bones) {
 export function createWalkRig(source, type, gender, interactive = false) {
   const fit = fits[type][gender]
   const { geometry, leftSole, rightSole, digits, offset: [dx, dy, dz] } = skin(source.geometry, fit, type, gender, interactive)
-  const mesh = new SkinnedMesh(geometry, source.material)
+  // Never enable vertex colors on a material shared with the original GLB.
+  const material = digits ? source.material.clone() : source.material
+  if (digits) material.vertexColors = true
+  const mesh = new SkinnedMesh(geometry, material)
   const torso = joint(mesh, fit.center, fit.hip, -0.08)
   const head = joint(mesh, 0, 3.62, 0)
   const left = makeLeg(mesh, fit, 1, leftSole), right = makeLeg(mesh, fit, -1, rightSole)
@@ -401,5 +407,9 @@ export function createWalkRig(source, type, gender, interactive = false) {
     const tuck = tight * Math.sin(Math.PI * tap)
     arm.quaternion.premultiply(yaw.setFromAxisAngle(yAxis, -0.61 * tuck))
   }
-  return { mesh, pose }
+  function dispose() {
+    mesh.skeleton.dispose()
+    if (digits) material.dispose()
+  }
+  return { mesh, pose, dispose }
 }

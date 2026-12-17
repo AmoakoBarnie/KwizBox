@@ -67,7 +67,7 @@ export function freeArm(geometry, fit) {
   const remap = new Uint16Array(count)
   original.forEach((id, i) => { remap[id] = i })
   const next = keep.map(id => remap[id])
-  const { shape, digits, tones } = waveHand()
+  const { shape, digits, tones, tints } = waveHand()
   const lining = original.length + 3 * patches.length
   const base = lining + (fit?.strap ? strapRows.length * 4 : fit ? 0 : 4)
   if (fit) shape.translate(...fit.offset)
@@ -92,6 +92,9 @@ export function freeArm(geometry, fit) {
     else if (name !== 'uv') for (let i = base; i < n; i++) copy(i, fit?.fabric ?? 31807)
     geometry.setAttribute(name, new BufferAttribute(array, size, attr.normalized))
   }
+  const color = new Float32Array(3 * n).fill(1)
+  color.set(tints, 3 * base)
+  geometry.setAttribute('color', new BufferAttribute(color, 3))
   const atlas = geometry.attributes.uv
   if (fit) {
     const [x, y, span] = fit.ramp
