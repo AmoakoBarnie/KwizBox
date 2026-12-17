@@ -567,3 +567,8 @@ This candidate adds 13 individually checked questions (13 individually vetted Ba
 ## First-year SHS Maths breadth and Basic 7 Science review
 
 This candidate adds 31 individually checked questions (16 distinctly authored same-year SHS 1 Maths and 15 vetted Basic 7 Science questions) over the 2088 verified baseline, keeping all previous learner payloads unchanged. All 59 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+
+## Basic 6 Science and SHS 1 Maths review
+
+This candidate adds 12 individually vetted Basic 6 Science questions over the 2119 baseline: one original skill corrected and 11 distinct, purpose-written same-year replacements, plus one SHS 1 Maths item with corrected topic metadata and unchanged wording, options and key. The replacements are not approvals of the archived wording. Prior learner payloads and today’s UTC Daily pools are unchanged; the new questions become eligible 20261218. The release uses reviewed overlays only, with no production question or learner database edits.
