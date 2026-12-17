@@ -20,8 +20,8 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
-        self.assertEqual(len(QUESTIONS), 1653)
-        self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 53)
+        self.assertEqual(len(QUESTIONS), 1700)
+        self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 55)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertTrue(all(count >= 12 for count in pairs.values()))
         for grade in CLASSES:
@@ -126,7 +126,7 @@ class ReviewedReleaseTests(unittest.TestCase):
                GROUP BY current.subject, current.class_level, src.class_level
                ORDER BY current.subject, current.class_level"""
         )
-        self.assertEqual([tuple(r) for r in literal], [('Economics', 'S2', 'SHS 2', 7), ('Economics', 'S3', 'SHS 3', 6), ('English', 'S2', 'SHS 2', 1), ('French', 'S2', 'SHS 2', 11), ('French', 'S3', 'SHS 3', 7), ('Geography', 'S2', 'SHS 2', 7), ('Geography', 'S3', 'SHS 3', 12), ('Government', 'S2', 'SHS 2', 5), ('Government', 'S3', 'SHS 3', 6), ('Religious and Moral Education', 'S2', 'SHS 2', 11), ('Religious and Moral Education', 'S3', 'SHS 3', 11), ('Social Studies', 'S1', 'SHS 1', 7), ('Social Studies', 'S2', 'SHS 2', 6), ('Social Studies', 'S3', 'SHS 3', 4)])
+        self.assertEqual([tuple(r) for r in literal], [('Economics', 'S1', 'SHS 1', 12), ('Economics', 'S2', 'SHS 2', 7), ('Economics', 'S3', 'SHS 3', 6), ('English', 'S2', 'SHS 2', 1), ('French', 'S1', 'SHS 1', 15), ('French', 'S2', 'SHS 2', 11), ('French', 'S3', 'SHS 3', 7), ('Geography', 'S2', 'SHS 2', 7), ('Geography', 'S3', 'SHS 3', 12), ('Government', 'S2', 'SHS 2', 5), ('Government', 'S3', 'SHS 3', 6), ('Religious and Moral Education', 'S2', 'SHS 2', 11), ('Religious and Moral Education', 'S3', 'SHS 3', 11), ('Social Studies', 'S1', 'SHS 1', 7), ('Social Studies', 'S2', 'SHS 2', 6), ('Social Studies', 'S3', 'SHS 3', 4)])
 
 
     def test_shs3_elective_identity_remains_catalogue_only(self):
