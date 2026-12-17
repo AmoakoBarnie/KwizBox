@@ -552,3 +552,8 @@ This candidate adds 15 individually checked questions (15 separately authored, a
 ## First SHS 1 Agricultural Science practice round
 
 This candidate adds 12 individually checked questions (12 same-year, independently checked SHS 1 Agricultural Science bodies on unserved originals) over the 2036 verified baseline, keeping all previous learner payloads unchanged. All 59 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+
+## Basic 8 Maths and Science review
+
+This candidate adds 27 individually checked questions (27 exact Basic 8 questions, twelve Mathematics and fifteen Science) over the 2048 verified baseline, keeping all previous learner payloads unchanged. All 59 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
