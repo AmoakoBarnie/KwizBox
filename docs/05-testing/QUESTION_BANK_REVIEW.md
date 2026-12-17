@@ -507,3 +507,8 @@ This candidate adds 22 individually corrected questions over the 1867 verified b
 ## Next additive review pass
 
 This candidate adds 15 individually corrected questions over the 1889 verified baseline, keeping all previous learner payloads unchanged. All 55 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+
+## Upper Primary Science and SHS 3 curriculum review
+
+This candidate adds 19 individually checked questions (15 Upper Primary Science, three SHS 3 Religious and Moral Education, and one SHS 3 Government) over the 1904 verified baseline, keeping all previous learner payloads unchanged. All 55 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
