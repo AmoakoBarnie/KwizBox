@@ -3,6 +3,12 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-17.
 
+## 2026-12-17 — Waving hand proportions
+
+[PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) merged at `31767008` and is [live on Fly](docs/06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md).
+The four homepage walkers use the revised hand and keep each model's skin
+texture. Both mobile browser engines passed. Physical iPhone review is open.
+
 ## 2026-12-17 — Interactive 3D mascots on Fly
 
 [PR #29](https://github.com/AmoakoBarnie/KwizBox/pull/29) merged at `cd43c72a` and is [live on Fly](docs/06-deployment/RELEASE_2026-12-17_INTERACTIVE.md).

@@ -3,8 +3,13 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [interactive 3D release](../06-deployment/RELEASE_2026-12-17_INTERACTIVE.md)
-at `cd43c72a`. Physical phone review of BUG-067, BUG-068 and BUG-069 remains open.
+**Fly production** serves the [hand refinement](../06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md)
+at `31767008`. Physical phone review of BUG-067, BUG-068 and BUG-069 remains open.
+
+BUG-069 hand detail — The waving wrist looked narrow next to the original
+grip. The palm had a straight ridge across the finger bases. [PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) adjusted
+the wrist and knuckles, reshaped the web and tuned finger curl. A regression
+test covers mesh crossings observed during development.
 
 BUG-069 follow-up on 2026-12-17 — Fixed two issues found while testing
 tap greetings. The overlapping WebGL canvas intercepted taps on the boy.

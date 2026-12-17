@@ -361,3 +361,14 @@ wave alone misses the largest horizontal reach.
 pointer decay. Keep the two clocks distinct. The eye textures are painted
 onto the heads, so small surface offsets and a head turn work together.
 The gaze uses local pointer coordinates only.
+
+## 2026-12-17 — Hand shape and joint clearance
+
+A closed triangle surface can still fold through itself. While refining
+the hand we found crossings at the thumb web and little finger during
+flexion. Leave clearance around the thumb base and spread the middle
+finger-joint rotation over several rings. The hand test checks edges
+against nearby faces on the posed mesh. Recheck width, skin tones and
+clearance after changes to the shared hand geometry or joint weights.
+The walking rig owns its tinted material. Dispose that clone and keep
+the original GLB material available for other views.

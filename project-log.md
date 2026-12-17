@@ -341,3 +341,10 @@ local gaze, breathing and paired nods to both 3D school pairs. Tests
 verified keyboard and touchscreen interaction in mobile browser emulation
 with the quiz walk kept separate. The [Fly release](docs/06-deployment/RELEASE_2026-12-17_INTERACTIVE.md) at `cd43c72a`
 preserved the running backend and data. A physical iPhone check remains open.
+
+## 2026-12-17 — Waving hand detail
+
+The owner asked for a closer match to the original hand. [PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30)
+shaped the waving hand against the girl's bag grip and kept all
+15 finger joints. See the [release](docs/06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md) and the
+[browser and mesh checks](docs/05-testing/TEST_RESULTS.md).

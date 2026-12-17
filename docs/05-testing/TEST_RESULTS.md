@@ -1623,3 +1623,32 @@ passed, including Rust gameplay, offline restart and worker migration.
   142 distinct frames per walker across 3 reversals,
   with raised hands and zero clipping. Forced WebGL context loss
   switched to software 3D. No user account or quiz was changed.
+
+## 2026-12-17 — Hand surface and finger curl
+
+[PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) merged at `31767008`. All 11 jobs passed in [GitHub Actions](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49993775603).
+
+- In `frontend`, `node --test tests/*.test.js` passed 76/76, including
+  the wrist scale, material isolation, disposal and triangle overlap tests.
+  `node tests/verify-mascot-clips.mjs` passed 9/9. The production build
+  with `VITE_API_URL='' npm run build` succeeded.
+- `node tests/run-gameplay-browser.mjs` passed all 7 audit and 9 UI
+  regressions with local fixtures. `node tests/measure-locomotion.mjs
+  http://127.0.0.1:4291` against the Vite preview at 320 px recorded
+  68 distinct frames per walker in WebGL and 141 in software 3D,
+  with no clipping.
+- The shared hand passed an additional local sweep of 17 curl amounts
+  and 16 wrist phases without a detected triangle crossing around the
+  palm or fingers. Sampled finger bounds stayed inside 240, 267, 303,
+  320, 378 and 640 px tracks for all four walkers.
+- Chromium and WebKit ran at 414 × 896 and DPR 2 with touch enabled.
+  Both the B4 and S2 pairs passed in WebGL and software 3D. Each
+  run tapped both button centers, verified both raised hands, checked
+  for clipping, pressed Enter and checked reduced motion. A physical
+  iPhone 11 run remains open.
+- After the [Fly release](../06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md),
+  41/41 public GET checks passed for health, readiness, curriculum, five
+  app routes and the public files. Chromium tapped both walkers on
+  the public homepage and recorded 138 distinct frames per walker
+  over 3 reversals. Both hands rose and no
+  clipped frames were detected. WebGL context loss switched to software 3D.

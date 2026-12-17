@@ -8,6 +8,14 @@
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-17 — Waving hand proportions
+
+[PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) is [live](docs/06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md) at `31767008`. Keep the original bag grip
+and the GLB material separate from the waving hand's vertex tints.
+On a physical iPhone 11, compare the opening wave to the strap hand,
+then tap near a turn and check that the thumb clears the index finger.
+The earlier interactive release is the rollback target.
+
 ## 2026-12-17 — Interactive 3D mascots on Fly
 
 [PR #29](https://github.com/AmoakoBarnie/KwizBox/pull/29) is on main at `cd43c72a`. See the [release record](docs/06-deployment/RELEASE_2026-12-17_INTERACTIVE.md) for

@@ -10,6 +10,12 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-17 — Waving hand detail (deployed)
+
+- The waving hand has a fuller wrist, a cupped palm, knuckle contours
+  and tapered fingertips. The thumb draws in as the fingers curl.
+  The original bag grip is unchanged.
+
 ### 2026-12-17 — Interactive homepage mascots (deployed)
 
 - Tap either walker, click, or use Enter or Space to get a nod, smile and wave.
