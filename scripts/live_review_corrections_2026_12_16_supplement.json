@@ -33987,5 +33987,252 @@
     "reason": [
       "exact-second-pass-reviewed-payload"
     ]
+  },
+  {
+    "id": 15792079,
+    "before": "597eef87ca418d3b196cd20f2cf4f151c93fa92178e8a252f819d1f6b65d1300",
+    "after": "531c58db3ea7bf5852361d589f17a9c4c7ff5839d3441a463f7af21e320c0127",
+    "set": {
+      "topic": "Hardware",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Graphing Plotters",
+      "difficulty": "Medium",
+      "question": "A workshop needs a precise engineering drawing printed on a large sheet. Which device is designed for making that kind of output?",
+      "option_a": "A graphing plotter",
+      "option_b": "A webcam",
+      "option_c": "A keyboard",
+      "option_d": "A document scanner",
+      "explanation": "A graphing plotter produces precise drawings and can use large sheets. The other three devices provide input rather than printing drawings."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 16189542,
+    "before": "7f271e9c63d293dbd815111808665a92b9942622ef4545653612107391bc12c2",
+    "after": "306485db4826a56b8a0b0fc895cd26a9f22051adbf64c9421a470ca73f1617d7",
+    "set": {
+      "topic": "File Management",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Recognising File Extensions",
+      "difficulty": "Easy",
+      "question": "Which file name ends in an extension commonly associated with a PDF document?",
+      "option_a": "class-notes.png",
+      "option_b": "class-notes.pdf",
+      "option_c": "class-notes.mp3",
+      "option_d": "class-notes.xlsx",
+      "answer_index": 1,
+      "explanation": "The .pdf extension commonly indicates a Portable Document Format file. The other extensions indicate image, audio and spreadsheet file types."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 16563675,
+    "before": "23b9f10ec3be85b879ad90d345d3726abe542052e40681d626666e404d2e6092",
+    "after": "53de90dbbff496bc5bc54f130530a5d79b46eb029e69af13ee0a873a3643a941",
+    "set": {
+      "topic": "Spreadsheet Software",
+      "strand": "Productivity Software",
+      "sub_topic": "Printed Worksheet Footers",
+      "question": "A learner wants a worksheet’s page number to appear near the bottom of each printed page. Where should they add the page-number field?",
+      "option_a": "The cell fill settings",
+      "option_b": "The worksheet’s data filter",
+      "option_c": "The page footer",
+      "option_d": "The formula bar",
+      "answer_index": 2,
+      "explanation": "A footer is the page area provided for repeated information such as a page number at the bottom. Cell fill and filtering do not add it to printed pages."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 17135255,
+    "before": "27d3499dfb43da12e69d9457d73255fce294706e623776567637e20d3fd5effa",
+    "after": "0fe05d4a178b1c5e0b3038f5735af544a1de357485d809ffbf482d8bb4b30c05",
+    "set": {
+      "topic": "Networking",
+      "strand": "Communication Networks",
+      "sub_topic": "Personal Area Networks",
+      "difficulty": "Medium",
+      "question": "A pupil’s own tablet and wireless headphones form a small network around that pupil. Which network type best describes its scope?",
+      "option_a": "Wide area network",
+      "option_b": "Metropolitan area network",
+      "option_c": "School-wide local area network",
+      "option_d": "Personal area network",
+      "answer_index": 3,
+      "explanation": "A personal area network connects devices in the immediate surroundings of one person. The other choices describe networks covering larger areas."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 15852501,
+    "before": "3b9daf514585a3180c1e97195b652593db99d5dcc4350d647b20e43c76680f1c",
+    "after": "8c87a6a1f871239d410c9dcf1af83b94e5f3fe1f5b541fa2c63cbcd729aefbaf",
+    "set": {
+      "topic": "Assistive Technology",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Braille Printers",
+      "question": "A school wants to provide a printed notice that a pupil who reads Braille can read by touch. Which device produces the raised dots on paper?",
+      "option_a": "A plain monitor",
+      "option_b": "A Braille printer",
+      "option_c": "A standard pair of speakers",
+      "option_d": "A digital camera",
+      "answer_index": 1,
+      "explanation": "A Braille printer, also called an embosser, makes raised dots on paper. A monitor, speaker or camera cannot provide that tactile print."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 16264384,
+    "before": "342a5287c67a633d8ccfc05067070a77a1e4d89712c34f7a1cac2eed39814948",
+    "after": "4b0535c0ca252151798b36c898a098c27cb0fb67c43147a9b32f2a4b40b46c84",
+    "set": {
+      "topic": "Hardware",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Solid-State Drives",
+      "difficulty": "Medium",
+      "question": "A computer needs an internal drive that uses flash memory instead of spinning magnetic platters. Which type meets that requirement?",
+      "option_a": "A magnetic hard disk drive",
+      "option_b": "A DVD drive with no disc",
+      "option_c": "A flash-based solid-state drive",
+      "option_d": "A speaker",
+      "answer_index": 2,
+      "explanation": "A flash-based solid-state drive stores data without spinning platters. A magnetic hard drive uses platters; a DVD drive reads or writes optical discs."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 16594209,
+    "before": "9abc26251533c6d5f1af8883b17a80a82045565a8e6406310b9ce8571f67fea2",
+    "after": "dee96a8e716a36e99ac3c40024e5671b5a96f419e515f0ff7bce90e3a08657e2",
+    "set": {
+      "topic": "Presentations",
+      "strand": "Productivity Software",
+      "sub_topic": "Ordering Slide Shapes",
+      "difficulty": "Medium",
+      "question": "On a PowerPoint slide, a drawing is partly covered by a rectangle. Which command moves the drawing to the highest layer without moving it sideways or resizing it?",
+      "option_a": "Send to Back",
+      "option_b": "Rotate",
+      "option_c": "Crop",
+      "option_d": "Bring to Front",
+      "answer_index": 3,
+      "explanation": "Bring to Front changes the order of objects on the slide. It puts the selected drawing in front of the rectangle without changing its size or location."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 16847682,
+    "before": "521cab86b61d0900feab86b7c91a94afe8a64949f966f40ded6271c6cd791876",
+    "after": "6f03aaa205070711d07689a8b59c45c29687c2ca6dc0f61a07ece1f4a486c29e",
+    "set": {
+      "topic": "Robotics",
+      "strand": "Computational Thinking",
+      "sub_topic": "Sensor Input and Actuator Output",
+      "difficulty": "Medium",
+      "question": "A classroom robot needs to measure the brightness of a lamp. Which part provides the measurement as input to the controller?",
+      "option_a": "A light sensor",
+      "option_b": "A motor",
+      "option_c": "A wheel",
+      "option_d": "A speaker",
+      "explanation": "A light sensor measures brightness and sends a reading to the controller. The motor, wheel and speaker produce movement or sound rather than measuring light."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 665,
+    "before": "f5e4811322bc84e51d23c485c2eb7ef401e656c6eb398953f5db9ebada011d96",
+    "after": "28f30c850a3b64f91d94cbca2c946776e2fce657785ea28b969bd602a553649c",
+    "set": {
+      "topic": "Technology in the Community",
+      "strand": "Introduction to Computing",
+      "sub_topic": "Choosing a Digital Tool for a Community Need",
+      "difficulty": "Medium",
+      "question": "The school library often orders a second copy of a book it already owns because the stock list is hard to search. Which solution directly addresses that problem?",
+      "option_a": "Use more colours on book covers",
+      "option_b": "Keep a searchable digital stock list of the titles already owned",
+      "option_c": "Play an audio announcement every morning",
+      "option_d": "Replace the library’s clocks",
+      "answer_index": 1,
+      "explanation": "A searchable stock list lets staff check whether a book is already owned before ordering. The other changes do not make the existing titles easier to check."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 16666983,
+    "before": "3f0b0b37509899e7321b62583030c6404eb796c12b762933993a29588f2dec80",
+    "after": "63e8dbd786f931fd1a157f10a1312ab2d9b0eb2799c2bb97729c575dde690c9d",
+    "set": {
+      "topic": "Presentations",
+      "strand": "Productivity Software",
+      "sub_topic": "Inserting Recorded Audio",
+      "difficulty": "Medium",
+      "question": "A learner has a saved recording of a short poem and wants it to play from within a PowerPoint slide. Which command adds that recording to the slide?",
+      "option_a": "Insert a Text Box",
+      "option_b": "Insert a Table",
+      "option_c": "Insert Audio",
+      "option_d": "Insert a Slide Number",
+      "answer_index": 2,
+      "explanation": "Insert Audio adds a sound file to a slide so it can be played during the presentation. The other commands insert text, a table or a number."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 17203472,
+    "before": "ea831ed563231e6da8ae27155f52a6fe4540cb0133b1e5d2ccc30b94205a8b51",
+    "after": "4fb64542513962fca81365cac77811fc5e8791edd95fee2b8a476622b03d3992",
+    "set": {
+      "topic": "Digital Commerce",
+      "strand": "Communication Networks",
+      "sub_topic": "Cashless Payment Examples",
+      "difficulty": "Easy",
+      "question": "Which example is cashless because the buyer transfers money electronically without handing over notes or coins?",
+      "option_a": "Handing a seller a banknote",
+      "option_b": "Paying with a pile of coins",
+      "option_c": "Putting cash into an envelope for the seller",
+      "option_d": "Paying the seller through a mobile money transfer",
+      "answer_index": 3,
+      "explanation": "A mobile money transfer moves funds electronically. The other examples use physical cash."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 18304836,
+    "before": "4ddd1157d4af1151ff9040f31be0325801359234c4badedcdf45b1da7f7323aa",
+    "after": "f9221c842c5c9b3fe0e79dbcd20b4ab9ce670d5f378c481e3e204ba4029eb792",
+    "set": {
+      "topic": "Robotics",
+      "strand": "Computational Thinking",
+      "sub_topic": "Testing in a Classroom Simulator",
+      "difficulty": "Medium",
+      "question": "A school team has made a simple programme to guide a classroom robot along a drawn route. The physical robot is not available. Which tool lets them try the programme with a virtual model instead?",
+      "option_a": "A robot simulator",
+      "option_b": "A word-processing spell checker",
+      "option_c": "A spreadsheet print preview",
+      "option_d": "A photo-cropping tool",
+      "explanation": "A robot simulator can run the programme on a virtual robot model. The other software features do not simulate how a robot moves."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
   }
 ]
