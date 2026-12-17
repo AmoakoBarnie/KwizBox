@@ -31953,5 +31953,309 @@
     "reason": [
       "exact-second-pass-reviewed-payload"
     ]
+  },
+  {
+    "id": 36945019,
+    "before": "9e5bbd6aba6355415677b7e605567867f01fc6bacf6104e72a42facae25d01a9",
+    "after": "68eb68ba39a51a5df792fe25414dc86e23ed6ca1ab11b9af6ef6529a78167161",
+    "set": {
+      "topic": "Measurement",
+      "strand": "Mechanics and Matter",
+      "sub_topic": "Avoiding Parallax",
+      "question": "A pupil reads a ruler with their eye to one side, so the end of an object appears to line up with the wrong mark. Which error is this?",
+      "option_a": "Zero error",
+      "option_b": "Parallax error",
+      "option_c": "Rounding error",
+      "option_d": "Timing error",
+      "explanation": "Parallax occurs when an object and a scale appear to shift relative to one another as the viewing angle changes."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945059,
+    "before": "b1249f2448fd914b6f869b29af53cd5c07e3880260accfafda9ad1e211237338",
+    "after": "e71ce422c358fc3c259d188563d109a10ab7a8555349bfeb5384428347f35649",
+    "set": {
+      "topic": "Temperature",
+      "strand": "Energy",
+      "sub_topic": "Celsius to Kelvin",
+      "difficulty": "Medium",
+      "question": "Using 0 °C = 273.15 K, what is 20.00 °C on the Kelvin scale?",
+      "option_a": "20.00 K",
+      "option_b": "253.15 K",
+      "option_c": "293.15 K",
+      "option_d": "313.15 K",
+      "answer_index": 2,
+      "explanation": "Add 273.15 to the Celsius reading: 20.00 + 273.15 = 293.15 K."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945255,
+    "before": "9665d75279d0c5f83e96f6e771a673cfabf31eb9487f74f68a7b8bd3b92b99f6",
+    "after": "efa386449b48b93cc5f7bca377a290f895fb7e080074b312849e2d27da41367a",
+    "set": {
+      "topic": "Geometrical Optics",
+      "strand": "Energy",
+      "sub_topic": "Apparent Depth",
+      "question": "A coin is 12 cm below the surface of water. Viewed nearly straight down from air, it appears shallower. If water has a refractive index of 1.33 relative to air, what is the approximate apparent depth?",
+      "option_a": "9.0 cm",
+      "option_b": "12 cm",
+      "option_c": "16 cm",
+      "option_d": "24 cm",
+      "explanation": "For viewing nearly perpendicular to the surface, apparent depth is real depth divided by refractive index: 12 ÷ 1.33 ≈ 9.0 cm."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944602,
+    "before": "cecd4d46c916de5499affad949298fae3b91d54360825f59b184b73cdb2b58be",
+    "after": "e0874a29cc493a940d03c8a02fe9a6d0a12e37864b846316a343d1906ac4d647",
+    "set": {
+      "topic": "Geometrical Optics",
+      "strand": "Energy",
+      "sub_topic": "Conditions for Total Internal Reflection",
+      "difficulty": "Medium",
+      "question": "In a light-ray diagram for glass and air, which situation can produce total internal reflection?",
+      "option_a": "Light in air meets glass at normal incidence.",
+      "option_b": "Light in air meets glass at an angle larger than the critical angle for glass to air.",
+      "option_c": "Light in glass meets air at an angle smaller than the critical angle.",
+      "option_d": "Light in glass meets air at an angle larger than the critical angle.",
+      "answer_index": 3,
+      "explanation": "Total internal reflection requires travel from higher to lower refractive index, with the angle of incidence greater than the critical angle."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944797,
+    "before": "55597c19bb0de3b13d6f00bb5d0865977281f489511e05c3a35424fb8759a488",
+    "after": "dc602614a85508af9237d05383b5643d837d78440e29695c5418fe06937c2541",
+    "set": {
+      "topic": "Magnetism",
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "sub_topic": "Recognising a Ferromagnetic Material",
+      "difficulty": "Easy",
+      "question": "Which of these materials is strongly attracted to an ordinary permanent magnet?",
+      "option_a": "Glass",
+      "option_b": "Iron",
+      "option_c": "Copper",
+      "option_d": "Dry wood",
+      "answer_index": 1,
+      "explanation": "Ordinary iron is ferromagnetic and is strongly attracted to a magnet. The other listed materials are not strongly attracted."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944798,
+    "before": "43b542306aaea0e9667ac21c16ea5db5af9f132a3fc887180e528a9de131e582",
+    "after": "34ef3909e59154ba5af2111ce3505cabaa952a67e07823f890b9cd93acaf2b7c",
+    "set": {
+      "topic": "Measurement",
+      "strand": "Mechanics and Matter",
+      "sub_topic": "Converting Millimetres to Metres",
+      "question": "A line is 3.2 mm long. What is its length in metres, written in scientific notation?",
+      "option_a": "3.2 × 10⁻³ m",
+      "option_b": "3.2 × 10⁻² m",
+      "option_c": "3.2 × 10² m",
+      "option_d": "3.2 × 10³ m",
+      "answer_index": 0,
+      "explanation": "Milli- means one thousandth. Multiply 3.2 by 10⁻³ to express the length in metres."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945055,
+    "before": "70fca0a5d27230488aa1f3b0fc686e521cf4336405589515fe9ca068f1907cb9",
+    "after": "25ffcab226d9987daa79090a7c6841708b3a7cb784b63017f656d6ca46d30a54",
+    "set": {
+      "topic": "States of Matter",
+      "strand": "Mechanics and Matter",
+      "sub_topic": "Particle Arrangement in Gases",
+      "question": "Which description best represents the particles in a gas?",
+      "option_a": "Fixed in a regular pattern",
+      "option_b": "Touching closely and only vibrating in fixed positions",
+      "option_c": "Widely separated and moving freely",
+      "option_d": "Joined together into one large stationary particle",
+      "answer_index": 2,
+      "explanation": "Gas particles are widely spaced compared with particles in a liquid or solid, and move freely throughout their container."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945250,
+    "before": "43a6c00a11201ba0145837dd119424577cc1598ebbaff44b2bc3ffb576d717fa",
+    "after": "67b6d1cf5d3af11da0ca635f966783628fc9eae41190b91df2d0cdff489f7004",
+    "set": {
+      "topic": "Fluids",
+      "strand": "Mechanics and Matter",
+      "sub_topic": "Pascal’s Principle",
+      "difficulty": "Medium",
+      "question": "In a model of a confined liquid at rest, pressure at one point is increased by 5 kPa. What increase does another part of the same liquid experience after it settles?",
+      "option_a": "0 kPa",
+      "option_b": "5 kPa",
+      "option_c": "10 kPa",
+      "option_d": "It depends on the shape of the container.",
+      "answer_index": 1,
+      "explanation": "A pressure increase applied to a confined fluid is transmitted throughout the fluid. Its pressure rises by 5 kPa at the other point, even if the original pressures differ with depth."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944395,
+    "before": "b314dc4f14c595308d7b6e55e61d56b08fa4ff4a32479206e123fa53aa4d1dcd",
+    "after": "02a88fe5dddf76dbefc40514b01a6754b8e1865451ada8fb14bf4795c8d4757d",
+    "set": {
+      "topic": "Waves and Sound",
+      "strand": "Energy",
+      "sub_topic": "Why Sound Cannot Travel in a Vacuum",
+      "difficulty": "Easy",
+      "question": "Why can sound from a vibrating object not reach a listener through a perfect vacuum?",
+      "option_a": "Sound always travels toward the ground.",
+      "option_b": "Sound travels only through liquids.",
+      "option_c": "There are no particles to pass along the vibration.",
+      "option_d": "A vacuum makes the object stop vibrating.",
+      "explanation": "Sound is a mechanical wave. Without particles to transmit the disturbance, there is no sound propagation through the vacuum."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944409,
+    "before": "75c821c67681b615cd1495b03c2a43e7f049c197855faeed575361456053a5ce",
+    "after": "3a0365af5140f4de11f782c50dd80eaba184de5c0e022831def7820688480de7",
+    "set": {
+      "topic": "Electrostatics",
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "sub_topic": "Comparing Electrostatic Force with Distance",
+      "question": "In an ideal point-charge model, the distance between two fixed charges doubles. By what factor does the magnitude of their electrostatic force change?",
+      "option_a": "It doubles.",
+      "option_b": "It halves.",
+      "option_c": "It becomes four times as large.",
+      "option_d": "It becomes one-quarter as large.",
+      "answer_index": 3,
+      "explanation": "Coulomb’s law makes force magnitude inversely proportional to the square of distance. Doubling distance divides the force by 2² = 4."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944803,
+    "before": "de62ac896dffd094cb44b7021e046dc0aa7a0e9471010752aac6132049e59707",
+    "after": "90e10d851b1997c1c552fc32fda3e7f3e20e19ab6d7305ecafaedb567340f02e",
+    "set": {
+      "topic": "Thermal Physics",
+      "strand": "Energy",
+      "sub_topic": "Latent Heat of Vaporisation",
+      "difficulty": "Easy",
+      "question": "In a model, a liquid at its boiling point changes to vapour without getting hotter. Which term names the energy absorbed during that change?",
+      "option_a": "Latent heat of vaporisation",
+      "option_b": "Latent heat of fusion",
+      "option_c": "Elastic potential energy",
+      "option_d": "Kinetic energy of the container",
+      "answer_index": 0,
+      "explanation": "Vaporisation is the change from liquid to gas. At its boiling point, the energy goes into that change while the temperature stays constant."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945064,
+    "before": "979ae3d9b7a8a74cb2896c2313a38913585d0e48b8f44303ab4fc64ce8508f9c",
+    "after": "ed639d2821de181bba5e0842cfb1c02a573bc804aac5436fbc11c7a291787db8",
+    "set": {
+      "topic": "Capacitance",
+      "strand": "Electric Field, Magnetic Field and Electronics",
+      "sub_topic": "Different Capacitors in Parallel",
+      "question": "In an ideal circuit diagram, a 2 µF capacitor and a 5 µF capacitor are connected in parallel. What is their total capacitance?",
+      "option_a": "1.4 µF",
+      "option_b": "7 µF",
+      "option_c": "10 µF",
+      "option_d": "2.5 µF",
+      "explanation": "Parallel capacitances add directly: 2 µF + 5 µF = 7 µF."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944420,
+    "before": "1fa9068dff9955d82ca7fdc0052f28aef2a29eb9d0387e7fdd1303b29161c87b",
+    "after": "b7479dee1f09450caf9ef5e6764e7c437dbfedce829f16586df207d481e08c82",
+    "set": {
+      "topic": "Astronomy",
+      "strand": "Mechanics and Matter",
+      "sub_topic": "Recognising a Spiral Galaxy",
+      "difficulty": "Easy",
+      "question": "An image of a galaxy shows curved arms extending around a bright central region. Which type is it most likely to be?",
+      "option_a": "Elliptical",
+      "option_b": "Irregular",
+      "option_c": "Spiral",
+      "option_d": "A single star",
+      "answer_index": 2,
+      "explanation": "A spiral galaxy has a disc with spiral arms. Elliptical galaxies lack these arms, and irregular galaxies lack a regular overall shape."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36944990,
+    "before": "db5f321533f91a844f8af497604e6c0b9b697bd430e0c5cf62aa3fc51496e2c8",
+    "after": "9c840c9a0d9dbad624fd03529db36b0c70d0241d8cad8832844bfa4a6b9950d3",
+    "set": {
+      "topic": "Momentum",
+      "strand": "Mechanics and Matter",
+      "sub_topic": "Distinguishing Elastic from Inelastic Collisions",
+      "difficulty": "Medium",
+      "question": "In a classroom cart model, total kinetic energy is 8 J before two carts collide and 8 J afterwards. There is no external work. How is the collision classified?",
+      "option_a": "Inelastic because the carts collide",
+      "option_b": "Elastic because total kinetic energy is conserved",
+      "option_c": "Perfectly inelastic because the carts must stick together",
+      "option_d": "Elastic only if the carts have equal mass",
+      "explanation": "With no external work, an elastic collision conserves total kinetic energy. The carts need not have equal masses."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945221,
+    "before": "4afee0369b6a93966ad91e70a59a648afa4d8336488d58ba039b0a07e954dbe8",
+    "after": "33aeb2d998a08dab98af024e66b950c698f08101a7c9122909768b4c5fc76bbd",
+    "set": {
+      "topic": "Thermal Physics",
+      "strand": "Energy",
+      "sub_topic": "Calculating Area Expansion",
+      "difficulty": "Medium",
+      "question": "A flat sheet has an initial area of 2.0 m² and an area expansion coefficient of 4.0 × 10⁻⁵ per °C. Its temperature rises by 25 °C. Approximately how much does its area increase?",
+      "option_a": "0.00010 m²",
+      "option_b": "0.00050 m²",
+      "option_c": "0.0010 m²",
+      "option_d": "0.0020 m²",
+      "answer_index": 3,
+      "explanation": "Area increase equals initial area × area expansion coefficient × temperature rise: 2.0 × (4.0 × 10⁻⁵) × 25 = 0.0020 m²."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
   }
 ]

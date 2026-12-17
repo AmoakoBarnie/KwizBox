@@ -445,3 +445,8 @@ production for this release.
 ## Next additive review pass
 
 This candidate adds 39 individually corrected questions over the 1599 verified baseline, keeping all previous learner payloads unchanged. All 53 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+
+## Next additive review pass
+
+This candidate adds 15 individually corrected questions over the 1638 verified baseline, keeping all previous learner payloads unchanged. All 53 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
