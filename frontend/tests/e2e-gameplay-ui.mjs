@@ -123,14 +123,22 @@ try {
         await f.page.setViewportSize({ width, height: 740 })
         await expect(f.page.locator('.orb').first()).toHaveCSS('filter', 'none')
         await expect(f.page.locator('.landing .card').first()).toHaveCSS('border-radius', '20px')
-        assert.ok(await f.page.evaluate(() => {
+        // Resizing the viewport can precede the media query reflow and
+        // the final frame of the landing transition on the browser runner.
+        await expect.poll(() => f.page.evaluate(() => {
           const box = selector => document.querySelector(selector).getBoundingClientRect()
           const shield = box('.admin-shield'), title = box('.hero-title-anim')
           const subjects = [...document.querySelectorAll('.feature')].map(e => e.getBoundingClientRect())
-          return document.documentElement.scrollWidth === innerWidth && shield.bottom <= title.top &&
-            subjects.every(r => r.left >= 0 && r.right <= innerWidth && r.top === subjects[0].top) &&
-            getComputedStyle(document.body).fontFamily.includes('system-ui')
-        }))
+          return {
+            pageWidth: document.documentElement.scrollWidth,
+            shieldAboveTitle: shield.bottom <= title.top,
+            subjectsInView: subjects.filter(r => r.left >= 0 && r.right <= innerWidth).length,
+            subjectRows: new Set(subjects.map(r => Math.round(r.top))).size,
+            fallbackFont: getComputedStyle(document.body).fontFamily.includes('system-ui'),
+          }
+        })).toEqual({
+          pageWidth: width, shieldAboveTitle: true, subjectsInView: 3, subjectRows: 1, fallbackFont: true,
+        })
         await f.page.locator('.theme-toggle').click()
       }
       assert.deepEqual(f.errors, [])
