@@ -517,3 +517,8 @@ This candidate adds 19 individually checked questions (15 Upper Primary Science,
 ## Upper Primary Mathematics and Medium Science review
 
 This candidate adds 18 individually checked questions (16 Upper Primary Mathematics and two Medium Science) over the 1923 verified baseline, keeping all previous learner payloads unchanged. All 55 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+
+## Same-year SHS French review
+
+This candidate adds 15 individually checked questions (seven SHS French repairs and eight newly written variants on held SHS French IDs) over the 1941 verified baseline, keeping all previous learner payloads unchanged. All 55 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
