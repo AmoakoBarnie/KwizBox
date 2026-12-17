@@ -577,3 +577,148 @@ This candidate adds 12 individually vetted Basic 6 Science questions over the 21
 ## Basic 4–7 Maths and Basic 5 and 9 Science review
 
 This candidate adds 17 vetted practice questions over the 2132 baseline: nine Basic 4–7 Maths originals (eight metadata-only fixes and one same-skill choice repair), three Basic 5 Science questions (one original skill corrected and two distinct, purpose-written same-grade replacements), and five Basic 9 Science same-skill corrections. The new replacement bodies do not approve archived wording. All previously served payloads and the active UTC Daily pools stay unchanged. The additions become eligible 20261218. The release includes only reviewed overlays and no production data edits.
+
+
+## Science, Maths, Computing, and Economics review
+
+This candidate adds 22 vetted practice questions over the 2149 baseline: seven same-skill Basic 4 and Basic 8 Science repairs; two Maths originals with one explanation and one metadata correction; five Basic 6 Computing questions including four same-skill repairs and one distinctly authored Liveware question aligned to the exact same grade; and eight corrected same-year Economics originals. The historic Liveware carrier stem remains unapproved, and literal Economics year labels match the same serving grade only. All existing payloads and the current UTC Daily pools remain unchanged. The additions become eligible 20261218. The release changes reviewed overlays only, not production data.
+
+
+## Ten same-skill Maths, Science, Computing and Social Studies repairs
+
+This candidate adds ten vetted practice questions over the 2171 baseline: three Maths, two Basic 7 Science, two Basic 4 Computing, and three same-year SHS Social Studies originals. All original grade and subject identities, previously served payloads and current UTC Daily pools stay unchanged. The additions become eligible 20261218. Only reviewed overlays change.
+
+
+## Basic 7 Science and Basic 5 Computing four-question review
+
+Four same-skill repairs over the 2181 baseline: two Basic 7 Science and two Basic 5 Computing. Existing payloads and today’s UTC Daily pools are unchanged; additions are eligible 20261218. Reviewed overlays only.
+
+
+## Eleven same-skill Maths, Science, Computing and Government corrections
+
+Eleven vetted original-skill corrections over the 2185 baseline: three Mathematics, four Basic 6 Science, two Basic 7 Computing, and two same-year Government. No source grade or subject reassignment and no authored substitutes. Existing practice payloads and current UTC Daily pools remain unchanged. New items are eligible 20261218. Reviewed overlays only.
+
+
+## Fourteen Maths, Science and Computing original-skill corrections
+
+Fourteen vetted originals over the 2196 baseline: seven Basic 4 Maths (three metadata-only and four same-skill wording, explanation or option repairs), five Basic 9 Science and two Basic 9 Computing same-skill fixes. All prior payloads and active UTC Daily pools are unchanged. New questions become eligible 20261218. Only reviewed overlays change.
+
+
+## Basic 5 Science and Basic 8 Computing repairs
+
+Five exact-year same-skill originals over the 2210 baseline: three Basic 5 Science and two Basic 8 Computing, each individually vetted. Existing practice and current UTC Daily pools remain untouched. The additions become eligible 20261218. Only reviewed overlays change.
+
+
+## Seven Basic 4 Science, SHS 2 Maths and Agricultural Science original-skill corrections
+
+Seven exact-year answers and explanations over the 2215 baseline: one Basic 4 Science, one SHS 2 Core Mathematics, and five SHS 2/3 Agricultural Science originals. No source class or subject reassignment. Existing practice payloads and active UTC Daily pools are untouched. The additions become eligible 20261218. Only reviewed overlays change.
+
+
+## Six further original-skill corrections
+
+Six vetted originals over the 2222 baseline: two Basic 8 Science, three Basic 9 Computing, and one SHS 1 Economics. Previously served questions and current UTC Daily pools are unchanged. Additions become eligible 20261218. Reviewed overlays only.
+
+
+## Four Basic 5–7 original-skill corrections
+
+Four vetted originals over the 2228 baseline: one Basic 5 Maths historical answer/body verified and its metadata corrected only in the reviewed catalogue, one Basic 7 Science clarification, and two Basic 6 Computing same-skill fixes. No historical guards or raw learner records changed. Previous payloads and active UTC Daily pools stay unchanged. The new entries become eligible 20261218.
+
+
+## Four Basic 4 Science and Basic 5 Computing original-skill corrections
+
+Four vetted originals over the 2232 baseline: one Basic 4 pond ecosystem question and three Basic 5 Computing questions on sharing only necessary details, independent email verification and interpreting a connected sensor reading. Only the reviewed catalogue changes. Prior practice payloads and active UTC Daily pools remain unchanged; the additions become eligible 20261218.
+
+
+## Two Basic 6 Science original-skill corrections
+
+Two vetted Basic 6 originals over the 2236 baseline: a rocky-shore interaction between a living thing and its physical environment, and the effect of warming on how often very hot days occur. Prior practice payloads and active UTC Daily pools remain unchanged. Additions become eligible 20261218. Only reviewed overlays change.
+
+
+## Two Basic 8 Science soil-property corrections
+
+Two vetted original-skill questions over the 2238 baseline: compare the water retained after free drainage for two soil textures, and infer the property described by tactile evidence. Prior practice payloads and active UTC Daily pools remain unchanged. Additions become eligible 20261218. Reviewed overlays only.
+
+
+## Seven Basic 7 Science, Basic 8 Computing and SHS 3 Economics corrections
+
+Seven vetted originals over the 2240 baseline: five Basic 7 Science, one Basic 8 Computing on the internet as a collection of networks, and one SHS 3 Economics verified against both the immutable archived source and its historical correction. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Basic 5 Science carbon dioxide clarification
+
+One vetted same-skill Basic 5 original over the 2247 baseline identifies carbon dioxide emitted by petrol vehicles and explains its warming effect, without claiming that carbon dioxide has the largest natural greenhouse effect. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Two Basic 9 Science original-skill clarifications
+
+Two vetted same-skill Basic 9 originals over the 2248 baseline: distinguish a fibrous animal feed from a cereal energy feed as a classification task, and identify which blood vessels carry oxygen-rich blood from the lungs to the heart. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Five Basic 4 Science and SHS Physics clarifications
+
+One vetted Basic 4 Science original on a local effect of burning fossil fuels and four SHS Physics academic questions. The Physics catalogue uses the independently checked historical bodies with corrected topic and difficulty metadata only, without rewriting the archive or existing guards. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Four same-year SHS Agricultural Science concept corrections
+
+Four independently assessed SHS 2 and SHS 3 non-operational original skills over the 2255 baseline: farm accounts, classify a tractor’s role, identify a nutrient category and recognise an agroforestry example, all within the same original year. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Eight canonical SHS Chemistry original-skill clarifications
+
+Eight vetted canonical SHS Chemistry repairs over the 2259 baseline, each with exact year and one correct choice. They cover abstract bonding, equilibrium, molecular terminology and pH models without practical chemical instructions. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Basic 8 Science green-economy action clarification
+
+One vetted Basic 8 original-skill correction describes the environmental benefit of wind power when it actually replaces an equal amount of diesel generation, without suggesting no other impacts. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Eight Basic 4, 5 and 7 Science and SHS Chemistry original-skill clarifications
+
+Eight same-grade originals over 2268: Basic 4 mammal classification and Basic 5 energy transformation from independently verified historic bodies; Basic 7 animal-production concepts and one mangrove adaptation; and SHS abstract ionic-charge and alkane-formula concepts. These are passive classroom questions without practical procedure. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Four same-year SHS Biology and ICT original-skill corrections
+
+Four independently vetted original skills over 2276: textbook cell membrane permeability, identifying the processor, identifying ciphertext as a defensive concept and recognising a browser for collaboration. Two ICT recognition items use Easy rather than Medium after an editorial difficulty review. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Eight Basic 8 Science and SHS Chemistry and ICT clarifications
+
+Eight vetted original skills over 2280: three Basic 8 Science questions on suitable scraps, food producers and climate effects; two abstract SHS 3 Chemistry questions; and three SHS 1 ICT recognition items. Five dated historical bodies are preserved as reviewed catalogue overlays, not production repairs. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Seven Basic 7 Science and SHS 1 Biology clarifications
+
+Seven original skills over 2288: five Basic 7 Science catalogue-only corrections independently verified against their historical records, covering work units, plant adaptation, energy calculation, mirrors and a nutrient role; two canonical SHS1 Biology items on basic vision and cellular transport. No operational instructions. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Three SHS Chemistry and Biology clarifications
+
+Three original skills over 2295: abstract equilibrium interpretation and standard-state pressure with exact historical bodies, and a SHS3 explanatory item on red blood cells and oxygen movement across respiratory and transport systems. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Six final SHS 3 Biology original-skill corrections
+
+Six same-grade vetted classroom Biology questions over 2298: ordinary chromosome-set recognition, fictional simple inheritance, a passive ecological cycle outcome and basic cellular energy/location distinctions. Seven other exact items remain held and one was excluded without factual adjudication. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Second-pass Economics and Biology corrections
+
+Four original skills over 2304: three same-year economics questions from previously held records and one bounded fictional textbook inheritance question from the separate previously excluded set. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Two corrections from the prior factual-review backlog
+
+Two previously unadjudicated Basic 7 Science questions now have exact curriculum and independent factual proof: recognise physical digestion and identify why nutrient absorption benefits from villi. Concepts only, not medical guidance. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Ten repairs from fact-checked questions that were on hold
+
+Ten exact same-skill, same-grade questions over 2310: primary and junior-secondary Science, a Biology difficulty correction and a definition-only SHS Physics item. All were previously fact-checked and held, not from the unverified set. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+
+## Two additional same-year Chemistry math corrections
+
+Two previously fact-checked SHS2 holds qualified: a theoretical pH calculation and a formula-mass concentration example using anonymous textbook values. No practical preparation or procedure. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
