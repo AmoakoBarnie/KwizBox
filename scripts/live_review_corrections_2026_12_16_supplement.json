@@ -32257,5 +32257,379 @@
     "reason": [
       "exact-second-pass-reviewed-payload"
     ]
+  },
+  {
+    "id": 13,
+    "before": "4aac155c5ed07c84097a522fbe73e8950d83e84b8c28db2517c04ab51fd53652",
+    "after": "cb2cf9900728b41c209b64c7955fba26011b2882b32415d5e5c09e346c89f838",
+    "set": {
+      "sub_topic": "Reading a pictograph with a many-to-one key",
+      "question": "A pictograph uses one full star for 4 pupils. Mango has 3 full stars and banana has 5 full stars. How many more pupils chose banana than mango?",
+      "option_a": "2 pupils",
+      "option_b": "12 pupils",
+      "option_c": "8 pupils",
+      "option_d": "20 pupils",
+      "explanation": "Banana has 5 − 3 = 2 more stars. Each represents 4 pupils, so the difference is 2 × 4 = 8 pupils."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 9,
+    "before": "9c86d096760bc3f2c2c1284d6370217f6b5c6cab419f7f1efe3ff0dc5cc89998",
+    "after": "05d298f8c6e485208f352305c66c94918be9784c700da358a685fc473b6e2044",
+    "set": {
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Lines of symmetry of a non-square rectangle",
+      "question": "How many lines of symmetry does a rectangle have if it is twice as long as it is wide?",
+      "option_a": "0",
+      "option_b": "2",
+      "option_c": "1",
+      "option_d": "4",
+      "explanation": "A line through the middle from side to side and one from end to end both fold the rectangle onto itself. Neither diagonal works for a rectangle with unequal adjacent sides."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 14,
+    "before": "070b1f9d3fae7e4c1118aa99abebd2afd95f5adccd5f7968c4a9a4e08cc53785",
+    "after": "d989f7849a2a7adb33b00425ec469a78c434f0b3f465ef27e5e88804c21ddad2",
+    "set": {
+      "topic": "Patterns and Relations",
+      "sub_topic": "Extending a pattern in a table",
+      "question": "A table pairs 1 basket with 4 oranges, 2 baskets with 7 oranges, and 3 baskets with 10 oranges. The total rises by 3 oranges for each extra basket. What total goes with 5 baskets?",
+      "option_a": "13",
+      "option_b": "15",
+      "option_c": "16",
+      "option_d": "19",
+      "explanation": "Add 3 twice: 4 baskets go with 13 oranges, and 5 baskets go with 16."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 12,
+    "before": "d23d22c1c22f2cf01686f2e39e71e8cec3e9d6b24f2fc5658125547aa3b19035",
+    "after": "a12a6eb38d4a46b3f206a9986b76202f29f9014c939057cb3cdf8d6aa560cc7e",
+    "set": {
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Reading a 24-hour clock in 12-hour notation",
+      "difficulty": "Easy",
+      "question": "A digital clock displays 15:30. What is this time on a 12-hour clock?",
+      "option_a": "3:30 a.m.",
+      "option_b": "3:30 p.m.",
+      "option_c": "5:30 p.m.",
+      "option_d": "12:30 p.m.",
+      "explanation": "15:30 is after noon. Subtract 12 from the hour 15 to get 3, so the time is 3:30 p.m."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 209,
+    "before": "f044bfc4c46d4ee00dc0110e9c91576c784ca8079ac5877ed82e0f808623cf43",
+    "after": "730ba0983b47e14c7bf6449af524840a076b2ade5c09c6b389f6f09b134e93ec",
+    "set": {
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Constructing rectangles with the same area",
+      "question": "A 3 cm by 8 cm rectangle has area 24 cm². Which differently shaped rectangle has the same area?",
+      "option_a": "4 cm by 7 cm",
+      "option_b": "5 cm by 5 cm",
+      "option_c": "4 cm by 6 cm",
+      "option_d": "2 cm by 10 cm",
+      "explanation": "The area is length × width. The 4 cm by 6 cm rectangle has area 4 × 6 = 24 cm². The other areas are 28, 25 and 20 cm²."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 41,
+    "before": "c5bfa0b35a186a114d462c33e7c7270acafad66b5db62320cd456112768a82c0",
+    "after": "e6fec26520fbb9f1163e72e79dfdbafb36ed1a47b4cf555de47588009dca05d5",
+    "set": {
+      "topic": "Measurement",
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Area of a rectilinear shape with a rectangular cutout",
+      "difficulty": "Hard",
+      "question": "A 9 m by 7 m rectangular play area has a 3 m by 2 m rectangle cut out of one corner. What is the area that remains?",
+      "option_a": "63 m²",
+      "option_b": "57 m²",
+      "option_c": "69 m²",
+      "option_d": "30 m²",
+      "explanation": "Start with 9 × 7 = 63 m². The cutout is 3 × 2 = 6 m². The remaining area is 63 − 6 = 57 m²."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 42,
+    "before": "01e8f8cd1622cc2bc85844ea87484f8e3569eb19e7062bfbd9b2e76c2ba707ad",
+    "after": "de195729b85c16c07b8846f305f787a46b57e72bc5db01115eb5094d38dd1e83",
+    "set": {
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Converting cubic centimetres to litres",
+      "question": "A box-shaped water container can hold 2,000 cm³ of water. What is this capacity in litres?",
+      "option_a": "0.2 L",
+      "option_b": "20 L",
+      "option_c": "2 L",
+      "option_d": "200 L",
+      "explanation": "A volume of 1,000 cm³ holds 1 L. Divide 2,000 by 1,000 to get 2 L."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 45,
+    "before": "327e41e567ff476ee0d7554e19e4608f890c42130784bb3038756b127dd14815",
+    "after": "1b3027c1372e27f0811251a9795dec702a3977bb07cccc0c7f9cbaf2e6a21176",
+    "set": {
+      "sub_topic": "Comparing two paired groups in a double bar graph",
+      "difficulty": "Medium",
+      "question": "In a double bar graph, class A and class B collected 8 and 5 books on Monday, and 7 and 9 books on Tuesday, respectively. On which day did class A collect more than class B, and by how many?",
+      "option_a": "Tuesday, by 2",
+      "option_b": "Monday, by 3",
+      "option_c": "Monday, by 13",
+      "option_d": "Tuesday, by 16",
+      "explanation": "On Monday, class A had 8 books and class B had 5, a difference of 3. On Tuesday, class A had 7, fewer than class B’s 9."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 243,
+    "before": "ff78d9dce55dad68768772225cfac0fa8695f46406c988282fca91d250fafc30",
+    "after": "2ba1ea1f27f4ec99f456c0cc443f555660cf8545609d28daec22910f21a44e6f",
+    "set": {
+      "strand": "Algebra",
+      "sub_topic": "Writing a pattern rule in algebra",
+      "question": "A pattern starts at 5 in position 1 and grows by 3 at each next position. Which rule gives the number at position n?",
+      "option_a": "5n",
+      "option_b": "3n + 2",
+      "option_c": "3n + 5",
+      "option_d": "2n + 3",
+      "explanation": "The first value is 5, and reaching position n takes n − 1 steps. Each step adds 3, so 5 + 3(n − 1) = 3n + 2."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 240,
+    "before": "6a8769ea5ac0342a673ac1532ee05e9f306358263c3a22cdf168cf2f619b4dbb",
+    "after": "4a3e74973941128b9ad4ff1b3a774bd8174018c0d58a03d1b0b8ecc4756ca900",
+    "set": {
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Finding a different box with the same volume",
+      "question": "A box is 2 cm by 3 cm by 8 cm. Which other box can hold the same number of 1 cm³ cubes?",
+      "option_a": "2 cm by 4 cm by 5 cm",
+      "option_b": "2 cm by 3 cm by 6 cm",
+      "option_c": "3 cm by 4 cm by 4 cm",
+      "option_d": "3 cm by 4 cm by 5 cm",
+      "explanation": "The first box holds 2 × 3 × 8 = 48 unit cubes. The 3 cm by 4 cm by 4 cm box also holds 3 × 4 × 4 = 48 cubes."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 280,
+    "before": "0da4787df7e8d65914a386a9155a055f5d80a2b6a3bda2f556ee7fe6ef42763a",
+    "after": "5a235d59049220d06de0f83e76ec7d815186b47517def567b90e163e76a27095",
+    "set": {
+      "topic": "Number Operations",
+      "strand": "Number",
+      "sub_topic": "Adding integers across zero on a number line",
+      "question": "A temperature is −4°C before sunrise. It rises by 9°C. What is the new temperature?",
+      "option_a": "−13°C",
+      "option_b": "5°C",
+      "option_c": "−5°C",
+      "option_d": "13°C",
+      "explanation": "Start at −4. A rise moves right by 9 on the number line: +4 gets to 0, then +5 gets to 5°C."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 73,
+    "before": "f086638fb73d72767e452d73bbcf941fe0ec6cf6732dd04e8def9edf0446f5b3",
+    "after": "282fea78e9663bab04a96680c30b9b2684ef0cf4ab7218e93165aec690d41f4a",
+    "set": {
+      "topic": "Position and Transformation",
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Reflecting a point in a horizontal grid line",
+      "difficulty": "Medium",
+      "question": "On a grid, point P is 6 squares right and 5 squares up from the origin. Reflect P across the horizontal line 2 squares above the origin. What is its image?",
+      "option_a": "(6, 1)",
+      "option_b": "(6, −5)",
+      "option_c": "(6, −1)",
+      "option_d": "(−6, 5)",
+      "explanation": "P is 3 squares above the mirror line. Its image is 3 squares below that line, at height 2 − 3 = −1. The horizontal position stays 6."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 78,
+    "before": "e56d0e8b70f5c4e54fb49a4e8960b999372f477d82325d7d5fba2e2756567d4e",
+    "after": "60d141b06ce02e62c3fdd84d65bb3dcdf60d2796455c21a2e6df90af6603dbb3",
+    "set": {
+      "sub_topic": "Choosing a line graph for change over time",
+      "difficulty": "Easy",
+      "question": "Which data set is most suitable for a line graph showing how a single measurement changes over time?",
+      "option_a": "Pupils’ favourite sports grouped by sport",
+      "option_b": "Plant height measured each week for six weeks",
+      "option_c": "Numbers of books for each category in a library",
+      "option_d": "Numbers of pupils in several different classes",
+      "explanation": "Weekly plant heights have a natural time order. Joining the points shows change from week to week. The other lists compare separate categories, not one measurement changing over time."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 72,
+    "before": "875abb76c8bb541eddfc9df1471e7810e1a15f20e0c94b25ce01177eb0be7521",
+    "after": "7c33f576bd683db20442e77944ba390b50507ce2aa6782702d44b7f2c95c4ac7",
+    "set": {
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Recognising the faces of a triangular prism",
+      "question": "A solid has two matching parallel triangular faces connected by three rectangular faces. What solid is it?",
+      "option_a": "A triangular pyramid",
+      "option_b": "A rectangular prism",
+      "option_c": "A triangular prism",
+      "option_d": "A cone",
+      "explanation": "A triangular prism has matching triangular ends and three rectangular side faces. A pyramid has one base, a rectangular prism has rectangular ends, and a cone has a circular base."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 431,
+    "before": "2e224da74f4a2f3c9632cc8a2a5a932073fa040315701b878a099b62bf2a6622",
+    "after": "b38cfd22bbac7eab7debc5bc216c15dfa0ef446d08a43f106a19662887b1d61d",
+    "set": {
+      "topic": "Chance or Probability",
+      "strand": "Data",
+      "sub_topic": "Comparing experimental and theoretical probability",
+      "difficulty": "Medium",
+      "question": "A fair spinner has four equal sections, one red. In 40 spins, it lands on red 12 times. Which pair gives experimental probability first and theoretical probability second?",
+      "option_a": "1/4 and 3/10",
+      "option_b": "3/10 and 3/4",
+      "option_c": "3/10 and 1/4",
+      "option_d": "1/4 and 1/2",
+      "explanation": "The experimental probability uses observed results: 12/40 = 3/10. The theoretical probability uses the equal sections: 1/4."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36948940,
+    "before": "b8d2eb79e926718ae50885dce749e02a36200a2e6cce4f935516ebd68f034b7c",
+    "after": "ea9900db8e52881c2c7569788d8636267eaf73d23226ba477e55e090b6395860",
+    "set": {
+      "topic": "Shape and Space",
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Finding a supplementary angle on a straight line",
+      "difficulty": "Easy",
+      "question": "Two adjacent angles form a straight line. One is 118°. What is the other angle?",
+      "option_a": "28°",
+      "option_b": "72°",
+      "option_c": "118°",
+      "option_d": "62°",
+      "explanation": "Angles that form a straight line add to 180°, so the missing angle is 180° − 118° = 62°."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 108,
+    "before": "03a4f8fb7c4d565370c91161f7e64fd36d2989f2dba02bff585eefab951030f5",
+    "after": "c64616e7128f00360faa8b6299e5b1348997fe42506617c7fbfdf055a6e59204",
+    "set": {
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Constructing a perpendicular bisector with intersecting arcs",
+      "difficulty": "Medium",
+      "question": "A learner uses the same compass opening, longer than half of AB, to draw arcs centred at A and B. The arcs intersect above and below AB. Which line is the perpendicular bisector of AB?",
+      "option_a": "The line through A and the upper intersection",
+      "option_b": "The line through both arc intersections",
+      "option_c": "The line through B and the lower intersection",
+      "option_d": "The line through A and B",
+      "explanation": "Each arc intersection is equally far from A and B. The line through both intersections passes through the midpoint of AB at a right angle, so it is the perpendicular bisector."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 487,
+    "before": "01ede34441ea75555848e2178f16b8453363223b92053ab1902d5a1b124f4e92",
+    "after": "f6ae4baa0fe71ce88cad946fb36950453a0fad84310b91bd74a79f982bd18dd5",
+    "set": {
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Calculating circular perimeter from a given diameter",
+      "difficulty": "Medium",
+      "question": "A circular garden has a diameter of 14 m. Using π ≈ 22/7, about how far is one trip along its boundary?",
+      "option_a": "22 m",
+      "option_b": "88 m",
+      "option_c": "44 m",
+      "option_d": "154 m",
+      "explanation": "The boundary length is the circumference. Using C = πd, it is (22/7) × 14 = 44 m."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 434,
+    "before": "6a6adba376673ae6a590e3a78848e54cf00ec61b394017e146fd8af495860018",
+    "after": "fc5bab2d3fecc9329ce14902a735d2db330b50ddc394d88ec1fda66b7565bf28",
+    "set": {
+      "topic": "Measurement",
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Finding a three-digit back bearing",
+      "difficulty": "Medium",
+      "question": "The bearing of town B from town A is 245°. What is the bearing of town A from town B?",
+      "option_a": "115°",
+      "option_b": "065°",
+      "option_c": "155°",
+      "option_d": "245°",
+      "explanation": "The return direction is opposite, so its bearing differs by 180°. Subtract 180° from 245° to get 65°, written as 065°."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36948943,
+    "before": "f2ec5ce6a40618f39367b6b4df3ca9528a695d40c3cca0548fb113a93df96987",
+    "after": "b6ee9c3932da0d4654a9095ef8c6428236733648560d00b93b731223900c3d96",
+    "set": {
+      "topic": "Data",
+      "strand": "Handling Data",
+      "sub_topic": "Organising categorical responses into a frequency table",
+      "question": "Six pupils name a favourite sport: football, tennis, football, running, tennis, football. Which frequency table is correct?",
+      "option_a": "Football 3, tennis 2, running 1",
+      "option_b": "Football 2, tennis 3, running 1",
+      "option_c": "Football 3, tennis 1, running 2",
+      "option_d": "Football 2, tennis 2, running 2",
+      "explanation": "Tally each response once. Football occurs three times, tennis twice and running once. The counts total six pupils."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
   }
 ]

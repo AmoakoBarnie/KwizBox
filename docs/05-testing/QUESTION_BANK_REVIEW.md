@@ -450,3 +450,10 @@ This candidate adds 39 individually corrected questions over the 1599 verified b
 ## Next additive review pass
 
 This candidate adds 15 individually corrected questions over the 1638 verified baseline, keeping all previous learner payloads unchanged. All 53 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+
+## Next additive review pass
+
+This candidate adds 47 individually corrected questions over the 1653 verified baseline, keeping all previous learner payloads unchanged. All 55 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+SHS 1 Economics and French are complete new practice pools. Only these two exact named Daily scopes may use their named-launch IDs on the launch date; Mixed and the previously released grade/subject scopes use the ordinary activation date.
