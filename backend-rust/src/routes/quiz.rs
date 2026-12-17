@@ -423,8 +423,10 @@ fn daily_eligible_pool(
     let named_launch = (subject != "Mixed")
         .then(|| {
             named_launches.iter().find(|entry| {
-                entry.class_level == class_level && entry.subject == subject
-                    && entry.named_date == day && entry.shared_date > day
+                entry.class_level == class_level
+                    && entry.subject == subject
+                    && entry.named_date == day
+                    && entry.shared_date > day
             })
         })
         .flatten();
@@ -432,9 +434,9 @@ fn daily_eligible_pool(
         .copied()
         .filter(|id| {
             start_dates.get(id).is_none_or(|start| {
-                *start <= day || named_launch.is_some_and(|entry| {
-                    entry.shared_date == *start && entry.ids.contains(id)
-                })
+                *start <= day
+                    || named_launch
+                        .is_some_and(|entry| entry.shared_date == *start && entry.ids.contains(id))
             })
         })
         .collect()
@@ -516,8 +518,12 @@ async fn select_pack_ids(
         let date = utc_now_date();
         if crate::database::reviewed_only() {
             let eligible = daily_eligible_pool(
-                pool_ids, reviewed_daily_start_dates(), date,
-                &body.class_level, &body.subject, reviewed_daily_named_launches(),
+                pool_ids,
+                reviewed_daily_start_dates(),
+                date,
+                &body.class_level,
+                &body.subject,
+                reviewed_daily_named_launches(),
             );
             return Ok(daily_pack_ids(&eligible, count, date));
         }
@@ -1332,7 +1338,8 @@ mod tests {
         let starts = HashMap::from([(53, 20261217), (54, 20261217)]);
         let today = (2026, 12, 16);
         let tomorrow = (2026, 12, 17);
-        let today_available = daily_eligible_pool(&with_additions, &starts, today, "S1", "Mixed", &[]);
+        let today_available =
+            daily_eligible_pool(&with_additions, &starts, today, "S1", "Mixed", &[]);
         assert_eq!(today_available, prior);
         assert_eq!(
             daily_pack_ids(&today_available, 12, today),
@@ -1343,7 +1350,10 @@ mod tests {
             with_additions
         );
         // Withdrawn rows cannot be injected by the date filter.
-        assert!(!daily_eligible_pool(&with_additions, &starts, tomorrow, "S1", "Mixed", &[]).contains(&999));
+        assert!(
+            !daily_eligible_pool(&with_additions, &starts, tomorrow, "S1", "Mixed", &[])
+                .contains(&999)
+        );
         assert!(!reviewed_daily_start_dates().is_empty());
     }
 
@@ -1355,11 +1365,19 @@ mod tests {
         let mut added = HashSet::new();
         for entry in launches {
             assert_eq!(entry.class_level, "S1");
-            assert_eq!(entry.ids.len(), match entry.subject.as_str() {
-                "Economics" => 12, "French" => 15, subject => panic!("unexpected {subject}"),
-            });
+            assert_eq!(
+                entry.ids.len(),
+                match entry.subject.as_str() {
+                    "Economics" => 12,
+                    "French" => 15,
+                    subject => panic!("unexpected {subject}"),
+                }
+            );
             assert!(entry.ids.iter().all(|id| added.insert(*id)));
-            assert!(entry.ids.iter().all(|id| starts.get(id) == Some(&entry.shared_date)));
+            assert!(entry
+                .ids
+                .iter()
+                .all(|id| starts.get(id) == Some(&entry.shared_date)));
         }
         let start = (2026, 12, 17);
         let mut starts = starts.clone();
@@ -1369,7 +1387,8 @@ mod tests {
         pool.push(unrelated);
         let select = |date, class, subject, ids: &[i64]| {
             daily_eligible_pool(ids, &starts, date, class, subject, launches)
-                .into_iter().collect::<HashSet<_>>()
+                .into_iter()
+                .collect::<HashSet<_>>()
         };
         for entry in launches {
             assert_eq!(entry.named_date, 20261217);
