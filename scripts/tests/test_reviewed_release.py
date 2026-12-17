@@ -1,5 +1,6 @@
 """Exercise the same reviewed content and SQLite projection as the Fly build."""
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -20,13 +21,29 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
-        self.assertEqual(len(QUESTIONS), 1849)
+        self.assertEqual(len(QUESTIONS), 1867)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 55)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertTrue(all(count >= 12 for count in pairs.values()))
         for grade in CLASSES:
             for subject in ["Mathematics", "Computing", "Science"] if grade.startswith("B") else ["Mathematics"]:
                 self.assertGreaterEqual(pairs[grade, subject], 12)
+
+    def test_reviewed_illustrations_keep_the_vetted_svg(self):
+        expected = {
+            19: ('/media/questions/plant-parts.svg', '7e3a138fec0f06a70b992778e80c8b974cde8f4b0e5e74a6da7e37bfccc35936'),
+            34767692: ('/media/questions/water-cycle.svg', '1d2a7d2555990a68649044b3c4e7be5f76bb02fc0947ddc00bad0233abc06299'),
+            36474039: ('/media/questions/food-chain.svg', '7628c25a0c26c736397511e2651ef7803fbae2fbc1fc83f335ecbb2800118cfd'),
+            36482224: ('/media/questions/food-chain.svg', '7628c25a0c26c736397511e2651ef7803fbae2fbc1fc83f335ecbb2800118cfd'),
+        }
+        questions = {q["id"]: q for q in QUESTIONS}
+        directory = SRC.parents[1] / "backend" / "static" / "questions"
+        for question_id, (url, sha256) in expected.items():
+            with self.subTest(question_id=question_id):
+                self.assertEqual(questions[question_id]["question_type"], "image_mcq")
+                self.assertEqual(questions[question_id]["image_url"], url)
+                asset = directory / url.rsplit("/", 1)[-1]
+                self.assertEqual(hashlib.sha256(asset.read_bytes()).hexdigest(), sha256)
 
     def test_recalculate_keys_and_check_all_choices(self):
         for q in QUESTIONS:
@@ -126,7 +143,7 @@ class ReviewedReleaseTests(unittest.TestCase):
                GROUP BY current.subject, current.class_level, src.class_level
                ORDER BY current.subject, current.class_level"""
         )
-        self.assertEqual([tuple(r) for r in literal], [('Economics', 'S1', 'SHS 1', 15), ('Economics', 'S2', 'SHS 2', 10), ('Economics', 'S3', 'SHS 3', 7), ('English', 'S1', 'SHS 1', 13), ('English', 'S2', 'SHS 2', 8), ('French', 'S1', 'SHS 1', 15), ('French', 'S2', 'SHS 2', 17), ('French', 'S3', 'SHS 3', 13), ('Geography', 'S2', 'SHS 2', 11), ('Geography', 'S3', 'SHS 3', 14), ('Government', 'S2', 'SHS 2', 5), ('Government', 'S3', 'SHS 3', 6), ('Mathematics', 'S1', 'SHS 1', 3), ('Religious and Moral Education', 'S2', 'SHS 2', 11), ('Religious and Moral Education', 'S3', 'SHS 3', 11), ('Social Studies', 'S1', 'SHS 1', 7), ('Social Studies', 'S2', 'SHS 2', 10), ('Social Studies', 'S3', 'SHS 3', 4)])
+        self.assertEqual([tuple(r) for r in literal], [('Economics', 'S1', 'SHS 1', 15), ('Economics', 'S2', 'SHS 2', 10), ('Economics', 'S3', 'SHS 3', 7), ('English', 'S1', 'SHS 1', 13), ('English', 'S2', 'SHS 2', 8), ('French', 'S1', 'SHS 1', 15), ('French', 'S2', 'SHS 2', 17), ('French', 'S3', 'SHS 3', 13), ('Geography', 'S2', 'SHS 2', 11), ('Geography', 'S3', 'SHS 3', 14), ('Government', 'S2', 'SHS 2', 9), ('Government', 'S3', 'SHS 3', 6), ('Mathematics', 'S1', 'SHS 1', 3), ('Religious and Moral Education', 'S2', 'SHS 2', 14), ('Religious and Moral Education', 'S3', 'SHS 3', 13), ('Social Studies', 'S1', 'SHS 1', 7), ('Social Studies', 'S2', 'SHS 2', 10), ('Social Studies', 'S3', 'SHS 3', 4)])
 
 
     def test_shs3_elective_identity_remains_catalogue_only(self):
