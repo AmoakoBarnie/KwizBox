@@ -572,3 +572,8 @@ This candidate adds 31 individually checked questions (16 distinctly authored sa
 ## Basic 6 Science and SHS 1 Maths review
 
 This candidate adds 12 individually vetted Basic 6 Science questions over the 2119 baseline: one original skill corrected and 11 distinct, purpose-written same-year replacements, plus one SHS 1 Maths item with corrected topic metadata and unchanged wording, options and key. The replacements are not approvals of the archived wording. Prior learner payloads and today’s UTC Daily pools are unchanged; the new questions become eligible 20261218. The release uses reviewed overlays only, with no production question or learner database edits.
+
+
+## Basic 4–7 Maths and Basic 5 and 9 Science review
+
+This candidate adds 17 vetted practice questions over the 2132 baseline: nine Basic 4–7 Maths originals (eight metadata-only fixes and one same-skill choice repair), three Basic 5 Science questions (one original skill corrected and two distinct, purpose-written same-grade replacements), and five Basic 9 Science same-skill corrections. The new replacement bodies do not approve archived wording. All previously served payloads and the active UTC Daily pools stay unchanged. The additions become eligible 20261218. The release includes only reviewed overlays and no production data edits.
