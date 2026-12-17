@@ -192,7 +192,8 @@ async fn install_reviewed_authored(
         return Ok(());
     }
 
-    let backup = backup.ok_or_else(|| AppError::Schema("apply requires a new backup path".into()))?;
+    let backup =
+        backup.ok_or_else(|| AppError::Schema("apply requires a new backup path".into()))?;
     let path = Path::new(backup);
     let db_url = url.split('?').next().unwrap_or(url);
     ensure_backup_is_distinct(db_url, path)?;
