@@ -298,7 +298,7 @@ function rigFingers(wrist, digits, bones) {
       const open = smooth(wave, 0.08 + i * 0.042, 0.73 + i * 0.047)
       const lag = beat - 0.28 * i
       // The outer fingers keep a little more curl even in the open pose.
-      const relaxed = 0.105 + 0.044 * i + 0.012 * (i - 1) ** 2
+      const relaxed = 0.085 + 0.064 * i + 0.021 * (i - 1) ** 2
       const flex = bend * (1 - open) + open * (relaxed - 0.12 * Math.sin(lag))
       root.rotation.set(-0.28 * flex, 0, spread * (0.18 + open * (0.78 + 0.12 * Math.cos(lag))), 'ZXY')
       middle.rotation.x = -0.46 * flex
@@ -312,7 +312,19 @@ export function createWalkRig(source, type, gender, interactive = false) {
   const { geometry, leftSole, rightSole, digits, offset: [dx, dy, dz] } = skin(source.geometry, fit, type, gender, interactive)
   // Never enable vertex colors on a material shared with the original GLB.
   const material = digits ? source.material.clone() : source.material
-  if (digits) material.vertexColors = true
+  if (digits) {
+    material.vertexColors = true
+    // Keep the source material's finish on the original grip, clothing
+    // and face. The diffuse-only software path uses the same skin tints.
+    material.onBeforeCompile = shader => {
+      shader.vertexShader = 'attribute float skinFinish; varying float vFinish;\n' +
+        shader.vertexShader.replace('#include <begin_vertex>',
+          '#include <begin_vertex>\n vFinish = skinFinish;')
+      shader.fragmentShader = 'varying float vFinish;\n' +
+        shader.fragmentShader.replace('#include <roughnessmap_fragment>',
+          '#include <roughnessmap_fragment>\n roughnessFactor = max(roughnessFactor, vFinish);')
+    }
+  }
   const mesh = new SkinnedMesh(geometry, material)
   const torso = joint(mesh, fit.center, fit.hip, -0.08)
   const head = joint(mesh, 0, 3.62, 0)

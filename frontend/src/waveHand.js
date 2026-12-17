@@ -14,11 +14,11 @@ const circle = (n, fn) => Array.from({ length: n }, (_, j) =>
 // The palm and the joints use the same local frame and proportions.
 const width = 1.08, length = 0.94, thickness = 1.18
 const fingerShapes = [
-  // name, root X, start, length, radius, resting bend, spread
-  ['index', 0.090, 0.226, 0.183, 0.030, 1.38, 0.185],
-  ['middle', 0.028, 0.234, 0.201, 0.031, 1.59, 0.026],
-  ['ring', -0.033, 0.225, 0.184, 0.029, 1.77, -0.088],
-  ['little', -0.088, 0.203, 0.147, 0.026, 1.93, -0.25],
+  // name, root X, start, length, radius, resting bend, spread, tip drift
+  ['index', 0.090, 0.226, 0.184, 0.030, 1.38, 0.163, -0.010],
+  ['middle', 0.028, 0.234, 0.206, 0.031, 1.59, 0.021, -0.003],
+  ['ring', -0.033, 0.225, 0.188, 0.029, 1.77, -0.052, 0.005],
+  ['little', -0.088, 0.203, 0.147, 0.026, 1.93, -0.245, 0.011],
 ]
 
 // Soft anatomical landmarks. The profile reaches zero at its boundary,
@@ -101,7 +101,7 @@ export function waveHand() {
   ]) {
     const next = circle(40, (_, c, s) => point(cx + rx * c, wristHeight - y, cz + rz * s,
       0.48 - 0.19 * s + 0.11 * c - 0.18 * pad(y - elbowHeight, 0.09),
-      1 - 0.10 * pad(y - 2.205, 0.012) * Math.max(0, s) - 0.14 * pad(y - 3, 0.17)))
+      1 + 0.065 * c - 0.10 * pad(y - 2.205, 0.012) * Math.max(0, s) - 0.14 * pad(y - 3, 0.17)))
     if (ring) join(ring, next)
     else cap([...next].reverse(), point(cx, wristHeight - y, cz))
     ring = next
@@ -113,7 +113,7 @@ export function waveHand() {
     [0.024, 0.083, 0.058], [0.052, 0.091, 0.059], [0.078, 0.100, 0.059],
     [0.104, 0.109, 0.057], [0.131, 0.115, 0.054], [0.153, 0.119, 0.052],
     [0.162, 0.120, 0.051], [0.170, 0.121, 0.050], [0.186, 0.122, 0.048],
-    [0.202, 0.120, 0.044], [0.218, 0.116, 0.036],
+    [0.202, 0.120, 0.041], [0.218, 0.116, 0.033],
   ].map(([d, w, h], row) => {
     const flat = Math.min(1, (d / 0.218) ** 2)
     const loop = circle(40, (j, c, s) => {
@@ -125,23 +125,24 @@ export function waveHand() {
       const arch = flat * (0.014 - 0.026 * x * x + 0.014 * x)
       const palmSide = Math.max(0, depth), back = Math.max(0, -depth)
       const heel = pad(d - 0.094, 0.103)
-      const muscle = heel * (0.026 * pad(x - 0.56, 0.65) + 0.021 * pad(x + 0.64, 0.6))
-      const hollow = 0.012 * pad(x, 0.55) * pad(d - 0.127, 0.081)
-      const fold = row === 6 ? palmSide * pad(x + 0.16, 1.08) : 0
-      const seam = pad(x - 0.02 - 39 * (d - 0.057) ** 2, 0.2) * heel * palmSide
-      const curve = (0.015 * x - 0.012 * x * x) * pad(d - 0.162, 0.06) * palmSide
+      const muscle = heel * (0.020 * pad(x - 0.53, 0.69) + 0.012 * pad(x + 0.67, 0.63))
+      const hollow = 0.006 * pad(x + 0.1, 0.60) * pad(d - 0.129, 0.088)
+      // The short distal crease fades before it reaches the index pad.
+      const fold = row === 6 ? palmSide * pad(x + 0.49, 0.76) : 0
+      const seam = pad(x - 0.01 - 45 * (d - 0.051) ** 2, 0.19) * heel * palmSide
+      const curve = (0.009 * x + 0.017 * x * x) * pad(d - 0.162, 0.06) * palmSide
       // Round the four knuckles individually. The metacarpals taper
       // down towards the wrist, with a slight valley between each pair.
       const crest = (1 - Math.cos(Math.PI * 4 * x)) * 0.5
-      const knuckle = crest * pad(d - 0.20, 0.07)
-      const z = h * depth + palmSide * (muscle - hollow + 0.006 * knuckle)
-        - 0.0028 * fold - 0.0025 * seam - back * (0.011 * knuckle + 0.006 * crest * heel)
-      const tone = 0.44 + 0.26 * s + 0.16 * knuckle + 5 * muscle - 0.44 * fold - 0.28 * seam
+      const knuckle = crest * pad(d - 0.189, 0.075)
+      const z = h * depth + palmSide * (muscle - hollow + 0.002 * knuckle)
+        - 0.0007 * fold - 0.0013 * seam - back * (0.006 * knuckle + 0.004 * crest * heel)
+      const tone = 0.44 + 0.26 * s + 0.16 * knuckle + 5 * muscle - 0.19 * fold - 0.24 * seam
       // Leave room for the thumb to oppose the fingers as they curl.
       const web = 0.009 * pad(x - 1, 0.25) * pad(d - 0.161, 0.059)
       const valley = (1 - crest) * pad(d - 0.223, 0.047)
-      const shade = 1 - 0.16 * fold - 0.19 * seam - 0.23 * valley + 0.045 * knuckle
-      return point(w * x, d + arch + curve + web, z, tone, shade, 0, 0.28 * palmSide)
+      const shade = 1 + 0.07 * palmSide - 0.08 * fold - 0.16 * seam - 0.38 * valley
+      return point(w * x, d + arch + curve + web, z, tone, shade, 0, 0.17 * palmSide)
     })
     ring = join(ring, loop, row >= 2 && row <= 5)
     return ring
@@ -165,19 +166,21 @@ export function waveHand() {
   ]) {
     thumb = join(thumb, circle(20, j => {
       const a = (j - 3) * Math.PI / 10
-      const s = Math.sin(a), crease = d === 0.19 ? Math.max(0, s) : 0
-      const u = r * Math.cos(a), v = r * s - 0.003 * crease
+      const s = Math.sin(a), crease = d === 0.19 ? Math.max(0, s) ** 2 : 0
+      const u = r * Math.cos(a), v = r * s - 0.0015 * crease
       const nail = pad(d - 0.225, 0.035) * pad(s + 1, 0.56)
       // Narrow the web-facing side of the thumb at its base.
       const edge = Math.max(0, -Math.cos(a)) * pad(d - 0.13, 0.065)
-      return point(x + u * Math.sin(tilt) + 0.009 * edge, d - u * Math.cos(tilt) - 0.005 * edge, z + v - 0.002 * nail,
+      const reach = pad(d - 0.253, 0.125)
+      return point(x + u * Math.sin(tilt) + 0.009 * edge + 0.023 * reach,
+        d - u * Math.cos(tilt) - 0.005 * edge + 0.011 * reach, z + v - 0.002 * nail,
         0.53 + 0.24 * s - 0.48 * crease + 0.7 * nail,
-        1 - 0.16 * crease - 0.19 * edge, nail, pad(d - 0.222, 0.041))
+        1 + 0.06 * s - 0.11 * crease - 0.24 * edge, nail, pad(d - 0.222, 0.041))
     }))
     thumbWeights(weight)
     if (d <= 0.138) rim.push(...thumb)
   }
-  cap(thumb, point(0.205, 0.253, 0.083, 0.72))
+  cap(thumb, point(0.228, 0.264, 0.083, 0.72))
   thumbWeights(3)
 
   // Share each web between adjacent finger loops, including its edge
@@ -191,7 +194,7 @@ export function waveHand() {
   }
   webs.push(ring.slice(18, 23))
 
-  fingerShapes.forEach(([name, root, base, size, radius, bend, spread], i) => {
+  fingerShapes.forEach(([name, root, base, size, radius, bend, spread, drift], i) => {
     const j = 2 + 4 * i
     let loop = [...webs[i].slice(0, 3).reverse(), ...ring.slice(j + 1, j + 4),
       ...webs[i + 1], ...ring.slice(37 - j, 40 - j), webs[i][4], webs[i][3]]
@@ -200,31 +203,33 @@ export function waveHand() {
     // Distance, radius and joint coordinate (0 wrist, 1 knuckle,
     // 2 middle joint, 3 end joint). Blend across the creases.
     for (const [u, girth, weight] of [
-      [0.11, 1, 0.74], [0.20, 0.99, 1], [0.31, 0.96, 1.10], [0.39, 0.96, 1.34],
-      [0.44, 0.96, 1.5], [0.49, 0.94, 1.66], [0.56, 0.90, 1.91], [0.65, 0.87, 2.18],
-      [0.70, 0.86, 2.5], [0.75, 0.83, 2.84], [0.81, 0.81, 3], [0.88, 0.79, 3],
-      [0.93, 0.70, 3], [0.967, 0.54, 3], [0.99, 0.29, 3],
+      [0.11, 1, 0.74], [0.20, 0.98, 1], [0.31, 0.93, 1.10], [0.39, 0.94, 1.34],
+      [0.44, 0.95, 1.5], [0.49, 0.93, 1.66], [0.56, 0.86, 1.91], [0.65, 0.83, 2.18],
+      [0.70, 0.84, 2.5], [0.75, 0.81, 2.84], [0.81, 0.78, 3], [0.88, 0.76, 3],
+      [0.93, 0.71, 3], [0.967, 0.58, 3], [0.99, 0.34, 3],
     ]) {
       loop = join(loop, circle(16, (_, c, s) => {
         // Fuller pads between the flexion creases, a slight ridge on
         // the back of each joint and a short, flattened nail bed.
         const front = Math.max(0, s), back = Math.max(0, -s)
         const joint = pad(u - 0.44, 0.11) + pad(u - 0.7, 0.085)
-        const crease = (u === 0.44 || u === 0.7) ? front : 0
+        const crease = (u === 0.44 || u === 0.7) ? front ** 2 : 0
         const nail = pad(u - 0.863, 0.143) * pad(1 - back, 0.54)
-        const pulp = front * pad(u - 0.86, 0.15)
+        const pulp = front * pad(u - 0.85, 0.19)
         const tip = pad(u - 1, 0.66)
         const r = radius * girth
-        const z = 0.004 + r * s * 0.92 + radius * (0.12 * pulp - 0.07 * crease
-          - 0.09 * back * joint - 0.07 * nail + 0.12 * tip)
+        // Broad faces and narrower sides follow the grip's softened planes.
+        const z = 0.004 + r * s * (0.90 + 0.15 * c * c) + radius * (0.07 * pulp
+          - 0.032 * crease - 0.09 * back * joint - 0.07 * nail + 0.12 * tip)
         const tone = 0.48 + 0.24 * s + 0.77 * nail + 0.16 * pulp - 0.48 * crease
-        const shade = 1 - 0.13 * crease - 0.20 * pad(u, 0.33) * c * c
-        return point(root * (1 - 0.037 * tip) + r * c, base + u * size, z,
-          tone, shade, nail, pulp + 0.23 * joint)
+        const shade = 1 + 0.09 * front - 0.09 * crease - 0.34 * pad(u, 0.33) * c * c
+        const x = root + drift * u * u + r * c * (1 + 0.12 * s * s)
+        return point(x, base + u * size + 0.003 * c * joint, z,
+          tone, shade, nail, pulp + 0.18 * joint)
       }))
       fingerWeights(weight)
     }
-    cap(loop, point(root * 0.963, base + size, 0.008, 0.73))
+    cap(loop, point(root + drift, base + size, 0.008, 0.73))
     fingerWeights(3)
   })
 
