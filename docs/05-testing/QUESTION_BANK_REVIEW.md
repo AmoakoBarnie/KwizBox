@@ -527,3 +527,8 @@ This candidate adds 15 individually checked questions (seven SHS French repairs 
 ## First SHS 1 Geography practice pool
 
 This candidate adds 12 individually checked questions (12 individually vetted SHS 1 Geography questions) over the 1956 verified baseline, keeping all previous learner payloads unchanged. All 56 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+
+## First SHS 1 Religious and Moral Education practice pool and Maths
+
+This candidate adds 17 individually checked questions (15 SHS 1 Religious and Moral Education questions: four same-skill repairs and 11 new replacements, plus two SHS 1 Maths metadata repairs) over the 1968 verified baseline, keeping all previous learner payloads unchanged. All 57 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
