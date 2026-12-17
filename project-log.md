@@ -348,3 +348,10 @@ The owner asked for a closer match to the original hand. [PR #30](https://github
 shaped the waving hand against the girl's bag grip and kept all
 15 finger joints. See the [release](docs/06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md) and the
 [browser and mesh checks](docs/05-testing/TEST_RESULTS.md).
+
+## 2026-12-17 — Matching the waving hand to the original grip
+
+The owner asked for the waving hand to look like the original bag hand
+after a side-by-side review. [PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) adjusted the skin mapping, shading,
+palm, thumb and finger curl. See the [release record](docs/06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md) and
+[test log](docs/05-testing/TEST_RESULTS.md). A physical iPhone check is open.

@@ -10,6 +10,12 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-17 — Waving hand texture and curl (deployed)
+
+- The younger girl's raised palm uses a patch of skin from her original
+  bag hand. The four walkers have gentler highlights, softer palm folds
+  and more relaxed outer fingers. Their original bag grips are unchanged.
+
 ### 2026-12-17 — Waving hand detail (deployed)
 
 - The waving hand has a fuller wrist, a cupped palm, knuckle contours

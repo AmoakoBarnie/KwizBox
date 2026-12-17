@@ -372,3 +372,16 @@ against nearby faces on the posed mesh. Recheck width, skin tones and
 clearance after changes to the shared hand geometry or joint weights.
 The walking rig owns its tinted material. Dispose that clone and keep
 the original GLB material available for other views.
+
+## 2026-12-17 — Original grip texture and hand highlights
+
+The youth girl's bag hand has a usable quadrilateral in its texture
+atlas bounded by vertices 2256, 4230, 2200 and 2248. Keep the wave
+inside that patch to avoid sampling the strap. Recheck those landmarks
+on re-export. The other walkers use their own skin samples.
+
+The new arm stores a normalized byte per vertex for minimum roughness.
+The rest of the mesh has zero there. The walking material applies this
+limit after Three.js reads the roughness map. Recheck the shader hooks
+when updating Three.js and compare both renderers. The software path
+uses the same geometry and skin colors with diffuse lighting.

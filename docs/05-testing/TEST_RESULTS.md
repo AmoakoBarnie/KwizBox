@@ -1652,3 +1652,33 @@ passed, including Rust gameplay, offline restart and worker migration.
   the public homepage and recorded 138 distinct frames per walker
   over 3 reversals. Both hands rose and no
   clipped frames were detected. WebGL context loss switched to software 3D.
+
+## 2026-12-17 — Matching the waving hand to the original grip
+
+[PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) merged at `fbd189f6` after all 11 PR checks passed.
+
+- In `frontend`, `node --test tests/*.test.js` passed 77/77 and
+  `node tests/verify-mascot-clips.mjs` passed 9/9. The new checks cover
+  grip texture bounds, roughness isolation and the Three.js shader hooks.
+  `VITE_API_URL='' npm run build` succeeded with the existing chunk size
+  warning. `node tests/run-gameplay-browser.mjs` passed 7 audit and 9
+  gameplay UI checks using local fixtures.
+- Local Three.js renders compared the previous wave, new wave and bag
+  grip at equal scale. No triangle crossings were detected in a 17 by
+  16 sweep of hand closure and wrist phase. Sampled fingers stayed on
+  screen for all four walkers at widths 240, 267, 303, 320, 378 and 640.
+- Chromium and WebKit ran the built frontend at 414 × 896, DPR 2.
+  B4 and S2 pairs passed in WebGL and software 3D. Taps, keyboard input,
+  reduced motion, context loss and clipping checks passed. The initial
+  concurrent Chromium pass captured only three distinct frames in its
+  first sample. The unchanged Chromium suite passed in isolation with
+  22 to 58 distinct frames per walker. At 320 px,
+  `node tests/measure-locomotion.mjs http://127.0.0.1:4295` recorded
+  68 WebGL and 146 software frames per walker without clipping.
+- Before and after [deployment](../06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md),
+  all 41 public GET checks passed for health, readiness, curriculum,
+  five routes and public files. Chromium tapped both live walkers.
+  Each walker produced 145 distinct frames over four reversals
+  with zero clipping.
+  Forced WebGL loss switched to software 3D. A physical iPhone 11 test
+  remains open.

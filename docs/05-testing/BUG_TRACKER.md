@@ -3,8 +3,13 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [hand refinement](../06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md)
-at `31767008`. Physical phone review of BUG-067, BUG-068 and BUG-069 remains open.
+**Fly production** serves the [updated hand texture](../06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md)
+at `fbd189f6`. Physical phone review of BUG-067, BUG-068 and BUG-069 remains open.
+
+BUG-069 texture follow-up — A single line of texture samples, glossy
+finger pads and a long palm crease made the new hand stand out from
+the original. [PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) maps a skin patch from the grip, softens the folds
+and limits highlights on the waving arm. The original grip is unchanged.
 
 BUG-069 hand detail — The waving wrist looked narrow next to the original
 grip. The palm had a straight ridge across the finger bases. [PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) adjusted

@@ -8,6 +8,15 @@
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-17 — Matching the waving hand to the original grip
+
+[PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) is [live](docs/06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md). The reference grip is closed around the
+strap. Compare the finish and finger proportions with the open wave at
+the same scale. On an iPhone 11, finish any quiz and close older tabs
+before checking both the opening wave and a tap at the end of the track.
+Use the rollback digest in the latest release record, since the question
+bank changed between the two hand releases.
+
 ## 2026-12-17 — Waving hand proportions
 
 [PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) is [live](docs/06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md) at `31767008`. Keep the original bag grip

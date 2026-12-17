@@ -3,6 +3,12 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-17.
 
+## 2026-12-17 — Matching the waving hand to the original grip
+
+[PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) merged at `fbd189f6`. The [live frontend](docs/06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md) preserves
+the backend and questions running on Fly at deployment. Mobile browser
+emulation passed. Physical iPhone review is still open.
+
 ## 2026-12-17 — Waving hand proportions
 
 [PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) merged at `31767008` and is [live on Fly](docs/06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md).
