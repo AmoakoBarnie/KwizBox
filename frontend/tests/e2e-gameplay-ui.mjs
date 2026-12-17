@@ -114,6 +114,37 @@ async function run(name, fn) {
 }
 
 try {
+  await run('mobile landing controls and glows fit the screen in both themes', async () => {
+    const f = await fixture({ user: makeUser() })
+    try {
+      await f.page.goto(base)
+      await expect(f.page.getByRole('button', { name: 'My Progress' })).toBeVisible()
+      for (const width of [414, 320]) {
+        await f.page.setViewportSize({ width, height: 740 })
+        await expect(f.page.locator('.orb').first()).toHaveCSS('filter', 'none')
+        await expect(f.page.locator('.landing .card').first()).toHaveCSS('border-radius', '20px')
+        // Resizing the viewport can precede the media query reflow and
+        // the final frame of the landing transition on the browser runner.
+        await expect.poll(() => f.page.evaluate(() => {
+          const box = selector => document.querySelector(selector).getBoundingClientRect()
+          const shield = box('.admin-shield'), title = box('.hero-title-anim')
+          const subjects = [...document.querySelectorAll('.feature')].map(e => e.getBoundingClientRect())
+          return {
+            pageWidth: document.documentElement.scrollWidth,
+            shieldAboveTitle: shield.bottom <= title.top,
+            subjectsInView: subjects.filter(r => r.left >= 0 && r.right <= innerWidth).length,
+            subjectRows: new Set(subjects.map(r => Math.round(r.top))).size,
+            fallbackFont: getComputedStyle(document.body).fontFamily.includes('system-ui'),
+          }
+        })).toEqual({
+          pageWidth: width, shieldAboveTitle: true, subjectsInView: 3, subjectRows: 1, fallbackFont: true,
+        })
+        await f.page.locator('.theme-toggle').click()
+      }
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('3D models render without WebGL and survive reload', async () => {
     const f = await fixture()
     try {
@@ -284,7 +315,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/9 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/10 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

@@ -335,6 +335,7 @@ export function createWalkRig(source, type, gender, interactive = false) {
   const wrist = digits && joint(forearm, 0, wristHeight - elbowHeight, 0)
   const elbow = digits && joint(arm, ...forearm.position.toArray())
   const shoulder = arm.position.clone().sub(torso.position)
+  const elbowPoint = new Vector3()
   const raised = new Quaternion(), yaw = new Quaternion(), inverse = new Quaternion()
   const zAxis = new Vector3(0, 0, 1), yAxis = new Vector3(0, 1, 0)
   const bones = [...mesh.children, forearm]
@@ -406,7 +407,20 @@ export function createWalkRig(source, type, gender, interactive = false) {
     // Raise the elbow first, then oscillate the open hand about its
     // own wrist. Preserve the palm's direction through both sweeps.
     forearm.rotation.set(0.045, 0, 0.23)
-    raised.setFromAxisAngle(zAxis, Math.PI - 0.39 + 0.12 * rock + (0.41 + 0.015 * facing - 0.10 * rock) * tight * tap)
+    // At the right turn the elbow travels across the screen even when
+    // the feet are planted. Steer the hand from the projected elbow so
+    // the inner sweep misses the cheek and the outer sweep stays in view.
+    const compact = tight * smooth(tap, 0.84, 1)
+    const wide = 0.39 - 0.12 * rock
+    let tilt = wide - (0.41 + 0.015 * facing - 0.10 * rock) * tight * tap
+    if (compact > 0) {
+      elbowPoint.copy(forearm.position).applyQuaternion(arm.quaternion)
+        .applyQuaternion(torso.quaternion).add(arm.position)
+      const elbowX = elbowPoint.x * Math.cos(frame.body.yaw) + elbowPoint.z * Math.sin(frame.body.yaw)
+      const aimX = 0.82 - 0.03 * rock
+      tilt = MathUtils.lerp(tilt, Math.asin(MathUtils.clamp((aimX - elbowX) / 0.82, -0.55, 0.55)), compact)
+    }
+    raised.setFromAxisAngle(zAxis, Math.PI - tilt)
     raised.premultiply(yaw.setFromAxisAngle(yAxis, -frame.body.yaw - torso.rotation.y - 0.08 + 0.11 * Math.cos(beat - 0.3)))
     raised.premultiply(inverse.copy(arm.quaternion).invert())
     forearm.quaternion.slerp(raised, wave)
@@ -414,7 +428,7 @@ export function createWalkRig(source, type, gender, interactive = false) {
     // Forearm rotation turns the palm. The wrist flexes and sweeps
     // sideways, lagging the elbow slightly at each change of direction.
     wrist.rotation.set((-0.075 + 0.10 * Math.cos(beat)) * wave, 0,
-      (0.18 + 0.27 * Math.sin(beat - 0.17)) * wave)
+      (0.18 * (1 - compact) + (0.27 - 0.12 * compact) * Math.sin(beat - 0.17)) * wave)
     arm.quaternion.premultiply(torso.quaternion)
     const tuck = tight * Math.sin(Math.PI * tap)
     arm.quaternion.premultiply(yaw.setFromAxisAngle(yAxis, -0.61 * tuck))

@@ -31,6 +31,17 @@ const strapRows = [
   [3.82, 0.237, -0.31, -0.44],
 ]
 
+// The youth girl's original elbow and fist also left skin colour baked
+// into the pleats immediately around the two openings. Bound those
+// contact areas in the undeformed GLB, independent of the current pose.
+function besideOldArm(position, i) {
+  const z = position.getZ(i)
+  if (z > -0.51) return false
+  const x = position.getX(i), y = position.getY(i)
+  return (y > 2.39 && y < 2.61 && x > 0 && x < 0.1) ||
+    (y > 1.8 && y < 2.11 && x > 0.055 && x < 0.31 && z < -0.58)
+}
+
 export function freeArm(geometry, fit) {
   const { position } = geometry.attributes
   const count = position.count
@@ -43,12 +54,15 @@ export function freeArm(geometry, fit) {
   // Keep the sleeve and close the two openings in the dress. The old
   // fist is welded to the skirt and has no usable extended fingers.
   const indices = geometry.index.array
-  const keep = [], patches = []
+  const keep = [], patches = [], pleats = [], cuff = []
   for (let i = 0; i < indices.length; i += 3) {
     const a = indices[i], b = indices[i + 1], c = indices[i + 2]
     const sum = arm[a] + arm[b] + arm[c]
     const y = Math.min(position.getY(a), position.getY(b), position.getY(c))
-    if (sum === 0 || (!fit && y >= 2.96)) keep.push(a, b, c)
+    if (!fit && !sum && y > 1.72 && y < 2.62 &&
+      (besideOldArm(position, a) || besideOldArm(position, b) || besideOldArm(position, c))) {
+      pleats.push({ i, fabric: true })
+    } else if (sum === 0) keep.push(a, b, c)
     else if (fit && sum === 1) {
       // Close each cut edge onto its own fabric panel, keeping the
       // shoulder opening under the new arm and away from the pocket.
@@ -56,10 +70,14 @@ export function freeArm(geometry, fit) {
       const anchor = fit.strap ? (front > 0.15 && fit.strap) : (y < 2.75 && fit.pocket)
       if (anchor) patches.push({ i, anchor })
       else patches.push({ i, anchor: [fit.offset[0] - 0.06, 2.98 + fit.offset[1], -0.585] })
-    }
-    else if (sum === 1 && y < 2.7) patches.push({ i, elbow: y > 2.25 })
+    } else if (sum === 1 && y >= 2.7) cuff.push({ i, sleeve: true })
+    else if (sum === 1) patches.push({ i, elbow: y > 2.25 })
   }
-  if (patches.length !== (fit?.edges ?? 46)) return null
+  if (patches.length !== (fit?.edges ?? 46) || (!fit && cuff.length !== 25)) return null
+  // Give these faces their own fabric UVs. Never drag a shared edge
+  // across the atlas or flatten the original folds and their normals.
+  patches.unshift(...cuff)
+  patches.push(...pleats)
 
   // Reindex the walking copy, keeping the cached GLB intact. Both
   // renderers consume one mesh with the same material and UV atlas.
@@ -136,10 +154,22 @@ export function freeArm(geometry, fit) {
   }
   geometry.setAttribute('skinFinish', new BufferAttribute(finish, 1, true))
   for (let k = 0; k < patches.length; k++) {
-    const { i, elbow, anchor } = patches[k]
+    const { i, elbow, anchor, fabric, sleeve } = patches[k]
     for (let j = 0; j < 3; j++) {
       const slot = original.length + k * 3 + j
       next.push(slot)
+      if (fabric) continue
+      if (sleeve) {
+        // Stitch the sleeve rim to a point inside the new upper arm.
+        // Only the centre follows the shoulder. The rim stays on the shirt.
+        atlas.copyAt(slot, atlas, remap[2248])
+        if (arm[indices[i + j]]) {
+          mask[slot] = 1
+          geometry.attributes.position.setXYZ(slot, -0.045, 2.94, -0.57)
+          geometry.attributes.normal.setXYZ(slot, 0.5, -0.86, 0)
+        }
+        continue
+      }
       if (fit?.strap) geometry.attributes.normal.setXYZ(slot, 0.95, 0, -0.3)
       else geometry.attributes.normal.setXYZ(slot, 0, 0, -1)
       if (!arm[indices[i + j]]) continue
@@ -157,6 +187,14 @@ export function freeArm(geometry, fit) {
     points.setXYZ(lining + 2, 0.32, 1.78, -0.64)
     points.setXYZ(lining + 3, -0.12, 1.78, -0.69)
     for (let i = lining; i < base; i++) normal.setXYZ(i, -0.25, 0.16, -0.95)
+    // Borrow a clean strip of navy fabric beside the next pleat on
+    // the 512px atlas. Project by position so the cut and its lining
+    // sample the same weave as the surrounding triangles.
+    for (let i = original.length + 3 * cuff.length; i < base; i++) {
+      const u = 136 + 13 * points.getX(i)
+      const v = 211 + 9 * (points.getY(i) - 1.78)
+      atlas.setXY(i, u / 512, v / 512)
+    }
     next.push(lining, lining + 1, lining + 2, lining, lining + 2, lining + 3)
   }
   if (fit?.strap) {

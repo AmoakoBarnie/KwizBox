@@ -546,6 +546,10 @@ for (const type of ['youth', 'shs']) {
               mesh.getVertexPosition(tip, p).applyMatrix4(mesh.matrixWorld)
               const x = track.center + (body.x + p.x) * track.scale
               assert.ok(x >= 0 && x <= width, 'fingertip outside the track')
+              if (lane === 1 && tap === 1 && body.turning) {
+                assert.ok(p.x > 0.39, 'fingers swing across the face during the turn')
+                assert.ok(x <= width - 2, 'no room for the fingertip at the edge')
+              }
               if (tap === 1 && tip === tips[2]) assert.ok(p.y > 3.6, 'middle finger above shoulder')
             }
           }
@@ -628,4 +632,33 @@ test('hand contours keep the original wrist scale and tint only the free arm', a
   mesh.material.addEventListener('dispose', () => { disposed = true })
   dispose()
   assert.ok(disposed)
+})
+
+test('the younger girl has a moving sleeve seam and clean cloth below the waving arm', async () => {
+  const source = await loadModel('youth_female')
+  const originalUV = source.geometry.attributes.uv.array.slice()
+  const { mesh, dispose } = createWalkRig(source, 'youth', 'female', true)
+  const { position, uv, skinIndex, skinWeight } = mesh.geometry.attributes
+  const base = position.count - waveHand().tones.length
+  let cuff = 0, fist = 0, elbow = 0
+  for (let i = 0; i < base; i++) {
+    const x = position.getX(i), y = position.getY(i), z = position.getZ(i)
+    if (Math.abs(y - 2.94) < 1e-5 && Math.abs(z + 0.57) < 1e-5) {
+      assert.equal(skinIndex.getY(i), 8)
+      assert.equal(skinWeight.getY(i), 1)
+      cuff++
+    }
+    const underElbow = y > 2.41 && y < 2.6 && x > 0.025 && x < 0.085 && z < -0.52
+    const underFist = y > 1.83 && y < 2.07 && x > 0.07 && x < 0.3 && z < -0.6
+    if (!underElbow && !underFist) continue
+    if (underElbow) elbow++
+    else fist++
+    // The navy pleat sits well away from the baked fist and elbow.
+    const u = uv.getX(i) * 512, v = uv.getY(i) * 512
+    assert.ok(u >= 136 && u <= 141 && v >= 211 && v <= 219, 'skin left in the cloth')
+  }
+  assert.equal(cuff, 25)
+  assert.ok(fist > 50 && elbow > 20)
+  assert.deepEqual(source.geometry.attributes.uv.array, originalUV)
+  dispose()
 })
