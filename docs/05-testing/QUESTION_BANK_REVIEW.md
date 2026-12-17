@@ -577,3 +577,8 @@ This candidate adds 12 individually vetted Basic 6 Science questions over the 21
 ## Basic 4–7 Maths and Basic 5 and 9 Science review
 
 This candidate adds 17 vetted practice questions over the 2132 baseline: nine Basic 4–7 Maths originals (eight metadata-only fixes and one same-skill choice repair), three Basic 5 Science questions (one original skill corrected and two distinct, purpose-written same-grade replacements), and five Basic 9 Science same-skill corrections. The new replacement bodies do not approve archived wording. All previously served payloads and the active UTC Daily pools stay unchanged. The additions become eligible 20261218. The release includes only reviewed overlays and no production data edits.
+
+
+## Science, Maths, Computing, and Economics review
+
+This candidate adds 22 vetted practice questions over the 2149 baseline: seven same-skill Basic 4 and Basic 8 Science repairs; two Maths originals with one explanation and one metadata correction; five Basic 6 Computing questions including four same-skill repairs and one distinctly authored Liveware question aligned to the exact same grade; and eight corrected same-year Economics originals. The historic Liveware carrier stem remains unapproved, and literal Economics year labels match the same serving grade only. All existing payloads and the current UTC Daily pools remain unchanged. The additions become eligible 20261218. The release changes reviewed overlays only, not production data.
