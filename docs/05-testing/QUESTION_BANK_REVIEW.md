@@ -542,3 +542,8 @@ This candidate adds 24 individually checked questions (12 vetted SHS Physics and
 ## Basic 7–9 Computing curriculum review
 
 This candidate adds 12 individually checked questions (12 same-route Basic 7–9 Computing questions) over the 2009 verified baseline, keeping all previous learner payloads unchanged. All 58 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+
+## Basic 9 Mathematics curriculum review
+
+This candidate adds 15 individually checked questions (15 separately authored, assigned-year Basic 9 Mathematics replacements on unserved B9 identities) over the 2021 verified baseline, keeping all previous learner payloads unchanged. All 58 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
