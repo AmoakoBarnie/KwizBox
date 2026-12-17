@@ -463,3 +463,68 @@
   background: radial-gradient(ellipse, #00160f, transparent 71%);
   opacity: 0;
 }
+
+/* Shared values used by the base controls and the landing cards. Keep
+   system fallbacks for offline launches and embedded phone browsers. */
+:root {
+  --font-body: Inter, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", Poppins, var(--font-body);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --grad: linear-gradient(120deg, #00d27e, #59e4aa);
+  --grad-gold: linear-gradient(120deg, #ffd23f, #ffb629);
+  --shadow: 0 10px 30px #0002;
+  --shadow-glow: 0 6px 20px #00d27e26;
+}
+
+/* Fade to transparent within each layer. A large animated blur can
+   leave a rectangular edge where WebKit clips the filter surface. */
+.bg-wrap .orb {
+  width: var(--size);
+  height: var(--size);
+  margin: -145px;
+  box-sizing: content-box;
+  padding: 145px;
+  filter: none;
+  mix-blend-mode: normal;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+.orb.o1 { --size: 360px; --glow: #00d27e99; }
+.orb.o2 { --size: 300px; --glow: #ffd23f52; }
+.orb.o3 { --size: 240px; --glow: #00b36b70; }
+html[data-mode=light] .bg-wrap .orb { opacity: 0.2; }
+@media (prefers-reduced-motion: reduce) {
+  .bg-wrap .orb, .sparkles span { transform: none !important; }
+  .sparkles { display: none; }
+}
+
+/* Keep controls off the actions as users scroll the landing page. */
+.landing .admin-shield {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: auto;
+  bottom: auto;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+}
+.landing .card { background: #092b25e6; }
+.landing .hint, .hero .subtitle, .hero .hero-badge { color: #c8e6da; }
+.landing .hint { margin: 10px 0 0; line-height: 1.55; }
+.hero .hero-badge { max-width: 100%; }
+.hero-badge .dot { flex-shrink: 0; }
+.hero .feature { min-width: 0; justify-content: center; overflow-wrap: anywhere; }
+.landing .row { flex-wrap: wrap; }
+.landing .tabs .tab { padding-inline: 5px; }
+.landing .row .btn { flex: 1 0 auto; max-width: 100%; padding-inline: 12px; }
+html[data-mode=light] .landing .card { background: #ffffffed; }
+html[data-mode=light] .landing .hint,
+html[data-mode=light] .hero .subtitle,
+html[data-mode=light] .hero .hero-badge { color: #284e41; }
+html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #073d2b, #007044); }
+@media (max-width: 430px) {
+  .hero .feature-row { gap: 6px; }
+  .hero .feature { padding: 10px 4px; gap: 4px; font-size: clamp(12px, 3.4vw, 14px); flex: 1 0 auto; }
+  .hero .feature .fi { font-size: 1.1em; }
+}
