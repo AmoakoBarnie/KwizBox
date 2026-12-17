@@ -562,3 +562,8 @@ This candidate adds 27 individually checked questions (27 exact Basic 8 question
 ## Upper JHS Computing skill review
 
 This candidate adds 13 individually checked questions (13 individually vetted Basic 7–9 Computing questions) over the 2075 verified baseline, keeping all previous learner payloads unchanged. All 59 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
+
+
+## First-year SHS Maths breadth and Basic 7 Science review
+
+This candidate adds 31 individually checked questions (16 distinctly authored same-year SHS 1 Maths and 15 vetted Basic 7 Science questions) over the 2088 verified baseline, keeping all previous learner payloads unchanged. All 59 grade-and-subject groups support a full round. The UTC daily quiz retains today's pool; added items become eligible 20261218. The catalogue contains reviewed overlays only; the editorial rehearsal is not a production database operation.
