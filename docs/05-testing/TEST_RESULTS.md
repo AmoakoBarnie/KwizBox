@@ -1590,3 +1590,36 @@ covers the public deployment checks.
   route and asset checks. `phoneqa/livewave.mjs` on the public homepage
   captured 177 distinct frames for the girl, 4 reversals, a raised palm
   and no clipping. Forced loss of WebGL switched to software 3D.
+
+## 2026-12-17 — Interactive homepage mascots
+
+[PR #29](https://github.com/AmoakoBarnie/KwizBox/pull/29) merged at
+`cd43c72a`. All 11 [GitHub checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49991016148)
+passed, including Rust gameplay, offline restart and worker migration.
+
+- In `frontend`, `node --test tests/*.test.js` passed 74/74.
+  The new tests cover tap timing, touch decay, who leads each exchange,
+  joint positions versus the quiz walk and fingertip bounds on four GLBs.
+- `node tests/verify-mascot-clips.mjs` passed 9/9.
+  `VITE_API_URL='' npm run build` succeeded with a chunk size warning.
+  `node tests/run-gameplay-browser.mjs` passed 7/7 audit and 9/9 UI
+  scenarios using fixtures.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` against
+  Vite preview at 320 px found zero clipped frames in both renderers.
+- A local Playwright run used B4 and S2 fixtures on Chromium and WebKit,
+  414 × 896, DPR 2, touch enabled. Each pair passed with WebGL 2 and
+  software 3D. Tap the center of each moving button after the opening
+  greeting, check the click target, sample pixels above both shoulders,
+  press Enter on the boy's button, then enable reduced motion and verify
+  that both buttons disappear. Zero clipped frames across all eight runs.
+  Longer Chromium runs recorded 152 distinct frames per B4 walker over
+  four reversals and 332 per S2 walker over five, with no clipping.
+  These were emulated browsers. Physical iPhone 11 review is pending.
+- Before and after the [release](../06-deployment/RELEASE_2026-12-17_INTERACTIVE.md),
+  41/41 public GET checks passed for health, readiness, curriculum,
+  five app routes and every public build asset. The live app shell
+  and files matched the build bytes. The public Chromium run checked
+  the two button centers and tapped both walkers. It recorded
+  142 distinct frames per walker across 3 reversals,
+  with raised hands and zero clipping. Forced WebGL context loss
+  switched to software 3D. No user account or quiz was changed.

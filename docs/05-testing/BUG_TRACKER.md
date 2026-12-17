@@ -3,9 +3,15 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [matching hands update](../06-deployment/RELEASE_2026-12-16_FINGERS.md)
-from `067e32b6`. It includes both December 16 leg fixes. Physical phone
-review of BUG-067, BUG-068 and BUG-069 is still open.
+**Fly production** serves the [interactive 3D release](../06-deployment/RELEASE_2026-12-17_INTERACTIVE.md)
+at `cd43c72a`. Physical phone review of BUG-067, BUG-068 and BUG-069 remains open.
+
+BUG-069 follow-up on 2026-12-17 — Fixed two issues found while testing
+tap greetings. The overlapping WebGL canvas intercepted taps on the boy.
+Only the walkers' buttons now receive taps within their silhouettes.
+The girls' fingertips could cross the right edge during lift and return.
+The arm now bends inward as space narrows. Browser and geometry checks
+are in the [test log](TEST_RESULTS.md).
 
 BUG-069 follow-up — PR #19 replaces the lighter skin sample and long,
 uniformly curled fingers with the bag hand's texture, shorter rounded

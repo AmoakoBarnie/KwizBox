@@ -2,11 +2,24 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated 2026-12-16.
+> Last updated 2026-12-17.
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## 2026-12-17 — Interactive 3D mascots on Fly
+
+[PR #29](https://github.com/AmoakoBarnie/KwizBox/pull/29) is on main at `cd43c72a`. See the [release record](docs/06-deployment/RELEASE_2026-12-17_INTERACTIVE.md) for
+the current image and rollback. Earlier release digests below are historical.
+The homepage uses a shared interaction clock. Keep the separate quiz rig and
+recheck the vertex ranges in `sleeveFits.js` if the GLBs change.
+
+For the remaining physical check, close old tabs after finishing any quiz.
+In the ChatGPT browser on iPhone 11, open the homepage with motion enabled.
+Tap each walker near both turns. Check that the correct hand rises, each
+fingertip stays visible and the feet hold through the pivot. Let both
+walkers finish a turn without tapping to see the exchanged nods.
 
 ## 2026-12-16 — Matching hands on Fly
 

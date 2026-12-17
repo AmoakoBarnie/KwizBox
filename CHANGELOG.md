@@ -10,6 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-17 — Interactive homepage mascots (deployed)
+
+- Tap either walker, click, or use Enter or Space to get a nod, smile and wave.
+- Both age groups breathe gently and follow a pointer or touch near the title.
+  The two walkers exchange looks and take turns nodding as they change direction.
+- Reduced motion keeps the characters still. Quiz controls are unchanged.
+
 ### 2026-12-16 — Matching hands (deployed)
 
 - The younger girl waves with a rounder hand that matches the colour and

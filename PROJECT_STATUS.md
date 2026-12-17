@@ -1,7 +1,15 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated 2026-12-16.
+> Last updated 2026-12-17.
+
+## 2026-12-17 — Interactive 3D mascots on Fly
+
+[PR #29](https://github.com/AmoakoBarnie/KwizBox/pull/29) merged at `cd43c72a` and is [live on Fly](docs/06-deployment/RELEASE_2026-12-17_INTERACTIVE.md).
+Both school pairs respond to taps, follow the pointer, breathe and exchange
+nods at turns. The preceding live frontend matched main at `d83e1c7e`,
+including offline startup. The Rust backend and question data were preserved.
+All 11 pull request jobs passed. Physical iPhone 11 verification remains open.
 
 ## 2026-12-16 — Matching hands on Fly
 

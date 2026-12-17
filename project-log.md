@@ -333,3 +333,11 @@ wave. PR #19 keeps the original bag grip and gives the waving hand
 15 joints with individual timing. The [release](docs/06-deployment/RELEASE_2026-12-16_FINGERS.md) at `067e32b6`
 changes only frontend files on the previous live build. Browser checks
 passed. A physical iPhone 11 check is outstanding.
+
+## 2026-12-17 — Four homepage mascot upgrades
+
+The owner requested all four interactions. [PR #29](https://github.com/AmoakoBarnie/KwizBox/pull/29) added tap greetings,
+local gaze, breathing and paired nods to both 3D school pairs. Tests
+verified keyboard and touchscreen interaction in mobile browser emulation
+with the quiz walk kept separate. The [Fly release](docs/06-deployment/RELEASE_2026-12-17_INTERACTIVE.md) at `cd43c72a`
+preserved the running backend and data. A physical iPhone check remains open.

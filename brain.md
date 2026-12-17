@@ -346,3 +346,18 @@ Large rotations at the base of the thumb folded its web through the
 palm in the resting pose. Keep most of that bend in the outer two
 joints. Check the skinned surface during opening and closing as well
 as the fully raised pose. A sealed surface can still intersect itself.
+
+## 2026-12-17 — Hit testing two moving 3D models
+
+The 220 px WebGL viewports overlap. The WebGL wrapper sets pointer
+events inline, so a transparent part of the girl's canvas intercepted
+taps aimed at the boy. Disable pointer events on the hero canvas tree
+and give each walker its own narrower native button. Check both centers
+with `document.elementFromPoint` during motion. At the right turn, tuck
+the elbow toward the viewer during the lift and return. A full-height
+wave alone misses the largest horizontal reach.
+
+`heroMotion.js` uses footsteps for the greeting and milliseconds for
+pointer decay. Keep the two clocks distinct. The eye textures are painted
+onto the heads, so small surface offsets and a head turn work together.
+The gaze uses local pointer coordinates only.
