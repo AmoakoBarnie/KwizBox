@@ -33036,5 +33036,657 @@
     "reason": [
       "exact-second-pass-reviewed-payload"
     ]
+  },
+  {
+    "id": 16,
+    "before": "8c8aab2b552803ecd39ebde19db54f63039b12c72beda628431e88cde938ca6b",
+    "after": "2b3cbd36f35e3a1cfb1d0f4ecff76b7d5b2bdef6e02655af508ec5a9cc880b15",
+    "set": {
+      "topic": "Liquid Mixtures",
+      "sub_topic": "Recognising a Uniform Liquid Mixture",
+      "question": "Water and ordinary clear vinegar make one uniform liquid with no separate layers. What does that show?",
+      "option_a": "The liquids mix evenly.",
+      "option_b": "Both liquids have turned into a solid.",
+      "option_c": "The liquids stay in two layers.",
+      "option_d": "The vinegar has turned into air.",
+      "answer_index": 0,
+      "explanation": "Water and vinegar mix evenly. Liquids that mix in this way are called miscible."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 18,
+    "before": "ec0b6b9b20397c124125a71672d23127752f153362d2a8e0b5828134b13d19e7",
+    "after": "c5c09c3bef76a3f6297dc4dc7950f1f7e6ad1ff0c3014fafc2e8a59b5edff5d7",
+    "set": {
+      "topic": "Day and Night Observations",
+      "sub_topic": "Noticing Stars after Sunset",
+      "difficulty": "Easy",
+      "question": "On a clear evening, what natural objects become much easier to see after the bright daytime sky grows dark?",
+      "option_a": "Cloud shadows on the ground",
+      "option_b": "Many stars",
+      "option_c": "A rainbow in rain clouds",
+      "option_d": "The Sun’s bright disc",
+      "explanation": "After sunset the sky becomes darker, so many stars that are difficult to see against the bright daytime sky become visible."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 223,
+    "before": "8e2f6efe10aa2945e5ad953d6d2de14f47e4418161e87046a64858c08afa0efd",
+    "after": "fde5ca7f50ab72a4f3a0095d1d60edf53a35c257d9d9a18a887f5f30d451e611",
+    "set": {
+      "topic": "Saving Electricity",
+      "strand": "Forces and Energy",
+      "sub_topic": "Using Daylight in a Bright Room",
+      "difficulty": "Easy",
+      "question": "Daylight already makes a classroom bright enough to read. Which action saves electricity while keeping enough light?",
+      "option_a": "Turn on all the electric lights.",
+      "option_b": "Close the curtains and turn on the electric lights.",
+      "option_c": "Leave the electric lights off and use the daylight.",
+      "option_d": "Turn on a second set of electric lights.",
+      "answer_index": 2,
+      "explanation": "If enough daylight enters the room, pupils can read without using electricity for the lamps."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 51,
+    "before": "a474d77702372aa8f935d8d6bbf4007db219f118d4cddba15561aecbb17c1b5f",
+    "after": "62c9693a6c01cee6b2be8fc1f8c866a05b7c8a9a7a64c6d6ea159d3efad9ffa9",
+    "set": {
+      "topic": "Friction",
+      "sub_topic": "Useful Friction between Shoes and the Floor",
+      "question": "Which example shows friction helping someone stay steady?",
+      "option_a": "The soles of their shoes grip the floor as they walk.",
+      "option_b": "A lamp lights up when switched on.",
+      "option_c": "A spoon cools after being taken out of warm water.",
+      "option_d": "A shadow moves as the Sun appears to move.",
+      "answer_index": 0,
+      "explanation": "Friction between the soles and the floor helps stop the shoes from slipping."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 52,
+    "before": "4d0629696a1c28abadeb1116aaa5e8b4d0dcdcb3ee81423f35ad3147fae8ed96",
+    "after": "0804a2f0ef0913566132878c21a54287ccf8336e3ba7578fe41ab1afcceb8012",
+    "set": {
+      "topic": "Separating Mixtures",
+      "strand": "Diversity of Matter",
+      "sub_topic": "Recovering Sand from Water",
+      "difficulty": "Medium",
+      "question": "A pupil mixes insoluble sand with water. Which method can collect the sand while letting the water pass through?",
+      "option_a": "Stirring the mixture again",
+      "option_b": "Using a magnet",
+      "option_c": "Adding more water",
+      "option_d": "Pouring the mixture through a filter",
+      "answer_index": 3,
+      "explanation": "The water can pass through the filter, but the sand grains are caught by it."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 53,
+    "before": "4dedf4291afdad64c13881f0e7663a06fe83938c9a5215ad636875a2285b03aa",
+    "after": "7f5fc5115138ccb0f01a36eff52267850950a425a317da43eb48616f42953a3a",
+    "set": {
+      "topic": "Electric Circuits",
+      "strand": "Forces and Energy",
+      "sub_topic": "Purpose of Connecting Wires",
+      "difficulty": "Easy",
+      "question": "What is the main job of the connecting wires in a simple battery-and-bulb circuit?",
+      "option_a": "They store the light made by the bulb.",
+      "option_b": "They provide a path for electric current.",
+      "option_c": "They make the dry cell heavier.",
+      "option_d": "They choose the colour of the bulb.",
+      "explanation": "Connecting wires provide a path for electric current when the circuit is complete."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 82,
+    "before": "dbd080fe660b1c964d430a85969b28a7305573ecf6ee4798c9ae0f6f723499a1",
+    "after": "794197e0a60936bce4124dcdeebef9d46c0ea3dca81b7e1fbf84bac682251b18",
+    "set": {
+      "topic": "Simple Machines",
+      "sub_topic": "Identifying a Loading Ramp",
+      "question": "A person uses a straight sloping ramp to move a box from the ground into a cart. Which simple machine is the ramp?",
+      "option_a": "A pulley",
+      "option_b": "A lever",
+      "option_c": "An inclined plane",
+      "option_d": "A wheel and axle",
+      "answer_index": 2,
+      "explanation": "An inclined plane is a sloping surface. It lets the person raise the box gradually over a longer distance."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 88,
+    "before": "03618e73e5d52fb3959cb05c5cc23b82f55b6c9d2578473b3486b752cc76b42e",
+    "after": "453344ed43ad8ebb94f7c684f32e509c67f6fa6b4bfb80666e567f81f1254745",
+    "set": {
+      "topic": "Mixtures",
+      "strand": "Diversity of Matter",
+      "sub_topic": "Identifying Ingredients in a Dry Mixture",
+      "difficulty": "Easy",
+      "question": "Gari and dry beans are put together in a bowl. What shows that the bowl contains a mixture?",
+      "option_a": "All the gari has become water.",
+      "option_b": "Every bean has turned into gari.",
+      "option_c": "The two foods can no longer be told apart.",
+      "option_d": "The gari and the beans can still be identified.",
+      "answer_index": 3,
+      "explanation": "The bowl contains two materials mixed together. The individual foods keep their identities."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 89,
+    "before": "2b31a0c74343ee974bed27347e4401e07d4b4b7721902d06a6265b9634f68e9b",
+    "after": "a50d2371c193ad2479bef677fe9cb571c99fb3da7aeb5058a1632d5e77d0e2c5",
+    "set": {
+      "topic": "Electric Circuits",
+      "sub_topic": "A Bulb Changes Electrical Energy into Light",
+      "difficulty": "Easy",
+      "question": "In a simple battery-powered circuit, which part gives out light when current flows through it?",
+      "option_a": "The bulb",
+      "option_b": "The switch",
+      "option_c": "The connecting wire",
+      "option_d": "The dry cell",
+      "answer_index": 0,
+      "explanation": "The bulb changes some electrical energy into light. The other parts supply electricity or help control and carry the current."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 119,
+    "before": "b5ef167835979c9b39b6c0d44d250fce9053ec23e6923da54dee8ab26a339899",
+    "after": "267d414bc463358d5a8f8e6fcefc8f21f1c9f8dd9990d347a0214d69d0d0e431",
+    "set": {
+      "topic": "Heat Transfer",
+      "strand": "Forces and Energy",
+      "sub_topic": "Radiation from the Sun",
+      "difficulty": "Medium",
+      "question": "Energy from the Sun warms Earth after travelling through almost empty space. Which kind of heat transfer does not need matter between them?",
+      "option_a": "Conduction",
+      "option_b": "Convection",
+      "option_c": "Radiation",
+      "option_d": "Evaporation",
+      "answer_index": 2,
+      "explanation": "Radiation can transfer energy through empty space. Conduction and convection need matter."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 125,
+    "before": "0699dc21260000604e454842d48571c9cca64cf6ea1016a935a82c49aa9c387b",
+    "after": "718a0daa64a09e563b0634378bcd61b0b5e0f391cc88b7c1273edfd0be13299e",
+    "set": {
+      "topic": "Forces and Motion",
+      "strand": "Forces and Energy",
+      "sub_topic": "Inertia of a Moving Toy Cart",
+      "question": "A toy cart rolls in a straight line. In a model with no unbalanced force on the cart, what does it do next?",
+      "option_a": "Keeps moving at the same speed and in the same direction",
+      "option_b": "Stops immediately",
+      "option_c": "Speeds up steadily",
+      "option_d": "Starts turning in a circle",
+      "answer_index": 0,
+      "explanation": "Newton’s first law says motion stays the same when there is no unbalanced force. The cart continues at constant velocity."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 316,
+    "before": "d448cf96c849d83bbdfdd58b9df14de1051b9dba3176c49b4a12a479c70d67d7",
+    "after": "6e6b646b13ecbed715c57afc62c6ec8946cee6b7d768b0c29a321561e4f3e886",
+    "set": {
+      "topic": "Magnetism",
+      "strand": "Forces and Energy",
+      "sub_topic": "Repulsion between Like Poles",
+      "difficulty": "Easy",
+      "question": "The north ends of two bar magnets are brought near each other. What do they do?",
+      "option_a": "They always attract.",
+      "option_b": "They have no effect on each other.",
+      "option_c": "They cancel all gravity.",
+      "option_d": "They repel each other.",
+      "answer_index": 3,
+      "explanation": "Like magnetic poles repel, so two north poles push apart."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 353,
+    "before": "1d612d53f2326267ff44517b19166550a4ed2dcd560666b01e0fcc3fc02c877d",
+    "after": "0543b8af96d43cd526aeebfdfc920540a0875cc0ba694d9af3e31dce70b5ac25",
+    "set": {
+      "topic": "Heat and Temperature",
+      "strand": "Forces and Energy",
+      "sub_topic": "Heat Transfer versus Temperature",
+      "question": "Two cups contain water at the same temperature, but one contains more water. Which statement follows from their equal temperature readings alone?",
+      "option_a": "The cups must contain the same amount of water.",
+      "option_b": "The water in the two cups is equally hot.",
+      "option_c": "Both cups must have absorbed the same amount of energy.",
+      "option_d": "The larger sample must feel hotter.",
+      "explanation": "Temperature tells how hot the water is. Equal temperatures do not establish equal amounts of water or equal energy transfer."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 354,
+    "before": "900e6d235e611e2dcef65dd994cfea5dfc42656393610e9f0064ed5db607e9ad",
+    "after": "37e510f8bb0ca14946023f5d87113345890d3b6fb5e518d509eb1ae81723f342",
+    "set": {
+      "topic": "Mixtures",
+      "strand": "Diversity of Matter",
+      "sub_topic": "Sugar Water as a Solution",
+      "question": "Sugar dissolves completely in clear water. The mixture is uniform throughout. How is it classified?",
+      "option_a": "An insoluble suspension",
+      "option_b": "A pure element",
+      "option_c": "A solution",
+      "option_d": "A mixture of two layers",
+      "answer_index": 2,
+      "explanation": "Sugar is the dissolved substance and water is the solvent. A uniform mixture of this kind is a solution."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 420,
+    "before": "4bfb2dc61fc5c7cfba7c9aa0fecc754790d0e37179e5ace9fe28c8773a483f51",
+    "after": "7d4e2a6250206358437139bff56bcf69b9c0fa36961016d631cb42d8cd476d6b",
+    "set": {
+      "topic": "Forces and Motion",
+      "strand": "Forces and Energy",
+      "sub_topic": "Using Newton’s Second Law to Find Force",
+      "difficulty": "Medium",
+      "question": "A 2 kg toy cart accelerates at 3 m/s². What net force acts on it?",
+      "option_a": "1 N",
+      "option_b": "1.5 N",
+      "option_c": "5 N",
+      "option_d": "6 N",
+      "answer_index": 3,
+      "explanation": "Newton’s second law gives net force = mass × acceleration. Here it is 2 × 3 = 6 N."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 382,
+    "before": "df4c36e61c1496e91d87e936ce43f526e9e886ced1c0bbfab989a2279edd5472",
+    "after": "a10ea4004649b312727becd9710e4f814e9fc2600e934a1482ac52da401be632",
+    "set": {
+      "topic": "Light and Shadows",
+      "strand": "Forces and Energy",
+      "sub_topic": "Solar Eclipse Alignment",
+      "difficulty": "Medium",
+      "question": "Which alignment can cast the Moon’s shadow on part of Earth?",
+      "option_a": "Sun–Moon–Earth",
+      "option_b": "Sun–Earth–Moon",
+      "option_c": "Earth–Sun–Moon",
+      "option_d": "Moon–Sun–Earth",
+      "answer_index": 0,
+      "explanation": "A solar eclipse can occur when the Moon passes between the Sun and Earth, so the Moon blocks sunlight from reaching a part of Earth."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 383,
+    "before": "df4628f03f177b9a22126f51be1a9d87cbd42b44a5c68524c14b3fe10915285c",
+    "after": "94f1f353961e9a8eb64059cadff95b98a2cc2ec19658ae7523e1300cd4ca6961",
+    "set": {
+      "topic": "Light",
+      "strand": "Forces and Energy",
+      "sub_topic": "Apparent Depth and Refraction",
+      "question": "A coin at the bottom of a clear pool looks closer to the surface than it really is. What accounts for this appearance?",
+      "option_a": "Light is made by the coin.",
+      "option_b": "Light changes direction as it leaves the water and enters the air.",
+      "option_c": "The coin rises when someone looks at it.",
+      "option_d": "Air makes the bottom of the pool a mirror.",
+      "explanation": "Light from the coin bends at the water–air boundary. Tracing those rays back in a straight line makes the coin appear shallower."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 386,
+    "before": "2a179843a20160e739c464f304a31caaad40079f9e1b269b122472ff246bda4a",
+    "after": "fbee132efe61b41aabd17f0daba56eac7af93d8508cb5cae0a09634aa0da3f21",
+    "set": {
+      "topic": "Electric Circuits",
+      "strand": "Forces and Energy",
+      "sub_topic": "Independent Branches in Parallel",
+      "question": "Two bulbs are connected to an ideal battery in separate parallel branches. If a switch opens only one branch, what happens to the bulb in the other branch?",
+      "option_a": "It must go out too.",
+      "option_b": "It lights only for an instant and then always goes out.",
+      "option_c": "It stays lit because its path is still complete.",
+      "option_d": "It must receive no voltage until the other branch is closed.",
+      "answer_index": 2,
+      "explanation": "Each parallel branch has its own path through the battery. Opening one branch does not interrupt the complete path through the other bulb."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36948966,
+    "before": "126dcec200d1c889722822693ff2db67cd4c5bb8485846ca188bd2391c73ca68",
+    "after": "31596ddcae67e370afd4f2caa6172381fb77d806e7e1e00bf6a9cacfdfb3b35a",
+    "set": {
+      "topic": "Fractions, Decimals and Percentages",
+      "strand": "Number",
+      "sub_topic": "Dividing a mixed-number capacity by a fractional measure",
+      "difficulty": "Medium",
+      "question": "A jug contains 1½ litres of juice. How many full ⅜-litre servings can it fill?",
+      "option_a": "4",
+      "option_b": "3",
+      "option_c": "2",
+      "option_d": "6",
+      "explanation": "Divide the total by the amount in each serving: 3/2 ÷ 3/8 = 3/2 × 8/3 = 4."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 522,
+    "before": "d3c1d24a58a18e18ad15d6ecf45882178b8d73ec3c7cff27e0c04a2b7e3ea669",
+    "after": "d8ec287c678d6b4b5de51295b765a295f6e024f61b426bc418530bf925f9358a",
+    "set": {
+      "sub_topic": "Combining multiplication and division laws for indices",
+      "difficulty": "Medium",
+      "question": "What is the value of (2⁵ × 2³) ÷ 2⁶?",
+      "option_a": "2",
+      "option_b": "8",
+      "option_c": "4",
+      "option_d": "16",
+      "explanation": "For multiplication with base 2, add exponents. For division, subtract them: 5 + 3 − 6 = 2. So the value is 2² = 4."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 648,
+    "before": "23488e788bcc29361ee117bb57f801352856bb47f7b923815e00ef752457e880",
+    "after": "20e22d132d2607469bca741bc3da81b3db81dc72e5de411f577a0e87be533ec1",
+    "set": {
+      "strand": "Algebra",
+      "sub_topic": "Finding a missing input from a linear graph",
+      "difficulty": "Medium",
+      "question": "A straight-line graph passes through (0, 4), (2, 10) and (4, 16). On this line, what is x when y = 22?",
+      "option_a": "6",
+      "option_b": "5",
+      "option_c": "8",
+      "option_d": "7",
+      "explanation": "Whenever x increases by 2, y increases by 6. From (4, 16), reaching y = 22 requires another increase of 6, so x increases to 6."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36948973,
+    "before": "c632bba55c1ab251fa0600dc4f0ff0d8a4857c09c0be33babebf865b6a9a0879",
+    "after": "45c77e88f934767a16b3d0f34671891772319f22ef26bb8c2fefa782bad0df07",
+    "set": {
+      "topic": "Chance or Probability",
+      "strand": "Handling Data",
+      "sub_topic": "Counting a disjoint union in an independent sample space",
+      "question": "A fair four-section spinner numbered 1 to 4 is spun twice independently. What is the probability the sum is odd?",
+      "option_a": "1/4",
+      "option_b": "1/2",
+      "option_c": "3/4",
+      "option_d": "1/8",
+      "explanation": "The sum is odd when one spin is odd and the other is even. Odd then even has probability 1/4, as does even then odd. Add the two to get 1/2."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 629,
+    "before": "d434ea1bd786d9517439a5b13293dedbb6a51465626480de609948c8f24fdad1",
+    "after": "826a416df33339c6243d245c18bc380af6ac2227d1851221adde8e8ad82c0261",
+    "set": {
+      "topic": "Measurement",
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Using tangent to find the opposite leg",
+      "difficulty": "Medium",
+      "question": "A straight ramp makes an angle θ with level ground, with tan θ = 3/4. The horizontal distance from its foot to the point directly below its top is 8 m. How high is its top?",
+      "option_a": "10 m",
+      "option_b": "6 m",
+      "option_c": "32/3 m",
+      "option_d": "3 m",
+      "explanation": "Tangent is the vertical rise divided by the horizontal run. The rise is 8 × 3/4 = 6 m."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 604,
+    "before": "e0d984967962cb30bd5fc552a4b1f2ec4fe4921c4e3cf7a7b1c98cb853d8a6e8",
+    "after": "d284f4c1cb1cef0248cdac797201a6cd5023649f1708930466f3829b3e763d4b",
+    "set": {
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Locus equidistant from two parallel lines",
+      "difficulty": "Easy",
+      "question": "Two parallel fences are 12 m apart on level ground. Which path consists of all points between the fences that are the same distance from both?",
+      "option_a": "A line parallel to the fences and 3 m from one",
+      "option_b": "A line parallel to the fences and 6 m from each",
+      "option_c": "A line perpendicular to both fences",
+      "option_d": "A circle of radius 6 m",
+      "explanation": "Equal distances must split the 12 m gap into two 6 m distances. The points form the line parallel to both fences halfway between them."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945186,
+    "before": "f26c3aafb99f7af1dd372fffbbd02623438993ffff3f3d7731ebedceef81803e",
+    "after": "ea8dd60816d145199d54839e4a3e6bf3fcddcada16fa94ec2a6c4849b1deb514",
+    "set": {
+      "topic": "Data",
+      "strand": "Handling Data",
+      "sub_topic": "Reading grouped counts from a stem-and-leaf display",
+      "difficulty": "Medium",
+      "question": "A stem-and-leaf display has rows 1 | 4 8; 2 | 1 3 7; 3 | 0. The key is 2 | 3 = 23. How many recorded values are at least 20 and less than 30?",
+      "option_a": "4",
+      "option_b": "2",
+      "option_c": "3",
+      "option_d": "5",
+      "explanation": "The key shows that the stem 2 means twenties. The values 21, 23 and 27 are in the interval. The value 30 is not less than 30."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36948975,
+    "before": "080ee40664eab5863a6ed1ccddf51ae5e2b6148e38ce87bcfe64ee296ac5ab19",
+    "after": "380b0cf143c20e993b4ad9922d8d85c1cad78dc6f91dcbc33b4395e5f7bb7a12",
+    "set": {
+      "topic": "Number Operations",
+      "strand": "Number",
+      "sub_topic": "Adding and multiplying decimals to find a total cost",
+      "difficulty": "Medium",
+      "question": "Ama buys 2.5 kg of rice at GH₵12.40 per kilogram and pays GH₵3.75 for delivery. What is her total cost?",
+      "option_a": "GH₵31.00",
+      "option_b": "GH₵19.85",
+      "option_c": "GH₵28.75",
+      "option_d": "GH₵34.75",
+      "explanation": "The rice costs 2.5 × GH₵12.40 = GH₵31.00. Add GH₵3.75 for delivery to get GH₵34.75."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945207,
+    "before": "2bc167fda800c0a873932747b2734d6ccb585d1823df7a361fcbb119ff25904b",
+    "after": "432f691cb7f8d2b3686b31277e2d3a8e8c5e76cd7eba74f4300c40a2c62779c1",
+    "set": {
+      "topic": "Shape and Space",
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Selecting a construction for the circumcentre of a triangle",
+      "difficulty": "Medium",
+      "question": "To draw a circle through the three vertices of a triangle, which construction locates its centre?",
+      "option_a": "Intersect two internal angle bisectors.",
+      "option_b": "Intersect the perpendicular bisectors of two sides.",
+      "option_c": "Intersect two medians.",
+      "option_d": "Intersect two altitudes.",
+      "explanation": "The centre must be equally far from all three vertices. A perpendicular bisector locates points equally far from a side’s two endpoints, so intersect two of these bisectors."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945209,
+    "before": "d9fbf3fc1076aafb2b0451e7c85ed2fef199af6b8a050ef6448c45fd94e3bf9c",
+    "after": "2106d548b8be4f2cfdda74d6a18fb3f65f0b664cf728590c7110b2326c98c481",
+    "set": {
+      "topic": "Shape and Space",
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Finding a missing interior angle in a nonregular polygon",
+      "question": "Five interior angles of a hexagon are 100°, 110°, 120°, 130° and 140°. What is the sixth interior angle?",
+      "option_a": "60°",
+      "option_b": "120°",
+      "option_c": "100°",
+      "option_d": "140°",
+      "explanation": "The interior angles of a hexagon total (6 − 2) × 180° = 720°. The five stated angles add to 600°, leaving 120°."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945210,
+    "before": "5b0ae4ea21686b36ea7710bca9475cda8454468a99f0f03ec6fb0a0992ce1fef",
+    "after": "67c80f2ada3e15ad29ea14a29e0f82c7f40e3c435114639e1ac762d337d95fc1",
+    "set": {
+      "topic": "Shape and Space",
+      "strand": "Geometry and Measurement",
+      "sub_topic": "Using the side-angle-side condition to establish congruence",
+      "question": "Two triangles each have sides of 5 cm and 7 cm. What additional information guarantees that they are congruent?",
+      "option_a": "Both triangles have the same orientation on paper.",
+      "option_b": "In each triangle an angle is acute.",
+      "option_c": "The angle between the 5 cm and 7 cm sides is the same in both.",
+      "option_d": "In each triangle the third side is longer than 5 cm.",
+      "explanation": "Two matching sides and the angle between them fix the triangle’s size and shape. This is the side-angle-side condition for congruence."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 177,
+    "before": "9df1d13b03e600a59c112d224ee7148579a85a994f3863df6edd1de581426545",
+    "after": "a50ad559471c2659c70d2e7b6fc796c8d6e0ca6714a91b3f69ca60cb62800a2a",
+    "set": {
+      "topic": "Chance or Probability",
+      "strand": "Handling Data",
+      "sub_topic": "Summing two without-replacement paths for matching colours",
+      "difficulty": "Hard",
+      "question": "A bag contains 3 red counters and 2 blue counters. Two are taken at random without replacement. What is the probability that they have the same colour?",
+      "option_a": "3/10",
+      "option_b": "1/10",
+      "option_c": "2/5",
+      "option_d": "13/25",
+      "explanation": "The chance of two red is (3/5)(2/4) = 3/10. The chance of two blue is (2/5)(1/4) = 1/10. The cases cannot both occur, so add them to get 2/5."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 169,
+    "before": "eea0e953e0fbb0466bf81bc2009ed982de9e0b23d8e04d1a25c4402909009946",
+    "after": "a1da51ff51bf82700e4d3b4b0244104da97b23d2195235c92bc329867d45b97a",
+    "set": {
+      "topic": "Number Operations",
+      "strand": "Number",
+      "sub_topic": "Using distribution to calculate products near a round number",
+      "question": "Which expression uses the distributive property to calculate 48 × 19 exactly?",
+      "option_a": "48 × 20 − 19",
+      "option_b": "48 × 20 + 48",
+      "option_c": "48 × 20 − 48",
+      "option_d": "48 × 20 − 1",
+      "explanation": "Write 19 as 20 − 1. Then 48 × (20 − 1) = 48 × 20 − 48 × 1, which is 912."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 536,
+    "before": "25a8817cfe926547b622baa5d0532d18db7dbd45eff305c3faa3ef4962971f1f",
+    "after": "67ec695338346709a1075ccca4d0d10d6b215c8df5745fe95481132fb5045bf4",
+    "set": {
+      "topic": "Ratios and Proportion",
+      "strand": "Number",
+      "sub_topic": "Comparing rates by normalising to the same time",
+      "difficulty": "Medium",
+      "question": "Pump A fills 18 litres in 3 minutes. Pump B fills 25 litres in 5 minutes. At constant rates, how many more litres does the faster pump deliver in 10 minutes?",
+      "option_a": "7 litres",
+      "option_b": "1 litre",
+      "option_c": "10 litres",
+      "option_d": "20 litres",
+      "explanation": "Pump A delivers 6 L per minute and pump B delivers 5 L per minute. The difference is 1 L per minute, so in 10 minutes it is 10 L."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
+  },
+  {
+    "id": 36945204,
+    "before": "7530e84344f63c9af3e62cea51b3952273656242d7d82183e8c70fe8afcbab6d",
+    "after": "34feb8a2526bf1303829ee52c1a170c2b82a68b40f59321fde9efdc6a19f065d",
+    "set": {
+      "topic": "Data",
+      "strand": "Handling Data",
+      "sub_topic": "Selecting evidence to support a reported comparison",
+      "question": "A class wants to know whether its school’s drinking-water stations are used more at the morning break or the afternoon break. Which evidence best answers that question?",
+      "option_a": "Count how many stations the school has.",
+      "option_b": "Ask only afternoon visitors which break they prefer.",
+      "option_c": "Count visits at the same stations at both breaks for several days.",
+      "option_d": "Count visits in the morning break only.",
+      "explanation": "Count the same outcome at both breaks, using the same stations and repeating on several days. The other methods do not collect a comparable count for both times."
+    },
+    "reason": [
+      "exact-second-pass-reviewed-payload"
+    ]
   }
 ]
