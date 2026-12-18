@@ -363,3 +363,10 @@ be fixed. [PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) corrected th
 missing style values and improved mobile readability. See the
 [release record](docs/06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md) and [test log](docs/05-testing/TEST_RESULTS.md).
 The original recording stayed private. A repeat physical test is open.
+
+## 2026-12-18 — Waving arm from shoulder to fingertips
+
+The owner reported visible joints and asked for the full waving arm to
+match the other side. [PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) repaired the sleeve, elbow, wrist and fingers
+and retained the original grip. See the [release record](docs/06-deployment/RELEASE_2026-12-18_WAVING_ARM.md) and
+[test log](docs/05-testing/TEST_RESULTS.md). Physical iPhone review remains open.

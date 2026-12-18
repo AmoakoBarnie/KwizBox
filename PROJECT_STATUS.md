@@ -1,7 +1,14 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated 2026-12-17.
+> Last updated 2026-12-18.
+
+## 2026-12-18 — Waving arm from shoulder to fingertips
+
+[PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) merged at [`702d1220`](https://github.com/AmoakoBarnie/KwizBox/commit/702d1220afede88a4cda9d8c179fbcecb09331ea) and is [live on Fly](docs/06-deployment/RELEASE_2026-12-18_WAVING_ARM.md).
+All four walkers use a rounded elbow during the wave. The younger
+girl's sleeve now opens onto a single arm. Her waving hand follows the
+color and proportions of her original grip. A physical iPhone check is open.
 
 ## 2026-12-17 — Mobile wave and landing screen
 

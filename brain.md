@@ -400,3 +400,15 @@ Use radial gradients that fade within their own bounds. A large moving
 blur had visible rectangular edges on the recorded phone. Verify computed
 styles with remote fonts blocked because missing CSS variables can
 invalidate whole declarations.
+
+## 2026-12-18 — Waving arm from shoulder to fingertips
+
+The younger girl's original arm extended above the previous cut. The
+current mesh has 29 sleeve edges and 46 skirt edges at the cut. Recheck
+these counts and the lining if the GLB changes. Compare the raised and
+lowered poses from both sides to find leftover skin inside the cuff.
+
+Rotating complete cross sections along an arc tangent to the upper arm
+and forearm keeps the inside of the elbow from folding over itself.
+Measure width across the bend in posed geometry. Check color against the
+original forearm and grip separately because the palm texture is lighter.

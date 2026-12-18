@@ -10,6 +10,14 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-18 — Waving arm from shoulder to fingertips (deployed)
+
+- Removed the piece of the original arm that showed below the younger
+  girl's sleeve. Matched her waving arm's skin tone and finish to her
+  other arm.
+- Rounded the elbow through the bend and softened the wrist, thumb
+  and finger creases on all four waving mascots.
+
 ### 2026-12-17 — Mobile wave and landing screen (deployed)
 
 - The girl keeps her waving fingers farther from her face on a tight

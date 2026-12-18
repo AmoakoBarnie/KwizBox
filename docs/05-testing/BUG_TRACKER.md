@@ -3,8 +3,16 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [mobile wave and landing fix](../06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md)
-at [`fceb8741`](https://github.com/AmoakoBarnie/KwizBox/commit/fceb87417de1ae290f4e6b677a556809c963ee4f). A physical recheck of BUG-067, BUG-068, BUG-069 and BUG-071 is open.
+**Fly production** serves the [waving arm update](../06-deployment/RELEASE_2026-12-18_WAVING_ARM.md)
+at [`702d1220`](https://github.com/AmoakoBarnie/KwizBox/commit/702d1220afede88a4cda9d8c179fbcecb09331ea). A physical recheck of BUG-067, BUG-068, BUG-069 and BUG-071 is open.
+
+## BUG-069 follow-up — Shoulder to fingertips
+
+A piece of the younger girl's original arm protruded from the sleeve.
+The moving elbow flattened in deep bends and the fingers had dark bands.
+[PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) removes the remaining skin under the cuff, lines the opening with
+blouse fabric and curves the arm through the elbow. The wrist and fingers
+blend into the palm. See the [test results](TEST_RESULTS.md).
 
 ## BUG-071 — Mobile background and landing controls · Fixed on Fly, phone review pending
 

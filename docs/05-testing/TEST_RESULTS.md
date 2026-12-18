@@ -1720,3 +1720,52 @@ passed, including Rust gameplay, offline restart and worker migration.
   WebKit opened the live page at 414 × 740 and checked the landing
   screen in both themes. Physical iPhone verification of the new
   build remains open.
+
+## 2026-12-18 — Waving arm from shoulder to fingertips
+
+[PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) merged at [`702d1220`](https://github.com/AmoakoBarnie/KwizBox/commit/702d1220afede88a4cda9d8c179fbcecb09331ea). All eleven checks on the pull request passed
+after the offline test rerun. The production image preserved the Rust
+server. The [release record](../06-deployment/RELEASE_2026-12-18_WAVING_ARM.md) lists both image digests.
+
+- From `frontend`, `node --test tests/*.test.js` passed 80/80.
+  The new checks cover elbow width and curvature during motion, plus
+  shading changes along each finger. Updated the sleeve regression
+  for the new rim. `node tests/verify-mascot-clips.mjs` passed 9/9.
+  `VITE_API_URL='' npm run build` succeeded with the existing warning
+  about chunk size. `node tests/run-gameplay-browser.mjs` passed 7/7
+  audit scenarios and 10/10 gameplay UI cases with fixture APIs.
+  `node tests/auth-offline.mjs` passed 7/7 authentication races.
+- Compared the same 3D poses before and after the change at normal
+  speed and in close-up. Temporary geometry probes sampled the younger
+  girl's arm and hand separately in 272 poses each with no triangle
+  crossings detected inside either region. A 432-frame simulation per
+  walker alternated tap requests. All arm vertices stayed inside the
+  track. The two girls' smallest margins were 6.36 and 6.13 CSS pixels.
+  Leg transforms matched a control without taps throughout.
+- Ran Chromium and WebKit against the production build at 414 × 896
+  with device scale factor 2. The B4 and S2 pairs passed WebGL and
+  software 3D checks for touch, keyboard, reduced motion and clipping.
+  During video rendering the 320 px test covered 63 px of its required
+  80 px WebGL span. Repeating `node tests/measure-locomotion.mjs http://127.0.0.1:4295`
+  alone, with the same thresholds, covered 90.4 px and recorded
+  46 distinct WebGL frames and 157 software frames per walker. None
+  were clipped.
+- [CI](https://github.com/AmoakoBarnie/KwizBox/actions/runs/50360433280) initially saw
+  `ERR_INTERNET_DISCONNECTED` in the no-saved-pack scenario at
+  `tests/e2e-offline-start.mjs:492`. Locally, with
+  `KWIZBOX_RUST_BINARY` set to the release image's server and disposable
+  data, `node tests/e2e-offline-start.mjs` passed all nine scenarios
+  three times and hit the same error on run four. The previous build
+  passed seven complete runs. Four further paired runs passed all
+  nine scenarios on each build. A focused probe of that scenario passed
+  on 20 fresh profiles per build. An additional 20 profiles on the new
+  build passed with an explicit worker status and cache check before
+  disconnecting. The cause of the intermittent failure remains open.
+  The worker source and offline browser tests were unchanged in this PR.
+- The 41 public GET checks passed before and after deployment. They
+  checked health, readiness, curriculum, five pages and public assets.
+  On the live homepage Chromium tapped both B4 walkers and measured
+  85 distinct frames per walker over 3 turns without clipping.
+  Forced WebGL loss switched to software 3D. WebKit at 414 × 740
+  exercised a tap, both themes and the landing controls. A physical
+  iPhone 11 check remains open.
