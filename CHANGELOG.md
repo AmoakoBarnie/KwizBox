@@ -10,6 +10,11 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-18 | Homepage introduction (deployed)
+
+- The homepage and page description now cover Primary 4 to SHS 3.
+  The three tiles show 16 Subjects, Daily Challenges and Offline Practice.
+
 ### 2026-12-18 — Waving arm from shoulder to fingertips (deployed)
 
 - Removed the piece of the original arm that showed below the younger

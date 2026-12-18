@@ -412,3 +412,10 @@ Rotating complete cross sections along an arc tangent to the upper arm
 and forearm keeps the inside of the elbow from folding over itself.
 Measure width across the bend in posed geometry. Check color against the
 original forearm and grip separately because the palm texture is lighter.
+
+## 2026-12-18 | Homepage introduction
+
+Count distinct subjects with available topics in `/curriculum/topics`.
+On 18 December there were 16 across B4 through S3. Availability varies
+by class. The static subject picker includes additional options. Check
+the landing page and its HTML description together when coverage changes.

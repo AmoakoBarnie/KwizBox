@@ -8,6 +8,13 @@
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-18 | Homepage introduction
+
+[PR #63](https://github.com/AmoakoBarnie/KwizBox/pull/63) merged at [`237307d0`](https://github.com/AmoakoBarnie/KwizBox/commit/237307d0c296240469177cdbc3b2e8d08293bdeb) and is [live on Fly](docs/06-deployment/RELEASE_2026-12-18_HOME_COPY.md).
+Check the subject count against the live topics catalogue when it
+changes. The quiz chooser includes S1 to S3. Guest entry and signup
+still list B4 to B9. This release changed copy and layout only.
+
 ## 2026-12-18 — Waving arm from shoulder to fingertips
 
 [PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) merged at [`702d1220`](https://github.com/AmoakoBarnie/KwizBox/commit/702d1220afede88a4cda9d8c179fbcecb09331ea) and is [live on Fly](docs/06-deployment/RELEASE_2026-12-18_WAVING_ARM.md).

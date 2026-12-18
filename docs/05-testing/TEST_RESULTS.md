@@ -1769,3 +1769,22 @@ server. The [release record](../06-deployment/RELEASE_2026-12-18_WAVING_ARM.md) 
   Forced WebGL loss switched to software 3D. WebKit at 414 × 740
   exercised a tap, both themes and the landing controls. A physical
   iPhone 11 check remains open.
+
+## 2026-12-18 | Homepage introduction
+
+[PR #63](https://github.com/AmoakoBarnie/KwizBox/pull/63) merged at [`237307d0`](https://github.com/AmoakoBarnie/KwizBox/commit/237307d0c296240469177cdbc3b2e8d08293bdeb). All eleven [PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/50364536508)
+passed. The [release](../06-deployment/RELEASE_2026-12-18_HOME_COPY.md) changed only the frontend.
+
+- From `frontend`, `VITE_API_URL='' npm run build` succeeded with the
+  existing chunk size warning. `node --test tests/*.test.js` passed
+  80/80. `node tests/run-gameplay-browser.mjs` passed 7/7 audit and
+  10/10 UI cases with local fixtures, including the new text checks.
+- `node tests/e2e-offline-start.mjs` passed all nine scenarios with
+  `KWIZBOX_RUST_BINARY` set to the image's server and disposable data.
+- A read-only browser probe checked the local build and deployed page
+  in Chromium and WebKit at 320, 360, 390, 414, 430, 768 and 1280 CSS
+  pixels. Both themes showed three aligned labels without horizontal
+  overflow. The subtitle and HTML description matched. Both 3D walkers
+  rendered. No physical phone was connected.
+- The 41 public GET checks passed before and after rollout. They covered
+  health, readiness, the curriculum manifest, five routes and public files.

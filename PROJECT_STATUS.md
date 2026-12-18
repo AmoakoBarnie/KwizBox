@@ -3,6 +3,12 @@
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-18.
 
+## 2026-12-18 | Homepage introduction
+
+[PR #63](https://github.com/AmoakoBarnie/KwizBox/pull/63) merged at [`237307d0`](https://github.com/AmoakoBarnie/KwizBox/commit/237307d0c296240469177cdbc3b2e8d08293bdeb) and is [live on Fly](docs/06-deployment/RELEASE_2026-12-18_HOME_COPY.md).
+The homepage describes the quiz range from Primary 4 to SHS 3 and
+highlights 16 subjects, daily challenges and offline practice.
+
 ## 2026-12-18 — Waving arm from shoulder to fingertips
 
 [PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) merged at [`702d1220`](https://github.com/AmoakoBarnie/KwizBox/commit/702d1220afede88a4cda9d8c179fbcecb09331ea) and is [live on Fly](docs/06-deployment/RELEASE_2026-12-18_WAVING_ARM.md).

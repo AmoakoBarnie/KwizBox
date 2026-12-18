@@ -370,3 +370,9 @@ The owner reported visible joints and asked for the full waving arm to
 match the other side. [PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) repaired the sleeve, elbow, wrist and fingers
 and retained the original grip. See the [release record](docs/06-deployment/RELEASE_2026-12-18_WAVING_ARM.md) and
 [test log](docs/05-testing/TEST_RESULTS.md). Physical iPhone review remains open.
+
+## 2026-12-18 | Homepage introduction
+
+The owner approved new wording and three feature labels. [PR #63](https://github.com/AmoakoBarnie/KwizBox/pull/63) shipped
+the text, matching metadata and a three-column mobile layout. See the
+[release](docs/06-deployment/RELEASE_2026-12-18_HOME_COPY.md) and [tests](docs/05-testing/TEST_RESULTS.md).

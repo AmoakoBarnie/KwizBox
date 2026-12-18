@@ -3,8 +3,8 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Fly production** serves the [waving arm update](../06-deployment/RELEASE_2026-12-18_WAVING_ARM.md)
-at [`702d1220`](https://github.com/AmoakoBarnie/KwizBox/commit/702d1220afede88a4cda9d8c179fbcecb09331ea). A physical recheck of BUG-067, BUG-068, BUG-069 and BUG-071 is open.
+**Fly production** serves the [homepage update](../06-deployment/RELEASE_2026-12-18_HOME_COPY.md)
+at [`237307d0`](https://github.com/AmoakoBarnie/KwizBox/commit/237307d0c296240469177cdbc3b2e8d08293bdeb). A physical recheck of BUG-067, BUG-068, BUG-069 and BUG-071 is open.
 
 ## BUG-069 follow-up — Shoulder to fingertips
 
