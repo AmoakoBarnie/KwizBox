@@ -2,11 +2,19 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated 2026-12-17.
+> Last updated 2026-12-18.
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## 2026-12-18 — Waving arm from shoulder to fingertips
+
+[PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) merged at [`702d1220`](https://github.com/AmoakoBarnie/KwizBox/commit/702d1220afede88a4cda9d8c179fbcecb09331ea) and is [live on Fly](docs/06-deployment/RELEASE_2026-12-18_WAVING_ARM.md).
+For the next phone review, let the girl walk, tap near the right
+turn and watch the sleeve, inside elbow and fingers as she raises and
+lowers her hand. Check both directions. The hand on the bag keeps its
+original grip. The browser checks passed. Physical review is still open.
 
 ## 2026-12-17 — Mobile wave and landing screen
 
