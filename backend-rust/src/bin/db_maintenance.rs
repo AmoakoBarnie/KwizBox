@@ -1,5 +1,9 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::str::FromStr;
+use std::time::Duration;
+
+use sqlx::sqlite::{SqliteConnectOptions, SqlitePoolOptions};
 
 use kwizbox_backend::database;
 use kwizbox_backend::error::AppError;
@@ -79,6 +83,13 @@ async fn run() -> Result<(), AppError> {
             println!("foreign_key_check violations: {violations}");
             Ok(())
         }
+        "install-reviewed-authored" => {
+            let url = required(&args, 1)?;
+            let batch = required(&args, 2)?;
+            let apply = args.iter().any(|arg| arg == "--apply");
+            let backup = arg_value(&args, "--backup");
+            install_reviewed_authored(&url, &batch, apply, backup.as_deref()).await
+        }
         "clean" => {
             let apply = args.iter().any(|argument| argument == "--apply");
             let backup = arg_value(&args, "--backup");
@@ -136,6 +147,98 @@ async fn run() -> Result<(), AppError> {
     }
 }
 
+// An operator-only, add-only seed. The normal application never reseeds rows,
+// so administrator withdrawals/deletions are not undone by a restart.
+async fn install_reviewed_authored(
+    url: &str,
+    batch: &str,
+    apply: bool,
+    backup: Option<&str>,
+) -> Result<(), AppError> {
+    const CATALOGUE: &str = include_str!("../reviewed_questions.json");
+    let entries: serde_json::Value = serde_json::from_str(CATALOGUE)
+        .map_err(|error| AppError::Schema(format!("invalid reviewed catalogue: {error}")))?;
+    let count = entries
+        .as_array()
+        .ok_or_else(|| AppError::Schema("invalid catalogue entries".into()))?
+        .iter()
+        .filter(|row| row["authored_batch"].as_str() == Some(batch))
+        .count();
+    if count == 0 {
+        return Err(AppError::Schema("unknown authored batch".into()));
+    }
+    // Never create a database or let the check open it in write mode.
+    if !url.ends_with(if apply { "?mode=rw" } else { "?mode=ro" }) {
+        return Err(AppError::Schema(
+            "use ?mode=ro for a check and ?mode=rw for apply".into(),
+        ));
+    }
+    let pool = connect_existing_seed_db(url).await?;
+    let collisions: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM json_each(?1) item JOIN questions q \
+         ON q.id = item.value ->> '$.id' WHERE item.value ->> '$.authored_batch' = ?2",
+    )
+    .bind(CATALOGUE)
+    .bind(batch)
+    .fetch_one(&pool)
+    .await?;
+    if collisions != 0 {
+        return Err(AppError::Schema(format!(
+            "{collisions} batch IDs already exist; refusing to seed or overwrite"
+        )));
+    }
+    if !apply {
+        println!("authored batch {batch}: {count} inserts planned; no changes");
+        return Ok(());
+    }
+
+    let backup =
+        backup.ok_or_else(|| AppError::Schema("apply requires a new backup path".into()))?;
+    let path = Path::new(backup);
+    let db_url = url.split('?').next().unwrap_or(url);
+    ensure_backup_is_distinct(db_url, path)?;
+    if path.exists() {
+        return Err(AppError::Schema("backup path already exists".into()));
+    }
+    maintenance::backup_database(&pool, path).await?;
+    let backup_url = format!("sqlite://{}?mode=ro", path.display());
+    let backup_pool = connect_existing_seed_db(&backup_url).await?;
+    if schema::integrity_check(&backup_pool).await? != "ok"
+        || schema::fk_violation_count(&backup_pool).await? != 0
+    {
+        return Err(AppError::Schema(
+            "authored seed backup failed validation".into(),
+        ));
+    }
+    backup_pool.close().await;
+
+    let mut tx = pool.begin_with("BEGIN IMMEDIATE").await?;
+    let result = sqlx::query(include_str!("../install_reviewed_authored.sql"))
+        .bind(CATALOGUE)
+        .bind(batch)
+        .execute(&mut *tx)
+        .await?;
+    if result.rows_affected() != count as u64 {
+        tx.rollback().await?;
+        return Err(AppError::Schema("partial authored seed rejected".into()));
+    }
+    tx.commit().await?;
+    println!("authored batch {batch}: {count} vetted rows inserted");
+    Ok(())
+}
+
+async fn connect_existing_seed_db(url: &str) -> Result<sqlx::SqlitePool, sqlx::Error> {
+    SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect_with(
+            SqliteConnectOptions::from_str(url)?
+                .create_if_missing(false)
+                .busy_timeout(Duration::from_secs(5))
+                .foreign_keys(true),
+        )
+        .await
+}
+
 fn required(args: &[String], index: usize) -> Result<String, AppError> {
     args.get(index)
         .cloned()
@@ -180,6 +283,7 @@ fn usage() {
   verify <sqlite-url>
   backup <sqlite-url> <destination>
   restore <backup> <destination>
+  install-reviewed-authored <sqlite-url> <batch> [--apply --backup <new-path>]
   clean <sqlite-url> [--apply] [--backup <path>]
 
   --apply    perform the reviewed cleanup inside one transaction

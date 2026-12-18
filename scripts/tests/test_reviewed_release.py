@@ -21,7 +21,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
-        self.assertEqual(len(QUESTIONS), 2322)
+        self.assertEqual(len(QUESTIONS), 2380)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 59)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertTrue(all(count >= 12 for count in pairs.values()))
@@ -78,9 +78,58 @@ class ReviewedReleaseTests(unittest.TestCase):
         rows = list(db.execute("SELECT * FROM learner_questions ORDER BY id"))
         self.assertEqual(len(rows), len(QUESTIONS))
         for row, q in zip(rows, sorted(QUESTIONS, key=lambda q: q["id"])):
-            self.assertEqual({k: row[k] for k in q if k != "review"},
-                             {k: v for k, v in q.items() if k != "review"})
+            self.assertEqual({k: row[k] for k in q if k not in {"review", "authored_batch"}},
+                             {k: v for k, v in q.items() if k not in {"review", "authored_batch"}})
         self.assertEqual(db.execute("SELECT min(answer_index) FROM questions WHERE id > 0").fetchone()[0], 99)
+
+    def test_authored_seed_is_add_only_and_does_not_replace_existing_rows(self):
+        authored = [q for q in QUESTIONS if q.get("authored_batch") == "2026-12-17-nine-classes"]
+        self.assertEqual(len(authored), 27)
+        self.assertEqual(Counter(q["class_level"] for q in authored), dict.fromkeys(CLASSES, 3))
+        self.assertTrue(all(-1999999 <= q["id"] <= -1000000 for q in authored))
+        self.assertTrue(all(q["source_class"] == q["class_level"] and
+                            q["source_subject"] == q["subject"] and
+                            q["source_question"] == q["question"] for q in authored))
+
+        self.db.executescript("""
+            DROP TABLE questions;
+            CREATE TABLE questions (
+                id INTEGER PRIMARY KEY, class_level TEXT NOT NULL, subject TEXT NOT NULL,
+                topic TEXT, sub_topic TEXT, strand TEXT, difficulty TEXT,
+                question TEXT NOT NULL, option_a TEXT, option_b TEXT, option_c TEXT,
+                option_d TEXT, answer_index INTEGER, explanation TEXT, question_type TEXT,
+                image_url TEXT, is_active INTEGER, times_answered INTEGER, times_correct INTEGER
+            );
+            INSERT INTO questions (id, class_level, subject, question, is_active)
+                VALUES (100, 'B4', 'Science', 'Unreviewed positive row', 1);
+        """)
+        sql = (SRC / "install_reviewed_authored.sql").read_text()
+        batch = "2026-12-17-nine-classes"
+        pid = authored[0]["id"]
+        self.db.execute(
+            "INSERT INTO questions (id,class_level,subject,question,is_active) "
+            "VALUES (?,'B4','Science','Existing withdrawn nonmatching row',0)", (pid,)
+        )
+        # The operator rejects collisions and rolls back any partial statement.
+        self.db.execute("SAVEPOINT before_seed")
+        self.assertEqual(self.db.execute(sql, (RELEASE, batch)).rowcount, 26)
+        self.db.execute("ROLLBACK TO before_seed")
+        self.db.execute("RELEASE before_seed")
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM questions").fetchone()[0], 2)
+        self.assertEqual(self.db.execute("SELECT is_active FROM questions WHERE id=?", (pid,)).fetchone()[0], 0)
+        self.db.execute("DELETE FROM questions WHERE id=?", (pid,))
+        self.assertEqual(self.db.execute(sql, (RELEASE, "not-a-batch")).rowcount, 0)
+        self.assertEqual(self.db.execute(sql, (RELEASE, batch)).rowcount, 27)
+        seen = set(q[0] for q in self.db.execute("SELECT id FROM learner_questions"))
+        self.assertEqual(seen, {q["id"] for q in authored})
+        next_id = self.db.execute(
+            "INSERT INTO questions (class_level, subject, question, is_active) "
+            "VALUES ('B4','Science','Future admin draft',1) RETURNING id"
+        ).fetchone()[0]
+        self.assertEqual(next_id, 101)
+        self.db.execute("UPDATE questions SET is_active=0 WHERE id=?", (pid,))
+        self.assertEqual(self.db.execute(sql, (RELEASE, batch)).rowcount, 0)
+        self.assertIsNone(self.db.execute("SELECT id FROM learner_questions WHERE id=?", (pid,)).fetchone())
 
     def test_subject_retag_requires_the_matching_original_or_reviewed_payload(self):
         row = self.db.execute(
@@ -143,7 +192,7 @@ class ReviewedReleaseTests(unittest.TestCase):
                GROUP BY current.subject, current.class_level, src.class_level
                ORDER BY current.subject, current.class_level"""
         )
-        self.assertEqual([tuple(r) for r in literal], [('Agricultural Science', 'S1', 'SHS 1', 12), ('Agricultural Science', 'S2', 'SHS 2', 6), ('Agricultural Science', 'S3', 'SHS 3', 3), ('Biology', 'S1', 'SHS 1', 1), ('Biology', 'S3', 'SHS 3', 1), ('Economics', 'S1', 'SHS 1', 19), ('Economics', 'S2', 'SHS 2', 16), ('Economics', 'S3', 'SHS 3', 9), ('English', 'S1', 'SHS 1', 25), ('English', 'S2', 'SHS 2', 8), ('French', 'S1', 'SHS 1', 21), ('French', 'S2', 'SHS 2', 22), ('French', 'S3', 'SHS 3', 17), ('Geography', 'S1', 'SHS 1', 12), ('Geography', 'S2', 'SHS 2', 11), ('Geography', 'S3', 'SHS 3', 14), ('Government', 'S1', 'SHS 1', 12), ('Government', 'S2', 'SHS 2', 11), ('Government', 'S3', 'SHS 3', 6), ('Mathematics', 'S1', 'SHS 1', 19), ('Religious and Moral Education', 'S1', 'SHS 1', 15), ('Religious and Moral Education', 'S2', 'SHS 2', 14), ('Religious and Moral Education', 'S3', 'SHS 3', 16), ('Social Studies', 'S1', 'SHS 1', 9), ('Social Studies', 'S2', 'SHS 2', 11), ('Social Studies', 'S3', 'SHS 3', 4)])
+        self.assertEqual([tuple(r) for r in literal], [('Agricultural Science', 'S1', 'SHS 1', 12), ('Agricultural Science', 'S2', 'SHS 2', 6), ('Agricultural Science', 'S3', 'SHS 3', 3), ('Biology', 'S1', 'SHS 1', 1), ('Biology', 'S3', 'SHS 3', 1), ('Economics', 'S1', 'SHS 1', 19), ('Economics', 'S2', 'SHS 2', 16), ('Economics', 'S3', 'SHS 3', 9), ('English', 'S1', 'SHS 1', 25), ('English', 'S2', 'SHS 2', 8), ('French', 'S1', 'SHS 1', 21), ('French', 'S2', 'SHS 2', 22), ('French', 'S3', 'SHS 3', 18), ('Geography', 'S1', 'SHS 1', 13), ('Geography', 'S2', 'SHS 2', 11), ('Geography', 'S3', 'SHS 3', 14), ('Government', 'S1', 'SHS 1', 12), ('Government', 'S2', 'SHS 2', 11), ('Government', 'S3', 'SHS 3', 6), ('Mathematics', 'S1', 'SHS 1', 19), ('Religious and Moral Education', 'S1', 'SHS 1', 15), ('Religious and Moral Education', 'S2', 'SHS 2', 14), ('Religious and Moral Education', 'S3', 'SHS 3', 16), ('Social Studies', 'S1', 'SHS 1', 9), ('Social Studies', 'S2', 'SHS 2', 11), ('Social Studies', 'S3', 'SHS 3', 4)])
 
 
     def test_shs3_elective_identity_remains_catalogue_only(self):
@@ -169,3 +218,15 @@ class ReviewedReleaseTests(unittest.TestCase):
             [tuple(row) for row in mapped],
             [("Elective Mathematics", "S2", "Mathematics", "S2")] * 4,
         )
+
+    def test_approved_authored_batches_and_daily_dates(self):
+        authored = [q for q in QUESTIONS if q.get("authored_batch")]
+        self.assertEqual(Counter(q["class_level"] for q in authored), {'B4': 5, 'B5': 5, 'B6': 5, 'B7': 5, 'B8': 5, 'B9': 5, 'S1': 7, 'S2': 5, 'S3': 6})
+        self.assertEqual(Counter(q["authored_batch"] for q in authored), {'2026-12-17-nine-classes': 27, '2026-12-18-b7-reasoning': 2, '2026-12-18-b9-reasoning': 2, '2026-12-18-computing': 3, '2026-12-18-french': 1, '2026-12-18-maths-skills': 2, '2026-12-18-primary-maths': 3, '2026-12-18-shs1-depth': 3, '2026-12-18-shs1-french': 1, '2026-12-18-shs2-core': 2, '2026-12-18-shs3-core': 2})
+        self.assertEqual({q["id"] for q in authored}, set(range(-1000047, -999999)))
+        dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
+        new_ids = [-1000047, -1000046, -1000045, -1000044, -1000043, -1000042, -1000041, -1000040, -1000039, -1000038, -1000037, -1000036, -1000035, -1000034, -1000033, -1000032, -1000031, -1000030, -1000029, -1000028, -1000027, -1000026, -1000025, -1000024, -1000023, -1000022, -1000021, -1000020, -1000019, -1000018, -1000017, -1000016, -1000015, -1000014, -1000013, -1000012, -1000011, -1000010, -1000009, -1000008, -1000007, -1000006, -1000005, -1000004, -1000003, -1000002, -1000001, -1000000, 61, 211, 281, 2192, 36944416, 36945043, 36947943, 36948139, 36948957, 36949017]
+        self.assertTrue(all(dates[str(question_id)] == 20261219 for question_id in new_ids))
+        row = next(q for q in QUESTIONS if q["id"] == 36944204)
+        self.assertEqual(row["answer_index"], 1)
+        self.assertIn("input 1 has two different outputs", row["explanation"])
