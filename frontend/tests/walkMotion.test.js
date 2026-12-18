@@ -394,7 +394,7 @@ test('the waving hand has independently weighted finger joints', async () => {
   const track = makeTrack(378, 220, 0.88, 1)
   const tips = digits.map(d => start + d.start + d.weights.length - 1)
   const point = i => mesh.getVertexPosition(i, new Vector3())
-  const joints = mesh.skeleton.bones.slice(14)
+  const joints = mesh.skeleton.bones.filter(bone => digits.some(d => bone.name.startsWith(d.name)))
   assert.equal(joints.length, 15)
   for (let i = start; i < position.count; i++) {
     const sum = skinWeight.getX(i) + skinWeight.getY(i) + skinWeight.getZ(i) + skinWeight.getW(i)
@@ -619,8 +619,9 @@ test('hand contours keep the original wrist scale and tint only the free arm', a
   assert.ok(color.array.every(x => x > 0 && x < 2))
   assert.ok(skinFinish.normalized)
   assert.ok(skinFinish.array.subarray(0, base).every(x => x === 0))
-  assert.ok(skinFinish.getX(base) > 0.44 && skinFinish.getX(base) < 0.5)
-  assert.ok(skinFinish.getX(position.count - 1) > 0.55)
+  // The source texture measures about 0.40 on the arm and 0.42 on the grip.
+  assert.ok(Math.abs(skinFinish.getX(base) - 0.40) < 0.03)
+  assert.ok(Math.abs(skinFinish.getX(position.count - 1) - 0.42) < 0.05)
   const { vertexShader, fragmentShader } = ShaderLib.standard
   const shader = { vertexShader, fragmentShader }
   mesh.material.onBeforeCompile(shader)
@@ -640,12 +641,16 @@ test('the younger girl has a moving sleeve seam and clean cloth below the waving
   const { mesh, dispose } = createWalkRig(source, 'youth', 'female', true)
   const { position, uv, skinIndex, skinWeight } = mesh.geometry.attributes
   const base = position.count - waveHand().tones.length
-  let cuff = 0, fist = 0, elbow = 0
+  let cuff = 0, moving = 0, fist = 0, elbow = 0
   for (let i = 0; i < base; i++) {
     const x = position.getX(i), y = position.getY(i), z = position.getZ(i)
-    if (Math.abs(y - 2.94) < 1e-5 && Math.abs(z + 0.57) < 1e-5) {
-      assert.equal(skinIndex.getY(i), 8)
-      assert.equal(skinWeight.getY(i), 1)
+    // No static stump or skin-coloured fan left hanging below the cuff.
+    assert.ok(!(y < 3.02 && y > 2.77 && z < -0.49 && x > -0.23 && x < 0.14))
+    if (skinIndex.getZ(i) === 13 && skinWeight.getZ(i) > 0.8) moving++
+    if (Math.abs(y - 3.29) < 1e-5 && Math.abs(z + 0.55) < 1e-5 && Math.abs(x + 0.05) < 1e-5) {
+      const fabric = source.geometry.attributes.uv
+      assert.equal(uv.getX(i), fabric.getX(28964))
+      assert.equal(uv.getY(i), fabric.getY(28964))
       cuff++
     }
     const underElbow = y > 2.41 && y < 2.6 && x > 0.025 && x < 0.085 && z < -0.52
@@ -657,8 +662,67 @@ test('the younger girl has a moving sleeve seam and clean cloth below the waving
     const u = uv.getX(i) * 512, v = uv.getY(i) * 512
     assert.ok(u >= 136 && u <= 141 && v >= 211 && v <= 219, 'skin left in the cloth')
   }
-  assert.equal(cuff, 25)
+  assert.equal(cuff, 29)
+  assert.ok(moving > 20)
   assert.ok(fist > 50 && elbow > 20)
   assert.deepEqual(source.geometry.attributes.uv.array, originalUV)
   dispose()
+})
+
+test('the elbow retains its width and bends smoothly from sleeve to forearm', async () => {
+  const { sections, shape } = waveHand()
+  const { position } = shape.attributes
+  const ringSize = sections[1].end - sections[1].start
+  const delta = new Vector3()
+  for (const name of ['youth_female', 'youth', 'shs_female', 'shs']) {
+    const [type, gender = 'male'] = name.split('_')
+    const { mesh, pose, dispose } = createWalkRig(await loadModel(name), type, gender, true)
+    const lane = gender === 'female' ? 1 : -1
+    const track = makeTrack(378, 220, 0.88, lane)
+    const base = mesh.geometry.attributes.position.count - position.count
+    for (const time of [1.6, 5.2, 8.3, 10, 14.1]) {
+      for (const tap of [0, 0.25, 0.5, 0.8, 1]) {
+        pose({ time, track, body: track.at(time), lead: -lane, greeting: true, attention: { tap } })
+        mesh.updateMatrixWorld(true)
+        let previous, center, tangent
+        for (const { start } of sections) {
+          const ring = Array.from({ length: ringSize }, (_, j) =>
+            mesh.getVertexPosition(base + start + j, new Vector3()))
+          const middle = new Vector3().lerpVectors(ring[0], ring[ringSize / 2], 0.5)
+          for (let j = 0; j < ringSize / 2; j++) {
+            const opposite = j + ringSize / 2
+            const width = new Vector3().fromBufferAttribute(position, start + j)
+              .distanceTo(delta.fromBufferAttribute(position, start + opposite))
+            assert.ok(Math.abs(ring[j].distanceTo(ring[opposite]) - width) < 1e-5, 'arm flattened')
+          }
+          if (center) {
+            const axis = middle.clone().sub(center).normalize()
+            if (tangent) assert.ok(tangent.angleTo(axis) < 0.16, 'sharp bend in elbow')
+            ring.forEach((p, j) => {
+              assert.ok(delta.subVectors(p, previous[j]).dot(axis) > 0.002, 'arm folded back')
+            })
+            tangent = axis
+          }
+          center = middle
+          previous = ring
+        }
+      }
+    }
+    dispose()
+  }
+})
+
+test('finger creases blend into the pads without dark stripes', () => {
+  const { digits, tones, tints } = waveHand()
+  for (const { name, start, weights } of digits) {
+    const stride = name === 'thumb' ? 20 : 16
+    for (const bend of name === 'thumb' ? [2.5] : [1.5, 2.5]) {
+      const at = weights.indexOf(bend)
+      assert.ok(at >= stride)
+      const pad = start + at + (name === 'thumb' ? 8 : 4)
+      const contrast = (values, i, step) => (values[i - step] + values[i + step]) / 2 - values[i]
+      assert.ok(contrast(tones, pad, stride) < 0.13, name)
+      assert.ok(contrast(tints, pad * 3 + 1, stride * 3) < 0.06, name)
+    }
+  }
 })

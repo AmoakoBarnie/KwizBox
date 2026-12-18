@@ -37,6 +37,8 @@ const fits = {
     },
   },
 }
+// The wrist and cuff occupy slots 12 and 13, followed by the digits.
+const firstDigit = 14
 const smooth = MathUtils.smoothstep
 const walkingGeometry = new WeakMap(), heroGeometry = new WeakMap()
 
@@ -92,8 +94,7 @@ function skin(source, fit, type, gender, interactive) {
       const x = points.getX(i), y = points.getY(i), z = points.getZ(i)
       const lift = smooth(y, fit.hip + 0.2, collar - 0.36) * (1 - smooth(y, collar, collar + 0.22))
       // Expand the ribs and lift the shoulders without moving the hips.
-      if (free?.mask[i]) chest.setY(i, 0.023)
-      else chest.setXYZ(i, 0.048 * (x - fit.center) * lift, 0.023 * lift, 0.013 * z * lift)
+      if (!free?.mask[i]) chest.setXYZ(i, 0.048 * (x - fit.center) * lift, 0.023 * lift, 0.013 * z * lift)
     }
     geometry.morphAttributes.position.push(...eyes, chest)
   }
@@ -135,20 +136,19 @@ function skin(source, fit, type, gender, interactive) {
     const collar = type === 'shs' ? 3.74 + 0.12 * smooth(Math.abs(z), 0.2, 0.46) : 3.46
     const head = Math.max(smooth(y, collar, collar + (type === 'shs' ? 0.22 : 0.32)), hair)
     if (arm) {
-      // Blend the wrist over two rings. A half-angle elbow joint
-      // preserves the outside of the bend as the palm rises.
-      const localY = y - offset[1]
-      const shoulder = smooth(localY, 2.99, 3.07)
-      const wrist = 1 - smooth(localY, wristHeight - 0.05, wristHeight + 0.055)
-      const lower = 1 - smooth(localY, elbowHeight - 0.13, elbowHeight + 0.13)
-      const hinge = 2 * Math.min(lower, 1 - lower)
-      const end = localY > elbowHeight ? 0 : 12
-      joints.setXYZW(i, end, 8, 11, 13)
-      weights.setXYZW(i, shoulder + wrist, Math.max(0, 1 - 2 * lower) - shoulder,
-        Math.max(0, 2 * lower - 1) - wrist, hinge)
+      // Blend the palm into the lower forearm at the wrist. The elbow
+      // sections and individual fingers receive their own weights below.
+      const wrist = 1 - smooth(y - offset[1], wristHeight - 0.05, wristHeight + 0.055)
+      joints.setXYZW(i, 12, 0, 11, 0)
+      weights.setXYZW(i, wrist, 0, 1 - wrist, 0)
     } else if (body === 1) {
-      joints.setXYZW(i, 0, 1, 0, 0)
-      weights.setXYZW(i, 1 - head, head, 0, 0)
+      // Lift the fabric nearest the cuff with the upper arm. Fade back
+      // into the shirt before reaching the torso, collar or bag.
+      const cuff = free ? smooth(-z, 0.41, 0.64) *
+        (1 - smooth(Math.abs(x - offset[0] + 0.04), 0.18, 0.3)) *
+        (1 - smooth(Math.abs(y - offset[1] - 3.10), 0.13, 0.48)) : 0
+      joints.setXYZW(i, 0, 1, cuff ? 13 : 0, 0)
+      weights.setXYZW(i, (1 - head) * (1 - cuff), head, (1 - head) * cuff, 0)
     } else if (y > fit.knee - 0.25) {
       // Keep both thighs influencing the shared hem. The remaining two
       // slots interpolate from shin to kneecap to thigh. The cap follows
@@ -166,10 +166,9 @@ function skin(source, fit, type, gender, interactive) {
       weights.setXYZW(i, body, (1 - body) * upper, (1 - body) * (1 - upper - shoe), (1 - body) * shoe)
     }
   }
-  // Bones 12 and 13 are the wrist and elbow helper. Each digit adds
-  // a three-joint chain, sharing the palm at its first ring.
+  // Each digit adds a three-joint chain sharing the palm at its first ring.
   free?.digits.forEach(({ start, weights: strip }, digit) => {
-    const first = 14 + digit * 3
+    const first = firstDigit + digit * 3
     strip.forEach((coordinate, k) => {
       const i = free.base + start + k
       const lower = Math.min(2, Math.floor(coordinate))
@@ -178,11 +177,18 @@ function skin(source, fit, type, gender, interactive) {
       weights.setXYZW(i, 1 - blend, blend, 0, 0)
     })
   })
+  free?.sections.forEach(({ start, end }, section) => {
+    const bone = firstDigit + free.digits.length * 3 + section
+    for (let i = free.base + start; i < free.base + end; i++) {
+      joints.setXYZW(i, bone, 0, 0, 0)
+      weights.setXYZW(i, 1, 0, 0, 0)
+    }
+  })
   geometry.setAttribute('skinIndex', joints)
   geometry.setAttribute('skinWeight', weights)
   const skin = {
     geometry,
-    digits: free?.digits, offset,
+    digits: free?.digits, sections: free?.sections, offset,
     leftSole: soleProfile(geometry, fit.left, 4),
     rightSole: soleProfile(geometry, fit.right, 7),
   }
@@ -307,9 +313,55 @@ function rigFingers(wrist, digits, bones) {
   }
 }
 
+// Round the elbow with a circular arc tangent to both parts of the arm.
+// Rotating complete cross-sections avoids the pinched inside and flat
+// outside produced by averaging transformed vertices at a bent joint.
+function rigArm(sections, torso, arm, forearm, bones) {
+  const rings = sections.map(({ y }) => {
+    const ring = joint(forearm, 0, y - elbowHeight, 0)
+    bones.push(ring)
+    return ring
+  })
+  const down = new Vector3(0, -1, 0), upper = new Vector3()
+  const inverse = new Quaternion(), turn = new Quaternion(), chord = new Quaternion()
+  const span = elbowHeight - sections.at(-1).y
+  const top = sections[0].y - elbowHeight
+  return wave => {
+    // Locate the inside of the cuff in forearm space, relative to the elbow.
+    upper.set(-0.025, 0.105 + 0.022 * wave, 0.026 + 0.08 * wave).applyQuaternion(torso.quaternion)
+      .applyQuaternion(inverse.copy(arm.quaternion).invert()).sub(forearm.position)
+      .applyQuaternion(inverse.copy(forearm.quaternion).invert())
+    const length = upper.length()
+    upper.multiplyScalar(-1 / length)
+    turn.setFromUnitVectors(down, upper)
+    const angle = down.angleTo(upper)
+    // The arc's inner radius stays positive even at full flexion.
+    const straight = angle < 1e-5
+    const radius = straight ? 0 : span / Math.tan(angle / 2)
+    for (let i = 0; i < rings.length; i++) {
+      const { position, quaternion } = rings[i]
+      const d = sections[i].y - elbowHeight
+      if (d >= span) {
+        quaternion.copy(turn)
+        position.copy(upper).multiplyScalar(-MathUtils.lerp(span, length, (d - span) / (top - span)))
+      } else {
+        // Walk the arc backwards from the straight forearm. The chord
+        // points along the tangent halfway between the two sections.
+        const f = (d + span) / (2 * span)
+        quaternion.identity().slerp(turn, f)
+        chord.identity().slerp(turn, f / 2)
+        const distance = straight ? 2 * span * f : 2 * radius * Math.sin(angle * f / 2)
+        position.copy(down).applyQuaternion(chord).multiplyScalar(-distance)
+        position.y -= span
+      }
+    }
+  }
+}
+
 export function createWalkRig(source, type, gender, interactive = false) {
   const fit = fits[type][gender]
-  const { geometry, leftSole, rightSole, digits, offset: [dx, dy, dz] } = skin(source.geometry, fit, type, gender, interactive)
+  const { geometry, leftSole, rightSole, digits, sections, offset } = skin(source.geometry, fit, type, gender, interactive)
+  const [dx, dy, dz] = offset
   // Never enable vertex colors on a material shared with the original GLB.
   const material = digits ? source.material.clone() : source.material
   if (digits) {
@@ -333,14 +385,16 @@ export function createWalkRig(source, type, gender, interactive = false) {
   mesh.add(left.cap, right.cap)
   const forearm = joint(arm, armX + 0.03, elbowHeight - 3.12, armZ + 0.53)
   const wrist = digits && joint(forearm, 0, wristHeight - elbowHeight, 0)
-  const elbow = digits && joint(arm, ...forearm.position.toArray())
   const shoulder = arm.position.clone().sub(torso.position)
+  const cuff = digits && joint(torso, ...shoulder.toArray())
+  const shortSleeve = fit === fits.youth.female
   const elbowPoint = new Vector3()
   const raised = new Quaternion(), yaw = new Quaternion(), inverse = new Quaternion()
   const zAxis = new Vector3(0, 0, 1), yAxis = new Vector3(0, 1, 0)
   const bones = [...mesh.children, forearm]
-  if (digits) bones.push(wrist, elbow)
+  if (digits) bones.push(wrist, cuff)
   const fingers = digits && rigFingers(wrist, digits, bones)
+  const bendArm = digits && rigArm(sections, torso, arm, forearm, bones)
   mesh.updateMatrixWorld(true)
   mesh.bind(new Skeleton(bones))
   mesh.frustumCulled = false
@@ -395,7 +449,11 @@ export function createWalkRig(source, type, gender, interactive = false) {
     // Let the fingertips follow the wrist with a short delay.
     const beat = 6.55 * (frame.time - 1.36)
     fingers(wave, beat)
-    arm.position.copy(shoulder).applyQuaternion(torso.quaternion).add(torso.position)
+    // Translate the whole limb once. A per-vertex breath offset rotates
+    // with each section and would compress the inside of a bent elbow.
+    arm.position.copy(shoulder)
+    if (interactive) arm.position.y += 0.023 * breath
+    arm.position.applyQuaternion(torso.quaternion).add(torso.position)
     const rock = Math.sin(beat)
     // Keep the forearm close during the lift and return on narrow screens.
     const margin = (frame.track.width - frame.track.center) / frame.track.scale - frame.body.x
@@ -424,7 +482,6 @@ export function createWalkRig(source, type, gender, interactive = false) {
     raised.premultiply(yaw.setFromAxisAngle(yAxis, -frame.body.yaw - torso.rotation.y - 0.08 + 0.11 * Math.cos(beat - 0.3)))
     raised.premultiply(inverse.copy(arm.quaternion).invert())
     forearm.quaternion.slerp(raised, wave)
-    elbow.quaternion.identity().slerp(forearm.quaternion, 0.5)
     // Forearm rotation turns the palm. The wrist flexes and sweeps
     // sideways, lagging the elbow slightly at each change of direction.
     wrist.rotation.set((-0.075 + 0.10 * Math.cos(beat)) * wave, 0,
@@ -432,6 +489,10 @@ export function createWalkRig(source, type, gender, interactive = false) {
     arm.quaternion.premultiply(torso.quaternion)
     const tuck = tight * Math.sin(Math.PI * tap)
     arm.quaternion.premultiply(yaw.setFromAxisAngle(yAxis, -0.61 * tuck))
+    cuff.position.copy(shoulder)
+    cuff.position.y += (shortSleeve ? 0.067 : 0.125) * wave
+    cuff.rotation.x = (shortSleeve ? 0.27 : 0.36) * wave
+    bendArm(wave)
   }
   function dispose() {
     mesh.skeleton.dispose()

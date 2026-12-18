@@ -6,17 +6,17 @@ import { armX, waveHand, wristHeight } from './waveHand.js'
 // The hand and elbow both share faces with the dress. Reassign those
 // faces to close the uniform before fitting the articulated arm.
 const armRanges = [
-  24999, 24999, 25007, 25013, 28545, 28545, 28547, 28549, 28552, 28620, 28818, 28819,
-  28821, 28821, 28823, 28828, 28830, 28830, 28832, 28835, 28838, 28839, 28842, 28843,
-  28847, 28849, 28853, 28857, 28861, 28868, 28870, 28875, 28882, 28883, 28956, 28956,
-  29009, 29020, 29022, 29022, 29025, 29026, 29029, 29035, 29044, 29048, 29050, 29070,
-  30067, 30067, 30085, 30088, 30107, 30110, 30113, 30117, 30119, 30204, 30758, 30758,
-  30760, 30766, 30815, 30828, 30830, 30850, 30863, 30864, 30867, 30867, 30870, 30870,
-  30874, 30912, 30996, 31011, 31161, 31162, 31164, 31167, 31172, 31173, 31175, 31285,
-  31323, 31323, 31328, 31328, 31340, 31341, 31343, 31346, 31348, 31511, 31522, 31523,
-  31526, 31527, 31532, 31548, 31551, 31588, 31592, 31608, 31611, 31612, 31614, 31617,
-  31619, 31724, 31726, 31728, 31730, 31730, 31732, 31881, 31883, 31931, 31996, 31997,
-  31999, 32009, 32011, 32012, 32014, 32014, 32017, 32098,
+  18214, 18237, 18239, 18240, 18245, 18246, 18248, 18249, 18257, 18258, 18260, 18261,
+  18265, 18265, 18269, 18274, 18278, 18278, 18280, 18283, 18285, 18285, 24999, 24999,
+  25007, 25013, 27903, 27904, 27919, 27919, 28545, 28545, 28547, 28549, 28552, 28620,
+  28818, 28895, 28949, 28956, 28966, 28967, 28999, 29073, 30067, 30067, 30085, 30088,
+  30107, 30110, 30113, 30117, 30119, 30204, 30758, 30758, 30760, 30766, 30815, 30828,
+  30830, 30850, 30863, 30864, 30867, 30867, 30870, 30870, 30874, 30912, 30996, 31011,
+  31161, 31162, 31164, 31167, 31172, 31173, 31175, 31285, 31323, 31323, 31328, 31328,
+  31340, 31341, 31343, 31346, 31348, 31511, 31522, 31523, 31526, 31527, 31532, 31548,
+  31551, 31588, 31592, 31608, 31611, 31612, 31614, 31617, 31619, 31724, 31726, 31728,
+  31730, 31730, 31732, 31881, 31883, 31931, 31996, 31997, 31999, 32009, 32011, 32012,
+  32014, 32014, 32017, 32098,
 ]
 
 // Continue the senior girl's backpack strap through the section
@@ -69,11 +69,11 @@ export function freeArm(geometry, fit) {
       const front = (position.getX(a) + position.getX(b) + position.getX(c)) / 3
       const anchor = fit.strap ? (front > 0.15 && fit.strap) : (y < 2.75 && fit.pocket)
       if (anchor) patches.push({ i, anchor })
-      else patches.push({ i, anchor: [fit.offset[0] - 0.06, 2.98 + fit.offset[1], -0.585] })
+      else patches.push({ i, anchor: [fit.offset[0] - 0.05, 3.21 + fit.offset[1], -0.56] })
     } else if (sum === 1 && y >= 2.7) cuff.push({ i, sleeve: true })
     else if (sum === 1) patches.push({ i, elbow: y > 2.25 })
   }
-  if (patches.length !== (fit?.edges ?? 46) || (!fit && cuff.length !== 25)) return null
+  if (patches.length !== (fit?.edges ?? 46) || (!fit && cuff.length !== 29)) return null
   // Give these faces their own fabric UVs. Never drag a shared edge
   // across the atlas or flatten the original folds and their normals.
   patches.unshift(...cuff)
@@ -85,13 +85,13 @@ export function freeArm(geometry, fit) {
   const remap = new Uint16Array(count)
   original.forEach((id, i) => { remap[id] = i })
   const next = keep.map(id => remap[id])
-  const { shape, digits, tones, tints } = waveHand()
+  const { shape, sections, digits, tones, tints } = waveHand()
   const lining = original.length + 3 * patches.length
-  const base = lining + (fit?.strap ? strapRows.length * 4 : fit ? 0 : 4)
+  const underarm = lining + 4
+  const base = fit ? lining + (fit.strap ? strapRows.length * 4 : 0) : underarm + 12
   if (fit) shape.translate(...fit.offset)
   const n = base + shape.attributes.position.count
   const mask = new Uint8Array(n)
-  original.forEach((id, i) => { mask[i] = arm[id] })
   mask.fill(1, base)
   for (const [name, attr] of Object.entries(geometry.attributes)) {
     if (name === 'skinWeight' || name === 'skinIndex') continue
@@ -142,14 +142,17 @@ export function freeArm(geometry, fit) {
   for (let i = 0; i < tones.length; i++) {
     const y = shape.attributes.position.getY(i) - (fit?.offset[1] ?? 0)
     const hand = 1 - MathUtils.smoothstep(y, wristHeight - 0.1, wristHeight + 0.075)
-    finish[base + i] = Math.round(255 * (0.46 + 0.105 * hand))
-    // The center of the younger girl's grip is warmer than its wrist.
-    // Compensate for the cooler texels as the new palm turns toward us.
+    // The girl's original arm and grip have median roughness 0.40 and
+    // 0.42. Allow a little more diffusion on small, curved finger pads.
+    const roughness = fit ? 0.46 + 0.105 * hand : 0.42 + 0.044 * hand
+    finish[base + i] = Math.round(255 * roughness)
+    // The sampled grip is lighter than the forearm. Match the two
+    // regions in linear light and feather their transition at the wrist.
     if (!fit) {
       const offset = 3 * (base + i)
-      color[offset] *= 1 + 0.082 * hand
-      color[offset + 1] *= 1 + 0.019 * hand
-      color[offset + 2] *= 1 - 0.085 * hand
+      color[offset] *= 0.92 + 0.075 * hand
+      color[offset + 1] *= 0.895 + 0.1 * hand
+      color[offset + 2] *= 0.86 + 0.08 * hand
     }
   }
   geometry.setAttribute('skinFinish', new BufferAttribute(finish, 1, true))
@@ -160,14 +163,11 @@ export function freeArm(geometry, fit) {
       next.push(slot)
       if (fabric) continue
       if (sleeve) {
-        // Stitch the sleeve rim to a point inside the new upper arm.
-        // Only the centre follows the shoulder. The rim stays on the shirt.
-        atlas.copyAt(slot, atlas, remap[2248])
-        if (arm[indices[i + j]]) {
-          mask[slot] = 1
-          geometry.attributes.position.setXYZ(slot, -0.045, 2.94, -0.57)
-          geometry.attributes.normal.setXYZ(slot, 0.5, -0.86, 0)
-        }
+        // Fold the lining back inside the shirt. The moving arm comes
+        // through the opening as a single surface all the way to the hand.
+        atlas.copyAt(slot, atlas, remap[28964])
+        geometry.attributes.normal.setXYZ(slot, 0, -1, 0)
+        if (arm[indices[i + j]]) geometry.attributes.position.setXYZ(slot, -0.05, 3.29, -0.55)
         continue
       }
       if (fit?.strap) geometry.attributes.normal.setXYZ(slot, 0.95, 0, -0.3)
@@ -186,16 +186,41 @@ export function freeArm(geometry, fit) {
     points.setXYZ(lining + 1, 0.32, 2.13, -0.578)
     points.setXYZ(lining + 2, 0.32, 1.78, -0.64)
     points.setXYZ(lining + 3, -0.12, 1.78, -0.69)
-    for (let i = lining; i < base; i++) normal.setXYZ(i, -0.25, 0.16, -0.95)
+    for (let i = lining; i < underarm; i++) normal.setXYZ(i, -0.25, 0.16, -0.95)
+    // Ease the front lip into the hem instead of leaving a pointed tab.
+    for (let i = 0; i < original.length + 3 * cuff.length; i++) {
+      const x = points.getX(i), y = points.getY(i), z = points.getZ(i)
+      if (x > 0.07 && x < 0.14 && y > 3.07 && y < 3.14 && z < -0.49 && z > -0.62) {
+        points.setY(i, Math.max(y, 3.096 - 0.57 * (z + 0.5)))
+      }
+    }
     // Borrow a clean strip of navy fabric beside the next pleat on
     // the 512px atlas. Project by position so the cut and its lining
     // sample the same weave as the surrounding triangles.
-    for (let i = original.length + 3 * cuff.length; i < base; i++) {
+    for (let i = original.length + 3 * cuff.length; i < underarm; i++) {
       const u = 136 + 13 * points.getX(i)
       const v = 211 + 9 * (points.getY(i) - 1.78)
       atlas.setXY(i, u / 512, v / 512)
     }
     next.push(lining, lining + 1, lining + 2, lining, lining + 2, lining + 3)
+    // Line the opening in the side of the blouse that was hidden by
+    // the baked upper arm. Keep both ends underneath the existing folds.
+    const side = [
+      // front axis, then depth at the hem, armpit and shoulder
+      [-0.19, -0.206, -0.423, -0.398],
+      [-0.157, -0.307, -0.417, -0.467],
+      [-0.056, -0.351, -0.437, -0.437],
+      [0.12, -0.289, -0.375, -0.375],
+    ]
+    for (const [row, y] of [2.981, 3.065, 3.22].entries()) {
+      side.forEach(([x, ...depth], col) => {
+        const i = underarm + 4 * row + col
+        points.setXYZ(i, x, y, depth[row])
+        normal.setXYZ(i, 3 * x, -0.16 - 0.2 * row, -0.91)
+        atlas.copyAt(i, atlas, remap[28964])
+        if (row && col) next.push(i - 5, i - 1, i, i - 5, i, i - 4)
+      })
+    }
   }
   if (fit?.strap) {
     const { position: points, normal } = geometry.attributes
@@ -216,5 +241,5 @@ export function freeArm(geometry, fit) {
   }
   for (const i of shape.index.array) next.push(base + i)
   geometry.setIndex(next)
-  return { mask, base, digits }
+  return { mask, base, digits, sections }
 }
