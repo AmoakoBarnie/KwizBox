@@ -119,6 +119,10 @@ try {
     try {
       await f.page.goto(base)
       await expect(f.page.getByRole('button', { name: 'My Progress' })).toBeVisible()
+      const intro = 'Master your subjects, challenge your friends and track your progress from Primary 4 to SHS 3.'
+      await expect(f.page.locator('.hero .subtitle')).toHaveText(intro)
+      await expect(f.page.locator('meta[name="description"]')).toHaveAttribute('content', intro)
+      await expect(f.page.locator('.hero .feature')).toHaveText(['16 Subjects', 'Daily Challenges', 'Offline Practice'])
       for (const width of [414, 320]) {
         await f.page.setViewportSize({ width, height: 740 })
         await expect(f.page.locator('.orb').first()).toHaveCSS('filter', 'none')
@@ -128,16 +132,16 @@ try {
         await expect.poll(() => f.page.evaluate(() => {
           const box = selector => document.querySelector(selector).getBoundingClientRect()
           const shield = box('.admin-shield'), title = box('.hero-title-anim')
-          const subjects = [...document.querySelectorAll('.feature')].map(e => e.getBoundingClientRect())
+          const features = [...document.querySelectorAll('.hero .feature')].map(e => e.getBoundingClientRect())
           return {
             pageWidth: document.documentElement.scrollWidth,
             shieldAboveTitle: shield.bottom <= title.top,
-            subjectsInView: subjects.filter(r => r.left >= 0 && r.right <= innerWidth).length,
-            subjectRows: new Set(subjects.map(r => Math.round(r.top))).size,
+            featuresInView: features.filter(r => r.left >= 0 && r.right <= innerWidth).length,
+            featureRows: new Set(features.map(r => Math.round(r.top))).size,
             fallbackFont: getComputedStyle(document.body).fontFamily.includes('system-ui'),
           }
         })).toEqual({
-          pageWidth: width, shieldAboveTitle: true, subjectsInView: 3, subjectRows: 1, fallbackFont: true,
+          pageWidth: width, shieldAboveTitle: true, featuresInView: 3, featureRows: 1, fallbackFont: true,
         })
         await f.page.locator('.theme-toggle').click()
       }
