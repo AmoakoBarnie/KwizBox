@@ -1,0 +1,73 @@
+{
+  "base_count": 2380,
+  "approved_count": 7,
+  "earliest_daily_date": 20261220,
+  "items": [
+    {
+      "id": -1000048,
+      "indicator": "3.2.1.L1.6",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=491",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=493"
+      ],
+      "difficulty": "Medium: apply or compare multiple relevant conditions in a short worked scenario",
+      "payload_sha256": "8fde5bb07644a6f29e47da0588053b475807ab4cda70ddd764f762627249afcc"
+    },
+    {
+      "id": -1000049,
+      "indicator": "3.2.2.L1.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=505"
+      ],
+      "difficulty": "Medium: apply or compare multiple relevant conditions in a short worked scenario",
+      "payload_sha256": "3c83ddb13e5cc74fd480eea5140e90ad8b623d0b197c7207d52f78a199bed6e2"
+    },
+    {
+      "id": -1000050,
+      "indicator": "3.4.2.CS.2 / 3.4.2.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=103"
+      ],
+      "difficulty": "Medium: apply or compare multiple relevant conditions in a short worked scenario",
+      "payload_sha256": "f2c1552397d2664206c66bb128a9834c68432dc46b04ea8c5544d91da7b4282f"
+    },
+    {
+      "id": -1000051,
+      "indicator": "3.5.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=106"
+      ],
+      "difficulty": "Medium: apply or compare multiple relevant conditions in a short worked scenario",
+      "payload_sha256": "ac87cae31abc499dcf5471a6657899e6a09e5539d0392bc33609ca78c82e716e"
+    },
+    {
+      "id": -1000052,
+      "indicator": "3.6.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=108"
+      ],
+      "difficulty": "Medium: apply or compare multiple relevant conditions in a short worked scenario",
+      "payload_sha256": "67358295a7cce667b3143bc672e3c9991f4f45efad22c788e85254aba8441db7"
+    },
+    {
+      "id": -1000053,
+      "indicator": "B9.4.4.1.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=148",
+        "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure"
+      ],
+      "difficulty": "Medium: apply or compare multiple relevant conditions in a short worked scenario",
+      "payload_sha256": "f5f976df897fd6c2f7f6248912bc95270882cca484e226d2289d1408a2037761"
+    },
+    {
+      "id": -1000054,
+      "indicator": "B9.3.2.1.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=140",
+        "https://science.nasa.gov/svs/comet-vs-sun/"
+      ],
+      "difficulty": "Medium: apply or compare multiple relevant conditions in a short worked scenario",
+      "payload_sha256": "8582c8df2a1cc4f3b7fd200298a9507a07be832d60ce84b9c85eccba52eeb295"
+    }
+  ]
+}
