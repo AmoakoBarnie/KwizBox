@@ -1,0 +1,61 @@
+{
+  "base_count": 2387,
+  "approved_count": 5,
+  "earliest_daily_date": 20261220,
+  "items": [
+    {
+      "id": -1000055,
+      "indicator": "1.1.2.LI.3",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=31",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics_LM_Y1_Section-2_TV.pdf#page=13"
+      ],
+      "difficulty": "Medium: Distinguish an input demand from substitutability, multiple uses and joint consumption.",
+      "nearest_reviewed_objective_id": 36947849,
+      "payload_sha256": "cd563d13c13ec72731e0b6a70ba7959beede9f9cf26404b6ce7c43885ce4d0ca"
+    },
+    {
+      "id": -1000056,
+      "indicator": "1.2.2.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=41",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/01/Economics_LM_Y1_Section-5_TV.pdf"
+      ],
+      "difficulty": "Easy: Identify a direct joint-product relationship in an explicit example.",
+      "nearest_reviewed_objective_id": 36947862,
+      "payload_sha256": "37692ab66d1d6eeb4edb1d265ca06d6ef8f9b5c51bfa623658f16c6d32b685d6"
+    },
+    {
+      "id": -1000057,
+      "indicator": "1.1.3.LI.1–2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=33",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics_LM_Y1_Section-3_LV.pdf#page=5"
+      ],
+      "difficulty": "Medium: Compare four running totals including a zero and a negative change.",
+      "nearest_reviewed_objective_id": 36947856,
+      "payload_sha256": "14e9d85575ba1703c527e62697ae4b9f486a6e193e96207750728466af1f485a"
+    },
+    {
+      "id": -1000058,
+      "indicator": "1.4.2.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=53",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/01/Economics_LM_Y1_Section-9_LV.pdf#page=4"
+      ],
+      "difficulty": "Medium: Identify the pricing function rather than transaction, savings or credit.",
+      "nearest_reviewed_objective_id": 36947854,
+      "payload_sha256": "726fdb7e651ee0681bd439c9a610f50ec384e454f48cd7f4272f1b7ed1bc5ddc"
+    },
+    {
+      "id": -1000059,
+      "indicator": "1.4.3.CS.2 / 1.4.3.LI.1–2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=58"
+      ],
+      "difficulty": "Easy: Classify one domestic and one cross-border sale by the endpoints.",
+      "nearest_reviewed_objective_id": 36947860,
+      "payload_sha256": "fc3936382abc16c486168b9b6c73b0f9fd108c88f25979a9d8bc37bfab0315d3"
+    }
+  ]
+}
