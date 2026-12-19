@@ -1,0 +1,1743 @@
+{
+  "authored_batch": "2026-12-19-nine-class-practice",
+  "base_count": 2392,
+  "candidate_count": 108,
+  "earliest_daily_date": 20261220,
+  "review_status": "Curriculum alignment and editorial review only. No formal NaCCA approval or teacher sign-off.",
+  "items": [
+    {
+      "id": -1100000,
+      "class_level": "B4",
+      "subject": "Mathematics",
+      "topic": "Shape and Space",
+      "indicator": "B4.3.1.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=57"
+      ],
+      "skill": "Complete a drawing using a given line of symmetry.",
+      "difficulty": "Easy",
+      "rationale": "One fold determines the matching square directly.",
+      "answer": "C",
+      "check": "The centres must be in the top row and 2½ squares from the fold on opposite sides. Only the third square on the right fits.",
+      "payload_sha256": "b948bbe066c0a2797fc9581efe561c858b386920c7aa5aee06b85e0aa94f7089"
+    },
+    {
+      "id": -1100001,
+      "class_level": "B4",
+      "subject": "Mathematics",
+      "topic": "Variables and Equations",
+      "indicator": "B4.2.2.2.6",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=56"
+      ],
+      "skill": "Use a symbol to represent and solve an additive comparison.",
+      "difficulty": "Medium",
+      "rationale": "The learner must identify the smaller quantity despite the word ‘more’ and check the equation.",
+      "answer": "A",
+      "check": "Adding 7 to the proposed values gives 19, 33, 14 and 38. Only 12 gives Yaw’s total.",
+      "payload_sha256": "5ee450c2ff5144870a6e5648c8d587bdaca171cffb739304d75fa5c03b842319"
+    },
+    {
+      "id": -1100002,
+      "class_level": "B4",
+      "subject": "Mathematics",
+      "topic": "Data",
+      "indicator": "B4.4.1.1.3",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=71"
+      ],
+      "skill": "Compare two graphs that represent the same data.",
+      "difficulty": "Medium",
+      "rationale": "The learner converts a symbol count into a total and represents that total using another key.",
+      "answer": "D",
+      "check": "Each triangle replaces two circles. Six circles make three such pairs.",
+      "payload_sha256": "5ea6e01d29a62b4148d4e9fc96ad37949f8928bad2704f5a55a99ec393d41280"
+    },
+    {
+      "id": -1100003,
+      "class_level": "B4",
+      "subject": "Mathematics",
+      "topic": "Measurement",
+      "indicator": "B4.3.3.1.4 / B4.3.3.2.4",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=62",
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=63"
+      ],
+      "skill": "Find rectangles with a fixed perimeter and calculate their areas.",
+      "difficulty": "Hard",
+      "rationale": "Two conditions must hold together. A rectangle can fit the rope but fail the area test.",
+      "answer": "B",
+      "check": "The four (perimeter, area) pairs in metres and square metres are (18,18), (18,20), (20,24) and (18,14). Only the second passes both tests.",
+      "payload_sha256": "9d06b6244a5e1877d2b5f1646768691ac30cb0805ac7f4cdc081a823bc3eccc7"
+    },
+    {
+      "id": -1100004,
+      "class_level": "B4",
+      "subject": "Science",
+      "topic": "Electric Circuits",
+      "indicator": "B4.4.2.2.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=33"
+      ],
+      "skill": "Recognise basic parts of an electrical circuit.",
+      "difficulty": "Easy",
+      "rationale": "Identify a familiar component from its everyday use.",
+      "answer": "B",
+      "check": "The dry cell supplies energy, the wire connects the parts and the bulb gives light. The switch controls the path.",
+      "payload_sha256": "20e66af2601b3d0b445b054d3ef332875aa20f98c2c984ecfc3f25bb79ed7ccc"
+    },
+    {
+      "id": -1100005,
+      "class_level": "B4",
+      "subject": "Science",
+      "topic": "Heat and Changes of State",
+      "indicator": "B4.4.1.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=32"
+      ],
+      "skill": "Recognise how heating changes the state of a material.",
+      "difficulty": "Medium",
+      "rationale": "Identify the state from how the material moves, then name both changes in order.",
+      "answer": "D",
+      "check": "The described path is solid to liquid to solid. The reverse sequence starts with liquid, and neither step involves a gas.",
+      "payload_sha256": "69b387a793826538fd3277a4de5f382c9a607ecc2eba949b647f3be4b5ab89cb"
+    },
+    {
+      "id": -1100006,
+      "class_level": "B4",
+      "subject": "Science",
+      "topic": "Force and Motion",
+      "indicator": "B4.4.3.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=34"
+      ],
+      "skill": "Relate compression and elasticity to familiar objects.",
+      "difficulty": "Medium",
+      "rationale": "Use the observed shortening to predict both motion and the direction of the push.",
+      "answer": "A",
+      "check": "A compressed spring below a button exerts an upward force on it. As the button rises, the distance between the spring ends increases.",
+      "payload_sha256": "5b6d7a8b3c73e688a75551c8029037dc49690ee07d2048f6607379122d99cb89"
+    },
+    {
+      "id": -1100007,
+      "class_level": "B4",
+      "subject": "Science",
+      "topic": "Liquid Mixtures",
+      "indicator": "B4.1.2.2.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=26"
+      ],
+      "skill": "Use the way two liquids mix to choose a separation method.",
+      "difficulty": "Hard",
+      "rationale": "Compare two mixtures and decide which action preserves a separate layer.",
+      "answer": "C",
+      "check": "The oil-rich surface in P permits skimming. Stirring disperses it, and sampling any part of Q leaves both components together.",
+      "payload_sha256": "3af7d0a1399d6c811a6b649c518e981688bffa384df0f67bce2deb8b158801d4"
+    },
+    {
+      "id": -1100008,
+      "class_level": "B4",
+      "subject": "Computing",
+      "topic": "Word Processing",
+      "indicator": "B4.3.1.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=30"
+      ],
+      "skill": "Use font controls in a word processor.",
+      "difficulty": "Easy",
+      "rationale": "Recall which control changes letter size.",
+      "answer": "B",
+      "check": "Only font size changes the size of the selected characters.",
+      "payload_sha256": "479fd3b07edf0fd190e814c3012ccff9cdb9506f30d587d0bd6c4b8967a8f563"
+    },
+    {
+      "id": -1100009,
+      "class_level": "B4",
+      "subject": "Computing",
+      "topic": "Data Collection",
+      "indicator": "B4.1.3.2.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=27"
+      ],
+      "skill": "Choose a data collection technique to suit the information needed.",
+      "difficulty": "Medium",
+      "rationale": "Match a question about reasons to a method that captures them.",
+      "answer": "D",
+      "check": "Counts, durations and mapped locations provide no statements of preference.",
+      "payload_sha256": "ff499f39b14fe559aaa814cd01a9ae644a28abcbf9e2e21ad959f508d55fb8b1"
+    },
+    {
+      "id": -1100010,
+      "class_level": "B4",
+      "subject": "Computing",
+      "topic": "Keyboarding",
+      "indicator": "B4.1.1.1.4",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23"
+      ],
+      "skill": "Type a short phrase in a word processing application.",
+      "difficulty": "Medium",
+      "rationale": "Find the word boundary, then count how far the cursor must move from the end.",
+      "answer": "A",
+      "check": "A break after the first three letters leaves the last three letters to the right of the cursor. Moving left three times puts the cursor there.",
+      "payload_sha256": "4cb1c691ab9e33e8fd26905e2d98fd5f43ef828fa7fd6ee47c5552616e7d9277"
+    },
+    {
+      "id": -1100011,
+      "class_level": "B4",
+      "subject": "Computing",
+      "topic": "Data and Information",
+      "indicator": "B4.1.3.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=26"
+      ],
+      "skill": "Group responses into categories to turn raw data into information.",
+      "difficulty": "Hard",
+      "rationale": "Classify six entries and update both affected groups while keeping the total fixed.",
+      "answer": "C",
+      "check": "The tally changes from (3,2,1) by (−1,0,+1) to (2,2,2).",
+      "payload_sha256": "1fbc7b227830791a10c8178b756e30a22ddf76dd8f90b78644e50dbc56e4e585"
+    },
+    {
+      "id": -1100012,
+      "class_level": "B5",
+      "subject": "Mathematics",
+      "topic": "Shape and Space",
+      "indicator": "B5.3.1.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=115"
+      ],
+      "skill": "Recognise properties of the sides, angles and diagonals of rectangles.",
+      "difficulty": "Easy",
+      "rationale": "A single property gives the answer without calculation.",
+      "answer": "B",
+      "check": "Reflection across the line joining the midpoints of opposite sides sends one diagonal to the other and preserves its length.",
+      "payload_sha256": "1ded7aa66688b767ee3bbba4153c6f8335a53946d3e5fd5031207308ffd08068"
+    },
+    {
+      "id": -1100013,
+      "class_level": "B5",
+      "subject": "Mathematics",
+      "topic": "Data",
+      "indicator": "B5.4.1.2.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=129"
+      ],
+      "skill": "Use the key and paired bars of a double bar graph to solve a problem.",
+      "difficulty": "Medium",
+      "rationale": "Reconstruct the missing key from one day and use it to read the other day.",
+      "answer": "D",
+      "check": "The Monday value fixes 5A as plain, so 5B must be striped. The striped values are 9 on Monday and 14 on Tuesday.",
+      "payload_sha256": "e46f4eb18d4227e7b06ace00334c047537df1399ec2fef61a0ed0ec3adf9179f"
+    },
+    {
+      "id": -1100014,
+      "class_level": "B5",
+      "subject": "Mathematics",
+      "topic": "Variables and Equations",
+      "indicator": "B5.2.3.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=114"
+      ],
+      "skill": "Represent an unknown quantity with a letter and solve a one-step equation.",
+      "difficulty": "Medium",
+      "rationale": "The learner translates equal groups into multiplication, then finds the missing factor.",
+      "answer": "A",
+      "check": "With 9 bibs per team, six teams use 54. All other proposed shares would require more than 54 bibs.",
+      "payload_sha256": "245fd67a9f2e8447aac477e4a70d87a56abd4a19896a0867df484e61263ee319"
+    },
+    {
+      "id": -1100015,
+      "class_level": "B5",
+      "subject": "Mathematics",
+      "topic": "Patterns and Relations",
+      "indicator": "B5.2.1.1.5",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=109"
+      ],
+      "skill": "Use a pattern rule to predict later terms and solve a problem.",
+      "difficulty": "Hard",
+      "rationale": "The learner tracks changes in the steps, extends the sequence twice and combines just those two rows.",
+      "answer": "C",
+      "check": "The sequence 4, 6, 10, 16, 24 has consecutive differences 2, 4, 6, 8. The last two terms sum to 40.",
+      "payload_sha256": "27cbe52800a10f74f5edca8342701b576abf39fcfd80523c34c9067c58736362"
+    },
+    {
+      "id": -1100016,
+      "class_level": "B5",
+      "subject": "Science",
+      "topic": "Friction",
+      "indicator": "B5.4.3.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=50"
+      ],
+      "skill": "Describe how friction affects objects that slide.",
+      "difficulty": "Easy",
+      "rationale": "Recognise the direction opposite to a stated sliding motion.",
+      "answer": "D",
+      "check": "The floor is stationary. Its friction on the sliding box is horizontal and opposes rightward slip. The upward contact force is distinct.",
+      "payload_sha256": "ae2544049782c0c364280713735849b5eb32e740c3ca9ff6f3354ac738aeb5b4"
+    },
+    {
+      "id": -1100017,
+      "class_level": "B5",
+      "subject": "Science",
+      "topic": "ENERGY",
+      "indicator": "B5.4.1.2.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=48"
+      ],
+      "skill": "Connect gaining or losing heat with a change in temperature.",
+      "difficulty": "Medium",
+      "rationale": "Compare two final readings with a common starting temperature.",
+      "answer": "A",
+      "check": "For the same water in each cup with ordinary heating or cooling, P changes by −5 °C and Q by +3 °C. Only P cooled.",
+      "payload_sha256": "5e4bab189b69f4f4a89c32d3dce903689a04beb5b52491844d80fda155ae71a5"
+    },
+    {
+      "id": -1100018,
+      "class_level": "B5",
+      "subject": "Science",
+      "topic": "Electric Circuits",
+      "indicator": "B5.4.2.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=49"
+      ],
+      "skill": "Relate parts of an electric circuit to their functions.",
+      "difficulty": "Medium",
+      "rationale": "Compare two tests and identify which component both changed the outcome and supplied energy.",
+      "answer": "C",
+      "check": "The working bulb and wiring stay constant in the last two tests. Only the replacement cell restores light, identifying the original energy source as inadequate.",
+      "payload_sha256": "1dd49ac8f0c295d677c97e178b25c827dbfa357bf3b735b18b084b37a8816bdb"
+    },
+    {
+      "id": -1100019,
+      "class_level": "B5",
+      "subject": "Science",
+      "topic": "Properties of Materials",
+      "indicator": "B5.1.2.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=40"
+      ],
+      "skill": "Classify materials by how they bend and transmit light.",
+      "difficulty": "Hard",
+      "rationale": "Combine two test results and reject a sheet that meets only one need.",
+      "answer": "B",
+      "check": "Bendable sheets are P and Q. Opaque sheets are Q and S. Only Q belongs to both groups.",
+      "payload_sha256": "07a8ab48de10a9581db6729541cdfbef981a61c46310050f9ca4f1691cb977e1"
+    },
+    {
+      "id": -1100020,
+      "class_level": "B5",
+      "subject": "Computing",
+      "topic": "Web Browsers",
+      "indicator": "B5.6.2.1.9",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=44"
+      ],
+      "skill": "Navigate within a webpage using a hyperlink.",
+      "difficulty": "Easy",
+      "rationale": "Recognise a familiar link action.",
+      "answer": "C",
+      "check": "The described item is an internal link in the page, independent of browser tabs and downloads.",
+      "payload_sha256": "b5eb61280bb2b965f854bfd94de619e53d7be3872d7d93f640061f6135c4d3cd"
+    },
+    {
+      "id": -1100021,
+      "class_level": "B5",
+      "subject": "Computing",
+      "topic": "Word Processing",
+      "indicator": "B5.3.1.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=39"
+      ],
+      "skill": "Use Save As when managing a Word document.",
+      "difficulty": "Medium",
+      "rationale": "Choose the command that preserves a saved original while creating a new version.",
+      "answer": "A",
+      "check": "Saving edits over the file, renaming it or producing a paper copy does not create two editable documents.",
+      "payload_sha256": "c578dea2ca11426e9c2f48e950814fc9020bbb81380c7a9fab52ef7f46e40fcf"
+    },
+    {
+      "id": -1100022,
+      "class_level": "B5",
+      "subject": "Computing",
+      "topic": "Spreadsheet Software",
+      "indicator": "B5.5.1.2.3",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=41"
+      ],
+      "skill": "Locate cells using the row and column labels in Excel.",
+      "difficulty": "Medium",
+      "rationale": "Infer both the correct column and the first data row from the layout.",
+      "answer": "D",
+      "check": "A2 holds the team name, B1 is a heading and C2 stores draws.",
+      "payload_sha256": "0bcf8f85bff1bafe504b95de827fa804b41f6b15366aee9d9c49979050d852b4"
+    },
+    {
+      "id": -1100023,
+      "class_level": "B5",
+      "subject": "Computing",
+      "topic": "Databases",
+      "indicator": "B5.5.1.3.5",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=40"
+      ],
+      "skill": "Select records from a table using their stored values.",
+      "difficulty": "Hard",
+      "rationale": "Update a record, then combine two selection conditions across four records.",
+      "answer": "B",
+      "check": "Small drums are {2,3,4}. New drums are {1,2,4}. The common records are {2,4}.",
+      "payload_sha256": "4ed01929f3b175061cc93d539ee967637db9444ec067f7f86b548d7d94bfe682"
+    },
+    {
+      "id": -1100024,
+      "class_level": "B6",
+      "subject": "Mathematics",
+      "topic": "Position and Transformation",
+      "indicator": "B6.3.3.5.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=167"
+      ],
+      "skill": "Describe a position using the four intermediate compass directions.",
+      "difficulty": "Easy",
+      "rationale": "The two named directions combine directly into one compass direction.",
+      "answer": "D",
+      "check": "With north up, the displacement is three squares right and three down. It lies midway between east and south.",
+      "payload_sha256": "c31bb15bd8355fc1296fdeedb26d887f7a1b5e21e522fdb9abccf1525303a2c8"
+    },
+    {
+      "id": -1100025,
+      "class_level": "B6",
+      "subject": "Mathematics",
+      "topic": "Shape and Space",
+      "indicator": "B6.3.1.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=166"
+      ],
+      "skill": "Relate the faces in a net to a rectangular prism.",
+      "difficulty": "Medium",
+      "rationale": "Match opposite faces using three dimensions and identify the incomplete pair.",
+      "answer": "B",
+      "check": "A complete net has two faces of each size, 8 × 5, 8 × 3 and 5 × 3. Only the third pair lacks a face.",
+      "payload_sha256": "83c3df17bef817e845316303f2edd7e06cb0d7b19e660a7b7a6db8f98f93cb3b"
+    },
+    {
+      "id": -1100026,
+      "class_level": "B6",
+      "subject": "Mathematics",
+      "topic": "Data",
+      "indicator": "B6.4.1.2.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=175"
+      ],
+      "skill": "Choose a suitable data collection method for a specific question.",
+      "difficulty": "Medium",
+      "rationale": "Compare what each method actually counts against the required event and time interval.",
+      "answer": "C",
+      "check": "Only an arrival tally observes entries throughout the specified hour. Parking, usual travel and departures measure other things.",
+      "payload_sha256": "b2d0d8002a38c68b8a6a73f0e1d242dd54a9f34c26a4c8c8433f9d85276c39ba"
+    },
+    {
+      "id": -1100027,
+      "class_level": "B6",
+      "subject": "Mathematics",
+      "topic": "Position and Transformation",
+      "indicator": "B6.3.3.5.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=171"
+      ],
+      "skill": "Identify the image of a shape after a single translation.",
+      "difficulty": "Hard",
+      "rationale": "Infer both parts of the movement from one vertex, then transfer the movement to a different vertex.",
+      "answer": "A",
+      "check": "B starts two squares right and one below A. Keeping that offset from (5, 4) gives (7, 3).",
+      "payload_sha256": "8b613956b2cadd2a16b47f68a72a90daa527086799103dcb87815260278f5ddc"
+    },
+    {
+      "id": -1100028,
+      "class_level": "B6",
+      "subject": "Science",
+      "topic": "Simple Machines",
+      "indicator": "B6.4.3.2.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=65"
+      ],
+      "skill": "Classify everyday examples of simple machines.",
+      "difficulty": "Easy",
+      "rationale": "Recognise one machine from a familiar example and its pivot.",
+      "answer": "A",
+      "check": "Rotation of the rigid board around a support is lever action. The board does not guide a rope, act as a ramp or turn on a thread.",
+      "payload_sha256": "e8b3fac5181f6394ec3a8bdc0bd0cdad7d8a003749a4f5231338050237cee848"
+    },
+    {
+      "id": -1100029,
+      "class_level": "B6",
+      "subject": "Science",
+      "topic": "Properties of Metals",
+      "indicator": "B6.1.2.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=57"
+      ],
+      "skill": "Connect the properties of metals with the uses they make possible.",
+      "difficulty": "Medium",
+      "rationale": "Distinguish a property needed to make a wire from the one needed to carry current.",
+      "answer": "C",
+      "check": "Conductivity determines current transport. Ductility and malleability describe shaping, while lustre describes appearance.",
+      "payload_sha256": "a332104097a9f9d4116b06e50722b595d1e10221841f76ee42c932ab5883fd70"
+    },
+    {
+      "id": -1100030,
+      "class_level": "B6",
+      "subject": "Science",
+      "topic": "The Solar System",
+      "indicator": "B6.3.2.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=60"
+      ],
+      "skill": "Distinguish stars, planets and satellites using a model.",
+      "difficulty": "Medium",
+      "rationale": "Follow two orbits in a model and classify the two objects in order.",
+      "answer": "D",
+      "check": "The model permits exactly one object of each type. A self-luminous P is the star, leaving the body orbiting the planet as R.",
+      "payload_sha256": "6163340b8ce1adc514dadde084c80020734d80441eabc3619c4861093d644556"
+    },
+    {
+      "id": -1100031,
+      "class_level": "B6",
+      "subject": "Science",
+      "topic": "Measurement",
+      "indicator": "B6.4.1.2.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=62"
+      ],
+      "skill": "Read a thermometer to determine temperature.",
+      "difficulty": "Hard",
+      "rationale": "Derive the value of an unlabelled step, then count down from the upper mark.",
+      "answer": "B",
+      "check": "The six marks are 20, 22, 24, 26, 28 and 30 °C. The second mark below 30 °C is 26 °C.",
+      "payload_sha256": "4e7c20ecf6933b0ac58c6e44e90e46f5200c91a31d1780470508b99cce1ce2c2"
+    },
+    {
+      "id": -1100032,
+      "class_level": "B6",
+      "subject": "Computing",
+      "topic": "Presentations",
+      "indicator": "B6.2.1.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=58"
+      ],
+      "skill": "Use the Text group on the Insert ribbon in PowerPoint.",
+      "difficulty": "Easy",
+      "rationale": "Recognise the tool for placing editable text on a slide.",
+      "answer": "A",
+      "check": "Speaker notes sit outside the slide content. The other two views arrange or present slides.",
+      "payload_sha256": "ebe616e30cfd6245051ae0d75414405ecdb1df5c5521507709dfafc85159a3b7"
+    },
+    {
+      "id": -1100033,
+      "class_level": "B6",
+      "subject": "Computing",
+      "topic": "Spreadsheet Software",
+      "indicator": "B6.5.3.1.7",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=63"
+      ],
+      "skill": "Adjust page layout to print worksheet data on A4 paper.",
+      "difficulty": "Medium",
+      "rationale": "Predict how orientation changes the width available for columns.",
+      "answer": "C",
+      "check": "A4 in landscape is 297 mm wide instead of 210 mm. The other changes reduce or leave unchanged the available width.",
+      "payload_sha256": "e5ce68b2497c92f04fdb73a18c41fd8e3ab6721022cd97cb39192284b1a4bac0"
+    },
+    {
+      "id": -1100034,
+      "class_level": "B6",
+      "subject": "Computing",
+      "topic": "Databases",
+      "indicator": "B6.5.1.1.6",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=60"
+      ],
+      "skill": "Choose suitable fields for a simple database design.",
+      "difficulty": "Medium",
+      "rationale": "Compare candidate fields to find one that separates similar records.",
+      "answer": "B",
+      "check": "There are three distinct tags, two colours, two sizes and only one type of equipment.",
+      "payload_sha256": "505e3fa503aaed1c9af3114ec41582ea58ec65634d7564811ff4444beb8457c5"
+    },
+    {
+      "id": -1100035,
+      "class_level": "B6",
+      "subject": "Computing",
+      "topic": "Spreadsheet Software",
+      "indicator": "B6.5.3.1.3",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=62"
+      ],
+      "skill": "Use worksheet cells for addition and subtraction.",
+      "difficulty": "Hard",
+      "rationale": "Model two opposite changes and reject a fixed value that happens to give the right total now.",
+      "answer": "D",
+      "check": "The balance is 25. With four returns it becomes 26, but the formula with a fixed 3 stays at 25.",
+      "payload_sha256": "fb3ae6ed583a0da02bbf0c84ced608254a3cf5d49b95de30586a2380bdfbea7b"
+    },
+    {
+      "id": -1100036,
+      "class_level": "B7",
+      "subject": "Mathematics",
+      "topic": "Position and Transformation",
+      "indicator": "B7.3.3.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=102"
+      ],
+      "skill": "Identify reflection symmetry in familiar objects.",
+      "difficulty": "Easy",
+      "rationale": "Recognise the two lines of symmetry of a familiar non-square rectangle.",
+      "answer": "B",
+      "check": "Both perpendicular bisectors of the sides reflect the card onto itself. Neither diagonal does, since the adjacent sides differ in length.",
+      "payload_sha256": "ff5f6c65d8dc4410045628fedcdad6db68318cf1ac44cc52dfcd039b821fb63e"
+    },
+    {
+      "id": -1100037,
+      "class_level": "B7",
+      "subject": "Mathematics",
+      "topic": "Number and Numeration Systems",
+      "indicator": "B7.1.1.1.4",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=35"
+      ],
+      "skill": "Round decimal measurements to a specified place.",
+      "difficulty": "Medium",
+      "rationale": "Work backwards from a rounded value and handle a carry across two decimal places.",
+      "answer": "D",
+      "check": "The four distances differ from 3.20 m by 51, 6, 6 and 2 mm respectively. Only the last is within 5 mm.",
+      "payload_sha256": "9cebafe667de5cd6cd15f6592636f5b87719b1a755565ac34160033e72007957"
+    },
+    {
+      "id": -1100038,
+      "class_level": "B7",
+      "subject": "Mathematics",
+      "topic": "Algebraic Expressions",
+      "indicator": "B7.2.2.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=65"
+      ],
+      "skill": "Translate a sequence of instructions into an algebraic expression.",
+      "difficulty": "Medium",
+      "rationale": "Distinguish a change in each group from a single change to the total.",
+      "answer": "A",
+      "check": "For x = 10, four clubs with eight members each give 32. The other expressions give 38, 12 and 48.",
+      "payload_sha256": "75fb23241aed8e35766eff847d6c3ba9a7725cfbbbac1fcb5c67461b38602b6d"
+    },
+    {
+      "id": -1100039,
+      "class_level": "B7",
+      "subject": "Mathematics",
+      "topic": "Measurement",
+      "indicator": "B7.3.2.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=90"
+      ],
+      "skill": "Use the relationship between circumference and diameter to solve perimeter problems.",
+      "difficulty": "Hard",
+      "rationale": "Combine two arcs into a circle, add the straight sections and scale the result to three laps.",
+      "answer": "C",
+      "check": "Six straight sections total 180 m. Six arcs of length 22 m add 132 m. Together they give 312 m.",
+      "payload_sha256": "89f6b27350133e5321b989b0acec2071f4cf3b768a3771fa6af3b43cfa74cb88"
+    },
+    {
+      "id": -1100040,
+      "class_level": "B7",
+      "subject": "Science",
+      "topic": "Water Cycle",
+      "indicator": "B7.2.1.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=44"
+      ],
+      "skill": "Recognise the stages of the water cycle in nature.",
+      "difficulty": "Easy",
+      "rationale": "Identify one example of a named stage of the cycle.",
+      "answer": "C",
+      "check": "Hail is solid precipitation. The other processes are condensation, transpiration and infiltration.",
+      "payload_sha256": "8c2980aff979457683cba93cfbc57c255c8e622d8c5f9b1adafb7a9951afd727"
+    },
+    {
+      "id": -1100041,
+      "class_level": "B7",
+      "subject": "Science",
+      "topic": "Characteristics of Light",
+      "indicator": "B7.4.1.3.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=66"
+      ],
+      "skill": "Use the straight-line travel of light to explain an observation.",
+      "difficulty": "Medium",
+      "rationale": "Relate the change in the alignment of three holes to the observed result.",
+      "answer": "B",
+      "check": "Only the middle card moved. The incoming ray meets opaque material there, before it can reach the last hole or the wall.",
+      "payload_sha256": "8eaf713f115c14a4496f47c13ac28c7bc2cc8e1c880cd728cedee94dc4f0004f"
+    },
+    {
+      "id": -1100042,
+      "class_level": "B7",
+      "subject": "Science",
+      "topic": "Magnetism",
+      "indicator": "B7.4.4.1.4",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=75"
+      ],
+      "skill": "Apply magnetic attraction and repulsion to identify poles.",
+      "difficulty": "Medium",
+      "rationale": "Infer one pole from a test and predict the interaction at the other end.",
+      "answer": "D",
+      "check": "Repulsion with a known south pole identifies X as south. A single bar magnet has opposite poles at its two ends.",
+      "payload_sha256": "fc88dfa7e0abe85867f17b56baf892283f88c8d661ebdaccadd9fad4902be758"
+    },
+    {
+      "id": -1100043,
+      "class_level": "B7",
+      "subject": "Science",
+      "topic": "Simple Machines",
+      "indicator": "B7.4.4.2.3",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=76"
+      ],
+      "skill": "Relate useful output to work input when comparing machine efficiency.",
+      "difficulty": "Hard",
+      "rationale": "Compare the fractions of input energy that do useful work and distinguish efficiency from total output.",
+      "answer": "A",
+      "check": "P wastes 20 of 80 J, or 25%. Q wastes 30 of 100 J, or 30%. P wastes 5 percentage points less and is more efficient.",
+      "payload_sha256": "1432303ebd8b7c1f464f56db5893412554c819c5b2b15dae6a8a012bd0978fe0"
+    },
+    {
+      "id": -1100044,
+      "class_level": "B7",
+      "subject": "Computing",
+      "topic": "Networking",
+      "indicator": "B7.3.1.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=45"
+      ],
+      "skill": "Recognise a network topology from its connections.",
+      "difficulty": "Easy",
+      "rationale": "Identify one defining layout feature.",
+      "answer": "D",
+      "check": "Each computer has one link to the same central device, without a loop, shared backbone or pairwise links.",
+      "payload_sha256": "31efa0cc72e2c29df5c3a42bf07a4c7de360b72384d4dc758042e0e53fa1378b"
+    },
+    {
+      "id": -1100045,
+      "class_level": "B7",
+      "subject": "Computing",
+      "topic": "Word Processing",
+      "indicator": "B7.2.1.1.3",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=39"
+      ],
+      "skill": "Set tab stops to format a document.",
+      "difficulty": "Medium",
+      "rationale": "Choose the control that aligns the second part of each line independently of the first.",
+      "answer": "B",
+      "check": "Right alignment lines up the price endings. Spaces depend on name length and an indent positions the name.",
+      "payload_sha256": "cbec4a25160feece0411dd1c98611871af2890b93f307e5b0008886724a9891c"
+    },
+    {
+      "id": -1100046,
+      "class_level": "B7",
+      "subject": "Computing",
+      "topic": "Spreadsheet Software",
+      "indicator": "B7.2.3.1.4",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=43"
+      ],
+      "skill": "Merge and align worksheet cells.",
+      "difficulty": "Medium",
+      "rationale": "Determine the direction of the range and the required formatting action.",
+      "answer": "C",
+      "check": "Merging vertically affects row 2. Wrapping and right alignment leave three cells.",
+      "payload_sha256": "a7a15db58c2c146959ad8e4b14095db88b4afe27a6289d5138cd4c6a21f00d2a"
+    },
+    {
+      "id": -1100047,
+      "class_level": "B7",
+      "subject": "Computing",
+      "topic": "Programming",
+      "indicator": "B7.4.2.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=50"
+      ],
+      "skill": "Arrange a sequence and a repeated action to solve a task.",
+      "difficulty": "Hard",
+      "rationale": "Track dot count and final position, including the action after the last repeat.",
+      "answer": "A",
+      "check": "Starting at 0, the correct plan marks positions 0, 1, 2 and 3 and ends at 3. The other plans end beyond the last dot or draw five dots.",
+      "payload_sha256": "da04adff0a4390df02f0d0601458bc61125aee8662f53c9a120e56e0670a05e5"
+    },
+    {
+      "id": -1100048,
+      "class_level": "B8",
+      "subject": "Mathematics",
+      "topic": "Number Operations",
+      "indicator": "B8.1.2.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=124"
+      ],
+      "skill": "Apply halving and doubling as a mental multiplication strategy.",
+      "difficulty": "Easy",
+      "rationale": "Apply one familiar mental calculation rule.",
+      "answer": "D",
+      "check": "16 × 35 = 560. Dividing 560 by 8 gives 70.",
+      "payload_sha256": "3730bea13b61f98ac4242d649a7f041abacb91959d3664504281c509c7d255d1"
+    },
+    {
+      "id": -1100049,
+      "class_level": "B8",
+      "subject": "Mathematics",
+      "topic": "Number: Ratios and Proportion",
+      "indicator": "B8.1.4.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=135"
+      ],
+      "skill": "Convert units in a rate by applying equivalent ratios.",
+      "difficulty": "Medium",
+      "rationale": "Convert volume and time units, then divide to find the amount in one second.",
+      "answer": "B",
+      "check": "At 30 mL each second, 60 seconds yield 1,800 mL or 1.8 litres. The other options give 0.18, 6.48 and 108 litres per minute.",
+      "payload_sha256": "8cd0ccfa672030d58962a8df854fb25b7982281d288a41fafdd14232e2195878"
+    },
+    {
+      "id": -1100050,
+      "class_level": "B8",
+      "subject": "Mathematics",
+      "topic": "Algebraic Expressions",
+      "indicator": "B8.2.2.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=148"
+      ],
+      "skill": "Use the distributive property to multiply two binomials.",
+      "difficulty": "Medium",
+      "rationale": "Identify and combine the two signed terms in x while distinguishing the constant term.",
+      "answer": "C",
+      "check": "The product equals −30 at x = 1 and −24 at x = −1. Their difference is twice the linear coefficient, giving −6 ÷ 2 = −3.",
+      "payload_sha256": "c2599e704c77af1af71fbf509d1e8a520fec0e90746bd70b971097ac1acb8aec"
+    },
+    {
+      "id": -1100051,
+      "class_level": "B8",
+      "subject": "Mathematics",
+      "topic": "Measurement",
+      "indicator": "B8.3.2.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=172"
+      ],
+      "skill": "Apply the area formula for a circle in a practical problem.",
+      "difficulty": "Hard",
+      "rationale": "Convert diameter to radius, account for all four discs and subtract their combined area from the square.",
+      "answer": "A",
+      "check": "The four badges fit into four 7 cm squares. The unused fraction of each square is 1 − π/4 = 3/14 with the specified value of π. Multiplying by 196 gives 42 cm².",
+      "payload_sha256": "65401aa1b6c96cc2d5048ebb33d7813bcde3be1a1f19608baac0c4e9ccc48651"
+    },
+    {
+      "id": -1100052,
+      "class_level": "B8",
+      "subject": "Science",
+      "topic": "Atomic Structure",
+      "indicator": "B8.1.1.2.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=92"
+      ],
+      "skill": "Use proton counts to determine the order of elements.",
+      "difficulty": "Easy",
+      "rationale": "Apply the single rule that consecutive atomic numbers differ by one.",
+      "answer": "B",
+      "check": "Magnesium has atomic number 12 and is followed by aluminium, atomic number 13.",
+      "payload_sha256": "f3b9d7e9fe178168bc2c0d0c5d1c96eb039ee7493ed376138378c8471bfbdcde"
+    },
+    {
+      "id": -1100053,
+      "class_level": "B8",
+      "subject": "Science",
+      "topic": "Separating Mixtures",
+      "indicator": "B8.1.1.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=90"
+      ],
+      "skill": "Predict which components pass through a filter when separating a mixture.",
+      "difficulty": "Medium",
+      "rationale": "Apply filtration to three components with different physical properties.",
+      "answer": "D",
+      "check": "Ordinary filter paper retains coarse particles but allows the salt solution to pass. No water has been evaporated.",
+      "payload_sha256": "ec43cdac0ec487ff8b9688af0ff23c72dae30196f076d83dbf503e6bab2fc962"
+    },
+    {
+      "id": -1100054,
+      "class_level": "B8",
+      "subject": "Science",
+      "topic": "Forces and Motion",
+      "indicator": "B8.4.4.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=111"
+      ],
+      "skill": "Relate the net force on a moving object to its acceleration using Newton’s second law.",
+      "difficulty": "Medium",
+      "rationale": "Apply proportional reasoning to a changing magnetic pull while holding mass constant.",
+      "answer": "A",
+      "check": "With mass m unchanged, the acceleration changes from F/m to 2F/m. The conclusion concerns acceleration, not instantaneous speed.",
+      "payload_sha256": "e9b8d3a3e0036c9cde45a90e85e3c561e00c32dc56a94ce634940923b0fc1983"
+    },
+    {
+      "id": -1100055,
+      "class_level": "B8",
+      "subject": "Science",
+      "topic": "ECOSYSTEM",
+      "indicator": "B8.3.3.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=104"
+      ],
+      "skill": "Trace energy from producers to consumers along different feeding paths.",
+      "difficulty": "Hard",
+      "rationale": "Track two paths through one web and assign two roles to the same animal.",
+      "answer": "C",
+      "check": "The bird is one feeding step from the maize on the direct path and two steps away via the grasshopper.",
+      "payload_sha256": "adccae131b374650a517da9687d64066c5945e64e541260342d681a7de31c1a4"
+    },
+    {
+      "id": -1100056,
+      "class_level": "B8",
+      "subject": "Computing",
+      "topic": "Word Processing",
+      "indicator": "B8.2.1.1.3",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=57"
+      ],
+      "skill": "Use breaks when formatting pages in Word.",
+      "difficulty": "Easy",
+      "rationale": "Recall the effect of a page layout command.",
+      "answer": "B",
+      "check": "Only a page break forces a new page regardless of the amount of preceding text.",
+      "payload_sha256": "d9c30b6341c59e207f0d1502d996ff6180820c30ae5e0fa4ece3faa2e91e6c8a"
+    },
+    {
+      "id": -1100057,
+      "class_level": "B8",
+      "subject": "Computing",
+      "topic": "Presentations",
+      "indicator": "B8.2.2.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=58"
+      ],
+      "skill": "Edit and format a picture in PowerPoint.",
+      "difficulty": "Medium",
+      "rationale": "Distinguish scaling from cropping and distortion using two visual requirements.",
+      "answer": "D",
+      "check": "Equal scale factors preserve the ratio of width to height and leave every part visible.",
+      "payload_sha256": "284938ad852d97e2b144360f2b35ed9061f7a13dd7f7c6779f05a9636c2e402a"
+    },
+    {
+      "id": -1100058,
+      "class_level": "B8",
+      "subject": "Computing",
+      "topic": "Spreadsheet Software",
+      "indicator": "B8.2.4.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=61"
+      ],
+      "skill": "Choose a built-in spreadsheet function to count non-empty cells.",
+      "difficulty": "Medium",
+      "rationale": "Apply the difference between numeric entries and all filled cells.",
+      "answer": "A",
+      "check": "The four formulas return 3, 2, 39 and 18 respectively for this range.",
+      "payload_sha256": "5095f247dd0c34ddea5c8eb0d62b3dd78f21768230cd1626ca6b141289bff2a9"
+    },
+    {
+      "id": -1100059,
+      "class_level": "B8",
+      "subject": "Computing",
+      "topic": "Algorithms",
+      "indicator": "B8.4.2.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=66"
+      ],
+      "skill": "Use selection and iteration in a sequence of program instructions.",
+      "difficulty": "Hard",
+      "rationale": "Trace a changing value through a loop that sometimes discards the previous result.",
+      "answer": "C",
+      "check": "The states after each iteration are 4, 0, 2 and 8. Ignoring the reset would give 12.",
+      "payload_sha256": "54a576267e26835aa276286faf020ed419a3f1dec4ca81e7e5fd945efa8e3349"
+    },
+    {
+      "id": -1100060,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Number Operations",
+      "indicator": "B9.1.2.1.3",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=198"
+      ],
+      "skill": "Use the associative law of multiplication.",
+      "difficulty": "Easy",
+      "rationale": "Identify one property from a displayed regrouping.",
+      "answer": "C",
+      "check": "Both groupings give 1,700. Only the grouping changes. There is no swap of factors, sum to distribute over or factor of 1.",
+      "payload_sha256": "c859e067ad9d098637697669a83e30147cbabdb769a1e34851a5d280c305c198"
+    },
+    {
+      "id": -1100061,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Algebraic Expressions",
+      "indicator": "B9.2.2.1.3",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=216"
+      ],
+      "skill": "Factorise an expression with a common binomial.",
+      "difficulty": "Medium",
+      "rationale": "Treat a bracket as one factor and preserve the subtraction between unlike multipliers.",
+      "answer": "A",
+      "check": "Expanding the first product gives 7at + 14a − 3t − 6. At a = 2 and t = 3 it gives 55, while the distractors give 85, 11 and 40.",
+      "payload_sha256": "1b9452f01931463b9f483b90834bfce8574c15d5d3b24745d0a41f3edaca7157"
+    },
+    {
+      "id": -1100062,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Data",
+      "indicator": "B9.4.1.2.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=245"
+      ],
+      "skill": "Choose a data collection method that reduces bias from timing.",
+      "difficulty": "Medium",
+      "rationale": "Distinguish an unrepresentative observation period from an inaccurate count.",
+      "answer": "D",
+      "check": "Three choices still sample only special events. Only observations on ordinary days match the target period.",
+      "payload_sha256": "7a10f870fabe69bd4ff3fc1c07a37f9e40127c2a11133215c3036c5ae98959a9"
+    },
+    {
+      "id": -1100063,
+      "class_level": "B9",
+      "subject": "Mathematics",
+      "topic": "Ratios and Proportion",
+      "indicator": "B9.1.4.1.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=205"
+      ],
+      "skill": "Use proportional reasoning to solve multi-step simple interest problems.",
+      "difficulty": "Hard",
+      "rationale": "Recover the percentage base from the final total, then separate the two-year interest from the principal.",
+      "answer": "B",
+      "check": "GH₵1,344 − GH₵144 = GH₵1,200. At 6% that principal earns GH₵72 a year, or GH₵144 in two years.",
+      "payload_sha256": "1f01579fc8e9fc24f337529639c12073a987762c26ab45def08ca06a850213e7"
+    },
+    {
+      "id": -1100064,
+      "class_level": "B9",
+      "subject": "Science",
+      "topic": "ENERGY",
+      "indicator": "B9.4.1.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=144"
+      ],
+      "skill": "Identify everyday ways to reduce energy use.",
+      "difficulty": "Easy",
+      "rationale": "Recognise a direct example of grouping a task to conserve energy.",
+      "answer": "D",
+      "check": "One continuous session needs only one initial warm-up and avoids keeping the iron hot during long idle periods.",
+      "payload_sha256": "4ea332dd5ecec93343954752dc829e2fa6b1f08418ef83149145ec88c760f44a"
+    },
+    {
+      "id": -1100065,
+      "class_level": "B9",
+      "subject": "Science",
+      "topic": "Light",
+      "indicator": "B9.4.1.2.2",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=145"
+      ],
+      "skill": "Use a camera model to explain how an image forms.",
+      "difficulty": "Medium",
+      "rationale": "Predict the effect of moving a screen on both the size and orientation of a projected image.",
+      "answer": "A",
+      "check": "With object distance fixed, image height is proportional to the pinhole-to-screen distance. The rays cross once, so the orientation stays inverted.",
+      "payload_sha256": "b2bc8f17075102e88fc332df46f3f8f544350267ee9ed79aab5c2877414e5090"
+    },
+    {
+      "id": -1100066,
+      "class_level": "B9",
+      "subject": "Science",
+      "topic": "FORCE AND MOTION",
+      "indicator": "B9.4.4.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=148"
+      ],
+      "skill": "Explain everyday observations using differences in pressure.",
+      "difficulty": "Medium",
+      "rationale": "Locate the higher pressure and connect it to the direction of water movement.",
+      "answer": "C",
+      "check": "Atmospheric pressure at the exposed surface exceeds the pressure at the top of the water column. Gravity resists the rise.",
+      "payload_sha256": "f29b111fbfe3845c01c48dcd500eaba86c8f51b3da81b54a8cd8c22415d805a2"
+    },
+    {
+      "id": -1100067,
+      "class_level": "B9",
+      "subject": "Science",
+      "topic": "ENERGY",
+      "indicator": "B9.4.1.2.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=144"
+      ],
+      "skill": "Calculate energy in kilowatt-hours from voltage, current and duration.",
+      "difficulty": "Hard",
+      "rationale": "Derive power, convert watts to kilowatts and combine three evenings of use.",
+      "answer": "B",
+      "check": "One evening uses 24 W × 5 h = 120 Wh. Three evenings use 360 Wh, which equals 0.36 kWh.",
+      "payload_sha256": "20a281f11efe7be270bc3b12d4c10a9344c235fbdec84010df7c50a10321d705"
+    },
+    {
+      "id": -1100068,
+      "class_level": "B9",
+      "subject": "Computing",
+      "topic": "Desktop Publishing",
+      "indicator": "B9.2.3.1.3",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=77"
+      ],
+      "skill": "Evaluate colour use and suitability for the intended reader.",
+      "difficulty": "Easy",
+      "rationale": "Recognise a clear contrast problem and an appropriate correction.",
+      "answer": "C",
+      "check": "Only dark blue substantially darkens the letters against the unchanged white background.",
+      "payload_sha256": "ca1d50d784066a62ae8fb7f1ac0e057529751aa3992af54958f37e6284570a1f"
+    },
+    {
+      "id": -1100069,
+      "class_level": "B9",
+      "subject": "Computing",
+      "topic": "Data Representation",
+      "indicator": "B9.4.1.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=82"
+      ],
+      "skill": "Add numbers in binary and interpret the result.",
+      "difficulty": "Medium",
+      "rationale": "Carry across place values or convert, add and convert back.",
+      "answer": "A",
+      "check": "The alternatives represent 13, 16 and 21. Only 10001 represents 17.",
+      "payload_sha256": "b40baefe31f3262a31c5645093c9b795f609b2f64eac98e8a663e8392574f5c5"
+    },
+    {
+      "id": -1100070,
+      "class_level": "B9",
+      "subject": "Computing",
+      "topic": "Spreadsheet Software",
+      "indicator": "B9.2.4.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=77"
+      ],
+      "skill": "Sort a data table while preserving complete records.",
+      "difficulty": "Medium",
+      "rationale": "Identify the cause of corrupted pairings and choose the recovery sequence.",
+      "answer": "D",
+      "check": "Only Undo can reliably restore the original pairs here. Sorting whole rows by time then preserves them.",
+      "payload_sha256": "f76e0b4f8ded817310ad0b17ff5757bf8635c1015c2832ee877dd41808f1d3d8"
+    },
+    {
+      "id": -1100071,
+      "class_level": "B9",
+      "subject": "Computing",
+      "topic": "Algorithms",
+      "indicator": "B9.4.2.1.1",
+      "official_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=83"
+      ],
+      "skill": "Select a correct sequence of updates within a loop and a decision.",
+      "difficulty": "Hard",
+      "rationale": "Test a proposed algorithm against different result orders, including multiple wins and losses.",
+      "answer": "B",
+      "check": "Two wins, a loss and two wins give 2. The alternatives give 3, 1 and 4 respectively.",
+      "payload_sha256": "a9b8175f2e25b48f5e38ed7320d4b82b0acfab64e316c637ab84018d4262fc46"
+    },
+    {
+      "id": -1100072,
+      "class_level": "S1",
+      "subject": "Mathematics",
+      "topic": "Number and Numeration Systems",
+      "indicator": "1.1.1.CS.1 / 1.1.1.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=31"
+      ],
+      "skill": "Distinguish rational and irrational numbers by their decimal expansions.",
+      "difficulty": "Easy",
+      "rationale": "Recognise a single defining pattern in the digits.",
+      "answer": "C",
+      "check": "The other choices are 1/8, 1/3 and 4/33. An eventually periodic decimal with infinitely many ones has bounded gaps between them.",
+      "payload_sha256": "7a4b047cd9f34733d2f939a2b9f96148ba6b31bfe59dbdcd31b8ecff92eb1ca5"
+    },
+    {
+      "id": -1100073,
+      "class_level": "S1",
+      "subject": "Mathematics",
+      "topic": "Probability",
+      "indicator": "1.4.2.CS.1 / 1.4.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=153"
+      ],
+      "skill": "Express the joint probability of two independent outcomes as a fraction.",
+      "difficulty": "Medium",
+      "rationale": "Track replacement and the specified order before multiplying the two probabilities.",
+      "answer": "A",
+      "check": "Number the 8 counters. Of 64 equally likely ordered pairs, 3 × 5 = 15 qualify.",
+      "payload_sha256": "70b69929b7b70b1fd5b947d8e4f31eb4869e0c235f3cce2ad4560bf853f0d2c2"
+    },
+    {
+      "id": -1100074,
+      "class_level": "S1",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "indicator": "1.3.2.CS.2 / 1.3.2.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=116",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=117"
+      ],
+      "skill": "Relate an acute angle in a right triangle to the ratios of its sides.",
+      "difficulty": "Medium",
+      "rationale": "Find a missing side and choose which sides define sine.",
+      "answer": "D",
+      "check": "The angle has tangent 3/4. A positive sine and cosine in that ratio, with squares summing to 1, are 3/5 and 4/5.",
+      "payload_sha256": "fc2d3b3d9fb07af64d77a636ae8b1a7108b962d2afd580ddd0c0b86f50d687e4"
+    },
+    {
+      "id": -1100075,
+      "class_level": "S1",
+      "subject": "Mathematics",
+      "topic": "Number and Numeration Systems",
+      "indicator": "1.1.1.CS.1 / 1.1.1.LI.3",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=33"
+      ],
+      "skill": "Recognise the properties of arithmetic operations on real numbers.",
+      "difficulty": "Easy",
+      "rationale": "Match a single symbolic step to the property it illustrates.",
+      "answer": "A",
+      "check": "Both expressions give 161. The factor is applied twice, which cannot be explained by swapping, regrouping or multiplying by one.",
+      "payload_sha256": "6189e4ea5fd1bfc90a14d6353d81d319eb0c6fb93fc56503f3d1bf10f3879863"
+    },
+    {
+      "id": -1100076,
+      "class_level": "S1",
+      "subject": "Mathematics",
+      "topic": "Statistics",
+      "indicator": "1.4.1.CS.2 / 1.4.1.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=138"
+      ],
+      "skill": "Organise frequency data for a pie chart and solve questions about the sectors.",
+      "difficulty": "Medium",
+      "rationale": "Infer the missing category count, then convert its share to an angle.",
+      "answer": "B",
+      "check": "The first two sectors cover 108° and 162°. Subtracting both from 360° leaves 90°.",
+      "payload_sha256": "0c51a9a892cf12083ebaff40c1baae986968973d643034c05533dbd312346cff"
+    },
+    {
+      "id": -1100077,
+      "class_level": "S1",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "indicator": "1.3.2.CS.3 / 1.3.2.LI.3",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=125"
+      ],
+      "skill": "Solve a practical perimeter problem involving a composite plane shape.",
+      "difficulty": "Hard",
+      "rationale": "Identify which boundary lengths cancel, account for the new edges and deduct the opening.",
+      "answer": "C",
+      "check": "Walking around the edge gives 12 + 8 + 4 + 3 + 4 + 3 + 4 + 8 = 46 m before the 2 m opening.",
+      "payload_sha256": "5f690514a6dfaabae655df647e3c01578649dc683169aa10d3491e2de9955327"
+    },
+    {
+      "id": -1100078,
+      "class_level": "S1",
+      "subject": "English",
+      "topic": "Grammar",
+      "indicator": "1.3.1.CS.1 / 1.3.1.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=55"
+      ],
+      "skill": "Distinguish noun types in context.",
+      "difficulty": "Easy",
+      "rationale": "Identify a familiar count noun in a list of purchases.",
+      "answer": "D",
+      "check": "“Buttons” already has the plural form in the sentence. Cloth and thread here are used as mass nouns. Equipment is uncountable.",
+      "payload_sha256": "35b59354c920e52887d77b4a537f03ac81a60da4058cf36681245073886fd4bd"
+    },
+    {
+      "id": -1100079,
+      "class_level": "S1",
+      "subject": "English",
+      "topic": "Oral English",
+      "indicator": "1.1.3.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=35"
+      ],
+      "skill": "Choose speech acts that fit a social situation.",
+      "difficulty": "Medium",
+      "rationale": "Distinguish a definite offer from a request, a possibility and conditional acceptance.",
+      "answer": "B",
+      "check": "Only the Monday offer explicitly declines Friday and commits to another day.",
+      "payload_sha256": "cb364bc54c08362dbe0fbcf5ce9aeb90b07e1d3ab456cc1a74e2d5fa73800cd2"
+    },
+    {
+      "id": -1100080,
+      "class_level": "S1",
+      "subject": "English",
+      "topic": "Grammar",
+      "indicator": "1.3.1.CS.2 / 1.3.1.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=61"
+      ],
+      "skill": "Analyse the roles of sentence elements.",
+      "difficulty": "Medium",
+      "rationale": "Apply the object and complement distinction to an election.",
+      "answer": "C",
+      "check": "The class is the subject. Abena and the treasurer are the same person, so this is an SVOC pattern.",
+      "payload_sha256": "433e01cffb046579b546103aed15096edab9e01239ead26e37976e18177252dc"
+    },
+    {
+      "id": -1100081,
+      "class_level": "S1",
+      "subject": "English",
+      "topic": "Literature",
+      "indicator": "1.5.1.LI.4",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=97"
+      ],
+      "skill": "Trace the sequence of events in a story.",
+      "difficulty": "Hard",
+      "rationale": "Reconstruct the timeline across a flashback and distinguish the win from the later presentation.",
+      "answer": "A",
+      "check": "The fall precedes joining by a week. The later race precedes the medal. The narrative places the training between joining and winning.",
+      "payload_sha256": "e874e3efd2a10aa2b0866f20467c9ee364ac66c3e95d3636c53d94d72322563d"
+    },
+    {
+      "id": -1100082,
+      "class_level": "S1",
+      "subject": "English",
+      "topic": "Reading",
+      "indicator": "1.2.2.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=45"
+      ],
+      "skill": "Select the main events for a concise retelling.",
+      "difficulty": "Medium",
+      "rationale": "Preserve three connected events while recognising a paraphrase.",
+      "answer": "D",
+      "check": "The story gives borrowing as the remedy. It mentions neither a delay nor a repair and puts the loan before the performance.",
+      "payload_sha256": "f5e2aae5a67e7363b1af81041a27b1fb218975143a1b4a56bea69957ade37f5b"
+    },
+    {
+      "id": -1100083,
+      "class_level": "S1",
+      "subject": "English",
+      "topic": "Writing",
+      "indicator": "1.4.2.CS.1 / 1.4.2.LI.3",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=82"
+      ],
+      "skill": "Express a comparison between two alternatives.",
+      "difficulty": "Hard",
+      "rationale": "Check equality, the direction of a cost comparison and an exclusive feature in a single sentence.",
+      "answer": "B",
+      "check": "The facts require equal capacity, a lower price for B and a stage in A only. Each other comparison reverses one fact.",
+      "payload_sha256": "3fdf1c94dc1fc6eb89e894a734cf864686ebbe12501d49f9b83117e1ec073927"
+    },
+    {
+      "id": -1100084,
+      "class_level": "S2",
+      "subject": "Mathematics",
+      "topic": "Statistics",
+      "indicator": "2.4.1.CS.1 / 2.4.1.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=275"
+      ],
+      "skill": "Identify privacy concerns in a proposed data collection method.",
+      "difficulty": "Easy",
+      "rationale": "Identify the one survey design that avoids unnecessary personal details.",
+      "answer": "D",
+      "check": "Names, phone numbers and admission numbers can link votes to individuals. Only the ballot method requests no identifier.",
+      "payload_sha256": "f7e3942d25cc6796945bd58329d4b8e18dcded4a40948cfb94a73791eae4892a"
+    },
+    {
+      "id": -1100085,
+      "class_level": "S2",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "indicator": "2.3.1.CS.1 / 2.3.1.LI.4",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=227"
+      ],
+      "skill": "Locate image points in an enlargement with a given centre and scale factor.",
+      "difficulty": "Medium",
+      "rationale": "Apply the scale factor to a displacement from a centre away from the origin.",
+      "answer": "A",
+      "check": "The image displacement (7 − 1, 11 − 2) is (6, 9). Dividing by 3 restores (2, 3), the displacement of P from C.",
+      "payload_sha256": "2f8477fdfe123b763e858950b0205d06f348c8b2775470e9bac1d404856448af"
+    },
+    {
+      "id": -1100086,
+      "class_level": "S2",
+      "subject": "Mathematics",
+      "topic": "Number and Numeration Systems",
+      "indicator": "2.1.1.CS.3 / 2.1.1.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=173"
+      ],
+      "skill": "Identify integers that belong to the same remainder class.",
+      "difficulty": "Easy",
+      "rationale": "Check a single remainder against a stated modulus.",
+      "answer": "C",
+      "check": "Subtracting 2 gives 13, 14, 15 and 16. Only 15 is a multiple of 5.",
+      "payload_sha256": "e9c4ed18b13d9b9f6778ab6acc52bcdb5b4be848d01249f562773c2b7ce0b246"
+    },
+    {
+      "id": -1100087,
+      "class_level": "S2",
+      "subject": "Mathematics",
+      "topic": "Trigonometry",
+      "indicator": "2.3.2.CS.2 / 2.3.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=248"
+      ],
+      "skill": "Use an angle of elevation to solve a real measurement problem.",
+      "difficulty": "Medium",
+      "rationale": "Distinguish height above the observer’s eyes from total height above the ground.",
+      "answer": "B",
+      "check": "At 13.5 m the rise is 13.5 − 1.5 = 12 m, exactly equal to the horizontal run as required by a 45° angle.",
+      "payload_sha256": "984e95276eaa4ca68592663eeba446b13084567749cd9ee4a7fd8da58a4ef992"
+    },
+    {
+      "id": -1100088,
+      "class_level": "S2",
+      "subject": "Mathematics",
+      "topic": "Statistics",
+      "indicator": "2.4.1.CS.2 / 2.4.1.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=283",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=285"
+      ],
+      "skill": "Calculate a measure of dispersion for ungrouped data.",
+      "difficulty": "Medium",
+      "rationale": "Compute squared deviations and choose the correct divisor for a population.",
+      "answer": "A",
+      "check": "The mean of the squared scores is 152/4 = 38. Subtract the square of the mean, 36, to obtain 2.",
+      "payload_sha256": "6b3a2d2ea9645195110eafb2ec941eb358b9a0178fc042200dbc52cd6c5e5a5f"
+    },
+    {
+      "id": -1100089,
+      "class_level": "S2",
+      "subject": "Mathematics",
+      "topic": "Measurement",
+      "indicator": "2.3.2.CS.3 / 2.3.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=258",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=260"
+      ],
+      "skill": "Connect volume in cubic units with available liquid capacity.",
+      "difficulty": "Hard",
+      "rationale": "Convert units, deduct the occupied volume and enforce a whole-bucket limit.",
+      "answer": "C",
+      "check": "After seven buckets the tank contains 59 L. The eighth would bring it to 65 L, above the 60 L capacity.",
+      "payload_sha256": "c35b9d5838c67dd6e563aed04e308dee0e02caa70226fe87f9d0ee3a082bac45"
+    },
+    {
+      "id": -1100090,
+      "class_level": "S2",
+      "subject": "English",
+      "topic": "Vocabulary",
+      "indicator": "2.3.2.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=138"
+      ],
+      "skill": "Recognise word relationships by analogy.",
+      "difficulty": "Easy",
+      "rationale": "Match one explicit relationship between familiar words.",
+      "answer": "B",
+      "check": "Only the novel is a finished work created by the person named first.",
+      "payload_sha256": "3a3a2cb7802814586d8fdd98685fbd1e7f9fac95a2ce7a2910738e9b56269c9c"
+    },
+    {
+      "id": -1100091,
+      "class_level": "S2",
+      "subject": "English",
+      "topic": "Reading",
+      "indicator": "2.2.1.LI.3",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=118"
+      ],
+      "skill": "Use grammatical structure to interpret a complex text.",
+      "difficulty": "Hard",
+      "rationale": "Unpack two nested relative clauses and track the agent of a passive verb.",
+      "answer": "D",
+      "check": "Removing “who replaced Akua” leaves “the notice that the prefect posted”. The outer passive names the headteacher as the withdrawing agent.",
+      "payload_sha256": "7c1d8289dd5d68bc9b4ab621236a98cc1ffdc4dc6febb91cd53613616c077bc3"
+    },
+    {
+      "id": -1100092,
+      "class_level": "S2",
+      "subject": "English",
+      "topic": "Grammar",
+      "indicator": "2.3.1.CS.1 / 2.3.1.LI.4",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=131"
+      ],
+      "skill": "Interpret adverbial clauses by their function in a sentence.",
+      "difficulty": "Medium",
+      "rationale": "Explain what a time clause contributes to an instruction.",
+      "answer": "A",
+      "check": "The clause answers “until when?”. It gives no reason, place or manner.",
+      "payload_sha256": "f7fbbfc60b00e655f2e16daa6209883d74da023c50e0b10d1d2f25fe716e576d"
+    },
+    {
+      "id": -1100093,
+      "class_level": "S2",
+      "subject": "English",
+      "topic": "Writing",
+      "indicator": "2.4.1.CS.1 / 2.4.1.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=143"
+      ],
+      "skill": "Use direct references to keep a paragraph coherent.",
+      "difficulty": "Medium",
+      "rationale": "Choose an edit that removes uncertainty while preserving the intended winner.",
+      "answer": "C",
+      "check": "Showing or displaying a prize does not identify its winner. The relative clause after Efua names the wrong winner.",
+      "payload_sha256": "bb26c6edd695595bd75e61d297bf18c4599438f7fdc4e46ffd0e4270bae67fca"
+    },
+    {
+      "id": -1100094,
+      "class_level": "S2",
+      "subject": "English",
+      "topic": "Literature",
+      "indicator": "2.5.1.CS.2 / 2.5.1.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=162"
+      ],
+      "skill": "Compare how poems develop a shared theme.",
+      "difficulty": "Hard",
+      "rationale": "Interpret two figurative images and find the same idea behind different senses.",
+      "answer": "B",
+      "check": "The photograph is visual and the song is auditory. Both evoke a place without describing a physical return.",
+      "payload_sha256": "32766710d9886ae4eee0e61e925f260ae9cb125e950d9287f3236fe3a7a1df78"
+    },
+    {
+      "id": -1100095,
+      "class_level": "S2",
+      "subject": "English",
+      "topic": "Oral English",
+      "indicator": "2.1.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=109"
+      ],
+      "skill": "Infer a speaker’s intention from a short exchange.",
+      "difficulty": "Medium",
+      "rationale": "Use the setting and the wording together to interpret an indirect request.",
+      "answer": "D",
+      "check": "The glance identifies where the noise enters. Only closing the door directly addresses both that clue and the difficulty hearing the speaker.",
+      "payload_sha256": "a9a2e227934cb1deecae87fd7b1af1a5f8559042190b2487477ca26a2b939d0c"
+    },
+    {
+      "id": -1100096,
+      "class_level": "S3",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "indicator": "3.3.1.CS.1 / 3.3.1.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=334"
+      ],
+      "skill": "Apply a circle theorem to opposite angles of a cyclic quadrilateral.",
+      "difficulty": "Easy",
+      "rationale": "Recall one angle relationship and subtract from a straight angle.",
+      "answer": "A",
+      "check": "The arc AC away from B measures 224°. The remaining arc measures 136°, giving an inscribed angle of 68° at D.",
+      "payload_sha256": "597829a0b48ca262a6a1a93de278e2897c87c5eb39a316f0865d27dad43aa0ef"
+    },
+    {
+      "id": -1100097,
+      "class_level": "S3",
+      "subject": "Mathematics",
+      "topic": "Chance or Probability",
+      "indicator": "3.4.2.CS.1 / 3.4.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=384"
+      ],
+      "skill": "Use the multiplication rule for dependent outcomes in a practical situation.",
+      "difficulty": "Medium",
+      "rationale": "Update both counts before multiplying the two successive probabilities.",
+      "answer": "C",
+      "check": "There are 45 unordered pairs of members and 6 pairs of prefects. The fraction 6/45 simplifies to 2/15.",
+      "payload_sha256": "7d04e6d52b903f4f81484b4b8c96c2f7bd4099122048c6ef2b97a3f71beabe24"
+    },
+    {
+      "id": -1100098,
+      "class_level": "S3",
+      "subject": "Mathematics",
+      "topic": "Logic",
+      "indicator": "3.1.2.CS.1 / 3.1.2.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=305"
+      ],
+      "skill": "Test a conditional statement against a real-world observation.",
+      "difficulty": "Easy",
+      "rationale": "Identify the single case that contradicts an if–then statement.",
+      "answer": "D",
+      "check": "For an implication P implies Q, only P true and Q false makes the implication false.",
+      "payload_sha256": "63ec9f1256f9bce01f9110af82e9db75450d233cc9c6d8c6fa732920dd9cebc1"
+    },
+    {
+      "id": -1100099,
+      "class_level": "S3",
+      "subject": "Mathematics",
+      "topic": "Ratios and Proportion",
+      "indicator": "3.1.2.CS.2 / 3.1.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=308",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=309"
+      ],
+      "skill": "Separate the constant and variable parts of a partial variation model.",
+      "difficulty": "Medium",
+      "rationale": "Determine the rate from two observations and then recover the fixed part.",
+      "answer": "A",
+      "check": "With a GH₵20 fee, the variable costs are GH₵30 for 10 and GH₵75 for 25. Both give the same GH₵3 rate.",
+      "payload_sha256": "59e73142dc5895879f5c9b0cb2e2fa844f530ef40bd120b915c356becf8b8765"
+    },
+    {
+      "id": -1100100,
+      "class_level": "S3",
+      "subject": "Mathematics",
+      "topic": "Trigonometry",
+      "indicator": "3.3.2.CS.1 / 3.3.2.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=358",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=359"
+      ],
+      "skill": "Use the graphs of trigonometric functions to solve an equation.",
+      "difficulty": "Medium",
+      "rationale": "Look for matching values of both curves across a full cycle, including negative values.",
+      "answer": "B",
+      "check": "The difference sin x − cos x equals √2 sin(x − 45°), which is zero only at 45° and 225° in the stated interval.",
+      "payload_sha256": "294939eab7247763787308f3916ad9f00d86ef149a5c4a524f77c99d1a68068c"
+    },
+    {
+      "id": -1100101,
+      "class_level": "S3",
+      "subject": "Mathematics",
+      "topic": "Statistics",
+      "indicator": "3.4.1.CS.2 / 3.4.1.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=378"
+      ],
+      "skill": "Infer missing information from survey percentages reported in the media.",
+      "difficulty": "Hard",
+      "rationale": "Reconstruct a group size using a combined percentage and unequal group weights.",
+      "answer": "C",
+      "check": "Class B supplies 18 Friday votes out of 45. Together the classes give 42 out of 75, exactly 56%.",
+      "payload_sha256": "cfb55d405f1e9b2e6ffb7c9ae5f6858dcc271d4275454e3bf6abb192191a0942"
+    },
+    {
+      "id": -1100102,
+      "class_level": "S3",
+      "subject": "English",
+      "topic": "Vocabulary",
+      "indicator": "3.3.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=201"
+      ],
+      "skill": "Interpret an idiomatic expression in context.",
+      "difficulty": "Easy",
+      "rationale": "Recognise a familiar figurative meaning in one sentence.",
+      "answer": "D",
+      "check": "Agreement is the established sense of “see eye to eye on”. The sentence gives no editing procedure or physical gesture.",
+      "payload_sha256": "f87e706cc1bbdc4ff2cbb4989383b6e1a5532b6acb2ccd8a951a94e4fb099b29"
+    },
+    {
+      "id": -1100103,
+      "class_level": "S3",
+      "subject": "English",
+      "topic": "Grammar",
+      "indicator": "3.3.1.CS.1 / 3.3.1.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=194"
+      ],
+      "skill": "Use phrases and clauses to express a precise relationship.",
+      "difficulty": "Medium",
+      "rationale": "Track the subject of a participial phrase and the sequence it conveys.",
+      "answer": "B",
+      "check": "A report cannot check figures. One alternative reverses the order and another omits the signing.",
+      "payload_sha256": "54e70de08afb25752c41b144b80180d2f7d0594d50258cb610101b79d75686da"
+    },
+    {
+      "id": -1100104,
+      "class_level": "S3",
+      "subject": "English",
+      "topic": "Reading",
+      "indicator": "3.2.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=186"
+      ],
+      "skill": "Answer a focused summary question about a text.",
+      "difficulty": "Hard",
+      "rationale": "Condense two contrasting results while preserving the uncertainty and timing of a proposal.",
+      "answer": "C",
+      "check": "Six reduced distribution and four did not. An aspiration for next year establishes neither a past expansion nor a confirmed one.",
+      "payload_sha256": "2ecab137d90fd8d9a1621590d81582a2c9e5177f0ee92ce7ca384c5550054b14"
+    },
+    {
+      "id": -1100105,
+      "class_level": "S3",
+      "subject": "English",
+      "topic": "Literature",
+      "indicator": "3.5.1.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=217"
+      ],
+      "skill": "Convert a play script into narrative prose.",
+      "difficulty": "Medium",
+      "rationale": "Translate a stage direction and a spoken question while keeping the order and speaker.",
+      "answer": "A",
+      "check": "Kweku enters after the letter is put away and asks the question. Fear, a different speaker and a reversed sequence each change the scene.",
+      "payload_sha256": "0024ac26ac03c9d9e65db0b9c9f77553d9ca4cee00bd0701f50fdd7689b1b626"
+    },
+    {
+      "id": -1100106,
+      "class_level": "S3",
+      "subject": "English",
+      "topic": "Oral English",
+      "indicator": "3.1.2.LI.2",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=171"
+      ],
+      "skill": "Build a critical follow-up question on a speaker’s opinion.",
+      "difficulty": "Hard",
+      "rationale": "Identify the gap between the group consulted and the group described, then target that gap with a question.",
+      "answer": "D",
+      "check": "Only asking about other residents checks the views of the omitted group. A larger count of players, their reasons or a second poll of them cannot establish town-wide support.",
+      "payload_sha256": "e554083340523723d57bf4dc12124c4bfe9417946a86d0721224f4116702b48e"
+    },
+    {
+      "id": -1100107,
+      "class_level": "S3",
+      "subject": "English",
+      "topic": "Writing",
+      "indicator": "3.4.3.LI.1",
+      "official_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=214"
+      ],
+      "skill": "Attribute information from print and online sources using author and year.",
+      "difficulty": "Medium",
+      "rationale": "Match two separate claims to the correct sources and publication years.",
+      "answer": "B",
+      "check": "The first source is Osei, 2022, fire. The second is Badu, 2024, rebuilding. All other choices exchange dates, subjects or both.",
+      "payload_sha256": "afc19b3d4fcba64f45b5df8e14ae3e43f7971eb7474eeccf8043b7a0d07a7119"
+    }
+  ]
+}

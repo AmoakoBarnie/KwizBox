@@ -8,7 +8,7 @@ import Mascot from '../components/Mascot.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
 import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
 import { buildOfflineResult, getOfflinePack, offlineMediaUrls } from '../offlinePractice.js'
-import { baseQuestionPoints, questionPoints, streakMultiplier } from '../quizRules.js'
+import { baseQuestionPoints, questionBadge, questionPoints, streakMultiplier } from '../quizRules.js'
 
 const sessionSeen = new Set()
 const terminalQuizStatuses = new Set([400, 401, 403, 404, 409, 410, 422])
@@ -557,7 +557,7 @@ export default function Quiz() {
         key={q.id}
         className="question-card"
       >
-          <span className="badge">{q.subject} · {q.difficulty}{q.topic ? ` · ${q.topic}` : ''}{q.sub_topic && q.sub_topic !== 'General' && q.sub_topic !== q.topic ? ` › ${q.sub_topic}` : ''}</span>
+          <span className="badge">{questionBadge(q, reveal)}</span>
           {q.image_url && (
             <div className="q-image-wrap">
               <img className="q-image" src={offline ? (offlineMedia[q.id] || mediaUrl(q.image_url)) : mediaUrl(q.image_url)} alt="Question diagram" />

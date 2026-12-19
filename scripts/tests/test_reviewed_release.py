@@ -21,7 +21,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
-        self.assertEqual(len(QUESTIONS), 2392)
+        self.assertEqual(len(QUESTIONS), 2500)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 59)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertTrue(all(count >= 12 for count in pairs.values()))
@@ -220,7 +220,9 @@ class ReviewedReleaseTests(unittest.TestCase):
         )
 
     def test_approved_authored_batches_and_daily_dates(self):
-        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics')]
+        authored = [q for q in QUESTIONS if q.get("authored_batch", "").startswith(
+            ("2026-12-17-", "2026-12-18-")
+        )]
         self.assertEqual(Counter(q["class_level"] for q in authored), {'B4': 5, 'B5': 5, 'B6': 5, 'B7': 5, 'B8': 5, 'B9': 5, 'S1': 7, 'S2': 5, 'S3': 6})
         self.assertEqual(Counter(q["authored_batch"] for q in authored), {'2026-12-17-nine-classes': 27, '2026-12-18-b7-reasoning': 2, '2026-12-18-b9-reasoning': 2, '2026-12-18-computing': 3, '2026-12-18-french': 1, '2026-12-18-maths-skills': 2, '2026-12-18-primary-maths': 3, '2026-12-18-shs1-depth': 3, '2026-12-18-shs1-french': 1, '2026-12-18-shs2-core': 2, '2026-12-18-shs3-core': 2})
         self.assertEqual({q["id"] for q in authored}, set(range(-1000047, -999999)))
@@ -246,3 +248,56 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertTrue(all((q["class_level"], q["subject"]) == ("S1", "Economics") for q in added))
         dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
         self.assertTrue(all(dates[str(q["id"])] == 20261220 for q in added))
+
+    def test_nine_class_practice_evidence_and_distribution(self):
+        batch = "2026-12-19-nine-class-practice"
+        path = SRC.parents[1] / "docs/05-testing/KWIZBOX_NINE_CLASS_PRACTICE_EVIDENCE.json"
+        evidence = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(evidence["authored_batch"], batch)
+        self.assertEqual(evidence["candidate_count"], 108)
+        rows = [q for q in QUESTIONS if q.get("authored_batch") == batch]
+        self.assertEqual([q["id"] for q in rows], list(range(-1100000, -1100108, -1)))
+        dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
+        self.assertGreaterEqual(evidence["earliest_daily_date"], 20261220)
+        for grade in CLASSES:
+            group = [q for q in rows if q["class_level"] == grade]
+            subjects = ({"Mathematics": 4, "Science": 4, "Computing": 4}
+                        if grade.startswith("B") else {"Mathematics": 6, "English": 6})
+            self.assertEqual(Counter(q["subject"] for q in group), subjects)
+            self.assertEqual(Counter(q["difficulty"] for q in group), {"Easy": 3, "Medium": 6, "Hard": 3})
+            self.assertEqual(Counter(q["answer_index"] for q in group), dict.fromkeys(range(4), 3))
+        for q, record in zip(rows, evidence["items"], strict=True):
+            with self.subTest(question_id=q["id"]):
+                for field in ("id", "class_level", "subject", "topic", "difficulty"):
+                    self.assertEqual(record[field], q[field])
+                for field in ("skill", "rationale", "check", "indicator", "official_sources"):
+                    self.assertTrue(record[field])
+                grade = q["class_level"]
+                prefix = grade if grade.startswith("B") else grade[1:]
+                self.assertTrue(record["indicator"].startswith(prefix + "."))
+                for url in record["official_sources"]:
+                    self.assertRegex(url, r"^https://(nacca\.gov\.gh|curriculumresources\.edu\.gh)/.+\.pdf#page=[1-9]\d*$")
+                self.assertEqual(record["answer"], "ABCD"[q["answer_index"]])
+                payload = json.dumps(q, ensure_ascii=False, sort_keys=True).encode("utf-8")
+                self.assertEqual(record["payload_sha256"], hashlib.sha256(payload).hexdigest())
+                self.assertEqual(dates[str(q["id"])], evidence["earliest_daily_date"])
+
+    def test_nine_class_practice_requires_explicit_install(self):
+        batch = "2026-12-19-nine-class-practice"
+        expected = {q["id"]: q for q in QUESTIONS if q.get("authored_batch") == batch}
+        db = self.db
+        db.execute("DROP TABLE questions")
+        db.executescript((SRC.parent / "migrations/0001_initial_sqlite_schema.sql").read_text())
+        sql = (SRC / "install_reviewed_authored.sql").read_text()
+        self.assertEqual(db.execute("SELECT count(*) FROM learner_questions").fetchone()[0], 0)
+        self.assertEqual(db.execute(sql, (RELEASE, batch)).rowcount, len(expected))
+        self.assertEqual(db.execute(sql, (RELEASE, batch)).rowcount, 0)
+        visible = {row["id"]: row for row in db.execute("SELECT * FROM learner_questions")}
+        self.assertEqual(visible.keys(), expected.keys())
+        for key, q in expected.items():
+            for field, value in q.items():
+                if field not in {"review", "authored_batch"}:
+                    self.assertEqual(visible[key][field], value, (key, field))
+        db.execute("UPDATE questions SET is_active = 0 WHERE id = -1100000")
+        self.assertEqual(db.execute(sql, (RELEASE, batch)).rowcount, 0)
+        self.assertIsNone(db.execute("SELECT * FROM learner_questions WHERE id = -1100000").fetchone())

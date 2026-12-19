@@ -1,6 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { baseQuestionPoints, questionPoints, resolveCurriculumSelection } from '../src/quizRules.js'
+import { baseQuestionPoints, questionBadge, questionPoints, resolveCurriculumSelection } from '../src/quizRules.js'
+
+test('quiz badges withhold answer clues until feedback, including on incorrect answers', () => {
+  const q = { subject: 'Science', difficulty: 'Easy', topic: 'Water cycle', sub_topic: 'Evaporation of water' }
+  assert.equal(questionBadge(q, null), 'Science · Easy')
+  for (const is_correct of [true, false]) {
+    assert.equal(questionBadge(q, { is_correct }), 'Science · Easy · Water cycle › Evaporation of water')
+  }
+  for (const sub_topic of [null, 'General', q.topic]) {
+    assert.equal(questionBadge({ ...q, sub_topic }, { is_correct: true }), 'Science · Easy · Water cycle')
+  }
+})
 
 const vectors = [
   [
