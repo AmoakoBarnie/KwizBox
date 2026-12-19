@@ -1,0 +1,635 @@
+{
+  "review": "Editorial NaCCA curriculum alignment, not formal approval",
+  "original_upload_count": 72,
+  "approved": 69,
+  "held": [
+    3,
+    14,
+    28
+  ],
+  "base_count": 2646,
+  "earliest_daily_date": 20261220,
+  "items": [
+    {
+      "id": -1100256,
+      "upload_item": 1,
+      "indicator": "1.1.3.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=35",
+      "disposition": "pass",
+      "review_reason": "Agricultural Science Year 1, p.35, 1.1.3.CS.2. Correct depth and interval isolate the count per drop, controlled by the seed metering unit; distinct from tractor role and maize shelling.",
+      "payload_sha256": "90093753727b6b2d28940e9259d79cebd48847f97f5550ee26fba087a91964db"
+    },
+    {
+      "id": -1100257,
+      "upload_item": 2,
+      "indicator": "1.2.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=34",
+      "disposition": "fix",
+      "review_reason": "S1 Government p34 directly teaches categories of constitutions. Both original descriptors are correct, but remove the codified inference already tested by live 36948020. Comparing procedures tests flexibility only; unlike archive S3 36944531 this involves no recall of the Ghanaian amendment rules. Medium for comparing two procedures.",
+      "payload_sha256": "858e7b6a60e1093b9faa4826a2b323f14f3b29954f0431cebf2f9e8de2f10b70"
+    },
+    {
+      "id": -1100258,
+      "upload_item": 4,
+      "indicator": "1.2.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=46",
+      "disposition": "pass",
+      "review_reason": "S1 Geography p46 explicitly interprets contours. The complete 20 m intervals and summit-between-levels statement make the bound 340 < h < 360; only 357 qualifies. Medium. Live 36947942–43 and 36947950 distinguish equal heights, slope spacing and stream direction, not a missing next contour bound.",
+      "payload_sha256": "6b5dc77197556922ab9767629df608fb40f53ff4e1b99a5ea0588578bd13c93a"
+    },
+    {
+      "id": -1100259,
+      "upload_item": 5,
+      "indicator": "1.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=32",
+      "disposition": "pass",
+      "review_reason": "Biology Year 1, p.32, 1.1.1.CS.4. An iris diaphragm changes the aperture and light cone; nosepiece, eyepiece and focus cannot. Live microscope slide-safety item tests a different concept.",
+      "payload_sha256": "173f726c4a7a0f3fb85a722304aa870548585bd03ea44fbaf218be36320b25fe"
+    },
+    {
+      "id": -1100260,
+      "upload_item": 6,
+      "indicator": "1.2.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=33",
+      "disposition": "fix",
+      "review_reason": "RME SHS 1 LI.2 explicitly studies remedies for human-caused environmental harm. Make the stewardship/noise remedy purpose explicit. Matched before/after home conditions alone supply both a baseline and locally relevant outcome; Main -1100108 and upload 6 assess diagnosis and selecting a water remedy, not evaluating one.",
+      "payload_sha256": "46c49e700599b1c9c708cf008bcee1b012ae22724de13f9e1949b5a75aec1d2b"
+    },
+    {
+      "id": -1100261,
+      "upload_item": 7,
+      "indicator": "2.3.2.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=51",
+      "disposition": "pass",
+      "review_reason": "SHS 2 LI.2 analyses Ghanaian, Western and universal character-value relationships. These explicitly described schools illustrate different practices with the same respect value. Original #36948228 asks for a single respectful act in SHS 1; approved S2 #36948255 asks how shared values build belonging rather than mapping customs to a common value; upload 780 asks why to compare.",
+      "payload_sha256": "1637ce57ea48a008136fe167230a431bdb2fe01d60772a2632d1df8895840ab9"
+    },
+    {
+      "id": -1100262,
+      "upload_item": 8,
+      "indicator": "2.3.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=392",
+      "disposition": "fix",
+      "review_reason": "Width 2; right-hand heights (3,5) give 16 vs the exact trapezium area (4(1+5)/2=12). Right rectangles overestimate an increasing function. Indicator and follow-on exemplars on PDF pp392–394 explicitly cover rectangle sums and comparison to actual area. Medium: given partition and tabulated heights, two routine calculations plus recognising increasing shape; no derivation or complex modelling. Nearest S3 Elective #36944294 uses exact integration.",
+      "payload_sha256": "24b7c49bd1dd0512dd27390b933c70a8f27ad1889eb0e6b636eeb1f8b0c9628b"
+    },
+    {
+      "id": -1100263,
+      "upload_item": 9,
+      "indicator": "3.1.2.LI.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=104",
+      "disposition": "pass",
+      "review_reason": "Independently get 0.64 g (same 0.020 mol of electrons, half as many moles of copper); the 3.1.2.LI.4 electrolytic-cell exemplar covers quantitative comparisons. Distinct from live #36944862, which asks proportionality for one substance.",
+      "payload_sha256": "7d5b8c0c6dae432dfdcd542d484167a57f8c2be6a18530654098f70a0a6ec98c"
+    },
+    {
+      "id": -1100264,
+      "upload_item": 10,
+      "indicator": "3.3.3.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=64",
+      "disposition": "pass",
+      "review_reason": "SHS 3 LI.2 concerns honouring people who exemplify Ghanaian virtues; the source includes selflessness. Only refusing a paid offer sacrifices potential income to preserve public access. Existing #36948283 asks how to select a service nominee; 780 #729–730 ask why or how to honour someone, not criterion-to-evidence matching.",
+      "payload_sha256": "95a513c69b14f70f9b2a7a10e75e158a62f1e5cc2c29ba73181e8ee980146395"
+    },
+    {
+      "id": -1100265,
+      "upload_item": 11,
+      "indicator": "2.2.1.LI.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=65",
+      "disposition": "pass",
+      "review_reason": "Agricultural Science Year 2, p.65. Threshing has already occurred; using wind to divide loose chaff and grain identifies winnowing rather than shelling or grading. Distinct from the live sheller-function item.",
+      "payload_sha256": "f62aa94e30404a887f4e5bc51e6aa1188fa445b6f27b0ad82205ed31311d8401"
+    },
+    {
+      "id": -1100266,
+      "upload_item": 12,
+      "indicator": "3.3.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=95",
+      "disposition": "pass",
+      "review_reason": "Agricultural Science Year 3, p.95, 3.3.1.CS.2 (rural credit, not the repeated code under CS.1). Only option D requires at most GH₵100 before the 30 June receipt; GH₵100 + GH₵900 − GH₵80 = GH₵920 remains before the GH₵870 instalment. Applied cash timing differs from the live remaining-loan-balance calculation.",
+      "payload_sha256": "c75ba3e4bc9ecd629f4c0d001fb29cfb58a05608b6898fd024cfe19d1d2484e3"
+    },
+    {
+      "id": -1100267,
+      "upload_item": 13,
+      "indicator": "3.3.2.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=109",
+      "disposition": "pass",
+      "review_reason": "Biology Year 3, p.109, 3.3.2.LI.2 interdependence. Nectar already supplies the bee benefit; viable seeds in matched flowers are evidence of the plant benefit, unlike duration or nectar amounts. Benign plant ecology, not an operational intervention.",
+      "payload_sha256": "fc331b221ffa6938a6dd6ec8388502f4b136e514e39cb7d5aca709930d3799e1"
+    },
+    {
+      "id": -1100268,
+      "upload_item": 15,
+      "indicator": "1.2.2.L1.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf#page=54",
+      "disposition": "fix",
+      "review_reason": "Exact Year 1 agricultural written comprehension. Resolves the omitted noun and a schedule; existing harvest-outcome item is not this task. Original « garde les jaunes » could mean pick and store them today. State that those tomatoes stay on the plant until tomorrow.",
+      "payload_sha256": "0e65128b75c6bdaec5ba1caba77d7e3a03b423291e9c4f23e9dde97f8aa4df2d"
+    },
+    {
+      "id": -1100269,
+      "upload_item": 16,
+      "indicator": "2.1.1.LI.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=65",
+      "disposition": "fix",
+      "review_reason": "The unique textbook estimate is −184 kJ; 2.1.1.LI.4 covers estimating from bond energies. Applying the given energies to one standard bond-accounting method is Medium rather than Hard.",
+      "payload_sha256": "91641f13f365cccbd7f6c597d46d320c2c32ac3c20815342c7b9241add5d0abe"
+    },
+    {
+      "id": -1100270,
+      "upload_item": 17,
+      "indicator": "3.2.1.L1.11",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=497",
+      "disposition": "pass",
+      "review_reason": "Intersections solve (x−3)²=k+4, yielding 0, 1 or 2 according as k<−4, k=−4, or k>−4. Hard combines algebra and the criterion for one intersection. Official PDF literally prints L1, not LI, and explicitly finds line–parabola intersections. #36944947 finds enclosed area with fixed curves; #−1000048 uses focus and directrix, not an unknown intercept.",
+      "payload_sha256": "f477e9226892f5ecf145abd8d4bdf2618af36a8845c4497dbd8c58ae6e172814"
+    },
+    {
+      "id": -1100271,
+      "upload_item": 18,
+      "indicator": "3.4.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=99",
+      "disposition": "fix",
+      "review_reason": "S3 Social Studies p99 calls for examining resistance to neo-colonialism including economic sovereignty. Make external leverage on an independent exporting country explicit, and ensure the independent review can reverse a grade rather than merely hearing an appeal. Distinct from live 36944767 and prior upload 780 #736, which identify/define the phenomenon. Medium.",
+      "payload_sha256": "601f0b49932d6b1d1ad9ae22992b04b3009419340c7778a8e6912da3f537bd7a"
+    },
+    {
+      "id": -1100272,
+      "upload_item": 19,
+      "indicator": "2.1.1.LI.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/ICT-Curriculum.pdf#page=51",
+      "disposition": "fix",
+      "review_reason": "Exact SHS 2 ICT filtering indicator. Only R and S satisfy both conditions; P fails strict >9 and Q is Blue. This is applying two filters with a boundary, not the live #36945039 single-category command recognition. Reuse the existing Spreadsheet Software topic and state the key in feedback. Medium.",
+      "payload_sha256": "6e7032aa82336a7ae2993781f51d7ff8c10cf7c002f4244e01fb7ade3e796ec7"
+    },
+    {
+      "id": -1100273,
+      "upload_item": 20,
+      "indicator": "3.3.1.LI2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=75",
+      "disposition": "fix",
+      "review_reason": "S3 Government p75 explicitly addresses how youth and other groups are represented in Ghana’s foreign policy toward ECOWAS. Applying the given procedural rule gives one answer; this is Easy because the relevant granting of the right is in the options, no actual ECOWAS-rule claim. Live 36944898 is an ECOWAS trade objective rather than representation.",
+      "payload_sha256": "48e8bc20b6ac6682e5c3391d999120b4975a1b14aa0dcfe0fd57dac9e9d140e3"
+    },
+    {
+      "id": -1100274,
+      "upload_item": 21,
+      "indicator": "3.1.1.LI.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/ICT-Curriculum.pdf#page=72",
+      "disposition": "fix",
+      "review_reason": "Exact SHS 3 ICT desktop-publishing strand and the basic manipulation of pictures/text boxes covered by this indicator. Bring to Front changes stacking order without changing dimensions or position, whereas grouping, locking and centre alignment do not solve the requested problem. This is distinct from identifying a text box in live #36944256. Name the app for the command and preserve Desktop Publishing as the existing topic. Medium.",
+      "payload_sha256": "9e92070bef230217b5dc2a163c56413d26694169fc3d5b9a18f1f1502d6197ea"
+    },
+    {
+      "id": -1100275,
+      "upload_item": 22,
+      "indicator": "1.6.3.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=48",
+      "disposition": "pass",
+      "review_reason": "S1 Social Studies p48 explicitly includes consumer protection through information transparency. One production run is identified by the batch code, not the price, name or volume; Easy. Live 36944738 applies complaint evidence rather than identifying a product from a recalled run.",
+      "payload_sha256": "005a076218432bcde0ddb5cf3dafa52b245ad11736ee1b02b0ab0b9a20ae736a"
+    },
+    {
+      "id": -1100276,
+      "upload_item": 23,
+      "indicator": "1.1.1.LI.6",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=31",
+      "disposition": "pass",
+      "review_reason": "The uniquely supported model concentrates positive charge in a small centre; both observations are explained. The exact historical experiment is in 1.1.1.LI.6; conceptual inference only, no experimental instructions.",
+      "payload_sha256": "4388a1571704f620795aef8f701a668e027aa542035a3b60dc1d128b98447e25"
+    },
+    {
+      "id": -1100277,
+      "upload_item": 24,
+      "indicator": "1.1.1.LI.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/ICT-Curriculum.pdf#page=29",
+      "disposition": "fix",
+      "review_reason": "Exact SHS 1 ICT indicator covers renumbering lists. Continuing the prior automatic list gives 5, distinct from choosing a numbered list for new steps in live #36944627. Name Microsoft Word for the command label. Reuse Word Processing taxonomy. Easy.",
+      "payload_sha256": "8f02b52d155544ea227dbf61efe15c4bd8f93a4edf911c42e9a09f77f5f5dceb"
+    },
+    {
+      "id": -1100278,
+      "upload_item": 25,
+      "indicator": "3.2.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=102",
+      "disposition": "fix",
+      "review_reason": "S3 Economics p102 asks about different firm objectives. Revenues rank Q highest and profits are P 360, Q 300, R 400; only Q/R. Direct arithmetic under two given objectives warrants Medium rather than Hard. Live 36945150 interprets zero economic profit, not ranking distinct objectives.",
+      "payload_sha256": "f5e8a41f5abbd479f2c842c4558a0ffb4cb6ba5653eff8cb63be5227c872abd4"
+    },
+    {
+      "id": -1100279,
+      "upload_item": 26,
+      "indicator": "2.6.2.LI.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=82",
+      "disposition": "fix",
+      "review_reason": "S2 Social Studies p82 directly assesses sustaining a business despite operational challenges. A genuinely independent second supplier is the only option that removes a single supply dependency; unlike live 36944746 this is physical continuity rather than cash-flow timing. Medium. Explanation should not assume each supplier manufactures its own boxes.",
+      "payload_sha256": "851d55950af4b36f8d92f300ab7fcafdac5557d13d850a291abdbb0e36f09d5e"
+    },
+    {
+      "id": -1100280,
+      "upload_item": 27,
+      "indicator": "3.2.1.LI.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=107",
+      "disposition": "fix",
+      "review_reason": "S3 Geography p107 explicitly includes determining intervisibility. Midpoint sight line = 210 m; ridge 215 m blocks by 5 m. Archive 36947951 only defines intervisibility and is an S1 original. Two routine numerical steps with geometry and assumptions given justify Medium, not Hard.",
+      "payload_sha256": "269874386741b0ad0665972cdcafc3a30bb351a08874ba10e9671752a190b789"
+    },
+    {
+      "id": -1100281,
+      "upload_item": 29,
+      "indicator": "2.2.1.LI.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=78",
+      "disposition": "pass",
+      "review_reason": "S2 Geography p78 explicitly asks learners to calculate vertical exaggeration of a relief profile. Convert 2 km to 2,000 m; 2,000/100 = 20. Medium for unit conversion plus correctly oriented ratio. Archive 36947932 tests slope/gradient rather than horizontal-to-vertical scale ratio.",
+      "payload_sha256": "021c69d7f435ae8757d02e302a47d37f3b1e9baaad7065d96281042c1e120070"
+    },
+    {
+      "id": -1100282,
+      "upload_item": 30,
+      "indicator": "3.3.2.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=201",
+      "disposition": "pass",
+      "review_reason": "Both senses are uniquely represented in order: reduce the volume, reject an offer. Contrasts meanings of one multi-word verb rather than explaining a different verb in one setting; Medium fits two readings.",
+      "payload_sha256": "6b6418056f9e8d863f6d76a094c4509142d24d7a02d571790d42cb3431f197ac"
+    },
+    {
+      "id": -1100283,
+      "upload_item": 31,
+      "indicator": "3.1.2.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=305",
+      "disposition": "pass",
+      "review_reason": "No fan implies not Q by modus tollens; exclusive choice forces P; P implies bell. Only C. Hard: three linked inferences, with backward and forward implication. Core Year 3 indicator establishes valid conclusions (truth-table/argument work). #36945156 eliminates an explicitly closed inclusive alternative in one step; #36945017 forms a logical negation.",
+      "payload_sha256": "8bfc1975af9a44b993205190422d72879901ea88a8f57c0bc8e3e20238c51b63"
+    },
+    {
+      "id": -1100284,
+      "upload_item": 32,
+      "indicator": "2.1.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=173",
+      "disposition": "pass",
+      "review_reason": "Orbit from position 1 under +4 mod 12 is precisely {1,5,9}; 7 is outside it. Medium: model the cycle and verify wraparound. #−1000144 checks a single congruence, #36944573 a single shifted clock position; neither identifies an unreachable residue in a generated cycle.",
+      "payload_sha256": "ab71a4a12c87279ca2bf25b87e7d079d0b7e5691cb9606d263eb469061ae850f"
+    },
+    {
+      "id": -1100285,
+      "upload_item": 33,
+      "indicator": "2.3.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=122",
+      "disposition": "pass",
+      "review_reason": "The parallel pair is 4 µF, and the remaining inverse series term is 1/12 µF⁻¹; unique 12 µF. 2.3.1.LI.2 exact; extends live #36944407 from a single forward series calculation to a mixed-network inverse problem.",
+      "payload_sha256": "9c9d68055a0af7952ba9e2c70e10c42d9f630bda36027d503ddf861fc3b9fb1d"
+    },
+    {
+      "id": -1100286,
+      "upload_item": 34,
+      "indicator": "2.2.1.LI.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=70",
+      "disposition": "pass",
+      "review_reason": "S2 Economics p70 explicitly relates average, total and marginal costs. Reconstruct both totals from averages, then take their difference for a single extra unit: 304.50 − 300.00 = GH₵4.50. Holds Hard as reverse inference and a deliberately misleading falling average (not subtraction of the averages). Live 36944521 starts with totals and seeks average cost; this works in the opposite direction for a different measure.",
+      "payload_sha256": "00364b6ccfcb487bf2d83b35cc03e58190f538e914f8b82c2f3dcbda8f48f667"
+    },
+    {
+      "id": -1100287,
+      "upload_item": 35,
+      "indicator": "3.1.1.LI.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=151",
+      "disposition": "pass",
+      "review_reason": "Static equilibrium gives 210 N on the left. 3.1.1.LI.4 explicitly asks for support reactions. Distinct from live #36944827's single-lever comparison; must select a pivot and include both weights.",
+      "payload_sha256": "91d24d56ce20d7e70c5b76c90dbfe43172023ffdd1fefad116cbc36a356d30b8"
+    },
+    {
+      "id": -1100288,
+      "upload_item": 36,
+      "indicator": "2.1.2.L1.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf#page=101",
+      "disposition": "fix",
+      "review_reason": "Exact Year 2 written opinion. Original asks which response respects a condition, but key predicts what Nadia will ask. Ask what the club should change; preserve the conditional inference, distinct from simple preference recognition.",
+      "payload_sha256": "09702125f87f91f1cbe606cce6f0b51bb31f89ea4280f06bba441389392e6d86"
+    },
+    {
+      "id": -1100289,
+      "upload_item": 37,
+      "indicator": "2.3.1.LI.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=131",
+      "disposition": "fix",
+      "review_reason": "Exact relative-clause indicator; placement and agent preservation are distinct from the live extra-information punctuation question. State in the premise who waved instead of only presupposing it.",
+      "payload_sha256": "89bf6ac006353b30c9f885c00f2ab4e223c56a9d50bee91133e489a7c3393899"
+    },
+    {
+      "id": -1100290,
+      "upload_item": 38,
+      "indicator": "3.2.2.L1.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf#page=181",
+      "disposition": "pass",
+      "review_reason": "Gastronomy reading; identify the final evaluation through a contrast and a pronoun reference, not a recipe quantity. Only accentuation fits. Medium.",
+      "payload_sha256": "f786d323e7aaa5dfc2f62129dddfe27161cdcc2c64e1fed641f1f7cc5dbcdbd3"
+    },
+    {
+      "id": -1100291,
+      "upload_item": 39,
+      "indicator": "B4.1.3.2.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/COMPUTING-B4-B6.pdf#page=25",
+      "disposition": "fix",
+      "review_reason": "The Basic 4 indicator explicitly covers sketching the area to survey. Boundaries prevent overlapping and unassigned areas; schedules, names and headings do not specify coverage. Different from live #572 selecting a checklist for observations. Use the existing Data Collection topic. Medium.",
+      "payload_sha256": "8101f02898059a4abc4030fb6224a64a443b9a8c7b1487dbc9333693711bd866"
+    },
+    {
+      "id": -1100292,
+      "upload_item": 40,
+      "indicator": "1.1.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=30",
+      "disposition": "fix",
+      "review_reason": "Unique dimensions M L² T⁻²; 1.1.1.LI.2 explicitly includes energy. Since the formula and force dimensions are supplied, multiplying by one L is Easy.",
+      "payload_sha256": "9caacce49dbbfc43f364f4897a8d8fd221f741b9496e272d23e68f5a4795dbf7"
+    },
+    {
+      "id": -1100293,
+      "upload_item": 41,
+      "indicator": "B4.2.1.2.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=27",
+      "disposition": "pass",
+      "review_reason": "Basic 4 Science p.27 day/night objects; the shared set is uniquely supported by both observations. The live night-sky prompt is a single recognition task, unlike comparing records from day and night.",
+      "payload_sha256": "883ecb3d55354408a66e0efed4cb351a48ff778a52846bb95b02718018679a34"
+    },
+    {
+      "id": -1100294,
+      "upload_item": 42,
+      "indicator": "B5.6.5.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/COMPUTING-B4-B6.pdf#page=44",
+      "disposition": "pass",
+      "review_reason": "The B5 forms exemplar expressly names drop-down boxes. A drop-down list is the only offered control that selects a predefined class without typing. A file picker is not a class selector. Different from the live B6 file-attachment action. Easy.",
+      "payload_sha256": "7c2fdf7b6523cbd81428d8e175eea542b9c11d9fbfa5baf7983305a529f87c0a"
+    },
+    {
+      "id": -1100295,
+      "upload_item": 43,
+      "indicator": "B7.2.3.3.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=44",
+      "disposition": "fix",
+      "review_reason": "The B7 spreadsheet formula indicator fits tracing formulas after an input changes. With A2=10 and B2=5, options give 13, 15, 17 and 11; uniquely A. This diagnoses use of a fixed number rather than building the direct product in live B6 #457. Use existing Spreadsheet Software topic. Medium.",
+      "payload_sha256": "c761ba2003f4e1d105071d86826d20b040b22176edfec49cd8d16f2c8bac054b"
+    },
+    {
+      "id": -1100296,
+      "upload_item": 44,
+      "indicator": "B5.3.3.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=46",
+      "disposition": "pass",
+      "review_reason": "Basic 5 Science p.46 animal adaptations to habitat. Webbing increases the surface used to push water back, whose reaction drives the duck forward. Distinct from plant adaptation identification and habitat classification.",
+      "payload_sha256": "53b06342d8d1d437286857225c003834fd5c2609f7cb45fd97734550bb5d51d4"
+    },
+    {
+      "id": -1100297,
+      "upload_item": 45,
+      "indicator": "B6.6.4.1.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/COMPUTING-B4-B6.pdf#page=67",
+      "disposition": "fix",
+      "review_reason": "The exact B6 indicator is deleting favourite links. With indistinguishable titles, opening each bookmarked page verifies which single bookmark to remove. Clearing history does not ordinarily remove bookmarks, while deleting the folder removes both. Distinct from sorting bookmark folders in live #-1000008, and from the archived B4 definition #36380407. Use existing Web Browsers topic. Medium.",
+      "payload_sha256": "9850c80579be9b92e635b396a9b68cc338484dea0dc9df6486c9e963c95d26f2"
+    },
+    {
+      "id": -1100298,
+      "upload_item": 46,
+      "indicator": "B8.4.2.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=66",
+      "disposition": "fix",
+      "review_reason": "B8 explicitly applies variables and assignment statements. Independent trace gives A=(7,7), B=(2,7), C=(2,2), D=(7,2); only D swaps X and Y. Live B9 #30202088 diagnoses overwriting one value rather than tracing and selecting a three-assignment exchange. Use the existing Algorithms topic. Hard relative to B8.",
+      "payload_sha256": "c171ec875f81580ca65bc3583cffb33c071003d3017681b01eb550990d534f9d"
+    },
+    {
+      "id": -1100299,
+      "upload_item": 47,
+      "indicator": "B9.2.4.1.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=78",
+      "disposition": "fix",
+      "review_reason": "B9 indicator explicitly covers pivot tables. Count shows 3 records; Sum gives 18 boxes, and changing arrangement or filtering cannot change the summary operation. Distinct from live #200 selecting a pivot table to group and count rows. Preserve existing Spreadsheet Software topic, and say the source counts are numeric so Excel can sum them. Medium.",
+      "payload_sha256": "4af3c8e9974cd80d98b05c626b3fcb45e2e5c9c251af26e4524c2740903ec893"
+    },
+    {
+      "id": -1100300,
+      "upload_item": 48,
+      "indicator": "B9.4.4.1.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=149",
+      "disposition": "pass",
+      "review_reason": "Basic 9 Science p.149 Newton’s third law application. Equal opposite forces act on different bodies and do not cancel on the skater. Different reasoning from live #184 (identify the partner force).",
+      "payload_sha256": "bcf7833ff39c35609ba168e1c09ecf10d0714982eb6c6e7df8c6fa6ee7bb58a3"
+    },
+    {
+      "id": -1100301,
+      "upload_item": 49,
+      "indicator": "B6.4.1.2.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=62",
+      "disposition": "pass",
+      "review_reason": "Basic 6 Science p.62 temperature with a thermometer. Repeated stable readings support 28 °C, unlike choosing suitable ranges or reading marks off an instrument.",
+      "payload_sha256": "36777a3114e4cbe88ad76460381ee3f55feab2d3be303fa27fe571fed9abd67a"
+    },
+    {
+      "id": -1100302,
+      "upload_item": 50,
+      "indicator": "1.5.1.LI.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=97",
+      "disposition": "pass",
+      "review_reason": "Accurately compares when the reader learns a fact and how that affects uncertainty. Distinct from reconstructing chronological order or predicting from a clue. Medium.",
+      "payload_sha256": "01399b4cf36de8b3a5932687ebcb6966cec426ea555b309d9b529217ff7510ad"
+    },
+    {
+      "id": -1100303,
+      "upload_item": 51,
+      "indicator": "B8.5.1.1.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=114",
+      "disposition": "fix",
+      "review_reason": "Basic 8 Science p.114 application of waste management. The records support kilograms accepted by the recycler, not proof that every accepted sheet was processed. Fix preserves the comparison: 34 kg versus 36 kg, down 2 kg.",
+      "payload_sha256": "12c35d72aea4999dbb6cf868bb0ef3bbb9a7a3271d9b17fc70c8864f79fa5af7"
+    },
+    {
+      "id": -1100304,
+      "upload_item": 52,
+      "indicator": "B9.4.2.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=249",
+      "disposition": "fix",
+      "review_reason": "Conditional chances 3/5 after heads and 1/5 after tails show dependence; after a fair toss the marginal chance is 2/5. Medium: compare branches, not simply count cards or evaluate a path product. Same Year 9 dependent-experiment concept as PDF p249. #−1000017 finds a marginal probability of the later draw and #36949003 multiplies along a branch; neither identifies dependence by comparing conditionals.",
+      "payload_sha256": "ab6322bbe717a381dd0e9ade566013bbfbfcb06be9223d3d5e153852369067d0"
+    },
+    {
+      "id": -1100305,
+      "upload_item": 53,
+      "indicator": "B8.3.1.2.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=157",
+      "disposition": "fix",
+      "review_reason": "The equality 5+3=8 makes the circles externally tangent at one point on segment AB; the proposed third vertex is collinear. Medium: use radii and center separation to diagnose the limit case, not execute a rote construction. Same Grade 8 construction under given conditions. #108 uses equal arcs to produce a perpendicular bisector; it asks for neither construction feasibility nor degeneracy.",
+      "payload_sha256": "7096a820e79f47dbfde158e819abb7559a0c8e3645ecafbfd0c46d0f051d979f"
+    },
+    {
+      "id": -1100306,
+      "upload_item": 54,
+      "indicator": "B6.3.1.1.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=163",
+      "disposition": "pass",
+      "review_reason": "Four squares in the row wrap into a band; Q’s side neighbours are P and R, and the attached faces T and U share its other edges. Only S is opposite Q. Medium: reason in 3-D from a verbal net. Basic 6 PDF includes a square-prism net with equal side and height (cube). #−1000084 instead reconstructs missing face dimensions by counting rectangular faces.",
+      "payload_sha256": "586a462c13ed3f070de23e9f89158b54c3fba09891d182b345ecd455d84915a7"
+    },
+    {
+      "id": -1100307,
+      "upload_item": 55,
+      "indicator": "B5.1.4.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=94",
+      "disposition": "pass",
+      "review_reason": "2/10+0/100+14/1000=214/1000=0.214. Medium: exchange a full group across the place-value columns rather than reading an ordinary digit string. Basic 5 official indicator covers concrete and symbolic thousandths. #36948852 compares decimal lengths; workbook conversions in B5 do not regroup excess counters.",
+      "payload_sha256": "098171f18ed5a07f7ce04954a617450c509f2d99db0e8b85a0044f3d2e2c3d00"
+    },
+    {
+      "id": -1100308,
+      "upload_item": 56,
+      "indicator": "B7.3.1.1.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=54",
+      "disposition": "pass",
+      "review_reason": "Basic 7 Science p.54 food movement in digestion. Peristaltic muscle contraction pushes the swallowed food rather than gravity alone. Different from live #478 asking the name of the food tube.",
+      "payload_sha256": "71a03a86cd11c8e2b6aa7f9ea9e10ef9d0cd40864923927af9130d6fac605600"
+    },
+    {
+      "id": -1100309,
+      "upload_item": 57,
+      "indicator": "B4.3.3.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=64",
+      "disposition": "pass",
+      "review_reason": "Forward east then north becomes south then west on the return along the same path. Medium: reverse order and invert both cardinal directions. NaCCA B4 PDF p64 covers cardinal movement. #−1000083 finds a single diagonal direction from offsets in B6.",
+      "payload_sha256": "09576a19f3b2e9c5c93c75afcd0ec568d9a0f6623bb532d474736f5930846e10"
+    },
+    {
+      "id": -1100310,
+      "upload_item": 58,
+      "indicator": "B7.4.1.2.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=114",
+      "disposition": "fix",
+      "review_reason": "Adding 6, 8, 10 or 9 gives medians 6.5, 7.5, 8.5 or 8 respectively, unique D. Hard: inverse rank reasoning across odd to even sample size, not merely calculating a median. #112 and #312 compute medians on fixed odd samples; #175 is forward evaluation of a frequency table in B9.",
+      "payload_sha256": "a93ccef31ca360b76b77df9d9f1718935aa66f36a4abcccf5cf9fa6239a4e845"
+    },
+    {
+      "id": -1100311,
+      "upload_item": 59,
+      "indicator": "1.4.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=136",
+      "disposition": "pass",
+      "review_reason": "On the nonnegative integers, only option C partitions the domain into 0–9, 10–19 and all values ≥20. A omits 20; B duplicates 20; D omits zero. Medium: validate coverage and boundary overlap in questionnaire choices. Core S1 validates quantitative collection methods; #−1000011 asks which question elicits a quantity; #36944329 identifies an ordinal variable, not bin design.",
+      "payload_sha256": "64e1828725cc514f9e61a551ebc2bd1fb1ffdddc1f5438142a61d4e1ef7d2f09"
+    },
+    {
+      "id": -1100312,
+      "upload_item": 60,
+      "indicator": "B5.2.6.4.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=122",
+      "disposition": "pass",
+      "review_reason": "Specific Basic 5 clipping exemplar. Lab is truncation, not initials, affix or compounding. No clipped-word duplicate found in the archive, current canon or Basic 4 English queue; Easy.",
+      "payload_sha256": "1c499aeac2c17a259a8727cf0ecdfe57ba06d6b78399b7313f499abcfd9a82aa"
+    },
+    {
+      "id": -1100313,
+      "upload_item": 61,
+      "indicator": "B5.1.2.2.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf#page=57",
+      "disposition": "pass",
+      "review_reason": "Both location and occupation must be given, matching the exact Basic 5 exemplar. The existing politeness prompt does not check two requested personal details. Medium.",
+      "payload_sha256": "e3e925963a3ad04bc8025c094fc8194ad453023a36a7958459980f6ed75d11c2"
+    },
+    {
+      "id": -1100314,
+      "upload_item": 62,
+      "indicator": "B7.1.6.1.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=51",
+      "disposition": "pass",
+      "review_reason": "Exact cited Ministry PDF p51 prints B7.1.6.1.3. Key uniquely follows two kinship links. Different from extracting two people’s roles in an invitation (and from naming oneself or a friend). Medium.",
+      "payload_sha256": "5cb07d8e6dad06f88edb6add47d87c0f105a9b8040402ef3257dab8d4e4f4cd3"
+    },
+    {
+      "id": -1100315,
+      "upload_item": 63,
+      "indicator": "B4.3.2.1.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=61",
+      "disposition": "pass",
+      "review_reason": "Official demonstratives indicator. Distance plus plural number uniquely select those. No demonstrative-use duplicate in the twelve-item queued B4 English set; article/determiner identification is distinct. Medium.",
+      "payload_sha256": "bbbf05a8d857d6ebc8a52b38ae369111a2c25d151f42262fdb783144c30243e9"
+    },
+    {
+      "id": -1100316,
+      "upload_item": 64,
+      "indicator": "B4.1.3.2.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf#page=26",
+      "disposition": "fix",
+      "review_reason": "The name introduction is distinct from live nationality-question recognition. State nom de famille explicitly in each option to make the intended pair of name fields clear and do not imply possessive form depends on the possessor’s gender.",
+      "payload_sha256": "4235969328f546886629ecc701d4cfc5b72e330d35e7396d19761d77ecf8bc95"
+    },
+    {
+      "id": -1100317,
+      "upload_item": 65,
+      "indicator": "B8.3.2.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=90",
+      "disposition": "pass",
+      "review_reason": "B8 punctuation indicator explicitly includes colons. The lead-in is a complete clause; the colon uniquely leads into the list as written. No list-colon duplicate found; Easy.",
+      "payload_sha256": "8effecbbe56c5b3f8f19452f75f84318cf1e9bc53f914f22f95f032c24eaeb2b"
+    },
+    {
+      "id": -1100318,
+      "upload_item": 66,
+      "indicator": "B5.5.3.5.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-1.pdf#page=88",
+      "disposition": "fix",
+      "review_reason": "Physical PDF p.89 is the Basic 6 opener. Correct Basic 5 role-definition indicator is B5.5.3.5.3 at physical p.88. Describe event helpers for several teams, not a single team officiating itself. Key B is uniquely the recorder role and is distinct from nearby movement/strategy and PE 780 items.",
+      "payload_sha256": "93e0ad8299f5358a6c97e49a3585b41e78ea65853bb75a012c513d2dcc6881f1"
+    },
+    {
+      "id": -1100319,
+      "upload_item": 67,
+      "indicator": "B9.2.1.2.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=114",
+      "disposition": "fix",
+      "review_reason": "Both readings are defensible and different, but the correct option should capture the notice’s announcement as well as its direction. Also specify the second text’s request rather than general action. Comparing purposes is distinct from the live single-passage main-idea task.",
+      "payload_sha256": "491ddf7f77022081539b9d83c3f9be5db7516ac708a190c4e2a8bb6014f6be56"
+    },
+    {
+      "id": -1100320,
+      "upload_item": 68,
+      "indicator": "B6.5.2.5.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-1.pdf#page=102",
+      "disposition": "fix",
+      "review_reason": "Correct physical page p.102; p.103 is the glossary. B6.5.2.5.2 explicitly concerns positive feedback to peers during activity. Identify viewpoint and retain feedback target; only C praises the correct distance and addresses the left miss. Related -1100209 adjusts force in a B4 stick roll, not peer feedback about a repeated directional miss.",
+      "payload_sha256": "7902904c35ae3a66fde7b9751db5e34a947ad042ee88a91b74f6fa042b0805c0"
+    },
+    {
+      "id": -1100321,
+      "upload_item": 69,
+      "indicator": "B7.3.1.7.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=56",
+      "disposition": "pass",
+      "review_reason": "Exact B7 question-tag indicator. For an ordinary confirmation tag, negative polarity in haven’t requires positive have; the subject gives they. Different from punctuation of a direct question; Medium.",
+      "payload_sha256": "0cc0d525d64940e6e11858b6c396e7fa952091a25e8d10dc9c6df4772a41c5f1"
+    },
+    {
+      "id": -1100322,
+      "upload_item": 70,
+      "indicator": "3.1.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=80",
+      "disposition": "fix",
+      "review_reason": "Exact SHS 3 Computing indicator explicitly covers rotation and shifts. A four-bit left shift of 1011 drops the outgoing 1 and appends 0 to make 0110. Rotating independently wraps that 1 and yields 0111. This is not binary addition or the existing Boolean logic exercises. Use existing strand typography; retain the official Data Storage and Manipulation topic. Medium.",
+      "payload_sha256": "51b0576beb831b56dc410b98807150708a47d310f7b04b276160725e38d45a7e"
+    },
+    {
+      "id": -1100323,
+      "upload_item": 71,
+      "indicator": "B4.1.1.2.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=43",
+      "disposition": "pass",
+      "review_reason": "NaCCA B4.1.1.2.1, physical p.43, explicitly includes numismatics and enquiry about what knowledge sources provide. 1968 is the earliest possible date, not proof of the actual year. Archive and current checks found no dating-seal analogue. Existing -1100186 selects direct evidence of cooking; 780 History and four post69 B4 drafts do not infer a no-earlier-than date from the newest object.",
+      "payload_sha256": "fd07363580dafd62aca50baaae2fe126b45d0ff6e3d4aaac20fe74b03468b35a"
+    },
+    {
+      "id": -1100324,
+      "upload_item": 72,
+      "indicator": "B4.5.4.5.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-1.pdf#page=76",
+      "disposition": "fix",
+      "review_reason": "p.76 directly covers physical courage with care, but printed indicator is B4.5.4.5.4, not .1. A combines a willing attempt and following the supervised rule. Avoid implying opting out is blameworthy; replace last choice and explain the two conditions. Existing B5 -1100215 recognises a balance skill, not B4 safe conduct.",
+      "payload_sha256": "f50a060adc19e79be2f2612ff98435c0b6c4ccaa86649db65201f05bdaf48a9f"
+    }
+  ]
+}
