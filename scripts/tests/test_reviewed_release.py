@@ -21,7 +21,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 16)
-        self.assertEqual(len(QUESTIONS), 2392)
+        self.assertEqual(len(QUESTIONS), 2498)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 59)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertTrue(all(count >= 12 for count in pairs.values()))
@@ -220,7 +220,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         )
 
     def test_approved_authored_batches_and_daily_dates(self):
-        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics')]
+        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review')]
         self.assertEqual(Counter(q["class_level"] for q in authored), {'B4': 5, 'B5': 5, 'B6': 5, 'B7': 5, 'B8': 5, 'B9': 5, 'S1': 7, 'S2': 5, 'S3': 6})
         self.assertEqual(Counter(q["authored_batch"] for q in authored), {'2026-12-17-nine-classes': 27, '2026-12-18-b7-reasoning': 2, '2026-12-18-b9-reasoning': 2, '2026-12-18-computing': 3, '2026-12-18-french': 1, '2026-12-18-maths-skills': 2, '2026-12-18-primary-maths': 3, '2026-12-18-shs1-depth': 3, '2026-12-18-shs1-french': 1, '2026-12-18-shs2-core': 2, '2026-12-18-shs3-core': 2})
         self.assertEqual({q["id"] for q in authored}, set(range(-1000047, -999999)))
@@ -246,3 +246,11 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertTrue(all((q["class_level"], q["subject"]) == ("S1", "Economics") for q in added))
         dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
         self.assertTrue(all(dates[str(q["id"])] == 20261220 for q in added))
+
+    def test_uploaded_nine_class_batch(self):
+        q = [item for item in QUESTIONS if item.get("authored_batch") == '2026-12-19-uploaded-nine-class-review']
+        self.assertEqual(len(q), 106)
+        self.assertEqual(Counter((row["class_level"], row["subject"]) for row in q), {('B4', 'Mathematics'): 4, ('B4', 'Science'): 4, ('B4', 'Computing'): 4, ('B5', 'Mathematics'): 4, ('B5', 'Science'): 4, ('B5', 'Computing'): 3, ('B6', 'Mathematics'): 4, ('B6', 'Science'): 3, ('B6', 'Computing'): 4, ('B7', 'Mathematics'): 4, ('B7', 'Science'): 4, ('B7', 'Computing'): 4, ('B8', 'Mathematics'): 4, ('B8', 'Science'): 4, ('B8', 'Computing'): 4, ('B9', 'Mathematics'): 4, ('B9', 'Science'): 4, ('B9', 'Computing'): 4, ('S1', 'Mathematics'): 6, ('S1', 'English'): 6, ('S2', 'Mathematics'): 6, ('S2', 'English'): 6, ('S3', 'Mathematics'): 6, ('S3', 'English'): 6})
+        self.assertEqual([row["id"] for row in q], [-1000060, -1000061, -1000062, -1000063, -1000064, -1000065, -1000066, -1000067, -1000068, -1000069, -1000070, -1000071, -1000072, -1000073, -1000074, -1000075, -1000076, -1000077, -1000078, -1000079, -1000080, -1000081, -1000082, -1000083, -1000084, -1000085, -1000086, -1000087, -1000088, -1000089, -1000090, -1000091, -1000092, -1000093, -1000094, -1000095, -1000096, -1000097, -1000098, -1000099, -1000100, -1000101, -1000102, -1000103, -1000104, -1000105, -1000106, -1000107, -1000108, -1000109, -1000110, -1000111, -1000112, -1000113, -1000114, -1000115, -1000116, -1000117, -1000118, -1000119, -1000120, -1000121, -1000122, -1000123, -1000124, -1000125, -1000126, -1000127, -1000128, -1000129, -1000130, -1000131, -1000132, -1000133, -1000134, -1000135, -1000136, -1000137, -1000138, -1000139, -1000140, -1000141, -1000142, -1000143, -1000144, -1000145, -1000146, -1000147, -1000148, -1000149, -1000150, -1000151, -1000152, -1000153, -1000154, -1000155, -1000156, -1000157, -1000158, -1000159, -1000160, -1000161, -1000162, -1000163, -1000164, -1000165])
+        dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
+        self.assertTrue(all(dates[str(row["id"])] == 20261220 for row in q))
