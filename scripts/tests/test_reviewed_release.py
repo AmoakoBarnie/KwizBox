@@ -21,10 +21,10 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 18)
-        self.assertEqual(len(QUESTIONS), 2730)
+        self.assertEqual(len(QUESTIONS), 2774)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 72)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
-        self.assertEqual({key: count for key, count in pairs.items() if count < 12}, {('B4', 'French'): 4, ('B4', 'History'): 9, ('B4', 'Physical Education'): 9, ('B5', 'English'): 2, ('B5', 'French'): 2, ('B5', 'Physical Education'): 5, ('B6', 'Physical Education'): 6, ('B7', 'English'): 6, ('B7', 'French'): 3, ('B8', 'English'): 4, ('B9', 'English'): 5, ('S3', 'Computing'): 6})
+        self.assertEqual({key: count for key, count in pairs.items() if count < 12}, {('B4', 'French'): 8, ('B4', 'History'): 11, ('B4', 'Physical Education'): 10, ('B5', 'English'): 6, ('B5', 'French'): 7, ('B5', 'Physical Education'): 9, ('B6', 'Physical Education'): 10, ('B7', 'English'): 10, ('B7', 'French'): 7, ('B8', 'English'): 8, ('B9', 'English'): 9, ('S3', 'Computing'): 10})
         for grade in CLASSES:
             for subject in ["Mathematics", "Computing", "Science"] if grade.startswith("B") else ["Mathematics"]:
                 self.assertGreaterEqual(pairs[grade, subject], 12)
@@ -220,7 +220,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         )
 
     def test_approved_authored_batches_and_daily_dates(self):
-        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed')]
+        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review')]
         self.assertEqual(Counter(q["class_level"] for q in authored), {'B4': 5, 'B5': 5, 'B6': 5, 'B7': 5, 'B8': 5, 'B9': 5, 'S1': 7, 'S2': 5, 'S3': 6})
         self.assertEqual(Counter(q["authored_batch"] for q in authored), {'2026-12-17-nine-classes': 27, '2026-12-18-b7-reasoning': 2, '2026-12-18-b9-reasoning': 2, '2026-12-18-computing': 3, '2026-12-18-french': 1, '2026-12-18-maths-skills': 2, '2026-12-18-primary-maths': 3, '2026-12-18-shs1-depth': 3, '2026-12-18-shs1-french': 1, '2026-12-18-shs2-core': 2, '2026-12-18-shs3-core': 2})
         self.assertEqual({q["id"] for q in authored}, set(range(-1000047, -999999)))
@@ -290,5 +290,17 @@ class ReviewedReleaseTests(unittest.TestCase):
         evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_ENGLISH_MATHS_15_REVIEW.json").read_text())
         receipts = {row["id"]: row["payload_sha256"] for row in evidence["items"]}
         self.assertEqual(len(receipts), 15)
+        for q in added:
+            self.assertEqual(hashlib.sha256(json.dumps(q, ensure_ascii=False, sort_keys=True).encode()).hexdigest(), receipts[q["id"]])
+
+    def test_uploaded_48_vetted_release(self):
+        added = [q for q in QUESTIONS if q.get("authored_batch") == '2026-12-20-uploaded-48-review']
+        self.assertEqual([q["id"] for q in added], list(range(-1100340, -1100384, -1)))
+        dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
+        self.assertTrue(all(dates[str(q["id"])] == 20261221 for q in added))
+        evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_UPLOAD_48_REVIEW.json").read_text())
+        self.assertEqual(evidence["held"], [1, 44, 46, 48])
+        receipts = {row["id"]: row["payload_sha256"] for row in evidence["items"]}
+        self.assertEqual(len(receipts), 44)
         for q in added:
             self.assertEqual(hashlib.sha256(json.dumps(q, ensure_ascii=False, sort_keys=True).encode()).hexdigest(), receipts[q["id"]])
