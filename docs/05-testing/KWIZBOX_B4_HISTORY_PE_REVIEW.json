@@ -1,0 +1,39 @@
+{
+  "base": "97ff6465563cd0ab81e11b5db756d7d751f1eee7",
+  "batch": "2026-12-22-b4-history-pe-reviewed",
+  "daily_start_utc": 20261223,
+  "held": [
+    "B4-HIST-04",
+    "B4-PE-02"
+  ],
+  "items": [
+    {
+      "source_item": "B4-HIST-02",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=45",
+      "pdf_page": 45,
+      "indicator": "B4.1.4.1.1",
+      "fact_source": "https://artsandculture.google.com/asset/jamestown-lighthouse-hacsa-foundation/aAGM_yKKcyGJMA?hl=en",
+      "id": -1100399,
+      "key": 3,
+      "payload_sha256": "446609a09d912e4fb758cb766e0f8352f2f1ad8505a935ecbfaf7f18444e59f6"
+    },
+    {
+      "source_item": "B4-PE-01",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=69",
+      "pdf_page": 69,
+      "indicator": "B4.2.1.2.1",
+      "id": -1100397,
+      "key": 1,
+      "payload_sha256": "7c2c3c4e8346f589ebdcd5084f98de4f0334f238251b38697c399bc7fdc62823"
+    },
+    {
+      "source_item": "B4-PE-03",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=75",
+      "pdf_page": 75,
+      "indicator": "B4.5.1.5.1",
+      "id": -1100398,
+      "key": 2,
+      "payload_sha256": "3b4c9afc5f0072428c9ba77d888c008c5108b475606977b455ca90e5ed7a2e8a"
+    }
+  ]
+}
