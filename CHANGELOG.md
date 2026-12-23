@@ -10,6 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-23 | Live duel
+
+- Create or join a live duel from Home, Play or the quiz picker. Guests
+  can join with a friend's code. The button explains when a connection is needed.
+- Return to the duel after account sign-in. Show the rival's progress
+  when the connection opens and keep their finish visible when they leave for results.
+
 ### 2026-12-18 | Homepage introduction (deployed)
 
 - The homepage and page description now cover Primary 4 to SHS 3.

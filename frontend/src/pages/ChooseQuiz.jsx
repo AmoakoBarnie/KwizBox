@@ -1,3 +1,4 @@
+import LiveDuelButton from '../components/LiveDuelButton.jsx'
 import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -312,6 +313,8 @@ export default function ChooseQuiz() {
           : <Mascot type="youth" state="thinking" size={80} gender={user?.avatar?.gender} avatar={user?.avatar} classLevel={cls || 'B4'} />
         }
       </motion.div>
+
+      <LiveDuelButton />
 
       {/* Selection rows — click to expand inline */}
       <div className="card" style={{ padding: '14px 14px' }}>

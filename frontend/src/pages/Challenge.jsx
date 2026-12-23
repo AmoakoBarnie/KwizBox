@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams, useLocation } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
@@ -109,9 +109,30 @@ function DuelLobby({ duel, others }) {
 }
 
 export default function Challenge() {
+  const { user, loading } = useAuth()
+  const nav = useNavigate()
+  if (loading) return <div className="screen center" role="status">Opening live duel…</div>
+  if (user) return <Duel key={user.id} />
+  return (
+    <div className="screen challenge-screen">
+      <button className="back" onClick={() => nav('/')}>‹ Home</button>
+      <div className="card center">
+        <h2 className="kente-title">Live duel</h2>
+        <p>Sign in to create a challenge. If a friend sent you a code, you can join as a guest.</p>
+        <div className="row">
+          <button className="btn primary" onClick={() => nav('/login', { state: { duel: true } })}>Login</button>
+          <button className="btn" onClick={() => nav('/', { state: { openTab: 'guest', duel: true } })}>Join as guest</button>
+        </div>
+        <button className="link" onClick={() => nav('/signup', { state: { duel: true } })}>Create an account</button>
+      </div>
+    </div>
+  )
+}
+
+function Duel() {
   const nav = useNavigate()
   const { user, token, isGuest } = useAuth()
-  const [mode, setMode] = useState('create') // 'create' | 'join' | 'play' | 'compare' | 'awaiting'
+  const [mode, setMode] = useState(isGuest ? 'join' : 'create') // 'create' | 'join' | 'play' | 'compare' | 'awaiting'
   const [classLevel, setClassLevel] = useState('B4')
   const [subject, setSubject] = useState('Science')
   const [code, setCode] = useState('')
@@ -126,6 +147,14 @@ export default function Challenge() {
   // see they are in the right room. Display-only — scoring never goes via WS.
   const duel = useDuelRoom(myChallenge?.code, user?.nickname)
   const others = duel.players.filter((name) => name !== user?.nickname)
+
+  function switchMode(next) {
+    setError('')
+    setMyChallenge(null)
+    setQuestions([])
+    setCompare(null)
+    setMode(next)
+  }
 
   async function createChallenge() {
     if (isGuest) { setError('Sign in to create a challenge'); return }
@@ -218,19 +247,20 @@ export default function Challenge() {
 
   return (
     <div className="screen challenge-screen">
+      <button className="back" onClick={() => nav('/')}>‹ Home</button>
       <motion.div className="card" variants={fadeUp} custom={0} initial="hidden" animate="show">
         <h2 style={{ margin: '0 0 4px', fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 800 }}>
-          🤝 Friend Challenge
+          Live duel
         </h2>
         <p className="hint" style={{ margin: '0 0 16px' }}>
-          Play the same 12 questions as your friend and compare scores!
+          Answer the same 12 questions and follow your friend’s progress live.
         </p>
 
         <div className="tabs" style={{ marginBottom: 16 }}>
-          <button className={`tab ${mode === 'create' ? 'active' : ''}`} onClick={() => setMode('create')}>
+          <button className={`tab ${mode === 'create' ? 'active' : ''}`} disabled={loading} onClick={() => switchMode('create')}>
             Create challenge
           </button>
-          <button className={`tab ${mode === 'join' ? 'active' : ''}`} onClick={() => setMode('join')}>
+          <button className={`tab ${mode === 'join' ? 'active' : ''}`} disabled={loading} onClick={() => switchMode('join')}>
             Join challenge
           </button>
         </div>
@@ -262,7 +292,7 @@ export default function Challenge() {
             </button>
             {isGuest && (
               <p className="hint" style={{ marginTop: 8, color: 'var(--red)' }}>
-                Sign in to create challenges. Guest players can only join.
+                <button className="link" onClick={() => nav('/login', { state: { duel: true } })}>Sign in to create a challenge</button>
               </p>
             )}
           </motion.div>
@@ -317,7 +347,7 @@ export default function Challenge() {
                 whileTap={{ scale: 0.97 }}>
                 {questions.length > 0 ? `📖 Load my ${questions.length} questions` : '📖 Load my questions'}
               </button>
-              <button className="btn" onClick={() => setMode('create')} disabled={loading}
+              <button className="btn" disabled={loading} onClick={() => switchMode('create')}
                 whileTap={{ scale: 0.97 }}>
                 Create another
               </button>
@@ -340,7 +370,7 @@ export default function Challenge() {
               <button className="btn" onClick={compareScores} disabled={loading} whileTap={{ scale: 0.97 }}>
                 {loading ? 'Loading...' : '🏅 Check leaderboard'}
               </button>
-              <button className="btn" onClick={() => setMode('create')} whileTap={{ scale: 0.97 }}>
+              <button className="btn" disabled={loading} onClick={() => switchMode('create')} whileTap={{ scale: 0.97 }}>
                 New challenge
               </button>
             </div>
@@ -425,7 +455,7 @@ export default function Challenge() {
               <button className="btn primary" onClick={() => setMode('awaiting')} whileTap={{ scale: 0.97 }}>
                 Back to code
               </button>
-              <button className="btn" onClick={() => setMode('create')} whileTap={{ scale: 0.97 }}>
+              <button className="btn" disabled={loading} onClick={() => switchMode('create')} whileTap={{ scale: 0.97 }}>
                 New challenge
               </button>
             </div>
@@ -443,7 +473,7 @@ export default function Challenge() {
             <span className="step-num">1</span>
             <div>
               <strong>Create</strong>
-              <p className="hint" style={{ margin: 0 }}>Pick your class and subject. Get a 6-letter code.</p>
+              <p className="hint" style={{ margin: 0 }}>Pick your class and subject. Get a 6-character code.</p>
             </div>
           </div>
           <div className="step">

@@ -199,14 +199,14 @@ export default function Quiz() {
 
   // Broadcast display progress after every answer / question change.
   useEffect(() => {
-    if (!roomCode || !pack) return
+    if (!roomCode || !pack || duel.status !== 'open') return
     duel.sendProgress({
       index: idx,
       total: pack.length,
       correct: liveCorrect,
       score: liveScore,
     })
-  }, [roomCode, pack, idx, liveCorrect, liveScore, duel.sendProgress])
+  }, [roomCode, pack, idx, liveCorrect, liveScore, duel.status, duel.sendProgress])
 
   if (loading) return <div className="screen center"><div className="spinner" /> <p>Loading questions…</p></div>
   if (err) return (
