@@ -309,7 +309,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         added = [q for q in QUESTIONS if q.get("authored_batch") == '2026-12-22-b4-history-pe-reviewed']
         self.assertEqual([q["id"] for q in added], [-1100399, -1100397, -1100398])
         dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
-        self.assertTrue(all(dates[str(q["id"])] == 20261223 for q in added))
+        self.assertTrue(all(dates[str(q["id"])] == 20261224 for q in added))
         evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_B4_HISTORY_PE_REVIEW.json").read_text())
         receipts = {row["id"]: row["payload_sha256"] for row in evidence["items"]}
         for q in added:
