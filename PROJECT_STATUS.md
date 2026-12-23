@@ -1,7 +1,14 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated 2026-12-18.
+> Last updated 2026-12-23.
+
+## 2026-12-23 | Web live duels
+
+The homepage, Play and quiz picker now open the existing challenge room.
+Hosts sign in and share a six-character code. Guests can join directly.
+See the [release notes](docs/06-deployment/RELEASE_2026-12-23_LIVE_DUEL.md)
+for the Fly rollout and rollback procedure.
 
 ## 2026-12-18 | Homepage introduction
 

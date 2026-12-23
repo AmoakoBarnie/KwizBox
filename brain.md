@@ -419,3 +419,11 @@ Count distinct subjects with available topics in `/curriculum/topics`.
 On 18 December there were 16 across B4 through S3. Availability varies
 by class. The static subject picker includes additional options. Check
 the landing page and its HTML description together when coverage changes.
+
+## 2026-12-23 | Testing duels locally
+
+All browser contexts in the isolated Rust test share loopback's 30 checks
+per minute. After two 12-question quizzes the next six checks can exhaust
+the window. Exercise the retry button if a 429 occurs. The rival's socket
+closes on navigation to Summary, so a departure must preserve a received
+finish until the room changes.

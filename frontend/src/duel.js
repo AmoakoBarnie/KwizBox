@@ -57,6 +57,8 @@ export function useDuelRoom(code, nickname) {
       return undefined
     }
 
+    setPlayers([])
+    setOpponent(null)
     aliveRef.current = true
     let retryTimer = null
 
@@ -73,11 +75,13 @@ export function useDuelRoom(code, nickname) {
       wsRef.current = ws
 
       ws.onopen = () => {
+        if (wsRef.current !== ws) { ws.close(); return }
         retryRef.current = 0
         setStatus('open')
       }
 
       ws.onmessage = (event) => {
+        if (wsRef.current !== ws) return
         let data
         try { data = JSON.parse(event.data) } catch (_) { return }
         if (!data || typeof data !== 'object') return
@@ -96,12 +100,14 @@ export function useDuelRoom(code, nickname) {
             finished: data.type === 'finished' ? true : (data.finished ?? prev?.finished ?? false),
           }))
         } else if (data.type === 'left') {
-          setOpponent((prev) => (prev?.nickname === data.nickname ? null : prev))
+          // Navigating to Summary closes the socket immediately after finishing.
+          setOpponent((prev) => (prev?.nickname === data.nickname && !prev.finished ? null : prev))
         }
       }
 
       ws.onclose = () => {
-        if (wsRef.current === ws) wsRef.current = null
+        if (wsRef.current !== ws) return
+        wsRef.current = null
         if (!aliveRef.current) return
         setStatus('closed')
         const delay = Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** retryRef.current)

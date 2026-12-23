@@ -1788,3 +1788,24 @@ passed. The [release](../06-deployment/RELEASE_2026-12-18_HOME_COPY.md) changed 
   rendered. No physical phone was connected.
 - The 41 public GET checks passed before and after rollout. They covered
   health, readiness, the curriculum manifest, five routes and public files.
+
+## 2026-12-23 | Live duel on the web
+
+From `frontend/` with Node 24 and installed dependencies:
+
+- `VITE_API_URL='' npm run build` passed with bundle size warnings.
+- `node --test tests/*.test.js` passed 83/83.
+- `node tests/run-gameplay-browser.mjs` passed 7/7 and 10/10.
+- `node tests/auth-offline.mjs` passed 7/7.
+- `node tests/e2e-rust-gameplay.mjs` with `KWIZBOX_RUST_BINARY` set to the
+  server extracted from the Fly image passed 5/5 on temporary SQLite.
+  The initial run stalled after 30 localhost answer checks. The repeat
+  observed HTTP 429 on the guest's seventh answer and retried through
+  the UI after the window reset. Both players completed the same 12
+  question IDs and received official scores of 120 and 60. The host saw
+  the guest in the lobby and saw progress and the finish after navigation.
+  The guest entered through Home after an offline and online transition.
+  The host entered through Play and the quiz picker.
+- Two temporary WebSocket clients, including the Android test transport,
+  exchanged progress and finish events on the live relay. No live score
+  submission or account creation was needed.
