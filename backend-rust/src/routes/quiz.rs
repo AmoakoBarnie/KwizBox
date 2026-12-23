@@ -173,7 +173,7 @@ pub struct OfflineQuestionOut {
 #[derive(sqlx::FromRow, Clone, Deserialize, Serialize)]
 pub struct QuestionRow {
     pub id: i64,
-    class_level: String,
+    pub(crate) class_level: String,
     subject: String,
     topic: String,
     sub_topic: Option<String>,
@@ -239,7 +239,7 @@ async fn fetch_question(pool: &SqlitePool, id: i64) -> Result<Option<QuestionRow
     let row = sqlx::query_as::<_, QuestionRow>(
         "SELECT id, class_level, subject, topic, sub_topic, strand, difficulty, question, \
          option_a, option_b, option_c, option_d, answer_index, explanation, question_type, \
-         image_url FROM questions WHERE id = ?1",
+         image_url FROM learner_questions WHERE id = ?1",
     )
     .bind(id)
     .fetch_optional(pool)
@@ -258,7 +258,7 @@ where
         return Ok(Vec::new());
     }
     let mut qb: QueryBuilder<Sqlite> = QueryBuilder::new(format!(
-        "SELECT {QUESTION_COLUMNS} FROM questions WHERE id IN ("
+        "SELECT {QUESTION_COLUMNS} FROM learner_questions WHERE id IN ("
     ));
     for (index, id) in ids.iter().enumerate() {
         if index > 0 {
@@ -382,6 +382,66 @@ fn shuffle<T>(rng: &mut Rng, values: &mut [T]) {
     }
 }
 
+// Newly released, reviewed questions are available for practice immediately.
+// Keep the existing UTC day's competition pool unchanged on additive rollouts.
+fn reviewed_daily_start_dates() -> &'static HashMap<i64, i64> {
+    static DATES: std::sync::OnceLock<HashMap<i64, i64>> = std::sync::OnceLock::new();
+    DATES.get_or_init(|| {
+        serde_json::from_str(include_str!("reviewed_daily_start_dates.json"))
+            .expect("reviewed daily activation catalogue must be valid JSON")
+    })
+}
+
+#[derive(Deserialize)]
+struct NamedDailyLaunch {
+    class_level: String,
+    subject: String,
+    named_date: i64,
+    shared_date: i64,
+    ids: HashSet<i64>,
+}
+
+fn reviewed_daily_named_launches() -> &'static [NamedDailyLaunch] {
+    static LAUNCHES: std::sync::OnceLock<Vec<NamedDailyLaunch>> = std::sync::OnceLock::new();
+    LAUNCHES.get_or_init(|| {
+        serde_json::from_str(include_str!("reviewed_daily_named_launches.json"))
+            .expect("reviewed Daily named launch catalogue must be valid JSON")
+    })
+}
+
+/// The exception opens only a previously empty named selector. It operates on
+/// the screened DB pool, never injects IDs, and cannot admit them into Mixed.
+fn daily_eligible_pool(
+    pool: &[i64],
+    start_dates: &HashMap<i64, i64>,
+    date: (i32, u32, u32),
+    class_level: &str,
+    subject: &str,
+    named_launches: &[NamedDailyLaunch],
+) -> Vec<i64> {
+    let day = i64::from(date.0) * 10_000 + i64::from(date.1) * 100 + i64::from(date.2);
+    let named_launch = (subject != "Mixed")
+        .then(|| {
+            named_launches.iter().find(|entry| {
+                entry.class_level == class_level
+                    && entry.subject == subject
+                    && entry.named_date == day
+                    && entry.shared_date > day
+            })
+        })
+        .flatten();
+    pool.iter()
+        .copied()
+        .filter(|id| {
+            start_dates.get(id).is_none_or(|start| {
+                *start <= day
+                    || named_launch
+                        .is_some_and(|entry| entry.shared_date == *start && entry.ids.contains(id))
+            })
+        })
+        .collect()
+}
+
 /// Stable hash-based daily selection: SHA-256("<YYYYMMDD>:<question_id>"),
 /// sorted ascending. Same date + same pool => same ids/order on every machine.
 fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64> {
@@ -407,7 +467,7 @@ fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64>
 
 async fn pool_ids(state: &AppState, body: &PackRequest) -> Result<Vec<i64>, AppError> {
     let mut qb: QueryBuilder<Sqlite> =
-        QueryBuilder::new("SELECT id FROM questions WHERE class_level = ");
+        QueryBuilder::new("SELECT id FROM learner_questions WHERE class_level = ");
     qb.push_bind(&body.class_level);
     qb.push(" AND is_active = 1");
     if body.subject != "Mixed" {
@@ -451,12 +511,23 @@ async fn select_pack_ids(
     pool: &SqlitePool,
     user: Option<&UserRow>,
     pool_ids: &[i64],
-    count: i64,
-    daily: bool,
+    body: &PackRequest,
 ) -> Result<Vec<i64>, AppError> {
-    let count = count as usize;
-    if daily {
-        return Ok(daily_pack_ids(pool_ids, count, utc_now_date()));
+    let count = body.count as usize;
+    if body.daily {
+        let date = utc_now_date();
+        if crate::database::reviewed_only() {
+            let eligible = daily_eligible_pool(
+                pool_ids,
+                reviewed_daily_start_dates(),
+                date,
+                &body.class_level,
+                &body.subject,
+                reviewed_daily_named_launches(),
+            );
+            return Ok(daily_pack_ids(&eligible, count, date));
+        }
+        return Ok(daily_pack_ids(pool_ids, count, date));
     }
 
     let mut rng = Rng::new();
@@ -590,7 +661,7 @@ async fn pack(
         ));
     }
 
-    let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, body.count, body.daily).await?;
+    let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body).await?;
     let rows = fetch_questions_by_ids(&state.pool, &chosen).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let snapshot: Vec<QuestionRow> = chosen
@@ -704,7 +775,7 @@ async fn offline_pack(
     // Same selection rules as /quiz/pack with daily=false: an authenticated
     // caller's seen history is honoured (unseen preferred, least-recently-seen
     // recycled), but nothing is written here.
-    let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, body.count, false).await?;
+    let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body).await?;
     let rows = fetch_questions_by_ids(&state.pool, &chosen).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let out: Vec<OfflineQuestionOut> = chosen
@@ -1259,6 +1330,79 @@ pub fn router() -> Router<AppState> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn additive_release_does_not_change_the_in_progress_daily_selection() {
+        let prior = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        let with_additions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 53, 54];
+        let starts = HashMap::from([(53, 20261217), (54, 20261217)]);
+        let today = (2026, 12, 16);
+        let tomorrow = (2026, 12, 17);
+        let today_available =
+            daily_eligible_pool(&with_additions, &starts, today, "S1", "Mixed", &[]);
+        assert_eq!(today_available, prior);
+        assert_eq!(
+            daily_pack_ids(&today_available, 12, today),
+            daily_pack_ids(&prior, 12, today)
+        );
+        assert_eq!(
+            daily_eligible_pool(&with_additions, &starts, tomorrow, "S1", "Mixed", &[]),
+            with_additions
+        );
+        // Withdrawn rows cannot be injected by the date filter.
+        assert!(
+            !daily_eligible_pool(&with_additions, &starts, tomorrow, "S1", "Mixed", &[])
+                .contains(&999)
+        );
+        assert!(!reviewed_daily_start_dates().is_empty());
+    }
+
+    #[test]
+    fn named_launch_cannot_change_mixed_other_named_scopes_or_withdrawals() {
+        let launches = reviewed_daily_named_launches();
+        let starts = reviewed_daily_start_dates();
+        assert_eq!(launches.len(), 2);
+        let mut added = HashSet::new();
+        for entry in launches {
+            assert_eq!(entry.class_level, "S1");
+            assert_eq!(
+                entry.ids.len(),
+                match entry.subject.as_str() {
+                    "Economics" => 12,
+                    "French" => 15,
+                    subject => panic!("unexpected {subject}"),
+                }
+            );
+            assert!(entry.ids.iter().all(|id| added.insert(*id)));
+            assert!(entry
+                .ids
+                .iter()
+                .all(|id| starts.get(id) == Some(&entry.shared_date)));
+        }
+        let start = (2026, 12, 17);
+        let mut starts = starts.clone();
+        let unrelated = -1;
+        starts.insert(unrelated, 20261218);
+        let mut pool = added.iter().copied().collect::<Vec<_>>();
+        pool.push(unrelated);
+        let select = |date, class, subject, ids: &[i64]| {
+            daily_eligible_pool(ids, &starts, date, class, subject, launches)
+                .into_iter()
+                .collect::<HashSet<_>>()
+        };
+        for entry in launches {
+            assert_eq!(entry.named_date, 20261217);
+            assert_eq!(entry.shared_date, 20261218);
+            let available = select(start, "S1", &entry.subject, &pool);
+            assert_eq!(available, entry.ids);
+            assert!(select((2026, 12, 16), "S1", &entry.subject, &pool).is_empty());
+            assert!(select(start, "S2", &entry.subject, &pool).is_empty());
+            assert!(select(start, "S1", &entry.subject, &[]).is_empty());
+        }
+        assert!(select(start, "S1", "Mixed", &pool).is_empty());
+        assert!(select(start, "S1", "Physics", &pool).is_empty());
+        assert_eq!(select((2026, 12, 18), "S1", "Mixed", &pool).len(), 28);
+    }
 
     #[test]
     fn daily_pack_is_stable_and_deterministic() {

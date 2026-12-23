@@ -1,0 +1,28 @@
+/* Only the moving silhouettes need a hit area. The 220px canvas margins
+   overlap, so they must never intercept the other character's taps. */
+.hero-stage > div.mascot-track {
+  pointer-events: auto;
+}
+.hero-stage .mascot-walker {
+  pointer-events: none;
+}
+.hero-stage .mascot-3d * {
+  /* The WebGL wrapper sets pointer-events inline. */
+  pointer-events: none !important;
+}
+.hero-stage .mascot-greet {
+  position: absolute;
+  inset: 5% 29%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 42px;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero-stage .mascot-greet:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}

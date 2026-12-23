@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { baseQuestionPoints, questionPoints, resolveCurriculumSelection } from '../src/quizRules.js'
+import { baseQuestionPoints, questionBadge, questionPoints, resolveCurriculumSelection } from '../src/quizRules.js'
 
 const vectors = [
   [
@@ -104,4 +104,14 @@ test('valid deep-link selections survive curriculum load, invalid ones fall back
     assert.equal(selection.subTopic, expectedSubTopic)
   }
   assert.deepEqual(resolveCurriculumSelection({}, 'X', 'Y'), { topics: [], topic: '', subTopics: [], subTopic: '' })
+})
+
+test('question badge reveals detailed curriculum labels only after feedback', () => {
+  const torch = { subject: 'Science', difficulty: 'Easy', topic: 'Electric Circuits', sub_topic: 'Recognising the switch in a torch' }
+  assert.equal(questionBadge(torch, false), 'Science · Easy')
+  assert.equal(questionBadge(torch, true), 'Science · Easy · Electric Circuits › Recognising the switch in a torch')
+  for (const sub_topic of [undefined, 'General', torch.topic]) {
+    assert.equal(questionBadge({ ...torch, sub_topic }, true), 'Science · Easy · Electric Circuits')
+  }
+  assert.equal(questionBadge({ subject: 'Science', difficulty: 'Easy' }, true), 'Science · Easy')
 })

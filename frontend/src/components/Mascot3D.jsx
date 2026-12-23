@@ -1,9 +1,11 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js'
-import { lazy, useLayoutEffect, useMemo, useState } from 'react'
+import { lazy, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import * as THREE from 'three'
 import { resolveClipName } from '../mascotClips.js'
+import { createWalkRig } from '../walkRig.js'
+import { HEIGHT } from '../walkMotion.js'
 import { supportsWebGL } from '../webglSupport.js'
 import MascotBoundary from './MascotBoundary.jsx'
 import './Mascot3D.css'
@@ -22,7 +24,21 @@ const MODEL_PATHS = {
 
 // A viewport owns its skeleton, mixer and camera. The geometry and textures
 // are shared by drei's loader cache, including when the renderer changes.
-function createActor(model, fill) {
+function createActor(model, fill, type, gender, walking, interactive) {
+  if (walking) {
+    // Orthographic projection keeps a planted sole at a fixed screen pixel
+    // throughout a turn, including when the foot is closer to the camera.
+    const half = HEIGHT / (2 * fill)
+    const camera = new THREE.OrthographicCamera(-half, half, half, -half, 0.1, 20)
+    camera.manual = true
+    camera.position.z = 8
+    camera.updateMatrixWorld()
+    const pivot = new THREE.Group()
+    const rig = createWalkRig(model.scene.getObjectByProperty('isSkinnedMesh', true), type, gender, interactive)
+    rig.mesh.position.y = -HEIGHT / 2
+    pivot.add(rig.mesh)
+    return { pivot, camera, rig }
+  }
   const scene = cloneSkeleton(model.scene)
   const bounds = new THREE.Box3().setFromObject(scene)
   const height = bounds.max.y - bounds.min.y
@@ -36,41 +52,70 @@ function createActor(model, fill) {
   return { pivot, camera, mixer }
 }
 
-// These aria-hidden mascots have no pointer interactions. Do not attach R3F's
-// DOM event manager: its delayed renderer commit can otherwise connect to a
-// cleared Canvas ref after a route or display-style change unmounts the canvas.
-// Rendering and animation remain active; only unused hit testing is omitted.
+// Decorative canvas can unmount before the R3F event manager connects.
 const decorativeEvents = () => ({ enabled: false, priority: 0 })
 
-function Model({ actor, still, facing, clip }) {
+function subscribeVisibility(listener) {
+  document.addEventListener('visibilitychange', listener)
+  return () => document.removeEventListener('visibilitychange', listener)
+}
+
+const hidden = () => document.hidden
+
+function Model({ actor, still, walk, clip, setResolution }) {
+  const budget = useRef({ frames: 0, elapsed: 0 })
   useFrame((_, dt) => {
     if (!still) {
-      actor.mixer.update(dt)
-      actor.pivot.rotation.y = facing?.current ?? -Math.PI / 2
+      // Adjust only after a sustained change, ignoring tab switches.
+      const sample = budget.current
+      if (dt > 0 && dt < 0.5) {
+        sample.elapsed += dt
+        if (++sample.frames === 45) {
+          const fps = sample.frames / sample.elapsed
+          if (fps < 30) setResolution(1)
+          else if (fps > 53) setResolution(current => Math.min(1.5, current + 0.25))
+          sample.elapsed = sample.frames = 0
+        }
+      }
+      if (walk) renderStep(actor, walk, performance.now())
+      else actor.mixer.update(dt)
     }
   })
   return <primitive object={actor.pivot} name={clip} dispose={null} />
 }
 
-export default function Mascot3D({ type, gender, size, state, walking, facing, still, fill = 0.82 }) {
+function renderStep(actor, walk, now) {
+  const frame = walk.frame(now)
+  if (!frame) return
+  actor.pivot.rotation.y = frame.body.yaw
+  actor.rig.pose(frame, walk)
+}
+
+export default function Mascot3D({ type, gender, size, state, walk, still, fill = 0.82 }) {
   // All four models use meshopt. Load only the requested model, without Draco.
   const model = useGLTF(MODEL_PATHS[type][gender], false, true)
-  const actor = useMemo(() => createActor(model, fill), [model, fill])
+  const walking = Boolean(walk)
+  const interactive = walk?.interactive
+  const actor = useMemo(() => createActor(model, fill, type, gender, walking, interactive),
+    [model, fill, type, gender, walking, interactive])
+  const [resolution, setResolution] = useState(1.5)
+  const paused = useSyncExternalStore(subscribeVisibility, hidden)
   const [webgl, setWebgl] = useState(supportsWebGL)
   const wanted = walking ? 'walk' : state === 'thinking' ? 'idle' : state
   const clip = resolveClipName(model.animations.map(a => a.name), wanted)
 
   useLayoutEffect(() => {
+    if (actor.rig) return actor.rig.dispose
     const animation = THREE.AnimationClip.findByName(model.animations, clip)
     if (!animation) return
     const action = actor.mixer.clipAction(animation).reset().play()
     // The GLBs face +X. Point the face at the +Z camera between turns.
-    actor.pivot.rotation.y = still ? -Math.PI / 2 : facing?.current ?? -Math.PI / 2
+    actor.pivot.rotation.y = -Math.PI / 2
     actor.mixer.update(still ? animation.duration * 0.25 : 0)
     return () => { action.stop() }
-  }, [actor, model, clip, still, facing])
+  }, [actor, model, clip, still])
 
-  const software = <SoftwareMascot actor={actor} size={size} still={still} facing={facing} clip={clip} />
+  const software = <SoftwareMascot actor={actor} size={size} still={still || paused} walk={walk} renderStep={renderStep} clip={clip} />
   return (
     <div className="mascot-3d" data-anim={clip} data-model={gender} data-stage={type}
          style={{ width: size, height: size }} aria-hidden="true">
@@ -78,7 +123,7 @@ export default function Mascot3D({ type, gender, size, state, walking, facing, s
         <MascotBoundary fallback={software}>
           <Canvas
             events={decorativeEvents}
-            dpr={[1, 1.5]} frameloop={still ? 'demand' : 'always'}
+            dpr={[1, resolution]} frameloop={still || paused ? 'demand' : 'always'}
             gl={{ alpha: true, antialias: true }}
             camera={actor.camera}
             onCreated={({ gl }) => {
@@ -90,7 +135,7 @@ export default function Mascot3D({ type, gender, size, state, walking, facing, s
             <hemisphereLight intensity={1.5} color="#fff8ed" groundColor="#19324a" />
             <directionalLight position={[4, 7, 5]} intensity={2.4} color="#fff4df" />
             <directionalLight position={[-3, 3, -4]} intensity={1.0} color="#8ed8ff" />
-            <Model actor={actor} still={still} facing={facing} clip={clip} />
+            <Model actor={actor} still={still || paused} walk={walk} clip={clip} setResolution={setResolution} />
           </Canvas>
         </MascotBoundary>
       ) : software}

@@ -114,7 +114,7 @@ async function readPack(page) {
     open.onsuccess = () => {
       const db = open.result
       const request = db.transaction('packs').objectStore('packs').get('active')
-      request.onsuccess = () => { db.close(); resolve(request.result) }
+      request.onsuccess = () => { db.close(); resolve(request.result?.pack) }
       request.onerror = () => { db.close(); reject(request.error) }
     }
   }))
@@ -125,9 +125,9 @@ try {
   await page.goto(`${base}/choose-quiz?class_level=B4&subject=Mathematics`)
   if (blockWasm) {
     await expect.poll(() => page.evaluate(() => window.__m3WasmProbeDenied)).toBe(true)
-    await expect(page.locator('.mascot-2d').first()).toBeVisible()
+    await expect(page.locator('[data-mascot-unavailable=decoder]').first()).toBeVisible()
     assert.equal(await page.locator('.mascot-3d').count(), 0)
-    check('WASM denial with WebGL available keeps the 2D mascot without importing a failing decoder')
+    check('WASM denial with WebGL available preserves the layout without importing a failing decoder')
   } else if (allowWebgl) {
     await expect(page.locator('.mascot-3d[data-anim]').first()).toBeVisible({ timeout: 20000 })
     check('default 3D mascot decodes its bundled model and starts an animation under the shipped CSP')

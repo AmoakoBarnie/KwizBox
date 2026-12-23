@@ -10,8 +10,8 @@ const cliPackage = require.resolve('@capacitor/cli/package.json')
 const cliRequire = createRequire(cliPackage)
 const { extractTemplate } = cliRequire('./dist/util/template.js')
 
-test('the reviewed Capacitor template adapter uses the pinned patched tar', async () => {
-  assert.equal(cliRequire('./package.json').version, '6.2.2')
+test('the Capacitor 8 template extractor uses the pinned patched tar', async () => {
+  assert.equal(cliRequire('./package.json').version, '8.7.1')
   assert.equal(cliRequire('tar/package.json').version, '8.0.2')
 })
 
@@ -33,7 +33,7 @@ test('Capacitor extracts its real Android templates through tar 8', async () => 
 
 test('Capacitor cleanup preserves literal paths and explicit glob matching', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'kwizbox-capacitor-cleanup-'))
-  const rimraf = cliRequire('rimraf').default
+  const rimraf = cliRequire('rimraf').rimraf
   try {
     const literal = join(directory, 'build{debug}')
     const survivor = join(directory, 'builddebug')

@@ -82,8 +82,8 @@ def demo_questions():
     """Placeholder rows so T/F and image_mcq can be tried without a full reseed."""
     return [
         dict(
-            class_level="B4", subject="Science", topic="Forces and machines",
-            strand="Diversity of matter", difficulty="Easy",
+            class_level="B6", subject="Science", topic="Simple Machines",
+            strand="Forces and Energy", difficulty="Easy",
             question="A lever is a simple machine that can make it easier to lift a load.",
             option_a="True", option_b="False", option_c="", option_d="",
             answer_index=0,
@@ -91,19 +91,19 @@ def demo_questions():
             question_type=TRUE_FALSE, image_url=None,
         ),
         dict(
-            class_level="B4", subject="Science", topic="Forces and machines",
-            strand="Forces and energy", difficulty="Easy",
-            question="Look at the diagram. Which simple machine is shown?",
-            option_a="Lever", option_b="Pulley", option_c="Inclined plane", option_d="Wheel and axle",
+            class_level="B6", subject="Science", topic="Simple Machines",
+            strand="Forces and Energy", difficulty="Easy",
+            question="Which playground equipment works like the bar balanced on a support in this diagram?",
+            option_a="Seesaw", option_b="Slide", option_c="Climbing rope", option_d="Ladder",
             answer_index=0,
-            explanation="The diagram shows a lever: a rigid bar that turns on a fulcrum to lift a load.",
+            explanation="A seesaw is a lever. Its bar turns about a fixed support called the fulcrum.",
             question_type=IMAGE_MCQ, image_url=DEMO_LEVER_URL,
         ),
         dict(
             class_level="B4", subject="Computing", topic="Computer hardware",
             strand="Introduction to computing", difficulty="Easy",
             question="Look at the labelled diagram. Which part is used to type letters and numbers?",
-            option_a="Monitor", option_b="Keyboard", option_c="Mouse", option_d="CPU (system unit)",
+            option_a="Monitor", option_b="Keyboard", option_c="Mouse", option_d="System unit",
             answer_index=1,
             explanation="The keyboard is the input device used to type letters, numbers and symbols.",
             question_type=IMAGE_MCQ, image_url=DEMO_COMPUTER_URL,

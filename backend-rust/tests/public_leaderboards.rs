@@ -90,8 +90,24 @@ async fn fixture() -> Env {
     env
 }
 
+// Only the schools view requires a family grant on the Android branch.
+fn board_token(env: &Env, uri: &str) -> Option<String> {
+    uri.contains("/schools").then(|| env.token_for(1, false))
+}
+
+#[tokio::test]
+async fn school_totals_require_a_session() {
+    let env = fixture().await;
+    let (status, _, _) = env
+        .call("GET", "/quiz/leaderboard/schools", None, None)
+        .await;
+    assert_eq!(status, 401);
+}
+
 async fn get(env: &Env, uri: &str) -> Value {
-    let (status, _, body) = env.call("GET", uri, None, None).await;
+    let (status, _, body) = env
+        .call("GET", uri, board_token(env, uri).as_deref(), None)
+        .await;
     assert_eq!(status, 200, "{uri}: {body}");
     body
 }
@@ -361,7 +377,9 @@ async fn both_mounts_have_the_same_public_contract_and_reject_invalid_limits() {
         "/quiz/leaderboard/schools?limit=abc",
         "/api/quiz/leaderboard/schools?limit=9223372036854775808",
     ] {
-        let (status, _, body) = env.call("GET", uri, None, None).await;
+        let (status, _, body) = env
+            .call("GET", uri, board_token(&env, uri).as_deref(), None)
+            .await;
         assert_eq!(status, 422, "{uri}: {body}");
         assert_eq!(body["detail"], "Invalid leaderboard query");
     }
@@ -376,7 +394,12 @@ async fn public_routes_keep_separate_twenty_per_minute_limits_shared_with_aliase
             get(&env, &format!("{prefix}{suffix}")).await;
         }
         let (status, headers, body) = env
-            .call("GET", &format!("/api/quiz{suffix}"), None, None)
+            .call(
+                "GET",
+                &format!("/api/quiz{suffix}"),
+                board_token(&env, suffix).as_deref(),
+                None,
+            )
             .await;
         assert_eq!(status, 429, "{body}");
         assert!(!headers.contains_key("retry-after"));

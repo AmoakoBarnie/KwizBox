@@ -23,6 +23,14 @@ export function questionPoints(difficulty, secondsTaken, streak) {
   return roundHalfEven((baseQuestionPoints(difficulty) + bonus) * streakMultiplier(streak))
 }
 
+// Detailed curriculum labels can name the answer. Reveal them with feedback.
+export function questionBadge({ subject, difficulty, topic, sub_topic }, answered) {
+  const basic = `${subject} · ${difficulty}`
+  if (!answered) return basic
+  const detail = sub_topic && sub_topic !== 'General' && sub_topic !== topic
+  return basic + (topic ? ` · ${topic}` : '') + (detail ? ` › ${sub_topic}` : '')
+}
+
 export function resolveCurriculumSelection(byTopic, requestedTopic, requestedSubTopic) {
   const topics = Object.keys(byTopic).sort()
   const topic = topics.includes(requestedTopic) ? requestedTopic : (topics[0] || '')

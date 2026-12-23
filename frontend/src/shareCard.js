@@ -1,3 +1,4 @@
+import { nativeExports, shareResult, downloadBlob } from './exports.js'
 /**
  * PNG result card for sharing.
  *
@@ -218,22 +219,15 @@ export async function buildShareCardPng({ result, cfg, user }) {
   })
 }
 
-export function downloadBlob(blob, filename) {
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = filename
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-
 /**
  * Share a PNG through the Web Share API when the platform accepts files.
  * Returns 'shared' | 'downloaded'; throws AbortError if the user cancels.
  */
 export async function sharePngBlob(blob, filename, text) {
+  if (nativeExports) {
+    await shareResult(text, blob)
+    return 'shared'
+  }
   const file = typeof File !== 'undefined'
     ? new File([blob], filename, { type: 'image/png' })
     : null
@@ -242,6 +236,6 @@ export async function sharePngBlob(blob, filename, text) {
     await navigator.share({ files: [file], title: 'KwizBox Result', text })
     return 'shared'
   }
-  downloadBlob(blob, filename)
+  await downloadBlob(blob, filename)
   return 'downloaded'
 }

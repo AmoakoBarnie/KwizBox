@@ -1,6 +1,13 @@
 import { questionPoints } from './quizRules.js'
 import { publicMediaFetch } from './nativeTransport.js'
 
+// Match the web question-bank release. Older saved answers may have changed.
+const REVIEW_RELEASE = '2026-12-reviewed-2'
+
+function currentPack(record) {
+  return record?.release === REVIEW_RELEASE ? record.pack : null
+}
+
 const DB_NAME = 'kwizbox-offline-practice'
 const STORE_NAME = 'packs'
 const ACTIVE_PACK_KEY = 'active'
@@ -47,7 +54,7 @@ function openDatabase() {
 function readFallback() {
   try {
     const saved = globalThis.localStorage?.getItem(FALLBACK_KEY)
-    return saved ? JSON.parse(saved) : null
+    return saved ? currentPack(JSON.parse(saved)) : null
   } catch { return null }
 }
 
@@ -68,7 +75,7 @@ export async function getOfflinePack() {
     const db = await openDatabase()
     if (db) {
       try {
-        return await packTransaction(db, 'readonly', store => store.get(ACTIVE_PACK_KEY)) || readFallback()
+        return currentPack(await packTransaction(db, 'readonly', store => store.get(ACTIVE_PACK_KEY))) || readFallback()
       } finally { db.close() }
     }
   } catch {
@@ -83,13 +90,13 @@ async function persistPack(pack) {
   const db = await openDatabase()
   if (db) {
     try {
-      await packTransaction(db, 'readwrite', store => store.put(pack, ACTIVE_PACK_KEY))
+      await packTransaction(db, 'readwrite', store => store.put({ release: REVIEW_RELEASE, pack }, ACTIVE_PACK_KEY))
     } finally { db.close() }
     try { globalThis.localStorage?.removeItem(FALLBACK_KEY) } catch {}
     return
   }
   if (!globalThis.localStorage) throw new Error('Offline storage is unavailable on this device.')
-  globalThis.localStorage.setItem(FALLBACK_KEY, JSON.stringify(pack))
+  globalThis.localStorage.setItem(FALLBACK_KEY, JSON.stringify({ release: REVIEW_RELEASE, pack }))
 }
 
 /** Only public images on the configured API origin may become offline media. */

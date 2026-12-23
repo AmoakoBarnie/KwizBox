@@ -25,6 +25,26 @@ use tokio_tungstenite::{connect_async, MaybeTlsStream, WebSocketStream};
 
 type WsStream = WebSocketStream<MaybeTlsStream<tokio::net::TcpStream>>;
 
+// The parity harness grants duel permission to fixture accounts. Create
+// them directly so the 32-player capacity check does not hit login limits.
+async fn player(env: &Env, name: &str) -> String {
+    sqlx::query("INSERT OR IGNORE INTO users (nickname, class_level, is_guest, is_active) VALUES (?1, 'B9', 0, 1)")
+        .bind(name).execute(env.pool()).await.unwrap();
+    format!(
+        "kwizbox_access={}",
+        env.token_for(env.user_id(name).await, false)
+    )
+}
+
+async fn expect_unauthorized(addr: SocketAddr, cookie: Option<&str>) {
+    match connect_with(addr, "AUTHM3", Some("Fallback"), cookie).await {
+        Err(tokio_tungstenite::tungstenite::Error::Http(response)) => {
+            assert_eq!(response.status(), 401)
+        }
+        other => panic!("unexpected handshake for invalid identity: {other:?}"),
+    }
+}
+
 async fn spawn_app(env: &Env) -> SocketAddr {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
         .await
@@ -118,7 +138,13 @@ async fn live_duel_relay_matches_python_frame_protocol() {
     let addr = spawn_app(&env).await;
 
     // Alice joins alone: private snapshot with no peers.
-    let mut alice = connect(addr, "TEST123", Some("Alice"), None).await;
+    let mut alice = connect(
+        addr,
+        "TEST123",
+        Some("Alice"),
+        Some(&player(&env, "Alice").await),
+    )
+    .await;
     let joined = next_json(&mut alice).await;
     assert_eq!(joined["type"], "joined");
     assert_eq!(joined["code"], "TEST123");
@@ -128,7 +154,13 @@ async fn live_duel_relay_matches_python_frame_protocol() {
 
     // Bob joins: his snapshot includes Alice with no progress, and Alice sees
     // the presence broadcast (not Bob's private snapshot).
-    let mut bob = connect(addr, "TEST123", Some("Bob"), None).await;
+    let mut bob = connect(
+        addr,
+        "TEST123",
+        Some("Bob"),
+        Some(&player(&env, "Bob").await),
+    )
+    .await;
     let joined = next_json(&mut bob).await;
     assert_eq!(joined["you"], "Bob");
     assert_eq!(joined["players"], json!(["Alice", "Bob"]));
@@ -252,7 +284,7 @@ async fn live_duel_rejects_invalid_code_and_full_room_pre_accept() {
 
     // The oracle closes before accept with 1008 for malformed codes; the HTTP
     // upgrade a browser/proxy sees is 403 (verified against the Python probe).
-    let error = connect_with(addr, "AB", Some("X"), None).await;
+    let error = connect_with(addr, "AB", Some("X"), Some(&player(&env, "X").await)).await;
     match error {
         Err(tokio_tungstenite::tungstenite::Error::Http(response)) => {
             assert_eq!(
@@ -270,13 +302,25 @@ async fn live_duel_rejects_invalid_code_and_full_room_pre_accept() {
     let mut holders: Vec<WsStream> = Vec::new();
     for index in 0..32 {
         let nickname = format!("P{index}");
-        let mut socket = connect(addr, "FULL123", Some(&nickname), None).await;
+        let mut socket = connect(
+            addr,
+            "FULL123",
+            Some(&nickname),
+            Some(&player(&env, &nickname).await),
+        )
+        .await;
         let joined = next_json(&mut socket).await;
         assert_eq!(joined["type"], "joined");
         assert_eq!(joined["you"], nickname);
         holders.push(socket);
     }
-    let full = connect_with(addr, "FULL123", Some("P32"), None).await;
+    let full = connect_with(
+        addr,
+        "FULL123",
+        Some("P32"),
+        Some(&player(&env, "P32").await),
+    )
+    .await;
     match full {
         Err(tokio_tungstenite::tungstenite::Error::Http(response)) => {
             assert_eq!(
@@ -316,10 +360,7 @@ async fn live_duel_uses_cookie_nickname_over_query() {
     assert_eq!(joined["players"], json!(["Alpha"]));
     assert_eq!(joined["peers"], json!([]));
 
-    // A cookie-less caller falls back to the sanitised query value.
-    let mut anon = connect(addr, "TEST999", Some("Guest <script>"), None).await;
-    let joined = next_json(&mut anon).await;
-    assert_eq!(joined["you"], "Guest script");
+    expect_unauthorized(addr, None).await;
 }
 
 #[tokio::test]
@@ -338,9 +379,7 @@ async fn handshake_requires_a_current_active_user_cookie_for_account_identity() 
         .call_cookie("POST", "/auth/logout", Some(&cookie), None, None)
         .await;
     assert_eq!(status, 200);
-    let mut revoked = connect(addr, "AUTHM3", Some("Fallback"), Some(&cookie)).await;
-    assert_eq!(next_json(&mut revoked).await["you"], "Fallback");
-    drop(revoked);
+    expect_unauthorized(addr, Some(&cookie)).await;
 
     let fresh = env.token_for(user_id, true);
     sqlx::query("UPDATE users SET is_active = 0 WHERE id = ?1")
@@ -348,15 +387,7 @@ async fn handshake_requires_a_current_active_user_cookie_for_account_identity() 
         .execute(env.pool())
         .await
         .expect("disable fixture user");
-    let mut inactive = connect(
-        addr,
-        "AUTHM3",
-        Some("Fallback"),
-        Some(&format!("kwizbox_access={fresh}")),
-    )
-    .await;
-    assert_eq!(next_json(&mut inactive).await["you"], "Fallback");
-    drop(inactive);
+    expect_unauthorized(addr, Some(&format!("kwizbox_access={fresh}"))).await;
 
     sqlx::query("UPDATE users SET is_active = 1 WHERE id = ?1")
         .bind(user_id)
@@ -366,33 +397,19 @@ async fn handshake_requires_a_current_active_user_cookie_for_account_identity() 
     kwizbox_backend::auth::bump_token_version(env.pool(), user_id, false)
         .await
         .expect("change account epoch");
-    let mut stale = connect(
-        addr,
-        "AUTHM3",
-        Some("Fallback"),
-        Some(&format!("kwizbox_access={fresh}")),
-    )
-    .await;
-    assert_eq!(next_json(&mut stale).await["you"], "Fallback");
-    drop(stale);
+    expect_unauthorized(addr, Some(&format!("kwizbox_access={fresh}"))).await;
 
     // An admin credential whose numeric subject happens to match a user
     // must never impersonate that user's nickname.
     let admin = kwizbox_backend::auth::create_admin_token("parity-secret", user_id, 3600).unwrap();
-    let mut wrong_role = connect(
-        addr,
-        "AUTHM3",
-        Some("Fallback"),
-        Some(&format!("kwizbox_access={admin}")),
-    )
-    .await;
-    assert_eq!(next_json(&mut wrong_role).await["you"], "Fallback");
+    expect_unauthorized(addr, Some(&format!("kwizbox_access={admin}"))).await;
 }
 
 #[tokio::test]
 async fn actual_websocket_upgrade_rejects_unlisted_origins() {
     let env = Env::new().await;
     let addr = spawn_app(&env).await;
+    let cookie = player(&env, "Guest").await;
     for origin in [
         "https://evil.example",
         "null",
@@ -400,6 +417,9 @@ async fn actual_websocket_upgrade_rejects_unlisted_origins() {
     ] {
         let url = format!("ws://{addr}/ws/duel/ORIGM3?nickname=Guest");
         let mut request = url.as_str().into_client_request().unwrap();
+        request
+            .headers_mut()
+            .insert("cookie", cookie.parse().unwrap());
         request
             .headers_mut()
             .insert("origin", origin.parse().unwrap());
@@ -412,6 +432,9 @@ async fn actual_websocket_upgrade_rejects_unlisted_origins() {
     }
     let url = format!("ws://{addr}/ws/duel/ORIGM3?nickname=Guest");
     let mut request = url.as_str().into_client_request().unwrap();
+    request
+        .headers_mut()
+        .insert("cookie", cookie.parse().unwrap());
     request
         .headers_mut()
         .insert("origin", "http://localhost:5173".parse().unwrap());
@@ -427,7 +450,13 @@ async fn live_duel_reconnect_keeps_best_progress() {
     let env = Env::new().await;
     let addr = spawn_app(&env).await;
 
-    let mut first = connect(addr, "RECON1", Some("Alice"), None).await;
+    let mut first = connect(
+        addr,
+        "RECON1",
+        Some("Alice"),
+        Some(&player(&env, "Alice").await),
+    )
+    .await;
     let _ = next_json(&mut first).await;
     send_json(
         &mut first,
@@ -435,7 +464,13 @@ async fn live_duel_reconnect_keeps_best_progress() {
     )
     .await;
 
-    let mut second = connect(addr, "RECON1", Some("Alice"), None).await;
+    let mut second = connect(
+        addr,
+        "RECON1",
+        Some("Alice"),
+        Some(&player(&env, "Alice").await),
+    )
+    .await;
     let joined = next_json(&mut second).await;
     assert_eq!(joined["you"], "Alice");
     assert_eq!(
@@ -446,7 +481,13 @@ async fn live_duel_reconnect_keeps_best_progress() {
 
     // The second socket reports a lower progress; Bob must still see the best
     // snapshot for the nickname (peers keep the highest rank).
-    let mut bob = connect(addr, "RECON1", Some("Bob"), None).await;
+    let mut bob = connect(
+        addr,
+        "RECON1",
+        Some("Bob"),
+        Some(&player(&env, "Bob").await),
+    )
+    .await;
     let joined = next_json(&mut bob).await;
     assert_eq!(joined["peers"][0]["nickname"], "Alice");
     assert_eq!(joined["peers"][0]["progress"]["index"], 8);

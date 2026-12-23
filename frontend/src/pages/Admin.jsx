@@ -1,3 +1,4 @@
+import { downloadBlob } from '../exports.js'
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -315,11 +316,8 @@ function Leaderboards({ token }) {
     setMsg('')
     try {
       const blob = await api.admin.exportDownload('leaderboard', { scope }, token)
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url; a.download = `leaderboard-${scope}.csv`; a.click()
-      URL.revokeObjectURL(url)
-    } catch (e) { setMsg(e.message || 'Export failed') }
+      await downloadBlob(blob, `leaderboard-${scope}.csv`)
+    } catch (e) { if (e.name !== 'AbortError') setMsg(e.message || 'Export failed') }
   }
   return (
     <div>

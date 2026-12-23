@@ -10,6 +10,118 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-18 | Homepage introduction (deployed)
+
+- The homepage and page description now cover Primary 4 to SHS 3.
+  The three tiles show 16 Subjects, Daily Challenges and Offline Practice.
+
+### 2026-12-18 — Waving arm from shoulder to fingertips (deployed)
+
+- Removed the piece of the original arm that showed below the younger
+  girl's sleeve. Matched her waving arm's skin tone and finish to her
+  other arm.
+- Rounded the elbow through the bend and softened the wrist, thumb
+  and finger creases on all four waving mascots.
+
+### 2026-12-17 — Mobile wave and landing screen (deployed)
+
+- The girl keeps her waving fingers farther from her face on a tight
+  turn. The younger girl's sleeve follows her arm and her skirt no
+  longer shows the old hand's skin texture.
+- The background glow fades at its edges. Saved practice has clearer
+  text. The admin shortcut sits above the landing page actions.
+
+### 2026-12-17 — Waving hand texture and curl (deployed)
+
+- The younger girl's raised palm uses a patch of skin from her original
+  bag hand. The four walkers have gentler highlights, softer palm folds
+  and more relaxed outer fingers. Their original bag grips are unchanged.
+
+### 2026-12-17 — Waving hand detail (deployed)
+
+- The waving hand has a fuller wrist, a cupped palm, knuckle contours
+  and tapered fingertips. The thumb draws in as the fingers curl.
+  The original bag grip is unchanged.
+
+### 2026-12-17 — Interactive homepage mascots (deployed)
+
+- Tap either walker, click, or use Enter or Space to get a nod, smile and wave.
+- Both age groups breathe gently and follow a pointer or touch near the title.
+  The two walkers exchange looks and take turns nodding as they change direction.
+- Reduced motion keeps the characters still. Quiz controls are unchanged.
+
+### 2026-12-16 — Matching hands (deployed)
+
+- The younger girl waves with a rounder hand that matches the colour and
+  proportions of her original bag hand. Her fingers spread and bend
+  individually as her wrist turns, then relax as she walks.
+
+### 2026-12-16 — Sculpted 3D hand (deployed)
+
+- The younger girl's waving hand has a shaped palm, a joined thumb
+  and individually curved fingers that relax as her arm comes down.
+- The arm stays closer to her side during the return. A small opening
+  behind the original hand is covered during turns.
+
+### 2026-12-16 — Question-bank review
+
+- Correct 62 seed records, including mass-number prompts missing neutron counts.
+- Add a previewable SQLite patch for 2,086 questions sampled from all nine
+  practice classes. Production data changes require a separate rollout.
+- Fix maths generation, avoid duplicate senior choices, and replace the old
+  bulk answer rewriter with guarded review tools.
+- Limit new Fly practice, daily quizzes and challenges to 2,006 reviewed
+  questions and retire older saved packs when the new frontend loads.
+
+### 2026-12-16 — Open-palm wave (deployed)
+
+- The younger girl waves with five open fingers and a separate wrist
+  bend. She lowers her hand before the first turn.
+- The hero waits up to 1.2 seconds for both walkers to appear so a
+  slower model download is less likely to hide the greeting.
+
+### 2026-12-16 — 3D greetings and expressions (deployed)
+
+- The walkers greet the learner, blink, smile and glance at one another.
+  The younger girl waves once when there is room on the landing page.
+- Schoolbags, skirts and the ponytail follow the steps. Soft contact
+  shadows track the shoes as they lift, land and pivot.
+- WebGL adjusts resolution to the observed frame rate. Both renderers
+  pause when the document is hidden and respect reduced motion.
+
+### 2026-12-16 — Knee shape during a stride (deployed)
+
+- Keep the girls’ knees bending above the calves as they walk. Let the
+  skirt move across the legs without pulling the visible knees back.
+
+### 2026-12-16 — Turning steps (deployed)
+
+- Keep the knees and shins aligned with the shoes when the four 3D walkers
+  change direction on the landing and quiz screens.
+
+### 2026-12-14 — More natural steps (Fly v14)
+
+- Let heels land and toes push off while the other leg carries weight.
+- Keep the knees rounded when bending. Adjust the turn width to suit the
+  different shoes and let the hips move opposite the shoulders.
+
+### 2026-12-14 — 3D leg movement (Fly v13)
+
+- Align each mascot’s knees and shoe soles. Roll the feet into each step and widen the stance through turns.
+- Smooth the movement of shorts, skirts and trousers where fabric spans both legs.
+
+### 2026-12-14 — Grounded walking (Fly v12)
+
+- Match screen travel to the steps of the 3D characters on the landing and quiz screens.
+- Bend knees and turn on planted feet. Keep the original model proportions while moving.
+- Play the celebration animation on the stationary score card.
+
+### 2026-12-13 — 3D mascots
+
+- Use the same animated 3D characters across the app, even without WebGL 2.
+- Keep both walkers in view on small screens. Preserve reduced motion and saved avatar details.
+- Ignore retired device preferences and isolate missing model files from sign-in and quiz controls.
+
 ### 2026-12-13 — reconcile BUG-035 with the latest main release record
 
 - Final pre-merge BUG-035 head `9528557f7ed751dffd096e3e2010f1d137399e01`
@@ -506,3 +618,9 @@ regression: engagement 18/18, routes 13/13, register 15/15, pytest 4/4, build OK
 - **Commit SHAs:** every SHA quoted in pre-2026-11-10-purge documents refers
   to the pre-rewrite history; the old→new map is kept locally
   (`.git/filter-repo/commit-map`) and in the off-repo safety bundle.
+
+## 2026-12-23 — Android testing
+- Synced the web quiz, challenge, mascot, account and results screens.
+- Refreshed saved practice pack compatibility with the reviewed question bank.
+- Added Android file saving for result cards, account downloads and admin CSV
+  exports, plus native sharing for result images and text.

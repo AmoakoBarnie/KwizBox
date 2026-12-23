@@ -1,7 +1,167 @@
 # PROJECT_STATUS.md
 
+## 2026-12-23 — Android debug build
+
+Merged main through 56feaee on feat/m3-android-play-release. The standalone
+debug APK uses https://kwizbox-gh.fly.dev and launched on Android 11.
+See [test results](docs/05-testing/TEST_RESULTS.md) and the
+[Android build guide](docs/06-deployment/M3_ANDROID_REBUILD.md).
+Next verify login, scoring, offline restart, live duels and native exports
+on a physical phone. No production deployment or Play submission was made.
+
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated: 2026-12-13 (v11 deployed and verified; BUG-035 draft verified before main reconciliation; reconciled-branch CI pending)
+> Last updated 2026-12-18.
+
+## 2026-12-18 | Homepage introduction
+
+[PR #63](https://github.com/AmoakoBarnie/KwizBox/pull/63) merged at [`237307d0`](https://github.com/AmoakoBarnie/KwizBox/commit/237307d0c296240469177cdbc3b2e8d08293bdeb) and is [live on Fly](docs/06-deployment/RELEASE_2026-12-18_HOME_COPY.md).
+The homepage describes the quiz range from Primary 4 to SHS 3 and
+highlights 16 subjects, daily challenges and offline practice.
+
+## 2026-12-18 — Waving arm from shoulder to fingertips
+
+[PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) merged at [`702d1220`](https://github.com/AmoakoBarnie/KwizBox/commit/702d1220afede88a4cda9d8c179fbcecb09331ea) and is [live on Fly](docs/06-deployment/RELEASE_2026-12-18_WAVING_ARM.md).
+All four walkers use a rounded elbow during the wave. The younger
+girl's sleeve now opens onto a single arm. Her waving hand follows the
+color and proportions of her original grip. A physical iPhone check is open.
+
+## 2026-12-17 — Mobile wave and landing screen
+
+[PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) merged at [`fceb8741`](https://github.com/AmoakoBarnie/KwizBox/commit/fceb87417de1ae290f4e6b677a556809c963ee4f). The [live update](docs/06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md) addresses the
+original phone recording. Chromium and WebKit passed the mobile checks.
+A physical iPhone check of the revised build is still open.
+
+## 2026-12-17 — Matching the waving hand to the original grip
+
+[PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) merged at `fbd189f6`. The [live frontend](docs/06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md) preserves
+the backend and questions running on Fly at deployment. Mobile browser
+emulation passed. Physical iPhone review is still open.
+
+## 2026-12-17 — Waving hand proportions
+
+[PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) merged at `31767008` and is [live on Fly](docs/06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md).
+The four homepage walkers use the revised hand and keep each model's skin
+texture. Both mobile browser engines passed. Physical iPhone review is open.
+
+## 2026-12-17 — Interactive 3D mascots on Fly
+
+[PR #29](https://github.com/AmoakoBarnie/KwizBox/pull/29) merged at `cd43c72a` and is [live on Fly](docs/06-deployment/RELEASE_2026-12-17_INTERACTIVE.md).
+Both school pairs respond to taps, follow the pointer, breathe and exchange
+nods at turns. The preceding live frontend matched main at `d83e1c7e`,
+including offline startup. The Rust backend and question data were preserved.
+All 11 pull request jobs passed. Physical iPhone 11 verification remains open.
+
+## 2026-12-16 — Matching hands on Fly
+
+[PR #19](https://github.com/AmoakoBarnie/KwizBox/pull/19) merged at
+`7b22d129`. The younger girl's greeting uses her bag hand's skin
+texture and rounded proportions. Each digit now has three moving joints.
+The [live build](docs/06-deployment/RELEASE_2026-12-16_FINGERS.md) uses `067e32b6` on the previous production
+baseline. The question-bank and offline startup releases remain separate.
+A physical iPhone 11 check is still open.
+
+## 2026-12-16 — Question-bank review
+
+The [review](docs/05-testing/QUESTION_BANK_REVIEW.md) covers all 5,439
+questions returned by the nine public practice classes. A disposable SQLite
+rehearsal revised 1,423 and made 663 inactive. Production remains unchanged.
+The review of individual facts, grade placement and separate SHS class codes
+is still open.
+
+The Rust Fly build selects only the 2,006 entries in the reviewed catalogue.
+Deployment and live pack verification are pending.
+
+## 2026-12-16 — Sculpted 3D hand on Fly
+
+[PR #17](https://github.com/AmoakoBarnie/KwizBox/pull/17) merged at
+`69a9b196` after all 11 checks passed. The [production image](docs/06-deployment/RELEASE_2026-12-16_HAND.md)
+uses `bba38cce` on the previous greeting build. The younger girl's
+thumb, palm and fingers now form a single surface. The fingers flex
+slightly during the wave and curl as the arm drops. Physical iPhone 11
+review remains open. Check the first greeting and the relaxed hand
+beside the skirt on the return pass.
+
+## 2026-12-16 — Open-palm wave on Fly
+
+[PR #13](https://github.com/AmoakoBarnie/KwizBox/pull/13) merged at
+`d4b23fa7`. The [preceding build](docs/06-deployment/RELEASE_2026-12-16_WAVE.md)
+uses `eff5cea7` on the prior greeting release. The younger girl opens
+her hand, waves from the wrist and relaxes her fingers as she walks.
+All 11 checks passed after retries of the Rust integration job.
+Physical iPhone 11 review remains open. Reload the homepage on a youth
+profile with motion enabled to see the greeting on the first pass.
+
+## 2026-12-16 — 3D greetings on Fly
+
+[PR #12](https://github.com/AmoakoBarnie/KwizBox/pull/12) merged at
+`1643aaac`. The [previous image](docs/06-deployment/RELEASE_2026-12-16_GREETINGS.md)
+uses `84eb9f2c` on the prior knee release. The Machine retains label 14.
+Use the digest to identify the running build. The separate offline
+startup work on main stays outside this release.
+All 11 CI jobs passed. Physical iPhone review remains open.
+
+## 2026-12-16 — 3D knee and turn corrections on Fly
+
+[PR #11](https://github.com/AmoakoBarnie/KwizBox/pull/11) merged at
+`5f29e44e`. The preceding build used `238e06b4`.
+The [deployment record](docs/06-deployment/RELEASE_2026-12-16_KNEE_FIT.md) lists
+the running image and rollback digest. The Machine still reports release
+label 14 after an image-only update. Check the digest before deploying.
+The separate offline startup work on main remains outside this build.
+The public site passed 21 checks and the 414 × 896 touch simulation.
+A fresh physical phone recording is still needed for BUG-067 and BUG-068.
+
+## 2026-12-14 — Knee shape under the uniform (BUG-068)
+
+The v14 phone recording showed a second issue during straight steps.
+[PR #11](https://github.com/AmoakoBarnie/KwizBox/pull/11) now also adjusts
+the two female meshes around the knee. The revised walk passed the
+414 × 896 browser check. A physical phone check of this revision is open.
+
+## 2026-12-14 — Turn alignment (BUG-067)
+
+The proposed rig steers the knee and rotates the thigh and shin with
+each shoe. Automated tests cover both turns on all four models. Browser
+emulation passed at 320, 390 and 412 px. Phone review is open. Fly v14
+served the previous rig until December 16.
+
+## 2026-12-14 — Heel contact and knee shape
+
+The v13 baseline came from PR #9 and release source `949537e4`. The
+follow-up models double support, rolls each foot over its own sole and
+preserves kneecap volume. See BUG-066 and the walking mesh tests.
+
+[PR #10](https://github.com/AmoakoBarnie/KwizBox/pull/10) merged at `c2bd0ff9`
+with 11 CI jobs passing. [Fly v14](docs/06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md) serves the walking changes
+from `b37e67a7`. Keep v13 for rollback. Physical device review remains open.
+
+## 2026-12-14 — Leg and shoe refinement
+
+All four 3D walkers use individual joint locations and sole angles. The
+new mesh tests cover knee flexion, shoe separation and seam deformation.
+See BUG-065 and TEST_RESULTS for the visual review and regression checks.
+
+## 2026-12-14 — 3D walk
+
+The landing and quiz screens now use the same foot placement, ankle
+rotation and knee solver. Each character turns in two steps. Score cards
+play a reaction in place. Local checks covered all four meshes, the two
+renderers and the 320 px landing page. See ADR-011 and TEST_RESULTS.
+[Fly v12](docs/06-deployment/RELEASE_2026-12-14_3D_WALK.md) completed at
+00:17 UTC. It serves the mascot changes on the v11 Rust and frontend baseline
+from `ae9b8b4b`. PR #8 merged at `a49410e8` with all eleven checks passing.
+The separate PR #6 offline feature is on main and remains outside the live
+image. Production health, 21 public checks and the two walking characters
+were verified. See the release record for the snapshot and rollback limits.
+
+## 2026-12-13 — 3D mascots
+
+[PR #7](https://github.com/AmoakoBarnie/KwizBox/pull/7) builds on the merged
+offline change from PR #6 (`8bb3c132`), superseding the earlier draft status
+below. The frontend now uses the four 3D GLBs on both WebGL and CPU paths.
+Local build, 42 unit tests, 9 clip checks, 16 browser scenarios and a
+full turn on both renderers passed. See ADR-011 and TEST_RESULTS.
+The [11 PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008521) passed. PR #7 merged at `74171f96`.
 
 ## Current BUG-035 candidate — 2026-12-13
 

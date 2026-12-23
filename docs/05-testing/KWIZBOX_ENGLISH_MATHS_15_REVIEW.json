@@ -1,0 +1,128 @@
+{
+  "review": "Editorial NaCCA curriculum alignment, not formal approval",
+  "approved": 15,
+  "base_count": 2715,
+  "earliest_daily_date": 20261221,
+  "items": [
+    {
+      "source_item": "B4-ENG-01",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+      "indicator": "B4.2.7.1.3",
+      "difficulty_rationale": "Combine several related actions to infer an overarching topic.",
+      "id": -1100325,
+      "payload_sha256": "c198283978d6663fcb1a29e108a7411d261c48279c29eda1e55d361bb8715f64"
+    },
+    {
+      "source_item": "B4-ENG-02",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=53",
+      "indicator": "B4.2.7.3.1",
+      "difficulty_rationale": "Use a second sentence to resolve a familiar word with multiple meanings.",
+      "id": -1100326,
+      "payload_sha256": "0fef297cd0e338827abb92677d6e57692e7b541dfe82785e50f89b7ef8a23361"
+    },
+    {
+      "source_item": "B4-ENG-03",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=55",
+      "indicator": "B4.2.8.1.3",
+      "difficulty_rationale": "Apply an explicit exception and default rule to two readers; direct textual evidence, not Hard.",
+      "id": -1100327,
+      "payload_sha256": "69db907812ca78e03d414e40e2157a75b9832e07b11babe15343ce5bfb534d6e"
+    },
+    {
+      "source_item": "B4-ENG-04",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=49",
+      "indicator": "B4.2.6.4.1",
+      "difficulty_rationale": "Identify a single common prefix applied to a familiar base verb.",
+      "id": -1100328,
+      "payload_sha256": "a81eb83e43b8a13e9690a3a8e8d644428ae3774b0c65d0a304779afadb1b07bf"
+    },
+    {
+      "source_item": "B4-ENG-05",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=64",
+      "indicator": "B4.3.5.1.2",
+      "difficulty_rationale": "Keep agreement consistent across two clauses and contrasting subject numbers.",
+      "id": -1100329,
+      "payload_sha256": "cf1bb3827b0a44b35236e6046014ddae35946ae598f2f058821cbb607eca8be2"
+    },
+    {
+      "source_item": "B4-ENG-06",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=66",
+      "indicator": "B4.3.5.1.5",
+      "difficulty_rationale": "Convert both actions, one irregular and one with a spelling change, to the completed-event tense.",
+      "id": -1100330,
+      "payload_sha256": "30c1fc97261ed6af1bcc45e1d8e39a0bd642aa2e2f414a2e62664fbb799bb45f"
+    },
+    {
+      "source_item": "B4-ENG-07",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=68",
+      "indicator": "B4.3.8.1.1",
+      "difficulty_rationale": "Preserve meaning by choosing the connector for an expectation that contrasts with a result.",
+      "id": -1100331,
+      "payload_sha256": "9bed0f639bfea2c94f3bd43ce64f148c1b773695aac2a28d18bbc9660b53e55e"
+    },
+    {
+      "source_item": "B4-ENG-08",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=82",
+      "indicator": "B4.5.2.1.1",
+      "difficulty_rationale": "Place one comma according to one directly stated convention.",
+      "id": -1100332,
+      "payload_sha256": "17e003f23009d4354d3a7001607b95ca02b3dddec5e31a8efe240be96d4bb4c7"
+    },
+    {
+      "source_item": "B4-ENG-09",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=75",
+      "indicator": "B4.4.9.2.1",
+      "difficulty_rationale": "Resolve which of two competing antecedents is intended and choose a clear revision.",
+      "id": -1100333,
+      "payload_sha256": "ba1951adff8334ea5a4ef36375b498985c05a5a13bb44b396016f8d3ceea94ff"
+    },
+    {
+      "source_item": "B4-ENG-10",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=77",
+      "indicator": "B4.4.10.1.1",
+      "difficulty_rationale": "Order four events using direct causal dependencies; Medium because the story requires no inference about missing events.",
+      "id": -1100334,
+      "payload_sha256": "12a5fbe160c7047a9abebd0ba572d432bd3a01edc576b93d7e5b1ecb185b3deb"
+    },
+    {
+      "source_item": "B4-ENG-11",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=80",
+      "indicator": "B4.4.13.2.4",
+      "difficulty_rationale": "Reconcile limited supply and time lost waiting, then judge the warranted conclusion against a tempting overclaim.",
+      "id": -1100335,
+      "payload_sha256": "2a0d3264c83cef20d19eaf027cff5382cad647ffe9903462dd40d84f4fb723c4"
+    },
+    {
+      "source_item": "B4-ENG-12",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=82",
+      "indicator": "B4.4.15.1.1",
+      "difficulty_rationale": "Distinguish the first-person experience from related openings addressed to the same friend.",
+      "id": -1100336,
+      "payload_sha256": "03d2c1e4e0081ccf81b20fa56aced282a45709f9a0fc2324a824bd1ef038f4a5"
+    },
+    {
+      "source_item": "ENGLISH-MATHS-13",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=248",
+      "indicator": "2.3.2.CS.2 / 2.3.2.LI.2",
+      "difficulty_rationale": "Hard: build two linked right triangles with an unknown distance and eliminate that distance; exact radicals are not the reason for Hard.",
+      "id": -1100337,
+      "payload_sha256": "8f344c1a4cf34532ac0a5dad01d9e7d4e3f684957b76955089afdff7cebe8e71"
+    },
+    {
+      "source_item": "ENGLISH-MATHS-14",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=277",
+      "indicator": "2.4.1.CS.2 / 2.4.1.LI.1",
+      "difficulty_rationale": "Medium: subtract two cumulative readings per group, convert the two interval counts to percentages using their own totals, then compare. The readings are supplied; learners do not construct a model or read a scale.",
+      "id": -1100338,
+      "payload_sha256": "15e8427d89838853f406349a688c1b435ef6798f018ff4625c7ef43a1c104b7b"
+    },
+    {
+      "source_item": "ENGLISH-MATHS-15",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-4.pdf#page=241",
+      "indicator": "B9.4.1.1.2",
+      "difficulty_rationale": "Compute and compare two different measures of spread using both summaries.",
+      "id": -1100339,
+      "payload_sha256": "8df6a8ece2fcded22a5aedc11098c8ea2d6a226d72d3be97eef8737a555fbb85"
+    }
+  ]
+}

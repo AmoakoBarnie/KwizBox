@@ -200,7 +200,7 @@ async fn pick_questions(
     count: usize,
 ) -> Result<Vec<i64>, AppError> {
     let ids: Vec<i64> = sqlx::query_scalar(
-        "SELECT id FROM questions \
+        "SELECT id FROM learner_questions \
          WHERE class_level = ?1 AND subject = ?2 AND is_active = 1 \
          ORDER BY difficulty, id",
     )
@@ -286,6 +286,54 @@ fn parse_question_ids(raw: &str) -> Vec<i64> {
         .collect()
 }
 
+// Bind an open code to the exact payload it was created with. Do not store
+// a second playable copy of unvetted content or reread old answers for scoring.
+fn question_version(ids: &[i64], rows: &HashMap<i64, QuestionRow>) -> Option<String> {
+    if ids.is_empty() || ids.len() != rows.len() {
+        return None;
+    }
+    let ordered = ids
+        .iter()
+        .map(|id| rows.get(id))
+        .collect::<Option<Vec<_>>>()?;
+    let json = serde_json::to_vec(&ordered).ok()?;
+    Some(
+        Sha256::digest(json)
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect(),
+    )
+}
+
+fn question_change_error() -> AppError {
+    AppError::GoneDetail("Challenge questions changed. Create a new challenge.".to_string())
+}
+
+async fn ensure_same_questions<'e, E>(
+    executor: E,
+    code: &str,
+    ids: &[i64],
+    rows: &HashMap<i64, QuestionRow>,
+) -> Result<(), AppError>
+where
+    E: sqlx::Executor<'e, Database = Sqlite>,
+{
+    if !crate::database::reviewed_only() {
+        return Ok(());
+    }
+    let stored: Option<String> = sqlx::query_scalar(
+        "SELECT pack_digest FROM challenge_question_versions WHERE challenge_code = ?1",
+    )
+    .bind(code)
+    .fetch_optional(executor)
+    .await?;
+    let current = question_version(ids, rows).ok_or_else(question_change_error)?;
+    if stored.as_deref() != Some(current.as_str()) {
+        return Err(question_change_error());
+    }
+    Ok(())
+}
+
 async fn fetch_challenge<'e, E>(executor: E, code: &str) -> Result<Option<ChallengeRow>, AppError>
 where
     E: sqlx::Executor<'e, Database = Sqlite>,
@@ -347,6 +395,14 @@ async fn create_challenge(
         .collect::<Vec<_>>()
         .join(",");
 
+    let mut tx = state.pool.begin_with("BEGIN IMMEDIATE").await?;
+    let version = if crate::database::reviewed_only() {
+        let rows = fetch_questions_by_ids(&mut *tx, &question_ids).await?;
+        let by_id = rows.into_iter().map(|row| (row.id, row)).collect();
+        Some(question_version(&question_ids, &by_id).ok_or_else(question_change_error)?)
+    } else {
+        None
+    };
     sqlx::query(
         "INSERT INTO challenges \
          (code, creator_id, class_level, subject, question_ids, created_at, expires_at, status) \
@@ -359,8 +415,18 @@ async fn create_challenge(
     .bind(&question_ids_csv)
     .bind(&created_at)
     .bind(&expires_at)
-    .execute(&state.pool)
+    .execute(&mut *tx)
     .await?;
+    if let Some(version) = version {
+        sqlx::query(
+            "INSERT INTO challenge_question_versions (challenge_code, pack_digest) VALUES (?1, ?2)",
+        )
+        .bind(&code)
+        .bind(version)
+        .execute(&mut *tx)
+        .await?;
+    }
+    tx.commit().await?;
 
     Ok(Json(json!({
         "code": code,
@@ -389,6 +455,11 @@ async fn challenge_questions(
         .ok_or_else(|| AppError::NotFoundDetail("Challenge not found".to_string()))?;
     ensure_open(&challenge)?;
 
+    let qids = parse_question_ids(&challenge.question_ids);
+    let rows = fetch_questions_by_ids(&state.pool, &qids).await?;
+    let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
+    ensure_same_questions(&state.pool, &code, &qids, &by_id).await?;
+
     // P0-6: bind the player to the challenge at join time (logged-in only).
     if let Some(user) = &user {
         let existing: Option<i64> = sqlx::query_scalar(
@@ -414,10 +485,7 @@ async fn challenge_questions(
         }
     }
 
-    let qids = parse_question_ids(&challenge.question_ids);
-    let rows = fetch_questions_by_ids(&state.pool, &qids).await?;
-    let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
-    // Missing question rows are skipped, but the challenge order is preserved.
+    // Preserve the order chosen when the challenge was created.
     let questions: Vec<Value> = qids
         .iter()
         .filter_map(|id| {
@@ -519,6 +587,7 @@ async fn submit_challenge_score(
             "Challenge questions changed. Create a new challenge.".to_string(),
         ));
     }
+    ensure_same_questions(&mut *tx, &code, &challenge_qids, &questions).await?;
     for answer in &answers {
         let question = &questions[&answer.question_id];
         if answer.selected_index < 0 || answer.selected_index as usize >= question.options().len() {

@@ -49,6 +49,7 @@ def _row_from_json(d):
         answer_index=d["answer_index"],
         explanation=d["explanation"],
         question_type=qtype,
+        is_active=d.get("is_active", True),
         image_url=d.get("image_url") or None,
     )
 

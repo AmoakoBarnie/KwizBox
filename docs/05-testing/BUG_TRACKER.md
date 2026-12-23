@@ -3,9 +3,63 @@
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 
-**Current live release: v11**, source `291453e0`. It retains the v10 gameplay
-repairs and ships the merged frontend dependency updates. See the
-[v11 release record](../06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+**Fly production** serves the [homepage update](../06-deployment/RELEASE_2026-12-18_HOME_COPY.md)
+at [`237307d0`](https://github.com/AmoakoBarnie/KwizBox/commit/237307d0c296240469177cdbc3b2e8d08293bdeb). A physical recheck of BUG-067, BUG-068, BUG-069 and BUG-071 is open.
+
+## BUG-069 follow-up — Shoulder to fingertips
+
+A piece of the younger girl's original arm protruded from the sleeve.
+The moving elbow flattened in deep bends and the fingers had dark bands.
+[PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) removes the remaining skin under the cuff, lines the opening with
+blouse fabric and curves the arm through the elbow. The wrist and fingers
+blend into the palm. See the [test results](TEST_RESULTS.md).
+
+## BUG-071 — Mobile background and landing controls · Fixed on Fly, phone review pending
+
+The phone recording showed rectangular glow boundaries and low contrast
+over the gold glow. The admin shortcut covered the account card. Missing
+font, radius and gradient variables also invalidated styles. [PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) restores
+those values, uses gradients that fade inside their bounds and moves the
+shortcut above the cards. Both themes have browser regression coverage.
+
+## BUG-069 follow-up — Mobile wave
+
+The original skin texture remained on pleats next to the old elbow and
+fist. The cut sleeve could show a gap as the new arm rose. [PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) remaps
+the exposed cloth and joins the sleeve to the upper arm. Projecting the
+elbow into screen space keeps the compact tap wave farther from the face.
+
+BUG-069 texture follow-up — A single line of texture samples, glossy
+finger pads and a long palm crease made the new hand stand out from
+the original. [PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) maps a skin patch from the grip, softens the folds
+and limits highlights on the waving arm. The original grip is unchanged.
+
+BUG-069 hand detail — The waving wrist looked narrow next to the original
+grip. The palm had a straight ridge across the finger bases. [PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) adjusted
+the wrist and knuckles, reshaped the web and tuned finger curl. A regression
+test covers mesh crossings observed during development.
+
+BUG-069 follow-up on 2026-12-17 — Fixed two issues found while testing
+tap greetings. The overlapping WebGL canvas intercepted taps on the boy.
+Only the walkers' buttons now receive taps within their silhouettes.
+The girls' fingertips could cross the right edge during lift and return.
+The arm now bends inward as space narrows. Browser and geometry checks
+are in the [test log](TEST_RESULTS.md).
+
+BUG-069 follow-up — PR #19 replaces the lighter skin sample and long,
+uniformly curled fingers with the bag hand's texture, shorter rounded
+digits and separate joints. The bag grip and the original GLB are intact.
+
+## BUG-070 — P1 · Question keys, explanations and class placement · Open
+
+The old answer fixer treated rectangle dimensions as area before checking
+for perimeter and confused digits with their values. The maths generator
+assumed the first share was smaller. A science import mixed stems, options
+and explanations across topics. The [review and SQLite rehearsal](QUESTION_BANK_REVIEW.md)
+cover the proposed corrections. Production rollout and further editorial
+review are pending.
+The Fly build limits new packs to the reviewed catalogue. Keep this
+issue open until live verification and the remaining content review.
 
 ## Open
 
@@ -178,3 +232,64 @@ BUG-057–062. BUG-069/070 were newly found during current-base bundle/APK valid
 BUG-035 (website offline cold start) remains separate and open: packaging a
 native shell does not enable the retired web service worker. Complete scope,
 commands and remaining acceptance gates: ../06-deployment/M3_ANDROID_REBUILD.md.
+## 2026-12-13 — 3D-only mascots
+
+BUG-063 (P2) — The v11 homepage showed SVG characters without WebGL 2.
+A renderer failure also persisted the 2D choice, and overlapping 320 px
+walkers overflowed mobile screens. [PR #7](https://github.com/AmoakoBarnie/KwizBox/pull/7)
+uses the same GLBs on both renderers and separates the walkers. Verified
+locally, including context loss. This supersedes the fallback design in BUG-036.
+
+## 2026-12-14 — Walking in place and sliding
+
+BUG-064 (P2) — Horizontal position and the in-place clip ran independently.
+Quiz feedback could reset position or stretch the character. The shared
+controller now plants one shoe while the other swings. The mesh regression
+checks sole motion through turns and verifies ground clearance on all four GLBs.
+
+## 2026-12-14 — Leg and uniform deformation
+
+BUG-065 (P2) — The old rig estimated both knees from the ankle locations.
+This exaggerated the bend of the staggered senior model. Opposing thigh
+weights pulled small triangles apart at the inseam and adjacent shoes
+intersected during a turn. Fit both legs separately, blend the fabric,
+solve pelvis height from both legs and turn around the shoe centres.
+Verified on all four walking meshes.
+
+## 2026-12-14 — Heel landing and toe push-off
+
+BUG-066 (P2) — A fixed pivot and immediate forward travel lifted the
+whole shoe during weight transfer. Blending the shin and thigh directly
+also pinched bent knees. The walk now uses a contact profile per shoe,
+a short period of double support and an intermediate knee rotation.
+
+## 2026-12-14 — Leg alignment when changing direction
+
+BUG-067 (P2) — Deployed 2026-12-16, physical phone check pending. The knee
+followed the torso while the shoe stayed planted or faced the next
+step. Turn the bend plane with the shoe and swivel the two leg segments
+about their fitted axes. The v14 rig fails all four new alignment tests.
+See TEST_RESULTS for the limits of the simulation.
+
+## 2026-12-14 — Apparent bend above the sock
+
+BUG-068 (P2) — Deployed 2026-12-16 from PR #11. The skirt’s height-based
+weights pulled the visible knee toward the pelvis during swing.
+Use the distance from the fitted knee to distinguish cloth from leg.
+The new joint-surface tests fail against the initial turn correction
+and pass with the updated weights. Physical verification of the fix
+remains open.
+
+BUG-069 (P2) — Deployed 2026-12-16 from PR #13. The younger girl's
+closed hand shared geometry with her skirt. Rotating the forearm left
+the fingers curled. The walking copy now has a fitted palm, a separate
+wrist and a relaxed finger pose. Regression tests check the palm
+direction, wrist sweeps, hand clearance and quiz isolation. Visual
+review on a physical iPhone remains open.
+
+BUG-069 follow-up — PR #17 joined the five digits to the palm. The
+earlier hand had overlapping shapes and a uniform curl. The longer
+fingers initially crossed the right edge by 0.21 CSS px at a track
+width of 267 px. Bringing the forearm in during the return fixed the
+clipping test. An inner fabric panel covers the old seam beside the
+lowered hand. Physical device review remains open.

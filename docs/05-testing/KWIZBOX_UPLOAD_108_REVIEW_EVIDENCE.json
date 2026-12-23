@@ -1,0 +1,1504 @@
+{
+  "review": "NaCCA curriculum alignment; not formal endorsement or teacher certification",
+  "upload_count": 108,
+  "approved_count": 106,
+  "held_count": 2,
+  "base_count": 2392,
+  "earliest_daily_date": 20261220,
+  "items": [
+    {
+      "id": -1000060,
+      "source_item": [
+        "B4",
+        1
+      ],
+      "indicator": "B4.3.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=57"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Matching reflected cells requires same row and equal offset; existing #9 counts a rectangle’s symmetry axes, not locations.",
+      "payload_sha256": "70b5a57681da851a4227e0bd69ed1d184e35399cfcb7145f6311871ade1cf466"
+    },
+    {
+      "id": -1000061,
+      "source_item": [
+        "B4",
+        2
+      ],
+      "indicator": "B4.2.2.2.6",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=56"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Yaw’s count is Efua’s plus 7, so the missing quantity is 12. #207 models a part–whole price, not the direction of a verbal comparison.",
+      "payload_sha256": "6ccd50ef58b28d67e3cbc16b3a46c455ff71cb902bb3f9756f973a4688252bd8"
+    },
+    {
+      "id": -1000062,
+      "source_item": [
+        "B4",
+        3
+      ],
+      "indicator": "B4.4.1.1.3",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=71"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "6 circles represent 12 drums and 12 ÷ 4 = 3 triangles. The pupil converts the same total across two given keys; #13 reads a comparison using one key, and #-1000040 chooses an admissible key.",
+      "payload_sha256": "b0f19847a38c5a06361753d5218522c20d8e8fca6718ab58f331c33168e05d64"
+    },
+    {
+      "id": -1000063,
+      "source_item": [
+        "B4",
+        4
+      ],
+      "indicator": "B4.3.3.1.4 / B4.3.3.2.4",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=62",
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=63"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Only (4,5) gives perimeter 18 and area greater than 18. (3,6) gives 18 square metres exactly; (4,6) uses 20 metres; (2,7) covers 14 square metres. The combination of two constraints is distinct from single perimeter tasks #2004/#36948855.",
+      "payload_sha256": "bee963a6630a94e2d4be6df98afd03b938852a1c6a137c53eafb170611babec6"
+    },
+    {
+      "id": -1000064,
+      "source_item": [
+        "B4",
+        5
+      ],
+      "indicator": "B4.4.2.2.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=33"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "The switch is the only control listed that intentionally opens and closes the circuit; #34382127 identifies the dry cell as an energy source.",
+      "payload_sha256": "d7c77c05044a84c98b0349916cdf24aba650bafbd08aded94042a255d6fb60b5"
+    },
+    {
+      "id": -1000065,
+      "source_item": [
+        "B4",
+        6
+      ],
+      "indicator": "B4.4.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=32"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Solid to liquid to solid is melting then freezing/solidification; clarify that the flowing butter is liquid and later becomes solid. B4 incumbent heat items test water evaporation/condensation, not the two changes.",
+      "payload_sha256": "f8192b62279662a9cd152df5a3ccc4416c7bf7c68297f6aa07ffe6da62dba324"
+    },
+    {
+      "id": -1000066,
+      "source_item": [
+        "B4",
+        7
+      ],
+      "indicator": "B4.4.3.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=34"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "A compressed spring lengthens toward its earlier length and exerts an upward force on the button. “Returns to its usual length” can imply fully unloaded length regardless of the button; describe the recovery direction. #24 is inward compression of a sponge; #222 selects an object after stretch.",
+      "payload_sha256": "fbc60add0439e339f10b59a68a55b234508bd6c861ec09b75be4c5c908367413"
+    },
+    {
+      "id": -1000067,
+      "source_item": [
+        "B4",
+        8
+      ],
+      "indicator": "B4.1.2.2.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=26"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "C is the only pair that exploits the two separated layers. Ask how to remove the oil layer rather than claiming most of one liquid can be scooped without information on volumes or utensils. #16 and #216 recognise mixture behaviour, not selecting a separation action.",
+      "payload_sha256": "751716f48a3930c88f96fa7e0fd1b665a7242b81601256a8dc1fd92f26b2fd24"
+    },
+    {
+      "id": -1000068,
+      "source_item": [
+        "B4",
+        9
+      ],
+      "indicator": "B4.3.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=30",
+        "https://support.microsoft.com/en-au/office/fonts/change-the-font-size"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Font size is the only listed control changing letter size. Existing Word tasks distinguish bullet lists, alignment or application type, not font size.",
+      "payload_sha256": "3d4d71e736b438e72178297c331d0679d330a58d85223d086a909c5eb65df550"
+    },
+    {
+      "id": -1000069,
+      "source_item": [
+        "B4",
+        10
+      ],
+      "indicator": "B4.1.3.2.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=27"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Only an interview obtains answers in pupils’ own words. The indicator explicitly names interviews; B4 Data Collection already exists but objective differs.",
+      "payload_sha256": "5ea40a8415be9455b3baed48aeb949399ab8c89e21842d54fa8665cb099558a8"
+    },
+    {
+      "id": -1000070,
+      "source_item": [
+        "B4",
+        11
+      ],
+      "indicator": "B4.1.1.1.4 / B4.3.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=23",
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=30"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Left Arrow passes g, a and b before insertion. #36948870 tests destructive Backspace rather than moving the cursor to preserve text. The cited short-phrase task applies, with Word editing also supported by B4.3.1.1.1.",
+      "payload_sha256": "ed0965aa109a389e23e871ea236b7d68a5465f914386e0af7ed4b5f59485d4d6"
+    },
+    {
+      "id": -1000071,
+      "source_item": [
+        "B4",
+        12
+      ],
+      "indicator": "B4.1.3.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=26"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Old counts (3,2,1) become (2,2,2). This classifies categorical data then revises two categories; #35607960 instead keeps paired attributes linked to their owners.",
+      "payload_sha256": "5fedf6c6b2be3219ba07a3d84b20d27cce30fe28801b6c6911239dfdf49e3615"
+    },
+    {
+      "id": -1000072,
+      "source_item": [
+        "B5",
+        1
+      ],
+      "indicator": "B5.3.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=115"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "A rectangle’s two diagonals are congruent; no side measurement is needed. Published Basic 5 shape items mainly classify angles or calculate perimeter/area.",
+      "payload_sha256": "2e68257582fcfa4c6b12dc51f3d6532cfd4a5d7b93ec01b69e8a8501f21d9dd8"
+    },
+    {
+      "id": -1000073,
+      "source_item": [
+        "B5",
+        2
+      ],
+      "indicator": "B5.4.1.2.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=129"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Infer that plain represents 5A, then read Tuesday’s striped bar as 14 for 5B. #45 assumes known group mapping and compares two quantities; this asks learners to infer a missing legend.",
+      "payload_sha256": "eb2fd35aa90326bce025a5c29ef1ad28a7761ac199e7b4958dae7d80a7a1a31b"
+    },
+    {
+      "id": -1000074,
+      "source_item": [
+        "B5",
+        3
+      ],
+      "indicator": "B5.2.3.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=114"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Six equally sized groups give 6b=54, so b=9. B5’s repeated equation family models additive symbolic solving, not constructing an equation for a missing factor in sharing.",
+      "payload_sha256": "1a11b5ced67b66fa8cef157b431fc233f7bc0af8223b25791b1a1520aa4b65d9"
+    },
+    {
+      "id": -1000075,
+      "source_item": [
+        "B5",
+        4
+      ],
+      "indicator": "B5.2.1.1.5",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=109"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Differences 2,4,6,8 yield rows 4 and 5 of 16 and 24; sum 40. Published #37/#243 use constant steps, #36948885 alternating operations. Official exemplar develops increasing differences; this new question also combines two future terms.",
+      "payload_sha256": "c9f173324026e4e25236a3dc662ed8bfb4bb9c51da09e9f9a72d33b132e3b0aa"
+    },
+    {
+      "id": -1000076,
+      "source_item": [
+        "B5",
+        5
+      ],
+      "indicator": "B5.4.3.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=50"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Kinetic friction from a stationary floor is opposite relative sliding, so left. #51 chooses an example of helpful friction, not vector direction.",
+      "payload_sha256": "e2a3080dd6dc75d2ec54af0a260af3e16c368aae6235d17a0ba330eeb3f73b30"
+    },
+    {
+      "id": -1000077,
+      "source_item": [
+        "B5",
+        6
+      ],
+      "indicator": "B5.4.1.2.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=48"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Cooling compared with the common start identifies P. Specify cups are left undisturbed so no mechanical heating or forced temperature change is implied. #559 identifies heat gain from sunlight; this compares gain and loss using measured changes.",
+      "payload_sha256": "c7a4951e3a8248abe31fb8a1d67ea76dda37d43bbdb84b29d692ed5dadb730e5"
+    },
+    {
+      "id": -1000078,
+      "source_item": [
+        "B5",
+        7
+      ],
+      "indicator": "B5.4.2.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=49"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "A known-good bulb still fails with the old cell and lights when only that cell is replaced; C identifies the failing energy source. #53 asks the function of wires, not controlled troubleshooting.",
+      "payload_sha256": "00d8d19391d617929745b7a4b25d96995e0f5e80d5845ec148a2aaabba482444"
+    },
+    {
+      "id": -1000079,
+      "source_item": [
+        "B5",
+        8
+      ],
+      "indicator": "B5.1.2.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=40"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Q alone is both flexible and opaque. #259 selects transparency for a protective cover; this independently intersects flexibility and opacity.",
+      "payload_sha256": "33eee2cf97de7c221fd5d52b47e97bec9efbe4bdcd79e8c383942e9910efee00"
+    },
+    {
+      "id": -1000080,
+      "source_item": [
+        "B5",
+        9
+      ],
+      "indicator": "B5.6.2.1.9",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=44"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "A same-page section link is a hyperlink. NaCCA specifically mentions movement within and between pages using hyperlinks. The existing Web Browsers topic does not make this a duplicate.",
+      "payload_sha256": "58b33ca72b7075f7ea84738375f6c1b1039109ee0a7a87c1c9a13992f983db42"
+    },
+    {
+      "id": -1000081,
+      "source_item": [
+        "B5",
+        10
+      ],
+      "indicator": "B5.3.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=39",
+        "https://support.microsoft.com/en-us/office/collab-files/where-is-save-as"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Create a separate copy first to preserve the original. Microsoft 365 can show Save a Copy instead of Save As. Use both recognized labels. #61 saves to the same file, and #264 copies an unchanged file versus moving it.",
+      "payload_sha256": "6cbd0d83ea80da3d6bdb3fb46cfbe6558d72ae907f7ebb864dbab044b3a3ddd4"
+    },
+    {
+      "id": -1000082,
+      "source_item": [
+        "B5",
+        12
+      ],
+      "indicator": "B5.5.1.3.5",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=40"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "After Drum 3 is marked used, only 2 and 4 satisfy both conditions. #35610779 defines databases and #410 restores a backup; neither updates a field then selects records.",
+      "payload_sha256": "98c65b78cd2165cb388c84d5bf3386d832c92902f2dca811943809b2fb082d99"
+    },
+    {
+      "id": -1000083,
+      "source_item": [
+        "B6",
+        1
+      ],
+      "indicator": "B6.3.3.5.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=167"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "The equal east and south displacements give south-east. Exact directional skill.",
+      "payload_sha256": "f7c9a1992466c4a3369692d6955e89972383f930b6164f5c61fca1540a2f89bf"
+    },
+    {
+      "id": -1000084,
+      "source_item": [
+        "B6",
+        2
+      ],
+      "indicator": "B6.3.1.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=166"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "The 8×5 and 8×3 faces each already occur twice; the remaining opposite 5×3 face is missing. Distinct from triangular-prism classification.",
+      "payload_sha256": "5008b25cdeec277ed1019e509c9ec7bff12dec7299d3228e8d8ecf11b3ac3b9d"
+    },
+    {
+      "id": -1000085,
+      "source_item": [
+        "B6",
+        3
+      ],
+      "indicator": "B6.4.1.2.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=175"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "A gate tally measures entries during the requested interval; the 8am stock can contain earlier arrivals or miss departures.",
+      "payload_sha256": "d3144a72f837b2fc124c2de643fdd3e50f029fcb8d3d44cf18f5f80bfd1a0919"
+    },
+    {
+      "id": -1000086,
+      "source_item": [
+        "B6",
+        4
+      ],
+      "indicator": "B6.3.3.5.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=171"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "A gives (+3,−2), so B becomes (7,3). Unlike #36948913, the learner must first infer the vector from corresponding coordinates and then apply it to a separate vertex.",
+      "payload_sha256": "f44f7aeafeb61a05776928824c1b064f1deca96edf5e9f6e407dcbfd7a5d7835"
+    },
+    {
+      "id": -1000087,
+      "source_item": [
+        "B6",
+        6
+      ],
+      "indicator": "B6.1.2.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=57"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Electrical conductivity explains carrying current; ductility explains shaping the wire. Distinct from #91 which asks only for the property used to draw a metal into a wire.",
+      "payload_sha256": "8be0c59865ec6c42df63dd24a8bbdc9d95ebcfca8d693fbdfaba0ec8c7553236"
+    },
+    {
+      "id": -1000088,
+      "source_item": [
+        "B6",
+        7
+      ],
+      "indicator": "B6.3.2.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=60"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Given one of each, P is the light-producing star, Q is the planet orbiting it, and R is the satellite orbiting Q. Distinct from individual solar-system recall items.",
+      "payload_sha256": "3f195559b551ad3657a10ca2e426fd37f9de9fd7e5b814ffc074dbf7d35bb7af"
+    },
+    {
+      "id": -1000089,
+      "source_item": [
+        "B6",
+        8
+      ],
+      "indicator": "B6.4.1.2.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=62"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "(30−20)/5=2 °C per step, then 30−2×2=26 °C. Distinct from thermometer identification, comparing already labelled readings and choosing a suitable range.",
+      "payload_sha256": "49032068cfcf0af0e9b491a984513a8c4b5ba185183c3fa92eef1fceaaec9c82"
+    },
+    {
+      "id": -1000090,
+      "source_item": [
+        "B6",
+        9
+      ],
+      "indicator": "B6.2.1.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=58"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "A text box places editable text on the slide itself; notes and display modes do not. Distinct from slide readability.",
+      "payload_sha256": "d0d2d79c4af07c7029bbbd8faf52abdd4b51039dc80ebb7e1c2a345320eb72c6"
+    },
+    {
+      "id": -1000091,
+      "source_item": [
+        "B6",
+        10
+      ],
+      "indicator": "B6.5.3.1.7",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=63"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "At the same scale, landscape gives greater horizontal room; row heights and top margin affect height, and wider side margins reduce printable width.",
+      "payload_sha256": "d938413a85b1a002ae1aa22551feab02dc534f9326103172ca74ebf34f7c73c7"
+    },
+    {
+      "id": -1000092,
+      "source_item": [
+        "B6",
+        11
+      ],
+      "indicator": "B6.5.1.1.6",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=60"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Tag values 21, 22, 23 are distinct; colour and size repeat and the type never varies. Distinct from record/row vocabulary.",
+      "payload_sha256": "cede6d471bd85238bae1e98bc89ed579a965ef939e5488296b08b245a0c0c635"
+    },
+    {
+      "id": -1000093,
+      "source_item": [
+        "B6",
+        12
+      ],
+      "indicator": "B6.5.3.1.3",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=62"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "30−8+3=25 initially, and only B2−C2+D2 accounts for both directions and remains correct when the value in D2 changes. Distinct from the existing simple add/sum/multiply items.",
+      "payload_sha256": "14d10c8f1760a64f11572fd2295a875bb713be39d2b7f7231ecc4bcb5616a657"
+    },
+    {
+      "id": -1000094,
+      "source_item": [
+        "B7",
+        1
+      ],
+      "indicator": "B7.3.3.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=102"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "The folds through the pairs of opposite side midpoints work; the diagonal folds do not because side lengths differ.",
+      "payload_sha256": "8642a50ded825247f54f544cf176b2003c1fc213e78856c3141fcadd80a0cdd8"
+    },
+    {
+      "id": -1000095,
+      "source_item": [
+        "B7",
+        2
+      ],
+      "indicator": "B7.1.1.1.4",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=35"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "At nearest hundredth the eligible interval is [3.195,3.205) under normal positive-number school rounding, and 3.198 is the only choice inside. Distinct from combined forward speed/rounding #1217.",
+      "payload_sha256": "2df10e231a133bdb0bb3b83da64d3914e7dc1c2eb8bdbf8886a4888e2da6c4f1"
+    },
+    {
+      "id": -1000096,
+      "source_item": [
+        "B7",
+        3
+      ],
+      "indicator": "B7.2.2.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=65"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Each club has x−2 members now; four such clubs have 4(x−2) members.",
+      "payload_sha256": "86822bfa438b7a8297c9b46bd7c0d7660082e0b3c0248eb8541b64a714f2b8d4"
+    },
+    {
+      "id": -1000097,
+      "source_item": [
+        "B7",
+        4
+      ],
+      "indicator": "B7.3.2.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=90"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Two arcs form one circle, circumference 44 m using 22/7; then (44 + 2×30)×3=312 m. Distinct from #35807018 inferring radius from known circumference.",
+      "payload_sha256": "c949f48431a7c31eacc25dfddfda6b43775dc2a388c91eb971e372772f1dad13"
+    },
+    {
+      "id": -1000098,
+      "source_item": [
+        "B7",
+        5
+      ],
+      "indicator": "B7.2.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=44"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Original key C is right but duplicates #34767692 in its direct identify-the-precipitation objective. This revision adds the explicit solid/liquid comparison while insisting that both examples fall from clouds.",
+      "payload_sha256": "215f9dda4856e3cd0093f08a19bd9444377b50926575094a716873184136da4c"
+    },
+    {
+      "id": -1000099,
+      "source_item": [
+        "B7",
+        6
+      ],
+      "indicator": "B7.4.1.3.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=66"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "The solid middle card blocks the otherwise straight beam when its hole is shifted. Unlike #36948750 recognition of a sharp shadow or #36948746 positioning an opaque card, the task explains the changed result in a controlled multi-aperture experiment.",
+      "payload_sha256": "bc65d78e05b1af909112f23cd8cdf0705953a5742a97ededc7ae75a89552d21c"
+    },
+    {
+      "id": -1000100,
+      "source_item": [
+        "B7",
+        7
+      ],
+      "indicator": "B7.4.4.1.4",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=75"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "South repels X, so X is south; Y must be north and will attract the known south pole. Distinct from #316 directly identifying repulsion between two already named like poles.",
+      "payload_sha256": "513acc4e0ef9c17591c36f502749f9b873ad0c065ad5e370ce0fc58acc49023a"
+    },
+    {
+      "id": -1000101,
+      "source_item": [
+        "B7",
+        8
+      ],
+      "indicator": "B7.4.4.2.3",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=76"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "P: 60/80=75%; Q: 70/100=70%. Greater useful work is not necessarily greater efficiency; input amounts differ.",
+      "payload_sha256": "ffcd79ae9186cd2e414d674931552e6ce1d318e47c472c42bfd15ab9cb0c4574"
+    },
+    {
+      "id": -1000102,
+      "source_item": [
+        "B7",
+        9
+      ],
+      "indicator": "B7.3.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=45"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Each computer has a separate link to the same central switch, the defining star arrangement. Basic topology recognition only.",
+      "payload_sha256": "d75f9a5e74182fecac4f7e4b63211a7ff98b47929d9ec5703472240669402f68"
+    },
+    {
+      "id": -1000103,
+      "source_item": [
+        "B7",
+        10
+      ],
+      "indicator": "B7.2.1.1.3",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=39"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "A shared left tab stop past the longest name aligns the text that follows. Not equivalent to right alignment, fixed spaces or paragraph indents.",
+      "payload_sha256": "eefeaaf1fd5ac6b6e6febf96292a9bcf7389cf893535b416294da2ceff296072"
+    },
+    {
+      "id": -1000104,
+      "source_item": [
+        "B7",
+        11
+      ],
+      "indicator": "B7.2.3.1.4",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=43"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Select A1:C1 and Merge & Center to create one horizontally spanning centred cell without affecting row 2.",
+      "payload_sha256": "d8dd1eba206d99564765b5f2cad9b5a69812e5be85fe699ec42ebf09017c7af5"
+    },
+    {
+      "id": -1000105,
+      "source_item": [
+        "B7",
+        12
+      ],
+      "indicator": "B7.4.2.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=50"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Three draw/move repeats place three dots, leave the cursor one step past dot three, and the final draw places dot four with no extra move. Unlike #36948965, the terminal movement as well as loop count matters.",
+      "payload_sha256": "8db4e09cae5865d4784d9505d209a08aa069e9e65157d97d2e25748ebd3c8750"
+    },
+    {
+      "id": -1000106,
+      "source_item": [
+        "B8",
+        1
+      ],
+      "indicator": "B8.1.2.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=124"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "8 × 70 = 16 × 35 = 560.",
+      "payload_sha256": "2461fecb671217550329aa44d2ba024944c556af38f76e8c3e7f455c55a69922"
+    },
+    {
+      "id": -1000107,
+      "source_item": [
+        "B8",
+        2
+      ],
+      "indicator": "B8.1.4.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=135"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "1.8 L/min is 1,800/60 = 30 mL/s.",
+      "payload_sha256": "ca3fd1b68afb9fa0754709f71174d1ee5c36b43ed78e36b5265bafb372eeb694"
+    },
+    {
+      "id": -1000108,
+      "source_item": [
+        "B8",
+        3
+      ],
+      "indicator": "B8.2.2.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=148"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "x² − 7x + 4x − 28 = x² − 3x − 28, and the coefficient of x is −3.",
+      "payload_sha256": "7cb788cc6f5b57179ef3bdcf4cf156297dd6a9c3134df940d8b693af92f23ea5"
+    },
+    {
+      "id": -1000109,
+      "source_item": [
+        "B8",
+        4
+      ],
+      "indicator": "B8.3.2.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=172"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "196 − 4 × (22/7) × (7/2)² = 42 cm²; the four disks fit as a two-by-two array.",
+      "payload_sha256": "feda66166162facfc731bd54a882b4c3b4140408c5f4bd636878ff877d9901c0"
+    },
+    {
+      "id": -1000110,
+      "source_item": [
+        "B8",
+        5
+      ],
+      "indicator": "B8.1.1.2.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=92"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Atomic numbers are consecutive proton counts; 12 is followed by 13.",
+      "payload_sha256": "4edb88422f2c5178a45621bfb92a9c3162094516ef1e954a90c8ccc6296c9566"
+    },
+    {
+      "id": -1000111,
+      "source_item": [
+        "B8",
+        6
+      ],
+      "indicator": "B8.1.1.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=90"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Coarse sand is retained while water and dissolved salt pass.",
+      "payload_sha256": "c06e2a11697a588aa7f1a3d82327aa8c5eca030278af74a9b307cee41bdc226b"
+    },
+    {
+      "id": -1000112,
+      "source_item": [
+        "B8",
+        7
+      ],
+      "indicator": "B8.4.4.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=111"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "At fixed mass a = F_net/m gives a doubled acceleration. Distinct from live #539, which varies mass, and #8102006, which asks direction of acceleration.",
+      "payload_sha256": "6fd21430351eb2ffa88ba296dcb98613afd33038915bba2f105a597cf95f697f"
+    },
+    {
+      "id": -1000113,
+      "source_item": [
+        "B8",
+        8
+      ],
+      "indicator": "B8.3.3.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=104"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Maize-to-bird gives a primary consumer; maize-to-grasshopper-to-bird gives a secondary consumer. Distinct from single-chain live #155 and recognizing a branched web #545.",
+      "payload_sha256": "1464ac780d4defa54f1f1d1d1fd72b51a795167dba55cd7dafa5d432e7578a98"
+    },
+    {
+      "id": -1000114,
+      "source_item": [
+        "B8",
+        9
+      ],
+      "indicator": "B8.2.1.1.3",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=57"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "A page break, not a line break, ensures the title begins on a fresh page.",
+      "payload_sha256": "220bd21b7710be5fe675279070905e242801c873f3fba079a2d19e2e3ac71301"
+    },
+    {
+      "id": -1000115,
+      "source_item": [
+        "B8",
+        10
+      ],
+      "indicator": "B8.2.2.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=58"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Uniform scaling preserves aspect ratio and all content; cropping or single-axis scaling does not. Distinct from live cropping command #36375466.",
+      "payload_sha256": "979008dabb8f6927a5040dd604f85f616e61bf4779941116144b5123ee6114c6"
+    },
+    {
+      "id": -1000116,
+      "source_item": [
+        "B8",
+        11
+      ],
+      "indicator": "B8.2.4.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=61"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "COUNTA counts both numbers and text; the genuinely empty cell does not count. Distinct from live #366 (COUNT) and #421 (COUNTIF).",
+      "payload_sha256": "cd5786cdd9a763195880fac72005960413028d004c5d821069cc045360f700b1"
+    },
+    {
+      "id": -1000117,
+      "source_item": [
+        "B8",
+        12
+      ],
+      "indicator": "B8.4.2.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=66"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Running scores are 4, 0, 2, 8; the loop stops with 8.",
+      "payload_sha256": "d7880ff2ad400a6d75c6f0a0b0d724b47a60942e9d20baab1a9cab50b2bc9439"
+    },
+    {
+      "id": -1000118,
+      "source_item": [
+        "B9",
+        1
+      ],
+      "indicator": "B9.1.2.1.3",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=198"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Associativity changes grouping without reordering any factor.",
+      "payload_sha256": "55beac7e526d0f2b0ceb0456cca1b38bab5f3411fca32fc1c1e1d9ff5c4ac18b"
+    },
+    {
+      "id": -1000119,
+      "source_item": [
+        "B9",
+        2
+      ],
+      "indicator": "B9.2.2.1.3",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=216"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Factor out t + 2; the remaining multiplier is 7a − 3. Distinct from common monomial factor #36948997.",
+      "payload_sha256": "0a47a6391c90c54d0714c2f4938a98b510488af8bfe4e67f727ecf2cfa5dfde6"
+    },
+    {
+      "id": -1000120,
+      "source_item": [
+        "B9",
+        3
+      ],
+      "indicator": "B9.4.1.2.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=245"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Ordinary school days sample the intended conditions; extra fair-day observations do not. Distinct from sampling particular students #469.",
+      "payload_sha256": "21e301dd1f85201acae4c96b2b9deecd770f7a9d33faf8646913d74ba6fdc0da"
+    },
+    {
+      "id": -1000121,
+      "source_item": [
+        "B9",
+        4
+      ],
+      "indicator": "B9.1.4.1.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf#page=205"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Two years adds 12% of the original principal; GH₵1,344/1.12 gives GH₵1,200 principal and GH₵144 interest.",
+      "payload_sha256": "ce1c9bbd27d7f104d6e1e7cd96ca0330ddd38a89c40796f373e68fc24d9b0fc5"
+    },
+    {
+      "id": -1000122,
+      "source_item": [
+        "B9",
+        5
+      ],
+      "indicator": "B9.4.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=144"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "There is one warm-up in one session, whereas all other options require repeated warm-ups after cooling.",
+      "payload_sha256": "681433e864ffc272507d3bb8b4cb0cf32c5dd874b6ee3998339544b67d713b5c"
+    },
+    {
+      "id": -1000123,
+      "source_item": [
+        "B9",
+        6
+      ],
+      "indicator": "B9.4.1.2.2",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=145"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Farther screen gives a larger inverted image; distinct from explaining inversion alone in live #35994580.",
+      "payload_sha256": "0f642e0e5c53bd701682bec4d0be713a6f422a230718afe7dc7484e7440b7d00"
+    },
+    {
+      "id": -1000124,
+      "source_item": [
+        "B9",
+        7
+      ],
+      "indicator": "B9.4.4.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=148"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Atmospheric pressure on the cup’s exposed water exceeds pressure above the water in the straw.",
+      "payload_sha256": "9b9c57877b2142956053f171327ace263cd26dfb48370ff57dcc46aad7bf4f16"
+    },
+    {
+      "id": -1000125,
+      "source_item": [
+        "B9",
+        8
+      ],
+      "indicator": "B9.4.1.2.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=144"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "12 V × 2 A = 24 W; 24 W × 15 h = 360 Wh = 0.36 kWh. Live #183 supplies power directly instead of deriving it.",
+      "payload_sha256": "5922167c6ae44efa2024784ea406f42425aa54673acf5f3f7ae1b70f8f1d8a33"
+    },
+    {
+      "id": -1000126,
+      "source_item": [
+        "B9",
+        9
+      ],
+      "indicator": "B9.2.3.1.3",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=77"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Dark blue on white is clearly higher contrast than pale yellow; layout changes do not change colour contrast.",
+      "payload_sha256": "977239c5f286ba66657e4aa9cbfa784af0c30350abe8a80aed07fab6bc5382f8"
+    },
+    {
+      "id": -1000127,
+      "source_item": [
+        "B9",
+        10
+      ],
+      "indicator": "B9.4.1.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=82"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "1011₂ = 11; 0110₂ = 6; 17 = 16 + 1 = 10001₂. Live #199 tests conversion, not binary addition.",
+      "payload_sha256": "186c3c91637ab32ef661bd638d4f00f763b815cb3f9fc10707e9361124291e57"
+    },
+    {
+      "id": -1000128,
+      "source_item": [
+        "B9",
+        11
+      ],
+      "indicator": "B9.2.4.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=77"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Undo restores original row associations; sort entire data records by increasing time. Live #554 focuses on filtering and ordering, not undo or preserving row associations.",
+      "payload_sha256": "23db889e3bac6a8f892bed68edafdba0f72a60c11509c17711e0bd556af3bf51"
+    },
+    {
+      "id": -1000129,
+      "source_item": [
+        "B9",
+        12
+      ],
+      "indicator": "B9.4.2.1.1",
+      "curriculum_sources": [
+        "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=83"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "By induction, after any prefix the counter is the number of trailing wins; a loss resets to zero. Distinct from B8 #12 tracing an even-number sum and live #36949016 precedence of different threshold conditions.",
+      "payload_sha256": "6d8b19788684f8a16830a3e463d9c271c6d3cb80413b3659a03f0edfa3a97ee5"
+    },
+    {
+      "id": -1000130,
+      "source_item": [
+        "S1",
+        1
+      ],
+      "indicator": "1.1.1.CS.1 / 1.1.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=31"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Nonterminating, non-eventually-periodic growing zero gaps identify C; other decimals terminate or repeat. The explicit SHS 1 indicator includes classification; one distinction is Easy.",
+      "payload_sha256": "1fcd0d8ae4678f7326f295e9dda4df1f8009a56e3ac2ff25cbf6844f831a12b7"
+    },
+    {
+      "id": -1000131,
+      "source_item": [
+        "S1",
+        2
+      ],
+      "indicator": "1.4.2.CS.1 / 1.4.2.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=153"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Compute 3/8 × 5/8 = 15/64 (A). The NaCCA exemplar explicitly uses ordered replacement draws; this new scenario has distinct values, with no matching bank item. Medium because both replacement and order matter.",
+      "payload_sha256": "0e5c53cecc6da24040a72430cba544f631dff344e7f850be08a2265e593abd11"
+    },
+    {
+      "id": -1000132,
+      "source_item": [
+        "S1",
+        3
+      ],
+      "indicator": "1.3.2.CS.2 / 1.3.2.LI.1",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=116",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=117"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Pythagoras gives a 5 m ramp; sine is rise over ramp, 3/5 (D). NaCCA pp. 116–117 support acute right-triangle ratios. Medium because two concepts are used.",
+      "payload_sha256": "a836c2fa5da204281505537533c872e271c5912ef5fe36dd37fa4a6e11523daf"
+    },
+    {
+      "id": -1000133,
+      "source_item": [
+        "S1",
+        4
+      ],
+      "indicator": "1.1.1.CS.1 / 1.1.1.LI.3",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=33"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "The outside factor multiplies both addends (A). The named property is explicitly a Year 1 Real Number System indicator; direct recognition is Easy.",
+      "payload_sha256": "e8583c2df9c6ae4df319f591bc87765a92024f28dffc80253ef6a432e48274a0"
+    },
+    {
+      "id": -1000134,
+      "source_item": [
+        "S1",
+        5
+      ],
+      "indicator": "1.4.1.CS.2 / 1.4.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=138"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Biographies total 20 of 80, so 20/80 × 360° = 90° (B). The official indicator expressly includes pie charts. Medium: derive remainder then convert proportional share.",
+      "payload_sha256": "74d906a1e2616a449e49bc39d9093ae057bcb0d23ce128ad3bb240b9d430cc2c"
+    },
+    {
+      "id": -1000135,
+      "source_item": [
+        "S1",
+        6
+      ],
+      "indicator": "1.3.2.CS.3 / 1.3.2.LI.3",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=125"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Perimeter is 40 m before the notch; the omitted 4 m is replaced by 4 m, the two notch sides add 6 m, and the gate subtracts 2 m to give 44 m (C). Hard: trace the altered boundary and entrance.",
+      "payload_sha256": "b89e41dc9bf5447482d637b33a8f7a9be4448cce08a86fa4a573b1859a13d02a"
+    },
+    {
+      "id": -1000136,
+      "source_item": [
+        "S1",
+        7
+      ],
+      "indicator": "1.3.1.CS.1 / 1.3.1.LI.1",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=55"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Only buttons (D) functions as a count noun here; cloth and thread are material terms in this context, and equipment is a noncount noun. The NaCCA exemplar explicitly distinguishes the forms; Easy recognition.",
+      "payload_sha256": "77be8763410c68fe65d29eb4086428b237fecffae90447593fb7a68c404ad397"
+    },
+    {
+      "id": -1000137,
+      "source_item": [
+        "S1",
+        8
+      ],
+      "indicator": "1.1.3.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=35"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Only B politely refuses Friday and offers a definite Monday alternative. Published #36946019 combines apology/restoration, not refusal/alternative scheduling. Medium: judge two speech-act criteria.",
+      "payload_sha256": "9a63788bbe249bff2e27c07fe04e2a5294655e309a305e0dc563df948762a9e2"
+    },
+    {
+      "id": -1000138,
+      "source_item": [
+        "S1",
+        9
+      ],
+      "indicator": "1.3.1.CS.2 / 1.3.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=61"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Treasurer is the object complement describing the role to which Abena was elected (C), not an implied second direct object. Live #36946049 asks to identify a direct object only. Clarify feedback without implying acceptance of the job.",
+      "payload_sha256": "f40ce9447c1068cbe1d8b73bf5c693f85ab2b3b42cedaa0108d205c8883271b4"
+    },
+    {
+      "id": -1000139,
+      "source_item": [
+        "S1",
+        10
+      ],
+      "indicator": "1.5.1.LI.4",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=97"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Chronological order is fall, join, win, medal (A). Make the medal refer unambiguously to this win and use distractors that isolate independent chronology mistakes. Hard after strengthening the choices: reading order and event order differ.",
+      "payload_sha256": "0747ab139fe4e2e1d58cbd9f010502f44033586a40304ce66fc5c2376ebde1e2"
+    },
+    {
+      "id": -1000140,
+      "source_item": [
+        "S1",
+        11
+      ],
+      "indicator": "1.2.2.LI.1",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=45"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Only D retains the broken drum, the replacement and the on-time performance. Existing #36946029 isolates a character goal, not a complete causal retelling. Medium: preserve three events under paraphrase.",
+      "payload_sha256": "4e6191162516d1183a2bf0ef057684c27053db53553b66b0818ea881b3b601d1"
+    },
+    {
+      "id": -1000141,
+      "source_item": [
+        "S1",
+        12
+      ],
+      "indicator": "1.4.2.CS.1 / 1.4.2.LI.3",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=82"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Only B preserves equal capacity, lower cost for B and a stage only for A. All three wrong options preserve two facts and violate exactly one; Hard editorial. Existing #36946031 combines two separate schedule facts but does not compare two entities on three dimensions.",
+      "payload_sha256": "ac68a33fb4f682f5143989173c96023180b46dbe158125fa179e98fc9cf62667"
+    },
+    {
+      "id": -1000142,
+      "source_item": [
+        "S2",
+        1
+      ],
+      "indicator": "2.4.1.CS.1 / 2.4.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=275"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Anonymous voting obtains totals without tying individual choices to identity. Existing #36944348 tests leading wording, not privacy. Easy direct recognition.",
+      "payload_sha256": "c2f3c3c4d9d47b465a643d5b435818f74b4f8fc2de4f067b6c51c2171ad42db9"
+    },
+    {
+      "id": -1000143,
+      "source_item": [
+        "S2",
+        2
+      ],
+      "indicator": "2.3.1.CS.1 / 2.3.1.LI.4",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=227"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "C + 3(P − C) = (7, 11). B9 #−1000043 asks for an unknown negative factor and #36945213 uses the origin; neither duplicates this forward positive off-origin transformation. Medium applied displacement.",
+      "payload_sha256": "fed9dbc46f9d129c49c7bfdfbbf27ce7a7a6cd37e7588178284c8166e7974451"
+    },
+    {
+      "id": -1000144,
+      "source_item": [
+        "S2",
+        3
+      ],
+      "indicator": "2.1.1.CS.3 / 2.1.1.LI.1",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=173"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "Only 17 leaves remainder 2 on division by 5. #36944573 is a clock wrapping application; this tests explicit integer congruence. Easy direct remainder.",
+      "payload_sha256": "d16a3e437a39c43d5400a39fad20de479772b7d7a7c5833af8d5166fb13dc396"
+    },
+    {
+      "id": -1000145,
+      "source_item": [
+        "S2",
+        4
+      ],
+      "indicator": "2.3.2.CS.2 / 2.3.2.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=248"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Relative rise is 12 tan 45° = 12 m; adding eye height yields 13.5 m. #36944772 finds an angle from height and distance; here the angle is supplied and an offset changes the requested height. Medium two linked measurements.",
+      "payload_sha256": "8e26a7a99a8bfc3df4c848758808292ac21581fd00ca8e0cdd46dd7b13238080"
+    },
+    {
+      "id": -1000146,
+      "source_item": [
+        "S2",
+        5
+      ],
+      "indicator": "2.4.1.CS.2 / 2.4.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=283",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=285"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Mean 6; squared deviations sum to 8 and divide by 4, yielding 2. Distractors include sample variance, standard deviation and raw sum. #36944576 interprets spread via given standard deviations without a variance calculation. Medium.",
+      "payload_sha256": "4766b89f91fc4caf122739b82e0e99ff8d16054bbc6e352ff8b8f8311bb50346"
+    },
+    {
+      "id": -1000147,
+      "source_item": [
+        "S2",
+        6
+      ],
+      "indicator": "2.3.2.CS.3 / 2.3.2.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=258",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=260"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "60 L total minus 17 L leaves 43 L; 7 full buckets fit and 8 do not. #36944575 uses a single cylinder capacity calculation; here modelling remaining volume and the integer limit are essential. Hard relative to the set.",
+      "payload_sha256": "17025e0289b46921c182d822bda6292f661bd9159988c643657bf1cac6d1f978"
+    },
+    {
+      "id": -1000148,
+      "source_item": [
+        "S2",
+        7
+      ],
+      "indicator": "2.3.2.LI.1",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=138"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "A novelist creates a novel; other pairs denote a tool, reader or audience, not a work. Easy direct analogy; official Year 2 indicator exemplifies word relations.",
+      "payload_sha256": "9ca3affb50798e79911a6f4b58fa6920fcd4aa03f5aa24114118b9f84c74ec65"
+    },
+    {
+      "id": -1000149,
+      "source_item": [
+        "S2",
+        8
+      ],
+      "indicator": "2.2.1.LI.3",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=118"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "The new prefect posted, and the headteacher withdrew. Nested relatives and a passive matrix clause require tracing both agents, distinct from existing passive-voice conversion and punctuation. Hard relative to this set.",
+      "payload_sha256": "9296a868a051963fd0278c17393aed4c674221817201603680a7e3991c85a65e"
+    },
+    {
+      "id": -1000150,
+      "source_item": [
+        "S2",
+        9
+      ],
+      "indicator": "2.3.1.CS.1 / 2.3.1.LI.4",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=131"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "The until-clause identifies the endpoint of keeping the receipt. #36944708 interprets manner, not a time bound. Medium application in an instruction.",
+      "payload_sha256": "466d3c6833623d4b462f88a3b4196afa57ad4f985d223fad37694d212aa0b7cc"
+    },
+    {
+      "id": -1000151,
+      "source_item": [
+        "S2",
+        10
+      ],
+      "indicator": "2.4.1.CS.1 / 2.4.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=143"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Repeating Yaa’s name preserves who won instead of making the intended antecedent a guess. Medium choosing a faithful revision.",
+      "payload_sha256": "c9a749148339a8804606b8b4215ea2017c30ffeb90db8341297ab4704b7ae12a"
+    },
+    {
+      "id": -1000152,
+      "source_item": [
+        "S2",
+        11
+      ],
+      "indicator": "2.5.1.CS.2 / 2.5.1.LI.1 / 2.5.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=162"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Both small reminders recall whole locations. The shared theme fits LI.1 and the imagery comparison fits LI.2. Reduce to Medium: the excerpts are brief and the incorrect choices are directly contradicted, so comparing two does not alone reach Hard.",
+      "payload_sha256": "7c6fd1c99b22a15b10a54006cc6ef3aab30dd7225c1530383a274d525e59b4e1"
+    },
+    {
+      "id": -1000153,
+      "source_item": [
+        "S2",
+        12
+      ],
+      "indicator": "2.1.2.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=109"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Closing the door is the only choice that acts on the noise source implied by the line and glance. Treat as a transcript-based speaker-intent practice, not direct evidence of an audio listening skill. Existing #36946066 is a direct explicit warning, not an indirect request.",
+      "payload_sha256": "0bac2e03e2fc4a63c7c1ffc14c6945bf5b09429993e6b38051e0f2f6a12a9746"
+    },
+    {
+      "id": -1000154,
+      "source_item": [
+        "S3",
+        1
+      ],
+      "indicator": "3.3.1.CS.1 / 3.3.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=334"
+      ],
+      "difficulty": "Easy",
+      "review_rationale": "NaCCA Mathematics PDF 334 explicitly includes this circle theorem. Unique 68°. Related live same-chord and two-tangent angles use different theorems. One recognition plus subtraction remains Easy.",
+      "payload_sha256": "d5fc5d7f4dcf89863f362233d12d8306c97877ff97fc0be2940b88e528d197ea"
+    },
+    {
+      "id": -1000155,
+      "source_item": [
+        "S3",
+        2
+      ],
+      "indicator": "3.4.2.CS.1 / 3.4.2.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=384",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=385"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "Original 2/15 is correct but closely repeats the official PDF 384 both-members-one-group exemplar and the live lower-grade dependent draw skill. Keep the scenario, condition on at least one member from the group, and adopt the distinct objective. NaCCA 3.4.2.LI.2 includes dependent events and a conditional probability example on the continuation p.385.",
+      "payload_sha256": "8aa30084058f66b6d818c50abaa222c887f68fb7a648226b8393f4dced003c3e"
+    },
+    {
+      "id": -1000156,
+      "source_item": [
+        "S3",
+        3
+      ],
+      "indicator": "3.1.2.CS.1 / 3.1.2.LI.1",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=305"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "P true and Q false is the only disproof. NaCCA Mathematics PDF 305 identifies if–then as a connective and discusses comparing statements. This tests a different connective from the existing conjunction, disjunction and negation questions. Recommend Medium for applying the truth condition to observations.",
+      "payload_sha256": "154e307ff44ab2d104f94071173439bea123808d62e15014b45f03f55edc9138"
+    },
+    {
+      "id": -1000157,
+      "source_item": [
+        "S3",
+        4
+      ],
+      "indicator": "3.1.2.CS.2 / 3.1.2.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=308",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=309"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Rate (95 − 50)/(25 − 10) = 3, intercept GH₵20; distinct from the existing inverse and joint variation. Official Mathematics PDF 308–309 directly names partial variation and a linear constant-plus-rate model.",
+      "payload_sha256": "6f8ec3968857a11fea96d3bb46e0d59320cdb65e10992319a196713ac704189f"
+    },
+    {
+      "id": -1000158,
+      "source_item": [
+        "S3",
+        5
+      ],
+      "indicator": "3.3.2.CS.1 / 3.3.2.LI.1",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=358",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=359"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "For sin x = cos x, cos x is nonzero, so tan x = 1. The only angles in the closed interval are 45° and 225°. NaCCA Mathematics PDF 358 covers trigonometric graphs and related problems. Existing live graph identification uses a different objective.",
+      "payload_sha256": "94147da27dbb6541e3401eadf53d4ec6ac5c4831f2efbf94540eac4edb629041"
+    },
+    {
+      "id": -1000159,
+      "source_item": [
+        "S3",
+        6
+      ],
+      "indicator": "3.4.1.CS.2 / 3.4.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=378"
+      ],
+      "difficulty": "Hard",
+      "review_rationale": "24 + .40n = .56(30+n) gives n = 45; implied Friday counts 24 and 18 are integers. NaCCA Mathematics PDF 378 covers inference from published media data. Genuine Hard: infer missing denominator from the reported percentages.",
+      "payload_sha256": "19911975c23ffac8fbcc92361321ea0c706c3bf96313b1fa8ef4b8fdaac6289a"
+    },
+    {
+      "id": -1000160,
+      "source_item": [
+        "S3",
+        7
+      ],
+      "indicator": "3.3.2.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=201"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Original key D is correct. NaCCA English PDF 201 specifies idioms in more complex contexts; the original mainly asks for a stock definition. Use an earlier disagreement and a later contrast to test both meaning and scope.",
+      "payload_sha256": "338242adde9d7028cfb40dce4f69e5e4b07b75acaecd0f7bbe1eea29324aa2f9"
+    },
+    {
+      "id": -1000161,
+      "source_item": [
+        "S3",
+        8
+      ],
+      "indicator": "3.3.1.CS.1 / 3.3.1.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=194"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Only B identifies Kojo as the checker and places checking before signing. A dangles, C reverses events, D omits signing. English PDF 194 supports phrases and clauses conveying specific meaning.",
+      "payload_sha256": "0727ae7ad9b6f2a406d992312c8686635b9e26815b9a528b2d5981c4432d7af6"
+    },
+    {
+      "id": -1000162,
+      "source_item": [
+        "S3",
+        9
+      ],
+      "indicator": "3.2.2.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=186"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "The only accurate summary is C: 6/10 is most and hoped-for expansion is not confirmed. English PDF 186 supports summary questions. Medium, not Hard, for a short explicit passage and two simple checks.",
+      "payload_sha256": "e08314865cfcd3920eef9a08372f62fe3a67feb9027a0a0cd4a59710e16cc8a2"
+    },
+    {
+      "id": -1000163,
+      "source_item": [
+        "S3",
+        10
+      ],
+      "indicator": "3.5.1.LI.1",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=217"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "Only A preserves sequence and speaker without inventing motive. English PDF 217 explicitly covers narratives to scripts and vice versa. Existing inverse-direction #36944713 and reported-speech #36945275 do not require preserving a stage direction and a different character’s speech together.",
+      "payload_sha256": "5fedaed17d0006a1ee0165d923858b53b34e6e1c2b0bcf63d934824d3122164b"
+    },
+    {
+      "id": -1000164,
+      "source_item": [
+        "S3",
+        11
+      ],
+      "indicator": "3.1.2.LI.2",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=171"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "D uniquely tests people outside the group; A asks about sample size, which can also challenge a sweeping claim but does not repair coverage. Narrow the lead-in to asking whether the evidence applies to unconsulted residents. English PDF 171 covers critical question techniques for oral texts. Medium, not Hard.",
+      "payload_sha256": "84ccbfccbea5ca0a3d7a473858ebd1e352138db1148c3081f58bc5d60af5bee2"
+    },
+    {
+      "id": -1000165,
+      "source_item": [
+        "S3",
+        12
+      ],
+      "indicator": "3.4.3.LI.1",
+      "curriculum_sources": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=214"
+      ],
+      "difficulty": "Medium",
+      "review_rationale": "B alone associates both authors with their correct years and claims. English PDF 214 explicitly covers multiple print and digital sources and author-year citations. Distinct from live #36944721 APA page numbers for a verbatim quotation.",
+      "payload_sha256": "0f402ca06f3956d3ba115a0330ce03dfaf4f7ed7d1b20b1633b3f5043ae9710c"
+    }
+  ]
+}

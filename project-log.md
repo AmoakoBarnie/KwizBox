@@ -228,3 +228,156 @@
 - No BUG-035 merge into main, deployment or production operation was performed
   by this reconciliation. Publication approval remains distinct from merge and
   release authority; explicit owner approval is still required for those steps.
+
+## 2026-12-13 — 3D mascots
+
+The owner requested only 3D mascots and authorized a tested Fly release.
+PR #7 uses the original four GLBs, preserves avatar fields and removes the
+style preference. Local mobile, animation and failure checks passed. The
+branch includes the already merged offline work from PR #6. Production
+deployment requires a separate verified release record.
+
+## 2026-12-14 — Foot placement
+
+PR #7 merged as `74171f96` with all eleven PR checks green. The owner
+requested a natural walk. The homepage and quiz now share the step clock,
+and a dedicated runtime rig handles contact and swing using all four GLBs.
+The stationary score card uses the original reaction pose. See ADR-011.
+
+## 2026-12-14 — Deployed the 3D walk
+
+[Fly v12](docs/06-deployment/RELEASE_2026-12-14_3D_WALK.md) completed at
+00:17 UTC. It serves the mascot changes on the v11 Rust and frontend baseline
+from `ae9b8b4b`. PR #8 merged at `a49410e8` with all eleven checks passing.
+The separate PR #6 offline feature is on main and remains outside the live
+image. Production health, 21 public checks and the two walking characters
+were verified. See the release record for the snapshot and rollback limits.
+
+## 2026-12-14 — Review of all four walking meshes
+
+Stephen requested a closer look at the legs. Compared front and side
+renders, calibrated both legs on each model and added geometric checks
+for joint direction, floor contact, shoe overlap and short fabric edges.
+The GLBs, reactions, scoring and backend are unchanged.
+
+## 2026-12-14 — Second leg refinement
+
+Stephen asked for more realistic leg movement. Reviewed fixed-camera
+renders, fitted rolling contact to the texture-mapped 3D meshes and
+adjusted weight transfer. Scoring, server and exported assets are unchanged.
+
+## 2026-12-14 — Rolling contact deployed
+
+Fly v14 updated the existing Machine at 10:12:10 UTC. Only the frontend
+distribution layer changed. PR #10 and the production branch have the
+same rig, motion and regression test files. Public checks passed.
+
+## 2026-12-14 — Investigate leg twist and foot drift on phones
+
+The requested physical phone test remains pending. The v14 rig kept
+planted feet fixed in simulation but allowed the knees to point away
+from the shoes. Adjusted the bend direction and segment rotations on a
+review branch. No model exports, server, database or deployment changed.
+
+## 2026-12-14 — Phone review of the female walk
+
+Reviewed an owner-provided v14 recording. Adjusted the skirt and knee
+weights for both female meshes on PR #11. The male weights and poses
+match the preceding draft. The recording stays private. The update
+has been tested locally and has not been deployed.
+
+## 2026-12-16 — Deployed the knee and turn fixes
+
+Verified the registry digest and a fresh Fly volume snapshot. Updated
+only the existing Machine image. Health, 21 public checks and the
+homepage walk passed. Confirm both fixes on a physical iPhone 11.
+See docs/06-deployment/RELEASE_2026-12-16_KNEE_FIT.md.
+
+## 2026-12-16 — 3D greetings and expressions
+
+Merged PR #12 and deployed the mascot changes on the prior knee build.
+The first wave crossed the edge on narrow screens and the forearm
+rotation changed abruptly on return. Fixed both before deployment.
+The release record covers image validation, the snapshot and rollback.
+Physical iPhone 11 review is still open.
+
+## 2026-12-16 — Open-palm wave
+
+Stephen requested a correction to the greeting. PR #13 replaced the
+curled hand on the walking copy and added a wrist joint. The release
+retained the prior backend and all four original model files. See
+[release checks](docs/06-deployment/RELEASE_2026-12-16_WAVE.md).
+
+## 2026-12-16 — Question-bank review
+
+Screened 5,439 active practice questions from B4–B9 and S1–S3. Revised
+repository seeds, question generators and the legacy answer fixer. Rehearsed
+2,086 proposed edits on temporary SQLite data. The [review record](docs/05-testing/QUESTION_BANK_REVIEW.md)
+documents source material, limitations and the remaining editorial work.
+The Fly database was unchanged.
+Added a reviewed catalogue of 2,006 questions and routed new Fly learner
+packs through it. Verified the SQL on the full practice sample.
+
+## 2026-12-16 — Sculpted 3D hand
+
+Stephen asked for a more realistic hand and confirmation that the work
+is on GitHub. PR #17 joins the palm and fingers on the walking copy,
+uses individual resting bends and covers the former hand seam. Confirmed
+the same four files in the PR and the production source. See the
+[release record](docs/06-deployment/RELEASE_2026-12-16_HAND.md).
+
+## 2026-12-16 — Matching hands and joint movement
+
+The owner asked for the original hand style and more freedom in the
+wave. PR #19 keeps the original bag grip and gives the waving hand
+15 joints with individual timing. The [release](docs/06-deployment/RELEASE_2026-12-16_FINGERS.md) at `067e32b6`
+changes only frontend files on the previous live build. Browser checks
+passed. A physical iPhone 11 check is outstanding.
+
+## 2026-12-17 — Four homepage mascot upgrades
+
+The owner requested all four interactions. [PR #29](https://github.com/AmoakoBarnie/KwizBox/pull/29) added tap greetings,
+local gaze, breathing and paired nods to both 3D school pairs. Tests
+verified keyboard and touchscreen interaction in mobile browser emulation
+with the quiz walk kept separate. The [Fly release](docs/06-deployment/RELEASE_2026-12-17_INTERACTIVE.md) at `cd43c72a`
+preserved the running backend and data. A physical iPhone check remains open.
+
+## 2026-12-17 — Waving hand detail
+
+The owner asked for a closer match to the original hand. [PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30)
+shaped the waving hand against the girl's bag grip and kept all
+15 finger joints. See the [release](docs/06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md) and the
+[browser and mesh checks](docs/05-testing/TEST_RESULTS.md).
+
+## 2026-12-17 — Matching the waving hand to the original grip
+
+The owner asked for the waving hand to look like the original bag hand
+after a side-by-side review. [PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) adjusted the skin mapping, shading,
+palm, thumb and finger curl. See the [release record](docs/06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md) and
+[test log](docs/05-testing/TEST_RESULTS.md). A physical iPhone check is open.
+
+## 2026-12-17 — Mobile wave and landing screen
+
+The owner provided a phone recording and asked for visible mistakes to
+be fixed. [PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) corrected the compact wave, sleeve and skirt, restored
+missing style values and improved mobile readability. See the
+[release record](docs/06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md) and [test log](docs/05-testing/TEST_RESULTS.md).
+The original recording stayed private. A repeat physical test is open.
+
+## 2026-12-18 — Waving arm from shoulder to fingertips
+
+The owner reported visible joints and asked for the full waving arm to
+match the other side. [PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) repaired the sleeve, elbow, wrist and fingers
+and retained the original grip. See the [release record](docs/06-deployment/RELEASE_2026-12-18_WAVING_ARM.md) and
+[test log](docs/05-testing/TEST_RESULTS.md). Physical iPhone review remains open.
+
+## 2026-12-18 | Homepage introduction
+
+The owner approved new wording and three feature labels. [PR #63](https://github.com/AmoakoBarnie/KwizBox/pull/63) shipped
+the text, matching metadata and a three-column mobile layout. See the
+[release](docs/06-deployment/RELEASE_2026-12-18_HOME_COPY.md) and [tests](docs/05-testing/TEST_RESULTS.md).
+
+## 2026-12-23 — Android test build
+Merged 56feaee into feat/m3-android-play-release for web feature parity, kept
+the native session transport, reconciled offline packs and built the debug APK.
+Only read-only service checks were made on Fly. No backend deploy or Play upload.

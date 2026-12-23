@@ -12,6 +12,7 @@ app = "kwizbox-gh"
   strategy = "immediate"
 
 [env]
+  KWIZBOX_REVIEWED_ONLY = "1"
   PORT = "8080"
   DATABASE_URL = "sqlite:////data/trivia.db"
   ENABLE_FOREIGN_KEYS = "true"

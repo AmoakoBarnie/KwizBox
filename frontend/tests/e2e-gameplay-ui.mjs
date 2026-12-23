@@ -114,6 +114,41 @@ async function run(name, fn) {
 }
 
 try {
+  await run('mobile landing controls and glows fit the screen in both themes', async () => {
+    const f = await fixture({ user: makeUser() })
+    try {
+      await f.page.goto(base)
+      await expect(f.page.getByRole('button', { name: 'My Progress' })).toBeVisible()
+      const intro = 'Master your subjects, challenge your friends and track your progress from Primary 4 to SHS 3.'
+      await expect(f.page.locator('.hero .subtitle')).toHaveText(intro)
+      await expect(f.page.locator('meta[name="description"]')).toHaveAttribute('content', intro)
+      await expect(f.page.locator('.hero .feature')).toHaveText(['16 Subjects', 'Daily Challenges', 'Offline Practice'])
+      for (const width of [414, 320]) {
+        await f.page.setViewportSize({ width, height: 740 })
+        await expect(f.page.locator('.orb').first()).toHaveCSS('filter', 'none')
+        await expect(f.page.locator('.landing .card').first()).toHaveCSS('border-radius', '20px')
+        // Resizing the viewport can precede the media query reflow and
+        // the final frame of the landing transition on the browser runner.
+        await expect.poll(() => f.page.evaluate(() => {
+          const box = selector => document.querySelector(selector).getBoundingClientRect()
+          const shield = box('.admin-shield'), title = box('.hero-title-anim')
+          const features = [...document.querySelectorAll('.hero .feature')].map(e => e.getBoundingClientRect())
+          return {
+            pageWidth: document.documentElement.scrollWidth,
+            shieldAboveTitle: shield.bottom <= title.top,
+            featuresInView: features.filter(r => r.left >= 0 && r.right <= innerWidth).length,
+            featureRows: new Set(features.map(r => Math.round(r.top))).size,
+            fallbackFont: getComputedStyle(document.body).fontFamily.includes('system-ui'),
+          }
+        })).toEqual({
+          pageWidth: width, shieldAboveTitle: true, featuresInView: 3, featureRows: 1, fallbackFont: true,
+        })
+        await f.page.locator('.theme-toggle').click()
+      }
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('3D models render without WebGL and survive reload', async () => {
     const f = await fixture()
     try {
@@ -284,7 +319,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/9 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/10 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

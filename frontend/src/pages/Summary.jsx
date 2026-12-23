@@ -1,3 +1,5 @@
+import { downloadBlob } from '../exports.js'
+import { nativeExports, shareResult } from '../exports.js'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
@@ -5,7 +7,7 @@ import Mascot from '../components/Mascot.jsx'
 import Confetti from '../components/Confetti.jsx'
 import { evaluateBadges, loadBadges, saveBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
-import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
+import { buildShareCardPng, sharePngBlob, safeFilename } from '../shareCard.js'
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { useState, useEffect } from 'react'
 
@@ -132,10 +134,10 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
     setPngBusy(true); setPngErr('')
     try {
       const { blob, filename } = await makePng()
-      downloadBlob(blob, filename)
+      await downloadBlob(blob, filename)
       onToast?.('Image saved — share it anywhere! 📷')
     } catch (e) {
-      setPngErr(e.message || 'Could not create the image')
+      if (e?.name !== 'AbortError') setPngErr(e.message || 'Could not create the image')
     } finally { setPngBusy(false) }
   }
 
@@ -360,7 +362,6 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
       <div className="summary-grid">
         {/* LEFT COLUMN */}
         <div className="summary-left">
-          {/* Mascot — walking when celebrate, standing otherwise */}
           <motion.div className="mascot-frame"
             initial={{ opacity: 0, scale: 0.8, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -372,7 +373,6 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
               size={130}
               gender={user?.avatar?.gender}
               classLevel={cfg?.class_level}
-              walking={celebrate}
               avatar={user?.avatar}
             />
           </motion.div>
@@ -498,7 +498,9 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
                   }}
                   onShare={() => {
                     const text = buildShareText(result, cfg, user)
-                    if (navigator.share) {
+                    if (nativeExports) {
+                      shareResult(text).catch(() => flash('Could not open sharing'))
+                    } else if (navigator.share) {
                       navigator.share({ title: "KwizBox Result", text })
                         .then(() => flash("Shared! 📤"))
                         .catch(() => {

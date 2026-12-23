@@ -127,6 +127,9 @@ const TABLES: &[(&str, &[&str])] = &[
         "challenge_sessions",
         &["id", "challenge_code", "player_id", "score", "status"],
     ),
+];
+
+const FAMILY_TABLES: &[(&str, &[&str])] = &[
     ("family_accounts", &["id", "user_id", "alias", "pin_hash"]),
     ("family_members", &["family_id", "user_id", "role"]),
     (
@@ -145,6 +148,8 @@ const TABLES: &[(&str, &[&str])] = &[
         &["id", "family_id", "token_hash", "expires_at"],
     ),
 ];
+
+const CHALLENGE_VERSION_COLUMNS: &[&str] = &["challenge_code", "pack_digest"];
 
 const ATTEMPT_COLUMNS: &[&str] = &[
     "attempt_id",
@@ -175,7 +180,15 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
             .await
             .map_err(|err| AppError::Schema(format!("schema migration failed: {err}")))?;
         verify_schema(pool).await?;
-        verify_tables(pool, &[("quiz_attempts", ATTEMPT_COLUMNS)]).await?;
+        verify_tables(pool, FAMILY_TABLES).await?;
+        verify_tables(
+            pool,
+            &[
+                ("quiz_attempts", ATTEMPT_COLUMNS),
+                ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+            ],
+        )
+        .await?;
         Ok(SchemaStatus::Fresh)
     } else {
         verify_tables(pool, TABLES).await?;
@@ -186,14 +199,27 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         sqlx::raw_sql(include_str!("../migrations/0002_quiz_attempts.sql"))
             .execute(&mut *tx)
             .await?;
+        sqlx::raw_sql(include_str!(
+            "../migrations/0003_challenge_question_versions.sql"
+        ))
+        .execute(&mut *tx)
+        .await?;
         // Family controls are add-only and safe to apply to a live database;
         // they never rewrite a user row or the curriculum.
-        sqlx::raw_sql(include_str!("../migrations/0003_family_controls.sql"))
+        sqlx::raw_sql(include_str!("../migrations/0004_family_controls.sql"))
             .execute(&mut *tx)
             .await?;
         tx.commit().await?;
         verify_schema(pool).await?;
-        verify_tables(pool, &[("quiz_attempts", ATTEMPT_COLUMNS)]).await?;
+        verify_tables(pool, FAMILY_TABLES).await?;
+        verify_tables(
+            pool,
+            &[
+                ("quiz_attempts", ATTEMPT_COLUMNS),
+                ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+            ],
+        )
+        .await?;
         Ok(SchemaStatus::Existing)
     }
 }

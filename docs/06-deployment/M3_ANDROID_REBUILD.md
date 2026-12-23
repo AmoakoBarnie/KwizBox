@@ -971,3 +971,26 @@ Primary references for the coding agent:
 
 The baseline links show the current main starting state for this continuation. Local M3 changes are in the
 delivered patch until they are separately reviewed and published by the owner.
+
+## 23 December 2026 Android test build
+
+Merged web main 56feaee into the Android branch at 7bc6c65. Current build
+settings supersede the Capacitor 6 notes above. Use Node 24, JDK 21, Android
+SDK 36 and build tools 36.0.0. Minimum Android API 24. The bundled UI uses
+https://kwizbox-gh.fly.dev via the existing HTTPS and WSS bridge. No backend
+deployment is required to install the test APK. Do not deploy this branch's
+separate guardian controls as part of an APK build.
+
+From frontend run `npm ci`, `npm run build`, `npm test`, then
+`npm run android:sync`. The web tests need the web worker build first.
+From frontend/android run
+`bash gradlew :app:assembleDebug :app:testDebugUnitTest`.
+From frontend verify the test file with
+`python3 scripts/verify-apk.py android/app/build/outputs/apk/debug/app-debug.apk --debug --build-tools "$ANDROID_HOME/build-tools/36.0.0"`.
+
+Install com.kwizbox.app.debug separately from the production app. Saved packs
+from earlier question revisions must be downloaded again. Android uses the
+system document picker for PNG, CSV and JSON files up to 8 MiB. Text and image
+sharing use the Android chooser. Test cancellation and successful exports on
+a phone. Older WebViews without WebAssembly support reserve the mascot space
+and continue without the 3D renderer.

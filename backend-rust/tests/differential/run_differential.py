@@ -33,9 +33,9 @@ ROOT = Path(__file__).resolve().parents[3]
 SEED_SQL = ROOT / "backend-rust/tests/fixtures/admin/seed.sql"
 DEMO_QUESTIONS_SQL = """
 INSERT INTO questions (id, class_level, subject, topic, sub_topic, strand, difficulty, question, option_a, option_b, option_c, option_d, answer_index, explanation, question_type, image_url, is_active, times_answered, times_correct) VALUES
-(1009, 'B4', 'Science', 'Forces and machines', NULL, 'Diversity of matter', 'Easy', 'A lever is a simple machine that can make it easier to lift a load.', 'True', 'False', '', '', 0, 'A lever is one of the simple machines. A see-saw and a crowbar are everyday levers.', 'true_false', NULL, 1, 0, 0),
-(1010, 'B4', 'Science', 'Forces and machines', NULL, 'Forces and energy', 'Easy', 'Look at the diagram. Which simple machine is shown?', 'Lever', 'Pulley', 'Inclined plane', 'Wheel and axle', 0, 'The diagram shows a lever: a rigid bar that turns on a fulcrum to lift a load.', 'image_mcq', '/media/questions/lever.svg', 1, 0, 0),
-(1011, 'B4', 'Computing', 'Computer hardware', NULL, 'Introduction to computing', 'Easy', 'Look at the labelled diagram. Which part is used to type letters and numbers?', 'Monitor', 'Keyboard', 'Mouse', 'CPU (system unit)', 1, 'The keyboard is the input device used to type letters, numbers and symbols.', 'image_mcq', '/media/questions/keyboard.svg', 1, 0, 0);
+(1009, 'B6', 'Science', 'Simple Machines', NULL, 'Forces and Energy', 'Easy', 'A lever is a simple machine that can make it easier to lift a load.', 'True', 'False', '', '', 0, 'A lever is one of the simple machines. A see-saw and a crowbar are everyday levers.', 'true_false', NULL, 1, 0, 0),
+(1010, 'B6', 'Science', 'Simple Machines', NULL, 'Forces and Energy', 'Easy', 'Which playground equipment works like the bar balanced on a support in this diagram?', 'Seesaw', 'Slide', 'Climbing rope', 'Ladder', 0, 'A seesaw is a lever. Its bar turns about a fixed support called the fulcrum.', 'image_mcq', '/media/questions/lever.svg', 1, 0, 0),
+(1011, 'B4', 'Computing', 'Computer hardware', NULL, 'Introduction to computing', 'Easy', 'Look at the labelled diagram. Which part is used to type letters and numbers?', 'Monitor', 'Keyboard', 'Mouse', 'System unit', 1, 'The keyboard is the input device used to type letters, numbers and symbols.', 'image_mcq', '/media/questions/computer-parts.svg', 1, 0, 0);
 """
 
 CREDENTIALS = json.loads((ROOT / "backend-rust/tests/fixtures/admin/credentials.json").read_text())
@@ -145,15 +145,28 @@ def python_init(db_path: Path) -> None:
     )
 
 
+def demo_content(database, first_id):
+    return database.execute(
+        "SELECT class_level, subject, topic, sub_topic, strand, difficulty, question, "
+        "option_a, option_b, option_c, option_d, answer_index, explanation, question_type, image_url "
+        "FROM questions WHERE id BETWEEN ? AND ? ORDER BY question",
+        (first_id, first_id + 2),
+    ).fetchall()
+
+
 def seed(db_path, fixture_time, *, remove_python_demo=False):
     with sqlite3.connect(db_path) as database:
         if remove_python_demo:
-            # init_db inserted the three demo placeholders; identical copies
-            # with reserved fixture IDs are inserted below into both databases.
+            # Python checks demo stems again at startup. A stale SQL copy can
+            # cause it to add an extra question after both fixtures are seeded.
+            original_demos = demo_content(database, 1)
             database.execute("DELETE FROM questions WHERE id IN (1, 2, 3)")
             database.commit()
         database.executescript(SEED_SQL.read_text())
         database.executescript(DEMO_QUESTIONS_SQL)
+        if remove_python_demo:
+            require(original_demos == demo_content(database, 1009),
+                    "DEMO_QUESTIONS_SQL differs from Python demo_questions()")
         database.execute(
             "UPDATE users SET last_played = CASE WHEN id IN (1,3,5,7) "
             "THEN ? ELSE ? END WHERE last_played IS NOT NULL",

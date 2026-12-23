@@ -1,6 +1,10 @@
 # Rust release and rollback runbook
 
-> **Current release: v11, deployed and verified on December 13.** All 11
+> **Current release v12** shipped the 3D walk on December 14. See the
+> [release record](RELEASE_2026-12-14_3D_WALK.md) for the exact production
+> and previous images, volume snapshot and checks. V11 is its rollback target.
+
+> **Previous release v11, deployed and verified on December 13.** All 11
 > exact-source CI jobs, the real backup/restore gate, unchanged 14-table/54-object
 > comparison, 15 public HTTP checks and the fresh live guest journey passed.
 > See the [v11 release record](RELEASE_2026-12-13_CI_SECURITY.md). The earlier

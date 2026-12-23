@@ -1304,3 +1304,514 @@ Do not attribute the preceding run or image to a new merge commit. This local
 integration into the draft branch does not merge PR #6 into main, authorize a
 BUG-035 deployment, or perform any production operation. BUG-035 merge and
 release still require explicit owner approval.
+
+## 2026-12-13 — 3D-only mascots, PR #7
+
+Local Chromium 158 and Node 24 on the tree of `31fa03cf`, based on merged
+`8bb3c132`. Browser checks used loopback origins and isolated account data.
+Run from `frontend/` with the local Chromium executable configured.
+
+- `VITE_API_URL='' npm run build` passed. Vite retained the large chunk warning for the lazy Three.js bundle.
+- `node --test tests/*.test.js` passed 42/42. `node tests/verify-mascot-clips.mjs` passed 9/9.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` against Vite preview passed. At 320 px the two characters each produced 70 distinct WebGL frames and 74 distinct software frames over 8.5 seconds per renderer. No sampled character was clipped. Forcing loss of one context switched only that actor to software rendering.
+- `node tests/run-gameplay-browser.mjs` passed 7/7 gameplay and 9/9 UI checks. On switching to the merged offline branch an earlier run failed with a React useMemo error during Vite dependency re-optimization. Starting with a fresh Vite dependency cache passed. Coverage includes stale preferences, no WebGL, renderer initialization failure, SHS gender changes with account fields preserved, and one missing GLB.
+- All four public GLBs matched their masters. Each had 14 joints and five animations. Physical phones were not tested.
+
+[PR #7 CI](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008521)
+passed all eleven jobs before merge `74171f96`. All 34 frontend files in
+the image matched the local build. The extracted Rust server passed 4/4
+gameplay and 9/9 offline browser scenarios with isolated databases.
+
+## 2026-12-14 — Walking on the original 3D meshes
+
+- From `frontend/`, `node --test tests/*.test.js` passed 48/48 on Node 24. Six new tests cover the quiz clock, paired paths, and the four model geometries. Sampled sole vertices moved under 0.1 CSS pixels during support, including turns. The opposite foot cleared the floor.
+- `node tests/verify-mascot-clips.mjs` passed 9/9. `VITE_API_URL='' npm run build` passed with Vite chunk size warnings. `node tests/run-gameplay-browser.mjs` passed 7 gameplay and 9 UI checks.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` against the production preview passed on Chromium 158 at 320 px. Travel was 90.4 px per character without clipping. WebGL recorded 68 and 65 distinct frames. Software recorded 138 each over 8.5 seconds. Context loss switched only the affected actor. Initial WebGL readback captured cleared buffers, so this test requests buffer preservation only in its own browser context.
+- Inspected poses for all four models at eight points including contact, swing and turns. No physical device was tested.
+- The built frontend against the Rust executable from the verified PR #7 image passed `node tests/e2e-rust-gameplay.mjs` (4/4) and `node tests/e2e-offline-start.mjs` (9/9) on disposable databases.
+
+## 2026-12-14 — 3D walk CI and Fly v12
+
+The initial PR #8 Rust parity run failed four checks on the week 50/51
+boundary. Test-only commit `6f746394` derives expected leaderboard labels
+from the session date. [All 11 checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49183401946)
+then passed. The merged tree equals the verified PR tree.
+
+The separate [v12 release](../06-deployment/RELEASE_2026-12-14_3D_WALK.md)
+on the production baseline passed its 27 unit checks, 16 browser checks,
+four real-server tests on disposable data, two-renderer movement checks
+and 21 public read-only checks. Verified 3D travel both ways on the live
+homepage. A Fly volume snapshot completed. No live row audit or database
+restore rehearsal was performed for this frontend release.
+
+## 2026-12-14 — Leg and shoe refinement (BUG-065)
+
+- From `frontend/`, `node --test tests/*.test.js` passed 52/52. The four new tests load real GLBs, walk with either foot leading and check projected shoe separation, floor clearance, knee flexion and short fabric edges. The original planted-sole and movement tests remain in place.
+- Compared enlarged WebGL poses at heel strike, mid-stride and both turns. A separate sweep of shoes up to bind height 0.32 sampled every sixteenth of a step at widths 283, 376, 400 and 624 px. The old feet overlapped during turns. The fitted feet cleared one another throughout the sample.
+- `node tests/verify-mascot-clips.mjs` passed 9/9. `VITE_API_URL='' npm run build` passed with the existing chunk size warning. `node tests/run-gameplay-browser.mjs` passed all 16 scenarios.
+- Two initial WebGL runs overlapping other local browser checks recorded 75.3 px on one walker, short of the 80 px travel threshold. Reran `node tests/measure-locomotion.mjs http://127.0.0.1:4291` in isolation without changing it. Both WebGL and software 3D showed 90.4 px per walker with zero clipped samples at 320 px. WebGL context loss recovery passed.
+- `node tests/e2e-rust-gameplay.mjs` passed 4/4. `node tests/e2e-offline-start.mjs` passed 9/9 with disposable data. These cover the main branch. The separate Fly release keeps the v12 server and frontend baseline. Physical phone testing remains open.
+
+## 2026-12-14 — Heel and toe contact (BUG-066)
+
+From `frontend/`, `node --test tests/walkMotion.test.js` passed 10/10.
+The sole tests include the lowest heel and toe points 0.59 step units
+either side of mid-stance, including turns. A local sweep checked both
+directions and both leads every 1/16 step at 240, 284, 376 and 640 px.
+An early hard knee transition distorted two hems. Continuous weights
+passed the original short-edge tests. Reviewed eleven enlarged WebGL
+poses of all four meshes. Physical handset verification remains open.
+
+On the v13 release baseline, the build, 31 unit tests, nine clip checks
+and `node tests/measure-locomotion.mjs http://127.0.0.1:4291` passed.
+The 320 px preview measured over 86 px travel for each WebGL walker
+and 90.4 px on software 3D with zero clipped samples.
+
+## 2026-12-14 — Rolling contact release
+
+All 11 [PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49261438402)
+passed. Locally the first unit run lacked the generated service worker.
+After building, all 52 unit and 9 clip checks passed on the PR tree.
+A timed 320 px WebGL run measured 70.9 px against the 80 px threshold.
+An unchanged isolated rerun measured 90.0 px on WebGL and 90.4 px on
+software 3D without clipping. Both the PR and release builds passed the
+16 browser gameplay and UI scenarios. The release also passed all four
+Rust gameplay scenarios with the v13 executable and disposable SQLite.
+The [Fly v14 record](../06-deployment/RELEASE_2026-12-14_FOOT_CONTACT.md)
+covers the public deployment checks.
+
+## 2026-12-14 — BUG-067, direction changes on small screens
+
+- Compared the public v14 site to the release build. All 21 read-only checks
+  passed, including the JavaScript bundles and four animated GLBs.
+- In `frontend`, the four new `knees and shins` cases failed against v14.
+  With this fix, `VITE_API_URL='' npm run build` passed, `node --test tests/*.test.js`
+  passed 56/56, `node tests/verify-mascot-clips.mjs` passed 9/9 and
+  `node tests/run-gameplay-browser.mjs` passed 16/16.
+- A separate numerical sweep of the four models at 320, 360, 390, 412 and
+  430 CSS px covered both home lanes and the quiz, 40 samples per step
+  for a full circuit. In 92,800 poses per version the peak projected angle
+  between knee bend and calibrated shoe direction fell from 76.41° to
+  7.63° or less. Peak shin-to-shoe twist was below 7.25°. No reversed
+  knees or crossed knee positions. Drift was below 0.001 CSS px across
+  3,060,460 flat-stance vertex samples per version, before rasterization.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` on the built
+  candidate measured 90.4 px travel on both renderers at 320 px with no
+  clipping. An additional Chromium touch emulation at DPR 3 covered B4
+  WebGL at 390×844 and S2 software 3D at 412×915. One concurrent run
+  recorded only one reversal at 390 px. An unchanged isolated run saw
+  two and three reversals respectively, 160.4 and 182.4 px travel and
+  no clipping. These checks measure coverage, not handset frame rate.
+- Running `node tests/e2e-rust-gameplay.mjs` from main against the live
+  backend binary failed the HTML equality assertion. That binary injects
+  the legacy worker cleanup which main has retired. An isolated v14
+  worktree with just the rig and test changes passed the build, all 35
+  unit tests and 4/4 Rust browser scenarios using the same binary and
+  disposable SQLite. Main's matched server is covered separately by CI.
+- Physical device review is pending. No release was made.
+
+## 2026-12-14 — BUG-068, knee shape during swing
+
+- A portrait iPhone 11 recording of v14 in the ChatGPT browser showed
+  the youth girl’s leg bending near the sock during the advancing step
+  around 17.7 and 25 seconds. The footage showed the youth pair only.
+- Both added knee surface tests failed on the earlier PR #11 rig.
+  At 378 px track width, 40 poses per step, the largest 3D distance
+  from the skin around the knee to its expected kneecap position
+  fell from 13.31 to 0.50 CSS px or less for youth and from 5.93 to
+  0.62 CSS px or less for SHS. These are simulated distances scaled
+  to the landing page. They are independent of phone capture quality.
+- The two male rigs retained identical skin indices, weights and joint
+  matrices across 640 sampled poses each compared with the first draft.
+- From `frontend`, `VITE_API_URL='' npm run build` succeeded,
+  `node --test tests/*.test.js` passed 58/58, `node tests/verify-mascot-clips.mjs`
+  passed 9/9 and `node tests/run-gameplay-browser.mjs` passed 16/16.
+  `node tests/measure-locomotion.mjs http://127.0.0.1:4291` measured
+  90.4 px travel and no clipping on both renderers at 320 px.
+- Chromium touch emulation at 414 × 896, DPR 2, measured 184.4 px of
+  travel with no clipping. Both youth WebGL walkers reversed twice
+  and both SHS software walkers reversed five times in 22 seconds.
+  Review of this revision on physical hardware is still outstanding.
+
+## 2026-12-16 — BUG-067 and BUG-068 production verification
+
+- The 11 CI jobs passed on `526a712f` before the merge. The isolated
+  release build passed 37 unit tests and 4 Rust browser scenarios.
+- `bash phoneqa/iphone.sh trial` in the release workspace exercised
+  414 × 896 touch emulation at DPR 2. The WebGL youth pair made four
+  reversals each. The SHS software 3D pair made five each. Both pairs
+  crossed 184.4 CSS px without clipping.
+- `crane validate --remote` passed on the deployed digest. Both
+  `python live.py` before and `python live-knee.py` after the update
+  passed 21/21 public checks including health, readiness, curriculum,
+  route HTML, CSP hashes and the complete set of built assets.
+- `node --use-env-proxy --use-system-ca phoneqa/live.mjs https://kwizbox-gh.fly.dev/ live`
+  ran in Chromium with public GET requests relayed via Node. In 22 s
+  both guest walkers rendered 163 distinct frames each, traversed
+  184.4 CSS px and reversed four times without clipping. WebGL loss
+  triggered software 3D. A baseline run exceeded the 5 s limit while
+  loading that renderer. Baseline and deployed versions passed with
+  the network timeout raised to 45 s. No 2D mascot appeared.
+- The deployment scripts were temporary workspace checks. These are
+  emulated results. No new physical phone recording was available.
+
+## 2026-12-16 — 3D greetings and secondary motion
+
+- From frontend, `node --test tests/*.test.js` passed 63/63 and
+  `node tests/verify-mascot-clips.mjs` passed 9/9. New tests cover each
+  model's facial morphs, fixed shoes, shadow coordinates and separation
+  of cached geometry from instance state. A hand continuity test caught
+  a sudden rotation at step 2.25. Applying wrist rotation after elbow
+  interpolation fixed it. The test samples the hand on three track widths.
+- `VITE_API_URL='' npm run build` passed. `node tests/run-gameplay-browser.mjs`
+  passed both suites, 16/16, using local fixtures.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` first
+  caught a clipped wave at 320 px. Lowering the hand earlier on short
+  tracks fixed it. Both renderers then covered 90.4 px without clipping.
+- The isolated production source at `84eb9f2c` passed the build, 42/42
+  unit tests, 9/9 clip checks and 4/4 `node tests/e2e-rust-gameplay.mjs`
+  scenarios using the deployed Rust binary and disposable SQLite.
+- Two temporary release checks used Chromium touch emulation at 414 × 896,
+  DPR 2. `bash phoneqa/iphone.sh trial` measured 184.4 px of travel and no
+  clipping. Both youth walkers reversed twice in WebGL. Both SHS walkers
+  reversed five times in software 3D. `node phoneqa/pause.mjs` verified
+  still positions under reduced motion, active foot shadows and pause
+  and resume on simulated visibility changes in both renderers.
+- Results concern animation geometry and browser behaviour. Battery use
+  and the revised animation on a physical iPhone have not been measured.
+- GitHub Actions run 49762726150 passed 11/11 jobs. After deployment,
+  `python live-knee.py` passed 21/21 checks against the new production
+  distribution, including readiness, curriculum, CSP and asset bytes.
+  `node --use-env-proxy --use-system-ca phoneqa/live.mjs https://kwizbox-gh.fly.dev/ liveGreeting`
+  sampled 169 distinct frames per walker on the anonymous homepage.
+  Both travelled 184.4 CSS px with four reversals and no clipping in
+  22 seconds at 414 × 896. Forced WebGL loss switched to software 3D.
+
+## 2026-12-16 — Open-palm wave, PR #13
+
+- `node --test tests/*.test.js` passed 65/65 on the PR and 44/44 on
+  the production branch, including 23 motion tests. Both Vite builds
+  and both runs of `node tests/verify-mascot-clips.mjs` passed (9/9).
+- `node tests/measure-locomotion.mjs` at 320 px found no clipping in
+  WebGL or software 3D. `node tests/run-gameplay-browser.mjs` passed
+  16/16 fixture checks. `node tests/e2e-rust-gameplay.mjs` passed all
+  four scenarios against local Rust and SQLite on the release build.
+- GitHub Actions run 49767154067 initially failed at e2e-offline-start.mjs
+  line 492 with ERR_INTERNET_DISCONNECTED on the empty practice profile.
+  The second attempt stopped while installing Chromium when a package
+  server returned HTTP 403. The next retry passed on the same commit.
+  All eleven jobs completed successfully.
+- Local Playwright scripts used Chromium at 414 × 896, DPR 2 with touch.
+  `phoneqa/iphone.mjs` saw three youth WebGL reversals and five senior
+  software reversals, with no clipping. `phoneqa/iphonewave.mjs` delayed
+  the girl by 650 ms and captured her open hand above the shoulder in
+  both renderers. `phoneqa/pause.mjs` passed shadows, reduced motion and
+  simulated tab hiding and resumption. A separate WebKit 27.2 Linux
+  run of `phoneqa/webkitwave.mjs` at the same viewport captured the
+  raised hand in WebGL and software 3D. Both covered 184.4 CSS px with
+  zero clipped frames. Physical iPhone review is pending.
+- `python live-knee.py` passed 21/21 checks on production. The read-only
+  `phoneqa/livewave.mjs` sampled 171 frames per walker, 4 reversals,
+  no clipping and the raised hand on the public homepage. Forced WebGL
+  loss switched to software 3D.
+
+## 2026-12-16 — Question-bank review and SQLite rehearsal
+
+- `python -m unittest discover -s scripts/tests -v` passed 20/20. Eleven
+  question-bank tests cover source files, grade filters, keys, generators,
+  conflicting edits, rollback, duplicate safeguards and idempotence.
+- Recreated the 5,439 active practice rows in a disposable SQLite database
+  using the Rust migration and synthetic usage counters. The initial audit
+  flagged 735 distinct rows. A practice preview reported 2,086 matches.
+  Applying the patch updated 2,086 rows. Repeating it reported 2,086 already
+  correct and no writes. Every content digest matched the expected result.
+- The database integrity check returned `ok`. IDs, counters and all
+  class/subject pairs were preserved. The 4,776 active questions had zero
+  mechanical flags, with exact numeric checks on 1,882 maths prompts.
+- Compared all three demo questions with the patched practice snapshot.
+  Prompts, classes, choices, keys, question types and image references matched.
+- The corrected basic and senior seeds contained 635 and 523 active rows
+  respectively, with zero flags. No Fly database was accessed. See the
+  [review record](QUESTION_BANK_REVIEW.md) for the scope of these checks.
+- Updated the shared Python/Rust test data after the B6 lever change. The
+  stale B4 prompt caused Python to add one more demo during startup.
+  `python -m unittest discover -s backend-rust/tests/differential -p 'test_*.py' -v`
+  passed 8/8. A disposable SQLite check compared all 11 question rows on
+  the two seed paths, confirmed both B6 Science prompts and verified that
+  a deliberately stale B4 class triggered the new fixture check.
+- Ran the shipped review SQL against all 5,439 original pack records
+  in a disposable database with the Rust schema. All 2,006 selected rows
+  matched the reviewed fields, 3,433 were withheld, integrity returned
+  `ok` and the projected audit reported no flags. The script suite passed
+  24/24 and the offline practice suite passed 5/5. This was a rehearsal.
+
+## 2026-12-16 — Sculpted hand, PR #17
+
+- `node --test tests/*.test.js` passed 66/66 on the PR and 45/45 on
+  the production branch. The 24 movement tests include paired edges,
+  a connected surface and nonzero triangle areas at five curl weights.
+  The local `phoneqa/digitcheck.mjs` sweep found no triangle crossings
+  in 21 sampled hand shapes from open to relaxed.
+- Both builds and both `node tests/verify-mascot-clips.mjs` runs passed.
+  `node tests/measure-locomotion.mjs` found no clipping at 320 px.
+  `node tests/run-gameplay-browser.mjs` passed all 16 fixture checks.
+  `node tests/e2e-rust-gameplay.mjs` passed all four release scenarios.
+- Local Playwright checks used a 414 × 896 viewport at DPR 2.
+  `phoneqa/iphone.mjs` observed four WebGL reversals in 133 frames and
+  five software reversals in 305 frames per walker with zero clipping.
+  With the girl delayed by 650 ms, `phoneqa/iphonewave.mjs` and
+  `phoneqa/webkitwave.mjs` recorded the raised hand on Chromium and
+  Linux WebKit in both renderers. A physical iPhone remains untested.
+- GitHub Actions 49837728422 passed 11/11 jobs. Production checks
+  with `python live-knee.py` passed 21/21. The public homepage check
+  `phoneqa/livewave.mjs` recorded 168 frames per walker, 4 reversals,
+  no clipping and a raised palm. Forced WebGL loss switched to software.
+
+## 2026-12-16 — Matching hands, PR #19
+
+- `node --test tests/*.test.js` passed 67/67 on the PR and 46/46 on the
+  live baseline with this change. The 25 tests in `walkMotion.test.js`
+  cover all 15 joints, their influence on separate fingertips, bag hand
+  texture samples, the skinned surface, wrist motion and screen clearance.
+  The local `node phoneqa/allframes.mjs` triangle check found no hand
+  self-intersections in 184 poses sampled every 0.02 animation units.
+- `npm run build` and `node tests/verify-mascot-clips.mjs` passed on both
+  branches (9/9 clip checks each). On the PR, `measure-locomotion.mjs`
+  recorded zero clipping in both renderers at 320 px.
+  `run-gameplay-browser.mjs` passed 7/7 and 9/9 fixture scenarios.
+  On the release build, `e2e-rust-gameplay.mjs` passed 4/4 with local
+  Rust and disposable SQLite.
+- Local `phoneqa/iphonewave.mjs` and `phoneqa/webkitwave.mjs` exercised
+  the release at 414 × 896 CSS px, DPR 2. Both Chromium and Linux WebKit
+  showed a raised hand with no clipping in WebGL 2 and software 3D.
+  These checks did not run on a physical iPhone.
+- [GitHub Actions](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49852687452)
+  passed all 11 jobs. Live `python live-knee.py` passed 21/21 health,
+  route and asset checks. `phoneqa/livewave.mjs` on the public homepage
+  captured 177 distinct frames for the girl, 4 reversals, a raised palm
+  and no clipping. Forced loss of WebGL switched to software 3D.
+
+## 2026-12-17 — Interactive homepage mascots
+
+[PR #29](https://github.com/AmoakoBarnie/KwizBox/pull/29) merged at
+`cd43c72a`. All 11 [GitHub checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49991016148)
+passed, including Rust gameplay, offline restart and worker migration.
+
+- In `frontend`, `node --test tests/*.test.js` passed 74/74.
+  The new tests cover tap timing, touch decay, who leads each exchange,
+  joint positions versus the quiz walk and fingertip bounds on four GLBs.
+- `node tests/verify-mascot-clips.mjs` passed 9/9.
+  `VITE_API_URL='' npm run build` succeeded with a chunk size warning.
+  `node tests/run-gameplay-browser.mjs` passed 7/7 audit and 9/9 UI
+  scenarios using fixtures.
+- `node tests/measure-locomotion.mjs http://127.0.0.1:4291` against
+  Vite preview at 320 px found zero clipped frames in both renderers.
+- A local Playwright run used B4 and S2 fixtures on Chromium and WebKit,
+  414 × 896, DPR 2, touch enabled. Each pair passed with WebGL 2 and
+  software 3D. Tap the center of each moving button after the opening
+  greeting, check the click target, sample pixels above both shoulders,
+  press Enter on the boy's button, then enable reduced motion and verify
+  that both buttons disappear. Zero clipped frames across all eight runs.
+  Longer Chromium runs recorded 152 distinct frames per B4 walker over
+  four reversals and 332 per S2 walker over five, with no clipping.
+  These were emulated browsers. Physical iPhone 11 review is pending.
+- Before and after the [release](../06-deployment/RELEASE_2026-12-17_INTERACTIVE.md),
+  41/41 public GET checks passed for health, readiness, curriculum,
+  five app routes and every public build asset. The live app shell
+  and files matched the build bytes. The public Chromium run checked
+  the two button centers and tapped both walkers. It recorded
+  142 distinct frames per walker across 3 reversals,
+  with raised hands and zero clipping. Forced WebGL context loss
+  switched to software 3D. No user account or quiz was changed.
+
+## 2026-12-17 — Hand surface and finger curl
+
+[PR #30](https://github.com/AmoakoBarnie/KwizBox/pull/30) merged at `31767008`. All 11 jobs passed in [GitHub Actions](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49993775603).
+
+- In `frontend`, `node --test tests/*.test.js` passed 76/76, including
+  the wrist scale, material isolation, disposal and triangle overlap tests.
+  `node tests/verify-mascot-clips.mjs` passed 9/9. The production build
+  with `VITE_API_URL='' npm run build` succeeded.
+- `node tests/run-gameplay-browser.mjs` passed all 7 audit and 9 UI
+  regressions with local fixtures. `node tests/measure-locomotion.mjs
+  http://127.0.0.1:4291` against the Vite preview at 320 px recorded
+  68 distinct frames per walker in WebGL and 141 in software 3D,
+  with no clipping.
+- The shared hand passed an additional local sweep of 17 curl amounts
+  and 16 wrist phases without a detected triangle crossing around the
+  palm or fingers. Sampled finger bounds stayed inside 240, 267, 303,
+  320, 378 and 640 px tracks for all four walkers.
+- Chromium and WebKit ran at 414 × 896 and DPR 2 with touch enabled.
+  Both the B4 and S2 pairs passed in WebGL and software 3D. Each
+  run tapped both button centers, verified both raised hands, checked
+  for clipping, pressed Enter and checked reduced motion. A physical
+  iPhone 11 run remains open.
+- After the [Fly release](../06-deployment/RELEASE_2026-12-17_HAND_SHAPE.md),
+  41/41 public GET checks passed for health, readiness, curriculum, five
+  app routes and the public files. Chromium tapped both walkers on
+  the public homepage and recorded 138 distinct frames per walker
+  over 3 reversals. Both hands rose and no
+  clipped frames were detected. WebGL context loss switched to software 3D.
+
+## 2026-12-17 — Matching the waving hand to the original grip
+
+[PR #34](https://github.com/AmoakoBarnie/KwizBox/pull/34) merged at `fbd189f6` after all 11 PR checks passed.
+
+- In `frontend`, `node --test tests/*.test.js` passed 77/77 and
+  `node tests/verify-mascot-clips.mjs` passed 9/9. The new checks cover
+  grip texture bounds, roughness isolation and the Three.js shader hooks.
+  `VITE_API_URL='' npm run build` succeeded with the existing chunk size
+  warning. `node tests/run-gameplay-browser.mjs` passed 7 audit and 9
+  gameplay UI checks using local fixtures.
+- Local Three.js renders compared the previous wave, new wave and bag
+  grip at equal scale. No triangle crossings were detected in a 17 by
+  16 sweep of hand closure and wrist phase. Sampled fingers stayed on
+  screen for all four walkers at widths 240, 267, 303, 320, 378 and 640.
+- Chromium and WebKit ran the built frontend at 414 × 896, DPR 2.
+  B4 and S2 pairs passed in WebGL and software 3D. Taps, keyboard input,
+  reduced motion, context loss and clipping checks passed. The initial
+  concurrent Chromium pass captured only three distinct frames in its
+  first sample. The unchanged Chromium suite passed in isolation with
+  22 to 58 distinct frames per walker. At 320 px,
+  `node tests/measure-locomotion.mjs http://127.0.0.1:4295` recorded
+  68 WebGL and 146 software frames per walker without clipping.
+- Before and after [deployment](../06-deployment/RELEASE_2026-12-17_WAVE_FINISH.md),
+  all 41 public GET checks passed for health, readiness, curriculum,
+  five routes and public files. Chromium tapped both live walkers.
+  Each walker produced 145 distinct frames over four reversals
+  with zero clipping.
+  Forced WebGL loss switched to software 3D. A physical iPhone 11 test
+  remains open.
+
+## 2026-12-17 — Mobile wave and landing screen
+
+[PR #60](https://github.com/AmoakoBarnie/KwizBox/pull/60) merged at [`fceb8741`](https://github.com/AmoakoBarnie/KwizBox/commit/fceb87417de1ae290f4e6b677a556809c963ee4f) after all 11 pull request checks passed.
+
+- In `frontend`, `node --test tests/*.test.js` passed 78/78 and
+  `node tests/verify-mascot-clips.mjs` passed 9/9. Coverage includes
+  sleeve attachment, cloth texture bounds and turn clearance.
+  `VITE_API_URL='' npm run build` succeeded with the existing chunk size
+  warning. `node tests/run-gameplay-browser.mjs` passed 7 audit and 10
+  gameplay UI cases using local fixtures, including both themes.
+  `node tests/auth-offline.mjs` passed 7/7 authentication race cases.
+  The first PR run failed a layout assertion. Locally a 320 px viewport
+  briefly showed a wrapped row after resizing from 414 px. The revised
+  test polls for the settled dimensions and reports each constraint.
+  The production assets were unchanged by the test correction.
+- Reviewed a phone recording of the prior release. Compared close-up
+  Three.js renders of the same poses. Sampled fingertips remained
+  on screen for all four walkers at track widths of 240, 267, 303,
+  320, 378 and 640 CSS pixels. A separate 432-frame simulation per
+  walker at 414 px viewport width alternated tap requests every 1.2 s.
+  All arm vertices stayed inside the track. The minimum margins for the
+  two girls were 6.52 and 6.27 CSS pixels. All six leg transforms per
+  walker matched a control without taps throughout the simulation.
+- Chromium and WebKit ran the built frontend at 414 × 896, DPR 2.
+  B4 and S2 pairs passed WebGL and software 3D checks. Taps, keyboard
+  greetings, reduced motion and clipping checks passed. Chromium
+  recovered from forced WebGL loss. At 320 px,
+  `node tests/measure-locomotion.mjs http://127.0.0.1:4295` measured
+  73 distinct WebGL and 153 software frames per walker without clipping.
+- The [release](../06-deployment/RELEASE_2026-12-17_PHONE_WAVE.md)
+  passed 41 public GET checks before and after deployment, including
+  health, readiness, curriculum, five routes and public files. Chromium
+  tapped both live walkers. Each mascot produced 122 distinct frames
+  over three reversals without clipping. Forced WebGL loss switched to software 3D.
+  WebKit opened the live page at 414 × 740 and checked the landing
+  screen in both themes. Physical iPhone verification of the new
+  build remains open.
+
+## 2026-12-18 — Waving arm from shoulder to fingertips
+
+[PR #62](https://github.com/AmoakoBarnie/KwizBox/pull/62) merged at [`702d1220`](https://github.com/AmoakoBarnie/KwizBox/commit/702d1220afede88a4cda9d8c179fbcecb09331ea). All eleven checks on the pull request passed
+after the offline test rerun. The production image preserved the Rust
+server. The [release record](../06-deployment/RELEASE_2026-12-18_WAVING_ARM.md) lists both image digests.
+
+- From `frontend`, `node --test tests/*.test.js` passed 80/80.
+  The new checks cover elbow width and curvature during motion, plus
+  shading changes along each finger. Updated the sleeve regression
+  for the new rim. `node tests/verify-mascot-clips.mjs` passed 9/9.
+  `VITE_API_URL='' npm run build` succeeded with the existing warning
+  about chunk size. `node tests/run-gameplay-browser.mjs` passed 7/7
+  audit scenarios and 10/10 gameplay UI cases with fixture APIs.
+  `node tests/auth-offline.mjs` passed 7/7 authentication races.
+- Compared the same 3D poses before and after the change at normal
+  speed and in close-up. Temporary geometry probes sampled the younger
+  girl's arm and hand separately in 272 poses each with no triangle
+  crossings detected inside either region. A 432-frame simulation per
+  walker alternated tap requests. All arm vertices stayed inside the
+  track. The two girls' smallest margins were 6.36 and 6.13 CSS pixels.
+  Leg transforms matched a control without taps throughout.
+- Ran Chromium and WebKit against the production build at 414 × 896
+  with device scale factor 2. The B4 and S2 pairs passed WebGL and
+  software 3D checks for touch, keyboard, reduced motion and clipping.
+  During video rendering the 320 px test covered 63 px of its required
+  80 px WebGL span. Repeating `node tests/measure-locomotion.mjs http://127.0.0.1:4295`
+  alone, with the same thresholds, covered 90.4 px and recorded
+  46 distinct WebGL frames and 157 software frames per walker. None
+  were clipped.
+- [CI](https://github.com/AmoakoBarnie/KwizBox/actions/runs/50360433280) initially saw
+  `ERR_INTERNET_DISCONNECTED` in the no-saved-pack scenario at
+  `tests/e2e-offline-start.mjs:492`. Locally, with
+  `KWIZBOX_RUST_BINARY` set to the release image's server and disposable
+  data, `node tests/e2e-offline-start.mjs` passed all nine scenarios
+  three times and hit the same error on run four. The previous build
+  passed seven complete runs. Four further paired runs passed all
+  nine scenarios on each build. A focused probe of that scenario passed
+  on 20 fresh profiles per build. An additional 20 profiles on the new
+  build passed with an explicit worker status and cache check before
+  disconnecting. The cause of the intermittent failure remains open.
+  The worker source and offline browser tests were unchanged in this PR.
+- The 41 public GET checks passed before and after deployment. They
+  checked health, readiness, curriculum, five pages and public assets.
+  On the live homepage Chromium tapped both B4 walkers and measured
+  85 distinct frames per walker over 3 turns without clipping.
+  Forced WebGL loss switched to software 3D. WebKit at 414 × 740
+  exercised a tap, both themes and the landing controls. A physical
+  iPhone 11 check remains open.
+
+## 2026-12-18 | Homepage introduction
+
+[PR #63](https://github.com/AmoakoBarnie/KwizBox/pull/63) merged at [`237307d0`](https://github.com/AmoakoBarnie/KwizBox/commit/237307d0c296240469177cdbc3b2e8d08293bdeb). All eleven [PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/50364536508)
+passed. The [release](../06-deployment/RELEASE_2026-12-18_HOME_COPY.md) changed only the frontend.
+
+- From `frontend`, `VITE_API_URL='' npm run build` succeeded with the
+  existing chunk size warning. `node --test tests/*.test.js` passed
+  80/80. `node tests/run-gameplay-browser.mjs` passed 7/7 audit and
+  10/10 UI cases with local fixtures, including the new text checks.
+- `node tests/e2e-offline-start.mjs` passed all nine scenarios with
+  `KWIZBOX_RUST_BINARY` set to the image's server and disposable data.
+- A read-only browser probe checked the local build and deployed page
+  in Chromium and WebKit at 320, 360, 390, 414, 430, 768 and 1280 CSS
+  pixels. Both themes showed three aligned labels without horizontal
+  overflow. The subtitle and HTML description matched. Both 3D walkers
+  rendered. No physical phone was connected.
+- The 41 public GET checks passed before and after rollout. They covered
+  health, readiness, the curriculum manifest, five routes and public files.
+
+## 23 December 2026 — Android parity build
+
+Local checks on the merged Android branch using web commit 56feaee.
+
+- `npm ci`, `npm run build`, `npm test` passed 106 tests. The two new
+  export bridge tests also passed with `node --test tests/androidExports.test.js`.
+  Those use a mocked Capacitor bridge. `npm audit --audit-level=high` found zero vulnerabilities.
+- `node tests/run-gameplay-browser.mjs` passed 7 audit, 10 UI and 6 offline checks.
+  `node tests/auth-offline.mjs` passed 7 sign-in and logout race cases.
+- `npm run android:sync` passed. `node tests/run-m3-offline-built.mjs` passed
+  8 checks with M3_TEST_WEBGL=1 and 7 with M3_TEST_WASM_BLOCKED=1.
+  Browser journeys use fixtures and do not prove native session behavior.
+- `cargo test --locked --offline -j 3` passed 182 tests on disposable databases.
+- Gradle `:app:assembleDebug :app:testDebugUnitTest` passed 35 unit tests.
+  `:app:assembleDebugAndroidTest` compiled the instrumentation APK. No device
+  instrumentation suite was run. The five APK inspection helper tests passed.
+- `python3 scripts/verify-apk.py` in debug mode verified SDK 24/36, signature,
+  package and bundled origin. GET /health and /curriculum/manifest returned
+  valid JSON from the public API. No production accounts or scores were created.
+- The final APK installed on the Android 11 emulator with WebView 83.
+  Android reported the debug activity displayed after about 43 seconds on
+  the software emulator. The debug WebView returned a complete home document
+  with the new introduction and both KwizBoxTransport and KwizBoxExports.
+  Physical device, real account, native sharing and full live gameplay checks
+  remain open. APK SHA-256 is
+  `0345e930045a6e2c5e09e4cc5c04f8b85e706632ed80568eb920260b11b2cf29`.

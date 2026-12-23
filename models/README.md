@@ -101,9 +101,13 @@ The two real bugs the old clip had: the feet never separated (stride 0.004 — t
 character was standing still), and the arms swung **in unison** (+1.0) instead of
 counter to the legs. Both are fixed.
 
-The cycle has no travel component — the mascot walks in place, and
-`HeroStage.jsx` moves it along the track with Framer Motion. Keep it that way:
-a clip with root motion would double the horizontal speed.
+The exported walk cycle has no travel component. As of 2026-12-14 the
+landing and quiz screens use the original geometry and texture with an
+additional walking rig. The shipped skeleton lacks ankle joints. The
+runtime solves the knee positions from moving hips and fixed footprints.
+When replacing a mesh, check its ankle, hem and hip landmarks in
+`frontend/src/walkRig.js` and run `node --test tests/walkMotion.test.js`
+from `frontend/`. The other poses still use the exported clips.
 
 ### Rig
 
@@ -157,11 +161,11 @@ cp models/models/shs_male.glb frontend/public/assets/mascots-v2/animated/shs_mas
 The shipped GLBs are compressed with `EXT_meshopt_compression` (gltfpack `-c`),
 which three's `GLTFLoader` **cannot read unless a decoder is attached**. The
 mascot then silently fails to load and never appears — no error in the console.
-`Mascot3D.jsx` attaches it:
+Both renderers load the model through drei's meshopt support in
+`Mascot3D.jsx`. The second argument disables Draco and the third enables meshopt.
 
 ```js
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
-gltfLoader.setMeshoptDecoder(MeshoptDecoder)
+const model = useGLTF(MODEL_PATHS[type][gender], false, true)
 ```
 
 Do not drop this when refactoring the loader. Note that Blender cannot import
@@ -302,3 +306,39 @@ cd frontend && node tests/verify-walk-plays.mjs http://127.0.0.1:5174
 
 > Measure **every** canvas, not just the first. The hero stage renders two
 > `mascot-track` canvases and a static first one can hide an animating second.
+
+## Walking landmarks
+
+Each entry in `frontend/src/walkRig.js` measures one bind pose. Hip, knee
+and ankle coordinate pairs are forward and lateral offsets in the source
+mesh. The ankle pivot sits at 0.32 units above the source origin. Shoe
+pitch and height level the heel and forefoot. The senior girl's feet are
+staggered, so the dividing plane is angled. Keep these calibrations with
+the matching GLBs. Inspect both strides and both turns if a mesh changes.
+Run `node --test tests/walkMotion.test.js` from the frontend directory.
+
+## Heel contact and knee shape
+
+The walking rig samples each outsole once at load time. It stores ankle
+height and horizontal travel across the range of foot pitches. Recheck
+the bind-space sole selection and angle range when replacing shoes. Two
+extra knee bones share the rotation of thigh and shin. Use the same
+weights on both renderers. The idle and reaction skeletons stay unchanged.
+
+## Turning steps
+
+The shoe keeps its world heading during stance. Aim the knee in the
+shoe’s direction relative to the pelvis, with a small outward bias.
+The thigh takes 55% and the shin 90% of that heading change around their
+respective axes. These are independent bones under the mesh. The smaller
+thigh swivel avoids pulling the uniform as far as the shoe rotates.
+Check both turns with the walking tests after changing any bind pose.
+
+## Keeping knees independent of the skirt
+
+Use each leg’s rest-pose knee centre when weighting the skirt. The
+visible calf and the hem share some heights, so height alone cannot
+tell them apart. Near the joint, most vertices within 0.21 units of
+the knee axis should follow that leg. Farther out, blend toward the
+shared fabric through 0.38 units. Check the kneecap surface and the
+seams together if a replacement mesh changes these dimensions.

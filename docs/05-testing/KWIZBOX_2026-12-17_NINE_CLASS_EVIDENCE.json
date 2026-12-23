@@ -1,0 +1,790 @@
+{
+  "baseline_git_blob": "d4431320271bd6ef122710da219c144599d57d18",
+  "authored_ids_by_file": {
+    "primary": [
+      -1000000,
+      -1000001,
+      -1000002,
+      -1000003,
+      -1000004,
+      -1000005,
+      -1000006,
+      -1000007,
+      -1000008
+    ],
+    "jhs-maths": [
+      -1000009,
+      -1000010,
+      -1000011,
+      -1000012,
+      -1000013,
+      -1000014,
+      -1000015,
+      -1000016,
+      -1000017
+    ],
+    "shs-language": [
+      -1000018,
+      -1000019,
+      -1000020,
+      -1000021,
+      -1000022,
+      -1000023,
+      -1000024,
+      -1000025,
+      -1000026
+    ]
+  },
+  "repair_ids": [
+    36948957,
+    36949017,
+    36945043
+  ],
+  "receipts": [
+    {
+      "group": "primary",
+      "kind": "authored",
+      "artifact_sha256": "d4c2c1bc627759e99c58095ca916edf505c3b95fee4b77e127b8ac1f855f2b70",
+      "evidence": {
+        "live_catalogue_git_blob_sha1": "d4431320271bd6ef122710da219c144599d57d18",
+        "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25",
+        "live_count": 2322,
+        "archive_count": 7890,
+        "payload_file_sha256": "d4c2c1bc627759e99c58095ca916edf505c3b95fee4b77e127b8ac1f855f2b70",
+        "receipt_hash_rule": "SHA-256 of json.dumps(payload, ensure_ascii=False, sort_keys=True), preserving default spaces",
+        "questions": [
+          {
+            "question": "The class reading day is on 9 November 2026. Which date shows the same day in day/month/year order?",
+            "class_level": "B4",
+            "subject": "Mathematics",
+            "question_sha256": "0d89ba34d473c542e214c5489a982b318a0d80d5112b1fe6865070bf1045efe3",
+            "source_url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65",
+            "pdf_sha256": "4b4439306ad2fafc07f92ca6061dcbfbde63975549177fde3c69393faf4a427c",
+            "physical_pdf_page": 65,
+            "indicator": "B4.3.3.3.3",
+            "rationale": "The indicator directly covers recording calendar dates in different formats, including DD/MM/YYYY. Easy: a direct conversion with the format given.",
+            "correct_option": "09/11/2026",
+            "difficulty": "Easy",
+            "nearest_live_comparison": [
+              {
+                "id": 764,
+                "question": "How many minutes are there in 3 hours 30 minutes?",
+                "difference": "Same broad measurement-of-time family; converts hours to minutes, not calendar notation."
+              }
+            ],
+            "supplemental_fact_source_url": null
+          },
+          {
+            "question": "A woody garden plant stays low and has several stems growing from near the ground. It stands upright without support. Which description fits best?",
+            "class_level": "B4",
+            "subject": "Science",
+            "question_sha256": "d479bb724fefcc200239e81a6bf31bccb1cf102f1dec706d6f19cbffbcb831e9",
+            "source_url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=25",
+            "pdf_sha256": "9fd09042246256c1248d6976c4ee82b8b02c910fec771bc797ec2b05320e3c7b",
+            "physical_pdf_page": 25,
+            "indicator": "B4.1.1.2.2",
+            "rationale": "NaCCA explicitly compares the structure and size of trees, shrubs, climbers and creepers. Easy: identifies one familiar category from its visible features.",
+            "correct_option": "A shrub",
+            "difficulty": "Easy",
+            "nearest_live_comparison": [
+              {
+                "id": 36948856,
+                "question": "Which plant part holds leaves upright and carries water from roots towards them?",
+                "difference": "Same-grade plant item assesses stem function, not growth form."
+              }
+            ],
+            "supplemental_fact_source_url": "https://plants.sc.egov.usda.gov/DocumentLibrary/Pdf/PLANTS_Help_Document_2022.pdf#page=13"
+          },
+          {
+            "question": "In Microsoft Word, a pupil has selected three separate lines listing classroom supplies. Which command adds a dot in front of each item without numbering them?",
+            "class_level": "B4",
+            "subject": "Computing",
+            "question_sha256": "193db420b35a96b1a01cc542aafb8b8b7bc4586ad351a83be9325e2634df927e",
+            "source_url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=30",
+            "pdf_sha256": "d622739de46fdc138508aa82b56a196453581677cd653bcab5f4b3723eb1ecca",
+            "physical_pdf_page": 30,
+            "indicator": "B4.3.1.1.1",
+            "rationale": "The indicator calls for using Word paragraph tools; Bullets is a documented command in that group. Easy: one standard command from an explicit editing goal.",
+            "correct_option": "Bullets",
+            "difficulty": "Easy",
+            "nearest_live_comparison": [
+              {
+                "id": 16950534,
+                "question": "A learner wants a heading to sit halfway between the two side margins in a Word document. Which alignment should they choose?",
+                "difference": "Other B4 paragraph-formatting item tests alignment, not lists."
+              },
+              {
+                "id": 36948896,
+                "question": "Which formatting makes selected letters thicker and darker?",
+                "difference": "B5 tests Bold on characters rather than paragraph list structure."
+              }
+            ],
+            "supplemental_fact_source_url": "https://support.microsoft.com/en-gb/word/training/create-a-bulleted-or-numbered-list"
+          },
+          {
+            "question": "Class 5A counted the birds seen in the schoolyard and gave its table to Class 5B. Class 5B used the table but did not count any birds. How should each class describe the data?",
+            "class_level": "B5",
+            "subject": "Mathematics",
+            "question_sha256": "bcfa7e27de9806b55d166912891f6cebad34308f381bce2f0dbf799286604cb7",
+            "source_url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=128",
+            "pdf_sha256": "4b4439306ad2fafc07f92ca6061dcbfbde63975549177fde3c69393faf4a427c",
+            "physical_pdf_page": 128,
+            "indicator": "B5.4.1.1.1",
+            "rationale": "NaCCA explicitly tests the same measurements from collector and recipient perspectives. Medium: applies both perspectives to one table rather than just naming a definition.",
+            "correct_option": "First-hand for Class 5A and second-hand for Class 5B",
+            "difficulty": "Medium",
+            "nearest_live_comparison": [
+              {
+                "id": 263,
+                "question": "A pupil studies last year’s school fair. Which source is secondary because its author summarized other people’s accounts later?",
+                "difference": "B5 Computing asks which retrospective source is secondary; it does not compare the same dataset in two classrooms."
+              },
+              {
+                "id": 45,
+                "question": "In a double bar graph, class A and class B collected 8 and 5 books on Monday, and 7 and 9 books on Tuesday, respectively. On which day did class A collect more than class B, and by how many?",
+                "difference": "B5 Mathematics compares data values already graphed, not who collected them."
+              }
+            ],
+            "supplemental_fact_source_url": null
+          },
+          {
+            "question": "At a pottery workshop, pupils see a potter making a traditional earthenware bowl. Which is the main raw material of the bowl?",
+            "class_level": "B5",
+            "subject": "Science",
+            "question_sha256": "66318f07b6f113c4f5522aceced4cbd628a98e48cac6ad6646f705713ca1647b",
+            "source_url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=53",
+            "pdf_sha256": "9fd09042246256c1248d6976c4ee82b8b02c910fec771bc797ec2b05320e3c7b",
+            "physical_pdf_page": 53,
+            "indicator": "B5.5.3.1.1",
+            "rationale": "Pottery is one of NaCCA’s explicit local-industry examples; the KNUST field study confirms the raw material. Easy: one product-to-material match, no practical procedure.",
+            "correct_option": "Clay",
+            "difficulty": "Easy",
+            "nearest_live_comparison": [
+              {
+                "id": 259,
+                "question": "A pupil wants to make a cover that keeps dust off a drawing while letting people see the drawing clearly. Which material is most suitable?",
+                "difference": "Same-year everyday-materials item tests transparency for a different purpose; it does not identify an industry input."
+              }
+            ],
+            "supplemental_fact_source_url": "https://ir.knust.edu.gh/server/api/core/bitstreams/d428e337-8172-4f65-b2e3-a29f7f7c0f17/content#page=70"
+          },
+          {
+            "question": "A pupil is setting up a chair before typing at a computer. Which position is best for a comfortable sitting posture?",
+            "class_level": "B5",
+            "subject": "Computing",
+            "question_sha256": "b29bf1c894ae141c8b0f424de3beb16026a61a26dd45d7d4d27a78017464760e",
+            "source_url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=49",
+            "pdf_sha256": "d622739de46fdc138508aa82b56a196453581677cd653bcab5f4b3723eb1ecca",
+            "physical_pdf_page": 49,
+            "indicator": "B5.7.1.1.2",
+            "rationale": "NaCCA directly assesses proper sitting posture. OSHA independently supports the named neutral features. Easy: recognize one appropriate arrangement.",
+            "correct_option": "Feet supported, back supported and shoulders relaxed",
+            "difficulty": "Easy",
+            "nearest_live_comparison": [
+              {
+                "id": 262,
+                "question": "A learner wants to open a program from the desktop without moving the installed program there. What should they add to the desktop?",
+                "difference": "Same-grade classroom computer setup in the broad sense, but it is about a desktop shortcut. No posture item was found in the enrolled B5 Computing pool."
+              }
+            ],
+            "supplemental_fact_source_url": "https://www.osha.gov/etools/computer-workstations/positions"
+          },
+          {
+            "question": "A class wants to use a questionnaire to find which game pupils prefer: ampe, football or skipping. Each pupil should choose exactly one. Which questionnaire item will give comparable answers?",
+            "class_level": "B6",
+            "subject": "Mathematics",
+            "question_sha256": "6916626258e834fd7dfae9828264cf67c80e96860eca34316051056133f74f55",
+            "source_url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=178",
+            "pdf_sha256": "4b4439306ad2fafc07f92ca6061dcbfbde63975549177fde3c69393faf4a427c",
+            "physical_pdf_page": 178,
+            "indicator": "B6.4.1.2.3",
+            "rationale": "NaCCA directly designs a questionnaire for a stated research question and tallies the responses. Medium: distinguish a neutral aligned single-choice question from leading, off-target and multiple-response questions.",
+            "correct_option": "Which one do you prefer: ampe, football or skipping?",
+            "difficulty": "Medium",
+            "nearest_live_comparison": [
+              {
+                "id": 572,
+                "question": "A class needs to record whether each classroom window is open or closed. Which tool makes it easiest to mark one answer for every window?",
+                "difference": "B4 Computing selects a recording tool for binary observations; it does not design a neutral questionnaire."
+              },
+              {
+                "id": 78,
+                "question": "Which data set is most suitable for a line graph showing how a single measurement changes over time?",
+                "difference": "B6 Mathematics selects a graph for existing data rather than designing collection."
+              }
+            ],
+            "supplemental_fact_source_url": null
+          },
+          {
+            "question": "Aluminium can be shaped into broad, thin roofing sheets without breaking. Which property makes this use possible?",
+            "class_level": "B6",
+            "subject": "Science",
+            "question_sha256": "8a26aa8e8c56b9c03c84341eacb5321093145ef265200130494356a19e4c9ea7",
+            "source_url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=57",
+            "pdf_sha256": "9fd09042246256c1248d6976c4ee82b8b02c910fec771bc797ec2b05320e3c7b",
+            "physical_pdf_page": 57,
+            "indicator": "B6.1.2.1.2",
+            "rationale": "NaCCA uses this exact everyday application of malleability as its exemplar. Medium: connect an actual use to a named property, distinguishing it from other plausible material properties.",
+            "correct_option": "Malleability",
+            "difficulty": "Medium",
+            "nearest_live_comparison": [
+              {
+                "id": 91,
+                "question": "Which property allows some metals to be drawn into long, thin wires?",
+                "difference": "Tests ductility: drawing a wire, not shaping a sheet."
+              },
+              {
+                "id": 567,
+                "question": "A polished metal spoon has a shiny surface. What is the name of this property?",
+                "difference": "Tests appearance/lustre rather than properties used to manufacture a shape."
+              }
+            ],
+            "supplemental_fact_source_url": null
+          },
+          {
+            "question": "Abena already has six school links saved as bookmarks in Firefox. She wants to keep Science links together and separate from Mathematics links without changing the webpages. What should she do?",
+            "class_level": "B6",
+            "subject": "Computing",
+            "question_sha256": "ba18e2f28d37450a707cedde99eef355951f05d14cb56b67cc1a2f39954cf575",
+            "source_url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=68",
+            "pdf_sha256": "d622739de46fdc138508aa82b56a196453581677cd653bcab5f4b3723eb1ecca",
+            "physical_pdf_page": 68,
+            "indicator": "B6.6.4.1.3",
+            "rationale": "NaCCA directly specifies creating a favourites folder; Firefox calls the feature a bookmark folder. Medium: distinguish grouping existing saved links from tab, history or home-page actions.",
+            "correct_option": "Create two bookmark folders and move the saved links into the matching folders",
+            "difficulty": "Medium",
+            "nearest_live_comparison": [
+              {
+                "id": 577,
+                "question": "A teacher wants pupils to keep a link to the school calendar so they can find it again next week. Which browser feature saves that link?",
+                "difference": "B5 asks what saves one link; this organizes multiple existing links."
+              },
+              {
+                "id": 295,
+                "question": "In Windows File Explorer, which area lists locations such as folders and drives so a pupil can switch between them?",
+                "difference": "B6 navigation item concerns Windows files/drives, not saved browser links."
+              }
+            ],
+            "supplemental_fact_source_url": "https://support.mozilla.org/en-US/kb/bookmark-folders-organize-your-bookmarks"
+          }
+        ]
+      }
+    },
+    {
+      "group": "jhs-maths",
+      "kind": "authored",
+      "artifact_sha256": "9c01ae5e34708229dba228936b73f8df7f7570baefac5d28fe8d33ce855b85c5",
+      "evidence": [
+        {
+          "question_fingerprint": "6d0eaa91c4526037f6937fdecabd6985517af5fcd00c27e3d18cd83d4f795e20",
+          "question": "Since 7³ ÷ 7³ is 1, which value must 7⁰ have to agree with the rule for dividing powers of the same base?",
+          "grade": "B7",
+          "topic": "Number and Numeration Systems",
+          "sub_topic": "Explaining the zero exponent using division of equal powers",
+          "official_indicator": "B7.1.2.3.3",
+          "pdf_page": 44,
+          "official_pdf_sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+          "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=44",
+          "correct_choice_index": 1,
+          "independent_calculation": "Compute 343 ÷ 343 = 1 and use 3 − 3 = 0.",
+          "existing_catalogue_nearest_ids": [
+            458
+          ],
+          "distinctness_and_difficulty": "Existing #458 evaluates a positive power. This links the quotient identity to the zero exponent. Medium because two representations must agree."
+        },
+        {
+          "question_fingerprint": "39683dde423fb2e27b8f8fe31b86f65dac94f1470124a5f608f9352392a09398",
+          "question": "From a school, a library lies 35° east of due south. What is the three-digit bearing of the library from the school?",
+          "grade": "B7",
+          "topic": "Measurement",
+          "sub_topic": "Converting a direction east of south to a true bearing",
+          "official_indicator": "B7.3.2.3.1",
+          "pdf_page": 97,
+          "official_pdf_sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+          "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=97",
+          "correct_choice_index": 2,
+          "independent_calculation": "Clockwise north→east is 90, south is 180; just east of south is 180−35=145.",
+          "existing_catalogue_nearest_ids": [
+            434
+          ],
+          "distinctness_and_difficulty": "Existing #434 reverses an already stated true bearing; this converts a compass direction using the correct reference and turn. Medium for reference conversion.",
+          "additional_indicator_or_exemplar": {
+            "pdf_page": 98,
+            "indicator": "true bearings as the angle measured in the clockwise",
+            "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=98"
+          }
+        },
+        {
+          "question_fingerprint": "694db32257f2e8fe60df554cfa3cb2e31b7ba92e69c793ffbf57d29f56920ca0",
+          "question": "A class survey should measure how many minutes each learner walked to school today. Which question collects that information?",
+          "grade": "B7",
+          "topic": "Data",
+          "sub_topic": "Writing a neutral, measurable questionnaire item",
+          "official_indicator": "B7.4.1.1.2",
+          "pdf_page": 108,
+          "official_pdf_sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+          "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=108",
+          "correct_choice_index": 3,
+          "independent_calculation": "Only D collects a duration in minutes for today and allows every learner to answer.",
+          "existing_catalogue_nearest_ids": [
+            36948943
+          ],
+          "distinctness_and_difficulty": "Existing #36948943 tallies responses, rather than designing a question to collect the right unit, period and zero case. Easy: recognise the only matching measure."
+        },
+        {
+          "question_fingerprint": "bb7d596e9210dc007813efea2fa815aadd47660607e65a7f18da397645c80d2d",
+          "question": "A line crosses the y-axis at (0, 5). For each increase of 1 in x, y falls by 3. What is its equation?",
+          "grade": "B8",
+          "topic": "Patterns and Relations",
+          "sub_topic": "Writing a line equation from a negative gradient and an intercept",
+          "official_indicator": "B8.2.1.1",
+          "pdf_page": 144,
+          "official_pdf_sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+          "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=144",
+          "correct_choice_index": 0,
+          "independent_calculation": "At x=0, valid equation must yield y=5; at x=1, it must yield y=2. Only A gives both.",
+          "existing_catalogue_nearest_ids": [
+            36948967
+          ],
+          "distinctness_and_difficulty": "Existing #36948967 computes a gradient from coordinates. Here learners must translate the signed rate and intercept into an equation. Medium for combining two cues.",
+          "additional_indicator_or_exemplar": {
+            "pdf_page": 142,
+            "indicator": "B8.2.1.1.1",
+            "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=142"
+          }
+        },
+        {
+          "question_fingerprint": "4e094d38e9cf7aac90e307015c6317cc250f98e83fc00ce631bba6a7e2a669e9",
+          "question": "Two straight paths meet at O. A lamp must be placed inside the angle between the paths and the same perpendicular distance from each path. Where could it be placed?",
+          "grade": "B8",
+          "topic": "Shape and Space",
+          "sub_topic": "Locating points equally distant from the two arms of an angle",
+          "official_indicator": "B8.3.1.2",
+          "pdf_page": 170,
+          "official_pdf_sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+          "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=170",
+          "correct_choice_index": 2,
+          "independent_calculation": "For each point on the angle bisector, both perpendicular distances equal OP·sin(half the angle). Other listed sets do not impose equality.",
+          "existing_catalogue_nearest_ids": [
+            604,
+            346
+          ],
+          "distinctness_and_difficulty": "Existing #604 is a locus for parallel lines. This concerns intersecting lines, differs from simply halving a stated angle, and needs conceptual choice. Medium.",
+          "additional_indicator_or_exemplar": {
+            "pdf_page": 163,
+            "indicator": "B8.3.1.2.3",
+            "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=163"
+          }
+        },
+        {
+          "question_fingerprint": "270ebe5150bcc0c24223ab60b16084289d1d39ae81890a06cd7fdb31e8216677",
+          "question": "A stem-and-leaf display lists: 2 | 4 9; 3 | 1 3 8; 4 | 2. The key is 2 | 4 = 24. What is the range of the values?",
+          "grade": "B8",
+          "topic": "Data",
+          "sub_topic": "Finding a range from a stem-and-leaf display",
+          "official_indicator": "B8.4.1.1",
+          "pdf_page": 187,
+          "official_pdf_sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+          "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=187",
+          "correct_choice_index": 1,
+          "independent_calculation": "Decode 24,29,31,33,38,42; extrema 24 and 42; difference 18.",
+          "existing_catalogue_nearest_ids": [
+            36945186
+          ],
+          "distinctness_and_difficulty": "Existing #36945186 counts observations in an interval. This requires finding both endpoints numerically and subtracting. Medium: decode and compute.",
+          "additional_indicator_or_exemplar": {
+            "pdf_page": 185,
+            "indicator": "B8.4.1.1.3",
+            "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=185"
+          }
+        },
+        {
+          "question_fingerprint": "3e850d469b50352307afafa1105c9c72a3e4f880ee83628fe0cac52b76a68b29",
+          "question": "The formula P = 3(a − b) relates P, a and b. Which expression makes b the subject?",
+          "grade": "B9",
+          "topic": "Algebraic Expressions",
+          "sub_topic": "Rearranging a formula to isolate a subtracted term",
+          "official_indicator": "B9.2.2.1.1",
+          "pdf_page": 213,
+          "official_pdf_sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+          "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=213",
+          "correct_choice_index": 3,
+          "independent_calculation": "Rearrange symbolically; substitute each expression into 3(a−b). Only D simplifies to P for all a and P.",
+          "existing_catalogue_nearest_ids": [
+            36949005
+          ],
+          "distinctness_and_difficulty": "Existing #36949005 finds a single numerical height using supplied values; this constructs a new symbolic subject, retaining all variables. Medium for algebraic order/sign."
+        },
+        {
+          "question_fingerprint": "518e94ae6b36d06ecd581fcda5f82077de47997ea454a4973579736a6ef6de54",
+          "question": "What is the exact simplified value of √45 + √20?",
+          "grade": "B9",
+          "topic": "Number and Numeration Systems",
+          "sub_topic": "Reducing and combining two like square-root terms",
+          "official_indicator": "B9.1.2.4.3",
+          "pdf_page": 200,
+          "official_pdf_sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+          "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=200",
+          "correct_choice_index": 1,
+          "independent_calculation": "Symbolically simplify √45 + √20; the result equals only option B.",
+          "existing_catalogue_nearest_ids": [
+            651
+          ],
+          "distinctness_and_difficulty": "Existing #651 reduces one radical. Here both radicals must first reduce and then combine as like terms. Medium with two reductions."
+        },
+        {
+          "question_fingerprint": "6845db2805a37426fa874672151764bbdba6d66803670aaf517c7f3d0575bffc",
+          "question": "A bag holds five red counters and three green counters. Two are drawn at random without replacement. The first colour is not recorded. What is the probability the second counter is green?",
+          "grade": "B9",
+          "topic": "Chance or Probability",
+          "sub_topic": "Combining two dependent paths when the first draw is unobserved",
+          "official_indicator": "B9.4.2.1.2",
+          "pdf_page": 249,
+          "official_pdf_sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+          "source_url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=249",
+          "correct_choice_index": 2,
+          "independent_calculation": "Enumerate 8×7=56 ordered pairs of distinct labelled counters; 3×7=21 end green. By conditioning, the branches separately give 15/56 and 6/56.",
+          "existing_catalogue_nearest_ids": [
+            664,
+            36949003
+          ],
+          "distinctness_and_difficulty": "Existing #664 supplies the first colour; #36949003 asks for only a specified ordered pair. This sums paths to one second-draw event without observing the first. Hard because neither single conditional answer suffices."
+        }
+      ]
+    },
+    {
+      "group": "shs-language",
+      "kind": "authored",
+      "artifact_sha256": "55175f6dabedba4bac6327132be7a7d50bb782c061e8d98aef03df8aa6770ff9",
+      "evidence": [
+        {
+          "author_key": "SHS-LANG-01",
+          "class_level": "S1",
+          "subject": "English",
+          "payload_sha256": "4bb568c7a3287e2c97b4b42c2424333e2ae27d1ef1794ea57560b63a91f28a14",
+          "grade_indicator": "1.2.1.LI.1",
+          "curriculum_module": "Reading comprehension: retrieve specific information by scanning",
+          "pdf_page": 39,
+          "source_pdf_sha256": "a80c914ba06e532d6352ead6fb85dd22477e44678c041fd26081648c8f587ee1",
+          "sources": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=39"
+          ],
+          "worked_validation": "Wednesday at 3:00 is the only slot that is both at the right time and open to students. Monday meets the time requirement but is reserved for staff.",
+          "difficulty_evidence": "Requires choosing using a relation or multiple separate cues in the stated context.",
+          "closest_live_comparison": {
+            "id": 36945276,
+            "sub_topic": "Distinguishing the main idea from details",
+            "distinction": "The live question separates a main idea from supporting detail; here a learner scans a schedule and intersects two stated conditions."
+          },
+          "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25"
+        },
+        {
+          "author_key": "SHS-LANG-02",
+          "class_level": "S1",
+          "subject": "French",
+          "payload_sha256": "58be69e16fb7cd0cfa256dbb0530e527b8a0fee5aafb1b87ab51d87d6b3df838",
+          "grade_indicator": "1.2.1.L1.3",
+          "curriculum_module": "Évènements sociaux: read and respond to a simple social-event text",
+          "pdf_page": 46,
+          "source_pdf_sha256": "e31967c37e18ef23a4cedecf0cfa704936905635c8891801a04bdcb7b1a330d1",
+          "sources": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf#page=46"
+          ],
+          "worked_validation": "« Au plus tard jeudi à midi » donne la limite pour répondre. Samedi est le jour de la projection, pas la date limite de réponse.",
+          "difficulty_evidence": "Requires choosing using a relation or multiple separate cues in the stated context.",
+          "closest_live_comparison": {
+            "id": 36948092,
+            "sub_topic": "Invitations: interpreting event dates",
+            "distinction": "The live question extracts the event date; this item interprets the response deadline and distinguishes it from when the event takes place."
+          },
+          "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25"
+        },
+        {
+          "author_key": "SHS-LANG-03",
+          "class_level": "S1",
+          "subject": "French",
+          "payload_sha256": "b6a8cba6c7617696f361834ac68dc6d13dd100cf868664dd8fdb1e964cc92424",
+          "grade_indicator": "1.1.2.L1.4",
+          "curriculum_module": "Souhaits: written expression of a wish; support lists aimerais",
+          "pdf_page": 39,
+          "source_pdf_sha256": "e31967c37e18ef23a4cedecf0cfa704936905635c8891801a04bdcb7b1a330d1",
+          "sources": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf#page=39"
+          ],
+          "worked_validation": "« J’aimerais recevoir » exprime le souhait de recevoir quelque chose. Les autres réponses parlent d’un fait passé, d’un refus ou d’un cadeau que l’on donne.",
+          "difficulty_evidence": "One direct retrieval or standard expression.",
+          "closest_live_comparison": {
+            "id": 36948089,
+            "sub_topic": "Wishes: encouraging someone before an exam",
+            "distinction": "The live item is a goodwill formula addressed to someone else; this item chooses a first-person conditional to express a personal wish."
+          },
+          "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25"
+        },
+        {
+          "author_key": "SHS-LANG-04",
+          "class_level": "S2",
+          "subject": "English",
+          "payload_sha256": "d0ddf2d095735dc62c3ff5e494c8ec8a8c7cc7de006617f4104a0f150f26d2c9",
+          "grade_indicator": "2.4.2.LI.1",
+          "curriculum_module": "Narrative writing: choose fitting sensory language; similes are a named exemplar",
+          "pdf_page": 149,
+          "source_pdf_sha256": "a80c914ba06e532d6352ead6fb85dd22477e44678c041fd26081648c8f587ee1",
+          "sources": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=149"
+          ],
+          "worked_validation": "The comparison to a needle is explicit, and the crowd and the words “inching forward” convey slow movement through a tight space. The slow-boat sentence uses a metaphor, not a simile.",
+          "difficulty_evidence": "Requires choosing using a relation or multiple separate cues in the stated context.",
+          "closest_live_comparison": {
+            "id": 36946065,
+            "sub_topic": "Figurative language: metaphor",
+            "distinction": "The live exercise concerns metaphor; this task requires selecting an explicit comparison that also fits specified motion and context."
+          },
+          "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25"
+        },
+        {
+          "author_key": "SHS-LANG-05",
+          "class_level": "S2",
+          "subject": "French",
+          "payload_sha256": "7d807b30969771833ccbe5f0e858e07fcce9074565d793308128ff8e13228375",
+          "grade_indicator": "2.2.2.L1.3",
+          "curriculum_module": "Logement et hébergement: read and interpret a housing text",
+          "pdf_page": 123,
+          "source_pdf_sha256": "e31967c37e18ef23a4cedecf0cfa704936905635c8891801a04bdcb7b1a330d1",
+          "sources": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf#page=123"
+          ],
+          "worked_validation": "« Comprend l’eau » signifie que l’eau est incluse. « Facturée séparément » indique que l’électricité est payée en plus du loyer.",
+          "difficulty_evidence": "Requires choosing using a relation or multiple separate cues in the stated context.",
+          "closest_live_comparison": {
+            "id": 36948115,
+            "sub_topic": "Housing: a fitted kitchen",
+            "distinction": "The live advert question recognises the name of a room; this one interprets the contrast between an included charge and an extra bill."
+          },
+          "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25"
+        },
+        {
+          "author_key": "SHS-LANG-06",
+          "class_level": "S2",
+          "subject": "French",
+          "payload_sha256": "aa582bf7c8f2df15fd3232667de8185e127d80afdee2849f0f36c66879a54b68",
+          "grade_indicator": "2.2.3.L1.3",
+          "curriculum_module": "Environnement: read and respond to a simple environmental text",
+          "pdf_page": 127,
+          "source_pdf_sha256": "e31967c37e18ef23a4cedecf0cfa704936905635c8891801a04bdcb7b1a330d1",
+          "sources": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf#page=127"
+          ],
+          "worked_validation": "« Pour éviter de gaspiller l’électricité » donne le but de l’affiche. Elle parle des lampes dans les salles vides, pas d’un manque d’éclairage pendant les cours.",
+          "difficulty_evidence": "Requires choosing using a relation or multiple separate cues in the stated context.",
+          "closest_live_comparison": {
+            "id": 36948116,
+            "sub_topic": "Environmental action: sorting waste",
+            "distinction": "The live item identifies a waste-sorting action; here the learner infers the environmental objective from a purpose clause rather than names the requested action."
+          },
+          "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25"
+        },
+        {
+          "author_key": "SHS-LANG-07",
+          "class_level": "S3",
+          "subject": "English",
+          "payload_sha256": "75a5db77e5c6717ab673f6d792456b25cd8994771a2848dc773546404f9b6cc7",
+          "grade_indicator": "3.2.1.LI.1",
+          "curriculum_module": "Advanced comprehension: compare details across texts (third-reading exemplar PDF p181)",
+          "pdf_page": 180,
+          "source_pdf_sha256": "a80c914ba06e532d6352ead6fb85dd22477e44678c041fd26081648c8f587ee1",
+          "sources": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=180",
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=181"
+          ],
+          "worked_validation": "“This morning” and “since lunch” refer to different periods. The plots can have been watered in the morning without being watered again after lunch.",
+          "difficulty_evidence": "Requires choosing using a relation or multiple separate cues in the stated context.",
+          "closest_live_comparison": {
+            "id": 36944723,
+            "sub_topic": "Collaborative annotation: linking a claim to a detail",
+            "distinction": "The live item annotates a single account and avoids inferring causation; this one reconciles two accounts by reasoning about their different time windows."
+          },
+          "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25"
+        },
+        {
+          "author_key": "SHS-LANG-08",
+          "class_level": "S3",
+          "subject": "French",
+          "payload_sha256": "3b5219b54366f434e216e5353a67d0bc2c2164f1275c5da5d78ea6734f49a06f",
+          "grade_indicator": "3.2.2.L1.3",
+          "curriculum_module": "Tourisme: read and respond to a text about tourism",
+          "pdf_page": 178,
+          "source_pdf_sha256": "e31967c37e18ef23a4cedecf0cfa704936905635c8891801a04bdcb7b1a330d1",
+          "sources": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf#page=178"
+          ],
+          "worked_validation": "La gratuité dépend d’une condition : les élèves doivent être accompagnés d’un enseignant. Le tarif normal concerne ceux qui viennent sans enseignant.",
+          "difficulty_evidence": "Requires choosing using a relation or multiple separate cues in the stated context.",
+          "closest_live_comparison": {
+            "id": 36944932,
+            "sub_topic": "Travel: tickets",
+            "distinction": "The existing travel item recognises ticket vocabulary; this one interprets an explicit admission condition, not a ticket word."
+          },
+          "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25"
+        },
+        {
+          "author_key": "SHS-LANG-09",
+          "class_level": "S3",
+          "subject": "French",
+          "payload_sha256": "d99871a7db5a81a8b584ad691d28a8079f364343d90cfae0955ab3b79a87855a",
+          "grade_indicator": "3.2.2.L1.3",
+          "curriculum_module": "Gastronomie: read and respond to a gastronomy text",
+          "pdf_page": 181,
+          "source_pdf_sha256": "e31967c37e18ef23a4cedecf0cfa704936905635c8891801a04bdcb7b1a330d1",
+          "sources": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf#page=181"
+          ],
+          "worked_validation": "La recette indique trois cuillerées de farine. Le chiffre deux concerne les œufs, et le chiffre un concerne le sucre.",
+          "difficulty_evidence": "One direct retrieval or standard expression.",
+          "closest_live_comparison": {
+            "id": 36948128,
+            "sub_topic": "Recipe instructions: faire revenir",
+            "distinction": "The live recipe question identifies which step comes first; this one aligns the quantity with its ingredient. The similar Year 2 shopping question counts produce, not a quantity from a recipe."
+          },
+          "live_catalogue_sha256": "7c2119bd964e1e12d41cb0a10fae12ce8f61f3569fb0fcfe937f4d45e7195f25"
+        }
+      ]
+    },
+    {
+      "group": "repair-computing",
+      "kind": "repair",
+      "artifact_sha256": "eb40eebad08cd90e22ff94c8cbb214d66f71359de8aa0b1187adaf4b6cccde7b",
+      "evidence": [
+        {
+          "id": 36948957,
+          "original_row_sha256": "a879b02b13eb0e2ab11915f6c350def304e832015b76baa5989d3a2a30111d61",
+          "reviewed_payload_sha256": "6ae40b1ec09c1b662a652e79040ef69f359d514ae07ffdc8e59f9174b8d212ed",
+          "original_id": 36948957,
+          "original_grade": "B7",
+          "original_subject": "Computing",
+          "original_source_question": "Which extension is a PowerPoint presentation?",
+          "checked_answer_index": 0,
+          "checked_answer": "School_Club.pptx",
+          "checked_choices": [
+            "School_Club.pptx",
+            "School_Club.pdf",
+            "School_Club.docx",
+            "School_Club.xlsx"
+          ],
+          "worked_key": "The .pptx file is the standard PowerPoint presentation. A PDF is normally a fixed-layout copy; .docx is a Word document and .xlsx is an Excel workbook.",
+          "local_curriculum": {
+            "indicator": "B7.1.1.2.2",
+            "physical_pdf_page": 33,
+            "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=33",
+            "scope": "The exemplar explicitly explores types and importance of file extensions."
+          },
+          "primary_fact_source": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/common-file-name-extensions-in-windows",
+          "difficulty_rationale_and_distinctness": "Direct single recognition of the editable PowerPoint file format. B7 #16189542 identifies a PDF; it does not link editable PowerPoint work to its format. B6 #36948933 selects a report by topic, not editable slide format.",
+          "contrasted_live_ids": [
+            16189542,
+            36948933
+          ],
+          "dimensions": {
+            "answer": "pass",
+            "choices": "pass",
+            "explanation": "pass",
+            "class": "pass",
+            "topic": "pass",
+            "subtopic": "pass",
+            "difficulty": "pass",
+            "media": "not_applicable"
+          }
+        },
+        {
+          "id": 36949017,
+          "original_row_sha256": "2db49382ddc98f9edb7f0d2b92be38dd79d52db2699e865dac59cc82af4be572",
+          "reviewed_payload_sha256": "9b6e81d14d39e100fc15f9f99e9ead64dc07cece62f454c32664cc5d526ea7a4",
+          "original_id": 36949017,
+          "original_grade": "B9",
+          "original_subject": "Computing",
+          "original_source_question": "Which HTML code is a working, descriptive timetable link?",
+          "checked_answer_index": 2,
+          "checked_answer": "An a element with href=\"timetable.html\" and the text “View the class timetable”.",
+          "checked_choices": [
+            "A p element with href=\"timetable.html\" and the text “View the class timetable”.",
+            "An a element with no href and the text “View the class timetable”.",
+            "An a element with href=\"timetable.html\" and the text “View the class timetable”.",
+            "An a element with href=\"timetable.html\" and the text “Click here”."
+          ],
+          "worked_key": "An a element with an href creates a link to that address. “View the class timetable” describes the destination; “Click here” does not. A p element does not create a link.",
+          "local_curriculum": {
+            "indicator": "B9.4.1.1.2",
+            "physical_pdf_page": 82,
+            "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=82",
+            "scope": "The exemplar explicitly has learners create a simple website with a web development tool."
+          },
+          "primary_fact_source": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element",
+          "difficulty_rationale_and_distinctness": "Retains the two original checks: a functional local link and destination-specific text. No live Internet endpoint is involved. Medium because two conditions must both hold. B9 #396 identifies a Word feature and does not assess HTML structure.",
+          "contrasted_live_ids": [
+            396
+          ],
+          "dimensions": {
+            "answer": "pass",
+            "choices": "pass",
+            "explanation": "pass",
+            "class": "pass",
+            "topic": "pass",
+            "subtopic": "pass",
+            "difficulty": "pass",
+            "media": "not_applicable"
+          }
+        }
+      ]
+    },
+    {
+      "group": "repair-science",
+      "kind": "repair",
+      "artifact_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "evidence": []
+    },
+    {
+      "group": "repair-social",
+      "kind": "repair",
+      "artifact_sha256": "7e0093a1bd52ebc511624aabecedcec8be2a639b303c3f4cc0ddd3c42d770ac4",
+      "evidence": [
+        {
+          "id": 36945043,
+          "source_class": "S2",
+          "source_subject": "Economics",
+          "source_fingerprint": "d85756e25ed95f7c1b97db61ff24291d560eda59e25faa79c78539a481892e23",
+          "archive_audit_fingerprint": "5902a8eec493fa8ecd1089aa8a645ff9b6a880c1630d87ad09c0c8d602c115f3",
+          "guard_before": "d85756e25ed95f7c1b97db61ff24291d560eda59e25faa79c78539a481892e23",
+          "guard_after": "bdf00228bd3f7f214fa56c0014a97bd58ecdad0465f5b88396bbe461acf1cb3d",
+          "exact_guarded_source_fingerprint": "bdf00228bd3f7f214fa56c0014a97bd58ecdad0465f5b88396bbe461acf1cb3d",
+          "disposition": "eligible_private_guard_compatible_same_grade_skill",
+          "reason": "Year 2 official tools-in-economic-analysis teacher manual explicitly presents and interprets the adult literacy rate indicator (age 15+) in its Ghana infographic exercise, under NaCCA 2.1.1.LI.2. The guarded stem makes the age universe explicit, and the World Bank metadata confirms the keyed measure. One definition recognition is Easy; existing S2 GDP questions test a different indicator. Historical guard body unchanged.",
+          "evidence": [
+            "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=62",
+            "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/ECONOMICS-YEAR-2-TV-ONLINE.pdf#page=10",
+            "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SE.ADT.LITR.ZS"
+          ],
+          "curriculum": {
+            "grade": "S2",
+            "page": 62,
+            "indicator": "2.1.1.LI.2",
+            "official_year2_manual_page": 10,
+            "pdf_sha256": "32c827c48fd15cf669f0142127ad657e181c269d6fe7ce81982c862967ddf357"
+          },
+          "reviewed_payload": {
+            "source_fingerprint": "d85756e25ed95f7c1b97db61ff24291d560eda59e25faa79c78539a481892e23",
+            "payload_fingerprint": "5ff460085de378ca1962f5da31b68939418eb1bb4bb341bc32ef662e4afea123",
+            "dimensions": {
+              "answer": "pass",
+              "choices": "pass",
+              "explanation": "pass",
+              "class": "pass",
+              "topic": "pass",
+              "subtopic": "pass",
+              "difficulty": "pass",
+              "media": "not_applicable"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

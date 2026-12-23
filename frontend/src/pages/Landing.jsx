@@ -83,15 +83,15 @@ export default function Landing() {
       <motion.div className="flag-stripe" variants={fadeUp} custom={0} />
       <HeroStage user={user} />
         <motion.p className="subtitle" variants={fadeUp} custom={3}>
-          Practice Science, Maths &amp; Computing — Primary 4 to JHS 3 (B4–B9)
+          Master your subjects, challenge your friends and track your progress from Primary 4 to SHS 3.
         </motion.p>
         <motion.div className="hero-badge" variants={fadeUp} custom={4}>
           <span className="dot" /> NaCCA-aligned · Low-data · Works on any phone
         </motion.div>
         <motion.div className="feature-row" variants={fadeUp} custom={5}>
-          <div className="feature"><span className="fi">🔬</span><b>Science</b></div>
-          <div className="feature"><span className="fi">➗</span><b>Maths</b></div>
-          <div className="feature"><span className="fi">💻</span><b>Computing</b></div>
+          <div className="feature"><span><b>16</b> Subjects</span></div>
+          <div className="feature"><span><b>Daily</b> Challenges</span></div>
+          <div className="feature"><span><b>Offline</b> Practice</span></div>
         </motion.div>
       </motion.div>
 

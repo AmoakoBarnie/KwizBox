@@ -8,7 +8,7 @@ import Mascot from '../components/Mascot.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
 import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
 import { buildOfflineResult, getOfflinePack, offlineMediaUrls } from '../offlinePractice.js'
-import { baseQuestionPoints, questionPoints, streakMultiplier } from '../quizRules.js'
+import { baseQuestionPoints, questionBadge, questionPoints, streakMultiplier } from '../quizRules.js'
 
 const sessionSeen = new Set()
 const terminalQuizStatuses = new Set([400, 401, 403, 404, 409, 410, 422])
@@ -23,10 +23,10 @@ export default function Quiz() {
   // so a page refresh can re-fetch the same deterministic pack. Both players
   // get the same questions and the final score is submitted to the challenge
   // endpoint (server-authoritative).
-  const [challenge, setChallenge] = useState(() => location.state?.challenge || null)
   // Offline mode: ?offline=true loads the pack saved on this device and grades
   // locally. No /quiz/check, /quiz/submit, duel or challenge calls are made.
   const offline = params.get('offline') === 'true'
+  const [challenge, setChallenge] = useState(() => offline ? null : (location.state?.challenge || null))
   const [offlinePack, setOfflinePack] = useState(null)
   const [offlineMedia, setOfflineMedia] = useState({})
   const offlineObjectUrls = useRef([])
@@ -203,7 +203,7 @@ export default function Quiz() {
   }, [roomCode, pack, idx, liveCorrect, liveScore, duel.sendProgress])
 
   if (loading) return <div className="screen center"><div className="spinner" /> <p>Loading questions…</p></div>
-  if (err) return <div className="screen center"><p className="err">{err}</p><button className="btn" onClick={() => nav('/play')}>Back to selection</button></div>
+  if (err) return <div className="screen center"><p className="err">{err}</p><button className="btn" onClick={() => nav(offline ? '/choose-quiz' : '/play')}>Back to selection</button></div>
   if (!pack) return null
 
   const q = pack[idx]
@@ -544,7 +544,7 @@ export default function Quiz() {
         key={q.id}
         className="question-card"
       >
-          <span className="badge">{q.subject} · {q.difficulty}{q.topic ? ` · ${q.topic}` : ''}{q.sub_topic && q.sub_topic !== 'General' && q.sub_topic !== q.topic ? ` › ${q.sub_topic}` : ''}</span>
+          <span className="badge">{questionBadge(q, !!reveal)}</span>
           {q.image_url && (
             <div className="q-image-wrap">
               <img className="q-image" src={offline ? offlineMedia[q.id] : mediaUrl(q.image_url)} alt="Question diagram" />
@@ -648,6 +648,7 @@ export default function Quiz() {
           type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
           gender={user?.avatar?.gender || 'female'}
           size={56}
+          reaction={mascot}
           speed={mascot === 'celebrate' ? 1.3 : mascot === 'encourage' ? 0.8 : 1}
           y={8}
           walking={true}

@@ -8,6 +8,7 @@ function createRenderer(canvas, { pivot, camera }) {
   const mesh = pivot.getObjectByProperty('isSkinnedMesh', true)
   const { attributes, index } = mesh.geometry
   const { position, uv } = attributes
+  const tint = mesh.material.vertexColors && attributes.color?.array
   const size = canvas.width
   const ctx = canvas.getContext('2d')
   const image = ctx.createImageData(size, size)
@@ -59,9 +60,12 @@ function createRenderer(canvas, { pivot, camera }) {
         const ty = Math.round(wa * v[a] + wb * v[b] + wc * v[c])
         const offset = (ty * side + tx) * 4
         const brightness = wa * shade[a] + wb * shade[b] + wc * shade[c]
-        pixels[4 * i] = colors[offset] * brightness
-        pixels[4 * i + 1] = colors[offset + 1] * brightness
-        pixels[4 * i + 2] = colors[offset + 2] * brightness
+        for (let channel = 0; channel < 3; channel++) {
+          // Approximate linear-light hand tints in the canvas's sRGB space.
+          const factor = tint ? Math.sqrt(wa * tint[3 * a + channel] +
+            wb * tint[3 * b + channel] + wc * tint[3 * c + channel]) : 1
+          pixels[4 * i + channel] = colors[offset + channel] * brightness * factor
+        }
         pixels[4 * i + 3] = 255
       }
     }
@@ -88,7 +92,7 @@ function createRenderer(canvas, { pivot, camera }) {
   }
 }
 
-export default function SoftwareMascot({ actor, size, still, facing, clip }) {
+export default function SoftwareMascot({ actor, size, still, walk, renderStep, clip }) {
   const canvas = useRef()
   const resolution = Math.min(256, size * 2)
   useEffect(() => {
@@ -97,17 +101,18 @@ export default function SoftwareMascot({ actor, size, still, facing, clip }) {
     let last = performance.now()
     function frame(now) {
       // Limit work on unaccelerated devices. Reduced motion draws once.
-      if (now - last >= 100) {
-        actor.mixer.update(Math.min((now - last) / 1000, 0.25))
-        actor.pivot.rotation.y = facing?.current ?? -Math.PI / 2
+      if (now - last >= (walk ? 1000 / 24 : 100)) {
+        if (walk) renderStep(actor, walk, now)
+        else actor.mixer.update(Math.min((now - last) / 1000, 0.25))
         draw()
         last = now
       }
       handle = requestAnimationFrame(frame)
     }
+    if (walk) renderStep(actor, walk, last)
     draw()
     if (!still) handle = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(handle)
-  }, [actor, resolution, still, facing, clip])
+  }, [actor, resolution, still, walk, renderStep, clip])
   return <canvas ref={canvas} data-renderer="software" width={resolution} height={resolution} />
 }

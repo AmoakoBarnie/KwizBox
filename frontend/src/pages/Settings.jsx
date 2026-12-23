@@ -1,3 +1,4 @@
+import { downloadBlob } from '../exports.js'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -101,15 +102,14 @@ export default function Settings() {
     }
   }
 
-  function downloadExport() {
+  async function downloadExport() {
     if (!exportData) return
     const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `stem-trivia-${user.nickname}-data.json`
-    a.click()
-    URL.revokeObjectURL(url)
+    try {
+      await downloadBlob(blob, `stem-trivia-${user.nickname}-data.json`)
+    } catch (e) {
+      if (e.name !== 'AbortError') setToast({ msg: e.message, type: 'error' })
+    }
   }
 
   const tabs = [

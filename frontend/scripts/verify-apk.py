@@ -85,8 +85,8 @@ def main():
     expected_app_id = 'com.kwizbox.app.debug' if args.debug else 'com.kwizbox.app'
     if not package or package[1] != expected_app_id:
         raise SystemExit(f'APK application ID does not match {expected_app_id}')
-    if "sdkVersion:'22'" not in badging or "targetSdkVersion:'34'" not in badging:
-        raise SystemExit('APK does not match the reviewed SDK 22/34 baseline')
+    if "sdkVersion:'24'" not in badging or "targetSdkVersion:'36'" not in badging:
+        raise SystemExit('APK does not match the reviewed SDK 24/36 baseline')
     digest = re.search(r'Signer #1 certificate SHA-256 digest: ([a-fA-F0-9]+)', certificate)
     if not digest or 'Number of signers: 1' not in certificate:
         raise SystemExit('Expected one valid APK signer')
@@ -118,7 +118,7 @@ def main():
                 raise SystemExit('Automatic native HTTP/cookie patching must stay disabled')
         index = archive.read('assets/public/index.html').decode('utf8')
         metadata = json.loads(archive.read('assets/public/kwizbox-build.json'))
-        if metadata != {'schemaVersion': 1, 'platform': 'android', 'apiOrigin': 'https://kwizbox-gh.fly.dev'}:
+        if metadata != {'schemaVersion': 1, 'platform': 'android', 'apiOrigin': 'https://kwizbox-gh.fly.dev', 'serviceWorker': False}:
             raise SystemExit('APK contains the wrong web-build mode or API origin')
         if 'Content-Security-Policy' not in index:
             raise SystemExit('Packaged Android index must contain its security policy')

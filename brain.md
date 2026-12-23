@@ -249,3 +249,201 @@ preceding v11 checkpoint, which remains unchanged as chronological history.
   gate were already present and verified; `needs:` includes `android`.
 - Recovery backend changes auto-merged: default origin, duel relay shared
   `optional_user` + handshake Origin check (403), relay tests.
+## 2026-12-13 — The GLBs are the only mascot source
+
+All four masters have 14 joints and five animations, including both female
+models. The old README contradicted the assets. The app formerly wrote
+`kwiz_mascot_style=2d` after a renderer error. Ignore that old key. A
+successful WebGL probe cannot guarantee that the real context starts or
+survives. Test both failure modes and measure pixel changes on both canvases.
+See ADR-011 and the PR #7 test record.
+
+## 2026-12-14 — Measure feet as well as canvas changes
+
+An animated canvas can still slide. The GLB skeleton has no ankle joints.
+Track the projected sole vertices while one foot bears weight. Use the
+same clock for the rig and screen movement, and test the quiz speed changes.
+Enable buffer retention only in the WebGL pixel test. The compositor can
+discard frames before an independent readPixels callback.
+
+## 2026-12-14 — Check contact and clearance separately
+
+A planted foot test alone passed while two shoes intersected in a turn.
+Project skinned shoe vertices onto the floor and look for a separating
+axis. The camera can hide intersections in a side view. Also inspect
+short edges at seams, where abrupt skin weight changes create spikes.
+
+## 2026-12-14 — Roll over the actual outsole
+
+A flat sole test at mid-stance missed a floating heel on landing. Test
+the lowest vertex just before and after flat contact. Project it along
+the planted shoe heading because the torso rotates during a turn. Use
+the same four skin weights continuously through the hem transition.
+
+## 2026-12-14 — Check both directions of a turn
+
+A shoe can stay perfectly still while the knee bends away from the toes.
+Use the flat support pose of each leg to recover its forward direction.
+Compare the knee and toe in the plane perpendicular to the hip-to-ankle
+line. Project the shoe and calf lateral axes around the shin separately
+to distinguish axial twisting from heel lift.
+
+## 2026-12-14 — Check the surface as well as the joint
+
+A knee can track its shoe correctly while the visible calf kinks. The
+youth model has less clearance between knee and skirt than the SHS
+model. Moving the entire hem transition upward also stretches the
+centre pleats. Vary the transition with distance from the fitted knee
+in the horizontal plane and test the posed skin around each joint.
+
+## 2026-12-16 — Fitting a greeting to the walking mesh
+
+The models face +X. The youth girl's free arm lies on the negative Z
+side. Its fingers and forearm share triangles with the uniform. The
+walking copy now splits those two contact areas, caps both surfaces and
+binds the free arm to shoulder and elbow joints. The other three walkers
+have their hands on straps or in pockets and greet with a nod and smile.
+
+If a GLB is re-exported, inspect the vertex ordering, material atlas and
+facial landmarks before using the fitted data in greetingArm.js and
+mascotExpression.js. Refit the arm ranges along the skin / uniform
+boundary and check the cap sample UVs. The count guards disable the wave
+on an incompatible mesh. Re-run the gesture, sole and clipping tests.
+
+## 2026-12-16 — Fitting the waving hand
+
+The original youth girl holds a fist against her uniform. A rotation
+alone cannot uncurl the fingers. greetingArm.js keeps the sleeve and
+closes the dress on the walking copy. waveHand.js fits a tapered arm
+and five digits in model coordinates. The wrist and half-angle elbow
+use bones 12 and 13 only on this fitted mesh. The fourth relative
+morph target relaxes the fingers at rest. Compare a posed resting
+arm against a posed quiz arm because the bind pose has a straight elbow.
+
+After a model change, inspect the skin sample at vertex 31807 and the
+uniform at 24863. Test both renderers at the inward sweep near the
+braids, the outward sweep and the return. A delayed second download
+also needs testing because the walkers share a clock.
+
+## 2026-12-16 — Question-bank review
+
+Seed IDs can differ from database IDs. For the public practice snapshot,
+guard each ID with a content digest that excludes usage counts. Check the
+surviving row before retiring a duplicate. A practice pack omits inactive
+rows and class codes that the quiz route does not accept. A clean structural
+audit cannot certify the facts or grade alignment in free-text questions.
+
+Use a per-connection TEMP view to keep current availability separate
+from the published question text and key. Never fall back to the editable
+table for an empty production selection. Version saved offline packs with
+each new review.
+
+## 2026-12-16 — The fitted hand is one continuous mesh
+
+waveHand.js shares the intermediate web vertices between adjacent digits
+and grows the thumb from an opening in the palm. Apply smoothing to
+both positions and curl offsets. Each edge should appear in exactly
+two opposite directions. The walking geometry is cached by source.
+The fitted hand uses the original 512 px colour atlas near row 333
+for highlights and folds. This replaces the flat skin sample at 31807
+for the fitted surface. Verify that gradient, the uniform colour and
+the fit of the lining if the source GLB is replaced.
+
+The fully raised hand now flexes slightly as the wrist moves. Check its
+range across both sweeps and the wrist direction instead of expecting
+a constant curl weight. Keep the 267 and 303 px cases in the return
+test because these track widths leave little space for the fingertips.
+
+## 2026-12-16 — Independent joints for the greeting
+
+PR #19 replaces the fourth curl morph and the fixed atlas row mentioned
+above. The free arm samples the UVs of the bag hand's vertices 2256 and
+4230. Check those landmarks again if the source model or atlas changes.
+Only the younger girl's fitted walking mesh adds bones 14–28. The thumb,
+index, middle, ring and little finger each have three joints. Bind data
+can be cached, while each walker owns its pose.
+
+Large rotations at the base of the thumb folded its web through the
+palm in the resting pose. Keep most of that bend in the outer two
+joints. Check the skinned surface during opening and closing as well
+as the fully raised pose. A sealed surface can still intersect itself.
+
+## 2026-12-17 — Hit testing two moving 3D models
+
+The 220 px WebGL viewports overlap. The WebGL wrapper sets pointer
+events inline, so a transparent part of the girl's canvas intercepted
+taps aimed at the boy. Disable pointer events on the hero canvas tree
+and give each walker its own narrower native button. Check both centers
+with `document.elementFromPoint` during motion. At the right turn, tuck
+the elbow toward the viewer during the lift and return. A full-height
+wave alone misses the largest horizontal reach.
+
+`heroMotion.js` uses footsteps for the greeting and milliseconds for
+pointer decay. Keep the two clocks distinct. The eye textures are painted
+onto the heads, so small surface offsets and a head turn work together.
+The gaze uses local pointer coordinates only.
+
+## 2026-12-17 — Hand shape and joint clearance
+
+A closed triangle surface can still fold through itself. While refining
+the hand we found crossings at the thumb web and little finger during
+flexion. Leave clearance around the thumb base and spread the middle
+finger-joint rotation over several rings. The hand test checks edges
+against nearby faces on the posed mesh. Recheck width, skin tones and
+clearance after changes to the shared hand geometry or joint weights.
+The walking rig owns its tinted material. Dispose that clone and keep
+the original GLB material available for other views.
+
+## 2026-12-17 — Original grip texture and hand highlights
+
+The youth girl's bag hand has a usable quadrilateral in its texture
+atlas bounded by vertices 2256, 4230, 2200 and 2248. Keep the wave
+inside that patch to avoid sampling the strap. Recheck those landmarks
+on re-export. The other walkers use their own skin samples.
+
+The new arm stores a normalized byte per vertex for minimum roughness.
+The rest of the mesh has zero there. The walking material applies this
+limit after Three.js reads the roughness map. Recheck the shader hooks
+when updating Three.js and compare both renderers. The software path
+uses the same geometry and skin colors with diffuse lighting.
+
+## 2026-12-17 — Clothing seams and right-edge waves
+
+The younger girl's former elbow and fist are still visible in the atlas
+around the two cutouts. Give the bordering faces private texture coordinates
+inside a clean pleat. Preserve normals at the folds and keep the sleeve
+rim attached to the shirt. Recheck the 25 sleeve edges and 46 skirt edges
+if the source mesh changes. The upper arm moves relative to the rotating
+torso, so guide the compact wave from the projected elbow. Measuring
+distance from the track edge alone misses fingers crossing the cheek.
+
+Use radial gradients that fade within their own bounds. A large moving
+blur had visible rectangular edges on the recorded phone. Verify computed
+styles with remote fonts blocked because missing CSS variables can
+invalidate whole declarations.
+
+## 2026-12-18 — Waving arm from shoulder to fingertips
+
+The younger girl's original arm extended above the previous cut. The
+current mesh has 29 sleeve edges and 46 skirt edges at the cut. Recheck
+these counts and the lining if the GLB changes. Compare the raised and
+lowered poses from both sides to find leftover skin inside the cuff.
+
+Rotating complete cross sections along an arc tangent to the upper arm
+and forearm keeps the inside of the elbow from folding over itself.
+Measure width across the bend in posed geometry. Check color against the
+original forearm and grip separately because the palm texture is lighter.
+
+## 2026-12-18 | Homepage introduction
+
+Count distinct subjects with available topics in `/curriculum/topics`.
+On 18 December there were 16 across B4 through S3. Availability varies
+by class. The static subject picker includes additional options. Check
+the landing page and its HTML description together when coverage changes.
+
+## 2026-12-23 — Android and web integration
+The school and duel server fixtures in the Android branch require family grants.
+Web main and Android both assigned migration 0003. Preserve the web challenge
+migration and install the additive family tables as 0004 before checking them.
+The APK verifier now checks the Capacitor 8 SDK 24/36 configuration and the
+explicit serviceWorker=false marker.

@@ -1,0 +1,1531 @@
+{
+  "review": "Editorial NaCCA curriculum alignment, not formal approval",
+  "initial_items": 780,
+  "second_review": 150,
+  "approved_count": 148,
+  "held_total": 632,
+  "new_holds": [
+    {
+      "pdf_item": 199,
+      "reason": "The stem gives away the answer; hold for a question that tests the economic importance at SHS 3."
+    },
+    {
+      "pdf_item": 724,
+      "reason": "Same core reasoning as existing #36948219: an agreed commitment falls through, so communicate early and agree an alternative. Family setting alone is not enough to make it a different cognitive task."
+    }
+  ],
+  "base_count": 2498,
+  "earliest_daily_date": 20261220,
+  "items": [
+    {
+      "id": -1100108,
+      "pdf_item": 3,
+      "pdf_page": 1,
+      "indicator": "1.2.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=33",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "6b5b3c03fab61f0c2a25288647421080e4f1720e50d6e2689400c3adf8ae72ac"
+    },
+    {
+      "id": -1100109,
+      "pdf_item": 7,
+      "pdf_page": 3,
+      "indicator": "1.3.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=38",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "02e0c7a57d05ec317f863025e9697a9beb04805ff3aefa7ee2a51daa15089797"
+    },
+    {
+      "id": -1100110,
+      "pdf_item": 12,
+      "pdf_page": 4,
+      "indicator": "2.1.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=54",
+      "supporting_source": [
+        "https://london.mfa.gov.gh/ghana/coat-of-arms?lang=en",
+        "https://www.motcca.gov.gh/culture/"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "ecde58e2c9defe459e054c5edd6696e9921fd50532a5e35a2952ba9a0b23fc00"
+    },
+    {
+      "id": -1100111,
+      "pdf_item": 16,
+      "pdf_page": 6,
+      "indicator": "2.3.2.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=58",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "9d9d3020cbd42e6579b1df21d98abcc7fff58f74e7ce99c3263d3d798a4b94a6"
+    },
+    {
+      "id": -1100112,
+      "pdf_item": 20,
+      "pdf_page": 7,
+      "indicator": "2.4.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=68",
+      "supporting_source": [
+        "https://oau60.au.int/en/pan-africanist-movement-and-road-liberation"
+      ],
+      "second_review": "edited",
+      "payload_sha256": "53ef7a4f706afca43273f2a08d76df9a966e1fb6ad9027d389406c1ddb1b2d87"
+    },
+    {
+      "id": -1100113,
+      "pdf_item": 23,
+      "pdf_page": 8,
+      "indicator": "1.3.4.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=31",
+      "supporting_source": [
+        "https://www.who.int/campaigns/un-global-road-safety-week/4th-un-global-road-safety-week"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "37722cc326c24092e6abcf44661415a4ffca388db4549e4822f36ad3be415c8f"
+    },
+    {
+      "id": -1100114,
+      "pdf_item": 27,
+      "pdf_page": 9,
+      "indicator": "1.6.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=46",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "efb9cceffaef27588e5cc99357daedf289d3e859808d0e2618523b0acccf67f5"
+    },
+    {
+      "id": -1100115,
+      "pdf_item": 28,
+      "pdf_page": 10,
+      "indicator": "1.6.3.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=48",
+      "supporting_source": [
+        "https://mandates.un.org/mandate/A/RES/70/186"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "78c457631e34273a6d3e69f630a64af9f7b8b558e969ee73dc2ea32a7df71551"
+    },
+    {
+      "id": -1100116,
+      "pdf_item": 31,
+      "pdf_page": 11,
+      "indicator": "2.1.1.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Agricultural-Science-Curriculum.pdf#page=55",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "cc40b3cffd945c9fb7d3d7020be001871b1734124b73a652c0c362c93184a191"
+    },
+    {
+      "id": -1100117,
+      "pdf_item": 36,
+      "pdf_page": 12,
+      "indicator": "2.2.1.LI.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Agricultural-Science-Curriculum.pdf#page=65",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "270a5a6d75481453e51e675752cd8bcf4db817b7058b81524627b4ab1a8484dc"
+    },
+    {
+      "id": -1100118,
+      "pdf_item": 37,
+      "pdf_page": 13,
+      "indicator": "2.2.2.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Agricultural-Science-Curriculum.pdf#page=67",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "71ae32ad9afad406738be54ebdacc480c9603a1944db802b72866922481ac088"
+    },
+    {
+      "id": -1100119,
+      "pdf_item": 39,
+      "pdf_page": 13,
+      "indicator": "2.3.2.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Agricultural-Science-Curriculum.pdf#page=70",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "77f68edde1831b6971f02a6237f61a7f86bd70f635580f80a9505393327db0ad"
+    },
+    {
+      "id": -1100120,
+      "pdf_item": 42,
+      "pdf_page": 14,
+      "indicator": "3.1.1.LI.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Agricultural-Science-Curriculum.pdf#page=78",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "f781f682c29fb59cc97ba7b6a753cf51efff3ea8c3a290c738d21831c1041e21"
+    },
+    {
+      "id": -1100121,
+      "pdf_item": 44,
+      "pdf_page": 15,
+      "indicator": "3.1.2.LI.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Agricultural-Science-Curriculum.pdf#page=80",
+      "supporting_source": "https://www.nal.usda.gov/farms-and-agricultural-production-systems/hydroponics",
+      "second_review": "pass",
+      "payload_sha256": "6498942401be09c4ff3f87e9e791a3e1ad46c97beab758940a93bd926e7efe44"
+    },
+    {
+      "id": -1100122,
+      "pdf_item": 48,
+      "pdf_page": 16,
+      "indicator": "3.2.1.LI.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Agricultural-Science-Curriculum.pdf#page=88",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "dd47d7d1bfe8a26de6d747abea064ea2c85d1b1389afd63d2e5d6e4a8127933e"
+    },
+    {
+      "id": -1100123,
+      "pdf_item": 50,
+      "pdf_page": 17,
+      "indicator": "3.3.1.LI.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Agricultural-Science-Curriculum.pdf#page=93",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "7225112c64a3ff0a522940524715301d27cd765d6b54875309b2d4aef4197cc4"
+    },
+    {
+      "id": -1100124,
+      "pdf_item": 52,
+      "pdf_page": 18,
+      "indicator": "B4.1.1.1.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=24",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "5da2e2b67ec9195aa9d585ac08f9b6024698987e32acc7b12c8e5ba8c954702b"
+    },
+    {
+      "id": -1100125,
+      "pdf_item": 53,
+      "pdf_page": 18,
+      "indicator": "B4.1.1.2.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=25",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "238a096cfffbc38a2aff9fb1d4b547f0ff43189af5c720a48864cf1dd4ed10d9"
+    },
+    {
+      "id": -1100126,
+      "pdf_item": 58,
+      "pdf_page": 20,
+      "indicator": "B4.2.1.2.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=27",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "61169ff3db72ecb05dfb5f33e239dc65682198e64104039e30d3bb7e160ed689"
+    },
+    {
+      "id": -1100127,
+      "pdf_item": 62,
+      "pdf_page": 21,
+      "indicator": "B5.1.1.1.3",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=32",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "59009a609f4a0c40f8102de922dd54ce3655486e4314dbb7b58e8852f26a76f6"
+    },
+    {
+      "id": -1100128,
+      "pdf_item": 63,
+      "pdf_page": 21,
+      "indicator": "B5.1.1.1.6",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=33",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "b54fa2601d5149bfe52159eaa101987638fc383646811ff68877eeb3a0f2f955"
+    },
+    {
+      "id": -1100129,
+      "pdf_item": 65,
+      "pdf_page": 22,
+      "indicator": "B5.1.2.1.5",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=34",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "4f4ac4d832b9883f42ac5a91374412b34cf7eb2fb09401ea6985e46c289dcb38"
+    },
+    {
+      "id": -1100130,
+      "pdf_item": 66,
+      "pdf_page": 22,
+      "indicator": "B5.1.3.1.2",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=35",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "1730247d8a9e6f30e77f92258acccfd59ca2a599527b8561f9671236ed0b46bb"
+    },
+    {
+      "id": -1100131,
+      "pdf_item": 112,
+      "pdf_page": 38,
+      "indicator": "1.1.1.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=29",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "0b2e93bcbbbe40240878560b07faba3ab39023e76b7d595a3a7581f3f30644a9"
+    },
+    {
+      "id": -1100132,
+      "pdf_item": 114,
+      "pdf_page": 38,
+      "indicator": "1.1.1.LI.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=32",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "24cd3bc6a9f49cc446b2b110884ebc20b41f85285ce02fcdb90f34560c4ad413"
+    },
+    {
+      "id": -1100133,
+      "pdf_item": 115,
+      "pdf_page": 39,
+      "indicator": "1.1.2.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=35",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "4d96d95197fbc68748b241cd7338b3922d0d1d3db0f90b7e53cca459fb2ef0b5"
+    },
+    {
+      "id": -1100134,
+      "pdf_item": 120,
+      "pdf_page": 40,
+      "indicator": "1.1.2.LI.3",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=36",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "991f0b7778fea5fe5f20bb591a9c461ae3ba315c13b831e081f83ab98cc2d1d8"
+    },
+    {
+      "id": -1100135,
+      "pdf_item": 121,
+      "pdf_page": 41,
+      "indicator": "1.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=29",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "501d5929fe587c208db348abf206e89039e62e2dde820de83370167ff15eba82"
+    },
+    {
+      "id": -1100136,
+      "pdf_item": 123,
+      "pdf_page": 41,
+      "indicator": "1.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=29",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "043f8fc7a341f463ac6904c9cab2ec77b5afabe514fb0cbc412b9a91503b1885"
+    },
+    {
+      "id": -1100137,
+      "pdf_item": 124,
+      "pdf_page": 42,
+      "indicator": "1.1.1.LI.3",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=30",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "c4a4a642d70ae7b3a3122c3a3df6091df5e6c36a9994c1f9e386f6887491d89d"
+    },
+    {
+      "id": -1100138,
+      "pdf_item": 126,
+      "pdf_page": 42,
+      "indicator": "1.1.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=29",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "9819eec04b4b8b100dfa7f4c6d023ba29a56635c16f3874ff0bf539eba0943d9"
+    },
+    {
+      "id": -1100139,
+      "pdf_item": 128,
+      "pdf_page": 43,
+      "indicator": "1.1.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=45",
+      "supporting_source": "https://goldbook.iupac.org/terms/view/S05740",
+      "second_review": "pass",
+      "payload_sha256": "e1e947122de00c532853378f2d6badaad395b240d5a2f8256bdc2482068e3915"
+    },
+    {
+      "id": -1100140,
+      "pdf_item": 131,
+      "pdf_page": 44,
+      "indicator": "1.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=28",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "43361b3bbe607d51df652dc157ee2b8e8ee7d5669ba8357c8c3484c1fdc8cec0"
+    },
+    {
+      "id": -1100141,
+      "pdf_item": 136,
+      "pdf_page": 46,
+      "indicator": "1.1.1.LI.4",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=31",
+      "supporting_source": "https://physics.nist.gov/cuu/pdf/tn1297.pdf#page=22",
+      "second_review": "pass",
+      "payload_sha256": "d16144ebc724adb26deb5db2d75971a7ad141ec929352fa6c599179bbe638a83"
+    },
+    {
+      "id": -1100142,
+      "pdf_item": 140,
+      "pdf_page": 47,
+      "indicator": "1.1.2.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=35",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "add2131dccf0af6684d3cb5c7039ad246092abf9653d3da3113c262c8cca2bba"
+    },
+    {
+      "id": -1100143,
+      "pdf_item": 142,
+      "pdf_page": 48,
+      "indicator": "1.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=27",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "33705269dbfbb768703127159915ee7a0d7ec833b515f26acec4e42abc5e8e44"
+    },
+    {
+      "id": -1100144,
+      "pdf_item": 143,
+      "pdf_page": 48,
+      "indicator": "1.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=27",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "e1b90d8def87ded782caa3644226db8f7979a094937fc138236af6e714c1b4d6"
+    },
+    {
+      "id": -1100145,
+      "pdf_item": 152,
+      "pdf_page": 51,
+      "indicator": "2.1.1.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=66",
+      "supporting_source": "https://openstax.org/books/biology-2e/pages/25-3-bryophytes",
+      "second_review": "pass",
+      "payload_sha256": "d97920e2b6ef2a849c27f139e934a2c9f9f7e0dafacf90ca0f63253446e53592"
+    },
+    {
+      "id": -1100146,
+      "pdf_item": 156,
+      "pdf_page": 52,
+      "indicator": "2.2.2.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=72",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "81fc456b40b739b347db6d6c1133dfaa125f0e0dadc6a1681fe4a7b2f403e828"
+    },
+    {
+      "id": -1100147,
+      "pdf_item": 159,
+      "pdf_page": 53,
+      "indicator": "2.3.1.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=76",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "d5fd413e2a46793aa253758479b5f3410023b7977a51457927feac585211195a"
+    },
+    {
+      "id": -1100148,
+      "pdf_item": 160,
+      "pdf_page": 54,
+      "indicator": "2.3.2.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=80",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "eaadc282d5e5ed2694899633533a46db2fb25094b8e26c89f036a895b9af872b"
+    },
+    {
+      "id": -1100149,
+      "pdf_item": 163,
+      "pdf_page": 55,
+      "indicator": "2.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=64",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "379e50a5eab9d53126d77a36d8f52b02f54f71418bb075425a304f31d5b8b63e"
+    },
+    {
+      "id": -1100150,
+      "pdf_item": 166,
+      "pdf_page": 56,
+      "indicator": "2.1.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=71",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "c919ffcfcf1304b66c08f3cae83dfdc15e52ad8c60ede04aae092e0f386524d9"
+    },
+    {
+      "id": -1100151,
+      "pdf_item": 169,
+      "pdf_page": 57,
+      "indicator": "2.1.2.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=71",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "9cc8b523573e92651ba49da333ec1a26e4596c770b3c23ba4590c850cf45f649"
+    },
+    {
+      "id": -1100152,
+      "pdf_item": 170,
+      "pdf_page": 57,
+      "indicator": "2.1.2.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=71",
+      "supporting_source": "https://goldbook.iupac.org/terms/view/C00876",
+      "second_review": "pass",
+      "payload_sha256": "43c4d11158c27e08c27a54cdaf9610bf3a2254873b88509f60e158f5ef6a0bf7"
+    },
+    {
+      "id": -1100153,
+      "pdf_item": 181,
+      "pdf_page": 61,
+      "indicator": "2.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=103",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "17ab55bc4eca59af8e33a9291d6d18bdeda23e2010ed2103af6a0a4c0a8b165d"
+    },
+    {
+      "id": -1100154,
+      "pdf_item": 182,
+      "pdf_page": 61,
+      "indicator": "2.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=103",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "8912665902db458c0df1b878b0bd9be6a89aa60759acbaf9b6ad3da656eb276b"
+    },
+    {
+      "id": -1100155,
+      "pdf_item": 188,
+      "pdf_page": 63,
+      "indicator": "2.1.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=109",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "b28822895b158c02e831e1e61e3f16b89af7a3858695f50ffd77c1195d291ab7"
+    },
+    {
+      "id": -1100156,
+      "pdf_item": 192,
+      "pdf_page": 64,
+      "indicator": "3.2.1.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=100",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "49221d0b0e737ba1f15930d2e645e25573a6e43bedbbfeecf913c6657fce2f94"
+    },
+    {
+      "id": -1100157,
+      "pdf_item": 194,
+      "pdf_page": 65,
+      "indicator": "3.2.1.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=100",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "8d190e583c0d18558151d113c7210340d4b28e97f2b900ca16ea89b8e9077b18"
+    },
+    {
+      "id": -1100158,
+      "pdf_item": 200,
+      "pdf_page": 67,
+      "indicator": "3.3.1.LI.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2025/04/Biology-Curriculum.pdf#page=106",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "e650ee29e6fb8e435507a9f3000d4e1cad863ae2a335bf270c409288422b1516"
+    },
+    {
+      "id": -1100159,
+      "pdf_item": 206,
+      "pdf_page": 69,
+      "indicator": "3.1.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=97",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "ff366dbf536d36886e0726245225f4ae1f15ba254529efe1f7fcdde60c767c4d"
+    },
+    {
+      "id": -1100160,
+      "pdf_item": 208,
+      "pdf_page": 70,
+      "indicator": "3.2.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=108",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "bccbcfd106a64445c3a021f121295647a95138f71eee1411ed6132dcbbca985c"
+    },
+    {
+      "id": -1100161,
+      "pdf_item": 209,
+      "pdf_page": 70,
+      "indicator": "3.2.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=108",
+      "supporting_source": "https://micro.magnet.fsu.edu/featuredmicroscopist/modderman/cupricsulphatesmall.html",
+      "second_review": "pass",
+      "payload_sha256": "cd5ebc4d86b182063a3981bad52b1c19ce7825833ee60a24d05850e5406d5327"
+    },
+    {
+      "id": -1100162,
+      "pdf_item": 210,
+      "pdf_page": 70,
+      "indicator": "3.2.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=108",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "98dbc3482cb8e2442d303ad905ff0019de1a9840696332a90b05f1f0aa932ceb"
+    },
+    {
+      "id": -1100163,
+      "pdf_item": 213,
+      "pdf_page": 71,
+      "indicator": "3.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=151",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "4566504b620c66099621477fba58701283f449daf8d270dbb3c35a1db1b4418f"
+    },
+    {
+      "id": -1100164,
+      "pdf_item": 216,
+      "pdf_page": 72,
+      "indicator": "3.1.1.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=151",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "eb027e88950e9715962cef9c99423c8ff5213c318735ef34ebbfe4da4be9d23f"
+    },
+    {
+      "id": -1100165,
+      "pdf_item": 219,
+      "pdf_page": 73,
+      "indicator": "3.1.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=159",
+      "supporting_source": "https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion",
+      "second_review": "pass",
+      "payload_sha256": "fe411329db8cd80bfe5b54a210eb1bf3722567d904b31be12a529ea2f566137d"
+    },
+    {
+      "id": -1100166,
+      "pdf_item": 221,
+      "pdf_page": 74,
+      "indicator": "3.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=167",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "73a28ea780d0375f2ed739f08636ca573188680679daf7bee4108f06fa91a7d6"
+    },
+    {
+      "id": -1100167,
+      "pdf_item": 229,
+      "pdf_page": 77,
+      "indicator": "3.1.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf#page=171",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "f31e9fd639726e155052aafcc1002405cd211c6e42df15307b390aedd2ac4d93"
+    },
+    {
+      "id": -1100168,
+      "pdf_item": 231,
+      "pdf_page": 77,
+      "indicator": "B7.1.1.1.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=39",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "456ab9ec541849f920d74dab121450ea13bba828935e1264dcaf636791940a1a"
+    },
+    {
+      "id": -1100169,
+      "pdf_item": 232,
+      "pdf_page": 78,
+      "indicator": "B7.1.1.1.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=40",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "d04318e65944e7b37ade80d30f0915bf5d83c85df18bade3c3d03c364f14df19"
+    },
+    {
+      "id": -1100170,
+      "pdf_item": 236,
+      "pdf_page": 79,
+      "indicator": "B7.2.2.1.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=46",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "53fd72622275b89541d4e2659932adc540d23ceba782c9c0800891b8c36c3e85"
+    },
+    {
+      "id": -1100171,
+      "pdf_item": 237,
+      "pdf_page": 79,
+      "indicator": "B7.3.1.1.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=53",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "118e8d808b546875793abe4c5d7f69c81e7210aa3b4f251a8965907c24bad6c3"
+    },
+    {
+      "id": -1100172,
+      "pdf_item": 238,
+      "pdf_page": 80,
+      "indicator": "B7.3.1.1.3",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=55",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "6ff42af4945f451a90dc95d262aed872499ce644f58758d83413ccc74c3f1652"
+    },
+    {
+      "id": -1100173,
+      "pdf_item": 239,
+      "pdf_page": 80,
+      "indicator": "B7.3.2.1.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=56",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "5ad841e6454bedd3709171fa5c2e5a035d693e0ec247ce1b95ee8b51c9eb62d9"
+    },
+    {
+      "id": -1100174,
+      "pdf_item": 242,
+      "pdf_page": 81,
+      "indicator": "B8.1.1.2.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=91",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "b65f23235cccdc347341d345cabb8d137148cc60a2ec608d2401cd71388fb154"
+    },
+    {
+      "id": -1100175,
+      "pdf_item": 243,
+      "pdf_page": 81,
+      "indicator": "B8.1.2.1.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=93",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "0fd2fcd60cdd3037c621e61e2bd2ddc8dea895966792f2f226987ccdb1599138"
+    },
+    {
+      "id": -1100176,
+      "pdf_item": 246,
+      "pdf_page": 82,
+      "indicator": "B8.3.1.1.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/SCIENCE.pdf#page=101",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "b28d2574bbebe2a83cdee1590e9a35436462d0484d89b03f6ec1a6fd22b840e2"
+    },
+    {
+      "id": -1100177,
+      "pdf_item": 255,
+      "pdf_page": 85,
+      "indicator": "B4.1.6.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=30",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "58a348adc9bbc9850670b81370d9acde9ec1326918f72f065bacf8179331612f"
+    },
+    {
+      "id": -1100178,
+      "pdf_item": 259,
+      "pdf_page": 87,
+      "indicator": "B4.1.9.1.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=37",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "4e438403741f4f47208dd4b109f2f775144983f83ce95e9af1a8c1a1f00b76fe"
+    },
+    {
+      "id": -1100179,
+      "pdf_item": 260,
+      "pdf_page": 87,
+      "indicator": "B4.1.10.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=38",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "9f5d97d4530faf1e0592612ba5e0bd475c6c7ab227afb4842ff844386459574e"
+    },
+    {
+      "id": -1100180,
+      "pdf_item": 268,
+      "pdf_page": 90,
+      "indicator": "B5.1.9.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=109",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "31f58dc2273c323c8d484be98f642179c6f0592312e3f5238303531fa966c7a1"
+    },
+    {
+      "id": -1100181,
+      "pdf_item": 282,
+      "pdf_page": 94,
+      "indicator": "B4.1.1.2.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf#page=22",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "57abba6dd483868324f850c69d74912b223011ec4d2b72dbca932eb4df498405"
+    },
+    {
+      "id": -1100182,
+      "pdf_item": 286,
+      "pdf_page": 96,
+      "indicator": "B4.1.2.2.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf#page=24",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "acec730ef20a1f3c6417d6135372d01098cf42cf1f3f22fb2d6c91a06a91109f"
+    },
+    {
+      "id": -1100183,
+      "pdf_item": 289,
+      "pdf_page": 97,
+      "indicator": "B4.1.4.2.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf#page=28",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "4a51c0df2f7242f3c01a49de4d903cd0426e927756f174114d3a731f4a302a2c"
+    },
+    {
+      "id": -1100184,
+      "pdf_item": 292,
+      "pdf_page": 98,
+      "indicator": "B5.1.1.2.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf#page=56",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "b2c39a7192ffc316133ef1c6553dd9cd5ecfad38d9821c3ad06fd994a48a4b07"
+    },
+    {
+      "id": -1100185,
+      "pdf_item": 311,
+      "pdf_page": 104,
+      "indicator": "B4.1.1.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=43",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "a0120d00274af3520f9e618a6db5432bf9940786ac8df67cd780a7c918ffa0be"
+    },
+    {
+      "id": -1100186,
+      "pdf_item": 312,
+      "pdf_page": 104,
+      "indicator": "B4.1.1.2.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=43",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "0564368b4f93ccd9f101e88b94d704026bffc9431bf52439cb70e76fb997c412"
+    },
+    {
+      "id": -1100187,
+      "pdf_item": 313,
+      "pdf_page": 105,
+      "indicator": "B4.2.1.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=44",
+      "supporting_source": "https://ghanaculture.gov.gh/ashanti-empire-unity-power-and-global-recognition/",
+      "second_review": "edited",
+      "payload_sha256": "e1a4a23edf4c9bb65a4b16a3322364d14259ef93f703dd1629d5653db70953b9"
+    },
+    {
+      "id": -1100188,
+      "pdf_item": 315,
+      "pdf_page": 105,
+      "indicator": "B4.1.4.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=45",
+      "supporting_source": "https://gmmb.gov.gh/ancient-mosques-of-the-northern-region/",
+      "second_review": "edited",
+      "payload_sha256": "2a0dafe1c032bef38894d0d5863cbb8d16e20d93d2a0307e6590a65d23c788a1"
+    },
+    {
+      "id": -1100189,
+      "pdf_item": 317,
+      "pdf_page": 106,
+      "indicator": "B4.3.3.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=47",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "0668d2968be741ca5c087d5035febe0e4977a775975770247e9d98a8da003f9d"
+    },
+    {
+      "id": -1100190,
+      "pdf_item": 318,
+      "pdf_page": 106,
+      "indicator": "B4.4.1.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=48",
+      "supporting_source": "https://www.judicial.gov.gh/index.php/beforeindependence",
+      "second_review": "pass",
+      "payload_sha256": "e02554e48a322fd6f36ae632004352a17e216d118689f873c7e3b4daa9b4901c"
+    },
+    {
+      "id": -1100191,
+      "pdf_item": 319,
+      "pdf_page": 107,
+      "indicator": "B4.4.1.2.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=49",
+      "supporting_source": "https://mandates.un.org/mandate/A/RES/1044%28XI%29?subject=Ghana",
+      "second_review": "edited",
+      "payload_sha256": "c78baa1426f341871ca7ea8721cd96e3c0016f26bc3e0e582b382dd074e82d79"
+    },
+    {
+      "id": -1100192,
+      "pdf_item": 320,
+      "pdf_page": 107,
+      "indicator": "B4.6.1.1.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=50",
+      "supporting_source": "https://www.judicial.gov.gh/index.php/after-independence",
+      "second_review": "pass",
+      "payload_sha256": "da53c28c2dfc03d74cdfc8c165e4dfea07a34e179a4852aad52aba3551b294ab"
+    },
+    {
+      "id": -1100193,
+      "pdf_item": 321,
+      "pdf_page": 107,
+      "indicator": "B7.1.1.1.1",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=38",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "2ba81d51d623b532e8c7baeca602f550f8d75edd67805ce0d0e3b9271f593f72"
+    },
+    {
+      "id": -1100194,
+      "pdf_item": 322,
+      "pdf_page": 108,
+      "indicator": "B7.1.1.1.2",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=38",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "630ea3aed24fa565716060183105b2ed162551252f709d1fed52f04673462806"
+    },
+    {
+      "id": -1100195,
+      "pdf_item": 323,
+      "pdf_page": 108,
+      "indicator": "B7.1.1.1.4",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=39",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "ffe6ae96866178c4ca7bd7d4dafb87139d2870a0ce4da8e2fd741e099fb3244d"
+    },
+    {
+      "id": -1100196,
+      "pdf_item": 328,
+      "pdf_page": 110,
+      "indicator": "B7.2.1.1.2",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "18d7e282873ea0d36a6017f5d1cc91fffc691d6b3113b8c19106ec20a4f36462"
+    },
+    {
+      "id": -1100197,
+      "pdf_item": 329,
+      "pdf_page": 110,
+      "indicator": "B7.2.1.2.1",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "9a7fe004d8675da668ff814e3299dd6ccff00bc46f6c549e49a49c9a286b9354"
+    },
+    {
+      "id": -1100198,
+      "pdf_item": 335,
+      "pdf_page": 112,
+      "indicator": "B8.1.3.1.1",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=78",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "11a3b8295ab211f414033208d89dc5dd28595f384b054be2e5d12f18eebb1e97"
+    },
+    {
+      "id": -1100199,
+      "pdf_item": 339,
+      "pdf_page": 113,
+      "indicator": "B8.2.1.2.2",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "237ff6a48c7da629ebe0683385b91c45d9481e02ad45fec7912b795761450b77"
+    },
+    {
+      "id": -1100200,
+      "pdf_item": 340,
+      "pdf_page": 114,
+      "indicator": "B8.2.2.1.1",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=85",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "d938a898fb1da7e04cd4d1b037f96453c7f50a514786f4d98f6d18b14b28c95a"
+    },
+    {
+      "id": -1100201,
+      "pdf_item": 342,
+      "pdf_page": 114,
+      "indicator": "B9.1.1.1.2",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=106",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "86818ae4372b9c8364f712944dc476b19fd98a068610a5d1dd6e1a8f812c6d12"
+    },
+    {
+      "id": -1100202,
+      "pdf_item": 344,
+      "pdf_page": 115,
+      "indicator": "B9.1.3.1.1",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=109",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "a190a51fbcac2c606ca5b0c16b166d6ec8348c6ba10a68ceead2d25ad679bd0a"
+    },
+    {
+      "id": -1100203,
+      "pdf_item": 348,
+      "pdf_page": 116,
+      "indicator": "B9.2.1.2.7",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=115",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "4fba07ce088281c6efe2a9714347bc8066aeee3171ad20820c6917da1d1bdc37"
+    },
+    {
+      "id": -1100204,
+      "pdf_item": 350,
+      "pdf_page": 117,
+      "indicator": "B9.3.1.1.1",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=118",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "1aafd00c33e0e58c7df39461463cc2835002385f73df93835dab906bb8e2d744"
+    },
+    {
+      "id": -1100205,
+      "pdf_item": 352,
+      "pdf_page": 118,
+      "indicator": "B7.1.1.1.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=37",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "26e0a1225abed15f83f7b4a8dbd016aa4e386ccb26a37f298484f2a92accbb3b"
+    },
+    {
+      "id": -1100206,
+      "pdf_item": 355,
+      "pdf_page": 119,
+      "indicator": "B7.1.3.1.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=44",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "542b2235979d9ec4da1aee038eec08305bb02e16c9b387d9dc4a0dba7f0d645c"
+    },
+    {
+      "id": -1100207,
+      "pdf_item": 401,
+      "pdf_page": 134,
+      "indicator": "B4.1.1.1.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=65",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "0a5461be72b8979a81a6c05cf406284641ff25ec2415688533eff4df03fc39c9"
+    },
+    {
+      "id": -1100208,
+      "pdf_item": 402,
+      "pdf_page": 134,
+      "indicator": "B4.1.2.1.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=65",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "f02f31bd3ffe36a94d566babbde94f9603314589ffdfa33349888af98dfe53be"
+    },
+    {
+      "id": -1100209,
+      "pdf_item": 403,
+      "pdf_page": 135,
+      "indicator": "B4.1.3.1.3",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=65",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "942337f684ccc39e6e4fb9f26511053061f78e0b3585dee4aea28cb0ae26ada4"
+    },
+    {
+      "id": -1100210,
+      "pdf_item": 404,
+      "pdf_page": 135,
+      "indicator": "B4.1.4.1.4",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=66",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "a83b1bec83dea1825c7ee3f300e47e7f14fb7b86810ec0bb9ecd0d7d68a4516d"
+    },
+    {
+      "id": -1100211,
+      "pdf_item": 405,
+      "pdf_page": 135,
+      "indicator": "B4.1.6.1.6",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=66",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "061710d07be9be1bf95eccd1e0e10359b9e612290cd2651ff09c21d01f07803a"
+    },
+    {
+      "id": -1100212,
+      "pdf_item": 406,
+      "pdf_page": 136,
+      "indicator": "B4.1.7.1.7",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=66",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "a175721f1bcc631edd3062e8bb0d0b3692c4e68b7e8cd76924f34e9d45fc4830"
+    },
+    {
+      "id": -1100213,
+      "pdf_item": 407,
+      "pdf_page": 136,
+      "indicator": "B4.1.8.1.8",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=67",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "2ebcc8c25e080f609d0f50b68cf9d31c6fb51d412d5175aaccd81fcd9b6cc2a9"
+    },
+    {
+      "id": -1100214,
+      "pdf_item": 409,
+      "pdf_page": 137,
+      "indicator": "B4.1.10.1.12",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=68",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "d3b8b90496f19e3b3dea1fe244f732260cc77d7b000daa8d946e74151013839f"
+    },
+    {
+      "id": -1100215,
+      "pdf_item": 411,
+      "pdf_page": 137,
+      "indicator": "B5.1.2.1.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=78",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "e557d88e9ad48c8a78d210ca737416a1bf5c597416aa44cf13cd26c5e5985260"
+    },
+    {
+      "id": -1100216,
+      "pdf_item": 413,
+      "pdf_page": 138,
+      "indicator": "B5.1.4.1.3",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=78",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "416be8ae6ffc68bd9112d4b2de0e197dc29b1036ec289d2f832045519bfe2a30"
+    },
+    {
+      "id": -1100217,
+      "pdf_item": 417,
+      "pdf_page": 139,
+      "indicator": "B5.1.8.1.8",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=80",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "444835684c25cbf0688f9343213c661d70e754731ca6137fa9ea7432934d4b4a"
+    },
+    {
+      "id": -1100218,
+      "pdf_item": 418,
+      "pdf_page": 140,
+      "indicator": "B5.1.10.1.10",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=81",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "7fdb5dccfc27a3212f2381f7e44b84ae1546071e6795b5f6e2ad7952f7c6fb46"
+    },
+    {
+      "id": -1100219,
+      "pdf_item": 421,
+      "pdf_page": 141,
+      "indicator": "B6.1.1.1.1",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=90",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "5786dd20ac4e2b58e817bbc21bf5f0057a7e75dd244f3f98763d2bc7bf87abce"
+    },
+    {
+      "id": -1100220,
+      "pdf_item": 422,
+      "pdf_page": 141,
+      "indicator": "B6.1.2.1.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=90",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "22c11aa745667e063f786bd4b4d4074f5f1a6abc1987dfc1043358165a06e95d"
+    },
+    {
+      "id": -1100221,
+      "pdf_item": 427,
+      "pdf_page": 143,
+      "indicator": "B6.1.8.1.9",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=93",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "0c8dde55a82a0a11796412b1f06f662947a8fd1805ada5d496a2e285e223b1d1"
+    },
+    {
+      "id": -1100222,
+      "pdf_item": 429,
+      "pdf_page": 143,
+      "indicator": "B6.1.10.1.13",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=94",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "281818cfb454a58c99b32e91124220de110bc1a1828ed9047357769d63f0b3f0"
+    },
+    {
+      "id": -1100223,
+      "pdf_item": 430,
+      "pdf_page": 144,
+      "indicator": "B6.1.11.1.14",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf#page=94",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "e992bcabc2a04ab9321cabb293a666aa49d500d34b4d9b35072ae2d1a74e0cb3"
+    },
+    {
+      "id": -1100224,
+      "pdf_item": 681,
+      "pdf_page": 227,
+      "indicator": "B4.1.2.1.3",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=24",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "e7c95ae3051974652effc0c165d9fb7d8f4a37169a910ec75fae326375e648e3"
+    },
+    {
+      "id": -1100225,
+      "pdf_item": 682,
+      "pdf_page": 228,
+      "indicator": "B5.1.1.1.5",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=33",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "943b3da16c15e8f52eca02c772f245d3fdf766c2d9ac11c6b1b1c9d6ababfce8"
+    },
+    {
+      "id": -1100226,
+      "pdf_item": 683,
+      "pdf_page": 228,
+      "indicator": "B5.3.1.1.1",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=39",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "a3c2ca28b6b221d167ca87d72c4143ee0685b87e20f91141f05f2dc97e555793"
+    },
+    {
+      "id": -1100227,
+      "pdf_item": 684,
+      "pdf_page": 228,
+      "indicator": "B6.5.1.1.1",
+      "curriculum_source": "https://www.nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf#page=60",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "ef3819462b087d00352b520d7cc700111c9e281d48c2a4bfc72af28975979b80"
+    },
+    {
+      "id": -1100228,
+      "pdf_item": 687,
+      "pdf_page": 229,
+      "indicator": "B8.2.1.1.3",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=57",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "88148ad989e28dce7245f71d4d9ff98a6d3dade35209bb44974bf93b7418a777"
+    },
+    {
+      "id": -1100229,
+      "pdf_item": 688,
+      "pdf_page": 230,
+      "indicator": "B8.2.4.1.2",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=61",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "41488def4c7b6a23ec12288ec73b8263e7f3be9f727e241254b75e819491d339"
+    },
+    {
+      "id": -1100230,
+      "pdf_item": 689,
+      "pdf_page": 230,
+      "indicator": "B9.1.1.1.4",
+      "curriculum_source": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf#page=70",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "9e23dc3fb15e240ac18d30a3d35f245148c8f0c0a939411ed6c891068cf2bf78"
+    },
+    {
+      "id": -1100231,
+      "pdf_item": 692,
+      "pdf_page": 231,
+      "indicator": "3.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=79",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "4eaf12561eb7424a3eba5cb1af7e8f850abecf3443f1970e6a5f4bbd10dfb4f0"
+    },
+    {
+      "id": -1100232,
+      "pdf_item": 693,
+      "pdf_page": 231,
+      "indicator": "3.1.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=79",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "0495f06fa01b8753bb233e8c18bc2ead160c46d8da00225363a91f24426753e8"
+    },
+    {
+      "id": -1100233,
+      "pdf_item": 696,
+      "pdf_page": 232,
+      "indicator": "3.1.3.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=88",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "b5acbd11cf293fb644d7d25efc2ff7468c1d29e40d21bd166b7676d2f272490c"
+    },
+    {
+      "id": -1100234,
+      "pdf_item": 699,
+      "pdf_page": 233,
+      "indicator": "3.2.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=93",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "7d81d1054d7b6bf3dcd08197436d84d1a1a12b961ae46fd00d3960b50dfa82c7"
+    },
+    {
+      "id": -1100235,
+      "pdf_item": 700,
+      "pdf_page": 234,
+      "indicator": "3.2.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=93",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "1c9732c3679e423106adaaa7d81fd2f1c9139de58c9d0fdddb5f536942aafdc2"
+    },
+    {
+      "id": -1100236,
+      "pdf_item": 713,
+      "pdf_page": 238,
+      "indicator": "1.1.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=31",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "ddbce54c0b5ac552fbb60894fb5cfbc16e5d7abf7920cd817768f1af1672de31"
+    },
+    {
+      "id": -1100237,
+      "pdf_item": 715,
+      "pdf_page": 239,
+      "indicator": "1.2.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=34",
+      "supporting_source": [
+        "https://www.judicial.gov.gh/index.php/the-constitution"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "2602b61d5b84c7317493c555a9f1a8c4f9c60ea18ad0a4f55ebc0c3052a219c8"
+    },
+    {
+      "id": -1100238,
+      "pdf_item": 716,
+      "pdf_page": 239,
+      "indicator": "1.1.1.LI2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=27",
+      "supporting_source": [
+        "https://www.judicial.gov.gh/index.php/the-constitution"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "3c23a5564cdb771762cdb064dd8b26981e5b1fa17aea681674d7019075316d5e"
+    },
+    {
+      "id": -1100239,
+      "pdf_item": 720,
+      "pdf_page": 240,
+      "indicator": "1.2.2.LI2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=37",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "dc2a117aacee2f28e06be460c47d811696324b932744c1c2486d7d477bca23bc"
+    },
+    {
+      "id": -1100240,
+      "pdf_item": 729,
+      "pdf_page": 243,
+      "indicator": "3.3.3.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=64",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "d38259f184658bd1904d7c6f384071677404893237ef6e5948c499b30f26ffd2"
+    },
+    {
+      "id": -1100241,
+      "pdf_item": 731,
+      "pdf_page": 244,
+      "indicator": "3.2.1.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=90",
+      "supporting_source": [
+        "https://www.epa.gov.gh/new/brief-history/",
+        "https://www.epa.gov.gh/new/laws-regulations/"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "d293320db45a80803e5fa4eb2694c3701dd8e1cdf9fbd6bc86cd13255fb4ec0c"
+    },
+    {
+      "id": -1100242,
+      "pdf_item": 733,
+      "pdf_page": 245,
+      "indicator": "3.3.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=94",
+      "supporting_source": [
+        "https://www.iwm.org.uk/sites/default/files/press-release/4_August_1914_Factsheet.pdf"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "b7febf0788d3ada346e59e20a93c39c12ad41a6cadeab3b8a4d4fab9ab84f810"
+    },
+    {
+      "id": -1100243,
+      "pdf_item": 738,
+      "pdf_page": 246,
+      "indicator": "3.6.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=108",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "27b5c0d871ed7fa9a5479ad5d749af2247d3b42eae797f1b9e97dfe0ab56547c"
+    },
+    {
+      "id": -1100244,
+      "pdf_item": 740,
+      "pdf_page": 247,
+      "indicator": "3.6.4.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=111",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "733c05fceb0fe06be9bc20befb0ca9e18f235ca8cd3c978bdcdec790154a1aaf"
+    },
+    {
+      "id": -1100245,
+      "pdf_item": 751,
+      "pdf_page": 251,
+      "indicator": "3.1.1.LI1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=63",
+      "supporting_source": [
+        "https://www.judicial.gov.gh/index.php/the-constitution"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "a3c3b919f1dbf4b1d719ba1d8f8b2985f305cc2390712ff67a631f87180bd758"
+    },
+    {
+      "id": -1100246,
+      "pdf_item": 753,
+      "pdf_page": 251,
+      "indicator": "3.1.2.LI1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=65",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "1d650a6db3a53006d17d4cee8df93150a20df18a0ab7efa0453bca334f7d7666"
+    },
+    {
+      "id": -1100247,
+      "pdf_item": 758,
+      "pdf_page": 253,
+      "indicator": "3.2.1LI5",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=73",
+      "supporting_source": [
+        "https://www.ghana.gov.gh/about/?target=terms"
+      ],
+      "second_review": "edited",
+      "payload_sha256": "3d1494cd87978af1726c0d4ce1547b827097b91588e08c206e81dd6c136b64f1"
+    },
+    {
+      "id": -1100248,
+      "pdf_item": 760,
+      "pdf_page": 254,
+      "indicator": "3.3.2LI1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=77",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "278cb9bb04e1b8f85cf435f058773252c4aa581ef2e2afa318e5ce7f6cfc4d18"
+    },
+    {
+      "id": -1100249,
+      "pdf_item": 761,
+      "pdf_page": 254,
+      "indicator": "2.1.1.LI1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=43",
+      "supporting_source": [
+        "https://www.mint.gov.gh/public/services/dual-nationalitycitizenship",
+        "https://www.judicial.gov.gh/index.php/the-constitution"
+      ],
+      "second_review": "edited",
+      "payload_sha256": "53f0c47e9bead895dc4407b383f7fe1cd69140c92197c723b3e4636092ff8a9a"
+    },
+    {
+      "id": -1100250,
+      "pdf_item": 762,
+      "pdf_page": 254,
+      "indicator": "2.1.1.LI2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=43",
+      "supporting_source": [
+        "https://www.mint.gov.gh/public/services/naturalization-as-ghanaian-citizen",
+        "https://www.gis.gov.gh/wp-content/uploads/2024/02/Legal-Handbook-2016.pdf#page=35"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "c239ece131dee100b4a0e6e897df0a13adb26efe1ec590f96fbf8d58b6db1a92"
+    },
+    {
+      "id": -1100251,
+      "pdf_item": 767,
+      "pdf_page": 256,
+      "indicator": "2.2.1.LI2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=53",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "aa87e8feb5b6a218c3e51a968a80671800873b5e71bfc110d30c55e98ca7d0fe"
+    },
+    {
+      "id": -1100252,
+      "pdf_item": 768,
+      "pdf_page": 256,
+      "indicator": "2.3.1.L11",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=56",
+      "supporting_source": [
+        "https://www.un.org/about-us/un-charter/chapter-6"
+      ],
+      "second_review": "pass",
+      "payload_sha256": "cc4c0311061e149dcebc6925bda9a9493122744b35cf15913dd6b83aee16c7e8"
+    },
+    {
+      "id": -1100253,
+      "pdf_item": 770,
+      "pdf_page": 257,
+      "indicator": "2.3.2.LI.2",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=59",
+      "supporting_source": null,
+      "second_review": "pass",
+      "payload_sha256": "e4ac7159071496b641a2d3c39f1fdd4feaf1b1feb9aa2972e78dd5ba1ccab71f"
+    },
+    {
+      "id": -1100254,
+      "pdf_item": 772,
+      "pdf_page": 258,
+      "indicator": "2.1.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=43",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "e02127758f848b4e24f7e28be38784554260815b481b27b71ee1f9a383b18bc9"
+    },
+    {
+      "id": -1100255,
+      "pdf_item": 779,
+      "pdf_page": 260,
+      "indicator": "2.3.2.LI.1",
+      "curriculum_source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=51",
+      "supporting_source": null,
+      "second_review": "edited",
+      "payload_sha256": "8561b5f315055f2c40941dfab2957ead2373df772db1b4923820137f3bc61076"
+    }
+  ]
+}
