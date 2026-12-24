@@ -1,5 +1,11 @@
 # PROJECT_STATUS.md
 
+## 2026-12-24 | Live duel chat
+
+The Rust service and web UI support [two-player chat](docs/07-project-history/decisions/ADR-012-duel-chat.md)
+as soon as a challenge is created. The Android client uses the dedicated
+chat route with its native session.
+
 ## 2026-12-24 | GitHub prerelease and live web sync
 
 The [Android test APK](https://github.com/AmoakoBarnie/KwizBox/releases/tag/android-test-2026.12.24)

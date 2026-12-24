@@ -1,3 +1,4 @@
+import DuelChat from '../components/DuelChat.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -463,6 +464,8 @@ export default function Quiz() {
           {duel.status !== 'open' && <span className="duel-offline">reconnecting…</span>}
         </div>
       )}
+
+      {roomCode && <DuelChat code={roomCode} duel={duel} stage="quiz" />}
 
       {/* Streak + combo bar */}
       <div className="streak-bar">

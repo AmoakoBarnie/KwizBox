@@ -436,3 +436,10 @@ Published the verified debug APK and checksum under android-test-2026.12.24.
 Downloaded both public files and compared them byte for byte. Updated the
 live web app with the verified main image from 1608e5b. Retained the
 active question bank and tested the shared curriculum on both interfaces.
+
+## 24 December 2026 · Duel chat
+
+Added a two-player conversation to the room, quiz and results, including
+free typing, quick replies, unread indications and a mute control. The
+owner selected the typed option. Tested access with separate host,
+guest and third-player sessions against a temporary database.

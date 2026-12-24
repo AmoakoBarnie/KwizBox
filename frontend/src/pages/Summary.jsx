@@ -1,5 +1,6 @@
 import { downloadBlob } from '../exports.js'
 import { nativeExports, shareResult } from '../exports.js'
+import DuelChat from '../components/DuelChat.jsx'
 import { classLabel } from '../classLevels.js'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -430,6 +431,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
           </motion.p>
 
           {duelCode && <DuelLeaderboard key={duelCode} code={duelCode} />}
+          {duelCode && <DuelChat code={duelCode} stage="results" />}
 
           {/* Stats — uniform cards (matches Profile) */}
           <div className="summary-stat-cards">

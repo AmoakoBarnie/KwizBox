@@ -243,7 +243,7 @@ async fn resolve_nickname(state: &AppState, headers: &HeaderMap, fallback: Optio
 // Fan-out
 // ---------------------------------------------------------------------------
 
-async fn broadcast_to(code: &str, payload: &Value, exclude_id: Option<u64>) {
+pub(super) async fn broadcast_to(code: &str, payload: &Value, exclude_id: Option<u64>) {
     let clients: Vec<tokio::sync::mpsc::UnboundedSender<Message>> = {
         let rooms = rooms().lock().expect("rooms mutex");
         let Some(room) = rooms.get(code) else {

@@ -35,3 +35,7 @@ Anything that moves between these lists is a decision, not drift. It gets an
 ADR if the change is architectural, a new REQ-ID in `REQUIREMENTS.md`, and
 owner approval before work starts. Feature requests that arrive during a
 milestone go to the roadmap's "Next" queue, not into the current sprint.
+## 2026-12-24 | Private live duel messages
+
+Two-player chat covers the lobby, quiz and immediate post-game exchange.
+There is no public channel, attachment upload or persistent inbox.

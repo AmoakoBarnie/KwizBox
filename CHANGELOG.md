@@ -16,6 +16,12 @@ subtopic filters, class-specific mascots and final duel standings.
 
 ## [Unreleased]
 
+### 2026-12-24 | Live duel chat
+
+- Send messages and quick replies from the moment a duel is created.
+  Only the host and first joiner can use chat. Mute it for the current
+  duel or reopen it while playing. Results allow five minutes for replies.
+
 ### 2026-12-24 | Android live duel
 
 - Open Live duel from Home, Play or the quiz picker. The app keeps its native

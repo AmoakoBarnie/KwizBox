@@ -92,6 +92,14 @@ fn limit_for(method: Method, raw_path: &str) -> Option<(&'static str, u64)> {
     };
 
     let template = match (method, path) {
+        // Many students may share a school IP. Limit high-volume requests here
+        // and enforce the tighter per-player posting limit in the handler.
+        (Method::GET, p) if p.starts_with("/quiz/challenge/") && p.ends_with("/chat") => {
+            return Some(("/quiz/challenge/{code}/chat", 1200))
+        }
+        (Method::POST, p) if p.starts_with("/quiz/challenge/") && p.ends_with("/chat") => {
+            return Some(("/quiz/challenge/{code}/chat", 300))
+        }
         (Method::GET, "/health") => "/health",
         (Method::POST, "/auth/register") => "/auth/register",
         (Method::POST, "/auth/login") => "/auth/login",
