@@ -11,11 +11,20 @@ on a physical phone. No production deployment or Play submission was made.
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated 2026-12-18.
+> Last updated 2026-12-23.
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## 2026-12-23 | Web live duels
+
+Open `/challenge` in two sessions. The host creates the challenge,
+shares its code and loads the questions. The other player joins with
+the code. Each player starts independently. Live presence and progress
+are transient. The challenge submission API grades the saved results.
+For tests and release state, see the [release notes](docs/06-deployment/RELEASE_2026-12-23_LIVE_DUEL.md).
+Keep the Android native socket transport when integrating these changes.
 
 ## 2026-12-18 | Homepage introduction
 

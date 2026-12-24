@@ -447,3 +447,11 @@ Web main and Android both assigned migration 0003. Preserve the web challenge
 migration and install the additive family tables as 0004 before checking them.
 The APK verifier now checks the Capacitor 8 SDK 24/36 configuration and the
 explicit serviceWorker=false marker.
+
+## 2026-12-23 | Testing duels locally
+
+All browser contexts in the isolated Rust test share loopback's 30 checks
+per minute. After two 12-question quizzes the next six checks can exhaust
+the window. Exercise the retry button if a 429 occurs. The rival's socket
+closes on navigation to Summary, so a departure must preserve a received
+finish until the room changes.

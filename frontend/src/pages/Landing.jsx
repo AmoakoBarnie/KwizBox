@@ -1,3 +1,4 @@
+import LiveDuelButton from '../components/LiveDuelButton.jsx'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -26,6 +27,7 @@ export default function Landing() {
   const nav = useNavigate()
   const location = useLocation()
   // If we arrived from a guest game ("log in to continue"), open the Login tab.
+  const afterAuth = location.state?.duel ? '/challenge' : '/play'
   const initialTab = location?.state?.openTab
     || (location.pathname === '/login' ? 'login' : location.pathname === '/signup' ? 'signup' : null)
   const [tab, setTab] = useState(initialTab)
@@ -40,7 +42,8 @@ export default function Landing() {
   }, [])
   useEffect(() => {
     if (initialTab) setTab(initialTab)
-  }, [initialTab])
+    if (location.state?.duel) document.querySelector('.landing .tabs')?.scrollIntoView({ block: 'center' })
+  }, [initialTab, location.state])
   // A guest remains signed in until registration/login succeeds. Explicit
   // account intent must still display the form instead of the greeting.
   const showAccountForm = !user || (isGuest && (tab === 'signup' || tab === 'login'))
@@ -49,17 +52,17 @@ export default function Landing() {
 
   async function doGuest(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: form.class_level, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav('/play') }
+    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: form.class_level, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function doLogin(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await login({ nickname: form.nickname, password: form.password }); nav('/play') }
+    try { await login({ nickname: form.nickname, password: form.password }); nav(afterAuth) }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function doSignup(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await register({ nickname: form.nickname, password: form.password, class_level: form.class_level, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav('/play') }
+    try { await register({ nickname: form.nickname, password: form.password, class_level: form.class_level, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
 
@@ -94,6 +97,8 @@ export default function Landing() {
           <div className="feature"><span><b>Offline</b> Practice</span></div>
         </motion.div>
       </motion.div>
+
+      <LiveDuelButton />
 
       {offlinePack?.questions?.length > 0 && (
         <section className="offline-practice-card" aria-label="Saved offline practice">

@@ -101,7 +101,8 @@ export function useDuelRoom(code, nickname) {
             finished: data.type === 'finished' ? true : (data.finished ?? prev?.finished ?? false),
           }))
         } else if (data.type === 'left') {
-          setOpponent((prev) => (prev?.nickname === data.nickname ? null : prev))
+          // Navigating to Summary closes the socket immediately after finishing.
+          setOpponent((prev) => (prev?.nickname === data.nickname && !prev.finished ? null : prev))
         }
       }
 

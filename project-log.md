@@ -381,3 +381,12 @@ the text, matching metadata and a three-column mobile layout. See the
 Merged 56feaee into feat/m3-android-play-release for web feature parity, kept
 the native session transport, reconciled offline packs and built the debug APK.
 Only read-only service checks were made on Fly. No backend deploy or Play upload.
+
+## 2026-12-23 | Make live duels accessible on the web
+
+Added a Live duel button to the three main quiz entry points, restored
+the challenge after sign-in, and preserved the opponent's finish on
+departure. Reused the existing Rust relay and grading endpoints. Verified
+a signed-in host and guest in two browsers with isolated scores. The owner
+approved publishing the web update after successful tests. See the release
+notes in `docs/06-deployment/RELEASE_2026-12-23_LIVE_DUEL.md`.

@@ -1,3 +1,4 @@
+import LiveDuelButton from '../components/LiveDuelButton.jsx'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
@@ -41,6 +42,8 @@ export default function Play() {
       >
         Pick quiz details ✏️
       </motion.button>
+      <LiveDuelButton />
+
       <p className="hint" style={{ textAlign: 'center', marginTop: 14, fontStyle: 'italic' }}>
         Class, subject, topic, sub-topic, and challenge mode — all in one place.
       </p>
