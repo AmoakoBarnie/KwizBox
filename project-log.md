@@ -413,3 +413,8 @@ persistence using a local account. No database migration was necessary.
 The Android release branch now includes signup, guest entry, both
 model stages and the same post-duel standings. Installed the combined
 debug build on Android 11 for testing. The Play release remains separate.
+
+Published PRs #77 and #78 together on Fly. Confirmed the public site
+served the tested assets and used the same backend and data volume.
+Synced the Android release branch with the final web merge commit.
+The debug APK is unchanged by that merge.

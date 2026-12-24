@@ -1914,3 +1914,25 @@ From `frontend/` with Node 24 and installed dependencies:
   and package were checked and Android 11 reported a successful update
   and resumed MainActivity. APK SHA-256
   `0eb3b9965042d5f289d0cd073df5eff0a1c5cae515a018960e22a781536d2b08`.
+
+## 2026-12-24 | Production verification after merging #77 and #78
+
+- Both pull requests passed all 11 checks. Compared the deployed shell,
+  scripts, styles and worker with the tested build byte for byte. GET
+  /health returned 200 and the Fly service check passed.
+- Chromium loaded the public signup and guest forms with a signed-out
+  session fixture. All nine labels and the youth and senior preview
+  stages passed from 320 to 768 pixels. Both guest and login links
+  worked. The first login check timed out waiting for the full page
+  load. Waiting for the form itself passed on retry.
+- With isolated scores in the public UI, the first finisher moved to
+  second when a higher score arrived. Reload and lookup by code passed.
+  The full account and scored duel checks above used temporary SQLite.
+- Two test sockets on the live service exchanged presence, progress,
+  finish and departure messages in a temporary room. No test results
+  were submitted to production.
+- The Android 11 emulator loaded the signed debug build and rendered both
+  home canvases. The native transport and a web-origin WebSocket test
+  client joined the same production room. Progress and finish messages
+  passed both ways. The initial check lost the connection. A retry used
+  application-level ping messages instead of protocol control frames.

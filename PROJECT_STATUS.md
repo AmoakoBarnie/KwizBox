@@ -1,5 +1,14 @@
 # PROJECT_STATUS.md
 
+## 2026-12-24 | Combined web and Android release
+
+The [duel results](https://github.com/AmoakoBarnie/KwizBox/pull/77)
+and [class previews](https://github.com/AmoakoBarnie/KwizBox/pull/78)
+went live together on Fly. The Android branch includes web main through
+`1ae766b` and the debug APK is installed on Android 11. The next step
+is physical phone testing, including native sharing and file downloads.
+See the [test log](docs/05-testing/TEST_RESULTS.md).
+
 ## 2026-12-24 — Live duel on Android and web
 
 The [web update](https://github.com/AmoakoBarnie/KwizBox/pull/76) is live.

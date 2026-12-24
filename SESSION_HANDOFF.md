@@ -1,5 +1,14 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-24 | Combined web and Android release
+
+The Fly site and the Android test build use the same class labels and
+post-duel leaderboard. The stored codes remain B4 through B9 and S1
+through S3. For acceptance on a phone, sign in with an SHS learner,
+play a duel against a browser and verify the final standings on both
+screens. Then test sharing and saving a result with the system picker.
+See the [release record](docs/06-deployment/RELEASE_2026-12-24_CLASSES.md).
+
 ## 2026-12-24 — Live duel on Android and web
 
 The [web update](https://github.com/AmoakoBarnie/KwizBox/pull/76) is live.

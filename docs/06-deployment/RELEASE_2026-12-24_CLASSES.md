@@ -12,3 +12,11 @@ and encrypted volume snapshot. Afterwards check health, asset hashes,
 class previews, the results view and the production duel relay. If a
 rollback is needed, check for later deployments, restore the previous
 image on the same machine and repeat the checks. Keep the current volume.
+
+## Production verification
+
+After both pull requests passed CI, the combined image above went live
+on 24 December at 08:44 UTC. The earlier standalone image for PR #77
+was skipped. Fly reported a passing health check with the original
+volume. Only the image changed in the machine configuration. The
+public HTML, service worker, scripts and styles matched the local build.
