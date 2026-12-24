@@ -90,6 +90,9 @@ class ReviewedTopicTests(unittest.TestCase):
         indexed = {i: (entry['class_level'], entry['subject'], entry['topic'], entry['sub_topic'])
                    for entry in self.mappings for i in entry['ids']}
         self.assertEqual(indexed[35244470], ('B9', 'Computing', 'Computational Thinking', 'Introduction to Programming'))
+        self.assertEqual(indexed[36944326], ('S1', 'Mathematics', 'Algebraic Reasoning', 'Patterns and Relationships'))
+        self.assertEqual(indexed[-1132313][2:], ('Physical Fitness Concepts, Principles and Strategies', 'Fitness Programme'))
+        self.assertNotIn(-1132304, indexed)
         self.assertEqual(indexed[36944344], ('S2', 'Mathematics', 'Geometry Around Us', 'Measurement'))
         self.assertEqual(indexed[36945111], ('S3', 'French', 'Situer les événements dans le temps', 'Parler des faits divers'))
         self.assertEqual(indexed[34815382], ('B4', 'Science', 'Cycles', 'Earth Science'))

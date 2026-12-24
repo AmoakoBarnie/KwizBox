@@ -1844,6 +1844,9 @@ From `frontend/` with Node 24 and installed dependencies:
 
 The practice index validator passed. Local python3 -m unittest discover -s scripts/tests -q passed all 47 tests and node --test frontend/tests/quizRules.test.js passed four. A SQLite rehearsal verified the original question data remained unchanged for duels, active-row safeguards, rollback and per-path filters. Hosted CI and production verification are separate. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
 
+### 2026-12-24 — pre-release correction
+Local Python discovery: 48 passed; Node tests: 85 passed; frontend production build passed (chunk size warning). Ordered baseline Daily simulation: 22,583/22,583 unchanged on Dec 24 and Dec 25. Hosted Rust and full release CI pending.
+
 ## 2026-12-24 | Private duel chat
 
 - `node --test tests/*.test.js` passed 84 frontend tests. The built

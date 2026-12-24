@@ -839,3 +839,6 @@ Working bank `backend/trivia.db` corrected and re-verified:
 ## 24 December 2026 · Reviewed practice topics
 
 The combined catalogue has 2,814 items across 72 populated class and subject pairs. All 72 have at least 12 items before filtering. Production inventory and installation must be verified separately. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
+
+## 24 December 2026 · Daily compatibility correction
+Prepared correction to merged PR73 before deployment: original Daily selectors retained, opt-in practice taxonomy, corrected PE and Core Maths placement, 37 additions gated until Dec 26 UTC. Existing 2,777 live; corrected build, protected CI and live verification remain pending.

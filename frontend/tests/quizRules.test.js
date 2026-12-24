@@ -125,3 +125,11 @@ test('question badge reveals detailed curriculum labels only after feedback', ()
   }
   assert.equal(questionBadge({ subject: 'Science', difficulty: 'Easy' }, true), 'Science · Easy')
 })
+
+test('Daily deep links retain explicit legacy or unavailable scope instead of widening', () => {
+  const old = {'THE HUMAN BODY SYSTEM': ['General'], 'The Human Body System': ['Organs']}
+  assert.equal(resolveCurriculumSelection(old, 'THE HUMAN BODY SYSTEM', '', true).topic, 'THE HUMAN BODY SYSTEM')
+  const missing = resolveCurriculumSelection(old, 'Systems', 'Human Body Systems', true)
+  assert.equal(missing.topic, 'Systems')
+  assert.equal(missing.subTopic, 'Human Body Systems')
+})

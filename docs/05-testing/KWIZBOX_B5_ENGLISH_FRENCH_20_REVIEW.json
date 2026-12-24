@@ -53,7 +53,7 @@
       "source": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf#page=73"
     }
   ],
-  "daily_start_utc": 20261225,
+  "daily_start_utc": 20261226,
   "status": "Passed editorial content checks. No claim of formal NaCCA approval.",
   "identity": "PR 72 consumed all provisional IDs. Item references identify the original draft. Only the proposed rows have new catalogue IDs.",
   "review": "Independent blind solve of the 20 original items, followed by editorial review of revisions. Curriculum references are one-based PDF pages. No teacher approval is claimed.",
@@ -346,5 +346,6 @@
     "daily_start_utc": 20261225,
     "check": "Independently solved and reviewed all keys, explanations and distractors. No duplicate found among the other 10,970 normalized prompts after excluding the original 12 in PR 73. Inspected conceptual neighbours. Rehearsed the archived database. Production row alignment requires a live check.",
     "scope": "The earlier counts and trial dates describe isolated or historical runs. The practice map determines the current topic grouping. Questions assess knowledge and reasoning. They cannot certify practical performance or official approval."
-  }
+  },
+  "date_note": "Provisional future UTC date; recheck immediately before actual installation. Only genuinely absent rows may be re-dated."
 }

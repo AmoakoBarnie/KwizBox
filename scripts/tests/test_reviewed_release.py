@@ -331,7 +331,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_B7_B4_B8_LANGUAGES_13_REVIEW.json").read_text())
         self.assertEqual(evidence["batch"], batch)
         self.assertEqual(evidence["proposed"], len(added))
-        self.assertEqual(evidence["daily_start_utc"], 20261224)
+        self.assertEqual(evidence["daily_start_utc"], 20261226)
         dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
         self.assertEqual([row["id"] for row in evidence["items"]], [q["id"] for q in added])
         self.assertEqual(len({row["indicator"] for row in evidence["items"]}), len(added))
@@ -376,11 +376,11 @@ class ReviewedReleaseTests(unittest.TestCase):
         evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_FIVE_POOLS_20261223.json").read_text())
         batch = "2026-12-23-five-pools-reviewed"
         added = [q for q in QUESTIONS if q.get("authored_batch") == batch]
-        self.assertEqual([q["id"] for q in added], list(range(-1132301, -1132313, -1)))
+        self.assertEqual([q["id"] for q in added], [-1132301, -1132302, -1132303, -1132313, *range(-1132305, -1132313, -1)])
         self.assertEqual(evidence["batch"], batch)
         self.assertEqual(len(evidence["items"]), len(added))
         dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
-        self.assertEqual(evidence["daily_start_utc"], 20261225)
+        self.assertEqual(evidence["daily_start_utc"], 20261226)
         changes = {(r["class_level"], r["subject"]): r["added"] for r in evidence["coverage"]}
         self.assertEqual(Counter((q["class_level"], q["subject"]) for q in added), changes)
         self.assertEqual(len(changes), 5)
@@ -404,7 +404,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
         evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_B5_ENGLISH_FRENCH_20_REVIEW.json").read_text())
         self.assertEqual(evidence["batch"], batch)
-        self.assertEqual(evidence["daily_start_utc"], 20261225)
+        self.assertEqual(evidence["daily_start_utc"], 20261226)
         self.assertEqual(evidence["proposed"], len(added))
         self.assertEqual([r["ref"] for r in evidence["held"]],
                          ["EN01", "EN02", "EN03", "FR01", "FR03", "FR04", "FR05", "FR10"])

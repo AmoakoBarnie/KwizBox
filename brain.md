@@ -444,3 +444,6 @@ to authentication, filtering, offline packs and grading.
 ## 24 December 2026 · Reviewed practice topics
 
 The reviewed question payload is used for open duel validation. Even a label edit can invalidate it. Practice uses a separate temporary SQL view over the normal withdrawal filter. The original manifest contract also has independent parity tests.
+
+## 2026-12-24 | Daily taxonomy compatibility
+The practice map must never implicitly reselect a Daily scope. Client and server explicitly opt into practice-only taxonomy; default and Daily read learner_questions. Verify frozen snapshots and next-day gates separately.
