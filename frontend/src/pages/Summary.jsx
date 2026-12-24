@@ -311,7 +311,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
   }
 
   return (
-    <motion.div className="screen summary"
+    <motion.div className={`screen summary${duelCode ? ' duel-summary' : ''}`}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
 
       {/* Ghana flag gradient wash behind everything */}
@@ -426,6 +426,8 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
             )}
           </motion.p>
 
+          {duelCode && <DuelLeaderboard key={duelCode} code={duelCode} />}
+
           {/* Stats — uniform cards (matches Profile) */}
           <div className="summary-stat-cards">
             <motion.div className="stat-card"
@@ -448,18 +450,16 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
               variants={statFade} custom={2} initial="hidden" animate="show" transition={{ delay: 0.50 }}>
               <div className="stat-card-icon">📊</div>
               <div className="stat-card-body">
-                <b className="stat-card-value" style={{ color: 'var(--gold)', fontWeight: 800 }}>{pct}%</b>
+                <b className="stat-card-value" style={{ fontWeight: 800 }}>{pct}%</b>
                 <span className="stat-card-label">Accuracy</span>
               </div>
             </motion.div>
           </div>
 
-          {duelCode && <DuelLeaderboard key={duelCode} code={duelCode} />}
-
-          {/* PERSISTENT PLAY AGAIN + LEADERBOARD BUTTONS — visible to everyone */}
+          {/* Keep the next game, standings and sharing actions together. */}
           <div className="summary-actions">
             <motion.button
-              className="action-btn primary action-btn-wide"
+              className="btn action-btn primary action-btn-wide"
               onClick={() => nav(offline ? '/quiz?offline=true' : '/play')}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
               initial={{ opacity: 0, y: 12 }}
@@ -472,7 +472,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
 
             {!offline && (
               <motion.button
-                className="action-btn"
+                className="btn action-btn"
                 onClick={() => nav(duelCode ? '/challenge' : '/leaderboard')}
                 whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
                 initial={{ opacity: 0, y: 12 }}
@@ -516,7 +516,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
               )}
             </AnimatePresence>
             <motion.button
-              className="action-btn share-btn"
+              className="btn action-btn share-btn"
               onClick={() => setShowShareCard(true)}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
               initial={{ opacity: 0, y: 12 }}

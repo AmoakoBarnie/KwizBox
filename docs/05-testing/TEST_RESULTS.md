@@ -1823,3 +1823,8 @@ From `frontend/` with Node 24 and installed dependencies:
   lobby, guest waiting for the host, automatic refresh, 120 vs 60, the
   correct viewer on both screens, layout at 320 px, reload and lookup
   by code after completion. No live scores or accounts were created.
+- The packaged Android assets rendered the board in a local Chromium
+  fixture at viewport widths of 320, 360, 412 and 768 pixels. The mocked
+  Capacitor bridge received two reads of the correct room on initial
+  render and manual refresh. The updated layout puts standings immediately
+  below the result and keeps the personal stats in three labelled columns.
