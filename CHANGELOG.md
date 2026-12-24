@@ -17,6 +17,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - Package 3D mascots with decoded geometry so older Android WebViews can
   load them without compiling WebAssembly.
 
+### 2026-12-24 | Duel results
+
+- See the room's leaderboard on the results screen. It updates while
+  the other player finishes. Both players can see their own rank and ties.
+- Enter a finished duel's code under Join challenge and choose Check
+  leaderboard to reopen it without replaying the questions.
+
 ### 2026-12-23 | Live duel
 
 - Create or join a live duel from Home, Play or the quiz picker. Guests

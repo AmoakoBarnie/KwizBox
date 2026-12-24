@@ -397,3 +397,9 @@ Verified the live website against the approved frontend image. Integrated
 the web duel entry points into the Android release branch, preserving
 native exports and transport. Rebuilt the debug APK with decoded mascot
 geometry for the older WebView. No Play Store submission was made.
+
+## 2026-12-24 | Post-duel leaderboard
+
+Fixed the missing room rankings after play. Confirmed both players see
+the same winner, including when the guest finishes first. Added recovery
+by code and checks for ties, transient errors and reloads.

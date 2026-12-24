@@ -463,3 +463,10 @@ probe even when WebGL is available. Expand GLB buffer views in the
 Android output only and use the standard three.js loader without the
 decoder. Keep the original compressed assets for the web. WebView 83
 also lacks Array.prototype.at, which the walking rig previously used.
+
+## 2026-12-24 | Duel comparison
+
+The compare endpoint's my_rank is the room creator's rank. Match the
+signed-in user ID to row.user_id when identifying the viewer. Questions
+can return 410 after completion while comparison still works. Scores in
+the WebSocket feed are for progress only. Fetch the official rows.

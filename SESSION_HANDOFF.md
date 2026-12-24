@@ -27,6 +27,13 @@ on a physical phone. No production deployment or Play submission was made.
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-24 | Duel results
+
+Open /challenge, select Join challenge and enter a finished room code.
+Check leaderboard reads the public comparison endpoint without reopening
+the quiz. The summary opens it automatically. The first finisher can wait
+on the page. See the [test log](docs/05-testing/TEST_RESULTS.md).
+
 ## 2026-12-23 | Web live duels
 
 Open `/challenge` in two sessions. The host creates the challenge,
