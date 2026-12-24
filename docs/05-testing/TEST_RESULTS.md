@@ -1890,3 +1890,27 @@ From `frontend/` with Node 24 and installed dependencies:
   web build passed 112 unit tests and all 5 Rust/SQLite scenarios, including
   waiting, both viewer identities and completed room lookup. No production
   account or score was used.
+
+## 2026-12-24 | School levels and registration
+
+- `VITE_API_URL='' npm run build` succeeded with bundle-size warnings,
+  and `node --test tests/*.test.js` passed 84/84 in frontend.
+- Ran the registration scenario from `tests/e2e-rust-gameplay.mjs` on
+  its own using the production Rust binary with disposable SQLite.
+  Verified all nine labels, youth and senior canvases in the form and
+  homepage, SHS 3 registration saved as S3, the profile label, logout,
+  login, senior Play mascot and S3 as the default duel class. The test
+  resolves the picker by its accessible combobox name.
+
+## 2026-12-24 | Android signup, class names and duel standings
+
+- The combined Android branch passed 113 JavaScript unit tests and all
+  6 integration scenarios against the Rust release binary and temporary
+  SQLite. SHS 3 persisted as S3 and the senior model rendered on login.
+- The packaged frontend passed a local Android bridge fixture for all nine
+  signup labels, both mascot stages and guest changes at widths from
+  320 to 768 pixels. The blocked-WebAssembly offline suite passed 7/7.
+- Gradle assembled the debug APK and passed 35 native tests. The signer
+  and package were checked and Android 11 reported a successful update
+  and resumed MainActivity. APK SHA-256
+  `0eb3b9965042d5f289d0cd073df5eff0a1c5cae515a018960e22a781536d2b08`.

@@ -1,4 +1,5 @@
 import { downloadBlob } from '../exports.js'
+import { classLabel } from '../classLevels.js'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -133,7 +134,7 @@ export default function Settings() {
         <div className="profile-identity">
           <h2 className="profile-name">{user.nickname}</h2>
           <div className="profile-meta-row">
-            {user.class_level && <span className="profile-chip">{isSHS ? 'SHS' : 'JHS'} {user.class_level}</span>}
+            {user.class_level && <span className="profile-chip">{classLabel(user.class_level)}</span>}
             <span className="profile-chip profile-chip-gold">Settings</span>
           </div>
         </div>
@@ -166,7 +167,7 @@ export default function Settings() {
                 </div>
                 <div className="settings-info-row">
                   <span className="settings-info-label">Class</span>
-                  <span className="settings-info-value">{user.class_level || 'Not set'}</span>
+                  <span className="settings-info-value">{classLabel(user.class_level) || 'Not set'}</span>
                 </div>
                 <div className="settings-info-row">
                   <span className="settings-info-label">School code</span>

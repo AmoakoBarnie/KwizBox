@@ -1,4 +1,5 @@
 import { nativeExports, shareResult, downloadBlob } from './exports.js'
+import { classLabel } from './classLevels.js'
 /**
  * PNG result card for sharing.
  *
@@ -63,7 +64,7 @@ export async function buildShareCardPng({ result, cfg, user }) {
   const pct = Math.round((accuracy || 0) * 100)
   const grade = gradeFor(pct)
   const nickname = user?.nickname || 'A player'
-  const meta = [cfg?.class_level, cfg?.subject].filter(Boolean).join(' · ')
+  const meta = [classLabel(cfg?.class_level), cfg?.subject].filter(Boolean).join(' · ')
   const dateStr = new Date().toLocaleDateString('en-GB', {
     weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
   })

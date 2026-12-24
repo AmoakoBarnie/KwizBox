@@ -307,3 +307,9 @@ Summary linked to the general leaderboard. The room view depended on
 loading questions, which closes once both players finish. It also labelled
 the creator as the viewer, and the first row could show rank zero. One
 shared comparison view now handles the results screen, lobby and code lookup.
+
+## BUG-074 — SHS learners missing from signup · Fixed in source
+
+The signup, guest, duel and class leaderboard pickers each listed only
+six basic classes. They now share the nine levels already supported by
+the server. The account form also shows the selected stage's 3D model.

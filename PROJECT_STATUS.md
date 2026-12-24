@@ -22,6 +22,12 @@ on a physical phone. No production deployment or Play submission was made.
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-24.
 
+## 2026-12-24 | Class selection
+
+Signup and guest play offer BS4–BS9 and SHS 1–SHS 3. The 3D preview
+follows the selected school level. The server already accepts the nine
+stored codes. See the [release notes](docs/06-deployment/RELEASE_2026-12-24_CLASSES.md).
+
 ## 2026-12-24 | Duel results
 
 The same leaderboard appears on the results screen and in the room.

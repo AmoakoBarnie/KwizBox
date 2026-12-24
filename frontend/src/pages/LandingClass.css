@@ -1,0 +1,17 @@
+.signup-class {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 12px;
+}
+.signup-class label { min-width: 0; }
+.signup-class select { width: 100%; }
+.signup-preview {
+  display: grid;
+  justify-items: center;
+  padding: 4px 0 6px;
+  border-radius: 15px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+}
+.signup-preview small { font-weight: 700; font-size: 11px; }

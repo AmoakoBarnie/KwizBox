@@ -1,3 +1,4 @@
+import { CLASSES, classLabel } from '../classLevels.js'
 import LiveDuelButton from '../components/LiveDuelButton.jsx'
 import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -11,7 +12,6 @@ import Mascot from '../components/Mascot.jsx'
 import { clearOfflinePack, getOfflinePack, saveOfflinePack } from '../offlinePractice.js'
 import '../offlinePractice.css'
 
-const CLASSES = ['B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'S1', 'S2', 'S3']
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } }
 const item = {
@@ -173,7 +173,7 @@ export default function ChooseQuiz() {
       >
         <div className="inline-panel">
           <div className="inline-panel-head">
-            <span style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>Class {cls}</span>
+            <span style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>Class {classLabel(cls)}</span>
           </div>
           <div className="inline-panel-body">
             {CLASSES.map(c => (
@@ -183,7 +183,7 @@ export default function ChooseQuiz() {
                 onClick={() => { if (c !== cls) { setCurriculum(null); setCurriculumError(''); setTopic(''); setSubTopic(''); setCls(c) } setOpen(null) }}
                 style={{ width: '100%', textAlign: 'left' }}
               >
-                {c}
+                {classLabel(c)}
                 {cls === c && <span className="popup-check">✓</span>}
               </button>
             ))}
@@ -325,7 +325,7 @@ export default function ChooseQuiz() {
               <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Your class</span>
             </div>
             <div className="section-row-value">
-              <span className={cls ? '' : 'placeholder'}>{cls || '— pick —'}</span>
+              <span className={cls ? '' : 'placeholder'}>{classLabel(cls) || '— pick —'}</span>
               <span className="section-arrow">{open === 'class' ? '▴' : '▾'}</span>
             </div>
           </button>
@@ -408,7 +408,7 @@ export default function ChooseQuiz() {
 
         {offlinePack?.questions?.length ? (
           <p className="offline-pack-summary">
-            💾 {offlinePack.questions.length} questions · {offlinePack.config?.class_level || ''} {offlinePack.config?.subject || ''}
+            💾 {offlinePack.questions.length} questions · {classLabel(offlinePack.config?.class_level)} {offlinePack.config?.subject || ''}
             {offlinePack.config?.topic ? ` · ${offlinePack.config.topic}` : ''}
             {offlinePack.created_at ? ` · saved ${formatSavedAt(offlinePack.created_at)}` : ''}
           </p>
@@ -470,7 +470,7 @@ export default function ChooseQuiz() {
           ? 'You are offline — use a saved pack above.'
           : !ready
             ? (cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
-            : `${cls} · ${subject}${topic ? ` · ${topic}` : ''} — 12 questions`}
+            : `${classLabel(cls)} · ${subject}${topic ? ` · ${topic}` : ''} — 12 questions`}
       </p>
     </div>
   )

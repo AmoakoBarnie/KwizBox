@@ -1,3 +1,4 @@
+import { isSeniorClass } from '../classLevels.js'
 import { lazy, Suspense, useSyncExternalStore } from 'react'
 import MascotBoundary from './MascotBoundary.jsx'
 
@@ -28,7 +29,7 @@ export default function Mascot({
   avatar, type, fill,
 }) {
   const still = useStillMascots()
-  const stage = type === 'shs' || /^S(?:HS)?[123]$/.test(classLevel) ? 'shs' : 'youth'
+  const stage = type === 'shs' || isSeniorClass(classLevel) ? 'shs' : 'youth'
   const model = (gender || avatar?.gender) === 'female' ? 'female' : 'male'
   const space = <div aria-hidden="true" style={{ width: size, height: size }} />
   return (

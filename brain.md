@@ -470,3 +470,9 @@ The compare endpoint's my_rank is the room creator's rank. Match the
 signed-in user ID to row.user_id when identifying the viewer. Questions
 can return 410 after completion while comparison still works. Scores in
 the WebSocket feed are for progress only. Fetch the official rows.
+
+## 2026-12-24 | Class names
+
+Learners see BS4–BS9 and SHS 1–SHS 3. API and curriculum keys remain
+B4–B9 and S1–S3. Use classLabel for display and pass the original code
+to authentication, filtering, offline packs and grading.
