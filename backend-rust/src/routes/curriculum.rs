@@ -12,7 +12,8 @@
 //!   mounted copy of the artifact.
 //! - `GET /curriculum/topics?subject=&class_level=` returns the distinct
 //!   active topic/sub-topic pairs grouped by subject and class level, read
-//!   from the practice view. Only active questions with a non-empty topic
+//!   from the legacy learner view by default, or the canonical practice
+//!   view when practice_catalogue=true. Only active questions with a non-empty topic
 //!   appear; a topic whose rows all have NULL/empty sub-topics still appears
 //!   with an empty array. Blank query parameters are treated as "no filter",
 //!   matching the Python `if subject:` / `if class_level:` truthiness checks
@@ -45,6 +46,9 @@ pub struct TopicsQuery {
     pub subject: Option<String>,
     #[serde(default)]
     pub class_level: Option<String>,
+    // Default remains compatible with old clients and Daily selectors.
+    #[serde(default)]
+    pub practice_catalogue: bool,
 }
 
 pub fn router() -> Router<AppState> {
@@ -126,11 +130,14 @@ async fn topics(
     let subject = query.subject.filter(|value| !value.is_empty());
     let class_level = query.class_level.filter(|value| !value.is_empty());
 
-    let mut builder: sqlx::QueryBuilder<Sqlite> = sqlx::QueryBuilder::new(
-        "SELECT subject, class_level, topic, sub_topic \
-         FROM practice_questions \
-         WHERE is_active = 1 AND topic <> ''",
-    );
+    let view = if query.practice_catalogue {
+        "practice_questions"
+    } else {
+        "learner_questions"
+    };
+    let mut builder: sqlx::QueryBuilder<Sqlite> = sqlx::QueryBuilder::new(format!(
+        "SELECT subject, class_level, topic, sub_topic FROM {view} WHERE is_active = 1 AND topic <> ''"
+    ));
     if let Some(subject) = subject.as_deref() {
         builder.push(" AND subject = ");
         builder.push_bind(subject);

@@ -32,7 +32,7 @@ export default function ChooseQuiz() {
   const [curriculum, setCurriculum] = useState(null)
   const [curriculumError, setCurriculumError] = useState('')
   const [curriculumRetry, setCurriculumRetry] = useState(0)
-  const curriculumKey = JSON.stringify([cls, subject])
+  const curriculumKey = JSON.stringify([cls, subject, daily])
   const loaded = curriculum?.key === curriculumKey
   const byTopic = loaded ? curriculum.byTopic : {}
   const topics = Object.keys(byTopic).sort()
@@ -50,11 +50,11 @@ export default function ChooseQuiz() {
     let cancelled = false
     setCurriculumError('')
     if (!cls || !subject || !online) return
-    api.curriculum.topics()
+    api.curriculum.topics(daily)
       .then(data => {
         if (cancelled) return
         const next = data?.[subject]?.[cls] || {}
-        const selection = resolveCurriculumSelection(next, topic, subTopic)
+        const selection = resolveCurriculumSelection(next, topic, subTopic, true)
         setTopic(selection.topic)
         setSubTopic(selection.subTopic)
         setCurriculum({ key: curriculumKey, byTopic: next })
@@ -63,7 +63,7 @@ export default function ChooseQuiz() {
         if (!cancelled) setCurriculumError('Could not load topics. Check your connection and retry.')
       })
     return () => { cancelled = true }
-  }, [cls, subject, curriculumRetry, online])
+  }, [cls, subject, daily, curriculumRetry, online])
 
   // Load any pack saved on this device and track connection changes.
   useEffect(() => {
@@ -97,7 +97,13 @@ export default function ChooseQuiz() {
   }
 
   const empty = loaded && subject !== 'Mixed' && topics.length === 0
-  const ready = Boolean(cls && subject && loaded && !empty)
+  const invalidFilter = loaded && ((topic && !topics.includes(topic)) ||
+    (subTopic && !subTopics.includes(subTopic)))
+  const ready = Boolean(cls && subject && loaded && !empty && !invalidFilter)
+  function changeMode(nextDaily) {
+    if (daily === nextDaily) return
+    setCurriculum(null); setTopic(''); setSubTopic(''); setDaily(nextDaily)
+  }
 
   function offlineConfig() {
     const config = { class_level: cls, subject }
@@ -107,6 +113,7 @@ export default function ChooseQuiz() {
   }
 
   async function downloadOfflinePack() {
+    if (daily) { setOfflineMessage('Switch to Free play to save a practice pack.'); return }
     if (!ready) { setOfflineMessage('Pick a class and subject first.'); return }
     if (!online) { setOfflineMessage('Connect to the internet once to save a pack.'); return }
     setOfflineBusy(true)
@@ -421,7 +428,7 @@ export default function ChooseQuiz() {
               ▶ Practise offline
             </button>
           ) : null}
-          <button className="btn" onClick={downloadOfflinePack} disabled={!ready || !online || offlineBusy}>
+          <button className="btn" onClick={downloadOfflinePack} disabled={daily || !ready || !online || offlineBusy}>
             {offlineBusy ? 'Saving…' : offlinePack?.questions?.length ? 'Save current selection' : 'Save for offline'}
           </button>
           {offlinePack?.questions?.length ? (
@@ -446,12 +453,13 @@ export default function ChooseQuiz() {
       <motion.div variants={container} initial="hidden" animate="show" style={{ transitionDelay: '0.12s' }}>
         <motion.h3 variants={item} style={{ margin: '4px 0 8px', fontSize: 15, color: 'var(--muted)', fontWeight: 700 }}>Challenge mode</motion.h3>
         <div className="daily-toggle-row">
-          <motion.button className={`daily-chip${!daily ? ' active' : ''}`} onClick={() => setDaily(false)} whileTap={{ scale: 0.97 }} variants={item}>🎯 Free play</motion.button>
-          <motion.button className={`daily-chip${daily ? ' active' : ''}`} onClick={() => setDaily(true)} whileTap={{ scale: 0.97 }} variants={item}>☀️ Daily challenge</motion.button>
+          <motion.button className={`daily-chip${!daily ? ' active' : ''}`} onClick={() => changeMode(false)} whileTap={{ scale: 0.97 }} variants={item}>🎯 Free play</motion.button>
+          <motion.button className={`daily-chip${daily ? ' active' : ''}`} onClick={() => changeMode(true)} whileTap={{ scale: 0.97 }} variants={item}>☀️ Daily challenge</motion.button>
         </div>
-        {daily && <motion.p className="daily-hint" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>Up to 12 questions for today’s selection.</motion.p>}
+        {daily && <motion.p className="daily-hint" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>Up to 12 questions for today’s selection. Daily uses the existing competition topics; Free play uses the updated curriculum topics.</motion.p>}
       </motion.div>
 
+      {invalidFilter && <p role="alert">This saved topic is unavailable in this mode. Pick a topic or choose All topics before starting.</p>}
       {/* Start button */}
       <motion.button
         className="btn primary big start-btn"

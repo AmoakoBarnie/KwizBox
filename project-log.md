@@ -437,6 +437,8 @@ Downloaded both public files and compared them byte for byte. Updated the
 live web app with the verified main image from 1608e5b. Retained the
 active question bank and tested the shared curriculum on both interfaces.
 
+2026-12-24: Owner chose fix and vet first for the merged 37-question proposal. Local independent correction completed; deployment remains gated on CI and release checks.
+
 ## 24 December 2026 · Duel chat
 
 Added a two-player conversation to the room, quiz and results, including

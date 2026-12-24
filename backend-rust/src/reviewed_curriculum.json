@@ -6832,11 +6832,13 @@
     "topic": "Algebraic Reasoning",
     "sub_topic": "Patterns and Relationships",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=82"
     ],
     "ids": [
       36944204,
       36944206,
+      36944326,
       36946216
     ]
   },
@@ -6873,7 +6875,6 @@
       36944170,
       36944324,
       36944325,
-      36944326,
       36944546,
       36944547,
       36944554,
@@ -7360,18 +7361,6 @@
     "subject": "Physical Education",
     "class_level": "B6",
     "topic": "Movement Concepts, Principles and Strategies",
-    "sub_topic": "Dynamics",
-    "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=97"
-    ],
-    "ids": [
-      -1132304
-    ]
-  },
-  {
-    "subject": "Physical Education",
-    "class_level": "B6",
-    "topic": "Movement Concepts, Principles and Strategies",
     "sub_topic": "Relationships",
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-1.pdf#page=97"
@@ -7386,9 +7375,11 @@
     "topic": "Physical Fitness Concepts, Principles and Strategies",
     "sub_topic": "Fitness Programme",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-1.pdf#page=101"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-1.pdf#page=101",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=101"
     ],
     "ids": [
+      -1132313,
       -1100369
     ]
   },

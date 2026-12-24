@@ -2001,6 +2001,9 @@ The practice index validator passed. Local python3 -m unittest discover -s scrip
   the other player's progress and finish message. No official quiz
   attempts were submitted to production as part of these checks.
 
+### 2026-12-24 — pre-release correction
+Local Python discovery: 48 passed; Node tests: 85 passed; frontend production build passed (chunk size warning). Ordered baseline Daily simulation: 22,583/22,583 unchanged on Dec 24 and Dec 25. Hosted Rust and full release CI pending.
+
 ## 2026-12-24 | Private duel chat
 
 - `node --test tests/*.test.js` passed 84 frontend tests. The built

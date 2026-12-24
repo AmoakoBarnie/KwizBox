@@ -31,11 +31,11 @@ export function questionBadge({ subject, difficulty, topic, sub_topic }, answere
   return basic + (topic ? ` · ${topic}` : '') + (detail ? ` › ${sub_topic}` : '')
 }
 
-export function resolveCurriculumSelection(byTopic, requestedTopic, requestedSubTopic) {
+export function resolveCurriculumSelection(byTopic, requestedTopic, requestedSubTopic, preserveExplicit = false) {
   const topics = Object.keys(byTopic).sort()
   // A subject or topic selection should include every available child by default.
-  const topic = topics.includes(requestedTopic) ? requestedTopic : ''
+  const topic = (preserveExplicit || topics.includes(requestedTopic)) ? requestedTopic : ''
   const subTopics = topic && Array.isArray(byTopic[topic]) ? byTopic[topic].slice().sort() : []
-  const subTopic = subTopics.includes(requestedSubTopic) ? requestedSubTopic : ''
+  const subTopic = (preserveExplicit || subTopics.includes(requestedSubTopic)) ? requestedSubTopic : ''
   return { topics, topic, subTopics, subTopic }
 }
