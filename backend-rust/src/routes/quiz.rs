@@ -278,8 +278,9 @@ where
         QuestionPool::Duel => "learner_questions",
         QuestionPool::Practice => "practice_questions",
     };
-    let mut qb: QueryBuilder<Sqlite> =
-        QueryBuilder::new(format!("SELECT {QUESTION_COLUMNS} FROM {view} WHERE id IN ("));
+    let mut qb: QueryBuilder<Sqlite> = QueryBuilder::new(format!(
+        "SELECT {QUESTION_COLUMNS} FROM {view} WHERE id IN ("
+    ));
     for (index, id) in ids.iter().enumerate() {
         if index > 0 {
             qb.push(", ");
