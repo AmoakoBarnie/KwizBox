@@ -1,3 +1,4 @@
+import { classLabel } from './classLevels.js'
 /** Keep every result presentation on the same answer-streak contract. */
 export function bestAnswerStreak(result) {
   return result?.best_streak ?? result?.streak ?? 0
@@ -20,7 +21,7 @@ export function buildShareText(result, cfg, user) {
     weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
   })
   const name = user?.nickname || 'A player'
-  const meta = [cfg?.class_level, cfg?.subject].filter(Boolean).join(' · ')
+  const meta = [classLabel(cfg?.class_level), cfg?.subject].filter(Boolean).join(' · ')
   const header = meta ? meta + '  ' : ''
   return (
     '━━━━━━━━━━━━━━━━━━━━━━━━━━\n' +

@@ -304,7 +304,40 @@ db.close()
   assert.ok(!(await context.cookies()).some(cookie => cookie.name === 'kwizbox_access'))
   assert.deepEqual(errors, [])
   console.log('PASS real logout expires the HttpOnly cookie and remains signed out on reload')
-  console.log('PASS 5/5 built-app/Rust/SQLite browser scenarios')
+  await page.goto(base + '/signup')
+  const picker = page.getByRole('combobox', { name: 'Your class' })
+  await expect(picker.locator('option')).toHaveText([
+    'BS4', 'BS5', 'BS6', 'BS7', 'BS8', 'BS9', 'SHS 1', 'SHS 2', 'SHS 3',
+  ])
+  for (const [label, stage] of [['BS4', 'youth'], ['SHS 1', 'shs'], ['SHS 2', 'shs'], ['BS9', 'youth'], ['SHS 3', 'shs']]) {
+    await picker.selectOption({ label })
+    const canvas = '.mascot-3d[data-stage="' + stage + '"] canvas'
+    await expect(page.locator('.signup-preview ' + canvas)).toHaveCount(1, { timeout: 15000 })
+    await expect(page.locator('.hero-stage ' + canvas)).toHaveCount(2, { timeout: 15000 })
+  }
+  const accountName = 'Local senior learner'
+  const password = 'local-senior-test-123'
+  const form = page.locator('.popup-panel')
+  await form.getByLabel('Nickname').fill(accountName)
+  await form.locator('input[type=password]').fill(password)
+  await form.getByRole('button', { name: 'Create account' }).click()
+  await expect(page.locator('.play .mascot-3d[data-stage=shs] canvas')).toHaveCount(1, { timeout: 15000 })
+  const savedSenior = await context.request.get(base + '/auth/me')
+  assert.equal((await savedSenior.json()).class_level, 'S3')
+  await page.goto(base + '/profile')
+  await expect(page.getByText('Class SHS 3', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Log out', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
+  await page.goto(base + '/login')
+  await form.getByLabel('Nickname').fill(accountName)
+  await form.locator('input[type=password]').fill(password)
+  await form.getByRole('button', { name: 'Login' }).click()
+  await expect(page.locator('.play .mascot-3d[data-stage=shs] canvas')).toHaveCount(1, { timeout: 15000 })
+  await page.getByRole('button', { name: 'Live duel' }).click()
+  await expect(page.getByRole('combobox', { name: 'Your class' })).toHaveValue('S3')
+  assert.deepEqual(errors, [])
+  console.log('PASS BS and SHS previews, SHS 3 registration, saved code and return login')
+  console.log('PASS 6/6 built-app/Rust/SQLite browser scenarios')
 } catch (error) {
   if (log) console.error(log)
   throw error

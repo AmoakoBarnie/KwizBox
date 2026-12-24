@@ -1,3 +1,4 @@
+import { classLabel } from '../classLevels.js'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -201,7 +202,7 @@ export default function Profile() {
         <div className="profile-identity">
           <h2 className="profile-name">{user.nickname}</h2>
           <div className="profile-meta-row">
-            {user.class_level && <span className="profile-chip">Class {user.class_level}</span>}
+            {user.class_level && <span className="profile-chip">Class {classLabel(user.class_level)}</span>}
             {user.school_code && <span className="profile-chip">School: {user.school_code}</span>}
             {isAuthed ? <span className="profile-chip profile-chip-gold">Signed in</span> : <span className="profile-chip profile-chip-outline">Guest</span>}
           </div>
@@ -419,7 +420,7 @@ export default function Profile() {
             <div key={s.class_level + s.subject} className="subject-block">
               <div className="subject-head">
                 <b>{s.subject}</b>
-                <span className="muted">{s.class_level} · <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{Math.round((s.accuracy ?? 0) * 100)}%</span> · {s.questions_answered} Qs</span>
+                <span className="muted">{classLabel(s.class_level)} · <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{Math.round((s.accuracy ?? 0) * 100)}%</span> · {s.questions_answered} Qs</span>
               </div>
               <div className="topics">
                 {s.topics.map((t) => (

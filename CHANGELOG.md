@@ -10,6 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-24 | School levels
+
+- Choose BS4 through BS9 or SHS 1 through SHS 3 during signup and guest
+  play. The model preview and both homepage mascots change immediately.
+- Select the same classes when choosing quizzes, hosting a duel or
+  viewing a class leaderboard. Duel hosts start with their saved class.
+
 ### 2026-12-24 | Duel results
 
 - See the room's leaderboard on the results screen. It updates while
