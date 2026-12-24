@@ -1978,3 +1978,25 @@ The practice index validator passed. Local python3 -m unittest discover -s scrip
   unused resources, obsolete SDK checks and the Gradle plugin version.
 - Sharing and downloads passed the JavaScript bridge tests. The Android
   chooser, file picker and physical phone flows still require acceptance.
+
+## 2026-12-24 | Public APK and live practice deployment
+
+- The public APK and checksum matched the originals, including SHA-256
+  `7847a6f5831149559f6cdbe989d56e63e0dde6104efd85cbcdc3ee3e6d24d100`.
+  The GitHub tag resolves to the build commit `881c89b`.
+- Verified the Fly snapshot and the SQLite backup hash. A disposable restore
+  matched all rows across 15 tables and all 56 schema objects. Integrity
+  and foreign key checks passed before and after the image update.
+- The frontend build matched the CI image byte for byte. The Rust browser
+  suite passed 6/6 using the image binary and disposable data. A separate
+  local test with only question rows and production review rules passed
+  subject, topic, subtopic, Daily, offline and SHS 3 duel creation checks.
+- The deployed assets and worker matched the build. Health, readiness,
+  school and individual leaderboards, all nine class choices, both model
+  stages and the complete curriculum response passed. Chromium checked
+  the website and packaged Android chooser with the live topic catalogue.
+  Fixture scores verified after-game refresh and lookup by code.
+- After deployment the installed Android 11 APK and Chromium at the
+  public challenge page joined one temporary room and each received
+  the other player's progress and finish message. No official quiz
+  attempts were submitted to production as part of these checks.

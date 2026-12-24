@@ -8,6 +8,12 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 > append-only `project-log.md`. This changelog starts at project
 > professionalization (relocation to the FILES drive + governance system).
 
+## 2026-12-24 | Public Android test APK and live practice chooser
+
+The [GitHub prerelease](https://github.com/AmoakoBarnie/KwizBox/releases/tag/android-test-2026.12.24)
+and live site now both offer subject-wide practice, optional topic and
+subtopic filters, class-specific mascots and final duel standings.
+
 ## [Unreleased]
 
 ### 2026-12-24 | Android live duel

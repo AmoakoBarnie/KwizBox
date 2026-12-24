@@ -1,5 +1,12 @@
 # PROJECT_STATUS.md
 
+## 2026-12-24 | GitHub prerelease and live web sync
+
+The [Android test APK](https://github.com/AmoakoBarnie/KwizBox/releases/tag/android-test-2026.12.24)
+is published. The live website now runs web main at `1608e5b`, the
+same web revision included in the APK. Both use the live practice
+curriculum. See the [release record](docs/06-deployment/RELEASE_2026-12-24_ANDROID_WEB.md).
+
 ## 2026-12-24 | Combined web and Android release
 
 The [duel results](https://github.com/AmoakoBarnie/KwizBox/pull/77)

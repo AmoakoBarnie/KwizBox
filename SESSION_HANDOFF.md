@@ -1,5 +1,13 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-24 | GitHub prerelease and live web sync
+
+Use the [release record](docs/06-deployment/RELEASE_2026-12-24_ANDROID_WEB.md)
+for the current Fly image and public Android test download. The prior
+class and duel deployment is the rollback image. No Play Store release
+or editorial batch installation occurred. Native sharing and file saving
+still need physical phone acceptance.
+
 ## 2026-12-24 | Android practice filters
 
 The release branch includes web main through `1608e5b`. The test APK
