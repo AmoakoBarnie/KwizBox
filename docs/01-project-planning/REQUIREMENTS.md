@@ -108,3 +108,10 @@ through every step, including a turn. Respect reduced motion.
 A requirement is "Done" only when: implemented in code, covered by at least one
 automated or scripted check (see TRACEABILITY), and recorded in TEST_RESULTS
 with the actual command and outcome.
+
+## 2026-12-24 | Live duel chat
+
+On creating a duel the host can type a greeting or send a quick reply.
+The first player who joins, including a guest, can reply. Chat remains
+available during the quiz and briefly on the results screen. Each
+player can mute it. No spectator or leaderboard viewer may read chat.

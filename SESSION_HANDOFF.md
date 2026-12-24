@@ -1,5 +1,13 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-24 | Live duel chat
+
+Test with two separate sessions. Create a room, send before joining,
+join as a guest, mute and unmute, start both quizzes and send a reply
+from the results screen. A third session must get 403 even after
+loading the questions. The production process holds the recent messages
+in memory. An image update clears them.
+
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
 > Last updated 2026-12-24.

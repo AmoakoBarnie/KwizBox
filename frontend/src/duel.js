@@ -41,6 +41,7 @@ export function duelSocketUrl(code, nickname) {
  */
 export function useDuelRoom(code, nickname) {
   const [status, setStatus] = useState('idle')
+  const [chatRevision, setChatRevision] = useState(0)
   const [players, setPlayers] = useState([])
   const [opponent, setOpponent] = useState(null)
   const wsRef = useRef(null)
@@ -86,6 +87,9 @@ export function useDuelRoom(code, nickname) {
         try { data = JSON.parse(event.data) } catch (_) { return }
         if (!data || typeof data !== 'object') return
 
+        if (['joined', 'presence', 'chat_changed'].includes(data.type)) {
+          setChatRevision(value => value + 1)
+        }
         if (data.type === 'joined') {
           setPlayers(Array.isArray(data.players) ? data.players : [])
           const peer = (data.peers || []).find((p) => p?.nickname !== nicknameRef.current)
@@ -142,5 +146,5 @@ export function useDuelRoom(code, nickname) {
   const sendProgress = useCallback((progress) => send({ type: 'progress', ...progress }), [send])
   const sendFinished = useCallback((result) => send({ type: 'finished', ...result }), [send])
 
-  return { status, players, opponent, send, sendProgress, sendFinished }
+  return { status, players, opponent, chatRevision, send, sendProgress, sendFinished }
 }

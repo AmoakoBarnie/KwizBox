@@ -6,7 +6,7 @@ export default function PrivacyPolicy() {
     <div className="policy-page">
       <div className="policy-hero">
         <h1 className="policy-title">Privacy Policy</h1>
-        <p className="policy-sub">KwizBox. Last updated 19 December 2026</p>
+        <p className="policy-sub">KwizBox. Last updated 24 December 2026</p>
       </div>
 
       <div className="policy-body">
@@ -108,7 +108,7 @@ export default function PrivacyPolicy() {
               No device fingerprinting, cross-site tracking, location data, or browsing history.
             </li>
             <li>
-              No email address, phone number, or government identifier is requested or stored.
+              We do not ask for your email address, phone number or government ID. Keep these details out of chat.
             </li>
             <li>
               We do not sell, rent, or share personal data with third parties, and we use no
@@ -121,7 +121,7 @@ export default function PrivacyPolicy() {
           <h2 className="policy-h2">5. How we use your data</h2>
           <p>
             Your data is used only to operate the app: to authenticate you, save and show your
-            quiz progress, compute leaderboard rankings, and award badges. It is never used for
+            quiz progress, compute leaderboard rankings, deliver duel messages and award badges. It is never used for
             marketing, advertising, profiling, or any purpose beyond running the app for you.
           </p>
         </section>
@@ -129,7 +129,15 @@ export default function PrivacyPolicy() {
         <section className="policy-section">
           <h2 className="policy-h2">6. Data storage and retention</h2>
           <p>
-            Data is stored in a SQLite database on the server that hosts the app. It stays with
+            Duel chat is optional. The host and the first player to join can read messages and
+            see each other’s nicknames. Only share a code with someone you know. Mute hides
+            the conversation on this device. It does not delete messages for the other player.
+            The server keeps up to 30 recent messages in memory for up to 30 minutes.
+            Access ends five minutes after the duel finishes or when the code expires,
+            whichever comes first. Restarting the server clears chat.
+          </p>
+          <p>
+            Account and quiz data is stored in a SQLite database on the server that hosts the app. It stays with
             the app's own hosting and is not shared externally. A move to a hosted database is
             not part of the current release plan; this section will be updated if that changes.
           </p>

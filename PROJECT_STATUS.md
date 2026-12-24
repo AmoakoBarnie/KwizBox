@@ -1,5 +1,11 @@
 # PROJECT_STATUS.md
 
+## 2026-12-24 | Live duel chat
+
+The Rust service and web UI support [two-player chat](docs/07-project-history/decisions/ADR-012-duel-chat.md)
+as soon as a challenge is created. The Android client also needs its
+transport policy updated for the chat endpoint.
+
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-24.
 
