@@ -2,8 +2,8 @@
   "base": "56feaee84176ec7473665a464dff5577613a2620",
   "batch": "2026-12-23-five-pools-reviewed",
   "status": "Passed editorial content checks. No claim of formal NaCCA approval.",
-  "daily_start_utc": 20261225,
-  "date_note": "Provisional. Check the actual installation date before release. Use a future UTC day.",
+  "daily_start_utc": 20261226,
+  "date_note": "Provisional future UTC date; recheck immediately before actual installation. Only genuinely absent rows may be re-dated.",
   "main_rows": 2790,
   "candidate_rows": 2802,
   "coverage": [
@@ -152,25 +152,25 @@
       "max_similarity_within_batch": 0.1759
     },
     {
-      "id": -1132304,
-      "ref": "B6-PE-01",
-      "indicator": "B6.2.2.2.1",
+      "id": -1132313,
+      "ref": "B6-PE-01-R",
+      "indicator": "B6.4.1.4.2",
       "curriculum": "PE",
-      "pdf_page": 97,
+      "pdf_page": 101,
       "key": "B",
-      "solution": "At the start of frame 5",
-      "distractor_check": "The four starts allow four, three, two and one complete frames respectively. “Latest” eliminates the early but feasible start.",
-      "difficulty_basis": "Count backwards from a deadline, excluding the frame when she must be ready. The time is supplied for this replay only.",
-      "concept_review": "−1100370 varies the angle of a paddle. This item tests preparation time before a stroke, with a clearly defined deadline.",
-      "payload_sha256": "29fb6f19cf8f69780124175652fd4cf04c4b22e74b285764962dbda3596006e0",
-      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=97",
-      "supporting_sources": [],
-      "manifest_match": "No exact indicator entry in the manifest.",
-      "matched_manifest_path": false,
-      "crosscheck": "NaCCA indicator and PDF page checked.",
-      "solution_check": "Frames 5, 6 and 7 give three full frames of preparation before frame 8 begins. Starting at frame 4 also works but is earlier than necessary.",
-      "max_similarity_to_prior": 0.2,
-      "max_similarity_within_batch": 0.1338
+      "solution": "The legs support the body’s weight with each step.",
+      "distractor_check": "Warm muscles and faster heartbeat may accompany walking but do not explain bone loading; extra weights are not required.",
+      "difficulty_basis": "Easy conceptual link between supporting body weight and bone strength.",
+      "concept_review": "Distinct from B5 Science 258, which tests diet, and B6 PE fitness plan -1100369, which tests completeness of activity plans.",
+      "payload_sha256": "4e84685685973d879dbc919cb9a9b8c17346e6f3a9d7bfbf2025210c03217e42",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=101",
+      "supporting_sources": [
+        "https://www.niams.nih.gov/health-topics/exercise-your-bone-health",
+        "https://www.niams.nih.gov/health-topics/educational-resources/health-lesson-learning-about-bones"
+      ],
+      "crosscheck": "Printed p.81; official PDF p.101 and NIAMS confirm the role of weight-bearing activity.",
+      "solution_check": "B only; simple conceptual explanation of weight-bearing loading, not physical fitness planning or diet. Easy editorial judgement.",
+      "duplicate_screen": "8,826 distinct normalized stems across exact PR73 (2,814 rows), authorized question-only archive (7,890 rows), older PR66/73, raw48, B4/B6/B7 drafts where parseable. No exact hit; nearest 0.327 B5 Science #258 addresses calcium/protein versus repeated loading. Broad bone/exercise terms in exact checked rows and textual 108/780, 72/780 reviewed CSV found no matching reasoning. Remaining unseen contributions and same-indicator semantic checks on eventual candidate tree required."
     },
     {
       "id": -1132305,
@@ -355,5 +355,27 @@
     "daily_start_utc": 20261225,
     "check": "Independently solved and reviewed all keys, explanations and distractors. No duplicate found among the other 10,970 normalized prompts after excluding the original 12 in PR 73. Inspected conceptual neighbours. Rehearsed the archived database. Production row alignment requires a live check.",
     "scope": "The earlier counts and trial dates describe isolated or historical runs. The practice map determines the current topic grouping. Questions assess knowledge and reasoning. They cannot certify practical performance or official approval."
+  },
+  "held_scope_item": {
+    "id": -1132304,
+    "ref": "B6-PE-01",
+    "indicator": "B6.2.2.2.1",
+    "curriculum": "PE",
+    "pdf_page": 97,
+    "key": "B",
+    "solution": "At the start of frame 5",
+    "distractor_check": "The four starts allow four, three, two and one complete frames respectively. “Latest” eliminates the early but feasible start.",
+    "difficulty_basis": "Count backwards from a deadline, excluding the frame when she must be ready. The time is supplied for this replay only.",
+    "concept_review": "−1100370 varies the angle of a paddle. This item tests preparation time before a stroke, with a clearly defined deadline.",
+    "payload_sha256": "29fb6f19cf8f69780124175652fd4cf04c4b22e74b285764962dbda3596006e0",
+    "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=97",
+    "supporting_sources": [],
+    "manifest_match": "No exact indicator entry in the manifest.",
+    "matched_manifest_path": false,
+    "crosscheck": "NaCCA indicator and PDF page checked.",
+    "solution_check": "Frames 5, 6 and 7 give three full frames of preparation before frame 8 begins. Starting at frame 4 also works but is earlier than necessary.",
+    "max_similarity_to_prior": 0.2,
+    "max_similarity_within_batch": 0.1338,
+    "hold_reason": "Correct key, but supplied replay interval makes this subtraction, not an indicator-specific PE decision."
   }
 }

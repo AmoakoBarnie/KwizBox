@@ -76,6 +76,10 @@ pub struct PackRequest {
     pub exclude_ids: Option<Vec<i64>>,
     #[serde(default)]
     pub daily: bool,
+    // New clients opt in to the canonical practice taxonomy. Daily and
+    // older clients keep the original reviewed selector contract.
+    #[serde(default)]
+    pub practice_catalogue: bool,
 }
 
 fn default_count() -> i64 {
@@ -263,6 +267,23 @@ enum QuestionPool {
     Practice,
 }
 
+fn request_pool(body: &PackRequest) -> QuestionPool {
+    if body.practice_catalogue && !body.daily {
+        QuestionPool::Practice
+    } else {
+        QuestionPool::Duel
+    }
+}
+
+impl QuestionPool {
+    fn view(&self) -> &'static str {
+        match self {
+            Self::Duel => "learner_questions",
+            Self::Practice => "practice_questions",
+        }
+    }
+}
+
 async fn fetch_rows<'e, E>(
     executor: E,
     ids: &[i64],
@@ -274,10 +295,7 @@ where
     if ids.is_empty() {
         return Ok(Vec::new());
     }
-    let view = match pool {
-        QuestionPool::Duel => "learner_questions",
-        QuestionPool::Practice => "practice_questions",
-    };
+    let view = pool.view();
     let mut qb: QueryBuilder<Sqlite> = QueryBuilder::new(format!(
         "SELECT {QUESTION_COLUMNS} FROM {view} WHERE id IN ("
     ));
@@ -487,8 +505,9 @@ fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64>
 // ---------------------------------------------------------------------------
 
 async fn pool_ids(state: &AppState, body: &PackRequest) -> Result<Vec<i64>, AppError> {
+    let view = request_pool(body).view();
     let mut qb: QueryBuilder<Sqlite> =
-        QueryBuilder::new("SELECT id FROM practice_questions WHERE class_level = ");
+        QueryBuilder::new(format!("SELECT id FROM {view} WHERE class_level = "));
     qb.push_bind(&body.class_level);
     qb.push(" AND is_active = 1");
     if body.subject != "Mixed" {
@@ -683,7 +702,7 @@ async fn pack(
     }
 
     let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body).await?;
-    let rows = fetch_rows(&state.pool, &chosen, QuestionPool::Practice).await?;
+    let rows = fetch_rows(&state.pool, &chosen, request_pool(&body)).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let snapshot: Vec<QuestionRow> = chosen
         .iter()
@@ -797,7 +816,7 @@ async fn offline_pack(
     // caller's seen history is honoured (unseen preferred, least-recently-seen
     // recycled), but nothing is written here.
     let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body).await?;
-    let rows = fetch_rows(&state.pool, &chosen, QuestionPool::Practice).await?;
+    let rows = fetch_rows(&state.pool, &chosen, request_pool(&body)).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let out: Vec<OfflineQuestionOut> = chosen
         .iter()
@@ -1351,6 +1370,23 @@ pub fn router() -> Router<AppState> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn daily_and_legacy_requests_keep_the_original_view() {
+        for (daily, practice_catalogue, expected) in [
+            (false, false, "learner_questions"),
+            (true, false, "learner_questions"),
+            (true, true, "learner_questions"),
+            (false, true, "practice_questions"),
+        ] {
+            let body: PackRequest = serde_json::from_value(serde_json::json!({
+                "class_level": "B7", "subject": "Science",
+                "topic": "THE HUMAN BODY SYSTEM",
+                "daily": daily, "practice_catalogue": practice_catalogue
+            })).unwrap();
+            assert_eq!(request_pool(&body).view(), expected);
+        }
+    }
+
 
     #[test]
     fn additive_release_does_not_change_the_in_progress_daily_selection() {
