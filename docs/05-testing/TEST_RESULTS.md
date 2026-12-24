@@ -1958,3 +1958,23 @@ The practice index validator passed. Local python3 -m unittest discover -s scrip
 - Gradle debug assembly and 35 native unit tests passed. Package and
   signing certificate match the prior test build. New debug APK SHA-256
   `7847a6f5831149559f6cdbe989d56e63e0dde6104efd85cbcdc3ee3e6d24d100`.
+
+### Android 11 and live relay verification
+
+- The Android 11 software emulator installed the APK built at `881c89b`.
+  The installed base APK matched the SHA-256 above. MainActivity resumed
+  and both 3D mascots appeared. This emulator has no KVM, so its boot
+  and rendering times are unsuitable as phone performance measurements.
+- Chromium on the public challenge page and the APK's native WebSocket
+  transport joined an isolated room on the production service. Each sent
+  and received one progress and one finish message. The first browser
+  assertion expected an index on the finish event. Rechecking the Rust
+  protocol showed that only progress includes that field. The corrected
+  test verified the nickname, score, correct count and total and passed.
+  Another pair of sockets passed after 65 seconds idle. No official
+  scores were posted on production.
+- `node tests/run-gameplay-browser.mjs` passed all three fixture suites.
+  `:app:lintDebug` reported zero errors and 18 warnings covering icons,
+  unused resources, obsolete SDK checks and the Gradle plugin version.
+- Sharing and downloads passed the JavaScript bridge tests. The Android
+  chooser, file picker and physical phone flows still require acceptance.
