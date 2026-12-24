@@ -10,6 +10,14 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-24 | All available Live Duel subjects
+
+- Show all named subjects with at least 12 active learner questions for the
+  selected class, separately including senior sciences, ICT and Computing,
+  humanities and Elective Mathematics where ready.
+- Disable room creation while availability is loading, unavailable or empty.
+  Joining existing rooms, grading and Daily selections are unchanged.
+
 ### 2026-12-24 | School levels
 
 - Choose BS4 through BS9 or SHS 1 through SHS 3 during signup and guest
