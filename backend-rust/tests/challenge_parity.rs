@@ -483,3 +483,98 @@ fn scenario_fixture_is_scrubbed_and_complete() {
         assert!(names.contains(expected), "scenario is missing {expected}");
     }
 }
+
+#[tokio::test]
+async fn duel_subjects_match_active_exact_subjects_and_same_room_pack() {
+    let env = Env::new().await;
+    let host = env
+        .register("AvailabilityHost", "availability-password-123")
+        .await;
+    let guest = env.guest("AvailabilityGuest").await;
+    // Make a complete Physics/ICT/Computing pool, but only 11 active
+    // Elective Mathematics questions. These are disposable test records.
+    for (subject, active_count, offset) in [
+        ("Physics", 12, 1000),
+        ("ICT", 12, 2000),
+        ("Computing", 12, 3000),
+        ("Elective Mathematics", 11, 4000),
+    ] {
+        for i in 0..12 {
+            sqlx::query(
+                "INSERT INTO questions (id, class_level, subject, topic, strand, difficulty,
+                 question, option_a, option_b, option_c, option_d, answer_index, explanation,
+                 is_active, question_type)
+                 VALUES (?1, 'S1', ?2, 'Fixture', 'Fixture', 'Easy', ?3,
+                         'A', 'B', 'C', 'D', 0, 'Fixture', ?4, 'mcq')",
+            )
+            .bind(offset + i)
+            .bind(subject)
+            .bind(format!("Fixture {subject} {i}"))
+            .bind(i < active_count)
+            .execute(&env.pool)
+            .await
+            .expect("seed availability fixture");
+        }
+    }
+    let before = snapshot_tables(&env.pool).await;
+    let (status, _, available) = env.get("/quiz/challenge/subjects", None).await;
+    assert_eq!(status, 200);
+    assert_eq!(
+        available["S1"],
+        serde_json::json!(["Computing", "ICT", "Physics"])
+    );
+    assert_eq!(
+        snapshot_tables(&env.pool).await,
+        before,
+        "availability is read-only"
+    );
+    let (status, _, room) = env
+        .call(
+            "POST",
+            "/quiz/challenge/create",
+            Some(&host),
+            Some(&serde_json::json!({"class_level": "S1", "subject": "Physics"})),
+        )
+        .await;
+    assert_eq!(status, 200, "{room}");
+    let code = room["code"].as_str().unwrap();
+    let path = format!("/quiz/challenge/{code}/questions");
+    let (status, _, host_pack) = env.get(&path, Some(&host)).await;
+    assert_eq!(status, 200);
+    assert_eq!(host_pack["questions"].as_array().unwrap().len(), 12);
+    assert!(host_pack["questions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|q| q["class_level"] == "S1" && q["subject"] == "Physics"));
+    let (status, _, guest_pack) = env.get(&path, Some(&guest)).await;
+    assert_eq!(status, 200);
+    assert_eq!(guest_pack, host_pack);
+
+    // Availability follows a withdrawal immediately; Create is authoritative
+    // even if the selection came from an earlier menu.
+    sqlx::query("UPDATE questions SET is_active = 0 WHERE id = 1000")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    let (_, _, updated) = env.get("/quiz/challenge/subjects", None).await;
+    assert_eq!(updated["S1"], serde_json::json!(["Computing", "ICT"]));
+    let (status, _, _) = env
+        .call(
+            "POST",
+            "/quiz/challenge/create",
+            Some(&host),
+            Some(&serde_json::json!({"class_level": "S1", "subject": "Physics"})),
+        )
+        .await;
+    assert_eq!(status, 400);
+    let (status, _, _) = env
+        .call(
+            "POST",
+            "/quiz/challenge/create",
+            Some(&host),
+            Some(&serde_json::json!({"class_level": "S1", "subject": "Elective Mathematics"})),
+        )
+        .await;
+    assert_eq!(status, 400);
+}
