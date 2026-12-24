@@ -1382,11 +1382,11 @@ mod tests {
                 "class_level": "B7", "subject": "Science",
                 "topic": "THE HUMAN BODY SYSTEM",
                 "daily": daily, "practice_catalogue": practice_catalogue
-            })).unwrap();
+            }))
+            .unwrap();
             assert_eq!(request_pool(&body).view(), expected);
         }
     }
-
 
     #[test]
     fn additive_release_does_not_change_the_in_progress_daily_selection() {
