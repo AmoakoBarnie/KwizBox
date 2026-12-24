@@ -44,6 +44,9 @@ final class TransportPolicy {
         if (!allowedMethod(url.encodedPath(), method)) {
             throw new IllegalArgumentException("Unsupported API route or method");
         }
+        if (url.encodedPath().endsWith("/chat") && url.query() != null) {
+            throw new IllegalArgumentException("Duel messages belong in the request body");
+        }
         for (String name : url.queryParameterNames()) {
             String lower = name.toLowerCase(Locale.ROOT);
             if (lower.equals("token") || lower.equals("access_token") || lower.equals("jwt")
@@ -201,6 +204,7 @@ final class TransportPolicy {
                     || path.equals("/quiz/progress") || path.equals("/quiz/leaderboard")
                     || path.equals("/quiz/leaderboard/schools")
                     || path.matches("/quiz/challenge/[A-Za-z0-9]{4,8}/(questions|compare)")
+                    || path.matches("/quiz/challenge/[A-Z0-9]{6}/chat")
                     || path.matches("/admin/(me|dashboard|users|questions|school-codes|leaderboard|monitor|settings|audit|admins)")
                     || path.matches("/admin/users/[0-9]+")
                     || path.matches("/admin/export/(users|leaderboard|game-history|questions)");
@@ -209,6 +213,7 @@ final class TransportPolicy {
                     || path.matches("/quiz/(pack|offline-pack|check|submit)")
                     || path.equals("/quiz/challenge/create")
                     || path.matches("/quiz/challenge/[A-Za-z0-9]{4,8}/submit")
+                    || path.matches("/quiz/challenge/[A-Z0-9]{6}/chat")
                     || path.matches("/admin/(token|logout|questions|school-codes|admins)")
                     || path.matches("/admin/(users|admins)/[0-9]+/status")
                     || path.matches("/admin/questions/[0-9]+/active");
