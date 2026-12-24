@@ -270,3 +270,21 @@ fingers initially crossed the right edge by 0.21 CSS px at a track
 width of 267 px. Bringing the forearm in during the return fixed the
 clipping test. An inner fabric panel covers the old seam beside the
 lowered hand. Physical device review remains open.
+
+## BUG-072 — Web duel entry and finish visibility · Fixed in source
+
+The challenge route existed but lacked a normal menu entry. A rival leaving
+for Summary cleared the finish message. Home, Play and Choose Quiz now
+open the same room flow. The browser regression covers both players and
+checks that a finish remains visible after navigation.
+
+## BUG-073 — Duel rankings unavailable after submission · Fixed in source
+
+Summary linked to the general leaderboard. The room view depended on
+loading questions, which closes once both players finish. It also labelled
+the creator as the viewer, and the first row could show rank zero. One
+shared comparison view now handles the results screen, lobby and code lookup.
+
+## 24 December 2026 · Reviewed practice topics
+
+The previous selector narrowed both topic and subtopic to the first alphabetical option. Several one-question labels described individual prompts. The practice view now groups related questions, keeps valid deep links and starts broad. Existing offline packs can retain earlier labels.

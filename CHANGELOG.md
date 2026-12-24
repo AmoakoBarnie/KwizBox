@@ -10,6 +10,20 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-24 | Duel results
+
+- See the room's leaderboard on the results screen. It updates while
+  the other player finishes. Both players can see their own rank and ties.
+- Enter a finished duel's code under Join challenge and choose Check
+  leaderboard to reopen it without replaying the questions.
+
+### 2026-12-23 | Live duel
+
+- Create or join a live duel from Home, Play or the quiz picker. Guests
+  can join with a friend's code. The button explains when a connection is needed.
+- Return to the duel after account sign-in. Show the rival's progress
+  when the connection opens and keep their finish visible when they leave for results.
+
 ### 2026-12-18 | Homepage introduction (deployed)
 
 - The homepage and page description now cover Primary 4 to SHS 3.
@@ -618,3 +632,7 @@ regression: engagement 18/18, routes 13/13, register 15/15, pytest 4/4, build OK
 - **Commit SHAs:** every SHA quoted in pre-2026-11-10-purge documents refers
   to the pre-rewrite history; the old→new map is kept locally
   (`.git/filter-repo/commit-map`) and in the off-repo safety bundle.
+
+## 24 December 2026 · Reviewed practice topics
+
+Practice now offers all topics and subtopics by default. Reviewed items are grouped by curriculum strand. Two editorial batches add 24 questions to the catalogue. Availability requires the reviewed source rows.

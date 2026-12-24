@@ -376,3 +376,22 @@ and retained the original grip. See the [release record](docs/06-deployment/RELE
 The owner approved new wording and three feature labels. [PR #63](https://github.com/AmoakoBarnie/KwizBox/pull/63) shipped
 the text, matching metadata and a three-column mobile layout. See the
 [release](docs/06-deployment/RELEASE_2026-12-18_HOME_COPY.md) and [tests](docs/05-testing/TEST_RESULTS.md).
+
+## 2026-12-23 | Make live duels accessible on the web
+
+Added a Live duel button to the three main quiz entry points, restored
+the challenge after sign-in, and preserved the opponent's finish on
+departure. Reused the existing Rust relay and grading endpoints. Verified
+a signed-in host and guest in two browsers with isolated scores. The owner
+approved publishing the web update after successful tests. See the release
+notes in `docs/06-deployment/RELEASE_2026-12-23_LIVE_DUEL.md`.
+
+## 2026-12-24 | Post-duel leaderboard
+
+Fixed the missing room rankings after play. Confirmed both players see
+the same winner, including when the guest finishes first. Added recovery
+by code and checks for ties, transient errors and reloads.
+
+## 24 December 2026 · Reviewed practice topics
+
+Reviewed the Basic 5 language branch and a separate set of 12 questions for five thin pools. Corrected 35 placements on a second pass and retained the eight held drafts. Replayed the archive in memory. These local results do not establish production counts. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.

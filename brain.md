@@ -419,3 +419,22 @@ Count distinct subjects with available topics in `/curriculum/topics`.
 On 18 December there were 16 across B4 through S3. Availability varies
 by class. The static subject picker includes additional options. Check
 the landing page and its HTML description together when coverage changes.
+
+## 2026-12-23 | Testing duels locally
+
+All browser contexts in the isolated Rust test share loopback's 30 checks
+per minute. After two 12-question quizzes the next six checks can exhaust
+the window. Exercise the retry button if a 429 occurs. The rival's socket
+closes on navigation to Summary, so a departure must preserve a received
+finish until the room changes.
+
+## 2026-12-24 | Duel comparison
+
+The compare endpoint's my_rank is the room creator's rank. Match the
+signed-in user ID to row.user_id when identifying the viewer. Questions
+can return 410 after completion while comparison still works. Scores in
+the WebSocket feed are for progress only. Fetch the official rows.
+
+## 24 December 2026 · Reviewed practice topics
+
+The reviewed question payload is used for open duel validation. Even a label edit can invalidate it. Practice uses a separate temporary SQL view over the normal withdrawal filter. The original manifest contract also has independent parity tests.

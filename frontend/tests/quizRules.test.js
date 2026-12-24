@@ -96,13 +96,23 @@ test('quiz presentation and offline scoring match Rust rounding and streak vecto
 test('challenge points exclude speed and streak bonuses', () => {
   assert.deepEqual(['Easy', 'Medium', 'Hard'].map(baseQuestionPoints), [10, 15, 25])
 })
-test('valid deep-link selections survive curriculum load, invalid ones fall back', () => {
+test('valid links survive loading and broader choices include all sub-topics', () => {
   const curriculum = {"Numbers":["Addition","Fractions"],"Geometry":["Angles","Shapes"]}
-  for (const [topic, subTopic, expectedTopic, expectedSubTopic] of [["Numbers","Fractions","Numbers","Fractions"],["Numbers","invalid","Numbers","Addition"],["invalid","invalid","Geometry","Angles"],["","","Geometry","Angles"]]) {
+  for (const [topic, subTopic, expectedTopic, expectedSubTopic] of [
+    ['Numbers', 'Fractions', 'Numbers', 'Fractions'],
+    ['Numbers', 'invalid', 'Numbers', ''],
+    ['Numbers', '', 'Numbers', ''],
+    ['Geometry', 'Fractions', 'Geometry', ''],
+    ['invalid', 'invalid', '', ''],
+    ['', 'Angles', '', ''],
+    ['', '', '', ''],
+  ]) {
     const selection = resolveCurriculumSelection(curriculum, topic, subTopic)
     assert.equal(selection.topic, expectedTopic)
     assert.equal(selection.subTopic, expectedSubTopic)
   }
+  assert.deepEqual(resolveCurriculumSelection({ Numbers: null }, 'Numbers', 'X').subTopics, [])
+  assert.deepEqual(resolveCurriculumSelection({}, 'constructor', 'X').subTopics, [])
   assert.deepEqual(resolveCurriculumSelection({}, 'X', 'Y'), { topics: [], topic: '', subTopics: [], subTopic: '' })
 })
 

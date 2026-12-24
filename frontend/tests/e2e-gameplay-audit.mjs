@@ -267,6 +267,18 @@ try {
         submitted.push(route.request().postDataJSON())
         return route.fulfill({ json: { session_id: 7, total: 2, correct: 2, accuracy: 1, score: 35 } })
       })
+      let boardAvailable = false
+      await f.context.route('**/quiz/challenge/AUDIT1/compare', route => {
+        if (!boardAvailable) return route.fulfill({ status: 503, json: { detail: 'Unavailable' } })
+        const score = { score: 35, total: 2, correct: 2, accuracy: 100 }
+        return route.fulfill({ json: {
+          code: 'AUDIT1', status: 'completed', class_level: 'B4', subject: 'Mathematics',
+          leaderboard: [
+            { ...score, user_id: 1, nickname: 'One', session_id: 7, is_creator: true },
+            { ...score, user_id: 2, nickname: 'Two', session_id: 8, is_creator: false },
+          ],
+        } })
+      })
       await f.page.goto(`${base}/quiz?challenge=AUDIT1`)
       await expect(f.page.locator('.qcount')).toHaveText('1/2')
       for (const [index, expectedPoints] of [10, 25].entries()) {
@@ -285,6 +297,14 @@ try {
       assert.equal(saved.score, 35)
       assert.deepEqual(saved.feedback.map(answer => answer.points), [10, 25])
       await expect(f.page.locator('.big-score')).toContainText('35')
+      const board = f.page.getByRole('region', { name: 'Duel leaderboard' })
+      await expect(board).toContainText('Could not update scores')
+      boardAvailable = true
+      await board.getByRole('button', { name: 'Retry' }).click()
+      await expect(board).toContainText('It’s a tie!')
+      await expect(board.locator('.duel-rank')).toHaveText(['#1', '#1'])
+      await expect(board.locator('.duel-self')).toHaveCount(0)
+      assert.equal(submitted.length, 1, 'Leaderboard retry must never resubmit the quiz')
       assertClean(f)
     } finally { await f.context.close() }
   })

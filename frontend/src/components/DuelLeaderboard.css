@@ -1,0 +1,65 @@
+.duel-board {
+  margin: 16px 0;
+  padding: 14px;
+  text-align: left;
+  background: var(--glass);
+  border: 1px solid #00b36b88;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.duel-board-heading, .duel-board-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.duel-board-heading h3 { font: 800 17px var(--font-display); margin: 0; }
+.duel-board-heading > span { font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+.duel-verdict { display: block; margin: 10px 0; font-size: 16px; }
+.duel-board ol { list-style: none; padding: 0; margin: 12px 0; }
+.duel-board li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+}
+.duel-board li.duel-self { background: #00c27b20; }
+.duel-rank, .duel-points { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.duel-board small { display: block; font-size: 12px; line-height: 1.5; opacity: .88; }
+.duel-board-footer { margin-top: 10px; }
+.duel-board-footer .btn { width: auto; min-height: 40px; padding: 8px 12px; font-size: 13px; }
+.challenge-screen .board-toggle { margin-top: 10px; }
+
+/* The room standings come before the individual stats on small screens. */
+.summary .summary-grid { min-width: 0; width: 100%; max-width: 620px; }
+.summary .mascot-frame { display: flex; justify-content: center; }
+.summary .summary-stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 14px 0;
+}
+.summary-stat-cards .stat-card { padding: 10px 4px; }
+.summary-stat-cards .stat-card-value { display: block; font-size: 17px; }
+.summary-stat-cards .stat-card-label { display: block; font-size: 12px; }
+.summary .summary-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.summary-actions .btn.action-btn { flex: 1 1 120px; padding: 12px 6px; font-size: 14px; }
+.summary-actions .btn.action-btn-wide { flex-basis: 100%; }
+.duel-summary .big-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 28px;
+  color: var(--ink);
+  text-shadow: none;
+}
+.duel-summary .unofficial-note { font-size: 14px; }
+.duel-summary .trophy { font-size: 36px; }
+.duel-summary .summary-heading { margin: 6px 0; }
+.duel-summary .duel-board { margin-top: 10px; }

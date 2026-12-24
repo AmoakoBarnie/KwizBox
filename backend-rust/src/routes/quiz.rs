@@ -239,7 +239,7 @@ async fn fetch_question(pool: &SqlitePool, id: i64) -> Result<Option<QuestionRow
     let row = sqlx::query_as::<_, QuestionRow>(
         "SELECT id, class_level, subject, topic, sub_topic, strand, difficulty, question, \
          option_a, option_b, option_c, option_d, answer_index, explanation, question_type, \
-         image_url FROM learner_questions WHERE id = ?1",
+         image_url FROM practice_questions WHERE id = ?1",
     )
     .bind(id)
     .fetch_optional(pool)
@@ -247,6 +247,7 @@ async fn fetch_question(pool: &SqlitePool, id: i64) -> Result<Option<QuestionRow
     Ok(row)
 }
 
+// Preserve the payload used by challenge creation, retrieval and grading.
 pub async fn fetch_questions_by_ids<'e, E>(
     executor: E,
     ids: &[i64],
@@ -254,12 +255,31 @@ pub async fn fetch_questions_by_ids<'e, E>(
 where
     E: sqlx::Executor<'e, Database = Sqlite>,
 {
+    fetch_rows(executor, ids, QuestionPool::Duel).await
+}
+
+enum QuestionPool {
+    Duel,
+    Practice,
+}
+
+async fn fetch_rows<'e, E>(
+    executor: E,
+    ids: &[i64],
+    pool: QuestionPool,
+) -> Result<Vec<QuestionRow>, AppError>
+where
+    E: sqlx::Executor<'e, Database = Sqlite>,
+{
     if ids.is_empty() {
         return Ok(Vec::new());
     }
-    let mut qb: QueryBuilder<Sqlite> = QueryBuilder::new(format!(
-        "SELECT {QUESTION_COLUMNS} FROM learner_questions WHERE id IN ("
-    ));
+    let view = match pool {
+        QuestionPool::Duel => "learner_questions",
+        QuestionPool::Practice => "practice_questions",
+    };
+    let mut qb: QueryBuilder<Sqlite> =
+        QueryBuilder::new(format!("SELECT {QUESTION_COLUMNS} FROM {view} WHERE id IN ("));
     for (index, id) in ids.iter().enumerate() {
         if index > 0 {
             qb.push(", ");
@@ -467,7 +487,7 @@ fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64>
 
 async fn pool_ids(state: &AppState, body: &PackRequest) -> Result<Vec<i64>, AppError> {
     let mut qb: QueryBuilder<Sqlite> =
-        QueryBuilder::new("SELECT id FROM learner_questions WHERE class_level = ");
+        QueryBuilder::new("SELECT id FROM practice_questions WHERE class_level = ");
     qb.push_bind(&body.class_level);
     qb.push(" AND is_active = 1");
     if body.subject != "Mixed" {
@@ -662,7 +682,7 @@ async fn pack(
     }
 
     let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body).await?;
-    let rows = fetch_questions_by_ids(&state.pool, &chosen).await?;
+    let rows = fetch_rows(&state.pool, &chosen, QuestionPool::Practice).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let snapshot: Vec<QuestionRow> = chosen
         .iter()
@@ -776,7 +796,7 @@ async fn offline_pack(
     // caller's seen history is honoured (unseen preferred, least-recently-seen
     // recycled), but nothing is written here.
     let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body).await?;
-    let rows = fetch_questions_by_ids(&state.pool, &chosen).await?;
+    let rows = fetch_rows(&state.pool, &chosen, QuestionPool::Practice).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let out: Vec<OfflineQuestionOut> = chosen
         .iter()

@@ -1,6 +1,6 @@
 {
   "batch": "2026-12-20-b5-english-french-review",
-  "base": "97ff6465563cd0ab81e11b5db756d7d751f1eee7",
+  "base": "56feaee84176ec7473665a464dff5577613a2620",
   "source_total": 20,
   "proposed": 12,
   "held": [
@@ -53,27 +53,10 @@
       "source": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf#page=73"
     }
   ],
-  "daily_start_utc": 20261221,
-  "status": "Draft branch only. Duplicate check pending. Do not install until the current production and outstanding submission checks are complete.",
+  "daily_start_utc": 20261225,
+  "status": "Passed editorial content checks. No claim of formal NaCCA approval.",
   "identity": "PR 72 consumed all provisional IDs. Item references identify the original draft. Only the proposed rows have new catalogue IDs.",
   "review": "Independent blind solve of the 20 original items, followed by editorial review of revisions. Curriculum references are one-based PDF pages. No teacher approval is claimed.",
-  "comparison": {
-    "method": "Normalised stems, names and numbers masked, word and character similarity, then review of the skill, reasoning and distractors. Compared the drafts with one another as well.",
-    "catalogue": 2774,
-    "live_snapshot_2026_12_16": 5439,
-    "local_archive": 7922,
-    "archive_inactive": 64,
-    "open_pr_66": 2500,
-    "earlier_drafts": 59,
-    "upload_sizes": [
-      780,
-      108,
-      72,
-      48
-    ],
-    "scope": "Also includes historical and corrected prompts, earlier exports, seed and backup snapshots and available local drafts. Sources overlap and counts are not additive.",
-    "limitations": "Current production, the separate 7,890-row production archive and completeness of all other pending submissions remain unverified. Repeat exact and semantic checks against those sources before release. Recheck IDs and set Daily eligibility to the day after rollout in UTC."
-  },
   "items": [
     {
       "ref": "EN04",
@@ -316,7 +299,25 @@
       "payload_sha256": "1aff311d4842bddc73ae37af9183b2d33e035e3bb6cc3344a98b4b52b02af309"
     }
   ],
-  "validation": {
+  "original_base": "97ff6465563cd0ab81e11b5db756d7d751f1eee7",
+  "previous_screening": {
+    "method": "Normalised stems, names and numbers masked, word and character similarity, then review of the skill, reasoning and distractors. Compared the drafts with one another as well.",
+    "catalogue": 2774,
+    "live_snapshot_2026_12_16": 5439,
+    "local_archive": 7922,
+    "archive_inactive": 64,
+    "open_pr_66": 2500,
+    "earlier_drafts": 59,
+    "upload_sizes": [
+      780,
+      108,
+      72,
+      48
+    ],
+    "scope": "Also includes historical and corrected prompts, earlier exports, seed and backup snapshots and available local drafts. Sources overlap and counts are not additive.",
+    "limitations": "Current production, the separate 7,890-row production archive and completeness of all other pending submissions remain unverified. Repeat exact and semantic checks against those sources before release. Recheck IDs and set Daily eligibility to the day after rollout in UTC."
+  },
+  "original_validation": {
     "tested_on": "2026-12-20",
     "command": "python3 -m unittest discover -s scripts/tests -v",
     "python": "3.12",
@@ -329,5 +330,21 @@
     "sqlite": "In-memory rehearsal using the repository schema and reviewed, learner and authored insert SQL. 2,774 simulated active rows became 2,786. A replay inserted zero, a withdrawn row stayed withdrawn and rollback restored the original 2,774. The integrity check passed.",
     "daily": "On 20 December UTC, all 4,124 nonempty simulated class, subject or Mixed, topic and difficulty pools retained their ordering. The proposed 12 entered the simulation on 21 December.",
     "release": "Pending. Refresh main, recheck database IDs and duplicates, adjust Daily dates for the actual rollout, and rerun CI before release. No production import or deployment."
+  },
+  "integration_review": {
+    "date": "2026-12-23",
+    "main_count": 2790,
+    "candidate_count": 2802,
+    "scope": "All 12 proposed question payloads, identifiers, item evidence and eight hold decisions retained. The aggregate counts and Daily dates have been refreshed after PRs #74 and #75. No production installation or deployment.",
+    "checks": "Answer texts, indicator references, keys, normalised prompts, IDs, review of related concepts, 7,890-row saved question inventory dated 16 December, current reviewed catalogue and other known submissions. The earlier validation and comparison sections refer to the original review only."
+  },
+  "review_2026_12_24": {
+    "source_bank_count": 2790,
+    "combined_count": 2814,
+    "new_ids": 12,
+    "other_batch_size": 12,
+    "daily_start_utc": 20261225,
+    "check": "Independently solved and reviewed all keys, explanations and distractors. No duplicate found among the other 10,970 normalized prompts after excluding the original 12 in PR 73. Inspected conceptual neighbours. Rehearsed the archived database. Production row alignment requires a live check.",
+    "scope": "The earlier counts and trial dates describe isolated or historical runs. The practice map determines the current topic grouping. Questions assess knowledge and reasoning. They cannot certify practical performance or official approval."
   }
 }

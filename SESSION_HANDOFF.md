@@ -2,11 +2,27 @@
 
 > Written so that a completely fresh AI agent (or developer) can continue this
 > project **without access to any previous conversation**.
-> Last updated 2026-12-18.
+> Last updated 2026-12-24.
 
 ## Read first
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
+
+## 2026-12-24 | Duel results
+
+Open /challenge, select Join challenge and enter a finished room code.
+Check leaderboard reads the public comparison endpoint without reopening
+the quiz. The summary opens it automatically. The first finisher can wait
+on the page. See the [test log](docs/05-testing/TEST_RESULTS.md).
+
+## 2026-12-23 | Web live duels
+
+Open `/challenge` in two sessions. The host creates the challenge,
+shares its code and loads the questions. The other player joins with
+the code. Each player starts independently. Live presence and progress
+are transient. The challenge submission API grades the saved results.
+For tests and release state, see the [release notes](docs/06-deployment/RELEASE_2026-12-23_LIVE_DUEL.md).
+Keep the Android native socket transport when integrating these changes.
 
 ## 2026-12-18 | Homepage introduction
 
@@ -833,3 +849,7 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
 - `docs/01-project-planning/ROADMAP.md` — milestone plan (M1/M2 now
   rejected; M3–M5 active).
 - `scripts/import_pr2_180.py` — the import tool (idempotent; safe to re-run).
+
+## 24 December 2026 · Reviewed practice topics
+
+Base includes the duel leaderboard from #77. Keep duel data and the detailed manifest unchanged. Confirm status of the #75 language items and both 12-item additions before any installation. Verify the date gate and existing inventory. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.

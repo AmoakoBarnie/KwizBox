@@ -1788,3 +1788,47 @@ passed. The [release](../06-deployment/RELEASE_2026-12-18_HOME_COPY.md) changed 
   rendered. No physical phone was connected.
 - The 41 public GET checks passed before and after rollout. They covered
   health, readiness, the curriculum manifest, five routes and public files.
+
+## 2026-12-23 | Live duel on the web
+
+From `frontend/` with Node 24 and installed dependencies:
+
+- `VITE_API_URL='' npm run build` passed with bundle size warnings.
+- `node --test tests/*.test.js` passed 83/83.
+- `node tests/run-gameplay-browser.mjs` passed 7/7 and 10/10.
+- `node tests/auth-offline.mjs` passed 7/7.
+- `node tests/e2e-rust-gameplay.mjs` with `KWIZBOX_RUST_BINARY` set to the
+  server extracted from the Fly image passed 5/5 on temporary SQLite.
+  The initial run stalled after 30 localhost answer checks. The repeat
+  observed HTTP 429 on the guest's seventh answer and retried through
+  the UI after the window reset. Both players completed the same 12
+  question IDs and received official scores of 120 and 60. The host saw
+  the guest in the lobby and saw progress and the finish after navigation.
+  The guest entered through Home after an offline and online transition.
+  The host entered through Play and the quiz picker.
+- Two temporary WebSocket clients, including the Android test transport,
+  exchanged progress and finish events on the live relay. No live score
+  submission or account creation was needed.
+
+## 2026-12-24 | Web duel results
+
+- From frontend, `VITE_API_URL='' npm run build` succeeded with chunk size
+  warnings. `node --test tests/*.test.js` passed 83/83.
+- `node tests/run-gameplay-browser.mjs` passed 7/7 and 10/10. A transient
+  comparison error followed by a retry showed two first places on a tie
+  and only one quiz submission. The test fixture holds the error until
+  retry so development-mode effect remounts cannot consume the failure.
+- `node tests/e2e-rust-gameplay.mjs` against the running release's Rust
+  binary on disposable SQLite passed 5/5. The test covered the empty
+  lobby, guest waiting for the host, automatic refresh, 120 vs 60, the
+  correct viewer on both screens, layout at 320 px, reload and lookup
+  by code after completion. No live scores or accounts were created.
+- The packaged Android assets rendered the board in a local Chromium
+  fixture at viewport widths of 320, 360, 412 and 768 pixels. The mocked
+  Capacitor bridge received two reads of the correct room on initial
+  render and manual refresh. The updated layout puts standings immediately
+  below the result and keeps the personal stats in three labelled columns.
+
+## 24 December 2026 · Reviewed practice topics
+
+The practice index validator passed. Local python3 -m unittest discover -s scripts/tests -q passed all 47 tests and node --test frontend/tests/quizRules.test.js passed four. A SQLite rehearsal verified the original question data remained unchanged for duels, active-row safeguards, rollback and per-path filters. Hosted CI and production verification are separate. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
