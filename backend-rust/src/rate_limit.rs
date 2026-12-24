@@ -97,6 +97,7 @@ fn limit_for(method: Method, raw_path: &str) -> Option<(&'static str, u64)> {
         (Method::POST, "/auth/login") => "/auth/login",
         (Method::POST, "/auth/guest") => "/auth/guest",
         (Method::POST, "/quiz/challenge/create") => "/quiz/challenge/create",
+        (Method::GET, "/quiz/challenge/subjects") => "/quiz/challenge/subjects",
         (Method::GET, path)
             if path.starts_with("/quiz/challenge/") && path.ends_with("/questions") =>
         {
@@ -160,6 +161,7 @@ fn limit_for(method: Method, raw_path: &str) -> Option<(&'static str, u64)> {
         "/auth/login" => 15,
         "/auth/guest" => 20,
         "/quiz/challenge/create" => 15,
+        "/quiz/challenge/subjects" => 30,
         "/quiz/challenge/{code}/questions" => 15,
         "/quiz/challenge/{code}/submit" => 15,
         "/quiz/challenge/{code}/compare" => 30,
@@ -232,6 +234,7 @@ mod tests {
             (Method::POST, "/auth/login", 15),
             (Method::POST, "/auth/guest", 20),
             (Method::POST, "/quiz/challenge/create", 15),
+            (Method::GET, "/quiz/challenge/subjects", 30),
             (Method::GET, "/quiz/challenge/ABC/questions", 15),
             (Method::POST, "/quiz/challenge/ABC/submit", 15),
             (Method::GET, "/quiz/challenge/ABC/compare", 30),
