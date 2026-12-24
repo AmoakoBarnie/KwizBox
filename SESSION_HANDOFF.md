@@ -8,6 +8,13 @@
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-24 | Class selection
+
+Use classLevels.js when presenting learner classes. The account form,
+duel room, class leaderboard and quiz picker share one list. To verify
+a change, switch between BS9 and SHS 1 on signup, register with SHS 3,
+then sign in again and check the Play mascot and default duel class.
+
 ## 2026-12-24 | Duel results
 
 Open /challenge, select Join challenge and enter a finished room code.

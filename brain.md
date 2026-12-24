@@ -435,6 +435,12 @@ signed-in user ID to row.user_id when identifying the viewer. Questions
 can return 410 after completion while comparison still works. Scores in
 the WebSocket feed are for progress only. Fetch the official rows.
 
+## 2026-12-24 | Class names
+
+Learners see BS4–BS9 and SHS 1–SHS 3. API and curriculum keys remain
+B4–B9 and S1–S3. Use classLabel for display and pass the original code
+to authentication, filtering, offline packs and grading.
+
 ## 24 December 2026 · Reviewed practice topics
 
 The reviewed question payload is used for open duel validation. Even a label edit can invalidate it. Practice uses a separate temporary SQL view over the normal withdrawal filter. The original manifest contract also has independent parity tests.

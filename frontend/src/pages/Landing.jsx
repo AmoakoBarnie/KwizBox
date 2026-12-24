@@ -1,13 +1,30 @@
+import { CLASSES, classLabel, isSeniorClass } from '../classLevels.js'
 import LiveDuelButton from '../components/LiveDuelButton.jsx'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
+import './LandingClass.css'
 import HeroStage from '../components/HeroStage.jsx'
 import Mascot from '../components/Mascot.jsx'
 
-const CLASSES = ['B4', 'B5', 'B6', 'B7', 'B8', 'B9']
+function ClassPicker({ value, onChange, avatar }) {
+  return (
+    <div className="signup-class">
+      <label>Your class
+        <select value={value} onChange={event => onChange(event.target.value)}>
+          {CLASSES.map(code => <option key={code} value={code}>{classLabel(code)}</option>)}
+        </select>
+      </label>
+      <div className="signup-preview">
+        <Mascot size={76} state="thinking" classLevel={value} avatar={avatar} />
+        <small aria-live="polite">{isSeniorClass(value) ? 'SHS mascot' : 'Youth mascot'}</small>
+      </div>
+    </div>
+  )
+}
+
 const AGES = Array.from({ length: 95 }, (_, i) => i + 5) // 5..99
 const SEXES = [
   { value: 'male', label: 'Male' },
@@ -29,7 +46,7 @@ export default function Landing() {
   const initialTab = location?.state?.openTab
     || (location.pathname === '/login' ? 'login' : location.pathname === '/signup' ? 'signup' : null)
   const [tab, setTab] = useState(initialTab)
-  const [form, setForm] = useState({ nickname: '', password: '', class_level: 'B4', school_code: '', age: '', gender: '' })
+  const [form, setForm] = useState({ nickname: '', password: '', class_level: '', school_code: '', age: '', gender: '' })
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
   useEffect(() => {
@@ -40,11 +57,14 @@ export default function Landing() {
   // account intent must still display the form instead of the greeting.
   const showAccountForm = !user || (isGuest && (tab === 'signup' || tab === 'login'))
 
+  const selectedClass = form.class_level || user?.class_level || 'B4'
+  const preview = showAccountForm && (tab === 'signup' || tab === 'guest')
+
   function set(k, v) { setForm((f) => ({ ...f, [k]: v })) }
 
   async function doGuest(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: form.class_level, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
+    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function doLogin(e) {
@@ -54,7 +74,7 @@ export default function Landing() {
   }
   async function doSignup(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await register({ nickname: form.nickname, password: form.password, class_level: form.class_level, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
+    try { await register({ nickname: form.nickname, password: form.password, class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
 
@@ -76,7 +96,7 @@ export default function Landing() {
 
     <motion.div className="hero" initial="hidden" animate="show">
       <motion.div className="flag-stripe" variants={fadeUp} custom={0} />
-      <HeroStage user={user} />
+      <HeroStage classLevel={preview ? selectedClass : user?.class_level} />
         <motion.p className="subtitle" variants={fadeUp} custom={3}>
           Master your subjects, challenge your friends and track your progress from Primary 4 to SHS 3.
         </motion.p>
@@ -136,11 +156,7 @@ export default function Landing() {
                   <label>Nickname (optional)
                     <input value={form.nickname} onChange={(e) => set('nickname', e.target.value)} placeholder="Guest" />
                   </label>
-                  <label>Your class
-                    <select value={form.class_level} onChange={(e) => set('class_level', e.target.value)}>
-                      {CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
-                    </select>
-                  </label>
+                  <ClassPicker value={selectedClass} onChange={level => set('class_level', level)} avatar={user?.avatar} />
                   <label>Your age
                     <select value={form.age} onChange={(e) => set('age', e.target.value)}>
                       <option value="">Select age</option>
@@ -193,11 +209,7 @@ export default function Landing() {
                   <label>Password
                     <input type="password" value={form.password} onChange={(e) => set('password', e.target.value)} required minLength={4} />
                   </label>
-                  <label>Your class
-                    <select value={form.class_level} onChange={(e) => set('class_level', e.target.value)}>
-                      {CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
-                    </select>
-                  </label>
+                  <ClassPicker value={selectedClass} onChange={level => set('class_level', level)} avatar={user?.avatar} />
                   <label>Your age
                     <select value={form.age} onChange={(e) => set('age', e.target.value)}>
                       <option value="">Select age</option>

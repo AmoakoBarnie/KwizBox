@@ -1,3 +1,4 @@
+import { CLASSES, classLabel } from '../classLevels.js'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -11,7 +12,6 @@ const fadeUp = {
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.06 * i, duration: 0.4, ease: 'easeOut' } }),
 }
 
-const CLASSES = ['B4', 'B5', 'B6', 'B7', 'B8', 'B9']
 const SUBJECTS = ['Mathematics', 'Science', 'Computing', 'English', 'Social Studies',
   'French', 'Ghanaian Language', 'History', 'Our World and Our People',
   'Creative Arts', 'Physical Education', 'Religious and Moral Education',
@@ -90,7 +90,7 @@ function Duel() {
   const nav = useNavigate()
   const { user, token, isGuest } = useAuth()
   const [mode, setMode] = useState(isGuest ? 'join' : 'create') // 'create' | 'join' | 'play' | 'awaiting'
-  const [classLevel, setClassLevel] = useState('B4')
+  const [classLevel, setClassLevel] = useState(user?.class_level || 'B4')
   const [subject, setSubject] = useState('Science')
   const [code, setCode] = useState('')
   const [loading, setLoading] = useState(false)
@@ -219,7 +219,7 @@ function Duel() {
                   Your class
                   <select value={classLevel} onChange={e => setClassLevel(e.target.value)}
                     disabled={loading || isGuest}>
-                    {CLASSES.map(c => <option key={c} value={c}>Class {c}</option>)}
+                    {CLASSES.map(c => <option key={c} value={c}>{classLabel(c)}</option>)}
                   </select>
                 </label>
                 <label>
@@ -287,7 +287,7 @@ function Duel() {
             <CodeDisplay code={myChallenge.code} />
             <DuelLobby duel={duel} others={others} />
             <div className="challenge-meta">
-              <span>🏫 Class {myChallenge.class_level}</span>
+              <span>🏫 Class {classLabel(myChallenge.class_level)}</span>
               <span>📚 {myChallenge.subject}</span>
               <span>📝 12 questions</span>
               <span>⏰ 24 hours</span>
@@ -309,7 +309,7 @@ function Duel() {
         {questions.length > 0 && mode === 'play' && (
           <motion.div variants={fadeUp} custom={2} initial="hidden" animate="show">
             <p className="hint" style={{ margin: '0 0 8px' }}>
-              You have {questions.length} {myChallenge?.subject} questions for Class {myChallenge?.class_level}.
+              You have {questions.length} {myChallenge?.subject} questions for Class {classLabel(myChallenge?.class_level)}.
               Your friend uses the same code to get the exact same questions.
             </p>
             <DuelLobby duel={duel} others={others} />

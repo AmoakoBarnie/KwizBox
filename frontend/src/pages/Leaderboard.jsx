@@ -1,3 +1,4 @@
+import { CLASSES, classLabel } from '../classLevels.js'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -54,8 +55,8 @@ export default function Leaderboard() {
       </div>
       {scope === 'class' && (
         <div className="grid grid-3 class-pick">
-          {['B4', 'B5', 'B6', 'B7', 'B8', 'B9'].map((c) => (
-            <button key={c} className={classLevel === c ? 'chip selected' : 'chip'} onClick={() => setClassLevel(c)}>{c}</button>
+          {CLASSES.map((c) => (
+            <button key={c} className={classLevel === c ? 'chip selected' : 'chip'} onClick={() => setClassLevel(c)}>{classLabel(c)}</button>
           ))}
         </div>
       )}
@@ -91,7 +92,7 @@ export default function Leaderboard() {
                   initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.04 * i + 0.1, type: 'spring', stiffness: 300, damping: 14 }}>
                   {r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}
                 </motion.span>
-                <span className="name">{r.nickname}{r.class_level ? ` · ${r.class_level}` : ''}</span>
+                <span className="name">{r.nickname}{r.class_level ? ` · ${classLabel(r.class_level)}` : ''}</span>
                 <span className="pts">{r.lifetime_score} pts</span>
                 <span className="acc">{Math.round(r.accuracy * 100)}%</span>
               </motion.li>
