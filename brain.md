@@ -455,3 +455,11 @@ per minute. After two 12-question quizzes the next six checks can exhaust
 the window. Exercise the retry button if a 429 occurs. The rival's socket
 closes on navigation to Summary, so a departure must preserve a received
 finish until the room changes.
+
+## 2026-12-24 | Android 11 mascots
+
+On the Android 11 test image the WebView can reject a Meshopt WASM
+probe even when WebGL is available. Expand GLB buffer views in the
+Android output only and use the standard three.js loader without the
+decoder. Keep the original compressed assets for the web. WebView 83
+also lacks Array.prototype.at, which the walking rig previously used.

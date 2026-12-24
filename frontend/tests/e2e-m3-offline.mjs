@@ -124,10 +124,10 @@ try {
   let page = await context.newPage()
   await page.goto(`${base}/choose-quiz?class_level=B4&subject=Mathematics`)
   if (blockWasm) {
-    await expect.poll(() => page.evaluate(() => window.__m3WasmProbeDenied)).toBe(true)
-    await expect(page.locator('[data-mascot-unavailable=decoder]').first()).toBeVisible()
-    assert.equal(await page.locator('.mascot-3d').count(), 0)
-    check('WASM denial with WebGL available preserves the layout without importing a failing decoder')
+    await expect(page.locator('.mascot-3d[data-anim]').first()).toBeVisible({ timeout: 20000 })
+    assert.equal(await page.locator('[data-mascot-unavailable=decoder]').count(), 0)
+    assert.ok(!await page.evaluate(() => window.__m3WasmProbeDenied))
+    check('Android loads a bundled animated mascot without runtime WASM compilation')
   } else if (allowWebgl) {
     await expect(page.locator('.mascot-3d[data-anim]').first()).toBeVisible({ timeout: 20000 })
     check('default 3D mascot decodes its bundled model and starts an animation under the shipped CSP')

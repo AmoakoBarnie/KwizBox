@@ -324,7 +324,7 @@ function rigArm(sections, torso, arm, forearm, bones) {
   })
   const down = new Vector3(0, -1, 0), upper = new Vector3()
   const inverse = new Quaternion(), turn = new Quaternion(), chord = new Quaternion()
-  const span = elbowHeight - sections.at(-1).y
+  const span = elbowHeight - sections[sections.length - 1].y
   const top = sections[0].y - elbowHeight
   return wave => {
     // Locate the inside of the cuff in forearm space, relative to the elbow.

@@ -1,5 +1,15 @@
 # PROJECT_STATUS.md
 
+## 2026-12-24 — Live duel on Android and web
+
+The [web update](https://github.com/AmoakoBarnie/KwizBox/pull/76) is live.
+The Android release branch carries the same room entry, guest join and
+finish display while retaining its native WebSocket and offline practice.
+The Android bundle expands the four mascot models at build time. Test
+the debug APK on a physical phone before any store release. See the
+[build guide](docs/06-deployment/M3_ANDROID_REBUILD.md) and
+[test results](docs/05-testing/TEST_RESULTS.md).
+
 ## 2026-12-23 — Android debug build
 
 Merged main through 56feaee on feat/m3-android-play-release. The standalone
@@ -10,7 +20,7 @@ Next verify login, scoring, offline restart, live duels and native exports
 on a physical phone. No production deployment or Play submission was made.
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated 2026-12-23.
+> Last updated 2026-12-24.
 
 ## 2026-12-23 | Web live duels
 

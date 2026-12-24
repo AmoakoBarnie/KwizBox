@@ -92,8 +92,8 @@ function renderStep(actor, walk, now) {
 }
 
 export default function Mascot3D({ type, gender, size, state, walk, still, fill = 0.82 }) {
-  // All four models use meshopt. Load only the requested model, without Draco.
-  const model = useGLTF(MODEL_PATHS[type][gender], false, true)
+  // The Android build expands the geometry before it is bundled.
+  const model = useGLTF(MODEL_PATHS[type][gender], false, import.meta.env.MODE !== 'android')
   const walking = Boolean(walk)
   const interactive = walk?.interactive
   const actor = useMemo(() => createActor(model, fill, type, gender, walking, interactive),

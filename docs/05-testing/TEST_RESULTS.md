@@ -1836,3 +1836,26 @@ From `frontend/` with Node 24 and installed dependencies:
 - Two temporary WebSocket clients, including the Android test transport,
   exchanged progress and finish events on the live relay. No live score
   submission or account creation was needed.
+
+## 2026-12-24 | Android release branch after web PR #76
+
+- Built the Android frontend with `npm run android:sync` and verified both
+  the bundled configuration and the assets copied into the native app.
+- `node tests/run-m3-offline-built.mjs` passed 6 checks with software
+  rendering, 8 with `M3_TEST_WEBGL=1` and 7 with `M3_TEST_WASM_BLOCKED=1`.
+  The blocked case now exercises an animated mascot.
+- Gradle `:app:assembleDebug :app:testDebugUnitTest` succeeded with 35 native
+  tests. `python3 scripts/verify-apk.py --debug` verified the local test
+  build and signer. Package `com.kwizbox.app.debug` has APK SHA-256
+  `5642ef4ad0d821b5a5f1820c8e475a0498860a5a39daf16ffbd38be20c86c0f7`.
+- The web worker test first failed after an Android build because that
+  target deliberately omits sw.js. After `VITE_API_URL='' npm run build`,
+  `node --test tests/*.test.js` passed 112/112, including comparisons of
+  all four GLBs with the original meshes, skin data and clip durations.
+- `node tests/run-gameplay-browser.mjs` passed 7 audit, 10 UI and 6 offline
+  cases. `node tests/auth-offline.mjs` passed 7/7.
+- `node tests/e2e-rust-gameplay.mjs` passed 5/5 using the production Rust
+  executable with disposable SQLite. The two browser sessions saw the
+  same 12 question IDs and official scores of 120 and 60.
+- Physical device testing of the share sheet, file picker and interaction
+  with another player is still outstanding.

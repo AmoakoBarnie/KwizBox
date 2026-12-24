@@ -25,3 +25,13 @@ machine and can interrupt duel connections. Verify machine health, the
 homepage and /challenge against the build, the worker and the live relay.
 If rollback is needed, first check for later releases, switch back to the
 previous image and repeat the checks. No database restore is needed.
+
+## Verification on 24 December
+
+PR #76 merged at `1f41560`. All 11 checks passed. Fly confirmed the
+23 December snapshot at 16:06:06 UTC. The running image matched the
+prepared digest, the machine health check passed, and the other
+configuration fields and encrypted volume matched the earlier inspection.
+Public HTML, JavaScript, CSS and the service worker matched the build.
+The guest and login routes opened in Chromium. Two live clients exchanged
+progress, finish and departure events without writing account scores.

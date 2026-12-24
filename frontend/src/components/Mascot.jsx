@@ -6,7 +6,7 @@ import { supportsModelDecoder } from '../webglSupport.js'
 // Meshopt initializes WebAssembly on import. Reserve the layout on older
 // WebViews that disallow decoding, before loading the renderer itself.
 const Mascot3D = lazy(async () => {
-  if (await supportsModelDecoder()) return import('./Mascot3D.jsx')
+  if (import.meta.env.MODE === 'android' || await supportsModelDecoder()) return import('./Mascot3D.jsx')
   return { default: ({ size }) => (
     <div aria-hidden="true" data-mascot-unavailable="decoder" style={{ width: size, height: size }} />
   ) }

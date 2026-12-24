@@ -174,10 +174,11 @@ sync command after every web change; a successful web-only build is not an APK
 rebuild.
 
 The Android HTML has its own CSP, no remote font dependency, and only the
-approved API origin for remote images/network access. Its `wasm-unsafe-eval`
-permission permits the bundled Meshopt decoder without enabling string-based
-`unsafe-eval` or remote scripts. The decoder is capability-tested before its
-lazy import; blocked or unsupported WebAssembly selects the existing 2D mascot.
+approved API origin for remote images/network access. During the Android build, Vite expands
+the four Meshopt models in the output directory. The packaged renderer
+loads those GLBs without compiling WebAssembly. The originals in
+`public/` stay compressed for web builds. A software renderer can draw
+the animated geometry on devices without WebGL 2.
 
 ## 4. Authentication and API transport
 
@@ -468,7 +469,7 @@ or weaken backup checks to accommodate an optimized resource filename.
 The `android` job in `.github/workflows/ci.yml` preserves current main's Node 24
 and full-SHA-pinned Actions; its Temurin JDK 17 setup uses `setup-java` 6.3.0.
 It performs the bundled build, all three actual-bundle rendering cases
-(2D fallback, working 3D and denied-WASM fallback), native tests/lint, debug
+(software rendering, WebGL and blocked WebAssembly), native tests/lint, debug
 assembly, APK inspection and the missing-release-input guard. The existing
 `kwizbox-ci-required` aggregate now includes `android` alongside the other
 current runtime/security/image gates. The Android job has no release key or
@@ -783,7 +784,7 @@ physical-device compatibility.
 
 | Test | Actions and required result |
 |---|---|
-| Fresh online launch | Shell and controls render with 3D if available; 2D works if WebGL/WASM is unavailable. No unresolved server URL, remote document navigation, blank screen or mandatory font request. |
+| Fresh online launch | Shell and controls render. Check animated mascots with WebGL, software rendering and WebAssembly disabled. No unresolved server URL, remote document navigation, blank screen or mandatory font request. |
 | API destination | Confirm requests reach the approved Rust origin, never `https://localhost/auth/...` through ordinary WebView fetch and never retired hosting. Do not log passwords/cookies. |
 | Account and guest | Register/login/create guest using disposable accounts, then `/auth/me` returns the same identity. Normal native response bodies contain no user JWT. |
 | Cookie isolation | On the debug build, inspect authorized WebView storage: no native session in `document.cookie`, localStorage, IndexedDB or JS response headers. Do not export another user's private app data. |

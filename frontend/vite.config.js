@@ -47,6 +47,10 @@ export default defineConfig(({ mode }) => {
     // The service worker is deliberately not emitted for Android.
     plugins.push({
       name: 'bundled-android-shell',
+      async writeBundle({ dir }) {
+        const { expandAndroidModels } = await import('./build/expandAndroidModels.js')
+        await expandAndroidModels(dir)
+      },
       generateBundle() {
         this.emitFile({
           type: 'asset',

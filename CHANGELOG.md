@@ -10,6 +10,13 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-24 | Android live duel
+
+- Open Live duel from Home, Play or the quiz picker. The app keeps its native
+  connection and can show a rival's finish after they leave the room.
+- Package 3D mascots with decoded geometry so older Android WebViews can
+  load them without compiling WebAssembly.
+
 ### 2026-12-23 | Live duel
 
 - Create or join a live duel from Home, Play or the quiz picker. Guests

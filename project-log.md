@@ -390,3 +390,10 @@ departure. Reused the existing Rust relay and grading endpoints. Verified
 a signed-in host and guest in two browsers with isolated scores. The owner
 approved publishing the web update after successful tests. See the release
 notes in `docs/06-deployment/RELEASE_2026-12-23_LIVE_DUEL.md`.
+
+## 2026-12-24 | Android and web duel parity
+
+Verified the live website against the approved frontend image. Integrated
+the web duel entry points into the Android release branch, preserving
+native exports and transport. Rebuilt the debug APK with decoded mascot
+geometry for the older WebView. No Play Store submission was made.
