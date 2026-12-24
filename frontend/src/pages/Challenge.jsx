@@ -1,5 +1,5 @@
 import { CLASSES, classLabel } from '../classLevels.js'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
@@ -11,11 +11,6 @@ const fadeUp = {
   hidden: { opacity: 0, y: 16 },
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.06 * i, duration: 0.4, ease: 'easeOut' } }),
 }
-
-const SUBJECTS = ['Mathematics', 'Science', 'Computing', 'English', 'Social Studies',
-  'French', 'Ghanaian Language', 'History', 'Our World and Our People',
-  'Creative Arts', 'Physical Education', 'Religious and Moral Education',
-  'Career Technology', 'Arabic', 'Mixed']
 
 function CodeDisplay({ code }) {
   const [copied, setCopied] = useState(false)
@@ -90,8 +85,13 @@ function Duel() {
   const nav = useNavigate()
   const { user, token, isGuest } = useAuth()
   const [mode, setMode] = useState(isGuest ? 'join' : 'create') // 'create' | 'join' | 'play' | 'awaiting'
-  const [classLevel, setClassLevel] = useState(user?.class_level || 'B4')
-  const [subject, setSubject] = useState('Science')
+  const [classLevel, setClassLevel] = useState(CLASSES.includes(user?.class_level) ? user.class_level : 'B4')
+  const [preferredSubject, setPreferredSubject] = useState('Science')
+  const [availability, setAvailability] = useState({ status: 'loading', classes: {} })
+  const [availabilityRetry, setAvailabilityRetry] = useState(0)
+  const subjects = availability.status === 'ready' ? availability.classes[classLevel] || [] : []
+  const subject = subjects.includes(preferredSubject) ? preferredSubject : subjects[0] || ''
+
   const [code, setCode] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -99,6 +99,30 @@ function Duel() {
   const [questions, setQuestions] = useState([])
   const [showBoard, setShowBoard] = useState(false)
   const boardCode = myChallenge?.code || code.trim()
+  const canCreate = !isGuest && !loading && availability.status === 'ready' && Boolean(subject)
+
+  useEffect(() => {
+    if (isGuest || mode !== 'create') return
+    const controller = new AbortController()
+    setAvailability({ status: 'loading', classes: {} })
+    api.challenge.subjects(controller.signal).then(classes => {
+      if (!classes || typeof classes !== 'object' || Array.isArray(classes)
+          || Object.values(classes).some(list => !Array.isArray(list)
+            || list.some(subject => typeof subject !== 'string'))) {
+        throw new Error('Invalid subject list')
+      }
+      if (!controller.signal.aborted) setAvailability({ status: 'ready', classes })
+    }).catch(() => {
+      if (!controller.signal.aborted) setAvailability({ status: 'error', classes: {} })
+    })
+    return () => controller.abort()
+  }, [isGuest, mode, availabilityRetry])
+
+  function refreshSubjects() {
+    setAvailability({ status: 'loading', classes: {} })
+    setAvailabilityRetry(n => n + 1)
+  }
+
 
   // Live duel room keyed by the challenge code. Connecting here lets the
   // creator see the friend arrive before either starts, and lets the joiner
@@ -112,11 +136,13 @@ function Duel() {
     setCode('')
     setQuestions([])
     setShowBoard(false)
+    if (next === 'create' && mode !== 'create') setAvailability({ status: 'loading', classes: {} })
     setMode(next)
   }
 
   async function createChallenge() {
     if (isGuest) { setError('Sign in to create a challenge'); return }
+    if (!canCreate) return
     setLoading(true); setError('')
     try {
       const res = await api.challenge.create({ class_level: classLevel, subject }, token)
@@ -124,6 +150,7 @@ function Duel() {
       setMode('awaiting')
     } catch (e) {
       setError(e.message || 'Failed to create challenge')
+      if (e.status === 400) refreshSubjects()
     } finally {
       setLoading(false)
     }
@@ -224,14 +251,22 @@ function Duel() {
                 </label>
                 <label>
                   Subject
-                  <select value={subject} onChange={e => setSubject(e.target.value)}
-                    disabled={loading || isGuest}>
-                    {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
+                  <select value={subject} onChange={e => setPreferredSubject(e.target.value)}
+                    disabled={loading || isGuest || !subjects.length}>
+                    {!subjects.length && <option value="">{availability.status === 'loading' ? 'Loading subjects…' : 'No available subjects'}</option>}
+                    {subjects.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </label>
               </div>
             </div>
-            <button className="btn primary" onClick={createChallenge} disabled={loading || isGuest}
+            {!isGuest && availability.status === 'loading' && <p className="hint" role="status">Checking available subjects…</p>}
+            {!isGuest && availability.status === 'error' && (
+              <p className="hint" role="alert">Couldn't load subjects. <button className="link" onClick={refreshSubjects}>Retry</button></p>
+            )}
+            {!isGuest && availability.status === 'ready' && subjects.length === 0 && (
+              <p className="hint" role="status">This class does not have a subject with 12 available questions yet.</p>
+            )}
+            <button className="btn primary" onClick={createChallenge} disabled={!canCreate}
               whileTap={{ scale: 0.97 }}>
               {loading ? 'Creating...' : '🎯 Create challenge'}
             </button>

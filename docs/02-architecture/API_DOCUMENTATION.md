@@ -176,6 +176,7 @@ scheduling and the retry guarantee after any future purge are unspecified.
 | `GET /quiz/progress` | Subject/topic progress and mastery | User |
 | `GET /quiz/leaderboard` | Public individual lifetime or period leaderboard | None |
 | `GET /quiz/leaderboard/schools` | Public school ranking for the current month | None |
+| `GET /quiz/challenge/subjects` | Read class-specific named subjects with 12 or more active learner questions | None |
 | `POST /quiz/challenge/create` | Create a 12-question friend challenge | User |
 | `GET /quiz/challenge/{code}/questions` | Retrieve shared questions; an authenticated request also joins | Optional user |
 | `POST /quiz/challenge/{code}/submit` | Finalize the complete challenge answer set | User |
@@ -185,6 +186,16 @@ Normal quiz routes are also mounted under `/api/quiz`. Friend challenge routes
 are mounted only under `/quiz`. Offline answer keys are the deliberate exception
 to the public online-pack key restriction; see
 [the offline-practice decision](../adr/0003-offline-practice-answer-keys.md).
+
+### Friend challenge availability
+
+`GET /quiz/challenge/subjects` returns a JSON object keyed by stored class code
+with alphabetically ordered subject arrays, e.g. `{"S1":["ICT","Physics"]}`.
+Missing class keys mean no qualifying named subjects. Rust uses the same
+active reviewed learner view and 12-question threshold as the create route;
+Mixed is excluded from this menu because it is not a wildcard for duels.
+Creation still validates availability at the time of the request. This read
+does not create rooms, attempts or scores.
 
 ### Friend challenge submission
 

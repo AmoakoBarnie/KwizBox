@@ -87,6 +87,7 @@ export const api = {
   changePassword: (data, token) => request('PUT', '/auth/me/password', data, token),
   deleteAccount: (data, token) => request('DELETE', '/auth/me', data, token),
   challenge: {
+    subjects: (signal) => request('GET', '/quiz/challenge/subjects', undefined, undefined, { signal }),
     create: (data, token) => request('POST', '/quiz/challenge/create', data, token),
     // NOTE: there is no /quiz/challenge/{code}/join endpoint — joining simply
     // means fetching the challenge's deterministic question pack:

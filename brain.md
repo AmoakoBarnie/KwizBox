@@ -447,3 +447,7 @@ The reviewed question payload is used for open duel validation. Even a label edi
 
 ## 2026-12-24 | Daily taxonomy compatibility
 The practice map must never implicitly reselect a Daily scope. Client and server explicitly opt into practice-only taxonomy; default and Daily read learner_questions. Verify frozen snapshots and next-day gates separately.
+
+## 2026-12-24 — class-aware Live Duel availability
+
+The old subject menu omitted 26 ready class/subject combinations and defaulted to empty Science for SHS. Count exact active learner rows, not raw questions or practice taxonomy, and use the existing 12-question minimum. Treat availability failures differently from empty classes; do not create rooms simply to discover readiness. Stored codes, score and question-bank paths stay unchanged.
