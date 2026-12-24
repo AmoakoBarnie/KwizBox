@@ -1,3 +1,4 @@
+import { classLabel } from '../classLevels.js'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
@@ -179,7 +180,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
             <div className="share-player-avatar">{initials}</div>
             <div className="share-player-info">
               <div className="share-player-name">{user && user.nickname ? user.nickname : "Anonymous"}</div>
-              <div className="share-player-meta">{cfg && cfg.class_level ? cfg.class_level : ""} {cfg && cfg.subject ? cfg.subject : ""} · {dateStr}</div>
+              <div className="share-player-meta">{classLabel(cfg?.class_level)} {cfg && cfg.subject ? cfg.subject : ""} · {dateStr}</div>
             </div>
           </div>
 

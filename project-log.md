@@ -391,3 +391,9 @@ notes in `docs/06-deployment/RELEASE_2026-12-23_LIVE_DUEL.md`.
 Fixed the missing room rankings after play. Confirmed both players see
 the same winner, including when the guest finishes first. Added recovery
 by code and checks for ties, transient errors and reloads.
+
+## 2026-12-24 | SHS signup
+
+Added the requested BS4–BS9 and SHS 1–SHS 3 labels, live model preview
+and senior class choices for quiz, duel and leaderboard users. Confirmed
+persistence using a local account. No database migration was necessary.

@@ -68,7 +68,7 @@ async function run(name, fn) {
 async function selectQuiz(page, daily) {
   await page.getByRole('button', { name: 'Pick quiz details', exact: false }).click()
   await page.locator('.section-row-btn').nth(0).click()
-  await page.getByRole('button', { name: 'B4', exact: true }).click()
+  await page.getByRole('button', { name: 'BS4', exact: true }).click()
   await page.locator('.section-row-btn').nth(1).click()
   await page.getByRole('button', { name: 'Mathematics', exact: true }).click()
   await expect(page.locator('.start-btn')).toBeEnabled()
@@ -242,7 +242,7 @@ try {
       await f.page.goto(`${base}/choose-quiz?class_level=B4&subject=Mathematics&topic=Numbers&sub_topic=Fractions`)
       await expect(f.page.locator('.start-btn')).toBeEnabled()
       const selection = await f.page.locator('.section-row-value').allTextContents()
-      assert.deepEqual(selection.map(s => s.replace(/[▴▾]/g, '').trim()), ['B4', 'Mathematics', 'Numbers', 'Fractions'])
+      assert.deepEqual(selection.map(s => s.replace(/[▴▾]/g, '').trim()), ['BS4', 'Mathematics', 'Numbers', 'Fractions'])
       assertClean(f)
     } finally { await f.context.close() }
   })

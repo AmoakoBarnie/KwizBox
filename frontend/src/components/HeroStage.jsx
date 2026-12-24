@@ -24,12 +24,12 @@ function TitleLetter({ ch, index, hopSignal }) {
   )
 }
 
-export default function HeroStage({ user }) {
+export default function HeroStage({ classLevel }) {
   const [hop, setHop] = useState(-1)
   const clock = useRef({ time: 0.35 })
   const still = useStillMascots()
   const track = useRef(null)
-  const interaction = useMemo(() => still ? null : createHeroMotion(), [still, user?.class_level])
+  const interaction = useMemo(() => still ? null : createHeroMotion(), [still, classLevel])
   function follow(event) {
     if (!interaction || !event.isPrimary) return
     const box = track.current.getBoundingClientRect()
@@ -45,9 +45,9 @@ export default function HeroStage({ user }) {
       </h1>
       <div ref={track} className="mascot-track">
         <WalkingMascot lane={-1} clock={clock} interaction={interaction} size={SIZE} fill={0.88}
-          gender="male" classLevel={user?.class_level} onPass={setHop} />
+          gender="male" classLevel={classLevel} onPass={setHop} />
         <WalkingMascot lane={1} clock={clock} interaction={interaction} size={SIZE} fill={0.88}
-          gender="female" classLevel={user?.class_level} onPass={setHop} />
+          gender="female" classLevel={classLevel} onPass={setHop} />
       </div>
     </div>
   )

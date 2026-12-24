@@ -1828,3 +1828,14 @@ From `frontend/` with Node 24 and installed dependencies:
   Capacitor bridge received two reads of the correct room on initial
   render and manual refresh. The updated layout puts standings immediately
   below the result and keeps the personal stats in three labelled columns.
+
+## 2026-12-24 | School levels and registration
+
+- `VITE_API_URL='' npm run build` succeeded with bundle-size warnings,
+  and `node --test tests/*.test.js` passed 84/84 in frontend.
+- Ran the registration scenario from `tests/e2e-rust-gameplay.mjs` on
+  its own using the production Rust binary with disposable SQLite.
+  Verified all nine labels, youth and senior canvases in the form and
+  homepage, SHS 3 registration saved as S3, the profile label, logout,
+  login, senior Play mascot and S3 as the default duel class. The test
+  resolves the picker by its accessible combobox name.
