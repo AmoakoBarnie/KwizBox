@@ -42,7 +42,7 @@ async function fixture() {
     return route.continue()
   })
   await context.route('**/auth/me', route => route.fulfill({ status: 401, json: { detail: 'Not authenticated' } }))
-  await context.route('**/curriculum/topics', route => route.fulfill({ json: curriculum }))
+  await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({ json: curriculum }))
   const page = await context.newPage()
   page.setDefaultTimeout(10000)
   const errors = []
@@ -72,7 +72,10 @@ async function selectQuiz(page, daily) {
   await page.locator('.section-row-btn').nth(1).click()
   await page.getByRole('button', { name: 'Mathematics', exact: true }).click()
   await expect(page.locator('.start-btn')).toBeEnabled()
-  if (daily) await page.getByRole('button', { name: 'Daily challenge', exact: false }).click()
+  if (daily) {
+    await page.getByRole('button', { name: 'Daily challenge', exact: false }).click()
+    await expect(page.locator('.start-btn')).toBeEnabled()
+  }
   await page.locator('.start-btn').click()
   await expect(page.locator('.qcount')).toHaveText('1/2')
 }
@@ -220,11 +223,13 @@ try {
     await run('daily pack ignores populated free-play exclusions in the same SPA session', async () => {
       await page.getByRole('button', { name: 'Play Again', exact: false }).first().click()
       await selectQuiz(page, false)
+      assert.equal(packs.at(-1).body.practice_catalogue, true)
       assert.deepEqual(packs.at(-1).body.exclude_ids, [1, 2], 'Free-play history is populated')
       await page.getByRole('button', { name: '‹', exact: true }).click()
       await selectQuiz(page, true)
       const daily = packs.at(-1)
       assert.equal(daily.body.daily, true)
+      assert.equal(daily.body.practice_catalogue, false)
       assert.equal(Object.hasOwn(daily.body, 'exclude_ids'), false,
         'Daily requests must not include device/session history')
       await advance(page, 5000)
@@ -243,6 +248,31 @@ try {
       await expect(f.page.locator('.start-btn')).toBeEnabled()
       const selection = await f.page.locator('.section-row-value').allTextContents()
       assert.deepEqual(selection.map(s => s.replace(/[▴▾]/g, '').trim()), ['BS4', 'Mathematics', 'Numbers', 'Fractions'])
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
+  await run('Daily saved filters use the legacy topic menu; explicit unknown scope cannot widen', async () => {
+    const f = await fixture()
+    try {
+      const modes = []
+      await f.context.route(/\/curriculum\/topics(?:\?.*)?$/, route => {
+        const canonical = new URL(route.request().url()).searchParams.get('practice_catalogue') === 'true'
+        modes.push(canonical)
+        return route.fulfill({ json: { Science: { B7: canonical
+          ? { Systems: ['Human Body Systems'] }
+          : { 'THE HUMAN BODY SYSTEM': ['Organs'], 'The Human Body System': ['General'] } } } })
+      })
+      await f.page.goto(`${base}/choose-quiz?class_level=B7&subject=Science&topic=THE%20HUMAN%20BODY%20SYSTEM&daily=true`)
+      await expect(f.page.locator('.start-btn')).toBeEnabled()
+      assert.equal(modes.at(-1), false)
+      await expect(f.page.locator('.section-row-value').nth(2)).toContainText('THE HUMAN BODY SYSTEM')
+      await f.page.getByRole('button', { name: 'Free play', exact: false }).click()
+      await expect(f.page.locator('.start-btn')).toBeEnabled()
+      assert.equal(modes.at(-1), true)
+      await f.page.goto(`${base}/choose-quiz?class_level=B7&subject=Science&topic=Missing&daily=true`)
+      await expect(f.page.getByRole('alert')).toContainText('saved topic is unavailable')
+      await expect(f.page.locator('.start-btn')).toBeDisabled()
       assertClean(f)
     } finally { await f.context.close() }
   })

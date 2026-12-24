@@ -643,3 +643,7 @@ regression: engagement 18/18, routes 13/13, register 15/15, pytest 4/4, build OK
 ## 24 December 2026 · Reviewed practice topics
 
 Practice now offers all topics and subtopics by default. Reviewed items are grouped by curriculum strand. Two editorial batches add 24 questions to the catalogue. Availability requires the reviewed source rows.
+
+### 2026-12-24 · Pending correction
+- Preserve original Daily competition filters and legacy clients; opt-in canonical topics for free and offline practice.
+- Replace off-skill Basic 6 PE, correct SHS1 Core Maths topic, clarify two Basic 8 English prompts.

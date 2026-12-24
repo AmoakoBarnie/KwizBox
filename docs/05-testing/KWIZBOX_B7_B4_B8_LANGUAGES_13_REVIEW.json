@@ -3,7 +3,7 @@
   "base": "6ff50172e689dd4b7b8e24d8ab987c3ca4d3ec10",
   "source_total": 13,
   "proposed": 13,
-  "daily_start_utc": 20261224,
+  "daily_start_utc": 20261226,
   "status": "Draft only. Duplicate check pending. No production import or deployment.",
   "review": "All 13 answer texts match the submitted worksheet. Each final key was independently solved. Each cited indicator was found on the stated one-based PDF page. No teacher approval or formal endorsement is claimed.",
   "coverage": [
@@ -280,7 +280,7 @@
       "ref": "E8-01",
       "id": -1100409,
       "draft_id": -1223010,
-      "status": "unchanged",
+      "status": "wording corrected on independent review",
       "class_level": "B8",
       "subject": "English",
       "strand": "Reading",
@@ -296,7 +296,7 @@
       "second_solve": "Tracing the named entry gives the inclusive range 41–43. No choice using 12 or 28 follows the cross-reference.",
       "comparison_id": -1100197,
       "overlap_review": "Navigate linked index entries. The earlier item names a picture caption.",
-      "payload_sha256": "5486013ae4aa940a7a060e87f724516199a6f387421cac92603035caecf31cba"
+      "payload_sha256": "477febd21ec8c1b2e55e5e258bfe7845adc141408d77964c13f3fd4f353998e9"
     },
     {
       "ref": "E8-02",
@@ -347,7 +347,7 @@
       "ref": "E8-04",
       "id": -1100412,
       "draft_id": -1223013,
-      "status": "unchanged",
+      "status": "wording corrected on independent review",
       "class_level": "B8",
       "subject": "English",
       "strand": "Literature",
@@ -359,11 +359,11 @@
       "difficulty": "Hard",
       "rationale": "Compare two speeches, track who hears each one and distinguish the stated excuse from the private motive.",
       "key": "C",
-      "answer": "Ama can sing but wants Kojo to have a chance.",
+      "answer": "Ama’s voice is fine; she wants Kojo to have a turn.",
       "second_solve": "The first two facts are available to Kojo. The fourth accepts the excuse as true. The monologue alone establishes Ama’s real reason.",
       "comparison_id": 36945798,
       "overlap_review": "Compare information available to different listeners. The earlier item identifies a dialogue by its form.",
-      "payload_sha256": "ca33ae26b683ad51345ccb3f9d1b38f025b4ff49075dfa05ca02316fdcee0dff"
+      "payload_sha256": "5ae0b5694e6e91104ec7fbd009f096bfd5cfbd5a185142d13faa2f190564d452"
     }
   ],
   "validation": {
@@ -374,5 +374,6 @@
     "independent_keys": "BCACB BADC BAAC",
     "sqlite": "In memory, 2,777 simulated active rows became 2,790. All original rows and counters were preserved, SQL replay added zero, withdrawal was respected and rollback restored the original set. Integrity and foreign key checks passed.",
     "daily": "All 4,319 nonempty simulated class, subject or Mixed, topic and difficulty pools kept their 23 December UTC ordering. The 13 additions were eligible on 24 December."
-  }
+  },
+  "date_note": "Provisional future UTC date; recheck immediately before actual installation. Only genuinely absent rows may be re-dated."
 }

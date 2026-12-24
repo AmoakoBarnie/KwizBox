@@ -401,3 +401,5 @@ persistence using a local account. No database migration was necessary.
 ## 24 December 2026 · Reviewed practice topics
 
 Reviewed the Basic 5 language branch and a separate set of 12 questions for five thin pools. Corrected 35 placements on a second pass and retained the eight held drafts. Replayed the archive in memory. These local results do not establish production counts. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
+
+2026-12-24: Owner chose fix and vet first for the merged 37-question proposal. Local independent correction completed; deployment remains gated on CI and release checks.

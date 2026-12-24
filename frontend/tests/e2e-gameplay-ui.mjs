@@ -97,7 +97,7 @@ async function fixture(options = {}) {
     }
     return json({ detail: `Unmocked auth endpoint ${path}` }, 501)
   })
-  await context.route('**/curriculum/topics', route => route.fulfill({ json: {
+  await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({ json: {
     Mathematics: { B4: { Numbers: ['Addition'] } },
   } }))
   await context.route('**/quiz/leaderboard**', route => route.fulfill({ json: [] }))

@@ -860,3 +860,6 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
 ## 24 December 2026 · Reviewed practice topics
 
 Base includes the duel leaderboard from #77. Keep duel data and the detailed manifest unchanged. Confirm status of the #75 language items and both 12-item additions before any installation. Verify the date gate and existing inventory. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
+
+## 24 December 2026 · Independent correction
+Stephen selected fix and vet first. See docs/05-testing/PRACTICE_TOPICS_20261224.md. All 37 keys and exact official indicators rechecked, one PE replaced, one math mapping corrected, two English wordings edited. Do not deploy stale date gate, verify absent rows, exact CI artifact and rollback. Existing old 2,777 payloads are unchanged.
