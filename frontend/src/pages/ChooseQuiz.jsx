@@ -35,7 +35,7 @@ export default function ChooseQuiz() {
   const loaded = curriculum?.key === curriculumKey
   const byTopic = loaded ? curriculum.byTopic : {}
   const topics = Object.keys(byTopic).sort()
-  const subTopics = (byTopic[topic] || []).slice().sort()
+  const subTopics = Array.isArray(byTopic[topic]) ? byTopic[topic].slice().sort() : []
   const loadingTopics = Boolean(cls && subject && !loaded && !curriculumError)
   const [open, setOpen] = useState(null) // 'class' | 'subject' | 'topic' | 'subtopic'
   const [offlinePack, setOfflinePack] = useState(null)
@@ -101,7 +101,8 @@ export default function ChooseQuiz() {
     nav(`/quiz?${p.toString()}`)
   }
 
-  const ready = Boolean(cls && subject && loaded)
+  const empty = loaded && subject !== 'Mixed' && topics.length === 0
+  const ready = Boolean(cls && subject && loaded && !empty)
 
   function offlineConfig() {
     const config = { class_level: cls, subject }
@@ -249,7 +250,7 @@ export default function ChooseQuiz() {
               <button
                 key={t}
                 className={`inline-chip${topic === t ? ' selected' : ''}`}
-                onClick={() => { if (t !== topic) { setTopic(t); setSubTopic((byTopic[t] || []).slice().sort()[0] || '') } setOpen(null) }}
+                onClick={() => { if (t !== topic) { setTopic(t); setSubTopic('') } setOpen(null) }}
                 style={{ width: '100%', textAlign: 'left' }}
               >
                 {t}
@@ -361,7 +362,7 @@ export default function ChooseQuiz() {
               <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Topic</span>
             </div>
             <div className="section-row-value">
-              <span className={topic ? '' : 'placeholder'}>{topic || (!ready ? '— pick class & subject —' : '— pick —')}</span>
+              <span className={topic ? '' : 'placeholder'}>{topic || (!ready ? '— pick class & subject —' : 'All topics')}</span>
               <span className="section-arrow">{open === 'topic' ? '▴' : '▾'}</span>
             </div>
           </button>
@@ -379,7 +380,7 @@ export default function ChooseQuiz() {
                 <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Sub-topic</span>
               </div>
               <div className="section-row-value">
-                <span className={subTopic ? '' : 'placeholder'}>{subTopic || '— pick —'}</span>
+                <span className={subTopic ? '' : 'placeholder'}>{subTopic || 'All sub-topics'}</span>
                 <span className="section-arrow">{open === 'subtopic' ? '▴' : '▾'}</span>
               </div>
             </button>
@@ -450,7 +451,7 @@ export default function ChooseQuiz() {
           <motion.button className={`daily-chip${!daily ? ' active' : ''}`} onClick={() => setDaily(false)} whileTap={{ scale: 0.97 }} variants={item}>🎯 Free play</motion.button>
           <motion.button className={`daily-chip${daily ? ' active' : ''}`} onClick={() => setDaily(true)} whileTap={{ scale: 0.97 }} variants={item}>☀️ Daily challenge</motion.button>
         </div>
-        {daily && <motion.p className="daily-hint" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>Same 12 questions for everyone today. Pick your best streak!</motion.p>}
+        {daily && <motion.p className="daily-hint" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>Up to 12 questions for today’s selection.</motion.p>}
       </motion.div>
 
       {/* Start button */}
@@ -471,8 +472,9 @@ export default function ChooseQuiz() {
         {!online
           ? 'You are offline — use a saved pack above.'
           : !ready
-            ? (cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
-            : `${classLabel(cls)} · ${subject}${topic ? ` · ${topic}` : ''} — 12 questions`}
+            ? (empty ? 'No questions yet for this class and subject. Choose another subject.'
+              : cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
+            : `${classLabel(cls)} · ${subject}${topic ? ` · ${topic}` : ''} — up to 12 questions`}
       </p>
     </div>
   )

@@ -290,3 +290,7 @@ shared comparison view now handles the results screen, lobby and code lookup.
 The signup, guest, duel and class leaderboard pickers each listed only
 six basic classes. They now share the nine levels already supported by
 the server. The account form also shows the selected stage's 3D model.
+
+## 24 December 2026 · Reviewed practice topics
+
+The previous selector narrowed both topic and subtopic to the first alphabetical option. Several one-question labels described individual prompts. The practice view now groups related questions, keeps valid deep links and starts broad. Existing offline packs can retain earlier labels.

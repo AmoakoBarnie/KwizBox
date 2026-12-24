@@ -856,3 +856,7 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
 - `docs/01-project-planning/ROADMAP.md` — milestone plan (M1/M2 now
   rejected; M3–M5 active).
 - `scripts/import_pr2_180.py` — the import tool (idempotent; safe to re-run).
+
+## 24 December 2026 · Reviewed practice topics
+
+Base includes the duel leaderboard from #77. Keep duel data and the detailed manifest unchanged. Confirm status of the #75 language items and both 12-item additions before any installation. Verify the date gate and existing inventory. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.

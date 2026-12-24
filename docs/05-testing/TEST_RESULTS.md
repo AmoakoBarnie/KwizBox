@@ -1839,3 +1839,7 @@ From `frontend/` with Node 24 and installed dependencies:
   homepage, SHS 3 registration saved as S3, the profile label, logout,
   login, senior Play mascot and S3 as the default duel class. The test
   resolves the picker by its accessible combobox name.
+
+## 24 December 2026 · Reviewed practice topics
+
+The practice index validator passed. Local python3 -m unittest discover -s scripts/tests -q passed all 47 tests and node --test frontend/tests/quizRules.test.js passed four. A SQLite rehearsal verified the original question data remained unchanged for duels, active-row safeguards, rollback and per-path filters. Hosted CI and production verification are separate. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.

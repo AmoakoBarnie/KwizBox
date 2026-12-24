@@ -397,3 +397,7 @@ by code and checks for ties, transient errors and reloads.
 Added the requested BS4–BS9 and SHS 1–SHS 3 labels, live model preview
 and senior class choices for quiz, duel and leaderboard users. Confirmed
 persistence using a local account. No database migration was necessary.
+
+## 24 December 2026 · Reviewed practice topics
+
+Reviewed the Basic 5 language branch and a separate set of 12 questions for five thin pools. Corrected 35 placements on a second pass and retained the eight held drafts. Replayed the archive in memory. These local results do not establish production counts. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.

@@ -829,3 +829,7 @@ Working bank `backend/trivia.db` corrected and re-verified:
 4. Owner approves M4: Play Store submission — $25 developer account, identity
    verification, app listing + APK upload.
 5. Owner approves M5: post-launch stabilization & feature work.
+
+## 24 December 2026 · Reviewed practice topics
+
+The combined catalogue has 2,814 items across 72 populated class and subject pairs. All 72 have at least 12 items before filtering. Production inventory and installation must be verified separately. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.

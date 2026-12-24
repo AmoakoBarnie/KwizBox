@@ -639,3 +639,7 @@ regression: engagement 18/18, routes 13/13, register 15/15, pytest 4/4, build OK
 - **Commit SHAs:** every SHA quoted in pre-2026-11-10-purge documents refers
   to the pre-rewrite history; the old→new map is kept locally
   (`.git/filter-repo/commit-map`) and in the off-repo safety bundle.
+
+## 24 December 2026 · Reviewed practice topics
+
+Practice now offers all topics and subtopics by default. Reviewed items are grouped by curriculum strand. Two editorial batches add 24 questions to the catalogue. Availability requires the reviewed source rows.

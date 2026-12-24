@@ -21,10 +21,10 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 18)
-        self.assertEqual(len(QUESTIONS), 2790)
+        self.assertEqual(len(QUESTIONS), 2814)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 72)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
-        self.assertEqual({key: count for key, count in pairs.items() if count < 12}, {('B5', 'English'): 6, ('B5', 'French'): 7, ('B5', 'Physical Education'): 9, ('B6', 'Physical Education'): 10, ('B7', 'English'): 10, ('B9', 'English'): 9, ('S3', 'Computing'): 10})
+        self.assertEqual({key: count for key, count in pairs.items() if count < 12}, {})
         for grade in CLASSES:
             for subject in ["Mathematics", "Computing", "Science"] if grade.startswith("B") else ["Mathematics"]:
                 self.assertGreaterEqual(pairs[grade, subject], 12)
@@ -220,7 +220,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         )
 
     def test_approved_authored_batches_and_daily_dates(self):
-        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review', '2026-12-22-b4-history-pe-reviewed', '2026-12-23-b7-b4-b8-languages-reviewed')]
+        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review', '2026-12-22-b4-history-pe-reviewed', '2026-12-23-b7-b4-b8-languages-reviewed', '2026-12-23-five-pools-reviewed', '2026-12-20-b5-english-french-review')]
         self.assertEqual(Counter(q["class_level"] for q in authored), {'B4': 5, 'B5': 5, 'B6': 5, 'B7': 5, 'B8': 5, 'B9': 5, 'S1': 7, 'S2': 5, 'S3': 6})
         self.assertEqual(Counter(q["authored_batch"] for q in authored), {'2026-12-17-nine-classes': 27, '2026-12-18-b7-reasoning': 2, '2026-12-18-b9-reasoning': 2, '2026-12-18-computing': 3, '2026-12-18-french': 1, '2026-12-18-maths-skills': 2, '2026-12-18-primary-maths': 3, '2026-12-18-shs1-depth': 3, '2026-12-18-shs1-french': 1, '2026-12-18-shs2-core': 2, '2026-12-18-shs3-core': 2})
         self.assertEqual({q["id"] for q in authored}, set(range(-1000047, -999999)))
@@ -371,3 +371,57 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(db.execute("SELECT count(*) FROM questions").fetchone()[0], 0)
         self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
         self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
+    def test_five_short_pools_release(self):
+        evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_FIVE_POOLS_20261223.json").read_text())
+        batch = "2026-12-23-five-pools-reviewed"
+        added = [q for q in QUESTIONS if q.get("authored_batch") == batch]
+        self.assertEqual([q["id"] for q in added], list(range(-1132301, -1132313, -1)))
+        self.assertEqual(evidence["batch"], batch)
+        self.assertEqual(len(evidence["items"]), len(added))
+        dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
+        self.assertEqual(evidence["daily_start_utc"], 20261225)
+        changes = {(r["class_level"], r["subject"]): r["added"] for r in evidence["coverage"]}
+        self.assertEqual(Counter((q["class_level"], q["subject"]) for q in added), changes)
+        self.assertEqual(len(changes), 5)
+        for q, receipt in zip(added, evidence["items"]):
+            self.assertEqual(q["id"], receipt["id"])
+            self.assertEqual(dates[str(q["id"])], evidence["daily_start_utc"])
+            self.assertEqual("ABCD"[q["answer_index"]], receipt["key"])
+            self.assertEqual(q[OPTIONS[q["answer_index"]]], receipt["solution"])
+            self.assertEqual(q["source_class"], q["class_level"])
+            self.assertEqual(q["source_subject"], q["subject"])
+            self.assertEqual(q["source_question"], q["question"])
+            self.assertEqual(hashlib.sha256(json.dumps(q, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+                             receipt["payload_sha256"])
+
+    def test_basic5_english_french_review(self):
+        batch = "2026-12-20-b5-english-french-review"
+        added = [q for q in QUESTIONS if q.get("authored_batch") == batch]
+        self.assertEqual([q["id"] for q in added], list(range(-1100384, -1100396, -1)))
+        self.assertEqual(Counter((q["class_level"], q["subject"]) for q in added),
+                         {("B5", "English"): 7, ("B5", "French"): 5})
+        dates = json.loads((SRC / "routes/reviewed_daily_start_dates.json").read_text())
+        evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_B5_ENGLISH_FRENCH_20_REVIEW.json").read_text())
+        self.assertEqual(evidence["batch"], batch)
+        self.assertEqual(evidence["daily_start_utc"], 20261225)
+        self.assertEqual(evidence["proposed"], len(added))
+        self.assertEqual([r["ref"] for r in evidence["held"]],
+                         ["EN01", "EN02", "EN03", "FR01", "FR03", "FR04", "FR05", "FR10"])
+        refs = [row["ref"] for row in evidence["items"] + evidence["held"]]
+        self.assertEqual(len(refs), evidence["source_total"])
+        self.assertCountEqual(refs, [f"{lang}{n:02}" for lang in ("EN", "FR") for n in range(1, 11)])
+        checks = {row["id"]: row for row in evidence["items"]}
+        self.assertEqual(set(checks), {q["id"] for q in added})
+        for q in added:
+            row = checks[q["id"]]
+            self.assertEqual(dates[str(q["id"])], evidence["daily_start_utc"])
+            self.assertEqual(row["key"], "ABCD"[q["answer_index"]])
+            self.assertEqual(row["answer"], q[OPTIONS[q["answer_index"]]])
+            for field in ("class_level", "subject", "strand", "topic", "sub_topic", "difficulty"):
+                self.assertEqual(row[field], q[field])
+            self.assertTrue(row["indicator"].startswith("B5."))
+            self.assertTrue(row["source"].endswith(f'#page={row["pdf_page"]}'))
+            self.assertEqual(q["question"], q["source_question"])
+            payload = json.dumps(q, ensure_ascii=False, sort_keys=True).encode()
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), row["payload_sha256"])
