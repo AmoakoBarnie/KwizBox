@@ -1,0 +1,35 @@
+.duel-board {
+  margin: 16px 0;
+  padding: 14px;
+  text-align: left;
+  background: var(--glass);
+  border: 1px solid #00b36b88;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.duel-board-heading, .duel-board-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.duel-board-heading h3 { font: 800 17px var(--font-display); margin: 0; }
+.duel-board-heading > span { font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+.duel-verdict { display: block; margin: 10px 0; font-size: 16px; }
+.duel-board ol { list-style: none; padding: 0; margin: 12px 0; }
+.duel-board li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+}
+.duel-board li.duel-self { background: #00c27b20; }
+.duel-rank, .duel-points { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.duel-board small { display: block; font-size: 12px; line-height: 1.5; opacity: .88; }
+.duel-board-footer { margin-top: 10px; }
+.duel-board-footer .btn { width: auto; min-height: 40px; padding: 8px 12px; font-size: 13px; }
+.challenge-screen .board-toggle { margin-top: 10px; }
