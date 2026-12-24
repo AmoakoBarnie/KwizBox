@@ -1873,3 +1873,20 @@ From `frontend/` with Node 24 and installed dependencies:
   lobby, guest waiting for the host, automatic refresh, 120 vs 60, the
   correct viewer on both screens, layout at 320 px, reload and lookup
   by code after completion. No live scores or accounts were created.
+- The packaged Android assets rendered the board in a local Chromium
+  fixture at viewport widths of 320, 360, 412 and 768 pixels. The mocked
+  Capacitor bridge received two reads of the correct room on initial
+  render and manual refresh. The updated layout puts standings immediately
+  below the result and keeps the personal stats in three labelled columns.
+
+## 2026-12-24 | Android duel results build
+
+- Synced Android mode and ran Gradle `:app:assembleDebug :app:testDebugUnitTest`
+  successfully. The new `com.kwizbox.app.debug` APK passed signature and
+  package inspection and installed on the Android 11 emulator as an update.
+  Android reported MainActivity resumed. APK SHA-256
+  `66f3843e4d84b8a5e2a9a4ef77d985c75122f0cd306ee7c412cae6b6a80bae42`.
+- The Android assets passed all 7 blocked-WebAssembly checks. The branch's
+  web build passed 112 unit tests and all 5 Rust/SQLite scenarios, including
+  waiting, both viewer identities and completed room lookup. No production
+  account or score was used.

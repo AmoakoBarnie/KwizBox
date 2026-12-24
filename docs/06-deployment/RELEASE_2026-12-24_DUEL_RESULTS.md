@@ -10,7 +10,7 @@ The 23 December release was verified live with a passing health check
 and public assets matching the build. This update replaces only the
 frontend layer. The Rust binary and data volume stay unchanged.
 
-- Prepared image `registry.fly.io/kwizbox-gh@sha256:7464c6b67cb142b862e5c0dd0f462781dc4df63d4182214b4ce0a92424fcce33`
+- Prepared image `registry.fly.io/kwizbox-gh@sha256:e6e596301cc3f3955acfb7c04710bc685d4825e5c4e3c7c70d87697447db0d34`
 - Previous image `registry.fly.io/kwizbox-gh@sha256:4a6da20febb970fd8d7d1e5f2a5f15f248e8a195e7cf83bbc4c8af28656a9c7b`
 
 Confirm the running digest and snapshot before switching images. Verify
