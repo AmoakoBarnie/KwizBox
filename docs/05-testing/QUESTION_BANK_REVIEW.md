@@ -722,3 +722,7 @@ Ten exact same-skill, same-grade questions over 2310: primary and junior-seconda
 ## Two additional same-year Chemistry math corrections
 
 Two previously fact-checked SHS2 holds qualified: a theoretical pH calculation and a formula-mass concentration example using anonymous textbook values. No practical preparation or procedure. Prior practice payloads and active UTC Daily pools stay unchanged. The new items become eligible 20261218. No raw data or historical guards change.
+
+## 24 December 2026 · Reviewed practice topics
+
+All 24 new keys passed an independent solve and distractor review. No duplicates found in the screened corpus. The total is now 2,814 in the catalogue. The earlier indicator evidence does not cover every historical prompt. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.

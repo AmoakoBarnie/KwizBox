@@ -1936,3 +1936,25 @@ From `frontend/` with Node 24 and installed dependencies:
   client joined the same production room. Progress and finish messages
   passed both ways. The initial check lost the connection. A retry used
   application-level ping messages instead of protocol control frames.
+
+## 24 December 2026 · Reviewed practice topics
+
+The practice index validator passed. Local python3 -m unittest discover -s scripts/tests -q passed all 47 tests and node --test frontend/tests/quizRules.test.js passed four. A SQLite rehearsal verified the original question data remained unchanged for duels, active-row safeguards, rollback and per-path filters. Hosted CI and production verification are separate. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
+
+## 2026-12-24 | Android sync through web main 1608e5b
+
+- `npm test` passed 113/113 and `python3 -m unittest discover -s scripts/tests -q`
+  passed 47/47. The reviewed practice index passed the consistency check.
+- `node tests/e2e-rust-gameplay.mjs` passed 6/6 against a local copy
+  of the production server binary and a temporary database. This covered
+  SHS 3 registration and return login, retry safety, a full two-player
+  duel, final scores and lookup by code.
+- `npm run android:sync` verified the production API origin. With the
+  packaged assets, a fixture bridge and the public curriculum response,
+  Chromium verified all nine labels, the two preview stages, default
+  all-topic practice and selecting an SHS 3 topic and subtopic.
+- `M3_TEST_WASM_BLOCKED=1 node tests/run-m3-offline-built.mjs` passed
+  7/7 including cached images and offline completion.
+- Gradle debug assembly and 35 native unit tests passed. Package and
+  signing certificate match the prior test build. New debug APK SHA-256
+  `7847a6f5831149559f6cdbe989d56e63e0dde6104efd85cbcdc3ee3e6d24d100`.

@@ -12,7 +12,7 @@
 //!   mounted copy of the artifact.
 //! - `GET /curriculum/topics?subject=&class_level=` returns the distinct
 //!   active topic/sub-topic pairs grouped by subject and class level, read
-//!   from the questions table. Only active questions with a non-empty topic
+//!   from the practice view. Only active questions with a non-empty topic
 //!   appear; a topic whose rows all have NULL/empty sub-topics still appears
 //!   with an empty array. Blank query parameters are treated as "no filter",
 //!   matching the Python `if subject:` / `if class_level:` truthiness checks
@@ -128,7 +128,7 @@ async fn topics(
 
     let mut builder: sqlx::QueryBuilder<Sqlite> = sqlx::QueryBuilder::new(
         "SELECT subject, class_level, topic, sub_topic \
-         FROM learner_questions \
+         FROM practice_questions \
          WHERE is_active = 1 AND topic <> ''",
     );
     if let Some(subject) = subject.as_deref() {

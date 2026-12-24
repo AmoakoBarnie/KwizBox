@@ -418,3 +418,14 @@ Published PRs #77 and #78 together on Fly. Confirmed the public site
 served the tested assets and used the same backend and data volume.
 Synced the Android release branch with the final web merge commit.
 The debug APK is unchanged by that merge.
+
+## 24 December 2026 · Reviewed practice topics
+
+Reviewed the Basic 5 language branch and a separate set of 12 questions for five thin pools. Corrected 35 placements on a second pass and retained the eight held drafts. Replayed the archive in memory. These local results do not establish production counts. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
+
+## 24 December 2026 · Android follow-up
+
+Synced the Android release branch with the reviewed practice filters
+from main at `1608e5b`. Verified the current live curriculum response and
+rebuilt the debug APK with the existing test signing identity. No live
+question-bank changes or Play Store publication were made.

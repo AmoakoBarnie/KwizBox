@@ -652,3 +652,7 @@ regression: engagement 18/18, routes 13/13, register 15/15, pytest 4/4, build OK
 - Refreshed saved practice pack compatibility with the reviewed question bank.
 - Added Android file saving for result cards, account downloads and admin CSV
   exports, plus native sharing for result images and text.
+
+## 24 December 2026 · Reviewed practice topics
+
+Practice now offers all topics and subtopics by default. Reviewed items are grouped by curriculum strand. Two editorial batches add 24 questions to the catalogue. Availability requires the reviewed source rows.

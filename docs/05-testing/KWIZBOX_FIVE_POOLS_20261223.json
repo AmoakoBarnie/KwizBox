@@ -1,0 +1,359 @@
+{
+  "base": "56feaee84176ec7473665a464dff5577613a2620",
+  "batch": "2026-12-23-five-pools-reviewed",
+  "status": "Passed editorial content checks. No claim of formal NaCCA approval.",
+  "daily_start_utc": 20261225,
+  "date_note": "Provisional. Check the actual installation date before release. Use a future UTC day.",
+  "main_rows": 2790,
+  "candidate_rows": 2802,
+  "coverage": [
+    {
+      "class_level": "B5",
+      "subject": "Physical Education",
+      "before": 9,
+      "added": 3,
+      "after": 12
+    },
+    {
+      "class_level": "B6",
+      "subject": "Physical Education",
+      "before": 10,
+      "added": 2,
+      "after": 12
+    },
+    {
+      "class_level": "B7",
+      "subject": "English",
+      "before": 10,
+      "added": 2,
+      "after": 12
+    },
+    {
+      "class_level": "B9",
+      "subject": "English",
+      "before": 9,
+      "added": 3,
+      "after": 12
+    },
+    {
+      "class_level": "S3",
+      "subject": "Computing",
+      "before": 10,
+      "added": 2,
+      "after": 12
+    }
+  ],
+  "curricula": {
+    "PE": [
+      "NaCCA · Physical Education, B1–B6",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf"
+    ],
+    "EN": [
+      "NaCCA · English Language, B7–B9",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf"
+    ],
+    "CO": [
+      "NaCCA · Computing, SHS 1–3",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf"
+    ]
+  },
+  "references": {
+    "muscle": [
+      "ACSM · Muscular endurance, p. 4",
+      "https://www.acsm.org/wp-content/uploads/2025/03/GETP12_excerpt.pdf#page=4"
+    ],
+    "ai": [
+      "Geirhos et al. · Shortcut learning, p. 2",
+      "https://arxiv.org/pdf/2004.07780#page=2"
+    ],
+    "link": [
+      "Cambridge · Linking verbs",
+      "https://dictionary.cambridge.org/grammar/british-grammar/linking-verbs"
+    ],
+    "manner": [
+      "British Council · Adverbials of manner",
+      "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/adverbials-manner"
+    ]
+  },
+  "duplicate_review": {
+    "prior_distinct_prompts": 10982,
+    "method": "Exact text and normalised prompts, character and word TF-IDF, then editorial comparison of reasoning and answer targets. The score is the maximum cosine similarity across retrieval variants. It does not determine novelty.",
+    "heads_compared_at_screening": [
+      "0514ee6eb942d5fb36d55cb3dbe3ba2b093999b8",
+      "516e6681094b15c6b1ae1f6f48159bb2b259cdd5",
+      "bc427a620ef21d374680236535031c1c65db0165"
+    ],
+    "scope": "Reviewed and source prompts, historical seeds, drafts, backups, corrections, 34 differing branch catalogues, two open proposals with #75 already on main, 16 December inventory and playable subset, and saved uploads. Current private runtime and unshared drafts are outside scope."
+  },
+  "items": [
+    {
+      "id": -1132301,
+      "ref": "B5-PE-01",
+      "indicator": "B5.1.3.1.2",
+      "curriculum": "PE",
+      "pdf_page": 82,
+      "key": "C",
+      "solution": "Get ready at “Set” and run at “Go”",
+      "distractor_check": "A is earlier still, B depends on another pupil and D waits for a command outside the stated sequence.",
+      "difficulty_basis": "Recall the meaning of one cue in a familiar drill. The quiz checks knowledge of the start, not physical execution.",
+      "concept_review": "−1100207 compares finishing times. −1100208 concerns the position of a turning rope. This checks a sprint command.",
+      "payload_sha256": "55a3b42b2bbfbf530dcd79aeb83a0bc7bec6e473df1ecbf90a8f474978ee0b30",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=82",
+      "supporting_sources": [],
+      "manifest_match": "Sprinting confirmed on the printed NaCCA page. The local extract labels this code as skipping.",
+      "matched_manifest_path": true,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "“Set” tells the runner to get ready. “Go” is the signal to start running.",
+      "max_similarity_to_prior": 0.2818,
+      "max_similarity_within_batch": 0.1973
+    },
+    {
+      "id": -1132302,
+      "ref": "B5-PE-02",
+      "indicator": "B5.4.1.4.2",
+      "curriculum": "PE",
+      "pdf_page": 87,
+      "key": "A",
+      "solution": "Better muscular endurance in her arms",
+      "distractor_check": "Ankle movement, response speed and standing balance do not target the stated loss of repeated arm effort. No diagnosis or training prescription is implied.",
+      "difficulty_basis": "Link a change across repeated efforts to a fitness component.",
+      "concept_review": "−1100363 compares pulse rates. −1100217 concerns leading a receiver. This asks why repeated performance can decline.",
+      "payload_sha256": "8178438a4c36bf248c369ed6f4beb01f7827666dd36ed8d27adfde5de46ce370",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=87",
+      "supporting_sources": [
+        "muscle"
+      ],
+      "manifest_match": "Code occurs under a different subject or level only.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "Muscular endurance helps muscles keep working over many repetitions. Ama needs to maintain the force of her passes as the drill continues.",
+      "max_similarity_to_prior": 0.2909,
+      "max_similarity_within_batch": 0.11
+    },
+    {
+      "id": -1132303,
+      "ref": "B5-PE-03",
+      "indicator": "B5.5.2.5.1",
+      "curriculum": "PE",
+      "pdf_page": 89,
+      "key": "D",
+      "solution": "“Thanks, Kumi. Your calls kept us in order.”",
+      "distractor_check": "A praises the whole race, B makes a request and C credits an unreported performance. D is the only acknowledgement tied to the given contribution.",
+      "difficulty_basis": "Check both the behaviour and its effect in a spoken response.",
+      "concept_review": "−1100320 gives advice for the next throw. This question recognises a helpful action that has already occurred.",
+      "payload_sha256": "c677acfccced9814033eaa7425c941aa7bfb2346d4558ce252f2c459c9573cab",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=89",
+      "supporting_sources": [],
+      "manifest_match": "No exact indicator entry in the manifest.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "“Your calls kept us in order” names Kumi’s action and explains how it helped the team.",
+      "max_similarity_to_prior": 0.1881,
+      "max_similarity_within_batch": 0.1759
+    },
+    {
+      "id": -1132304,
+      "ref": "B6-PE-01",
+      "indicator": "B6.2.2.2.1",
+      "curriculum": "PE",
+      "pdf_page": 97,
+      "key": "B",
+      "solution": "At the start of frame 5",
+      "distractor_check": "The four starts allow four, three, two and one complete frames respectively. “Latest” eliminates the early but feasible start.",
+      "difficulty_basis": "Count backwards from a deadline, excluding the frame when she must be ready. The time is supplied for this replay only.",
+      "concept_review": "−1100370 varies the angle of a paddle. This item tests preparation time before a stroke, with a clearly defined deadline.",
+      "payload_sha256": "29fb6f19cf8f69780124175652fd4cf04c4b22e74b285764962dbda3596006e0",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=97",
+      "supporting_sources": [],
+      "manifest_match": "No exact indicator entry in the manifest.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "Frames 5, 6 and 7 give three full frames of preparation before frame 8 begins. Starting at frame 4 also works but is earlier than necessary.",
+      "max_similarity_to_prior": 0.2,
+      "max_similarity_within_batch": 0.1338
+    },
+    {
+      "id": -1132305,
+      "ref": "B6-PE-02",
+      "indicator": "B6.5.4.5.4",
+      "curriculum": "PE",
+      "pdf_page": 103,
+      "key": "A",
+      "solution": "She met the first duty only.",
+      "distractor_check": "B reverses the two results. C substitutes a team win for individual evidence. D lets one shortfall erase the duty that was met.",
+      "difficulty_basis": "Judge two responsibilities separately while ignoring the match result.",
+      "concept_review": "−1100372 asks a team to agree on a goal. This evaluates a single participant against two duties after play.",
+      "payload_sha256": "7a475477132960fb2baf515636e1f27b9dcc0aea2288e96d2646c659f87e6530",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=103",
+      "supporting_sources": [],
+      "manifest_match": "Same class, subject and indicator in manifest.",
+      "matched_manifest_path": true,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "Everyone played, so Sena met the first duty. Five balls fall short of six. The match result does not change either duty.",
+      "max_similarity_to_prior": 0.2424,
+      "max_similarity_within_batch": 0.1129
+    },
+    {
+      "id": -1132306,
+      "ref": "B7-EN-01",
+      "indicator": "B7.3.3.1.1",
+      "curriculum": "EN",
+      "pdf_page": 58,
+      "key": "B",
+      "solution": "“Which ending would you recommend?”",
+      "distractor_check": "A requests a reading, C asks about the partner’s work and D asks for copying. Only B requests a recommendation.",
+      "difficulty_basis": "Recognise the purpose of a familiar question.",
+      "concept_review": "−1100194 asks for an explanation of a change. Here the speaker needs advice on a choice.",
+      "payload_sha256": "ede39b580280c684171c9d1126533cea23de2f5cf660f7c6e9acec5b26d07f02",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=58",
+      "supporting_sources": [],
+      "manifest_match": "No exact indicator entry in the manifest.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "Asking which ending the partner recommends invites a suggestion about the choice.",
+      "max_similarity_to_prior": 0.3273,
+      "max_similarity_within_batch": 0.11
+    },
+    {
+      "id": -1132307,
+      "ref": "B7-EN-02",
+      "indicator": "B7.3.1.1.3",
+      "curriculum": "EN",
+      "pdf_page": 49,
+      "key": "C",
+      "solution": "smooth, carefully",
+      "distractor_check": "A uses an adverb for a property of the cloth. B uses an adjective for the manner of folding. D makes both errors. C fits both roles.",
+      "difficulty_basis": "Decide whether each word describes a thing or the way an action is performed, then choose both forms.",
+      "concept_review": "−1100360 identifies what an adverb of degree modifies. This contrasts a sensory linking verb with an action verb. PR 75’s −1100410 tests prepositional phrases.",
+      "payload_sha256": "4f7abdd4caf27969fde9cceac2a2ece79763871dce67246722db73b077374619",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=49",
+      "supporting_sources": [
+        "link",
+        "manner"
+      ],
+      "manifest_match": "Code occurs under a different subject or level only.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "“Smooth” describes the cloth after the linking verb “feels”. “Carefully” tells us how the tailor folds it.",
+      "max_similarity_to_prior": 0.3173,
+      "max_similarity_within_batch": 0.2015
+    },
+    {
+      "id": -1132308,
+      "ref": "B9-EN-01",
+      "indicator": "B9.3.2.1.1",
+      "curriculum": "EN",
+      "pdf_page": 122,
+      "key": "D",
+      "solution": "a pupil from Wa",
+      "distractor_check": "A moves runner inside the aside. B leaves Wa outside. C moves crossed inside. D encloses the appositive alone.",
+      "difficulty_basis": "Check the boundaries of the inserted phrase by reconstructing the original sentence.",
+      "concept_review": "−1100365 uses a hyphen to build one modifier. Paired dashes here mark a removable interruption.",
+      "payload_sha256": "006e7c6e4e973b97d084c6c95f23882c74ebd4699af69e2d22f9ac83fdf2d100",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=122",
+      "supporting_sources": [],
+      "manifest_match": "No exact indicator entry in the manifest.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "The full sentence is “The final runner — a pupil from Wa — crossed the line.” The words inside the dashes add information about the runner.",
+      "max_similarity_to_prior": 0.2634,
+      "max_similarity_within_batch": 0.1973
+    },
+    {
+      "id": -1132309,
+      "ref": "B9-EN-02",
+      "indicator": "B9.4.3.1.1",
+      "curriculum": "EN",
+      "pdf_page": 134,
+      "key": "B",
+      "solution": "How many books published after 2020 have over 100 pages?",
+      "distractor_check": "A requires reader opinions, C requires writers’ reasons and D needs loan data. B uses only the two recorded variables.",
+      "difficulty_basis": "Check the scope and type of evidence required by each question. This practises one part of planning a research project.",
+      "concept_review": "−1100376 checks attribution. 36946793 selects a collection method. Here the task is to choose a research question that can be answered from two existing fields.",
+      "payload_sha256": "d3d15b46e307af9922e348b87ce5f708dcac24e6cdb6731aab64a0c002d6952d",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=134",
+      "supporting_sources": [],
+      "manifest_match": "No exact indicator entry in the manifest.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "The club can select books published after 2020, then count those with more than 100 pages. It has no records of opinions, motives or loans.",
+      "max_similarity_to_prior": 0.2519,
+      "max_similarity_within_batch": 0.0811
+    },
+    {
+      "id": -1132310,
+      "ref": "B9-EN-03",
+      "indicator": "B9.5.1.1.3",
+      "curriculum": "EN",
+      "pdf_page": 135,
+      "key": "C",
+      "solution": "Reading the note can no longer explain Efua’s choice.",
+      "distractor_check": "Both versions direct the driver another way and both include a note. B reverses the order in the play. C is limited to the information in that written message.",
+      "difficulty_basis": "Compare two sequences and infer which explanation for the decision is lost.",
+      "concept_review": "−1100367 identifies a flash-forward. This compares two adaptations and tests how moving an event changes the evidence for a motive.",
+      "payload_sha256": "b29bed07fc90721ab495b1e52c02882c34429d75c7af577d7d7290f4dcbb4375",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=135",
+      "supporting_sources": [],
+      "manifest_match": "No exact indicator entry in the manifest.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "In the play, Efua has already directed the driver when she first reads the note. She may have known about the bridge, but reading this note could not have prompted her choice.",
+      "max_similarity_to_prior": 0.2447,
+      "max_similarity_within_batch": 0.1582
+    },
+    {
+      "id": -1132311,
+      "ref": "S3-CO-01",
+      "indicator": "3.2.1.LI.1",
+      "curriculum": "CO",
+      "pdf_page": 93,
+      "key": "C",
+      "solution": "Raise the USB write speed to 60 MB/s",
+      "distractor_check": "A takes 5 + 40 = 45 s. B takes 10 + 30 = 40 s. C takes 10 + 20 = 30 s. D takes 6⅔ + 40 = 46⅔ s. The curriculum exemplar applies storage performance to a problem.",
+      "difficulty_basis": "Model two sequential transfers and identify which bottleneck an upgrade must relieve.",
+      "concept_review": "22331846 checks free space and −1100379 sums concurrent network streams. Here the task is to add sequential read and write times and evaluate one upgrade.",
+      "payload_sha256": "6e22a7ced7a9629ba98c6d695e2f47a660058e923481a88be8b129a7a53b2cc0",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=93",
+      "supporting_sources": [],
+      "manifest_match": "No exact indicator entry in the manifest.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "Reading takes 1,200 ÷ 120 = 10 seconds. Writing at 60 MB/s takes 20 seconds, giving 30 seconds in all. At the original 30 MB/s, writing alone takes 40 seconds.",
+      "max_similarity_to_prior": 0.1952,
+      "max_similarity_within_batch": 0.1582
+    },
+    {
+      "id": -1132312,
+      "ref": "S3-CO-02",
+      "indicator": "3.2.2.LI.1",
+      "curriculum": "CO",
+      "pdf_page": 97,
+      "key": "A",
+      "solution": "Keep each fruit image fixed and change only the cloth colour.",
+      "distractor_check": "B varies the object, C preserves the original pairing while changing lighting, and D changes several factors. Only A isolates colour. No claim is made that the model must fail.",
+      "difficulty_basis": "Apply the idea of a learned visual cue to choose a controlled comparison.",
+      "concept_review": "−1100377 selects rules or learning and historical item 665 names a generalisation problem. Here the task is to isolate a specific image cue.",
+      "payload_sha256": "a16915127fa53153f01799df35a3beb95d32dd2fd1e3a914ea2f2252afa9a31b",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=97",
+      "supporting_sources": [
+        "ai"
+      ],
+      "manifest_match": "No exact indicator entry in the manifest.",
+      "matched_manifest_path": false,
+      "crosscheck": "NaCCA indicator and PDF page checked.",
+      "solution_check": "Comparing predictions for the same fruit image on two cloth colours isolates the background. If the prediction changes, the background influenced that decision.",
+      "max_similarity_to_prior": 0.2322,
+      "max_similarity_within_batch": 0.2015
+    }
+  ],
+  "scope_adjustment": "PR 75 covered three additional pools during review. All 13 draft slots for those pools were removed from this change. Fresh IDs are used throughout.",
+  "review_2026_12_24": {
+    "source_bank_count": 2790,
+    "combined_count": 2814,
+    "new_ids": 12,
+    "other_batch_size": 12,
+    "daily_start_utc": 20261225,
+    "check": "Independently solved and reviewed all keys, explanations and distractors. No duplicate found among the other 10,970 normalized prompts after excluding the original 12 in PR 73. Inspected conceptual neighbours. Rehearsed the archived database. Production row alignment requires a live check.",
+    "scope": "The earlier counts and trial dates describe isolated or historical runs. The practice map determines the current topic grouping. Questions assess knowledge and reasoning. They cannot certify practical performance or official approval."
+  }
+}

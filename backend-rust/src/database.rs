@@ -39,9 +39,23 @@ async fn connect_with_options(
                     sqlx::query(include_str!("learner_questions.sql"))
                         .execute(&mut *conn)
                         .await?;
+                    // Duels keep the exact reviewed payload used to validate open codes.
+                    sqlx::query(include_str!("practice_paths.sql"))
+                        .bind(include_str!("reviewed_curriculum.json"))
+                        .execute(&mut *conn)
+                        .await?;
+                    sqlx::query("CREATE UNIQUE INDEX practice_id ON practice_paths(id)")
+                        .execute(&mut *conn)
+                        .await?;
+                    sqlx::query(include_str!("practice_questions.sql"))
+                        .execute(&mut *conn)
+                        .await?;
                 } else {
                     // Local fixtures and the Python comparison use a synthetic bank.
                     sqlx::query("CREATE TEMP VIEW learner_questions AS SELECT * FROM questions")
+                        .execute(&mut *conn)
+                        .await?;
+                    sqlx::query("CREATE TEMP VIEW practice_questions AS SELECT * FROM questions")
                         .execute(&mut *conn)
                         .await?;
                 }
@@ -119,6 +133,11 @@ mod tests {
                     .fetch_all(&mut **conn)
                     .await?;
             assert_eq!(rows, vec![expected.clone()]);
+            let practice: Vec<(i64, String, i64)> =
+                sqlx::query_as("SELECT id, option_c, answer_index FROM practice_questions")
+                    .fetch_all(&mut **conn)
+                    .await?;
+            assert_eq!(practice, rows);
         }
         Ok(())
     }

@@ -1,5 +1,15 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-24 | Android practice filters
+
+The release branch includes web main through `1608e5b`. The test APK
+offers all topics by default, then allows a narrower topic or subtopic.
+The live site was verified at `1ae766b` for the class and duel release.
+No additional production question batches or backend changes were
+deployed as part of this Android sync. Check the running revision and
+the [practice release notes](docs/05-testing/PRACTICE_TOPICS_20261224.md)
+before making any future curriculum changes.
+
 ## 2026-12-24 | Combined web and Android release
 
 The Fly site and the Android test build use the same class labels and
@@ -884,3 +894,7 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
 - `docs/01-project-planning/ROADMAP.md` — milestone plan (M1/M2 now
   rejected; M3–M5 active).
 - `scripts/import_pr2_180.py` — the import tool (idempotent; safe to re-run).
+
+## 24 December 2026 · Reviewed practice topics
+
+Base includes the duel leaderboard from #77. Keep duel data and the detailed manifest unchanged. Confirm status of the #75 language items and both 12-item additions before any installation. Verify the date gate and existing inventory. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.

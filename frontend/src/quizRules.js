@@ -33,8 +33,9 @@ export function questionBadge({ subject, difficulty, topic, sub_topic }, answere
 
 export function resolveCurriculumSelection(byTopic, requestedTopic, requestedSubTopic) {
   const topics = Object.keys(byTopic).sort()
-  const topic = topics.includes(requestedTopic) ? requestedTopic : (topics[0] || '')
-  const subTopics = (byTopic[topic] || []).slice().sort()
-  const subTopic = subTopics.includes(requestedSubTopic) ? requestedSubTopic : (subTopics[0] || '')
+  // A subject or topic selection should include every available child by default.
+  const topic = topics.includes(requestedTopic) ? requestedTopic : ''
+  const subTopics = topic && Array.isArray(byTopic[topic]) ? byTopic[topic].slice().sort() : []
+  const subTopic = subTopics.includes(requestedSubTopic) ? requestedSubTopic : ''
   return { topics, topic, subTopics, subTopic }
 }

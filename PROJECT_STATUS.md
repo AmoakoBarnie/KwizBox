@@ -4,9 +4,10 @@
 
 The [duel results](https://github.com/AmoakoBarnie/KwizBox/pull/77)
 and [class previews](https://github.com/AmoakoBarnie/KwizBox/pull/78)
-went live together on Fly. The Android branch includes web main through
-`1ae766b` and the debug APK is installed on Android 11. The next step
-is physical phone testing, including native sharing and file downloads.
+went live together on Fly. The Android branch also includes the practice
+filters from web main through `1608e5b`. The new test APK uses the
+existing live curriculum. No question batches were installed in production.
+Physical phone testing still needs to cover native sharing and file downloads.
 See the [test log](docs/05-testing/TEST_RESULTS.md).
 
 ## 2026-12-24 — Live duel on Android and web
@@ -857,3 +858,7 @@ Working bank `backend/trivia.db` corrected and re-verified:
 4. Owner approves M4: Play Store submission — $25 developer account, identity
    verification, app listing + APK upload.
 5. Owner approves M5: post-launch stabilization & feature work.
+
+## 24 December 2026 · Reviewed practice topics
+
+The combined catalogue has 2,814 items across 72 populated class and subject pairs. All 72 have at least 12 items before filtering. Production inventory and installation must be verified separately. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
