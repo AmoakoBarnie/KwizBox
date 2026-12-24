@@ -1,7 +1,14 @@
 # PROJECT_STATUS.md
 
 > Snapshot of where the project is. Updated at the end of every working session.
-> Last updated 2026-12-23.
+> Last updated 2026-12-24.
+
+## 2026-12-24 | Duel results
+
+The same leaderboard appears on the results screen and in the room.
+A saved code opens the board after play closes. The live server still
+grades submissions and supplies all rows. See the
+[release notes](docs/06-deployment/RELEASE_2026-12-24_DUEL_RESULTS.md).
 
 ## 2026-12-23 | Web live duels
 

@@ -90,7 +90,7 @@ export const api = {
     create: (data, token) => request('POST', '/quiz/challenge/create', data, token),
     // NOTE: there is no /quiz/challenge/{code}/join endpoint — joining simply
     // means fetching the challenge's deterministic question pack:
-    compare: (code) => request('GET', `/quiz/challenge/${code}/compare`),
+    compare: (code, signal) => request('GET', `/quiz/challenge/${encodeURIComponent(code)}/compare`, undefined, undefined, { signal }),
     questions: (code, token) => request('GET', `/quiz/challenge/${code}/questions`, undefined, token),
     submit: (data, token) => request('POST', `/quiz/challenge/${data.code}/submit`, data.answers, token),
   },

@@ -277,3 +277,10 @@ The challenge route existed but lacked a normal menu entry. A rival leaving
 for Summary cleared the finish message. Home, Play and Choose Quiz now
 open the same room flow. The browser regression covers both players and
 checks that a finish remains visible after navigation.
+
+## BUG-073 — Duel rankings unavailable after submission · Fixed in source
+
+Summary linked to the general leaderboard. The room view depended on
+loading questions, which closes once both players finish. It also labelled
+the creator as the viewer, and the first row could show rank zero. One
+shared comparison view now handles the results screen, lobby and code lookup.

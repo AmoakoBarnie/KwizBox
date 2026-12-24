@@ -427,3 +427,10 @@ per minute. After two 12-question quizzes the next six checks can exhaust
 the window. Exercise the retry button if a 429 occurs. The rival's socket
 closes on navigation to Summary, so a departure must preserve a received
 finish until the room changes.
+
+## 2026-12-24 | Duel comparison
+
+The compare endpoint's my_rank is the room creator's rank. Match the
+signed-in user ID to row.user_id when identifying the viewer. Questions
+can return 410 after completion while comparison still works. Scores in
+the WebSocket feed are for progress only. Fetch the official rows.

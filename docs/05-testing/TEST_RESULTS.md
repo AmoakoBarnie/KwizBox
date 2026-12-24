@@ -1809,3 +1809,22 @@ From `frontend/` with Node 24 and installed dependencies:
 - Two temporary WebSocket clients, including the Android test transport,
   exchanged progress and finish events on the live relay. No live score
   submission or account creation was needed.
+
+## 2026-12-24 | Web duel results
+
+- From frontend, `VITE_API_URL='' npm run build` succeeded with chunk size
+  warnings. `node --test tests/*.test.js` passed 83/83.
+- `node tests/run-gameplay-browser.mjs` passed 7/7 and 10/10. A transient
+  comparison error followed by a retry showed two first places on a tie
+  and only one quiz submission. The test fixture holds the error until
+  retry so development-mode effect remounts cannot consume the failure.
+- `node tests/e2e-rust-gameplay.mjs` against the running release's Rust
+  binary on disposable SQLite passed 5/5. The test covered the empty
+  lobby, guest waiting for the host, automatic refresh, 120 vs 60, the
+  correct viewer on both screens, layout at 320 px, reload and lookup
+  by code after completion. No live scores or accounts were created.
+- The packaged Android assets rendered the board in a local Chromium
+  fixture at viewport widths of 320, 360, 412 and 768 pixels. The mocked
+  Capacitor bridge received two reads of the correct room on initial
+  render and manual refresh. The updated layout puts standings immediately
+  below the result and keeps the personal stats in three labelled columns.

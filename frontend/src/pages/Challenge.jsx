@@ -1,57 +1,14 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import { useDuelRoom } from '../duel.js'
-import Mascot from '../components/Mascot.jsx'
+import DuelLeaderboard from '../components/DuelLeaderboard.jsx'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.06 * i, duration: 0.4, ease: 'easeOut' } }),
-}
-
-const pop = {
-  hidden: { opacity: 0, scale: 0.85 },
-  show: (i = 0) => ({ opacity: 1, scale: 1, transition: { delay: 0.04 * i, type: 'spring', stiffness: 280, damping: 16 } }),
-}
-
-function CopyButton({ text, label = 'Copy code' }) {
-  const [copied, setCopied] = useState(false)
-  return (
-    <button
-      className="btn primary copy-btn"
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(text)
-          setCopied(true)
-          setTimeout(() => setCopied(false), 2000)
-        } catch {}
-      }}
-    >
-      {copied ? '✓ Copied!' : `📋 ${label}`}
-    </button>
-  )
-}
-
-/** Leaderboard row for challenge compare */
-function LBRow({ entry, i, isYou }) {
-  const medal = i === 1 ? '🥇' : i === 2 ? '🥈' : i === 3 ? '🥉' : `#${i}`
-  const grade = entry.accuracy >= 90 ? '🌟' : entry.accuracy >= 75 ? '👍' : entry.accuracy >= 60 ? '📚' : entry.accuracy >= 45 ? '📖' : '💪'
-  return (
-    <motion.div
-      key={entry.session_id || i}
-      className={`lb-row ${isYou ? 'you' : ''}`}
-      variants={pop} custom={i} initial="hidden" animate="show"
-    >
-      <span className="lb-rank">{isYou ? '🫵' : medal}</span>
-      <span className="lb-name">{entry.nickname}</span>
-      <span className="lb-score">{entry.score} pts</span>
-      <span className="lb-correct">{entry.correct}/{entry.total}</span>
-      <span className="lb-acc">{entry.accuracy}% {grade}</span>
-      {entry.class_level && <span className="lb-class">{entry.class_level}</span>}
-    </motion.div>
-  )
 }
 
 const CLASSES = ['B4', 'B5', 'B6', 'B7', 'B8', 'B9']
@@ -132,7 +89,7 @@ export default function Challenge() {
 function Duel() {
   const nav = useNavigate()
   const { user, token, isGuest } = useAuth()
-  const [mode, setMode] = useState(isGuest ? 'join' : 'create') // 'create' | 'join' | 'play' | 'compare' | 'awaiting'
+  const [mode, setMode] = useState(isGuest ? 'join' : 'create') // 'create' | 'join' | 'play' | 'awaiting'
   const [classLevel, setClassLevel] = useState('B4')
   const [subject, setSubject] = useState('Science')
   const [code, setCode] = useState('')
@@ -140,7 +97,8 @@ function Duel() {
   const [error, setError] = useState('')
   const [myChallenge, setMyChallenge] = useState(null)
   const [questions, setQuestions] = useState([])
-  const [compare, setCompare] = useState(null)
+  const [showBoard, setShowBoard] = useState(false)
+  const boardCode = myChallenge?.code || code.trim()
 
   // Live duel room keyed by the challenge code. Connecting here lets the
   // creator see the friend arrive before either starts, and lets the joiner
@@ -151,8 +109,9 @@ function Duel() {
   function switchMode(next) {
     setError('')
     setMyChallenge(null)
+    setCode('')
     setQuestions([])
-    setCompare(null)
+    setShowBoard(false)
     setMode(next)
   }
 
@@ -203,20 +162,6 @@ function Duel() {
       setMode('play')
     } catch (e) {
       setError(e.message || 'Could not load questions')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  async function compareScores() {
-    if (!myChallenge) return
-    setLoading(true)
-    try {
-      const res = await api.challenge.compare(myChallenge.code)
-      setCompare(res)
-      setMode('compare')
-    } catch (e) {
-      setError(e.message || 'Could not load leaderboard')
     } finally {
       setLoading(false)
     }
@@ -307,7 +252,11 @@ function Duel() {
                 <input
                   type="text"
                   value={code}
-                  onChange={e => setCode(e.target.value.toUpperCase())}
+                  onChange={e => {
+                    setCode(e.target.value.trim().toUpperCase())
+                    setShowBoard(false)
+                    setError('')
+                  }}
                   placeholder="e.g. A1B2C3"
                   maxLength={6}
                   style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: 4, fontSize: 22 }}
@@ -316,10 +265,11 @@ function Duel() {
                 />
               </label>
             </div>
-            <button className="btn primary" onClick={joinChallenge} disabled={loading || !code.trim()}
+            <button className="btn primary" onClick={joinChallenge} disabled={loading || !/^[A-Z0-9]{6}$/.test(code)}
               whileTap={{ scale: 0.97 }}>
               {loading ? 'Joining...' : '🎮 Join challenge'}
             </button>
+            <p className="hint">Already played? Enter the code to check the leaderboard.</p>
           </motion.div>
         )}
 
@@ -367,9 +317,6 @@ function Duel() {
               <button className="btn primary" onClick={startQuiz} whileTap={{ scale: 0.97 }}>
                 ▶ Start my quiz
               </button>
-              <button className="btn" onClick={compareScores} disabled={loading} whileTap={{ scale: 0.97 }}>
-                {loading ? 'Loading...' : '🏅 Check leaderboard'}
-              </button>
               <button className="btn" disabled={loading} onClick={() => switchMode('create')} whileTap={{ scale: 0.97 }}>
                 New challenge
               </button>
@@ -377,90 +324,13 @@ function Duel() {
           </motion.div>
         )}
 
-        {/* COMPARE LEADERBOARD + HEAD-TO-HEAD CARD (Upgrade 9) */}
-        {compare && mode === 'compare' && (
-          <motion.div variants={fadeUp} custom={2} initial="hidden" animate="show">
-            {/* --- Head-to-head card --- */}
-            {compare.leaderboard.length >= 2 && (
-              <div className="hh-card">
-                <h3 style={{ margin: "16px 0 8px", fontSize: 18, fontFamily: 'var(--font-display)', fontWeight: 800 }}>
-                  🥊 You vs Friend
-                </h3>
-                {(() => {
-                  const sorted = [...compare.leaderboard].sort((a, b) => b.score - a.score)
-                  const me = sorted.find(e => e.is_creator)
-                  const friend = sorted.find(e => !e.is_creator)
-                  if (!me || !friend) return null
-                  const meWon = me.score > friend.score
-                  const friendWon = friend.score > me.score
-                  const emoji = meWon ? '🏆' : friendWon ? '😅' : '🤝'
-                  const title = meWon ? 'You won!' : friendWon ? `${friend.nickname} won!` : 'It\'s a tie!'
-                  const streakBadge = e => e.max_streak ? `🔥 best streak ${e.max_streak}` : ''
-                  return (
-                    <div className="hh-cols">
-                      <div className={`hh-col${meWon ? ' winner' : ''}`}>
-                        <div className="hh-you-badge">
-                          <span className="hh-you-label">You</span>
-                          <span className="hh-you-nick">{me.nickname}</span>
-                        </div>
-                        <div className="hh-score-big">{me.score}<span className="hh-score-unit">pts</span></div>
-                        <div className="hh-stats">
-                          <span>{me.correct}/{me.total} correct</span>
-                          <span>{me.accuracy}%</span>
-                          {streakBadge(me) && <span>{streakBadge(me)}</span>}
-                        </div>
-                      </div>
-                      <div className="hh-vs">
-                        <span className="hh-vs-emoji">{emoji}</span>
-                        <span className="hh-vs-title">{title}</span>
-                      </div>
-                      <div className={`hh-col${friendWon ? ' winner' : ''}`}>
-                        <div className="hh-friend-badge">
-                          <span className="hh-friend-label">Friend</span>
-                          <span className="hh-friend-nick">{friend.nickname}</span>
-                        </div>
-                        <div className="hh-score-big">{friend.score}<span className="hh-score-unit">pts</span></div>
-                        <div className="hh-stats">
-                          <span>{friend.correct}/{friend.total} correct</span>
-                          <span>{friend.accuracy}%</span>
-                          {streakBadge(friend) && <span>{streakBadge(friend)}</span>}
-                        </div>
-                      </div>
-                    </div>
-                  )
-                })()}
-              </div>
-            )}
-
-            <div className="compare-header">
-              <span className="code-tag">{compare.code}</span>
-              <h3>Class {compare.class_level} · {compare.subject}</h3>
-              <p className="hint">{compare.leaderboard?.length || 0} player{(compare.leaderboard?.length || 0) !== 1 ? 's' : ''} played · {compare.status === 'completed' ? '✅ Finished' : '⏳ In progress'}</p>
-            </div>
-
-            {(!compare.leaderboard || compare.leaderboard.length === 0) ? (
-              <p className="hint" style={{ textAlign: 'center', marginTop: 16 }}>
-                No scores yet. Play a quiz and come back!
-              </p>
-            ) : (
-              <div className="lb-list">
-                {compare.leaderboard.map((entry, i) => (
-                  <LBRow key={entry.session_id || i} entry={entry} i={i} isYou={entry.is_creator} />
-                ))}
-
-              </div>
-            )}
-
-            <div className="row" style={{ marginTop: 16 }}>
-              <button className="btn primary" onClick={() => setMode('awaiting')} whileTap={{ scale: 0.97 }}>
-                Back to code
-              </button>
-              <button className="btn" disabled={loading} onClick={() => switchMode('create')} whileTap={{ scale: 0.97 }}>
-                New challenge
-              </button>
-            </div>
-          </motion.div>
+        {mode !== 'create' && (
+          <button className="btn board-toggle" disabled={loading || !/^[A-Z0-9]{6}$/.test(boardCode)}
+            aria-expanded={showBoard} onClick={() => setShowBoard(v => !v)}>
+            {showBoard ? 'Hide leaderboard' : 'Check leaderboard'}
+          </button>
         )}
+        {showBoard && <DuelLeaderboard key={boardCode} code={boardCode} />}
       </motion.div>
 
       {/* How it works */}

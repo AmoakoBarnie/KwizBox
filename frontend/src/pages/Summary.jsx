@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import Mascot from '../components/Mascot.jsx'
+import DuelLeaderboard from '../components/DuelLeaderboard.jsx'
 import Confetti from '../components/Confetti.jsx'
 import { evaluateBadges, loadBadges, saveBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
@@ -288,6 +289,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
   // Offline results are device-local: never award badges/XP or imply that a
   // server leaderboard was updated.
   const offline = result.offline === true
+  const duelCode = !offline && result.challenge?.code
 
   const { total, correct, accuracy, score, streak, feedback } = result
   // `streak` on a normal submit is the DAY streak; the in-quiz best streak now
@@ -309,7 +311,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
   }
 
   return (
-    <motion.div className="screen summary"
+    <motion.div className={`screen summary${duelCode ? ' duel-summary' : ''}`}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
 
       {/* Ghana flag gradient wash behind everything */}
@@ -413,16 +415,18 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
               </motion.span>
             )}
             {result?.unofficial && (
-              <motion.p
+              <motion.span
                 className="unofficial-note"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.45 }}
               >
                 ⚠️ Unofficial result — {result.unofficial_reason || 'not saved to the challenge leaderboard'}. <button className="linklike" onClick={() => nav('/challenge')}>Challenge hub</button>
-              </motion.p>
+              </motion.span>
             )}
           </motion.p>
+
+          {duelCode && <DuelLeaderboard key={duelCode} code={duelCode} />}
 
           {/* Stats — uniform cards (matches Profile) */}
           <div className="summary-stat-cards">
@@ -446,16 +450,16 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
               variants={statFade} custom={2} initial="hidden" animate="show" transition={{ delay: 0.50 }}>
               <div className="stat-card-icon">📊</div>
               <div className="stat-card-body">
-                <b className="stat-card-value" style={{ color: 'var(--gold)', fontWeight: 800 }}>{pct}%</b>
+                <b className="stat-card-value" style={{ fontWeight: 800 }}>{pct}%</b>
                 <span className="stat-card-label">Accuracy</span>
               </div>
             </motion.div>
           </div>
 
-          {/* PERSISTENT PLAY AGAIN + LEADERBOARD BUTTONS — visible to everyone */}
+          {/* Keep the next game, standings and sharing actions together. */}
           <div className="summary-actions">
             <motion.button
-              className="action-btn primary action-btn-wide"
+              className="btn action-btn primary action-btn-wide"
               onClick={() => nav(offline ? '/quiz?offline=true' : '/play')}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
               initial={{ opacity: 0, y: 12 }}
@@ -468,15 +472,15 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
 
             {!offline && (
               <motion.button
-                className="action-btn"
-                onClick={() => nav('/leaderboard')}
+                className="btn action-btn"
+                onClick={() => nav(duelCode ? '/challenge' : '/leaderboard')}
                 whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.55, type: 'spring', stiffness: 250, damping: 14 }}
               >
                 <span className="action-icon">🏅</span>
-                Leaderboard
+                {duelCode ? 'Live duel' : 'Leaderboard'}
               </motion.button>
             )}
 
@@ -512,7 +516,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
               )}
             </AnimatePresence>
             <motion.button
-              className="action-btn share-btn"
+              className="btn action-btn share-btn"
               onClick={() => setShowShareCard(true)}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
               initial={{ opacity: 0, y: 12 }}
