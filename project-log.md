@@ -421,3 +421,7 @@ Reproduced the missing guest list and added a selectable preview, a full
 list alongside the native menu and continuity from quiz setup through
 guest sign-in. Added disposable account coverage for both senior sciences
 across all three years. No question, scoring, chat or database changes.
+
+## 2026-12-25 | Basic 6 English candidate
+
+Prepared 12 independently reviewed questions to fill the empty B6 English practice pool. Local 50 tests passed; protected CI, immutable-image rehearsal, backup, and live verification pending. No deployment.
