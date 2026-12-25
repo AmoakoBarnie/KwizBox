@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## 2026-12-25 (candidate, not deployed)
+
+- Add 12 reviewed Basic 6 English objective-practice questions with source-specific curriculum mappings; protect existing Daily selection until the new batch’s future UTC eligibility.
+
+
 All notable changes to KwizBox are documented here, newest first.
 Format based on [Keep a Changelog](https://keepachangelog.com/); the project
 does not use semantic versioning yet (pre-1.0, unreleased).
