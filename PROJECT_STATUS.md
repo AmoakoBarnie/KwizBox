@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-25 | Basic 6 English candidate
+
+12 independently reviewed objective-practice questions, four curriculum topics and ten subtopics. The compiled candidate contains 2,826 rows and 73 full named class–subject pools, pending protected CI, add-only installation, and live verification. Existing rows are unchanged. Daily activation for this batch is no earlier than 2026-12-27 UTC; recheck against actual deployment date.
+
 ## 2026-12-25 | Four play modes
 
 Home and Play share one four-mode menu. Free Play and Daily Challenge open the appropriate quiz settings. Offline Practice owns pack downloads and device-local play. Live Duel opens the existing room flow.
