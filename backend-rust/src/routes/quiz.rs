@@ -9,7 +9,7 @@
 //!   questions without the answer key. Anonymous callers get a plain random
 //!   pack. Free Play reserves room for due reviews and related new questions
 //!   before filling from unseen and then older seen items. Daily packs
-//!   are a hash-based stable selection seeded by the UTC date.
+//!   use a shared UTC selection, independent of personal history.
 //! - Every online pack issues an owner-bound, 24-hour `X-Quiz-Attempt-Id`
 //!   with a frozen question/key/options/config snapshot. Authenticated packs
 //!   also open an active `quiz_sessions` row and return `X-Session-Id` /
@@ -53,6 +53,8 @@ use crate::state::AppState;
 use crate::timeutil::{
     days_between, month_period, now_unix, parse_date, utc_now_date, utc_now_string, week_period,
 };
+
+mod rotation;
 
 const VALID_CLASSES: &[&str] = &["B4", "B5", "B6", "B7", "B8", "B9", "S1", "S2", "S3"];
 const VALID_DIFFICULTIES: &[&str] = &["Easy", "Medium", "Hard"];
@@ -559,6 +561,7 @@ async fn select_pack_ids(
     let count = body.count as usize;
     if body.daily {
         let date = utc_now_date();
+        let start = rotation::configured_start()?;
         if crate::database::reviewed_only() {
             let eligible = daily_eligible_pool(
                 pool_ids,
@@ -568,7 +571,12 @@ async fn select_pack_ids(
                 &body.subject,
                 reviewed_daily_named_launches(),
             );
-            return Ok(daily_pack_ids(&eligible, count, date));
+            return Ok(rotation::select(&eligible, body, date, start));
+        }
+        // Local parity fixtures have no reviewed view. Never enable the
+        // rotation against the editable questions table.
+        if start.is_some() {
+            return Err(AppError::Unavailable);
         }
         return Ok(daily_pack_ids(pool_ids, count, date));
     }
