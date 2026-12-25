@@ -1,5 +1,13 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-25 | Verify the SHS picker after release
+
+Open Live Duel as an SHS 1 guest and switch from Join to Create. Check
+Physics and Biology in both Subject and View all for SHS 1–3. Sign in
+from the preview and check the chosen class and subject before hosting.
+An older app may stay open until every KwizBox window closes. Let active
+quizzes finish first.
+
 ## 2026-12-24 | Live duel chat
 
 Test with two separate sessions. Create a room, send before joining,

@@ -10,6 +10,12 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 
 ## [Unreleased]
 
+### 2026-12-25 | SHS subjects in Live Duel
+
+- Guests can preview available subjects in Create challenge before signing in.
+- Use the Subject menu or expand the complete list for your class. Eligible
+  choices follow you from quiz setup and through guest sign-in.
+
 ### 2026-12-24 | All available Live Duel subjects
 
 - Show all named subjects with at least 12 active learner questions for the

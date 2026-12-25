@@ -42,7 +42,13 @@ export default function Landing() {
   const nav = useNavigate()
   const location = useLocation()
   // If we arrived from a guest game ("log in to continue"), open the Login tab.
-  const afterAuth = location.state?.duel ? '/challenge' : '/play'
+  function afterAuth() {
+    if (location.state?.duel) {
+      nav('/challenge', { state: { duelSelection: location.state.duelSelection } })
+    } else {
+      nav('/play')
+    }
+  }
   const initialTab = location?.state?.openTab
     || (location.pathname === '/login' ? 'login' : location.pathname === '/signup' ? 'signup' : null)
   const [tab, setTab] = useState(initialTab)
@@ -64,17 +70,17 @@ export default function Landing() {
 
   async function doGuest(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
+    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); afterAuth() }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function doLogin(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await login({ nickname: form.nickname, password: form.password }); nav(afterAuth) }
+    try { await login({ nickname: form.nickname, password: form.password }); afterAuth() }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function doSignup(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await register({ nickname: form.nickname, password: form.password, class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
+    try { await register({ nickname: form.nickname, password: form.password, class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); afterAuth() }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
 

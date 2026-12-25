@@ -38,16 +38,21 @@ for question_id in range(1, 13):
               'Correct answer','Second choice','Third choice','Fourth choice',
               0,'This is an isolated browser fixture.',1,'mcq')""",
       (question_id, f'Fixture question {question_id}'))
-for subject, count, offset in [('Physics', 12, 100), ('ICT', 12, 200),
-                               ('Computing', 12, 300), ('Elective Mathematics', 11, 400)]:
+for level, subject, count, offset in [
+    ('S1', 'Physics', 12, 100), ('S1', 'ICT', 12, 200),
+    ('S1', 'Computing', 12, 300), ('S1', 'Elective Mathematics', 11, 400),
+    ('S1', 'Biology', 12, 500), ('S2', 'Biology', 12, 600), ('S2', 'Physics', 12, 700),
+    ('S3', 'Biology', 12, 800), ('S3', 'Physics', 12, 900),
+    ('S3', 'Religious and Moral Education', 12, 1000),
+]:
     for i in range(count):
         db.execute("""INSERT INTO questions
           (id,class_level,subject,topic,strand,difficulty,question,option_a,option_b,
            option_c,option_d,answer_index,explanation,is_active,question_type)
-          VALUES (?, 'S1',?,'Fixture','Fixture','Easy',?,
+          VALUES (?, ?,?,'Fixture','Fixture','Easy',?,
                   'Correct answer','Second choice','Third choice','Fourth choice',
                   0,'This is an isolated browser fixture.',1,'mcq')""",
-          (offset+i, subject, f'Fixture {subject} {i}'))
+          (offset+i, level, subject, f'Fixture {level} {subject} {i}'))
 db.commit()
 db.close()
 `, database], { input: initialSchema, encoding: 'utf8' })
@@ -230,7 +235,37 @@ db.close()
   await friend.getByRole('button', { name: 'Live duel' }).click()
   await friend.getByRole('button', { name: 'Join as guest' }).click()
   await friend.getByPlaceholder('Guest', { exact: true }).fill('Guest rival')
+  await friend.getByLabel('Your class').selectOption('S1')
   await friend.locator('.popup-panel button[type=submit]').click()
+  await expect(friend.getByLabel('Challenge code')).toBeVisible()
+
+  async function checkSeniorSubjects(player, guest) {
+    const grade = player.getByLabel('Your class')
+    const subject = player.getByLabel('Subject')
+    const create = player.locator('button.btn.primary', { hasText: 'Create challenge' })
+    for (const [level, names] of [
+      ['S1', ['Biology', 'Computing', 'ICT', 'Physics']],
+      ['S2', ['Biology', 'Physics']],
+      ['S3', ['Biology', 'Physics', 'Religious and Moral Education']],
+    ]) {
+      await grade.selectOption(level)
+      await expect(subject.locator('option')).toHaveText(names)
+      await subject.selectOption('Physics')
+      const list = player.locator('.duel-subjects')
+      await list.locator('summary').click()
+      await expect(list.locator('button')).toHaveText(names)
+      await expect(list.locator('[aria-pressed=true]')).toHaveText('Physics')
+      await list.getByRole('button', { name: 'Biology' }).click()
+      await expect(subject).toHaveValue('Biology')
+      await expect(create).toBeEnabled({ enabled: !guest })
+      assert.ok(await list.evaluate(el => el.scrollWidth <= el.clientWidth + 1))
+      await list.locator('summary').click()
+    }
+  }
+  await friend.getByRole('button', { name: 'Create challenge', exact: true }).click()
+  await expect(friend.getByLabel('Your class')).toHaveValue('S1')
+  await checkSeniorSubjects(friend, true)
+  await friend.getByRole('button', { name: 'Join challenge', exact: true }).click()
   await expect(friend.getByLabel('Challenge code')).toBeVisible()
 
   await page.goto(base + '/play')
@@ -239,7 +274,7 @@ db.close()
   await page.getByRole('button', { name: 'Live duel' }).click()
   await expect(page.getByLabel('Subject').locator('option')).toHaveText(['Mathematics'])
   await page.getByLabel('Your class').selectOption('S1')
-  await expect(page.getByLabel('Subject').locator('option')).toHaveText(['Computing', 'ICT', 'Physics'])
+  await expect(page.getByLabel('Subject').locator('option')).toHaveText(['Biology', 'Computing', 'ICT', 'Physics'])
   await page.getByLabel('Subject').selectOption('Physics')
   await page.locator('button.btn.primary', { hasText: 'Create challenge' }).click()
   const room = await page.locator('.code-big').innerText()
@@ -403,6 +438,9 @@ db.close()
   await expect(page.locator('.play .mascot-3d[data-stage=shs] canvas')).toHaveCount(1, { timeout: 15000 })
   await page.getByRole('button', { name: 'Live duel' }).click()
   await expect(page.getByRole('combobox', { name: 'Your class' })).toHaveValue('S3')
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await checkSeniorSubjects(page, false)
+  console.log('PASS SHS 1–3 Physics and Biology, 320px guest preview and 1366px signed-in host')
   assert.deepEqual(errors, [])
   console.log('PASS BS and SHS previews, SHS 3 registration, saved code and return login')
   console.log('PASS 6/6 built-app/Rust/SQLite browser scenarios')
