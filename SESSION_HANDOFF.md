@@ -1,5 +1,10 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-25 | Basic 6 English candidate
+
+See docs/05-testing/KWIZBOX_B6_ENGLISH_REVIEW_20261225.json. Verify exact candidate tree, protected CI, immutable image, current Fly runtime and backup. Check and install only batch 2026-12-25-b6-english-reviewed (12 rows), then verify 12 exact IDs in broad practice/offline/duel and pre/post UTC gate. No production installation yet. Preserve the current duel chat and prior room/score data.
+
+
 ## 2026-12-24 | Live duel chat
 
 Test with two separate sessions. Create a room, send before joining,
