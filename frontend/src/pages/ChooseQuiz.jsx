@@ -1,5 +1,4 @@
 import { CLASSES, classLabel } from '../classLevels.js'
-import LiveDuelButton from '../components/LiveDuelButton.jsx'
 import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -13,12 +12,6 @@ import { getOfflineShellStatus, offlineShellMessages, refreshOfflineShellStatus,
 import '../offlinePractice.css'
 
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } }
-const item = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 240, damping: 16 } },
-}
-
 export default function ChooseQuiz() {
   const { user } = useAuth()
   const nav = useNavigate()
@@ -27,7 +20,9 @@ export default function ChooseQuiz() {
   const [subject, setSubject] = useState(params.get('subject') || '')
   const [topic, setTopic] = useState(params.get('topic') || '')
   const [subTopic, setSubTopic] = useState(params.get('sub_topic') || '')
-  const [daily, setDaily] = useState(params.get('daily') === 'true')
+  const offline = params.get('offline') === 'true'
+  const daily = !offline && params.get('daily') === 'true'
+  const mode = offline ? 'Offline Practice' : daily ? 'Daily Challenge' : 'Free Play'
   const [curriculum, setCurriculum] = useState(null)
   const [curriculumError, setCurriculumError] = useState('')
   const [curriculumRetry, setCurriculumRetry] = useState(0)
@@ -44,17 +39,18 @@ export default function ChooseQuiz() {
   const [shellStatus, setShellStatus] = useState(getOfflineShellStatus)
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine))
   useEffect(() => {
+    if (!offline) return
     const unsubscribe = subscribeOfflineShell(setShellStatus)
     refreshOfflineShellStatus().then(setShellStatus)
     return unsubscribe
-  }, [])
+  }, [offline])
 
   // One curriculum request per class/subject. Preserve valid deep-link
   // selections and ignore obsolete responses from rapid selection changes.
   useEffect(() => {
     let cancelled = false
     setCurriculumError('')
-    if (!cls || !subject) return
+    if (!cls || !subject || !online) return
     api.curriculum.topics(daily)
       .then(data => {
         if (cancelled) return
@@ -68,12 +64,12 @@ export default function ChooseQuiz() {
         if (!cancelled) setCurriculumError('Could not load topics. Check your connection and retry.')
       })
     return () => { cancelled = true }
-  }, [cls, subject, daily, curriculumRetry])
+  }, [cls, subject, daily, curriculumRetry, online])
 
   // Load any pack saved on this device and track connection changes.
   useEffect(() => {
     let cancelled = false
-    getOfflinePack()
+    if (offline) getOfflinePack()
       .then((saved) => { if (!cancelled) setOfflinePack(saved) })
       .catch(() => {})
     const goOnline = () => setOnline(true)
@@ -85,7 +81,7 @@ export default function ChooseQuiz() {
       window.removeEventListener('online', goOnline)
       window.removeEventListener('offline', goOffline)
     }
-  }, [])
+  }, [offline])
 
   function toggle(s) {
     if (s === 'topic' && (!cls || !subject)) return
@@ -105,11 +101,6 @@ export default function ChooseQuiz() {
   const invalidFilter = loaded && ((topic && !topics.includes(topic)) ||
     (subTopic && !subTopics.includes(subTopic)))
   const ready = Boolean(cls && subject && loaded && !empty && !invalidFilter)
-  function changeMode(nextDaily) {
-    if (daily === nextDaily) return
-    setCurriculum(null); setTopic(''); setSubTopic(''); setDaily(nextDaily)
-  }
-
   function offlineConfig() {
     const config = { class_level: cls, subject }
     if (topic) config.topic = topic
@@ -118,7 +109,6 @@ export default function ChooseQuiz() {
   }
 
   async function downloadOfflinePack() {
-    if (daily) { setOfflineMessage('Switch to Free play to save a practice pack.'); return }
     if (!ready) { setOfflineMessage('Pick a class and subject first.'); return }
     if (!online) { setOfflineMessage('Connect to the internet once to save a pack.'); return }
     setOfflineBusy(true)
@@ -264,7 +254,7 @@ export default function ChooseQuiz() {
                 {topic === t && <span className="popup-check">✓</span>}
               </button>
             ))}
-            {loadingTopics && <div className="hint" style={{ textAlign: 'center', padding: '8px' }}>Loading…</div>}
+            {online && loadingTopics && <div className="hint" style={{ textAlign: 'center', padding: '8px' }}>Loading…</div>}
           </div>
         </div>
       </motion.div>
@@ -309,10 +299,10 @@ export default function ChooseQuiz() {
 
   return (
     <div className="screen play">
-      <button className="back" onClick={() => nav('/')}>‹ Back</button>
+      <button className="back" onClick={() => nav('/play', { state: { quizSelection: { classLevel: cls, subject } } })}>‹ Play modes</button>
 
-      <motion.h2 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="kente-title" style={{ textAlign: 'center', marginTop: 6 }}>
-        Choose your quiz
+      <motion.h2 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} style={{ textAlign: 'center', margin: 0 }}>
+        {mode}
       </motion.h2>
 
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ display: 'flex', justifyContent: 'center', marginBottom: 4 }}>
@@ -322,168 +312,142 @@ export default function ChooseQuiz() {
         }
       </motion.div>
 
-      <LiveDuelButton classLevel={cls} subject={subject} />
-
-      {/* Selection rows — click to expand inline */}
-      <div className="card" style={{ padding: '14px 14px' }}>
-
-        {/* Your class */}
-        <div className="section-row">
-          <button className="section-row-btn" onClick={() => toggle('class')}>
-            <div className="section-row-label">
-              <span className="label-dot" />
-              <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Your class</span>
-            </div>
-            <div className="section-row-value">
-              <span className={cls ? '' : 'placeholder'}>{classLabel(cls) || '— pick —'}</span>
-              <span className="section-arrow">{open === 'class' ? '▴' : '▾'}</span>
-            </div>
-          </button>
-          <AnimatePresence>
-            {open === 'class' && <ClassPanel />}
-          </AnimatePresence>
-        </div>
-
-        {/* Subject */}
-        <div className="section-row">
-          <button className="section-row-btn" onClick={() => toggle('subject')}>
-            <div className="section-row-label">
-              <span className="label-dot" />
-              <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Subject</span>
-            </div>
-            <div className="section-row-value">
-              <span className={subject ? '' : 'placeholder'}>{subject || '— pick —'}</span>
-              <span className="section-arrow">{open === 'subject' ? '▴' : '▾'}</span>
-            </div>
-          </button>
-          <AnimatePresence>
-            {open === 'subject' && <SubjectPanel />}
-          </AnimatePresence>
-        </div>
-
-        {/* Topic */}
-        <div className="section-row">
-          <button className="section-row-btn" onClick={() => toggle('topic')} disabled={!ready} style={{ opacity: ready ? 1 : 0.5 }}>
-            <div className="section-row-label">
-              <span className="label-dot" />
-              <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Topic</span>
-            </div>
-            <div className="section-row-value">
-              <span className={topic ? '' : 'placeholder'}>{topic || (!ready ? '— pick class & subject —' : 'All topics')}</span>
-              <span className="section-arrow">{open === 'topic' ? '▴' : '▾'}</span>
-            </div>
-          </button>
-          <AnimatePresence>
-            {open === 'topic' && <TopicPanel />}
-          </AnimatePresence>
-        </div>
-
-        {/* Sub-topic */}
-        {loaded && topic && (
-          <div className="section-row">
-            <button className="section-row-btn" onClick={() => toggle('subtopic')}>
-              <div className="section-row-label">
-                <span className="label-dot" />
-                <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Sub-topic</span>
-              </div>
-              <div className="section-row-value">
-                <span className={subTopic ? '' : 'placeholder'}>{subTopic || 'All sub-topics'}</span>
-                <span className="section-arrow">{open === 'subtopic' ? '▴' : '▾'}</span>
-              </div>
-            </button>
-            <AnimatePresence>
-              {open === 'subtopic' && <SubTopicPanel />}
-            </AnimatePresence>
-          </div>
-        )}
-      </div>
-
-      {loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
-      {curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
-
-      {/* Offline practice — save a pack while connected, then play with no data */}
-      <motion.div
-        className="offline-practice-card"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.08 }}
-      >
-        <div className="offline-practice-copy">
-          <div className="offline-practice-icon" aria-hidden="true">📥</div>
-          <div>
-            <h3>Offline practice</h3>
-            <p>Save up to 12 questions for this class, subject and topic. Once offline reopening is ready, you can close KwizBox and return to your saved practice without data. Practice does not earn account points.</p>
-          </div>
-        </div>
-
-        <p className="offline-shell-status hint" role="status" data-offline-shell={shellStatus}>{offlineShellMessages[shellStatus]}</p>
-
-        {offlinePack?.questions?.length ? (
+      {daily && <p className="hint">Play up to 12 questions from today’s selection.</p>}
+      {offline && offlinePack?.questions?.length > 0 && (
+        <section className="card saved-pack" aria-label="Saved pack">
+          <strong>{classLabel(offlinePack.config?.class_level)} · {offlinePack.config?.subject}</strong>
           <p className="offline-pack-summary">
-            💾 {offlinePack.questions.length} questions · {classLabel(offlinePack.config?.class_level)} {offlinePack.config?.subject || ''}
+            {offlinePack.questions.length} questions
             {offlinePack.config?.topic ? ` · ${offlinePack.config.topic}` : ''}
             {offlinePack.created_at ? ` · saved ${formatSavedAt(offlinePack.created_at)}` : ''}
           </p>
-        ) : null}
+          <div className="row">
+            <button className="btn primary" onClick={startOfflinePractice} disabled={offlineBusy}>Practise offline</button>
+            <button className="link" onClick={removeOfflinePack} disabled={offlineBusy}>Remove</button>
+          </div>
+        </section>
+      )}
+      {offline && online && <p className="hint">{offlinePack?.questions?.length
+        ? 'Choose a new set below to replace your saved questions.'
+        : 'Choose a class and subject to save up to 12 questions on this device.'}</p>}
 
-        <div className="offline-practice-actions">
-          {offlinePack?.questions?.length ? (
-            <button className="btn primary" onClick={startOfflinePractice} disabled={offlineBusy}>
-              ▶ Practise offline
+      {(!offline || online) && <>
+        {/* Selection rows — click to expand inline */}
+        <div className="card" style={{ padding: '14px 14px' }}>
+
+          {/* Your class */}
+          <div className="section-row">
+            <button className="section-row-btn" onClick={() => toggle('class')}>
+              <div className="section-row-label">
+                <span className="label-dot" />
+                <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Your class</span>
+              </div>
+              <div className="section-row-value">
+                <span className={cls ? '' : 'placeholder'}>{classLabel(cls) || '— pick —'}</span>
+                <span className="section-arrow">{open === 'class' ? '▴' : '▾'}</span>
+              </div>
             </button>
-          ) : null}
-          <button className="btn" onClick={downloadOfflinePack} disabled={daily || !ready || !online || offlineBusy}>
-            {offlineBusy ? 'Saving…' : offlinePack?.questions?.length ? 'Save current selection' : 'Save for offline'}
-          </button>
-          {offlinePack?.questions?.length ? (
-            <button className="btn offline-remove-btn" onClick={removeOfflinePack} disabled={offlineBusy}>
-              Remove
+            <AnimatePresence>
+              {open === 'class' && <ClassPanel />}
+            </AnimatePresence>
+          </div>
+
+          {/* Subject */}
+          <div className="section-row">
+            <button className="section-row-btn" onClick={() => toggle('subject')}>
+              <div className="section-row-label">
+                <span className="label-dot" />
+                <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Subject</span>
+              </div>
+              <div className="section-row-value">
+                <span className={subject ? '' : 'placeholder'}>{subject || '— pick —'}</span>
+                <span className="section-arrow">{open === 'subject' ? '▴' : '▾'}</span>
+              </div>
             </button>
-          ) : null}
+            <AnimatePresence>
+              {open === 'subject' && <SubjectPanel />}
+            </AnimatePresence>
+          </div>
+
+          {/* Topic */}
+          <div className="section-row">
+            <button className="section-row-btn" onClick={() => toggle('topic')} disabled={!loaded || empty} style={{ opacity: loaded && !empty ? 1 : 0.5 }}>
+              <div className="section-row-label">
+                <span className="label-dot" />
+                <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Topic</span>
+              </div>
+              <div className="section-row-value">
+                <span className={topic ? '' : 'placeholder'}>{topic || (!ready ? '— pick class & subject —' : 'All topics')}</span>
+                <span className="section-arrow">{open === 'topic' ? '▴' : '▾'}</span>
+              </div>
+            </button>
+            <AnimatePresence>
+              {open === 'topic' && <TopicPanel />}
+            </AnimatePresence>
+          </div>
+
+          {/* Sub-topic */}
+          {loaded && topic && (
+            <div className="section-row">
+              <button className="section-row-btn" onClick={() => toggle('subtopic')}>
+                <div className="section-row-label">
+                  <span className="label-dot" />
+                  <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Sub-topic</span>
+                </div>
+                <div className="section-row-value">
+                  <span className={subTopic ? '' : 'placeholder'}>{subTopic || 'All sub-topics'}</span>
+                  <span className="section-arrow">{open === 'subtopic' ? '▴' : '▾'}</span>
+                </div>
+              </button>
+              <AnimatePresence>
+                {open === 'subtopic' && <SubTopicPanel />}
+              </AnimatePresence>
+            </div>
+          )}
         </div>
 
-        <p className={`offline-practice-status${!online ? ' offline' : ''}`} role="status">
-          {!online
-            ? 'You are offline. Use your saved pack, or reconnect to download a new one.'
-            : offlineMessage || (offlinePack?.questions?.length
-                ? 'Your saved pack is ready for practice on this device.'
-                : 'Download a pack before you lose signal.')}
-        </p>
-      </motion.div>
+        {online && loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
+        {curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
 
-      {/* Challenge mode */}
-      <motion.div variants={container} initial="hidden" animate="show" style={{ transitionDelay: '0.12s' }}>
-        <motion.h3 variants={item} style={{ margin: '4px 0 8px', fontSize: 15, color: 'var(--muted)', fontWeight: 700 }}>Challenge mode</motion.h3>
-        <div className="daily-toggle-row">
-          <motion.button className={`daily-chip${!daily ? ' active' : ''}`} onClick={() => changeMode(false)} whileTap={{ scale: 0.97 }} variants={item}>🎯 Free play</motion.button>
-          <motion.button className={`daily-chip${daily ? ' active' : ''}`} onClick={() => changeMode(true)} whileTap={{ scale: 0.97 }} variants={item}>☀️ Daily challenge</motion.button>
-        </div>
-        {daily && <motion.p className="daily-hint" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>Up to 12 questions for today’s selection. Daily uses the existing competition topics; Free play uses the updated curriculum topics.</motion.p>}
-      </motion.div>
-
+      </>}
       {invalidFilter && <p role="alert">This saved topic is unavailable in this mode. Pick a topic or choose All topics before starting.</p>}
-      {/* Start button */}
-      <motion.button
-        className="btn primary big start-btn"
-        onClick={start}
-        disabled={!ready || !online}
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.97 }}
-      >
-        Start quiz 🚀
-      </motion.button>
+      {offline ? (
+        <div className="offline-practice-card mode-pack">
+          {online && <button className="btn primary" onClick={downloadOfflinePack} disabled={!ready || offlineBusy}>
+            {offlineBusy ? 'Saving…' : offlinePack?.questions?.length ? 'Save current selection' : 'Save for offline'}
+          </button>}
+          <p className="offline-practice-status" role="status">
+            {!online
+              ? (offlinePack?.questions?.length ? 'Ready to play without data.' : 'Connect once to save your first practice pack.')
+              : offlineMessage}
+          </p>
+          <p className="offline-shell-status hint" role="status" data-offline-shell={shellStatus}>{offlineShellMessages[shellStatus]}</p>
+          <p className="hint">Practice scores stay on this device.</p>
+        </div>
+      ) : <>
+        {/* Start button */}
+        <motion.button
+          className="btn primary big start-btn"
+          onClick={start}
+          disabled={!ready || !online}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+        >
+          Start quiz 🚀
+        </motion.button>
 
-      <p className="hint" style={{ textAlign: 'center', marginTop: 4 }}>
-        {!online
-          ? 'You are offline — use a saved pack above.'
-          : !ready
-            ? (empty ? 'No questions yet for this class and subject. Choose another subject.'
-              : cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
-            : `${classLabel(cls)} · ${subject}${topic ? ` · ${topic}` : ''} — up to 12 questions`}
-      </p>
+        <p className="hint" style={{ textAlign: 'center', marginTop: 4 }}>
+          {!online
+            ? 'Reconnect to start or choose Offline Practice from Play modes.'
+            : !ready
+              ? (empty ? 'No questions yet for this class and subject. Choose another subject.'
+                : cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
+              : `${classLabel(cls)} · ${subject}${topic ? ` · ${topic}` : ''} — up to 12 questions`}
+        </p>
+      </>}
     </div>
   )
 }

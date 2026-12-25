@@ -39,7 +39,7 @@ page.on('request', (req) => {
 
 try {
   // ---------- 1. Choose a quiz (anonymous is fine for device-local practice) ----------
-  await page.goto(BASE + '/choose-quiz', { waitUntil: 'load', timeout: 40000 });
+  await page.goto(BASE + '/choose-quiz?offline=true', { waitUntil: 'load', timeout: 40000 });
   await page.waitForTimeout(1200);
 
   await page.locator('.section-row-btn').first().click();

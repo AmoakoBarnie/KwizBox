@@ -421,3 +421,10 @@ Reproduced the missing guest list and added a selectable preview, a full
 list alongside the native menu and continuity from quiz setup through
 guest sign-in. Added disposable account coverage for both senior sciences
 across all three years. No question, scoring, chat or database changes.
+
+## 25 December 2026 · Four play modes
+
+Replaced the repeated duel shortcuts and separate saved practice card with
+four buttons on Home and Play. The quiz picker now shows one activity at
+a time. Both Daily and Free Play retain their own curriculum and scoring
+rules. The existing duel room, chat and leaderboard remain available.

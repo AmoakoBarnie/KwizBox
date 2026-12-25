@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-25 | Four play modes
+
+Home and Play share one four-mode menu. Free Play and Daily Challenge open the appropriate quiz settings. Offline Practice owns pack downloads and device-local play. Live Duel opens the existing room flow.
+
 ## 2026-12-25 | Duel subject picker
 
 The guest preview now loads the same public list as the host. The dropdown

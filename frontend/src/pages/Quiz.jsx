@@ -213,7 +213,7 @@ export default function Quiz() {
   if (err) return (
     <div className="screen center">
       <p className="err">{err}</p>
-      <button className="btn" onClick={() => nav(offline ? '/choose-quiz' : '/play')}>
+      <button className="btn" onClick={() => nav(offline ? '/choose-quiz?offline=true' : '/play')}>
         Back to selection
       </button>
     </div>
@@ -428,7 +428,7 @@ export default function Quiz() {
     <div className="screen quiz">
       {/* Top: back, progress, counter, timer */}
       <div className="quiz-top">
-        <button className="back" onClick={() => nav(challenge ? '/challenge' : '/play')}>‹</button>
+        <button className="back" onClick={() => nav(challenge ? '/challenge' : offline ? '/choose-quiz?offline=true' : '/play')}>‹</button>
         <div className="progress-wrap">
           <div className="progress-track">
             <motion.div className="progress-fill" animate={{ width: `${progress}%` }} transition={{ ease: 'easeOut', duration: 0.35 }} />
@@ -685,7 +685,7 @@ export default function Quiz() {
         <div className="next-row" role="alert">
           <p className="err">{checkError}</p>
           {checkBlocked
-            ? <button className="btn primary" onClick={() => nav('/choose-quiz')}>Start a new quiz</button>
+            ? <button className="btn primary" onClick={() => nav('/play')}>Start a new quiz</button>
             : <button className="btn primary" onClick={() => choose(selected, true)}>Retry answer check</button>}
         </div>
       )}
@@ -693,7 +693,7 @@ export default function Quiz() {
       {submitError && (
         <div className="next-row" role="alert">
           <p className="err">{submitError}</p>
-          {submitBlocked && <button className="btn" onClick={() => nav('/choose-quiz')}>Start a new quiz</button>}
+          {submitBlocked && <button className="btn" onClick={() => nav('/play')}>Start a new quiz</button>}
         </div>
       )}
 

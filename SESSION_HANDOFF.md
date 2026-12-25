@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-25 | Four play modes
+
+Verify Home and Play with and without a connection. Offline Practice remains available offline. Use Play modes from setup to change modes while retaining the class and subject. Topic filters stay specific to the original curriculum.
+
 ## 2026-12-25 | Verify the SHS picker after release
 
 Open Live Duel as an SHS 1 guest and switch from Join to Create. Check
