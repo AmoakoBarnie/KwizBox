@@ -410,6 +410,26 @@
 .share-png-err{margin:10px 0 0;text-align:center;font-size:13px;font-weight:700;color:#ff6b7a}
 
 /* ---- Engagement Group D: live duel room + in-quiz rival strip ---- */
+.challenge-screen .form-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 10px;
+}
+.challenge-screen select { min-width: 0; width: 100%; color-scheme: dark; }
+html[data-mode=light] .challenge-screen select { color-scheme: light; background: var(--glass-strong); }
+.challenge-screen option { color: var(--ink); background: var(--bg-1); }
+.duel-subjects { margin-bottom: 12px; }
+.duel-subjects summary { padding: 10px 0; cursor: pointer; font-size: 14px; font-weight: 700; }
+.duel-subjects > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 6px;
+}
+.duel-subjects .inline-chip { background: var(--glass); border-color: var(--glass-border); overflow-wrap: anywhere; }
+.duel-subjects .inline-chip:hover { border-color: var(--green); }
+.duel-subjects [aria-pressed=true] { background: var(--grad); color: var(--green-deep); }
+.duel-subjects [aria-pressed=true]::after { content: '✓'; margin-left: 4px; }
 .duel-lobby{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-border);text-align:left}
 .duel-lobby-text{flex:1;min-width:0;font-size:14px}
 .duel-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:var(--muted)}

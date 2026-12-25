@@ -120,9 +120,9 @@ try {
       await f.page.goto(base)
       await expect(f.page.getByRole('button', { name: 'My Progress' })).toBeVisible()
       const intro = 'Master your subjects, challenge your friends and track your progress from Primary 4 to SHS 3.'
-      await expect(f.page.locator('.hero .subtitle')).toHaveText(intro)
+      await expect(f.page.getByRole('heading', { name: 'Choose how to play' })).toBeVisible()
       await expect(f.page.locator('meta[name="description"]')).toHaveAttribute('content', intro)
-      await expect(f.page.locator('.hero .feature')).toHaveText(['16 Subjects', 'Daily Challenges', 'Offline Practice'])
+      await expect(f.page.locator('.mode-tile strong')).toHaveText(['Live Duel', 'Offline Practice', 'Daily Challenge', 'Free Play'])
       for (const width of [414, 320]) {
         await f.page.setViewportSize({ width, height: 740 })
         await expect(f.page.locator('.orb').first()).toHaveCSS('filter', 'none')
@@ -132,16 +132,16 @@ try {
         await expect.poll(() => f.page.evaluate(() => {
           const box = selector => document.querySelector(selector).getBoundingClientRect()
           const shield = box('.admin-shield'), title = box('.hero-title-anim')
-          const features = [...document.querySelectorAll('.hero .feature')].map(e => e.getBoundingClientRect())
+          const modes = [...document.querySelectorAll('.mode-tile')].map(e => e.getBoundingClientRect())
           return {
             pageWidth: document.documentElement.scrollWidth,
             shieldAboveTitle: shield.bottom <= title.top,
-            featuresInView: features.filter(r => r.left >= 0 && r.right <= innerWidth).length,
-            featureRows: new Set(features.map(r => Math.round(r.top))).size,
+            modesInView: modes.filter(r => r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight).length,
+            modeRows: new Set(modes.map(r => Math.round(r.top))).size,
             fallbackFont: getComputedStyle(document.body).fontFamily.includes('system-ui'),
           }
         })).toEqual({
-          pageWidth: width, shieldAboveTitle: true, featuresInView: 3, featureRows: 1, fallbackFont: true,
+          pageWidth: width, shieldAboveTitle: true, modesInView: 4, modeRows: 2, fallbackFont: true,
         })
         await f.page.locator('.theme-toggle').click()
       }
@@ -245,7 +245,7 @@ try {
       assert.equal(f.server.user.is_guest, true)
       await f.page.getByRole('button', { name: 'Create account', exact: true }).click()
       await expect(f.page).toHaveURL(/\/play$/)
-      await expect(f.page.getByRole('heading', { name: 'Choose your quiz', exact: true })).toBeVisible()
+      await expect(f.page.getByRole('heading', { name: 'Choose how to play', exact: true })).toBeVisible()
       assert.equal(f.server.registerCalls, 2)
       assert.equal(f.server.user.is_guest, false)
       assert.deepEqual(f.errors, [])

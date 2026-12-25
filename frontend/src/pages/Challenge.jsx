@@ -1,11 +1,12 @@
 import DuelChat from '../components/DuelChat.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
-import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import { useDuelRoom } from '../duel.js'
+import { getOfflineShellStatus, offlineShellMessages, subscribeOfflineShell } from '../offlineShell.js'
 import DuelLeaderboard from '../components/DuelLeaderboard.jsx'
 
 const fadeUp = {
@@ -85,13 +86,22 @@ export default function Challenge() {
 function Duel() {
   const nav = useNavigate()
   const { user, token, isGuest } = useAuth()
-  const [mode, setMode] = useState(isGuest ? 'join' : 'create') // 'create' | 'join' | 'play' | 'awaiting'
-  const [classLevel, setClassLevel] = useState(CLASSES.includes(user?.class_level) ? user.class_level : 'B4')
-  const [preferredSubject, setPreferredSubject] = useState('Science')
+  const { state } = useLocation()
+  const selection = CLASSES.includes(state?.duelSelection?.classLevel) ? state.duelSelection : null
+  const accountClass = CLASSES.includes(user?.class_level) ? user.class_level : 'B4'
+  const [mode, setMode] = useState(isGuest && !selection?.subject ? 'join' : 'create')
+  const [classLevel, setClassLevel] = useState(selection?.classLevel || accountClass)
+  const [preferredSubject, setPreferredSubject] = useState(selection?.subject || 'Science')
+  const shellStatus = useSyncExternalStore(subscribeOfflineShell, getOfflineShellStatus)
   const [availability, setAvailability] = useState({ status: 'loading', classes: {} })
   const [availabilityRetry, setAvailabilityRetry] = useState(0)
   const subjects = availability.status === 'ready' ? availability.classes[classLevel] || [] : []
-  const subject = subjects.includes(preferredSubject) ? preferredSubject : subjects[0] || ''
+  // A practice choice can have fewer than 12 questions. Never start a
+  // different subject on the learner's behalf when carrying that choice over.
+  const available = subjects.includes(preferredSubject)
+  const carriedOver = selection?.classLevel === classLevel && selection.subject === preferredSubject
+  const missingSelection = subjects.length > 0 && carriedOver && !available
+  const subject = available ? preferredSubject : carriedOver ? '' : subjects[0] || ''
 
   const [code, setCode] = useState('')
   const [loading, setLoading] = useState(false)
@@ -103,7 +113,8 @@ function Duel() {
   const canCreate = !isGuest && !loading && availability.status === 'ready' && Boolean(subject)
 
   useEffect(() => {
-    if (isGuest || mode !== 'create') return
+    // The subject catalogue is public. Only creating a room requires sign-in.
+    if (mode !== 'create') return
     const controller = new AbortController()
     setAvailability({ status: 'loading', classes: {} })
     api.challenge.subjects(controller.signal).then(classes => {
@@ -117,7 +128,7 @@ function Duel() {
       if (!controller.signal.aborted) setAvailability({ status: 'error', classes: {} })
     })
     return () => controller.abort()
-  }, [isGuest, mode, availabilityRetry])
+  }, [mode, availabilityRetry])
 
   function refreshSubjects() {
     setAvailability({ status: 'loading', classes: {} })
@@ -246,34 +257,54 @@ function Duel() {
                 <label>
                   Your class
                   <select value={classLevel} onChange={e => setClassLevel(e.target.value)}
-                    disabled={loading || isGuest}>
+                    disabled={loading}>
                     {CLASSES.map(c => <option key={c} value={c}>{classLabel(c)}</option>)}
                   </select>
                 </label>
                 <label>
                   Subject
                   <select value={subject} onChange={e => setPreferredSubject(e.target.value)}
-                    disabled={loading || isGuest || !subjects.length}>
+                    disabled={loading || !subjects.length}>
                     {!subjects.length && <option value="">{availability.status === 'loading' ? 'Loading subjects…' : 'No available subjects'}</option>}
+                    {missingSelection && <option value="" disabled>Choose an available subject</option>}
                     {subjects.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </label>
               </div>
             </div>
-            {!isGuest && availability.status === 'loading' && <p className="hint" role="status">Checking available subjects…</p>}
-            {!isGuest && availability.status === 'error' && (
+            {availability.status === 'loading' && <p className="hint" role="status">Checking available subjects…</p>}
+            {availability.status === 'error' && (
               <p className="hint" role="alert">Couldn't load subjects. <button className="link" onClick={refreshSubjects}>Retry</button></p>
             )}
-            {!isGuest && availability.status === 'ready' && subjects.length === 0 && (
+            {availability.status === 'ready' && subjects.length === 0 && (
               <p className="hint" role="status">This class does not have a subject with 12 available questions yet.</p>
             )}
+            {missingSelection && (
+              <p className="hint" role="status">Your previous subject is unavailable for this duel. Choose another subject.</p>
+            )}
+            {subjects.length > 1 && (
+              <details className="duel-subjects">
+                <summary>View all {subjects.length} subjects for {classLabel(classLevel)}</summary>
+                <div>
+                  {subjects.map(name => (
+                    <button key={name} type="button" className="inline-chip" aria-pressed={name === subject}
+                      disabled={loading} onClick={() => setPreferredSubject(name)}>
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              </details>
+            )}
+            {shellStatus === 'waiting' && <p className="hint" role="status">{offlineShellMessages.waiting}</p>}
             <button className="btn primary" onClick={createChallenge} disabled={!canCreate}
               whileTap={{ scale: 0.97 }}>
               {loading ? 'Creating...' : '🎯 Create challenge'}
             </button>
             {isGuest && (
-              <p className="hint" style={{ marginTop: 8, color: 'var(--red)' }}>
-                <button className="link" onClick={() => nav('/login', { state: { duel: true } })}>Sign in to create a challenge</button>
+              <p className="hint">
+                <button className="link" onClick={() => nav('/login', {
+                  state: { duel: true, duelSelection: { classLevel, subject: subject || (carriedOver ? preferredSubject : '') } },
+                })}>Sign in to create a challenge</button>
               </p>
             )}
           </motion.div>

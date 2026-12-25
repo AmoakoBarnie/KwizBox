@@ -485,7 +485,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
                 transition={{ delay: 0.55, type: 'spring', stiffness: 250, damping: 14 }}
               >
                 <span className="action-icon">🏅</span>
-                {duelCode ? 'Live duel' : 'Leaderboard'}
+                {duelCode ? 'Duel room' : 'Leaderboard'}
               </motion.button>
             )}
 

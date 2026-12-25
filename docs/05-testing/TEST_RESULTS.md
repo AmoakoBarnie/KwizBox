@@ -2053,3 +2053,13 @@ Local Python discovery: 48 passed; Node tests: 85 passed; frontend production bu
   listed the correct launcher, but the Android user remained locked
   and System UI stopped responding. The emulator did not reach a
   running KwizBox screen. Retest on a phone or stable emulator.
+
+## 2026-12-25 | Four play modes
+
+- All 85 frontend unit tests passed. The production offline browser suite
+  passed 9/9 including restart, offline scoring, migration and empty packs.
+- The gameplay audit passed 10/10 including the updated Free Play and
+  Daily Challenge paths and SHS class and subject handoff through Play.
+- Check the four buttons in order on both Home and Play. Only Offline
+  Practice should remain enabled in airplane mode. The quiz picker must
+  have neither a second challenge selector nor a duel shortcut.

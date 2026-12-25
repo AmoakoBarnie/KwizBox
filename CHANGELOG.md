@@ -16,6 +16,18 @@ subtopic filters, class-specific mascots and final duel standings.
 
 ## [Unreleased]
 
+### 2026-12-25 | Four ways to play
+
+- Choose Live Duel, Offline Practice, Daily Challenge or Free Play on Home and Play.
+- Open Offline Practice to use, replace or remove a saved pack.
+- Use Play modes to switch between activities without a second mode selector.
+
+### 2026-12-25 | SHS subjects in Live Duel
+
+- Guests can preview available subjects in Create challenge before signing in.
+- Use the Subject menu or expand the complete list for your class. Eligible
+  choices follow you from quiz setup and through guest sign-in.
+
 ### 2026-12-24 | All available Live Duel subjects
 
 - Show all named subjects with at least 12 active learner questions for the

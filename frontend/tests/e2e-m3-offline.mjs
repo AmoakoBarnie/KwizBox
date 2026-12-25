@@ -122,7 +122,7 @@ async function readPack(page) {
 
 try {
   let page = await context.newPage()
-  await page.goto(`${base}/choose-quiz?class_level=B4&subject=Mathematics`)
+  await page.goto(`${base}/choose-quiz?offline=true&class_level=B4&subject=Mathematics`)
   if (blockWasm) {
     await expect(page.locator('.mascot-3d[data-anim]').first()).toBeVisible({ timeout: 20000 })
     assert.equal(await page.locator('[data-mascot-unavailable=decoder]').count(), 0)
@@ -172,6 +172,7 @@ try {
   // The local shell is intentionally still served. All APIs are unavailable,
   // and navigator.onLine is false before React mounts.
   await page.goto(base)
+  await page.getByRole('button', { name: 'Offline Practice', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Practise offline', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Practise offline', exact: true }).click()
   await expect(page.locator('button.option').first()).toBeVisible()

@@ -122,3 +122,11 @@
   color: #a93232;
   background: rgba(180, 55, 55, 0.07);
 }
+
+.screen .mode-pack { margin: 0; padding: 14px; text-align: center; }
+.mode-pack .btn { width: 100%; }
+.mode-pack .offline-practice-status:empty { display: none; }
+.mode-pack p.hint { margin: 8px 0 0; }
+.saved-pack { text-align: center; }
+.saved-pack .row { justify-content: center; flex-wrap: wrap; }
+.saved-pack .offline-pack-summary { margin: 6px 0 12px; }

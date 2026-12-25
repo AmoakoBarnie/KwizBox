@@ -1,5 +1,17 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-25 | Four play modes
+
+Verify Home and Play with and without a connection. Offline Practice remains available offline. Use Play modes from setup to change modes while retaining the class and subject. Topic filters stay specific to the original curriculum.
+
+## 2026-12-25 | Verify the SHS picker after release
+
+Open Live Duel as an SHS 1 guest and switch from Join to Create. Check
+Physics and Biology in both Subject and View all for SHS 1–3. Sign in
+from the preview and check the chosen class and subject before hosting.
+An older app may stay open until every KwizBox window closes. Let active
+quizzes finish first.
+
 ## 2026-12-25 | Live duel chat released
 
 Use the [release record](docs/06-deployment/RELEASE_2026-12-25_DUEL_CHAT.md)

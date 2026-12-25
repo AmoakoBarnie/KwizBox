@@ -1,0 +1,60 @@
+.play-modes { width: 100%; text-align: center; }
+.play-modes h2 { font: 700 21px/1.25 var(--font-display); margin: 0 0 14px; color: var(--ink); }
+.mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mode-duel { --tint: #ff927f; --base: #582e36; --pale: #ffede9; }
+.mode-offline { --tint: #77cafc; --base: #163f5d; --pale: #e6f5ff; }
+.mode-daily { --tint: #ffcf59; --base: #52401c; --pale: #fff5d8; }
+.mode-free { --tint: #53e7ab; --base: #084c3b; --pale: #dff9eb; }
+.mode-tile {
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 4px 16px;
+  border-radius: 19px;
+  border: 1px solid var(--tint);
+  background: linear-gradient(155deg, var(--base), #06251ff7 110%);
+  color: #fff;
+  box-shadow: 0 4px 0 #031e1966, inset 0 1px 0 #ffffff12;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mode-tile svg { filter: drop-shadow(0 3px 2px #011a2180); margin-bottom: 5px; }
+.mode-tile strong { font-size: clamp(14px, 4.2vw, 18px); line-height: 1.25; font-weight: 800; }
+.mode-tile small { margin-top: 4px; font-size: clamp(12px, 3.25vw, 14px); line-height: 1.3; color: var(--tint); }
+.mode-tile:disabled { filter: grayscale(.8); opacity: .68; cursor: default; }
+.mode-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) {
+  .mode-tile:enabled:hover { transform: translateY(-3px); box-shadow: 0 4px 0 var(--tint); }
+}
+.mode-tile:enabled:active { transform: translateY(2px); box-shadow: none; }
+html[data-mode=light] .mode-tile { background: var(--pale); color: var(--ink); box-shadow: 0 3px 0 var(--tint); }
+html[data-mode=light] .mode-tile small { color: #30574f; }
+html[data-mode=light] .mode-tile svg { filter: drop-shadow(0 1px 2px #062a3399); }
+.screen.landing { gap: 18px; }
+.landing .hero { margin-top: 9px; }
+.screen.mode-picker { gap: 12px; }
+.mode-picker .mode-mascot { display: flex; justify-content: center; }
+@media (max-height: 760px), (max-width: 360px) {
+  .screen.landing, .screen.mode-picker { gap: 12px; }
+  .mode-grid { gap: 10px; }
+  .mode-tile { padding-block: 8px 10px; }
+  .mode-tile svg { width: 36px; height: 36px; margin-bottom: 3px; }
+  .play-modes h2 { margin-bottom: 10px; font-size: 19px; }
+  .landing .card { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mode-tile { transition: none; }
+}
+.screen.play > .back { align-self: flex-start; }
+.landing .play-modes + .account-entry { padding: 0; border: none; background: transparent; box-shadow: none; }
+.landing .tabs .tab:first-child { flex: 1.45; }
+.landing .tabs .tab { color: var(--ink); font-size: clamp(12px, 3.55vw, 14px); }
+.landing .tabs .tab.active { color: #032f23; }
+html[data-mode=light] .landing .tabs { background: #ffffffa8; }
+.landing .policy-foot { margin-top: 0; padding-top: 12px; }
+@media (max-height: 690px) {
+  .landing .tabs .tab { padding-block: 10px; }
+}

@@ -456,3 +456,17 @@ Published the web update and Android test build with temporary duel
 chat, quick replies, mute and the current class-specific subject menu.
 The production backend remains on a single Fly machine. See the
 [release record](docs/06-deployment/RELEASE_2026-12-25_DUEL_CHAT.md).
+
+## 2026-12-25 | SHS subjects in Live Duel
+
+Reproduced the missing guest list and added a selectable preview, a full
+list alongside the native menu and continuity from quiz setup through
+guest sign-in. Added disposable account coverage for both senior sciences
+across all three years. No question, scoring, chat or database changes.
+
+## 25 December 2026 · Four play modes
+
+Replaced the repeated duel shortcuts and separate saved practice card with
+four buttons on Home and Play. The quiz picker now shows one activity at
+a time. Both Daily and Free Play retain their own curriculum and scoring
+rules. The existing duel room, chat and leaderboard remain available.

@@ -487,3 +487,10 @@ The practice map must never implicitly reselect a Daily scope. Client and server
 ## 2026-12-24 — class-aware Live Duel availability
 
 The old subject menu omitted 26 ready class/subject combinations and defaulted to empty Science for SHS. Count exact active learner rows, not raw questions or practice taxonomy, and use the existing 12-question minimum. Treat availability failures differently from empty classes; do not create rooms simply to discover readiness. Stored codes, score and question-bank paths stay unchanged.
+
+## 2026-12-25 | Preview and creation
+
+Load the public duel catalogue when the Create tab opens for either user
+type. Keep the guest restriction on the host action. Recheck any class and
+subject passed through navigation against current availability. A valid
+practice subject can still have fewer than twelve eligible questions.

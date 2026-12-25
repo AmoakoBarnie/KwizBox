@@ -1,5 +1,15 @@
 # PROJECT_STATUS.md
 
+## 2026-12-25 | Four play modes
+
+Home and Play share one four-mode menu. Free Play and Daily Challenge open the appropriate quiz settings. Offline Practice owns pack downloads and device-local play. Live Duel opens the existing room flow.
+
+## 2026-12-25 | Duel subject picker
+
+The guest preview now loads the same public list as the host. The dropdown
+and expandable list share one selection. Room creation in the UI still
+requires sign-in. Verify the web release separately after CI.
+
 ## 2026-12-25 | Live duel chat released
 
 The live site and [Android test APK](https://github.com/AmoakoBarnie/KwizBox/releases/tag/android-test-2026.12.25-chat)

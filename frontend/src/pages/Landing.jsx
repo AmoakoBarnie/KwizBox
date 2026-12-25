@@ -1,12 +1,9 @@
 import { CLASSES, classLabel, isSeniorClass } from '../classLevels.js'
-import LiveDuelButton from '../components/LiveDuelButton.jsx'
+import PlayModes from '../components/PlayModes.jsx'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
-import { api } from '../api.js'
-import { getOfflinePack } from '../offlinePractice.js'
-import '../offlinePractice.css'
 import './LandingClass.css'
 import HeroStage from '../components/HeroStage.jsx'
 import Mascot from '../components/Mascot.jsx'
@@ -44,19 +41,19 @@ export default function Landing() {
   const nav = useNavigate()
   const location = useLocation()
   // If we arrived from a guest game ("log in to continue"), open the Login tab.
-  const afterAuth = location.state?.duel ? '/challenge' : '/play'
+  function afterAuth() {
+    if (location.state?.duel) {
+      nav('/challenge', { state: { duelSelection: location.state.duelSelection } })
+    } else {
+      nav('/play')
+    }
+  }
   const initialTab = location?.state?.openTab
     || (location.pathname === '/login' ? 'login' : location.pathname === '/signup' ? 'signup' : null)
   const [tab, setTab] = useState(initialTab)
   const [form, setForm] = useState({ nickname: '', password: '', class_level: '', school_code: '', age: '', gender: '' })
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-  const [offlinePack, setOfflinePack] = useState(null)
-  useEffect(() => {
-    let cancelled = false
-    getOfflinePack().then(saved => { if (!cancelled) setOfflinePack(saved) }).catch(() => {})
-    return () => { cancelled = true }
-  }, [])
   useEffect(() => {
     if (initialTab) setTab(initialTab)
     if (location.state?.duel) document.querySelector('.landing .tabs')?.scrollIntoView({ block: 'center' })
@@ -72,17 +69,17 @@ export default function Landing() {
 
   async function doGuest(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
+    try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); afterAuth() }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function doLogin(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await login({ nickname: form.nickname, password: form.password }); nav(afterAuth) }
+    try { await login({ nickname: form.nickname, password: form.password }); afterAuth() }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
   async function doSignup(e) {
     e.preventDefault(); setErr(''); setBusy(true)
-    try { await register({ nickname: form.nickname, password: form.password, class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); nav(afterAuth) }
+    try { await register({ nickname: form.nickname, password: form.password, class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); afterAuth() }
     catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
 
@@ -105,35 +102,14 @@ export default function Landing() {
     <motion.div className="hero" initial="hidden" animate="show">
       <motion.div className="flag-stripe" variants={fadeUp} custom={0} />
       <HeroStage classLevel={preview ? selectedClass : user?.class_level} />
-        <motion.p className="subtitle" variants={fadeUp} custom={3}>
-          Master your subjects, challenge your friends and track your progress from Primary 4 to SHS 3.
-        </motion.p>
-        <motion.div className="hero-badge" variants={fadeUp} custom={4}>
-          <span className="dot" /> NaCCA-aligned · Low-data · Works on any phone
-        </motion.div>
-        <motion.div className="feature-row" variants={fadeUp} custom={5}>
-          <div className="feature"><span><b>16</b> Subjects</span></div>
-          <div className="feature"><span><b>Daily</b> Challenges</span></div>
-          <div className="feature"><span><b>Offline</b> Practice</span></div>
-        </motion.div>
-      </motion.div>
+    </motion.div>
 
-      <LiveDuelButton />
-
-      {offlinePack?.questions?.length > 0 && (
-        <section className="offline-practice-card" aria-label="Saved offline practice">
-          <h3>Practise without data</h3>
-          <p className="offline-pack-summary">{offlinePack.questions.length} saved questions · {classLabel(offlinePack.config?.class_level)} {offlinePack.config?.subject}</p>
-          <p className="hint">No login is needed. Practice results stay on this device.</p>
-          <button className="btn primary" onClick={() => nav('/quiz?offline=true')}>Practise offline</button>
-        </section>
-      )}
+      {(!showAccountForm || !tab) && <PlayModes />}
 
       {!showAccountForm ? (
         <motion.div className="card center" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <p className="hi">Hi, <b>{user.nickname}</b> {isGuest ? <span className="pill">Guest</span> : null}</p>
           <div className="row">
-            <button className="btn primary" onClick={() => nav('/choose-quiz')}>Play ▶</button>
             <button className="btn" onClick={() => nav('/profile')}>My Progress</button>
             {isAuthed && <button className="btn" onClick={() => nav('/settings')}>⚙️ Settings</button>}
           </div>
@@ -143,7 +119,7 @@ export default function Landing() {
           {logoutError && <p className="err" role="alert">{logoutError}</p>}
         </motion.div>
       ) : (
-        <motion.div className="card" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+        <motion.div className="card account-entry" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
           {/* Always-visible choices — the form pops up only after a click */}
           <div className="tabs">
             <button className={tab === 'guest' ? 'tab active' : 'tab'} onClick={() => setTab('guest')}>Play as Guest</button>

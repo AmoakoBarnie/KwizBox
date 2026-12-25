@@ -66,16 +66,15 @@ async function run(name, fn) {
 }
 
 async function selectQuiz(page, daily) {
-  await page.getByRole('button', { name: 'Pick quiz details', exact: false }).click()
+  await page.getByRole('button', { name: daily ? 'Daily Challenge' : 'Free Play', exact: true }).click()
   await page.locator('.section-row-btn').nth(0).click()
   await page.getByRole('button', { name: 'BS4', exact: true }).click()
   await page.locator('.section-row-btn').nth(1).click()
   await page.getByRole('button', { name: 'Mathematics', exact: true }).click()
   await expect(page.locator('.start-btn')).toBeEnabled()
-  if (daily) {
-    await page.getByRole('button', { name: 'Daily challenge', exact: false }).click()
-    await expect(page.locator('.start-btn')).toBeEnabled()
-  }
+  await expect(page.getByRole('heading', { name: daily ? 'Daily Challenge' : 'Free Play', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Live Duel' })).toHaveCount(0)
+  await expect(page.locator('.offline-practice-card')).toHaveCount(0)
   await page.locator('.start-btn').click()
   await expect(page.locator('.qcount')).toHaveText('1/2')
 }
@@ -267,7 +266,8 @@ try {
       await expect(f.page.locator('.start-btn')).toBeEnabled()
       assert.equal(modes.at(-1), false)
       await expect(f.page.locator('.section-row-value').nth(2)).toContainText('THE HUMAN BODY SYSTEM')
-      await f.page.getByRole('button', { name: 'Free play', exact: false }).click()
+      await f.page.getByRole('button', { name: /Play modes/ }).click()
+      await f.page.getByRole('button', { name: 'Free Play', exact: true }).click()
       await expect(f.page.locator('.start-btn')).toBeEnabled()
       assert.equal(modes.at(-1), true)
       await f.page.goto(`${base}/choose-quiz?class_level=B7&subject=Science&topic=Missing&daily=true`)
@@ -339,6 +339,62 @@ try {
     } finally {
       await f.context.close()
     }
+  })
+
+  await run('SHS choices survive the quiz picker and guest sign-in without creating a room', async () => {
+    const f = await fixture()
+    const { page, context } = f
+    try {
+      await page.setViewportSize({ width: 1366, height: 768 })
+      const account = registeredLearner(0, 0)
+      let user = { ...account, id: 77, is_guest: true }
+      await context.route('**/auth/me', route => route.fulfill({ json: user }))
+      await context.route('**/auth/login', route => {
+        user = account
+        return route.fulfill({ json: { user } })
+      })
+      const names = ['Agricultural Science', 'Biology', 'Chemistry', 'Economics', 'English',
+        'French', 'Geography', 'Government', 'ICT', 'Mathematics', 'Physics',
+        'Religious and Moral Education', 'Social Studies']
+      await context.route('**/quiz/challenge/subjects', route => route.fulfill({
+        json: { B4: ['Science'], S1: names, S2: ['Biology', 'Physics'] },
+      }))
+      const grade = page.getByLabel('Your class')
+      const subject = page.getByLabel('Subject')
+      const create = page.locator('button.btn.primary', { hasText: 'Create challenge' })
+      const fromQuiz = async choice => {
+        await page.goto(base + '/choose-quiz?class_level=S1&subject=' + choice)
+        await expect(page.getByRole('button', { name: 'Live Duel' })).toHaveCount(0)
+        await page.getByRole('button', { name: /Play modes/ }).click()
+        await page.getByRole('button', { name: 'Live Duel' }).click()
+        await expect(grade).toHaveValue('S1')
+        await expect(subject.locator('option:enabled')).toHaveText(names)
+      }
+      await fromQuiz('Physics')
+      await expect(subject).toHaveValue('Physics')
+      await expect(create).toBeDisabled()
+      await page.getByText('View all 13 subjects for SHS 1').click()
+      await expect(page.locator('.duel-subjects button')).toHaveText(names)
+      await grade.selectOption('S2')
+      await expect(page.locator('.duel-subjects button')).toHaveText(['Biology', 'Physics'])
+      await subject.selectOption('Biology')
+      await page.getByRole('button', { name: 'Sign in to create a challenge' }).click()
+      const form = page.locator('.popup-panel')
+      await form.getByLabel('Nickname').fill(account.nickname)
+      await form.getByLabel('Password').fill('fixture-only')
+      await form.getByRole('button', { name: 'Login' }).click()
+      await expect(grade).toHaveValue('S2')
+      await expect(subject).toHaveValue('Biology')
+      await expect(create).toBeEnabled()
+      await fromQuiz('Biology')
+      await expect(subject).toHaveValue('Biology')
+      await fromQuiz('Mixed')
+      await expect(subject).toHaveValue('')
+      await expect(create).toBeDisabled()
+      await subject.selectOption('Physics')
+      await expect(create).toBeEnabled()
+      assertClean(f)
+    } finally { await context.close() }
   })
 
   await run('challenge submits the answers array and displays base-only scoring', async () => {
@@ -426,8 +482,8 @@ try {
       await expect(f.page.locator('.next-btn')).toHaveCount(0)
       await expect(f.page.locator('.qcount')).toHaveText('1/2')
       await f.page.getByRole('button', { name: 'Start a new quiz', exact: true }).click()
-      await expect(f.page).toHaveURL(/\/choose-quiz$/)
-      await expect(f.page.getByRole('heading', { name: 'Choose your quiz', exact: true })).toBeVisible()
+      await expect(f.page).toHaveURL(/\/play$/)
+      await expect(f.page.getByRole('heading', { name: 'Choose how to play', exact: true })).toBeVisible()
       assert.equal(checks, 1)
       assert.equal(submissions, 0)
       assertClean(f)
@@ -472,7 +528,7 @@ try {
     } finally { await f.context.close() }
   })
 
-  console.log(`${passed}/7 gameplay audit regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed} gameplay audit regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }
