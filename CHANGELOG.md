@@ -16,6 +16,14 @@ subtopic filters, class-specific mascots and final duel standings.
 
 ## [Unreleased]
 
+### 2026-12-24 | All available Live Duel subjects
+
+- Show all named subjects with at least 12 active learner questions for the
+  selected class, separately including senior sciences, ICT and Computing,
+  humanities and Elective Mathematics where ready.
+- Disable room creation while availability is loading, unavailable or empty.
+  Joining existing rooms, grading and Daily selections are unchanged.
+
 ### 2026-12-24 | Live duel chat
 
 - Send messages and quick replies from the moment a duel is created.

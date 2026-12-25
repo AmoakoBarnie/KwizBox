@@ -39,6 +39,16 @@ for question_id in range(1, 13):
               'Correct answer','Second choice','Third choice','Fourth choice',
               0,'This is an isolated browser fixture.',1,'mcq')""",
       (question_id, f'Fixture question {question_id}'))
+for subject, count, offset in [('Physics', 12, 100), ('ICT', 12, 200),
+                               ('Computing', 12, 300), ('Elective Mathematics', 11, 400)]:
+    for i in range(count):
+        db.execute("""INSERT INTO questions
+          (id,class_level,subject,topic,strand,difficulty,question,option_a,option_b,
+           option_c,option_d,answer_index,explanation,is_active,question_type)
+          VALUES (?, 'S1',?,'Fixture','Fixture','Easy',?,
+                  'Correct answer','Second choice','Third choice','Fourth choice',
+                  0,'This is an isolated browser fixture.',1,'mcq')""",
+          (offset+i, subject, f'Fixture {subject} {i}'))
 db.commit()
 db.close()
 `, database], { input: initialSchema, encoding: 'utf8' })
@@ -228,7 +238,10 @@ db.close()
   await expect(page.getByRole('button', { name: 'Live duel' })).toBeVisible()
   await page.getByRole('button', { name: /Pick quiz details/ }).click()
   await page.getByRole('button', { name: 'Live duel' }).click()
-  await page.getByLabel('Subject').selectOption('Mathematics')
+  await expect(page.getByLabel('Subject').locator('option')).toHaveText(['Mathematics'])
+  await page.getByLabel('Your class').selectOption('S1')
+  await expect(page.getByLabel('Subject').locator('option')).toHaveText(['Computing', 'ICT', 'Physics'])
+  await page.getByLabel('Subject').selectOption('Physics')
   await page.locator('button.btn.primary', { hasText: 'Create challenge' }).click()
   const room = await page.locator('.code-big').innerText()
   const chatUrl = base + '/quiz/challenge/' + room + '/chat'
@@ -326,6 +339,7 @@ db.close()
   assert.equal(hostResult.score, 60)
   assert.ok(!hostResult.unofficial)
   assert.deepEqual(hostResult.feedback.map(q => q.question_id), guestResult.feedback.map(q => q.question_id))
+  assert.deepEqual(hostResult.feedback.map(q => q.question_id).sort((a, b) => a-b), Array.from({ length: 12 }, (_, i) => 100+i))
   const hostBoard = page.getByRole('region', { name: 'Duel leaderboard' })
   await expect(hostBoard).toContainText('Guest rival won!')
   await expect(hostBoard.locator('.duel-self')).toContainText('Isolated browser learner (You)')

@@ -2004,6 +2004,14 @@ The practice index validator passed. Local python3 -m unittest discover -s scrip
 ### 2026-12-24 — pre-release correction
 Local Python discovery: 48 passed; Node tests: 85 passed; frontend production build passed (chunk size warning). Ordered baseline Daily simulation: 22,583/22,583 unchanged on Dec 24 and Dec 25. Hosted Rust and full release CI pending.
 
+## 2026-12-24 — Available Live Duel subjects
+
+- `npm ci --cache /tmp/kwiz73-npm-cache --prefer-offline --no-audit --no-fund`: passed.
+- `VITE_API_URL='' npm run build`: passed.
+- `node --test tests/*.test.js`: 85 passed, 0 failed.
+- Isolated browser runner could not start local Chromium (missing browser binary);
+  hosted Chromium and Rust integration checks remain mandatory.
+
 ## 2026-12-24 | Private duel chat
 
 - `node --test tests/*.test.js` passed 84 frontend tests. The built

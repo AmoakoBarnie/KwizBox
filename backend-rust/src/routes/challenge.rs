@@ -228,6 +228,25 @@ async fn pick_questions(
     Ok(ids)
 }
 
+/// Read-only menu, using the same active learner rows and minimum as Create.
+async fn available_subjects(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
+    let rows: Vec<(String, String)> = sqlx::query_as(
+        "SELECT class_level, subject FROM learner_questions
+         WHERE is_active = 1 AND subject <> 'Mixed'
+         GROUP BY class_level, subject HAVING COUNT(*) >= ?1
+         ORDER BY class_level, subject",
+    )
+    .bind(CHALLENGE_QUESTION_COUNT as i64)
+    .fetch_all(&state.pool)
+    .await?;
+    let mut classes: std::collections::BTreeMap<String, Vec<String>> =
+        std::collections::BTreeMap::new();
+    for (class_level, subject) in rows {
+        classes.entry(class_level).or_default().push(subject);
+    }
+    Ok(Json(json!(classes)))
+}
+
 async fn generate_code(pool: &SqlitePool) -> Result<String, AppError> {
     // The oracle uses `random.choices` (non-cryptographic); uniqueness is the
     // only contract, so a CSPRNG is strictly better here.
@@ -802,6 +821,7 @@ pub fn router() -> Router<AppState> {
     Router::new()
         .merge(super::duel_chat::router())
         .route("/challenge/create", post(create_challenge))
+        .route("/challenge/subjects", get(available_subjects))
         .route("/challenge/{code}/questions", get(challenge_questions))
         .route("/challenge/{code}/submit", post(submit_challenge_score))
         .route("/challenge/{code}/compare", get(compare_challenge_scores))

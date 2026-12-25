@@ -203,6 +203,7 @@ final class TransportPolicy {
                     || path.equals("/curriculum/manifest") || path.equals("/curriculum/topics")
                     || path.equals("/quiz/progress") || path.equals("/quiz/leaderboard")
                     || path.equals("/quiz/leaderboard/schools")
+                    || path.equals("/quiz/challenge/subjects")
                     || path.matches("/quiz/challenge/[A-Za-z0-9]{4,8}/(questions|compare)")
                     || path.matches("/quiz/challenge/[A-Z0-9]{6}/chat")
                     || path.matches("/admin/(me|dashboard|users|questions|school-codes|leaderboard|monitor|settings|audit|admins)")

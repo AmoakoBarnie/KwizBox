@@ -12,6 +12,12 @@ public class TransportPolicyTest {
     private static final String API = "https://kwizbox-gh.fly.dev";
     private final TransportPolicy policy = new TransportPolicy(API);
 
+    @Test public void duelSubjectMenuIsReadOnly() {
+        String path = API + "/quiz/challenge/subjects";
+        policy.requestUrl(path, "GET");
+        assertThrows(IllegalArgumentException.class, () -> policy.requestUrl(path, "POST"));
+    }
+
     @Test public void chatOnlyUsesTheDedicatedDuelRoute() {
         String path = API + "/quiz/challenge/ABC123/chat";
         policy.requestUrl(path, "GET");

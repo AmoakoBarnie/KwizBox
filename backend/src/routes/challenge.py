@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel
 from typing import Optional
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from ..rate_limit import limiter
@@ -18,6 +19,7 @@ from ..question_types import options_from_question
 router = APIRouter(prefix="/quiz", tags=["challenge"])
 
 CHALLENGE_LIFETIME_HOURS = 24
+CHALLENGE_QUESTION_COUNT = 12
 
 
 def generate_code(db):
@@ -28,7 +30,7 @@ def generate_code(db):
             return code
 
 
-def pick_questions(db, class_level, subject, count=12):
+def pick_questions(db, class_level, subject, count=CHALLENGE_QUESTION_COUNT):
     pool = db.query(Question.id).filter(
         Question.class_level == class_level,
         Question.subject == subject,
@@ -80,6 +82,21 @@ def q_to_dict(q):
     }
 
 
+@router.get("/challenge/subjects")
+@limiter.limit("30/minute")
+def available_subjects(request: Request, db: Session = Depends(get_db)):
+    """Use the same active exact-subject rows as the Python creator."""
+    rows = db.query(Question.class_level, Question.subject).filter(
+        Question.is_active.is_(True), Question.subject != "Mixed",
+    ).group_by(Question.class_level, Question.subject).having(
+        func.count(Question.id) >= CHALLENGE_QUESTION_COUNT,
+    ).order_by(Question.class_level, Question.subject).all()
+    classes = {}
+    for class_level, subject in rows:
+        classes.setdefault(class_level, []).append(subject)
+    return classes
+
+
 # ============ CREATE ============
 class CreateChallengeReq(BaseModel):
     class_level: str
@@ -93,7 +110,7 @@ def create_challenge(
     body: CreateChallengeReq, db: Session = Depends(get_db), user=Depends(get_current_user)):
     code = generate_code(db)
     expires_at = datetime.now(timezone.utc) + timedelta(hours=CHALLENGE_LIFETIME_HOURS)
-    questions = pick_questions(db, body.class_level, body.subject, 12)
+    questions = pick_questions(db, body.class_level, body.subject, CHALLENGE_QUESTION_COUNT)
     qids = [q.id for q in questions]
 
     challenge = Challenge(
