@@ -1,5 +1,9 @@
 # TEST_RESULTS.md
 
+## 2026-12-25 | Basic 6 English candidate
+
+- Local `python -m unittest discover -s scripts/tests`: 50 passed, including content/mapping, exact evidence, additive install and Daily projection regression. Integrated CI and production proof remain pending.
+
 > Part of `docs/05-testing/`. **Evidence log** — commands run, date, actual
 > outcome. Never record an expectation as a result. Append only.
 

@@ -9693,5 +9693,128 @@
       36944765,
       36944770
     ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Reading",
+    "sub_topic": "Comprehension",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201"
+    ],
+    "ids": [
+      -1132407,
+      -1132401
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Writing",
+    "sub_topic": "Writing as a Process",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=224",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=225"
+    ],
+    "ids": [
+      -1132403,
+      -1132402
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Grammar Usage at Word and Phrase Levels",
+    "sub_topic": "Conjunctions",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=215"
+    ],
+    "ids": [
+      -1132404
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Using Writing Conventions and Grammar",
+    "sub_topic": "Spelling",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244"
+    ],
+    "ids": [
+      -1132405
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Reading",
+    "sub_topic": "Vocabulary",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=198"
+    ],
+    "ids": [
+      -1132406
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Grammar Usage at Word and Phrase Levels",
+    "sub_topic": "Verbs",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=210"
+    ],
+    "ids": [
+      -1132408
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Grammar Usage at Word and Phrase Levels",
+    "sub_topic": "Modals",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=216"
+    ],
+    "ids": [
+      -1132409
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Grammar Usage at Word and Phrase Levels",
+    "sub_topic": "Adjective Phrases",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=218"
+    ],
+    "ids": [
+      -1132410
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Writing",
+    "sub_topic": "Descriptive Writing",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=230"
+    ],
+    "ids": [
+      -1132411
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B6",
+    "topic": "Using Writing Conventions and Grammar",
+    "sub_topic": "Using Action Words",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=236"
+    ],
+    "ids": [
+      -1132412
+    ]
   }
 ]

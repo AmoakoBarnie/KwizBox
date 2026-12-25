@@ -1,0 +1,336 @@
+{
+  "batch": "2026-12-25-b6-english-reviewed",
+  "baseline_commit": "2ef30e95b18c3bbc27db9ab1e2616173e514820e",
+  "previous_count": 2814,
+  "candidate_count": 2826,
+  "daily_start_utc": 20261227,
+  "status": "candidate; not deployed; retain future date gate relative to actual deployment",
+  "curriculum_pdf_sha256": "31727bc67e6beba32a5687fa6cffca9b41a4d13c5220e236534f1566fc0d8bdd",
+  "review": "Two independent editorial answer/indicator checks, exact final item verification, 9499 normalized stems screened across recovered live/archive/held/uploads/evidence; targeted semantic comparison, not exhaustive. No unseen queue or teacher endorsement claimed. MCQs assess recognition/application, not full performance. Difficulty editorial.",
+  "items": [
+    {
+      "source_item": "B6-ENG-01",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+      "pdf_page": 201,
+      "indicator": "B6.2.7.2.2",
+      "difficulty_rationale": "Compare how two groups responded to the same kind of setback.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Reading",
+        "topic": "Comprehension",
+        "sub_topic": "Comparing responses to a common setback",
+        "difficulty": "Medium",
+        "question": "Both groups planned to hold interviews on Monday. When the carpenter could not come, Kojo’s group interviewed a cabinetmaker that day. When the tailor could not come, Esi’s group arranged to interview the same tailor on Friday. How did the groups respond differently?",
+        "options": [
+          "Both groups kept the same person but changed the day.",
+          "Kojo’s group changed the day; Esi’s group changed the person.",
+          "Kojo’s group changed the person; Esi’s group changed the day.",
+          "Both groups changed the person and kept the same day."
+        ],
+        "answer_index": 2,
+        "explanation": "Kojo’s group kept Monday but interviewed someone else. Esi’s group kept the original interviewee but moved the interview to Friday.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132401
+    },
+    {
+      "source_item": "B6-ENG-02",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=224",
+      "pdf_page": 224,
+      "indicator": "B6.4.9.1.1",
+      "difficulty_rationale": "Classify three notes by the role they play in a writing plan.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Writing",
+        "topic": "Writing as a Process",
+        "sub_topic": "Organising notes into cause, effect and solution",
+        "difficulty": "Medium",
+        "question": "A pupil has three notes for an article about saving exercise-book pages: (1) Books fill up before the end of term. (2) Use both sides of each page. (3) Many pupils leave the back of each page blank. Which order puts the notes under Cause, Effect and Solution?",
+        "options": [
+          "3, 1, 2",
+          "1, 3, 2",
+          "2, 3, 1",
+          "3, 2, 1"
+        ],
+        "answer_index": 0,
+        "explanation": "Leaving the backs of pages blank is the cause (3). Books filling up early is the effect (1). Using both sides of each page is the proposed solution (2).",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132402
+    },
+    {
+      "source_item": "B6-ENG-03",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=225",
+      "pdf_page": 225,
+      "indicator": "B6.4.9.3.1",
+      "difficulty_rationale": "Supply a detail that links the display arrangement to the resulting ability to find a particular class's work; changed setting to avoid the live reading-corner item.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Writing",
+        "topic": "Writing as a Process",
+        "sub_topic": "Adding the missing detail that makes a paragraph coherent",
+        "difficulty": "Medium",
+        "question": "A draft says, “We prepared an exhibition of pupils’ drawings. Each class had its own display board. [Missing sentence.] Visitors could find a particular class’s work.” Which sentence best fills the gap?",
+        "options": [
+          "The boards were cut from large sheets of card.",
+          "The display boards stood next to one another.",
+          "The drawings had all been collected on Monday morning.",
+          "A sign above each board showed its class number."
+        ],
+        "answer_index": 3,
+        "explanation": "Each sign told visitors which class used that board, explaining how they could find a particular class's drawings. The other details do not identify the classes.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132403
+    },
+    {
+      "source_item": "B6-ENG-04",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=215",
+      "pdf_page": 215,
+      "indicator": "B6.3.8.1.1",
+      "difficulty_rationale": "Choose a conjunction that expresses an explicitly stated time relationship.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Grammar Usage at Word and Phrase Levels",
+        "topic": "Conjunctions",
+        "sub_topic": "Linking actions that overlap in time",
+        "difficulty": "Easy",
+        "question": "Abena wants to say that she labelled landmarks at the same time as her brother was drawing a map. Which sentence keeps that meaning?",
+        "options": [
+          "I labelled the landmarks after my brother drew the map.",
+          "I labelled the landmarks while my brother was drawing the map.",
+          "I labelled the landmarks before my brother drew the map.",
+          "I labelled the landmarks so that my brother could draw the map."
+        ],
+        "answer_index": 1,
+        "explanation": "Here “while” shows that the actions overlapped. “Before” and “after” set an order; “so that” introduces a purpose.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132404
+    },
+    {
+      "source_item": "B6-ENG-05",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "pdf_page": 244,
+      "indicator": "B6.5.10.1.1",
+      "difficulty_rationale": "Correct two common but distinct spelling errors in a short story draft without changing meaning.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Using Writing Conventions / Grammar Usage",
+        "topic": "Spelling",
+        "sub_topic": "Proofreading two misspelt words in a narrative",
+        "difficulty": "Medium",
+        "question": "A story draft reads, “The travellers followed a narrow path to a seperate hut. They recieved a warm welcome.” Which pair correctly spells the two misspelt words in their original order?",
+        "options": [
+          "separate; received",
+          "seperate; received",
+          "separate; recieved",
+          "seperete; receieved"
+        ],
+        "answer_index": 0,
+        "explanation": "The correct spellings are “separate” (with an a after the p) and “received” (ei after c in this word).",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132405
+    },
+    {
+      "source_item": "B6-ENG-06",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=198",
+      "pdf_page": 198,
+      "indicator": "B6.2.6.4.1",
+      "difficulty_rationale": "Classify both words in a pair, distinguishing compounding from adding an affix.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Reading",
+        "topic": "Vocabulary",
+        "sub_topic": "Recognising compound words made from two whole words",
+        "difficulty": "Medium",
+        "question": "“Raincoat” is formed by joining two whole words. Which pair contains two words formed in the same way?",
+        "options": [
+          "unhappy and rainfall",
+          "replay and bedtime",
+          "sunlight and bookshop",
+          "careless and toothbrush"
+        ],
+        "answer_index": 2,
+        "explanation": "Sun + light and book + shop each join two whole words. “Unhappy”, “replay” and “careless” involve affixes.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132406
+    },
+    {
+      "source_item": "B6-ENG-07",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+      "pdf_page": 201,
+      "indicator": "B6.2.7.2.3",
+      "difficulty_rationale": "Distinguish a closing resolution from an introduction or development.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Reading",
+        "topic": "Comprehension",
+        "sub_topic": "Recognising a narrative conclusion",
+        "difficulty": "Medium",
+        "question": "A story opens: “Nana began making a paper kite.” In the middle, the wind kept lifting the loose paper, so she held its corners down with small stones. Which sentence best belongs in the conclusion?",
+        "options": [
+          "Nana wanted to make a kite of her own.",
+          "By late afternoon, Nana flew the finished kite.",
+          "A gust blew one sheet across the yard.",
+          "She gathered paper and thin sticks."
+        ],
+        "answer_index": 1,
+        "explanation": "Flying the finished kite shows that Nana completed her task, resolving the story’s main difficulty. The other choices introduce her motivation, materials or the problem.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132407
+    },
+    {
+      "source_item": "B6-ENG-08",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=210",
+      "pdf_page": 210,
+      "indicator": "B6.3.5.1.2",
+      "difficulty_rationale": "Apply agreement to an indefinite pronoun despite a nearby plural noun.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Grammar Usage at Word and Phrase Levels",
+        "topic": "Verbs",
+        "sub_topic": "Agreement with indefinite pronouns",
+        "difficulty": "Medium",
+        "question": "Complete the sentence in standard written English: “Everyone in the two groups ___ a task, and somebody ___ a record of the work.”",
+        "options": [
+          "have; keep",
+          "have; keeps",
+          "has; keep",
+          "has; keeps"
+        ],
+        "answer_index": 3,
+        "explanation": "“Everyone” and “somebody” are singular indefinite pronouns. Each requires a singular verb: “has” and “keeps”.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132408
+    },
+    {
+      "source_item": "B6-ENG-09",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=216",
+      "pdf_page": 216,
+      "indicator": "B6.3.9.1.1",
+      "difficulty_rationale": "Differentiate the meaning of the same modal from context.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Grammar Usage at Word and Phrase Levels",
+        "topic": "Modals",
+        "sub_topic": "Distinguishing permission from possibility",
+        "difficulty": "Medium",
+        "question": "A teacher tells a pupil, “You may use the hall after lunch.” Later, another pupil says, “It may rain after lunch.” What does “may” express in the first and second sentences, respectively?",
+        "options": [
+          "Possibility; permission",
+          "Obligation; prediction",
+          "Permission; possibility",
+          "Ability; obligation"
+        ],
+        "answer_index": 2,
+        "explanation": "The teacher grants permission to use the hall. The second speaker describes a possible event, not a certainty.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132409
+    },
+    {
+      "source_item": "B6-ENG-10",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=218",
+      "pdf_page": 218,
+      "indicator": "B6.3.11.1.1",
+      "difficulty_rationale": "Identify a complete adjective-headed phrase expressing a feeling and its cause.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Grammar Usage at Word and Phrase Levels",
+        "topic": "Adjective Phrases",
+        "sub_topic": "Identifying the adjective phrase including its complement",
+        "difficulty": "Medium",
+        "question": "Read “The runner was very pleased with her time.” Which group of words forms the complete adjective phrase describing the runner?",
+        "options": [
+          "very pleased with her time",
+          "was very pleased with her time",
+          "the runner was very pleased",
+          "pleased with her time"
+        ],
+        "answer_index": 0,
+        "explanation": "“Pleased” is the adjective. “Very” modifies it and “with her time” complements it. The complete adjective phrase includes both. “Was” is the linking verb, and “the runner” is the subject. “Pleased with her time” leaves out “very”.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132410
+    },
+    {
+      "source_item": "B6-ENG-11",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=230",
+      "pdf_page": 230,
+      "indicator": "B6.4.12.1.1",
+      "difficulty_rationale": "Recognise the intended sensory channel among plausible details about the same place.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Writing",
+        "topic": "Descriptive Writing",
+        "sub_topic": "Selecting a sensory detail that conveys smell",
+        "difficulty": "Easy",
+        "question": "A writer wants readers to imagine how the market smelled early in the morning. Which detail best achieves that?",
+        "options": [
+          "Blue umbrellas shaded the crowded stalls along the street.",
+          "The scent of freshly ground pepper drifted between stalls.",
+          "Rough baskets scratched my arm as I passed the stalls.",
+          "Sellers called to customers from across the narrow lane."
+        ],
+        "answer_index": 1,
+        "explanation": "The scent of pepper describes smell. The other details mainly describe sight, sound and touch.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132411
+    },
+    {
+      "source_item": "B6-ENG-12",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=236",
+      "pdf_page": 236,
+      "indicator": "B6.5.4.1.1",
+      "difficulty_rationale": "Recognise the present perfect and simple past forms named in the prompt and match each to its stated time context; not an independent tense-selection task.",
+      "question": {
+        "class_level": "B6",
+        "subject": "English",
+        "strand": "Using Writing Conventions / Grammar Usage",
+        "topic": "Using Action Words",
+        "sub_topic": "Recognising present perfect and simple past forms in context",
+        "difficulty": "Medium",
+        "question": "It is Thursday. A club is still collecting tins this week. A pupil wants to report the total up to now using the present perfect and then report Monday’s finished action using the simple past. Which pair completes the report? “We ___ 30 tins so far. On Monday we ___ eight of them.”",
+        "options": [
+          "collected; collected",
+          "collected; have collected",
+          "have collected; have collected",
+          "have collected; collected"
+        ],
+        "answer_index": 3,
+        "explanation": "“Have collected” is the present perfect, which connects the total so far to the present. “Collected” is the simple past referring to the finished day Monday.",
+        "question_type": "mcq",
+        "image_url": null
+      },
+      "id": -1132412
+    }
+  ]
+}

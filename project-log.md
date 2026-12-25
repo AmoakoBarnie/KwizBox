@@ -428,3 +428,7 @@ Replaced the repeated duel shortcuts and separate saved practice card with
 four buttons on Home and Play. The quiz picker now shows one activity at
 a time. Both Daily and Free Play retain their own curriculum and scoring
 rules. The existing duel room, chat and leaderboard remain available.
+
+## 2026-12-25 | Basic 6 English candidate
+
+Prepared 12 independently reviewed questions to fill the empty B6 English practice pool. Local 50 tests passed; protected CI, immutable-image rehearsal, backup, and live verification pending. No deployment.
