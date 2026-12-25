@@ -277,6 +277,70 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('duel menu follows exact available subjects and handles loading, error and retry', async () => {
+    const f = await fixture()
+    try {
+      await f.context.route('**/auth/me', route => route.fulfill({ json: {
+        ...registeredLearner(0, 0), class_level: 'S1',
+      } }))
+      let releaseFirst
+      const held = new Promise(resolve => { releaseFirst = resolve })
+      // Development StrictMode may start and abort more than one initial request.
+      // Hold and fail every request made before the user explicitly retries.
+      let retrying = false
+      let withdrawn = false
+      await f.context.route('**/quiz/challenge/subjects', async route => {
+        if (!retrying) {
+          await held
+          return route.fulfill({ status: 503, json: { detail: 'Unavailable' } })
+        }
+        return route.fulfill({ json: {
+          B4: ['Mathematics', 'Science'], B6: ['Computing'],
+          S1: ['Computing', 'ICT', 'Physics'], S2: withdrawn ? ['Physics'] : ['Elective Mathematics', 'Physics'],
+        } })
+      })
+      await f.page.goto(base + '/challenge')
+      const create = f.page.locator('button.btn.primary', { hasText: 'Create challenge' })
+      const grade = f.page.getByLabel('Your class')
+      const subject = f.page.getByLabel('Subject')
+      await expect(grade).toHaveValue('S1')
+      await expect(create).toBeDisabled()
+      await expect(subject).toBeDisabled()
+      releaseFirst()
+      await expect(f.page.getByText("Couldn't load subjects.")).toBeVisible()
+      await expect(create).toBeDisabled()
+      retrying = true
+      await f.page.getByRole('button', { name: 'Retry', exact: true }).click()
+      await expect(subject.locator('option')).toHaveText(['Computing', 'ICT', 'Physics'])
+      await expect(subject).toHaveValue('Computing')
+      await subject.selectOption('Physics')
+      await grade.selectOption('B6')
+      await expect(subject.locator('option')).toHaveText(['Computing'])
+      await expect(subject).toHaveValue('Computing')
+      await grade.selectOption('B9')
+      await expect(create).toBeDisabled()
+      await expect(f.page.getByText('This class does not have a subject with 12 available questions yet.')).toBeVisible()
+      await grade.selectOption('S2')
+      await expect(subject.locator('option')).toHaveText(['Elective Mathematics', 'Physics'])
+      await subject.selectOption('Elective Mathematics')
+      let payload
+      await f.context.route('**/quiz/challenge/create', route => {
+        payload = route.request().postDataJSON()
+        withdrawn = true
+        return route.fulfill({ status: 400, json: { detail: 'Only 11 questions for S2 Elective Mathematics — need 12' } })
+      })
+      await expect(create).toBeEnabled()
+      await create.click()
+      await expect(f.page.getByText('Only 11 questions for S2 Elective Mathematics — need 12')).toBeVisible()
+      assert.deepEqual(payload, { class_level: 'S2', subject: 'Elective Mathematics' })
+      await expect(subject.locator('option')).toHaveText(['Physics'])
+      await expect(subject).toHaveValue('Physics')
+      assertClean(f)
+    } finally {
+      await f.context.close()
+    }
+  })
+
   await run('challenge submits the answers array and displays base-only scoring', async () => {
     const f = await fixture()
     try {

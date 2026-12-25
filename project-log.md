@@ -404,6 +404,10 @@ Reviewed the Basic 5 language branch and a separate set of 12 questions for five
 
 2026-12-24: Owner chose fix and vet first for the merged 37-question proposal. Local independent correction completed; deployment remains gated on CI and release checks.
 
+## 2026-12-24 — all available subjects in Live Duel
+
+Stephen asked to add all subjects. Implemented a class-aware read-only menu of available named subjects, keeping the existing exact-subject minimum and grading. Added isolated UI and backend acceptance tests. CI and live verification pending.
+
 ## 24 December 2026 · Duel chat
 
 Added a two-player conversation to the room, quiz and results, including

@@ -87,6 +87,7 @@ export const api = {
   changePassword: (data, token) => request('PUT', '/auth/me/password', data, token),
   deleteAccount: (data, token) => request('DELETE', '/auth/me', data, token),
   challenge: {
+    subjects: (signal) => request('GET', '/quiz/challenge/subjects', undefined, undefined, { signal }),
     chat: (code, signal) => request('GET', `/quiz/challenge/${encodeURIComponent(code)}/chat`, undefined, undefined, { signal }),
     say: (code, text) => request('POST', `/quiz/challenge/${encodeURIComponent(code)}/chat`, { text }),
     create: (data, token) => request('POST', '/quiz/challenge/create', data, token),

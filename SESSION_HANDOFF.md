@@ -16,6 +16,16 @@ in memory. An image update clears them.
 
 `AGENTS.md` → `PROJECT_STATUS.md` → this file → `brain.md`.
 
+## 2026-12-24 | Live Duel subject availability
+
+The host now requests `GET /quiz/challenge/subjects`. The chosen class
+determines the options; an unavailable prior selection falls back to
+the first available subject. Missing and failed availability are
+distinct. Create retains the exact-subject 12-question check. Test
+S1 Physics with a guest and confirm the two packs share all IDs;
+check S1 ICT and Computing remain distinct and short Elective
+Mathematics is excluded. CI and production verification are pending.
+
 ## 2026-12-24 | Class selection
 
 Use classLevels.js when presenting learner classes. The account form,

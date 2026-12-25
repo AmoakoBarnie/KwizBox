@@ -9,6 +9,12 @@ transport policy updated for the chat endpoint.
 > Snapshot of where the project is. Updated at the end of every working session.
 > Last updated 2026-12-24.
 
+## 2026-12-24 | Live Duel subject availability
+
+Candidate change: the host menu reads eligible named subjects from the
+same active learner question view used by room creation. No question
+or scoring policy change. Release remains gated on protected CI.
+
 ## 2026-12-24 | Class selection
 
 Signup and guest play offer BS4–BS9 and SHS 1–SHS 3. The 3D preview
