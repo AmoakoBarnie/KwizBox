@@ -1,3 +1,4 @@
+import PracticeFeedback from '../components/PracticeFeedback.jsx'
 import DuelChat from '../components/DuelChat.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams, useLocation } from 'react-router-dom'
@@ -11,7 +12,19 @@ import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '.
 import { buildOfflineResult, getOfflinePack, offlineMediaUrls } from '../offlinePractice.js'
 import { baseQuestionPoints, questionBadge, questionPoints, streakMultiplier } from '../quizRules.js'
 
-const sessionSeen = new Set()
+// Let the server schedule reviews once the shortest interval has elapsed.
+const sessionSeen = new Map()
+let sessionPlayer
+function recentIds(player) {
+  if (player !== sessionPlayer) sessionSeen.clear()
+  sessionPlayer = player
+  const cutoff = Date.now() - 10 * 60 * 1000
+  for (const [id, time] of sessionSeen) {
+    if (time <= cutoff) sessionSeen.delete(id)
+  }
+  return [...sessionSeen.keys()]
+}
+
 const terminalQuizStatuses = new Set([400, 401, 403, 404, 409, 410, 422])
 
 export default function Quiz() {
@@ -41,6 +54,8 @@ export default function Quiz() {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [submitBlocked, setSubmitBlocked] = useState(false)
+  const [misses, setMisses] = useState([])
+  const [recalled, setRecalled] = useState(false)
   const [attemptId, setAttemptId] = useState(null)
   const [startedAt, setStartedAt] = useState(null)
   const [questionStartedAt, setQuestionStartedAt] = useState(null)
@@ -132,7 +147,7 @@ export default function Quiz() {
       }
       let issued
       try {
-        const filters = cfg.daily ? cfg : { ...cfg, exclude_ids: [...sessionSeen] }
+        const filters = cfg.daily ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
         issued = await api.packWithAttempt(filters, token, signal)
       } catch (e) {
         if (signal.aborted) return
@@ -142,7 +157,7 @@ export default function Quiz() {
         } else { throw e }
       }
       if (signal.aborted) return
-      if (!cfg.daily) issued.questions.forEach((q) => sessionSeen.add(q.id))
+      if (!cfg.daily) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
       setAttemptId(issued.attemptId)
       setPack(issued.questions); setStartedAt(Date.now())
     } catch (e) {
@@ -221,6 +236,10 @@ export default function Quiz() {
   if (!pack) return null
 
   const q = pack[idx]
+  const practice = !challenge && !roomCode && !cfg.daily
+  // Offer only one earlier miss after two intervening answers. Keep its
+  // feedback on screen until Next, even when the player retries it.
+  const recall = misses[0]?.index <= idx - 2 ? misses[0] : null
   const isLast = idx === pack.length - 1
   const answered = answers.length > idx
   const isTF = q.question_type === 'true_false' || q.options.length === 2
@@ -272,7 +291,10 @@ export default function Quiz() {
       : 0
     setStreak(newStreak)
     setCombo(newCombo)
-    setReveal({ is_correct, correct_index })
+    setReveal({ is_correct, correct_index, explanation })
+    if (practice && !is_correct) {
+      setMisses(prev => [...prev, { index: idx, question: q, correct_index, explanation }])
+    }
     if (is_correct) {
       setBestStreak((b) => Math.max(b, newStreak))
       setMascot('celebrate')
@@ -626,9 +648,16 @@ export default function Quiz() {
                 >
                   {reveal.is_correct
                     ? '✅ Nice! Correct!'
-                    : '❌ Not quite — see the answer at the end.'}
+                    : practice ? 'Not quite. Let’s work it out.' : '❌ Not quite — see the answer at the end.'}
                 </motion.p>
-                {!reveal.is_correct && (
+                {practice ? (
+                  <PracticeFeedback question={q} reveal={reveal} recall={recall}
+                    diagram={recall?.question.image_url && (offline
+                      ? offlineMedia[recall.question.id]
+                      : mediaUrl(recall.question.image_url))}
+                    onRecall={() => setRecalled(true)}
+                  />
+                ) : !reveal.is_correct && (
                   <motion.p
                     className="feedback-hint"
                     initial={{ opacity: 0 }}
@@ -658,27 +687,25 @@ export default function Quiz() {
         )}
       </AnimatePresence>
 
-      {/* Walking Mascot — walks across the bottom of the screen during quiz */}
-      <div className="quiz-mascot-track">
-        <WalkingMascot
-          type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
-          gender={user?.avatar?.gender || 'female'}
-          size={56}
-          reaction={mascot}
-          speed={mascot === 'celebrate' ? 1.3 : mascot === 'encourage' ? 0.8 : 1}
-          y={8}
-          walking={true}
-          avatar={user?.avatar}
-          classLevel={cfg.class_level}
-        />
-      </div>
-
-      {/* Mascot — static reaction mascot */}
-      <div className="mascot-anchor">
-        {typeof cfg.class_level === 'string' && ['S1', 'S2', 'S3'].includes(cfg.class_level)
-          ? <Mascot type="shs" state={mascot} size={76} gender={user?.avatar?.gender} classLevel={cfg.class_level} avatar={user?.avatar} />
-          : <Mascot type="youth" state={mascot} size={76} gender={user?.avatar?.gender} classLevel={cfg.class_level} avatar={user?.avatar} />
-        }
+      {/* Keep one visible mascot in its own row, clear of the answer controls. */}
+      <div className={`quiz-companion${reveal ? ' reacting' : ''}`} aria-hidden="true">
+        <div className="quiz-mascot-track">
+          <WalkingMascot
+            type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
+            gender={user?.avatar?.gender || 'female'}
+            size={64}
+            reaction={mascot}
+            speed={1}
+            y={6}
+            avatar={user?.avatar}
+            classLevel={cfg.class_level}
+          />
+        </div>
+        <div className="mascot-anchor">
+          <Mascot type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
+            state={mascot} size={76} gender={user?.avatar?.gender}
+            classLevel={cfg.class_level} avatar={user?.avatar} />
+        </div>
       </div>
 
       {checkError && (
@@ -708,6 +735,10 @@ export default function Quiz() {
               advancing.current = true
               if (isLast) submit(answers)
               else {
+                if (recalled) {
+                  setMisses(prev => prev.slice(1))
+                  setRecalled(false)
+                }
                 setHasSeenReveal(false)
                 setLocked(false); setSelected(null); setReveal(null); setMascot('thinking'); setCheckError('')
                 setIdx((cur) => cur + 1)

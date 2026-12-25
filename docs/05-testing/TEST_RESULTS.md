@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-25 | Adaptive Free Play and recall
+
+- Rust `cargo test --locked --offline --all-targets --no-fail-fast` passed 185 tests. Coverage includes due boundaries, topic and level matching, cross-player isolation, exclusions, Daily stability and single credit. Clippy passed with warnings denied.
+- Frontend `node --test tests/*.test.js` passed 85 tests. `node tests/run-gameplay-browser.mjs` passed both suites including the new delayed-recall case. The initial run caught BUG-075. A 390px production-build check also confirmed Next works after recall.
+- Local `node tests/e2e-rust-gameplay.mjs` passed 6/6 on the initial build. `node tests/e2e-offline-start.mjs` passed 9/9 on the rebuilt worker. Run CI on the exact final tree before release.
+
 ## 2026-12-25 | Basic 6 English candidate
 
 - Local `python -m unittest discover -s scripts/tests`: 50 passed, including content/mapping, exact evidence, additive install and Daily projection regression. Integrated CI and production proof remain pending.

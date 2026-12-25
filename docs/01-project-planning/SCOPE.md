@@ -14,6 +14,10 @@ in this list. M2, the Fly.io deployment, is done (2026-11-14).
 3. Release hardening completion: finish REMEDIATION_PLAN/HARDENING_LOG items (P0/P1/P2), CORS finalization for the deployed frontend origin.
 4. Maintenance of the existing feature set: auth, quiz, challenges, leaderboards, admin, content tooling.
 
+## 2026-12-25 | Learning through questions
+
+Within the chosen filters, Free Play can select related new examples and spaced reviews. Free Play and Offline Practice can revisit a checked answer for practice. Competition questions and official scoring stay fixed. See REQ-QUIZ-011.
+
 ## In scope: standing concerns
 
 - Question bank quality and growth, reviewed additions only (for example PR #2).
@@ -26,7 +30,7 @@ in this list. M2, the Fly.io deployment, is done (2026-11-14).
 - Push notifications (daily reminders, streak alerts).
 - Multi-language (Twi, Ga, Ewe).
 - Analytics dashboards (popular topics, weak areas, engagement).
-- Adaptive difficulty.
+- Automatic level changes beyond the learner’s chosen filters.
 - Monetization and payments.
 
 ## Scope-change rule
