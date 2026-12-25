@@ -414,3 +414,7 @@ Added a two-player conversation to the room, quiz and results, including
 free typing, quick replies, unread indications and a mute control. The
 owner selected the typed option. Tested access with separate host,
 guest and third-player sessions against a temporary database.
+
+## 2026-12-25 | Basic 6 English candidate
+
+Prepared 12 independently reviewed questions to fill the empty B6 English practice pool. Local 50 tests passed; protected CI, immutable-image rehearsal, backup, and live verification pending. No deployment.
