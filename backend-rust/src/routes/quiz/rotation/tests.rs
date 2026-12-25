@@ -1,0 +1,226 @@
+use super::*;
+use crate::timeutil::days_from_civil;
+use serde_json::json;
+use std::collections::BTreeMap;
+
+const START: Date = (2026, 12, 27);
+
+fn request(class: &str, subject: &str, count: usize) -> PackRequest {
+    serde_json::from_value(json!({
+        "class_level": class, "subject": subject, "count": count, "daily": true
+    }))
+    .unwrap()
+}
+
+fn available(pool: &[i64], body: &PackRequest, date: Date) -> Vec<i64> {
+    daily_eligible_pool(
+        pool,
+        reviewed_daily_start_dates(),
+        date,
+        &body.class_level,
+        &body.subject,
+        reviewed_daily_named_launches(),
+    )
+}
+
+fn day(delta: i64) -> Date {
+    civil_from_days(days_from_civil(START.0, START.1, START.2) + delta)
+}
+
+fn pools() -> BTreeMap<(String, String), Vec<i64>> {
+    #[derive(Deserialize)]
+    struct Item {
+        id: i64,
+        class_level: String,
+        subject: String,
+    }
+    let bank: Vec<Item> =
+        serde_json::from_str(include_str!("../../../reviewed_questions.json")).unwrap();
+    let mut groups = BTreeMap::<_, Vec<_>>::new();
+    for q in bank {
+        for scope in [q.subject, "Mixed".into()] {
+            groups
+                .entry((q.class_level.clone(), scope))
+                .or_default()
+                .push(q.id);
+        }
+    }
+    for ids in groups.values_mut() {
+        ids.sort_unstable();
+    }
+    groups
+}
+
+#[test]
+fn strict_utc_epoch_and_legacy_compatibility() {
+    assert_eq!(valid_start("2028-02-29"), Some((2028, 2, 29)));
+    for bad in ["2027-02-29", "2026/12/27", "2026-12-27Z", "2026-00-01", ""] {
+        assert_eq!(valid_start(bad), None);
+    }
+    let body = request("B6", "Mixed", 12);
+    let groups = pools();
+    let pool = &groups[&("B6".into(), "Mixed".into())];
+    let before = available(pool, &body, day(-1));
+    let legacy = daily_pack_ids(&before, 12, day(-1));
+    assert_eq!(select(&before, &body, day(-1), Some(START)), legacy);
+    assert_eq!(select(&before, &body, day(-1), None), legacy);
+    let after = available(pool, &body, START);
+    let opening = select(&after, &body, START, Some(START));
+    assert!(opening.iter().all(|id| !legacy.contains(id)));
+    assert_eq!(
+        select(&after, &body, START, None),
+        daily_pack_ids(&after, 12, START)
+    );
+}
+
+#[test]
+fn rotation_is_shared_and_respects_withdrawals_and_later_releases() {
+    let mut body = request("B6", "Mixed", 12);
+    let groups = pools();
+    let pool = &groups[&("B6".into(), "Mixed".into())];
+    let date = day(-1);
+    let start = Some(day(-2));
+    let mut old = available(pool, &body, date);
+    let first = select(&old, &body, date, start);
+    assert!(!first.is_empty());
+    old.reverse();
+    body.exclude_ids = Some(first.clone());
+    body.practice_catalogue = true;
+    assert_eq!(first, select(&old, &body, date, start));
+    let without_future: Vec<_> = pool.iter().copied().filter(|id| old.contains(id)).collect();
+    assert_eq!(
+        first,
+        select(&available(&without_future, &body, date), &body, date, start)
+    );
+    old.retain(|id| *id != first[0]);
+    old.push(i64::MAX);
+    let next = select(&old, &body, date, start);
+    assert_eq!(next.len(), 12);
+    assert!(!next.contains(&first[0]) && !next.contains(&i64::MAX));
+}
+
+#[test]
+fn short_pools_never_pad_or_duplicate() {
+    let body = request("B4", "Mathematics", 12);
+    let mut ids = pools()[&("B4".into(), "Mathematics".into())].clone();
+    ids.truncate(12);
+    for n in 0..=12 {
+        let mut input = ids[..n].to_vec();
+        input.extend_from_slice(&ids[..n]);
+        input.push(i64::MAX);
+        assert_eq!(
+            select(&input, &body, START, Some(START)),
+            daily_pack_ids(&ids[..n], 12, START)
+        );
+    }
+}
+
+#[test]
+fn stable_windows_attain_overlap_floor_and_use_the_whole_pool() {
+    let groups = pools();
+    let ids = &groups[&("B4".into(), "Mathematics".into())];
+    for k in [1usize, 5, 12, 20] {
+        for n in [k + 1, 2 * k - 1, 2 * k, 2 * k + 1, 3 * k + 5] {
+            let body = request("B4", "Mathematics", k);
+            let mut seen = HashSet::new();
+            let mut last = daily_pack_ids(&available(&ids[..n], &body, day(-1)), k, day(-1));
+            for d in 0..n.div_ceil(k) + 2 {
+                let pack = select(&ids[..n], &body, day(d as i64), Some(START));
+                assert_eq!(pack.len(), k);
+                assert_eq!(pack.iter().collect::<HashSet<_>>().len(), k);
+                assert!(pack.iter().all(|id| ids[..n].contains(id)));
+                assert_eq!(
+                    pack.iter().filter(|id| last.contains(id)).count(),
+                    (k + last.len()).saturating_sub(n)
+                );
+                seen.extend(pack.iter().copied());
+                assert_eq!(seen.len(), n.min((d + 1) * k));
+                last = pack;
+            }
+        }
+    }
+}
+
+// Export ordered IDs only. Run explicitly with --ignored --nocapture.
+// Two lead-in days cover both scheduled batches and the v1/v2 boundary.
+#[test]
+#[ignore = "30-day catalogue comparison with two lead-in days"]
+fn simulate_daily_rotation() {
+    for ((class, subject), pool) in pools() {
+        let body = request(&class, &subject, 12);
+        let mut previous: Vec<i64> = Vec::new();
+        for d in -2..30 {
+            let date = day(d);
+            let ids = available(&pool, &body, date);
+            let v1 = daily_pack_ids(&ids, 12, date);
+            let v2 = select(&ids, &body, date, Some(START));
+            assert_eq!(v2.len(), ids.len().min(12));
+            assert_eq!(v2.iter().collect::<HashSet<_>>().len(), v2.len());
+            assert!(v2.iter().all(|id| ids.contains(id)));
+            if d < 0 {
+                assert_eq!(v2, v1);
+            } else {
+                let fresh = ids.iter().filter(|id| !previous.contains(id)).count();
+                assert_eq!(
+                    v2.iter().filter(|id| previous.contains(id)).count(),
+                    v2.len().saturating_sub(fresh)
+                );
+            }
+            println!(
+                "DAILY\t{}",
+                json!([date, class, subject, ids.len(), v1, v2])
+            );
+            previous = v2;
+        }
+    }
+}
+
+#[test]
+fn balanced_topics_and_difficulties_survive_multiple_passes() {
+    let bank = labels();
+    let groups = pools();
+    let all = &groups[&("B4".into(), "Mathematics".into())];
+    let mut ids = Vec::new();
+    for topic in ["Number", "Geometry and Measurement"] {
+        for difficulty in ["Easy", "Medium"] {
+            let matches = all
+                .iter()
+                .copied()
+                .filter(|id| bank[id].topic == topic && bank[id].difficulty == difficulty);
+            ids.extend(matches.take(6));
+        }
+    }
+    assert_eq!(ids.len(), 24);
+    let ring = deck(&ids, &HashSet::new(), 6);
+    for d in 0..32 {
+        let chunk = window(&ring, 6, d, START);
+        assert_eq!(
+            chunk
+                .iter()
+                .filter(|id| bank[id].difficulty == "Easy")
+                .count(),
+            3
+        );
+        if d < 4 {
+            assert_eq!(
+                chunk.iter().filter(|id| bank[id].topic == "Number").count(),
+                3
+            );
+        }
+    }
+}
+
+#[test]
+fn later_passes_are_reproducible_across_input_orders() {
+    let mut ids = pools()[&("B4".into(), "Science".into())].clone();
+    let body = request("B4", "Science", 12);
+    let mut sets = HashSet::new();
+    for d in 0..30 {
+        let mut pack = select(&ids, &body, day(d), Some(START));
+        ids.reverse();
+        assert_eq!(pack, select(&ids, &body, day(d), Some(START)));
+        pack.sort_unstable();
+        sets.insert(pack);
+    }
+    assert!(sets.len() > ids.len().div_ceil(12));
+}
