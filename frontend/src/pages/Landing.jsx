@@ -1,10 +1,9 @@
 import { CLASSES, classLabel, isSeniorClass } from '../classLevels.js'
-import LiveDuelButton from '../components/LiveDuelButton.jsx'
+import PlayModes from '../components/PlayModes.jsx'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
-import { api } from '../api.js'
 import './LandingClass.css'
 import HeroStage from '../components/HeroStage.jsx'
 import Mascot from '../components/Mascot.jsx'
@@ -103,31 +102,14 @@ export default function Landing() {
     <motion.div className="hero" initial="hidden" animate="show">
       <motion.div className="flag-stripe" variants={fadeUp} custom={0} />
       <HeroStage classLevel={preview ? selectedClass : user?.class_level} />
-        <motion.p className="subtitle" variants={fadeUp} custom={3}>
-          Master your subjects, challenge your friends and track your progress from Primary 4 to SHS 3.
-        </motion.p>
-        <motion.div className="hero-badge" variants={fadeUp} custom={4}>
-          <span className="dot" /> NaCCA-aligned · Low-data · Works on any phone
-        </motion.div>
-        <motion.div className="feature-row" variants={fadeUp} custom={5}>
-          <div className="feature"><span><b>16</b> Subjects</span></div>
-          <div className="feature"><span><b>Daily</b> Challenges</span></div>
-          <div className="feature"><span><b>Offline</b> Practice</span></div>
-        </motion.div>
-      </motion.div>
+    </motion.div>
 
-      <LiveDuelButton />
-
-      <div className="card center">
-        <button className="btn" onClick={() => nav('/choose-quiz')}>Saved practice</button>
-        <p className="hint">Open questions saved on this device, even without a connection. Practice results do not count toward account progress or leaderboards.</p>
-      </div>
+      {(!showAccountForm || !tab) && <PlayModes />}
 
       {!showAccountForm ? (
         <motion.div className="card center" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <p className="hi">Hi, <b>{user.nickname}</b> {isGuest ? <span className="pill">Guest</span> : null}</p>
           <div className="row">
-            <button className="btn primary" onClick={() => nav('/choose-quiz')}>Play ▶</button>
             <button className="btn" onClick={() => nav('/profile')}>My Progress</button>
             {isAuthed && <button className="btn" onClick={() => nav('/settings')}>⚙️ Settings</button>}
           </div>
@@ -137,7 +119,7 @@ export default function Landing() {
           {logoutError && <p className="err" role="alert">{logoutError}</p>}
         </motion.div>
       ) : (
-        <motion.div className="card" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+        <motion.div className="card account-entry" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
           {/* Always-visible choices — the form pops up only after a click */}
           <div className="tabs">
             <button className={tab === 'guest' ? 'tab active' : 'tab'} onClick={() => setTab('guest')}>Play as Guest</button>

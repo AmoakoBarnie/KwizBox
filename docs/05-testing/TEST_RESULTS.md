@@ -1868,3 +1868,13 @@ Local Python discovery: 48 passed; Node tests: 85 passed; frontend production bu
   invalid sender test exposed a plain-text rejection. The endpoint now
   returns a generic JSON error and the test passes. Clippy passed with
   warnings denied.
+
+## 2026-12-25 | Four play modes
+
+- All 85 frontend unit tests passed. The production offline browser suite
+  passed 9/9 including restart, offline scoring, migration and empty packs.
+- The gameplay audit passed 10/10 including the updated Free Play and
+  Daily Challenge paths and SHS class and subject handoff through Play.
+- Check the four buttons in order on both Home and Play. Only Offline
+  Practice should remain enabled in airplane mode. The quiz picker must
+  have neither a second challenge selector nor a duel shortcut.
