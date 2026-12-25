@@ -21,8 +21,8 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 18)
-        self.assertEqual(len(QUESTIONS), 2814)
-        self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 72)
+        self.assertEqual(len(QUESTIONS), 2826)
+        self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 73)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertEqual({key: count for key, count in pairs.items() if count < 12}, {})
         for grade in CLASSES:
@@ -220,7 +220,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         )
 
     def test_approved_authored_batches_and_daily_dates(self):
-        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review', '2026-12-22-b4-history-pe-reviewed', '2026-12-23-b7-b4-b8-languages-reviewed', '2026-12-23-five-pools-reviewed', '2026-12-20-b5-english-french-review')]
+        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review', '2026-12-22-b4-history-pe-reviewed', '2026-12-23-b7-b4-b8-languages-reviewed', '2026-12-23-five-pools-reviewed', '2026-12-20-b5-english-french-review', '2026-12-25-b6-english-reviewed')]
         self.assertEqual(Counter(q["class_level"] for q in authored), {'B4': 5, 'B5': 5, 'B6': 5, 'B7': 5, 'B8': 5, 'B9': 5, 'S1': 7, 'S2': 5, 'S3': 6})
         self.assertEqual(Counter(q["authored_batch"] for q in authored), {'2026-12-17-nine-classes': 27, '2026-12-18-b7-reasoning': 2, '2026-12-18-b9-reasoning': 2, '2026-12-18-computing': 3, '2026-12-18-french': 1, '2026-12-18-maths-skills': 2, '2026-12-18-primary-maths': 3, '2026-12-18-shs1-depth': 3, '2026-12-18-shs1-french': 1, '2026-12-18-shs2-core': 2, '2026-12-18-shs3-core': 2})
         self.assertEqual({q["id"] for q in authored}, set(range(-1000047, -999999)))
@@ -425,3 +425,41 @@ class ReviewedReleaseTests(unittest.TestCase):
             self.assertEqual(q["question"], q["source_question"])
             payload = json.dumps(q, ensure_ascii=False, sort_keys=True).encode()
             self.assertEqual(hashlib.sha256(payload).hexdigest(), row["payload_sha256"])
+
+    def test_b6_english_candidate_matches_review_evidence_and_installs_additively(self):
+        batch = "2026-12-25-b6-english-reviewed"
+        added = [q for q in QUESTIONS if q.get("authored_batch") == batch]
+        evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_B6_ENGLISH_REVIEW_20261225.json").read_text())
+        ids = {q["id"] for q in added}
+        self.assertEqual(ids, set(range(-1132412, -1132400)))
+        self.assertEqual(Counter(q["answer_index"] for q in added), {0:3,1:3,2:3,3:3})
+        self.assertEqual(Counter(q["difficulty"] for q in added), {"Medium":10,"Easy":2})
+        self.assertEqual(len({i["indicator"] for i in evidence["items"]}), 12)
+        for i, q in zip(evidence["items"], added):
+            self.assertEqual(i["id"], q["id"])
+            self.assertEqual(i["question"]["options"], [q["option_" + c] for c in "abcd"])
+            for k, v in i["question"].items():
+                if k != "options":
+                    self.assertEqual(q[k], v)
+        self.db.execute("DELETE FROM questions WHERE id IN (" + ",".join(map(str,ids)) + ")")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM learner_questions WHERE class_level='B6' AND subject='English'").fetchone()[0], 0)
+        self.db.execute("DROP TABLE questions")
+        self.db.execute("""CREATE TABLE questions (
+                id INTEGER PRIMARY KEY, class_level TEXT NOT NULL, subject TEXT NOT NULL,
+                topic TEXT, sub_topic TEXT, strand TEXT, difficulty TEXT,
+                question TEXT NOT NULL, option_a TEXT, option_b TEXT, option_c TEXT,
+                option_d TEXT, answer_index INTEGER, explanation TEXT, question_type TEXT,
+                image_url TEXT, is_active INTEGER, times_answered INTEGER, times_correct INTEGER)""")
+        self.db.execute("INSERT INTO questions (id,class_level,subject,question,is_active,times_answered,times_correct) VALUES (100,'B4','Science','Sentinel',1,21,11)")
+        sql = (SRC / "install_reviewed_authored.sql").read_text()
+        self.assertEqual(self.db.execute(sql, (RELEASE, batch)).rowcount, 12)
+        self.assertEqual(self.db.execute(sql, (RELEASE, batch)).rowcount, 0)
+        self.assertEqual(tuple(self.db.execute("SELECT question,times_answered,times_correct FROM questions WHERE id=100").fetchone()), ("Sentinel",21,11))
+        mapping = (SRC / "reviewed_curriculum.json").read_text()
+        self.db.execute((SRC / "practice_paths.sql").read_text(), (mapping,))
+        self.db.execute((SRC / "practice_questions.sql").read_text())
+        for view in ("learner_questions","practice_questions"):
+            self.assertEqual({r[0] for r in self.db.execute(f"SELECT id FROM {view} WHERE class_level='B6' AND subject='English' AND is_active=1")}, ids)
+        actual = dict(self.db.execute("SELECT topic,count(*) FROM practice_questions WHERE class_level='B6' AND subject='English' GROUP BY topic"))
+        self.assertEqual(actual, {"Reading":3,"Writing":3,"Grammar Usage at Word and Phrase Levels":4,"Using Writing Conventions and Grammar":2})
+        self.assertEqual(self.db.execute("SELECT count(*) FROM (SELECT DISTINCT topic,sub_topic FROM practice_questions WHERE class_level='B6' AND subject='English')").fetchone()[0], 10)
