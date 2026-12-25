@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-25 | Basic 6 English candidate
+
+See docs/05-testing/KWIZBOX_B6_ENGLISH_REVIEW_20261225.json. Verify exact candidate tree, protected CI, immutable image, Fly runtime and backup. Check and install only batch 2026-12-25-b6-english-reviewed (12 rows), then verify practice/offline/Duel and pre/post UTC gate. Preserve the four-mode UI, SHS picker, chat and all existing scores and room data. No production installation yet.
+
 ## 2026-12-25 | Four play modes
 
 Verify Home and Play with and without a connection. Offline Practice remains available offline. Use Play modes from setup to change modes while retaining the class and subject. Topic filters stay specific to the original curriculum.
