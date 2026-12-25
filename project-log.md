@@ -474,3 +474,8 @@ rules. The existing duel room, chat and leaderboard remain available.
 ## 2026-12-25 | Basic 6 English candidate
 
 Prepared 12 independently reviewed questions to fill the empty B6 English practice pool. Local 50 tests passed; protected CI, immutable-image rehearsal, backup, and live verification pending. No deployment.
+
+
+## 2026-12-25 | Learning through questions
+
+Stephen requested questions that help learners learn as they play. Added immediate explanations, spaced unscored recall and Free Play question selection using existing completed attempts. Kept the signed attempt, scoring and competitive flows intact. The earlier four-mode web menu was checked on Fly and both assets for the Android version 3 test release were verified by public download.

@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## BUG-075 | 2026-12-25 | Quiz mascot intercepted Next taps
+
+The 390px preview showed an overlapping walking mascot. Chromium traced blocked Next clicks to its canvas. Reserving a separate row and disabling pointer events on the decorative subtree fixed the retry regression.
+
 > Part of `docs/05-testing/`. Known bugs, limitations, and housekeeping items.
 > Format: ID · severity · status · description · evidence/fix path.
 

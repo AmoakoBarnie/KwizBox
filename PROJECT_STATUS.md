@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-25 | Adaptive practice
+
+Free Play uses recent graded answers to choose related examples and spaced reviews. Offline and online practice now offer explanations and optional recall. See [selection rules](docs/04-development/ADAPTIVE_PRACTICE.md).
+
 ## 2026-12-25 | Basic 6 English candidate
 
 12 independently reviewed objective-practice questions, four curriculum topics and ten subtopics. The compiled candidate contains 2,826 rows and 73 full named class–subject pools, pending protected CI, add-only installation, and live verification. Existing rows are unchanged. Daily activation for this batch is no earlier than 2026-12-27 UTC; recheck against actual deployment date.

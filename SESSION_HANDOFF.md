@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-25 | Adaptive practice
+
+The current selector runs before Free Play issues the frozen pack. It needs no migration. Review the tests for due times, exclusions, player isolation and optional retries when changing the rules. Verify the Android build and current Fly image separately from merge status.
+
 ## 2026-12-25 | Basic 6 English candidate
 
 See docs/05-testing/KWIZBOX_B6_ENGLISH_REVIEW_20261225.json. Verify exact candidate tree, protected CI, immutable image, Fly runtime and backup. Check and install only batch 2026-12-25-b6-english-reviewed (12 rows), then verify practice/offline/Duel and pre/post UTC gate. Preserve the four-mode UI, SHS picker, chat and all existing scores and room data. No production installation yet.

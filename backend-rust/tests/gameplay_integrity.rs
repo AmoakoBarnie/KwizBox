@@ -481,3 +481,50 @@ async fn challenge_parallel_submit_writes_only_one_scored_session() {
         1
     );
 }
+
+#[tokio::test]
+async fn free_play_revisits_a_miss_only_when_due_and_in_scope() {
+    let env = Env::new().await;
+    let token = env.guest("learner").await;
+    let other = env.guest("classmate").await;
+    let one =
+        json!({"class_level":"B9","subject":"Mathematics","count":1,"practice_catalogue":true});
+    let (_, headers, questions) = env.pack(one.clone(), Some(&token)).await;
+    let id = questions[0]["id"].as_i64().unwrap();
+    let mut payload = submission(headers["x-quiz-attempt-id"].to_str().unwrap(), &questions);
+    payload["answers"][0]["selected_index"] = json!(if correct_index(id) == 0 { 1 } else { 0 });
+    let (status, _, result) = env.submit(payload, Some(&token)).await;
+    assert_eq!(status, 200, "{result}");
+    assert_eq!(result["correct"], 0);
+
+    let (_, _, fresh) = env.pack(one.clone(), Some(&token)).await;
+    assert_ne!(fresh[0]["id"], id);
+    sqlx::query(
+        "UPDATE quiz_attempts SET completed_at=completed_at-601 WHERE completed_at IS NOT NULL",
+    )
+    .execute(&env.pool)
+    .await
+    .unwrap();
+    let (_, _, review) = env.pack(one.clone(), Some(&token)).await;
+    assert_eq!(review[0]["id"], id, "{review}");
+    assert!(review[0].get("answer_index").is_none());
+    let mut excluded = one.clone();
+    excluded["exclude_ids"] = json!([id]);
+    let (_, _, filtered) = env.pack(excluded, Some(&token)).await;
+    assert!(filtered[0]["id"].is_number() && filtered[0]["id"] != id);
+
+    // The same seen ID in another player's history has no recorded mistake.
+    env.seed_seen(env.user_id("classmate").await, &[id]).await;
+    let (_, _, unrelated) = env.pack(one.clone(), Some(&other)).await;
+    assert!(unrelated[0]["id"].is_number() && unrelated[0]["id"] != id);
+    let mut daily = one;
+    daily["daily"] = json!(true);
+    assert_eq!(
+        env.pack(daily.clone(), Some(&other)).await.2,
+        env.pack(daily, Some(&token)).await.2
+    );
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        1
+    );
+}

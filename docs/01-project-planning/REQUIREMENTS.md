@@ -37,12 +37,13 @@ through every step, including a turn. Respect reduced motion.
 | REQ-QUIZ-002 | Pack responses must **not** leak the correct answer (`answer_index`, `explanation`) | Implemented (verified convention) |
 | REQ-QUIZ-003 | Answers are checked server-side with immediate feedback | Implemented (`POST /quiz/check`) |
 | REQ-QUIZ-004 | Quiz submission is graded server-side and persisted for registered users | Implemented (`POST /quiz/submit`) |
-| REQ-QUIZ-005 | Logged-in users do not get questions they have already seen until the pool is exhausted | Implemented (`user_question_seen`) |
+| REQ-QUIZ-005 | Prefer unseen questions until the pool is exhausted, except for scheduled Free Play reviews under REQ-QUIZ-011 | Implemented (`user_question_seen`) |
 | REQ-QUIZ-006 | A daily challenge serves the same questions to everyone for a given UTC date | Implemented |
 | REQ-QUIZ-007 | Leaderboards in 5 scopes: global, class, school, weekly, monthly | Implemented |
 | REQ-QUIZ-008 | Per-subject and per-topic progress with mastery scores are tracked and exposed | Implemented (`GET /quiz/progress`) |
 | REQ-QUIZ-009 | Scoring: Easy 10 / Medium 15 / Hard 25 points, × combo multiplier; streak tracking | Implemented |
 | REQ-QUIZ-010 | Badge system (24 badges) evaluated on quiz completion | Implemented (frontend, localStorage) |
+| REQ-QUIZ-011 | Free Play can schedule due reviews and related new examples. Both practice modes offer explanations and optional unscored recall after two more answers | [Selection rules](../04-development/ADAPTIVE_PRACTICE.md) |
 
 ## Functional requirements — CHAL (friend challenges)
 

@@ -7,14 +7,14 @@
 //! - `/pack` filters the active question pool (class level, subject "Mixed",
 //!   difficulty, topic, sub-topic, count 1-20, excluded ids) and returns
 //!   questions without the answer key. Anonymous callers get a plain random
-//!   pack; authenticated callers prefer unseen questions and recycle the
-//!   least-recently-seen ones when the unseen pool is too small. Daily packs
+//!   pack. Free Play reserves room for due reviews and related new questions
+//!   before filling from unseen and then older seen items. Daily packs
 //!   are a hash-based stable selection seeded by the UTC date.
 //! - Every online pack issues an owner-bound, 24-hour `X-Quiz-Attempt-Id`
 //!   with a frozen question/key/options/config snapshot. Authenticated packs
 //!   also open an active `quiz_sessions` row and return `X-Session-Id` /
 //!   `X-Question-Ids` (ascending). The public response remains an array.
-//! - `/quiz/offline-pack` returns the same filtered, selected pack as `/quiz/pack`
+//! - `/quiz/offline-pack` uses the original unseen-first selection
 //!   (including the caller's seen-history recycle) plus the answer key
 //!   (`answer_index`, `explanation`) for device-local grading. It writes
 //!   nothing: no `quiz_sessions` row, no progress, no `user_question_seen`
@@ -28,6 +28,8 @@
 //!   outcome; a changed replay is rejected. Anonymous results remain uncredited.
 //! - `/quiz/progress` returns the same payload as the Python
 //!   `progress.build_progress`, including the XP level and weekly league.
+
+mod practice;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -552,6 +554,7 @@ async fn select_pack_ids(
     user: Option<&UserRow>,
     pool_ids: &[i64],
     body: &PackRequest,
+    adaptive: bool,
 ) -> Result<Vec<i64>, AppError> {
     let count = body.count as usize;
     if body.daily {
@@ -599,13 +602,18 @@ async fn select_pack_ids(
         .filter(|id| !seen_ids.contains(id))
         .collect();
     shuffle(&mut rng, &mut unseen);
-    let mut chosen: Vec<i64> = unseen.into_iter().take(count).collect();
-
-    if chosen.len() < count {
-        // Recycle least-recently-seen first (the SELECT is ordered oldest-first).
-        let recycle: Vec<i64> = seen.into_iter().filter(|id| !chosen.contains(id)).collect();
-        let needed = count - chosen.len();
-        chosen.extend(recycle.into_iter().take(needed));
+    let mut chosen = if adaptive {
+        practice::priorities(pool, user.id, body, &unseen, &seen).await?
+    } else {
+        Vec::new()
+    };
+    for id in unseen.into_iter().chain(seen) {
+        if chosen.len() == count {
+            break;
+        }
+        if !chosen.contains(&id) {
+            chosen.push(id);
+        }
     }
 
     shuffle(&mut rng, &mut chosen);
@@ -701,7 +709,14 @@ async fn pack(
         ));
     }
 
-    let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body).await?;
+    let chosen = select_pack_ids(
+        &state.pool,
+        user.as_ref(),
+        &pool,
+        &body,
+        body.practice_catalogue,
+    )
+    .await?;
     let rows = fetch_rows(&state.pool, &chosen, request_pool(&body)).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let snapshot: Vec<QuestionRow> = chosen
@@ -812,10 +827,10 @@ async fn offline_pack(
         ));
     }
 
-    // Same selection rules as /quiz/pack with daily=false: an authenticated
+    // Keep the original download selection rules. An authenticated
     // caller's seen history is honoured (unseen preferred, least-recently-seen
     // recycled), but nothing is written here.
-    let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body).await?;
+    let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body, false).await?;
     let rows = fetch_rows(&state.pool, &chosen, request_pool(&body)).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let out: Vec<OfflineQuestionOut> = chosen

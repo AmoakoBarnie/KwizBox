@@ -459,6 +459,60 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('Free Play explains checked answers, then offers a delayed unscored retry', async () => {
+    const f = await fixture()
+    const { page, context } = f
+    try {
+      const pack = [1, 2, 3, 4].map(id => ({
+        ...questions[0], id, question: 'What is ' + id + ' + 1?',
+        options: [String(id + 1), String(id + 2), String(id + 3), String(id + 4)],
+      }))
+      let submitted
+      const checked = []
+      await context.route('**/quiz/pack', route => route.fulfill({
+        headers: { 'X-Quiz-Attempt-Id': 'practice-test' }, json: pack,
+      }))
+      await context.route('**/quiz/check', route => {
+        const { question_id, selected_index } = route.request().postDataJSON()
+        checked.push(question_id)
+        return route.fulfill({ json: { is_correct: selected_index === 0, correct_index: 0,
+          explanation: 'Count one step forward from ' + question_id + '.' } })
+      })
+      await context.route('**/quiz/submit', route => {
+        submitted = route.request().postDataJSON()
+        return route.fulfill({ status: 503, json: { detail: 'Temporary failure' } })
+      })
+      await page.goto(base + '/quiz?class_level=B4&subject=Mathematics')
+      for (const id of [1, 2, 3, 4]) {
+        await expect(page.locator('.qcount')).toHaveText(id + '/4')
+        await expect(page.locator('.practice-feedback')).toHaveCount(0)
+        await page.locator('button.option').nth(id === 1 ? 1 : 0).click()
+        await expect(page.locator('.practice-feedback')).toContainText('Count one step forward from ' + id)
+        const recall = page.locator('.recall')
+        await expect(recall).toHaveCount(id === 3 ? 1 : 0)
+        if (id === 3) {
+          await recall.locator('summary').click()
+          await expect(recall.locator('h3')).toHaveText('What is 1 + 1?')
+          await expect(recall).not.toContainText('Count one step')
+          await recall.getByRole('button', { name: '2', exact: true }).click()
+          await expect(recall).toContainText('You remembered it!')
+          await expect(recall).toContainText('Count one step forward from 1.')
+          await expect(recall.locator('button:enabled')).toHaveCount(0)
+        }
+        await page.locator('.next-btn').click()
+      }
+      await expect(page.getByRole('button', { name: 'Retry saving result' })).toBeVisible()
+      assert.deepEqual(checked, [1, 2, 3, 4])
+      assert.deepEqual(submitted.question_ids, checked)
+      assert.deepEqual(submitted.answers.map(a => a.selected_index), [1, 0, 0, 0])
+      await page.goto(base + '/quiz?class_level=B4&subject=Mathematics&daily=true')
+      await page.locator('button.option').first().click()
+      await expect(page.locator('.next-btn')).toBeVisible()
+      await expect(page.locator('.practice-feedback')).toHaveCount(0)
+      assertClean(f)
+    } finally { await context.close() }
+  })
+
   await run('expired answer check offers a new quiz without another check or submission', async () => {
     const f = await fixture()
     try {
