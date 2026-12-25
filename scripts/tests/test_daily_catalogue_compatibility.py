@@ -13,6 +13,10 @@ import unittest
 
 SRC = Path(__file__).resolve().parents[2] / "backend-rust" / "src"
 NEW_BATCHES = {"2026-12-23-five-pools-reviewed", "2026-12-23-b7-b4-b8-languages-reviewed", "2026-12-20-b5-english-french-review"}
+B6_ENGLISH = "2026-12-25-b6-english-reviewed"
+SHS_BATCH = "2026-12-25-shs-computing-maths-reviewed"
+
+
 def load(p):
     return json.loads(p.read_text())
 def fingerprint(obj):
@@ -31,7 +35,7 @@ def projections(rows, dates, day):
 
 class DailyCatalogueCompatibility(unittest.TestCase):
     def test_predecessor_payload_and_ordered_daily_projections(self):
-        rows = [q for q in load(SRC / "reviewed_questions.json") if q.get("authored_batch") != "2026-12-25-b6-english-reviewed"]
+        rows = [q for q in load(SRC / "reviewed_questions.json") if q.get("authored_batch") not in {B6_ENGLISH, SHS_BATCH}]
         dates = load(SRC / "routes/reviewed_daily_start_dates.json")
         old = [q for q in rows if q.get("authored_batch") not in NEW_BATCHES]
         new = [q for q in rows if q.get("authored_batch") in NEW_BATCHES]
@@ -54,16 +58,29 @@ class DailyCatalogueCompatibility(unittest.TestCase):
         self.assertEqual(len(after[("B7", "Science", None, "THE HUMAN BODY SYSTEM", None)]), 5)
         self.assertEqual(len(after[("B7", "Science", None, "The Human Body System", None)]), 7)
 
-    def test_b6_english_rollout_preserves_previous_daily(self):
+    def test_december_27_rollout_preserves_previous_daily(self):
         rows = load(SRC / "reviewed_questions.json")
         dates = load(SRC / "routes/reviewed_daily_start_dates.json")
-        old = [q for q in rows if q.get("authored_batch") != "2026-12-25-b6-english-reviewed"]
-        new = [q for q in rows if q.get("authored_batch") == "2026-12-25-b6-english-reviewed"]
+        old = [q for q in rows if q.get("authored_batch") not in {B6_ENGLISH, SHS_BATCH}]
+        new = [q for q in rows if q.get("authored_batch") == B6_ENGLISH]
+        shs = [q for q in rows if q.get("authored_batch") == SHS_BATCH]
+        self.assertEqual(len(shs), 84)
         self.assertEqual((len(old), len(new)), (2814, 12))
-        self.assertEqual({dates[str(q["id"])] for q in new}, {20261227})
+        self.assertEqual({dates[str(q["id"])] for q in new + shs}, {20261227})
         key = ("B6", "English", None, None, None)
         for day in (20261225, 20261226):
             self.assertEqual(projections(old, dates, day), projections(rows, dates, day))
             self.assertNotIn(key, projections(rows, dates, day))
         after = projections(rows, dates, 20261227)
         self.assertEqual(set(after[key]), {q["id"] for q in new})
+
+        before = projections(old, dates, 20261226)
+        for grade, subject in (("S1", "Computing"), ("S1", "Elective Mathematics"),
+                               ("S2", "Computing"), ("S3", "Computing")):
+            key = (grade, subject, None, None, None)
+            self.assertEqual(len(before.get(key, [])), 12 if grade == "S3" else 0)
+            eligible = {q["id"] for q in rows if (q["class_level"], q["subject"]) == key[:2]
+                        and dates.get(str(q["id"]), 0) <= 20261227}
+            self.assertEqual(len(eligible), 24)
+            self.assertEqual(len(set(after[key])), 12)
+            self.assertTrue(set(after[key]) <= eligible)

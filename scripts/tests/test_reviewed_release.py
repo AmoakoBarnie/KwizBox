@@ -21,12 +21,12 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 18)
-        self.assertEqual(len(QUESTIONS), 2826)
-        self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 73)
+        self.assertEqual(len(QUESTIONS), 2910)
+        self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 76)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertEqual({key: count for key, count in pairs.items() if count < 12}, {})
         for grade in CLASSES:
-            for subject in ["Mathematics", "Computing", "Science"] if grade.startswith("B") else ["Mathematics"]:
+            for subject in ["Mathematics", "Computing", "Science"] if grade.startswith("B") else ["Mathematics", "Computing", "Elective Mathematics"]:
                 self.assertGreaterEqual(pairs[grade, subject], 12)
 
     def test_reviewed_illustrations_keep_the_vetted_svg(self):
@@ -220,7 +220,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         )
 
     def test_approved_authored_batches_and_daily_dates(self):
-        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review', '2026-12-22-b4-history-pe-reviewed', '2026-12-23-b7-b4-b8-languages-reviewed', '2026-12-23-five-pools-reviewed', '2026-12-20-b5-english-french-review', '2026-12-25-b6-english-reviewed')]
+        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review', '2026-12-22-b4-history-pe-reviewed', '2026-12-23-b7-b4-b8-languages-reviewed', '2026-12-23-five-pools-reviewed', '2026-12-20-b5-english-french-review', '2026-12-25-b6-english-reviewed', '2026-12-25-shs-computing-maths-reviewed')]
         self.assertEqual(Counter(q["class_level"] for q in authored), {'B4': 5, 'B5': 5, 'B6': 5, 'B7': 5, 'B8': 5, 'B9': 5, 'S1': 7, 'S2': 5, 'S3': 6})
         self.assertEqual(Counter(q["authored_batch"] for q in authored), {'2026-12-17-nine-classes': 27, '2026-12-18-b7-reasoning': 2, '2026-12-18-b9-reasoning': 2, '2026-12-18-computing': 3, '2026-12-18-french': 1, '2026-12-18-maths-skills': 2, '2026-12-18-primary-maths': 3, '2026-12-18-shs1-depth': 3, '2026-12-18-shs1-french': 1, '2026-12-18-shs2-core': 2, '2026-12-18-shs3-core': 2})
         self.assertEqual({q["id"] for q in authored}, set(range(-1000047, -999999)))
@@ -463,3 +463,34 @@ class ReviewedReleaseTests(unittest.TestCase):
         actual = dict(self.db.execute("SELECT topic,count(*) FROM practice_questions WHERE class_level='B6' AND subject='English' GROUP BY topic"))
         self.assertEqual(actual, {"Reading":3,"Writing":3,"Grammar Usage at Word and Phrase Levels":4,"Using Writing Conventions and Grammar":2})
         self.assertEqual(self.db.execute("SELECT count(*) FROM (SELECT DISTINCT topic,sub_topic FROM practice_questions WHERE class_level='B6' AND subject='English')").fetchone()[0], 10)
+
+    def test_shs_computing_and_maths_review(self):
+        evidence = json.loads((SRC.parents[1] / "docs/05-testing/KWIZBOX_SHS_84_REVIEW_20261225.json").read_text())
+        self.assertEqual(evidence["batch"], "2026-12-25-shs-computing-maths-reviewed")
+        added = [q for q in QUESTIONS if q.get("authored_batch") == evidence["batch"]]
+        self.assertEqual({q["id"] for q in added}, set(range(-1132584, -1132500)))
+        self.assertEqual(Counter((q["class_level"], q["subject"]) for q in added), {
+            ("S1", "Computing"): 24, ("S1", "Elective Mathematics"): 24,
+            ("S2", "Computing"): 24, ("S3", "Computing"): 12,
+        })
+        self.assertEqual(Counter(q["answer_index"] for q in added), dict.fromkeys(range(4), 21))
+        self.assertEqual(Counter(q["difficulty"] for q in added), {"Easy": 21, "Medium": 42, "Hard": 21})
+        self.assertEqual(len({row["code"] for row in evidence["items"]}), 84)
+        self.assertEqual(evidence["daily_start_utc"], 20261227)
+        paths = json.loads((SRC / "reviewed_curriculum.json").read_text())
+        by_id = {i: path for path in paths for i in path["ids"]}
+        for q, row in zip(added, evidence["items"], strict=True):
+            self.assertEqual(row["id"], q["id"])
+            for field in ("class_level", "subject", "topic", "sub_topic"):
+                self.assertEqual(row[field], q[field])
+                self.assertEqual(by_id[q["id"]][field], q[field])
+            self.assertEqual(row["difficulty"], q["difficulty"])
+            self.assertTrue(row["difficulty_rationale"].strip())
+            self.assertTrue(row["indicator"].startswith(q["class_level"][1] + "."))
+            self.assertIn(row["source"], by_id[q["id"]]["sources"])
+            self.assertTrue(row["source"].endswith(f'#page={row["pdf_page"]}'))
+            self.assertEqual(row["key"], "ABCD"[q["answer_index"]])
+            self.assertEqual(row["answer"], q[OPTIONS[q["answer_index"]]])
+            self.assertEqual(q["question"], q["source_question"])
+            payload = json.dumps(q, ensure_ascii=False, sort_keys=True).encode()
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), row["payload_sha256"])
