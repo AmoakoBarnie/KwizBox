@@ -829,6 +829,7 @@ async fn compare_challenge_scores(
 
 pub fn router() -> Router<AppState> {
     Router::new()
+        .merge(super::duel_chat::router())
         .route("/challenge/create", post(create_challenge))
         .route("/challenge/subjects", get(available_subjects))
         .route("/challenge/{code}/questions", get(challenge_questions))

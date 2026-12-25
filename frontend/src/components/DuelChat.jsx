@@ -1,0 +1,167 @@
+import { useEffect, useRef, useState } from 'react'
+import { api } from '../api.js'
+import { useAuth } from '../auth.jsx'
+import './DuelChat.css'
+
+const replies = {
+  lobby: ['Ready?', 'I’m ready!', 'Good luck!'],
+  quiz: ['Nice one!', 'Keep going!', 'So close!'],
+  results: ['Good game!', 'Well played!', 'Rematch?'],
+}
+
+function preference(key) {
+  try { return sessionStorage.getItem(key) } catch { return null }
+}
+function remember(key, value) {
+  try { sessionStorage.setItem(key, value) } catch { /* Private browsing. */ }
+}
+
+export default function DuelChat({ code, duel, stage }) {
+  const { user } = useAuth()
+  if (!user?.id || !code) return null
+  return <Chat key={user.id + ':' + code} room={user.id + ':' + code} code={code} stage={stage}
+    revision={duel?.chatRevision} connected={duel?.status === 'open'} />
+}
+
+function Chat({ room, code, stage, revision, connected }) {
+  const key = 'kwizbox:chat:' + room
+  const [muted, setMuted] = useState(() => preference(key) === 'muted')
+  const [open, setOpen] = useState(stage === 'lobby' && !muted)
+  const [history, setHistory] = useState(null)
+  const [draft, setDraft] = useState('')
+  const [error, setError] = useState('')
+  const [offline, setOffline] = useState(false)
+  const [closed, setClosed] = useState('')
+  const [sending, setSending] = useState(false)
+  const [seen, setSeen] = useState(() => preference(key + ':seen'))
+  const log = useRef(null)
+  const messages = history?.messages || []
+  const last = messages[messages.length - 1]
+  const latest = last && last.sent_at + '/' + last.id
+  const unread = !muted && !open && latest && latest !== seen && !last.mine
+  const active = !muted && !closed && (stage !== 'results' || open)
+
+  function failure(err) {
+    if ([401, 403, 404, 410].includes(err.status)) {
+      setHistory(null)
+      setDraft('')
+      setClosed(err.status === 403 ? 'Chat is for the host and the first player to join.' : 'This duel chat is closed.')
+      return true
+    }
+    return false
+  }
+
+  // The public socket only signals a change. Fetch the conversation using
+  // the signed-in (including guest) session, also after reconnecting.
+  useEffect(() => {
+    if (!active || sending) return
+    let done = false
+    let busy = false
+    let timer
+    const controller = new AbortController()
+    async function refresh() {
+      if (done || busy || document.hidden) return
+      clearTimeout(timer)
+      busy = true
+      let delay = connected ? 25000 : 4000
+      try {
+        const next = await api.challenge.chat(code, controller.signal)
+        if (done) return
+        setHistory(next)
+        setOffline(false)
+        delay = Math.min(delay, Math.max(1000, next.seconds_left * 1000))
+      } catch (err) {
+        if (done || failure(err)) return
+        setOffline(true)
+        delay = err.status === 429 ? 60000 : 8000
+      } finally {
+        busy = false
+      }
+      if (!done) timer = setTimeout(refresh, delay)
+    }
+    refresh()
+    window.addEventListener('online', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      done = true
+      clearTimeout(timer)
+      controller.abort()
+      window.removeEventListener('online', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [active, code, revision, connected, sending])
+
+  useEffect(() => {
+    if (!open || !latest || muted) return
+    if (log.current) log.current.scrollTop = log.current.scrollHeight
+    remember(key + ':seen', latest)
+    setSeen(latest)
+  }, [open, latest, muted, key])
+
+  async function send(value, typed = false) {
+    const text = value.trim()
+    if (!text || sending || !active || offline) return
+    if (Array.from(text).length > 160) { setError('Keep your message to 160 characters.'); return }
+    setError('')
+    setSending(true)
+    try {
+      const next = await api.challenge.say(code, text)
+      setHistory(next)
+      if (typed) setDraft('')
+    } catch (err) {
+      if (!failure(err)) setError([400, 429].includes(err.status) ? err.message : 'Could not confirm delivery. Check the chat before resending.')
+    } finally {
+      setSending(false)
+    }
+  }
+
+  function toggleMute() {
+    remember(key, muted ? 'on' : 'muted')
+    setMuted(!muted)
+    setOpen(muted)
+    setHistory(null)
+    setError('')
+    setDraft('')
+  }
+
+  if (closed) return <p className="hint" role="status">{closed}</p>
+  const disabled = sending || offline || !history
+  return (
+    <section className="duel-chat" aria-label="Duel chat">
+      <div className="chat-bar">
+        <button type="button" className="chat-title" aria-expanded={open} disabled={muted} onClick={() => setOpen(!open)}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+            <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-6 4v-4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z" strokeLinejoin="round"/>
+            <path d="M7 9h9M7 13h5" strokeLinecap="round"/>
+          </svg>
+          Duel chat {muted ? '· Muted' : unread ? <span className="chat-new">New</span> : null}
+          {!muted && <span aria-hidden="true">{open ? '▴' : '▾'}</span>}
+        </button>
+        <button type="button" className="chat-mute" disabled={sending} onClick={toggleMute}>{muted ? 'Unmute' : 'Mute'}</button>
+      </div>
+      {open && !muted && <>
+        <div className="chat-log" role="log" aria-label="Messages" aria-live="polite" ref={log}>
+          {messages.map(m => <div key={m.id} className={m.mine ? 'chat-bubble chat-me' : 'chat-bubble'}>
+            <strong>{m.mine ? 'You' : m.name}</strong>
+            <span dir="auto">{m.text}</span>
+          </div>)}
+          {!messages.length && <span className="chat-info">{!history ? 'Connecting to chat…'
+            : history.waiting ? 'Say hello! The first player to join will see your message.' : 'Send a message to your opponent.'}</span>}
+        </div>
+        <div className="chat-replies">
+          {replies[stage].map(text => <button type="button" key={text} disabled={disabled} onClick={() => send(text)}>{text}</button>)}
+        </div>
+        <form className="chat-form" onSubmit={e => { e.preventDefault(); send(draft, true) }}>
+          <input aria-label="Duel message" value={draft} onChange={e => {setDraft(e.target.value); setError('')}}
+            placeholder="Write a message" autoComplete="off" maxLength={160} enterKeyHint="send" readOnly={sending}/>
+          <button type="submit" className="chat-send" disabled={disabled || !draft.trim()}>{sending ? '…' : 'Send'}</button>
+        </form>
+        {(error || offline) && <p className="chat-notice" role="alert">{error || 'Chat is offline. Reconnecting…'}</p>}
+        <div className="chat-info chat-foot">
+          <span>{stage === 'results' ? 'Chat closes 5 minutes after the duel.' : 'Be kind. Keep personal details private.'}</span>
+          <span>{draft.length}/160</span>
+        </div>
+      </>}
+    </section>
+  )
+}

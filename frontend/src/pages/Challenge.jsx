@@ -1,3 +1,4 @@
+import DuelChat from '../components/DuelChat.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -318,7 +319,7 @@ function Duel() {
         {/* CREATED CHALLENGE — share code */}
         {myChallenge && mode === 'awaiting' && (
           <motion.div variants={fadeUp} custom={2} initial="hidden" animate="show">
-            <p className="hint" style={{ margin: '0 0 8px' }}>Your challenge is ready! Share this code with your friend:</p>
+            <p className="hint" style={{ margin: '0 0 8px' }}>Your challenge is ready! Share the code only with your friend. The first player to join gets access to chat.</p>
             <CodeDisplay code={myChallenge.code} />
             <DuelLobby duel={duel} others={others} />
             <div className="challenge-meta">
@@ -359,6 +360,7 @@ function Duel() {
           </motion.div>
         )}
 
+        {myChallenge?.code && <DuelChat code={myChallenge.code} duel={duel} stage="lobby" />}
         {mode !== 'create' && (
           <button className="btn board-toggle" disabled={loading || !/^[A-Z0-9]{6}$/.test(boardCode)}
             aria-expanded={showBoard} onClick={() => setShowBoard(v => !v)}>

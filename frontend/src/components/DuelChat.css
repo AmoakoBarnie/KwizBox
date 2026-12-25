@@ -1,0 +1,43 @@
+.duel-chat {
+  width: 100%; min-width: 0; padding: 0 12px; margin: 12px 0;
+  box-sizing: border-box; border: 1px solid var(--glass-border); border-radius: 18px;
+  background: var(--glass); color: var(--ink); text-align: left; flex-shrink: 0;
+}
+.duel-chat button {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: inherit; font-size: 13px; font-weight: 750; cursor: pointer;
+  background: none; color: inherit; border: 0; min-height: 40px; padding: 0 6px;
+}
+.duel-chat button:disabled { opacity: .65; cursor: default; }
+.duel-chat button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.chat-bar, .chat-replies, .chat-form, .chat-foot {
+  display: flex; align-items: center; gap: 6px; justify-content: space-between;
+}
+.duel-chat .chat-title { font-size: 15px; padding-left: 0; min-height: 46px; gap: 7px; }
+.chat-title svg { color: var(--green); }
+.chat-new { background: var(--gold); color: #142c20; font-size: 11px; padding: 3px 7px; border-radius: 12px; }
+.duel-chat .chat-mute { text-decoration: underline; text-underline-offset: 3px; }
+.chat-log {
+  display: flex; flex-direction: column; gap: 7px; overflow-y: auto;
+  max-height: 175px; overscroll-behavior: contain; padding: 5px 0;
+}
+.chat-bubble {
+  flex: none; align-self: flex-start; max-width: 85%; font-size: 14px;
+  padding: 8px 11px; border-radius: 14px 14px 14px 4px; background: var(--glass-strong);
+  overflow-wrap: anywhere; line-height: 1.4;
+}
+.chat-bubble strong { display: block; font-size: 11px; margin-bottom: 2px; }
+.chat-me { align-self: flex-end; border-radius: 14px 14px 4px; background: #b1f4d5; color: #063f2b; }
+.chat-replies { margin: 6px 0 9px; flex-wrap: wrap; justify-content: flex-start; }
+.chat-replies button { font-size: 12px; min-height: 34px; border: 1px solid var(--glass-border); background: var(--glass); padding: 0 9px; border-radius: 18px; }
+.chat-form input { flex: 1; min-width: 0; width: 0; height: 44px; font-size: 16px; border-radius: 12px; padding: 0 11px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--ink); }
+.duel-chat .chat-send { background: #00d27e; color: #022c1c; min-height: 44px; padding: 0 14px; border-radius: 12px; }
+.chat-info { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.chat-foot { margin: 7px 0 11px; font-size: 11px; }
+.chat-notice { font-size: 13px; font-weight: 700; margin: 8px 0; }
+@media (max-width: 370px) {
+  .duel-chat { padding: 0 8px; }
+  .chat-replies { gap: 4px; }
+  .chat-replies button { font-size: 11px; padding: 0 6px; }
+}
+.chat-form input::placeholder { color: var(--muted); opacity: 1; }

@@ -18,6 +18,12 @@ does not use semantic versioning yet (pre-1.0, unreleased).
 - Disable room creation while availability is loading, unavailable or empty.
   Joining existing rooms, grading and Daily selections are unchanged.
 
+### 2026-12-24 | Live duel chat
+
+- Send messages and quick replies from the moment a duel is created.
+  Only the host and first joiner can use chat. Mute it for the current
+  duel or reopen it while playing. Results allow five minutes for replies.
+
 ### 2026-12-24 | School levels
 
 - Choose BS4 through BS9 or SHS 1 through SHS 3 during signup and guest

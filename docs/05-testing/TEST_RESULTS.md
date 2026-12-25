@@ -1854,3 +1854,17 @@ Local Python discovery: 48 passed; Node tests: 85 passed; frontend production bu
 - `node --test tests/*.test.js`: 85 passed, 0 failed.
 - Isolated browser runner could not start local Chromium (missing browser binary);
   hosted Chromium and Rust integration checks remain mandatory.
+
+## 2026-12-24 | Private duel chat
+
+- `node --test tests/*.test.js` passed 84 frontend tests. The built
+  Rust browser suite passed 6/6 on disposable SQLite. New checks cover
+  a greeting before join, guest and typed replies, third-player denial,
+  mute, literal text, quiz unread status and a post-game reply with
+  both final scores intact. Checked the layout at 320 and 412 pixels.
+- Rust library, duel relay and challenge parity tests passed 48/48.
+  `cargo test --test duel_chat` passed 2/2 including room isolation,
+  rate limits, expiry, authentication and sender identity. The first
+  invalid sender test exposed a plain-text rejection. The endpoint now
+  returns a generic JSON error and the test passes. Clippy passed with
+  warnings denied.

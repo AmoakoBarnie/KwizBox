@@ -32,3 +32,7 @@ These were made by the project owner before 2026-11-10 and remain in force:
 ## Rule
 
 A new ADR is required for technology additions, removals or replacements; data model changes that matter; changes to security posture; changes to deployment topology; and anything hard to reverse. See `AGENTS.md` section 4.
+## 2026-12-24 | Duel chat
+
+[ADR 012](decisions/ADR-012-duel-chat.md) records the two seats,
+short retention, authenticated delivery and per-duel mute.

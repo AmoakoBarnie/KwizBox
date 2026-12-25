@@ -286,3 +286,10 @@ from the first purged commit onward. Pre-purge SHAs quoted in older docs
 refer to the pre-rewrite history; the full old→new map is in
 `.git/filter-repo/commit-map` (local only, deliberately not published) and in
 the safety bundle.
+
+## 2026-12-24 | Chat access
+
+[ADR 012](../07-project-history/decisions/ADR-012-duel-chat.md) specifies
+the authenticated chat endpoints. The existing WebSocket carries a
+content-free refresh signal. Keep chat addresses and bodies out of
+client telemetry, public caches, score exports and shared result cards.
