@@ -1,5 +1,10 @@
 # PROJECT_STATUS.md
 
+## 2026-12-25 | Basic 6 English candidate
+
+12 independently reviewed objective-practice questions, four curriculum topics and ten subtopics. The compiled candidate contains 2,826 rows and 73 full named class–subject pools, pending protected CI, an add-only installation, and live verification. Existing rows are unchanged. Daily activation for the new batch is no earlier than 2026-12-27 UTC; recheck against actual deployment date.
+
+
 ## 2026-12-24 | Live duel chat
 
 The Rust service and web UI support [two-player chat](docs/07-project-history/decisions/ADR-012-duel-chat.md)
