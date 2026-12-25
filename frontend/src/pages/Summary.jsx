@@ -484,7 +484,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.55, type: 'spring', stiffness: 250, damping: 14 }}
               >
-                <span className="action-icon">🏅</span>
+                <span className="action-icon" aria-hidden="true">🏅</span>
                 {duelCode ? 'Duel room' : 'Leaderboard'}
               </motion.button>
             )}
