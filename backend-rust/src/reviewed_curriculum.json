@@ -1869,7 +1869,8 @@
     "ids": [
       -1132311,
       -1100235,
-      -1100234
+      -1100234,
+      -1132579
     ]
   },
   {
@@ -1880,12 +1881,16 @@
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=95",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=97"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=97",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=98"
     ],
     "ids": [
       -1132312,
       -1100378,
-      -1100377
+      -1100377,
+      -1132580,
+      -1132581,
+      -1132582
     ]
   },
   {
@@ -1894,10 +1899,14 @@
     "topic": "Computational Thinking (Programming Logic)",
     "sub_topic": "Web Technologies",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=101",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=102"
     ],
     "ids": [
-      -1100380
+      -1100380,
+      -1132583,
+      -1132584
     ]
   },
   {
@@ -1906,11 +1915,15 @@
     "topic": "Computer Architecture and Organisation",
     "sub_topic": "Data Communication and Network Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=88",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=89"
     ],
     "ids": [
       -1100379,
-      -1100233
+      -1100233,
+      -1132577,
+      -1132578
     ]
   },
   {
@@ -1919,12 +1932,16 @@
     "topic": "Computer Architecture and Organisation",
     "sub_topic": "Data Storage and Manipulation",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=79",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=80"
     ],
     "ids": [
       -1100322,
       -1100232,
-      -1100231
+      -1100231,
+      -1132573,
+      -1132574
     ]
   },
   {
@@ -9815,6 +9832,340 @@
     ],
     "ids": [
       -1132412
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S1",
+    "topic": "Computer Architecture and Organisation",
+    "sub_topic": "Data Storage and Manipulation",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=27",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=28"
+    ],
+    "ids": [
+      -1132501,
+      -1132502,
+      -1132503,
+      -1132504,
+      -1132505,
+      -1132506
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S1",
+    "topic": "Computer Architecture and Organisation",
+    "sub_topic": "Computer Hardware and Software",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=31",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=32"
+    ],
+    "ids": [
+      -1132507,
+      -1132508
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S1",
+    "topic": "Computer Architecture and Organisation",
+    "sub_topic": "Data Communication and Network Systems",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=36",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=35"
+    ],
+    "ids": [
+      -1132509,
+      -1132510,
+      -1132511
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S1",
+    "topic": "Computational Thinking (Programming Logic)",
+    "sub_topic": "Algorithm and Data Structure",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=39",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=40"
+    ],
+    "ids": [
+      -1132512,
+      -1132513,
+      -1132514,
+      -1132515
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S1",
+    "topic": "Computational Thinking (Programming Logic)",
+    "sub_topic": "App Development",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=43",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=44"
+    ],
+    "ids": [
+      -1132516,
+      -1132517,
+      -1132518,
+      -1132519,
+      -1132520,
+      -1132521
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S1",
+    "topic": "Computational Thinking (Programming Logic)",
+    "sub_topic": "Web Technologies",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=47",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=48"
+    ],
+    "ids": [
+      -1132522,
+      -1132523,
+      -1132524
+    ]
+  },
+  {
+    "subject": "Elective Mathematics",
+    "class_level": "S1",
+    "topic": "Modelling with Algebra",
+    "sub_topic": "Number and Algebraic Patterns",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=39",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=45",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=53",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=58",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=63"
+    ],
+    "ids": [
+      -1132525,
+      -1132526,
+      -1132527,
+      -1132528,
+      -1132529
+    ]
+  },
+  {
+    "subject": "Elective Mathematics",
+    "class_level": "S1",
+    "topic": "Modelling with Algebra",
+    "sub_topic": "Applications of Algebra",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=101",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=106",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=112",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=118",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=120",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=126"
+    ],
+    "ids": [
+      -1132530,
+      -1132531,
+      -1132532,
+      -1132533,
+      -1132534,
+      -1132535
+    ]
+  },
+  {
+    "subject": "Elective Mathematics",
+    "class_level": "S1",
+    "topic": "Geometric Reasoning and Measurement",
+    "sub_topic": "Spatial Sense",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=144",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=151",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=163"
+    ],
+    "ids": [
+      -1132536,
+      -1132537,
+      -1132538
+    ]
+  },
+  {
+    "subject": "Elective Mathematics",
+    "class_level": "S1",
+    "topic": "Geometric Reasoning and Measurement",
+    "sub_topic": "Measurement of Triangles",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=178",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=177"
+    ],
+    "ids": [
+      -1132539,
+      -1132540
+    ]
+  },
+  {
+    "subject": "Elective Mathematics",
+    "class_level": "S1",
+    "topic": "Calculus",
+    "sub_topic": "Principles of Calculus",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=184",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=196"
+    ],
+    "ids": [
+      -1132541,
+      -1132542
+    ]
+  },
+  {
+    "subject": "Elective Mathematics",
+    "class_level": "S1",
+    "topic": "Calculus",
+    "sub_topic": "Applications of Calculus",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=210"
+    ],
+    "ids": [
+      -1132543
+    ]
+  },
+  {
+    "subject": "Elective Mathematics",
+    "class_level": "S1",
+    "topic": "Handling Data",
+    "sub_topic": "Organising, Representing and Interpreting Data",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=219",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=234",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=229"
+    ],
+    "ids": [
+      -1132544,
+      -1132545,
+      -1132548
+    ]
+  },
+  {
+    "subject": "Elective Mathematics",
+    "class_level": "S1",
+    "topic": "Handling Data",
+    "sub_topic": "Making Predictions with Data",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=252",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=246"
+    ],
+    "ids": [
+      -1132546,
+      -1132547
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S2",
+    "topic": "Computer Architecture and Organisation",
+    "sub_topic": "Data Storage and Manipulation",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=52",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=53"
+    ],
+    "ids": [
+      -1132549,
+      -1132550,
+      -1132551,
+      -1132552
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S2",
+    "topic": "Computer Architecture and Organisation",
+    "sub_topic": "Computer Hardware and Software",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=57",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=58"
+    ],
+    "ids": [
+      -1132553,
+      -1132554,
+      -1132555,
+      -1132556
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S2",
+    "topic": "Computer Architecture and Organisation",
+    "sub_topic": "Data Communication and Network Systems",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=61",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=62"
+    ],
+    "ids": [
+      -1132557,
+      -1132558,
+      -1132559
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S2",
+    "topic": "Computational Thinking (Programming Logic)",
+    "sub_topic": "App Development",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=69",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=70"
+    ],
+    "ids": [
+      -1132560,
+      -1132565,
+      -1132566,
+      -1132567,
+      -1132568
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S2",
+    "topic": "Computational Thinking (Programming Logic)",
+    "sub_topic": "Algorithm and Data Structure",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=65",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=66"
+    ],
+    "ids": [
+      -1132561,
+      -1132562,
+      -1132563,
+      -1132564
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S2",
+    "topic": "Computational Thinking (Programming Logic)",
+    "sub_topic": "Web Technologies and Databases",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=73",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=74"
+    ],
+    "ids": [
+      -1132569,
+      -1132570,
+      -1132571,
+      -1132572
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "S3",
+    "topic": "Computer Architecture and Organisation",
+    "sub_topic": "Computer Hardware and Software",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=84",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=85"
+    ],
+    "ids": [
+      -1132575,
+      -1132576
     ]
   }
 ]
