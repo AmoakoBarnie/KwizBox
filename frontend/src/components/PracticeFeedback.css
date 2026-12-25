@@ -1,0 +1,41 @@
+.practice-feedback {
+  color: var(--ink);
+  margin-top: 8px;
+  text-align: left;
+  font: 500 15px/1.48 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.practice-feedback p { margin: 4px 0; white-space: pre-line; }
+.recall {
+  margin-top: 12px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid #36bca68c;
+  background: #36bca614;
+}
+.recall[open] { padding-bottom: 12px; }
+.recall summary { cursor: pointer; padding: 12px 0; font-weight: 800; }
+.recall h3 { margin: 10px 0; font-size: 16px; }
+.recall button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 7px 0;
+  padding: 8px 12px;
+  font: inherit;
+  color: inherit;
+  background: #36bca61a;
+  border: 1px solid #36bca68c;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.recall button:disabled { cursor: default; opacity: 1; }
+.recall :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* The walking canvas used to sit over Next on small screens. */
+.quiz-companion { position: relative; height: 76px; }
+.quiz-companion .quiz-mascot-track { height: 100%; }
+.quiz-companion .mascot-anchor { display: flex; justify-content: center; }
+.quiz-companion:not(.reacting) .mascot-anchor,
+.quiz-companion.reacting .quiz-mascot-track { visibility: hidden; }
+.quiz-companion, .quiz-companion * { pointer-events: none !important; }

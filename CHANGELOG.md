@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## 2026-12-25 | Adaptive practice
+
+- Free Play selects related examples and scheduled reviews from completed rounds.
+- Free Play and Offline Practice show explanations and let players retry a missed question for practice.
+- The mascot has its own space above Next so it cannot block taps.
+
 ## 2026-12-25 (candidate, not deployed)
 
 - Add 12 reviewed Basic 6 English objective-practice questions with source-specific curriculum mappings; protect existing Daily selection until the new batch’s future UTC eligibility.
