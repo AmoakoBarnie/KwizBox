@@ -341,6 +341,60 @@ try {
     }
   })
 
+  await run('SHS choices survive the quiz picker and guest sign-in without creating a room', async () => {
+    const f = await fixture()
+    const { page, context } = f
+    try {
+      await page.setViewportSize({ width: 1366, height: 768 })
+      const account = registeredLearner(0, 0)
+      let user = { ...account, id: 77, is_guest: true }
+      await context.route('**/auth/me', route => route.fulfill({ json: user }))
+      await context.route('**/auth/login', route => {
+        user = account
+        return route.fulfill({ json: { user } })
+      })
+      const names = ['Agricultural Science', 'Biology', 'Chemistry', 'Economics', 'English',
+        'French', 'Geography', 'Government', 'ICT', 'Mathematics', 'Physics',
+        'Religious and Moral Education', 'Social Studies']
+      await context.route('**/quiz/challenge/subjects', route => route.fulfill({
+        json: { B4: ['Science'], S1: names, S2: ['Biology', 'Physics'] },
+      }))
+      const grade = page.getByLabel('Your class')
+      const subject = page.getByLabel('Subject')
+      const create = page.locator('button.btn.primary', { hasText: 'Create challenge' })
+      const fromQuiz = async choice => {
+        await page.goto(base + '/choose-quiz?class_level=S1&subject=' + choice)
+        await page.getByRole('button', { name: 'Live duel' }).click()
+        await expect(grade).toHaveValue('S1')
+        await expect(subject.locator('option:enabled')).toHaveText(names)
+      }
+      await fromQuiz('Physics')
+      await expect(subject).toHaveValue('Physics')
+      await expect(create).toBeDisabled()
+      await page.getByText('View all 13 subjects for SHS 1').click()
+      await expect(page.locator('.duel-subjects button')).toHaveText(names)
+      await grade.selectOption('S2')
+      await expect(page.locator('.duel-subjects button')).toHaveText(['Biology', 'Physics'])
+      await subject.selectOption('Biology')
+      await page.getByRole('button', { name: 'Sign in to create a challenge' }).click()
+      const form = page.locator('.popup-panel')
+      await form.getByLabel('Nickname').fill(account.nickname)
+      await form.getByLabel('Password').fill('fixture-only')
+      await form.getByRole('button', { name: 'Login' }).click()
+      await expect(grade).toHaveValue('S2')
+      await expect(subject).toHaveValue('Biology')
+      await expect(create).toBeEnabled()
+      await fromQuiz('Biology')
+      await expect(subject).toHaveValue('Biology')
+      await fromQuiz('Mixed')
+      await expect(subject).toHaveValue('')
+      await expect(create).toBeDisabled()
+      await subject.selectOption('Physics')
+      await expect(create).toBeEnabled()
+      assertClean(f)
+    } finally { await context.close() }
+  })
+
   await run('challenge submits the answers array and displays base-only scoring', async () => {
     const f = await fixture()
     try {
@@ -472,7 +526,7 @@ try {
     } finally { await f.context.close() }
   })
 
-  console.log(`${passed}/7 gameplay audit regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed} gameplay audit regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

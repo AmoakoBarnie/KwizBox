@@ -1,5 +1,11 @@
 # PROJECT_STATUS.md
 
+## 2026-12-25 | Duel subject picker
+
+The guest preview now loads the same public list as the host. The dropdown
+and expandable list share one selection. Room creation in the UI still
+requires sign-in. Verify the web release separately after CI.
+
 ## 2026-12-24 | Live duel chat
 
 The Rust service and web UI support [two-player chat](docs/07-project-history/decisions/ADR-012-duel-chat.md)

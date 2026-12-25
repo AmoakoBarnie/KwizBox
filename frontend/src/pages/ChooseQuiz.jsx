@@ -322,7 +322,7 @@ export default function ChooseQuiz() {
         }
       </motion.div>
 
-      <LiveDuelButton />
+      <LiveDuelButton classLevel={cls} subject={subject} />
 
       {/* Selection rows — click to expand inline */}
       <div className="card" style={{ padding: '14px 14px' }}>
