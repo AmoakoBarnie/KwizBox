@@ -1,5 +1,12 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-25 | Live duel chat released
+
+Use the [release record](docs/06-deployment/RELEASE_2026-12-25_DUEL_CHAT.md)
+for the latest APK and live image. The old test APK needs an update
+to show chat. Use separate player sessions and keep room codes private.
+Physical phone testing remains outstanding.
+
 ## 2026-12-24 | Live duel chat
 
 Test with two separate sessions. Create a room, send before joining,

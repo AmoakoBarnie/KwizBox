@@ -2025,3 +2025,31 @@ Local Python discovery: 48 passed; Node tests: 85 passed; frontend production bu
   invalid sender test exposed a plain-text rejection. The endpoint now
   returns a generic JSON error and the test passes. Clippy passed with
   warnings denied.
+
+## 2026-12-25 | Live duel chat on Android and web
+
+- 85 web and 114 Android branch frontend tests passed against their
+  respective web builds. The Android bundle passed seven offline checks.
+  Gradle ran 37 tests without failures. Android branch Rust tests passed
+  for six challenge scenarios and both chat test cases.
+- All six browser scenarios passed against the deployed build in an
+  isolated database. Two players exchanged a greeting, typed and quick
+  replies, muted and unmuted the room, saw an unread indicator and
+  replied after the scores were final. The third session was denied.
+- The actual APK's JavaScript, exercised through a simulated Capacitor
+  bridge, exchanged messages with a second browser against the isolated
+  Rust server. This test covered the class-specific subject menu and chat
+  in the lobby, quiz and results. The browser guest finished with 120
+  points and the APK host with 60. Both saw the final rankings and the
+  post-duel reply. Reopening the leaderboard with the code also passed.
+- The live server rejected an anonymous chat read. A separate pair of
+  test sockets exchanged progress and finish events. No live quiz scores
+  or real student accounts were used for chat testing.
+- Downloaded both public release assets without authentication and
+  compared them byte for byte. The Android 11 emulator installed the
+  APK and the on-device file matched its release SHA-256.
+- Native chat acceptance is open. The software-emulated Android 11
+  system lost its network stack twice during boot. The package manager
+  listed the correct launcher, but the Android user remained locked
+  and System UI stopped responding. The emulator did not reach a
+  running KwizBox screen. Retest on a phone or stable emulator.

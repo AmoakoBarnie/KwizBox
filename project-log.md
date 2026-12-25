@@ -449,3 +449,10 @@ Added a two-player conversation to the room, quiz and results, including
 free typing, quick replies, unread indications and a mute control. The
 owner selected the typed option. Tested access with separate host,
 guest and third-player sessions against a temporary database.
+
+## 25 December 2026 · Live duel chat released
+
+Published the web update and Android test build with temporary duel
+chat, quick replies, mute and the current class-specific subject menu.
+The production backend remains on a single Fly machine. See the
+[release record](docs/06-deployment/RELEASE_2026-12-25_DUEL_CHAT.md).

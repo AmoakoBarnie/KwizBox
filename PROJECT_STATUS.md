@@ -1,5 +1,11 @@
 # PROJECT_STATUS.md
 
+## 2026-12-25 | Live duel chat released
+
+The live site and [Android test APK](https://github.com/AmoakoBarnie/KwizBox/releases/tag/android-test-2026.12.25-chat)
+include private chat for the host and first player to join. See the
+[release record](docs/06-deployment/RELEASE_2026-12-25_DUEL_CHAT.md).
+
 ## 2026-12-24 | Live duel chat
 
 The Rust service and web UI support [two-player chat](docs/07-project-history/decisions/ADR-012-duel-chat.md)
