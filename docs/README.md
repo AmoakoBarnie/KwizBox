@@ -7,6 +7,7 @@ Start with the [project overview](../README.md) or [run a local quiz](06-deploym
 | I want to… | Read |
 | --- | --- |
 | Understand the four modes | [Player guide](APP_DOCUMENTATION.md) · [Practice selection and feedback](04-development/ADAPTIVE_PRACTICE.md) |
+| Build learner rewards safely | [Reward system roadmap](04-development/REWARD_SYSTEM_ROADMAP.md) |
 | Make a first change | [Getting started](00-getting-started.md) · [Contributing](../CONTRIBUTING.md) · [Operating rules](../AGENTS.md) |
 | Trace a request | [Modules](04-development/MODULE_DOCUMENTATION.md) · [Architecture](02-architecture/SYSTEM_ARCHITECTURE.md) · [Technology stack](02-architecture/TECHNOLOGY_STACK.md) · [API](02-architecture/API_DOCUMENTATION.md) |
 | Understand learner data | [SQLite schema](02-architecture/DATABASE_SCHEMA.md) · [Security](02-architecture/SECURITY_ARCHITECTURE.md) · [Duel chat](07-project-history/decisions/ADR-012-duel-chat.md) |

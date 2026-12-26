@@ -22,6 +22,9 @@ pub struct Config {
     pub request_timeout_secs: u64,
     pub max_body_bytes: usize,
     pub enforce_foreign_keys: bool,
+    /// Stage gate for the learner rewards upgrade. Rewards are disabled by
+    /// default and must remain inert until their stage is explicitly enabled.
+    pub rewards_enabled: bool,
     pub access_token_ttl_secs: i64,
     pub admin_token_ttl_secs: i64,
     pub frontend_dist: String,
@@ -36,6 +39,14 @@ pub enum ConfigError {
     InvalidPort(String),
     #[error("ALLOWED_ORIGINS contains an invalid header value: {0:?}")]
     InvalidOrigin(String),
+}
+
+fn env_flag_value(value: Option<&str>) -> bool {
+    matches!(value.unwrap_or("false"), "1" | "true" | "yes" | "on")
+}
+
+fn env_flag(name: &str) -> bool {
+    env_flag_value(std::env::var(name).ok().as_deref())
 }
 
 impl Config {
@@ -85,12 +96,8 @@ impl Config {
             .ok()
             .and_then(|value| value.parse().ok())
             .unwrap_or(2 * 1024 * 1024);
-        let enforce_foreign_keys = matches!(
-            std::env::var("ENABLE_FOREIGN_KEYS")
-                .as_deref()
-                .unwrap_or("false"),
-            "1" | "true" | "yes" | "on"
-        );
+        let enforce_foreign_keys = env_flag("ENABLE_FOREIGN_KEYS");
+        let rewards_enabled = env_flag("KWIZBOX_REWARDS_ENABLED");
         let access_token_ttl_secs = std::env::var("ACCESS_TOKEN_EXPIRE_MINUTES")
             .ok()
             .and_then(|value| value.parse::<i64>().ok())
@@ -115,10 +122,28 @@ impl Config {
             request_timeout_secs,
             max_body_bytes,
             enforce_foreign_keys,
+            rewards_enabled,
             access_token_ttl_secs,
             admin_token_ttl_secs,
             frontend_dist,
             static_questions,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::env_flag_value;
+
+    #[test]
+    fn env_flags_default_off_and_accept_existing_truthy_spellings() {
+        assert!(!env_flag_value(None));
+        assert!(!env_flag_value(Some("")));
+        assert!(!env_flag_value(Some("false")));
+        assert!(!env_flag_value(Some("0")));
+        assert!(env_flag_value(Some("1")));
+        assert!(env_flag_value(Some("true")));
+        assert!(env_flag_value(Some("yes")));
+        assert!(env_flag_value(Some("on")));
     }
 }

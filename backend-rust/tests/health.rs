@@ -13,6 +13,7 @@ fn config_for(database_url: &str) -> Config {
         request_timeout_secs: 2,
         max_body_bytes: 1024,
         enforce_foreign_keys: false,
+        rewards_enabled: false,
         access_token_ttl_secs: 60 * 60 * 24 * 30,
         admin_token_ttl_secs: 60 * 60 * 2,
         frontend_dist: "frontend/dist".to_string(),

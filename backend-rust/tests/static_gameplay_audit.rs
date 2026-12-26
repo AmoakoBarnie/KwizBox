@@ -31,6 +31,7 @@ async fn fixture() -> (Router, tempfile::TempDir) {
         request_timeout_secs: 5,
         max_body_bytes: 4096,
         enforce_foreign_keys: true,
+        rewards_enabled: false,
         access_token_ttl_secs: 3600,
         admin_token_ttl_secs: 600,
         frontend_dist: dist.to_string_lossy().to_string(),
