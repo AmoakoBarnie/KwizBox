@@ -406,9 +406,10 @@ async fn guest(
 }
 
 async fn me(State(state): State<AppState>, auth: crate::auth::AuthUser) -> Json<PublicUser> {
-    let progress = progress::build_progress(&state.pool, auth.user.id, state.config.rewards_enabled)
-        .await
-        .ok();
+    let progress =
+        progress::build_progress(&state.pool, auth.user.id, state.config.rewards_enabled)
+            .await
+            .ok();
     Json(public_user_with_progress(&auth.user, progress))
 }
 
@@ -423,13 +424,9 @@ async fn update_avatar(
         && body.accessory.is_none()
         && body.gender.is_none()
     {
-        let progress = progress::build_progress(
-            &state.pool,
-            user.id,
-            state.config.rewards_enabled,
-        )
-        .await
-        .ok();
+        let progress = progress::build_progress(&state.pool, user.id, state.config.rewards_enabled)
+            .await
+            .ok();
         return Ok(Json(public_user_with_progress(user, progress)));
     }
 

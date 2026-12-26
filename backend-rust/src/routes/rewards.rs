@@ -35,21 +35,17 @@ async fn wallet(
     .bind(auth.user.id)
     .fetch_all(&mut *connection)
     .await?;
-    body["recent_transactions"] = json!(
-        recent
-            .iter()
-            .map(
-                |(kind, amount, question_id, period_key, created_at)| {
-                    json!({
-                        "kind": kind,
-                        "amount": amount,
-                        "question_id": question_id,
-                        "period_key": period_key,
-                        "created_at": created_at,
-                    })
-                },
-            )
-            .collect::<Vec<_>>()
-    );
+    body["recent_transactions"] = json!(recent
+        .iter()
+        .map(|(kind, amount, question_id, period_key, created_at)| {
+            json!({
+                "kind": kind,
+                "amount": amount,
+                "question_id": question_id,
+                "period_key": period_key,
+                "created_at": created_at,
+            })
+        },)
+        .collect::<Vec<_>>());
     Ok(JsonExt(body))
 }

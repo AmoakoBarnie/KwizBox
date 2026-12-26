@@ -1407,12 +1407,9 @@ async fn progress(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
 ) -> Result<JsonExt<Value>, AppError> {
-    let value = crate::progress::build_progress(
-        &state.pool,
-        auth.user.id,
-        state.config.rewards_enabled,
-    )
-    .await?;
+    let value =
+        crate::progress::build_progress(&state.pool, auth.user.id, state.config.rewards_enabled)
+            .await?;
     Ok(JsonExt(value))
 }
 

@@ -77,11 +77,10 @@ async fn existing_legacy_database_gets_additive_attempt_table_without_data_rewri
         .await
         .expect("reward transaction table");
     assert_eq!(transactions, 0);
-    let distinct_correct: i64 =
-        sqlx::query_scalar("SELECT COUNT(*) FROM user_question_correct")
-            .fetch_one(&pool)
-            .await
-            .expect("distinct-correct table");
+    let distinct_correct: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_question_correct")
+        .fetch_one(&pool)
+        .await
+        .expect("distinct-correct table");
     assert_eq!(distinct_correct, 0);
 }
 

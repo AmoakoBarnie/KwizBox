@@ -57,7 +57,8 @@ async fn play(
         .map(|question| question["id"].as_i64().expect("question id"))
         .collect();
     assert_eq!(
-        question_ids.len() as i64, count,
+        question_ids.len() as i64,
+        count,
         "pack did not issue the requested count: {pack}"
     );
     let answers: Vec<Value> = question_ids
@@ -173,7 +174,13 @@ async fn enabled_first_correct_awards_once_per_question_per_day() {
     let (status, _, wallet) = env.get("/rewards/wallet", Some(&token)).await;
     assert_eq!(status, 200, "{wallet}");
     assert_eq!(wallet["balance"], 2, "{wallet}");
-    assert_eq!(wallet["recent_transactions"].as_array().expect("recent").len(), 2);
+    assert_eq!(
+        wallet["recent_transactions"]
+            .as_array()
+            .expect("recent")
+            .len(),
+        2
+    );
 }
 
 #[tokio::test]
@@ -246,24 +253,21 @@ async fn enabled_daily_cap_stops_at_ten_coins() {
     let mut answered: Vec<i64> = Vec::new();
     let mut expected_balance = 0i64;
     for round in 0..3 {
-        let (request, body) = play(
-            &env,
-            Some(&token),
-            "RewardProbe",
-            4,
-            &answered,
-            true,
-        )
-        .await;
+        let (request, body) = play(&env, Some(&token), "RewardProbe", 4, &answered, true).await;
         answered.extend(request_question_ids(&request));
         let want = if round < 2 { 4 } else { 2 };
         assert_eq!(
-            body["rewards"]["coins_earned"].as_i64().expect("coins_earned"),
+            body["rewards"]["coins_earned"]
+                .as_i64()
+                .expect("coins_earned"),
             want,
             "round {round}: {body}"
         );
         expected_balance += want;
-        assert_eq!(body["rewards"]["balance"].as_i64().expect("balance"), expected_balance);
+        assert_eq!(
+            body["rewards"]["balance"].as_i64().expect("balance"),
+            expected_balance
+        );
     }
 
     assert_eq!(answered.len(), 12);
@@ -303,15 +307,7 @@ async fn enabled_yesterday_credit_does_not_block_today() {
     .await
     .expect("seed yesterday transaction");
 
-    let (_, body) = play(
-        &env,
-        Some(&token),
-        "ParityProbe",
-        1,
-        &[5, 6, 7, 9],
-        true,
-    )
-    .await;
+    let (_, body) = play(&env, Some(&token), "ParityProbe", 1, &[5, 6, 7, 9], true).await;
     assert_eq!(body["rewards"]["coins_earned"], 1, "{body}");
     assert_eq!(body["rewards"]["balance"], 2, "{body}");
     assert_eq!(txn_count(&env).await, 2);
