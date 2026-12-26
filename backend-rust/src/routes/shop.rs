@@ -7,7 +7,11 @@
 //! the routes answer 404, and guest accounts (which cannot earn coins)
 //! are rejected: the shop is an account feature.
 
-use axum::{extract::State, routing::{get, post}, Json as JsonExt, Router};
+use axum::{
+    extract::State,
+    routing::{get, post},
+    Json as JsonExt, Router,
+};
 use serde::Deserialize;
 use serde_json::{json, Value};
 
@@ -69,13 +73,9 @@ async fn purchase(
 ) -> Result<JsonExt<Value>, AppError> {
     let user_id = shop_user_id(&state, &auth)?;
     let mut tx = state.pool.begin().await?;
-    let outcome = crate::shop::purchase_theme(
-        &mut tx,
-        user_id,
-        &body.theme_id,
-        &body.idempotency_key,
-    )
-    .await?;
+    let outcome =
+        crate::shop::purchase_theme(&mut tx, user_id, &body.theme_id, &body.idempotency_key)
+            .await?;
     tx.commit().await?;
     let (status, balance) = match outcome {
         PurchaseOutcome::Purchased { balance } => ("purchased", balance),

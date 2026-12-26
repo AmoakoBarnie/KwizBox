@@ -90,12 +90,11 @@ pub async fn equipped_theme_id(
     connection: &mut SqliteConnection,
     user_id: i64,
 ) -> Result<String, AppError> {
-    let stored: Option<String> = sqlx::query_scalar(
-        "SELECT theme_id FROM user_theme_selection WHERE user_id = ?1",
-    )
-    .bind(user_id)
-    .fetch_optional(&mut *connection)
-    .await?;
+    let stored: Option<String> =
+        sqlx::query_scalar("SELECT theme_id FROM user_theme_selection WHERE user_id = ?1")
+            .bind(user_id)
+            .fetch_optional(&mut *connection)
+            .await?;
     Ok(match stored {
         Some(theme_id) if theme_price(&theme_id).is_some() => theme_id,
         _ => DEFAULT_THEME_ID.to_string(),
@@ -104,10 +103,7 @@ pub async fn equipped_theme_id(
 
 /// Full shop state for one learner: catalogue with ownership flags, the
 /// equipped theme and the current KwizCoins balance.
-pub async fn shop_json(
-    connection: &mut SqliteConnection,
-    user_id: i64,
-) -> Result<Value, AppError> {
+pub async fn shop_json(connection: &mut SqliteConnection, user_id: i64) -> Result<Value, AppError> {
     let owned: Vec<String> = owned_theme_ids(connection, user_id).await?;
     let equipped = equipped_theme_id(connection, user_id).await?;
     let balance = wallet_balance(connection, user_id).await?;
@@ -147,9 +143,8 @@ pub async fn purchase_theme(
     theme_id: &str,
     idempotency_key: &str,
 ) -> Result<PurchaseOutcome, AppError> {
-    let price = theme_price(theme_id).ok_or_else(|| {
-        AppError::BadRequestDetail(format!("Unknown theme: {theme_id}"))
-    })?;
+    let price = theme_price(theme_id)
+        .ok_or_else(|| AppError::BadRequestDetail(format!("Unknown theme: {theme_id}")))?;
     if !valid_idempotency_key(idempotency_key) {
         return Err(AppError::BadRequestDetail(
             "Invalid idempotency key".to_string(),
@@ -216,9 +211,8 @@ pub async fn equip_theme(
     user_id: i64,
     theme_id: &str,
 ) -> Result<String, AppError> {
-    let price = theme_price(theme_id).ok_or_else(|| {
-        AppError::BadRequestDetail(format!("Unknown theme: {theme_id}"))
-    })?;
+    let price = theme_price(theme_id)
+        .ok_or_else(|| AppError::BadRequestDetail(format!("Unknown theme: {theme_id}")))?;
     let owned = owned_theme_ids(connection, user_id)
         .await?
         .iter()
@@ -269,7 +263,9 @@ mod tests {
 
     #[test]
     fn idempotency_key_validation() {
-        assert!(valid_idempotency_key("550e8400-e29b-41d4-a716-446655440000"));
+        assert!(valid_idempotency_key(
+            "550e8400-e29b-41d4-a716-446655440000"
+        ));
         assert!(valid_idempotency_key("purchase_0001"));
         assert!(!valid_idempotency_key("short"));
         assert!(!valid_idempotency_key("has space in it!!"));
