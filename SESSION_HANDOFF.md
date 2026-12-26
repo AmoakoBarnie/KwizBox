@@ -1,5 +1,11 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-26 | Documentation and release checks
+
+Start with the [documentation index](docs/README.md) and [local results](docs/05-testing/TEST_RESULTS.md). Build the web app before running the Node tests. The temporary B6 English demo is isolated from production.
+
+For release work, match the tested source to the Fly image, check installed rows and Daily eligibility, and verify the rotation setting against the [deployment guide](docs/06-deployment/DEPLOYMENT_GUIDE.md#content-and-scheduling). Preserve the earlier B6 installation and backup checks below.
+
 ## 2026-12-25 | Adaptive practice
 
 The current selector runs before Free Play issues the frozen pack. It needs no migration. Review the tests for due times, exclusions, player isolation and optional retries when changing the rules. Verify the Android build and current Fly image separately from merge status.
@@ -904,4 +910,4 @@ Stephen selected fix and vet first. See docs/05-testing/PRACTICE_TOPICS_20261224
 
 ## 26 December 2026 · Proposed SHS question expansion
 
-Keep 2026-12-26-shs-three-pools-reviewed unpublished until explicitly approved. Recheck main, pending IDs and the UTC date. See docs/05-testing/QUESTION_BANK_REVIEW.md for staging and timing. Do not reset a running Daily rotation.
+PR #90 contains 2026-12-26-shs-three-pools-reviewed. Obtain separate approval before merging or deploying. Recheck main, pending IDs and the UTC date. See docs/05-testing/QUESTION_BANK_REVIEW.md for staging and timing. Do not reset a running Daily rotation.

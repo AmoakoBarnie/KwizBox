@@ -1,10 +1,6 @@
-# API_DOCUMENTATION.md
+# Rust API reference
 
-> Part of `docs/02-architecture/`. Updated 2026-12-13 from the Rust source for
-> the gameplay repair. This is an implementation reference for the candidate
-> revision, not evidence that it has been deployed or passed remote CI. The
-> earlier 55-route inventory and FastAPI `/docs` instructions were historical
-> Python observations.
+See the [router](../../backend-rust/src/app.rs) for mounts and the [web client](../../frontend/src/api.js) for request construction. Verify a deployed image separately.
 
 ## Base URL and conventions
 
@@ -47,6 +43,7 @@ and [the attempt schema](DATABASE_SCHEMA.md#quiz_attempts).
 | `topic`, `sub_topic` | Optional filters |
 | `count` | Integer 1–20; default 12; a smaller eligible bank may return fewer |
 | `exclude_ids` | Optional array, honored for free play and ignored for daily packs |
+| `practice_catalogue` | Optional boolean, default false. Selects practice labels outside Daily. The web client enables this for Free Play and offline packs. |
 | `daily` | Boolean, default false; deterministic selection for the UTC date and eligible pool |
 
 The response remains a JSON **array of public question objects**. It does not
@@ -72,6 +69,12 @@ session and attempt are created in one transaction. Anonymous issuance creates
 an attempt without a user or quiz-session row. Daily selection ignores browser
 exclusions; a changed eligible question bank or selection can still change the
 pack.
+
+### Selection rules
+
+Free Play requests `GET /curriculum/topics?practice_catalogue=true`. With a user session and practice mode enabled, [adaptive selection](../04-development/ADAPTIVE_PRACTICE.md) uses up to 32 completed non-Daily attempts in scope. Offline downloads use unseen-first selection. Recall prompts run locally and never submit a second answer.
+
+Daily uses the original topic labels and ignores personal history. In reviewed mode the server applies [row eligibility dates](../../backend-rust/src/routes/reviewed_daily_start_dates.json) and [named pool launches](../../backend-rust/src/routes/reviewed_daily_named_launches.json) before [UTC rotation](../../backend-rust/README.md#selecting-questions). A row can be available for practice before Daily.
 
 ### `POST /quiz/check`
 
@@ -180,6 +183,7 @@ scheduling and the retry guarantee after any future purge are unspecified.
 | `POST /quiz/challenge/create` | Create a 12-question friend challenge | User |
 | `GET /quiz/challenge/{code}/questions` | Retrieve shared questions; an authenticated request also joins | Optional user |
 | `POST /quiz/challenge/{code}/submit` | Finalize the complete challenge answer set | User |
+| `GET/POST /quiz/challenge/{code}/chat` | Read messages or send `{"text":"Ready?"}` | Host or first other participant with a valid session |
 | `GET /quiz/challenge/{code}/compare` | Challenge leaderboard and rank information | Optional user |
 
 Normal quiz routes are also mounted under `/api/quiz`. Friend challenge routes
@@ -213,14 +217,16 @@ This route does not offer the normal-attempt stored-response retry contract:
 repeat completion is rejected with 409, or 410 when the challenge itself is
 closed.
 
-**Remaining limitation:** friend challenges store question IDs, not immutable
-question/key snapshots. Their checks and final grading use the current bank.
-An answer-key or difficulty edit during an open challenge can change grading.
-The normal-attempt snapshot repair does not address that separate case.
+In reviewed mode, question retrieval and submission check the [stored pack digest](DATABASE_SCHEMA.md#challenge_question_versions). A missing or changed version returns HTTP 410. Create a new challenge. Outside reviewed mode, the version check is skipped.
+
 Challenge scores are stored in completed `quiz_sessions`; this route does not
 add the normal quiz's lifetime, mastery or period credits.
 
 Source: [challenge routes](../../backend-rust/src/routes/challenge.rs).
+
+### Duel chat
+
+Chat uses authenticated HTTP requests. The host can post before anyone joins. The first other participant can be a guest. The socket signals updates without transmitting message text. The server holds up to 30 messages per room in memory for up to 30 minutes. Access ends at expiry or five minutes after completion, whichever comes first. See [chat implementation](../../backend-rust/src/routes/duel_chat.rs) and [ADR-012](../07-project-history/decisions/ADR-012-duel-chat.md).
 
 ### Live duel relay
 
@@ -329,7 +335,7 @@ The Rust backend uses SQLite. Relevant settings include `DATABASE_URL`, required
 `JWT_SECRET`, `PORT`, `ALLOWED_ORIGINS`, `REQUEST_TIMEOUT_SECS`, `MAX_BODY_BYTES`,
 `ENABLE_FOREIGN_KEYS`, `FRONTEND_DIST`, `STATIC_QUESTIONS_DIR`,
 `ACCESS_TOKEN_EXPIRE_MINUTES` and `ADMIN_TOKEN_EXPIRE_MINUTES`.
-The prepared BUG-055 correction defaults the user token lifetime to 43,200
+The Rust configuration defaults the user token lifetime to 43,200
 minutes (30 days), converting minutes to seconds once; the admin default is
 120 minutes. See [config.rs](../../backend-rust/src/config.rs). This describes
 source defaults, not an inspected production environment value.

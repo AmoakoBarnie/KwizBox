@@ -27,7 +27,7 @@ Follow the nine phases in `AGENTS.md` §6: requirement analysis, investigation, 
 
 ## Testing expectations
 
-- Any change to `backend/src/` or `frontend/src/` must be accompanied by running the relevant tests. `docs/05-testing/TEST_STRATEGY.md` holds the inventory.
+- Any change to `backend-rust/src/`, `backend/src/` or `frontend/src/` must be accompanied by running the relevant tests. `docs/05-testing/TEST_STRATEGY.md` holds the inventory. Follow the [local checks](docs/06-deployment/ENVIRONMENT_SETUP.md#tests), building the frontend before its Node tests.
 - Record the actual commands and results in `docs/05-testing/TEST_RESULTS.md`.
 - New features need at least one automated check that would fail without them.
 

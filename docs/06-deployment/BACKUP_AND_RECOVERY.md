@@ -7,17 +7,17 @@
 
 | Asset | Location | Why |
 |---|---|---|
-| Live production data | `/data/trivia.db` on Fly volume `kwizbox_data` (app `kwizbox-gh`) | Users, sessions, progress, audit logs, and 7,890 questions. Volume snapshots are the first line of recovery. |
+| Live production data | `/data/trivia.db` on Fly volume `kwizbox_data` (app `kwizbox-gh`) | Users, sessions, progress, audit logs, and the stored question bank. Volume snapshots are the first line of recovery. |
 | Question bank and live dev data | `backend/trivia.db` (gitignored) | Hand-crafted over months. Not in GitHub. |
 | Git history | local repo plus `github.com/AmoakoBarnie/KwizBox` | The only remote copy of the project. |
 | Secrets | `backend/.env`, `frontend/.env`, Fly and GitHub secret stores | Cannot be recovered if lost. They must be rotated. |
 | Android signing keystore | to be created in M3, not yet on disk | Losing it permanently breaks Play Store updates. |
 | 3D mascot source library | `models/` (tracked in git, safe) | Regenerable only with great effort. |
 
-## Current backup state (2026-11-14)
+## Historical backup state (2026-11-14)
 
 - Production volume: Fly scheduled snapshots are enabled for `kwizbox_data` with 5 retained. Create a manual snapshot before any risky operation: `flyctl volumes snapshots create <volume-id> --app kwizbox-gh`.
-- Production logical copy: there is no automated off-platform export yet. Follow the sftp procedure below before destructive work and record the md5.
+- Production logical copy: there is no automated off-platform export yet. Use the current Rust procedure below for new backups.
 - Remote: GitHub has all pushed history after the post-purge rewrite on 2026-11-10. See SECURITY_ARCHITECTURE.md. Gitignored files are not in GitHub.
 - Frozen snapshot: `~/Desktop/KwizBoz Andriod`, a complete pre-relocation copy including `trivia.db`, `.env` files, venv, and node_modules. Treat it as a one-time safety net, because it will age. It also contains the pre-purge Git history with the DB backups, so keep it private and never republish it.
 - Pre-purge history bundle, which contains the sensitive files by design, so keep it off the repo and never upload it: `/media/stephen/FILES/KwizBox-pre-purge-20261110.bundle`. It is 85 MB with md5 `7f9f31d5e242430fe10f0f6479f553cd` and holds the complete pre-rewrite history of all branches from 2026-11-10. The companion info file is `KwizBox-prepurge-info-20261110.txt`, with pre-purge SHAs, purge scope, and the exposed-secret record for the GitHub Support request.
@@ -26,33 +26,11 @@
 
 ### A. Before any migration, seed, or destructive script (mandatory)
 
-Local dev DB:
+Follow the [Rust backup and restore runbook](RUST_CUTOVER_RUNBOOK.md) for Fly. The current image includes `/app/kwizbox-db-maintenance`. Do not assume Python is installed in that image.
 
-```bash
-cd backend
-cp trivia.db "trivia.db.bak_$(date +%Y%m%d_%H%M%S)"
-md5sum trivia.db "trivia.db.bak_$(date +%Y%m%d_%H%M%S)"   # record both hashes
-```
+For local work, confirm the database path exists and points to the intended file. Use the helper's `backup` command with a new destination outside the checkout. Copying only a live SQLite file can miss committed writes in its WAL.
 
-Production volume (Fly app `kwizbox-gh`):
-
-```bash
-flyctl volumes snapshots create <volume-id> --app kwizbox-gh
-flyctl ssh console --app kwizbox-gh
-# inside the Machine:
-python3 - <<'PY'
-import sqlite3
-src = sqlite3.connect('/data/trivia.db')
-dst = sqlite3.connect('/data/trivia-backup.db')
-src.backup(dst)
-dst.close(); src.close()
-PY
-exit
-flyctl ssh sftp get /data/trivia-backup.db ./trivia-backup.db --app kwizbox-gh
-md5sum ./trivia-backup.db
-```
-
-The backup must exist and its md5 must be recorded in TEST_RESULTS before the risky command runs.
+For both environments, record SHA-256, keep the original snapshot private, restore to a separate file and check integrity, foreign keys, schema and row counts. Rehearse on a disposable copy so opening it in WAL mode cannot modify the authoritative backup.
 
 ### B. Git bundle (whole-repo single-file backup, good for offline drives)
 
@@ -75,7 +53,7 @@ Everything tracked is then safe off-machine. That is why pushing the outstanding
 
 | Scenario | Recovery |
 |---|---|
-| Production `trivia.db` corrupted or deleted | Restore the latest Fly volume snapshot or the md5-verified sftp copy. If the file is missing, the entrypoint will re-seed questions and admin, but all user data is lost. |
+| Production `trivia.db` corrupted or deleted | Stop writes, preserve the current volume and verify a separate restore. Obtain owner approval for the recovery point and potential loss of newer writes before replacement. Rust initializes an empty schema without seeding questions or administrators. |
 | Local `trivia.db` corrupted or deleted | Restore the latest `trivia.db.bak_*`, or the frozen snapshot's copy. Verify the question count. |
 | Repo lost | `git clone git@github.com:AmoakoBarnie/KwizBox.git`, then copy `trivia.db` and the `.env` files back and rebuild venv and node_modules. |
 | JWT secret lost | Rotate by setting a new `JWT_SECRET`. All tokens invalidate, so users log in again. Document it in CHANGELOG. |

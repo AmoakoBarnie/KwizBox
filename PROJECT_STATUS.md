@@ -1,5 +1,11 @@
 # PROJECT_STATUS.md
 
+## 2026-12-26 | Source and release status
+
+At `a4f6d86`, main includes adaptive Free Play and scheduled Daily rotation. The [reviewed catalogue](docs/02-architecture/DATABASE_SCHEMA.md#reviewed-content) contains 2,826 questions, including the B6 English batch. The [setup guide](docs/06-deployment/ENVIRONMENT_SETUP.md#local-demo) now exercises that batch on a temporary database.
+
+Production installation, the running image, rotation start date and Android build require separate verification. The documentation update made no runtime or data changes.
+
 ## 2026-12-25 | Adaptive practice
 
 Free Play uses recent graded answers to choose related examples and spaced reviews. Offline and online practice now offer explanations and optional recall. See [selection rules](docs/04-development/ADAPTIVE_PRACTICE.md).
@@ -869,4 +875,4 @@ Prepared correction to merged PR73 before deployment: original Daily selectors r
 
 ## 26 December 2026 · Proposed SHS question expansion
 
-Candidate only. Reviewed rows would increase from 2,826 to 2,862 across the same 73 class and subject pools. SHS 3 Computing would have 24, SHS 1 Agricultural Science 26 and SHS 1 Geography 27. Pending approval, Rust CI and live preflight.
+Candidate only. Reviewed rows would increase from 2,826 to 2,862 across the same 73 class and subject pools. SHS 3 Computing would have 24, SHS 1 Agricultural Science 26 and SHS 1 Geography 27. PR #90 is open for review. Merge approval and live preflight remain pending.

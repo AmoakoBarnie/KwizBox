@@ -1,14 +1,15 @@
-# KwizBox Rust backend: Phase 1 infrastructure and Phase 3 auth
+# KwizBox Rust backend
 
-Phase 1 delivers the Rust process skeleton: configuration, SQLite access, structured logging, HTTP hardening, health and readiness probes, graceful shutdown, and tests. The Phase 3 auth slice is implemented and parity-tested. The quiz engine is intentionally not implemented yet. The Python backend stays the live implementation until a feature passes parity testing.
+Axum serves the React build, account and admin endpoints, quiz attempts, leaderboards, curriculum, challenges and the duel WebSocket. SQLx connects to SQLite. The FastAPI implementation in `../backend/` supports compatibility checks.
 
 ## Quick start
 
+For a playable example, follow the [temporary English demo](../docs/06-deployment/ENVIRONMENT_SETUP.md#local-demo). For an empty service, run from the repository root in a fresh shell.
+
 ```bash
 cd backend-rust
-cp .env.example .env
-# Set a long random JWT_SECRET before starting.
-cargo run
+export JWT_SECRET="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+DATABASE_URL="sqlite://$(mktemp -d)/empty.db" cargo run --locked --bin kwizbox-backend
 ```
 
 Default: `0.0.0.0:8001` (`PORT` overrides it; Fly sets `PORT=8080`).
@@ -29,41 +30,43 @@ curl -s localhost:8001/ready
 | --- | --- | --- |
 | `JWT_SECRET` | required | Shared signing secret; no default is accepted |
 | `PORT` | `8001` | TCP bind port |
-| `DATABASE_URL` | `sqlite:///./trivia.db` | Existing SQLite database |
+| `DATABASE_URL` | `sqlite:///./trivia.db` | SQLite file, created if missing |
 | `ALLOWED_ORIGINS` | Python allow-list | Comma-separated CORS origins |
 | `REQUEST_TIMEOUT_SECS` | `15` | Total request timeout |
 | `MAX_BODY_BYTES` | `2097152` | Request body limit |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `43200` (30 days) | User token lifetime |
 | `ADMIN_TOKEN_EXPIRE_MINUTES` | `120` (2h) | Admin token lifetime |
-| `ENABLE_FOREIGN_KEYS` | `false` (code default); local `.env` true after cleanup | Phase 2 gate; refuses startup while orphan FK rows remain |
+| `ENABLE_FOREIGN_KEYS` | `false` | Fly enables this. Startup then refuses foreign-key violations. |
+| `FRONTEND_DIST` | `./frontend/dist` | Use `../frontend/dist` from this crate. |
+| `STATIC_QUESTIONS_DIR` | `./static/questions` | Use `../backend/static/questions` from this crate. |
+| `KWIZBOX_REVIEWED_ONLY` | unset | Any value enables reviewed mode, including `0`. The Fly app name `kwizbox-gh` also enables it. |
+| `KWIZBOX_DAILY_ROTATION_START` | unset | Optional UTC start date in `YYYY-MM-DD` format. Use only with reviewed mode. |
+
+## Selecting questions
+
+Each reviewed connection loads the embedded catalogue and [filters it against active database rows](src/learner_questions.sql). [Practice topics](src/practice_questions.sql) come from the reviewed curriculum. [Adaptive Free Play](src/routes/quiz/practice.rs) runs before the server freezes an attempt. Offline packs include answer keys for local grading.
+
+Daily requests use [shared UTC selection](src/routes/quiz/rotation.rs). With no start date or before that date, the original selector runs. On and after the start, the rotation spreads eligible questions across successive days. With a stable pool of at least 24 questions and a count of 12, adjacent rotation days have disjoint packs. Smaller pools can repeat questions. A configured start outside reviewed mode makes Daily selection unavailable. An invalid date fails Daily selection.
+
+See [API contracts](../docs/02-architecture/API_DOCUMENTATION.md) for retries, challenge version checks and chat.
 
 ## Database schema and maintenance
 
-Fresh databases come from `migrations/0001_initial_sqlite_schema.sql` (13 tables). Existing databases are baseline-verified (required tables and critical columns) and are never re-migrated. Build the maintenance binary with:
+Fresh databases run [all migrations](migrations). Existing databases undergo baseline validation before additive migrations 0002 and 0003. The [schema reference](../docs/02-architecture/DATABASE_SCHEMA.md) explains attempt snapshots and challenge versions.
+
+Run from this crate with a disposable database URL set in your shell. Check the path first. These commands can open or create a database.
 
 ```bash
-cargo build --bin kwizbox-db-maintenance
+cargo build --locked --bin kwizbox-db-maintenance
+tool=./target/debug/kwizbox-db-maintenance
+"$tool" audit "${DATABASE_URL:?set a local database URL}"
+"$tool" verify "$DATABASE_URL"
+"$tool" clean "$DATABASE_URL"  # dry run
 ```
 
-Commands:
+For backups, restore rehearsals and controlled maintenance, follow the [Rust runbook](../docs/06-deployment/RUST_CUTOVER_RUNBOOK.md). The [CLI source](src/bin/db_maintenance.rs) specifies backup requirements and collision checks.
 
-```bash
-kwizbox-db-maintenance init "$DATABASE_URL"          # new/empty database only
-kwizbox-db-maintenance audit "$DATABASE_URL"
-kwizbox-db-maintenance clean "$DATABASE_URL"          # dry run
-kwizbox-db-maintenance backup "$DATABASE_URL" backup.db
-kwizbox-db-maintenance restore <backup> <destination>
-kwizbox-db-maintenance clean "$DATABASE_URL" --apply --backup backup.db
-kwizbox-db-maintenance verify "$DATABASE_URL"
-```
-
-`init` is for a new or empty file; against a populated database it reports the schema as existing. Cleanup is deliberately narrow: it may NULL nullable admin, settings, school, and quiz-challenge references and delete orphan challenges with no sessions or quizzes plus orphan leaderboard periods. Any non-null user, question, or challenge child relationship blocks the whole apply. Every apply runs in one transaction, requires a verified backup, and re-checks `PRAGMA foreign_key_check` and `PRAGMA integrity_check` after commit.
-
-`ENABLE_FOREIGN_KEYS=true` is the local rollout setting. The cleaned authoritative database verifies 0 and the app starts with enforcement on. The pre-clean backup restores with 2,099 and refuses to start, proving the rollback point. Production still requires a verified backup and rollback rehearsal, plus 0 violations, before flipping the switch.
-
-Restore: `restore <backup> <destination>` verifies the backup and copies it to a non-existing destination. Rehearsal: the pre-clean backup restores with 2,099; cleaning that restored copy produces a database identical to the cleaned original across all 13 tables (counts and row hashes); the post-clean backup restores with 0. A forced mid-transaction failure rolls back and leaves the orphan unchanged.
-
-## Authentication (Phase 3 slice)
+## Authentication
 
 - HS256 JWT: user tokens carry `sub` (user id), `guest`, `jti`, `ver`, and `exp` (30-day default). Admin tokens carry `sub` (admin id), `admin: true`, `jti`, `ver`, and `exp` (2-hour default). `jti` is the token id and `ver` the account epoch used for revocation.
 - bcrypt cost 12. The Rust verifier accepts Python-generated hashes, tested with a Python-produced hash.
@@ -81,29 +84,24 @@ Restore: `restore <backup> <destination>` verifies the backup and copies it to a
 - User and admin tokens carry a `jti` (token id) and `ver` (account epoch). `/auth/logout` and `/admin/logout` revoke the current jti (admin logout writes an `admin.logout` audit row). `PUT /auth/me/password` bumps the user epoch. `POST /admin/admins/{id}/status` bumps the admin epoch. A password change or status change invalidates every existing token for that account; old tokens return 401 `"Token has been revoked"`.
 - Epochs and revocations live in `system_settings` under `auth.epoch.*` and `auth.rev.*` (internal, non-secret). The Python `/admin/settings` GET lists those keys. Filter them in the admin UI if the noise matters. Tokens issued before this slice have no `ver` or `jti` and stay valid at epoch 0 until the first bump.
 
-## Hardening in this phase
+## Request handling
 
 - CORS allow-list with credentials, matching the Python configuration.
 - Global request timeout and request body size limit.
 - Security headers: CSP, HSTS, nosniff, frame denial, referrer policy, permissions policy, COOP, and COEP.
 - Structured `tracing` logs with an `RUST_LOG` or env filter.
 - Graceful shutdown on SIGINT and SIGTERM; in-flight requests are allowed to finish.
-- SQLite WAL and a 5-second busy timeout. The local `.env` runs with foreign-key enforcement enabled after the cleanup. The pre-cleanup `backend/trivia.db` had 2,099 orphan violations. They were cleaned on 2026-12-10 with the backup at `backend/backups/trivia-20261210-pre-fk-cleanup.db`, and `verify` now reports 0. With enforcement on, the process refuses to start while any violation remains (verified: the pre-clean backup exits with 2,099), so flip it only after a clean verify and staging smoke.
+- SQLite WAL and a five-second busy timeout.
 
 ## Tests and quality gates
 
+Run from `backend-rust/` with the checked-in toolchain and lockfile.
+
 ```bash
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-cargo build --release
-cargo audit
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked --all-targets
+cargo test --locked --lib simulate_daily_rotation -- --ignored
 ```
 
-`tests/health.rs` covers the `/health` contract, `/ready`, JSON 404s, and CORS preflight. `tests/schema.rs` covers fresh and existing schemas, missing tables, and FK enforcement. `tests/maintenance.rs` covers backup, safe cleanup, blocked orphan challenges, idempotence, restore, and transaction rollback. `tests/auth.rs` covers register, login, guest, and admin login, token scoping, inactive-admin rejection, avatar and password flows, admin CRUD and status and audits, deletion cascade, bcrypt parity, invalid and expired tokens, and register validation. 28 tests pass: 24 integration tests, 2 CLI backup-guard tests, and 2 unit tests.
-
-## Deliberately not in Phase 1
-
-The authentication core is implemented in the Phase 3 slice: JWT issuance, bcrypt verification, extractors, register, login, guest, admin login, profile, avatar and password updates, admin CRUD, and deletion. Rate limits, server-side revocation, quiz scoring, challenges, WebSockets, OpenAPI, static file hosting, and the PostgreSQL compatibility path remain later phases. See `docs/04-development/RUST_MIGRATION_INVESTIGATION.md` and `docs/04-development/RUST_MIGRATION_TRACKER.md` for the phase plan and acceptance criteria.
-
-This scaffold is not a production replacement by itself. Rollback stays on the Python backend until Rust passes the full parity suite.
+The last command runs the optional 30-day catalogue comparison separately. See [test sources](tests), [CI](../.github/workflows/ci.yml) and [recorded checks](../docs/05-testing/TEST_RESULTS.md).

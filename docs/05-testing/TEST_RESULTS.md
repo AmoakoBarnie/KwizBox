@@ -1,5 +1,13 @@
 # TEST_RESULTS.md
 
+## 2026-12-26 | Local documentation checks against a4f6d86
+
+- Built both Rust binaries with `cargo build --locked --bins`. A temporary database initialized with no foreign-key violations. The B6 English dry run planned 12 inserts and the local apply inserted 12. On port 18761, health and readiness returned success, Duel listed B6 English and a practice request returned 12 questions.
+- `cargo fmt --all -- --check` and `cargo clippy --locked --offline --all-targets -- -D warnings` passed. `cargo test --locked --offline --all-targets --no-fail-fast` passed 191 tests with one ignored. The optional `cargo test --locked --lib simulate_daily_rotation -- --ignored` passed separately.
+- The initial offline npm install lacked cached dependencies. After `npm ci --no-audit --no-fund`, running tests before building failed on missing `dist/sw.js`. `npm run build` succeeded with a large-chunk warning. Then `node --test tests/*.test.js` passed 85/85.
+- From `frontend/`, `node tests/run-gameplay-browser.mjs` passed 11 audit and 10 UI cases. `node tests/e2e-rust-gameplay.mjs` passed 6/6 and `node tests/e2e-offline-start.mjs` passed 9/9.
+- Reproduced 2,826 unique reviewed IDs across 73 class–subject pools. Checked relative Markdown links and anchors in the edited files. These local checks did not inspect Fly, run an Android build or establish hosted CI status.
+
 ## 2026-12-25 | Adaptive Free Play and recall
 
 - Rust `cargo test --locked --offline --all-targets --no-fail-fast` passed 185 tests. Coverage includes due boundaries, topic and level matching, cross-player isolation, exclusions, Daily stability and single credit. Clippy passed with warnings denied.
@@ -1891,4 +1899,4 @@ Local Python discovery: 48 passed; Node tests: 85 passed; frontend production bu
 
 ## 26 December 2026 · Proposed SHS question expansion
 
-On the local file subset from a4f6d861, `python3 -m unittest discover -s scripts/tests -v` passed 50 tests before and 54 after. `python3 scripts/build_reviewed_topics.py --check` passed. SQLite checks use the migrations and additive seed against synthetic records. The separate Python model covered 480 Daily packs. Cargo was unavailable, so the native Rust test and ignored simulation remain unrun. No live verification.
+On the local file subset from a4f6d861, `python3 -m unittest discover -s scripts/tests -v` passed 50 tests before and 54 after. `python3 scripts/build_reviewed_topics.py --check` passed. SQLite checks use the migrations and additive seed against synthetic records. The separate Python model covered 480 Daily packs. On PR #90 at 81897663, [GitHub CI](https://github.com/AmoakoBarnie/KwizBox/actions/runs/51953954024) passed all 11 jobs. Rust reported 192 tests passed, including the new SHS rotation regression. The optional 30-day Rust simulation remained ignored. No live verification.
