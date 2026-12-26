@@ -388,11 +388,7 @@ async fn deleted_questions_still_grade_and_pay_with_rewards_enabled() {
                 qb.push(table);
                 qb.push(" WHERE question_id = ");
                 qb.push_bind(deleted);
-                let n: i64 = qb
-                    .build_query_scalar()
-                    .fetch_one(&env.pool)
-                    .await
-                    .unwrap();
+                let n: i64 = qb.build_query_scalar().fetch_one(&env.pool).await.unwrap();
                 assert_eq!(
                     n, 0,
                     "{table} must not reference deleted question {deleted} (FK on={foreign_keys})"
