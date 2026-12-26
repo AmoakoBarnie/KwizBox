@@ -396,7 +396,7 @@ async fn reward_data_is_isolated_per_account() {
     seed_coins(&env, user_a, 200, "seed-iso-a").await;
     seed_coins(&env, user_b, 100, "seed-iso-b").await;
 
-    let (status, body) = env
+    let (status, _, body) = env
         .call(
             "POST",
             "/shop/purchase",
@@ -425,7 +425,7 @@ async fn reward_data_is_isolated_per_account() {
 
     // Idempotency keys are user-scoped: B spends the same key string on
     // B's own purchase without colliding with A's ledger entry.
-    let (status, body) = env
+    let (status, _, body) = env
         .call(
             "POST",
             "/shop/purchase",
@@ -446,6 +446,21 @@ async fn reward_data_is_isolated_per_account() {
     let rewards_a = progress_rewards(&env, &token_a).await;
     assert_eq!(rewards_a["balance"], 160);
     assert_eq!(rewards_a["themes"]["equipped_theme"], "classic");
+}
+
+/// Count one learner's rows in a reward table (test helper; table names
+/// come only from the literal lists in the deletion test).
+async fn count_for_user(env: &Env, table: &'static str, user_id: i64) -> i64 {
+    let mut builder: sqlx::QueryBuilder<sqlx::Sqlite> =
+        sqlx::QueryBuilder::new("SELECT COUNT(*) FROM ");
+    builder.push(table);
+    builder.push(" WHERE user_id = ?");
+    builder
+        .build_query_scalar()
+        .bind(user_id)
+        .fetch_one(&env.pool)
+        .await
+        .expect("count user rows")
 }
 
 #[tokio::test]
@@ -469,7 +484,7 @@ async fn deletion_removes_reward_rows_without_foreign_keys() {
     .await
     .expect("seed missed question");
 
-    let (status, body) = env
+    let (status, _, body) = env
         .call(
             "POST",
             "/shop/purchase",
@@ -478,7 +493,7 @@ async fn deletion_removes_reward_rows_without_foreign_keys() {
         )
         .await;
     assert_eq!(status.as_u16(), 200, "purchase before deletion: {body}");
-    let (status, body) = env
+    let (status, _, body) = env
         .call(
             "POST",
             "/shop/equip",
@@ -498,12 +513,7 @@ async fn deletion_removes_reward_rows_without_foreign_keys() {
         "user_question_missed",
         "user_question_correct",
     ] {
-        let rows: i64 =
-            sqlx::query_scalar(&format!("SELECT COUNT(*) FROM {table} WHERE user_id = ?1"))
-                .bind(user_id)
-                .fetch_one(&env.pool)
-                .await
-                .unwrap_or_else(|_| panic!("count {table}"));
+        let rows = count_for_user(&env, table, user_id).await;
         assert!(rows > 0, "{table} must hold a row before deletion");
     }
 
@@ -532,12 +542,7 @@ async fn deletion_removes_reward_rows_without_foreign_keys() {
         "user_question_missed",
         "user_question_correct",
     ] {
-        let remaining: i64 =
-            sqlx::query_scalar(&format!("SELECT COUNT(*) FROM {table} WHERE user_id = ?1"))
-                .bind(user_id)
-                .fetch_one(&env.pool)
-                .await
-                .unwrap_or_else(|_| panic!("count {table}"));
+        let remaining = count_for_user(&env, table, user_id).await;
         assert_eq!(remaining, 0, "{table} rows must not survive deletion");
     }
 }
