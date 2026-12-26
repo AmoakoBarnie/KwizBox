@@ -441,3 +441,7 @@ Stephen requested questions that help learners learn as they play. Added immedia
 ## 2026-12-26 | Documentation refresh
 
 Updated onboarding, player instructions, architecture and release guidance against main at `a4f6d86`. Verified a local B6 English pack with temporary data. See [test results](docs/05-testing/TEST_RESULTS.md). No deployment, production database access or application changes.
+
+## 26 December 2026 · Proposed SHS question expansion
+
+Prepared 36 original questions for review across three small SHS pools. Kept the 84-question candidate and PR #66 out of this batch. Published PR #90 for CI and review. Merge, deployment and live installation remain on hold.
