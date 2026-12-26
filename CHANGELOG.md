@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-26 | Documentation
+
+Updated the player guide, Rust setup, API, database and release notes for the four play modes. Added a disposable English demo and a reproducible question count.
+
 ## 2026-12-25 | Adaptive practice
 
 - Free Play selects related examples and scheduled reviews from completed rounds.

@@ -437,3 +437,7 @@ Prepared 12 independently reviewed questions to fill the empty B6 English practi
 ## 2026-12-25 | Learning through questions
 
 Stephen requested questions that help learners learn as they play. Added immediate explanations, spaced unscored recall and Free Play question selection using existing completed attempts. Kept the signed attempt, scoring and competitive flows intact. The earlier four-mode web menu was checked on Fly and both assets for the Android version 3 test release were verified by public download.
+
+## 2026-12-26 | Documentation refresh
+
+Updated onboarding, player instructions, architecture and release guidance against main at `a4f6d86`. Verified a local B6 English pack with temporary data. See [test results](docs/05-testing/TEST_RESULTS.md). No deployment, production database access or application changes.

@@ -1,8 +1,8 @@
 # Rust release and rollback runbook
 
-> **Current release v12** shipped the 3D walk on December 14. See the
+> **Historical release v12** shipped the 3D walk on December 14. See the
 > [release record](RELEASE_2026-12-14_3D_WALK.md) for the exact production
-> and previous images, volume snapshot and checks. V11 is its rollback target.
+> and previous images, volume snapshot and checks. V11 was its rollback target.
 
 > **Previous release v11, deployed and verified on December 13.** All 11
 > exact-source CI jobs, the real backup/restore gate, unchanged 14-table/54-object
@@ -11,7 +11,9 @@
 > [v10 record](RELEASE_CHECKPOINT_2026-12-13.md) and December 11 sections below
 > remain historical evidence; use the currently observed image for rollback.
 
-## Current release procedure — 2026-12-13
+## Release procedure
+
+Use the [content and scheduling checklist](DEPLOYMENT_GUIDE.md#content-and-scheduling) for reviewed batches and Daily rotation. Prior image names and CI runs below are historical examples. Record fresh evidence for the target revision.
 
 1. Confirm the authenticated Fly account can access **`kwizbox-gh`**. Record
    `flyctl status --app kwizbox-gh --json`,
@@ -19,8 +21,7 @@
    `flyctl volumes list --app kwizbox-gh --json` privately. Match the existing
    single Machine and `kwizbox_data` volume mounted at `/data`. Do not substitute
    another similarly named app or create a fresh volume.
-2. Use the tested source (v11 artifact source `291453e0`, all 11 jobs passed in
-   run `49111491652`) and the exact
+2. Use the exact source that passed the required CI checks and the
    **`backend-rust/Dockerfile`** selected by **`fly-rust.toml`**. The default
    `fly.toml` selects the historical Python backend and is incompatible with
    the new frontend's normal-attempt contract. Capture the currently deployed
@@ -52,9 +53,10 @@
    fresh authoritative file with `mode=ro` can therefore fail. Allow WAL setup
    only on the verification copy and confirm the authoritative hash is unchanged.
 5. Rehearse restoration locally into a new file and verify integrity, foreign
-   keys, the complete schema and every original row. The current helper supports
-   valid legacy 13-table backups: `verify_schema` validates attempts only when
-   present. Startup's `ensure_schema` separately installs/requires attempts.
+   keys, the complete schema and every original row. Compare the source schema with the
+   [migration list](../02-architecture/DATABASE_SCHEMA.md). Current Rust startup
+   verifies the legacy tables and adds the attempt and challenge version tables
+   if missing. Account for those additions in the post-start comparison.
    Preserve the authoritative backup; the helper's restore opens its source
    with WAL configuration, so exercise it on a separate copy or use Python's
    SQLite backup API with the original opened read-only. A synthetic rehearsal
