@@ -866,3 +866,7 @@ The combined catalogue has 2,814 items across 72 populated class and subject pai
 
 ## 24 December 2026 · Daily compatibility correction
 Prepared correction to merged PR73 before deployment: original Daily selectors retained, opt-in practice taxonomy, corrected PE and Core Maths placement, 37 additions gated until Dec 26 UTC. Existing 2,777 live; corrected build, protected CI and live verification remain pending.
+
+## 26 December 2026 · Proposed SHS question expansion
+
+Candidate only. Reviewed rows would increase from 2,826 to 2,862 across the same 73 class and subject pools. SHS 3 Computing would have 24, SHS 1 Agricultural Science 26 and SHS 1 Geography 27. Pending approval, Rust CI and live preflight.

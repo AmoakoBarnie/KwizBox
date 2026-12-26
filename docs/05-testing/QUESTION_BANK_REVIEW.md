@@ -726,3 +726,11 @@ Two previously fact-checked SHS2 holds qualified: a theoretical pH calculation a
 ## 24 December 2026 · Reviewed practice topics
 
 All 24 new keys passed an independent solve and distractor review. No duplicates found in the screened corpus. The total is now 2,814 in the catalogue. The earlier indicator evidence does not cover every historical prompt. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
+
+## 26 December 2026 · Proposed SHS question expansion
+
+The proposed batch `2026-12-26-shs-three-pools-reviewed` uses IDs −1132601 through −1132636. See KWIZBOX_SHS_36_20261226.json for each key, assessment, standard, indicator, physical PDF page, references and payload digest. The numbers in the scenarios are teaching examples. Seven new practice paths supplement nine existing paths. Prior IDs keep their payloads and classifications.
+
+Before any rollout, obtain explicit approval. Compare main and other pending changes again, including their IDs, topic paths and count assertions. Run the Python suite, the Rust suite and the ignored Daily simulation. Confirm reviewed-only mode and the same existing rotation setting on all replicas. Use the operator maintenance check on the live database. Expect exactly 36 planned inserts and zero collisions. Validate a fresh backup and use only the batch-specific transactional installer. Check 36 active matches in both learner and practice views, including four Hard per target batch.
+
+Daily eligibility is provisionally 27 December 2026 at 00:00 UTC, the date used by the existing Rust simulation. No named exception applies. Stage and verify every instance before that boundary. If time is insufficient, move all 36 dates, evidence and release tests to a later future UTC boundary and rerun the comparisons before release. Keep historical gates and the running rotation epoch fixed. Recheck possible one-day overlap when changing a pool mid-rotation. Practice can see installed rows before Daily. If checks fail before activation, hold the rollout. Preserve issued attempts, answer snapshots and scores. Never reseed, delete history or change an active Daily pool mid-day.

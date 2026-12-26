@@ -1,0 +1,555 @@
+{
+  "batch": "2026-12-26-shs-three-pools-reviewed",
+  "baseline": "a4f6d861c6bb553155a5d5ecfe6baaf210f47a05",
+  "daily_start_utc": 20261227,
+  "scope": "Editorial review of knowledge and reasoning within the listed indicators. Practical competencies need separate observation. Difficulty is estimated. No formal endorsement or field calibration.",
+  "digest_rule": "SHA-256 of each sorted-key UTF-8 JSON object with compact separators and unescaped Unicode.",
+  "references": {
+    "49": "https://code.visualstudio.com/Docs/languages/html",
+    "46": "https://www.cs.princeton.edu/courses/archive/fall14/cos126/lectures/20-Circuits.pdf#page=15",
+    "2": "https://ubuntu.com/os/docs/latest/tutorial/install-ubuntu/install-ubuntu-desktop/",
+    "37": "https://www.ibm.com/think/topics/network-topology",
+    "5": "https://developers.google.com/machine-learning/clustering/overview",
+    "23": "https://www.secs.oakland.edu/~llamocca/Courses/ECE2700/Notes%20-%20Unit%204.pdf#page=14",
+    "4": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+    "1": "https://csrc.nist.gov/glossary/term/audit_trail/",
+    "3": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247786.pdf#page=225",
+    "7": "https://www.redbooks.ibm.com/redbooks/pdfs/sg247744.pdf#page=55",
+    "6": "https://www.postgresql.org/files/documentation/pdf/14/postgresql-14-A4.pdf#page=514",
+    "51": "https://www.ibm.com/support/pages/description-spu-or-disk-double-duty-mode",
+    "24": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/raising-layer-chicks-and-pullets",
+    "9": "https://blog-fruit-vegetable-ipm.extension.umn.edu/2020/05/maintaining-healthy-transplants-through.html",
+    "45": "https://extension.usu.edu/cwel/research/simple-sprinkler-performance-testing-for-blanding-utah",
+    "40": "https://extension.psu.edu/produce-packing-guidelines",
+    "28": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/crop-and-field-planning-tools-for-vegetable-farmers",
+    "42": "https://mytexas.ag.tamu.edu/publications/making-a-brooder-for-newly-hatched-chicks/",
+    "13": "https://www.un.org/climatesecuritymechanism/en/climate-dictionary",
+    "44": "https://www.uaf.edu/ces/publications/database/gardening/greenhouses-home-gardeners-alaska.php",
+    "11": "https://extension.umn.edu/agriculture/specialty-crops/commercial-fruit-production/postharvest-handling-of-fruit-and-vegetable-crops-in-minnesota",
+    "12": "https://www.fao.org/4/y4628e/y4628e06.htm",
+    "48": "https://dxg-engineering.unl.edu/downloads/files/Reducing-Outdoor-Water-Use-Lawn-Sprinkler-Irrigation-Assessment.pdf#page=15",
+    "50": "https://www.census.gov/content/dam/Census/library/publications/2007/dec/1_introduction.pdf#page=5",
+    "21": "https://science.nasa.gov/resource/seeing-equinoxes-and-solstices-from-space/",
+    "20": "https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF#page=1",
+    "16": "https://archive.gps.gov/systems/gps/performance/accuracy/",
+    "32": "https://www.wvgs.wvnet.edu/www/geoeduc/Weathering_MassWasting/Weathering-MassWasting.pdf#page=15",
+    "14": "https://oceanservice.noaa.gov/facts/longitude.html",
+    "30": "https://oceanservice.noaa.gov/facts/latitude.html",
+    "43": "https://people.geog.ucsb.edu/~montello/pubs/scale2.pdf#page=2",
+    "15": "https://www.usgs.gov/news/how-synthetic-landsat-can-help-produce-better-maps",
+    "22": "https://www.usgs.gov/media/videos/life-a-pixel-how-sunshine-becomes-satellite-data",
+    "19": "https://www.undrr.org/terminology/disaster",
+    "18": "https://www.nps.gov/subjects/erosion/weathering.htm",
+    "52": "https://pubs.usgs.gov/gip/acidrain/3.html",
+    "35": "https://www.usgs.gov/landsat-missions/landsat-global-archive-consolidation"
+  },
+  "items": [
+    {
+      "id": -1132601,
+      "skill": "Automatic HTML end tags",
+      "standard": "3.2.3.CS.1",
+      "indicator": "3.2.3.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=101",
+      "references": [
+        "49"
+      ],
+      "answer": "Automatic tag closing",
+      "difficulty": "Easy",
+      "assessment": "Recognise a web editor feature. The pending webpage controls and alternative text items concern the published interface.",
+      "sha256": "1ad798176fa8ab454214bc03428ad1705e728d213ed79f90f0a27efe6e6832fc"
+    },
+    {
+      "id": -1132602,
+      "skill": "A run signal with two fault flags",
+      "standard": "3.1.1.CS.1",
+      "indicator": "3.1.1.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=79",
+      "references": [
+        "46"
+      ],
+      "answer": "NOT (F OR G)",
+      "difficulty": "Medium",
+      "assessment": "Translate a negative requirement and check single-fault cases. Pending −1132573 asks for a counterexample to a precedence error.",
+      "sha256": "d1dfba7b4192eb99331cecf10b140ccdc51bb63a58af85dde79cd889dda7f979"
+    },
+    {
+      "id": -1132603,
+      "skill": "Starting the installed system",
+      "standard": "3.1.2.CS.1",
+      "indicator": "3.1.2.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=85",
+      "references": [
+        "2"
+      ],
+      "answer": "Restart and select the internal drive from the boot menu",
+      "difficulty": "Medium",
+      "assessment": "Diagnose a repeated installer from boot priority. Pending −1132576 tests memory and disk requirements.",
+      "sha256": "b71a9edf36b37fccf62abf128f157173e4f62706adb1cf6619cf002dadd6a004"
+    },
+    {
+      "id": -1132604,
+      "skill": "A redundant path after two failures",
+      "standard": "3.1.3.CS.1",
+      "indicator": "3.1.3.LI.3",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=89",
+      "references": [
+        "37"
+      ],
+      "answer": "Only AC works",
+      "difficulty": "Hard",
+      "assessment": "Check both node failures and whether a second path survives. This tests redundancy under combined failures, not counting mesh links.",
+      "sha256": "63171a09944140d708d447c5641759cb5cf2a0177d3688940ddeec5b61b23fa2"
+    },
+    {
+      "id": -1132605,
+      "skill": "Learning groups without labels",
+      "standard": "3.2.2.CS.1",
+      "indicator": "3.2.2.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=97",
+      "references": [
+        "5"
+      ],
+      "answer": "Clustering",
+      "difficulty": "Easy",
+      "assessment": "Identify a learning task from unlabelled data. Archive 35533076 asks which field includes machine learning.",
+      "sha256": "e92158f779039819f286782a78eb563925ddd264a7bfa5483f16a302c77586ac"
+    },
+    {
+      "id": -1132606,
+      "skill": "Unsigned carry out",
+      "standard": "3.1.1.CS.1",
+      "indicator": "3.1.1.LI.3",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=80",
+      "references": [
+        "23"
+      ],
+      "answer": "0011 and 1",
+      "difficulty": "Medium",
+      "assessment": "Apply fixed-width addition and separate the carry. Pending −1132550 uses a bitwise operation and reviewed −1100322 compares shifts with rotation.",
+      "sha256": "a24796d417ae0652f6514764657892c67836fca999d30b39a9998aea5bd8b800"
+    },
+    {
+      "id": -1132607,
+      "skill": "When accuracy hides missed events",
+      "standard": "3.2.2.CS.1",
+      "indicator": "3.2.2.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=98",
+      "references": [
+        "4"
+      ],
+      "answer": "The rule is more accurate but finds fewer late parcels",
+      "difficulty": "Hard",
+      "assessment": "Reconstruct both kinds of error and compare accuracy with detection. Pending items −1132582 and −1132568 ask about error costs and thresholds by class.",
+      "sha256": "73ebd1d340895010ac8af4b9fbfa15c3eebb03d31890c1d721a663b44ab0db75"
+    },
+    {
+      "id": -1132608,
+      "skill": "Reconstructing account activity",
+      "standard": "3.2.3.CS.1",
+      "indicator": "3.2.3.LI.3",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=103",
+      "references": [
+        "1"
+      ],
+      "answer": "An audit trail",
+      "difficulty": "Easy",
+      "assessment": "Distinguish recorded actions from permissions. Other safety items focus on prevention or access.",
+      "sha256": "debf38c42e3e9b6770cf8dc05e6f27b8dd1cf9126819906ef5ff5394840f59e7"
+    },
+    {
+      "id": -1132609,
+      "skill": "Interference in a workshop",
+      "standard": "3.1.3.CS.1",
+      "indicator": "3.1.3.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=88",
+      "references": [
+        "3"
+      ],
+      "answer": "Optical fibre",
+      "difficulty": "Medium",
+      "assessment": "Relate a physical constraint to a transmission medium. Existing network items focus on topology and capacity.",
+      "sha256": "94ad9e8e411a510c08aa9159c213ba47ac72f170f839b704a7df1655e0dc3609"
+    },
+    {
+      "id": -1132610,
+      "skill": "Recovering from cumulative backups",
+      "standard": "3.1.2.CS.1",
+      "indicator": "3.1.2.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=84",
+      "references": [
+        "7"
+      ],
+      "answer": "Sunday’s full copy and Wednesday’s backup",
+      "difficulty": "Hard",
+      "assessment": "Infer the backup dependency and account for unchanged files and a missing day. Generic reasons for backups do not solve this restoration problem.",
+      "sha256": "3149201508c205f2684b045bed58b0a5c4ce2d558bdd319fa4d84ab668116641"
+    },
+    {
+      "id": -1132611,
+      "skill": "Competing checkout requests",
+      "standard": "3.2.3.CS.1",
+      "indicator": "3.2.3.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=102",
+      "references": [
+        "6"
+      ],
+      "answer": "Check and reserve stock in one indivisible step before confirmation",
+      "difficulty": "Medium",
+      "assessment": "Apply a stock reservation rule to competing orders. Cart grouping, delivery thresholds and checkout review are separate skills.",
+      "sha256": "d4271e03b9acf4dc41638004c71a6896a12c143b4a096a2466c207877297d74c"
+    },
+    {
+      "id": -1132612,
+      "skill": "Storage that survives one lost drive",
+      "standard": "3.2.1.CS.1",
+      "indicator": "3.2.1.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=93",
+      "references": [
+        "51"
+      ],
+      "answer": "Increase one drive to 12 GB",
+      "difficulty": "Hard",
+      "assessment": "Combine whole-file packing with independent failure protection. The pending free-space calculation has one drive and no loss condition.",
+      "sha256": "742bf11f4901f6e6e7282cf9d90a1e6891d04515db5ed55d796b8a9c993319da"
+    },
+    {
+      "id": -1132613,
+      "skill": "Stock for table eggs",
+      "standard": "1.2.2.CS.1",
+      "indicator": "1.2.2.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=39",
+      "references": [
+        "24"
+      ],
+      "answer": "A commercial layer",
+      "difficulty": "Easy",
+      "assessment": "Match a production type to the intended product. This is distinct from choosing a buyer for a crop.",
+      "sha256": "1776445e6a7d65ab3e6c98297eacd7193be2806eeb70dc6d5ac616e34479af26"
+    },
+    {
+      "id": -1132614,
+      "skill": "Preparing sheltered seedlings",
+      "standard": "1.2.1.CS.1",
+      "indicator": "1.2.1.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=37",
+      "references": [
+        "9"
+      ],
+      "answer": "Increase their outdoor exposure gradually over several days",
+      "difficulty": "Medium",
+      "assessment": "Choose a nursery preparation strategy. Archived transplant timing concerns the hour of planting, not acclimatisation beforehand.",
+      "sha256": "115a6e920c379a4618f57b5cf901787eff54f97a490c00c077cb7c132901aa1e"
+    },
+    {
+      "id": -1132615,
+      "skill": "Comparing saleable output per hen",
+      "standard": "1.2.2.CS.1",
+      "indicator": "1.2.2.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=39",
+      "references": [
+        "24"
+      ],
+      "answer": "P by 0.1 egg per hen",
+      "difficulty": "Hard",
+      "assessment": "Correct for quality losses and different flock sizes. Earlier records questions ask what to record, not how to compare saleable output.",
+      "sha256": "a43c4f503b1290d195f7cb038f96d108244df95d4be70f1ff3b6e005f8ef72c3"
+    },
+    {
+      "id": -1132616,
+      "skill": "Interpreting sprinkler catch cans",
+      "standard": "1.1.3.CS.1",
+      "indicator": "1.1.3.LI.3",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=33",
+      "references": [
+        "45"
+      ],
+      "answer": "The average meets the target but coverage is uneven",
+      "difficulty": "Medium",
+      "assessment": "Interpret a spatial distribution as well as its mean. The reviewed drip item asks which irrigation system to choose.",
+      "sha256": "e41f166021260ba0ded0bf01d10668b81200a576d23a3d16c214a049c9de3b99"
+    },
+    {
+      "id": -1132617,
+      "skill": "Sorting garden eggs for sale",
+      "standard": "1.2.1.CS.1",
+      "indicator": "1.2.1.LI.3",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=37",
+      "references": [
+        "40"
+      ],
+      "answer": "Grading",
+      "difficulty": "Easy",
+      "assessment": "Identify a market preparation step. This differs from avoiding bruises in transit.",
+      "sha256": "de7352672d3222418062fbd5abbf5fb5a3f7b7d42b54636ddbf29cb9165df8e4"
+    },
+    {
+      "id": -1132618,
+      "skill": "Planning three harvests",
+      "standard": "1.2.1.CS.1",
+      "indicator": "1.2.1.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=37",
+      "references": [
+        "28"
+      ],
+      "answer": "Slow in week 3, fast in weeks 4 and 6",
+      "difficulty": "Hard",
+      "assessment": "Work backwards from three delivery dates with two maturity periods and a sowing limit. No archived crop selection item requires scheduling.",
+      "sha256": "8d665c71eb8601896e6e3374ab809ead023be42a2c565afbc9857ca5829c9f5f"
+    },
+    {
+      "id": -1132619,
+      "skill": "Reading a flock’s heat response",
+      "standard": "1.2.2.CS.1",
+      "indicator": "1.2.2.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=39",
+      "references": [
+        "42"
+      ],
+      "answer": "Whether the chicks are too cold at floor level",
+      "difficulty": "Medium",
+      "assessment": "Infer the direction of a temperature problem from the flock pattern. General housing questions do not use chick distribution.",
+      "sha256": "f96eaba894f6efa42d6a7f24b4c228204c9c871e096ac0025f46d74dd47953fc"
+    },
+    {
+      "id": -1132620,
+      "skill": "Identifying an emissions reduction",
+      "standard": "1.4.3.CS.1",
+      "indicator": "1.4.3.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=52",
+      "references": [
+        "13"
+      ],
+      "answer": "Less carbon dioxide released by burning fuel on the farm",
+      "difficulty": "Medium",
+      "assessment": "Separate avoided emissions from coping with weather. The existing water-access item assesses adaptation.",
+      "sha256": "d85ab2b4a1209f864ea595eff3556a49d8044d44a1291fa8479c5bd0a661525b"
+    },
+    {
+      "id": -1132621,
+      "skill": "Comparing greenhouse cooling systems",
+      "standard": "1.1.2.CS.1",
+      "indicator": "1.1.2.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=29",
+      "references": [
+        "44"
+      ],
+      "answer": "Roof vents and fan, 31°C and 32°C, 0.5 kW for 6 h",
+      "difficulty": "Hard",
+      "assessment": "Evaluate a protected-cropping technology against peak exposure and a resource ceiling. These are trial criteria, not universal crop limits.",
+      "sha256": "662c31be4e1700e5fc322b404a37a67546274ca4f25a3ccf4c5003058677cc23"
+    },
+    {
+      "id": -1132622,
+      "skill": "Removing field heat",
+      "standard": "1.2.1.CS.1",
+      "indicator": "1.2.1.LI.3",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=37",
+      "references": [
+        "11"
+      ],
+      "answer": "Move the lettuce into shade and cool it promptly",
+      "difficulty": "Medium",
+      "assessment": "Apply a post-harvest temperature principle. The tomato transport question concerns physical damage.",
+      "sha256": "504b35dcb03390f7e054e63924b9b456c40fa4a0bee12fd6d0d6fb1b80f302df"
+    },
+    {
+      "id": -1132623,
+      "skill": "A selling channel within a time limit",
+      "standard": "1.2.2.CS.1",
+      "indicator": "1.2.2.LI.3",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=39",
+      "references": [
+        "12"
+      ],
+      "answer": "Shop collection fits the time limit despite the lower price",
+      "difficulty": "Medium",
+      "assessment": "Assess a marketing channel under a labour constraint. The existing retail item identifies an intermediary by name.",
+      "sha256": "78e5c1b93906b8fd5a31a9b0e84a271229fcd6724867d35b5ea6a02496703a94"
+    },
+    {
+      "id": -1132624,
+      "skill": "Scheduling irrigation without runoff",
+      "standard": "1.1.3.CS.1",
+      "indicator": "1.1.3.LI.3",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=33",
+      "references": [
+        "48"
+      ],
+      "answer": "Run 20 minutes, pause 15, run 10",
+      "difficulty": "Hard",
+      "assessment": "Derive run time, enforce an infiltration limit and minimise elapsed time. Water distribution across a bed is a separate decision.",
+      "sha256": "62dd8b209cb0f2d9c7d6726f6cb058fe3855c805633db1595cc9ccf5df66486a"
+    },
+    {
+      "id": -1132625,
+      "skill": "Identifying a shaded district map",
+      "standard": "1.2.1.CS.1",
+      "indicator": "1.2.1.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=45",
+      "references": [
+        "50"
+      ],
+      "answer": "Choropleth map",
+      "difficulty": "Easy",
+      "assessment": "Recognise how rates are represented across areas. Reviewed item 36944912 uses dot counts to obtain totals.",
+      "sha256": "b59c874d8b8021bb615f40d337b917f4abdaa1058823ae55fc2f892f88b8e850"
+    },
+    {
+      "id": -1132626,
+      "skill": "Day length at opposite latitudes",
+      "standard": "1.1.1.CS.3",
+      "indicator": "1.1.1.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=33",
+      "references": [
+        "21"
+      ],
+      "answer": "40°N, because the Northern Hemisphere tilts towards the Sun",
+      "difficulty": "Medium",
+      "assessment": "Apply axial tilt to opposite latitudes on a stated date. Day length differs from the basic cause of day and night.",
+      "sha256": "7b847b5764e01d425261409cdc963a33b0d01e7bf65ea2871198994cb6c5fcd5"
+    },
+    {
+      "id": -1132627,
+      "skill": "Local mean solar time across midnight",
+      "standard": "1.1.1.CS.4",
+      "indicator": "1.1.1.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=34",
+      "references": [
+        "20"
+      ],
+      "answer": "01:20 Tuesday",
+      "difficulty": "Hard",
+      "assessment": "Combine opposite longitudes, direction and the date change. Other clock questions do not assess mean solar time.",
+      "sha256": "5bb1f58b3eb9e76fb3ece6fb41e0c4b6f5a2be8630a1226c57c95b566e3c00c1"
+    },
+    {
+      "id": -1132628,
+      "skill": "Positioning beside tall buildings",
+      "standard": "1.2.2.CS.1",
+      "indicator": "1.2.2.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=49",
+      "references": [
+        "16"
+      ],
+      "answer": "Buildings can block or reflect satellite signals",
+      "difficulty": "Medium",
+      "assessment": "Diagnose a field measurement limitation. The map grid items use already supplied locations.",
+      "sha256": "930ae0189910cb8a4c11dd9b2687ba3b46b8f6c67bb75a676c88eede9765b4e2"
+    },
+    {
+      "id": -1132629,
+      "skill": "Fragmentation and exposed rock area",
+      "standard": "1.1.2.CS.1",
+      "indicator": "1.1.2.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=37",
+      "references": [
+        "32"
+      ],
+      "answer": "The pieces expose twice the area and react faster overall",
+      "difficulty": "Hard",
+      "assessment": "Calculate the total exposure of fragmented rock and infer the effect on reaction rate. Naming a weathering process alone is insufficient.",
+      "sha256": "8ae33ba22fe5c446ea236c0f4ded9d31c73af7e5597ab4eca3b9ca01d67d00c1"
+    },
+    {
+      "id": -1132630,
+      "skill": "Recording geographic coordinates",
+      "standard": "1.1.1.CS.4",
+      "indicator": "1.1.1.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=34",
+      "references": [
+        "14",
+        "30"
+      ],
+      "answer": "7°N, 2°W",
+      "difficulty": "Easy",
+      "assessment": "Recognise the coordinate convention. No local grid reference or memorised Ghanaian town location is needed.",
+      "sha256": "b0f1f68608ac9f6b599abedc514abfe3e3f0862365b71805fa60d344f3ef2709"
+    },
+    {
+      "id": -1132631,
+      "skill": "A resized map",
+      "standard": "1.2.1.CS.1",
+      "indicator": "1.2.1.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=45",
+      "references": [
+        "43"
+      ],
+      "answer": "Use the enlarged bar because it grew in the same proportion as the map",
+      "difficulty": "Medium",
+      "assessment": "Decide which representation survives resizing. Existing items convert a fixed statement scale or measure on an unchanged map.",
+      "sha256": "0960570a77f21a1cfec760493e58e20cb6885b35d0b88273bdbaabcc2a3a2044"
+    },
+    {
+      "id": -1132632,
+      "skill": "Forest loss under cloud cover",
+      "standard": "1.2.2.CS.1",
+      "indicator": "1.2.2.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=49",
+      "references": [
+        "15",
+        "22"
+      ],
+      "answer": "7.5 to 11.5 ha",
+      "difficulty": "Hard",
+      "assessment": "Bound the unknown classifications and convert both extremes to area. This asks how much loss can be inferred, not which tool collected the image.",
+      "sha256": "b13558d64bf9fdc3dd4245bf58c4c6f9b41c86bbc28495aabf4b1109ba8bdeba"
+    },
+    {
+      "id": -1132633,
+      "skill": "When flooding becomes a disaster",
+      "standard": "1.3.4.CS.1",
+      "indicator": "1.3.4.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=62",
+      "references": [
+        "19"
+      ],
+      "answer": "It seriously disrupts daily life in the town",
+      "difficulty": "Medium",
+      "assessment": "Apply the hazard and disaster distinction to two outcomes. The focus is disruption rather than a cause of flooding.",
+      "sha256": "691815a6b4f22d2a5f9dfd175dae3d50e70bf839a87ee04f72b06beb6427ff7b"
+    },
+    {
+      "id": -1132634,
+      "skill": "A return journey across the Equator",
+      "standard": "1.1.1.CS.4",
+      "indicator": "1.1.1.LI.2",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=34",
+      "references": [
+        "30"
+      ],
+      "answer": "4°N",
+      "difficulty": "Hard",
+      "assessment": "Convert two legs and track a signed position across the Equator. This uses meridional distance, not longitude and time.",
+      "sha256": "11517330c41c9d9df7663d6cdf971258f71a0c101f9ff618f4e142d75337182c"
+    },
+    {
+      "id": -1132635,
+      "skill": "Limestone in acidic rainwater",
+      "standard": "1.1.2.CS.1",
+      "indicator": "1.1.2.LI.3",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=37",
+      "references": [
+        "18",
+        "52"
+      ],
+      "answer": "Dissolution of calcite",
+      "difficulty": "Medium",
+      "assessment": "Use chemical evidence to identify a mechanism. This differs from estimating the rate effect of fragmentation.",
+      "sha256": "1f606f862e86c81b3ac06050f7a814232b2475f4371b4d7736e40291f6e03ed2"
+    },
+    {
+      "id": -1132636,
+      "skill": "Mapping urban growth over time",
+      "standard": "1.2.2.CS.1",
+      "indicator": "1.2.2.LI.1",
+      "curriculum": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=49",
+      "references": [
+        "35"
+      ],
+      "answer": "Comparable satellite images covering the city in both years",
+      "difficulty": "Medium",
+      "assessment": "Select spatial evidence with the right dates and coverage. The cloud question instead quantifies uncertainty in an existing dataset.",
+      "sha256": "b3099f1f27180657d6246dd12de21144e089558342213f16fae3f21e706de9a5"
+    }
+  ]
+}

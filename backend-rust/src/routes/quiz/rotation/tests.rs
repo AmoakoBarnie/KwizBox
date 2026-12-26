@@ -224,3 +224,47 @@ fn later_passes_are_reproducible_across_input_orders() {
     }
     assert!(sets.len() > ids.len().div_ceil(12));
 }
+
+#[test]
+fn shs_expansion_preserves_the_eve_and_shares_new_daily_windows() {
+    let groups = pools();
+    let batch = -1132636_i64..=-1132601;
+    for (class, subject, delta) in [
+        ("S3", "Computing", 12),
+        ("S1", "Agricultural Science", 12),
+        ("S1", "Geography", 12),
+        ("S3", "Mixed", 12),
+        ("S1", "Mixed", 24),
+    ] {
+        let pool = &groups[&(class.into(), subject.into())];
+        let mut body = request(class, subject, 12);
+        let prior: Vec<_> = pool.iter().copied().filter(|i| !batch.contains(i)).collect();
+        let eve = available(pool, &body, day(-1));
+        assert_eq!(eve, available(&prior, &body, day(-1)));
+        let today = available(pool, &body, START);
+        assert_eq!(today.len(), available(&prior, &body, START).len() + delta);
+        let mut reversed = today.clone();
+        reversed.reverse();
+        for epoch in [None, Some(START), Some(day(-2))] {
+            let mut last = select(&eve, &body, day(-1), epoch);
+            let mut seen = HashSet::new();
+            for d in 0..30 {
+                let pack = select(&today, &body, day(d), epoch);
+                assert_eq!(pack.len(), 12);
+                assert_eq!(pack.iter().collect::<HashSet<_>>().len(), 12);
+                assert!(pack.iter().all(|id| today.contains(id)));
+                body.exclude_ids = Some(pack.clone());
+                assert_eq!(pack, select(&reversed, &body, day(d), epoch));
+                body.exclude_ids = None;
+                if epoch.is_some() && (d > 0 || epoch == Some(START)) {
+                    assert!(pack.iter().all(|id| !last.contains(id)));
+                }
+                seen.extend(pack.iter().copied());
+                last = pack;
+            }
+            if epoch.is_some() && subject != "Mixed" {
+                assert_eq!(seen.len(), today.len());
+            }
+        }
+    }
+}

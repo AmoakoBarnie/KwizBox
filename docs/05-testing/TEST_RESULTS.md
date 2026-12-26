@@ -1888,3 +1888,7 @@ Local Python discovery: 48 passed; Node tests: 85 passed; frontend production bu
 - Check the four buttons in order on both Home and Play. Only Offline
   Practice should remain enabled in airplane mode. The quiz picker must
   have neither a second challenge selector nor a duel shortcut.
+
+## 26 December 2026 · Proposed SHS question expansion
+
+On the local file subset from a4f6d861, `python3 -m unittest discover -s scripts/tests -v` passed 50 tests before and 54 after. `python3 scripts/build_reviewed_topics.py --check` passed. SQLite checks use the migrations and additive seed against synthetic records. The separate Python model covered 480 Daily packs. Cargo was unavailable, so the native Rust test and ignored simulation remain unrun. No live verification.

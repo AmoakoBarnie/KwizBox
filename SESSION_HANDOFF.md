@@ -901,3 +901,7 @@ Base includes the duel leaderboard from #77. Keep duel data and the detailed man
 
 ## 24 December 2026 · Independent correction
 Stephen selected fix and vet first. See docs/05-testing/PRACTICE_TOPICS_20261224.md. All 37 keys and exact official indicators rechecked, one PE replaced, one math mapping corrected, two English wordings edited. Do not deploy stale date gate, verify absent rows, exact CI artifact and rollback. Existing old 2,777 payloads are unchanged.
+
+## 26 December 2026 · Proposed SHS question expansion
+
+Keep 2026-12-26-shs-three-pools-reviewed unpublished until explicitly approved. Recheck main, pending IDs and the UTC date. See docs/05-testing/QUESTION_BANK_REVIEW.md for staging and timing. Do not reset a running Daily rotation.

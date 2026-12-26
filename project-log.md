@@ -437,3 +437,7 @@ Prepared 12 independently reviewed questions to fill the empty B6 English practi
 ## 2026-12-25 | Learning through questions
 
 Stephen requested questions that help learners learn as they play. Added immediate explanations, spaced unscored recall and Free Play question selection using existing completed attempts. Kept the signed attempt, scoring and competitive flows intact. The earlier four-mode web menu was checked on Fly and both assets for the Android version 3 test release were verified by public download.
+
+## 26 December 2026 · Proposed SHS question expansion
+
+Prepared 36 original questions for review across three small SHS pools. Kept the 84-question candidate and PR #66 out of this batch. Awaiting explicit approval. No remote or production changes.

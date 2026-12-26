@@ -12,6 +12,7 @@ from pathlib import Path
 import unittest
 
 SRC = Path(__file__).resolve().parents[2] / "backend-rust" / "src"
+SHS_36 = "2026-12-26-shs-three-pools-reviewed"
 NEW_BATCHES = {"2026-12-23-five-pools-reviewed", "2026-12-23-b7-b4-b8-languages-reviewed", "2026-12-20-b5-english-french-review"}
 def load(p):
     return json.loads(p.read_text())
@@ -31,7 +32,8 @@ def projections(rows, dates, day):
 
 class DailyCatalogueCompatibility(unittest.TestCase):
     def test_predecessor_payload_and_ordered_daily_projections(self):
-        rows = [q for q in load(SRC / "reviewed_questions.json") if q.get("authored_batch") != "2026-12-25-b6-english-reviewed"]
+        rows = [q for q in load(SRC / "reviewed_questions.json")
+                if q.get("authored_batch") not in {"2026-12-25-b6-english-reviewed", SHS_36}]
         dates = load(SRC / "routes/reviewed_daily_start_dates.json")
         old = [q for q in rows if q.get("authored_batch") not in NEW_BATCHES]
         new = [q for q in rows if q.get("authored_batch") in NEW_BATCHES]
@@ -55,7 +57,7 @@ class DailyCatalogueCompatibility(unittest.TestCase):
         self.assertEqual(len(after[("B7", "Science", None, "The Human Body System", None)]), 7)
 
     def test_b6_english_rollout_preserves_previous_daily(self):
-        rows = load(SRC / "reviewed_questions.json")
+        rows = [q for q in load(SRC / "reviewed_questions.json") if q.get("authored_batch") != SHS_36]
         dates = load(SRC / "routes/reviewed_daily_start_dates.json")
         old = [q for q in rows if q.get("authored_batch") != "2026-12-25-b6-english-reviewed"]
         new = [q for q in rows if q.get("authored_batch") == "2026-12-25-b6-english-reviewed"]

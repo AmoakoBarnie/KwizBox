@@ -683,3 +683,7 @@ Practice now offers all topics and subtopics by default. Reviewed items are grou
 ### 2026-12-24 · Pending correction
 - Preserve original Daily competition filters and legacy clients; opt-in canonical topics for free and offline practice.
 - Replace off-skill Basic 6 PE, correct SHS1 Core Maths topic, clarify two Basic 8 English prompts.
+
+## 26 December 2026 · Proposed SHS question expansion
+
+Unreleased proposal adding 12 questions to each of SHS 3 Computing, SHS 1 Agricultural Science and SHS 1 Geography. Includes four Hard items in each subject.
