@@ -12,6 +12,7 @@ import Play from './pages/Play.jsx'
 import Quiz from './pages/Quiz.jsx'
 import Summary from './pages/Summary.jsx'
 import Leaderboard from './pages/Leaderboard.jsx'
+import Learning from './pages/Learning.jsx'
 import Profile from './pages/Profile.jsx'
 import Settings from './pages/Settings.jsx'
 import Admin from './pages/Admin.jsx'
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="/quiz" element={<Page><Quiz /></Page>} />
           <Route path="/summary" element={<Page><Summary /></Page>} />
           <Route path="/leaderboard" element={<Page><Leaderboard /></Page>} />
+          <Route path="/learning" element={<Page><Learning /></Page>} />
           <Route path="/profile" element={<Page><Profile /></Page>} />
           <Route path="/settings" element={<Page><Settings /></Page>} />
           <Route path="/admin" element={<Page><Admin /></Page>} />

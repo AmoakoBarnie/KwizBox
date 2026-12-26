@@ -1,0 +1,218 @@
+//! Private learning history on both HTTP prefixes, using disposable quiz records.
+#[path = "common/parity_harness.rs"]
+mod parity_harness;
+
+use parity_harness::Env;
+use serde_json::{json, Value};
+
+const LEARNING: &str = "/quiz/learning?class_level=B9";
+
+async fn learning(env: &Env, token: &str) -> Value {
+    let (status, headers, body) = env.get(LEARNING, Some(token)).await;
+    assert_eq!(status, 200, "{body}");
+    assert_eq!(headers["cache-control"], "private, no-store");
+    body
+}
+
+// OtherProbe contains a single fixture, question 8 with correct option 1.
+async fn issue(env: &Env, token: &str, daily: bool, selected: i64) -> Value {
+    let mut body = json!({
+        "class_level":"B9", "subject":"Mathematics", "topic":"OtherProbe",
+        "daily":daily, "practice_catalogue":!daily,
+    });
+    let (status, headers, pack) = env.pack(body.clone(), Some(token)).await;
+    assert_eq!(status, 200, "{pack}");
+    assert_eq!(pack[0]["id"], 8);
+    body["attempt_id"] = json!(headers["x-quiz-attempt-id"].to_str().unwrap());
+    body["question_ids"] = json!([8]);
+    body["answers"] = json!([{"question_id":8, "selected_index":selected}]);
+    body
+}
+
+async fn play(env: &Env, token: &str, daily: bool, selected: i64) {
+    let payload = issue(env, token, daily, selected).await;
+    let (status, _, body) = env.submit(payload, Some(token)).await;
+    assert_eq!(status, 200, "{body}");
+}
+
+#[tokio::test]
+async fn only_completed_answers_of_this_learner_and_class_are_visible() {
+    let env = Env::new().await;
+    let token = env.guest("learner").await;
+    let id = env.user_id("learner").await;
+    let other = env.guest("classmate").await;
+    assert_eq!(env.get(LEARNING, None).await.0, 401);
+    assert_eq!(
+        env.get("/quiz/learning?class_level=S4", Some(&token))
+            .await
+            .0,
+        400
+    );
+
+    let payload = issue(&env, &token, false, 0).await;
+    let check = json!({"question_id":8, "selected_index":0, "attempt_id":payload["attempt_id"]});
+    assert_eq!(env.check(check, Some(&token)).await.0, 200);
+    let initial = learning(&env, &token).await;
+    assert_eq!(initial["mistakes"], json!([]));
+    assert_eq!(initial["activity"], json!([]));
+    assert!(!initial.to_string().contains("correct_index"));
+    assert_eq!(env.submit(payload, Some(&token)).await.0, 200);
+
+    let before = env.snapshot_user(id).await;
+    let report = learning(&env, &token).await;
+    let (status, _, alias) = env.get(&format!("/api{LEARNING}"), Some(&token)).await;
+    assert_eq!(status, 200);
+    assert_eq!(report, alias);
+    assert_eq!(before, env.snapshot_user(id).await);
+    let miss = &report["mistakes"][0];
+    assert_eq!(miss["question"]["id"], 8);
+    assert_eq!(miss["selected_index"], 0);
+    assert_eq!(miss["correct_index"], 1);
+    assert_eq!(miss["explanation"], "Ten minus four is six.");
+    assert!(!report.to_string().contains("attempt_id"));
+
+    let stranger = learning(&env, &other).await;
+    let (status, _, different_class) = env.get("/quiz/learning?class_level=S1", Some(&token)).await;
+    assert_eq!(status, 200);
+    for data in [stranger, different_class] {
+        for field in ["subjects", "mistakes", "activity"] {
+            assert_eq!(data[field], json!([]));
+        }
+        assert!(data["topics"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|t| t["questions_answered"] == 0));
+    }
+}
+
+#[tokio::test]
+async fn latest_grade_supersedes_a_mistake_and_only_live_matching_content_returns() {
+    let env = Env::new().await;
+    let token = env.guest("revision").await;
+    play(&env, &token, false, 0).await;
+    play(&env, &token, false, 2).await;
+    let report = learning(&env, &token).await;
+    assert_eq!(report["mistakes"].as_array().unwrap().len(), 1);
+    assert_eq!(report["mistakes"][0]["selected_index"], 2);
+    play(&env, &token, false, 1).await;
+    assert_eq!(learning(&env, &token).await["mistakes"], json!([]));
+
+    play(&env, &token, false, 0).await;
+    for change in [
+        "UPDATE questions SET is_active = 0 WHERE id = 8",
+        "UPDATE questions SET is_active = 1, answer_index = 2 WHERE id = 8",
+        "UPDATE questions SET answer_index = 1, question = 'Changed stem' WHERE id = 8",
+    ] {
+        sqlx::query(change).execute(&env.pool).await.unwrap();
+        assert_eq!(learning(&env, &token).await["mistakes"], json!([]));
+    }
+}
+
+#[tokio::test]
+async fn two_tabs_completed_in_reverse_order_use_the_precise_finish_time() {
+    let env = Env::new().await;
+    let token = env.guest("two tabs").await;
+    let first = issue(&env, &token, false, 1).await;
+    let second = issue(&env, &token, false, 0).await;
+    let (status, _, result) = env.submit(second, Some(&token)).await;
+    assert_eq!(status, 200);
+    assert_eq!(env.submit(first, Some(&token)).await.0, 200);
+    // Force both completions into the same second, even on a slow CI host.
+    sqlx::query("UPDATE quiz_attempts SET completed_at = unixepoch('now')")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    sqlx::query(
+        "UPDATE quiz_sessions SET ended_at = \
+         datetime((SELECT completed_at FROM quiz_attempts WHERE session_id = quiz_sessions.id), 'unixepoch') \
+         || CASE WHEN id = ?1 THEN '.100000' ELSE '.900000' END"
+    ).bind(result["session_id"].as_i64().unwrap()).execute(&env.pool).await.unwrap();
+    assert_eq!(learning(&env, &token).await["mistakes"], json!([]));
+}
+
+#[tokio::test]
+async fn remap_daily_marks_to_current_practice_labels_once_without_rewriting_history() {
+    let env = Env::new().await;
+    let token = env.guest("daily").await;
+    play(&env, &token, true, 1).await;
+    play(&env, &token, true, 0).await;
+    // Simulate a practice catalogue that moves #8 into a topic with older
+    // progress, while keeping the old topic playable through another item.
+    sqlx::query(
+        "UPDATE questions SET topic = CASE id WHEN 8 THEN 'ParityProbe' ELSE 'OtherProbe' END \
+         WHERE id IN (8,9)",
+    )
+    .execute(&env.pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO topic_progress (user_id, class_level, subject, topic, questions_answered, correct) \
+         VALUES (?1, 'B9', 'Mathematics', 'ParityProbe', 8, 7)"
+    )
+    .bind(env.user_id("daily").await)
+    .execute(&env.pool)
+    .await
+    .unwrap();
+    let report = learning(&env, &token).await;
+    let topics = report["topics"].as_array().unwrap();
+    let old = topics.iter().find(|t| t["topic"] == "OtherProbe").unwrap();
+    let new = topics.iter().find(|t| t["topic"] == "ParityProbe").unwrap();
+    assert_eq!(old["questions_answered"], 0);
+    assert_eq!(new["questions_answered"], 10);
+    assert_eq!(new["correct"], 8);
+    assert_eq!(new["mastered"], true);
+    assert_eq!(new["mastery_score"], 0.8);
+    assert_eq!(new["today"], 2);
+    assert_eq!(new["today_correct"], 1);
+    assert_eq!(report["mistakes"][0]["question"]["topic"], "ParityProbe");
+    let original: i64 = sqlx::query_scalar(
+        "SELECT questions_answered FROM topic_progress WHERE topic='OtherProbe'",
+    )
+    .fetch_one(&env.pool)
+    .await
+    .unwrap();
+    assert_eq!(original, 2);
+}
+
+#[tokio::test]
+async fn activity_returns_two_utc_weeks_of_answer_counts_by_completion_date() {
+    let env = Env::new().await;
+    let token = env.guest("report").await;
+    let id = env.user_id("report").await;
+    // Vary round sizes. A duel has only a creation date. A normal quiz may
+    // start on a different day. Neither a future nor an older round counts.
+    for (offset, total, correct, duel) in [
+        (-14, 4, 3, false),
+        (-13, 3, 1, false),
+        (0, 1, 0, false),
+        (0, 12, 9, true),
+        (1, 5, 3, false),
+    ] {
+        sqlx::query(
+            "INSERT INTO quiz_sessions (user_id, class_level, subject, total, correct, score, \
+             accuracy, status, created_at, ended_at, challenge_code) \
+             VALUES (?1, 'B9', 'Mathematics', ?2, ?3, 0, 0, 'completed', \
+                CASE WHEN ?4 THEN date('now') ELSE date('now', ?5, '-1 day') END, \
+                CASE WHEN ?4 THEN NULL ELSE date('now', ?5) END, \
+                CASE WHEN ?4 THEN 'ABCDEF' ELSE NULL END)",
+        )
+        .bind(id)
+        .bind(total)
+        .bind(correct)
+        .bind(duel)
+        .bind(format!("{offset} days"))
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    }
+    let report = learning(&env, &token).await;
+    let days = report["activity"].as_array().unwrap();
+    assert_eq!(days.len(), 2);
+    assert_eq!(days[0]["total"], 3);
+    assert_eq!(
+        days[1],
+        json!({"day":report["today"], "sessions":2, "total":13, "correct":9})
+    );
+    assert_eq!(report["mistakes"], json!([]));
+}

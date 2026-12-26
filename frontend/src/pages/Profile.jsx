@@ -194,6 +194,7 @@ export default function Profile() {
         <button className="btn small" onClick={() => setProgressRetry((n) => n + 1)}>Retry progress refresh</button>
       </div>}
 
+      <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
       {/* ---- Header card ---- */}
       <motion.div className="profile-header" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
         <div className="profile-avatar-ring">

@@ -594,6 +594,14 @@ function renderSummary({
             </AnimatePresence>
           </div>
 
+          {user && !offline && !duelCode && !result.unofficial && result.session_id > 0 && (
+            <button className="btn" onClick={() => nav('/learning?' + new URLSearchParams({
+              class_level: cfg?.class_level || user.class_level, view: mistakes.length ? 'notebook' : 'today',
+            }))}>
+              {mistakes.length ? 'Open Mistake Notebook' : 'My Learning'}
+            </button>
+          )}
+
           {/* Guest nudge — only when signed-in guest */}
           {user && isGuest && (
             <motion.div className="guest-nudge"

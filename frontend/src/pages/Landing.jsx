@@ -110,6 +110,7 @@ export default function Landing() {
         <motion.div className="card center" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <p className="hi">Hi, <b>{user.nickname}</b> {isGuest ? <span className="pill">Guest</span> : null}</p>
           <div className="row">
+            <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
             <button className="btn" onClick={() => nav('/profile')}>My Progress</button>
             {isAuthed && <button className="btn" onClick={() => nav('/settings')}>⚙️ Settings</button>}
           </div>
