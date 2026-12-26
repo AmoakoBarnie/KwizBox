@@ -138,12 +138,9 @@ async fn build_progress_for(
             .map(|badge| badge.to_json())
             .collect::<Vec<_>>());
         let ranks = crate::achievements::subject_ranks(&mut connection, user.id).await?;
-        wallet["subject_ranks"] = json!(ranks
-            .iter()
-            .map(|rank| rank.to_json())
-            .collect::<Vec<_>>());
-        let records =
-            crate::achievements::personal_records(&mut connection, user.id).await?;
+        wallet["subject_ranks"] =
+            json!(ranks.iter().map(|rank| rank.to_json()).collect::<Vec<_>>());
+        let records = crate::achievements::personal_records(&mut connection, user.id).await?;
         wallet["personal_records"] = records.to_json();
         Some(wallet)
     } else {

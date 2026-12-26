@@ -13,8 +13,8 @@ use sqlx::SqliteConnection;
 
 use crate::error::AppError;
 use crate::rewards::{
-    adjusted_accuracy_percent, SUBJECT_RANK_THRESHOLDS, RANK_MIN_DISTINCT_CORRECT,
-    RANK_MIN_DISTINCT_SEEN,
+    adjusted_accuracy_percent, RANK_MIN_DISTINCT_CORRECT, RANK_MIN_DISTINCT_SEEN,
+    SUBJECT_RANK_THRESHOLDS,
 };
 use crate::scoring::round_to;
 

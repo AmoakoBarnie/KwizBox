@@ -143,14 +143,20 @@ async fn badges_awarded_on_submit_and_persist_in_progress() {
     let body = play(&env, &token, 3, true).await;
     let awarded = new_badges(&body);
     for want in ["first_quiz", "streak_3", "accuracy_90"] {
-        assert!(awarded.iter().any(|id| id == want), "missing {want}: {awarded:?}");
+        assert!(
+            awarded.iter().any(|id| id == want),
+            "missing {want}: {awarded:?}"
+        );
     }
 
     // Earned trophies persist server-side and show in progress.
     let rewards = progress_rewards(&env, &token).await;
     let earned = badge_ids(&rewards);
     for want in ["first_quiz", "streak_3"] {
-        assert!(earned.iter().any(|id| id == want), "missing {want}: {earned:?}");
+        assert!(
+            earned.iter().any(|id| id == want),
+            "missing {want}: {earned:?}"
+        );
     }
     let stored: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_achievements")
         .fetch_one(&env.pool)
@@ -176,11 +182,31 @@ async fn backfill_grants_trophies_from_existing_session_evidence() {
     let user_id = env.user_id("BackfillUser").await;
 
     insert_session(
-        &env, user_id, "B9", "Mathematics", 12, 12, 600, 8, true, None, "2026-01-01 10:00:00",
+        &env,
+        user_id,
+        "B9",
+        "Mathematics",
+        12,
+        12,
+        600,
+        8,
+        true,
+        None,
+        "2026-01-01 10:00:00",
     )
     .await;
     insert_session(
-        &env, user_id, "B5", "Science", 4, 2, 50, 2, false, None, "2026-01-02 10:00:00",
+        &env,
+        user_id,
+        "B5",
+        "Science",
+        4,
+        2,
+        50,
+        2,
+        false,
+        None,
+        "2026-01-02 10:00:00",
     )
     .await;
     // A perfect B4 friend-challenge session must not count: challenges are
@@ -218,10 +244,16 @@ async fn backfill_grants_trophies_from_existing_session_evidence() {
         "score_1000",
         "level_5",
     ] {
-        assert!(earned.iter().any(|id| id == want), "missing {want}: {earned:?}");
+        assert!(
+            earned.iter().any(|id| id == want),
+            "missing {want}: {earned:?}"
+        );
     }
     for unwanted in ["class_b4", "level_10"] {
-        assert!(!earned.iter().any(|id| id == unwanted), "unexpected {unwanted}: {earned:?}");
+        assert!(
+            !earned.iter().any(|id| id == unwanted),
+            "unexpected {unwanted}: {earned:?}"
+        );
     }
 }
 
@@ -250,11 +282,22 @@ async fn subject_accuracy_and_day_streak_badges_from_aggregates() {
 
     let rewards = progress_rewards(&env, &token).await;
     let earned = badge_ids(&rewards);
-    for want in ["accuracy_90", "day_streak_3", "day_streak_7", "subject_math"] {
-        assert!(earned.iter().any(|id| id == want), "missing {want}: {earned:?}");
+    for want in [
+        "accuracy_90",
+        "day_streak_3",
+        "day_streak_7",
+        "subject_math",
+    ] {
+        assert!(
+            earned.iter().any(|id| id == want),
+            "missing {want}: {earned:?}"
+        );
     }
     for unwanted in ["day_streak_14", "subject_sci"] {
-        assert!(!earned.iter().any(|id| id == unwanted), "unexpected {unwanted}: {earned:?}");
+        assert!(
+            !earned.iter().any(|id| id == unwanted),
+            "unexpected {unwanted}: {earned:?}"
+        );
     }
 }
 
@@ -343,7 +386,9 @@ async fn subject_ranks_respect_evidence_gate_and_thresholds() {
     }
 
     let rewards = progress_rewards(&env, &token).await;
-    let ranks = rewards["subject_ranks"].as_array().expect("subject_ranks array");
+    let ranks = rewards["subject_ranks"]
+        .as_array()
+        .expect("subject_ranks array");
     let math = ranks
         .iter()
         .find(|rank| rank["subject"] == "Mathematics")
@@ -368,19 +413,59 @@ async fn personal_records_come_from_comparable_completed_sessions() {
     let user_id = env.user_id("RecordUser").await;
 
     insert_session(
-        &env, user_id, "B9", "Mathematics", 12, 12, 500, 5, false, None, "2026-01-01 09:00:00",
+        &env,
+        user_id,
+        "B9",
+        "Mathematics",
+        12,
+        12,
+        500,
+        5,
+        false,
+        None,
+        "2026-01-01 09:00:00",
     )
     .await;
     insert_session(
-        &env, user_id, "B9", "Mathematics", 20, 10, 300, 2, false, None, "2026-01-01 15:00:00",
+        &env,
+        user_id,
+        "B9",
+        "Mathematics",
+        20,
+        10,
+        300,
+        2,
+        false,
+        None,
+        "2026-01-01 15:00:00",
     )
     .await;
     insert_session(
-        &env, user_id, "B9", "Science", 5, 5, 999, 5, false, None, "2026-01-02 09:00:00",
+        &env,
+        user_id,
+        "B9",
+        "Science",
+        5,
+        5,
+        999,
+        5,
+        false,
+        None,
+        "2026-01-02 09:00:00",
     )
     .await;
     insert_session(
-        &env, user_id, "B9", "Science", 12, 6, 100, 1, false, None, "2026-01-02 12:00:00",
+        &env,
+        user_id,
+        "B9",
+        "Science",
+        12,
+        6,
+        100,
+        1,
+        false,
+        None,
+        "2026-01-02 12:00:00",
     )
     .await;
     // Friend-challenge records are not comparable and must be ignored.
