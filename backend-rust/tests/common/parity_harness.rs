@@ -1497,7 +1497,10 @@ pub async fn scenario_offline_pack(env: &Env) {
             None,
         )
         .await;
-    assert_eq!(status, 422, "offline pack above 36 questions must be rejected");
+    assert_eq!(
+        status, 422,
+        "offline pack above 36 questions must be rejected"
+    );
 
     // sub_topic filter is applied to the offline pool too.
     let (status, _, body) = env
