@@ -10,6 +10,17 @@
   gap: 12px;
 }
 
+.mistake-revision-toggle span:last-child {
+  font-size: 14px;
+}
+
+@media (max-width: 400px) {
+  .mistake-revision .mistake-revision-toggle {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
 .mistake-revision .hint {
   margin: 8px 0 0;
   text-align: center;
@@ -23,8 +34,14 @@
   margin: 0 0 12px;
   font-size: 13px;
   font-weight: 800;
-  color: var(--green-dark);
+  color: var(--ink);
   text-align: center;
+}
+
+.revision-accuracy {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
 }
 
 .revision-item {

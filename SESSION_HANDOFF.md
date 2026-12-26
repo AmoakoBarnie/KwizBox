@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-26 | Free Play results
+
+The fixes on `arena/f283ad79-kwizbox` build on `801bbe6`. The browser audit covers missed answers, revision accuracy, reload, retry and a five-question round. The Rust browser test checks a full 12/12 after a lost submission response. Run the two Vite suites in sequence as both use port 5173. Check the branch CI result before merging. No database, API or deployment changes are required to test this feature.
+
 ## 2026-12-26 | Documentation and release checks
 
 Start with the [documentation index](docs/README.md) and [local results](docs/05-testing/TEST_RESULTS.md). Build the web app before running the Node tests. The temporary B6 English demo is isolated from production.

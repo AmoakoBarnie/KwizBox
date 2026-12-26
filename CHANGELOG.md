@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## 2026-12-26 | Free Play
+
+- Restored the results screen and limited **Revise mistakes** to the current Free Play session. Revision shows its own accuracy and leaves the quiz score unchanged.
+- Added a Perfect Run goal, a same-selection retry and a separate result for short practice rounds.
+
 ## 2026-12-26 | Documentation
 
 Updated the player guide, Rust setup, API, database and release notes for the four play modes. Added a disposable English demo and a reproducible question count.

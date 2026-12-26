@@ -8,6 +8,12 @@ Free Play and Offline Practice show the supplied explanation after each checked 
 
 The retry reads only the already checked question. It makes no request, adds no XP, leaves the streak and grade unchanged, and runs after the current answer timer stops. Offline answers stay local. This queue lives only for the current quiz.
 
+## After a Free Play round
+
+The optional Perfect Run goal uses the original grades and needs a full 12/12. Only the explicit **Try Perfect Run Again** action omits recent client exclusions for the next request. This lets small pools supply another full pack. Keep the curriculum filters and request a new attempt. The goal flag stays in the client, and the server still selects and grades the pack.
+
+The results screen builds revision items from incorrect graded answers and matches diagrams from the issued pack by question ID. It scores shuffled choices by original option index. The numerator counts correct retries and the denominator counts answered revision items. This practice makes no grading requests. The panel is available only in the browser document that submitted the quiz. Refreshing keeps the summary and removes the panel.
+
 ## Choosing the next Free Play pack
 
 The server runs the following algorithm before issuing a scored attempt. It uses the existing player identity, including a guest session with an identity. Anonymous callers get the original random pack.

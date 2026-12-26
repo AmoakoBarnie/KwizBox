@@ -45,6 +45,16 @@ export function resolveCurriculumSelection(byTopic, requestedTopic, requestedSub
 // a round still needs 12 correct graded answers out of at least 12 questions.
 export const PERFECT_RUN_TARGET = 12
 
+// Only replay the selection. Attempt IDs, answers and other modes stay out.
+export function perfectRunParams(cfg) {
+  const params = new URLSearchParams()
+  for (const field of ['class_level', 'subject', 'topic', 'sub_topic']) {
+    if (cfg[field]) params.set(field, cfg[field])
+  }
+  params.set('perfect_run', 'true')
+  return params.toString()
+}
+
 function hasUsableRevisionContent(item) {
   return Boolean(
     item

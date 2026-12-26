@@ -1,5 +1,16 @@
 # TEST_RESULTS.md
 
+## 2026-12-26 | Local Perfect Run and revision checks
+
+- In `frontend/`, `npm run build` passed with the existing chunk size warning. `node --test tests/*.test.js` passed 90/90.
+- `node tests/run-gameplay-browser.mjs` passed 12 audit and 10 UI cases. `node tests/auth-offline.mjs` passed 7/7. A parallel rerun caused a port 5173 conflict and a chooser timeout. Running the suites sequentially resolved both.
+- `node tests/e2e-rust-gameplay.mjs` passed 6/6 and `node tests/e2e-offline-start.mjs` passed 9/9. The full 12/12 case checks that retrying a lost response credits one quiz.
+- A fixture round scored 10/12, then 1/2 in revision with no extra quiz requests. Reload kept the original score and hid revision. The retry preserved all filters, used a different attempt ID and labelled a 5/5 result as practice. Checked the revision layout in Chromium at 320 pixels in both themes.
+- In `backend-rust/`, `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked --bins` passed. `cargo test --locked --all-targets --no-fail-fast` passed 191 with one ignored. `cargo test --locked --lib simulate_daily_rotation -- --ignored` passed the remaining test.
+- In `backend/`, `./venv/bin/python -m pytest -q tests` passed 21 with 10 warnings. Against a disposable Python server, `node frontend/tests/smoke-auth.mjs` passed 37/37.
+- From the root, `python3 -m unittest discover -s scripts/tests -v` passed 50 and `python3 -m unittest discover -s backend-rust/tests/differential -p 'test_*.py' -v` passed 8. `backend/venv/bin/python backend-rust/tests/differential/run_differential.py` passed 14/14 contract checks.
+- Local Docker daemon access was unavailable. Container verification runs separately in GitHub Actions.
+
 ## 2026-12-26 | Local documentation checks against a4f6d86
 
 - Built both Rust binaries with `cargo build --locked --bins`. A temporary database initialized with no foreign-key violations. The B6 English dry run planned 12 inserts and the local apply inserted 12. On port 18761, health and readiness returned success, Duel listed B6 English and a practice request returned 12 questions.

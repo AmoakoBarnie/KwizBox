@@ -135,6 +135,100 @@ async function finishPendingProgressQuiz(f) {
 }
 
 try {
+  await run('Perfect Run revision is local, resets on refresh and leaves the original score intact', async () => {
+    const f = await fixture()
+    const { page, context } = f
+    try {
+      const pack = Array.from({ length: 12 }, (_, i) => ({
+        ...questions[0], id: i + 1, question: 'Question ' + (i + 1),
+        image_url: i === 0 ? '/media/questions/test.svg' : null,
+      }))
+      const requests = []
+      const packs = []
+      let size = 12
+      await context.route('**/media/questions/test.svg', route => route.fulfill({
+        contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"/>',
+      }))
+      await context.route('**/quiz/pack', route => {
+        const body = route.request().postDataJSON()
+        requests.push(body)
+        packs.push(body)
+        return route.fulfill({
+          headers: { 'X-Quiz-Attempt-Id': 'goal-test-' + packs.length }, json: pack.slice(0, size),
+        })
+      })
+      await context.route('**/quiz/check', route => {
+        const body = route.request().postDataJSON()
+        requests.push(body)
+        return route.fulfill({ json: { is_correct: body.selected_index === 0, correct_index: 0 } })
+      })
+      await context.route('**/quiz/submit', route => {
+        const body = route.request().postDataJSON()
+        requests.push(body)
+        const feedback = body.answers.map(({ question_id, selected_index }, i) => ({
+          question_id, selected_index, correct_index: 0, is_correct: selected_index === 0,
+          question: pack[i].question, options: pack[i].options, explanation: 'A is correct.',
+        }))
+        const correct = feedback.filter(answer => answer.is_correct).length
+        return route.fulfill({ json: { total: size, correct, accuracy: correct / size, score: correct * 10, feedback } })
+      })
+      const selection = { class_level: 'B4', subject: 'Mathematics', topic: 'Numbers', sub_topic: 'Addition' }
+      await page.goto(base + '/choose-quiz?' + new URLSearchParams(selection))
+      await page.locator('.perfect-run-toggle input').check()
+      await page.locator('.start-btn').click()
+      for (let i = 0; i < 12; i++) {
+        await expect(page.locator('.qcount')).toHaveText((i + 1) + '/12')
+        await page.locator('button.option').nth(i < 2 ? 1 : 0).click()
+        await expect(page.locator('.perfect-run-head span')).toHaveText(Math.max(0, i - 1) + '/12 correct')
+        await page.locator('.next-btn').click()
+      }
+      await expect(page.locator('.big-score')).toContainText('100')
+      await expect(page.locator('.perfect-run-result')).toContainText('10/12 correct')
+      assert.equal(requests.filter(body => body.answers).length, 1)
+      const before = requests.length
+      const toggle = page.locator('.mistake-revision-toggle')
+      await toggle.click()
+      const items = page.locator('.revision-item')
+      await expect(items).toHaveCount(2)
+      await expect(items.first().locator('img')).toHaveAttribute('src', '/media/questions/test.svg')
+      const choose = (index, text) => items.nth(index).locator('.revision-option span:nth-child(2)').filter({ hasText: text }).click()
+      await choose(0, /^A$/)
+      await expect(page.locator('.revision-accuracy')).toContainText('1/1 correct (100%)')
+      await choose(1, /^B$/)
+      await expect(page.locator('.revision-accuracy')).toContainText('1/2 correct (50%)')
+      await expect(page.locator('.revision-option:enabled')).toHaveCount(0)
+      await expect(page.locator('.big-score')).toContainText('100')
+      assert.equal(requests.length, before)
+      await page.reload()
+      await expect(page.locator('.big-score')).toContainText('100')
+      await expect(toggle).toHaveCount(0)
+
+      // Start a new attempt through the same selection, this time with a short pack.
+      size = 5
+      await page.getByRole('button', { name: 'Try Perfect Run Again', exact: true }).click()
+      await expect(page.locator('.perfect-run-banner')).toContainText('Practice round')
+      assert.deepEqual(Object.fromEntries(new URL(page.url()).searchParams), { ...selection, perfect_run: 'true' })
+      for (const [field, value] of Object.entries(selection)) assert.equal(packs.at(-1)[field], value)
+      assert.equal('exclude_ids' in packs.at(-1), false)
+      for (let i = 1; i <= size; i++) {
+        await expect(page.locator('.qcount')).toHaveText(i + '/5')
+        await page.locator('button.option').first().click()
+        await page.locator('.next-btn').click()
+      }
+      await expect(page.locator('.summary-heading')).toHaveText('Perfect practice score!')
+      await expect(page.locator('.perfect-run-result')).toContainText('5/5 correct in practice')
+      await expect(toggle).toHaveCount(0)
+      const submissions = requests.filter(body => body.answers)
+      assert.equal(submissions.length, 2)
+      assert.notEqual(submissions[0].attempt_id, submissions[1].attempt_id)
+      assert.ok(requests.every(body => !('perfect_run' in body)))
+      await page.getByRole('button', { name: 'Change selection', exact: true }).click()
+      await expect(page.locator('.perfect-run-toggle input')).toBeChecked()
+      await expect(page.locator('.start-btn')).toBeEnabled()
+      assertClean(f)
+    } finally { await context.close() }
+  })
+
   const f = await fixture()
   try {
     const { page, context } = f

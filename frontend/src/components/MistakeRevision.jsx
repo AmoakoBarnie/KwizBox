@@ -43,10 +43,11 @@ export default function MistakeRevision({ items }) {
   if (!items?.length) return null
 
   const completed = items.filter((item) => choices[item.question_id] != null).length
+  const correct = items.filter((item) => choices[item.question_id] === item.correct_index).length
+  const accuracy = completed ? Math.round(100 * correct / completed) : null
 
   function choose(item, index) {
-    if (choices[item.question_id] != null) return
-    setChoices((prev) => ({ ...prev, [item.question_id]: index }))
+    setChoices((prev) => prev[item.question_id] != null ? prev : { ...prev, [item.question_id]: index })
   }
 
   return (
@@ -59,7 +60,7 @@ export default function MistakeRevision({ items }) {
         onClick={() => setOpen((value) => !value)}
       >
         <span>🔁 Revise mistakes</span>
-        <span>{items.length} to practise</span>
+        <span>{completed === items.length ? `${correct}/${completed} correct` : `${items.length - completed} left`}</span>
       </button>
       <p className="hint">Practice only — your quiz score stays the same.</p>
 
@@ -67,6 +68,11 @@ export default function MistakeRevision({ items }) {
         <div id={panelId} className="mistake-revision-body">
           <p className="revision-progress" role="status">
             {completed} of {items.length} revised
+            {completed > 0 && (
+              <span className="revision-accuracy">
+                Revision accuracy · {correct}/{completed} correct ({accuracy}%)
+              </span>
+            )}
           </p>
 
           {items.map((item, itemIndex) => {
@@ -120,7 +126,9 @@ export default function MistakeRevision({ items }) {
 
           {completed === items.length && (
             <p className="revision-complete" role="status">
-              ✅ Revision complete. Nice work going back over those questions!
+              {correct === items.length
+                ? 'You got them all right this time!'
+                : 'Revision complete. Read the explanations for any answers you missed.'}
             </p>
           )}
         </div>

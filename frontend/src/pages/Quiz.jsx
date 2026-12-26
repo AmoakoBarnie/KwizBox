@@ -159,13 +159,16 @@ export default function Quiz() {
         setPack(c.questions); setStartedAt(Date.now())
         return
       }
+      // An explicit second run may need the recent questions to reach 12.
+      // Ask the server for a fresh pack without clearing other Free Play history.
+      const replay = perfectRun && location.state?.replayPerfectRun === true
+      const filters = cfg.daily || replay ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
       let issued
       try {
-        const filters = cfg.daily ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
         issued = await api.packWithAttempt(filters, token, signal)
       } catch (e) {
         if (signal.aborted) return
-        if (!cfg.daily && /No questions found|404/.test(e.message) && sessionSeen.size) {
+        if (filters.exclude_ids?.length && /No questions found|404/.test(e.message)) {
           sessionSeen.clear()
           issued = await api.packWithAttempt(cfg, token, signal)
         } else { throw e }
@@ -260,12 +263,12 @@ export default function Quiz() {
   const perfectProgress = perfectRunProgress(gradedOutcomes, pack.length)
   const perfectRunShortPack = perfectRun && pack.length < PERFECT_RUN_TARGET
   const perfectRunMessage = perfectRunShortPack
-    ? `This round has only ${pack.length} question${pack.length === 1 ? '' : 's'}, so it counts as regular practice. A Perfect Run needs 12 correct answers.`
+    ? `This practice round has ${pack.length} question${pack.length === 1 ? '' : 's'}. A Perfect Run needs ${PERFECT_RUN_TARGET} out of ${PERFECT_RUN_TARGET}.`
     : perfectProgress.complete
-      ? '12 correct answers — Perfect Run goal reached! Keep going to finish strong.'
+      ? 'All 12 right! Finish the round to see your result.'
       : perfectProgress.stillPossible
         ? `${perfectProgress.correct} correct so far. Keep going — every remaining answer counts.`
-        : 'Perfect Run is out of reach in this round, but keep going. Every remaining answer still counts.'
+        : 'Try for 12/12 next round. Every answer still counts, and you can practise missed questions at the end.'
 
   async function choose(i, retry = false) {
     if (checking.current || advancing.current || answered || reveal || checkBlocked) return
@@ -466,7 +469,9 @@ export default function Quiz() {
         : []
       try { localStorage.setItem('kwizbox_last_result', JSON.stringify(res)) } catch (e) {}
       try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(summaryCfg)) } catch (e) {}
-      nav('/summary', { state: { result: res, cfg: summaryCfg, revisionItems } })
+      nav('/summary', {
+        state: { result: res, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin },
+      })
     } catch (e) {
       if (mounted.current) {
         setSubmitError(e.message || 'Could not save your result. Check your connection and retry.')
@@ -517,8 +522,8 @@ export default function Quiz() {
       {perfectRun && (
         <section className="perfect-run-banner" aria-label="Perfect Run progress">
           <div className="perfect-run-head">
-            <strong>💎 Perfect Run goal</strong>
-            <span>{perfectRunShortPack ? 'Regular practice' : `${perfectProgress.correct}/12 correct`}</span>
+            <strong>{perfectRunShortPack ? 'Practice round' : '💎 Perfect Run goal'}</strong>
+            <span>{perfectProgress.correct}/{pack.length} correct</span>
           </div>
           {!perfectRunShortPack && (
             <div className="perfect-run-track" aria-hidden="true">

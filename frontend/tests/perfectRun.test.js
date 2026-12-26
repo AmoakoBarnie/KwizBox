@@ -4,6 +4,7 @@ import {
   buildRevisionItems,
   eligibleRevisionItems,
   perfectRunProgress,
+  perfectRunParams,
 } from '../src/quizRules.js'
 
 const outcome = (questionId, isCorrect) => ({ question_id: questionId, is_correct: isCorrect })
@@ -89,4 +90,17 @@ test('revision eligibility is limited to current-session completed Free Play fee
     cfg: {},
     revisionItems: supplied,
   }), [])
+})
+
+test('replay keeps only the original curriculum selection and the goal', () => {
+  const selection = {
+    class_level: 'S1', subject: 'Social Studies',
+    topic: 'People & places', sub_topic: 'Trade + travel / transport',
+  }
+  const params = perfectRunParams({
+    ...selection, daily: true, challenge: 'ABC123', attempt_id: 'old', exclude_ids: [1, 2],
+  })
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(params)), { ...selection, perfect_run: 'true' })
+  assert.equal(perfectRunParams({ class_level: 'B4', subject: 'Mixed', topic: '', sub_topic: undefined }),
+    'class_level=B4&subject=Mixed&perfect_run=true')
 })

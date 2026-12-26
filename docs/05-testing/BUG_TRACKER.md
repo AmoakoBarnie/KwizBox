@@ -1,5 +1,13 @@
 # BUG_TRACKER.md
 
+## BUG-077 | 2026-12-26 | Revision stayed available after reload
+
+Fixed on the feature branch. Browser history can restore navigation state on reload. The summary now checks the submitting document’s time origin before offering revision. The gameplay audit reloads a 10/12 summary and checks that the score remains and the button disappears.
+
+## BUG-076 | 2026-12-26 | Quiz results crashed
+
+Fixed on the feature branch. The summary helper read `revisionItems` without accepting it as a parameter. It now accepts the list and defaults to an empty array. Browser coverage includes fresh and restored results, offline practice and duels.
+
 ## BUG-075 | 2026-12-25 | Quiz mascot intercepted Next taps
 
 The 390px preview showed an overlapping walking mascot. Chromium traced blocked Next clicks to its canvas. Reserving a separate row and disabling pointer events on the decorative subtree fixed the retry regression.

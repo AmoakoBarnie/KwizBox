@@ -441,3 +441,7 @@ Stephen requested questions that help learners learn as they play. Added immedia
 ## 2026-12-26 | Documentation refresh
 
 Updated onboarding, player instructions, architecture and release guidance against main at `a4f6d86`. Verified a local B6 English pack with temporary data. See [test results](docs/05-testing/TEST_RESULTS.md). No deployment, production database access or application changes.
+
+## 2026-12-26 | Results and Perfect Run
+
+Stephen requested both review fixes and four follow-ups. Repaired summary rendering and removed revision on reload. Added retries with the same filters, independent revision accuracy, a 12/12 celebration and separate short-round feedback. Added browser and unit coverage on `arena/f283ad79-kwizbox`.
