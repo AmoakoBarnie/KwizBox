@@ -1121,7 +1121,7 @@ async fn submit(
                     Some(_) => None,
                     None => Some(
                         crate::rewards::award_first_correct(
-                            &mut *tx,
+                            &mut tx,
                             user.id,
                             attempt_id,
                             &correct_questions,

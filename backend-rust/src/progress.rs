@@ -110,7 +110,7 @@ async fn build_progress_for(
     let rewards = if rewards_enabled && !user.is_guest {
         let mut connection = pool.acquire().await?;
         Some(crate::rewards::wallet_json(
-            crate::rewards::wallet_summary(&mut *connection, user.id).await?,
+            crate::rewards::wallet_summary(&mut connection, user.id).await?,
         ))
     } else {
         None

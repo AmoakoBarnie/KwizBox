@@ -192,12 +192,15 @@ def wait_for_health(api, container):
 
 def verify_migration(path, original):
     migrated = snapshot(path)
-    require(set(migrated) == set(original) | {"quiz_attempts", "challenge_question_versions"},
-            "Legacy startup must add only the two gameplay tables, without a synthetic SQLx baseline")
+    require(set(migrated) == set(original) | {"quiz_attempts", "challenge_question_versions",
+            "reward_transactions", "user_question_correct"},
+            "Legacy startup must add only the gameplay/reward tables, without a synthetic SQLx baseline")
     require(all(migrated[table] == rows for table, rows in original.items()),
             "Additive startup migration changed existing fixture rows")
     require(migrated["quiz_attempts"] == [], "Startup must not create gameplay attempts")
     require(migrated["challenge_question_versions"] == [], "An unversioned legacy code must not be marked reviewed")
+    require(migrated["reward_transactions"] == [], "Startup must not create reward transactions")
+    require(migrated["user_question_correct"] == [], "Startup must not create distinct-correct rows")
     with read_database(path) as database:
         indexes = {row[1] for row in database.execute("PRAGMA index_list(quiz_attempts)")}
         require({"ix_quiz_attempts_user_id", "ix_quiz_attempts_expires_at"} <= indexes,
