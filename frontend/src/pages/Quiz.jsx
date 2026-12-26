@@ -271,7 +271,7 @@ export default function Quiz() {
       ? 'All 12 right! Finish the round to see your result.'
       : perfectProgress.stillPossible
         ? `${perfectProgress.correct} correct so far. Keep going — every remaining answer counts.`
-        : 'Try for 12/12 next round. Every answer still counts, and you can practise missed questions at the end.'
+        : 'Try for 12/12 next round. Every answer still counts, and you can practice missed questions at the end.'
 
   async function choose(i, retry = false) {
     if (checking.current || advancing.current || answered || reveal || checkBlocked) return

@@ -74,9 +74,9 @@ try {
   );
   check(offlinePackCalls === 1, `exactly one offline-pack request (got ${offlinePackCalls})`);
 
-  const practiseBtn = page.getByRole('button', { name: /Practise offline/i });
-  await practiseBtn.waitFor({ state: 'visible', timeout: 30000 });
-  check(true, 'saved pack is ready to practise');
+  const practiceBtn = page.getByRole('button', { name: /Practice offline/i });
+  await practiceBtn.waitFor({ state: 'visible', timeout: 30000 });
+  check(true, 'saved pack is ready to practice');
 
   const summaryText = (await page.locator('.offline-pack-summary').innerText().catch(() => '')).trim();
   check(new RegExp(`${packSize} questions`).test(summaryText), `saved-pack summary shows ${packSize} questions ("${summaryText.slice(0, 80)}")`);
@@ -88,7 +88,7 @@ try {
   const statusText = (await page.locator('.offline-practice-status').innerText().catch(() => '')).trim();
   check(/offline/i.test(statusText), `connection status switches to offline ("${statusText.slice(0, 80)}")`);
 
-  await practiseBtn.click();
+  await practiceBtn.click();
   await page.waitForURL('**/quiz?offline=true*', { timeout: 15000 });
   check(true, 'offline quiz route opened');
 

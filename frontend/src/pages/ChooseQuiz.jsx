@@ -453,7 +453,7 @@ export default function ChooseQuiz() {
                 )}
                 {downloadProgressBar(pack.id)}
                 <div className="row offline-library-actions">
-                  <button className="btn primary" onClick={() => startOfflinePractice(pack)} disabled={offlineBusy}>Practise offline</button>
+                  <button className="btn primary" onClick={() => startOfflinePractice(pack)} disabled={offlineBusy}>Practice offline</button>
                   <button className="btn" onClick={() => updateLibraryPack(pack)} disabled={offlineBusy || !online}>Update</button>
                   <button className="link danger-link" onClick={() => removeLibraryPack(pack)} disabled={offlineBusy}>Remove</button>
                 </div>

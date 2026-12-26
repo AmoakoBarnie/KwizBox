@@ -401,7 +401,7 @@ function renderSummary({
             <p>
               <strong>{correct}/{total} correct.</strong>{' '}
               {revisionMistakes.length
-                ? 'Practise the questions you missed below, then try for 12 out of 12.'
+                ? 'Practice the questions you missed below, then try for 12 out of 12.'
                 : 'Try again for 12 out of 12.'}
             </p>
           )}
@@ -543,7 +543,7 @@ function renderSummary({
               transition={{ delay: 0.45, type: 'spring', stiffness: 250, damping: 14 }}
             >
               <span className="action-icon" aria-hidden="true">🔁</span>{' '}
-              {replayParams ? 'Try Perfect Run Again' : offline ? 'Practise again' : 'Play Again'}
+              {replayParams ? 'Try Perfect Run Again' : offline ? 'Practice again' : 'Play Again'}
             </motion.button>
             {replayParams && (
               <button
