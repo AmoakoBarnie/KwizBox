@@ -102,6 +102,7 @@ export function subjectRanksList(rewards) {
   const out = []
   for (const r of list) {
     if (!r || typeof r !== 'object') continue
+    const next = r.next_rank && typeof r.next_rank === 'object' ? r.next_rank : null
     out.push({
       class_level: typeof r.class_level === 'string' ? r.class_level : '',
       subject: typeof r.subject === 'string' ? r.subject : '',
@@ -110,6 +111,17 @@ export function subjectRanksList(rewards) {
       distinct_seen: nonNegativeInt(r.distinct_seen),
       adjusted_accuracy_percent: nonNegativeInt(r.adjusted_accuracy_percent),
       mastered_topics: nonNegativeInt(r.mastered_topics),
+      pool_size: nonNegativeInt(r.pool_size),
+      topics_in_pool: nonNegativeInt(r.topics_in_pool),
+      next_rank: next
+        ? {
+            name: typeof next.name === 'string' && next.name ? next.name : null,
+            min_distinct_seen: nonNegativeInt(next.min_distinct_seen),
+            min_distinct_correct: nonNegativeInt(next.min_distinct_correct),
+            min_adjusted_accuracy_percent: nonNegativeInt(next.min_adjusted_accuracy_percent),
+            min_mastered_topics: nonNegativeInt(next.min_mastered_topics),
+          }
+        : null,
     })
   }
   return out
@@ -123,16 +135,31 @@ export function rankForSubject(rewards, classLevel, subject) {
   return found ? found.rank : null
 }
 
-/** Personal records from a progress `rewards` block, or null if absent. */
+/** Full rank entry (pool size, next-rank requirements) or null. */
+export function rankEntryForSubject(rewards, classLevel, subject) {
+  return (
+    subjectRanksList(rewards).find(
+      (r) => r.class_level === classLevel && r.subject === subject,
+    ) ?? null
+  )
+}
+
+/** Personal records from a progress `rewards` block, or null if absent.
+ * `best_accuracy_percent` stays null until a qualifying round exists
+ * (the server sends null); `comparable_min_questions` explains the bar. */
 export function personalRecordsOf(rewards) {
   const records = rewards?.personal_records
   if (!records || typeof records !== 'object') return null
+  const accuracy = records.best_accuracy_percent
+  const minQuestions = nonNegativeInt(records.comparable_min_questions)
   return {
     sessions_completed: nonNegativeInt(records.sessions_completed),
     best_score: nonNegativeInt(records.best_score),
-    best_accuracy_percent: Number.isFinite(Number(records.best_accuracy_percent))
-      ? Math.max(0, Number(records.best_accuracy_percent))
-      : 0,
+    best_accuracy_percent:
+      accuracy == null || !Number.isFinite(Number(accuracy))
+        ? null
+        : Math.max(0, Number(accuracy)),
+    comparable_min_questions: minQuestions > 0 ? minQuestions : 10,
     perfect_runs: nonNegativeInt(records.perfect_runs),
     longest_quiz_streak: nonNegativeInt(records.longest_quiz_streak),
     best_day_score: nonNegativeInt(records.best_day_score),
@@ -216,5 +243,18 @@ export function applyStoredShopTheme() {
 export function applyEquippedTheme(rewards) {
   const shop = shopThemes(rewards)
   if (shop) applyShopTheme(shop.equippedTheme)
+  return shop
+}
+
+/**
+ * Sync the device theme to a session identity: the account's equipped
+ * theme when the server sent one, otherwise Classic. A paid theme must
+ * never follow the device into a guest, rewards-off, or different
+ * account's session — callers invoke this at every session change
+ * (sign-in, sign-out, account switch, boot revalidation).
+ */
+export function syncShopThemeForSession(rewards) {
+  const shop = shopThemes(rewards)
+  applyShopTheme(shop ? shop.equippedTheme : 'classic')
   return shop
 }

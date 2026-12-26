@@ -12,7 +12,7 @@ import { levelUp } from '../sound.js'
 import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
-import { coinsLabel, earnedCoins, missionCoins, totalEarnedCoins, walletBalance } from '../rewards.js'
+import { coinsLabel, earnedCoins, missionCoins, serverBadgeIds, totalEarnedCoins, walletBalance } from '../rewards.js'
 import { useState, useEffect, useMemo } from 'react'
 
 const fadeUp = {
@@ -713,23 +713,36 @@ export default function Summary() {
     // fallback. Cumulative counts come from refreshed server progress.
     if (!displayResult || !user || isGuest || displayResult.offline || displayResult.unofficial) return
     const loaded = loadBadges()
-    const { newBadges, newlyAwarded } = evaluateBadges(displayResult, cfg, loaded, user.progress)
-    // Server-evaluated trophies (Stage 3) are the truth; mirror any the
-    // local legacy evaluation missed into the display-only local list.
-    const serverNew = Array.isArray(displayResult?.rewards?.new_badges)
-      ? displayResult.rewards.new_badges.filter((id) => typeof id === 'string')
-      : []
-    const mergedBadges = [...newBadges, ...serverNew.filter((id) => !newBadges.includes(id))]
-    saveBadges(mergedBadges)
     window.__lastQuizResult = displayResult
     window.__lastQuizCfg = cfg
     window.__lastQuizUserId = user.id
-    const allNewlyAwarded = [
-      ...newlyAwarded,
-      ...serverNew.filter((id) => !loaded.includes(id) && !newlyAwarded.includes(id)),
-    ]
-    if (allNewlyAwarded.length) {
-      window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...allNewlyAwarded]
+    // Server-evaluated trophies (Stage 3) are the source of truth for
+    // rewards-enabled accounts: announce exactly what the server says
+    // was newly earned by this submit and mirror only those ids into
+    // the display-only local list. Local evaluation could otherwise
+    // announce badges the server never granted (e.g. client-graded
+    // duels), contradicting the Profile trophy grid. The account's
+    // mode comes from its progress payload, so duels on a rewards
+    // account announce nothing rather than falling back to local rules.
+    const serverMode = Boolean(displayResult?.rewards)
+      || serverBadgeIds(user?.progress?.rewards) !== null
+    const serverNew = Array.isArray(displayResult?.rewards?.new_badges)
+      ? displayResult.rewards.new_badges.filter((id) => typeof id === 'string')
+      : []
+    if (serverMode) {
+      const announced = serverNew.filter((id) => !loaded.includes(id))
+      saveBadges([...loaded, ...serverNew.filter((id) => !loaded.includes(id))])
+      if (announced.length) {
+        window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...announced]
+        levelUp()
+      }
+      return
+    }
+    // Legacy mode (rewards disabled): local evaluation only, as before.
+    const { newBadges, newlyAwarded } = evaluateBadges(displayResult, cfg, loaded, user.progress)
+    saveBadges(newBadges)
+    if (newlyAwarded.length) {
+      window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...newlyAwarded]
       levelUp()
     }
   }, [displayResult, cfg, user?.id, user?.progress, isGuest])

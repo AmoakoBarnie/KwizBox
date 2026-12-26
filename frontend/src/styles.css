@@ -670,6 +670,15 @@ html[data-shop-theme="sunset"]{--green:#f97316;--green-dark:#fb923c;--green-deep
 html[data-shop-theme="royal"]{--green:#8b5cf6;--green-dark:#a78bfa;--green-deep:#2e1065;--gold:#fbbf24;--gold-dark:#f59e0b;--bg-0:#12041f;--bg-1:#1d0a33;--bg-2:#2a1250;--ink:#ede9fe;--muted:#b8a6d9;--grad:linear-gradient(120deg,#8b5cf6,#d946ef)}
 html[data-shop-theme="neon"]{--green:#22d3ee;--green-dark:#e879f9;--green-deep:#0b0620;--gold:#a3e635;--gold-dark:#84cc16;--bg-0:#050510;--bg-1:#0a0a24;--bg-2:#160a2e;--ink:#f0fdff;--muted:#94a3c8;--grad:linear-gradient(120deg,#22d3ee,#e879f9)}
 html[data-shop-theme="mono"]{--green:#9aa3a8;--green-dark:#c3ccd1;--green-deep:#1f2426;--gold:#d4d4d8;--gold-dark:#a1a1aa;--bg-0:#0c0d0e;--bg-1:#141518;--bg-2:#1c1e20;--ink:#f4f4f5;--muted:#a1a1aa;--grad:linear-gradient(120deg,#9aa3a8,#d4d4d8)}
+/* Shop palettes are dark by design: in light mode they must also take
+   dark glass surfaces, otherwise pale theme ink (e.g. ocean #e0f2fe)
+   lands on translucent white cards/answer buttons and disappears. */
+html[data-mode=light][data-shop-theme]{--glass:rgba(8,20,32,.55);--glass-strong:rgba(8,20,32,.72);--glass-border:rgba(255,255,255,.18);--shadow:0 10px 40px rgba(0,0,0,.35);--shadow-glow:0 8px 30px rgba(0,0,0,.3)}
+html[data-mode=light][data-shop-theme] .landing .card{background:var(--glass)}
+html[data-mode=light][data-shop-theme] .challenge-screen select{color-scheme:dark;background:var(--glass-strong)}
+html[data-mode=light][data-shop-theme] .hero .feature b{color:var(--green-dark)}
+html[data-mode=light][data-shop-theme] .landing .hint,html[data-mode=light][data-shop-theme] .hero .subtitle,html[data-mode=light][data-shop-theme] .hero .hero-badge{color:var(--muted)}
+html[data-mode=light][data-shop-theme] .hero-letter{background-image:linear-gradient(120deg,#fff 20%,var(--green-dark) 80%)}
 .shop-list{display:flex;flex-direction:column;gap:8px;width:100%}
 .shop-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#ffffff0a;border:1px solid var(--glass-border);border-radius:12px}
 .shop-row-equipped{border-color:var(--gold);box-shadow:0 0 14px #ffd23f26}

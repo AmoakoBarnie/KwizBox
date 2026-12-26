@@ -11,7 +11,7 @@ import {
   firstCorrectProgress,
   missionFraction,
   personalRecordsOf,
-  rankForSubject,
+  rankEntryForSubject,
   sanitizeMissions,
   serverBadgeIds,
   shopThemes,
@@ -155,6 +155,10 @@ export default function Profile() {
   // present; the localStorage list above is a legacy fallback only.
   const serverBadges = serverBadgeIds(p?.rewards)
   const displayEarned = serverBadges ?? earned
+  // welcome_back is server-only (21+ day break); in legacy local mode it
+  // can never be earned, so exclude it from the catalogue there to keep
+  // totals from shifting when rewards are toggled.
+  const badgeCatalogue = serverBadges ? BADGES : BADGES.filter((b) => b.id !== 'welcome_back')
   const records = personalRecordsOf(p?.rewards)
   const dailyMissions = missions.filter((m) => m.period_kind === 'daily')
   const weeklyMissions = missions.filter((m) => m.period_kind === 'weekly')
@@ -231,7 +235,7 @@ export default function Profile() {
   ]
 
   const earnedCount = displayEarned.length
-  const totalCount = BADGES.length
+  const totalCount = badgeCatalogue.length
 
   const AVATAR_SKINS = [
     { value: 'warm',  label: 'Warm',  color: '#a86b3c' },
@@ -351,7 +355,7 @@ export default function Profile() {
             <div className="league-row">
               <span className="league-chip">🏆 Best score {records.best_score}</span>
               <span className="league-sub">
-                Best accuracy {records.best_accuracy_percent}% · Perfect runs {records.perfect_runs} · Longest streak {records.longest_quiz_streak} · Best day {records.best_day_score} pts
+                Best accuracy {records.best_accuracy_percent == null ? `— (needs a ${records.comparable_min_questions}+ question round)` : `${records.best_accuracy_percent}%`} · Perfect runs {records.perfect_runs} · Longest streak {records.longest_quiz_streak} · Best day {records.best_day_score} pts
               </span>
             </div>
           )}
@@ -579,7 +583,7 @@ export default function Profile() {
           <span className="section-hint">{earnedCount} / {totalCount} earned</span>
         </div>
         <div className="badge-grid">
-          {BADGES.map((b, i) => {
+          {badgeCatalogue.map((b, i) => {
             const isEarned = displayEarned.includes(b.id)
             return (
               <motion.div key={b.id} className={`badge-item ${isEarned ? 'earned' : 'locked'}`}
@@ -606,7 +610,7 @@ export default function Profile() {
               <div className="subject-head">
                 <b>{s.subject}</b>
                 <span className="muted">{classLabel(s.class_level)} · <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{Math.round((s.accuracy ?? 0) * 100)}%</span> · {s.questions_answered} Qs</span>
-                {(() => { const rank = rankForSubject(p?.rewards, s.class_level, s.subject); return rank ? <span className="rank-chip">📊 {rank}</span> : null })()}
+                {(() => { const entry = rankEntryForSubject(p?.rewards, s.class_level, s.subject); if (!entry) return null; if (entry.rank) return <span className="rank-chip">📊 {entry.rank}</span>; const next = entry.next_rank; return next ? <span className="rank-next" title={`${next.name}: ${next.min_distinct_seen} seen, ${next.min_distinct_correct} distinct correct of ${entry.pool_size} in pool, ${next.min_adjusted_accuracy_percent}% adjusted accuracy, ${next.min_mastered_topics} mastered topics`}>No rank yet · {next.name} needs {next.min_distinct_correct}/{entry.pool_size} correct</span> : null })()}
               </div>
               <div className="topics">
                 {s.topics.map((t) => (

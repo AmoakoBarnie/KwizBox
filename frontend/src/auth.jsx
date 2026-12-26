@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { api } from './api.js'
+import { syncShopThemeForSession } from './rewards.js'
 
 const AuthContext = createContext(null)
 
@@ -30,7 +31,12 @@ export function AuthProvider({ children }) {
     const version = sessionVersion.current
     const sequence = ++refreshSequence.current
     const me = await api.me()
-    if (version === sessionVersion.current && sequence === refreshSequence.current) setUser(me)
+    // Only the guarded (current-session, newest) reply may change the
+    // identity — and with it the shop theme. Stale replies are discarded.
+    if (version === sessionVersion.current && sequence === refreshSequence.current) {
+      setUser(me)
+      syncShopThemeForSession(me?.progress?.rewards)
+    }
     return me
   }, [])
 
@@ -52,9 +58,18 @@ export function AuthProvider({ children }) {
         && sequence === refreshSequence.current
       try {
         const me = await api.me()
-        if (current()) setUser(me)
+        if (current()) {
+          setUser(me)
+          // Boot revalidation is a session change: dress the device in
+          // this account's theme (Classic for guests / rewards-off),
+          // never the previous account's stored pick.
+          syncShopThemeForSession(me?.progress?.rewards)
+        }
       } catch (_) {
-        if (current()) setUser(null)
+        if (current()) {
+          setUser(null)
+          syncShopThemeForSession(null)
+        }
       } finally {
         if (active) setLoading(false)
       }
@@ -66,6 +81,9 @@ export function AuthProvider({ children }) {
       setUser(null)
       setToken(null)
       setLoading(false)
+      // No authenticated identity offline: fall back to Classic until
+      // reconnect revalidation re-applies this account's theme.
+      syncShopThemeForSession(null)
     }
     window.addEventListener('online', load)
     window.addEventListener('offline', goOffline)
@@ -89,7 +107,12 @@ export function AuthProvider({ children }) {
       // device-local practice, cleared via Settings).
       clearAccountLocalState()
     }
-    setUser(navigator.onLine === false ? null : usr)
+    const effectiveUser = navigator.onLine === false ? null : usr
+    setUser(effectiveUser)
+    // Every sign-in (including switching accounts without signing out)
+    // re-dresses the device in the new account's equipped theme, or
+    // Classic when the account has none (guests, rewards off).
+    syncShopThemeForSession(effectiveUser?.progress?.rewards)
     setToken(null)
     setLogoutError('')
   }

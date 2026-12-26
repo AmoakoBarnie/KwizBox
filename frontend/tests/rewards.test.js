@@ -8,9 +8,11 @@ import {
   missionCoins,
   missionFraction,
   personalRecordsOf,
+  rankEntryForSubject,
   rankForSubject,
   sanitizeMissions,
   serverBadgeIds,
+  syncShopThemeForSession,
   shopThemes,
   subjectRanksList,
   totalEarnedCoins,
@@ -118,6 +120,11 @@ test('subject ranks sanitize and look up by class and subject', () => {
         class_level: 'B9', subject: 'Mathematics', rank: 'Explorer',
         distinct_correct: 35, distinct_seen: 40,
         adjusted_accuracy_percent: 75, mastered_topics: 3,
+        pool_size: 46, topics_in_pool: 3,
+        next_rank: {
+          name: 'Scholar', min_distinct_seen: 20, min_distinct_correct: 12,
+          min_adjusted_accuracy_percent: 65, min_mastered_topics: 1,
+        },
       },
       { class_level: 'B9', subject: 'Science', rank: null, distinct_seen: 3 },
       'junk',
@@ -129,6 +136,13 @@ test('subject ranks sanitize and look up by class and subject', () => {
   assert.equal(rankForSubject(rewards, 'B9', 'Science'), null)
   assert.equal(rankForSubject(rewards, 'B4', 'Mathematics'), null)
   assert.equal(rankForSubject(null, 'B9', 'Mathematics'), null)
+  // Pool-scaled explanation fields pass through sanitized.
+  assert.equal(ranks[0].pool_size, 46)
+  assert.equal(ranks[0].topics_in_pool, 3)
+  assert.equal(ranks[0].next_rank.name, 'Scholar')
+  assert.equal(ranks[0].next_rank.min_distinct_correct, 12)
+  assert.equal(ranks[1].next_rank, null)
+  assert.equal(rankEntryForSubject(rewards, 'B9', 'Mathematics').pool_size, 46)
 })
 
 test('personalRecordsOf sanitizes the server record block', () => {
@@ -144,6 +158,20 @@ test('personalRecordsOf sanitizes the server record block', () => {
   assert.equal(records.perfect_runs, 1)
   assert.equal(records.best_accuracy_percent, 100)
   assert.equal(records.best_day_score, 1099)
+  assert.equal(records.comparable_min_questions, 10)
+})
+
+test('personalRecordsOf keeps best accuracy empty until a qualifying round', () => {
+  const records = personalRecordsOf({
+    personal_records: {
+      sessions_completed: 2, best_score: 120, best_accuracy_percent: null,
+      perfect_runs: 0, longest_quiz_streak: 5, best_day_score: 120,
+      comparable_min_questions: 10,
+    },
+  })
+  assert.equal(records.best_accuracy_percent, null)
+  assert.equal(records.comparable_min_questions, 10)
+  assert.equal(records.best_day_score, 120)
 })
 
 test('shopThemes sanitizes the server catalogue and equipped theme', () => {
@@ -183,4 +211,38 @@ test('applyShopTheme validates ids and never throws without a DOM', () => {
   assert.equal(applyShopTheme('ocean'), 'ocean')
   assert.equal(applyShopTheme('galaxy'), 'classic')
   assert.equal(applyShopTheme(null), 'classic')
+})
+
+test('syncShopThemeForSession dresses the device in the session theme or Classic', () => {
+  const attrs = {}
+  const store = {}
+  globalThis.document = {
+    documentElement: {
+      setAttribute: (k, v) => { attrs[k] = v },
+      removeAttribute: (k) => { delete attrs[k] },
+    },
+  }
+  globalThis.localStorage = {
+    getItem: (k) => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v) },
+    removeItem: (k) => { delete store[k] },
+  }
+  try {
+    // Rewards account with Ocean equipped: attribute + stored pick set.
+    const shop = syncShopThemeForSession({ themes: { equipped_theme: 'ocean', themes: [] } })
+    assert.equal(shop.equippedTheme, 'ocean')
+    assert.equal(attrs['data-shop-theme'], 'ocean')
+    assert.equal(store.kwiz_shop_theme, 'ocean')
+    // Guest / rewards-off session: reset to Classic, pick cleared so a
+    // paid theme cannot follow the device into another account.
+    assert.equal(syncShopThemeForSession(null), null)
+    assert.equal(attrs['data-shop-theme'], undefined)
+    assert.equal(store.kwiz_shop_theme, undefined)
+    // Rewards account with Classic equipped: also Classic.
+    syncShopThemeForSession({ themes: { equipped_theme: 'classic', themes: [] } })
+    assert.equal(attrs['data-shop-theme'], undefined)
+  } finally {
+    delete globalThis.document
+    delete globalThis.localStorage
+  }
 })
