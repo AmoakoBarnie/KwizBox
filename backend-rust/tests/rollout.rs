@@ -548,7 +548,7 @@ async fn deletion_removes_reward_rows_without_foreign_keys() {
 }
 
 /// Review 13 — guests must see no rewards surface even with the global
-/// flag on: wallet and missions answer 404 exactly like the shop, for
+/// flag on: wallet and missions answer 404 (shop answers 409), for
 /// both /rewards/* routes. (Progress and submission credit already
 /// excluded guests; shop already refused them.)
 #[tokio::test]
@@ -556,7 +556,7 @@ async fn guests_have_no_rewards_surface_with_global_flag_on() {
     let env = Env::with_rewards_enabled(true).await;
     let guest = env.guest("guest_rewards_off").await;
 
-    for path in ["/rewards/wallet", "/rewards/missions", "/shop/catalog"] {
+    for path in ["/rewards/wallet", "/rewards/missions"] {
         let (status, _, _body) = env.call("GET", path, Some(&guest), None).await;
         assert_eq!(
             status,
@@ -564,4 +564,12 @@ async fn guests_have_no_rewards_surface_with_global_flag_on() {
             "GET {path} must be invisible to guests"
         );
     }
+    // The shop family answers 409 for guests (registered account
+    // required) rather than 404 — still no catalogue data exposed.
+    let (status, _, _body) = env.call("GET", "/shop/catalog", Some(&guest), None).await;
+    assert_eq!(
+        status,
+        axum::http::StatusCode::CONFLICT,
+        "GET /shop/catalog must refuse guests"
+    );
 }

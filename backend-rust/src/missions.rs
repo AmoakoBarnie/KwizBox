@@ -325,7 +325,7 @@ pub async fn ensure_missions(
                 sqlx::query(
                     "UPDATE user_missions SET target = ?1 WHERE user_id = ?2 \
                      AND period_kind = 'daily' AND period_key = ?3 \
-                     AND mission_kind = ?4 AND status = 0 \
+                     AND mission_kind = ?4 AND status = 'active' \
                      AND target > ?1",
                 )
                 .bind(COMEBACK_REVISE_TARGET.min(unresolved))
