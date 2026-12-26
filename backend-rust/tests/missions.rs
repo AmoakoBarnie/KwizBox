@@ -190,7 +190,10 @@ async fn daily_distinct_mission_pays_once_and_cannot_be_farmed_by_repeats() {
     let third_completed = third_body["rewards"]["completed_mission_ids"]
         .as_array()
         .expect("completed ids");
-    assert!(!third_completed.iter().any(|id| id == &daily["id"]), "{third_body}");
+    assert!(
+        !third_completed.iter().any(|id| id == &daily["id"]),
+        "{third_body}"
+    );
     // First-correct coins are capped at 10/day: 8 + 2 here, plus the
     // 5-coin subject mission, taking the balance from 13 to 20.
     assert_eq!(third_body["rewards"]["coins_earned"], 2, "{third_body}");
