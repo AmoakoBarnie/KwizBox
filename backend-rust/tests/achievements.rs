@@ -8,7 +8,6 @@
 #[path = "common/parity_harness.rs"]
 mod parity_harness;
 
-use axum::http::StatusCode;
 use parity_harness::Env;
 use serde_json::{json, Value};
 
