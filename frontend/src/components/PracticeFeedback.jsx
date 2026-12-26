@@ -1,4 +1,6 @@
+import { diagramAlt } from '../diagramAlt.js'
 import { useState } from 'react'
+import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
 import './PracticeFeedback.css'
 
 // The scored answer has already been checked and its timer stopped. This
@@ -8,16 +10,19 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
   return (
     <div className="practice-feedback">
       <div role="status">
-        {!reveal.is_correct && <strong>Answer · {question.options[reveal.correct_index]}</strong>}
+        {!reveal.is_correct && <strong>Answer · {(reveal.review_options || question.options)[reveal.correct_index]}</strong>}
         {reveal.explanation && <p>{reveal.explanation}</p>}
       </div>
       {recall && (
         <details className="recall">
           <summary>Try an earlier question again</summary>
           <small>Practice only · Your score stays the same</small>
-          {diagram && <img className="q-image" src={diagram} alt="Earlier question diagram" />}
+          {diagram && <img className="q-image" src={diagram} alt={diagramAlt(recall.question.image_url)} />}
           <h3>{recall.question.question}</h3>
-          {recall.question.options.map((text, index) => (
+          {recall.question.question_type === 'fill_blank' ? (
+            <BlankAnswer numeric={recall.question.subject === 'Mathematics'} disabled={choice !== null}
+              onAnswer={text => { setChoice(practiceIndex(text, recall.question.options)); onRecall() }} />
+          ) : recall.question.options.map((text, index) => (
             <button key={index} type="button" disabled={choice !== null}
               onClick={() => { setChoice(index); onRecall() }}>
               {text}

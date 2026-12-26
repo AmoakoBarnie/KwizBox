@@ -2507,7 +2507,9 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=68"
     ],
     "ids": [
-      -1100331
+      -1100331,
+      -1132524,
+      -1132525
     ]
   },
   {
@@ -2519,7 +2521,8 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=61"
     ],
     "ids": [
-      -1100315
+      -1100315,
+      -1132526
     ]
   },
   {
@@ -2529,11 +2532,16 @@
     "sub_topic": "Verbs",
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=64",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=66"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=66",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=65"
     ],
     "ids": [
       -1100330,
-      -1100329
+      -1100329,
+      -1132521,
+      -1132522,
+      -1132523,
+      -1132527
     ]
   },
   {
@@ -2681,7 +2689,9 @@
     "ids": [
       -1100386,
       -1100385,
-      -1100340
+      -1100340,
+      -1132530,
+      -1132531
     ]
   },
   {
@@ -2690,10 +2700,13 @@
     "topic": "Grammar Usage at Word and Phrase Levels",
     "sub_topic": "Nouns",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=131"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=131",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=132"
     ],
     "ids": [
-      -1100341
+      -1100341,
+      -1132528,
+      -1132529
     ]
   },
   {
@@ -2705,7 +2718,8 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=135"
     ],
     "ids": [
-      -1100384
+      -1100384,
+      -1132532
     ]
   },
   {
@@ -2777,7 +2791,9 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=168"
     ],
     "ids": [
-      -1100387
+      -1100387,
+      -1132533,
+      -1132534
     ]
   },
   {
@@ -5359,7 +5375,8 @@
     "topic": "Algebra",
     "sub_topic": "Unknowns, Expressions and Equations",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=51"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=51",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=52"
     ],
     "ids": [
       -1000061,
@@ -5369,7 +5386,8 @@
       696,
       697,
       699,
-      700
+      700,
+      -1132503
     ]
   },
   {
@@ -5477,7 +5495,8 @@
     "topic": "Number",
     "sub_topic": "Fractions",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=39"
     ],
     "ids": [
       6,
@@ -5486,7 +5505,8 @@
       573,
       668,
       36948849,
-      36948850
+      36948850,
+      -1132505
     ]
   },
   {
@@ -5495,7 +5515,10 @@
     "topic": "Number",
     "sub_topic": "Whole Number Operations",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=32",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=35",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36"
     ],
     "ids": [
       4,
@@ -5532,7 +5555,10 @@
       819,
       824,
       36948847,
-      36948848
+      36948848,
+      -1132501,
+      -1132502,
+      -1132506
     ]
   },
   {
@@ -5542,7 +5568,8 @@
     "sub_topic": "Whole Numbers — Counting and Representation",
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=29"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=29",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=27"
     ],
     "ids": [
       1,
@@ -5556,7 +5583,9 @@
       792,
       800,
       821,
-      36948846
+      36948846,
+      -1132504,
+      -1132507
     ]
   },
   {
@@ -5565,13 +5594,15 @@
     "topic": "Algebra",
     "sub_topic": "Patterns and Relationships",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=104"
     ],
     "ids": [
       -1000075,
       37,
       243,
-      36948885
+      36948885,
+      -1132511
     ]
   },
   {
@@ -5647,7 +5678,8 @@
     "topic": "Geometry and Measurement",
     "sub_topic": "Measurement",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=116"
     ],
     "ids": [
       40,
@@ -5656,7 +5688,8 @@
       240,
       578,
       639,
-      36948882
+      36948882,
+      -1132512
     ]
   },
   {
@@ -5709,12 +5742,14 @@
     "topic": "Number",
     "sub_topic": "Fractions",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=91"
     ],
     "ids": [
       34,
       565,
-      617
+      617,
+      -1132513
     ]
   },
   {
@@ -5756,7 +5791,11 @@
     "topic": "Number",
     "sub_topic": "Whole Numbers — Counting and Representation",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=77",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=76",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=81",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=79"
     ],
     "ids": [
       448,
@@ -5768,7 +5807,11 @@
       988,
       992,
       2015,
-      36948876
+      36948876,
+      -1132508,
+      -1132509,
+      -1132510,
+      -1132514
     ]
   },
   {
@@ -5869,14 +5912,16 @@
     "topic": "Number",
     "sub_topic": "Fractions",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=150"
     ],
     "ids": [
       68,
       268,
       281,
       1790,
-      36948907
+      36948907,
+      -1132520
     ]
   },
   {
@@ -5885,7 +5930,8 @@
     "topic": "Number",
     "sub_topic": "Ratios and Proportion",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=152"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=152",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=153"
     ],
     "ids": [
       79,
@@ -5903,7 +5949,8 @@
       1144,
       1145,
       1148,
-      36948906
+      36948906,
+      -1132515
     ]
   },
   {
@@ -5912,7 +5959,9 @@
     "topic": "Number",
     "sub_topic": "Whole Number Operations",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=143",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145"
     ],
     "ids": [
       277,
@@ -5932,7 +5981,10 @@
       1786,
       1787,
       1788,
-      1789
+      1789,
+      -1132517,
+      -1132518,
+      -1132519
     ]
   },
   {
@@ -5941,7 +5993,8 @@
     "topic": "Number",
     "sub_topic": "Whole Numbers — Counting and Representation",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=139"
     ],
     "ids": [
       543,
@@ -5962,7 +6015,8 @@
       1137,
       1138,
       1775,
-      36948908
+      36948908,
+      -1132516
     ]
   },
   {
@@ -8041,13 +8095,16 @@
     "topic": "Forces and Energy",
     "sub_topic": "Forces and Movement",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=4"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=4",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=34"
     ],
     "ids": [
       -1000066,
       24,
       222,
-      36948861
+      36948861,
+      -1132543,
+      -1132544
     ]
   },
   {
@@ -8112,13 +8169,16 @@
     "topic": "Systems",
     "sub_topic": "Ecosystems",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=4"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=4",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=31"
     ],
     "ids": [
       490,
       36857886,
       36945164,
-      36948857
+      36948857,
+      -1132545,
+      -1132546
     ]
   },
   {
@@ -8140,11 +8200,14 @@
     "topic": "Systems",
     "sub_topic": "Solar System",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=4"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=4",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=30"
     ],
     "ids": [
       34273186,
-      35914823
+      35914823,
+      -1132541,
+      -1132542
     ]
   },
   {
@@ -8172,12 +8235,15 @@
     "topic": "Cycles",
     "sub_topic": "Life Cycles of Organisms",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=44"
     ],
     "ids": [
       49,
       36948886,
-      36948887
+      36948887,
+      -1132547,
+      -1132548
     ]
   },
   {
@@ -8218,12 +8284,15 @@
     "topic": "Forces and Energy",
     "sub_topic": "Electricity and Electronics",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=49"
     ],
     "ids": [
       -1000078,
       53,
-      35778591
+      35778591,
+      -1132551,
+      -1132552
     ]
   },
   {
@@ -8304,12 +8373,15 @@
     "topic": "Systems",
     "sub_topic": "Human Body Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=45"
     ],
     "ids": [
       14026816,
       36614539,
-      36650314
+      36650314,
+      -1132549,
+      -1132550
     ]
   },
   {
@@ -8350,11 +8422,14 @@
     "topic": "Diversity of Matter",
     "sub_topic": "Living and Non-Living Things",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=6"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=6",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=56"
     ],
     "ids": [
       582,
-      34549231
+      34549231,
+      -1132553,
+      -1132554
     ]
   },
   {
@@ -8401,14 +8476,17 @@
     "topic": "Forces and Energy",
     "sub_topic": "Forces and Movement",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=6"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=6",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=65"
     ],
     "ids": [
       82,
       90,
       289,
       36841879,
-      36948916
+      36948916,
+      -1132555,
+      -1132556
     ]
   },
   {
@@ -8417,7 +8495,8 @@
     "topic": "Forces and Energy",
     "sub_topic": "Sources and Forms of Energy",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=6"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=6",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=62"
     ],
     "ids": [
       -1100301,
@@ -8428,7 +8507,9 @@
       34128580,
       35786449,
       36719197,
-      36878247
+      36878247,
+      -1132557,
+      -1132558
     ]
   },
   {
@@ -8481,11 +8562,14 @@
     "topic": "Systems",
     "sub_topic": "Human Body Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=6"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=6",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=60"
     ],
     "ids": [
       537,
-      621
+      621,
+      -1132559,
+      -1132560
     ]
   },
   {
@@ -9730,7 +9814,8 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=215"
     ],
     "ids": [
-      -1132404
+      -1132404,
+      -1132537
     ]
   },
   {
@@ -9763,10 +9848,14 @@
     "topic": "Grammar Usage at Word and Phrase Levels",
     "sub_topic": "Verbs",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=210"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=210",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=212"
     ],
     "ids": [
-      -1132408
+      -1132408,
+      -1132535,
+      -1132536,
+      -1132540
     ]
   },
   {
@@ -9778,7 +9867,8 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=216"
     ],
     "ids": [
-      -1132409
+      -1132409,
+      -1132538
     ]
   },
   {
@@ -9790,7 +9880,8 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=218"
     ],
     "ids": [
-      -1132410
+      -1132410,
+      -1132539
     ]
   },
   {

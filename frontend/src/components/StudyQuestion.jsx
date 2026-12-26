@@ -1,4 +1,6 @@
+import { diagramAlt } from '../diagramAlt.js'
 import { useEffect, useRef, useState } from 'react'
+import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
 import { api, mediaUrl } from '../api.js'
 import { tutorHints, tutorReflection } from '../learningTutor.js'
 
@@ -55,10 +57,13 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
       </div> : !q ? <p role="status">Finding a reviewed example…</p> : (
         <>
           <p className="learn-label">{q.subject} · {q.topic}</p>
-          {q.image_url && <img className="q-image" src={mediaUrl(q.image_url)} alt="Question diagram" />}
+          {q.image_url && <img className="q-image" src={mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
           <h3>{q.question}</h3>
           <div className="learn-choices">
-            {q.options.map((option, index) => (
+            {q.question_type === 'fill_blank' ? (
+              <BlankAnswer numeric={q.subject === 'Mathematics'} disabled={answered}
+                onAnswer={text => setChoice(practiceIndex(text, q.options))} />
+            ) : q.options.map((option, index) => (
               <button key={index} disabled={answered} onClick={() => setChoice(index)}
                 data-answer={!answered ? '' : index === item.correct_index ? 'right' : index === choice ? 'wrong' : ''}>
                 <b>{String.fromCharCode(65 + index)}</b>
@@ -80,7 +85,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
             <div role="status" className="learn-clue">
               <strong>{choice === item.correct_index ? 'You got it!' : 'Correct answer · ' + q.options[item.correct_index]}</strong>
               {item.explanation && <p>{item.explanation}</p>}
-              {study.mistake && <p>In your quiz you chose <b>{q.options[item.selected_index]}</b>.</p>}
+              {study.mistake && item.selected_index >= 0 && <p>In your quiz you chose <b>{q.options[item.selected_index]}</b>.</p>}
               {reviewed && <p>{tutorReflection(q)}</p>}
             </div>
             <button className="btn primary" onClick={() => practise(q)}>Practise this topic in Free Play</button>

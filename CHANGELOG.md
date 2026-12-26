@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## 2026-12-26 | Free Play question formats
+
+- Added typed and choice-based blanks and picture identification, with unscored retries and Mistake Notebook support.
+- Added a reviewed pilot of 60 questions and ten diagrams for BS4–BS6 Mathematics, English and Science.
+
 ## 2026-12-26 | My Learning
 
 - Open **My Learning** from Home, Play or Profile. Try a short daily plan, revisit a difficult topic or follow your subject journey.

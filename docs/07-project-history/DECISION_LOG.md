@@ -29,6 +29,10 @@ These were made by the project owner before 2026-11-10 and remain in force:
 | NaCCA curriculum tagging (class → subject → strand → topic) | DB schema |
 | bcrypt pinned 4.0.1 | `requirements.txt` (environmental constraint) |
 
+## 2026-12-26 | Free Play question formats
+
+[ADR 014](decisions/ADR-014-free-play-formats.md) records grading, privacy and compatibility decisions for typed questions and diagram-based practice.
+
 ## 2026-12-26 | My Learning
 
 [ADR 013](decisions/ADR-013-my-learning.md) explains how the private learning view uses existing progress and how guided practice stays separate from grading.

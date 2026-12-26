@@ -31,8 +31,9 @@ with db:
          option_c,option_d,answer_index,explanation,is_active,question_type)
         VALUES (:id,:class_level,:subject,:topic,:strand,:difficulty,:question,
                 :option_a,:option_b,:option_c,:option_d,:answer_index,:explanation,1,:question_type)""",
-        json.load(open(sys.argv[3])))
-`, database, join(backend, 'migrations/0001_initial_sqlite_schema.sql'), catalogue])
+        [q for q in json.load(open(sys.argv[3])) if q['class_level'] not in ('B4','B5','B6')])
+    db.execute(open(sys.argv[4]).read(), (open(sys.argv[3]).read(), '2026-12-26-free-play-60'))
+`, database, join(backend, 'migrations/0001_initial_sqlite_schema.sql'), catalogue, join(backend, 'src/install_reviewed_authored.sql')])
 
   const socket = createServer()
   socket.listen(0, '127.0.0.1')
@@ -59,6 +60,11 @@ with db:
   page.on('pageerror', e => errors.push(e.message))
   const button = name => page.getByRole('button', { name, exact: true })
   const summary = async () => (await context.request.get(base + '/quiz/learning?class_level=S1')).json()
+  const primary = await browser.newContext({ viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' })
+  const pilotPage = await primary.newPage()
+  pilotPage.on('pageerror', e => errors.push(e.message))
+  await checkFormats({ base, context: primary, page: pilotPage, byId, database })
+  await primary.close()
   await page.goto(base + '/learning')
   await expect(button('Get started ›')).toBeVisible()
   const login = await context.request.post(base + '/auth/guest', {
@@ -140,4 +146,119 @@ with db:
     await once(server, 'exit')
   }
   await rm(dir, { recursive: true, force: true })
+}
+
+// The fixture keeps just the new batch in these primary classes. Exercise all
+// 60 graded responses, including stale clients and the real browser controls.
+async function checkFormats({ base, context, page, byId, database }) {
+  const post = (path, data) => context.request.post(base + '/quiz/' + path, {
+    headers: { Origin: base }, data,
+  })
+  const selection = { class_level: 'B4', subject: 'Mathematics', practice_catalogue: true }
+  for (const [path, more] of [['pack', {}], ['pack', { daily: true, mixed_formats: true }],
+    ['offline-pack', { mixed_formats: true }]]) {
+    const r = await post(path, { ...selection, ...more })
+    assert.equal(r.status(), 404, await r.text())
+  }
+  const seen = new Set()
+  const answer = q => byId.get(q.id)['option_' + 'abcd'[byId.get(q.id).answer_index]]
+  const typed = q => q.question_type === 'fill_blank'
+  const inspect = q => {
+    assert.ok(!seen.has(q.id))
+    seen.add(q.id)
+    assert.equal(q.question_type, byId.get(q.id).question_type)
+    assert.ok(!('answer_index' in q || 'explanation' in q))
+    assert.equal(q.options.length, typed(q) ? 0 : 4)
+  }
+  // Keep API checks anonymous so the other user's notebook is unchanged.
+  for (const cls of ['B5', 'B6']) {
+    for (const subject of ['Mathematics', 'English', 'Science']) {
+      const cfg = { ...selection, class_level: cls, subject, mixed_formats: true }
+      const r = await post('pack', cfg)
+      assert.equal(r.status(), 200, await r.text())
+      const pack = await r.json()
+      pack.forEach(inspect)
+      const payload = {
+        ...cfg, attempt_id: r.headers()['x-quiz-attempt-id'], question_ids: pack.map(q => q.id),
+        answers: pack.map(q => typed(q)
+          ? { question_id: q.id, selected_index: -1, answer_text: ' ' + answer(q).toUpperCase() + ' ' }
+          : { question_id: q.id, selected_index: byId.get(q.id).answer_index }),
+      }
+      if (subject === 'Mathematics') {
+        const forged = structuredClone(payload)
+        forged.answers[0] = { question_id: pack[0].id, selected_index: byId.get(pack[0].id).answer_index }
+        assert.equal((await post('submit', forged)).status(), 400)
+        assert.equal((await post('check', { ...forged.answers[0], attempt_id: payload.attempt_id })).status(), 400)
+      }
+      const result = await post('submit', payload)
+      assert.equal(result.status(), 200, await result.text())
+      const saved = await result.json()
+      assert.equal(saved.correct, pack.length)
+      assert.deepEqual(await (await post('submit', payload)).json(), saved)
+      if (subject === 'Mathematics') {
+        payload.answers[0].answer_text = '999999'
+        assert.equal((await post('submit', payload)).status(), 409)
+      }
+    }
+  }
+  const login = await context.request.post(base + '/auth/guest', {
+    headers: { Origin: base }, data: { nickname: 'Pilot learner', class_level: 'B4' },
+  })
+  assert.equal(login.status(), 200)
+  for (const subject of ['Mathematics', 'English', 'Science']) {
+    const pending = page.waitForResponse(r => r.url() === base + '/quiz/pack')
+    await page.goto(base + '/quiz?class_level=B4&subject=' + subject + '&perfect_run=true')
+    const pack = await (await pending).json()
+    const missed = pack.find(typed) || pack[0]
+    for (const [index, q] of pack.entries()) {
+      inspect(q)
+      await expect(page.locator('.qcount')).toHaveText((index + 1) + '/' + pack.length)
+      await expect(page.locator('.question-format')).toBeVisible()
+      const wrong = q === missed
+      if (typed(q)) {
+        const entry = page.locator('.question-card > .blank-answer')
+        await expect(entry.locator('button')).toBeDisabled()
+        await entry.locator('input').fill(wrong ? (subject === 'Mathematics' ? '999999' : 'otherword') :
+          (subject === 'Mathematics' ? '0' + answer(q) : answer(q).toUpperCase()))
+        await entry.locator('button').click()
+      } else {
+        if (q.image_url) await expect.poll(() => page.locator('.question-card > .q-image-wrap img').evaluate(el => el.naturalWidth)).toBeGreaterThan(0)
+        await page.locator('button.option').nth((byId.get(q.id).answer_index + Number(wrong)) % 4).click()
+      }
+      await expect(page.locator('.feedback-line')).toHaveClass(wrong ? /wrong/ : /correct/)
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await page.locator('.next-btn').click()
+    }
+    await expect(page.locator('.perfect-run-result')).toContainText((pack.length - 1) + '/' + pack.length)
+    await page.locator('.mistake-revision-toggle').click()
+    if (typed(missed)) {
+      await page.locator('.revision-item input').fill(answer(missed))
+      await page.locator('.revision-item button').click()
+    } else {
+      await expect(page.locator('.revision-item img')).toBeVisible()
+      await page.locator('.revision-option').filter({ has: page.getByText(answer(missed), { exact: true }) }).first().click()
+    }
+    await expect(page.locator('.revision-accuracy')).toContainText('100%')
+  }
+  assert.equal(seen.size, 60)
+  const notebook = async () => (await context.request.get(base + '/quiz/learning?class_level=B4')).json()
+  const before = await notebook()
+  assert.equal(before.mistakes.length, 3)
+  const maths = before.mistakes.find(m => m.question.subject === 'Mathematics')
+  await page.goto(base + '/learning')
+  await page.getByRole('button', { name: 'Notebook', exact: true }).click()
+  await page.getByLabel('Notebook subject').selectOption('Mathematics')
+  await page.locator('.learn-entry').click()
+  await page.getByRole('button', { name: 'Ask AI Tutor for a hint' }).click()
+  await page.locator('.learn-dialog input').fill(answer(maths.question))
+  await page.locator('.learn-dialog .blank-answer button').click()
+  await expect(page.locator('.learn-dialog [role=status]')).toContainText('You got it!')
+  assert.deepEqual(await notebook(), before)
+  execFileSync(process.env.PYTHON || 'python3', ['-c', `
+import sqlite3,sys
+db = sqlite3.connect(sys.argv[1])
+for req, res in db.execute("SELECT request_json,response_json FROM quiz_attempts WHERE completed_at IS NOT NULL"):
+    assert 'answer_text' not in req and 'otherword' not in res
+`, database])
+  console.log('PASS all 60 format questions, server grading, retries, 320px Free Play, revision and legacy gates')
 }

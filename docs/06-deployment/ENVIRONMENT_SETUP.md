@@ -69,6 +69,18 @@ Check: `curl http://localhost:8001/health` → `{"status":"ok","service":"KwizBo
 On startup the app runs idempotent SQLite migrations and seeds the super-admin
 account if missing.
 
+## Try the 60-question batch
+
+For a disposable pilot, follow the local demo above with `batch=2026-12-26-free-play-60` in place of the English batch. The dry run and installation should each report 60 rows. The demo database contains only the pilot. The older example request and duel availability expectations do not apply. In the app, open Free Play and choose BS4–BS6 and Mathematics, English or Science. To check the new client contract directly, use the following command.
+
+```bash
+curl -fsS -H 'Content-Type: application/json' \
+  -d '{"class_level":"B4","subject":"Science","practice_catalogue":true,"mixed_formats":true}' \
+  http://127.0.0.1:8001/quiz/pack
+```
+
+Expect six picture questions. Use `node tests/e2e-learning.mjs` from `frontend/` after building both applications to exercise all 60 with isolated data. Production installation is separate and follows the [backup and release procedure](RUST_CUTOVER_RUNBOOK.md).
+
 ## Frontend
 
 ```bash

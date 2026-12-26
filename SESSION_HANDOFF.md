@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-26 | Upgrade 1
+
+Use [the pilot setup](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-60-question-batch) to reproduce the reviewed Free Play batch. Confirm CI on the branch before merging. No production database changes were made. Check for conflicting IDs and verify a backup before any later installation. Daily, duels and offline practice retain the previous formats.
+
 ## 2026-12-26 | My Learning
 
 See [verification](docs/05-testing/TEST_RESULTS.md) and [ADR 013](docs/07-project-history/decisions/ADR-013-my-learning.md). Use the Rust service with reviewed questions for tutor checks. The synthetic parity bank leaves hints disabled. Before release, verify the pull request checks and test the combined Rust and web build on a phone. No schema change or content installation is required by the feature.

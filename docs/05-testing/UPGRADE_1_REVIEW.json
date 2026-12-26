@@ -1,0 +1,699 @@
+{
+  "batch": "2026-12-26-free-play-60",
+  "baseline": "f030b99",
+  "curriculum_sha256": {
+    "Mathematics": "2157c2b62d96824b4f8fc1b4c9d6c83bd4e596013678b179ef680ad9e4987b30",
+    "English": "31727bc67e6beba32a5687fa6cffca9b41a4d13c5220e236534f1566fc0d8bdd",
+    "Science": "685774b4feb172a67bcb20ed673d332d399e28026a3fe1245176005ed97b4dcc"
+  },
+  "items": [
+    {
+      "id": -1132501,
+      "indicator": "B4.1.2.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=32",
+      "answer": "56",
+      "question_sha256": "7e91e3bae14bc15e9c02865b0af4706a0992e81bac27874fc5005ca027070c5d",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132502,
+      "indicator": "B4.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=35",
+      "answer": "12",
+      "question_sha256": "271a2ac2f4bbcca146f2d7243c40bdd0ca62ad36ce3409d206448ecedb4a5984",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132503,
+      "indicator": "B4.2.2.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=52",
+      "answer": "53",
+      "question_sha256": "f85c959125fc9c60cd0a2de1d8ba663ec8edf5706237a0fc382912d968ae19e3",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132504,
+      "indicator": "B4.1.1.3.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=27",
+      "answer": "7",
+      "question_sha256": "394a602c5691773dc7cbdc1b28926c50a5da80d49247f25b4a4a6f9f16998ce7",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132505,
+      "indicator": "B4.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=39",
+      "answer": "2",
+      "question_sha256": "7b8ddbe4111354ce96af17736b107e77a8739607f546ca600278f69e8b79d414",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132506,
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "answer": "37",
+      "question_sha256": "b4da2ece4dc1ff2255ba5fed7aec4930adb6eb90a9582978d8f3d8abdde032f6",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132507,
+      "indicator": "B4.1.1.3.5",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=29",
+      "answer": "25",
+      "question_sha256": "515cc80a79e7fa3a3a3562a09ad4af85930d7449d8a68432548d8435e598c46d",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132508,
+      "indicator": "B5.1.1.2.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=77",
+      "answer": "47",
+      "question_sha256": "7508aab6950d3aaf1cd167b3562cdc7439a30e8c157abaa285b3cd5dbae85fc2",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132509,
+      "indicator": "B5.1.1.1.5",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=76",
+      "answer": "40000",
+      "question_sha256": "3665d4eac5e77901a678e7ce5af71beff313d76de613370361ac3b3e24c15d65",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132510,
+      "indicator": "B5.1.1.3.4",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=81",
+      "answer": "6",
+      "question_sha256": "17b0e0855b80a6513b67902c74dba0121f06d6df6df85c9e2b39ccb79b58405f",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132511,
+      "indicator": "B5.2.1.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=104",
+      "answer": "43",
+      "question_sha256": "59f5c2083a1b9a91e0c6e79f9f22060de21487eb2624056c7b98cd5322614abe",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132512,
+      "indicator": "B5.3.2.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=116",
+      "answer": "50",
+      "question_sha256": "b483de3525976d143b7623c8835c29ccb436ca161bfcf599aa6adaf2370e859c",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132513,
+      "indicator": "B5.1.3.1.4",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=91",
+      "answer": "7",
+      "question_sha256": "7d512d728b544ed230eb9b01b9b83f6fb092f68735a0ae9c1dee9309c0965159",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132514,
+      "indicator": "B5.1.1.3.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=79",
+      "answer": "37",
+      "question_sha256": "6de2bc1dcbc3593caa91a92cda8472afcddedc3873dab6f9d332a43962519100",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132515,
+      "indicator": "B6.1.4.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=153",
+      "answer": "45",
+      "question_sha256": "e03db0ca0ac07ea75633fd221931c76e1e028721d506eef30c17837949780f20",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132516,
+      "indicator": "B6.1.1.3.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=139",
+      "answer": "36",
+      "question_sha256": "6660e8d914d0948f974f2c57d04e1606e4c1d7b92393a4e578d2e4b6ff60b1e3",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132517,
+      "indicator": "B6.1.2.2.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=143",
+      "answer": "3024",
+      "question_sha256": "f7fe1cb4eedc890b16fd119cb7333fc21172a2791ea9e65156ac7b3965aced5d",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132518,
+      "indicator": "B6.1.2.4.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "answer": "105",
+      "question_sha256": "72a1da4900f9eaf4282a7acefc26345f63efe361a0facb9794f9a93cb950dadc",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132519,
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "answer": "33",
+      "question_sha256": "86e49f52501ca334c71adc079ed1403ed161854e23c157e55f6cd4e39a3f1d11",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132520,
+      "indicator": "B6.1.3.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=150",
+      "answer": "3",
+      "question_sha256": "b8ae7636cdb3ed458739c410bdfc036dff1604e1e7dad6c2d8339cd75a6c57f5",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132521,
+      "indicator": "B4.3.5.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=64",
+      "answer": "reads",
+      "question_sha256": "19ac7151a1007c6ffaf01e7ae4e86517afd98e8d44026bd5b1bd6480ac4716b3",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132522,
+      "indicator": "B4.3.5.1.4",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=65",
+      "answer": "carried",
+      "question_sha256": "a8576bf8187f0648a4675387adae7524d2487c16f45564b636b092c00246c55c",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132523,
+      "indicator": "B4.3.5.1.3",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=65",
+      "answer": "stop",
+      "question_sha256": "5e18d066e76971c4498f74d227a049796a02efb46a3718604340ae889d5a3fc8",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132524,
+      "indicator": "B4.3.8.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=68",
+      "answer": "but",
+      "question_sha256": "d520236685e907d2a30303c524bd1d35945d276cc525ac59e23818997aafae53",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132525,
+      "indicator": "B4.3.8.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=68",
+      "answer": "or",
+      "question_sha256": "b570d05c226f9d55df8db5642bb232e40a01ff04fc8405c40437dc08bae985f3",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132526,
+      "indicator": "B4.3.2.1.5",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=61",
+      "answer": "Whose",
+      "question_sha256": "d5fb7c6d83b76829fccb781882766fd32d33345e9102bc1995d08c91fc96243d",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132527,
+      "indicator": "B4.3.5.1.7",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=66",
+      "answer": "Fold",
+      "question_sha256": "72d2ab6b910992ac8dc47943dadafaefb9fb3639e0327685b3425e850e2b39c9",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132528,
+      "indicator": "B5.3.1.1.3",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=131",
+      "answer": "swarm",
+      "question_sha256": "2b2495bd498778ed34f078e77aca0f00bf6ba01cefad2a81f2041e9987524d4d",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132529,
+      "indicator": "B5.3.1.1.4",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=132",
+      "answer": "honesty",
+      "question_sha256": "561a21136c103d1c600caba32644a92021ea6ad243fec7e7bae836963fde2106",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132530,
+      "indicator": "B5.3.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=133",
+      "answer": "an",
+      "question_sha256": "6ef44c4d2f30885a025d9e8ad26a4e291090a419e5ff1d0612819ed904c1a3b4",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132531,
+      "indicator": "B5.3.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=133",
+      "answer": "The",
+      "question_sha256": "2bcf22647de3a62829f8f2741a864fe2bdffdd9bbfdbd16c0be0175e621712e8",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132532,
+      "indicator": "B5.3.3.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=135",
+      "answer": "Someone",
+      "question_sha256": "460e3430af65d4da1e6610fda5e0b0bb1b361faab6087bee1d055aacef065c4c",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132533,
+      "indicator": "B5.5.4.1.4",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=168",
+      "answer": "is",
+      "question_sha256": "536dabb63f0ef7f3210815efa4867938e5f8746f4cc9047633661803e7d9c4e0",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132534,
+      "indicator": "B5.5.4.1.4",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=168",
+      "answer": "sweep",
+      "question_sha256": "089187f0acf5ac963bfcc0161e93e42694d9020c187563174025a3faf07f293b",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132535,
+      "indicator": "B6.3.5.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=210",
+      "answer": "has",
+      "question_sha256": "9d37acab98db87a28c8a22a76c79e1507e43d5c2fbaa70443afac70ca6d24182",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132536,
+      "indicator": "B6.3.5.1.6",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=212",
+      "answer": "were practising",
+      "question_sha256": "ddd8f2eee823ee6e00eafcae2f786bfee352ca316f329d203423240cef8a9b4c",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132537,
+      "indicator": "B6.3.8.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=215",
+      "answer": "so that",
+      "question_sha256": "856774fa48edaf0f9d5dca39834fa90e7987e3d1c1f02a5456c79085f0f1f500",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132538,
+      "indicator": "B6.3.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=216",
+      "answer": "must",
+      "question_sha256": "fb6eaa2bcd8e17f1dc1639f120233888a98751bdef430ec2435dcb6e6c94541c",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132539,
+      "indicator": "B6.3.11.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=218",
+      "answer": "very hot",
+      "question_sha256": "527b5115d331f5fc50569083c0d529610e8f777b6f58df57f1968d23cef46ce8",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132540,
+      "indicator": "B6.3.5.1.7",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=212",
+      "answer": "Stay",
+      "question_sha256": "c3ddb4990f80d710081617c6ac1bb28d9657ea8a2614d6677e8425ffdcc04909",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132541,
+      "indicator": "B4.3.2.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=30",
+      "answer": "P",
+      "question_sha256": "508d863ef9500c1b3078d29960b07b3fd70ca6b5d97673727202ada12d10e04c",
+      "image_sha256": "da3b77dee32acc59414ee5fe267c2f2836d07be501911ef9247e9c16ee155e41",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132542,
+      "indicator": "B4.3.2.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=30",
+      "answer": "The Sun",
+      "question_sha256": "8321d669be77ff2eaa0595296a7b30d0966e23afc4391da4420043005fe69093",
+      "image_sha256": "da3b77dee32acc59414ee5fe267c2f2836d07be501911ef9247e9c16ee155e41",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132543,
+      "indicator": "B4.4.3.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=34",
+      "answer": "B",
+      "question_sha256": "447e7e363c9d56cf08494e0cf12ab570db89a24a1bf4a4d5487003fc30f29c0e",
+      "image_sha256": "f4669e6107825e9ce1469bc59603cb79881a1a58e585adfdb093d88751cf8ed2",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132544,
+      "indicator": "B4.4.3.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=34",
+      "answer": "The ends are pulled apart.",
+      "question_sha256": "c260292d067a791c9f94bb35eb34c69aa152f0c5f4bf88ad5ac94bcd7d005882",
+      "image_sha256": "f4669e6107825e9ce1469bc59603cb79881a1a58e585adfdb093d88751cf8ed2",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132545,
+      "indicator": "B4.3.3.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=31",
+      "answer": "B and C",
+      "question_sha256": "7a4815357a5d3074589a1cecb87020a8d8f8951cb5295ecb33cf495c6054f372",
+      "image_sha256": "693dfc8c14e88609d79cf237c7249fd6632e39964e775d7ea64bf2c33d421129",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132546,
+      "indicator": "B4.3.3.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=31",
+      "answer": "A",
+      "question_sha256": "6973ac9217f5813c57bcba4361597914eab2bf4f6361f5f0fbb5f4e5d8f531c5",
+      "image_sha256": "693dfc8c14e88609d79cf237c7249fd6632e39964e775d7ea64bf2c33d421129",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132547,
+      "indicator": "B5.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=44",
+      "answer": "Leaf",
+      "question_sha256": "00e2853c4f9ba86323c78bb87af197b3ae75dc4e28ff104d20e55fd392b51db4",
+      "image_sha256": "885193fa6e426aaf7b296a134eaf09d08f20757a5ddf116cc781045e28e7c916",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132548,
+      "indicator": "B5.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=44",
+      "answer": "D",
+      "question_sha256": "5c69388f5ff18192972c9a1b0be5e6c9aa1bfb2c22b53fac1e8a89b1c5fb613c",
+      "image_sha256": "885193fa6e426aaf7b296a134eaf09d08f20757a5ddf116cc781045e28e7c916",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132549,
+      "indicator": "B5.3.1.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=45",
+      "answer": "Lungs",
+      "question_sha256": "fff03499547032e27e43354d126815a9dd51b981e1b1016dc77ff115bb335d24",
+      "image_sha256": "d4f832225c2aeafe0d1ab036897ac00450a7be8679e0321634c2c426a94d4660",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132550,
+      "indicator": "B5.3.1.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=45",
+      "answer": "Windpipe",
+      "question_sha256": "f8abcaa069f3663abbada7661d3ef1a80d97a9e9e3157d7503c057f4b4d229e8",
+      "image_sha256": "d4f832225c2aeafe0d1ab036897ac00450a7be8679e0321634c2c426a94d4660",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132551,
+      "indicator": "B5.4.2.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=49",
+      "answer": "B",
+      "question_sha256": "ba88034035376e7bb45901a3ff641390468a19ce6e88887c72cf5ac0943bc270",
+      "image_sha256": "2d6d26f89810a79d7fc3209677c9cf0b651baf8804626693ee0bc40ed2298cf2",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132552,
+      "indicator": "B5.4.2.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=49",
+      "answer": "Cell",
+      "question_sha256": "d663487cbb59e36ac70efae3912d9de276a95a89eef66d8114e47dd33b04de40",
+      "image_sha256": "2d6d26f89810a79d7fc3209677c9cf0b651baf8804626693ee0bc40ed2298cf2",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132553,
+      "indicator": "B6.1.1.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=56",
+      "answer": "P, one thick main root",
+      "question_sha256": "8dad1408cfa42f5471c0b1c8dd40ca180704427acb000b84dde4a4431fecf7b6",
+      "image_sha256": "4bdf2169b382604014d3fc12fdc5ad4c1f2b0a944f12ad1b51ad918c69ce526f",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132554,
+      "indicator": "B6.1.1.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=56",
+      "answer": "Q, fibrous",
+      "question_sha256": "108dd35fcc5a4a43e30fae71eb463450967bba8cc22c8e1b9898e50ff1504ce2",
+      "image_sha256": "4bdf2169b382604014d3fc12fdc5ad4c1f2b0a944f12ad1b51ad918c69ce526f",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132555,
+      "indicator": "B6.4.3.2.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=65",
+      "answer": "Pulley",
+      "question_sha256": "5e3dc00e0002a0ef0425668dd3dc65b85af289d32f430415b9cf7d9096b95cbd",
+      "image_sha256": "cc0be72823a7c74c7ebae33b68f63e151d3afd82ddfa4c0372dd514d21af1f3c",
+      "blind_keys": [
+        "B",
+        "B"
+      ]
+    },
+    {
+      "id": -1132556,
+      "indicator": "B6.4.3.2.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=65",
+      "answer": "Inclined plane",
+      "question_sha256": "c4a0de46a8aa93c836377b2c16fab1cfed3165275c875a78fc89ff2fa1916b33",
+      "image_sha256": "cc0be72823a7c74c7ebae33b68f63e151d3afd82ddfa4c0372dd514d21af1f3c",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132557,
+      "indicator": "B6.4.1.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=62",
+      "answer": "Sunlight at P",
+      "question_sha256": "8c6c74b18696b3a3e78f59033c151a9d22aa5319b7a93b3fe2c2fe1958f2af6d",
+      "image_sha256": "d816f2bdc008bcb68612627e8be1fe686e86f1a40ff70c4b4652651498e2ed90",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "id": -1132558,
+      "indicator": "B6.4.1.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=62",
+      "answer": "Q only",
+      "question_sha256": "8cfb8811d17a829e9fc6ff451e29ed0e1c77c9f7389d2173a26dac68e03e2297",
+      "image_sha256": "d816f2bdc008bcb68612627e8be1fe686e86f1a40ff70c4b4652651498e2ed90",
+      "blind_keys": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": -1132559,
+      "indicator": "B6.3.1.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=60",
+      "answer": "A",
+      "question_sha256": "fe29e2374c0b08df7df7d8d43090a02b32bfcae745a5a160651e395aaec0dc64",
+      "image_sha256": "1c9ee41da97321de54c23f38a2f87e9cf6e643339d2b97a688f09a9d766a7640",
+      "blind_keys": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "id": -1132560,
+      "indicator": "B6.3.1.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=60",
+      "answer": "Urine",
+      "question_sha256": "7c30381611af0f44b13be2f2de1eb885632e52027b3ec7bedc7d4c7bc7364e23",
+      "image_sha256": "1c9ee41da97321de54c23f38a2f87e9cf6e643339d2b97a688f09a9d766a7640",
+      "blind_keys": [
+        "D",
+        "D"
+      ]
+    }
+  ],
+  "review": "Two independent AI reviewers solved all questions without keys or explanations and checked the rendered illustrations and cited curriculum pages. Both reviewed the seven affected items again after edits. No teacher sign-off is claimed.",
+  "duplicate_screen": "No normalized matches against 7814 prior text fields from the baseline catalogue, curriculum output, scripts and testing evidence.",
+  "changes": [
+    "B5 mixed fractions now exceed one.",
+    "B4 simple present is explicit.",
+    "B6 past continuous now includes an intervening event.",
+    "Separate orbital paths and clearer ureter pointer."
+  ]
+}

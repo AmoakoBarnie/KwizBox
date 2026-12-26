@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-At revision `a4f6d86` this yields 2,826 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
+With the Free Play pilot this yields 2,886 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -75,7 +75,7 @@ from guest rows.
 Question-bank rows hold `class_level`, `subject`, `topic`, `sub_topic`, `strand`,
 `difficulty`, question text, `option_a` through `option_d`, `answer_index`,
 `explanation`, `question_type`, `image_url`, `is_active`, `times_answered` and
-`times_correct`. Types include `mcq`, `true_false` and `image_mcq`; true/false
+`times_correct`. Types include `mcq`, `true_false`, `image_mcq`, `blank_choice`, `fill_blank` and `picture_id`; true/false
 output exposes two options. The class/subject/difficulty composite index
 supports pack filtering. Normal attempts retain their issued content separately,
 so later bank edits/deletions do not change those attempts' grading.
