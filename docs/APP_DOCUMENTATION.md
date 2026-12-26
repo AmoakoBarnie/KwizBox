@@ -8,6 +8,12 @@ Pick a subject and optionally narrow it to a topic. Choose a broad selection for
 
 A retry gives you another chance to recall the answer without changing your mark, streak or XP. Later rounds can draw on your completed answers to revisit difficult material. See [how questions are chosen](04-development/ADAPTIVE_PRACTICE.md).
 
+### Perfect Run and revision
+
+Turn on **Perfect Run goal** to aim for 12 correct answers. A miss lets you keep playing. A shorter round counts as practice, even if you get every answer right. Choose **Try Perfect Run Again** for a new quiz with the same class, subject, topic and subtopic. Some questions may repeat. Choose **Change selection** to try a broader topic.
+
+After any online Free Play round with missed questions, open **Revise mistakes** before refreshing the results page. Answer each question once and read the explanation. Revision accuracy counts only the questions you have tried again. Your original quiz score stays the same.
+
 ## Daily Challenge
 
 Choose your class and subject. The day changes at midnight UTC. Compare results with someone using the same selection. Different filters or a change to the available bank can produce different questions. Personal Free Play history does not change the Daily pack.

@@ -462,3 +462,7 @@ practice subject can still have fewer than twelve eligible questions.
 ## 2026-12-26 | Clean checkout checks
 
 Build the frontend before running the Node suite. The production worker check reads `dist/sw.js`. For a local reviewed pack, follow the [temporary demo](docs/06-deployment/ENVIRONMENT_SETUP.md#local-demo). Reviewed mode checks for the presence of `KWIZBOX_REVIEWED_ONLY`, so even `0` enables it. Use a clean shell for parity tests.
+
+## 2026-12-26 | Revision after reload
+
+React Router history state can survive a full reload. The presence of a result in navigation state alone does not prove this document submitted it. Check the recorded `performance.timeOrigin` before offering revision, and exercise a real page reload in browser tests.

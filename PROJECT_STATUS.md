@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-26 | Perfect Run and revision on the feature branch
+
+Free Play now offers a 12/12 goal, a fresh attempt with the same filters and a separate revision score. The results screen works again and hides revision after reload. See the [player guide](docs/APP_DOCUMENTATION.md#perfect-run-and-revision) and [local results](docs/05-testing/TEST_RESULTS.md). Production rollout remains separate.
+
 ## 2026-12-26 | Source and release status
 
 At `a4f6d86`, main includes adaptive Free Play and scheduled Daily rotation. The [reviewed catalogue](docs/02-architecture/DATABASE_SCHEMA.md#reviewed-content) contains 2,826 questions, including the B6 English batch. The [setup guide](docs/06-deployment/ENVIRONMENT_SETUP.md#local-demo) now exercises that batch on a temporary database.

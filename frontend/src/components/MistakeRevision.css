@@ -1,0 +1,125 @@
+.mistake-revision {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.mistake-revision-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mistake-revision-toggle span:last-child {
+  font-size: 14px;
+}
+
+@media (max-width: 400px) {
+  .mistake-revision .mistake-revision-toggle {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+.mistake-revision .hint {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.mistake-revision-body {
+  margin-top: 14px;
+}
+
+.revision-progress {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: center;
+}
+
+.revision-accuracy {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.revision-item {
+  padding: 14px 0;
+  border-top: 1px solid var(--glass-border);
+}
+
+.revision-item h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.revision-question {
+  margin: 10px 0 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.revision-options {
+  display: grid;
+  gap: 8px;
+}
+
+.revision-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: #ffffff0a;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.revision-option:hover:not(:disabled) {
+  border-color: var(--green-dark);
+  background: #ffffff14;
+}
+
+.revision-option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.revision-option.correct {
+  border-color: var(--green-dark);
+  background: rgba(0, 210, 126, .16);
+}
+
+.revision-option.wrong {
+  border-color: var(--red);
+  background: rgba(255, 77, 94, .13);
+}
+
+.revision-feedback {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.revision-feedback p {
+  margin: 6px 0 0;
+  white-space: pre-line;
+}
+
+.revision-complete {
+  margin: 14px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(0, 210, 126, .12);
+  font-weight: 800;
+  text-align: center;
+}

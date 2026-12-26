@@ -10,7 +10,15 @@ import Mascot from '../components/Mascot.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
 import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
 import { buildOfflineResult, getOfflinePack, offlineMediaUrls } from '../offlinePractice.js'
-import { baseQuestionPoints, questionBadge, questionPoints, streakMultiplier } from '../quizRules.js'
+import {
+  baseQuestionPoints,
+  buildRevisionItems,
+  PERFECT_RUN_TARGET,
+  perfectRunProgress,
+  questionBadge,
+  questionPoints,
+  streakMultiplier,
+} from '../quizRules.js'
 
 // Let the server schedule reviews once the shortest interval has elapsed.
 const sessionSeen = new Map()
@@ -55,6 +63,7 @@ export default function Quiz() {
   const [submitError, setSubmitError] = useState('')
   const [submitBlocked, setSubmitBlocked] = useState(false)
   const [misses, setMisses] = useState([])
+  const [gradedOutcomes, setGradedOutcomes] = useState([])
   const [recalled, setRecalled] = useState(false)
   const [attemptId, setAttemptId] = useState(null)
   const [startedAt, setStartedAt] = useState(null)
@@ -106,6 +115,11 @@ export default function Quiz() {
         daily: params.get('daily') === 'true',
       }
 
+  // Presentation only for a normal Free Play round. The server still chooses
+  // and grades the pack; daily, offline and duel rounds ignore this flag.
+  const perfectRun = !offline && !challenge && !roomCode && !cfg.daily
+    && params.get('perfect_run') === 'true'
+
   async function load(signal) {
     setLoading(true); setErr('')
     try {
@@ -145,13 +159,16 @@ export default function Quiz() {
         setPack(c.questions); setStartedAt(Date.now())
         return
       }
+      // An explicit second run may need the recent questions to reach 12.
+      // Ask the server for a fresh pack without clearing other Free Play history.
+      const replay = perfectRun && location.state?.replayPerfectRun === true
+      const filters = cfg.daily || replay ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
       let issued
       try {
-        const filters = cfg.daily ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
         issued = await api.packWithAttempt(filters, token, signal)
       } catch (e) {
         if (signal.aborted) return
-        if (!cfg.daily && /No questions found|404/.test(e.message) && sessionSeen.size) {
+        if (filters.exclude_ids?.length && /No questions found|404/.test(e.message)) {
           sessionSeen.clear()
           issued = await api.packWithAttempt(cfg, token, signal)
         } else { throw e }
@@ -243,6 +260,15 @@ export default function Quiz() {
   const isLast = idx === pack.length - 1
   const answered = answers.length > idx
   const isTF = q.question_type === 'true_false' || q.options.length === 2
+  const perfectProgress = perfectRunProgress(gradedOutcomes, pack.length)
+  const perfectRunShortPack = perfectRun && pack.length < PERFECT_RUN_TARGET
+  const perfectRunMessage = perfectRunShortPack
+    ? `This practice round has ${pack.length} question${pack.length === 1 ? '' : 's'}. A Perfect Run needs ${PERFECT_RUN_TARGET} out of ${PERFECT_RUN_TARGET}.`
+    : perfectProgress.complete
+      ? 'All 12 right! Finish the round to see your result.'
+      : perfectProgress.stillPossible
+        ? `${perfectProgress.correct} correct so far. Keep going — every remaining answer counts.`
+        : 'Try for 12/12 next round. Every answer still counts, and you can practise missed questions at the end.'
 
   async function choose(i, retry = false) {
     if (checking.current || advancing.current || answered || reveal || checkBlocked) return
@@ -294,6 +320,15 @@ export default function Quiz() {
     setReveal({ is_correct, correct_index, explanation })
     if (practice && !is_correct) {
       setMisses(prev => [...prev, { index: idx, question: q, correct_index, explanation }])
+    }
+    if (practice && !offline) {
+      // Record the first graded outcome once. A later recall retry does not
+      // append or replace this outcome, so it cannot alter the goal count.
+      setGradedOutcomes(prev => (
+        prev.some((outcome) => String(outcome.question_id) === String(q.id))
+          ? prev
+          : [...prev, { question_id: q.id, is_correct }]
+      ))
     }
     if (is_correct) {
       setBestStreak((b) => Math.max(b, newStreak))
@@ -423,9 +458,20 @@ export default function Quiz() {
       const res = await api.submit(submissionPayload.current, token)
       if (!mounted.current) return
       if (user) refreshUser().catch(() => {})
+      const summaryCfg = { ...cfg, perfect_run: perfectRun }
+      const mediaByQuestionId = Object.fromEntries(
+        (pack || [])
+          .filter((question) => question?.id != null)
+          .map((question) => [question.id, question.image_url || null]),
+      )
+      const revisionItems = !cfg.daily && !roomCode
+        ? buildRevisionItems(res.feedback, mediaByQuestionId)
+        : []
       try { localStorage.setItem('kwizbox_last_result', JSON.stringify(res)) } catch (e) {}
-      try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch (e) {}
-      nav('/summary', { state: { result: res, cfg } })
+      try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(summaryCfg)) } catch (e) {}
+      nav('/summary', {
+        state: { result: res, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin },
+      })
     } catch (e) {
       if (mounted.current) {
         setSubmitError(e.message || 'Could not save your result. Check your connection and retry.')
@@ -471,6 +517,21 @@ export default function Quiz() {
         <div className="offline-practice-banner" role="status">
           📴 Offline practice · answers are checked on this device. Nothing is sent to your account.
         </div>
+      )}
+
+      {perfectRun && (
+        <section className="perfect-run-banner" aria-label="Perfect Run progress">
+          <div className="perfect-run-head">
+            <strong>{perfectRunShortPack ? 'Practice round' : '💎 Perfect Run goal'}</strong>
+            <span>{perfectProgress.correct}/{pack.length} correct</span>
+          </div>
+          {!perfectRunShortPack && (
+            <div className="perfect-run-track" aria-hidden="true">
+              <span style={{ width: `${perfectProgress.percent}%` }} />
+            </div>
+          )}
+          <p role="status">{perfectRunMessage}</p>
+        </section>
       )}
 
       {/* Live duel strip — rival progress, display only */}

@@ -5,11 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import Mascot from '../components/Mascot.jsx'
 import DuelLeaderboard from '../components/DuelLeaderboard.jsx'
+import MistakeRevision from '../components/MistakeRevision.jsx'
 import Confetti from '../components/Confetti.jsx'
 import { evaluateBadges, loadBadges, saveBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
 import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
+import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
 import { useState, useEffect } from 'react'
 
 const fadeUp = {
@@ -287,7 +289,10 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
 }
 
 
-function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, showShareCard, setShowShareCard, shareToast, setShareToast }) {
+function renderSummary({
+  result, cfg, nav, user, isGuest, fromStorage = false, revisionItems = [],
+  showShareCard, setShowShareCard, shareToast, setShareToast,
+}) {
   // Offline results are device-local: never award badges/XP or imply that a
   // server leaderboard was updated.
   const offline = result.offline === true
@@ -302,9 +307,21 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
   const pct = Math.round(accuracy * 100)
   const mistakes = feedback.filter((f) => !f.is_correct)
   const gotRight = total - mistakes.length
-  const perfectScore = pct === 100 && total >= 5
+  const revisionMistakes = eligibleRevisionItems({ result, cfg, revisionItems, fromStorage })
+  const perfectRunGoal = cfg?.perfect_run === true
+    && !offline && !cfg.offline && !duelCode && !cfg.daily && !result.unofficial
+  const shortPractice = perfectRunGoal && total < PERFECT_RUN_TARGET
+  const replayParams = perfectRunGoal ? perfectRunParams(cfg) : null
+  const perfectRunSuccess = perfectRunGoal
+    && total >= PERFECT_RUN_TARGET
+    && correct === total
+    && mistakes.length === 0
+  const perfectScore = perfectRunGoal ? perfectRunSuccess : pct === 100 && total >= 5
   const celebrate = pct >= 50
   const highScore = pct >= 80
+  let headline = perfectScore ? 'PERFECT SCORE! 🎯' : highScore ? 'Brilliant!' : pct >= 50 ? 'Good effort!' : 'Keep practising!'
+  if (perfectRunSuccess) headline = 'Perfect Run complete!'
+  if (shortPractice) headline = correct === total ? 'Perfect practice score!' : 'Practice complete!'
   const isSHS = typeof cfg?.class_level === 'string' && ['S1', 'S2', 'S3'].includes(cfg?.class_level)
 
   const flash = (msg) => {
@@ -337,10 +354,10 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
           transition={{ delay: 0.12 }}
           className={`summary-heading ${perfectScore ? 'gold' : highScore ? 'gold' : pct >= 50 ? 'green' : ''}`}
         >
-          {perfectScore ? 'PERFECT SCORE! 🎯' : highScore ? 'Brilliant!' : pct >= 50 ? 'Good effort!' : 'Keep practising!'}
+          {headline}
         </motion.h2>
 
-        {pct >= 50 && (
+        {!perfectRunGoal && pct >= 50 && (
           <motion.div className="summary-sub"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -358,6 +375,26 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
         <p className="offline-practice-banner summary-offline-banner" role="status">
           📴 Offline practice result · saved on this device only. XP, badges and leaderboards were not updated.
         </p>
+      )}
+
+      {perfectRunGoal && (
+        <div className={`perfect-run-result${perfectRunSuccess ? ' success' : ''}`} role="status">
+          {perfectRunSuccess ? (
+            <p>💎 <strong>{correct}/{total} correct!</strong> You got every question right. Brilliant work!</p>
+          ) : shortPractice ? (
+            <p>
+              <strong>{correct}/{total} correct in practice.</strong> A Perfect Run needs all {PERFECT_RUN_TARGET} questions.
+              {' '}Try a wider selection for a full round.
+            </p>
+          ) : (
+            <p>
+              <strong>{correct}/{total} correct.</strong>{' '}
+              {revisionMistakes.length
+                ? 'Practise the questions you missed below, then try for 12 out of 12.'
+                : 'Try again for 12 out of 12.'}
+            </p>
+          )}
+        </div>
       )}
 
       {/* MAIN GRID: mascot + stats on left, review on right (stacked on mobile) */}
@@ -463,15 +500,30 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
           <div className="summary-actions">
             <motion.button
               className="btn action-btn primary action-btn-wide"
-              onClick={() => nav(offline ? '/quiz?offline=true' : '/play')}
+              onClick={() => {
+                if (replayParams) {
+                  nav(`/quiz?${replayParams}`, { state: { replayPerfectRun: true } })
+                } else {
+                  nav(offline ? '/quiz?offline=true' : '/play')
+                }
+              }}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45, type: 'spring', stiffness: 250, damping: 14 }}
             >
-              <span className="action-icon">🔁</span>
-              {offline ? 'Practise again' : 'Play Again'}
+              <span className="action-icon" aria-hidden="true">🔁</span>{' '}
+              {replayParams ? 'Try Perfect Run Again' : offline ? 'Practise again' : 'Play Again'}
             </motion.button>
+            {replayParams && (
+              <button
+                type="button"
+                className="btn action-btn action-btn-wide"
+                onClick={() => nav(`/choose-quiz?${replayParams}`)}
+              >
+                Change selection
+              </button>
+            )}
 
             {!offline && (
               <motion.button
@@ -563,6 +615,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
 
         {/* RIGHT COLUMN: review list */}
         <div className="summary-right">
+          {revisionMistakes.length > 0 && <MistakeRevision items={revisionMistakes} />}
           <p className="review-intro"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -587,6 +640,11 @@ export default function Summary() {
   const { user, isGuest } = useAuth()
   const result = state?.result
   const cfg = state?.cfg
+  // Browser history survives reloads. Only offer local practice in the
+  // same document that submitted the round, including after SPA navigation.
+  const revisionItems = state?.revisionTimeOrigin === performance.timeOrigin
+    ? state?.revisionItems ?? []
+    : []
 
   const [showShareCard, setShowShareCard] = useState(false)
   const [shareToast, setShareToast] = useState(null)
@@ -656,6 +714,7 @@ export default function Summary() {
     cfg: effectiveCfg,
     nav, user, isGuest,
     fromStorage: !result,
+    revisionItems: result ? revisionItems : [],
     showShareCard, setShowShareCard, shareToast, setShareToast,
   })
 }
