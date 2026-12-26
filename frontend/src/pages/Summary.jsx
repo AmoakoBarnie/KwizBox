@@ -381,6 +381,10 @@ function renderSummary({
       {offline && (
         <p className="offline-practice-banner summary-offline-banner" role="status">
           📴 Offline practice result · saved on this device only. XP, badges and leaderboards were not updated.
+          {result.offline_config?.subject && (
+            <> Pack: {classLabel(result.offline_config?.class_level)} · {result.offline_config.subject}
+              {result.offline_config.topic ? ` · ${result.offline_config.topic}` : ''}.</>
+          )}
         </p>
       )}
 
@@ -525,8 +529,12 @@ function renderSummary({
               onClick={() => {
                 if (replayParams) {
                   nav(`/quiz?${replayParams}`, { state: { replayPerfectRun: true } })
+                } else if (offline) {
+                  nav(result.offline_pack_id
+                    ? `/quiz?offline=true&pack=${encodeURIComponent(result.offline_pack_id)}`
+                    : '/quiz?offline=true')
                 } else {
-                  nav(offline ? '/quiz?offline=true' : '/play')
+                  nav('/play')
                 }
               }}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}

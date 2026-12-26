@@ -89,7 +89,7 @@ try {
   check(/offline/i.test(statusText), `connection status switches to offline ("${statusText.slice(0, 80)}")`);
 
   await practiseBtn.click();
-  await page.waitForURL('**/quiz?offline=true', { timeout: 15000 });
+  await page.waitForURL('**/quiz?offline=true*', { timeout: 15000 });
   check(true, 'offline quiz route opened');
 
   const quizBanner = (await page.locator('.quiz .offline-practice-banner').innerText().catch(() => '')).trim();
@@ -97,7 +97,7 @@ try {
 
   // ---------- 4. Answer the whole pack (local grading) ----------
   let answered = 0;
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 40; i++) {
     const opt = page.locator('button.option').first();
     await opt.waitFor({ state: 'visible', timeout: 15000 });
     await opt.click();

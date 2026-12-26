@@ -9,7 +9,7 @@ import { useDuelRoom } from '../duel.js'
 import Mascot from '../components/Mascot.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
 import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
-import { buildOfflineResult, getOfflinePack, offlineMediaUrls } from '../offlinePractice.js'
+import { buildOfflineResult, getOfflinePack, getOfflinePackById, offlineMediaUrls, recordOfflineAttempt } from '../offlinePractice.js'
 import {
   baseQuestionPoints,
   buildRevisionItems,
@@ -126,12 +126,15 @@ export default function Quiz() {
       // Offline mode: use the pack saved in IndexedDB/localStorage. Nothing is
       // fetched from the API, so this works with the network switched off.
       if (offline) {
-        const saved = await getOfflinePack()
+        const packId = params.get('pack')
+        const saved = packId ? await getOfflinePackById(packId) : await getOfflinePack()
         if (signal.aborted) return
         const usable = saved?.questions?.length
           && saved.questions.every((q) => Number.isInteger(q.answer_index))
         if (!usable) {
-          throw new Error('No usable offline pack was found on this device. Download one while online first.')
+          throw new Error(packId
+            ? 'That saved pack is no longer on this device. Pick another pack from your offline library.'
+            : 'No usable offline pack was found on this device. Download one while online first.')
         }
         setOfflinePack(saved)
         setPack(saved.questions)
@@ -365,7 +368,11 @@ export default function Quiz() {
     if (offline) {
       setSubmitting(true); setErr('')
       try {
-        const result = buildOfflineResult(pack, finalAnswers)
+        const result = buildOfflineResult(pack, finalAnswers, {
+          pack_id: offlinePack?.id,
+          config: offlinePack?.config,
+        })
+        try { await recordOfflineAttempt(offlinePack?.id, result) } catch {}
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
         nav('/summary', { state: { result, cfg } })

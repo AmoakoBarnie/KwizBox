@@ -7,7 +7,19 @@ import { api } from '../api.js'
 import { SUBJECTS } from '../subjects.js'
 import { resolveCurriculumSelection } from '../quizRules.js'
 import Mascot from '../components/Mascot.jsx'
-import { cacheOfflineMedia, clearOfflinePack, getOfflinePack, saveOfflinePack } from '../offlinePractice.js'
+import {
+  OFFLINE_PACK_SIZES,
+  cacheOfflineMedia,
+  clearOfflinePack,
+  connectionIsMetered,
+  getOfflineLibrary,
+  getOfflinePrefs,
+  offlineLibraryStats,
+  offlinePackId,
+  removeOfflinePack,
+  saveOfflinePack,
+  saveOfflinePrefs,
+} from '../offlinePractice.js'
 import { getOfflineShellStatus, offlineShellMessages, refreshOfflineShellStatus, subscribeOfflineShell } from '../offlineShell.js'
 import '../offlinePractice.css'
 
@@ -36,9 +48,11 @@ export default function ChooseQuiz() {
   const subTopics = Array.isArray(byTopic[topic]) ? byTopic[topic].slice().sort() : []
   const loadingTopics = Boolean(cls && subject && !loaded && !curriculumError)
   const [open, setOpen] = useState(null) // 'class' | 'subject' | 'topic' | 'subtopic'
-  const [offlinePack, setOfflinePack] = useState(null)
+  const [library, setLibrary] = useState([])
+  const [prefs, setPrefs] = useState(getOfflinePrefs)
   const [offlineBusy, setOfflineBusy] = useState(false)
   const [offlineMessage, setOfflineMessage] = useState('')
+  const [downloadState, setDownloadState] = useState(null)
   const [shellStatus, setShellStatus] = useState(getOfflineShellStatus)
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine))
   useEffect(() => {
@@ -69,12 +83,15 @@ export default function ChooseQuiz() {
     return () => { cancelled = true }
   }, [cls, subject, daily, curriculumRetry, online])
 
-  // Load any pack saved on this device and track connection changes.
+  // Load the offline library saved on this device and track connection changes.
   useEffect(() => {
     let cancelled = false
-    if (offline) getOfflinePack()
-      .then((saved) => { if (!cancelled) setOfflinePack(saved) })
-      .catch(() => {})
+    if (offline) {
+      setPrefs(getOfflinePrefs())
+      getOfflineLibrary()
+        .then((packs) => { if (!cancelled) setLibrary(packs) })
+        .catch(() => {})
+    }
     const goOnline = () => setOnline(true)
     const goOffline = () => setOnline(false)
     window.addEventListener('online', goOnline)
@@ -105,6 +122,8 @@ export default function ChooseQuiz() {
   const invalidFilter = loaded && ((topic && !topics.includes(topic)) ||
     (subTopic && !subTopics.includes(subTopic)))
   const ready = Boolean(cls && subject && loaded && !empty && !invalidFilter)
+  const libraryStats = offlineLibraryStats(library)
+  const selectionSaved = offline && library.some((pack) => pack.id === offlinePackId({ class_level: cls, subject, topic, sub_topic }))
   function offlineConfig() {
     const config = { class_level: cls, subject }
     if (topic) config.topic = topic
@@ -112,46 +131,128 @@ export default function ChooseQuiz() {
     return config
   }
 
-  async function downloadOfflinePack() {
-    if (!ready) { setOfflineMessage('Pick a class and subject first.'); return }
-    if (!online) { setOfflineMessage('Connect to the internet once to save a pack.'); return }
+  const wifiBlocked = prefs.wifiOnly && connectionIsMetered()
+  const effectivePackSize = prefs.lowData ? 12 : prefs.packSize
+
+  function updatePrefs(patch) {
+    setPrefs(saveOfflinePrefs(patch))
+  }
+
+  async function fetchAndSavePack(config, count, { busyKey, isUpdate }) {
     setOfflineBusy(true)
-    setOfflineMessage('Saving questions…')
+    setOfflineMessage('')
+    setDownloadState({ key: busyKey, stage: 'questions', done: 0, total: 0 })
     try {
-      const config = offlineConfig()
-      const questions = await api.offlinePack({ ...config, count: 12 })
+      const questions = await api.offlinePack({ ...config, count })
       if (!Array.isArray(questions) || questions.length === 0) {
         throw new Error('No questions are available for this selection.')
       }
-      const saved = { config, questions, created_at: new Date().toISOString() }
-      await saveOfflinePack(saved)
-      try { await cacheOfflineMedia(questions) } catch {}
-      setOfflinePack(saved)
-      setOfflineMessage(`${questions.length} questions saved on this device for practice only.`)
+      setDownloadState({ key: busyKey, stage: 'saving', done: questions.length, total: questions.length })
+      const saved = await saveOfflinePack({ config, questions, created_at: new Date().toISOString() })
+      if (!prefs.lowData) {
+        setDownloadState({ key: busyKey, stage: 'media', done: 0, total: 0 })
+        try {
+          await cacheOfflineMedia(questions, ({ done, total }) => {
+            setDownloadState({ key: busyKey, stage: 'media', done, total })
+          })
+        } catch {}
+      }
+      setLibrary(await getOfflineLibrary())
+      setOfflineMessage(isUpdate
+        ? `Pack updated — ${saved.questions.length} questions saved on this device.`
+        : `${saved.questions.length} questions saved on this device for practice only.`)
+      return saved
     } catch (e) {
       setOfflineMessage(`Could not save an offline pack: ${e.message}`)
+      return null
     } finally {
       setOfflineBusy(false)
+      setDownloadState(null)
     }
   }
 
-  function startOfflinePractice() {
-    if (!offlinePack?.questions?.length) {
+  async function downloadOfflinePack() {
+    if (!ready) { setOfflineMessage('Pick a class and subject first.'); return }
+    if (!online) { setOfflineMessage('Connect to the internet once to save a pack.'); return }
+    if (wifiBlocked) {
+      setOfflineMessage('Wi-Fi only is on and this connection looks mobile or metered. Connect to Wi-Fi to download.')
+      return
+    }
+    const config = offlineConfig()
+    const isUpdate = library.some((pack) => pack.id === offlinePackId(config))
+    await fetchAndSavePack(config, effectivePackSize, { busyKey: 'new', isUpdate })
+  }
+
+  async function updateLibraryPack(pack) {
+    if (!online) { setOfflineMessage('Connect to the internet once to update a pack.'); return }
+    if (wifiBlocked) {
+      setOfflineMessage('Wi-Fi only is on and this connection looks mobile or metered. Connect to Wi-Fi to update.')
+      return
+    }
+    const count = Math.min(36, Math.max(1, pack.questions?.length || effectivePackSize))
+    await fetchAndSavePack(pack.config, count, { busyKey: pack.id, isUpdate: true })
+  }
+
+  function startOfflinePractice(pack) {
+    if (!pack?.questions?.length) {
       setOfflineMessage('Save a pack while online first.')
       return
     }
-    nav('/quiz?offline=true')
+    nav(`/quiz?offline=true&pack=${encodeURIComponent(pack.id)}`)
   }
 
-  async function removeOfflinePack() {
+  async function removeLibraryPack(pack) {
     setOfflineBusy(true)
     try {
-      await clearOfflinePack()
-      setOfflinePack(null)
+      setLibrary(await removeOfflinePack(pack.id))
       setOfflineMessage('Saved pack removed from this device.')
     } finally {
       setOfflineBusy(false)
     }
+  }
+
+  async function removeAllDownloads() {
+    setOfflineBusy(true)
+    try {
+      await clearOfflinePack()
+      setLibrary([])
+      setPrefs(getOfflinePrefs())
+      setOfflineMessage('All saved packs removed from this device.')
+    } finally {
+      setOfflineBusy(false)
+    }
+  }
+
+  function downloadProgressBar(key) {
+    if (!downloadState || downloadState.key !== key) return null
+    const { stage, done, total } = downloadState
+    const percent = stage === 'questions' ? 15
+      : stage === 'saving' ? 40
+        : total ? 40 + Math.round((60 * done) / total) : 40
+    const label = stage === 'questions' ? 'Downloading questions…'
+      : stage === 'saving' ? `Saving ${total} questions on this device…`
+        : total ? `Saving images ${done} of ${total}…` : 'Saving images…'
+    return (
+      <div className="offline-progress" role="status">
+        <span className="offline-progress-label">{label}</span>
+        <div
+          className="offline-progress-track"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={1000}
+          aria-valuenow={percent * 10}
+        >
+          <div className="offline-progress-fill" style={{ width: `${percent}%` }} />
+        </div>
+      </div>
+    )
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes) return '0 KB'
+    if (bytes < 1024) return `${bytes} B`
+    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
   }
 
   function formatSavedAt(value) {
@@ -317,23 +418,56 @@ export default function ChooseQuiz() {
       </motion.div>
 
       {daily && <p className="hint">Play up to 12 questions from today’s selection.</p>}
-      {offline && offlinePack?.questions?.length > 0 && (
-        <section className="card saved-pack" aria-label="Saved pack">
-          <strong>{classLabel(offlinePack.config?.class_level)} · {offlinePack.config?.subject}</strong>
-          <p className="offline-pack-summary">
-            {offlinePack.questions.length} questions
-            {offlinePack.config?.topic ? ` · ${offlinePack.config.topic}` : ''}
-            {offlinePack.created_at ? ` · saved ${formatSavedAt(offlinePack.created_at)}` : ''}
-          </p>
-          <div className="row">
-            <button className="btn primary" onClick={startOfflinePractice} disabled={offlineBusy}>Practise offline</button>
-            <button className="link" onClick={removeOfflinePack} disabled={offlineBusy}>Remove</button>
+      {offline && (
+        <section className="card offline-library" aria-label="Offline library">
+          <div className="offline-library-head">
+            <h3>Offline library</h3>
+            <p className="offline-library-stats" role="status">
+              {libraryStats.pack_count} saved pack{libraryStats.pack_count === 1 ? '' : 's'}
+              {' · '}{libraryStats.question_count} questions
+              {' · '}about {formatBytes(libraryStats.total_bytes)}
+            </p>
           </div>
+          {library.length === 0 ? (
+            <p className="hint">
+              Nothing saved yet. Choose a class and subject below, then tap
+              “Save for offline” to download a pack you can play without data.
+            </p>
+          ) : library.map((pack) => {
+            const lastAttempt = pack.history?.[pack.history.length - 1]
+            return (
+              <div className="offline-library-pack" key={pack.id}>
+                <strong>{classLabel(pack.config?.class_level)} · {pack.config?.subject}</strong>
+                <p className="offline-pack-summary">
+                  {pack.questions.length} questions
+                  {pack.config?.topic ? ` · ${pack.config.topic}` : ''}
+                  {pack.config?.sub_topic ? ` · ${pack.config.sub_topic}` : ''}
+                  {pack.created_at ? ` · saved ${formatSavedAt(pack.created_at)}` : ''}
+                  {pack.updated_at && pack.updated_at !== pack.created_at ? ` · updated ${formatSavedAt(pack.updated_at)}` : ''}
+                </p>
+                {lastAttempt && (
+                  <p className="offline-pack-attempt">
+                    Last practice: {lastAttempt.correct}/{lastAttempt.total} correct
+                    {lastAttempt.at ? ` · ${formatSavedAt(lastAttempt.at)}` : ''}
+                  </p>
+                )}
+                {downloadProgressBar(pack.id)}
+                <div className="row offline-library-actions">
+                  <button className="btn primary" onClick={() => startOfflinePractice(pack)} disabled={offlineBusy}>Practise offline</button>
+                  <button className="btn" onClick={() => updateLibraryPack(pack)} disabled={offlineBusy || !online}>Update</button>
+                  <button className="link danger-link" onClick={() => removeLibraryPack(pack)} disabled={offlineBusy}>Remove</button>
+                </div>
+              </div>
+            )
+          })}
+          {library.length > 0 && (
+            <button className="link danger-link" onClick={removeAllDownloads} disabled={offlineBusy}>Remove all downloads</button>
+          )}
         </section>
       )}
-      {offline && online && <p className="hint">{offlinePack?.questions?.length
-        ? 'Choose a new set below to replace your saved questions.'
-        : 'Choose a class and subject to save up to 12 questions on this device.'}</p>}
+      {offline && online && <p className="hint">{library.length
+        ? 'Saved packs are listed above. Choose a new class or subject below to save another pack.'
+        : 'Choose a class and subject to save questions on this device.'}</p>}
 
       {(!offline || online) && <>
         {/* Selection rows — click to expand inline */}
@@ -436,11 +570,50 @@ export default function ChooseQuiz() {
       {offline ? (
         <div className="offline-practice-card mode-pack">
           {online && <button className="btn primary" onClick={downloadOfflinePack} disabled={!ready || offlineBusy}>
-            {offlineBusy ? 'Saving…' : offlinePack?.questions?.length ? 'Save current selection' : 'Save for offline'}
+            {offlineBusy && downloadState?.key === 'new' ? 'Saving…' : selectionSaved ? 'Update saved pack' : 'Save for offline'}
           </button>}
+          {downloadProgressBar('new')}
+          <div className="offline-prefs">
+            <label className="offline-pref">
+              <input
+                type="checkbox"
+                checked={prefs.wifiOnly}
+                onChange={(e) => updatePrefs({ wifiOnly: e.target.checked })}
+              />
+              Download over Wi-Fi only
+            </label>
+            <label className="offline-pref">
+              <input
+                type="checkbox"
+                checked={prefs.lowData}
+                onChange={(e) => updatePrefs({ lowData: e.target.checked })}
+              />
+              Low-data mode (smaller packs, no image downloads)
+            </label>
+            <label className="offline-pref">
+              Questions per pack
+              <select
+                value={prefs.packSize}
+                disabled={prefs.lowData}
+                onChange={(e) => updatePrefs({ packSize: Number(e.target.value) })}
+              >
+                {OFFLINE_PACK_SIZES.map((size) => (
+                  <option key={size} value={size}>{size}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {online && wifiBlocked && (
+            <p className="hint" role="status">
+              Wi-Fi only is on and this connection looks mobile or metered. Connect to Wi-Fi to download.
+            </p>
+          )}
+          {online && prefs.lowData && (
+            <p className="hint" role="status">Low-data mode downloads 12 questions per pack and skips images.</p>
+          )}
           <p className="offline-practice-status" role="status">
             {!online
-              ? (offlinePack?.questions?.length ? 'Ready to play without data.' : 'Connect once to save your first practice pack.')
+              ? (library.length ? 'You are offline. Your saved packs above are ready to play.' : 'You are offline. Connect once to save your first practice pack.')
               : offlineMessage}
           </p>
           <p className="offline-shell-status hint" role="status" data-offline-shell={shellStatus}>{offlineShellMessages[shellStatus]}</p>
