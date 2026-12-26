@@ -23,6 +23,9 @@ export default function ChooseQuiz() {
   const offline = params.get('offline') === 'true'
   const daily = !offline && params.get('daily') === 'true'
   const mode = offline ? 'Offline Practice' : daily ? 'Daily Challenge' : 'Free Play'
+  const [perfectRun, setPerfectRun] = useState(
+    () => !offline && !daily && params.get('perfect_run') === 'true',
+  )
   const [curriculum, setCurriculum] = useState(null)
   const [curriculumError, setCurriculumError] = useState('')
   const [curriculumRetry, setCurriculumRetry] = useState(0)
@@ -94,6 +97,7 @@ export default function ChooseQuiz() {
     if (topic) p.set('topic', topic)
     if (subTopic) p.set('sub_topic', subTopic)
     if (daily) p.set('daily', 'true')
+    if (!offline && !daily && perfectRun) p.set('perfect_run', 'true')
     nav(`/quiz?${p.toString()}`)
   }
 
@@ -402,6 +406,24 @@ export default function ChooseQuiz() {
               <AnimatePresence>
                 {open === 'subtopic' && <SubTopicPanel />}
               </AnimatePresence>
+            </div>
+          )}
+
+          {/* Free Play only: the goal changes presentation, never the pack or grading. */}
+          {!offline && !daily && (
+            <div className="section-row perfect-run-option">
+              <label className={`perfect-run-toggle${perfectRun ? ' selected' : ''}`}>
+                <input
+                  type="checkbox"
+                  checked={perfectRun}
+                  onChange={(event) => setPerfectRun(event.target.checked)}
+                />
+                <span className="perfect-run-toggle-copy">
+                  <strong>💎 Perfect Run goal</strong>
+                  <small>Try to get all 12 right. A miss keeps the round going.</small>
+                </span>
+                <span className="perfect-run-state" aria-hidden="true">{perfectRun ? 'On' : 'Off'}</span>
+              </label>
             </div>
           )}
         </div>

@@ -553,3 +553,94 @@ html[data-mode=light] .landing .hint,
 html[data-mode=light] .hero .subtitle,
 html[data-mode=light] .hero .hero-badge { color: #284e41; }
 html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #073d2b, #007044); }
+
+/* Perfect Run goal: Free Play presentation only. The graded round, pack
+   selection and scoring are unchanged. */
+.perfect-run-option { margin-top: 2px; }
+.perfect-run-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: #ffffff0a;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.perfect-run-toggle:hover { background: #ffffff14; border-color: #00d27e66; }
+.perfect-run-toggle.selected {
+  background: #00d27e14;
+  border-color: #00d27e80;
+  box-shadow: var(--shadow-glow);
+}
+.perfect-run-toggle input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  accent-color: var(--green-dark);
+  cursor: pointer;
+}
+.perfect-run-toggle-copy { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.perfect-run-toggle-copy small { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.perfect-run-state {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ffffff12;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+.perfect-run-toggle.selected .perfect-run-state { background: var(--grad-gold); color: #3a2c00; }
+
+.perfect-run-banner {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 210, 63, .38);
+  border-radius: 16px;
+  background: rgba(255, 210, 63, .08);
+}
+.perfect-run-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.perfect-run-head span { color: var(--muted); font-weight: 800; white-space: nowrap; }
+.perfect-run-track {
+  height: 9px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ffffff14;
+}
+.perfect-run-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grad-gold);
+  transition: width .35s ease;
+}
+.perfect-run-banner p { margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+.perfect-run-result {
+  max-width: 920px;
+  margin: 0 auto 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 210, 63, .38);
+  border-radius: 14px;
+  background: rgba(255, 210, 63, .08);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+.perfect-run-result p { margin: 0; }
+.perfect-run-result.success {
+  border-color: rgba(0, 210, 126, .45);
+  background: rgba(0, 210, 126, .12);
+}

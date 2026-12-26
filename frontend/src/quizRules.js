@@ -39,3 +39,138 @@ export function resolveCurriculumSelection(byTopic, requestedTopic, requestedSub
   const subTopic = (preserveExplicit || subTopics.includes(requestedSubTopic)) ? requestedSubTopic : ''
   return { topics, topic, subTopics, subTopic }
 }
+
+// Perfect Run is a Free Play presentation goal only. It never changes the
+// server-selected pack, the graded answers, scoring, XP, or badge eligibility:
+// a round still needs 12 correct graded answers out of at least 12 questions.
+export const PERFECT_RUN_TARGET = 12
+
+function hasUsableRevisionContent(item) {
+  return Boolean(
+    item
+    && item.question_id != null
+    && typeof item.question === 'string'
+    && item.question.trim()
+    && Array.isArray(item.options)
+    && item.options.length > 0
+    && Number.isInteger(item.correct_index)
+    && item.correct_index >= 0
+    && item.correct_index < item.options.length,
+  )
+}
+
+/**
+ * Count original graded answers once for the Perfect Run banner. Inline
+ * recall retries are deliberately not passed in by Quiz.jsx, so they can
+ * never turn an 11/12 first attempt into 12/12. Duplicate outcome records
+ * for the same question are also collapsed defensively.
+ */
+export function perfectRunProgress(outcomes, totalQuestions) {
+  const byId = new Map()
+  for (const outcome of outcomes || []) {
+    if (!outcome || outcome.question_id == null) continue
+    const key = String(outcome.question_id)
+    if (!byId.has(key)) byId.set(key, outcome)
+  }
+
+  const values = [...byId.values()]
+  const total = Math.max(0, Number(totalQuestions) || 0)
+  const correct = values.filter((outcome) => outcome.is_correct === true).length
+  const incorrect = values.filter((outcome) => outcome.is_correct === false).length
+  const remaining = Math.max(total - values.length, 0)
+
+  return {
+    target: PERFECT_RUN_TARGET,
+    totalQuestions: total,
+    answered: values.length,
+    correct,
+    incorrect,
+    remaining,
+    complete: correct >= PERFECT_RUN_TARGET,
+    stillPossible: total >= PERFECT_RUN_TARGET && correct + remaining >= PERFECT_RUN_TARGET,
+    percent: Math.min(100, (correct / PERFECT_RUN_TARGET) * 100),
+  }
+}
+
+/**
+ * Build current-session revision items from the incorrect entries in a
+ * completed round's server feedback. The feedback response has no image URL,
+ * so Quiz.jsx retains the issued pack's media reference by question ID.
+ */
+export function buildRevisionItems(feedback, mediaByQuestionId = {}) {
+  const seen = new Set()
+  const items = []
+  for (const entry of feedback || []) {
+    if (!entry || entry.is_correct !== false || entry.question_id == null) continue
+    const key = String(entry.question_id)
+    if (seen.has(key)) continue
+    seen.add(key)
+    const item = {
+      question_id: entry.question_id,
+      question: entry.question,
+      options: Array.isArray(entry.options) ? [...entry.options] : [],
+      correct_index: entry.correct_index,
+      selected_index: entry.selected_index,
+      explanation: entry.explanation || '',
+      image_url: mediaByQuestionId?.[entry.question_id] || null,
+    }
+    if (hasUsableRevisionContent(item)) items.push(item)
+  }
+  return items
+}
+
+/**
+ * Revision is intentionally narrower than the summary review: only a
+ * completed, current-session Free Play round passed through navigation
+ * state may supply items. Stored/refresh results, offline rounds, daily
+ * rounds, duels and unofficial results never expose the button.
+ */
+export function eligibleRevisionItems({ result, cfg, revisionItems, fromStorage = false } = {}) {
+  if (
+    !result
+    || fromStorage
+    || result.offline
+    || result.unofficial
+    || result.challenge?.code
+    || cfg?.daily
+    || cfg?.offline
+  ) return []
+
+  const mistakesById = new Map()
+  for (const entry of result.feedback || []) {
+    if (!entry || entry.is_correct !== false || entry.question_id == null) continue
+    const key = String(entry.question_id)
+    if (!mistakesById.has(key)) mistakesById.set(key, entry)
+  }
+  if (!mistakesById.size) return []
+
+  const items = []
+  const seen = new Set()
+  for (const supplied of revisionItems || []) {
+    if (!supplied || supplied.question_id == null) continue
+    const key = String(supplied.question_id)
+    const feedback = mistakesById.get(key)
+    if (!feedback || seen.has(key)) continue
+    seen.add(key)
+
+    // Server feedback is authoritative for the question and answer key; the
+    // navigation-supplied item only contributes the retained image reference.
+    const item = {
+      question_id: feedback.question_id,
+      question: feedback.question ?? supplied.question,
+      options: Array.isArray(feedback.options) && feedback.options.length
+        ? [...feedback.options]
+        : supplied.options,
+      correct_index: Number.isInteger(feedback.correct_index)
+        ? feedback.correct_index
+        : supplied.correct_index,
+      selected_index: Number.isInteger(feedback.selected_index)
+        ? feedback.selected_index
+        : supplied.selected_index,
+      explanation: feedback.explanation ?? supplied.explanation ?? '',
+      image_url: supplied.image_url || feedback.image_url || null,
+    }
+    if (hasUsableRevisionContent(item)) items.push(item)
+  }
+  return items
+}

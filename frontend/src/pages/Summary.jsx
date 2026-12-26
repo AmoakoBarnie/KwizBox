@@ -5,11 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import Mascot from '../components/Mascot.jsx'
 import DuelLeaderboard from '../components/DuelLeaderboard.jsx'
+import MistakeRevision from '../components/MistakeRevision.jsx'
 import Confetti from '../components/Confetti.jsx'
 import { evaluateBadges, loadBadges, saveBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
 import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
+import { eligibleRevisionItems, PERFECT_RUN_TARGET } from '../quizRules.js'
 import { useState, useEffect } from 'react'
 
 const fadeUp = {
@@ -302,6 +304,12 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
   const pct = Math.round(accuracy * 100)
   const mistakes = feedback.filter((f) => !f.is_correct)
   const gotRight = total - mistakes.length
+  const revisionMistakes = eligibleRevisionItems({ result, cfg, revisionItems, fromStorage })
+  const perfectRunGoal = cfg?.perfect_run === true && !offline && !duelCode && !cfg?.daily
+  const perfectRunSuccess = perfectRunGoal
+    && total >= PERFECT_RUN_TARGET
+    && correct === total
+    && mistakes.length === 0
   const perfectScore = pct === 100 && total >= 5
   const celebrate = pct >= 50
   const highScore = pct >= 80
@@ -358,6 +366,29 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
         <p className="offline-practice-banner summary-offline-banner" role="status">
           📴 Offline practice result · saved on this device only. XP, badges and leaderboards were not updated.
         </p>
+      )}
+
+      {perfectRunGoal && (
+        <div className={`perfect-run-result${perfectRunSuccess ? ' success' : ''}`} role="status">
+          {perfectRunSuccess ? (
+            <p>
+              💎 <strong>Perfect Run complete!</strong> You got all {total} answers right.
+              {!isGuest && !result?.offline && !result?.unofficial ? ' The existing Perfect Run badge rules still apply.' : ''}
+            </p>
+          ) : total < PERFECT_RUN_TARGET ? (
+            <p>
+              💎 <strong>Regular practice round.</strong> This round had only {total} question{total === 1 ? '' : 's'},
+              so it does not count toward the 12/12 Perfect Run badge.
+            </p>
+          ) : (
+            <p>
+              💎 <strong>Next step:</strong>{' '}
+              {mistakes.length
+                ? `revise your ${mistakes.length} missed question${mistakes.length === 1 ? '' : 's'} below, then try Perfect Run again.`
+                : 'try another full 12-question round.'}
+            </p>
+          )}
+        </div>
       )}
 
       {/* MAIN GRID: mascot + stats on left, review on right (stacked on mobile) */}
@@ -563,6 +594,7 @@ function renderSummary({ result, cfg, nav, user, isGuest, fromStorage = false, s
 
         {/* RIGHT COLUMN: review list */}
         <div className="summary-right">
+          {revisionMistakes.length > 0 && <MistakeRevision items={revisionMistakes} />}
           <p className="review-intro"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -587,6 +619,7 @@ export default function Summary() {
   const { user, isGuest } = useAuth()
   const result = state?.result
   const cfg = state?.cfg
+  const revisionItems = state?.revisionItems || []
 
   const [showShareCard, setShowShareCard] = useState(false)
   const [shareToast, setShareToast] = useState(null)
@@ -656,6 +689,7 @@ export default function Summary() {
     cfg: effectiveCfg,
     nav, user, isGuest,
     fromStorage: !result,
+    revisionItems: result ? revisionItems : [],
     showShareCard, setShowShareCard, shareToast, setShareToast,
   })
 }
