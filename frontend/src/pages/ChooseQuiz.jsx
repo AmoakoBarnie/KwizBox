@@ -123,7 +123,7 @@ export default function ChooseQuiz() {
     (subTopic && !subTopics.includes(subTopic)))
   const ready = Boolean(cls && subject && loaded && !empty && !invalidFilter)
   const libraryStats = offlineLibraryStats(library)
-  const selectionSaved = offline && library.some((pack) => pack.id === offlinePackId({ class_level: cls, subject, topic, sub_topic }))
+  const selectionSaved = offline && library.some((pack) => pack.id === offlinePackId({ class_level: cls, subject, topic, sub_topic: subTopic }))
   function offlineConfig() {
     const config = { class_level: cls, subject }
     if (topic) config.topic = topic
