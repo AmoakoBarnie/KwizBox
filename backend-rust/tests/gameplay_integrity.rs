@@ -384,9 +384,12 @@ async fn deleted_questions_still_grade_and_pay_with_rewards_enabled() {
             "user_question_seen",
         ] {
             for deleted in [ids[0], ids[1]] {
-                let sql = format!("SELECT COUNT(*) FROM {table} WHERE question_id = ?1");
-                let n: i64 = sqlx::query_scalar(&sql)
-                    .bind(deleted)
+                let mut qb = sqlx::QueryBuilder::new("SELECT COUNT(*) FROM ");
+                qb.push(table);
+                qb.push(" WHERE question_id = ");
+                qb.push_bind(deleted);
+                let n: i64 = qb
+                    .build_query_scalar()
                     .fetch_one(&env.pool)
                     .await
                     .unwrap();
