@@ -135,8 +135,7 @@ mod tests {
         for pair in SUBJECT_RANK_THRESHOLDS.windows(2) {
             assert!(pair[1].min_distinct_correct > pair[0].min_distinct_correct);
             assert!(
-                pair[1].min_adjusted_accuracy_percent
-                    >= pair[0].min_adjusted_accuracy_percent
+                pair[1].min_adjusted_accuracy_percent >= pair[0].min_adjusted_accuracy_percent
             );
             assert!(pair[1].min_mastered_topics >= pair[0].min_mastered_topics);
         }
