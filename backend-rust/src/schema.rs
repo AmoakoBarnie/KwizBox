@@ -131,6 +131,28 @@ const TABLES: &[(&str, &[&str])] = &[
 
 const CHALLENGE_VERSION_COLUMNS: &[&str] = &["challenge_code", "pack_digest"];
 
+const REWARD_TRANSACTION_COLUMNS: &[&str] = &[
+    "id",
+    "user_id",
+    "event_key",
+    "kind",
+    "amount",
+    "rules_version",
+    "question_id",
+    "attempt_id",
+    "period_key",
+    "created_at",
+];
+
+const USER_QUESTION_CORRECT_COLUMNS: &[&str] = &[
+    "user_id",
+    "question_id",
+    "subject",
+    "first_correct_at",
+    "last_correct_at",
+    "times_correct",
+];
+
 const ATTEMPT_COLUMNS: &[&str] = &[
     "attempt_id",
     "user_id",
@@ -165,6 +187,8 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
             &[
                 ("quiz_attempts", ATTEMPT_COLUMNS),
                 ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+                ("reward_transactions", REWARD_TRANSACTION_COLUMNS),
+                ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),
             ],
         )
         .await?;
