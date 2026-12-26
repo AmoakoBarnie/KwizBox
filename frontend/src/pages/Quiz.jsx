@@ -372,6 +372,7 @@ export default function Quiz() {
           pack_id: offlinePack?.id,
           config: offlinePack?.config,
         })
+        result._owner_id = user?.id ?? null
         try { await recordOfflineAttempt(offlinePack?.id, result) } catch {}
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
@@ -474,10 +475,15 @@ export default function Quiz() {
       const revisionItems = !cfg.daily && !roomCode
         ? buildRevisionItems(res.feedback, mediaByQuestionId)
         : []
-      try { localStorage.setItem('kwizbox_last_result', JSON.stringify(res)) } catch (e) {}
+      // Tag the result with its owner and keep wallet details out of the
+      // shared localStorage cache: another learner signing in on this
+      // device must never see this account's balance from a cached result.
+      const ownedResult = { ...res, _owner_id: user?.id ?? null }
+      const { rewards: _storedRewards, ...storedResult } = ownedResult
+      try { localStorage.setItem('kwizbox_last_result', JSON.stringify(storedResult)) } catch (e) {}
       try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(summaryCfg)) } catch (e) {}
       nav('/summary', {
-        state: { result: res, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin },
+        state: { result: ownedResult, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin },
       })
     } catch (e) {
       if (mounted.current) {

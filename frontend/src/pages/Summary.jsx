@@ -13,7 +13,7 @@ import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
 import { coinsLabel, earnedCoins, missionCoins, totalEarnedCoins, walletBalance } from '../rewards.js'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -695,20 +695,33 @@ export default function Summary() {
   const effectiveResult = result || stored?.result
   const effectiveCfg = cfg ?? stored?.cfg
 
+  // Wallet details are only ever shown to the account that earned them.
+  // History state and the localStorage fallback can outlive a sign-out or
+  // be opened by another learner on a shared device, so a result whose
+  // owner does not match the active account is displayed reward-free.
+  const displayResult = useMemo(() => {
+    if (!effectiveResult) return effectiveResult
+    const ownerMatches = effectiveResult._owner_id != null && user
+      && String(user.id) === String(effectiveResult._owner_id)
+    return effectiveResult.rewards && !ownerMatches
+      ? { ...effectiveResult, rewards: undefined }
+      : effectiveResult
+  }, [effectiveResult, user?.id])
+
   useEffect(() => {
     // Award the current online attempt, not the cached direct-navigation
     // fallback. Cumulative counts come from refreshed server progress.
-    if (!result || !user || isGuest || result.offline || result.unofficial) return
+    if (!displayResult || !user || isGuest || displayResult.offline || displayResult.unofficial) return
     const loaded = loadBadges()
-    const { newBadges, newlyAwarded } = evaluateBadges(result, cfg, loaded, user.progress)
+    const { newBadges, newlyAwarded } = evaluateBadges(displayResult, cfg, loaded, user.progress)
     // Server-evaluated trophies (Stage 3) are the truth; mirror any the
     // local legacy evaluation missed into the display-only local list.
-    const serverNew = Array.isArray(result?.rewards?.new_badges)
-      ? result.rewards.new_badges.filter((id) => typeof id === 'string')
+    const serverNew = Array.isArray(displayResult?.rewards?.new_badges)
+      ? displayResult.rewards.new_badges.filter((id) => typeof id === 'string')
       : []
     const mergedBadges = [...newBadges, ...serverNew.filter((id) => !newBadges.includes(id))]
     saveBadges(mergedBadges)
-    window.__lastQuizResult = result
+    window.__lastQuizResult = displayResult
     window.__lastQuizCfg = cfg
     window.__lastQuizUserId = user.id
     const allNewlyAwarded = [
@@ -719,13 +732,15 @@ export default function Summary() {
       window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...allNewlyAwarded]
       levelUp()
     }
-  }, [result, cfg, user?.id, user?.progress, isGuest])
+  }, [displayResult, cfg, user?.id, user?.progress, isGuest])
 
   // All hooks run unconditionally — the old effects sat below the `!result`
   // early return, which changes hook order once a result arrives.
   useEffect(() => {
     if (!effectiveResult) return
-    localStorage.setItem('kwizbox_last_result', JSON.stringify(effectiveResult))
+    // The shared cache copy never carries wallet details (see Quiz.jsx).
+    const { rewards: _storedRewards, ...storableResult } = effectiveResult
+    localStorage.setItem('kwizbox_last_result', JSON.stringify(storableResult))
     localStorage.setItem('kwizbox_last_cfg', JSON.stringify(effectiveCfg))
   }, [effectiveResult, effectiveCfg])
 
@@ -751,7 +766,7 @@ export default function Summary() {
   }
 
   return renderSummary({
-    result: effectiveResult,
+    result: displayResult,
     cfg: effectiveCfg,
     nav, user, isGuest,
     fromStorage: !result,
