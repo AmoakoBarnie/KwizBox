@@ -651,17 +651,31 @@ impl FromRequestParts<AppState> for OptionalUser {
 // Handlers
 // ---------------------------------------------------------------------------
 
+/// Largest pack an offline download may request. Offline packs are saved in
+/// the device library (up to 36 questions per subject pack); live online
+/// packs keep the tighter cap of 20.
+const OFFLINE_PACK_MAX_COUNT: i64 = 36;
+
 fn validate_pack(body: &PackRequest) -> Result<(), AppError> {
+    validate_pack_request(body, 20)
+}
+
+fn validate_offline_pack(body: &PackRequest) -> Result<(), AppError> {
+    validate_pack_request(body, OFFLINE_PACK_MAX_COUNT)
+}
+
+fn validate_pack_request(body: &PackRequest, max_count: i64) -> Result<(), AppError> {
     if !VALID_CLASSES.contains(&body.class_level.as_str()) {
         return Err(AppError::UnprocessableDetail(format!(
             "class_level must be one of {}",
             VALID_CLASSES.join(", ")
         )));
     }
-    if !(1..=20).contains(&body.count) {
-        return Err(AppError::UnprocessableDetail(
-            "count must be between 1 and 20".to_string(),
-        ));
+    if !(1..=max_count).contains(&body.count) {
+        return Err(AppError::UnprocessableDetail(format!(
+            "count must be between 1 and {}",
+            max_count
+        )));
     }
     if let Some(difficulty) = &body.difficulty {
         if !VALID_DIFFICULTIES.contains(&difficulty.as_str()) {
@@ -818,7 +832,7 @@ async fn offline_pack(
     OptionalUser(user): OptionalUser,
     JsonExt(body): JsonExt<PackRequest>,
 ) -> Result<Response, AppError> {
-    validate_pack(&body)?;
+    validate_offline_pack(&body)?;
 
     // Daily challenges are live competitions: refusing the key keeps answers
     // from being downloaded ahead of play (ADR 0003, decision 3).

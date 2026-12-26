@@ -1480,6 +1480,25 @@ pub async fn scenario_offline_pack(env: &Env) {
     ids.sort_unstable();
     assert_eq!(ids, vec![4, 5, 6, 7, 9]);
 
+    // Offline packs may request up to 36 questions (the library pack size);
+    // beyond that the request is rejected like other invalid pack counts.
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 36}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 200, "36-question offline pack failed: {body}");
+    assert_eq!(ids_of(&body).len(), 5);
+
+    let (status, _, _) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 37}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 422, "offline pack above 36 questions must be rejected");
+
     // sub_topic filter is applied to the offline pool too.
     let (status, _, body) = env
         .offline_pack(
