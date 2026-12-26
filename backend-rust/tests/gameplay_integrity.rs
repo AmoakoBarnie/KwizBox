@@ -409,23 +409,27 @@ async fn deleted_questions_still_grade_and_pay_with_rewards_enabled() {
 
         // Identical retry replays the stored result without paying again.
         let user_id = env.user_id("DeletedQuestionRewards").await;
-        let wallet = |env: &Env| async move {
-            sqlx::query_scalar::<_, i64>(
-                "SELECT COALESCE(SUM(amount), 0) FROM reward_transactions WHERE user_id = ?1",
-            )
-            .bind(user_id)
-            .fetch_one(&env.pool)
-            .await
-            .unwrap()
-        };
-        let before = wallet(&env).await;
+        let before: i64 = sqlx::query_scalar(
+            "SELECT COALESCE(SUM(amount), 0) FROM reward_transactions WHERE user_id = ?1",
+        )
+        .bind(user_id)
+        .fetch_one(&env.pool)
+        .await
+        .unwrap();
         let (status, _, retry) = env.submit(payload, Some(&token)).await;
         assert_eq!(
             status, 200,
             "identical retry failed (FK on={foreign_keys}): {retry}"
         );
         assert_eq!(retry["rewards"]["coins_earned"].as_i64().unwrap(), coins);
-        assert_eq!(wallet(&env).await, before, "retry must not double-pay");
+        let after: i64 = sqlx::query_scalar(
+            "SELECT COALESCE(SUM(amount), 0) FROM reward_transactions WHERE user_id = ?1",
+        )
+        .bind(user_id)
+        .fetch_one(&env.pool)
+        .await
+        .unwrap();
+        assert_eq!(after, before, "retry must not double-pay");
     }
 }
 
