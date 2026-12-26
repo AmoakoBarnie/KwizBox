@@ -4,10 +4,12 @@ import {
   buildOfflineResult,
   clearOfflinePack,
   connectionIsMetered,
+  effectiveDownloadCount,
   getOfflineLibrary,
   getOfflinePack,
   getOfflinePackById,
   getOfflinePrefs,
+  mergeOfflinePacks,
   offlineLibraryStats,
   offlinePackId,
   offlineQuestionPoints,
@@ -301,4 +303,98 @@ test('downloaded diagrams are read only from the practice media cache', async ()
     if (originalLocation === undefined) delete globalThis.location
     else globalThis.location = originalLocation
   }
+})
+
+test('legacy migration keeps the old key when the library write fails', async () => {
+  const originalStorage = globalThis.localStorage
+  const values = new Map()
+  let quotaFull = true
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem(key) { return values.has(key) ? values.get(key) : null },
+      setItem(key, value) {
+        if (quotaFull && key === 'kwizbox_offline_library') throw new Error('QuotaExceededError')
+        values.set(key, String(value))
+      },
+      removeItem(key) { values.delete(key) },
+    },
+  })
+
+  try {
+    await clearOfflinePack()
+    const legacy = { config: { class_level: 'B6', subject: 'English' }, questions }
+    globalThis.localStorage.setItem('kwizbox_offline_practice_pack', JSON.stringify({ release: '2026-12-reviewed-2', pack: legacy }))
+    assert.equal((await getOfflineLibrary()).length, 1, 'pack remains readable from the legacy copy')
+    assert.ok(
+      globalThis.localStorage.getItem('kwizbox_offline_practice_pack'),
+      'legacy key survives a failed migration write',
+    )
+    assert.equal((await getOfflineLibrary()).length, 1, 'pack is still there on the next load')
+    quotaFull = false
+    assert.equal((await getOfflineLibrary()).length, 1)
+    assert.equal(
+      globalThis.localStorage.getItem('kwizbox_offline_practice_pack'),
+      null,
+      'legacy key is consumed after a successful write',
+    )
+  } finally {
+    if (originalStorage === undefined) delete globalThis.localStorage
+    else Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: originalStorage })
+  }
+})
+
+test('library merge combines both stores by most recent update', () => {
+  const older = { id: 'a', updated_at: '2026-01-01T00:00:00.000Z', questions: [1] }
+  const newer = { id: 'a', updated_at: '2026-02-01T00:00:00.000Z', questions: [1, 2] }
+  const other = { id: 'b', updated_at: '2026-01-15T00:00:00.000Z', questions: [1] }
+
+  // A newer localStorage copy beats an older IndexedDB copy, and distinct
+  // packs from both stores are unioned (nothing saved becomes invisible).
+  const merged = mergeOfflinePacks([older], [newer, other])
+  assert.equal(merged.length, 2)
+  assert.equal(merged.find((pack) => pack.id === 'a').questions.length, 2)
+
+  // IndexedDB wins when both copies are equally recent.
+  const tie = mergeOfflinePacks(
+    [{ id: 'a', updated_at: newer.updated_at, questions: [1, 2, 3] }],
+    [newer],
+  )
+  assert.equal(tie[0].questions.length, 3)
+
+  // An older fallback copy never hides a newer IndexedDB copy.
+  const idbNewer = mergeOfflinePacks([newer], [older])
+  assert.equal(idbNewer[0].questions.length, 2)
+})
+
+test('recording an attempt for a removed pack leaves other histories unchanged', async () => {
+  const restore = installStorage()
+
+  try {
+    await clearOfflinePack()
+    const maths = await saveOfflinePack({ config: { class_level: 'B9', subject: 'Mathematics' }, questions })
+    const english = await saveOfflinePack({ config: { class_level: 'B9', subject: 'English' }, questions })
+    await removeOfflinePack(maths.id)
+
+    const result = await recordOfflineAttempt(maths.id, { correct: 7, total: 10, score: 99 })
+    assert.equal(result, null, 'a missing explicit pack id records nothing')
+    assert.equal((await getOfflinePackById(english.id)).history.length, 0)
+
+    // With no id supplied, the attempt still lands on the most recent pack.
+    const recorded = await recordOfflineAttempt(null, { correct: 1, total: 3, score: 5 })
+    assert.equal(recorded.id, english.id)
+    assert.equal((await getOfflinePackById(english.id)).history.length, 1)
+  } finally {
+    restore()
+  }
+})
+
+test('download counts respect the low-data cap for new packs and updates', () => {
+  assert.equal(effectiveDownloadCount(36, { lowData: true }), 12)
+  assert.equal(effectiveDownloadCount(24, { lowData: true }), 12)
+  assert.equal(effectiveDownloadCount(36, { lowData: false }), 36)
+  assert.equal(effectiveDownloadCount(18, { lowData: false }), 18)
+  assert.equal(effectiveDownloadCount(0, { lowData: false }), 36)
+  assert.equal(effectiveDownloadCount(undefined, { lowData: true }), 12)
+  assert.equal(effectiveDownloadCount(3.9, { lowData: false }), 3)
 })

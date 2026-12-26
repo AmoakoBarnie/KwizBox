@@ -12,6 +12,7 @@ import {
   cacheOfflineMedia,
   clearOfflinePack,
   connectionIsMetered,
+  effectiveDownloadCount,
   getOfflineLibrary,
   getOfflinePrefs,
   offlineLibraryStats,
@@ -143,7 +144,13 @@ export default function ChooseQuiz() {
     setOfflineMessage('')
     setDownloadState({ key: busyKey, stage: 'questions', done: 0, total: 0 })
     try {
-      const questions = await api.offlinePack({ ...config, count })
+      // Low-data packs skip diagram caching, so they only contain
+      // text-only questions whose stems need no downloaded image.
+      const questions = await api.offlinePack({
+        ...config,
+        count,
+        ...(prefs.lowData ? { text_only: true } : {}),
+      })
       if (!Array.isArray(questions) || questions.length === 0) {
         throw new Error('No questions are available for this selection.')
       }
@@ -189,7 +196,7 @@ export default function ChooseQuiz() {
       setOfflineMessage('Wi-Fi only is on and this connection looks mobile or metered. Connect to Wi-Fi to update.')
       return
     }
-    const count = Math.min(36, Math.max(1, pack.questions?.length || effectivePackSize))
+    const count = effectiveDownloadCount(pack.questions?.length, prefs)
     await fetchAndSavePack(pack.config, count, { busyKey: pack.id, isUpdate: true })
   }
 

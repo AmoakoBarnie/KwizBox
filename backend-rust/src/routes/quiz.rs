@@ -84,6 +84,10 @@ pub struct PackRequest {
     // older clients keep the original reviewed selector contract.
     #[serde(default)]
     pub practice_catalogue: bool,
+    // Offline low-data downloads only: exclude questions whose stem needs a
+    // diagram, so the saved pack needs no downloaded images to play.
+    #[serde(default)]
+    pub text_only: bool,
 }
 
 fn default_count() -> i64 {
@@ -842,7 +846,19 @@ async fn offline_pack(
         ));
     }
 
-    let pool = pool_ids(&state, &body).await?;
+    let mut pool = pool_ids(&state, &body).await?;
+    if body.text_only {
+        // Low-data packs skip diagram downloads, so drop every question
+        // whose stem references an image before selection. The questions
+        // table is the only store consulted here; pool membership and
+        // ordering are unchanged for the remaining ids.
+        let image_ids: Vec<i64> =
+            sqlx::query_scalar("SELECT id FROM questions WHERE image_url IS NOT NULL AND image_url <> ''")
+                .fetch_all(&state.pool)
+                .await?;
+        let with_images: HashSet<i64> = image_ids.into_iter().collect();
+        pool.retain(|id| !with_images.contains(id));
+    }
     if pool.is_empty() {
         return Err(AppError::NotFoundDetail(
             "No questions found for this selection".to_string(),

@@ -1544,6 +1544,32 @@ pub async fn scenario_offline_pack(env: &Env) {
         0,
         "offline pack must not create a session"
     );
+
+    // text_only (low-data downloads) excludes questions whose stem needs a
+    // diagram; a normal download still returns them.
+    sqlx::query("UPDATE questions SET image_url = '/media/questions/parity.svg' WHERE id = 9")
+        .execute(&env.pool)
+        .await
+        .expect("give one pool question a diagram");
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 36, "text_only": true}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 200, "text-only offline pack failed: {body}");
+    let mut ids = ids_of(&body);
+    ids.sort_unstable();
+    assert_eq!(ids, vec![4, 5, 6, 7]);
+
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 36}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 200, "full offline pack failed: {body}");
+    assert!(ids_of(&body).contains(&9), "normal packs keep diagram questions");
 }
 
 // -- Fixtures -------------------------------------------------------------------

@@ -159,6 +159,31 @@ async function idbClear() {
   }
 }
 
+/**
+ * Migrate the legacy single-pack record atomically: the library copy is
+ * written and the legacy key deleted in ONE transaction, so a failed write
+ * can never erase the only saved pack. The legacy record is retried on the
+ * next library load if this transaction does not commit.
+ */
+async function idbMigrateLegacy(pack) {
+  const db = await openDatabase()
+  if (!db) return false
+  try {
+    await new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, 'readwrite')
+      const store = transaction.objectStore(STORE_NAME)
+      store.put({ release: REVIEW_RELEASE, pack }, pack.id)
+      store.delete(LEGACY_PACK_KEY)
+      transaction.oncomplete = resolve
+      transaction.onerror = () => reject(transaction.error || new Error('Could not migrate offline pack'))
+      transaction.onabort = () => reject(transaction.error || new Error('Could not migrate offline pack'))
+    })
+    return true
+  } finally {
+    db.close()
+  }
+}
+
 /* ---------------- localStorage fallback ---------------- */
 
 function readFallbackJson(key) {
@@ -182,11 +207,17 @@ function readFallbackLibrary() {
 
   const legacy = readFallbackJson(FALLBACK_KEY)
   if (legacy) {
-    try { globalThis.localStorage?.removeItem(FALLBACK_KEY) } catch {}
     if (usableRecord(legacy)) {
       const migrated = normalizePack(legacy.pack)
       if (!packs.some((pack) => pack.id === migrated.id)) packs.push(migrated)
-      writeFallbackLibrary(packs)
+      // Consume the legacy key only once the migrated library is safely
+      // stored. If the write fails (e.g. storage quota), the legacy pack
+      // stays in place and remains readable on the next load.
+      if (writeFallbackLibrary(packs)) {
+        try { globalThis.localStorage?.removeItem(FALLBACK_KEY) } catch {}
+      }
+    } else {
+      try { globalThis.localStorage?.removeItem(FALLBACK_KEY) } catch {}
     }
   }
   return packs
@@ -218,15 +249,18 @@ async function readLibraryFromIdb() {
   const packs = []
   for (const [key, record] of entries) {
     if (key === LEGACY_PACK_KEY) {
-      // Migrate the pre-library single pack (or drop it when stale).
+      // Migrate the pre-library single pack atomically (or drop it when
+      // stale). A failed migration leaves the legacy record untouched so
+      // the pack is still there on the next load.
       if (usableRecord(record)) {
         const migrated = normalizePack(record.pack)
         packs.push(migrated)
         try {
-          await idbPut(migrated.id, { release: REVIEW_RELEASE, pack: migrated })
+          await idbMigrateLegacy(migrated)
         } catch {}
+      } else {
+        try { await idbDelete(LEGACY_PACK_KEY) } catch {}
       }
-      try { await idbDelete(LEGACY_PACK_KEY) } catch {}
       continue
     }
     if (usableRecord(record)) packs.push(normalizePack(record.pack))
@@ -235,16 +269,36 @@ async function readLibraryFromIdb() {
   return { available: true, packs }
 }
 
+/**
+ * Combine the IndexedDB and localStorage copies by pack id. The most
+ * recently updated copy wins (IndexedDB wins ties); a pack saved to
+ * localStorage while IndexedDB was failing therefore stays visible
+ * instead of being hidden behind unrelated IndexedDB packs, and a newer
+ * IndexedDB copy replaces a stale localStorage one. Removals delete from
+ * both stores, so merged-away packs do not resurrect.
+ */
+export function mergeOfflinePacks(idbPacks = [], fallbackPacks = []) {
+  const byId = new Map()
+  for (const pack of fallbackPacks || []) byId.set(pack.id, pack)
+  for (const pack of idbPacks || []) {
+    const existing = byId.get(pack.id)
+    if (!existing || String(pack.updated_at || '') >= String(existing.updated_at || '')) {
+      byId.set(pack.id, pack)
+    }
+  }
+  return sortPacks([...byId.values()])
+}
+
 /** All saved packs, most recently saved/updated first. */
 export async function getOfflineLibrary() {
   const fromIdb = await readLibraryFromIdb()
-  if (fromIdb.available && fromIdb.packs.length) return sortPacks(fromIdb.packs)
-  // IndexedDB empty/unavailable: fall back to localStorage storage.
+  let fromFallback = []
   try {
-    return sortPacks(readFallbackLibrary())
+    fromFallback = readFallbackLibrary()
   } catch {
-    return sortPacks(fromIdb.packs)
+    fromFallback = []
   }
+  return mergeOfflinePacks(fromIdb.available ? fromIdb.packs : [], fromFallback)
 }
 
 /** The most recently saved/updated pack (backwards-compatible helper). */
@@ -293,6 +347,16 @@ export async function saveOfflinePack(pack) {
     history: existing?.history,
   })
   if (!(await persistPack(saved))) {
+    throw new Error('This browser could not save the offline pack. Check device storage and try again.')
+  }
+  // Verify the saved version can be read back before reporting success, so
+  // a pack is never announced as saved when a later read would miss it.
+  const verified = await getOfflinePackById(saved.id)
+  if (
+    !verified
+    || verified.updated_at !== saved.updated_at
+    || verified.questions.length !== saved.questions.length
+  ) {
     throw new Error('This browser could not save the offline pack. Check device storage and try again.')
   }
   return saved
@@ -349,7 +413,10 @@ export async function clearOfflinePack() {
 export async function recordOfflineAttempt(packId, result) {
   if (!result || typeof result !== 'object') return null
   const library = await getOfflineLibrary()
-  const pack = (packId && library.find((entry) => entry.id === packId)) || library[0]
+  // Only fall back to the most recent pack when no ID was supplied. An
+  // explicit ID that no longer exists (e.g. the pack was removed in
+  // another tab) must leave every other pack's history unchanged.
+  const pack = packId ? library.find((entry) => entry.id === packId) : library[0]
   if (!pack) return null
   const total = Number(result.total) || 0
   const correct = Number(result.correct) || 0
@@ -372,6 +439,20 @@ export async function recordOfflineAttempt(packId, result) {
     return null
   }
   return updated
+}
+
+/**
+ * Question count for a pack download or update. Low-data mode caps every
+ * request at 12 — including updates of packs originally saved larger —
+ * while normal mode respects the pack's current size up to the endpoint
+ * maximum.
+ */
+export function effectiveDownloadCount(currentQuestionCount, prefs = {}) {
+  const cap = prefs.lowData ? 12 : OFFLINE_PACK_MAX_COUNT
+  const requested = Number.isFinite(currentQuestionCount) && currentQuestionCount > 0
+    ? Math.floor(currentQuestionCount)
+    : cap
+  return Math.min(cap, Math.max(1, requested))
 }
 
 /* ---------------- Preferences & connection ---------------- */

@@ -116,6 +116,10 @@ export default function CookiePolicy() {
               <code>stem_mute</code>: whether sound effects are muted.
             </li>
             <li>
+              <code>kwiz_shop_theme</code>: the colour theme selected in the Theme Shop,
+              remembered on this device.
+            </li>
+            <li>
               <code>ghana_admin_token</code> and <code>ghana_admin_info</code>: only for admin
               accounts. The token expires after 2 hours.
             </li>
@@ -131,12 +135,14 @@ export default function CookiePolicy() {
         <section className="policy-section">
           <h2 className="policy-h2">6. Offline practice storage</h2>
           <p>
-            The offline-practice feature can keep a pack of practice questions on your device
-            so you can use it without a connection. It stores them in your browser's IndexedDB
-            under the database name <code>kwizbox-offline-practice</code>, with a{' '}
-            <code>localStorage</code> copy at <code>kwizbox_offline_practice_pack</code> as a
-            fallback where IndexedDB is unavailable. Question diagrams may be cached in your
-            browser's Cache Storage under <code>kwizbox-offline-media</code>.
+            The offline-practice feature can keep several packs of practice questions — one
+            per class and subject — on your device so you can use them without a connection.
+            It stores them in your browser's IndexedDB under the database name{' '}
+            <code>kwizbox-offline-practice</code>, with a <code>localStorage</code> copy at{' '}
+            <code>kwizbox_offline_library</code> as a fallback where IndexedDB is unavailable
+            (packs saved by older versions under <code>kwizbox_offline_practice_pack</code> are
+            migrated into the library). Question diagrams may be cached in your browser's
+            Cache Storage under <code>kwizbox-offline-media</code>.
           </p>
           <p>
             The public app shell uses a separate, versioned cache beginning with{' '}
@@ -147,7 +153,9 @@ export default function CookiePolicy() {
             so you will need to visit online again.
           </p>
           <p>
-            Only question content is stored. No personal data is added to it, and it is never
+            Alongside the question content, the library keeps your local practice history
+            (scores per pack) and your download preferences (Wi-Fi only, low-data mode and
+            pack size) on this device only. No personal data is added to it, and it is never
             uploaded anywhere.
           </p>
         </section>
