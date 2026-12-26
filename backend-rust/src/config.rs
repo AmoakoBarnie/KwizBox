@@ -42,7 +42,10 @@ pub enum ConfigError {
 }
 
 fn env_flag_value(value: Option<&str>) -> bool {
-    matches!(value.unwrap_or("false"), "1" | "true" | "yes" | "on")
+    match value.unwrap_or("false") {
+        "1" | "true" | "yes" | "on" => true,
+        _ => false,
+    }
 }
 
 fn env_flag(name: &str) -> bool {

@@ -96,7 +96,7 @@ pub fn adjusted_accuracy_percent(correct: i64, answered: i64) -> i64 {
     if answered <= 0 {
         return 0;
     }
-    ((correct.max(0) + 8) * 100) / (answered + 16)
+    (correct.max(0) + 8) * 100 / (answered + 16)
 }
 
 /// UTC date key (`YYYY-MM-DD`) for a Unix timestamp in seconds.
@@ -132,13 +132,55 @@ mod tests {
         assert!(FIRST_CORRECT_DAILY_CAP >= FIRST_CORRECT_COINS);
         assert!(WEEKLY_MISSION_COINS > DAILY_MISSION_COINS);
         assert!(WEEKLY_DISTINCT_TARGET >= DAILY_DISTINCT_TARGET);
-        for pair in SUBJECT_RANK_THRESHOLDS.windows(2) {
-            assert!(pair[1].min_distinct_correct > pair[0].min_distinct_correct);
-            assert!(
-                pair[1].min_adjusted_accuracy_percent >= pair[0].min_adjusted_accuracy_percent
-            );
-            assert!(pair[1].min_mastered_topics >= pair[0].min_mastered_topics);
-        }
+        assert_eq!(SUBJECT_RANK_THRESHOLDS.len(), 5);
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[1].min_distinct_correct
+                > SUBJECT_RANK_THRESHOLDS[0].min_distinct_correct
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[2].min_distinct_correct
+                > SUBJECT_RANK_THRESHOLDS[1].min_distinct_correct
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[3].min_distinct_correct
+                > SUBJECT_RANK_THRESHOLDS[2].min_distinct_correct
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[4].min_distinct_correct
+                > SUBJECT_RANK_THRESHOLDS[3].min_distinct_correct
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[1].min_adjusted_accuracy_percent
+                >= SUBJECT_RANK_THRESHOLDS[0].min_adjusted_accuracy_percent
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[2].min_adjusted_accuracy_percent
+                >= SUBJECT_RANK_THRESHOLDS[1].min_adjusted_accuracy_percent
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[3].min_adjusted_accuracy_percent
+                >= SUBJECT_RANK_THRESHOLDS[2].min_adjusted_accuracy_percent
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[4].min_adjusted_accuracy_percent
+                >= SUBJECT_RANK_THRESHOLDS[3].min_adjusted_accuracy_percent
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[1].min_mastered_topics
+                >= SUBJECT_RANK_THRESHOLDS[0].min_mastered_topics
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[2].min_mastered_topics
+                >= SUBJECT_RANK_THRESHOLDS[1].min_mastered_topics
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[3].min_mastered_topics
+                >= SUBJECT_RANK_THRESHOLDS[2].min_mastered_topics
+        );
+        assert!(
+            SUBJECT_RANK_THRESHOLDS[4].min_mastered_topics
+                >= SUBJECT_RANK_THRESHOLDS[3].min_mastered_topics
+        );
     }
 
     #[test]
