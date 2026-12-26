@@ -1150,12 +1150,21 @@ async fn submit(
                             now_unix(),
                         )
                         .await?;
+                        // Stage 3 trophies: evaluate from server evidence
+                        // (this session is already marked completed above).
+                        let new_badges = crate::achievements::evaluate_achievements(
+                            &mut tx,
+                            user.id,
+                            now_unix(),
+                        )
+                        .await?;
                         Some(
                             crate::rewards::merge_mission_earnings(
                                 &mut tx,
                                 user.id,
                                 award,
                                 &completed_missions,
+                                new_badges,
                             )
                             .await?,
                         )

@@ -4,7 +4,16 @@ import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
-import { coinsLabel, firstCorrectProgress, missionFraction, sanitizeMissions, walletBalance } from '../rewards.js'
+import {
+  coinsLabel,
+  firstCorrectProgress,
+  missionFraction,
+  personalRecordsOf,
+  rankForSubject,
+  sanitizeMissions,
+  serverBadgeIds,
+  walletBalance,
+} from '../rewards.js'
 import { levelUp } from '../sound.js'
 import Mascot from '../components/Mascot.jsx'
 
@@ -120,6 +129,11 @@ export default function Profile() {
   const firstCorrect = firstCorrectProgress(p?.rewards)
   // Daily/weekly missions (server-generated, server-progressed).
   const missions = sanitizeMissions(p?.rewards)
+  // Stage 3 trophies: server achievements are the source of truth when
+  // present; the localStorage list above is a legacy fallback only.
+  const serverBadges = serverBadgeIds(p?.rewards)
+  const displayEarned = serverBadges ?? earned
+  const records = personalRecordsOf(p?.rewards)
   const dailyMissions = missions.filter((m) => m.period_kind === 'daily')
   const weeklyMissions = missions.filter((m) => m.period_kind === 'weekly')
 
@@ -150,7 +164,7 @@ export default function Profile() {
     ...(wallet != null ? [{v: wallet, l: 'KwizCoins', icon: '🪙'}] : []),
   ]
 
-  const earnedCount = earned.length
+  const earnedCount = displayEarned.length
   const totalCount = BADGES.length
 
   const AVATAR_SKINS = [
@@ -264,6 +278,14 @@ export default function Profile() {
               <span className="league-chip">🪙 {firstCorrect.today}/{firstCorrect.cap} today</span>
               <span className="league-sub">
                 First correct answers earn 1 KwizCoin each, up to {firstCorrect.cap} a day.
+              </span>
+            </div>
+          )}
+          {records && records.sessions_completed > 0 && (
+            <div className="league-row">
+              <span className="league-chip">🏆 Best score {records.best_score}</span>
+              <span className="league-sub">
+                Best accuracy {records.best_accuracy_percent}% · Perfect runs {records.perfect_runs} · Longest streak {records.longest_quiz_streak} · Best day {records.best_day_score} pts
               </span>
             </div>
           )}
@@ -451,7 +473,7 @@ export default function Profile() {
         </div>
         <div className="badge-grid">
           {BADGES.map((b, i) => {
-            const isEarned = earned.includes(b.id)
+            const isEarned = displayEarned.includes(b.id)
             return (
               <motion.div key={b.id} className={`badge-item ${isEarned ? 'earned' : 'locked'}`}
                 initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
@@ -477,6 +499,7 @@ export default function Profile() {
               <div className="subject-head">
                 <b>{s.subject}</b>
                 <span className="muted">{classLabel(s.class_level)} · <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{Math.round((s.accuracy ?? 0) * 100)}%</span> · {s.questions_answered} Qs</span>
+                {(() => { const rank = rankForSubject(p?.rewards, s.class_level, s.subject); return rank ? <span className="rank-chip">📊 {rank}</span> : null })()}
               </div>
               <div className="topics">
                 {s.topics.map((t) => (

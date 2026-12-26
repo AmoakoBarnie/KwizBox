@@ -5,6 +5,7 @@
 //! business routes are deliberately absent here: the Python backend remains
 //! live until a feature has passed parity testing behind this scaffold.
 
+pub mod achievements;
 pub mod app;
 pub mod auth;
 pub mod config;

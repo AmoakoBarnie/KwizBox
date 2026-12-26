@@ -183,6 +183,8 @@ const MISSION_QUESTION_PROGRESS_COLUMNS: &[&str] =
 
 const USER_ACTIVE_DAY_COLUMNS: &[&str] = &["user_id", "day_key", "first_active_at"];
 
+const USER_ACHIEVEMENT_COLUMNS: &[&str] = &["user_id", "badge_id", "earned_at"];
+
 const ATTEMPT_COLUMNS: &[&str] = &[
     "attempt_id",
     "user_id",
@@ -226,6 +228,7 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                     MISSION_QUESTION_PROGRESS_COLUMNS,
                 ),
                 ("user_active_days", USER_ACTIVE_DAY_COLUMNS),
+                ("user_achievements", USER_ACHIEVEMENT_COLUMNS),
             ],
         )
         .await?;
@@ -250,6 +253,9 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         sqlx::raw_sql(include_str!("../migrations/0005_missions.sql"))
             .execute(&mut *tx)
             .await?;
+        sqlx::raw_sql(include_str!("../migrations/0006_achievements.sql"))
+            .execute(&mut *tx)
+            .await?;
         tx.commit().await?;
         verify_schema(pool).await?;
         verify_tables(
@@ -266,6 +272,7 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                     MISSION_QUESTION_PROGRESS_COLUMNS,
                 ),
                 ("user_active_days", USER_ACTIVE_DAY_COLUMNS),
+                ("user_achievements", USER_ACHIEVEMENT_COLUMNS),
             ],
         )
         .await?;

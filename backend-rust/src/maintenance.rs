@@ -95,6 +95,15 @@ async fn has_mission_tables(pool: &SqlitePool) -> Result<bool, AppError> {
         != 0)
 }
 
+async fn has_achievement_table(pool: &SqlitePool) -> Result<bool, AppError> {
+    Ok(count(
+        pool,
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='user_achievements'",
+    )
+    .await?
+        != 0)
+}
+
 async fn quiz_attempt_orphans(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, AppError> {
     if !has_quiz_attempts(pool).await? {
         return Ok(Vec::new());
@@ -149,6 +158,12 @@ async fn table_counts(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, App
         counts.push((
             "user_active_days",
             count(pool, "SELECT COUNT(*) FROM user_active_days").await?,
+        ));
+    }
+    if has_achievement_table(pool).await? {
+        counts.push((
+            "user_achievements",
+            count(pool, "SELECT COUNT(*) FROM user_achievements").await?,
         ));
     }
     Ok(counts)

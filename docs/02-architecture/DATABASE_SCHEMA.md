@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **21 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress` and `user_active_days`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **22 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days` and `user_achievements`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -222,6 +222,10 @@ Added by migration `0005`. One row per distinct question answered incorrectly on
 
 Added by migration `0005`. Primary key `(user_id, mission_id, question_id)` with `counted_at`. Records every distinct question counted toward a mission, so repeating a quiz cannot farm progress; only the first verified submission containing a question advances a given mission.
 
+### user_achievements
+
+Added by migration `0006`. One row per trophy a learner has earned on the server, keyed by `(user_id, badge_id)` with `earned_at` (Unix). Badge rules are ported from the frontend catalogue but evaluated only from server evidence — completed normal-pack sessions (never friend challenges), subject progress and account aggregates — inside the quiz-submit transaction, with lazy backfill on progress reads. The primary key makes evaluation idempotent across retries and devices; browser storage is never consulted.
+
 ### user_active_days
 
 Added by migration `0005`. Primary key `(user_id, day_key)`, recording UTC days with a completed verified submission; backs the weekly `active_days` mission.
@@ -253,7 +257,7 @@ quiz/membership/challenge status changes together.
 
 For a fresh database, `ensure_schema` runs the SQLx migrations and verifies all
 required tables. For an existing database, it first verifies the 13 legacy
-tables/critical columns, then applies the additive `0002`–`0005` SQL in one
+tables/critical columns, then applies the additive `0002`–`0006` SQL in one
 transaction and verifies the required columns of the new tables before serving requests.
 Existing user, question, session and progress rows are not rewritten.
 

@@ -79,6 +79,66 @@ export function missionFraction(mission) {
   return Math.min(1, Math.max(0, mission.progress / mission.target))
 }
 
+/**
+ * Server-earned trophy ids from a progress `rewards` block, or null when
+ * the server sent no achievements list (rewards disabled / guest). When
+ * present this is the source of truth; the localStorage badge list is
+ * legacy/display-only and must not override it.
+ */
+export function serverBadgeIds(rewards) {
+  const list = rewards?.achievements
+  if (!Array.isArray(list)) return null
+  const out = []
+  for (const entry of list) {
+    if (entry && typeof entry.badge_id === 'string' && entry.badge_id) out.push(entry.badge_id)
+  }
+  return out
+}
+
+/** Sanitize the server-sent subject-rank list; [] when absent. */
+export function subjectRanksList(rewards) {
+  const list = rewards?.subject_ranks
+  if (!Array.isArray(list)) return []
+  const out = []
+  for (const r of list) {
+    if (!r || typeof r !== 'object') continue
+    out.push({
+      class_level: typeof r.class_level === 'string' ? r.class_level : '',
+      subject: typeof r.subject === 'string' ? r.subject : '',
+      rank: typeof r.rank === 'string' && r.rank ? r.rank : null,
+      distinct_correct: nonNegativeInt(r.distinct_correct),
+      distinct_seen: nonNegativeInt(r.distinct_seen),
+      adjusted_accuracy_percent: nonNegativeInt(r.adjusted_accuracy_percent),
+      mastered_topics: nonNegativeInt(r.mastered_topics),
+    })
+  }
+  return out
+}
+
+/** Rank name for one class/subject entry, or null when below the gate. */
+export function rankForSubject(rewards, classLevel, subject) {
+  const found = subjectRanksList(rewards).find(
+    (r) => r.class_level === classLevel && r.subject === subject,
+  )
+  return found ? found.rank : null
+}
+
+/** Personal records from a progress `rewards` block, or null if absent. */
+export function personalRecordsOf(rewards) {
+  const records = rewards?.personal_records
+  if (!records || typeof records !== 'object') return null
+  return {
+    sessions_completed: nonNegativeInt(records.sessions_completed),
+    best_score: nonNegativeInt(records.best_score),
+    best_accuracy_percent: Number.isFinite(Number(records.best_accuracy_percent))
+      ? Math.max(0, Number(records.best_accuracy_percent))
+      : 0,
+    perfect_runs: nonNegativeInt(records.perfect_runs),
+    longest_quiz_streak: nonNegativeInt(records.longest_quiz_streak),
+    best_day_score: nonNegativeInt(records.best_day_score),
+  }
+}
+
 /** Today's first-correct progress against the daily cap, or null if absent. */
 export function firstCorrectProgress(rewards) {
   if (!rewards) return null

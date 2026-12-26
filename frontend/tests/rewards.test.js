@@ -6,7 +6,11 @@ import {
   firstCorrectProgress,
   missionCoins,
   missionFraction,
+  personalRecordsOf,
+  rankForSubject,
   sanitizeMissions,
+  serverBadgeIds,
+  subjectRanksList,
   totalEarnedCoins,
   walletBalance,
 } from '../src/rewards.js'
@@ -92,4 +96,50 @@ test('firstCorrectProgress clamps today to the daily cap', () => {
   )
   assert.equal(firstCorrectProgress({ first_correct_today: 1 }), null)
   assert.equal(firstCorrectProgress(null), null)
+})
+
+test('serverBadgeIds prefers the server list and ignores junk', () => {
+  assert.equal(serverBadgeIds(null), null)
+  assert.equal(serverBadgeIds({}), null)
+  assert.equal(serverBadgeIds({ achievements: 'nope' }), null)
+  assert.deepEqual(
+    serverBadgeIds({ achievements: [{ badge_id: 'first_quiz', earned_at: 1 }, { bad: true }, null] }),
+    ['first_quiz'],
+  )
+  assert.deepEqual(serverBadgeIds({ achievements: [] }), [])
+})
+
+test('subject ranks sanitize and look up by class and subject', () => {
+  const rewards = {
+    subject_ranks: [
+      {
+        class_level: 'B9', subject: 'Mathematics', rank: 'Explorer',
+        distinct_correct: 35, distinct_seen: 40,
+        adjusted_accuracy_percent: 75, mastered_topics: 3,
+      },
+      { class_level: 'B9', subject: 'Science', rank: null, distinct_seen: 3 },
+      'junk',
+    ],
+  }
+  const ranks = subjectRanksList(rewards)
+  assert.equal(ranks.length, 2)
+  assert.equal(rankForSubject(rewards, 'B9', 'Mathematics'), 'Explorer')
+  assert.equal(rankForSubject(rewards, 'B9', 'Science'), null)
+  assert.equal(rankForSubject(rewards, 'B4', 'Mathematics'), null)
+  assert.equal(rankForSubject(null, 'B9', 'Mathematics'), null)
+})
+
+test('personalRecordsOf sanitizes the server record block', () => {
+  assert.equal(personalRecordsOf(null), null)
+  assert.equal(personalRecordsOf({}), null)
+  const records = personalRecordsOf({
+    personal_records: {
+      sessions_completed: 4, best_score: 999, best_accuracy_percent: 100.0,
+      perfect_runs: 1, longest_quiz_streak: 5, best_day_score: 1099,
+    },
+  })
+  assert.equal(records.best_score, 999)
+  assert.equal(records.perfect_runs, 1)
+  assert.equal(records.best_accuracy_percent, 100)
+  assert.equal(records.best_day_score, 1099)
 })

@@ -2436,6 +2436,11 @@ async fn cleanup_guests_inner(
             .execute(&mut *tx)
             .await
             .map_err(|_| AuthError::Internal("Could not clean guest active days"))?;
+        sqlx::query("DELETE FROM user_achievements WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest achievements"))?;
         sqlx::query("DELETE FROM quiz_attempts WHERE user_id = ?1")
             .bind(user_id)
             .execute(&mut *tx)

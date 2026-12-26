@@ -34,7 +34,7 @@ async fn fresh_schema_creates_legacy_and_gameplay_tables() {
     .fetch_one(&pool)
     .await
     .expect("table count");
-    assert_eq!(tables, 21);
+    assert_eq!(tables, 22);
 }
 
 #[tokio::test]
@@ -98,6 +98,12 @@ async fn existing_legacy_database_gets_additive_attempt_table_without_data_rewri
             .await
             .expect("mission progress table");
     assert_eq!(mission_progress, 0);
+    let achievements: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM user_achievements")
+            .fetch_one(&pool)
+            .await
+            .expect("achievement table");
+    assert_eq!(achievements, 0);
     let active_days: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_active_days")
         .fetch_one(&pool)
         .await

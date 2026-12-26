@@ -156,7 +156,12 @@ completes a daily (5 coins) or weekly (20 coins) mission; the progress
 Missions are generated lazily from the learner's class pool, missed questions
 and weakest evidenced subject, and progress only on distinct questions in
 verified submissions, so repeats and ungraded in-round retries cannot farm
-them. Anonymous practice returns `session_id: 0`
+them. The submit `rewards` block also lists `new_badges` — trophies earned
+by that submission under server-evaluated rules — and the progress
+`rewards` block carries `achievements` (earned trophies with timestamps),
+`subject_ranks` (per class/subject rank with its distinct-evidence counts)
+and `personal_records` (best score/accuracy/perfect runs from comparable
+completed sessions). Anonymous practice returns `session_id: 0`
 and zero account totals. Its result and once-only question usage are stored,
 but no user, quiz session or account credit is created.
 

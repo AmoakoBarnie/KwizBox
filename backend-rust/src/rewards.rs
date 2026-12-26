@@ -293,6 +293,7 @@ pub struct MergedAward {
     pub award: FirstCorrectAward,
     pub mission_coins: i64,
     pub completed_mission_ids: Vec<i64>,
+    pub new_badges: Vec<String>,
 }
 
 /// Add mission coins paid by `record_submit` inside the same transaction
@@ -302,6 +303,7 @@ pub async fn merge_mission_earnings(
     user_id: i64,
     award: FirstCorrectAward,
     completed_missions: &[crate::missions::MissionView],
+    new_badges: Vec<String>,
 ) -> Result<MergedAward, AppError> {
     let mission_coins: i64 = completed_missions.iter().map(|m| m.reward_coins).sum();
     let balance = wallet_balance(connection, user_id).await?;
@@ -309,6 +311,7 @@ pub async fn merge_mission_earnings(
         award: FirstCorrectAward { balance, ..award },
         mission_coins,
         completed_mission_ids: completed_missions.iter().map(|m| m.id).collect(),
+        new_badges,
     })
 }
 
@@ -320,6 +323,7 @@ pub fn merged_award_json(merged: &MergedAward) -> Value {
         "mission_coins": merged.mission_coins,
         "total_coins_earned": merged.award.coins_earned + merged.mission_coins,
         "completed_mission_ids": merged.completed_mission_ids,
+        "new_badges": merged.new_badges,
         "balance": merged.award.balance,
         "first_correct_today": merged.award.first_correct_today,
         "first_correct_daily_cap": FIRST_CORRECT_DAILY_CAP,

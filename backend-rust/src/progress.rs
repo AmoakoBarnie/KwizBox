@@ -123,6 +123,28 @@ async fn build_progress_for(
             .iter()
             .map(|mission| mission.to_json())
             .collect::<Vec<_>>());
+        // Stage 3: backfill trophies from server evidence, then read the
+        // earned list plus subject ranks and personal records.
+        crate::achievements::evaluate_achievements(
+            &mut connection,
+            user.id,
+            crate::timeutil::now_unix(),
+        )
+        .await?;
+        let achievements =
+            crate::achievements::earned_achievements(&mut connection, user.id).await?;
+        wallet["achievements"] = json!(achievements
+            .iter()
+            .map(|badge| badge.to_json())
+            .collect::<Vec<_>>());
+        let ranks = crate::achievements::subject_ranks(&mut connection, user.id).await?;
+        wallet["subject_ranks"] = json!(ranks
+            .iter()
+            .map(|rank| rank.to_json())
+            .collect::<Vec<_>>());
+        let records =
+            crate::achievements::personal_records(&mut connection, user.id).await?;
+        wallet["personal_records"] = records.to_json();
         Some(wallet)
     } else {
         None

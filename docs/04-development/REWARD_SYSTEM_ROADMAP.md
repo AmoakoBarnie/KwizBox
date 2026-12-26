@@ -1,6 +1,6 @@
 # Learner reward system roadmap
 
-Status: **Stage 2 missions implemented; rewards remain disabled by default.**
+Status: **Stage 3 trophies implemented; rewards remain disabled by default.**
 
 This upgrade adds KwizCoins, missions, trophies, subject ranks, personal
 records, cosmetic themes and gentle comeback recognition in stages. It must
@@ -154,6 +154,39 @@ Derive personal records from comparable completed sessions.
 
 Done when trophies/ranks persist across devices and cannot be forged in
 browser storage.
+
+Implemented in Stage 3:
+
+- Migration `0006_achievements.sql` adds `user_achievements`
+  (`(user_id, badge_id)` primary key, `earned_at`), applied add-only to
+  existing databases via `schema.rs`.
+- `crate::achievements` ports all 31 badge rules from
+  `frontend/src/badges.js` to server evidence: completed normal-pack
+  sessions (`quiz_sessions` totals, `max_streak`, `is_daily`, class
+  levels — friend-challenge sessions excluded), `subject_progress`
+  correct totals per subject, and account aggregates (lifetime score,
+  overall accuracy with the frontend's rounding, current day streak).
+  Evaluation runs inside the submit transaction and is lazily
+  backfilled on every progress read, so pre-existing learners earn
+  from historical evidence; the submit response lists `new_badges`.
+- Progress carries `achievements`, `subject_ranks` and
+  `personal_records`. Ranks are computed per class/subject from
+  distinct correct/seen questions (joined through `questions`),
+  adjusted accuracy (Stage 0 prior) and mastered topics, behind the
+  Stage 0 evidence gate (20 seen / 10 correct). Personal records use
+  comparable completed sessions only (best accuracy requires at
+  least 10 questions).
+- Profile prefers the server trophy list when present (localStorage
+  badges become a legacy/display-only fallback), shows subject rank
+  chips and a records row; Summary mirrors server-awarded badges
+  into the legacy local list for display. Nothing client-side can
+  create a trophy.
+- Account deletion and stale-guest cleanup delete achievement rows.
+- Covered by `backend-rust/tests/achievements.rs` and unit tests:
+  submit-time awarding and persistence, session-evidence backfill
+  (challenge sessions excluded), aggregate-based badges, rank gate
+  and thresholds, comparable-session records, and disabled-flag
+  inertness.
 
 ## Stage 4 — Cosmetic shop and themes
 

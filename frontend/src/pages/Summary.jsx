@@ -691,13 +691,24 @@ export default function Summary() {
     // Award the current online attempt, not the cached direct-navigation
     // fallback. Cumulative counts come from refreshed server progress.
     if (!result || !user || isGuest || result.offline || result.unofficial) return
-    const { newBadges, newlyAwarded } = evaluateBadges(result, cfg, loadBadges(), user.progress)
-    saveBadges(newBadges)
+    const loaded = loadBadges()
+    const { newBadges, newlyAwarded } = evaluateBadges(result, cfg, loaded, user.progress)
+    // Server-evaluated trophies (Stage 3) are the truth; mirror any the
+    // local legacy evaluation missed into the display-only local list.
+    const serverNew = Array.isArray(result?.rewards?.new_badges)
+      ? result.rewards.new_badges.filter((id) => typeof id === 'string')
+      : []
+    const mergedBadges = [...newBadges, ...serverNew.filter((id) => !newBadges.includes(id))]
+    saveBadges(mergedBadges)
     window.__lastQuizResult = result
     window.__lastQuizCfg = cfg
     window.__lastQuizUserId = user.id
-    if (newlyAwarded.length) {
-      window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...newlyAwarded]
+    const allNewlyAwarded = [
+      ...newlyAwarded,
+      ...serverNew.filter((id) => !loaded.includes(id) && !newlyAwarded.includes(id)),
+    ]
+    if (allNewlyAwarded.length) {
+      window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...allNewlyAwarded]
       levelUp()
     }
   }, [result, cfg, user?.id, user?.progress, isGuest])
