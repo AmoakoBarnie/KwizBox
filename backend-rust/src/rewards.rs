@@ -306,10 +306,7 @@ pub async fn merge_mission_earnings(
     let mission_coins: i64 = completed_missions.iter().map(|m| m.reward_coins).sum();
     let balance = wallet_balance(connection, user_id).await?;
     Ok(MergedAward {
-        award: FirstCorrectAward {
-            balance,
-            ..award
-        },
+        award: FirstCorrectAward { balance, ..award },
         mission_coins,
         completed_mission_ids: completed_missions.iter().map(|m| m.id).collect(),
     })

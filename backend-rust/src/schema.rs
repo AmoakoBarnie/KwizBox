@@ -178,12 +178,8 @@ const USER_QUESTION_MISSED_COLUMNS: &[&str] = &[
     "resolved_at",
 ];
 
-const MISSION_QUESTION_PROGRESS_COLUMNS: &[&str] = &[
-    "user_id",
-    "mission_id",
-    "question_id",
-    "counted_at",
-];
+const MISSION_QUESTION_PROGRESS_COLUMNS: &[&str] =
+    &["user_id", "mission_id", "question_id", "counted_at"];
 
 const USER_ACTIVE_DAY_COLUMNS: &[&str] = &["user_id", "day_key", "first_active_at"];
 
@@ -225,7 +221,10 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                 ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),
                 ("user_missions", USER_MISSION_COLUMNS),
                 ("user_question_missed", USER_QUESTION_MISSED_COLUMNS),
-                ("mission_question_progress", MISSION_QUESTION_PROGRESS_COLUMNS),
+                (
+                    "mission_question_progress",
+                    MISSION_QUESTION_PROGRESS_COLUMNS,
+                ),
                 ("user_active_days", USER_ACTIVE_DAY_COLUMNS),
             ],
         )
@@ -262,7 +261,10 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                 ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),
                 ("user_missions", USER_MISSION_COLUMNS),
                 ("user_question_missed", USER_QUESTION_MISSED_COLUMNS),
-                ("mission_question_progress", MISSION_QUESTION_PROGRESS_COLUMNS),
+                (
+                    "mission_question_progress",
+                    MISSION_QUESTION_PROGRESS_COLUMNS,
+                ),
                 ("user_active_days", USER_ACTIVE_DAY_COLUMNS),
             ],
         )

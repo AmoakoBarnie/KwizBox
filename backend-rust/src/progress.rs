@@ -116,7 +116,7 @@ async fn build_progress_for(
             &mut connection,
             user.id,
             user.class_level.as_deref(),
-            crate::rewards::now_unix(),
+            crate::timeutil::now_unix(),
         )
         .await?;
         wallet["missions"] = json!(missions

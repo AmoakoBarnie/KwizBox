@@ -1138,11 +1138,7 @@ async fn submit(
                             .filter_map(|answer| {
                                 let question = by_id.get(&answer.question_id)?;
                                 let is_correct = correct_ids.contains(&answer.question_id);
-                                Some((
-                                    answer.question_id,
-                                    question.subject.clone(),
-                                    is_correct,
-                                ))
+                                Some((answer.question_id, question.subject.clone(), is_correct))
                             })
                             .collect();
                         let completed_missions = crate::missions::record_submit(
@@ -1154,13 +1150,15 @@ async fn submit(
                             now_unix(),
                         )
                         .await?;
-                        Some(crate::rewards::merge_mission_earnings(
-                            &mut tx,
-                            user.id,
-                            award,
-                            &completed_missions,
+                        Some(
+                            crate::rewards::merge_mission_earnings(
+                                &mut tx,
+                                user.id,
+                                award,
+                                &completed_missions,
+                            )
+                            .await?,
                         )
-                        .await?)
                     }
                 }
             } else {

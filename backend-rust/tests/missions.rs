@@ -110,10 +110,7 @@ async fn play_probe(
 async fn missions(env: &Env, token: &str) -> Vec<Value> {
     let (status, _, body) = env.get("/rewards/missions", Some(token)).await;
     assert_eq!(status, 200, "missions failed: {body}");
-    body["missions"]
-        .as_array()
-        .expect("missions array")
-        .clone()
+    body["missions"].as_array().expect("missions array").clone()
 }
 
 fn mission<'a>(missions: &'a [Value], period_kind: &str, kind: &str) -> &'a Value {
@@ -124,13 +121,11 @@ fn mission<'a>(missions: &'a [Value], period_kind: &str, kind: &str) -> &'a Valu
 }
 
 async fn ledger_rows(env: &Env, kind: &str) -> Vec<(String, i64)> {
-    sqlx::query_as(
-        "SELECT event_key, amount FROM reward_transactions WHERE kind = ?1 ORDER BY id",
-    )
-    .bind(kind)
-    .fetch_all(&env.pool)
-    .await
-    .expect("ledger rows")
+    sqlx::query_as("SELECT event_key, amount FROM reward_transactions WHERE kind = ?1 ORDER BY id")
+        .bind(kind)
+        .fetch_all(&env.pool)
+        .await
+        .expect("ledger rows")
 }
 
 #[tokio::test]
@@ -171,11 +166,13 @@ async fn daily_distinct_mission_pays_once_and_cannot_be_farmed_by_repeats() {
 
     // Four new distinct questions complete the daily mission exactly once:
     // +5 mission coins on top of the 4 first-correct coins.
-    let (second_ids, second_body) =
-        play_probe(&env, &token, 4, &first_ids, true).await;
+    let (second_ids, second_body) = play_probe(&env, &token, 4, &first_ids, true).await;
     assert_eq!(second_body["rewards"]["coins_earned"], 4, "{second_body}");
     assert_eq!(second_body["rewards"]["mission_coins"], 5, "{second_body}");
-    assert_eq!(second_body["rewards"]["total_coins_earned"], 9, "{second_body}");
+    assert_eq!(
+        second_body["rewards"]["total_coins_earned"], 9,
+        "{second_body}"
+    );
     assert_eq!(second_body["rewards"]["balance"], 13, "{second_body}");
     let completed_ids = second_body["rewards"]["completed_mission_ids"]
         .as_array()
@@ -194,7 +191,10 @@ async fn daily_distinct_mission_pays_once_and_cannot_be_farmed_by_repeats() {
 
     let payouts = ledger_rows(&env, "mission_complete").await;
     assert_eq!(payouts.len(), 1, "{payouts:?}");
-    assert_eq!(payouts[0].0, format!("mission_complete:{}", daily["id"].as_i64().unwrap()));
+    assert_eq!(
+        payouts[0].0,
+        format!("mission_complete:{}", daily["id"].as_i64().unwrap())
+    );
     assert_eq!(payouts[0].1, 5);
 
     let final_missions = missions(&env, &token).await;
@@ -224,7 +224,9 @@ async fn revise_missed_mission_requires_verified_new_correct_answers() {
     .await
     .expect("missed rows");
     assert_eq!(missed_rows.len(), 3);
-    assert!(missed_rows.iter().all(|(_, times, resolved)| *times == 1 && resolved.is_none()));
+    assert!(missed_rows
+        .iter()
+        .all(|(_, times, resolved)| *times == 1 && resolved.is_none()));
 
     // The revision mission now exists, sized by the unresolved evidence.
     let generated = missions(&env, &token).await;
@@ -237,7 +239,10 @@ async fn revise_missed_mission_requires_verified_new_correct_answers() {
     let (_, wrong_again) = play_probe(&env, &token, 3, &others, false).await;
     assert_eq!(wrong_again["rewards"]["mission_coins"], 0, "{wrong_again}");
     let after_wrong = missions(&env, &token).await;
-    assert_eq!(mission(&after_wrong, "daily", "revise_missed")["progress"], 0);
+    assert_eq!(
+        mission(&after_wrong, "daily", "revise_missed")["progress"],
+        0
+    );
 
     // Answering them correctly in a new verified submission resolves the
     // missed state and completes the mission exactly once.
@@ -250,12 +255,11 @@ async fn revise_missed_mission_requires_verified_new_correct_answers() {
     .await
     .expect("resolved count");
     assert_eq!(resolved, 3);
-    let unresolved: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM user_question_missed WHERE resolved_at IS NULL",
-    )
-    .fetch_one(&env.pool)
-    .await
-    .expect("unresolved count");
+    let unresolved: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM user_question_missed WHERE resolved_at IS NULL")
+            .fetch_one(&env.pool)
+            .await
+            .expect("unresolved count");
     assert_eq!(unresolved, 0);
 
     // A second correct pass over already-resolved questions cannot re-pay.
@@ -290,14 +294,20 @@ async fn subject_mission_targets_weakest_evidenced_subject() {
 
     let generated = missions(&env, &token).await;
     let subject_mission = mission(&generated, "daily", "subject_correct");
-    assert_eq!(subject_mission["subject"], "Mathematics", "{subject_mission}");
+    assert_eq!(
+        subject_mission["subject"], "Mathematics",
+        "{subject_mission}"
+    );
     assert_eq!(subject_mission["target"], 5, "{subject_mission}");
 
     // Five distinct correct Mathematics answers complete it.
     let (_, body) = play_probe(&env, &token, 5, &[], true).await;
     assert_eq!(body["rewards"]["mission_coins"], 5, "{body}");
     let after = missions(&env, &token).await;
-    assert_eq!(mission(&after, "daily", "subject_correct")["status"], "completed");
+    assert_eq!(
+        mission(&after, "daily", "subject_correct")["status"],
+        "completed"
+    );
 }
 
 #[tokio::test]
@@ -312,8 +322,14 @@ async fn small_pool_targets_stay_attainable() {
     let token = env.register("SmallPoolUser", "password123").await;
 
     let generated = missions(&env, &token).await;
-    assert_eq!(mission(&generated, "daily", "distinct_answered")["target"], 5);
-    assert_eq!(mission(&generated, "weekly", "distinct_answered")["target"], 5);
+    assert_eq!(
+        mission(&generated, "daily", "distinct_answered")["target"],
+        5
+    );
+    assert_eq!(
+        mission(&generated, "weekly", "distinct_answered")["target"],
+        5
+    );
 }
 
 #[tokio::test]

@@ -74,13 +74,12 @@ async fn missions(
         ));
     }
     let mut connection = state.pool.acquire().await?;
-    let class_level = sqlx::query_scalar::<_, Option<String>>(
-        "SELECT class_level FROM users WHERE id = ?1",
-    )
-    .bind(auth.user.id)
-    .fetch_optional(&mut *connection)
-    .await?
-    .flatten();
+    let class_level =
+        sqlx::query_scalar::<_, Option<String>>("SELECT class_level FROM users WHERE id = ?1")
+            .bind(auth.user.id)
+            .fetch_optional(&mut *connection)
+            .await?
+            .flatten();
     let missions = crate::missions::ensure_missions(
         &mut connection,
         auth.user.id,

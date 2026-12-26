@@ -92,10 +92,11 @@ async fn existing_legacy_database_gets_additive_attempt_table_without_data_rewri
         .await
         .expect("missed-question table");
     assert_eq!(missed, 0);
-    let mission_progress: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM mission_question_progress")
-        .fetch_one(&pool)
-        .await
-        .expect("mission progress table");
+    let mission_progress: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM mission_question_progress")
+            .fetch_one(&pool)
+            .await
+            .expect("mission progress table");
     assert_eq!(mission_progress, 0);
     let active_days: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_active_days")
         .fetch_one(&pool)

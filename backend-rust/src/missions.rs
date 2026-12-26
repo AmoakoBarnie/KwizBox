@@ -94,10 +94,7 @@ fn mission_copy(mission_kind: &str, target: i64, subject: Option<&str>) -> (Stri
             "Answer questions you got wrong before, in a new quiz.".to_string(),
         ),
         KIND_SUBJECT_CORRECT => (
-            format!(
-                "Get {target} correct in {}",
-                subject.unwrap_or("a subject")
-            ),
+            format!("Get {target} correct in {}", subject.unwrap_or("a subject")),
             "Build up a subject one correct answer at a time.".to_string(),
         ),
         KIND_ACTIVE_DAYS => (
