@@ -1110,7 +1110,7 @@ async fn submit(
             // transaction, after grading and progress, so the stored
             // response, ledger and mission progress commit together.
             // Guests and friend-challenge sessions never earn.
-            let rewards = if state.config.rewards_enabled && !user.is_guest {
+            let rewards = if state.config.rewards_enabled_for(user.id) && !user.is_guest {
                 let challenge_code: Option<String> = sqlx::query_scalar::<_, Option<String>>(
                     "SELECT challenge_code FROM quiz_sessions WHERE id = ?1",
                 )
@@ -1447,9 +1447,12 @@ async fn progress(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
 ) -> Result<JsonExt<Value>, AppError> {
-    let value =
-        crate::progress::build_progress(&state.pool, auth.user.id, state.config.rewards_enabled)
-            .await?;
+    let value = crate::progress::build_progress(
+        &state.pool,
+        auth.user.id,
+        state.config.rewards_enabled_for(auth.user.id),
+    )
+    .await?;
     Ok(JsonExt(value))
 }
 

@@ -2087,7 +2087,7 @@ async fn export_users(
 
     // Reward balances join the export only while the wallet is enabled, so
     // the disabled output stays byte-identical to earlier versions.
-    let balances: std::collections::HashMap<i64, i64> = if state.config.rewards_enabled {
+    let balances: std::collections::HashMap<i64, i64> = if state.config.any_rewards_enabled() {
         sqlx::query_as::<_, (i64, i64)>(
             "SELECT user_id, COALESCE(SUM(amount), 0) FROM reward_transactions GROUP BY user_id",
         )
@@ -2124,7 +2124,7 @@ async fn export_users(
             questions.to_string(),
             correct.to_string(),
         ];
-        if state.config.rewards_enabled {
+        if state.config.any_rewards_enabled() {
             row.push(balances.get(&id).copied().unwrap_or(0).to_string());
         }
         csv_rows.push(row);
@@ -2140,7 +2140,7 @@ async fn export_users(
         "questions".into(),
         "correct".into(),
     ];
-    if state.config.rewards_enabled {
+    if state.config.any_rewards_enabled() {
         headers.push("kwizcoins".into());
     }
     let csvdata = csv_document(&headers, &csv_rows);

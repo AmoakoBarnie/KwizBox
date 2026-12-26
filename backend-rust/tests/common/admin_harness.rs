@@ -70,6 +70,7 @@ impl AdminEnv {
             max_body_bytes: 64 * 1024,
             enforce_foreign_keys: true,
             rewards_enabled: false,
+            rewards_test_user_ids: std::collections::HashSet::new(),
             access_token_ttl_secs: 60 * 60 * 24 * 30,
             admin_token_ttl_secs: 60 * 60 * 2,
             frontend_dist: "frontend/dist".to_string(),

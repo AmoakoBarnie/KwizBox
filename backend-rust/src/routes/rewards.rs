@@ -32,7 +32,7 @@ async fn wallet(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
 ) -> Result<JsonExt<Value>, AppError> {
-    if !state.config.rewards_enabled {
+    if !state.config.rewards_enabled_for(auth.user.id) {
         return Err(AppError::NotFoundDetail(
             "Rewards are not available".to_string(),
         ));
@@ -68,7 +68,7 @@ async fn missions(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
 ) -> Result<JsonExt<Value>, AppError> {
-    if !state.config.rewards_enabled {
+    if !state.config.rewards_enabled_for(auth.user.id) {
         return Err(AppError::NotFoundDetail(
             "Rewards are not available".to_string(),
         ));

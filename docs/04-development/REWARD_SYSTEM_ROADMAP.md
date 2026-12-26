@@ -1,6 +1,6 @@
 # Learner reward system roadmap
 
-Status: **Stage 5 comeback rewards implemented; rewards remain disabled by default.**
+Status: **Stage 6 verification implemented; global flag still off pending staged rollout.**
 
 This upgrade adds KwizCoins, missions, trophies, subject ranks, personal
 records, cosmetic themes and gentle comeback recognition in stages. It must
@@ -265,3 +265,37 @@ Implemented in Stage 5:
 - Browser and Android checks where available.
 - Verified backup/restore before deployment, flag enabled first for test
   accounts, then gradually.
+
+Implemented in Stage 6 (verification suite; the rollout itself is an
+operational procedure, now supported by code):
+
+- `KWIZBOX_REWARDS_TEST_USER_IDS` (comma-separated ids) enables rewards
+  per account while the global flag stays off, so test accounts run the
+  full surface first and the audience widens by editing one env var.
+  Admin surfaces key off the global switch or a non-empty allowlist.
+- `backend-rust/tests/rollout.rs` adds the missing guarantees:
+  allowlist scoping (listed user earns, unlisted stays inert);
+  concurrent purchases debit exactly once under one idempotency key;
+  concurrent duplicate submits credit once (the submit path already
+  reserves the writer with `BEGIN IMMEDIATE` before grading; shop
+  purchases now use the same pattern); UTC daily/weekly mission resets
+  at synthetic timestamps; small-pool target clamping and empty-pool
+  inertness; per-account isolation of balances, ownership, trophies
+  and idempotency keys; and account deletion removing every reward
+  row with foreign-key enforcement OFF, proving cleanup never relies
+  on cascades. Migration/rollback safety on legacy fixtures remains
+  covered by `tests/schema.rs` and `scripts/verify_rust_image.py`.
+- Regression suites already running in CI cover the rest of the
+  checklist: daily selection and pack/submit parity (`quiz_parity`,
+  `frontend_contract_parity`), duels and challenge chat
+  (`challenge_parity`, `duel_*`), leaderboards
+  (`public_leaderboards`), XP/scoring (`scoring_xp_parity`), offline
+  packs (`frontend_contract_parity` + frontend tests), and account
+  deletion core tables (`tests/auth.rs`).
+- Rollout procedure: take a verified backup (`sqlite3 .backup` plus
+  `PRAGMA integrity_check`) before deploying; deploy with the flag
+  off; enable `KWIZBOX_REWARDS_TEST_USER_IDS` for test accounts and
+  watch the ledger/admin export; widen gradually, then flip
+  `KWIZBOX_REWARDS_ENABLED`. Rollback is setting both switches off —
+  all reward data is additive and inert while disabled. Browser and
+  Android checks remain manual where devices are available.

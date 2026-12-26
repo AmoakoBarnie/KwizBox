@@ -316,9 +316,13 @@ async fn register(
         &ver,
         state.config.access_token_ttl_secs,
     )?;
-    let progress = progress::build_progress(&state.pool, user.id, state.config.rewards_enabled)
-        .await
-        .ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        user.id,
+        state.config.rewards_enabled_for(user.id),
+    )
+    .await
+    .ok();
     Ok(token_response(
         &token,
         &public_user_with_progress(&user, progress),
@@ -357,9 +361,13 @@ async fn login(
         &ver,
         state.config.access_token_ttl_secs,
     )?;
-    let progress = progress::build_progress(&state.pool, user.id, state.config.rewards_enabled)
-        .await
-        .ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        user.id,
+        state.config.rewards_enabled_for(user.id),
+    )
+    .await
+    .ok();
     Ok(token_response(
         &token,
         &public_user_with_progress(&user, progress),
@@ -395,9 +403,13 @@ async fn guest(
         &ver,
         state.config.access_token_ttl_secs,
     )?;
-    let progress = progress::build_progress(&state.pool, user.id, state.config.rewards_enabled)
-        .await
-        .ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        user.id,
+        state.config.rewards_enabled_for(user.id),
+    )
+    .await
+    .ok();
     Ok(token_response(
         &token,
         &public_user_with_progress(&user, progress),
@@ -406,10 +418,13 @@ async fn guest(
 }
 
 async fn me(State(state): State<AppState>, auth: crate::auth::AuthUser) -> Json<PublicUser> {
-    let progress =
-        progress::build_progress(&state.pool, auth.user.id, state.config.rewards_enabled)
-            .await
-            .ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        auth.user.id,
+        state.config.rewards_enabled_for(auth.user.id),
+    )
+    .await
+    .ok();
     Json(public_user_with_progress(&auth.user, progress))
 }
 
@@ -424,9 +439,13 @@ async fn update_avatar(
         && body.accessory.is_none()
         && body.gender.is_none()
     {
-        let progress = progress::build_progress(&state.pool, user.id, state.config.rewards_enabled)
-            .await
-            .ok();
+        let progress = progress::build_progress(
+            &state.pool,
+            user.id,
+            state.config.rewards_enabled_for(user.id),
+        )
+        .await
+        .ok();
         return Ok(Json(public_user_with_progress(user, progress)));
     }
 
@@ -472,9 +491,13 @@ async fn update_avatar(
         .await
         .map_err(|_| AuthError::Internal("Could not load avatar"))?
         .ok_or(AuthError::Internal("Could not load avatar"))?;
-    let progress = progress::build_progress(&state.pool, updated.id, state.config.rewards_enabled)
-        .await
-        .ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        updated.id,
+        state.config.rewards_enabled_for(updated.id),
+    )
+    .await
+    .ok();
     Ok(Json(public_user_with_progress(&updated, progress)))
 }
 

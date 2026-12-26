@@ -170,7 +170,11 @@ returns the same shop state; `POST /shop/purchase` `{theme_id,
 idempotency_key}` debits coins and grants ownership in one transaction
 (retrying with the same key or after purchase never charges twice, and an
 unaffordable theme answers 409); `POST /shop/equip` `{theme_id}` equips the
-free default or an owned theme on the account. Shop routes answer 404 while
+free default or an owned theme on the account. During rollout, `KWIZBOX_REWARDS_TEST_USER_IDS` (comma-separated user ids)
+enables the same rewards surface — wallet, missions, trophies, shop — for
+just those accounts while the global flag stays off; admin exports then
+include the `kwizcoins` column. With neither switch on, every rewards
+surface stays inert and disabled outputs are unchanged. Shop routes answer 404 while
 the flag is off and reject guest accounts. Purchases are cosmetic only:
 they never change questions, scores, XP or rankings. Anonymous practice
 returns `session_id: 0`

@@ -39,7 +39,7 @@ pub fn router() -> Router<AppState> {
 
 /// Shop availability and account guards shared by every shop route.
 fn shop_user_id(state: &AppState, auth: &crate::auth::AuthUser) -> Result<i64, AppError> {
-    if !state.config.rewards_enabled {
+    if !state.config.rewards_enabled_for(auth.user.id) {
         return Err(AppError::NotFoundDetail(
             "Shop is not available".to_string(),
         ));
@@ -72,7 +72,7 @@ async fn purchase(
     JsonExt(body): JsonExt<PurchaseRequest>,
 ) -> Result<JsonExt<Value>, AppError> {
     let user_id = shop_user_id(&state, &auth)?;
-    let mut tx = state.pool.begin().await?;
+    let mut tx = state.pool.begin_with("BEGIN IMMEDIATE").await?;
     let outcome =
         crate::shop::purchase_theme(&mut tx, user_id, &body.theme_id, &body.idempotency_key)
             .await?;
@@ -95,7 +95,7 @@ async fn equip(
     JsonExt(body): JsonExt<EquipRequest>,
 ) -> Result<JsonExt<Value>, AppError> {
     let user_id = shop_user_id(&state, &auth)?;
-    let mut tx = state.pool.begin().await?;
+    let mut tx = state.pool.begin_with("BEGIN IMMEDIATE").await?;
     let equipped = crate::shop::equip_theme(&mut tx, user_id, &body.theme_id).await?;
     tx.commit().await?;
     Ok(JsonExt(json!({ "equipped_theme": equipped })))

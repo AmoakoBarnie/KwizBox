@@ -48,10 +48,35 @@ impl Env {
     }
 
     pub async fn with_rewards_enabled(rewards_enabled: bool) -> Self {
+        Self::build(rewards_enabled, Vec::new(), true).await
+    }
+
+    /// Rewards stay globally off, but the listed user ids (the Stage 6
+    /// rollout allowlist) get the full rewards surface.
+    pub async fn with_rewards_test_users(test_user_ids: &[i64]) -> Self {
+        Self::build(false, test_user_ids.to_vec(), true).await
+    }
+
+    /// Build an Env whose connections run with foreign-key enforcement
+    /// toggled, to prove reward cleanup does not rely on cascades.
+    pub async fn with_foreign_keys_enabled(foreign_keys_enabled: bool) -> Self {
+        Self::build(false, Vec::new(), foreign_keys_enabled).await
+    }
+
+    /// Rewards flag plus foreign-key enforcement, for combined scenarios.
+    pub async fn with_options(rewards_enabled: bool, foreign_keys_enabled: bool) -> Self {
+        Self::build(rewards_enabled, Vec::new(), foreign_keys_enabled).await
+    }
+
+    async fn build(
+        rewards_enabled: bool,
+        rewards_test_user_ids: Vec<i64>,
+        enforce_foreign_keys: bool,
+    ) -> Self {
         let _ = tracing_subscriber::fmt().with_test_writer().try_init();
         let dir = tempfile::tempdir().expect("temp dir");
         let path = dir.path().join("parity.db");
-        let pool = database::connect_path(&path, true)
+        let pool = database::connect_path(&path, enforce_foreign_keys)
             .await
             .expect("connect database");
         schema::ensure_schema(&pool).await.expect("schema");
@@ -65,8 +90,9 @@ impl Env {
             allowed_origins: vec!["http://localhost:5173".parse().expect("origin")],
             request_timeout_secs: 5,
             max_body_bytes: 64 * 1024,
-            enforce_foreign_keys: true,
+            enforce_foreign_keys,
             rewards_enabled,
+            rewards_test_user_ids: rewards_test_user_ids.into_iter().collect(),
             access_token_ttl_secs: 60 * 60 * 24 * 30,
             admin_token_ttl_secs: 60 * 60 * 2,
             frontend_dist: "frontend/dist".to_string(),
