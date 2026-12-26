@@ -12,6 +12,7 @@ import { levelUp } from '../sound.js'
 import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
+import { coinsLabel, earnedCoins, walletBalance } from '../rewards.js'
 import { useState, useEffect } from 'react'
 
 const fadeUp = {
@@ -297,6 +298,10 @@ function renderSummary({
   // server leaderboard was updated.
   const offline = result.offline === true
   const duelCode = !offline && result.challenge?.code
+  // KwizCoins are server-awarded on submit; offline results never carry a
+  // rewards block and must never imply coins were earned.
+  const coinsEarned = offline ? 0 : earnedCoins(result.rewards)
+  const coinBalance = walletBalance(result.rewards)
 
   const { total, correct, accuracy, score, streak, feedback } = result
   // `streak` on a normal submit is the DAY streak; the in-quiz best streak now
@@ -464,6 +469,13 @@ function renderSummary({
               </motion.span>
             )}
           </motion.p>
+
+          {coinsEarned > 0 && (
+            <p className="reward-coins" role="status">
+              🪙 +{coinsLabel(coinsEarned)} earned
+              {coinBalance != null ? ` · Balance: ${coinsLabel(coinBalance)}` : ''}
+            </p>
+          )}
 
           {duelCode && <DuelLeaderboard key={duelCode} code={duelCode} />}
           {duelCode && <DuelChat code={duelCode} stage="results" />}

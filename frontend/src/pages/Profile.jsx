@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
+import { coinsLabel, firstCorrectProgress, walletBalance } from '../rewards.js'
 import { levelUp } from '../sound.js'
 import Mascot from '../components/Mascot.jsx'
 
@@ -113,6 +114,10 @@ export default function Profile() {
   const xp = p?.xp || null
   const league = p?.league || null
   const activity = p?.activity || []
+  // KwizCoins wallet (server-sent only; absent while rewards are disabled
+  // or for guest accounts, which cannot earn in the first wallet stage).
+  const wallet = walletBalance(p?.rewards)
+  const firstCorrect = firstCorrectProgress(p?.rewards)
 
   // Streak-calendar cells: the last 56 days (8 weeks), keyed by UTC date to
   // match the backend's func.date(created_at) aggregation. Each cell is one
@@ -138,6 +143,7 @@ export default function Profile() {
     {v: `${overall?.longest_streak ?? user.longest_streak}🔥`,   l: 'Best streak',         icon: '🏆'},
     {v: overall?.correct ?? user.total_correct,                  l: 'Correct answers',     icon: '✅'},
     {v: masteredCount,                                            l: 'Topics mastered',      icon: '🏅'},
+    ...(wallet != null ? [{v: wallet, l: 'KwizCoins', icon: '🪙'}] : []),
   ]
 
   const earnedCount = earned.length
@@ -205,6 +211,7 @@ export default function Profile() {
             {user.class_level && <span className="profile-chip">Class {classLabel(user.class_level)}</span>}
             {user.school_code && <span className="profile-chip">School: {user.school_code}</span>}
             {isAuthed ? <span className="profile-chip profile-chip-gold">Signed in</span> : <span className="profile-chip profile-chip-outline">Guest</span>}
+            {wallet != null && <span className="profile-chip profile-chip-gold">🪙 {coinsLabel(wallet)}</span>}
           </div>
         </div>
         {/* Settings gear icon — top right */}
@@ -245,6 +252,14 @@ export default function Profile() {
                 {league.next_name
                   ? `${league.weekly_points} pts this week · ${league.points_to_next} more to ${league.next_name} ${league.next_name ? '' : ''}`
                   : `${league.weekly_points} pts this week — top league! 💎`}
+              </span>
+            </div>
+          )}
+          {firstCorrect && (
+            <div className="league-row">
+              <span className="league-chip">🪙 {firstCorrect.today}/{firstCorrect.cap} today</span>
+              <span className="league-sub">
+                First correct answers earn 1 KwizCoin each, up to {firstCorrect.cap} a day.
               </span>
             </div>
           )}

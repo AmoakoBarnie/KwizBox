@@ -2085,6 +2085,21 @@ async fn export_users(
     .await
     .map_err(|_| AuthError::Internal("Could not export users"))?;
 
+    // Reward balances join the export only while the wallet is enabled, so
+    // the disabled output stays byte-identical to earlier versions.
+    let balances: std::collections::HashMap<i64, i64> = if state.config.rewards_enabled {
+        sqlx::query_as::<_, (i64, i64)>(
+            "SELECT user_id, COALESCE(SUM(amount), 0) FROM reward_transactions GROUP BY user_id",
+        )
+        .fetch_all(&state.pool)
+        .await
+        .map_err(|_| AuthError::Internal("Could not export rewards"))?
+        .into_iter()
+        .collect()
+    } else {
+        std::collections::HashMap::new()
+    };
+
     let mut csv_rows: Vec<Vec<String>> = Vec::with_capacity(rows.len());
     for (
         id,
@@ -2098,7 +2113,7 @@ async fn export_users(
         correct,
     ) in rows
     {
-        csv_rows.push(vec![
+        let mut row = vec![
             id.to_string(),
             csv_safe(&nickname),
             csv_safe(class_level.as_deref().unwrap_or("")),
@@ -2108,22 +2123,27 @@ async fn export_users(
             score.to_string(),
             questions.to_string(),
             correct.to_string(),
-        ]);
+        ];
+        if state.config.rewards_enabled {
+            row.push(balances.get(&id).copied().unwrap_or(0).to_string());
+        }
+        csv_rows.push(row);
     }
-    let csvdata = csv_document(
-        &[
-            "id".into(),
-            "nickname".into(),
-            "class".into(),
-            "school_code".into(),
-            "registered".into(),
-            "last_active".into(),
-            "score".into(),
-            "questions".into(),
-            "correct".into(),
-        ],
-        &csv_rows,
-    );
+    let mut headers: Vec<String> = vec![
+        "id".into(),
+        "nickname".into(),
+        "class".into(),
+        "school_code".into(),
+        "registered".into(),
+        "last_active".into(),
+        "score".into(),
+        "questions".into(),
+        "correct".into(),
+    ];
+    if state.config.rewards_enabled {
+        headers.push("kwizcoins".into());
+    }
+    let csvdata = csv_document(&headers, &csv_rows);
     write_audit(
         &state.pool,
         admin.admin.id,
@@ -2386,6 +2406,16 @@ async fn cleanup_guests_inner(
         .map_err(|_| AuthError::Internal("Could not begin cleanup"))?;
     for user_id in &removable {
         // Foreign keys may be disabled on legacy production databases.
+        sqlx::query("DELETE FROM reward_transactions WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest rewards"))?;
+        sqlx::query("DELETE FROM user_question_correct WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest correct answers"))?;
         sqlx::query("DELETE FROM quiz_attempts WHERE user_id = ?1")
             .bind(user_id)
             .execute(&mut *tx)

@@ -1,6 +1,6 @@
 # Learner reward system roadmap
 
-Status: **Stage 0 foundation implemented; rewards remain disabled by default.**
+Status: **Stage 1 wallet implemented; rewards remain disabled by default.**
 
 This upgrade adds KwizCoins, missions, trophies, subject ranks, personal
 records, cosmetic themes and gentle comeback recognition in stages. It must
@@ -71,6 +71,33 @@ Ledger rules:
 
 Done when duplicate submits, lost-response retries, concurrent submits and
 day rollover cannot duplicate or lose coins.
+
+Implemented in Stage 1:
+
+- Migration `0004_rewards.sql` adds `reward_transactions` (unique
+  `event_key`, signed `amount`, `rules_version`, question/attempt links,
+  UTC `period_key`) and `user_question_correct` (distinct-correct evidence
+  with repeat counts). Existing databases receive both add-only via
+  `schema.rs`, like migrations `0002`/`0003`.
+- `crate::rewards::award_first_correct` runs inside the existing
+  `BEGIN IMMEDIATE` submit transaction after grading/progress, for
+  registered (non-guest) users only, on Free Play and Daily packs
+  (friend-challenge sessions are excluded). Guest, anonymous, offline,
+  duel and disabled-flag submissions earn nothing.
+- The submit response carries a stored `rewards` block
+  (`coins_earned`, `balance`, `first_correct_today`, daily cap, rules
+  version); progress/`/auth/me` carry the wallet block, and
+  `GET /rewards/wallet` returns balance, today's progress and recent
+  ledger entries (404 while disabled).
+- Summary shows coins earned from the server block; Profile shows the
+  balance chip/stat and today's first-correct progress. The client never
+  computes a balance.
+- Account deletion and stale-guest cleanup delete reward rows explicitly;
+  the admin users CSV export gains a `kwizcoins` column only while enabled.
+- Covered by `backend-rust/tests/rewards.rs`: first-correct awards,
+  exact-replay safety, same-day/same-question dedupe, yesterday-does-not-
+  block-today, the 10/day cap, wrong-answer/guest/anonymous earning
+  nothing, and the disabled flag staying fully inert.
 
 ## Stage 2 — Daily and weekly missions
 

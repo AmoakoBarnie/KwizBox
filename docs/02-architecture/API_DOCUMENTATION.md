@@ -119,7 +119,8 @@ by the typed deserializer; they are not idempotency inputs.
 
 Finalization reads the attempt under `BEGIN IMMEDIATE`. The bound session,
 account totals, subject/topic mastery, period points, question usage, seen
-records and stored result are committed in one SQLite transaction. The route
+records, KwizCoin ledger awards (when rewards are enabled) and the stored
+result are committed in one SQLite transaction. The route
 does not choose the user's latest open session. Failure of any write rolls back
 all finalization writes.
 
@@ -136,7 +137,17 @@ completion, even if the player has subsequently played another quiz.
 
 Response fields remain `session_id`, `total`, `correct`, `accuracy`, `score`,
 `streak`, `points_breakdown`, `feedback`, `points_breakdown_list`, `best_streak`,
-`daily_streak` and `lifetime_score`. Anonymous practice returns `session_id: 0`
+`daily_streak` and `lifetime_score`. When `KWIZBOX_REWARDS_ENABLED` is on and
+the caller is a registered (non-guest) user, the response also carries a
+`rewards` block — `coins_earned`, `balance`, `first_correct_today`,
+`first_correct_daily_cap` and `rules_version` — awarding 1 KwizCoin for the
+first correct answer to each distinct question that UTC day, capped at 10 per
+day. The block is part of the stored response, so an identical retry returns
+it without crediting twice. Coins never affect XP, score or leaderboards.
+`GET /quiz/progress` (and the `progress` field of `/auth/me`) includes the
+same wallet block under `rewards` while the flag is on; `GET /rewards/wallet`
+returns the balance, today's first-correct progress and the 20 most recent
+ledger entries, and answers 404 while the flag is off. Anonymous practice returns `session_id: 0`
 and zero account totals. Its result and once-only question usage are stored,
 but no user, quiz session or account credit is created.
 
@@ -177,6 +188,7 @@ scheduling and the retry guarantee after any future purge are unspecified.
 | `POST /quiz/check` | Grade one answer, using its frozen snapshot when an attempt is supplied | Optional user |
 | `POST /quiz/submit` | Finalize the bound normal attempt | Optional user, matching the issued owner |
 | `GET /quiz/progress` | Subject/topic progress and mastery | User |
+| `GET /rewards/wallet` | KwizCoin balance, today's first-correct progress and recent ledger entries; 404 while rewards are disabled | User |
 | `GET /quiz/leaderboard` | Public individual lifetime or period leaderboard | None |
 | `GET /quiz/leaderboard/schools` | Public school ranking for the current month | None |
 | `GET /quiz/challenge/subjects` | Read class-specific named subjects with 12 or more active learner questions | None |

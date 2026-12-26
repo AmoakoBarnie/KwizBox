@@ -17,14 +17,22 @@ use crate::xp::{league_info, level_info};
 /// Number of daily activity rows returned (8 weeks), matching Python.
 pub const ACTIVITY_DAYS: i64 = 56;
 
-pub async fn build_progress(pool: &SqlitePool, user_id: i64) -> Result<Value, AppError> {
+pub async fn build_progress(
+    pool: &SqlitePool,
+    user_id: i64,
+    rewards_enabled: bool,
+) -> Result<Value, AppError> {
     let Some(user) = auth::find_user(pool, user_id).await? else {
         return Err(AppError::NotFoundDetail("User not found".to_string()));
     };
-    build_progress_for(pool, &user).await
+    build_progress_for(pool, &user, rewards_enabled).await
 }
 
-async fn build_progress_for(pool: &SqlitePool, user: &auth::UserRow) -> Result<Value, AppError> {
+async fn build_progress_for(
+    pool: &SqlitePool,
+    user: &auth::UserRow,
+    rewards_enabled: bool,
+) -> Result<Value, AppError> {
     let mut subjects: Vec<Value> = Vec::new();
 
     let subject_rows: Vec<(String, String, i64, i64)> = sqlx::query_as(
@@ -97,7 +105,18 @@ async fn build_progress_for(pool: &SqlitePool, user: &auth::UserRow) -> Result<V
     let total_questions = user.total_questions.unwrap_or(0);
     let total_correct = user.total_correct.unwrap_or(0);
 
-    Ok(json!({
+    // Stage 1 wallet: only when rewards are enabled, and never for guest
+    // accounts (guests cannot earn coins in the first wallet stage).
+    let rewards = if rewards_enabled && !user.is_guest {
+        let mut connection = pool.acquire().await?;
+        Some(crate::rewards::wallet_json(
+            crate::rewards::wallet_summary(&mut *connection, user.id).await?,
+        ))
+    } else {
+        None
+    };
+
+    let mut value = json!({
         "overall": {
             "questions_answered": total_questions,
             "correct": total_correct,
@@ -117,7 +136,11 @@ async fn build_progress_for(pool: &SqlitePool, user: &auth::UserRow) -> Result<V
         "weekly_points": weekly_points,
         "monthly_points": monthly_points,
         "activity": activity,
-    }))
+    });
+    if let Some(rewards) = rewards {
+        value["rewards"] = rewards;
+    }
+    Ok(value)
 }
 
 async fn period_points(

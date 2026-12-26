@@ -34,7 +34,7 @@ async fn fresh_schema_creates_legacy_and_gameplay_tables() {
     .fetch_one(&pool)
     .await
     .expect("table count");
-    assert_eq!(tables, 15);
+    assert_eq!(tables, 17);
 }
 
 #[tokio::test]
@@ -72,6 +72,17 @@ async fn existing_legacy_database_gets_additive_attempt_table_without_data_rewri
         .await
         .expect("challenge version table");
     assert_eq!(versions, 0, "legacy codes must not be marked as reviewed");
+    let transactions: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM reward_transactions")
+        .fetch_one(&pool)
+        .await
+        .expect("reward transaction table");
+    assert_eq!(transactions, 0);
+    let distinct_correct: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM user_question_correct")
+            .fetch_one(&pool)
+            .await
+            .expect("distinct-correct table");
+    assert_eq!(distinct_correct, 0);
 }
 
 #[tokio::test]

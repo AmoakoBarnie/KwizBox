@@ -44,6 +44,10 @@ pub struct Env {
 #[allow(dead_code)] // helper surface; each test crate uses its subset
 impl Env {
     pub async fn new() -> Self {
+        Self::with_rewards_enabled(false).await
+    }
+
+    pub async fn with_rewards_enabled(rewards_enabled: bool) -> Self {
         let _ = tracing_subscriber::fmt().with_test_writer().try_init();
         let dir = tempfile::tempdir().expect("temp dir");
         let path = dir.path().join("parity.db");
@@ -62,7 +66,7 @@ impl Env {
             request_timeout_secs: 5,
             max_body_bytes: 64 * 1024,
             enforce_foreign_keys: true,
-            rewards_enabled: false,
+            rewards_enabled,
             access_token_ttl_secs: 60 * 60 * 24 * 30,
             admin_token_ttl_secs: 60 * 60 * 2,
             frontend_dist: "frontend/dist".to_string(),

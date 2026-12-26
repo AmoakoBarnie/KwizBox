@@ -16,7 +16,7 @@ use tower_http::{
 };
 
 use crate::rate_limit;
-use crate::routes::{admin, auth, challenge, curriculum, duel, health, quiz};
+use crate::routes::{admin, auth, challenge, curriculum, duel, health, quiz, rewards};
 use crate::state::AppState;
 use crate::static_files;
 
@@ -68,6 +68,7 @@ pub fn build(state: AppState) -> Router {
         .merge(admin::router())
         .nest("/curriculum", curriculum::router())
         .merge(duel::router())
+        .merge(rewards::router())
         // The Python app and frontend serve these under /quiz; /api/quiz is an
         // alias for API clients. Both mount the same quiz routes; challenge
         // routes live only under /quiz.

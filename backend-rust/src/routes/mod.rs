@@ -7,3 +7,4 @@ pub mod duel_chat;
 pub mod health;
 pub mod leaderboard;
 pub mod quiz;
+pub mod rewards;

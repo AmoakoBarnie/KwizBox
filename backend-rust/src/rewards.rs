@@ -1,12 +1,16 @@
-//! Stage 0 foundation for the learner rewards upgrade.
+//! Learner rewards: versioned rules plus the KwizCoins wallet service.
 //!
-//! This module intentionally contains only versioned reward rules and pure
-//! period helpers for now. Wallet tables, endpoints and quiz-submit
-//! integration are added in later stages behind `Config::rewards_enabled`.
-//! Nothing in this module affects XP, quiz scores, leaderboards, Daily
-//! Challenge selection, duels or offline practice.
+//! Stage 0 defined the rules and pure period helpers. Stage 1 adds the
+//! ledger-backed wallet behind `Config::rewards_enabled`: awards are made
+//! only inside the server-verified quiz-submit transaction, never computed
+//! in the browser. Nothing here affects XP, quiz scores, leaderboards,
+//! Daily Challenge selection, duels or offline practice.
 
-use crate::timeutil::civil_from_days;
+use serde_json::{json, Value};
+use sqlx::SqliteConnection;
+
+use crate::error::AppError;
+use crate::timeutil::{civil_from_days, now_unix};
 
 /// Version of the reward rules encoded in this module.
 ///
@@ -120,6 +124,168 @@ pub fn weekly_period_start(unix_secs: i64) -> String {
     utc_date_key((days - monday_offset) * 86_400)
 }
 
+/// Ledger kind recorded for first-correct-of-the-day awards.
+pub const KIND_FIRST_CORRECT: &str = "first_correct";
+
+/// Current wallet state for one learner, read from the ledger.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct WalletSummary {
+    pub balance: i64,
+    pub first_correct_today: i64,
+}
+
+/// Outcome of one first-correct awarding pass over a graded submission.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FirstCorrectAward {
+    pub coins_earned: i64,
+    pub balance: i64,
+    pub first_correct_today: i64,
+}
+
+/// Unique ledger key for a first-correct award. The user, UTC day and
+/// question scope makes retries and repeated submissions idempotent.
+pub fn first_correct_event_key(user_id: i64, period_key: &str, question_id: i64) -> String {
+    format!("first_correct:{user_id}:{period_key}:{question_id}")
+}
+
+/// Total coins in a wallet: the sum of every ledger entry for the user.
+pub async fn wallet_balance(
+    connection: &mut SqliteConnection,
+    user_id: i64,
+) -> Result<i64, AppError> {
+    let balance: i64 = sqlx::query_scalar(
+        "SELECT COALESCE(SUM(amount), 0) FROM reward_transactions WHERE user_id = ?1",
+    )
+    .bind(user_id)
+    .fetch_one(&mut *connection)
+    .await?;
+    Ok(balance)
+}
+
+/// Base first-correct coins already earned in one UTC day period.
+pub async fn first_correct_today(
+    connection: &mut SqliteConnection,
+    user_id: i64,
+    period_key: &str,
+) -> Result<i64, AppError> {
+    let earned: i64 = sqlx::query_scalar(
+        "SELECT COALESCE(SUM(amount), 0) FROM reward_transactions \
+         WHERE user_id = ?1 AND kind = ?2 AND period_key = ?3",
+    )
+    .bind(user_id)
+    .bind(KIND_FIRST_CORRECT)
+    .bind(period_key)
+    .fetch_one(&mut *connection)
+    .await?;
+    Ok(earned)
+}
+
+/// Wallet state as of now (balance plus today's first-correct progress).
+pub async fn wallet_summary(
+    connection: &mut SqliteConnection,
+    user_id: i64,
+) -> Result<WalletSummary, AppError> {
+    let balance = wallet_balance(connection, user_id).await?;
+    let period_key = daily_period_start(now_unix());
+    let today = first_correct_today(connection, user_id, &period_key).await?;
+    Ok(WalletSummary {
+        balance,
+        first_correct_today: today,
+    })
+}
+
+/// JSON wallet block embedded in progress and wallet responses.
+pub fn wallet_json(summary: WalletSummary) -> Value {
+    json!({
+        "balance": summary.balance,
+        "first_correct_today": summary.first_correct_today,
+        "first_correct_daily_cap": FIRST_CORRECT_DAILY_CAP,
+        "rules_version": REWARD_RULES_VERSION,
+    })
+}
+
+/// JSON block stored in a submit response for one awarding pass.
+pub fn award_json(award: FirstCorrectAward) -> Value {
+    json!({
+        "coins_earned": award.coins_earned,
+        "balance": award.balance,
+        "first_correct_today": award.first_correct_today,
+        "first_correct_daily_cap": FIRST_CORRECT_DAILY_CAP,
+        "rules_version": REWARD_RULES_VERSION,
+    })
+}
+
+/// Award first-correct-of-the-day coins for questions graded correct in one
+/// server-verified submission.
+///
+/// Must run inside the quiz-submit transaction after grading: the unique
+/// `event_key` makes the insert a no-op when the same question was already
+/// credited today (including a replayed submission, which never reaches
+/// this code anyway), and the daily cap stops further base coins. Distinct
+/// correct answers are always tracked in `user_question_correct`, awarded
+/// or not. `correct_questions` are distinct `(question_id, subject)` pairs.
+pub async fn award_first_correct(
+    connection: &mut SqliteConnection,
+    user_id: i64,
+    attempt_id: &str,
+    correct_questions: &[(i64, String)],
+    now: i64,
+) -> Result<FirstCorrectAward, AppError> {
+    let period_key = daily_period_start(now);
+    let mut earned_today = first_correct_today(connection, user_id, &period_key).await?;
+    let mut coins_earned = 0i64;
+
+    for (question_id, subject) in correct_questions {
+        sqlx::query(
+            "INSERT INTO user_question_correct \
+             (user_id, question_id, subject, first_correct_at, last_correct_at, times_correct) \
+             VALUES (?1, ?2, ?3, ?4, ?4, 1) \
+             ON CONFLICT(user_id, question_id) DO UPDATE SET \
+             times_correct = user_question_correct.times_correct + 1, \
+             last_correct_at = excluded.last_correct_at",
+        )
+        .bind(user_id)
+        .bind(question_id)
+        .bind(subject)
+        .bind(now)
+        .execute(&mut *connection)
+        .await?;
+
+        if earned_today >= FIRST_CORRECT_DAILY_CAP {
+            continue;
+        }
+        let event_key = first_correct_event_key(user_id, &period_key, *question_id);
+        let inserted = sqlx::query(
+            "INSERT OR IGNORE INTO reward_transactions \
+             (user_id, event_key, kind, amount, rules_version, question_id, attempt_id, \
+              period_key, created_at) \
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+        )
+        .bind(user_id)
+        .bind(&event_key)
+        .bind(KIND_FIRST_CORRECT)
+        .bind(FIRST_CORRECT_COINS)
+        .bind(i64::from(REWARD_RULES_VERSION))
+        .bind(question_id)
+        .bind(attempt_id)
+        .bind(&period_key)
+        .bind(now)
+        .execute(&mut *connection)
+        .await?;
+        if inserted.rows_affected() == 1 {
+            coins_earned += FIRST_CORRECT_COINS;
+            earned_today += FIRST_CORRECT_COINS;
+        }
+    }
+
+    let balance = wallet_balance(connection, user_id).await?;
+    Ok(FirstCorrectAward {
+        coins_earned,
+        balance,
+        first_correct_today: earned_today,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -180,6 +346,22 @@ mod tests {
         assert!(
             SUBJECT_RANK_THRESHOLDS[4].min_mastered_topics
                 >= SUBJECT_RANK_THRESHOLDS[3].min_mastered_topics
+        );
+    }
+
+    #[test]
+    fn first_correct_event_keys_are_scoped_per_user_day_and_question() {
+        assert_eq!(
+            first_correct_event_key(7, "2026-12-26", 42),
+            "first_correct:7:2026-12-26:42"
+        );
+        assert_ne!(
+            first_correct_event_key(7, "2026-12-26", 42),
+            first_correct_event_key(7, "2026-12-27", 42)
+        );
+        assert_ne!(
+            first_correct_event_key(7, "2026-12-26", 42),
+            first_correct_event_key(8, "2026-12-26", 42)
         );
     }
 

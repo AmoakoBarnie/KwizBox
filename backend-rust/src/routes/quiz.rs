@@ -1002,6 +1002,7 @@ async fn submit(
     let mut per_difficulty: BTreeMap<String, i64> = BTreeMap::new();
     let mut feedback: Vec<AnswerFeedback> = Vec::new();
     let mut points_breakdown_list: Vec<PointEntry> = Vec::new();
+    let mut correct_questions: Vec<(i64, String)> = Vec::new();
 
     for answer in &body.answers {
         let Some(question) = by_id.get(&answer.question_id) else {
@@ -1012,6 +1013,7 @@ async fn submit(
         let mut points = 0i64;
         if is_correct {
             correct += 1;
+            correct_questions.push((question.id, question.subject.clone()));
             running_streak += 1;
             best_streak = best_streak.max(running_streak);
             points = question_points(&question.difficulty, answer.seconds_taken, running_streak);
@@ -1057,7 +1059,7 @@ async fn submit(
         round_to(correct as f64 / total as f64, 4)
     };
 
-    let (session_id, streak, daily_streak, lifetime_score) = match &user {
+    let (session_id, streak, daily_streak, lifetime_score, rewards) = match &user {
         Some(user) => {
             let mut user = sqlx::query_as::<_, UserRow>(auth::USER_BY_ID)
                 .bind(user.id)
@@ -1104,10 +1106,44 @@ async fn submit(
             update_progress(&mut tx, &mut user, &body, &by_id, score).await?;
             mark_seen(&mut tx, user.id, &body.question_ids, &by_id).await?;
 
+            // Stage 1 wallet: award inside this transaction, after grading
+            // and progress, so the stored response and the ledger commit
+            // together. Guests and friend-challenge sessions never earn.
+            let rewards = if state.config.rewards_enabled && !user.is_guest {
+                let challenge_code: Option<String> = sqlx::query_scalar::<_, Option<String>>(
+                    "SELECT challenge_code FROM quiz_sessions WHERE id = ?1",
+                )
+                .bind(session_id)
+                .fetch_optional(&mut *tx)
+                .await?
+                .flatten();
+                match challenge_code {
+                    Some(_) => None,
+                    None => Some(
+                        crate::rewards::award_first_correct(
+                            &mut *tx,
+                            user.id,
+                            attempt_id,
+                            &correct_questions,
+                            now_unix(),
+                        )
+                        .await?,
+                    ),
+                }
+            } else {
+                None
+            };
+
             let streak = user.current_streak.unwrap_or(0);
-            (session_id, streak, streak, user.lifetime_score.unwrap_or(0))
+            (
+                session_id,
+                streak,
+                streak,
+                user.lifetime_score.unwrap_or(0),
+                rewards,
+            )
         }
-        None => (0, 0, 0, 0),
+        None => (0, 0, 0, 0, None),
     };
 
     let mut points_breakdown = Map::new();
@@ -1115,7 +1151,7 @@ async fn submit(
         points_breakdown.insert(difficulty, Value::from(points));
     }
 
-    let response = json!({
+    let mut response = json!({
         "session_id": session_id,
         "total": total,
         "correct": correct,
@@ -1129,6 +1165,9 @@ async fn submit(
         "daily_streak": daily_streak,
         "lifetime_score": lifetime_score,
     });
+    if let Some(rewards) = rewards {
+        response["rewards"] = crate::rewards::award_json(rewards);
+    }
     let stored = sqlx::query(
         "UPDATE quiz_attempts SET request_json = ?1, response_json = ?2, completed_at = ?3 \
          WHERE attempt_id = ?4 AND completed_at IS NULL",
@@ -1368,7 +1407,12 @@ async fn progress(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
 ) -> Result<JsonExt<Value>, AppError> {
-    let value = crate::progress::build_progress(&state.pool, auth.user.id).await?;
+    let value = crate::progress::build_progress(
+        &state.pool,
+        auth.user.id,
+        state.config.rewards_enabled,
+    )
+    .await?;
     Ok(JsonExt(value))
 }
 

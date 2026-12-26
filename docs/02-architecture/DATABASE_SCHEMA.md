@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **15 application tables**. The 13 baseline tables are joined by `quiz_attempts` and `challenge_question_versions`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **17 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions` and `user_question_correct`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -36,7 +36,8 @@ At revision `a4f6d86` this yields 2,826 unique rows, 18 subjects, nine classes a
 The schema sources are
 [0001_initial_sqlite_schema.sql](../../backend-rust/migrations/0001_initial_sqlite_schema.sql),
 [0002_quiz_attempts.sql](../../backend-rust/migrations/0002_quiz_attempts.sql),
-[0003_challenge_question_versions.sql](../../backend-rust/migrations/0003_challenge_question_versions.sql)
+[0003_challenge_question_versions.sql](../../backend-rust/migrations/0003_challenge_question_versions.sql),
+[0004_rewards.sql](../../backend-rust/migrations/0004_rewards.sql)
 and [schema.rs](../../backend-rust/src/schema.rs). The Python ORM and earlier
 migration captures remain historical compatibility references.
 
@@ -200,6 +201,14 @@ selects 12 questions and gives the challenge a 24-hour lifetime.
 ### challenge_question_versions
 
 Migration `0003` adds a text primary key `challenge_code` referencing `challenges.code` with cascading deletion and a required text `pack_digest`. Reviewed challenge creation records a digest of the ordered pack. [Retrieval and submission](../../backend-rust/src/routes/challenge.rs) check that the current pack still matches. Missing or changed versions require a new code. Existing scores remain intact. The digest cannot reconstruct the original questions.
+
+### reward_transactions
+
+Added by migration `0004`. The append-only KwizCoin ledger; a user's balance is `SUM(amount)` over their rows, never a separately stored counter. `event_key` is unique and scoped per awardable event (Stage 1: `first_correct:{user_id}:{utc_date}:{question_id}`), so retries, replays and repeated submissions cannot double-credit. `kind` names the award rule, `amount` is signed (credits positive in Stage 1), `rules_version` records the rule set in force, `question_id`/`attempt_id` link the graded evidence, `period_key` is the UTC day for daily-capped kinds, and `created_at` is a Unix timestamp. Awards are inserted inside the quiz-submit transaction, only for registered users on server-verified Free Play/Daily packs.
+
+### user_question_correct
+
+Added by migration `0004`. One row per distinct question a user has answered correctly at least once on a server-verified pack, with the question's subject, first/last correct timestamps (Unix) and `times_correct`. This is the distinct-correct evidence later subject ranks and personal records build on; it is tracked whether or not the answer earned coins (daily cap or same-day repeat).
 
 ### challenge_sessions
 

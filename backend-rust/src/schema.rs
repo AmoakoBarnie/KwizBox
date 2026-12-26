@@ -183,6 +183,9 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         ))
         .execute(&mut *tx)
         .await?;
+        sqlx::raw_sql(include_str!("../migrations/0004_rewards.sql"))
+            .execute(&mut *tx)
+            .await?;
         tx.commit().await?;
         verify_schema(pool).await?;
         verify_tables(
@@ -190,6 +193,8 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
             &[
                 ("quiz_attempts", ATTEMPT_COLUMNS),
                 ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+                ("reward_transactions", REWARD_TRANSACTION_COLUMNS),
+                ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),
             ],
         )
         .await?;

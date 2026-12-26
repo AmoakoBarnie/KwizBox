@@ -77,6 +77,15 @@ async fn has_quiz_attempts(pool: &SqlitePool) -> Result<bool, AppError> {
         != 0)
 }
 
+async fn has_reward_tables(pool: &SqlitePool) -> Result<bool, AppError> {
+    Ok(count(
+        pool,
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='reward_transactions'",
+    )
+    .await?
+        != 0)
+}
+
 async fn quiz_attempt_orphans(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, AppError> {
     if !has_quiz_attempts(pool).await? {
         return Ok(Vec::new());
@@ -103,6 +112,16 @@ async fn table_counts(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, App
         counts.push((
             "quiz_attempts",
             count(pool, "SELECT COUNT(*) FROM quiz_attempts").await?,
+        ));
+    }
+    if has_reward_tables(pool).await? {
+        counts.push((
+            "reward_transactions",
+            count(pool, "SELECT COUNT(*) FROM reward_transactions").await?,
+        ));
+        counts.push((
+            "user_question_correct",
+            count(pool, "SELECT COUNT(*) FROM user_question_correct").await?,
         ));
     }
     Ok(counts)
