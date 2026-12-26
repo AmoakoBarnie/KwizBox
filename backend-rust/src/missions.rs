@@ -289,6 +289,28 @@ pub async fn ensure_missions(
                 now,
             )
             .await?;
+            if comeback {
+                // The daily revise mission may already exist: it can be
+                // created at login or profile load, *before* today's
+                // comeback quiz was submitted (the usual returning flow).
+                // The insert above is then a no-op and the too-hard
+                // target would survive. Lower an existing unfinished
+                // target to the comeback value (never raise it, never
+                // reset progress), so the gentler mission the returner
+                // is offered is the one they can complete today.
+                sqlx::query(
+                    "UPDATE user_missions SET target = ?1 WHERE user_id = ?2 \
+                     AND period_kind = 'daily' AND period_key = ?3 \
+                     AND mission_kind = ?4 AND status = 0 \
+                     AND target > ?1",
+                )
+                .bind(COMEBACK_REVISE_TARGET.min(unresolved))
+                .bind(user_id)
+                .bind(&daily_key)
+                .bind(KIND_REVISE_MISSED)
+                .execute(&mut *connection)
+                .await?;
+            }
         }
 
         if let Some(subject) = weakest_subject(connection, user_id).await? {

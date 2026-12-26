@@ -234,3 +234,35 @@ async fn historical_break_backfills_from_evidence_without_a_new_submit() {
         "historical 35-day gap should backfill: {rewards}"
     );
 }
+
+/// Review 07 — the usual returning flow loads the profile (or signs in)
+/// *before* the comeback quiz, so the daily revise mission already
+/// exists with the normal target 3 when the return is verified at
+/// submit. The gentler comeback target must lower the existing
+/// unfinished mission (without resetting progress), not be lost to the
+/// INSERT OR IGNORE creation.
+#[tokio::test]
+async fn comeback_lowers_revise_target_created_before_the_return_quiz() {
+    let env = Env::with_rewards_enabled(true).await;
+    let token = env.register("comebacker_early", "password123").await;
+    let user_id = env.user_id("comebacker_early").await;
+    seed_session(&env, user_id, "-30 days", None).await;
+    seed_missed(&env, user_id, &[4, 5, 6]).await;
+
+    // Profile load before playing: creates today's revise mission at
+    // the normal target (no completed session today yet).
+    let before = progress_rewards(&env, &token).await;
+    let created = daily_revise(&before);
+    assert_eq!(created["target"], 3, "pre-quiz revise mission: {created}");
+
+    // The comeback quiz itself...
+    let _body = play(&env, &token, 3, true).await;
+
+    // ...lowers the existing unfinished mission to the gentler target.
+    let after = progress_rewards(&env, &token).await;
+    let lowered = daily_revise(&after);
+    assert_eq!(
+        lowered["target"], 2,
+        "comeback must lower the pre-existing target: {lowered}"
+    );
+}

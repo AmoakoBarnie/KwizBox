@@ -25,6 +25,14 @@ export default defineConfig({
       '/quiz/submit': { target: 'http://127.0.0.1:8001', changeOrigin: true },
       '/quiz/leaderboard': { target: 'http://127.0.0.1:8001', changeOrigin: true },
       '/quiz/challenge': { target: 'http://127.0.0.1:8001', changeOrigin: true },
+      '/quiz/progress': { target: 'http://127.0.0.1:8001', changeOrigin: true },
+      // Rewards wallet/missions and the theme shop: exact API paths so the
+      // dev origin behaves like production (empty API base URL in dev).
+      '/rewards/wallet': { target: 'http://127.0.0.1:8001', changeOrigin: true },
+      '/rewards/missions': { target: 'http://127.0.0.1:8001', changeOrigin: true },
+      '/shop/catalog': { target: 'http://127.0.0.1:8001', changeOrigin: true },
+      '/shop/purchase': { target: 'http://127.0.0.1:8001', changeOrigin: true },
+      '/shop/equip': { target: 'http://127.0.0.1:8001', changeOrigin: true },
       // Admin API endpoints only — the /admin page is a Vite dev SPA route
       '/admin/token': { target: 'http://127.0.0.1:8001', changeOrigin: true },
       '/admin/me': { target: 'http://127.0.0.1:8001', changeOrigin: true },

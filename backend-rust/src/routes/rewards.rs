@@ -5,6 +5,8 @@
 //! generated lazily from server evidence (see `crate::missions`); these
 //! routes only read. While `KWIZBOX_REWARDS_ENABLED` is off the routes
 //! answer 404 so a disabled deployment exposes no rewards surface at all.
+//! Guest accounts are excluded exactly as in the shop, progress payload
+//! and submission credit: guests never hold a wallet or missions.
 //! Coins can never be spent here.
 
 use axum::{extract::State, routing::get, Json as JsonExt, Router};
@@ -32,7 +34,7 @@ async fn wallet(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
 ) -> Result<JsonExt<Value>, AppError> {
-    if !state.config.rewards_enabled_for(auth.user.id) {
+    if !state.config.rewards_enabled_for(auth.user.id) || auth.user.is_guest {
         return Err(AppError::NotFoundDetail(
             "Rewards are not available".to_string(),
         ));
@@ -68,7 +70,7 @@ async fn missions(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
 ) -> Result<JsonExt<Value>, AppError> {
-    if !state.config.rewards_enabled_for(auth.user.id) {
+    if !state.config.rewards_enabled_for(auth.user.id) || auth.user.is_guest {
         return Err(AppError::NotFoundDetail(
             "Rewards are not available".to_string(),
         ));
