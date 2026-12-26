@@ -149,3 +149,72 @@ export function firstCorrectProgress(rewards) {
     cap,
   }
 }
+
+/** Theme ids sold in the cosmetic shop (mirrors the server catalogue). */
+export const KNOWN_THEMES = ['classic', 'mono', 'ocean', 'sunset', 'royal', 'neon']
+
+const SHOP_THEME_KEY = 'kwiz_shop_theme'
+
+function knownTheme(id) {
+  return typeof id === 'string' && KNOWN_THEMES.includes(id) ? id : 'classic'
+}
+
+/**
+ * Shop state from a server wallet/`rewards` block: the sanitized theme
+ * catalogue (prices and ownership are server-sent only) plus the equipped
+ * theme. Returns null while rewards are disabled or for guests.
+ */
+export function shopThemes(rewards) {
+  const themes = rewards?.themes
+  if (!themes || typeof themes !== 'object') return null
+  const raw = Array.isArray(themes.themes) ? themes.themes : []
+  const catalog = []
+  for (const t of raw) {
+    if (!t || typeof t !== 'object') continue
+    if (typeof t.id !== 'string' || !KNOWN_THEMES.includes(t.id)) continue
+    catalog.push({ id: t.id, price: nonNegativeInt(t.price), owned: t.owned === true })
+  }
+  return {
+    catalog,
+    equippedTheme: knownTheme(themes.equipped_theme),
+  }
+}
+
+/** Apply a shop theme to the document (the classic look removes the attr). */
+export function applyShopTheme(themeId) {
+  const id = knownTheme(themeId)
+  try {
+    if (typeof document !== 'undefined') {
+      if (id === 'classic') {
+        document.documentElement.removeAttribute('data-shop-theme')
+      } else {
+        document.documentElement.setAttribute('data-shop-theme', id)
+      }
+    }
+    if (typeof localStorage !== 'undefined') {
+      if (id === 'classic') localStorage.removeItem(SHOP_THEME_KEY)
+      else localStorage.setItem(SHOP_THEME_KEY, id)
+    }
+  } catch { /* private mode / test env: theme is cosmetic only */ }
+  return id
+}
+
+/** Re-apply the last equipped shop theme stored on this device (boot). */
+export function applyStoredShopTheme() {
+  try {
+    if (typeof localStorage === 'undefined') return 'classic'
+    return applyShopTheme(localStorage.getItem(SHOP_THEME_KEY) || 'classic')
+  } catch {
+    return 'classic'
+  }
+}
+
+/**
+ * Apply the equipped theme carried by a server rewards block, when present.
+ * Returns the sanitized shop state (or null) for callers that also render.
+ */
+export function applyEquippedTheme(rewards) {
+  const shop = shopThemes(rewards)
+  if (shop) applyShopTheme(shop.equippedTheme)
+  return shop
+}

@@ -277,6 +277,8 @@ export default function Settings() {
                 localStorage.removeItem('app_mode')
                 localStorage.removeItem('stem_mute')
                 // Legacy keys from earlier builds.
+                localStorage.removeItem('kwiz_shop_theme')
+                document.documentElement.removeAttribute('data-shop-theme')
                 localStorage.removeItem('stem_theme')
                 localStorage.removeItem('stem_sound')
                 try { await clearOfflinePack() } catch {}

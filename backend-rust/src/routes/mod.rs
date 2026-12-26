@@ -8,3 +8,4 @@ pub mod health;
 pub mod leaderboard;
 pub mod quiz;
 pub mod rewards;
+pub mod shop;

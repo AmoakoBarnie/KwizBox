@@ -127,6 +127,9 @@ pub fn weekly_period_start(unix_secs: i64) -> String {
 /// Ledger kind recorded for first-correct-of-the-day awards.
 pub const KIND_FIRST_CORRECT: &str = "first_correct";
 
+/// Ledger kind recorded for cosmetic purchases (negative amounts).
+pub const KIND_COSMETIC_PURCHASE: &str = "cosmetic_purchase";
+
 /// Current wallet state for one learner, read from the ledger.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct WalletSummary {

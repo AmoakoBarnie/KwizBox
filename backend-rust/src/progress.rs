@@ -142,6 +142,8 @@ async fn build_progress_for(
             json!(ranks.iter().map(|rank| rank.to_json()).collect::<Vec<_>>());
         let records = crate::achievements::personal_records(&mut connection, user.id).await?;
         wallet["personal_records"] = records.to_json();
+        // Stage 4: shop catalogue with ownership flags and equipped theme.
+        wallet["themes"] = crate::shop::shop_json(&mut connection, user.id).await?;
         Some(wallet)
     } else {
         None

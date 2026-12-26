@@ -2441,6 +2441,16 @@ async fn cleanup_guests_inner(
             .execute(&mut *tx)
             .await
             .map_err(|_| AuthError::Internal("Could not clean guest achievements"))?;
+        sqlx::query("DELETE FROM user_cosmetics WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest cosmetics"))?;
+        sqlx::query("DELETE FROM user_theme_selection WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest theme selection"))?;
         sqlx::query("DELETE FROM quiz_attempts WHERE user_id = ?1")
             .bind(user_id)
             .execute(&mut *tx)

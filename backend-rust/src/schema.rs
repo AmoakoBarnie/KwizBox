@@ -185,6 +185,10 @@ const USER_ACTIVE_DAY_COLUMNS: &[&str] = &["user_id", "day_key", "first_active_a
 
 const USER_ACHIEVEMENT_COLUMNS: &[&str] = &["user_id", "badge_id", "earned_at"];
 
+const USER_COSMETIC_COLUMNS: &[&str] = &["user_id", "cosmetic_id", "purchased_at"];
+
+const USER_THEME_SELECTION_COLUMNS: &[&str] = &["user_id", "theme_id", "updated_at"];
+
 const ATTEMPT_COLUMNS: &[&str] = &[
     "attempt_id",
     "user_id",
@@ -229,6 +233,8 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                 ),
                 ("user_active_days", USER_ACTIVE_DAY_COLUMNS),
                 ("user_achievements", USER_ACHIEVEMENT_COLUMNS),
+                ("user_cosmetics", USER_COSMETIC_COLUMNS),
+                ("user_theme_selection", USER_THEME_SELECTION_COLUMNS),
             ],
         )
         .await?;
@@ -256,6 +262,9 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         sqlx::raw_sql(include_str!("../migrations/0006_achievements.sql"))
             .execute(&mut *tx)
             .await?;
+        sqlx::raw_sql(include_str!("../migrations/0007_shop.sql"))
+            .execute(&mut *tx)
+            .await?;
         tx.commit().await?;
         verify_schema(pool).await?;
         verify_tables(
@@ -273,6 +282,8 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                 ),
                 ("user_active_days", USER_ACTIVE_DAY_COLUMNS),
                 ("user_achievements", USER_ACHIEVEMENT_COLUMNS),
+                ("user_cosmetics", USER_COSMETIC_COLUMNS),
+                ("user_theme_selection", USER_THEME_SELECTION_COLUMNS),
             ],
         )
         .await?;

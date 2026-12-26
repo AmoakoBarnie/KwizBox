@@ -147,6 +147,8 @@ class ImageVerifierTests(unittest.TestCase):
                     "backend-rust/migrations/0005_missions.sql").read_text())
                 connection.executescript((verifier.REPOSITORY /
                     "backend-rust/migrations/0006_achievements.sql").read_text())
+                connection.executescript((verifier.REPOSITORY /
+                    "backend-rust/migrations/0007_shop.sql").read_text())
             with redirect_stdout(io.StringIO()):
                 verifier.verify_migration(database, original)
             with sqlite3.connect(database) as connection:

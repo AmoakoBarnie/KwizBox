@@ -98,6 +98,11 @@ export const api = {
     submit: (data, token) => request('POST', `/quiz/challenge/${data.code}/submit`, data.answers, token),
   },
 
+  // ---- Cosmetic shop (Reward System Stage 4) ----
+  shopCatalog: (token) => request('GET', '/shop/catalog', undefined, token),
+  purchaseTheme: (data, token) => request('POST', '/shop/purchase', data, token),
+  equipTheme: (data, token) => request('POST', '/shop/equip', data, token),
+
   // ---- Admin ----
   admin: {
     login: (data) => request('POST', '/admin/token', data),

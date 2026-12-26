@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
 import {
+  applyEquippedTheme,
+  applyShopTheme,
   coinsLabel,
   firstCorrectProgress,
   missionFraction,
@@ -12,8 +14,10 @@ import {
   rankForSubject,
   sanitizeMissions,
   serverBadgeIds,
+  shopThemes,
   walletBalance,
 } from '../rewards.js'
+import { api } from '../api.js'
 import { levelUp } from '../sound.js'
 import Mascot from '../components/Mascot.jsx'
 
@@ -25,6 +29,17 @@ const fadeUp = {
 const pop = {
   hidden: { opacity: 0, scale: 0.7 },
   show: (i = 0) => ({ opacity: 1, scale: 1, transition: { delay: 0.04 * i, type: 'spring', stiffness: 280, damping: 16 } }),
+}
+
+// Display names/icons for the cosmetic shop themes (ids mirror the server
+// catalogue; prices and ownership always come from the server).
+const THEME_META = {
+  classic: { icon: '🌿', label: 'Classic' },
+  mono: { icon: '🩶', label: 'Mono' },
+  ocean: { icon: '🌊', label: 'Ocean' },
+  sunset: { icon: '🌇', label: 'Sunset' },
+  royal: { icon: '👑', label: 'Royal' },
+  neon: { icon: '⚡', label: 'Neon' },
 }
 
 function BadgeToast({ badge, onDone }) {
@@ -64,6 +79,8 @@ export default function Profile() {
   const [avatar, setAvatar] = useState(() => user?.avatar || { skin: 'warm', hat: 'none', accessory: 'none', gender: 'male' })
   const [saving, setSaving] = useState(false)
   const [saveErr, setSaveErr] = useState('')
+  const [shopBusy, setShopBusy] = useState('')
+  const [shopMsg, setShopMsg] = useState('')
   const [progressError, setProgressError] = useState('')
   const [progressRetry, setProgressRetry] = useState(0)
 
@@ -73,6 +90,11 @@ export default function Profile() {
   }, [user?.avatar?.skin, user?.avatar?.hat, user?.avatar?.accessory, user?.avatar?.gender])
 
   useEffect(() => { saveBadges(earned) }, [earned])
+
+  // Keep this device dressed in the account's equipped shop theme.
+  useEffect(() => {
+    applyEquippedTheme(user?.progress?.rewards)
+  }, [user?.progress])
 
   useEffect(() => {
     if (!user) return
@@ -136,6 +158,50 @@ export default function Profile() {
   const records = personalRecordsOf(p?.rewards)
   const dailyMissions = missions.filter((m) => m.period_kind === 'daily')
   const weeklyMissions = missions.filter((m) => m.period_kind === 'weekly')
+
+  // Stage 4 shop: catalogue, ownership and equipped theme are server-sent.
+  const shop = shopThemes(p?.rewards)
+
+  const shopErrorText = (err, fallback) => {
+    const msg = String(err?.message || '')
+    if (msg.includes('KwizCoins')) return 'Not enough KwizCoins yet — finish missions and daily quizzes to earn more.'
+    if (msg.includes('registered account')) return 'The shop needs a registered account.'
+    return fallback
+  }
+
+  const buyTheme = async (theme) => {
+    const meta = THEME_META[theme.id] || { label: theme.id }
+    setShopBusy(theme.id)
+    setShopMsg('')
+    try {
+      const key = window.crypto?.randomUUID
+        ? window.crypto.randomUUID()
+        : `buy-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+      const res = await api.purchaseTheme({ theme_id: theme.id, idempotency_key: key })
+      setShopMsg(res?.status === 'already_owned' ? `${meta.label} is already yours!` : `${meta.label} unlocked — tap Equip to wear it!`)
+      setProgressRetry((n) => n + 1)
+    } catch (err) {
+      setShopMsg(shopErrorText(err, `Could not buy ${meta.label}. Please try again.`))
+    } finally {
+      setShopBusy('')
+    }
+  }
+
+  const equipShopTheme = async (theme) => {
+    const meta = THEME_META[theme.id] || { label: theme.id }
+    setShopBusy(theme.id)
+    setShopMsg('')
+    try {
+      await api.equipTheme({ theme_id: theme.id })
+      applyShopTheme(theme.id)
+      setShopMsg(`${meta.label} equipped!`)
+      setProgressRetry((n) => n + 1)
+    } catch (err) {
+      setShopMsg(shopErrorText(err, `Could not equip ${meta.label}. Please try again.`))
+    } finally {
+      setShopBusy('')
+    }
+  }
 
   // Streak-calendar cells: the last 56 days (8 weeks), keyed by UTC date to
   // match the backend's func.date(created_at) aggregation. Each cell is one
@@ -326,6 +392,47 @@ export default function Profile() {
               ))}
             </div>
           ))}
+        </motion.div>
+      )}
+
+      {/* ---- Cosmetic theme shop (Reward System Stage 4) ---- */}
+      {shop && shop.catalog.length > 0 && (
+        <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.245 }}>
+          <div className="section-header">
+            <h3 className="section-title">🛍️ Theme Shop</h3>
+            <span className="section-hint">KwizCoins buy looks only — never scores</span>
+          </div>
+          <div className="shop-list">
+            {shop.catalog.map((theme) => {
+              const meta = THEME_META[theme.id] || { icon: '🎨', label: theme.id }
+              const equipped = shop.equippedTheme === theme.id
+              const busy = shopBusy === theme.id
+              const canAfford = wallet == null || wallet >= theme.price
+              return (
+                <div key={theme.id} className={`shop-row${equipped ? ' shop-row-equipped' : ''}`}>
+                  <span className="shop-row-icon" aria-hidden="true">{meta.icon}</span>
+                  <div className="shop-row-info">
+                    <span className="shop-row-name">{meta.label}</span>
+                    <span className="shop-row-sub">
+                      {theme.price === 0 ? 'Free for everyone' : `🪙 ${theme.price} KwizCoins`}
+                    </span>
+                  </div>
+                  {equipped ? (
+                    <button className="btn small shop-btn" disabled>Equipped ✓</button>
+                  ) : theme.owned ? (
+                    <button className="btn small shop-btn" disabled={busy} onClick={() => equipShopTheme(theme)}>
+                      {busy ? '…' : 'Equip'}
+                    </button>
+                  ) : (
+                    <button className="btn small primary shop-btn" disabled={busy || !canAfford} onClick={() => buyTheme(theme)}>
+                      {busy ? '…' : 'Buy'}
+                    </button>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+          {shopMsg && <p className="shop-msg" role="status">{shopMsg}</p>}
         </motion.div>
       )}
 

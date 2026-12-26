@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **22 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days` and `user_achievements`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **24 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics` and `user_theme_selection`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -226,6 +226,14 @@ Added by migration `0005`. Primary key `(user_id, mission_id, question_id)` with
 
 Added by migration `0006`. One row per trophy a learner has earned on the server, keyed by `(user_id, badge_id)` with `earned_at` (Unix). Badge rules are ported from the frontend catalogue but evaluated only from server evidence — completed normal-pack sessions (never friend challenges), subject progress and account aggregates — inside the quiz-submit transaction, with lazy backfill on progress reads. The primary key makes evaluation idempotent across retries and devices; browser storage is never consulted.
 
+### user_cosmetics
+
+Added by migration `0007`. One row per owned cosmetic (currently themes), keyed by `(user_id, cosmetic_id)` with `purchased_at` (Unix). A purchase inserts this row and a negative `cosmetic_purchase` ledger entry (event key `cosmetic_purchase:{user_id}:{idempotency_key}`) in one transaction, after a balance check, so coins are debited exactly once and never without ownership; the primary key and the unique ledger key make retries idempotent.
+
+### user_theme_selection
+
+Added by migration `0007`. One row per learner holding the equipped `theme_id` and `updated_at`. Equipping validates server-side that the theme is the free default or owned, so the selection can be trusted across devices; a stored value outside the catalogue falls back to the default. Cosmetics are presentation-only and never affect questions, scores, XP or rankings.
+
 ### user_active_days
 
 Added by migration `0005`. Primary key `(user_id, day_key)`, recording UTC days with a completed verified submission; backs the weekly `active_days` mission.
@@ -257,7 +265,7 @@ quiz/membership/challenge status changes together.
 
 For a fresh database, `ensure_schema` runs the SQLx migrations and verifies all
 required tables. For an existing database, it first verifies the 13 legacy
-tables/critical columns, then applies the additive `0002`–`0006` SQL in one
+tables/critical columns, then applies the additive `0002`–`0007` SQL in one
 transaction and verifies the required columns of the new tables before serving requests.
 Existing user, question, session and progress rows are not rewritten.
 

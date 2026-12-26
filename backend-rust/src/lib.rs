@@ -16,6 +16,7 @@ pub mod missions;
 pub mod progress;
 pub mod rate_limit;
 pub mod rewards;
+pub mod shop;
 pub mod routes;
 pub mod schema;
 pub mod scoring;

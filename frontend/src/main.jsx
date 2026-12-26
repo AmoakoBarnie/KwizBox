@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { Capacitor } from '@capacitor/core'
 import { registerOfflineShell } from './offlineShell.js'
+import { applyStoredShopTheme } from './rewards.js'
 import './styles.css'
 
 registerOfflineShell({ production: import.meta.env.PROD, native: Capacitor.isNativePlatform() })
@@ -28,6 +29,9 @@ class ErrorBoundary extends React.Component {
     return this.props.children
   }
 }
+
+// Re-apply the learner's equipped cosmetic shop theme, if any.
+applyStoredShopTheme()
 
 // Respect system reduced-motion preference on load
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

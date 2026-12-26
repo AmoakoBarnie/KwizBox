@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  applyShopTheme,
   coinsLabel,
   earnedCoins,
   firstCorrectProgress,
@@ -10,6 +11,7 @@ import {
   rankForSubject,
   sanitizeMissions,
   serverBadgeIds,
+  shopThemes,
   subjectRanksList,
   totalEarnedCoins,
   walletBalance,
@@ -142,4 +144,43 @@ test('personalRecordsOf sanitizes the server record block', () => {
   assert.equal(records.perfect_runs, 1)
   assert.equal(records.best_accuracy_percent, 100)
   assert.equal(records.best_day_score, 1099)
+})
+
+test('shopThemes sanitizes the server catalogue and equipped theme', () => {
+  assert.equal(shopThemes(null), null)
+  assert.equal(shopThemes({}), null)
+  assert.equal(shopThemes({ balance: 10 }), null)
+  const shop = shopThemes({
+    themes: {
+      equipped_theme: 'ocean',
+      balance: 160,
+      themes: [
+        { id: 'classic', price: 0, owned: true },
+        { id: 'ocean', price: 40, owned: true },
+        { id: 'neon', price: 120, owned: false },
+        { id: 'galaxy', price: 10, owned: true },
+        { id: 42, price: 5, owned: true },
+        'junk',
+      ],
+    },
+  })
+  assert.equal(shop.equippedTheme, 'ocean')
+  assert.deepEqual(shop.catalog.map((t) => t.id), ['classic', 'ocean', 'neon'])
+  assert.equal(shop.catalog[1].price, 40)
+  assert.equal(shop.catalog[1].owned, true)
+  assert.equal(shop.catalog[2].owned, false)
+  // Unknown equipped values fall back to the free default theme.
+  const fallback = shopThemes({ themes: { equipped_theme: 'galaxy', themes: [] } })
+  assert.equal(fallback.equippedTheme, 'classic')
+  assert.deepEqual(fallback.catalog, [])
+  const missing = shopThemes({ themes: { themes: [{ id: 'mono', price: '30' }] } })
+  assert.equal(missing.equippedTheme, 'classic')
+  assert.equal(missing.catalog[0].price, 30)
+  assert.equal(missing.catalog[0].owned, false)
+})
+
+test('applyShopTheme validates ids and never throws without a DOM', () => {
+  assert.equal(applyShopTheme('ocean'), 'ocean')
+  assert.equal(applyShopTheme('galaxy'), 'classic')
+  assert.equal(applyShopTheme(null), 'classic')
 })

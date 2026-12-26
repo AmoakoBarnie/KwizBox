@@ -161,7 +161,16 @@ by that submission under server-evaluated rules — and the progress
 `rewards` block carries `achievements` (earned trophies with timestamps),
 `subject_ranks` (per class/subject rank with its distinct-evidence counts)
 and `personal_records` (best score/accuracy/perfect runs from comparable
-completed sessions). Anonymous practice returns `session_id: 0`
+completed sessions), plus a `themes` shop block — the fixed-price catalogue
+with ownership flags, the equipped theme and the balance. `GET /shop/catalog`
+returns the same shop state; `POST /shop/purchase` `{theme_id,
+idempotency_key}` debits coins and grants ownership in one transaction
+(retrying with the same key or after purchase never charges twice, and an
+unaffordable theme answers 409); `POST /shop/equip` `{theme_id}` equips the
+free default or an owned theme on the account. Shop routes answer 404 while
+the flag is off and reject guest accounts. Purchases are cosmetic only:
+they never change questions, scores, XP or rankings. Anonymous practice
+returns `session_id: 0`
 and zero account totals. Its result and once-only question usage are stored,
 but no user, quiz session or account credit is created.
 
@@ -204,6 +213,9 @@ scheduling and the retry guarantee after any future purge are unspecified.
 | `GET /quiz/progress` | Subject/topic progress and mastery | User |
 | `GET /rewards/wallet` | KwizCoin balance, today's first-correct progress and recent ledger entries; 404 while rewards are disabled | User |
 | `GET /rewards/missions` | Current daily/weekly missions with progress and rewards; generated lazily; 404 while rewards are disabled | User |
+| `GET /shop/catalog` | Theme catalogue with prices/ownership, equipped theme and KwizCoin balance; 404 while rewards are disabled | Registered user |
+| `POST /shop/purchase` | Buy a theme `{theme_id, idempotency_key}`: atomic ledger debit + ownership; 409 on insufficient coins; 400 on unknown theme/key | Registered user |
+| `POST /shop/equip` | Equip an owned or free theme `{theme_id}` on the account; 409 when not owned | Registered user |
 | `GET /quiz/leaderboard` | Public individual lifetime or period leaderboard | None |
 | `GET /quiz/leaderboard/schools` | Public school ranking for the current month | None |
 | `GET /quiz/challenge/subjects` | Read class-specific named subjects with 12 or more active learner questions | None |

@@ -1,6 +1,6 @@
 # Learner reward system roadmap
 
-Status: **Stage 3 trophies implemented; rewards remain disabled by default.**
+Status: **Stage 4 shop implemented; rewards remain disabled by default.**
 
 This upgrade adds KwizCoins, missions, trophies, subject ranks, personal
 records, cosmetic themes and gentle comeback recognition in stages. It must
@@ -197,6 +197,30 @@ selection validates free/default or owned items.
 
 Done when coins can only buy cosmetics and purchases cannot affect questions,
 scores, difficulty, XP or rankings.
+
+Implemented in Stage 4:
+
+- Migration `0007_shop.sql` adds `user_cosmetics` (ownership) and
+  `user_theme_selection` (equipped theme), applied add-only to existing
+  databases via `schema.rs`.
+- `crate::shop` holds the fixed-price catalogue (free `classic` default,
+  then `mono`/`ocean`/`sunset`/`royal`/`neon`). Purchases debit the ledger
+  (kind `cosmetic_purchase`, event key
+  `cosmetic_purchase:{user_id}:{idempotency_key}`) and insert ownership in
+  one transaction after a balance check; retries and repeat purchases
+  never charge twice. Equipping validates the free default or ownership.
+- Progress carries `rewards.themes` (catalogue with ownership flags,
+  equipped theme, balance); `GET /shop/catalog`, `POST /shop/purchase`
+  and `POST /shop/equip` serve the same state. Guests are rejected and
+  every route answers 404 while the flag is off.
+- Profile gains a Theme Shop section (buy/equip with the server-sent
+  balance); the equipped palette is applied via `data-shop-theme` CSS
+  variables and stored server-side, so it follows the account.
+- Account deletion and stale-guest cleanup delete cosmetic/selection rows.
+- Covered by `backend-rust/tests/shop.rs` and unit tests: catalogue and
+  prices, single-debit purchases and idempotent retries, ownership-gated
+  equipping persisted across reads, insufficient-funds and unknown-theme
+  rejection, no score/XP change from buying, and guest/disabled guards.
 
 ## Stage 5 — Comeback rewards
 
