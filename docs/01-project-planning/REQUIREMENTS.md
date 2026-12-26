@@ -44,6 +44,7 @@ through every step, including a turn. Respect reduced motion.
 | REQ-QUIZ-009 | Scoring: Easy 10 / Medium 15 / Hard 25 points, × combo multiplier; streak tracking | Implemented |
 | REQ-QUIZ-010 | Badge system (24 badges) evaluated on quiz completion | Implemented (frontend, localStorage) |
 | REQ-QUIZ-011 | Free Play can schedule due reviews and related new examples. Both practice modes offer explanations and optional unscored recall after two more answers | [Selection rules](../04-development/ADAPTIVE_PRACTICE.md) |
+| REQ-QUIZ-012 | Learners can follow a class-specific journey, daily plan and revision list, retry saved mistakes with optional reviewed guidance, and view strengths and weekly change | [My Learning](../APP_DOCUMENTATION.md#my-learning) |
 
 ## Functional requirements — CHAL (friend challenges)
 

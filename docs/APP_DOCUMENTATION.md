@@ -36,6 +36,17 @@ Only the host and first other participant can use room chat. A guest can take th
 
 Use a registered account to return to your profile and track progress. Guest play also uses a server session. A guest nickname alone cannot recover that session. Profile shows progress and badges. Leaderboards let players compare scores by class, school or time period.
 
+## My Learning
+
+Open **My Learning** from Home, Play or Profile while connected. Your class selector changes the view without changing your account. A guest can use these tools for the life of the guest session.
+
+- **Today** offers up to three short Free Play rounds. Your Daily Learning Plan uses earlier answers to mix revision with new topics. Finishing a Free Play or Daily Challenge round checks off the topics it covered. The plan resets at midnight UTC. Smart Revision shows topics with outstanding mistakes or accuracy below 80%.
+- **Journey** shows completed, current and upcoming topics for one subject. You can choose any step. Mastery starts after five answers, accounts for both accuracy and practice volume, and marks a topic complete at a mastery score of 80%.
+- **Notebook** brings back missed questions from completed Free Play and Daily Challenge rounds. A correct answer in a later graded round clears the question. The immediate results review still works for the current round. The notebook also works after a reload.
+- **Progress** compares the last seven UTC days with the previous seven. The Weekly Report includes completed online duels. The Mastery Map uses Free Play and Daily progress. Open a subject to see its topics. A dash means there are no answers yet.
+
+On a reviewed question, use **AI Tutor** for an untimed example or a hint during a notebook retry. Try the second hint if you need it. After you choose, read the reviewed explanation and try explaining the idea in your own words. These attempts give no points. The tutor matches the question to prepared hints on your device. It has no chat box and sends no questions to an external AI service.
+
 ## Developer references
 
 - [Local setup](06-deployment/ENVIRONMENT_SETUP.md) and [architecture](02-architecture/SYSTEM_ARCHITECTURE.md)

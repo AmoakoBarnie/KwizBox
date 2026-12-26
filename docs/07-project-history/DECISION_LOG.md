@@ -29,6 +29,10 @@ These were made by the project owner before 2026-11-10 and remain in force:
 | NaCCA curriculum tagging (class → subject → strand → topic) | DB schema |
 | bcrypt pinned 4.0.1 | `requirements.txt` (environmental constraint) |
 
+## 2026-12-26 | My Learning
+
+[ADR 013](decisions/ADR-013-my-learning.md) explains how the private learning view uses existing progress and how guided practice stays separate from grading.
+
 ## Rule
 
 A new ADR is required for technology additions, removals or replacements; data model changes that matter; changes to security posture; changes to deployment topology; and anything hard to reverse. See `AGENTS.md` section 4.

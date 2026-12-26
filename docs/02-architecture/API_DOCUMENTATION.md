@@ -177,6 +177,7 @@ scheduling and the retry guarantee after any future purge are unspecified.
 | `POST /quiz/check` | Grade one answer, using its frozen snapshot when an attempt is supplied | Optional user |
 | `POST /quiz/submit` | Finalize the bound normal attempt | Optional user, matching the issued owner |
 | `GET /quiz/progress` | Subject/topic progress and mastery | User |
+| `GET /quiz/learning?class_level=S1` | Private class-specific learning view | User, including an authenticated guest |
 | `GET /quiz/leaderboard` | Public individual lifetime or period leaderboard | None |
 | `GET /quiz/leaderboard/schools` | Public school ranking for the current month | None |
 | `GET /quiz/challenge/subjects` | Read class-specific named subjects with 12 or more active learner questions | None |
@@ -190,6 +191,20 @@ Normal quiz routes are also mounted under `/api/quiz`. Friend challenge routes
 are mounted only under `/quiz`. Offline answer keys are the deliberate exception
 to the public online-pack key restriction; see
 [the offline-practice decision](../adr/0003-offline-practice-answer-keys.md).
+
+### Personal learning
+
+`GET /quiz/learning?class_level=S1` also works under `/api/quiz`. Supply one B4–B9 or S1–S3 class code. Missing credentials return 401 and invalid classes return 400. The authenticated session supplies the owner. Successful responses carry `Cache-Control: private, no-store`.
+
+| Field | Meaning |
+|---|---|
+| `learner_id`, `class_level`, `today`, `reviewed` | Session owner for the client identity check, selected class, UTC date and whether the reviewed view is active |
+| `topics` | Playable subject/topic pairs with available count, answered and correct counts, mastery score and flag, and today’s answered and correct counts |
+| `subjects` | Stored per-subject totals for the selected class |
+| `mistakes` | One row per unresolved question, most recent first. Includes the current public question, previous choice, correct index, explanation and Unix time of the miss |
+| `activity` | UTC day, session count, total questions and correct answers on active days in the last 14 days including today |
+
+See [ADR 013](../07-project-history/decisions/ADR-013-my-learning.md) for alignment and privacy boundaries. A guided example requests one non-Daily practice question through the existing offline pack route and keeps it in memory.
 
 ### Friend challenge availability
 
