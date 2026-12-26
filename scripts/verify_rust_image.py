@@ -515,7 +515,8 @@ def verify_empty_volume(image, directory, legacy_tables):
     with running_image(image, directory) as (_, api):
         database = directory / "trivia.db"
         rows = snapshot(database)
-        application_tables = set(legacy_tables) | {"quiz_attempts", "challenge_question_versions"}
+        application_tables = set(legacy_tables) | {"quiz_attempts", "challenge_question_versions",
+            "reward_transactions", "user_question_correct"}
         require(set(rows) == application_tables | {"_sqlx_migrations"},
                 "Fresh image startup did not install the current complete schema")
         require(all(not rows[table] for table in application_tables),
@@ -526,7 +527,7 @@ def verify_empty_volume(image, directory, legacy_tables):
             require(connection.execute("PRAGMA foreign_key_check").fetchall() == [],
                     "Fresh schema contains invalid foreign keys")
             require(connection.execute("SELECT version,success FROM _sqlx_migrations ORDER BY version")
-                    .fetchall() == [(1, 1), (2, 1), (3, 1)], "Fresh migrations are incomplete")
+                    .fetchall() == [(1, 1), (2, 1), (3, 1), (4, 1)], "Fresh migrations are incomplete")
         _, ready = api.json("/ready")
         require(ready == {"status": "ready", "service": "KwizBox"},
                 "Empty schema is not ready")
