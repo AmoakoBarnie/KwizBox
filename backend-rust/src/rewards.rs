@@ -128,10 +128,10 @@ mod tests {
     #[test]
     fn stage0_rules_are_positive_and_ordered() {
         assert_eq!(REWARD_RULES_VERSION, 1);
-        assert!(FIRST_CORRECT_COINS > 0);
-        assert!(FIRST_CORRECT_DAILY_CAP >= FIRST_CORRECT_COINS);
-        assert!(WEEKLY_MISSION_COINS > DAILY_MISSION_COINS);
-        assert!(WEEKLY_DISTINCT_TARGET >= DAILY_DISTINCT_TARGET);
+        const { assert!(FIRST_CORRECT_COINS > 0) }
+        const { assert!(FIRST_CORRECT_DAILY_CAP >= FIRST_CORRECT_COINS) }
+        const { assert!(WEEKLY_MISSION_COINS > DAILY_MISSION_COINS) }
+        const { assert!(WEEKLY_DISTINCT_TARGET >= DAILY_DISTINCT_TARGET) }
         assert_eq!(SUBJECT_RANK_THRESHOLDS.len(), 5);
         assert!(
             SUBJECT_RANK_THRESHOLDS[1].min_distinct_correct
