@@ -321,6 +321,113 @@ async fn deleted_question_keeps_frozen_result_without_dangling_seen_row() {
 }
 
 #[tokio::test]
+async fn deleted_questions_still_grade_and_pay_with_rewards_enabled() {
+    // Review finding: with rewards on, a question deleted after its pack
+    // was issued used to abort submission through FK violations in the
+    // rewards/mission evidence writes. The frozen snapshot must still
+    // grade and pay (ledger question_id NULL), the identical retry must
+    // replay without double credit, and no evidence row may reference a
+    // deleted question — with foreign keys on or off.
+    for foreign_keys in [true, false] {
+        let env = Env::with_options(true, foreign_keys).await;
+        let token = env.register("DeletedQuestionRewards", "password123").await;
+        let (id, _, questions) = attempt(&env, Some(&token), 3).await;
+        let ids: Vec<i64> = questions
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|q| q["id"].as_i64().unwrap())
+            .collect();
+        assert_eq!(ids.len(), 3);
+        let wrong_index = if correct_index(ids[1]) == 0 { 1 } else { 0 };
+        let payload = json!({
+            "attempt_id": id,
+            "class_level": "B9",
+            "subject": "Mathematics",
+            "question_ids": ids,
+            "answers": [
+                {"question_id": ids[0], "selected_index": correct_index(ids[0]), "seconds_taken": 5.0},
+                {"question_id": ids[1], "selected_index": wrong_index, "seconds_taken": 5.0},
+                {"question_id": ids[2], "selected_index": correct_index(ids[2]), "seconds_taken": 5.0},
+            ],
+            "duration_seconds": 20,
+            "daily": false,
+        });
+        // Delete the correctly answered first question and the incorrectly
+        // answered second question after the pack was issued.
+        for deleted in [ids[0], ids[1]] {
+            sqlx::query("DELETE FROM questions WHERE id = ?1")
+                .bind(deleted)
+                .execute(&env.pool)
+                .await
+                .unwrap();
+        }
+
+        let (status, _, result) = env.submit(payload.clone(), Some(&token)).await;
+        assert_eq!(
+            status, 200,
+            "deleted-question submit failed (FK on={foreign_keys}): {result}"
+        );
+        assert_eq!(result["correct"], 2);
+        assert_eq!(result["total"], 3);
+        assert_eq!(result["feedback"].as_array().unwrap().len(), 3);
+        let coins = result["rewards"]["coins_earned"].as_i64().unwrap();
+        assert!(
+            coins >= 2,
+            "both correct first answers pay, including the deleted one: {result}"
+        );
+
+        for table in [
+            "user_question_correct",
+            "user_question_missed",
+            "mission_question_progress",
+            "user_question_seen",
+        ] {
+            for deleted in [ids[0], ids[1]] {
+                let sql = format!("SELECT COUNT(*) FROM {table} WHERE question_id = ?1");
+                let n: i64 = sqlx::query_scalar(&sql)
+                    .bind(deleted)
+                    .fetch_one(&env.pool)
+                    .await
+                    .unwrap();
+                assert_eq!(
+                    n, 0,
+                    "{table} must not reference deleted question {deleted} (FK on={foreign_keys})"
+                );
+            }
+        }
+        let ledger_null: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM reward_transactions \
+             WHERE kind = 'first_correct' AND question_id IS NULL",
+        )
+        .fetch_one(&env.pool)
+        .await
+        .unwrap();
+        assert_eq!(
+            ledger_null, 1,
+            "deleted-but-correct answer keeps its ledger credit (FK on={foreign_keys})"
+        );
+
+        // Identical retry replays the stored result without paying again.
+        let user_id = env.user_id("DeletedQuestionRewards").await;
+        let wallet = |env: &Env| async move {
+            sqlx::query_scalar::<_, i64>(
+                "SELECT COALESCE(SUM(amount), 0) FROM reward_transactions WHERE user_id = ?1",
+            )
+            .bind(user_id)
+            .fetch_one(&env.pool)
+            .await
+            .unwrap()
+        };
+        let before = wallet(&env).await;
+        let (status, _, retry) = env.submit(payload, Some(&token)).await;
+        assert_eq!(status, 200, "identical retry failed (FK on={foreign_keys}): {retry}");
+        assert_eq!(retry["rewards"]["coins_earned"].as_i64().unwrap(), coins);
+        assert_eq!(wallet(&env).await, before, "retry must not double-pay");
+    }
+}
+
+#[tokio::test]
 async fn failed_credit_rolls_back_all_mutations_and_can_be_retried() {
     let env = Env::new().await;
     let token = env.guest("transaction rollback").await;

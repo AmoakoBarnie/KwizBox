@@ -239,20 +239,33 @@ pub async fn award_first_correct(
     let mut coins_earned = 0i64;
 
     for (question_id, subject) in correct_questions {
-        sqlx::query(
-            "INSERT INTO user_question_correct \
-             (user_id, question_id, subject, first_correct_at, last_correct_at, times_correct) \
-             VALUES (?1, ?2, ?3, ?4, ?4, 1) \
-             ON CONFLICT(user_id, question_id) DO UPDATE SET \
-             times_correct = user_question_correct.times_correct + 1, \
-             last_correct_at = excluded.last_correct_at",
-        )
-        .bind(user_id)
-        .bind(question_id)
-        .bind(subject)
-        .bind(now)
-        .execute(&mut *connection)
-        .await?;
+        // The question may have been deleted after the pack was issued.
+        // The frozen snapshot still grades it, but linked evidence rows
+        // must not reference a missing question: skip the distinct-correct
+        // row and keep any ledger credit with a NULL question reference
+        // (the column is ON DELETE SET NULL), so submission never aborts
+        // and an identical retry stays idempotent via the event key.
+        let still_exists: Option<i64> =
+            sqlx::query_scalar("SELECT id FROM questions WHERE id = ?1")
+                .bind(question_id)
+                .fetch_optional(&mut *connection)
+                .await?;
+        if still_exists.is_some() {
+            sqlx::query(
+                "INSERT INTO user_question_correct \
+                 (user_id, question_id, subject, first_correct_at, last_correct_at, times_correct) \
+                 VALUES (?1, ?2, ?3, ?4, ?4, 1) \
+                 ON CONFLICT(user_id, question_id) DO UPDATE SET \
+                 times_correct = user_question_correct.times_correct + 1, \
+                 last_correct_at = excluded.last_correct_at",
+            )
+            .bind(user_id)
+            .bind(question_id)
+            .bind(subject)
+            .bind(now)
+            .execute(&mut *connection)
+            .await?;
+        }
 
         if earned_today >= FIRST_CORRECT_DAILY_CAP {
             continue;
@@ -269,7 +282,7 @@ pub async fn award_first_correct(
         .bind(KIND_FIRST_CORRECT)
         .bind(FIRST_CORRECT_COINS)
         .bind(i64::from(REWARD_RULES_VERSION))
-        .bind(question_id)
+        .bind(still_exists)
         .bind(attempt_id)
         .bind(&period_key)
         .bind(now)

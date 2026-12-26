@@ -348,6 +348,17 @@ async fn count_question(
     question_id: i64,
     now: i64,
 ) -> Result<bool, AppError> {
+    // A question deleted after its pack was issued must not abort the
+    // submission: its frozen-snapshot answer still grades, but no linked
+    // progress row may reference the missing id.
+    let still_exists: Option<i64> =
+        sqlx::query_scalar("SELECT id FROM questions WHERE id = ?1")
+            .bind(question_id)
+            .fetch_optional(&mut *connection)
+            .await?;
+    if still_exists.is_none() {
+        return Ok(false);
+    }
     let inserted = sqlx::query(
         "INSERT OR IGNORE INTO mission_question_progress \
          (user_id, mission_id, question_id, counted_at) VALUES (?1, ?2, ?3, ?4)",
@@ -398,21 +409,30 @@ pub async fn record_submit(
                 .await?;
             }
         } else {
-            sqlx::query(
-                "INSERT INTO user_question_missed \
-                 (user_id, question_id, subject, first_missed_at, last_missed_at, times_missed) \
-                 VALUES (?1, ?2, ?3, ?4, ?4, 1) \
-                 ON CONFLICT(user_id, question_id) DO UPDATE SET \
-                 times_missed = user_question_missed.times_missed + 1, \
-                 last_missed_at = excluded.last_missed_at, \
-                 resolved_at = NULL",
-            )
-            .bind(user_id)
-            .bind(question_id)
-            .bind(subject)
-            .bind(now)
-            .execute(&mut *connection)
-            .await?;
+            // Skip missed-question tracking for a question deleted after
+            // its pack was issued; the graded result still stands.
+            let still_exists: Option<i64> =
+                sqlx::query_scalar("SELECT id FROM questions WHERE id = ?1")
+                    .bind(question_id)
+                    .fetch_optional(&mut *connection)
+                    .await?;
+            if still_exists.is_some() {
+                sqlx::query(
+                    "INSERT INTO user_question_missed \
+                     (user_id, question_id, subject, first_missed_at, last_missed_at, times_missed) \
+                     VALUES (?1, ?2, ?3, ?4, ?4, 1) \
+                     ON CONFLICT(user_id, question_id) DO UPDATE SET \
+                     times_missed = user_question_missed.times_missed + 1, \
+                     last_missed_at = excluded.last_missed_at, \
+                     resolved_at = NULL",
+                )
+                .bind(user_id)
+                .bind(question_id)
+                .bind(subject)
+                .bind(now)
+                .execute(&mut *connection)
+                .await?;
+            }
         }
     }
 
