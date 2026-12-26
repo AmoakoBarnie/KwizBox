@@ -406,7 +406,10 @@ async fn subject_ranks_respect_evidence_gate_and_thresholds() {
     assert_eq!(math["next_rank"]["name"], "Master", "{math}");
     assert_eq!(math["next_rank"]["min_distinct_seen"], 20, "{math}");
     assert_eq!(math["next_rank"]["min_distinct_correct"], 42, "{math}");
-    assert_eq!(math["next_rank"]["min_adjusted_accuracy_percent"], 85, "{math}");
+    assert_eq!(
+        math["next_rank"]["min_adjusted_accuracy_percent"], 85,
+        "{math}"
+    );
     assert_eq!(math["next_rank"]["min_mastered_topics"], 3, "{math}");
 
     let science = ranks

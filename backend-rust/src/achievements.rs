@@ -451,10 +451,7 @@ fn rank_and_next(
             min_mastered_topics: threshold.min_mastered_topics,
         })
     });
-    (
-        rank_index.map(|index| thresholds[index].name),
-        next,
-    )
+    (rank_index.map(|index| thresholds[index].name), next)
 }
 
 /// Highest subject rank whose evidence thresholds are all met, or `None`

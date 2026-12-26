@@ -126,11 +126,9 @@ async fn class_pool_size(
             .await?
         }
         None => {
-            sqlx::query_scalar(
-                "SELECT COUNT(*) FROM learner_questions WHERE is_active = 1",
-            )
-            .fetch_one(&mut *connection)
-            .await?
+            sqlx::query_scalar("SELECT COUNT(*) FROM learner_questions WHERE is_active = 1")
+                .fetch_one(&mut *connection)
+                .await?
         }
     };
     Ok(pool)
