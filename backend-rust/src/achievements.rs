@@ -5,7 +5,9 @@
 //! never friend challenges), subject progress and account aggregates.
 //! Evaluation happens inside the quiz-submit transaction and is lazily
 //! backfilled on progress reads, so trophies persist across devices and
-//! cannot be forged in browser storage. The localStorage badge list in the
+//! cannot be forged in browser storage. Stage 5 adds the one-off
+//! `welcome_back` trophy for a 21+ day break between completed sessions.
+//! The localStorage badge list in the
 //! frontend is legacy/display-only once this server block is present.
 
 use serde_json::{json, Value};
@@ -52,6 +54,7 @@ pub const BADGE_IDS: &[&str] = &[
     "daily_player",
     "level_5",
     "level_10",
+    "welcome_back",
 ];
 
 /// Lowercase subject name -> badge id, mirroring the frontend catalogue.
@@ -77,6 +80,12 @@ const SUBJECT_BADGE_CORRECT_THRESHOLD: i64 = 20;
 /// Minimum session length for the comparable best-accuracy record.
 const RECORD_MIN_QUESTIONS: i64 = 10;
 
+/// Minimum gap between consecutive completed normal-pack sessions that
+/// counts as a comeback break (Stage 5). Measured between completed
+/// learning sessions, never logins, so absence itself earns nothing: the
+/// trophy requires a later verified completion.
+pub const COMEBACK_BREAK_SECS: i64 = 21 * 86_400;
+
 #[derive(sqlx::FromRow)]
 struct SessionEvidence {
     sessions: i64,
@@ -85,6 +94,10 @@ struct SessionEvidence {
     b4_sessions: i64,
     b9_sessions: i64,
     daily_sessions: i64,
+    /// Longest gap between consecutive completed sessions (filled in by
+    /// `session_evidence`; not part of the aggregate query).
+    #[sqlx(default)]
+    longest_break_secs: i64,
 }
 
 #[derive(sqlx::FromRow)]
@@ -164,6 +177,9 @@ fn earned_badges(
     if user.lifetime_score >= 4500 {
         grant("level_10");
     }
+    if sessions.longest_break_secs >= COMEBACK_BREAK_SECS {
+        grant("welcome_back");
+    }
     for (subject, badge_id) in SUBJECT_BADGES {
         let correct = subject_correct
             .iter()
@@ -181,7 +197,7 @@ async fn session_evidence(
     connection: &mut SqliteConnection,
     user_id: i64,
 ) -> Result<SessionEvidence, AppError> {
-    let evidence = sqlx::query_as::<_, SessionEvidence>(
+    let mut evidence = sqlx::query_as::<_, SessionEvidence>(
         "SELECT COUNT(*) AS sessions, \
                 COALESCE(MAX(max_streak), 0) AS best_streak, \
                 COALESCE(SUM(CASE WHEN total >= 12 AND correct = total THEN 1 ELSE 0 END), 0) \
@@ -195,7 +211,58 @@ async fn session_evidence(
     .bind(user_id)
     .fetch_one(&mut *connection)
     .await?;
+    let times = completed_session_times(connection, user_id).await?;
+    evidence.longest_break_secs = longest_break_secs(&times);
     Ok(evidence)
+}
+
+/// Completed normal-pack session start times (Unix seconds), ascending.
+/// `created_at` is stored as a UTC datetime string by the submit path;
+/// numeric legacy values are honoured too.
+async fn completed_session_times(
+    connection: &mut SqliteConnection,
+    user_id: i64,
+) -> Result<Vec<i64>, AppError> {
+    let rows: Vec<(Option<i64>,)> = sqlx::query_as(
+        "SELECT CASE \
+             WHEN typeof(created_at) IN ('integer', 'real') THEN CAST(created_at AS INTEGER) \
+             ELSE CAST(strftime('%s', created_at) AS INTEGER) \
+         END AS ts \
+         FROM quiz_sessions \
+         WHERE user_id = ?1 AND status = 'completed' AND challenge_code IS NULL \
+         ORDER BY ts ASC",
+    )
+    .bind(user_id)
+    .fetch_all(&mut *connection)
+    .await?;
+    Ok(rows.into_iter().filter_map(|row| row.0).collect())
+}
+
+/// Longest gap between consecutive session timestamps (0 with fewer than 2).
+fn longest_break_secs(times: &[i64]) -> i64 {
+    times
+        .windows(2)
+        .map(|pair| pair[1] - pair[0])
+        .max()
+        .unwrap_or(0)
+}
+
+/// Whether the learner returned today after a `COMEBACK_BREAK_SECS` break
+/// between their last two completed normal-pack sessions. Detected from
+/// learning activity (completed sessions), never from logins.
+pub async fn returned_after_break_today(
+    connection: &mut SqliteConnection,
+    user_id: i64,
+    now: i64,
+) -> Result<bool, AppError> {
+    let times = completed_session_times(connection, user_id).await?;
+    if times.len() < 2 {
+        return Ok(false);
+    }
+    let day_start = now - now.rem_euclid(86_400);
+    let latest = times[times.len() - 1];
+    let previous = times[times.len() - 2];
+    Ok(latest >= day_start && latest - previous >= COMEBACK_BREAK_SECS)
 }
 
 async fn user_evidence(
@@ -498,6 +565,7 @@ mod tests {
                 b4_sessions: 0,
                 b9_sessions: 0,
                 daily_sessions: 0,
+                longest_break_secs: 0,
             },
             UserEvidence {
                 lifetime_score: 0,
@@ -510,13 +578,32 @@ mod tests {
 
     #[test]
     fn catalogue_matches_frontend_badge_ids() {
-        assert_eq!(BADGE_IDS.len(), 31);
+        assert_eq!(BADGE_IDS.len(), 32);
         assert_eq!(BADGE_IDS[0], "first_quiz");
-        assert_eq!(BADGE_IDS[BADGE_IDS.len() - 1], "level_10");
+        assert_eq!(BADGE_IDS[BADGE_IDS.len() - 1], "welcome_back");
         // Every subject badge in the catalogue has a rule, and vice versa.
         for (_, badge_id) in SUBJECT_BADGES {
             assert!(BADGE_IDS.contains(badge_id), "{badge_id}");
         }
+    }
+
+    #[test]
+    fn welcome_back_requires_a_long_break() {
+        let (mut sessions, user) = evidence();
+        sessions.sessions = 2;
+        assert!(!earned_badges(&sessions, &user, &[]).contains(&"welcome_back"));
+        sessions.longest_break_secs = COMEBACK_BREAK_SECS - 1;
+        assert!(!earned_badges(&sessions, &user, &[]).contains(&"welcome_back"));
+        sessions.longest_break_secs = COMEBACK_BREAK_SECS;
+        assert!(earned_badges(&sessions, &user, &[]).contains(&"welcome_back"));
+    }
+
+    #[test]
+    fn longest_break_finds_the_widest_gap() {
+        assert_eq!(longest_break_secs(&[]), 0);
+        assert_eq!(longest_break_secs(&[10]), 0);
+        assert_eq!(longest_break_secs(&[0, 100, 250, 300]), 150);
+        assert_eq!(longest_break_secs(&[5, 5, 5]), 0);
     }
 
     #[test]

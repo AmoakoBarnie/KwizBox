@@ -156,8 +156,11 @@ completes a daily (5 coins) or weekly (20 coins) mission; the progress
 Missions are generated lazily from the learner's class pool, missed questions
 and weakest evidenced subject, and progress only on distinct questions in
 verified submissions, so repeats and ungraded in-round retries cannot farm
-them. The submit `rewards` block also lists `new_badges` — trophies earned
-by that submission under server-evaluated rules — and the progress
+them. On a comeback day (the first completed session after a 21+ day
+break between completed sessions) the daily revision mission target drops
+to at most 2. The submit `rewards` block also lists `new_badges` — trophies
+earned by that submission under server-evaluated rules, including the
+one-off `welcome_back` trophy for such a break — and the progress
 `rewards` block carries `achievements` (earned trophies with timestamps),
 `subject_ranks` (per class/subject rank with its distinct-evidence counts)
 and `personal_records` (best score/accuracy/perfect runs from comparable

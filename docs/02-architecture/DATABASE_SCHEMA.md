@@ -224,7 +224,7 @@ Added by migration `0005`. Primary key `(user_id, mission_id, question_id)` with
 
 ### user_achievements
 
-Added by migration `0006`. One row per trophy a learner has earned on the server, keyed by `(user_id, badge_id)` with `earned_at` (Unix). Badge rules are ported from the frontend catalogue but evaluated only from server evidence — completed normal-pack sessions (never friend challenges), subject progress and account aggregates — inside the quiz-submit transaction, with lazy backfill on progress reads. The primary key makes evaluation idempotent across retries and devices; browser storage is never consulted.
+Added by migration `0006`. One row per trophy a learner has earned on the server, keyed by `(user_id, badge_id)` with `earned_at` (Unix). Badge rules are ported from the frontend catalogue but evaluated only from server evidence — completed normal-pack sessions (never friend challenges), subject progress and account aggregates — inside the quiz-submit transaction, with lazy backfill on progress reads. The primary key makes evaluation idempotent across retries and devices; browser storage is never consulted. Stage 5 adds the server-evaluated `welcome_back` trophy (a 21+ day gap between completed normal-pack sessions; listed in the frontend catalogue for display only, never granted by local evaluation). No new tables: comeback revision missions reuse the Stage 2 mission tables.
 
 ### user_cosmetics
 

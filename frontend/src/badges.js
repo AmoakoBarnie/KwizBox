@@ -35,6 +35,8 @@ export const BADGES = [
   { id: 'daily_player',  name: 'Daily Devotee',  desc: 'Complete a Daily Challenge',         icon: '☀️' },
   { id: 'level_5',       name: 'Whiz Kid',       desc: 'Reach level 5 (1000 lifetime pts)',  icon: '🧠' },
   { id: 'level_10',      name: 'Kwiz Master',    desc: 'Reach level 10 (4500 lifetime pts)', icon: '👑' },
+  // Server-evaluated only (Stage 5): local evaluation has no session history.
+  { id: 'welcome_back',  name: 'Welcome Back',   desc: 'Finish a quiz after a break of 21+ days', icon: '🎈' },
 ]
 
 const BADGE_KEY = 'kwizbox_badges'

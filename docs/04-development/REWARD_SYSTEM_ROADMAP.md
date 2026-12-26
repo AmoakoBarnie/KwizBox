@@ -1,6 +1,6 @@
 # Learner reward system roadmap
 
-Status: **Stage 4 shop implemented; rewards remain disabled by default.**
+Status: **Stage 5 comeback rewards implemented; rewards remain disabled by default.**
 
 This upgrade adds KwizCoins, missions, trophies, subject ranks, personal
 records, cosmetic themes and gentle comeback recognition in stages. It must
@@ -232,6 +232,27 @@ punish a break.
 
 Done when returning learners are welcomed without guilt-based pressure or an
 inaction farming exploit.
+
+Implemented in Stage 5:
+
+- `welcome_back` joins the badge catalogue (32nd trophy, listed in
+  `frontend/src/badges.js` for display; local evaluation never grants
+  it). It is earned once ever when two consecutive completed
+  normal-pack sessions are at least 21 days apart, evaluated from
+  server evidence in the submit transaction with progress-read
+  backfill, like every other trophy. Logins and friend-challenge
+  sessions never count as learning activity.
+- On the comeback day itself — the first completed session after such
+  a break — the daily revision mission is gentler (target at most 2
+  instead of 3). It still pays only through normal verified revision
+  progress; absence itself is never credited, and nothing earned is
+  ever removed.
+- No migration: the trophy uses `user_achievements` and the mission
+  uses the existing Stage 2 tables.
+- Covered by `backend-rust/tests/comeback.rs`: badge plus gentle
+  target on a 30-day return, normal behaviour after a short break,
+  challenge sessions not counting as activity, and historical-break
+  backfill.
 
 ## Stage 6 — Verification and rollout
 

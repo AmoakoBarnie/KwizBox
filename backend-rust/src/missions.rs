@@ -26,6 +26,8 @@ pub const KIND_ACTIVE_DAYS: &str = "active_days";
 pub const LEDGER_KIND_MISSION_COMPLETE: &str = "mission_complete";
 
 const REVISE_MISSED_TARGET: i64 = 3;
+/// Gentler revision target on a comeback day (Stage 5).
+const COMEBACK_REVISE_TARGET: i64 = 2;
 const SUBJECT_CORRECT_TARGET: i64 = 5;
 
 /// One mission as exposed to clients. `status` is `active` or `completed`.
@@ -262,6 +264,16 @@ pub async fn ensure_missions(
         .bind(user_id)
         .fetch_one(&mut *connection)
         .await?;
+        // Comeback day (Stage 5): the first completed session after a
+        // 21+ day break gets a gentler revision target. Credited only
+        // through normal revision progress; absence itself pays nothing.
+        let comeback =
+            crate::achievements::returned_after_break_today(connection, user_id, now).await?;
+        let revise_target = if comeback {
+            COMEBACK_REVISE_TARGET
+        } else {
+            REVISE_MISSED_TARGET
+        };
         if unresolved > 0 {
             insert_mission(
                 connection,
@@ -271,7 +283,7 @@ pub async fn ensure_missions(
                     period_key: &daily_key,
                     mission_kind: KIND_REVISE_MISSED,
                     subject: None,
-                    target: REVISE_MISSED_TARGET.min(unresolved),
+                    target: revise_target.min(unresolved),
                     reward_coins: DAILY_MISSION_COINS,
                 },
                 now,
