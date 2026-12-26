@@ -16,6 +16,7 @@ import {
   offlineMediaUrls,
   recordOfflineAttempt,
   removeOfflinePack,
+  requestOfflinePack,
   saveOfflinePack,
   saveOfflinePrefs,
 } from '../src/offlinePractice.js'
@@ -387,6 +388,42 @@ test('recording an attempt for a removed pack leaves other histories unchanged',
   } finally {
     restore()
   }
+})
+
+test('offline pack requests fall back to the legacy 20 cap after a rollback', async () => {
+  const payload = { class_level: 'B9', subject: 'Mathematics', count: 36 }
+  const calls = []
+  const fetchPack = async (p) => {
+    calls.push(p.count)
+    if (p.count > 20) {
+      const error = new Error('count must be between 1 and 20')
+      error.status = 422
+      throw error
+    }
+    return [{ id: 1 }]
+  }
+  // Rolled-back backend (20 cap): a 36 request is retried once at 20.
+  assert.deepEqual(await requestOfflinePack(fetchPack, payload), [{ id: 1 }])
+  assert.deepEqual(calls, [36, 20])
+  // Requests already at/under the legacy cap are not retried.
+  calls.length = 0
+  await assert.rejects(
+    requestOfflinePack(async () => {
+      const error = new Error('bad selection')
+      error.status = 422
+      throw error
+    }, { count: 12 }),
+    /bad selection/,
+  )
+  // Non-validation failures propagate untouched.
+  await assert.rejects(
+    requestOfflinePack(async () => {
+      const error = new Error('offline')
+      error.status = 503
+      throw error
+    }, payload),
+    /offline/,
+  )
 })
 
 test('download counts respect the low-data cap for new packs and updates', () => {

@@ -18,6 +18,7 @@ import {
   offlineLibraryStats,
   offlinePackId,
   removeOfflinePack,
+  requestOfflinePack,
   saveOfflinePack,
   saveOfflinePrefs,
 } from '../offlinePractice.js'
@@ -146,7 +147,9 @@ export default function ChooseQuiz() {
     try {
       // Low-data packs skip diagram caching, so they only contain
       // text-only questions whose stems need no downloaded image.
-      const questions = await api.offlinePack({
+      // requestOfflinePack retries at the legacy 20 cap if a rolled-back
+      // backend rejects the newer 36-question request.
+      const questions = await requestOfflinePack((payload) => api.offlinePack(payload), {
         ...config,
         count,
         ...(prefs.lowData ? { text_only: true } : {}),

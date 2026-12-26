@@ -455,6 +455,28 @@ export function effectiveDownloadCount(currentQuestionCount, prefs = {}) {
   return Math.min(cap, Math.max(1, requested))
 }
 
+/** Offline-pack ceiling of older backends (before the 36-question cap). */
+export const LEGACY_OFFLINE_PACK_MAX_COUNT = 20
+
+/**
+ * Request an offline pack, tolerating a rolled-back backend: if a
+ * server still capped at the legacy 20 rejects a larger request with
+ * 422, retry once at 20 so downloads keep working after a rollback
+ * (and older clients, which never ask for more than 20, are unaffected
+ * by the newer 36 cap in the other direction).
+ */
+export async function requestOfflinePack(fetchPack, payload) {
+  try {
+    return await fetchPack(payload)
+  } catch (error) {
+    const count = Number(payload?.count) || 0
+    if (error?.status === 422 && count > LEGACY_OFFLINE_PACK_MAX_COUNT) {
+      return fetchPack({ ...payload, count: LEGACY_OFFLINE_PACK_MAX_COUNT })
+    }
+    throw error
+  }
+}
+
 /* ---------------- Preferences & connection ---------------- */
 
 export function getOfflinePrefs() {
