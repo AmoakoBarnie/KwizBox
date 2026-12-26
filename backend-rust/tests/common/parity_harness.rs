@@ -1569,7 +1569,10 @@ pub async fn scenario_offline_pack(env: &Env) {
         )
         .await;
     assert_eq!(status, 200, "full offline pack failed: {body}");
-    assert!(ids_of(&body).contains(&9), "normal packs keep diagram questions");
+    assert!(
+        ids_of(&body).contains(&9),
+        "normal packs keep diagram questions"
+    );
 }
 
 // -- Fixtures -------------------------------------------------------------------

@@ -852,10 +852,11 @@ async fn offline_pack(
         // whose stem references an image before selection. The questions
         // table is the only store consulted here; pool membership and
         // ordering are unchanged for the remaining ids.
-        let image_ids: Vec<i64> =
-            sqlx::query_scalar("SELECT id FROM questions WHERE image_url IS NOT NULL AND image_url <> ''")
-                .fetch_all(&state.pool)
-                .await?;
+        let image_ids: Vec<i64> = sqlx::query_scalar(
+            "SELECT id FROM questions WHERE image_url IS NOT NULL AND image_url <> ''",
+        )
+        .fetch_all(&state.pool)
+        .await?;
         let with_images: HashSet<i64> = image_ids.into_iter().collect();
         pool.retain(|id| !with_images.contains(id));
     }
