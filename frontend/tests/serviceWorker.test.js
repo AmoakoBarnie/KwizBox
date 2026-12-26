@@ -140,6 +140,8 @@ test('offline deep links receive exact shell and its CSP, without changing query
   const response = await h.request('/quiz?offline=true&challenge=ABC123&topic=Fractions#answer', { mode: 'navigate' })
   assert.equal(await response.text(), files[0].source)
   assert.equal(response.headers.get('Content-Security-Policy'), "default-src 'self'")
+  const learning = await h.request('/learning?view=notebook', { mode: 'navigate' })
+  assert.equal(await learning.text(), files[0].source)
   assert.equal(h.fetched.length, files.length)
   assert.deepEqual([...h.stores.get(cacheName).keys()].sort(), files.map((file) => href(file.url)).sort())
 })
@@ -147,7 +149,7 @@ test('offline deep links receive exact shell and its CSP, without changing query
 test('auth/admin/API/media/WS/mutations, credentials and unknown paths always bypass the worker', async () => {
   const h = harness()
   await h.lifetime('install')
-  for (const path of ['/api', '/api/auth/me', '/auth/me', '/quiz/check', '/quiz/submit', '/quiz/challenge/ABC123/questions', '/admin', '/admin/me', '/curriculum/topics', '/media/questions/q.svg', '/ws/duel/ABC123', '/health', '/ready', '/sw.js', '/unknown', '/assets/missing.js', '/%61dmin', '/assets/app-abc.js?auth=private', 'https://other.test/']) {
+  for (const path of ['/api', '/api/auth/me', '/auth/me', '/quiz/check', '/quiz/submit', '/quiz/learning?class_level=S1', '/api/quiz/learning', '/quiz/challenge/ABC123/questions', '/admin', '/admin/me', '/curriculum/topics', '/media/questions/q.svg', '/ws/duel/ABC123', '/health', '/ready', '/sw.js', '/unknown', '/assets/missing.js', '/%61dmin', '/assets/app-abc.js?auth=private', 'https://other.test/']) {
     assert.equal(await h.request(path, { mode: 'navigate' }), null, path)
     assert.equal(await h.request(path), null, path)
   }

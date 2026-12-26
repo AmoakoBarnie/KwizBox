@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## 2026-12-26 | My Learning
+
+- Open **My Learning** from Home, Play or Profile. Try a short daily plan, revisit a difficult topic or follow your subject journey.
+- Return to saved mistakes after a reload. Use optional AI Tutor hints on reviewed material without changing your mark.
+- See class-specific strengths, activity and changes in accuracy over two seven-day periods.
+
 ## 2026-12-26 | Free Play
 
 - Restored the results screen and limited **Revise mistakes** to the current Free Play session. Revision shows its own accuracy and leaves the quiz score unchanged.

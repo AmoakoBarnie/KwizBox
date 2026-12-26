@@ -29,6 +29,7 @@
 //! - `/quiz/progress` returns the same payload as the Python
 //!   `progress.build_progress`, including the XP level and weekly league.
 
+mod learning;
 mod practice;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -1384,6 +1385,7 @@ pub fn router() -> Router<AppState> {
         .route("/check", post(check))
         .route("/submit", post(submit))
         .route("/progress", get(progress))
+        .route("/learning", get(learning::get_learning))
 }
 
 // ---------------------------------------------------------------------------

@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-26 | My Learning
+
+The [learning area](docs/APP_DOCUMENTATION.md#my-learning) adds seven features to the Rust and web client on top of Perfect Run. Local checks cover the [private API](docs/02-architecture/API_DOCUMENTATION.md#personal-learning) and a reviewed-mode browser session. GitHub checks, production rollout and Android release are separate steps.
+
 ## 2026-12-26 | Perfect Run and revision on the feature branch
 
 Free Play now offers a 12/12 goal, a fresh attempt with the same filters and a separate revision score. The results screen works again and hides revision after reload. See the [player guide](docs/APP_DOCUMENTATION.md#perfect-run-and-revision) and [local results](docs/05-testing/TEST_RESULTS.md). Production rollout remains separate.

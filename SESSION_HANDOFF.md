@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-26 | My Learning
+
+See [verification](docs/05-testing/TEST_RESULTS.md) and [ADR 013](docs/07-project-history/decisions/ADR-013-my-learning.md). Use the Rust service with reviewed questions for tutor checks. The synthetic parity bank leaves hints disabled. Before release, verify the pull request checks and test the combined Rust and web build on a phone. No schema change or content installation is required by the feature.
+
 ## 2026-12-26 | Free Play results
 
 The fixes on `arena/f283ad79-kwizbox` build on `801bbe6`. The browser audit covers missed answers, revision accuracy, reload, retry and a five-question round. The Rust browser test checks a full 12/12 after a lost submission response. Run the two Vite suites in sequence as both use port 5173. Check the branch CI result before merging. No database, API or deployment changes are required to test this feature.

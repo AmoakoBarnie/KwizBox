@@ -97,6 +97,8 @@ export default function Quiz() {
   const liveCorrect = review.reduce((n, f) => n + (f.is_correct ? 1 : 0), 0)
   const liveScore = review.reduce((n, f) => n + (f.points || 0), 0)
 
+  const shortPractice = !offline && !roomCode && !challenge && params.get('practice') === 'short'
+    && params.get('daily') !== 'true' && params.get('perfect_run') !== 'true'
   const cfg = offline
     ? {
         class_level: offlinePack?.config?.class_level || 'B4',
@@ -111,7 +113,7 @@ export default function Quiz() {
         subject: challenge ? challenge.subject : (params.get('subject') || 'Mathematics'),
         topic: params.get('topic') || undefined,
         sub_topic: params.get('sub_topic') || undefined,
-        count: challenge ? (challenge.questions?.length || 12) : 12,
+        count: challenge ? (challenge.questions?.length || 12) : shortPractice ? 5 : 12,
         daily: params.get('daily') === 'true',
       }
 

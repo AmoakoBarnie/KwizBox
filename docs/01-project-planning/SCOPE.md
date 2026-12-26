@@ -14,6 +14,10 @@ in this list. M2, the Fly.io deployment, is done (2026-11-14).
 3. Release hardening completion: finish REMEDIATION_PLAN/HARDENING_LOG items (P0/P1/P2), CORS finalization for the deployed frontend origin.
 4. Maintenance of the existing feature set: auth, quiz, challenges, leaderboards, admin, content tooling.
 
+## 2026-12-26 | Personal learning
+
+REQ-QUIZ-012 covers a learner’s own journey, daily plan, revision recommendations, mistake notebook, mastery map, weekly report and guided tutor. The feature uses the existing Rust service, graded attempts and reviewed catalogue.
+
 ## 2026-12-25 | Learning through questions
 
 Within the chosen filters, Free Play can select related new examples and spaced reviews. Free Play and Offline Practice can revisit a checked answer for practice. Competition questions and official scoring stay fixed. See REQ-QUIZ-011.
@@ -29,7 +33,7 @@ Within the chosen filters, Free Play can select related new examples and spaced 
 - Offline quiz packs beyond the PWA shell (low-connectivity areas).
 - Push notifications (daily reminders, streak alerts).
 - Multi-language (Twi, Ga, Ewe).
-- Analytics dashboards (popular topics, weak areas, engagement).
+- Cross-learner analytics dashboards (popular topics, weak areas, engagement).
 - Automatic level changes beyond the learner’s chosen filters.
 - Monetization and payments.
 

@@ -1,0 +1,92 @@
+import { useEffect, useRef, useState } from 'react'
+import { api, mediaUrl } from '../api.js'
+import { tutorHints, tutorReflection } from '../learningTutor.js'
+
+// Both sources are unscored. A notebook item was graded in an earlier quiz.
+// A guided example uses the existing practice-only pack without saving a pack.
+export default function StudyQuestion({ study, classLevel, reviewed, close, practise }) {
+  const dialog = useRef(null)
+  const [item, setItem] = useState(study.mistake)
+  const [attempt, setAttempt] = useState(0)
+  const [error, setError] = useState(false)
+  const [choice, setChoice] = useState(null)
+  const [step, setStep] = useState(0)
+
+  useEffect(() => {
+    const node = dialog.current
+    node.showModal()
+    return () => node.close()
+  }, [])
+
+  useEffect(() => {
+    if (study.mistake || !reviewed) return
+    const controller = new AbortController()
+    const { subject, topic } = study.row
+    setError(false)
+    api.offlinePack({ class_level: classLevel, subject, topic, count: 1, daily: false },
+      undefined, controller.signal).then(([question]) => {
+      if (controller.signal.aborted) return
+      if (!question || question.class_level !== classLevel || question.subject !== subject ||
+        question.topic !== topic || !question.options?.[question.answer_index]) throw new Error()
+      setItem({ question, correct_index: question.answer_index, explanation: question.explanation })
+    }).catch(() => {
+      if (!controller.signal.aborted) setError(true)
+    })
+    return () => controller.abort()
+  }, [study, classLevel, reviewed, attempt])
+
+  useEffect(() => {
+    if (step || choice !== null) dialog.current.scrollTop = dialog.current.scrollHeight
+  }, [step, choice])
+
+  const q = item?.question
+  const hints = q && reviewed ? tutorHints(q) : []
+  const answered = choice !== null
+  return (
+    <dialog className="learn-dialog" ref={dialog} onCancel={close} aria-labelledby="study-title">
+      <div className="learn-line">
+        <h2 id="study-title">{study.mistake ? 'Try it again' : 'AI Tutor'}</h2>
+        <button className="learn-text" onClick={close}>Close</button>
+      </div>
+      <p className="learn-note">Practice only · Your marks stay the same.</p>
+      {error ? <div role="alert">
+        <p>Could not load an example. Check your connection or choose another topic.</p>
+        <button className="learn-text" onClick={() => setAttempt(n => n + 1)}>Try again</button>
+      </div> : !q ? <p role="status">Finding a reviewed example…</p> : (
+        <>
+          <p className="learn-label">{q.subject} · {q.topic}</p>
+          {q.image_url && <img className="q-image" src={mediaUrl(q.image_url)} alt="Question diagram" />}
+          <h3>{q.question}</h3>
+          <div className="learn-choices">
+            {q.options.map((option, index) => (
+              <button key={index} disabled={answered} onClick={() => setChoice(index)}
+                data-answer={!answered ? '' : index === item.correct_index ? 'right' : index === choice ? 'wrong' : ''}>
+                <b>{String.fromCharCode(65 + index)}</b>
+                <span>{option}{answered && (index === item.correct_index ? ' ✓' : index === choice ? ' ✕' : '')}</span>
+              </button>
+            ))}
+          </div>
+          {reviewed && !answered && <>
+            <div aria-live="polite">
+              {hints.slice(0, step).map((hint, index) => <p className="learn-clue" key={hint}><b>Hint {index + 1}</b> {hint}</p>)}
+            </div>
+            {step < hints.length && (
+              <button className="learn-text" onClick={() => setStep(s => s + 1)}>
+                {step ? 'One more hint' : 'Ask AI Tutor for a hint'}
+              </button>
+            )}
+          </>}
+          {answered && <>
+            <div role="status" className="learn-clue">
+              <strong>{choice === item.correct_index ? 'You got it!' : 'Correct answer · ' + q.options[item.correct_index]}</strong>
+              {item.explanation && <p>{item.explanation}</p>}
+              {study.mistake && <p>In your quiz you chose <b>{q.options[item.selected_index]}</b>.</p>}
+              {reviewed && <p>{tutorReflection(q)}</p>}
+            </div>
+            <button className="btn primary" onClick={() => practise(q)}>Practise this topic in Free Play</button>
+          </>}
+        </>
+      )}
+    </dialog>
+  )
+}

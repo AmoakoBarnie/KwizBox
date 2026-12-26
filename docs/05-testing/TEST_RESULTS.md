@@ -1,5 +1,15 @@
 # TEST_RESULTS.md
 
+## 2026-12-26 | My Learning
+
+Checked the application tree in `3e0df1b`, including Perfect Run from `400995f`. All database checks used disposable SQLite files.
+
+- In `backend-rust/`, `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked --bins` passed. `cargo test --locked --all-targets --no-fail-fast` passed 197 with one ignored. `cargo test --locked --lib simulate_daily_rotation -- --ignored` passed the remaining test.
+- In `frontend/`, `npm run build` passed with the chunk size warning. `node --test tests/*.test.js` passed 101/101. Tutor tests checked hint structure and independence from answer keys on all 2,826 reviewed questions and sampled retrieval behaviour. This does not assess the teaching quality of every hint.
+- With Chromium 158 selected through `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, `node tests/e2e-learning.mjs` passed with the reviewed catalogue. It exercises an SHS 1 guest, a short graded round, reload, notebook retry, hints, unchanged marks, plan credit, revision, report, map, journey, class switching, 320 and 1366 pixel widths and offline identity clearing.
+- `node tests/run-gameplay-browser.mjs` passed 12 audit and 10 UI cases. `node tests/auth-offline.mjs` passed 7/7, `node tests/e2e-rust-gameplay.mjs` passed 6/6 and `node tests/e2e-offline-start.mjs` passed 9/9. The system Chromium launcher was missing its binary, so the checks used a separate local Chromium executable.
+- Production, Android hardware and large account histories were outside these local checks.
+
 ## 2026-12-26 | Local Perfect Run and revision checks
 
 - In `frontend/`, `npm run build` passed with the existing chunk size warning. `node --test tests/*.test.js` passed 90/90.

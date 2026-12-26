@@ -466,3 +466,7 @@ Build the frontend before running the Node suite. The production worker check re
 ## 2026-12-26 | Revision after reload
 
 React Router history state can survive a full reload. The presence of a result in navigation state alone does not prove this document submitted it. Check the recorded `performance.timeOrigin` before offering revision, and exercise a real page reload in browser tests.
+
+## 2026-12-26 | My Learning
+
+A Daily label can differ from a Free Play label for the same reviewed ID. The learning view moves only marks with matching question content into the current practice topic. Existing Profile totals keep their original labels. Use session completion time with microseconds to order two tabs finishing in one second. Use the actual session total to weight weekly accuracy.
