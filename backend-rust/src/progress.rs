@@ -105,13 +105,25 @@ async fn build_progress_for(
     let total_questions = user.total_questions.unwrap_or(0);
     let total_correct = user.total_correct.unwrap_or(0);
 
-    // Stage 1 wallet: only when rewards are enabled, and never for guest
-    // accounts (guests cannot earn coins in the first wallet stage).
+    // Stage 1 wallet + Stage 2 missions: only when rewards are enabled,
+    // and never for guest accounts (guests cannot earn coins).
     let rewards = if rewards_enabled && !user.is_guest {
         let mut connection = pool.acquire().await?;
-        Some(crate::rewards::wallet_json(
+        let mut wallet = crate::rewards::wallet_json(
             crate::rewards::wallet_summary(&mut connection, user.id).await?,
-        ))
+        );
+        let missions = crate::missions::ensure_missions(
+            &mut connection,
+            user.id,
+            user.class_level.as_deref(),
+            crate::rewards::now_unix(),
+        )
+        .await?;
+        wallet["missions"] = json!(missions
+            .iter()
+            .map(|mission| mission.to_json())
+            .collect::<Vec<_>>());
+        Some(wallet)
     } else {
         None
     };

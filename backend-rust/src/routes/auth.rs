@@ -798,6 +798,22 @@ async fn delete_account(
             .bind(user.id)
             .execute(&mut *tx)
             .await?;
+        sqlx::query("DELETE FROM user_missions WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM mission_question_progress WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_question_missed WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_active_days WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
         sqlx::query("DELETE FROM quiz_attempts WHERE user_id = ?1")
             .bind(user.id)
             .execute(&mut *tx)

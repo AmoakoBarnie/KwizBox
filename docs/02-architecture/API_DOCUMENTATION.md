@@ -147,7 +147,16 @@ it without crediting twice. Coins never affect XP, score or leaderboards.
 `GET /quiz/progress` (and the `progress` field of `/auth/me`) includes the
 same wallet block under `rewards` while the flag is on; `GET /rewards/wallet`
 returns the balance, today's first-correct progress and the 20 most recent
-ledger entries, and answers 404 while the flag is off. Anonymous practice returns `session_id: 0`
+ledger entries, and answers 404 while the flag is off. The submit `rewards`
+block also carries Stage 2 mission earnings — `mission_coins`,
+`total_coins_earned` and `completed_mission_ids` — when a verified submission
+completes a daily (5 coins) or weekly (20 coins) mission; the progress
+`rewards` block includes the current `missions` list, and
+`GET /rewards/missions` returns the same list (404 while the flag is off).
+Missions are generated lazily from the learner's class pool, missed questions
+and weakest evidenced subject, and progress only on distinct questions in
+verified submissions, so repeats and ungraded in-round retries cannot farm
+them. Anonymous practice returns `session_id: 0`
 and zero account totals. Its result and once-only question usage are stored,
 but no user, quiz session or account credit is created.
 
@@ -189,6 +198,7 @@ scheduling and the retry guarantee after any future purge are unspecified.
 | `POST /quiz/submit` | Finalize the bound normal attempt | Optional user, matching the issued owner |
 | `GET /quiz/progress` | Subject/topic progress and mastery | User |
 | `GET /rewards/wallet` | KwizCoin balance, today's first-correct progress and recent ledger entries; 404 while rewards are disabled | User |
+| `GET /rewards/missions` | Current daily/weekly missions with progress and rewards; generated lazily; 404 while rewards are disabled | User |
 | `GET /quiz/leaderboard` | Public individual lifetime or period leaderboard | None |
 | `GET /quiz/leaderboard/schools` | Public school ranking for the current month | None |
 | `GET /quiz/challenge/subjects` | Read class-specific named subjects with 12 or more active learner questions | None |

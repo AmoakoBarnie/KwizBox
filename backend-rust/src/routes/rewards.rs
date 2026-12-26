@@ -1,9 +1,11 @@
-//! KwizCoins wallet: `GET /rewards/wallet`.
+//! KwizCoins wallet and missions: `GET /rewards/wallet`,
+//! `GET /rewards/missions`.
 //!
-//! The wallet is ledger-backed (see `crate::rewards`); this route only
-//! reads it. While `KWIZBOX_REWARDS_ENABLED` is off the route answers 404
-//! so a disabled deployment exposes no rewards surface at all. Coins can
-//! never be spent, transferred or bought here.
+//! The wallet is ledger-backed (see `crate::rewards`) and missions are
+//! generated lazily from server evidence (see `crate::missions`); these
+//! routes only read. While `KWIZBOX_REWARDS_ENABLED` is off the routes
+//! answer 404 so a disabled deployment exposes no rewards surface at all.
+//! Coins can never be spent here.
 
 use axum::{extract::State, routing::get, Json as JsonExt, Router};
 use serde_json::{json, Value};
@@ -21,7 +23,9 @@ struct RecentTransaction {
 }
 
 pub fn router() -> Router<AppState> {
-    Router::new().route("/rewards/wallet", get(wallet))
+    Router::new()
+        .route("/rewards/wallet", get(wallet))
+        .route("/rewards/missions", get(missions))
 }
 
 async fn wallet(
@@ -57,4 +61,35 @@ async fn wallet(
         },)
         .collect::<Vec<_>>());
     Ok(JsonExt(body))
+}
+
+/// Current daily/weekly missions, generated lazily for the learner.
+async fn missions(
+    State(state): State<AppState>,
+    auth: crate::auth::AuthUser,
+) -> Result<JsonExt<Value>, AppError> {
+    if !state.config.rewards_enabled {
+        return Err(AppError::NotFoundDetail(
+            "Rewards are not available".to_string(),
+        ));
+    }
+    let mut connection = state.pool.acquire().await?;
+    let class_level = sqlx::query_scalar::<_, Option<String>>(
+        "SELECT class_level FROM users WHERE id = ?1",
+    )
+    .bind(auth.user.id)
+    .fetch_optional(&mut *connection)
+    .await?
+    .flatten();
+    let missions = crate::missions::ensure_missions(
+        &mut connection,
+        auth.user.id,
+        class_level.as_deref(),
+        crate::timeutil::now_unix(),
+    )
+    .await?;
+    Ok(JsonExt(json!({
+        "missions": missions.iter().map(|m| m.to_json()).collect::<Vec<_>>(),
+        "rules_version": crate::rewards::REWARD_RULES_VERSION,
+    })))
 }

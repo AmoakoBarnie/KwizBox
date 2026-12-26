@@ -193,7 +193,8 @@ def wait_for_health(api, container):
 def verify_migration(path, original):
     migrated = snapshot(path)
     require(set(migrated) == set(original) | {"quiz_attempts", "challenge_question_versions",
-            "reward_transactions", "user_question_correct"},
+            "reward_transactions", "user_question_correct", "user_missions",
+            "user_question_missed", "mission_question_progress", "user_active_days"},
             "Legacy startup must add only the gameplay/reward tables, without a synthetic SQLx baseline")
     require(all(migrated[table] == rows for table, rows in original.items()),
             "Additive startup migration changed existing fixture rows")
@@ -201,6 +202,10 @@ def verify_migration(path, original):
     require(migrated["challenge_question_versions"] == [], "An unversioned legacy code must not be marked reviewed")
     require(migrated["reward_transactions"] == [], "Startup must not create reward transactions")
     require(migrated["user_question_correct"] == [], "Startup must not create distinct-correct rows")
+    require(migrated["user_missions"] == [], "Startup must not create missions")
+    require(migrated["user_question_missed"] == [], "Startup must not create missed-question rows")
+    require(migrated["mission_question_progress"] == [], "Startup must not create mission progress")
+    require(migrated["user_active_days"] == [], "Startup must not create active-day rows")
     with read_database(path) as database:
         indexes = {row[1] for row in database.execute("PRAGMA index_list(quiz_attempts)")}
         require({"ix_quiz_attempts_user_id", "ix_quiz_attempts_expires_at"} <= indexes,
@@ -516,7 +521,8 @@ def verify_empty_volume(image, directory, legacy_tables):
         database = directory / "trivia.db"
         rows = snapshot(database)
         application_tables = set(legacy_tables) | {"quiz_attempts", "challenge_question_versions",
-            "reward_transactions", "user_question_correct"}
+            "reward_transactions", "user_question_correct", "user_missions",
+            "user_question_missed", "mission_question_progress", "user_active_days"}
         require(set(rows) == application_tables | {"_sqlx_migrations"},
                 "Fresh image startup did not install the current complete schema")
         require(all(not rows[table] for table in application_tables),
@@ -527,7 +533,7 @@ def verify_empty_volume(image, directory, legacy_tables):
             require(connection.execute("PRAGMA foreign_key_check").fetchall() == [],
                     "Fresh schema contains invalid foreign keys")
             require(connection.execute("SELECT version,success FROM _sqlx_migrations ORDER BY version")
-                    .fetchall() == [(1, 1), (2, 1), (3, 1), (4, 1)], "Fresh migrations are incomplete")
+                    .fetchall() == [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1)], "Fresh migrations are incomplete")
         _, ready = api.json("/ready")
         require(ready == {"status": "ready", "service": "KwizBox"},
                 "Empty schema is not ready")

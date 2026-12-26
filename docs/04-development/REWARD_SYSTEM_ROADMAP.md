@@ -1,6 +1,6 @@
 # Learner reward system roadmap
 
-Status: **Stage 1 wallet implemented; rewards remain disabled by default.**
+Status: **Stage 2 missions implemented; rewards remain disabled by default.**
 
 This upgrade adds KwizCoins, missions, trophies, subject ranks, personal
 records, cosmetic themes and gentle comeback recognition in stages. It must
@@ -108,6 +108,40 @@ with a unique ledger event (`5` daily / `20` weekly).
 
 Done when missions are attainable in small pools and cannot be farmed by
 repeating the same quiz or counting ungraded in-round retries.
+
+Implemented in Stage 2:
+
+- Migration `0005_missions.sql` adds `user_missions` (one row per learner,
+  UTC day/week period, mission kind and optional subject; unique index makes
+  lazy generation idempotent), `user_question_missed` (verified wrong
+  answers with `resolved_at`), `mission_question_progress` (per-mission
+  distinct-question dedupe) and `user_active_days`. Existing databases
+  receive all four add-only via `schema.rs`.
+- `crate::missions::ensure_missions` lazily generates, for the learner's
+  class pool: daily `distinct_answered` (target 8, clamped to the active
+  pool), daily `revise_missed` (3, clamped to unresolved missed questions;
+  only generated with missed evidence), daily `subject_correct` (5 correct
+  in the weakest subject with at least 10 answered), weekly
+  `distinct_answered` (30, clamped to the pool) and weekly `active_days`
+  (3). Titles/descriptions are rendered server-side.
+- `crate::missions::record_submit` runs inside the same submit transaction
+  as the wallet award (registered users, Free Play/Daily only): it records
+  missed/resolved questions, records the active day, and advances each
+  active mission by distinct questions only (`mission_question_progress`),
+  so repeating a quiz cannot farm progress and ungraded in-round retries —
+  which never reach a submit — cannot count. Completion pays out once via
+  the ledger (`mission_complete:{mission_id}`, 5 daily / 20 weekly).
+- The submit `rewards` block gains `mission_coins`, `total_coins_earned`
+  and `completed_mission_ids`; progress/`/auth/me` include the current
+  `missions` list, and `GET /rewards/missions` returns it (404 while
+  disabled). Summary shows mission earnings; Profile renders a missions
+  section with progress bars. The client never derives progress itself.
+- Account deletion and stale-guest cleanup delete mission rows explicitly.
+- Covered by `backend-rust/tests/missions.rs`: lazy generation with
+  pool-clamped targets, once-per-period payout, repeat-quiz no-farm,
+  verified revision (wrong/repeat-correct passes cannot progress or
+  re-pay), weakest-subject mission, small-pool attainability, and the
+  disabled flag staying fully inert.
 
 ## Stage 3 — Trophies, subject ranks and personal records
 

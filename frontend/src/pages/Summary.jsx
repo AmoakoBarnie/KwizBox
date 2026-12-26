@@ -12,7 +12,7 @@ import { levelUp } from '../sound.js'
 import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
-import { coinsLabel, earnedCoins, walletBalance } from '../rewards.js'
+import { coinsLabel, earnedCoins, missionCoins, totalEarnedCoins, walletBalance } from '../rewards.js'
 import { useState, useEffect } from 'react'
 
 const fadeUp = {
@@ -301,6 +301,8 @@ function renderSummary({
   // KwizCoins are server-awarded on submit; offline results never carry a
   // rewards block and must never imply coins were earned.
   const coinsEarned = offline ? 0 : earnedCoins(result.rewards)
+  const missionEarned = offline ? 0 : missionCoins(result.rewards)
+  const totalCoinsEarned = offline ? 0 : totalEarnedCoins(result.rewards)
   const coinBalance = walletBalance(result.rewards)
 
   const { total, correct, accuracy, score, streak, feedback } = result
@@ -470,10 +472,18 @@ function renderSummary({
             )}
           </motion.p>
 
-          {coinsEarned > 0 && (
+          {totalCoinsEarned > 0 && (
             <p className="reward-coins" role="status">
-              🪙 +{coinsLabel(coinsEarned)} earned
+              🪙 +{coinsLabel(totalCoinsEarned)} earned
+              {coinsEarned > 0 && missionEarned > 0
+                ? ` (${coinsLabel(coinsEarned)} + mission ${coinsLabel(missionEarned)})`
+                : ''}
               {coinBalance != null ? ` · Balance: ${coinsLabel(coinBalance)}` : ''}
+            </p>
+          )}
+          {missionEarned > 0 && (
+            <p className="reward-mission" role="status">
+              🎯 Mission complete! +{coinsLabel(missionEarned)}
             </p>
           )}
 

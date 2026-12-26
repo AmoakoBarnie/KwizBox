@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **17 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions` and `user_question_correct`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **21 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress` and `user_active_days`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -210,6 +210,22 @@ Added by migration `0004`. The append-only KwizCoin ledger; a user's balance is 
 
 Added by migration `0004`. One row per distinct question a user has answered correctly at least once on a server-verified pack, with the question's subject, first/last correct timestamps (Unix) and `times_correct`. This is the distinct-correct evidence later subject ranks and personal records build on; it is tracked whether or not the answer earned coins (daily cap or same-day repeat).
 
+### user_missions
+
+Added by migration `0005`. One row per learner, period (`daily`/`weekly` with a UTC `period_key` date — the Monday for weeks), and mission kind; a unique index over `(user_id, period_kind, period_key, mission_kind, IFNULL(subject, ''))` makes lazy generation idempotent and completion once-per-period. `mission_kind` is one of `distinct_answered`, `revise_missed`, `subject_correct` or `active_days`; `subject` is set only for subject missions. Targets are clamped to what the learner's active class pool and evidence can supply. Completion flips `status` to `completed` and pays through the ledger with event key `mission_complete:{mission_id}` (5 coins daily, 20 weekly), inside the quiz-submit transaction.
+
+### user_question_missed
+
+Added by migration `0005`. One row per distinct question answered incorrectly on a verified submission, with first/last missed timestamps (Unix), `times_missed` and `resolved_at` (set when the same question is later answered correctly in a verified submission). Unresolved rows size and gate the `revise_missed` mission; ungraded in-round retries never write here.
+
+### mission_question_progress
+
+Added by migration `0005`. Primary key `(user_id, mission_id, question_id)` with `counted_at`. Records every distinct question counted toward a mission, so repeating a quiz cannot farm progress; only the first verified submission containing a question advances a given mission.
+
+### user_active_days
+
+Added by migration `0005`. Primary key `(user_id, day_key)`, recording UTC days with a completed verified submission; backs the weekly `active_days` mission.
+
 ### challenge_sessions
 
 One row per player/challenge, enforced by a unique `(challenge_code, player_id)`
@@ -237,8 +253,8 @@ quiz/membership/challenge status changes together.
 
 For a fresh database, `ensure_schema` runs the SQLx migrations and verifies all
 required tables. For an existing database, it first verifies the 13 legacy
-tables/critical columns, then applies the additive `0002` and `0003` SQL in one
-transaction and verifies the required columns of both tables before serving requests.
+tables/critical columns, then applies the additive `0002`–`0005` SQL in one
+transaction and verifies the required columns of the new tables before serving requests.
 Existing user, question, session and progress rows are not rewritten.
 
 The existing-database path neither replays `0001` nor invents SQLx baseline

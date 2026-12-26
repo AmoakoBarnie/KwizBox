@@ -2416,6 +2416,26 @@ async fn cleanup_guests_inner(
             .execute(&mut *tx)
             .await
             .map_err(|_| AuthError::Internal("Could not clean guest correct answers"))?;
+        sqlx::query("DELETE FROM user_missions WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest missions"))?;
+        sqlx::query("DELETE FROM mission_question_progress WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest mission progress"))?;
+        sqlx::query("DELETE FROM user_question_missed WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest missed questions"))?;
+        sqlx::query("DELETE FROM user_active_days WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest active days"))?;
         sqlx::query("DELETE FROM quiz_attempts WHERE user_id = ?1")
             .bind(user_id)
             .execute(&mut *tx)

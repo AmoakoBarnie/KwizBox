@@ -1106,9 +1106,10 @@ async fn submit(
             update_progress(&mut tx, &mut user, &body, &by_id, score).await?;
             mark_seen(&mut tx, user.id, &body.question_ids, &by_id).await?;
 
-            // Stage 1 wallet: award inside this transaction, after grading
-            // and progress, so the stored response and the ledger commit
-            // together. Guests and friend-challenge sessions never earn.
+            // Stage 1 wallet + Stage 2 missions: award inside this
+            // transaction, after grading and progress, so the stored
+            // response, ledger and mission progress commit together.
+            // Guests and friend-challenge sessions never earn.
             let rewards = if state.config.rewards_enabled && !user.is_guest {
                 let challenge_code: Option<String> = sqlx::query_scalar::<_, Option<String>>(
                     "SELECT challenge_code FROM quiz_sessions WHERE id = ?1",
@@ -1119,16 +1120,48 @@ async fn submit(
                 .flatten();
                 match challenge_code {
                     Some(_) => None,
-                    None => Some(
-                        crate::rewards::award_first_correct(
+                    None => {
+                        let award = crate::rewards::award_first_correct(
                             &mut tx,
                             user.id,
                             attempt_id,
                             &correct_questions,
                             now_unix(),
                         )
-                        .await?,
-                    ),
+                        .await?;
+                        let class_level = user.class_level.clone();
+                        let correct_ids: std::collections::HashSet<i64> =
+                            correct_questions.iter().map(|(id, _)| *id).collect();
+                        let graded_answers: Vec<(i64, String, bool)> = body
+                            .answers
+                            .iter()
+                            .filter_map(|answer| {
+                                let question = by_id.get(&answer.question_id)?;
+                                let is_correct = correct_ids.contains(&answer.question_id);
+                                Some((
+                                    answer.question_id,
+                                    question.subject.clone(),
+                                    is_correct,
+                                ))
+                            })
+                            .collect();
+                        let completed_missions = crate::missions::record_submit(
+                            &mut tx,
+                            user.id,
+                            class_level.as_deref(),
+                            attempt_id,
+                            &graded_answers,
+                            now_unix(),
+                        )
+                        .await?;
+                        Some(crate::rewards::merge_mission_earnings(
+                            &mut tx,
+                            user.id,
+                            award,
+                            &completed_missions,
+                        )
+                        .await?)
+                    }
                 }
             } else {
                 None
@@ -1166,7 +1199,7 @@ async fn submit(
         "lifetime_score": lifetime_score,
     });
     if let Some(rewards) = rewards {
-        response["rewards"] = crate::rewards::award_json(rewards);
+        response["rewards"] = crate::rewards::merged_award_json(&rewards);
     }
     let stored = sqlx::query(
         "UPDATE quiz_attempts SET request_json = ?1, response_json = ?2, completed_at = ?3 \

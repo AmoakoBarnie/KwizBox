@@ -263,7 +263,17 @@ async fn enabled_daily_cap_stops_at_ten_coins() {
             want,
             "round {round}: {body}"
         );
-        expected_balance += want;
+        // Stage 2: the second round reaches 8 distinct questions and
+        // completes the daily distinct-answered mission (+5 coins).
+        let want_mission = if round == 1 { 5 } else { 0 };
+        assert_eq!(
+            body["rewards"]["mission_coins"]
+                .as_i64()
+                .expect("mission_coins"),
+            want_mission,
+            "round {round}: {body}"
+        );
+        expected_balance += want + want_mission;
         assert_eq!(
             body["rewards"]["balance"].as_i64().expect("balance"),
             expected_balance
@@ -271,8 +281,9 @@ async fn enabled_daily_cap_stops_at_ten_coins() {
     }
 
     assert_eq!(answered.len(), 12);
-    assert_eq!(txn_count(&env).await, 10);
-    assert_eq!(txn_sum(&env).await, 10);
+    // 10 capped first-correct coins + 1 daily mission completion.
+    assert_eq!(txn_count(&env).await, 11);
+    assert_eq!(txn_sum(&env).await, 15);
     // Distinct-correct tracking is not capped: all twelve were answered right.
     let rows = correct_rows(&env).await;
     assert_eq!(rows.len(), 12);

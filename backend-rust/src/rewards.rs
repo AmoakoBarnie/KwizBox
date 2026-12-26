@@ -286,6 +286,50 @@ pub async fn award_first_correct(
     })
 }
 
+/// Runtime view of one awarding pass, after mission earnings are merged.
+/// Used by the submit response `rewards` block.
+#[derive(Clone, Debug, PartialEq)]
+pub struct MergedAward {
+    pub award: FirstCorrectAward,
+    pub mission_coins: i64,
+    pub completed_mission_ids: Vec<i64>,
+}
+
+/// Add mission coins paid by `record_submit` inside the same transaction
+/// to the already-computed first-correct award, refreshing the balance.
+pub async fn merge_mission_earnings(
+    connection: &mut SqliteConnection,
+    user_id: i64,
+    award: FirstCorrectAward,
+    completed_missions: &[crate::missions::MissionView],
+) -> Result<MergedAward, AppError> {
+    let mission_coins: i64 = completed_missions.iter().map(|m| m.reward_coins).sum();
+    let balance = wallet_balance(connection, user_id).await?;
+    Ok(MergedAward {
+        award: FirstCorrectAward {
+            balance,
+            ..award
+        },
+        mission_coins,
+        completed_mission_ids: completed_missions.iter().map(|m| m.id).collect(),
+    })
+}
+
+/// JSON submit `rewards` block combining first-correct coins and any
+/// mission completion coins from the same submission.
+pub fn merged_award_json(merged: &MergedAward) -> Value {
+    json!({
+        "coins_earned": merged.award.coins_earned,
+        "mission_coins": merged.mission_coins,
+        "total_coins_earned": merged.award.coins_earned + merged.mission_coins,
+        "completed_mission_ids": merged.completed_mission_ids,
+        "balance": merged.award.balance,
+        "first_correct_today": merged.award.first_correct_today,
+        "first_correct_daily_cap": FIRST_CORRECT_DAILY_CAP,
+        "rules_version": REWARD_RULES_VERSION,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

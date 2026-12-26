@@ -4,6 +4,10 @@ import {
   coinsLabel,
   earnedCoins,
   firstCorrectProgress,
+  missionCoins,
+  missionFraction,
+  sanitizeMissions,
+  totalEarnedCoins,
   walletBalance,
 } from '../src/rewards.js'
 
@@ -32,6 +36,49 @@ test('walletBalance returns null when the server sent no wallet', () => {
   assert.equal(walletBalance(null), null)
   assert.equal(walletBalance({ balance: 'rich' }), null)
   assert.equal(walletBalance({ balance: -4 }), 0)
+})
+
+test('missionCoins and totalEarnedCoins read the merged submit block', () => {
+  assert.equal(missionCoins({ mission_coins: 5 }), 5)
+  assert.equal(missionCoins({ coins_earned: 4 }), 0)
+  assert.equal(missionCoins(null), 0)
+  // Stage 2 merged block: server total wins.
+  assert.equal(totalEarnedCoins({ coins_earned: 4, mission_coins: 5, total_coins_earned: 9 }), 9)
+  // Stage 1-shaped payload without the merged fields still adds up.
+  assert.equal(totalEarnedCoins({ coins_earned: 4 }), 4)
+  assert.equal(totalEarnedCoins({ coins_earned: 4, mission_coins: 5 }), 9)
+  assert.equal(totalEarnedCoins(null), 0)
+})
+
+test('sanitizeMissions drops malformed rows and clamps progress', () => {
+  assert.deepEqual(sanitizeMissions(null), [])
+  assert.deepEqual(sanitizeMissions({}), [])
+  const missions = sanitizeMissions({
+    missions: [
+      {
+        id: 3, period_kind: 'daily', mission_kind: 'distinct_answered',
+        title: 'Answer 8 different questions', description: 'Every different question counts once per period.',
+        subject: null, target: 8, progress: 5, status: 'active', reward_coins: 5,
+      },
+      {
+        id: 4, period_kind: 'weekly', mission_kind: 'active_days',
+        title: 'Play on 3 different days', subject: null, target: 3, progress: 99,
+        status: 'completed', reward_coins: 20,
+      },
+      { nope: true },
+      null,
+      'junk',
+      { id: 9, period_kind: 'daily', mission_kind: 'x', target: 0, progress: 0 },
+    ],
+  })
+  assert.equal(missions.length, 2)
+  assert.equal(missions[0].progress, 5)
+  assert.equal(missions[0].status, 'active')
+  assert.equal(missions[1].progress, 3, 'progress clamps to target')
+  assert.equal(missions[1].period_kind, 'weekly')
+  assert.equal(missionFraction(missions[0]), 5 / 8)
+  assert.equal(missionFraction(missions[1]), 1)
+  assert.equal(missionFraction(null), 0)
 })
 
 test('firstCorrectProgress clamps today to the daily cap', () => {

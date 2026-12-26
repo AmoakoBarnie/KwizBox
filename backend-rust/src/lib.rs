@@ -13,6 +13,7 @@ pub mod error;
 pub mod maintenance;
 pub mod progress;
 pub mod rate_limit;
+pub mod missions;
 pub mod rewards;
 pub mod routes;
 pub mod schema;

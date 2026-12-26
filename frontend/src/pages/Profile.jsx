@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
-import { coinsLabel, firstCorrectProgress, walletBalance } from '../rewards.js'
+import { coinsLabel, firstCorrectProgress, missionFraction, sanitizeMissions, walletBalance } from '../rewards.js'
 import { levelUp } from '../sound.js'
 import Mascot from '../components/Mascot.jsx'
 
@@ -118,6 +118,10 @@ export default function Profile() {
   // or for guest accounts, which cannot earn in the first wallet stage).
   const wallet = walletBalance(p?.rewards)
   const firstCorrect = firstCorrectProgress(p?.rewards)
+  // Daily/weekly missions (server-generated, server-progressed).
+  const missions = sanitizeMissions(p?.rewards)
+  const dailyMissions = missions.filter((m) => m.period_kind === 'daily')
+  const weeklyMissions = missions.filter((m) => m.period_kind === 'weekly')
 
   // Streak-calendar cells: the last 56 days (8 weeks), keyed by UTC date to
   // match the backend's func.date(created_at) aggregation. Each cell is one
@@ -263,6 +267,43 @@ export default function Profile() {
               </span>
             </div>
           )}
+        </motion.div>
+      )}
+
+      {/* ---- Daily & weekly missions (Reward System Stage 2) ---- */}
+      {missions.length > 0 && (
+        <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}>
+          <div className="section-header">
+            <h3 className="section-title">🎯 Missions</h3>
+            <span className="section-hint">Finish missions to earn KwizCoins</span>
+          </div>
+          {[
+            { label: 'Today', items: dailyMissions },
+            { label: 'This week', items: weeklyMissions },
+          ].filter((g) => g.items.length > 0).map((group) => (
+            <div key={group.label} className="mission-group">
+              <span className="mission-group-label">{group.label}</span>
+              {group.items.map((m, i) => (
+                <div key={m.id ?? `${m.period_kind}-${m.mission_kind}-${i}`} className={`mission-row${m.status === 'completed' ? ' mission-done' : ''}`}>
+                  <div className="mission-info">
+                    <span className="mission-title">
+                      {m.status === 'completed' ? '✅ ' : ''}{m.title}
+                    </span>
+                    <span className="mission-desc">{m.description}</span>
+                  </div>
+                  <div className="mission-bar-wrap">
+                    <div className="mission-bar" role="progressbar"
+                      aria-valuenow={m.progress} aria-valuemin={0} aria-valuemax={m.target}
+                      aria-label={`${m.title}: ${m.progress} of ${m.target}`}>
+                      <div className="mission-bar-fill" style={{ width: `${Math.round(missionFraction(m) * 100)}%` }} />
+                    </div>
+                    <span className="mission-count">{m.progress}/{m.target}</span>
+                  </div>
+                  <span className="mission-reward">🪙 {m.reward_coins}</span>
+                </div>
+              ))}
+            </div>
+          ))}
         </motion.div>
       )}
 
