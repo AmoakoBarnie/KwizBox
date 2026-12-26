@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" width="400" height="210">
+<rect width="400" height="210" rx="16" fill="#f1f7fc"/>
+<g fill="none" stroke="#213b53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="128" y="17" width="9" height="46" rx="4" fill="#7397ac"/>
+<rect x="273" y="17" width="9" height="46" rx="4" fill="#7397ac"/>
+<path d="M137 40L142.7 59L154.0 21L165.3 59L176.7 21L188.0 59L199.3 21L210.7 59L222.0 21L233.3 59L244.7 21L256.0 59L267.3 21L273 40" fill="none" stroke="#1e7185" stroke-width="4"/>
+<rect x="158" y="82" width="9" height="46" rx="4" fill="#7397ac"/>
+<rect x="243" y="82" width="9" height="46" rx="4" fill="#7397ac"/>
+<path d="M167 105L170.2 124L176.5 86L182.8 124L189.2 86L195.5 124L201.8 86L208.2 124L214.5 86L220.8 124L227.2 86L233.5 124L239.8 86L243 105" fill="none" stroke="#1e7185" stroke-width="4"/>
+<rect x="95" y="147" width="9" height="46" rx="4" fill="#7397ac"/>
+<rect x="306" y="147" width="9" height="46" rx="4" fill="#7397ac"/>
+<path d="M104 170L112.4 189L129.2 151L146.1 189L162.9 151L179.8 189L196.6 151L213.4 189L230.2 151L247.1 189L263.9 151L280.8 189L297.6 151L306 170" fill="none" stroke="#1e7185" stroke-width="4"/>
+<path d="M97 105h52l-11-9m11 9-11 9M315 105h-53l11-9m-11 9 11 9M88 170H51l11-9m-11 9 11 9M322 170h48l-11-9m11 9-11 9" fill="none" stroke="#be492b" stroke-width="4"/>
+<circle cx="26" cy="40" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="26" y="46" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">A</text><circle cx="26" cy="105" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="26" y="111" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">B</text><circle cx="26" cy="170" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="26" y="176" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">C</text>
+</g></svg>

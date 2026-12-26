@@ -21,7 +21,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 18)
-        self.assertEqual(len(QUESTIONS), 2826)
+        self.assertEqual(len(QUESTIONS), 2886)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 73)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertEqual({key: count for key, count in pairs.items() if count < 12}, {})
@@ -220,7 +220,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         )
 
     def test_approved_authored_batches_and_daily_dates(self):
-        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review', '2026-12-22-b4-history-pe-reviewed', '2026-12-23-b7-b4-b8-languages-reviewed', '2026-12-23-five-pools-reviewed', '2026-12-20-b5-english-french-review', '2026-12-25-b6-english-reviewed')]
+        authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review', '2026-12-22-b4-history-pe-reviewed', '2026-12-23-b7-b4-b8-languages-reviewed', '2026-12-23-five-pools-reviewed', '2026-12-20-b5-english-french-review', '2026-12-25-b6-english-reviewed', '2026-12-26-free-play-60')]
         self.assertEqual(Counter(q["class_level"] for q in authored), {'B4': 5, 'B5': 5, 'B6': 5, 'B7': 5, 'B8': 5, 'B9': 5, 'S1': 7, 'S2': 5, 'S3': 6})
         self.assertEqual(Counter(q["authored_batch"] for q in authored), {'2026-12-17-nine-classes': 27, '2026-12-18-b7-reasoning': 2, '2026-12-18-b9-reasoning': 2, '2026-12-18-computing': 3, '2026-12-18-french': 1, '2026-12-18-maths-skills': 2, '2026-12-18-primary-maths': 3, '2026-12-18-shs1-depth': 3, '2026-12-18-shs1-french': 1, '2026-12-18-shs2-core': 2, '2026-12-18-shs3-core': 2})
         self.assertEqual({q["id"] for q in authored}, set(range(-1000047, -999999)))
@@ -442,7 +442,7 @@ class ReviewedReleaseTests(unittest.TestCase):
                 if k != "options":
                     self.assertEqual(q[k], v)
         self.db.execute("DELETE FROM questions WHERE id IN (" + ",".join(map(str,ids)) + ")")
-        self.assertEqual(self.db.execute("SELECT count(*) FROM learner_questions WHERE class_level='B6' AND subject='English'").fetchone()[0], 0)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM learner_questions WHERE class_level='B6' AND subject='English' AND question_type='mcq'").fetchone()[0], 0)
         self.db.execute("DROP TABLE questions")
         self.db.execute("""CREATE TABLE questions (
                 id INTEGER PRIMARY KEY, class_level TEXT NOT NULL, subject TEXT NOT NULL,

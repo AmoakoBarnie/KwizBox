@@ -2,6 +2,18 @@
 
 See the [router](../../backend-rust/src/app.rs) for mounts and the [web client](../../frontend/src/api.js) for request construction. Verify a deployed image separately.
 
+## Free Play question formats
+
+For online Free Play, send `practice_catalogue: true` and `mixed_formats: true` to `POST /quiz/pack`. Older callers, Daily, duels and offline packs keep the classic pool. The Rust service uses the same attempt lifetime, owner and order checks across formats.
+
+| Type | Pack | Response on check and submit |
+| --- | --- | --- |
+| `blank_choice` | One blank and four completions | Original zero-based `selected_index` |
+| `picture_id` | Diagram URL and four options | Original zero-based `selected_index` |
+| `fill_blank` | Single blank and empty `options` | `selected_index: -1` and `answer_text` |
+
+Typed responses accept 1–32 ASCII letters for a word or digits for Mathematics after trimming. Comparison ignores letter case or leading zeroes. Only the reviewed key earns credit. A typed check returns `review_options` after the response for local recall. The server grades again on submit. Stored submissions retain the matched review index or −1 for another answer. Equivalent answers share retry identity. The server does not save the raw input. See [ADR 014](../07-project-history/decisions/ADR-014-free-play-formats.md).
+
 ## Base URL and conventions
 
 - Local Rust backend default: `http://localhost:8001`. Vite commonly uses

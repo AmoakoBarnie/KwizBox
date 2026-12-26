@@ -94,7 +94,9 @@ function renderReviewItem({ f, n }) {
       <p className="rq-q">{f.question}</p>
       <p className="rq-a">
         Your answer:{' '}
-        <b>{f.selected_index >= 0
+        <b>{f.question_type === 'fill_blank'
+          ? (f.options[f.selected_index] ?? 'Different answer')
+          : f.selected_index >= 0
           ? `${String.fromCharCode(65 + f.selected_index)}. ${f.options[f.selected_index]}`
           : '— (no answer)'}
         </b>
@@ -102,7 +104,7 @@ function renderReviewItem({ f, n }) {
       {!f.is_correct && (
         <p className="rq-correct">
           Correct answer:{' '}
-          <b>{String.fromCharCode(65 + f.correct_index)}. {f.options[f.correct_index]}</b>
+          <b>{f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{f.options[f.correct_index]}</b>
         </p>
       )}
       {f.explanation && <ExplanationSteps explanation={f.explanation} />}

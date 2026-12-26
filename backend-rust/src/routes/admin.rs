@@ -95,7 +95,14 @@ const VALID_SUBJECTS: &[&str] = &[
     "Mixed",
 ];
 const VALID_DIFFICULTIES: &[&str] = &["Easy", "Medium", "Hard"];
-const VALID_QUESTION_TYPES: &[&str] = &["mcq", "true_false", "image_mcq"];
+const VALID_QUESTION_TYPES: &[&str] = &[
+    "mcq",
+    "true_false",
+    "image_mcq",
+    "fill_blank",
+    "blank_choice",
+    "picture_id",
+];
 const CODE_CHARS: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 // Pydantic pattern constraints on QuestionCreate (kept in sync with the
@@ -170,12 +177,13 @@ fn validate_create_question(body: &CreateQuestionRequest) -> Result<(), Response
         ));
     }
     let question_type = body.question_type.trim().to_string();
+    validate_blank(&question_type, &body.subject, &body.question, &body.options)
+        .map_err(|error| error.into_response())?;
     validate_question(
         &question_type,
         &body.options,
         body.answer_index,
         body.image_url.as_deref(),
-        true,
     )
     .map_err(|error| error.into_response())
 }
@@ -1099,12 +1107,41 @@ fn pad_options(question_type: &str, options: &[String]) -> [String; 4] {
     }
 }
 
+fn validate_blank(
+    kind: &str,
+    subject: &str,
+    stem: &str,
+    options: &[String],
+) -> Result<(), AuthError> {
+    if matches!(kind, "fill_blank" | "blank_choice") && stem.matches("___").count() != 1 {
+        return Err(AuthError::BadRequest("Use one ___ blank".into()));
+    }
+    if kind == "fill_blank" {
+        let mut seen = std::collections::HashSet::new();
+        for option in options {
+            let value = option.trim();
+            let valid = if subject == "Mathematics" {
+                value.bytes().all(|b| b.is_ascii_digit())
+                    && (value == "0" || !value.starts_with('0'))
+            } else {
+                value.bytes().all(|b| b.is_ascii_alphabetic())
+            };
+            if !valid || value.len() > 32 || !seen.insert(value.to_ascii_lowercase()) {
+                return Err(AuthError::BadRequest(
+                    "Use distinct whole numbers for Mathematics or single words for other blanks"
+                        .into(),
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
 fn validate_question(
     question_type: &str,
     options: &[String],
     answer_index: i64,
     image_url: Option<&str>,
-    require_image: bool,
 ) -> Result<(), AuthError> {
     if !VALID_QUESTION_TYPES.contains(&question_type) {
         return Err(AuthError::BadRequest(format!(
@@ -1140,13 +1177,14 @@ fn validate_question(
         if !(0..=3).contains(&answer_index) {
             return Err(AuthError::BadRequest("answer_index must be 0-3".into()));
         }
-        if question_type == "image_mcq"
-            && require_image
+        if matches!(question_type, "image_mcq" | "picture_id")
             && image_url
                 .map(|value| value.trim().is_empty())
                 .unwrap_or(true)
         {
-            return Err(AuthError::BadRequest("image_mcq requires image_url".into()));
+            return Err(AuthError::BadRequest(format!(
+                "{question_type} requires image_url"
+            )));
         }
     }
     Ok(())
@@ -1335,13 +1373,13 @@ async fn update_question(
         _ => current.image_url.clone(),
     };
     let new_type = new_type.trim().to_string();
-    validate_question(
+    validate_blank(
         &new_type,
+        body.subject.as_deref().unwrap_or(&current.subject),
+        body.question.as_deref().unwrap_or(&current.question),
         &new_options,
-        new_answer,
-        new_image.as_deref(),
-        new_type == "image_mcq",
     )?;
+    validate_question(&new_type, &new_options, new_answer, new_image.as_deref())?;
 
     let padded = pad_options(&new_type, &new_options);
     let mut assignments: Vec<String> = Vec::new();

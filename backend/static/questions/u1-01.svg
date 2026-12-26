@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" width="400" height="210">
+<rect width="400" height="210" rx="16" fill="#f1f7fc"/>
+<g fill="none" stroke="#213b53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="199" cy="105" rx="151" ry="88" stroke="#728cac" stroke-dasharray="6 6"/><ellipse cx="199" cy="105" rx="91" ry="59" stroke="#728cac" stroke-dasharray="6 6"/><circle cx="199" cy="105" r="37" fill="#ffc934"/>
+<path d="M240.0 105.0l10.0 0.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M234.5 125.5l8.7 5.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M219.5 140.5l5.0 8.7" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M199.0 146.0l0.0 10.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M178.5 140.5l-5.0 8.7" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M163.5 125.5l-8.7 5.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M158.0 105.0l-10.0 0.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M163.5 84.5l-8.7 -5.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M178.5 69.5l-5.0 -8.7" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M199.0 64.0l-0.0 -10.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M219.5 69.5l5.0 -8.7" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M234.5 84.5l8.7 -5.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<circle cx="350" cy="105" r="25" fill="#45b9ed"/>
+<path d="M330 91l15 2 6 8-5 12-13 2-7-9M367 89l-7 13 7 6 7-7" fill="#5cbe78" stroke="#213b53" stroke-width="1"/>
+<circle cx="108" cy="105" r="12" fill="#e88467"/>
+<circle cx="199" cy="105" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="199" y="111" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">P</text><circle cx="350" cy="58" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="350" y="64" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">Q</text><circle cx="80" cy="89" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="80" y="95" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">R</text>
+</g></svg>

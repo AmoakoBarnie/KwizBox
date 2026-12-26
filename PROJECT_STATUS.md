@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-26 | Free Play pilot
+
+The Upgrade 1 branch includes three new response formats and 60 reviewed items. The catalogue totals 2,886. Live availability requires a paired Rust and frontend release and a separate approved batch installation. See [review evidence](docs/05-testing/UPGRADE_1_REVIEW.json).
+
 ## 2026-12-26 | My Learning
 
 The [learning area](docs/APP_DOCUMENTATION.md#my-learning) adds seven features to the Rust and web client on top of Perfect Run. Local checks cover the [private API](docs/02-architecture/API_DOCUMENTATION.md#personal-learning) and a reviewed-mode browser session. GitHub checks, production rollout and Android release are separate steps.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" width="400" height="210">
+<rect width="400" height="210" rx="16" fill="#f1f7fc"/>
+<g fill="none" stroke="#213b53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="72" cy="43" r="19" fill="#ffc934"/>
+<path d="M95.0 43.0l10.0 0.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M91.9 54.5l8.7 5.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M83.5 62.9l5.0 8.7" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M72.0 66.0l0.0 10.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M60.5 62.9l-5.0 8.7" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M52.1 54.5l-8.7 5.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M49.0 43.0l-10.0 0.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M52.1 31.5l-8.7 -5.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M60.5 23.1l-5.0 -8.7" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M72.0 20.0l-0.0 -10.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M83.5 23.1l5.0 -8.7" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M91.9 31.5l8.7 -5.0" fill="none" stroke="#d7820b" stroke-width="4"/>
+<path d="M76 170h95M123 161v-26M43 133L66 73H169L192 133Z" fill="#2976a7" stroke="#213b53" stroke-width="3"/>
+<path d="M64 94H175M56 115H185M92 74L82 132M120 74V132M145 74L156 132" fill="none" stroke="white" stroke-width="2"/>
+<path d="M231 158l10-41 25-11 15-42 31-10 31 38-3 31 28 35Z" fill="#42516a" stroke="#213b53" stroke-width="3"/>
+<path d="M241 118l26 9 22-22-22 1m22-1 23-51m-23 51 44 8 10-21m-76 35 9 30m57-44-10 45" fill="none" stroke="#a1b2cb" stroke-width="3"/>
+<circle cx="117" cy="189" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="117" y="195" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">P</text><circle cx="295" cy="189" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="295" y="195" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">Q</text>
+</g></svg>

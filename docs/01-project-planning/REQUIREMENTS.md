@@ -82,6 +82,7 @@ through every step, including a turn. Respect reduced motion.
 
 | ID | Requirement | Status |
 |---|---|---|
+| REQ-CONT-U1 | Online Free Play supports typed and choice-based blanks and picture identification. Each of the 60 pilot items must match an indicator, two independent answer checks and a reviewed key. | Implemented on the Upgrade 1 branch |
 | REQ-CONT-001 | Multiple question types: mcq (4 options), true_false (2 options), image_mcq (with diagram) | Implemented (DB currently: 7,636 mcq + 74 image_mcq; true_false supported by code) |
 | REQ-CONT-002 | Every question carries a 1–4 sentence explanation | Implemented |
 | REQ-CONT-003 | Image questions served from `/media/questions/*.svg` (10 diagrams) | Implemented |

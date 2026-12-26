@@ -70,7 +70,7 @@ export const api = {
   ],
   pack: (data, token) => request('POST', '/quiz/pack', { ...data, practice_catalogue: !data.daily }, token),
   packWithAttempt: async (data, token, signal) => {
-    const response = await request('POST', '/quiz/pack', { ...data, practice_catalogue: !data.daily }, token, { signal, includeHeaders: true })
+    const response = await request('POST', '/quiz/pack', { ...data, practice_catalogue: !data.daily, ...(!data.daily && { mixed_formats: true }) }, token, { signal, includeHeaders: true })
     const attemptId = response.headers.get('X-Quiz-Attempt-Id')
     if (!attemptId || !Array.isArray(response.data) || !response.data.length) {
       throw new Error('Could not start this quiz. Reload the page and try again.')

@@ -470,3 +470,7 @@ React Router history state can survive a full reload. The presence of a result i
 ## 2026-12-26 | My Learning
 
 A Daily label can differ from a Free Play label for the same reviewed ID. The learning view moves only marks with matching question content into the current practice topic. Existing Profile totals keep their original labels. Use session completion time with microseconds to order two tabs finishing in one second. Use the actual session total to weight weekly accuracy.
+
+## 2026-12-26 | Typed responses
+
+An empty options array on an issued typed question is intentional. Use the post-check review options for recall. A wrong answer can have index −1, so the notebook must handle a miss with no corresponding option. Gate new formats before selection to preserve competitive pools.

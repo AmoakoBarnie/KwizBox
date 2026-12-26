@@ -73,7 +73,7 @@ def audit(rows):
             flags.append("missing_subject_or_topic")
         if row.get("difficulty") not in DIFFICULTIES:
             flags.append("invalid_difficulty")
-        if qtype not in {"mcq", "image_mcq", "true_false"}:
+        if qtype not in {"mcq", "image_mcq", "true_false", "fill_blank", "blank_choice", "picture_id"}:
             flags.append("unknown_question_type")
         if len(choices) != (2 if qtype == "true_false" else 4) or not all(choices):
             flags.append("missing_or_extra_choices")
@@ -81,7 +81,9 @@ def audit(rows):
             flags.append("duplicate_choice")
         if qtype == "true_false" and {choice.casefold() for choice in choices} != {"true", "false"}:
             flags.append("invalid_true_false_choices")
-        if qtype == "image_mcq":
+        if qtype in {"fill_blank", "blank_choice"} and stem.count("___") != 1:
+            flags.append("invalid_blank")
+        if qtype in {"image_mcq", "picture_id"}:
             url = row.get("image_url") or ""
             prefix = "/media/questions/"
             name = url.removeprefix(prefix)

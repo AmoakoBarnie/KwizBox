@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" width="400" height="210">
+<rect width="400" height="210" rx="16" fill="#f1f7fc"/>
+<g fill="none" stroke="#213b53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 156H380V206H20Z" fill="#efd6af" stroke="#cda776" stroke-width="3"/>
+<path d="M199 156v42m0-34-43 27m44-26 38 24m-56-13-25-4m61 4 25-6" fill="none" stroke="#824827" stroke-width="5"/>
+<path d="M199 50V157" fill="none" stroke="#317449" stroke-width="9"/>
+<path d="M199 106Q122 126 92 62Q172 47 199 106M199 134Q210 70 296 84Q269 153 199 134" fill="#50b37b" stroke="#28654a" stroke-width="3"/>
+<path d="M199 106L114 75M199 134L269 97" fill="none" stroke="#28654a" stroke-width="3"/>
+<circle cx="217" cy="38" r="13" fill="#f47f79"/>
+<circle cx="208" cy="54" r="13" fill="#f47f79"/>
+<circle cx="190" cy="54" r="13" fill="#f47f79"/>
+<circle cx="181" cy="38" r="13" fill="#f47f79"/>
+<circle cx="190" cy="22" r="13" fill="#f47f79"/>
+<circle cx="208" cy="22" r="13" fill="#f47f79"/>
+<circle cx="199" cy="38" r="12" fill="#ffd450"/>
+<path d="M249 34H296M124 92L70 111M209 78L298 61M234 190H305" fill="none" stroke="#213b53" stroke-width="3"/>
+<circle cx="314" cy="34" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="314" y="40" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">A</text><circle cx="52" cy="115" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="52" y="121" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">B</text><circle cx="316" cy="61" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="316" y="67" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">C</text><circle cx="323" cy="190" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="323" y="196" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">D</text>
+</g></svg>

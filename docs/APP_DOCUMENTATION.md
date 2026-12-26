@@ -8,6 +8,16 @@ Pick a subject and optionally narrow it to a topic. Choose a broad selection for
 
 A retry gives you another chance to recall the answer without changing your mark, streak or XP. Later rounds can draw on your completed answers to revisit difficult material. See [how questions are chosen](04-development/ADAPTIVE_PRACTICE.md).
 
+### Fill in the blanks and picture identification
+
+In Free Play, choose BS4, BS5 or BS6 and a subject. Once the batch is installed, questions appear alongside earlier material. A narrow selection can produce a shorter round.
+
+- In Mathematics, type the missing whole number in digits. Leave out commas and units.
+- In English, choose a completion or type one word. Capital letters and spaces around a typed answer do not affect your mark.
+- In Science, use the letters and lines in the diagram to identify a part or explain what you see.
+
+Press **Check answer** or Enter for a typed response. You can practise a miss again from the results screen or the Mistake Notebook without changing your score.
+
 ### Perfect Run and revision
 
 Turn on **Perfect Run goal** to aim for 12 correct answers. A miss lets you keep playing. A shorter round counts as practice, even if you get every answer right. Choose **Try Perfect Run Again** for a new quiz with the same class, subject, topic and subtopic. Some questions may repeat. Choose **Change selection** to try a broader topic.

@@ -4,6 +4,10 @@
 > rule for changing it. Reflects the owner's decisions on the release path
 > and what is out of scope.
 
+### Free Play pilot
+
+The BS4–BS6 pilot introduces typed blanks, choice-based blanks and picture identification in online Free Play. New rows require curriculum and answer review. Expansion into Daily, Live Duel and offline packs is separate work.
+
 ## In scope for the remaining release path (M3-M4)
 
 M1, the SQLite-to-Postgres migration, was rejected on 2026-11-11 and is not

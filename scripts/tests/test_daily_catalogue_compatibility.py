@@ -14,7 +14,10 @@ import unittest
 SRC = Path(__file__).resolve().parents[2] / "backend-rust" / "src"
 NEW_BATCHES = {"2026-12-23-five-pools-reviewed", "2026-12-23-b7-b4-b8-languages-reviewed", "2026-12-20-b5-english-french-review"}
 def load(p):
-    return json.loads(p.read_text())
+    rows = json.loads(p.read_text())
+    if p.name == "reviewed_questions.json":
+        return [q for q in rows if q["question_type"] not in {"fill_blank", "blank_choice", "picture_id"}]
+    return rows
 def fingerprint(obj):
     return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 def projections(rows, dates, day):

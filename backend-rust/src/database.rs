@@ -59,6 +59,14 @@ async fn connect_with_options(
                         .execute(&mut *conn)
                         .await?;
                 }
+                // New formats enter opted-in Free Play first. Existing competitive
+                // pools, offline packs and clients keep their original contracts.
+                sqlx::query(
+                    "CREATE TEMP VIEW classic_questions AS SELECT * FROM learner_questions
+                    WHERE COALESCE(question_type, 'mcq') NOT IN ('fill_blank','blank_choice','picture_id')",
+                )
+                .execute(&mut *conn)
+                .await?;
                 Ok(())
             })
         })
