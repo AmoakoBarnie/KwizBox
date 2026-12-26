@@ -242,17 +242,21 @@ async fn concurrent_duplicate_submits_credit_once() {
 
     // Credited exactly once: one completed session, one coin per question.
     assert_eq!(env.sessions_for(user_id).await.len(), 1);
-    let credits: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM reward_transactions WHERE user_id = ?1 AND kind = 'first_correct'")
-        .bind(user_id)
-        .fetch_one(&env.pool)
-        .await
-        .expect("credit count");
+    let credits: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM reward_transactions WHERE user_id = ?1 AND kind = 'first_correct'",
+    )
+    .bind(user_id)
+    .fetch_one(&env.pool)
+    .await
+    .expect("credit count");
     assert_eq!(credits, 3);
-    let coins: i64 = sqlx::query_scalar("SELECT COALESCE(SUM(amount), 0) FROM reward_transactions WHERE user_id = ?1")
-        .bind(user_id)
-        .fetch_one(&env.pool)
-        .await
-        .expect("coin total");
+    let coins: i64 = sqlx::query_scalar(
+        "SELECT COALESCE(SUM(amount), 0) FROM reward_transactions WHERE user_id = ?1",
+    )
+    .bind(user_id)
+    .fetch_one(&env.pool)
+    .await
+    .expect("coin total");
     assert_eq!(coins, 3);
 }
 
@@ -268,14 +272,10 @@ async fn utc_resets_roll_daily_and_weekly_missions() {
     let fri = thu + 86_400;
     let mon = thu + 4 * 86_400;
 
-    let on_thu = kwizbox_backend::missions::ensure_missions(
-        &mut connection,
-        user_id,
-        Some("B9"),
-        thu,
-    )
-    .await
-    .expect("ensure thursday missions");
+    let on_thu =
+        kwizbox_backend::missions::ensure_missions(&mut connection, user_id, Some("B9"), thu)
+            .await
+            .expect("ensure thursday missions");
     let daily_thu = on_thu
         .iter()
         .find(|m| m.period_kind == "daily" && m.mission_kind == "distinct_answered")
@@ -287,40 +287,41 @@ async fn utc_resets_roll_daily_and_weekly_missions() {
         .expect("thursday weekly mission");
     assert_eq!(weekly_thu.period_key, "2025-12-29");
 
-    let on_fri = kwizbox_backend::missions::ensure_missions(
-        &mut connection,
-        user_id,
-        Some("B9"),
-        fri,
-    )
-    .await
-    .expect("ensure friday missions");
+    let on_fri =
+        kwizbox_backend::missions::ensure_missions(&mut connection, user_id, Some("B9"), fri)
+            .await
+            .expect("ensure friday missions");
     let daily_fri = on_fri
         .iter()
         .find(|m| m.period_kind == "daily" && m.mission_kind == "distinct_answered")
         .expect("friday daily mission");
     assert_eq!(daily_fri.period_key, "2026-01-02");
-    assert_ne!(daily_fri.id, daily_thu.id, "a new UTC day mints new missions");
+    assert_ne!(
+        daily_fri.id, daily_thu.id,
+        "a new UTC day mints new missions"
+    );
     let weekly_fri = on_fri
         .iter()
         .find(|m| m.period_kind == "weekly" && m.mission_kind == "distinct_answered")
         .expect("friday weekly mission");
-    assert_eq!(weekly_fri.id, weekly_thu.id, "same ISO week, same weekly mission");
+    assert_eq!(
+        weekly_fri.id, weekly_thu.id,
+        "same ISO week, same weekly mission"
+    );
 
-    let on_mon = kwizbox_backend::missions::ensure_missions(
-        &mut connection,
-        user_id,
-        Some("B9"),
-        mon,
-    )
-    .await
-    .expect("ensure monday missions");
+    let on_mon =
+        kwizbox_backend::missions::ensure_missions(&mut connection, user_id, Some("B9"), mon)
+            .await
+            .expect("ensure monday missions");
     let weekly_mon = on_mon
         .iter()
         .find(|m| m.period_kind == "weekly" && m.mission_kind == "distinct_answered")
         .expect("monday weekly mission");
     assert_eq!(weekly_mon.period_key, "2026-01-05");
-    assert_ne!(weekly_mon.id, weekly_thu.id, "a new week mints new weekly missions");
+    assert_ne!(
+        weekly_mon.id, weekly_thu.id,
+        "a new week mints new weekly missions"
+    );
 }
 
 #[tokio::test]
@@ -349,19 +350,18 @@ async fn small_pool_clamps_targets_and_empty_pool_generates_none() {
 
     let mut connection = env.pool.acquire().await.expect("acquire connection");
     let now = 1_767_268_800;
-    let missions = kwizbox_backend::missions::ensure_missions(
-        &mut connection,
-        user_id,
-        Some("B3"),
-        now,
-    )
-    .await
-    .expect("ensure small-pool missions");
+    let missions =
+        kwizbox_backend::missions::ensure_missions(&mut connection, user_id, Some("B3"), now)
+            .await
+            .expect("ensure small-pool missions");
     let daily = missions
         .iter()
         .find(|m| m.period_kind == "daily" && m.mission_kind == "distinct_answered")
         .expect("daily mission exists");
-    assert_eq!(daily.target, 2, "daily target clamps to the 2-question pool");
+    assert_eq!(
+        daily.target, 2,
+        "daily target clamps to the 2-question pool"
+    );
     let weekly = missions
         .iter()
         .find(|m| m.period_kind == "weekly" && m.mission_kind == "distinct_answered")
@@ -374,14 +374,10 @@ async fn small_pool_clamps_targets_and_empty_pool_generates_none() {
         .fetch_one(&env.pool)
         .await
         .expect("mission rows before");
-    let _none = kwizbox_backend::missions::ensure_missions(
-        &mut connection,
-        user_id,
-        Some("ZZ"),
-        now,
-    )
-    .await
-    .expect("ensure empty-pool missions");
+    let _none =
+        kwizbox_backend::missions::ensure_missions(&mut connection, user_id, Some("ZZ"), now)
+            .await
+            .expect("ensure empty-pool missions");
     let after: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_missions WHERE user_id = ?1")
         .bind(user_id)
         .fetch_one(&env.pool)
@@ -421,7 +417,11 @@ async fn reward_data_is_isolated_per_account() {
             Some(&json!({"theme_id": "ocean"})),
         )
         .await;
-    assert_eq!(equip_status.as_u16(), 409, "B cannot equip A's theme: {equip_body}");
+    assert_eq!(
+        equip_status.as_u16(),
+        409,
+        "B cannot equip A's theme: {equip_body}"
+    );
 
     // Idempotency keys are user-scoped: B spends the same key string on
     // B's own purchase without colliding with A's ledger entry.
@@ -439,7 +439,10 @@ async fn reward_data_is_isolated_per_account() {
 
     // Trophies are per-account too: B has played nothing yet.
     let rewards_b = progress_rewards(&env, &token_b).await;
-    assert_eq!(rewards_b["achievements"].as_array().expect("array").len(), 0);
+    assert_eq!(
+        rewards_b["achievements"].as_array().expect("array").len(),
+        0
+    );
     let rewards_a = progress_rewards(&env, &token_a).await;
     assert_eq!(rewards_a["balance"], 160);
     assert_eq!(rewards_a["themes"]["equipped_theme"], "classic");
