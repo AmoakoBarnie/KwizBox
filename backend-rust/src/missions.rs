@@ -151,15 +151,20 @@ async fn weakest_subject(
     Ok(weakest.map(|(subject, _, _)| subject))
 }
 
+/// Mission fields needed to lazily create one mission row.
+struct NewMission<'a> {
+    period_kind: &'a str,
+    period_key: &'a str,
+    mission_kind: &'a str,
+    subject: Option<&'a str>,
+    target: i64,
+    reward_coins: i64,
+}
+
 async fn insert_mission(
     connection: &mut SqliteConnection,
     user_id: i64,
-    period_kind: &str,
-    period_key: &str,
-    mission_kind: &str,
-    subject: Option<&str>,
-    target: i64,
-    reward_coins: i64,
+    mission: &NewMission<'_>,
     now: i64,
 ) -> Result<(), AppError> {
     sqlx::query(
@@ -168,12 +173,12 @@ async fn insert_mission(
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
     )
     .bind(user_id)
-    .bind(period_kind)
-    .bind(period_key)
-    .bind(mission_kind)
-    .bind(subject)
-    .bind(target)
-    .bind(reward_coins)
+    .bind(mission.period_kind)
+    .bind(mission.period_key)
+    .bind(mission.mission_kind)
+    .bind(mission.subject)
+    .bind(mission.target)
+    .bind(mission.reward_coins)
     .bind(now)
     .execute(&mut *connection)
     .await?;
@@ -238,12 +243,14 @@ pub async fn ensure_missions(
         insert_mission(
             connection,
             user_id,
-            "daily",
-            &daily_key,
-            KIND_DISTINCT_ANSWERED,
-            None,
-            DAILY_DISTINCT_TARGET.min(pool),
-            DAILY_MISSION_COINS,
+            &NewMission {
+                period_kind: "daily",
+                period_key: &daily_key,
+                mission_kind: KIND_DISTINCT_ANSWERED,
+                subject: None,
+                target: DAILY_DISTINCT_TARGET.min(pool),
+                reward_coins: DAILY_MISSION_COINS,
+            },
             now,
         )
         .await?;
@@ -259,12 +266,14 @@ pub async fn ensure_missions(
             insert_mission(
                 connection,
                 user_id,
-                "daily",
-                &daily_key,
-                KIND_REVISE_MISSED,
-                None,
-                REVISE_MISSED_TARGET.min(unresolved),
-                DAILY_MISSION_COINS,
+                &NewMission {
+                    period_kind: "daily",
+                    period_key: &daily_key,
+                    mission_kind: KIND_REVISE_MISSED,
+                    subject: None,
+                    target: REVISE_MISSED_TARGET.min(unresolved),
+                    reward_coins: DAILY_MISSION_COINS,
+                },
                 now,
             )
             .await?;
@@ -274,12 +283,14 @@ pub async fn ensure_missions(
             insert_mission(
                 connection,
                 user_id,
-                "daily",
-                &daily_key,
-                KIND_SUBJECT_CORRECT,
-                Some(&subject),
-                SUBJECT_CORRECT_TARGET,
-                DAILY_MISSION_COINS,
+                &NewMission {
+                    period_kind: "daily",
+                    period_key: &daily_key,
+                    mission_kind: KIND_SUBJECT_CORRECT,
+                    subject: Some(&subject),
+                    target: SUBJECT_CORRECT_TARGET,
+                    reward_coins: DAILY_MISSION_COINS,
+                },
                 now,
             )
             .await?;
@@ -288,24 +299,28 @@ pub async fn ensure_missions(
         insert_mission(
             connection,
             user_id,
-            "weekly",
-            &weekly_key,
-            KIND_DISTINCT_ANSWERED,
-            None,
-            WEEKLY_DISTINCT_TARGET.min(pool),
-            WEEKLY_MISSION_COINS,
+            &NewMission {
+                period_kind: "weekly",
+                period_key: &weekly_key,
+                mission_kind: KIND_DISTINCT_ANSWERED,
+                subject: None,
+                target: WEEKLY_DISTINCT_TARGET.min(pool),
+                reward_coins: WEEKLY_MISSION_COINS,
+            },
             now,
         )
         .await?;
         insert_mission(
             connection,
             user_id,
-            "weekly",
-            &weekly_key,
-            KIND_ACTIVE_DAYS,
-            None,
-            WEEKLY_ACTIVE_DAYS_TARGET,
-            WEEKLY_MISSION_COINS,
+            &NewMission {
+                period_kind: "weekly",
+                period_key: &weekly_key,
+                mission_kind: KIND_ACTIVE_DAYS,
+                subject: None,
+                target: WEEKLY_ACTIVE_DAYS_TARGET,
+                reward_coins: WEEKLY_MISSION_COINS,
+            },
             now,
         )
         .await?;
@@ -438,9 +453,7 @@ pub async fn record_submit(
                 }
             }
             KIND_ACTIVE_DAYS => {
-                if active_today {
-                    progress += 1;
-                }
+                progress += i64::from(active_today);
             }
             _ => {}
         }
