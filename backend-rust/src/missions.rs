@@ -107,6 +107,10 @@ fn mission_copy(mission_kind: &str, target: i64, subject: Option<&str>) -> (Stri
     }
 }
 
+/// Playable pool size from the reviewed learner catalogue — the bank
+/// learners actually draw from — not the raw stored questions, which
+/// include rows that were never reviewed (or were withdrawn) and whose
+/// labels disagree with the reviewed ones for reclassified questions.
 async fn class_pool_size(
     connection: &mut SqliteConnection,
     class_level: Option<&str>,
@@ -114,18 +118,38 @@ async fn class_pool_size(
     let pool: i64 = match class_level {
         Some(class_level) => {
             sqlx::query_scalar(
-                "SELECT COUNT(*) FROM questions WHERE is_active = 1 AND class_level = ?1",
+                "SELECT COUNT(*) FROM learner_questions \
+                 WHERE is_active = 1 AND class_level = ?1",
             )
             .bind(class_level)
             .fetch_one(&mut *connection)
             .await?
         }
         None => {
-            sqlx::query_scalar("SELECT COUNT(*) FROM questions WHERE is_active = 1")
-                .fetch_one(&mut *connection)
-                .await?
+            sqlx::query_scalar(
+                "SELECT COUNT(*) FROM learner_questions WHERE is_active = 1",
+            )
+            .fetch_one(&mut *connection)
+            .await?
         }
     };
+    Ok(pool)
+}
+
+/// Playable (reviewed, active) questions for one subject name — the
+/// denominator for clamping the weakest-subject mission target, since
+/// subject-correct counting matches on subject alone.
+async fn subject_pool_size(
+    connection: &mut SqliteConnection,
+    subject: &str,
+) -> Result<i64, AppError> {
+    let pool: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM learner_questions \
+         WHERE is_active = 1 AND subject = ?1",
+    )
+    .bind(subject)
+    .fetch_one(&mut *connection)
+    .await?;
     Ok(pool)
 }
 
@@ -314,20 +338,26 @@ pub async fn ensure_missions(
         }
 
         if let Some(subject) = weakest_subject(connection, user_id).await? {
-            insert_mission(
-                connection,
-                user_id,
-                &NewMission {
-                    period_kind: "daily",
-                    period_key: &daily_key,
-                    mission_kind: KIND_SUBJECT_CORRECT,
-                    subject: Some(&subject),
-                    target: SUBJECT_CORRECT_TARGET,
-                    reward_coins: DAILY_MISSION_COINS,
-                },
-                now,
-            )
-            .await?;
+            // Clamp the target to the reviewed pool for this subject: a
+            // fixed target could exceed what the playable catalogue can
+            // supply for a small subject.
+            let subject_pool = subject_pool_size(connection, &subject).await?;
+            if subject_pool > 0 {
+                insert_mission(
+                    connection,
+                    user_id,
+                    &NewMission {
+                        period_kind: "daily",
+                        period_key: &daily_key,
+                        mission_kind: KIND_SUBJECT_CORRECT,
+                        subject: Some(&subject),
+                        target: SUBJECT_CORRECT_TARGET.min(subject_pool),
+                        reward_coins: DAILY_MISSION_COINS,
+                    },
+                    now,
+                )
+                .await?;
+            }
         }
 
         insert_mission(

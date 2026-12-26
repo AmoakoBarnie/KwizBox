@@ -396,13 +396,30 @@ async fn subject_ranks_respect_evidence_gate_and_thresholds() {
     assert_eq!(math["distinct_correct"], 35, "{math}");
     assert_eq!(math["adjusted_accuracy_percent"], 75, "{math}");
     assert_eq!(math["mastered_topics"], 3, "{math}");
-    assert_eq!(math["rank"], "Explorer", "{math}");
+    // Review 05/06: thresholds scale to the playable reviewed pool
+    // (40 seeded + 6 fixture B9 Mathematics questions, 3 topics), so
+    // this evidence reaches Expert; Master is next at 42 distinct
+    // correct (90% of 46), explained via next_rank.
+    assert_eq!(math["pool_size"], 46, "{math}");
+    assert_eq!(math["topics_in_pool"], 3, "{math}");
+    assert_eq!(math["rank"], "Expert", "{math}");
+    assert_eq!(math["next_rank"]["name"], "Master", "{math}");
+    assert_eq!(math["next_rank"]["min_distinct_seen"], 20, "{math}");
+    assert_eq!(math["next_rank"]["min_distinct_correct"], 42, "{math}");
+    assert_eq!(math["next_rank"]["min_adjusted_accuracy_percent"], 85, "{math}");
+    assert_eq!(math["next_rank"]["min_mastered_topics"], 3, "{math}");
 
     let science = ranks
         .iter()
         .find(|rank| rank["subject"] == "Science")
         .unwrap_or_else(|| panic!("Science rank missing: {ranks:?}"));
     assert!(science["rank"].is_null(), "gate must hide rank: {science}");
+    // The 3-question Science pool scales the gate to the pool itself,
+    // and next_rank explains what Beginner needs there.
+    assert_eq!(science["pool_size"], 3, "{science}");
+    assert_eq!(science["next_rank"]["name"], "Beginner", "{science}");
+    assert_eq!(science["next_rank"]["min_distinct_seen"], 3, "{science}");
+    assert_eq!(science["next_rank"]["min_distinct_correct"], 3, "{science}");
 }
 
 #[tokio::test]
@@ -491,6 +508,68 @@ async fn personal_records_come_from_comparable_completed_sessions() {
     assert_eq!(records["perfect_runs"], 1, "{records}");
     assert_eq!(records["longest_quiz_streak"], 5, "{records}");
     assert_eq!(records["best_day_score"], 1099, "{records}");
+}
+
+/// Review 08: best day groups by completion day (ended_at), not pack
+/// creation, and best accuracy stays null until a qualifying
+/// (>= comparable_min_questions) round exists — never a misleading 0%.
+#[tokio::test]
+async fn best_day_uses_completion_day_and_accuracy_stays_empty_until_qualifying() {
+    let env = Env::with_rewards_enabled(true).await;
+    let token = env.register("RecordCrossingUser", "password123").await;
+    let user_id = env.user_id("RecordCrossingUser").await;
+
+    // Only short rounds so far: no qualifying round for best accuracy.
+    insert_session(
+        &env,
+        user_id,
+        "B9",
+        "Mathematics",
+        5,
+        5,
+        100,
+        5,
+        false,
+        None,
+        "2026-03-01 10:00:00",
+    )
+    .await;
+    let rewards = progress_rewards(&env, &token).await;
+    let records = &rewards["personal_records"];
+    assert!(
+        records["best_accuracy_percent"].is_null(),
+        "no qualifying round yet, accuracy must be empty: {records}"
+    );
+    assert_eq!(records["comparable_min_questions"], 10, "{records}");
+
+    // A 60-point quiz issued before midnight but completed after it,
+    // plus a 70-point quiz completed the same (next) day. Completion-day
+    // grouping gives best day 130; creation-day grouping would split
+    // them (160 on Mar 1 incl. the short round, 70 on Mar 2).
+    for (score, created_at, ended_at) in [
+        (60, "2026-03-01 23:50:00", "2026-03-02 00:10:00"),
+        (70, "2026-03-02 09:00:00", "2026-03-02 09:30:00"),
+    ] {
+        sqlx::query(
+            "INSERT INTO quiz_sessions \
+             (user_id, class_level, subject, topic, total, correct, score, accuracy, \
+              status, is_daily, max_streak, challenge_code, created_at, ended_at) \
+             VALUES (?1, 'B9', 'Mathematics', 'Probe', 12, 12, ?2, 1.0, \
+              'completed', 0, 12, NULL, ?3, ?4)",
+        )
+        .bind(user_id)
+        .bind(score)
+        .bind(created_at)
+        .bind(ended_at)
+        .execute(&env.pool)
+        .await
+        .expect("seed crossing session");
+    }
+
+    let rewards = progress_rewards(&env, &token).await;
+    let records = &rewards["personal_records"];
+    assert_eq!(records["best_day_score"], 130, "{records}");
+    assert_eq!(records["best_accuracy_percent"], 100.0, "{records}");
 }
 
 #[tokio::test]

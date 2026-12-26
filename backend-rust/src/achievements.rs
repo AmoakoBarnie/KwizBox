@@ -15,8 +15,8 @@ use sqlx::SqliteConnection;
 
 use crate::error::AppError;
 use crate::rewards::{
-    adjusted_accuracy_percent, RANK_MIN_DISTINCT_CORRECT, RANK_MIN_DISTINCT_SEEN,
-    SUBJECT_RANK_THRESHOLDS,
+    adjusted_accuracy_percent, rank_evidence_gates, scaled_subject_rank_thresholds,
+    SubjectRankThreshold,
 };
 use crate::scoring::round_to;
 
@@ -370,31 +370,119 @@ pub async fn earned_achievements(
         .collect())
 }
 
+fn threshold_met(
+    threshold: &SubjectRankThreshold,
+    distinct_correct: i64,
+    adjusted_accuracy: i64,
+    mastered_topics: i64,
+) -> bool {
+    distinct_correct >= threshold.min_distinct_correct
+        && adjusted_accuracy >= threshold.min_adjusted_accuracy_percent
+        && mastered_topics >= threshold.min_mastered_topics
+}
+
+/// The next rank the learner is working toward, with the (pool-scaled)
+/// requirements for it, so clients can explain small-pool targets.
+#[derive(Clone, Debug, PartialEq)]
+pub struct NextRankView {
+    pub name: &'static str,
+    pub min_distinct_seen: i64,
+    pub min_distinct_correct: i64,
+    pub min_adjusted_accuracy_percent: i64,
+    pub min_mastered_topics: i64,
+}
+
+impl NextRankView {
+    fn to_json(&self) -> Value {
+        json!({
+            "name": self.name,
+            "min_distinct_seen": self.min_distinct_seen,
+            "min_distinct_correct": self.min_distinct_correct,
+            "min_adjusted_accuracy_percent": self.min_adjusted_accuracy_percent,
+            "min_mastered_topics": self.min_mastered_topics,
+        })
+    }
+}
+
+/// Highest subject rank whose pool-scaled thresholds are all met, plus
+/// the next rank to work toward (`None` at Master). Below the evidence
+/// gate the rank is `None` and the next rank is Beginner, labelled with
+/// the gate itself. Requirements scale to the playable pool (see
+/// [`scaled_subject_rank_thresholds`]) so every rank stays attainable.
+fn rank_and_next(
+    distinct_seen: i64,
+    distinct_correct: i64,
+    adjusted_accuracy: i64,
+    mastered_topics: i64,
+    pool_size: i64,
+    topics_in_pool: i64,
+) -> (Option<&'static str>, Option<NextRankView>) {
+    let (min_seen, min_correct) = rank_evidence_gates(pool_size);
+    let thresholds = scaled_subject_rank_thresholds(pool_size, topics_in_pool);
+    if distinct_seen < min_seen || distinct_correct < min_correct {
+        return (
+            None,
+            Some(NextRankView {
+                name: thresholds[0].name,
+                min_distinct_seen: min_seen,
+                min_distinct_correct: min_correct,
+                min_adjusted_accuracy_percent: thresholds[0].min_adjusted_accuracy_percent,
+                min_mastered_topics: thresholds[0].min_mastered_topics,
+            }),
+        );
+    }
+    let mut rank_index: Option<usize> = None;
+    for (index, threshold) in thresholds.iter().enumerate() {
+        if threshold_met(
+            threshold,
+            distinct_correct,
+            adjusted_accuracy,
+            mastered_topics,
+        ) {
+            rank_index = Some(index);
+        }
+    }
+    let next = rank_index.and_then(|index| {
+        thresholds.get(index + 1).map(|threshold| NextRankView {
+            name: threshold.name,
+            min_distinct_seen: min_seen,
+            min_distinct_correct: threshold.min_distinct_correct,
+            min_adjusted_accuracy_percent: threshold.min_adjusted_accuracy_percent,
+            min_mastered_topics: threshold.min_mastered_topics,
+        })
+    });
+    (
+        rank_index.map(|index| thresholds[index].name),
+        next,
+    )
+}
+
 /// Highest subject rank whose evidence thresholds are all met, or `None`
-/// below the evidence gate ([`RANK_MIN_DISTINCT_SEEN`] /
-/// [`RANK_MIN_DISTINCT_CORRECT`]).
+/// below the evidence gate.
 pub fn subject_rank(
     distinct_seen: i64,
     distinct_correct: i64,
     adjusted_accuracy: i64,
     mastered_topics: i64,
+    pool_size: i64,
+    topics_in_pool: i64,
 ) -> Option<&'static str> {
-    if distinct_seen < RANK_MIN_DISTINCT_SEEN || distinct_correct < RANK_MIN_DISTINCT_CORRECT {
-        return None;
-    }
-    let mut rank = None;
-    for threshold in SUBJECT_RANK_THRESHOLDS {
-        if distinct_correct >= threshold.min_distinct_correct
-            && adjusted_accuracy >= threshold.min_adjusted_accuracy_percent
-            && mastered_topics >= threshold.min_mastered_topics
-        {
-            rank = Some(threshold.name);
-        }
-    }
-    rank
+    rank_and_next(
+        distinct_seen,
+        distinct_correct,
+        adjusted_accuracy,
+        mastered_topics,
+        pool_size,
+        topics_in_pool,
+    )
+    .0
 }
 
-/// One class/subject rank row as exposed to clients.
+/// One class/subject rank row as exposed to clients. `pool_size` and
+/// `topics_in_pool` describe the playable (reviewed, active) pool the
+/// scaled thresholds were computed from, and `next_rank` explains the
+/// next target — together they let clients explain small pools instead
+/// of showing an eternally blank rank.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SubjectRankView {
     pub class_level: String,
@@ -404,6 +492,9 @@ pub struct SubjectRankView {
     pub distinct_seen: i64,
     pub adjusted_accuracy_percent: i64,
     pub mastered_topics: i64,
+    pub pool_size: i64,
+    pub topics_in_pool: i64,
+    pub next_rank: Option<NextRankView>,
 }
 
 impl SubjectRankView {
@@ -416,6 +507,9 @@ impl SubjectRankView {
             "distinct_seen": self.distinct_seen,
             "adjusted_accuracy_percent": self.adjusted_accuracy_percent,
             "mastered_topics": self.mastered_topics,
+            "pool_size": self.pool_size,
+            "topics_in_pool": self.topics_in_pool,
+            "next_rank": self.next_rank.as_ref().map(|next| next.to_json()),
         })
     }
 }
@@ -429,9 +523,16 @@ struct SubjectRankRow {
     distinct_correct: i64,
     distinct_seen: i64,
     mastered_topics: i64,
+    pool_size: i64,
+    topics_in_pool: i64,
 }
 
 /// Subject ranks for every class/subject the learner has evidence in.
+/// Evidence is counted against the reviewed learner catalogue
+/// (`learner_questions`): the same bank learners actually play, with the
+/// reviewed class/subject labels progress is keyed by — not the raw
+/// stored labels, which disagree for reclassified questions. Withdrawn
+/// questions no longer count toward ranks.
 pub async fn subject_ranks(
     connection: &mut SqliteConnection,
     user_id: i64,
@@ -441,16 +542,24 @@ pub async fn subject_ranks(
                 COALESCE(sp.questions_answered, 0) AS answered, \
                 COALESCE(sp.correct, 0) AS correct, \
                 (SELECT COUNT(*) FROM user_question_correct uqc \
-                 JOIN questions q ON q.id = uqc.question_id \
-                 WHERE uqc.user_id = ?1 AND q.class_level = sp.class_level \
+                 JOIN learner_questions q ON q.id = uqc.question_id \
+                 WHERE uqc.user_id = ?1 AND q.is_active = 1 \
+                   AND q.class_level = sp.class_level \
                    AND q.subject = sp.subject) AS distinct_correct, \
                 (SELECT COUNT(*) FROM user_question_seen uqs \
-                 JOIN questions q ON q.id = uqs.question_id \
-                 WHERE uqs.user_id = ?1 AND q.class_level = sp.class_level \
+                 JOIN learner_questions q ON q.id = uqs.question_id \
+                 WHERE uqs.user_id = ?1 AND q.is_active = 1 \
+                   AND q.class_level = sp.class_level \
                    AND q.subject = sp.subject) AS distinct_seen, \
                 (SELECT COUNT(*) FROM topic_progress tp \
                  WHERE tp.user_id = ?1 AND tp.class_level = sp.class_level \
-                   AND tp.subject = sp.subject AND tp.mastered = 1) AS mastered_topics \
+                   AND tp.subject = sp.subject AND tp.mastered = 1) AS mastered_topics, \
+                (SELECT COUNT(*) FROM learner_questions q \
+                 WHERE q.is_active = 1 AND q.class_level = sp.class_level \
+                   AND q.subject = sp.subject) AS pool_size, \
+                (SELECT COUNT(DISTINCT q.topic) FROM learner_questions q \
+                 WHERE q.is_active = 1 AND q.class_level = sp.class_level \
+                   AND q.subject = sp.subject) AS topics_in_pool \
          FROM subject_progress sp WHERE sp.user_id = ?1 \
          ORDER BY sp.class_level ASC, sp.subject ASC",
     )
@@ -461,19 +570,25 @@ pub async fn subject_ranks(
         .into_iter()
         .map(|row| {
             let adjusted = adjusted_accuracy_percent(row.correct, row.answered);
+            let (rank, next_rank) = rank_and_next(
+                row.distinct_seen,
+                row.distinct_correct,
+                adjusted,
+                row.mastered_topics,
+                row.pool_size,
+                row.topics_in_pool,
+            );
             SubjectRankView {
-                rank: subject_rank(
-                    row.distinct_seen,
-                    row.distinct_correct,
-                    adjusted,
-                    row.mastered_topics,
-                ),
+                rank,
+                next_rank,
                 class_level: row.class_level,
                 subject: row.subject,
                 distinct_correct: row.distinct_correct,
                 distinct_seen: row.distinct_seen,
                 adjusted_accuracy_percent: adjusted,
                 mastered_topics: row.mastered_topics,
+                pool_size: row.pool_size,
+                topics_in_pool: row.topics_in_pool,
             }
         })
         .collect())
@@ -482,11 +597,15 @@ pub async fn subject_ranks(
 /// Personal records derived from comparable completed sessions (normal
 /// packs only; best accuracy requires at least
 /// [`RECORD_MIN_QUESTIONS`] questions so lengths are comparable).
+/// `best_accuracy_percent` is `None` (JSON `null`) until the learner has
+/// a qualifying round — a 0% would read as failure for a learner who
+/// simply plays short quizzes; clients explain the minimum via
+/// `comparable_min_questions`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PersonalRecords {
     pub sessions_completed: i64,
     pub best_score: i64,
-    pub best_accuracy_percent: f64,
+    pub best_accuracy_percent: Option<f64>,
     pub perfect_runs: i64,
     pub longest_quiz_streak: i64,
     pub best_day_score: i64,
@@ -497,7 +616,7 @@ impl PersonalRecords {
         json!({
             "sessions_completed": self.sessions_completed,
             "best_score": self.best_score,
-            "best_accuracy_percent": round_to(self.best_accuracy_percent, 1),
+            "best_accuracy_percent": self.best_accuracy_percent.map(|value| round_to(value, 1)),
             "perfect_runs": self.perfect_runs,
             "longest_quiz_streak": self.longest_quiz_streak,
             "best_day_score": self.best_day_score,
@@ -510,7 +629,7 @@ impl PersonalRecords {
 struct RecordRow {
     sessions_completed: i64,
     best_score: i64,
-    best_accuracy: f64,
+    best_accuracy: Option<f64>,
     perfect_runs: i64,
     longest_quiz_streak: i64,
 }
@@ -522,8 +641,8 @@ pub async fn personal_records(
     let row = sqlx::query_as::<_, RecordRow>(
         "SELECT COUNT(*) AS sessions_completed, \
                 COALESCE(MAX(score), 0) AS best_score, \
-                COALESCE(MAX(CASE WHEN total >= 10 \
-                    THEN CAST(correct AS REAL) / total END), 0.0) AS best_accuracy, \
+                MAX(CASE WHEN total >= 10 \
+                    THEN CAST(correct AS REAL) / total END) AS best_accuracy, \
                 COALESCE(SUM(CASE WHEN total >= 12 AND correct = total THEN 1 ELSE 0 END), 0) \
                     AS perfect_runs, \
                 COALESCE(MAX(max_streak), 0) AS longest_quiz_streak \
@@ -533,11 +652,15 @@ pub async fn personal_records(
     .bind(user_id)
     .fetch_one(&mut *connection)
     .await?;
+    // Best day groups by completion day (ended_at), not pack creation:
+    // a quiz issued before midnight and finished after it belongs to
+    // the day it was completed. Legacy rows without ended_at fall back
+    // to created_at.
     let best_day_score: i64 = sqlx::query_scalar(
         "SELECT COALESCE(MAX(day_score), 0) FROM ( \
              SELECT SUM(score) AS day_score FROM quiz_sessions \
              WHERE user_id = ?1 AND status = 'completed' AND challenge_code IS NULL \
-             GROUP BY date(created_at))",
+             GROUP BY date(COALESCE(ended_at, created_at)))",
     )
     .bind(user_id)
     .fetch_one(&mut *connection)
@@ -545,7 +668,7 @@ pub async fn personal_records(
     Ok(PersonalRecords {
         sessions_completed: row.sessions_completed,
         best_score: row.best_score,
-        best_accuracy_percent: row.best_accuracy * 100.0,
+        best_accuracy_percent: row.best_accuracy.map(|accuracy| accuracy * 100.0),
         perfect_runs: row.perfect_runs,
         longest_quiz_streak: row.longest_quiz_streak,
         best_day_score,
@@ -653,13 +776,35 @@ mod tests {
 
     #[test]
     fn subject_rank_needs_evidence_then_thresholds() {
-        // Below the gate: no rank even with perfect accuracy.
-        assert_eq!(subject_rank(19, 19, 100, 10), None);
-        assert_eq!(subject_rank(40, 9, 100, 10), None);
+        // Large pool: scaled thresholds equal the base bars. Below the
+        // gate: no rank even with perfect accuracy.
+        assert_eq!(subject_rank(19, 19, 100, 10, 400, 20), None);
+        assert_eq!(subject_rank(40, 9, 100, 10, 400, 20), None);
         // Gate met but Explorer accuracy unmet: Beginner only.
-        assert_eq!(subject_rank(40, 35, 54, 5), Some("Beginner"));
-        assert_eq!(subject_rank(40, 35, 55, 1), Some("Explorer"));
-        assert_eq!(subject_rank(200, 160, 80, 7), Some("Expert"));
-        assert_eq!(subject_rank(400, 320, 90, 12), Some("Master"));
+        assert_eq!(subject_rank(40, 35, 54, 5, 400, 20), Some("Beginner"));
+        assert_eq!(subject_rank(40, 35, 55, 1, 400, 20), Some("Explorer"));
+        assert_eq!(subject_rank(200, 160, 80, 7, 400, 20), Some("Expert"));
+        assert_eq!(subject_rank(400, 320, 90, 12, 400, 20), Some("Master"));
+    }
+
+    #[test]
+    fn subject_rank_scales_to_small_pools() {
+        // A 12-question, 2-topic pool: the gate scales to the pool and
+        // every rank below Master is reachable with strong play.
+        assert_eq!(subject_rank(11, 10, 90, 2, 12, 2), None);
+        assert_eq!(subject_rank(9, 12, 90, 2, 12, 2), None);
+        assert_eq!(subject_rank(12, 8, 90, 2, 12, 2), None);
+        assert_eq!(
+            subject_rank(12, 10, 90, 2, 12, 2),
+            Some("Expert"),
+            "Master needs 11 distinct correct in a 12-question pool"
+        );
+        assert_eq!(subject_rank(12, 11, 90, 2, 12, 2), Some("Master"));
+        let (rank, next) = rank_and_next(12, 10, 90, 2, 12, 2);
+        assert_eq!(rank, Some("Expert"));
+        let next = next.expect("next rank");
+        assert_eq!(next.name, "Master");
+        assert_eq!(next.min_distinct_seen, 12);
+        assert_eq!(next.min_distinct_correct, 11);
     }
 }

@@ -93,6 +93,77 @@ pub const SUBJECT_RANK_THRESHOLDS: &[SubjectRankThreshold] = &[
     },
 ];
 
+/// Fraction of a playable pool's distinct questions each rank above
+/// Beginner requires, aligned with [`SUBJECT_RANK_THRESHOLDS`]. Scaling
+/// keeps every rank attainable in every class/subject pool (the largest
+/// reviewed pool has 271 questions, so the absolute Master bar of 300
+/// distinct correct could never be met anywhere); the base thresholds
+/// remain the cap wherever a pool is large enough.
+const RANK_DISTINCT_FRACTIONS: &[(i64, i64)] = &[(0, 1), (1, 10), (1, 4), (1, 2), (9, 10)];
+
+/// Fraction of a playable pool's distinct topics each rank requires,
+/// aligned with [`SUBJECT_RANK_THRESHOLDS`].
+const RANK_TOPIC_FRACTIONS: &[(i64, i64)] = &[(0, 1), (1, 10), (3, 10), (3, 5), (9, 10)];
+
+/// Distinct-evidence gates for a rank in a pool of `pool_size` playable
+/// questions: the full minimum evidence wherever the pool can supply it,
+/// scaled down only when the pool itself is smaller than the gate (so a
+/// small pool still demands all the evidence it has to give).
+pub fn rank_evidence_gates(pool_size: i64) -> (i64, i64) {
+    let pool = pool_size.max(0);
+    (
+        RANK_MIN_DISTINCT_SEEN.min(pool),
+        RANK_MIN_DISTINCT_CORRECT.min(pool),
+    )
+}
+
+fn scaled_requirement(base: i64, fraction: (i64, i64), pool: i64, floor: i64) -> i64 {
+    if base <= 0 {
+        return 0;
+    }
+    if pool <= 0 {
+        return base;
+    }
+    let (numerator, denominator) = fraction;
+    let scaled = (pool * numerator + denominator - 1) / denominator;
+    scaled.max(floor).min(base)
+}
+
+/// [`SUBJECT_RANK_THRESHOLDS`] scaled to a playable pool of `pool_size`
+/// questions spanning `topics_in_pool` topics. Accuracy bars are
+/// pool-independent and unchanged. For any pool of at least one question
+/// and one topic, every requirement is attainable: distinct-correct
+/// requirements never exceed the pool size and mastered-topic
+/// requirements never exceed the topic count.
+pub fn scaled_subject_rank_thresholds(
+    pool_size: i64,
+    topics_in_pool: i64,
+) -> Vec<SubjectRankThreshold> {
+    let pool = pool_size.max(0);
+    let topics = topics_in_pool.max(0);
+    let (_, min_correct) = rank_evidence_gates(pool);
+    SUBJECT_RANK_THRESHOLDS
+        .iter()
+        .enumerate()
+        .map(|(index, base)| SubjectRankThreshold {
+            name: base.name,
+            min_distinct_correct: scaled_requirement(
+                base.min_distinct_correct,
+                RANK_DISTINCT_FRACTIONS[index],
+                pool,
+                min_correct,
+            ),
+            min_adjusted_accuracy_percent: base.min_adjusted_accuracy_percent,
+            min_mastered_topics: scaled_requirement(
+                base.min_mastered_topics,
+                RANK_TOPIC_FRACTIONS[index],
+                topics,
+                1,
+            ),
+        })
+        .collect()
+}
+
 /// Accuracy percent with a 50%-accuracy prior of 16 pseudo-answers:
 /// `(correct + 8) * 100 / (answered + 16)`. This keeps `3/3` well below a
 /// high rank while still rewarding genuinely strong larger samples.
@@ -351,6 +422,62 @@ pub fn merged_award_json(merged: &MergedAward) -> Value {
 mod tests {
     use super::*;
     use crate::timeutil::days_from_civil;
+
+    #[test]
+    fn scaled_rank_thresholds_stay_attainable_in_every_pool() {
+        // Every pool size up to well past the largest reviewed pool (271)
+        // and every plausible topic count: requirements must stay within
+        // what the pool can supply, never exceed the base bars, and keep
+        // the ladder ordered.
+        for pool in 1..=400 {
+            let (min_seen, min_correct) = rank_evidence_gates(pool);
+            assert!(min_seen <= pool && min_correct <= pool, "pool {pool}");
+            assert_eq!(min_seen, RANK_MIN_DISTINCT_SEEN.min(pool));
+            assert_eq!(min_correct, RANK_MIN_DISTINCT_CORRECT.min(pool));
+            for topics in 1..=40 {
+                let scaled = scaled_subject_rank_thresholds(pool, topics);
+                assert_eq!(scaled.len(), SUBJECT_RANK_THRESHOLDS.len());
+                let mut prev_distinct = 0;
+                let mut prev_topics = 0;
+                for (got, base) in scaled.iter().zip(SUBJECT_RANK_THRESHOLDS.iter()) {
+                    assert_eq!(got.name, base.name);
+                    assert!(
+                        got.min_distinct_correct <= pool,
+                        "pool {pool} topics {topics}: {got:?} exceeds pool"
+                    );
+                    assert!(got.min_distinct_correct <= base.min_distinct_correct);
+                    assert!(
+                        got.min_mastered_topics <= topics,
+                        "pool {pool} topics {topics}: {got:?} exceeds topics"
+                    );
+                    assert!(got.min_mastered_topics <= base.min_mastered_topics);
+                    assert_eq!(
+                        got.min_adjusted_accuracy_percent,
+                        base.min_adjusted_accuracy_percent
+                    );
+                    assert!(got.min_distinct_correct >= prev_distinct);
+                    assert!(got.min_mastered_topics >= prev_topics);
+                    prev_distinct = got.min_distinct_correct;
+                    prev_topics = got.min_mastered_topics;
+                }
+            }
+        }
+
+        // Spot checks: a 40-question, single-topic pool scales down, and a
+        // pool past the reference size keeps the original bars.
+        let small = scaled_subject_rank_thresholds(40, 1);
+        assert_eq!(small[1].min_distinct_correct, 10);
+        assert_eq!(small[4].min_distinct_correct, 36);
+        assert_eq!(small[4].min_mastered_topics, 1);
+        let largest = scaled_subject_rank_thresholds(271, 12);
+        assert_eq!(largest[4].min_distinct_correct, 244);
+        let big = scaled_subject_rank_thresholds(400, 20);
+        assert_eq!(big[1].min_distinct_correct, 30);
+        assert_eq!(big[2].min_distinct_correct, 75);
+        assert_eq!(big[3].min_distinct_correct, 150);
+        assert_eq!(big[4].min_distinct_correct, 300);
+        assert_eq!(big[4].min_mastered_topics, 10);
+    }
 
     #[test]
     fn stage0_rules_are_positive_and_ordered() {
