@@ -238,7 +238,11 @@ fn shs_expansion_preserves_the_eve_and_shares_new_daily_windows() {
     ] {
         let pool = &groups[&(class.into(), subject.into())];
         let mut body = request(class, subject, 12);
-        let prior: Vec<_> = pool.iter().copied().filter(|i| !batch.contains(i)).collect();
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|i| !batch.contains(i))
+            .collect();
         let eve = available(pool, &body, day(-1));
         assert_eq!(eve, available(&prior, &body, day(-1)));
         let today = available(pool, &body, START);
