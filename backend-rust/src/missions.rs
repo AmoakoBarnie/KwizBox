@@ -351,11 +351,10 @@ async fn count_question(
     // A question deleted after its pack was issued must not abort the
     // submission: its frozen-snapshot answer still grades, but no linked
     // progress row may reference the missing id.
-    let still_exists: Option<i64> =
-        sqlx::query_scalar("SELECT id FROM questions WHERE id = ?1")
-            .bind(question_id)
-            .fetch_optional(&mut *connection)
-            .await?;
+    let still_exists: Option<i64> = sqlx::query_scalar("SELECT id FROM questions WHERE id = ?1")
+        .bind(question_id)
+        .fetch_optional(&mut *connection)
+        .await?;
     if still_exists.is_none() {
         return Ok(false);
     }

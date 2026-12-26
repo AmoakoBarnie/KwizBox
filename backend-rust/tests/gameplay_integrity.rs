@@ -421,7 +421,10 @@ async fn deleted_questions_still_grade_and_pay_with_rewards_enabled() {
         };
         let before = wallet(&env).await;
         let (status, _, retry) = env.submit(payload, Some(&token)).await;
-        assert_eq!(status, 200, "identical retry failed (FK on={foreign_keys}): {retry}");
+        assert_eq!(
+            status, 200,
+            "identical retry failed (FK on={foreign_keys}): {retry}"
+        );
         assert_eq!(retry["rewards"]["coins_earned"].as_i64().unwrap(), coins);
         assert_eq!(wallet(&env).await, before, "retry must not double-pay");
     }
