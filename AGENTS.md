@@ -17,10 +17,10 @@
 
 ## 1. Project identity
 
-**KwizBox** — mobile-first STEM trivia for Ghanaian learners, Primary 4 (B4) through
-JHS 3 (B9), plus S1–S3 / SHS 1–3 (senior levels added later). NaCCA-curriculum-aligned.
-React + Vite PWA, wrapped in Capacitor for Android; FastAPI backend; SQLite today,
-Postgres (Supabase) as the migration target. 7,710 questions across 16 subjects.
+**KwizBox** is a mobile-first curriculum quiz app for Ghanaian learners in
+B4–B9 and S1–S3. React and Vite power the web client, with Capacitor for
+Android. The production configuration pairs Rust, Axum and SQLx with SQLite.
+FastAPI remains a reference for parity checks. See [reviewed content](docs/02-architecture/DATABASE_SCHEMA.md#reviewed-content) for reproducible counts.
 
 - **Working repository (authoritative):** `/media/stephen/FILES/My Projects/KwizBox`
 - **Remote:** `git@github.com:AmoakoBarnie/KwizBox.git` (branch `main`)
@@ -38,7 +38,7 @@ Work through this list in order. If you cannot complete a step, say so explicitl
 5. Read `brain.md` (accumulated technical knowledge and pitfalls).
 6. Inspect the relevant architecture docs under `docs/02-architecture/`.
 7. Inspect relevant decision records under `docs/07-project-history/decisions/`.
-8. Inspect the current source code you will touch (`backend/src/`, `frontend/src/`).
+8. Inspect the current source code you will touch (`backend-rust/src/`, `frontend/src/`, `backend/src/`).
 9. Run `git status` and `git log --oneline -10`. Note uncommitted work before touching anything.
 10. **Compare documentation against reality.** If a doc contradicts the code, the
     code wins for "what exists"; approved requirements and ADRs win for "what is
@@ -52,9 +52,8 @@ Work through this list in order. If you cannot complete a step, say so explicitl
 - Approved requirements (`docs/01-project-planning/REQUIREMENTS.md`) and ADRs
   determine what is *intended*.
 - Never claim documentation was updated without verifying the file contents.
-- Known documentation-vs-reality traps (verified 2026-11-10): root `README.md` question
-  counts and ports were stale; `docs/README.md` describes a 200-question MVP era.
-  Trust the database and code over old prose.
+- Distinguish the Git catalogue, active database rows and playable questions.
+  Record the source revision and verify release evidence separately.
 
 ## 4. During work — recording rules
 

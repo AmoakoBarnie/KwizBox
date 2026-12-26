@@ -458,3 +458,7 @@ Load the public duel catalogue when the Create tab opens for either user
 type. Keep the guest restriction on the host action. Recheck any class and
 subject passed through navigation against current availability. A valid
 practice subject can still have fewer than twelve eligible questions.
+
+## 2026-12-26 | Clean checkout checks
+
+Build the frontend before running the Node suite. The production worker check reads `dist/sw.js`. For a local reviewed pack, follow the [temporary demo](docs/06-deployment/ENVIRONMENT_SETUP.md#local-demo). Reviewed mode checks for the presence of `KWIZBOX_REVIEWED_ONLY`, so even `0` enables it. Use a clean shell for parity tests.

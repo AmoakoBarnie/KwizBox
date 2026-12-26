@@ -1,51 +1,64 @@
-# ENVIRONMENT_SETUP.md
+# Local development
 
-> Part of `docs/06-deployment/`. Standing up a working KwizBox environment
-> from a fresh clone of this repository.
+Install rustup, Node.js 22.12 or newer, npm, Python 3 and curl. The [Rust toolchain](../../backend-rust/rust-toolchain.toml) pins Rust 1.100.1. Use a clean shell in the repository root for each terminal. The commands below assume Bash on Linux or macOS.
 
-## What a clone gives you (and what it doesn't)
+## Local demo
 
-`git clone` provides all tracked code and history. **It does not provide:**
-`backend/trivia.db` (gitignored live data), `backend/.env`, `frontend/.env`
-(secrets/local config), `backend/venv/`, `frontend/node_modules/` (regenerable).
-
-If you are working from the canonical machine, the first two already exist in
-the repo directory (copied and checksum-verified 2026-11-10). On a new machine
-you must obtain a copy of `trivia.db` and create the `.env` files (values from
-the owner — never commit them).
-
-## Rust backend (current production implementation)
-
-Install rustup and use the repository's `backend-rust/rust-toolchain.toml`
-(Rust 1.100.1, rustfmt and clippy). From the repository root:
+Run this block together in the first terminal. It builds both binaries, creates a fresh SQLite database in a new temporary directory and loads **12 Basic 6 English questions**. The maintenance command first checks for existing IDs, then creates a backup before inserting the batch. Leave the database URL and backup path as shown. Stop at any error.
 
 ```bash
 cd backend-rust
-cargo build --locked --bin kwizbox-backend
-JWT_SECRET='<development-only-secret>' DATABASE_URL=sqlite:///./trivia.db cargo run --locked --bin kwizbox-backend
+cargo build --locked --bins
+demo=$(mktemp -d)
+export DATABASE_URL="sqlite://$demo/kwizbox.db"
+export JWT_SECRET="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+export ENABLE_FOREIGN_KEYS=true
+export FRONTEND_DIST=../frontend/dist
+export STATIC_QUESTIONS_DIR=../backend/static/questions
+
+tool=./target/debug/kwizbox-db-maintenance
+batch=2026-12-25-b6-english-reviewed
+"$tool" init "$DATABASE_URL"
+"$tool" install-reviewed-authored "$DATABASE_URL?mode=ro" "$batch"
+"$tool" install-reviewed-authored "$DATABASE_URL?mode=rw" "$batch" \
+  --apply --backup "$demo/before.db"
+KWIZBOX_REVIEWED_ONLY=1 ./target/debug/kwizbox-backend
 ```
 
-Use a disposable development database or a reviewed sanitized seed. Startup
-creates the schema for an empty database; a verified existing schema receives
-the additive `quiz_attempts` migration. It does not populate a question bank.
-The default port is 8001. Set `FRONTEND_DIST` to the built frontend directory
-when testing page routes through Rust; `../frontend/dist` is correct when the
-working directory is `backend-rust/`. This runtime does not use the Python
-super-admin startup seeder described below.
+The check should report 12 planned inserts, followed by 12 inserted rows. Rust starts on port 8001 by default. Leave the process running. From another terminal, check the service and the demo content.
 
-`ACCESS_TOKEN_EXPIRE_MINUTES` is a duration in minutes. Its implicit default is
-43,200 minutes (30 days); the Rust configuration converts this to seconds once.
-The correction affects newly issued credentials, not the expiry already signed
-into existing tokens. No credential rotation is part of this repair branch.
+```bash
+curl -fsS http://localhost:8001/health
+curl -fsS http://localhost:8001/ready
+curl -fsS http://localhost:8001/quiz/challenge/subjects
+```
 
-## Python backend (parity tests and rollback)
+Expect status `ok`, status `ready` and `{"B6":["English"]}`. Continue to the [frontend](#frontend). For an API-only check, this request should return 12 public questions.
+
+```bash
+curl -fsS -H 'Content-Type: application/json' \
+  -d '{"class_level":"B6","subject":"English","practice_catalogue":true}' \
+  http://localhost:8001/quiz/pack
+```
+
+Stop with Ctrl+C. To reuse the same temporary database in the same shell, repeat only the final server command. Each full run creates another temporary directory. Use synthetic accounts only. Close the shell when done so the exported demo settings do not affect other commands.
+
+## Rust startup and data
+
+Startup creates or verifies the [schema](../02-architecture/DATABASE_SCHEMA.md). It does not seed questions or administrators. A fresh clone contains the reviewed catalogue but no live database. You do not need production credentials or a copy of learner data.
+
+Run the binary from `backend-rust/` so it can locate migrations. The demo sets asset paths relative to that directory. Build the frontend to test static serving and the web worker on port 8001. See [runtime settings](../../backend-rust/README.md#environment) for reviewed mode and Daily rotation.
+
+## Python backend for reference tests
+
+Use a separate shell and stop Rust first if both would use port 8001. Keep Python on a separate disposable database. For rollback, use a previously verified matching image and configuration.
 
 ```bash
 cd backend
 python3 -m venv venv            # create fresh — NEVER copy a venv between machines/locations
 ./venv/bin/pip install --upgrade pip
 ./venv/bin/pip install -r requirements.txt
-cp .env.example .env            # then set JWT_SECRET (required) and DATABASE_URL
+cp -n .env.example .env         # edit local JWT_SECRET and DATABASE_URL before startup
 ADMIN_PASSWORD='<choose-one>' ./venv/bin/python -m uvicorn src.main:app --host 0.0.0.0 --port 8001
 ```
 
@@ -60,7 +73,7 @@ account if missing.
 
 ```bash
 cd frontend
-npm ci                          # use ci (lockfile-exact), not install
+npm ci
 npm run dev -- --port 5174 --strictPort
 ```
 
@@ -78,7 +91,7 @@ the API base. Set it at build time only when the public application moves.
 
 ## Tests
 
-The gameplay repair gates run against disposable data. From the repository root:
+Run in a clean terminal from the repository root. Build before the Node tests because the service worker suite reads `dist/sw.js`.
 
 ```bash
 cd backend-rust
@@ -88,50 +101,36 @@ cargo test --locked --all-targets
 cargo build --locked --bin kwizbox-backend
 cd ../frontend
 npm ci
-node --test tests/*.test.js
 npm run build
-npx playwright install --with-deps chromium
+node --test tests/*.test.js
+npx playwright install chromium
 node tests/run-gameplay-browser.mjs
 node tests/e2e-rust-gameplay.mjs
+node tests/e2e-offline-start.mjs
 ```
 
 The first browser runner starts its own local Vite instance with isolated API
 fixtures. The second starts the built Rust binary against a new temporary
 SQLite database and serves the actual `dist/`; it cannot be pointed at a
-deployed application. Both close their servers after testing. The Rust browser
+deployed application. The third checks offline startup against a production build. The Rust browser
 runner also requires Python 3 to create the temporary seed. Developers with a
 separately installed Chromium may set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`;
 CI uses Playwright's downloaded browser. The default Rust binary is
 `backend-rust/target/debug/kwizbox-backend`, overridable with
 `KWIZBOX_RUST_BINARY` for another local build location.
 
-Historical Python smoke/legacy browser commands:
+Run Python unit tests in a separate shell after setting up the reference backend.
 
 ```bash
-# backend unit
-cd backend && ./venv/bin/python -m pytest tests/ -q
-# browser scripts (backend must be running on :8001)
-cd frontend && node tests/smoke-auth.mjs
-cd frontend && node tests/route-smoke.mjs
+cd backend
+./venv/bin/python -m pytest tests/ -q
 ```
 
-## Android (optional; only for M3 / release work)
+Keep auth smoke tests on disposable loopback services. They create accounts and exercise rate limits.
+
+## Android (optional)
 
 - Capacitor project in `frontend/android/` (`com.kwizbox.app`).
 - Emulator: Android 11 AVD `kwizbox_a11` (TCG software mode — this host has
   no KVM; Android 14 WebView crashes under TCG).
 - Builds via Gradle from `frontend/android/`.
-
-## Host-specific notes (this machine)
-
-- Repo lives on NTFS (`/media/stephen/FILES`) — installs are slower; git has
-  `core.fileMode=false` + `core.untrackedCache=true` (already configured).
-- Ports 8000 & 5173 are often taken by another project (MusicApp).
-- `sqlite3` CLI absent — use `python3 -c "import sqlite3; …"`.
-
-## Verification (prove the environment works)
-
-1. `/health` returns ok.
-2. `node frontend/tests/smoke-auth.mjs` passes.
-3. `node frontend/tests/route-smoke.mjs` passes.
-4. Record all three in `docs/05-testing/TEST_RESULTS.md`.

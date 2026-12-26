@@ -1,10 +1,17 @@
-# MODULE_DOCUMENTATION.md
+# Module guide
 
-> Part of `docs/04-development/`. Map of the codebase — where things live and
-> what each module does. Deep technical lore (mascot rigging, meshopt, walk
-> cycle math) lives in `brain.md` + `models/README.md`; this is the index.
+## Rust service
 
-## Backend (`backend/`)
+| Module | Responsibility |
+| --- | --- |
+| [Application](../../backend-rust/src/app.rs) | Routes, middleware and static serving |
+| [Database](../../backend-rust/src/database.rs) and [schema](../../backend-rust/src/schema.rs) | Connection views, migration paths and schema validation |
+| [Quiz](../../backend-rust/src/routes/quiz.rs) | Online attempt issuance, checks, submission, offline packs and progress |
+| [Practice](../../backend-rust/src/routes/quiz/practice.rs) and [rotation](../../backend-rust/src/routes/quiz/rotation.rs) | Personal review priorities and shared UTC selection |
+| [Challenges](../../backend-rust/src/routes/challenge.rs), [relay](../../backend-rust/src/routes/duel.rs) and [chat](../../backend-rust/src/routes/duel_chat.rs) | Official scoring, presence and private room messages |
+| [Maintenance CLI](../../backend-rust/src/bin/db_maintenance.rs) | Audit, backup, restore and reviewed batch installation |
+
+## Python reference (`backend/`)
 
 | Module | Responsibility |
 |---|---|
@@ -29,7 +36,7 @@
 | `scripts/migrate_sqlite_to_pg.py` | The proven SQLite→Postgres migration (M1's engine) |
 | `static/questions/*.svg` | 10 image-question diagrams (served at `/media/questions/`) |
 | `tests/test_question_types.py` | Backend pytest for question types |
-| `trivia.db` | **The live database** — 7,710 questions + user data. Gitignored, precious. |
+| `trivia.db` | Private local SQLite data when present. The Fly volume has a separate database. |
 
 ## Frontend (`frontend/`)
 
@@ -43,9 +50,11 @@
 | `src/subjects.js` | Subject list + badge-subject mapping |
 | `src/badges.js` | 24 badge definitions + evaluation (localStorage) |
 | `src/sound.js` | SFX hooks (correct/wrong/streak/combo/click) |
-| `src/pages/` | Landing, ChooseQuiz, Challenge, Play (redirect), Quiz, Summary, Leaderboard, Profile, Admin, Settings, PrivacyPolicy, TermsAndConditions, CookiePolicy |
+| `src/pages/` | Landing, ChooseQuiz, Challenge, Play (mode picker), Quiz, Summary, Leaderboard, Profile, Admin, Settings, PrivacyPolicy, TermsAndConditions, CookiePolicy |
 | `src/components/` | Mascot system (Mascot, Mascot3D, SoftwareMascot, WalkingMascot, HeroStage), AnimatedBg, KenteFrame, SoundToggle, ThemeToggle, Confetti |
-| `tests/*.mjs` | 19 Node-runnable browser test scripts (see TEST_STRATEGY) |
+| `src/components/PlayModes.jsx` | Shared Home and Play menu |
+| `src/offlinePractice.js`, `src/service-worker.js` | Device-local packs and web shell caching |
+| `tests/*.mjs` | Browser scripts, including Rust gameplay and offline startup |
 | `android/` | Capacitor project (`com.kwizbox.app`) |
 
 ## Asset pipeline (special attention)
@@ -62,9 +71,8 @@
 | Path | Responsibility |
 |---|---|
 | `scripts/` | Question bank tooling: parsers, generators, importers, vetters, quarantine logic |
-| `docs/` | This documentation system (01–07) + historical APP_DOCUMENTATION.md |
-| `Dockerfile`, `fly.toml`, `railway.toml` | Deploy configs |
-| `.github/workflows/ci.yml` | CI: frontend build + backend smoke + gitleaks |
-| `.github/workflows/fly-deploy.yml` | Fly.io deploy (added `cf1d9be`) |
-| `brain.md`, `CLAUDE.md`, `project-log.md`, `roadmap.md` | Agent memory + history (absorbed into this system, kept canonical) |
-| `REMEDIATION_PLAN.md`, `HARDENING_LOG.md` | Security work state |
+| [Documentation](../README.md) | Player, developer and operational guides |
+| [Fly configuration](../../fly-rust.toml), [Rust Dockerfile](../../backend-rust/Dockerfile) | Production build and deployment |
+| `Dockerfile`, `fly.toml` | Historical Python build and deployment |
+| [CI](../../.github/workflows/ci.yml) | Build, test, parity and security checks |
+| `brain.md`, `project-log.md` | Technical notes and project history |

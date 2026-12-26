@@ -1,25 +1,22 @@
-# DEPLOYMENT_GUIDE.md
-
-> Part of `docs/06-deployment/`. How KwizBox is deployed and operated.
-> **Live:** <https://kwizbox-gh.fly.dev> (Fly.io, `jnb` / Johannesburg).
-> This supersedes the 2026-11-10 hosting deferral: the owner explicitly
-> requested a Fly.io deployment on 2026-11-14.
+# Deploying KwizBox
 
 ## Current production deployment
 
-**Release v10 is live.** Fly completed the paired frontend/Rust deployment from
-source `8fe10643` at **2026-12-13 12:14:18 UTC**. The
-[release checkpoint](RELEASE_CHECKPOINT_2026-12-13.md) records the tested image
-identities, successful real backup/restore, preserved database rows and schema,
-15 public HTTP checks and the live nine-question guest journey. The additional
-CI and dependency updates in [PR #5](https://github.com/AmoakoBarnie/KwizBox/pull/5)
-are not included in that deployed image.
+Use the [Rust runbook](RUST_CUTOVER_RUNBOOK.md) and [Fly configuration](../../fly-rust.toml). The table describes the intended topology. Confirm the running image, Machine and volume before a release. A merged pull request alone cannot establish the deployed version.
+
+### Content and scheduling
+
+- The configuration enables foreign-key enforcement and reviewed questions. Compare [stored, reviewed and playable inventories](../02-architecture/DATABASE_SCHEMA.md#reviewed-content) separately.
+- Check that the deployed binary contains the intended reviewed batch. Verify the backup and rehearse restoration before any approved insert. The maintenance helper checks a named batch in read-only mode and rejects existing IDs. Verify Free Play, offline packs and Duel availability after installation.
+- Check Daily eligibility separately. The checked-in configuration leaves `KWIZBOX_DAILY_ROTATION_START` unset. Confirm the runtime setting separately. For an approved activation, configure the same future UTC date before midnight and retain that date across releases. Check both sides of the boundary with an unchanged pool. See [selection rules](../../backend-rust/README.md#selecting-questions).
+
+### Fly topology
 
 | Item | Value |
 |---|---|
 | Fly app | `kwizbox-gh` (personal org, display name "Stephen Amoako") |
 | Public URL | <https://kwizbox-gh.fly.dev> |
-| Region | `jnb` (Johannesburg — the closest Fly region to Ghana; there is no Lagos region) |
+| Region | `jnb` (Johannesburg, recorded region) |
 | Machine | 1 × `shared-cpu-1x`, 512 MB RAM |
 | Persistent volume | `kwizbox_data`, 1 GB, mounted at `/data` |
 | Database | SQLite at `/data/trivia.db` |
@@ -30,14 +27,14 @@ are not included in that deployed image.
 
 **One Machine only.** SQLite lives on a single volume and Fly volumes cannot
 be attached to two Machines. Do not scale this app to multiple Machines while
-it uses SQLite. Migrating to Postgres is a prerequisite for horizontal scale.
+it uses SQLite. Revisit storage and process-local state before horizontal scaling.
 
 ## Deployment artifacts in the repo
 
 | Path | Purpose |
 |---|---|
 | `backend-rust/Dockerfile` | Current paired frontend/Rust runtime and database-maintenance helper |
-| `fly-rust.toml` | Current Rust deployment: app, region, port, volume, health check and VM size |
+| `fly-rust.toml` | Rust app, port, volume, health check and VM size |
 | `Dockerfile`, `fly.toml` | Historical Python image/configuration; not the release target for the attempt-dependent frontend |
 | `.dockerignore` | Keeps secrets, dev DBs, venvs, `node_modules` and docs out of the image |
 | `deploy/entrypoint.sh` | Historical Python startup: seeds an absent database, then starts uvicorn |
@@ -76,7 +73,7 @@ flyctl secrets set --app kwizbox-gh --stage \
 ```
 
 `flyctl secrets set` stages changes; the next `fly deploy` applies them. The
-current production secrets were set on 2026-11-14. The admin password is not
+initial production secrets were set on 2026-11-14. The admin password is not
 stored in the repo; the owner holds it.
 
 ### Data: sanitized seed + persistent volume
@@ -137,14 +134,7 @@ consistent production backup plus restored-copy rehearsal before rollout. The
 historical default `fly.toml` selects the paired Python implementation; it is
 not the deployment configuration for the attempt-dependent frontend.
 
-The repaired `smoke-auth.mjs` is now **disposable loopback only**. It creates
-synthetic accounts and exhausts rate-limit buckets, so it is no longer a public
-release probe. Run the [CI validation sequence](../05-testing/RUST_CI_IMPLEMENTATION.md)
-before release; its smoke has 37 checks against isolated Python/Rust services.
-The earlier Fly Machines API access interruption was resolved through normal
-authorized access before v10's successful backup and deployment. Its historical
-failure is not a current deployment block. PR #5's dependency updates still
-require a separate release with a fresh backup and acceptance record.
+Run [CI](../../.github/workflows/ci.yml) for the exact release source. Keep `smoke-auth.mjs` on disposable loopback services because it creates accounts and consumes rate limits.
 
 After an authorized rollout, start with read-only live health verification:
 
@@ -164,7 +154,7 @@ node frontend/tests/e2e-guest.mjs https://kwizbox-gh.fly.dev
 
 ## Backups and recovery
 
-Fly takes scheduled volume snapshots (5 retained). Create one manually before
+Confirm the current volume snapshot schedule and retention. Create a snapshot before
 any risky change:
 
 ```bash
@@ -174,7 +164,7 @@ flyctl volumes snapshots list <volume-id> --app kwizbox-gh
 ```
 
 For a consistent SQLite backup, follow the current
-[Rust backup/restore procedure](RUST_CUTOVER_RUNBOOK.md). The v10 image includes
+[Rust backup/restore procedure](RUST_CUTOVER_RUNBOOK.md). The Rust Dockerfile includes
 `/app/kwizbox-db-maintenance`; it does not rely on Python being installed in the
 runtime container. Use a distinct snapshot path, record and verify SHA-256,
 download the completed snapshot privately, and rehearse restore into a separate
@@ -190,7 +180,7 @@ questions, users or administrator accounts on an empty volume.
 
 - **Application code:** use the paired image, matching configuration and
   rollback procedure in [RUST_CUTOVER_RUNBOOK.md](RUST_CUTOVER_RUNBOOK.md).
-  The release checkpoint records the preceding v9 image. Preserve the existing
+  Capture the actual preceding image before each rollout. Preserve the existing
   Machine, volume and newer user writes.
 - **Database:** restore a verified snapshot only when the data recovery need
   justifies it and the owner has approved the resulting effect on newer writes.
@@ -199,27 +189,7 @@ questions, users or administrator accounts on an empty volume.
 
 ## Local development
 
-```bash
-# Backend (port 8001) — ADMIN_PASSWORD is required
-cd "/media/stephen/FILES/My Projects/KwizBox/backend"
-ADMIN_PASSWORD='<choose-one>' ./venv/bin/python -m uvicorn src.main:app \
-  --host 0.0.0.0 --port 8001
-
-# Frontend (port 5174; Vite proxies API + WebSocket, keeping the cookie first-party)
-cd "/media/stephen/FILES/My Projects/KwizBox/frontend"
-npm run dev -- --port 5174 --strictPort
-```
-
-Production build (same-origin, served by the backend):
-
-```bash
-cd frontend
-VITE_API_URL= npm run build
-```
-
-`frontend/.env.production` is intentionally empty (`VITE_API_URL=`), so a
-normal `npm run build` is same-origin too. First-time environment setup:
-`ENVIRONMENT_SETUP.md`.
+Use the [Rust demo and frontend instructions](ENVIRONMENT_SETUP.md#local-demo). The production web build uses the same origin for API requests.
 
 ## Post-deploy checklist (each release)
 

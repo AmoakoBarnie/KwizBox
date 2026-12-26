@@ -1,5 +1,13 @@
 # TEST_RESULTS.md
 
+## 2026-12-26 | Local documentation checks against a4f6d86
+
+- Built both Rust binaries with `cargo build --locked --bins`. A temporary database initialized with no foreign-key violations. The B6 English dry run planned 12 inserts and the local apply inserted 12. On port 18761, health and readiness returned success, Duel listed B6 English and a practice request returned 12 questions.
+- `cargo fmt --all -- --check` and `cargo clippy --locked --offline --all-targets -- -D warnings` passed. `cargo test --locked --offline --all-targets --no-fail-fast` passed 191 tests with one ignored. The optional `cargo test --locked --lib simulate_daily_rotation -- --ignored` passed separately.
+- The initial offline npm install lacked cached dependencies. After `npm ci --no-audit --no-fund`, running tests before building failed on missing `dist/sw.js`. `npm run build` succeeded with a large-chunk warning. Then `node --test tests/*.test.js` passed 85/85.
+- From `frontend/`, `node tests/run-gameplay-browser.mjs` passed 11 audit and 10 UI cases. `node tests/e2e-rust-gameplay.mjs` passed 6/6 and `node tests/e2e-offline-start.mjs` passed 9/9.
+- Reproduced 2,826 unique reviewed IDs across 73 class–subject pools. Checked relative Markdown links and anchors in the edited files. These local checks did not inspect Fly, run an Android build or establish hosted CI status.
+
 ## 2026-12-25 | Adaptive Free Play and recall
 
 - Rust `cargo test --locked --offline --all-targets --no-fail-fast` passed 185 tests. Coverage includes due boundaries, topic and level matching, cross-player isolation, exclusions, Daily stability and single credit. Clippy passed with warnings denied.

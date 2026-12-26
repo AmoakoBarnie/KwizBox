@@ -1,16 +1,42 @@
-# DATABASE_SCHEMA.md
+# SQLite schema
 
-> Part of `docs/02-architecture/`. Updated 2026-12-13 from the Rust SQL schema
-> and gameplay repair source. The candidate schema contains **14 application
-> tables**: the 13-table historical baseline plus `quiz_attempts`. SQLite
-> internals and SQLx migration bookkeeping are not included in that count.
-> This reference does not establish production migration or row counts.
+The Rust migrations define **15 application tables**. The 13 baseline tables are joined by `quiz_attempts` and `challenge_question_versions`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+
+## Reviewed content
+
+From the repository root, reproduce the [overview](../../README.md) counts without opening a database.
+
+```bash
+python3 - <<'PYTHON'
+import json
+from collections import Counter
+from pathlib import Path
+
+rows = json.loads(Path("backend-rust/src/reviewed_questions.json").read_text(encoding="utf-8"))
+pools = Counter((r["class_level"], r["subject"]) for r in rows)
+assert len({r["id"] for r in rows}) == len(rows)
+print("questions", len(rows), "subjects", len({s for c, s in pools}))
+print("classes", len({c for c, s in pools}), "pools", len(pools))
+print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
+PYTHON
+```
+
+At revision `a4f6d86` this yields 2,826 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
+
+| Inventory | What determines membership |
+| --- | --- |
+| Stored bank | The database's `questions` table, including inactive and unreviewed records. |
+| Reviewed catalogue | The JSON embedded at build time. Adding an authored batch to Git alone leaves the mounted database unchanged. |
+| Playable questions | In reviewed mode, [learner_questions](../../backend-rust/src/learner_questions.sql) requires a matching active ID and the original or reviewed subject, class and question text. The reviewed row supplies the answer and explanation. |
+
+[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) use matching curriculum paths for topic labels. Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
 
 ## Sources and conventions
 
 The schema sources are
 [0001_initial_sqlite_schema.sql](../../backend-rust/migrations/0001_initial_sqlite_schema.sql),
-[0002_quiz_attempts.sql](../../backend-rust/migrations/0002_quiz_attempts.sql)
+[0002_quiz_attempts.sql](../../backend-rust/migrations/0002_quiz_attempts.sql),
+[0003_challenge_question_versions.sql](../../backend-rust/migrations/0003_challenge_question_versions.sql)
 and [schema.rs](../../backend-rust/src/schema.rs). The Python ORM and earlier
 migration captures remain historical compatibility references.
 
@@ -171,9 +197,9 @@ creator, class, subject, comma-separated `question_ids`, creation/expiry time
 and status. Share codes may contain letters and digits. Current creation
 selects 12 questions and gives the challenge a 24-hour lifetime.
 
-**Snapshot limitation:** these rows contain IDs, not immutable answer/key or
-option snapshots. Challenge checks and grading still use the current bank;
-the normal-attempt repair does not freeze a friend's challenge content.
+### challenge_question_versions
+
+Migration `0003` adds a text primary key `challenge_code` referencing `challenges.code` with cascading deletion and a required text `pack_digest`. Reviewed challenge creation records a digest of the ordered pack. [Retrieval and submission](../../backend-rust/src/routes/challenge.rs) check that the current pack still matches. Missing or changed versions require a new code. Existing scores remain intact. The digest cannot reconstruct the original questions.
 
 ### challenge_sessions
 
@@ -202,8 +228,8 @@ quiz/membership/challenge status changes together.
 
 For a fresh database, `ensure_schema` runs the SQLx migrations and verifies all
 required tables. For an existing database, it first verifies the 13 legacy
-tables/critical columns, then applies only the idempotent `0002` DDL inside a
-transaction and verifies that `quiz_attempts` exists before serving requests.
+tables/critical columns, then applies the additive `0002` and `0003` SQL in one
+transaction and verifies the required columns of both tables before serving requests.
 Existing user, question, session and progress rows are not rewritten.
 
 The existing-database path neither replays `0001` nor invents SQLx baseline
