@@ -15,9 +15,19 @@ const question = {
   correct_index: 2, selected_index: 0, is_correct: false, evidence: 'He checked his bag.',
 }
 
-test('reading is an explicit Free Play selection for BS4, BS5 and BS6 English', () => {
-  for (const class_level of ['B4', 'B5', 'B6']) assert.ok(supportsReading({ ...cfg, class_level }))
-  for (const override of [{ class_level: 'B7' }, { subject: 'Science' }, { offline: true }, { daily: true }]) {
+test('reading is an explicit Free Play selection for BS4–BS6 and JHS 1–3 English', () => {
+  for (const class_level of ['B4', 'B5', 'B6', 'B7', 'B8', 'B9']) {
+    const active = { ...cfg, class_level }
+    assert.ok(supportsReading(active))
+    const query = 'class_level=' + class_level + '&subject=English&reading_passages=true'
+    assert.equal(practiceUrl(class_level, question), '/quiz?' + query)
+    assert.equal(perfectRunParams(active), query + '&perfect_run=true')
+    for (const override of [{ subject: 'Science' }, { offline: true }, { daily: true }]) {
+      assert.equal(supportsReading({ ...active, ...override }), false)
+      assert.doesNotMatch(perfectRunParams({ ...active, ...override }), /reading_passages/)
+    }
+  }
+  for (const override of [{ class_level: 'B3' }, { class_level: 'S1' }]) {
     assert.equal(supportsReading({ ...cfg, ...override }), false)
     assert.doesNotMatch(perfectRunParams({ ...cfg, ...override }), /reading_passages/)
   }

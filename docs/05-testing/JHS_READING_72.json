@@ -1,0 +1,847 @@
+{
+  "batch": "2026-12-27-jhs-reading-72",
+  "baseline": "ea151bf8119639c91577525a60a885e6dfb1a721",
+  "curriculum_sha256": "591295cce071d3021e5b9259594a0733000be081693e2c7ece2a12ba0605b961",
+  "passages": [
+    {
+      "id": "r7-01",
+      "genre": "Short story",
+      "words": 115,
+      "indicator": "B7.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+      "readability": "B7 · A change of viewpoint explains a puzzling choice. Readers infer a connection from actions in sequence.",
+      "items": [
+        {
+          "id": -1133401,
+          "indicator": "B7.2.1.1.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+          "answer": "The doors of the houses",
+          "question_sha256": "b2792ded0c74f6afaecc7d04b57582f47c8088856d098264b1926f3af5cf2c18",
+          "evidence": "sat facing the houses"
+        },
+        {
+          "id": -1133402,
+          "indicator": "B7.2.1.1.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=44",
+          "answer": "He thought Sika should face the sea.",
+          "question_sha256": "5c4ede3a39f1c9f1b52cdc424a82ff1462665b52d0790eb8c4f25bf01d2dfd25",
+          "evidence": "“You are missing the best view,” he said."
+        },
+        {
+          "id": -1133403,
+          "indicator": "B7.2.1.1.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=44",
+          "answer": "People coming out were a clue.",
+          "question_sha256": "d6bade6c16cf72311df323779f24726eb551a3f7d0ad038b75dd6a32fc7376f9",
+          "evidence": "a woman opened a blue door and shook out a cloth. A boy came running from another house carrying a basket. Two more doors opened.\n\nSika sprang up. “My mother’s boat is in!"
+        }
+      ],
+      "passage_sha256": "28df8551e5616deccbb9aeb02df73b3bfc5264f4017e3ecffb77791f9a20ca43"
+    },
+    {
+      "id": "r7-02",
+      "genre": "Short story",
+      "words": 124,
+      "indicator": "B7.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+      "readability": "B7 · Two meanings of a familiar word are distinguished through a concrete demonstration.",
+      "items": [
+        {
+          "id": -1133404,
+          "indicator": "B7.2.1.1.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=44",
+          "answer": "They had no postage stamps.",
+          "question_sha256": "5aaeb8109c700ea63247c1dacc3652c13e12e5fedd4a330630437979e6b44c41",
+          "evidence": "The only envelopes I found had arrived by hand."
+        },
+        {
+          "id": -1133405,
+          "indicator": "B7.2.1.1.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+          "answer": "The letters now read normally.",
+          "question_sha256": "7547e442aca5cd787e45248b2e2167eb4f49ab1ec8d42415e9d1ccf125672010",
+          "evidence": "the letters of his name ran backwards. I pressed it on his ink pad and then on a piece of paper. His name appeared the right way round."
+        },
+        {
+          "id": -1133406,
+          "indicator": "B7.2.1.1.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=44",
+          "answer": "Postage stamps and marks made with ink stamps",
+          "question_sha256": "50bff72bac340a39fa951a34070967d43adbce0d4e55e68ec95f36a11655b3f7",
+          "evidence": "Under the first she pinned the envelope. Under the new one she pinned my sheet."
+        }
+      ],
+      "passage_sha256": "a36a4481628ab176a8dbb3ab73b6599b997c8ae7acd9b66a3c13328b6f3c6a67"
+    },
+    {
+      "id": "r7-03",
+      "genre": "School story",
+      "words": 116,
+      "indicator": "B7.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+      "readability": "B7 · Time markers and the artist’s actions let readers revise their first impression of the empty frame.",
+      "items": [
+        {
+          "id": -1133407,
+          "indicator": "B7.2.1.1.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=44",
+          "answer": "It gives readers a reason to wonder what will change.",
+          "question_sha256": "e0711837e9917209449e018ffec9df6a8fa1383210888800e5090a3d76af224b",
+          "evidence": "A card beneath it read, “Return at four.”"
+        },
+        {
+          "id": -1133408,
+          "indicator": "B7.2.1.1.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+          "answer": "The breeze moved the leaf that cast the shadow.",
+          "question_sha256": "98ee7b1d833ac6b2ee99ec23d218caae894c34def20e19a4a1d157aeee6927a3",
+          "evidence": "The shadow of a long, curling leaf fell neatly inside the frame. A breeze stirred the fern, and the picture trembled."
+        },
+        {
+          "id": -1133409,
+          "indicator": "B7.2.1.1.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+          "answer": "The leaf’s clear shadow would fail to appear.",
+          "question_sha256": "10851ff6328cf380872de0d03640e43b91a867bd3e209ad40b16c424c6ec0d66",
+          "evidence": "At four, a blade of sunlight slipped through the window."
+        }
+      ],
+      "passage_sha256": "db9a79c988ade253a194576df5eb9036ef0ab3eef3fcfaa1fcd7613cf5011a69"
+    },
+    {
+      "id": "r7-04",
+      "genre": "Short story",
+      "words": 113,
+      "indicator": "B7.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+      "readability": "B7 · A missing line is explained through a later achievement and a change in who is writing.",
+      "items": [
+        {
+          "id": -1133410,
+          "indicator": "B7.2.1.1.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=44",
+          "answer": "Cross the pool without using the rail",
+          "question_sha256": "1de963e621b539b373b7e2c3e1617039545bd23fa879946e78e4b144d217dabe",
+          "evidence": "He had finally crossed the pool without holding the rail."
+        },
+        {
+          "id": -1133411,
+          "indicator": "B7.2.1.1.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=44",
+          "answer": "It lets Kweku report his own progress.",
+          "question_sha256": "b3f22cf23e3cd2035222415d873df98a7a8c5c0092c62f433221a237eba4df6b",
+          "evidence": "The last paragraph ended with a question about his swimming lessons. A space followed it."
+        },
+        {
+          "id": -1133412,
+          "indicator": "B7.2.1.1.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
+          "answer": "Today I swam all the way across on my own!",
+          "question_sha256": "f5df2276bfadf2d5a28e0ec39a164b3e9462b864eeca17b369a42171d3e80ae3",
+          "evidence": "On Thursday, Kweku came home waving his swimming certificate. He had finally crossed the pool without holding the rail."
+        }
+      ],
+      "passage_sha256": "3653eba8904daf4b568527de27f7204b1738a858b17f91c1823563f87dd8e445"
+    },
+    {
+      "id": "r7-05",
+      "genre": "Public notice",
+      "words": 110,
+      "indicator": "B7.2.1.2.2",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+      "readability": "B7 · Headings, deadlines and a conditional rule help readers find and apply practical information.",
+      "items": [
+        {
+          "id": -1133413,
+          "indicator": "B7.2.1.2.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+          "answer": "After the swap",
+          "question_sha256": "36cdcec705880bffcb434b0cfaf718932936347588741c3ce5ff7b7e1c5413c4",
+          "evidence": "After the swap\nAny unused tickets will still be valid at the next swap in July."
+        },
+        {
+          "id": -1133414,
+          "indicator": "B7.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=46",
+          "answer": "One",
+          "question_sha256": "0f9972a2b0759583cee2c8439730e414d8f1205c78254bb747c3c4cb55915d6b",
+          "evidence": "Each book must have a cover and all its pages. A librarian will give you a ticket for each book accepted."
+        },
+        {
+          "id": -1133415,
+          "indicator": "B7.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=46",
+          "answer": "Another reader or the library may keep it.",
+          "question_sha256": "d8e78186148bcd481ff30a03459929da72e9f48fe32002e9e15401781798ac5e",
+          "evidence": "Books left on the table will join the library collection. Please give us only books you are willing to part with."
+        }
+      ],
+      "passage_sha256": "73af017f656669beb264d5c996465b42cd58d55b89e548f346c353decfcf86ae"
+    },
+    {
+      "id": "r7-06",
+      "genre": "Letter to the editor",
+      "words": 108,
+      "indicator": "B7.2.1.2.2",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+      "readability": "B7 · The letter distinguishes personal enjoyment from an unsupported claim about everybody’s experience.",
+      "items": [
+        {
+          "id": -1133416,
+          "indicator": "B7.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+          "answer": "The scene with the chief and the goat was the funniest.",
+          "question_sha256": "f0b117edce0d502d4cf302a65365f709dd4c8ec27e73f00af44aef5ffb4f75b8",
+          "evidence": "The funniest part was watching the chief try to hide a goat in his office."
+        },
+        {
+          "id": -1133417,
+          "indicator": "B7.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=46",
+          "answer": "Two friends missed much of the dialogue.",
+          "question_sha256": "425751f6aecd7b53b9efe48828f2f654ebdd276f043d288c585cf15ed4ee0543",
+          "evidence": "They had seen the goat but had missed nearly every word the chief said."
+        },
+        {
+          "id": -1133418,
+          "indicator": "B7.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=46",
+          "answer": "Whether speech is clear across the field",
+          "question_sha256": "d2530562163a5f3ecca733dfa87f9beab320b916861e26eb37430684ca2ef505",
+          "evidence": "ask someone in each part of the field to repeat a sentence from it"
+        }
+      ],
+      "passage_sha256": "0e1a597bd678bfbd541157f8db203acf609f48a2f6a7ff7ad9be30912b73078d"
+    },
+    {
+      "id": "r7-07",
+      "genre": "Visitor guide",
+      "words": 108,
+      "indicator": "B7.2.1.2.2",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+      "readability": "B7 · An example illustrates a local numbering convention. Two other ways of locating a room are described separately.",
+      "items": [
+        {
+          "id": -1133419,
+          "indicator": "B7.2.1.2.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+          "answer": "To show how the two digits work together",
+          "question_sha256": "499778404034546af139082ff1236f98e0178c1d769fc4be2cc2c8d71442ba2e",
+          "evidence": "For example, Room 23 is the third door from the stairs on the upper floor."
+        },
+        {
+          "id": -1133420,
+          "indicator": "B7.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=46",
+          "answer": "Fourth door from the stairs on the ground floor",
+          "question_sha256": "58c3fc8a95465fa6b10379d96940b70a9dc5e5ffba060072944738598065fc26",
+          "evidence": "A number beginning with 1 means the ground floor, and 2 means the floor above it. The second digit tells you which door to count from the staircase."
+        },
+        {
+          "id": -1133421,
+          "indicator": "B7.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=46",
+          "answer": "Every room has a different animal beside its door.",
+          "question_sha256": "a3d94a07eb5cd699855922015c2b51d3a3be2228eda46e80ae294062cb4c1640",
+          "evidence": "If you prefer pictures, look beside each door for the same animal symbol that appears on your invitation. The symbols are different for every room."
+        }
+      ],
+      "passage_sha256": "7657b273750b1cec9c7980875034c92dcaa109cdb622789cbbb522a785ed4266"
+    },
+    {
+      "id": "r7-08",
+      "genre": "Club report",
+      "words": 113,
+      "indicator": "B7.2.1.2.2",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+      "readability": "B7 · A short report asks readers to connect quantities with the practical limits described in the second paragraph.",
+      "items": [
+        {
+          "id": -1133422,
+          "indicator": "B7.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+          "answer": "Buying more handles of the same size",
+          "question_sha256": "835313405d8fa52c92e0be7208413f2c94e347e335c398beb410cdc02cfad6bb",
+          "evidence": "Our secretary suggested buying six more handles of the same size."
+        },
+        {
+          "id": -1133423,
+          "indicator": "B7.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=46",
+          "answer": "Four umbrellas needed a different size.",
+          "question_sha256": "b8bb12f949b0d31d3b3d74b38bf05c0ad4f200860d5054e552fe93af55bf2c65",
+          "evidence": "only two fitted the umbrellas on the table"
+        },
+        {
+          "id": -1133424,
+          "indicator": "B7.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=46",
+          "answer": "Umbrellas that would not open",
+          "question_sha256": "265931a217d56ba40856f46d992456b85cb6d21dc36f64daabd82f5407c63466",
+          "evidence": "We also invited a repairer to demonstrate how umbrellas open."
+        }
+      ],
+      "passage_sha256": "4671b469946cc1708a0704ae97f3718439f82140210c32afd87ee8762845c340"
+    },
+    {
+      "id": "r8-01",
+      "genre": "Field report",
+      "words": 126,
+      "indicator": "B8.2.1.2.3",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "readability": "B8 · Readers use a map key, apply a counting convention and identify a limit on what the marks reveal.",
+      "items": [
+        {
+          "id": -1133425,
+          "indicator": "B8.2.1.2.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=81",
+          "answer": "How to interpret a circle on the map",
+          "question_sha256": "c342bd890c732530989cff2c7f1d23df66c359847afe3c7f7a4a26d08ac450fa",
+          "evidence": "Each circle stands for a distinct sound heard during a five-minute visit."
+        },
+        {
+          "id": -1133426,
+          "indicator": "B8.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+          "answer": "Two",
+          "question_sha256": "3697528cef8f93c933a4cbc4ae4f513674e5e5ecb6761e133c7bb2f1c42e42f4",
+          "evidence": "Three delivery vans sounding identical horns count as one kind of sound."
+        },
+        {
+          "id": -1133427,
+          "indicator": "B8.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "More kinds of sound were recorded by the bakery.",
+          "question_sha256": "5e794d33b3c6391a0ca0c0bf5cec376c04d1449db760593473c91174eb0013c6",
+          "evidence": "On the first map, the area beside the bakery was almost blank. On the second, the same corner was covered with little circles."
+        }
+      ],
+      "passage_sha256": "2bdf9ab1fc57e6880cf54b362919218565f110ea91dabfa83407e368c841eed7"
+    },
+    {
+      "id": "r8-02",
+      "genre": "Editor’s note",
+      "words": 130,
+      "indicator": "B8.2.1.2.3",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "readability": "B8 · The contrast between two openings shows how audience, purpose and limited space influence editorial decisions.",
+      "items": [
+        {
+          "id": -1133428,
+          "indicator": "B8.2.1.2.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=81",
+          "answer": "The result and how close it was",
+          "question_sha256": "f76862d270cc1fddf7efc315bd3afbc1792d3f471f64d281f562896ab76926d8",
+          "evidence": "Class 8B won the debate on Friday by a single point."
+        },
+        {
+          "id": -1133429,
+          "indicator": "B8.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "Cutting its ending would still leave the result in place.",
+          "question_sha256": "1170bc437012c6be98fd31decc1c9e48d25f6715f6245fc61eaa40601f77527b",
+          "evidence": "The winning team appeared in the final sentence.\n\nThe second began, “Class 8B won the debate on Friday by a single point."
+        },
+        {
+          "id": -1133430,
+          "indicator": "B8.2.1.2.6",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "Its journey details could suit a different purpose.",
+          "question_sha256": "b7c19725e7da1fc32390da6cbc4a18676269622a0e44770dd9cf1e5dc34616c5",
+          "evidence": "The first writer has agreed to develop the bus journey into a separate piece for our travel page."
+        }
+      ],
+      "passage_sha256": "661c4f152a909dd82542fe3c0c338c901891976229807be738bb4d042d5dcaf7"
+    },
+    {
+      "id": "r8-03",
+      "genre": "Design interview",
+      "words": 121,
+      "indicator": "B8.2.1.2.3",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "readability": "B8 · A sequence of design changes allows readers to visualise a structure and connect feedback with revisions.",
+      "items": [
+        {
+          "id": -1133431,
+          "indicator": "B8.2.1.1.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=80",
+          "answer": "Back to back with a support between them",
+          "question_sha256": "78f9715f239aefda865e6a311c482333c1d71d91714424abf25e41396cc444f5",
+          "evidence": "We divided the seat into two narrower seats facing opposite directions. The gap holds a shared backrest, so either group can lean back."
+        },
+        {
+          "id": -1133432,
+          "indicator": "B8.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+          "answer": "The end of the bench with little space",
+          "question_sha256": "12299ab1ff53a59f1c897e0b534dc92653b0d9735551a14387f10defc3271bd2",
+          "evidence": "A pupil using crutches pointed out how little room remained at one end. We are moving the litter bin that stands there."
+        },
+        {
+          "id": -1133433,
+          "indicator": "B8.2.1.2.5",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "Invite pupils with different needs to try it and revise the layout.",
+          "question_sha256": "0e1420b633bebea8b9086a83b3265f189fe95ece6cbf040f1815b9686d73e31b",
+          "evidence": "A pupil using crutches pointed out how little room remained at one end. We are moving the litter bin that stands there."
+        }
+      ],
+      "passage_sha256": "d27ab6021e34959a7a764d9aab7eee80456d3ab106165c68c9c07a96cf0c3226"
+    },
+    {
+      "id": "r8-04",
+      "genre": "Instructions for a history club",
+      "words": 124,
+      "indicator": "B8.2.1.2.3",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "readability": "B8 · An unresolved example illustrates why a plausible reconstruction is different from an accurate record.",
+      "items": [
+        {
+          "id": -1133434,
+          "indicator": "B8.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+          "answer": "A gap marked [not clear] with its recording time",
+          "question_sha256": "629274d9da77877b028d5358e3f4ce84332ede926aa13c4f4d932d05a5aeb921",
+          "evidence": "If part of the recording is unclear, mark the gap with the words [not clear] and note the time shown on the recorder."
+        },
+        {
+          "id": -1133435,
+          "indicator": "B8.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "They fit the sentence but describe very different actions.",
+          "question_sha256": "b616281ced5fa380e3dc4b8cbdd3fdccf04e1cbe28c75df235807d34cba81ffa",
+          "evidence": "One listener supplied “built” and another supplied “crossed”. Both sentences made sense."
+        },
+        {
+          "id": -1133436,
+          "indicator": "B8.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+          "answer": "It resolved the uncertainty about the missing words.",
+          "question_sha256": "6dbcf6d4e546d55702ad3dc844da15059ff86a0f02208139829b168df1d56fc6",
+          "evidence": "Only a later conversation with the speaker settled the matter. We dated that correction separately."
+        }
+      ],
+      "passage_sha256": "4e6ec9334093d18633ad6cf5bd0ab1191442ac349c3281db30ac99061f612845"
+    },
+    {
+      "id": "r8-05",
+      "genre": "Business club case study",
+      "words": 116,
+      "indicator": "B8.2.1.2.3",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "readability": "B8 · A short case study separates incoming requests from completed work and requires a prediction using the stated queue rule.",
+      "items": [
+        {
+          "id": -1133437,
+          "indicator": "B8.2.1.2.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=81",
+          "answer": "To separate demand from completed deliveries",
+          "question_sha256": "baadb5c7a8a07be933817684cb65bd680e96886303c4a1a2e33d463bec29320b",
+          "evidence": "one headed “Orders received” and the other “Folders supplied”."
+        },
+        {
+          "id": -1133438,
+          "indicator": "B8.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "The number of new orders, from fifteen to thirty",
+          "question_sha256": "3b69936a978323f0529ca25fa4202d1ff1669ed098e5d010c35c8707b2737d8e",
+          "evidence": "On Monday the order book showed fifteen requests. We supplied all fifteen by the end of the day. On Tuesday there were thirty requests, but we supplied only twenty."
+        },
+        {
+          "id": -1133439,
+          "indicator": "B8.2.1.1.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=80",
+          "answer": "Ten waiting customers and two new customers",
+          "question_sha256": "cc9ee66809057230d219e07bb68b838a0f8e863b47dbedd8c190c53a1745e369",
+          "evidence": "Our rule is to serve customers in the order in which they ask"
+        }
+      ],
+      "passage_sha256": "f96d0d3d5d07dbcef412b6cc8cf6aa1fe9e6bf61234195bae5f76189572929f8"
+    },
+    {
+      "id": "r8-06",
+      "genre": "Instructions and field note",
+      "words": 123,
+      "indicator": "B8.2.1.2.3",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "readability": "B8 · Two observations use different reference points. Readers must distinguish a report from a conclusion about height.",
+      "items": [
+        {
+          "id": -1133440,
+          "indicator": "B8.2.1.1.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=81",
+          "answer": "The name, collection place and month",
+          "question_sha256": "954f3b8bddc32e748e14b6b221794dc8f10905f6fb5666b8666e123ae9243413",
+          "evidence": "Write the name of the plant, the place where you collected the seeds and the month of collection on the front."
+        },
+        {
+          "id": -1133441,
+          "indicator": "B8.2.1.2.6",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "They describe different plants using different comparisons.",
+          "question_sha256": "cb96e85fa1e6a5543e9b367c5419216aefc8c5cbc02c16eb143928d7c95b6c82",
+          "evidence": "Taken from the shortest plant in the row.” The next grower added, “Two plants grew taller than my fence."
+        },
+        {
+          "id": -1133442,
+          "indicator": "B8.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "Measure all the plants at the same age using the same unit.",
+          "question_sha256": "5ebe2e6933e282da72cf6ac3aebcbe3b079b15b0849e3a81cd6976ad803994da",
+          "evidence": "The fence had not been measured, and we knew nothing about the heights of the other plants in the second garden."
+        }
+      ],
+      "passage_sha256": "01c4147f8ca8cb3bbfcd9e5a530a8c52f94ed30cc7387fd51de8d0f2e617b884"
+    },
+    {
+      "id": "r8-07",
+      "genre": "Communications review",
+      "words": 125,
+      "indicator": "B8.2.1.2.3",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "readability": "B8 · Two versions of a message show how a reader’s background knowledge affects clarity.",
+      "items": [
+        {
+          "id": -1133443,
+          "indicator": "B8.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+          "answer": "The pupils going to the science fair",
+          "question_sha256": "756e6f4ff0353612c9a0b6cbff715fbf59cdffee8b1b8c4973e939b875c24cc7",
+          "evidence": "Pupils going to the science fair on Friday should meet at the library steps at 9 a.m."
+        },
+        {
+          "id": -1133444,
+          "indicator": "B8.2.1.2.6",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "Teachers were more likely to know the school’s routines.",
+          "question_sha256": "5607909b3eb5a10fa0be1524976c6960db23577b38bf40b87b73a396ed2a9833",
+          "evidence": "The first had been adapted from a note for teachers."
+        },
+        {
+          "id": -1133445,
+          "indicator": "B8.2.1.2.5",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "Meet at the main gate at 8 a.m. on Tuesday.",
+          "question_sha256": "2a326db80798af0664a575a2b6349aa4eb0709e97844465fff36c045b8d137e0",
+          "evidence": "meet at the library steps at 9 a.m."
+        }
+      ],
+      "passage_sha256": "a0cba7272781f5dd8d85cfae84eae9051984361c3350dd351ea7fcbb2d50fac6"
+    },
+    {
+      "id": "r8-08",
+      "genre": "Workshop profile",
+      "words": 131,
+      "indicator": "B8.2.1.2.3",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "readability": "B8 · A physical process explains an unexpected result. Learners compare two designs and infer the value of a sample.",
+      "items": [
+        {
+          "id": -1133446,
+          "indicator": "B8.2.1.1.1",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=80",
+          "answer": "Folding one printed strip to form both faces",
+          "question_sha256": "6c2517fb58586ef9c51fec9ea91c4efca770fdd1ecea0a9954e79edd8c7169ce",
+          "evidence": "Yet the letters on the other side stood upside down. The club had folded a single long strip in half to make the front and back."
+        },
+        {
+          "id": -1133447,
+          "indicator": "B8.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+          "answer": "A line where pieces of cloth are sewn together",
+          "question_sha256": "d5883c52ba72643995dd81c5364ba53fcc157a1258707fb4e69266537a72ab02",
+          "evidence": "before joining the sides and bottom. This design required one extra seam"
+        },
+        {
+          "id": -1133448,
+          "indicator": "B8.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=83",
+          "answer": "It showed the problem the new design solved.",
+          "question_sha256": "2c2a5cd9b08b7f46a31c8e8ee50a43daff7a3510c72116df3cca0faa9d807f55",
+          "evidence": "The club kept the first bag to show visitors why the pattern had changed."
+        }
+      ],
+      "passage_sha256": "6cf3fd2c1be167ea062c09e5084c3efdb1f185e75ade81064d6591a4f3f7548e"
+    },
+    {
+      "id": "r9-01",
+      "genre": "Media comparison",
+      "words": 133,
+      "indicator": "B9.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+      "readability": "B9 · A change of camera position, two captions and a timetable require readers to separate observation from interpretation.",
+      "items": [
+        {
+          "id": -1133449,
+          "indicator": "B9.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "One implies protest, the other service.",
+          "question_sha256": "a1295ffcbf4174aed8af240cb590faa0d7ebb1b60f7b39130fd6c6338fad0d21",
+          "evidence": "Pupils walk out of youth forum, taking their seats with them”. The school magazine used the same picture under “Volunteers move extra chairs to the courtyard"
+        },
+        {
+          "id": -1133450,
+          "indicator": "B9.2.1.2.5",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "Both pictures predate the scheduled start.",
+          "question_sha256": "5ca37177483235077f26e409acf40c652315d4b9c6ec2e2b49b2dbcd9f844d8b",
+          "evidence": "The programme listed the main forum for nine o’clock."
+        },
+        {
+          "id": -1133451,
+          "indicator": "B9.2.1.1.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=112",
+          "answer": "The semicircle and the discussion sign",
+          "question_sha256": "2dfdf102f5c91d3f470ea7a95c508362e068b638e3ae2d96b08f0cf3389dee66",
+          "evidence": "the same six pupils setting the chairs in a semicircle outside. Behind them, a banner read “Outdoor discussion group, 8.30”"
+        }
+      ],
+      "passage_sha256": "f4172f349ab813379ce29406379b584f0d59ee405ea98863d4ebbe8c42085ddd"
+    },
+    {
+      "id": "r9-02",
+      "genre": "Reflective narrative",
+      "words": 134,
+      "indicator": "B9.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+      "readability": "B9 · The narrator’s change of mind introduces two meanings of completeness and the symbolic use of a boundary.",
+      "items": [
+        {
+          "id": -1133452,
+          "indicator": "B9.2.1.2.7",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=115",
+          "answer": "A personal journey can outgrow a map’s borders.",
+          "question_sha256": "4629533eae89da1887baecb0aa96473ae19808e6c3a6e973e80026054ed43cac",
+          "evidence": "the printed map ended at the district boundary. As a child she had added the final stretch so that her younger brother could follow their journey all the way to their grandmother’s house."
+        },
+        {
+          "id": -1133453,
+          "indicator": "B9.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=113",
+          "answer": "The narrator learnt their original purpose.",
+          "question_sha256": "d783747e27deb36740a5823b2711379adfad777cfa952aa87540200380596485",
+          "evidence": "As a child she had added the final stretch so that her younger brother could follow their journey all the way to their grandmother’s house."
+        },
+        {
+          "id": -1133454,
+          "indicator": "B9.2.1.1.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+          "answer": "One shows distances, the other a family memory.",
+          "question_sha256": "38f085050459dc94bd5fed6c978d4deb47e9253f130d60364a2708ae70065a96",
+          "evidence": "I entered a new drawing, measured carefully from a current map. Beside it I placed the open atlas."
+        }
+      ],
+      "passage_sha256": "024b1c2d8022c3f70bab9f45cd52738cd3f12ceaac18d44994892c05a9a6727b"
+    },
+    {
+      "id": "r9-03",
+      "genre": "Programme proposal and reply",
+      "words": 149,
+      "indicator": "B9.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+      "readability": "B9 · Readers distinguish a shared aim from disagreement over methods and evaluate an indirect consequence.",
+      "items": [
+        {
+          "id": -1133455,
+          "indicator": "B9.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "Both favour reusable bottles.",
+          "question_sha256": "9cb837b84ba4decf53ca53e5afb16f1b4566c97dfac6644dc1ad3e48a8d50f3c",
+          "evidence": "We support the aim, but our rehearsal raised two questions."
+        },
+        {
+          "id": -1133456,
+          "indicator": "B9.2.1.2.5",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "A nearly complete list makes omissions easy to spot.",
+          "question_sha256": "d06c8bfb4d1e030630b918b2d1baf273234af8964b1900293b0b1ed64f4c5616",
+          "evidence": "in a class where nearly everyone brings a bottle, listeners may easily identify the two or three pupils left off the list."
+        },
+        {
+          "id": -1133457,
+          "indicator": "B9.2.1.1.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=112",
+          "answer": "Changes in pupils’ use of reusable bottles",
+          "question_sha256": "270b621e1437e871d5b24edc5ef47afe6d482d5511d055f1505d7c1695ed7bd4",
+          "evidence": "Recognition will encourage others to follow."
+        }
+      ],
+      "passage_sha256": "46dd21a1ce7670cf0ce9072e028b10ff2250eb6cb79ba4879a2f05b58868ecc5"
+    },
+    {
+      "id": "r9-04",
+      "genre": "Short story",
+      "words": 133,
+      "indicator": "B9.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+      "readability": "B9 · The ending turns on the precise meaning of a repeated phrase and a physical clue. Readers infer tone and account for a difference.",
+      "items": [
+        {
+          "id": -1133458,
+          "indicator": "B9.2.1.2.8",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=116",
+          "answer": "A record of payments",
+          "question_sha256": "b51da2f77a1c271848d8a22636cbba3440983d7c46ef7013b2b4df75c5a70b27",
+          "evidence": "Madam Dede entered the day’s payments in a blue ledger."
+        },
+        {
+          "id": -1133459,
+          "indicator": "B9.2.1.2.5",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "The ledger and the cash agreed.",
+          "question_sha256": "2be50682dbb2374031574effc03cd7d9c1e8ffff0de58408c995f616b188a425",
+          "evidence": "Madam Dede counted the cash. It agreed with the ledger."
+        },
+        {
+          "id": -1133460,
+          "indicator": "B9.2.1.2.6",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=115",
+          "answer": "He was right yet had overlooked the lid.",
+          "question_sha256": "7c5117bc7d2283ec461ad73b786146e7cb5ea3468a304fcb826ee32dd2255f7a",
+          "evidence": "A smear of glue from a repaired label had caught a small rectangle of paper.\n\n“In the tin,” he repeated, rather less triumphantly than he had intended."
+        }
+      ],
+      "passage_sha256": "0e21b93b39fe5e9cd37a58631bceff7ec4c3d35566d37d515a2270965e165289"
+    },
+    {
+      "id": "r9-05",
+      "genre": "Report and correction",
+      "words": 118,
+      "indicator": "B9.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+      "readability": "B9 · A small numerical example distinguishes an average from a universal claim. The text supplies the averages so the task centres on interpretation.",
+      "items": [
+        {
+          "id": -1133461,
+          "indicator": "B9.2.1.2.5",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "Someone waited 40 minutes.",
+          "question_sha256": "c1928dfe0be9558cd59bf87493da634227055bf13032310e29de718469705787",
+          "evidence": "five other visitors waited 5, 5, 10, 10 and 40 minutes."
+        },
+        {
+          "id": -1133462,
+          "indicator": "B9.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "It limits the claim to an average from a sample.",
+          "question_sha256": "63c6a42a50b587b84b2268027e8198a8ed78cfc4228de6808d10d130178db2ff",
+          "evidence": "Average wait falls on sample afternoon."
+        },
+        {
+          "id": -1133463,
+          "indicator": "B9.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=113",
+          "answer": "How delays vary with arrival times and staffing",
+          "question_sha256": "9789f7aea03530a46cccab2517612676e0899c26fef490561abc83f053c1648e",
+          "evidence": "record the time of arrival and the number of staff on duty for several weeks."
+        }
+      ],
+      "passage_sha256": "365bd09ba8f5580cbc0164b954fa12e46ca2ef1682bf7876e418d9e3bb5c3053"
+    },
+    {
+      "id": "r9-06",
+      "genre": "Poem",
+      "words": 115,
+      "indicator": "B9.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+      "readability": "B9 · A recurring sound and personification reveal a change of place without a direct statement about the market’s destination.",
+      "items": [
+        {
+          "id": -1133464,
+          "indicator": "B9.2.1.2.7",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=115",
+          "answer": "The space was alive with many voices.",
+          "question_sha256": "696c49fed02c6989860ac9382c3e82d68b10612e77b36b2c0a1c9a5de1b5d542",
+          "evidence": "At seven, the courtyard had a hundred tongues."
+        },
+        {
+          "id": -1133465,
+          "indicator": "B9.2.1.2.6",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=115",
+          "answer": "It makes the empty courtyard seem to answer with an echo.",
+          "question_sha256": "166b1f966b49919ccea2900bf9952fb082dc5f5be7ae1d0a778a901e58f4d2d8",
+          "evidence": "My greeting travelled to the farthest wall\nand hurried back to me without a price."
+        },
+        {
+          "id": -1133466,
+          "indicator": "B9.2.1.2.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=113",
+          "answer": "A familiar market sound now leads the speaker towards a new location.",
+          "question_sha256": "74c346d5394c1d358385fadda53b0fe42bb207e8f27fd0ae7114da97ba300a9c",
+          "evidence": "Beyond the gate, beside the new bus park,\na spoon struck time against a silver bowl.\nI followed it"
+        }
+      ],
+      "passage_sha256": "d6375b5e8d4921ea966549b05ee15aa250f160ec35e33c12c2c3d453e02fd053"
+    },
+    {
+      "id": "r9-07",
+      "genre": "Email exchange",
+      "words": 137,
+      "indicator": "B9.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+      "readability": "B9 · A shortened quotation and its full context support close comparison of wording, attribution and implied meaning.",
+      "items": [
+        {
+          "id": -1133467,
+          "indicator": "B9.2.1.2.4",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "It makes a one-day restriction sound permanent.",
+          "question_sha256": "f5eacc2d7480d6b6e57b2ba7ac80a5ab8dd8dea89ea2b7d21e58012d6f273f20",
+          "evidence": "We never used the library on Fridays because that was when the younger classes had their turn."
+        },
+        {
+          "id": -1133468,
+          "indicator": "B9.2.1.2.5",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "Her class visited on Tuesdays and younger classes had Fridays.",
+          "question_sha256": "52b40ad5adeab6f0234292c061e8b121d176af85968a42815136ac7bc072f31a",
+          "evidence": "Her full sentence was, “We never used the library on Fridays because that was when the younger classes had their turn.” Two sentences later she explains that her own class visited every Tuesday."
+        },
+        {
+          "id": -1133469,
+          "indicator": "B9.2.1.1.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=112",
+          "answer": "Check the edited account against the original source",
+          "question_sha256": "96e22e1f096d4cbb68a1f1632ad6c0e0009ed743ae39b73d6fc15533a78acd1c",
+          "evidence": "kept a reference to the recording beside the article"
+        }
+      ],
+      "passage_sha256": "508e1a798b0d23975d14b1f31612eb33d6a69503d72830f77e0482c7de536178"
+    },
+    {
+      "id": "r9-08",
+      "genre": "Feature article",
+      "words": 136,
+      "indicator": "B9.2.1.1.1",
+      "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+      "readability": "B9 · Opposing headlines frame a change differently. A practical obstacle tests the claim that the new arrangement widens access.",
+      "items": [
+        {
+          "id": -1133470,
+          "indicator": "B9.2.1.1.2",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=111",
+          "answer": "One stresses loss, the other wider access.",
+          "question_sha256": "9299d22232866ec4a465e12adf213c499d15b1afd78228d69e0245d220e39360",
+          "evidence": "The headline in the old students’ newsletter was “A Tradition Ends”. The games captain suggested “A Tradition Opens Its Doors”. She pointed out that the names of past winners, engraved around the base, could now be read by anyone passing the school office."
+        },
+        {
+          "id": -1133471,
+          "indicator": "B9.2.1.2.5",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=114",
+          "answer": "The shelf was too high for some pupils.",
+          "question_sha256": "9f791969bca8e9465b62f3bf4d48647956169994117b673faea7cbbd97ca88cf",
+          "evidence": "the case was placed so high that several younger pupils could see only the underside of the shelf."
+        },
+        {
+          "id": -1133472,
+          "indicator": "B9.2.1.2.3",
+          "source": "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=113",
+          "answer": "Check the view from the positions of different visitors.",
+          "question_sha256": "d3cb5b851248550071944ce7e0f2cf71abd523bd3cba619844dbf008223631b7",
+          "evidence": "several younger pupils could see only the underside of the shelf. A carpenter lowered it on Monday."
+        }
+      ],
+      "passage_sha256": "85e5f83da4abc7c67b2c38185cd3f173eb1140d6f6cbf88d409e032f1828cb18"
+    }
+  ]
+}

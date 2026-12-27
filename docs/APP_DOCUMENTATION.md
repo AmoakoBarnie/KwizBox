@@ -38,7 +38,7 @@ Each answer can be used once. Choosing a label already in use moves it to the ne
 
 ### Reading comprehension
 
-Choose **Free Play**, select **BS4**, **BS5** or **BS6**, then **English**. Turn on **Reading comprehension** while online. A full round has four passages with three questions each. You can also turn on **Perfect Run** for a 12/12 challenge.
+Choose **Free Play**, select a class from **BS4–BS6** or **JHS 1–3**, then choose **English**. Turn on **Reading comprehension** while online. A full round has four passages with three questions each. You can also turn on **Perfect Run** for a 12/12 challenge.
 
 - Read the first passage at your own pace. Use **A−** or **A+** to change the text size. Your device remembers your choice if storage is available.
 - Choose **Show question** to start answering. Use **Read passage** whenever you want to look back. The speed timer pauses while the passage is open and the answer choices are hidden.

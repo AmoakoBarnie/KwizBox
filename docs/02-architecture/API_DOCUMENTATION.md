@@ -42,7 +42,7 @@ Send this body to `POST /quiz/pack` for a standard online reading round.
 {"class_level":"B4","subject":"English","practice_catalogue":true,"reading_passages":true,"count":12}
 ```
 
-Use B4, B5 or B6 with English. Supply a multiple of three from 3 to 18. Only complete, eligible groups can appear, so a reduced pool may yield a shorter pack. Daily and offline requests reject the reading flag. Omitting the flag keeps reading out of ordinary packs.
+Use B4, B5, B6, B7, B8 or B9 with English. Supply a multiple of three from 3 to 18. Only complete, eligible groups can appear, so a reduced pool may yield a shorter pack. Daily and offline requests reject the reading flag. Omitting the flag keeps reading out of ordinary packs.
 
 Each `reading` question has four options and a `passage` with `id`, `title`, `text` and one-based `position` in the group. Keep the server order. Send the attempt ID and the original zero-based `selected_index` through the usual check and submit flow. The pack excludes keys and evidence. Feedback includes `evidence`, a verbatim excerpt from the frozen passage. For signed-in notebook practice opt in with `GET /quiz/learning?class_level=B4&reading_passages=true`. See [ADR 017](../07-project-history/decisions/ADR-017-reading-passages.md).
 

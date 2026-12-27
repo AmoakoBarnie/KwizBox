@@ -12,6 +12,7 @@ async fn library() -> Env {
         ("2026-12-27-reading-90", 90),
         ("2026-12-27-reading-extension-45", 45),
         ("2026-12-27-reading-discovery-45", 45),
+        ("2026-12-27-jhs-reading-72", 72),
     ] {
         let installed = sqlx::query(include_str!("../src/install_reviewed_authored.sql"))
             .bind(include_str!("../src/reviewed_questions.json"))
@@ -97,7 +98,7 @@ async fn reading_is_an_explicit_online_selection_and_never_splits_a_story() {
         ("daily", json!(true)),
         ("practice_catalogue", json!(false)),
         ("subject", json!("Mixed")),
-        ("class_level", json!("B7")),
+        ("class_level", json!("S1")),
         ("count", json!(5)),
     ] {
         let mut bad = body.clone();
@@ -143,6 +144,36 @@ async fn reading_is_an_explicit_online_selection_and_never_splits_a_story() {
     assert_eq!(status, 200);
     passages(&pack, 3);
     assert_eq!(pack[0]["passage"]["id"], last["id"]);
+}
+
+#[tokio::test]
+async fn jhs_english_rotates_two_full_rounds_without_repeating_a_passage() {
+    let env = library().await;
+    for level in ["B7", "B8", "B9"] {
+        let token = env.guest(&format!("reader{level}")).await;
+        let auth = Some(token.as_str());
+        let mut config = selection();
+        config["class_level"] = json!(level);
+        assert_eq!(env.offline_pack(config.clone(), auth).await.0, 400);
+        let mut daily = config.clone();
+        daily["daily"] = json!(true);
+        assert_eq!(env.pack(daily, auth).await.0, 400);
+        let mut seen = HashSet::new();
+        for _ in 0..2 {
+            let (status, headers, pack) = env.pack(config.clone(), auth).await;
+            assert_eq!(status, 200, "{level}: {pack}");
+            let current = passages(&pack, 12);
+            assert!(current.is_disjoint(&seen));
+            seen.extend(current);
+            let attempt = headers["x-quiz-attempt-id"].to_str().unwrap();
+            let mut payload = response(&env, &pack, attempt, true).await;
+            payload["class_level"] = json!(level);
+            let (status, _, saved) = env.submit(payload, auth).await;
+            assert_eq!(status, 200, "{level}: {saved}");
+            assert_eq!(saved["correct"], 12);
+        }
+        assert_eq!(seen.len(), 8);
+    }
 }
 
 #[tokio::test]

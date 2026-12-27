@@ -1,7 +1,7 @@
 // A reading set is an explicit Free Play choice. Topic filters from a
 // previously selected quiz must never narrow the three-question groups.
 export function supportsReading({ class_level, subject, daily, offline }) {
-  return !daily && !offline && subject === 'English' && ['B4', 'B5', 'B6'].includes(class_level)
+  return !daily && !offline && subject === 'English' && ['B4', 'B5', 'B6', 'B7', 'B8', 'B9'].includes(class_level)
 }
 
 export function readingParams({ class_level, subject }) {

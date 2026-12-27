@@ -1198,5 +1198,485 @@
         "evidence": "the puzzle will also appear on the noticeboard on the day each issue comes out. Entries will still close on Friday."
       }
     ]
+  },
+  {
+    "id": "r7-01",
+    "class_level": "B7",
+    "title": "A Seat for the Sea",
+    "text": "Every Saturday, Sika carried a wooden stool to the beach and sat facing the houses. Visitors turned to see what she was watching. All they could see was a row of doors.\n\nOne afternoon, a visitor offered to turn the stool round for her. “You are missing the best view,” he said.\n\nJust then, a woman opened a blue door and shook out a cloth. A boy came running from another house carrying a basket. Two more doors opened.\n\nSika sprang up. “My mother’s boat is in!”\n\nThe visitor looked over his shoulder. Far down the shore, a painted canoe was sliding onto the sand. By the time he turned back, the stool was empty.",
+    "questions": [
+      {
+        "id": -1133401,
+        "evidence": "sat facing the houses"
+      },
+      {
+        "id": -1133402,
+        "evidence": "“You are missing the best view,” he said."
+      },
+      {
+        "id": -1133403,
+        "evidence": "a woman opened a blue door and shook out a cloth. A boy came running from another house carrying a basket. Two more doors opened.\n\nSika sprang up. “My mother’s boat is in!"
+      }
+    ]
+  },
+  {
+    "id": "r7-02",
+    "class_level": "B7",
+    "title": "A Different Sort of Stamp",
+    "text": "Our teacher showed us an envelope covered in postage stamps. Each pupil had to bring a stamp to class the following morning.\n\nI searched every drawer in our house. The only envelopes I found had arrived by hand. At breakfast, I asked my grandfather whether he had a stamp.\n\n“Of course,” he said, handing me a small wooden block. On its base, the letters of his name ran backwards. I pressed it on his ink pad and then on a piece of paper. His name appeared the right way round.\n\nI took both the block and the paper to school. Our teacher added a second heading to the board. Under the first she pinned the envelope. Under the new one she pinned my sheet.",
+    "questions": [
+      {
+        "id": -1133404,
+        "evidence": "The only envelopes I found had arrived by hand."
+      },
+      {
+        "id": -1133405,
+        "evidence": "the letters of his name ran backwards. I pressed it on his ink pad and then on a piece of paper. His name appeared the right way round."
+      },
+      {
+        "id": -1133406,
+        "evidence": "Under the first she pinned the envelope. Under the new one she pinned my sheet."
+      }
+    ]
+  },
+  {
+    "id": "r7-03",
+    "class_level": "B7",
+    "title": "The Empty Frame",
+    "text": "At the art exhibition, a frame hung on the wall with nothing inside it. A card beneath it read, “Return at four.”\n\nBy half past three, three pupils had offered to fetch the missing picture. Eyram thanked each of them and shook her head. She moved a potted fern closer to the open window and waited.\n\nAt four, a blade of sunlight slipped through the window. The shadow of a long, curling leaf fell neatly inside the frame. A breeze stirred the fern, and the picture trembled.\n\n“Can we buy it?” a parent asked.\n\n“You may have the frame,” Eyram replied, “but you will need my window, my fern and a rather particular time of day.”",
+    "questions": [
+      {
+        "id": -1133407,
+        "evidence": "A card beneath it read, “Return at four.”"
+      },
+      {
+        "id": -1133408,
+        "evidence": "The shadow of a long, curling leaf fell neatly inside the frame. A breeze stirred the fern, and the picture trembled."
+      },
+      {
+        "id": -1133409,
+        "evidence": "At four, a blade of sunlight slipped through the window."
+      }
+    ]
+  },
+  {
+    "id": "r7-04",
+    "class_level": "B7",
+    "title": "The Last Line of the Letter",
+    "text": "For three evenings, Kweku watched his grandmother write a letter to his aunt in Ho. Each evening she filled a page, folded it carefully and put it away.\n\n“Why not send it now?” he asked on the third evening.\n\n“One line is missing.”\n\nOn Thursday, Kweku came home waving his swimming certificate. He had finally crossed the pool without holding the rail. Grandmother handed him her pen and unfolded the letter. The last paragraph ended with a question about his swimming lessons. A space followed it.\n\nKweku bent over the table. For the first time in his life, he signed his name at the end of a letter that somebody else had started.",
+    "questions": [
+      {
+        "id": -1133410,
+        "evidence": "He had finally crossed the pool without holding the rail."
+      },
+      {
+        "id": -1133411,
+        "evidence": "The last paragraph ended with a question about his swimming lessons. A space followed it."
+      },
+      {
+        "id": -1133412,
+        "evidence": "On Thursday, Kweku came home waving his swimming certificate. He had finally crossed the pool without holding the rail."
+      }
+    ]
+  },
+  {
+    "id": "r7-05",
+    "class_level": "B7",
+    "title": "Swap Day at the School Gate",
+    "text": "BOOK SWAP • Wednesday, first break\n\nBefore the swap\nBring one or two storybooks to the library by Tuesday afternoon. Each book must have a cover and all its pages. A librarian will give you a ticket for each book accepted. Write your name on each ticket.\n\nDuring the swap\nMeet at the school gate. Exchange one ticket for one book. You may look through as many books as you wish before you choose.\n\nAfter the swap\nAny unused tickets will still be valid at the next swap in July. Books left on the table will join the library collection. Please give us only books you are willing to part with.",
+    "questions": [
+      {
+        "id": -1133413,
+        "evidence": "After the swap\nAny unused tickets will still be valid at the next swap in July."
+      },
+      {
+        "id": -1133414,
+        "evidence": "Each book must have a cover and all its pages. A librarian will give you a ticket for each book accepted."
+      },
+      {
+        "id": -1133415,
+        "evidence": "Books left on the table will join the library collection. Please give us only books you are willing to part with."
+      }
+    ]
+  },
+  {
+    "id": "r7-06",
+    "class_level": "B7",
+    "title": "The View from Row Three",
+    "text": "Dear Editor,\n\nYour report called Friday’s open-air film show “a perfect evening for everyone”. I sat in the third row and enjoyed every minute. Even from there I could see the pictures clearly. The funniest part was watching the chief try to hide a goat in his office.\n\nAfterwards I walked home with two friends who had sat behind the loudspeaker. They had seen the goat but had missed nearly every word the chief said.\n\nPlease hold another film show. Before it starts, could the organisers play a short recording and ask someone in each part of the field to repeat a sentence from it?\n\nYours faithfully,\nSelina",
+    "questions": [
+      {
+        "id": -1133416,
+        "evidence": "The funniest part was watching the chief try to hide a goat in his office."
+      },
+      {
+        "id": -1133417,
+        "evidence": "They had seen the goat but had missed nearly every word the chief said."
+      },
+      {
+        "id": -1133418,
+        "evidence": "ask someone in each part of the field to repeat a sentence from it"
+      }
+    ]
+  },
+  {
+    "id": "r7-07",
+    "class_level": "B7",
+    "title": "Three Ways to Find a Room",
+    "text": "Welcome to our new school block. Every classroom has a two-digit number. The first digit tells you the floor. A number beginning with 1 means the ground floor, and 2 means the floor above it. The second digit tells you which door to count from the staircase.\n\nFor example, Room 23 is the third door from the stairs on the upper floor.\n\nIf you prefer pictures, look beside each door for the same animal symbol that appears on your invitation. The symbols are different for every room.\n\nOur volunteers in green shirts can also help. Show them your invitation at the entrance if you would like someone to walk with you.",
+    "questions": [
+      {
+        "id": -1133419,
+        "evidence": "For example, Room 23 is the third door from the stairs on the upper floor."
+      },
+      {
+        "id": -1133420,
+        "evidence": "A number beginning with 1 means the ground floor, and 2 means the floor above it. The second digit tells you which door to count from the staircase."
+      },
+      {
+        "id": -1133421,
+        "evidence": "If you prefer pictures, look beside each door for the same animal symbol that appears on your invitation. The symbols are different for every room."
+      }
+    ]
+  },
+  {
+    "id": "r7-08",
+    "class_level": "B7",
+    "title": "The Saturday Repair Table",
+    "text": "On Saturday, the repair club set up a table under the mango tree. By noon, pupils had brought twelve umbrellas. Six needed new handles, four had small tears and two would not open. Each umbrella had only one fault.\n\nWe had enough cloth to mend all four tears. We had also brought six spare handles, but only two fitted the umbrellas on the table. None of us knew how to repair the opening mechanism.\n\nOur secretary suggested buying six more handles of the same size. Instead, the club voted to take the four remaining damaged handles to a supplier and ask for matches. We also invited a repairer to demonstrate how umbrellas open.",
+    "questions": [
+      {
+        "id": -1133422,
+        "evidence": "Our secretary suggested buying six more handles of the same size."
+      },
+      {
+        "id": -1133423,
+        "evidence": "only two fitted the umbrellas on the table"
+      },
+      {
+        "id": -1133424,
+        "evidence": "We also invited a repairer to demonstrate how umbrellas open."
+      }
+    ]
+  },
+  {
+    "id": "r8-01",
+    "class_level": "B8",
+    "title": "A Map of Sounds",
+    "text": "Our class drew two maps of the neighbourhood without moving a single building. On the first map, the area beside the bakery was almost blank. On the second, the same corner was covered with little circles.\n\nThe key explains the difference. Each circle stands for a distinct sound heard during a five-minute visit. Three delivery vans sounding identical horns count as one kind of sound. A bicycle bell and a van horn count as two.\n\nWe made the first visit before the bakery opened. During the second, we heard a metal shutter rising, trays sliding, customers talking and a radio playing. We used circles of exactly the same size. To show how loud each sound was, we would have needed another symbol or a different rule.",
+    "questions": [
+      {
+        "id": -1133425,
+        "evidence": "Each circle stands for a distinct sound heard during a five-minute visit."
+      },
+      {
+        "id": -1133426,
+        "evidence": "Three delivery vans sounding identical horns count as one kind of sound."
+      },
+      {
+        "id": -1133427,
+        "evidence": "On the first map, the area beside the bakery was almost blank. On the second, the same corner was covered with little circles."
+      }
+    ]
+  },
+  {
+    "id": "r8-02",
+    "class_level": "B8",
+    "title": "Keeping the Opening Paragraph",
+    "text": "Two reports reached the school magazine after our interclass debate. The first began with a lively account of the bus journey, followed by a description of the hall and the refreshments. The winning team appeared in the final sentence.\n\nThe second began, “Class 8B won the debate on Friday by a single point.” It then described the argument that changed the judges’ minds. The writer saved a funny incident on the bus for the end.\n\nOur printer warned that the last six lines of either report might have to go. We chose the second report for the news page. The first writer has agreed to develop the bus journey into a separate piece for our travel page. We particularly want to hear how the driver found the missing team flag.",
+    "questions": [
+      {
+        "id": -1133428,
+        "evidence": "Class 8B won the debate on Friday by a single point."
+      },
+      {
+        "id": -1133429,
+        "evidence": "The winning team appeared in the final sentence.\n\nThe second began, “Class 8B won the debate on Friday by a single point."
+      },
+      {
+        "id": -1133430,
+        "evidence": "The first writer has agreed to develop the bus journey into a separate piece for our travel page."
+      }
+    ]
+  },
+  {
+    "id": "r8-03",
+    "class_level": "B8",
+    "title": "A Bench with Two Fronts",
+    "text": "Interviewer: Why is there a gap down the middle of the new bench?\n\nDesigner: Our first model was a wide, flat plank. At break, some pupils wanted to watch the game. Others turned towards the trees to talk to friends. Both groups complained that they had nothing to lean against.\n\nInterviewer: How did the gap help?\n\nDesigner: We divided the seat into two narrower seats facing opposite directions. The gap holds a shared backrest, so either group can lean back. We tested the model with a few pupils before making the full bench.\n\nInterviewer: Has everyone been satisfied?\n\nDesigner: A pupil using crutches pointed out how little room remained at one end. We are moving the litter bin that stands there.",
+    "questions": [
+      {
+        "id": -1133431,
+        "evidence": "We divided the seat into two narrower seats facing opposite directions. The gap holds a shared backrest, so either group can lean back."
+      },
+      {
+        "id": -1133432,
+        "evidence": "A pupil using crutches pointed out how little room remained at one end. We are moving the litter bin that stands there."
+      },
+      {
+        "id": -1133433,
+        "evidence": "A pupil using crutches pointed out how little room remained at one end. We are moving the litter bin that stands there."
+      }
+    ]
+  },
+  {
+    "id": "r8-04",
+    "class_level": "B8",
+    "title": "The Missing Middle",
+    "text": "When recording an interview, write the speaker’s name and the date at the beginning. Ask permission before you start the recorder. Keep the original recording even after you have typed the words.\n\nIf part of the recording is unclear, mark the gap with the words [not clear] and note the time shown on the recorder. Do not complete the sentence from memory. A confident guess can make the speaker appear to have said something quite different.\n\nFor example, in one interview the words between “We” and “the bridge” were lost under the noise of a passing lorry. One listener supplied “built” and another supplied “crossed”. Both sentences made sense. Only a later conversation with the speaker settled the matter. We dated that correction separately.",
+    "questions": [
+      {
+        "id": -1133434,
+        "evidence": "If part of the recording is unclear, mark the gap with the words [not clear] and note the time shown on the recorder."
+      },
+      {
+        "id": -1133435,
+        "evidence": "One listener supplied “built” and another supplied “crossed”. Both sentences made sense."
+      },
+      {
+        "id": -1133436,
+        "evidence": "Only a later conversation with the speaker settled the matter. We dated that correction separately."
+      }
+    ]
+  },
+  {
+    "id": "r8-05",
+    "class_level": "B8",
+    "title": "The Day the Orders Doubled",
+    "text": "Our class makes paper folders. On Monday the order book showed fifteen requests. We supplied all fifteen by the end of the day. On Tuesday there were thirty requests, but we supplied only twenty. Ten customers agreed to collect their folders on Wednesday.\n\n“We did twice as much work on Tuesday,” one member announced. The team leader drew two columns on the board, one headed “Orders received” and the other “Folders supplied”. Each order was for a single folder.\n\nBy Wednesday morning, five new orders had arrived. We placed them below Tuesday’s unfinished orders. Our rule is to serve customers in the order in which they ask, even when the newer orders are easier to complete.",
+    "questions": [
+      {
+        "id": -1133437,
+        "evidence": "one headed “Orders received” and the other “Folders supplied”."
+      },
+      {
+        "id": -1133438,
+        "evidence": "On Monday the order book showed fifteen requests. We supplied all fifteen by the end of the day. On Tuesday there were thirty requests, but we supplied only twenty."
+      },
+      {
+        "id": -1133439,
+        "evidence": "Our rule is to serve customers in the order in which they ask"
+      }
+    ]
+  },
+  {
+    "id": "r8-06",
+    "class_level": "B8",
+    "title": "The Seed Envelope",
+    "text": "Our seed exchange uses a small envelope for each collection. Write the name of the plant, the place where you collected the seeds and the month of collection on the front. On the back, record anything unusual you observed. Leave a space for the next grower to add a note.\n\nAn envelope marked “okra, school garden, February” came back to us in June. On the back, the first collector had written, “Taken from the shortest plant in the row.” The next grower added, “Two plants grew taller than my fence.”\n\nWe kept both notes. The fence had not been measured, and we knew nothing about the heights of the other plants in the second garden. The observations raised a question for another season.",
+    "questions": [
+      {
+        "id": -1133440,
+        "evidence": "Write the name of the plant, the place where you collected the seeds and the month of collection on the front."
+      },
+      {
+        "id": -1133441,
+        "evidence": "Taken from the shortest plant in the row.” The next grower added, “Two plants grew taller than my fence."
+      },
+      {
+        "id": -1133442,
+        "evidence": "The fence had not been measured, and we knew nothing about the heights of the other plants in the second garden."
+      }
+    ]
+  },
+  {
+    "id": "r8-07",
+    "class_level": "B8",
+    "title": "Who Is the Announcement For?",
+    "text": "A school sent this message to families on Monday.\n\n“Participants should assemble at the usual departure point immediately after the second bell. Those requiring assistance should report to the coordinator.”\n\nA parent whose daughter had just joined the school wrote back. “Which bell? Where do we meet? Who is the coordinator?”\n\nThe school sent a revised message.\n\n“Pupils going to the science fair on Friday should meet at the library steps at 9 a.m. If you need help getting there, speak to Mrs Osei in Room 6 before Friday.”\n\nBoth messages were short enough to fit on one phone screen. The first had been adapted from a note for teachers. The second was written after the secretary imagined arriving at the school for the first time.",
+    "questions": [
+      {
+        "id": -1133443,
+        "evidence": "Pupils going to the science fair on Friday should meet at the library steps at 9 a.m."
+      },
+      {
+        "id": -1133444,
+        "evidence": "The first had been adapted from a note for teachers."
+      },
+      {
+        "id": -1133445,
+        "evidence": "meet at the library steps at 9 a.m."
+      }
+    ]
+  },
+  {
+    "id": "r8-08",
+    "class_level": "B8",
+    "title": "A Second Life for Banners",
+    "text": "After the sports festival, long strips of printed cloth were taken down from the fence. The dates on them meant they could not advertise next year’s event. A sewing club offered to turn the banners into book bags.\n\nThe first bag looked impressive. A runner printed on the cloth seemed to be sprinting across its front. Yet the letters on the other side stood upside down. The club had folded a single long strip in half to make the front and back.\n\nFor the next bag, members cut two separate panels. They turned each picture upright before joining the sides and bottom. This design required one extra seam but allowed both pictures to face the right way. The club kept the first bag to show visitors why the pattern had changed.",
+    "questions": [
+      {
+        "id": -1133446,
+        "evidence": "Yet the letters on the other side stood upside down. The club had folded a single long strip in half to make the front and back."
+      },
+      {
+        "id": -1133447,
+        "evidence": "before joining the sides and bottom. This design required one extra seam"
+      },
+      {
+        "id": -1133448,
+        "evidence": "The club kept the first bag to show visitors why the pattern had changed."
+      }
+    ]
+  },
+  {
+    "id": "r9-01",
+    "class_level": "B9",
+    "title": "One Photograph, Two Captions",
+    "text": "At 8.15 on Saturday morning, the school photographer took a close picture of six pupils in front of the town hall. All six were holding empty chairs above their heads. The photograph showed no one else.\n\nA community page published it under the caption “Pupils walk out of youth forum, taking their seats with them”. The school magazine used the same picture under “Volunteers move extra chairs to the courtyard”.\n\nThe photographer’s next picture, taken two minutes later from the balcony, showed the same six pupils setting the chairs in a semicircle outside. Behind them, a banner read “Outdoor discussion group, 8.30”. The programme listed the main forum for nine o’clock.\n\nThe community page later removed its caption. It left the original photograph online with a request for information from anyone who had been present.",
+    "questions": [
+      {
+        "id": -1133449,
+        "evidence": "Pupils walk out of youth forum, taking their seats with them”. The school magazine used the same picture under “Volunteers move extra chairs to the courtyard"
+      },
+      {
+        "id": -1133450,
+        "evidence": "The programme listed the main forum for nine o’clock."
+      },
+      {
+        "id": -1133451,
+        "evidence": "the same six pupils setting the chairs in a semicircle outside. Behind them, a banner read “Outdoor discussion group, 8.30”"
+      }
+    ]
+  },
+  {
+    "id": "r9-02",
+    "class_level": "B9",
+    "title": "The Road in the Margin",
+    "text": "When I inherited my mother’s old atlas, I found a road that ran straight off the printed map. In the white margin, somebody had drawn two bends, a bridge and a square labelled “Home”.\n\nI was preparing an entry for the school map competition. The rules rewarded accuracy, and I nearly rubbed out the pencil marks before using the atlas for my display. Then my mother explained that the printed map ended at the district boundary. As a child she had added the final stretch so that her younger brother could follow their journey all the way to their grandmother’s house.\n\nI entered a new drawing, measured carefully from a current map. Beside it I placed the open atlas. My label for the second exhibit contained only five words. “Where the printed journey stopped.”",
+    "questions": [
+      {
+        "id": -1133452,
+        "evidence": "the printed map ended at the district boundary. As a child she had added the final stretch so that her younger brother could follow their journey all the way to their grandmother’s house."
+      },
+      {
+        "id": -1133453,
+        "evidence": "As a child she had added the final stretch so that her younger brother could follow their journey all the way to their grandmother’s house."
+      },
+      {
+        "id": -1133454,
+        "evidence": "I entered a new drawing, measured carefully from a current map. Beside it I placed the open atlas."
+      }
+    ]
+  },
+  {
+    "id": "r9-03",
+    "class_level": "B9",
+    "title": "Three Minutes on Air",
+    "text": "Proposal from the health club\n\nGive us three minutes of the morning broadcast every Friday. We will read out the names of all the pupils who brought reusable bottles that week. Recognition will encourage others to follow. No pupil without a bottle will be mentioned.\n\nReply from the broadcasting team\n\nWe support the aim, but our rehearsal raised two questions. Reading the names from just two classes took two minutes. How can we fit twelve classes into three minutes? Also, in a class where nearly everyone brings a bottle, listeners may easily identify the two or three pupils left off the list.\n\nWe suggest giving one class each week a minute to describe something it has tried. We could use the remaining time to invite ideas and report which ones pupils have tested. We would like to try this arrangement for a month before deciding whether to keep it.",
+    "questions": [
+      {
+        "id": -1133455,
+        "evidence": "We support the aim, but our rehearsal raised two questions."
+      },
+      {
+        "id": -1133456,
+        "evidence": "in a class where nearly everyone brings a bottle, listeners may easily identify the two or three pupils left off the list."
+      },
+      {
+        "id": -1133457,
+        "evidence": "Recognition will encourage others to follow."
+      }
+    ]
+  },
+  {
+    "id": "r9-04",
+    "class_level": "B9",
+    "title": "The Apprentice’s Receipt",
+    "text": "Every evening, Madam Dede entered the day’s payments in a blue ledger. Her apprentice, Kwame, kept the receipts in a tin. On Friday the ledger showed ten cedis more than the receipts could account for.\n\nKwame counted the slips again. Madam Dede counted the cash. It agreed with the ledger. A customer had paid ten cedis that morning for a zip, and Kwame remembered writing the receipt himself.\n\n“Where did you put it?” she asked.\n\n“In the tin, as always.”\n\nShe said nothing. For the first time that week, Kwame noticed how quietly the lid closed. He lifted it and ran a finger along the underside. A smear of glue from a repaired label had caught a small rectangle of paper.\n\n“In the tin,” he repeated, rather less triumphantly than he had intended.",
+    "questions": [
+      {
+        "id": -1133458,
+        "evidence": "Madam Dede entered the day’s payments in a blue ledger."
+      },
+      {
+        "id": -1133459,
+        "evidence": "Madam Dede counted the cash. It agreed with the ledger."
+      },
+      {
+        "id": -1133460,
+        "evidence": "A smear of glue from a repaired label had caught a small rectangle of paper.\n\n“In the tin,” he repeated, rather less triumphantly than he had intended."
+      }
+    ]
+  },
+  {
+    "id": "r9-05",
+    "class_level": "B9",
+    "title": "A Claim about Waiting Time",
+    "text": "The clinic’s youth desk introduced a numbered queue in May. A notice announced, “Waiting times have fallen for every visitor.” Beneath the notice were the following figures from two afternoons.\n\nOn the first afternoon, before the new system, five visitors waited 10, 15, 20, 25 and 30 minutes. On the second afternoon, five other visitors waited 5, 5, 10, 10 and 40 minutes. The average fell from 20 minutes to 14 minutes.\n\nA pupil preparing a community newsletter proposed a shorter headline. “Average wait falls on sample afternoon.”\n\nThe desk supervisor accepted the change. She also asked the next group of volunteers to record the time of arrival and the number of staff on duty for several weeks. One unusually long wait, she explained, deserved an investigation of its own.",
+    "questions": [
+      {
+        "id": -1133461,
+        "evidence": "five other visitors waited 5, 5, 10, 10 and 40 minutes."
+      },
+      {
+        "id": -1133462,
+        "evidence": "Average wait falls on sample afternoon."
+      },
+      {
+        "id": -1133463,
+        "evidence": "record the time of arrival and the number of staff on duty for several weeks."
+      }
+    ]
+  },
+  {
+    "id": "r9-06",
+    "class_level": "B9",
+    "title": "A Voice in the Courtyard",
+    "text": "At seven, the courtyard had a hundred tongues.\nA bargain crossed the stones in three quick leaps.\nA spoon struck time against a silver bowl.\nA tailor’s wheel ran faster than a rumour.\n\nAt noon, a notice climbed the wooden gate.\nThe traders took their tables down in pairs.\nThe tailor tied a blanket round his wheel.\nA child rolled up a mat of silver stars.\n\nAt dusk I came to buy a length of thread.\nMy greeting travelled to the farthest wall\nand hurried back to me without a price.\n\nBeyond the gate, beside the new bus park,\na spoon struck time against a silver bowl.\nI followed it, my greeting in my hand.",
+    "questions": [
+      {
+        "id": -1133464,
+        "evidence": "At seven, the courtyard had a hundred tongues."
+      },
+      {
+        "id": -1133465,
+        "evidence": "My greeting travelled to the farthest wall\nand hurried back to me without a price."
+      },
+      {
+        "id": -1133466,
+        "evidence": "Beyond the gate, beside the new bus park,\na spoon struck time against a silver bowl.\nI followed it"
+      }
+    ]
+  },
+  {
+    "id": "r9-07",
+    "class_level": "B9",
+    "title": "Permission to Quote",
+    "text": "From the school archivist\n\nYour article quotes an old pupil as saying, “We never used the library.” I listened to the recording you supplied. Her full sentence was, “We never used the library on Fridays because that was when the younger classes had their turn.” Two sentences later she explains that her own class visited every Tuesday. Please reconsider the quotation before the article goes to print.\n\nFrom the pupil editor\n\nI shortened the sentence to fit a narrow column. The words I kept were hers, so I thought the quotation was accurate. I can now see why readers might think the building stood unused. I have replaced the quotation with a sentence in my own words about the weekly timetable. I have also named the speaker and kept a reference to the recording beside the article.",
+    "questions": [
+      {
+        "id": -1133467,
+        "evidence": "We never used the library on Fridays because that was when the younger classes had their turn."
+      },
+      {
+        "id": -1133468,
+        "evidence": "Her full sentence was, “We never used the library on Fridays because that was when the younger classes had their turn.” Two sentences later she explains that her own class visited every Tuesday."
+      },
+      {
+        "id": -1133469,
+        "evidence": "kept a reference to the recording beside the article"
+      }
+    ]
+  },
+  {
+    "id": "r9-08",
+    "class_level": "B9",
+    "title": "Two Headlines for One Cup",
+    "text": "For twelve years, the school cup travelled home with the captain of the winning house. Last term, the games committee put it in a glass case and gave each winning captain a small wooden plaque instead.\n\nThe headline in the old students’ newsletter was “A Tradition Ends”. The games captain suggested “A Tradition Opens Its Doors”. She pointed out that the names of past winners, engraved around the base, could now be read by anyone passing the school office.\n\nDuring the first week, however, the case was placed so high that several younger pupils could see only the underside of the shelf. A carpenter lowered it on Monday. On Tuesday, a pupil brought her grandfather to the office. Together they found his name on the cup, just beneath the name of the house he had captained.",
+    "questions": [
+      {
+        "id": -1133470,
+        "evidence": "The headline in the old students’ newsletter was “A Tradition Ends”. The games captain suggested “A Tradition Opens Its Doors”. She pointed out that the names of past winners, engraved around the base, could now be read by anyone passing the school office."
+      },
+      {
+        "id": -1133471,
+        "evidence": "the case was placed so high that several younger pupils could see only the underside of the shelf."
+      },
+      {
+        "id": -1133472,
+        "evidence": "several younger pupils could see only the underside of the shelf. A carpenter lowered it on Monday."
+      }
+    ]
   }
 ]

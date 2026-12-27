@@ -7,18 +7,19 @@ import { withReviewedBatch } from './reviewed-server.mjs'
 await checkBatch('2026-12-27-reading-90', [12, 12, 6], 90)
 await checkBatch('2026-12-27-reading-extension-45', [12, 3], 45)
 await checkBatch('2026-12-27-reading-discovery-45', [12, 3], 45)
+await checkBatch('2026-12-27-jhs-reading-72', [12, 12], 72, ['B7', 'B8', 'B9'])
 
-async function checkBatch(batch, counts, expected) {
-  return withReviewedBatch(batch, fixture => checkReading(fixture, counts, expected))
+async function checkBatch(batch, counts, expected, levels = ['B4', 'B5', 'B6']) {
+  return withReviewedBatch(batch, fixture => checkReading(fixture, counts, expected, levels))
 }
 
-async function checkReading({ repo, browser, base, byId }, counts, expected) {
+async function checkReading({ repo, browser, base, byId }, counts, expected, levels) {
   const stories = JSON.parse(await readFile(join(repo, 'backend-rust/src/reviewed_passages.json'), 'utf8'))
   const evidence = new Map(stories.flatMap(s => s.questions.map(q => [q.id, q.evidence])))
   const ctx = await browser.newContext({ viewport: { width: 320, height: 760 }, reducedMotion: 'reduce', hasTouch: true })
   const post = (path, data) => ctx.request.post(base + path, { headers: { Origin: base }, data })
   const seen = new Set()
-  for (const class_level of ['B4', 'B5', 'B6']) {
+  for (const class_level of levels) {
     const cfg = { subject: 'English', class_level, practice_catalogue: true, mixed_formats: true,
       interactive_formats: true, pair_formats: true }
     assert.equal((await post('/quiz/pack', cfg)).status(), 404)
@@ -59,12 +60,12 @@ async function checkReading({ repo, browser, base, byId }, counts, expected) {
     }
   }
   assert.equal(seen.size, expected)
-  const login = await post('/auth/guest', { nickname: 'Reading learner', class_level: 'B4' })
+  const login = await post('/auth/guest', { nickname: 'Reading learner', class_level: levels[0] })
   assert.equal(login.status(), 200)
   const page = await ctx.newPage()
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
-  await page.goto(base + '/choose-quiz?class_level=B4&subject=English')
+  await page.goto(base + '/choose-quiz?class_level=' + levels[0] + '&subject=English')
   await page.locator('.reading-toggle input').check()
   await page.locator('.perfect-run-toggle input').check()
   const pending = page.waitForResponse(r => r.url() === base + '/quiz/pack')
@@ -111,7 +112,7 @@ async function checkReading({ repo, browser, base, byId }, counts, expected) {
   await revision.getByText(pack[0].options[key], { exact: true }).click()
   await expect(page.locator('.revision-accuracy')).toContainText('100%')
   await expect(revision.locator('.reading-text mark')).toHaveText(evidence.get(pack[0].id))
-  const notebook = async () => (await ctx.request.get(base + '/quiz/learning?class_level=B4&reading_passages=true')).json()
+  const notebook = async () => (await ctx.request.get(base + '/quiz/learning?class_level=' + levels[0] + '&reading_passages=true')).json()
   const before = await notebook()
   assert.equal(before.mistakes.length, 1)
   await page.goto(base + '/learning')
