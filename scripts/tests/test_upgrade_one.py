@@ -42,7 +42,8 @@ class UpgradeOne(unittest.TestCase):
                     self.assertEqual(len({q[k].lower() for k in OPTIONS}), 4)
 
     def test_invalid_prompts_are_held(self):
-        template = load(SRC / "reviewed_questions.json")[-1]
+        template = next(q for q in load(SRC / "reviewed_questions.json")
+                        if q["question_type"] == "picture_id")
         for kind in ("fill_blank", "blank_choice"):
             self.assertTrue(audit([template | {"question_type": kind}])["issues"])
         self.assertTrue(audit([template | {"image_url": None}])["issues"])

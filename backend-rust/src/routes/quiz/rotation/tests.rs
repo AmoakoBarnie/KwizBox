@@ -42,7 +42,7 @@ fn pools() -> BTreeMap<(String, String), Vec<i64>> {
         // Match the classic_questions view used before Daily selection.
         if matches!(
             q.question_type.as_str(),
-            "fill_blank" | "blank_choice" | "picture_id"
+            "fill_blank" | "blank_choice" | "picture_id" | "multi_select" | "ordering"
         ) {
             continue;
         }

@@ -102,6 +102,8 @@ const VALID_QUESTION_TYPES: &[&str] = &[
     "fill_blank",
     "blank_choice",
     "picture_id",
+    "multi_select",
+    "ordering",
 ];
 const CODE_CHARS: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -1174,7 +1176,22 @@ fn validate_question(
                 "{question_type} requires exactly 4 non-empty options"
             )));
         }
-        if !(0..=3).contains(&answer_index) {
+        if super::quiz::interactive::supported(question_type) {
+            let labels: std::collections::HashSet<_> = options
+                .iter()
+                .map(|item| item.trim().to_lowercase())
+                .collect();
+            if labels.len() != 4 || labels.contains("") {
+                return Err(AuthError::BadRequest(
+                    "Use four distinct, non-empty options".into(),
+                ));
+            }
+            if super::quiz::interactive::decode(question_type, answer_index).is_none() {
+                return Err(AuthError::BadRequest(
+                    "Choose two or three correct options, or order all four items".into(),
+                ));
+            }
+        } else if !(0..=3).contains(&answer_index) {
             return Err(AuthError::BadRequest("answer_index must be 0-3".into()));
         }
         if matches!(question_type, "image_mcq" | "picture_id")

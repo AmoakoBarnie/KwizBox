@@ -19,6 +19,8 @@ use std::collections::{BTreeMap, HashMap};
 #[derive(Deserialize)]
 pub(super) struct Selection {
     class_level: String,
+    #[serde(default)]
+    interactive_formats: bool,
 }
 
 #[derive(Default)]
@@ -73,6 +75,7 @@ async fn notebook(
     user: i64,
     class: &str,
     today: i64,
+    interactive_formats: bool,
     topics: &mut Topics,
 ) -> Result<Vec<Value>, AppError> {
     let questions = sqlx::query_as::<_, QuestionRow>(
@@ -84,6 +87,9 @@ async fn notebook(
     .await?;
     let mut bank = HashMap::new();
     for q in questions {
+        if q.interactive() && !interactive_formats {
+            continue;
+        }
         topics.entry(key(&q)).or_default().available += 1;
         bank.insert(q.id, q);
     }
@@ -155,11 +161,13 @@ async fn notebook(
         .into_iter()
         .map(|(id, last)| {
             let q = &bank[&id];
-            json!({
+            let mut feedback = json!({
                 "question": q.out(), "correct_index": q.answer_index,
                 "selected_index": last.selected, "explanation": q.explanation,
                 "missed_at": last.order.0,
-            })
+            });
+            q.add_interactive_feedback(&mut feedback, last.selected);
+            feedback
         })
         .collect())
 }
@@ -192,7 +200,10 @@ async fn activity(
 pub(super) async fn get_learning(
     State(state): State<AppState>,
     auth: AuthUser,
-    Query(Selection { class_level }): Query<Selection>,
+    Query(Selection {
+        class_level,
+        interactive_formats,
+    }): Query<Selection>,
 ) -> Result<Response, AppError> {
     if !VALID_CLASSES.contains(&class_level.as_str()) {
         return Err(AppError::BadRequestDetail("Invalid class level".into()));
@@ -229,7 +240,15 @@ pub(super) async fn get_learning(
     .bind(&class_level)
     .fetch_all(&mut *tx)
     .await?;
-    let mistakes = notebook(&mut tx, user, &class_level, today, &mut topics).await?;
+    let mistakes = notebook(
+        &mut tx,
+        user,
+        &class_level,
+        today,
+        interactive_formats,
+        &mut topics,
+    )
+    .await?;
     let activity = activity(&mut tx, user, &class_level, today).await?;
     tx.commit().await?;
     let topics: Vec<_> = topics

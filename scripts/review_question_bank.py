@@ -49,6 +49,21 @@ def clean(text):
     return " ".join(unicodedata.normalize("NFC", text).split())
 
 
+def answer_letters(kind, key, size=4):
+    """Decode the reviewed key into option letters in the expected response order."""
+    if type(key) is not int:
+        return None
+    if kind == "multi_select":
+        if 0 < key < 16 and key.bit_count() in (2, 3):
+            return "".join(c for i, c in enumerate("ABCD") if key & (1 << i))
+    elif kind == "ordering":
+        if sorted(str(key)) == list("1234"):
+            return "".join("ABCD"[int(c) - 1] for c in str(key))
+    elif 0 <= key < size:
+        return chr(ord("A") + key)
+    return None
+
+
 def audit(rows):
     """Return flags for manual review. Passing these checks is not a fact check."""
     issues = []
@@ -73,7 +88,7 @@ def audit(rows):
             flags.append("missing_subject_or_topic")
         if row.get("difficulty") not in DIFFICULTIES:
             flags.append("invalid_difficulty")
-        if qtype not in {"mcq", "image_mcq", "true_false", "fill_blank", "blank_choice", "picture_id"}:
+        if qtype not in {"mcq", "image_mcq", "true_false", "fill_blank", "blank_choice", "picture_id", "multi_select", "ordering"}:
             flags.append("unknown_question_type")
         if len(choices) != (2 if qtype == "true_false" else 4) or not all(choices):
             flags.append("missing_or_extra_choices")
@@ -91,9 +106,10 @@ def audit(rows):
                 HERE.parent / "backend/static/questions" / name
             ).is_file():
                 flags.append("image_needs_review")
-        if type(answer) is not int or not 0 <= answer < len(choices):
+        letters = answer_letters(qtype, answer, len(choices))
+        if not letters:
             flags.append("invalid_key")
-        elif "answer" in row and row["answer"] != chr(ord("A") + answer):
+        elif "answer" in row and row["answer"] != letters:
             flags.append("answer_letter_disagrees")
         if any(
             re.search(r"\(alt \d+\)$", choice) for choice in choices
