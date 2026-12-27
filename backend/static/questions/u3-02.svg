@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>Clock faces</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<path d="M240 14V306M15 160H465" fill="none" stroke="#cededb" stroke-width="2"/>
+<g transform="translate(148 80)">
+<circle cx="0" cy="0" r="64" fill="#ffffff" stroke="#133c4d" stroke-width="4"/>
+<circle cx="0" cy="-56" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="0" y="-37" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">12</text>
+<circle cx="28" cy="-48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="48" cy="-28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="56" cy="0" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="43" y="6" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">3</text>
+<circle cx="48" cy="28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="28" cy="48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="0" cy="56" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="0" y="49" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">6</text>
+<circle cx="-28" cy="48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-48" cy="28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-56" cy="0" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="-43" y="6" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">9</text>
+<circle cx="-48" cy="-28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-28" cy="-48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<path d="M0 0L21.21 21.21" fill="none" stroke="#133c4d" stroke-width="7"/>
+<path d="M0 0L0.00 51.00" fill="none" stroke="#df604b" stroke-width="4"/>
+<circle cx="0" cy="0" r="5" fill="#ffc052" stroke="#133c4d" stroke-width="2"/>
+</g>
+<g transform="translate(332 80)">
+<circle cx="0" cy="0" r="64" fill="#ffffff" stroke="#133c4d" stroke-width="4"/>
+<circle cx="0" cy="-56" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="0" y="-37" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">12</text>
+<circle cx="28" cy="-48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="48" cy="-28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="56" cy="0" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="43" y="6" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">3</text>
+<circle cx="48" cy="28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="28" cy="48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="0" cy="56" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="0" y="49" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">6</text>
+<circle cx="-28" cy="48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-48" cy="28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-56" cy="0" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="-43" y="6" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">9</text>
+<circle cx="-48" cy="-28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-28" cy="-48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<path d="M0 0L-29.74 -3.92" fill="none" stroke="#133c4d" stroke-width="7"/>
+<path d="M0 0L51.00 -0.00" fill="none" stroke="#df604b" stroke-width="4"/>
+<circle cx="0" cy="0" r="5" fill="#ffc052" stroke="#133c4d" stroke-width="2"/>
+</g>
+<g transform="translate(148 240)">
+<circle cx="0" cy="0" r="64" fill="#ffffff" stroke="#133c4d" stroke-width="4"/>
+<circle cx="0" cy="-56" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="0" y="-37" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">12</text>
+<circle cx="28" cy="-48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="48" cy="-28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="56" cy="0" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="43" y="6" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">3</text>
+<circle cx="48" cy="28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="28" cy="48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="0" cy="56" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="0" y="49" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">6</text>
+<circle cx="-28" cy="48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-48" cy="28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-56" cy="0" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="-43" y="6" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">9</text>
+<circle cx="-48" cy="-28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-28" cy="-48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<path d="M0 0L-15.00 25.98" fill="none" stroke="#133c4d" stroke-width="7"/>
+<path d="M0 0L0.00 -51.00" fill="none" stroke="#df604b" stroke-width="4"/>
+<circle cx="0" cy="0" r="5" fill="#ffc052" stroke="#133c4d" stroke-width="2"/>
+</g>
+<g transform="translate(332 240)">
+<circle cx="0" cy="0" r="64" fill="#ffffff" stroke="#133c4d" stroke-width="4"/>
+<circle cx="0" cy="-56" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="0" y="-37" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">12</text>
+<circle cx="28" cy="-48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="48" cy="-28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="56" cy="0" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="43" y="6" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">3</text>
+<circle cx="48" cy="28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="28" cy="48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="0" cy="56" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="0" y="49" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">6</text>
+<circle cx="-28" cy="48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-48" cy="28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-56" cy="0" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<text x="-43" y="6" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="16">9</text>
+<circle cx="-48" cy="-28" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<circle cx="-28" cy="-48" r="2" fill="#133c4d" stroke="#133c4d" stroke-width="1"/>
+<path d="M0 0L23.80 -18.26" fill="none" stroke="#133c4d" stroke-width="7"/>
+<path d="M0 0L-51.00 0.00" fill="none" stroke="#df604b" stroke-width="4"/>
+<circle cx="0" cy="0" r="5" fill="#ffc052" stroke="#133c4d" stroke-width="2"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

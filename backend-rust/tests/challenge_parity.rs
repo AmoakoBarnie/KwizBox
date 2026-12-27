@@ -559,6 +559,20 @@ async fn duel_subjects_match_active_exact_subjects_and_same_room_pack() {
         .unwrap();
     let (_, _, updated) = env.get("/quiz/challenge/subjects", None).await;
     assert_eq!(updated["S1"], serde_json::json!(["Computing", "ICT"]));
+    // Neither pair format may fill a short duel pool or unlock its subject.
+    sqlx::query(
+        r#"UPDATE questions SET is_active = 1, answer_index = 3142,
+            option_a = '["one","2"]', option_b = '["two","4"]',
+            option_c = '["three","1"]', option_d = '["four","3"]',
+            question_type = CASE id WHEN 1000 THEN 'matching' ELSE 'diagram_label' END,
+            image_url = CASE id WHEN 4011 THEN '/media/questions/u3-01.svg' END
+            WHERE id IN (1000, 4011)"#,
+    )
+    .execute(&env.pool)
+    .await
+    .unwrap();
+    let (_, _, updated) = env.get("/quiz/challenge/subjects", None).await;
+    assert_eq!(updated["S1"], serde_json::json!(["Computing", "ICT"]));
     let (status, _, _) = env
         .call(
             "POST",

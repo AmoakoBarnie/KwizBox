@@ -12,6 +12,10 @@ The BS4–BS6 pilot introduces typed blanks, choice-based blanks and picture ide
 
 Upgrade 2 covers reviewed multiple-answer and ordering questions, admin authoring, feedback and unscored review. The first 90 entries cover BS4–BS6 English, Mathematics and Science. Daily, duel and offline packs keep their existing question types.
 
+### Matching and diagrams
+
+Upgrade 3 adds four-pair matching, numbered diagram labelling and their review controls in online Free Play for BS4–BS6. It uses 18 original SVGs. Daily, duels, offline packs and clients without format support keep their existing question pools.
+
 ## In scope for the remaining release path (M3-M4)
 
 M1, the SQLite-to-Postgres migration, was rejected on 2026-11-11 and is not

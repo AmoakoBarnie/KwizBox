@@ -63,7 +63,7 @@ async fn connect_with_options(
                 // pools, offline packs and clients keep their original contracts.
                 sqlx::query(
                     "CREATE TEMP VIEW classic_questions AS SELECT * FROM learner_questions
-                    WHERE COALESCE(question_type, 'mcq') NOT IN ('fill_blank','blank_choice','picture_id','multi_select','ordering')",
+                    WHERE COALESCE(question_type, 'mcq') NOT IN ('fill_blank','blank_choice','picture_id','multi_select','ordering','matching','diagram_label')",
                 )
                 .execute(&mut *conn)
                 .await?;
@@ -147,6 +147,45 @@ mod tests {
                     .await?;
             assert_eq!(practice, rows);
         }
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn reviewed_pairs_require_active_rows_and_practice_paths() -> Result<(), sqlx::Error> {
+        let dir = tempfile::tempdir().unwrap();
+        let options = options_for(&dir.path().join("pairs.db"), true);
+        let pool = connect_with_options(options, true).await?;
+        sqlx::query(
+            "CREATE TABLE questions AS SELECT id, subject, class_level, question, 1 AS is_active
+             FROM reviewed_questions WHERE id BETWEEN -1132740 AND -1132651",
+        )
+        .execute(&pool)
+        .await?;
+        let totals: Vec<(String, i64, i64)> = sqlx::query_as(
+            "SELECT question_type, COUNT(*), COUNT(DISTINCT NULLIF(image_url, ''))
+             FROM practice_questions GROUP BY question_type ORDER BY question_type",
+        )
+        .fetch_all(&pool)
+        .await?;
+        assert_eq!(
+            totals,
+            vec![("diagram_label".into(), 30, 18), ("matching".into(), 60, 0)]
+        );
+        let classic: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM classic_questions")
+            .fetch_one(&pool)
+            .await?;
+        assert_eq!(classic, 0);
+
+        sqlx::query("UPDATE questions SET is_active = 0 WHERE id = -1132651")
+            .execute(&pool)
+            .await?;
+        sqlx::query("UPDATE questions SET question = 'Pending review' WHERE id = -1132740")
+            .execute(&pool)
+            .await?;
+        let remaining: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM practice_questions")
+            .fetch_one(&pool)
+            .await?;
+        assert_eq!(remaining, 88);
         Ok(())
     }
 }

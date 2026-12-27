@@ -1,7 +1,7 @@
 import { diagramAlt } from '../diagramAlt.js'
 import { useEffect, useRef, useState } from 'react'
 import InteractiveAnswer from './InteractiveAnswer.jsx'
-import { answerText, isInteractive, practiceCorrect } from '../interactiveAnswers.js'
+import { answerText, isInteractive, isPair, practiceCorrect } from '../interactiveAnswers.js'
 import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
 import { api, mediaUrl } from '../api.js'
 import { tutorHints, tutorReflection } from '../learningTutor.js'
@@ -59,7 +59,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
       </div> : !q ? <p role="status">Finding a reviewed example…</p> : (
         <>
           <p className="learn-label">{q.subject} · {q.topic}</p>
-          {q.image_url && <img className="q-image" src={mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
+          {q.image_url && !isPair(q) && <img className="q-image" src={mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
           <h3>{q.question}</h3>
           {isInteractive(q) ? (
             <InteractiveAnswer question={q} choice={choice} disabled={answered}
@@ -88,7 +88,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
           </>}
           {answered && <>
             <div role="status" className="learn-clue">
-              <strong>{practiceCorrect(q, choice, item) ? 'You got it!' : 'Correct answer · ' + answerText(q, item)}</strong>
+              <strong>{practiceCorrect(q, choice, item) ? 'You got it!' : isPair(q) ? 'Review the missed matches above.' : 'Correct answer · ' + answerText(q, item)}</strong>
               {item.explanation && <p>{item.explanation}</p>}
               {study.mistake && item.selected_index >= 0 && <p>In your quiz you chose <b>{answerText(q, item, 'selected')}</b>.</p>}
               {reviewed && <p>{tutorReflection(q)}</p>}

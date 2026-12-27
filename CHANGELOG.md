@@ -1,11 +1,16 @@
 # CHANGELOG.md
 
-## Unreleased · Interface icons
+## Unreleased · Matching and diagrams
+
+- Added 60 matching questions and 30 diagram tasks with 18 original illustrations in BS4–BS6 online Free Play.
+- Added touch and keyboard connections, zoom, text descriptions, individual corrections and admin previews. The new tasks support Perfect Run, revision and the notebook.
+
+## 2026-12-27 · Interface icons (v57)
 
 - Replaced emoji with built-in SVG icons in gameplay, badges, rewards, results, leaderboards and account controls. Shared text and exported result cards use plain labels.
 - Kept the profile settings button clear of the sound and theme controls.
 
-## Unreleased · Interactive Free Play
+## 2026-12-27 · Interactive Free Play (v56)
 
 - Added 45 multiple-answer and 45 ordering questions for BS4–BS6. Learners can use touch, drag controls or a keyboard.
 - Added exact server grading, missed-option and position feedback, revision and notebook support, plus admin answer previews. Daily, duel and offline question formats are unchanged.

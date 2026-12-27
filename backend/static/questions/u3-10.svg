@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>Flowering plant</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<rect x="77" y="213" width="326" height="94" rx="12" fill="#f1d7ae" stroke="none" stroke-width="0"/>
+<path d="M80 213H400" fill="none" stroke="#835236" stroke-width="3"/>
+<path d="M237 215q3 45 5 79m-4-68-49 30m50-26 52 33m-51-12-25 35m25-30 24 28m-51-44-29-2m82 8 26-7" fill="none" stroke="#835236" stroke-width="5"/>
+<path d="M237 212Q255 147 232 67" fill="none" stroke="#128767" stroke-width="10"/>
+<path d="M244 168Q176 187 135 112Q214 91 244 168Z" fill="#bdecd7" stroke="#128767" stroke-width="3"/>
+<path d="M240 168l-82-47M236 118q46-38 91-25" fill="none" stroke="#128767" stroke-width="4"/>
+<path d="M236 118Q264 48 348 79Q319 123 236 118Z" fill="#66c985" stroke="#128767" stroke-width="3"/>
+<path d="M239 117l90-34" fill="none" stroke="#128767" stroke-width="3"/>
+<circle cx="258" cy="57" r="17" fill="#ffc052" stroke="#af600d" stroke-width="2"/>
+<circle cx="250" cy="75" r="17" fill="#ffc052" stroke="#af600d" stroke-width="2"/>
+<circle cx="232" cy="83" r="17" fill="#ffc052" stroke="#af600d" stroke-width="2"/>
+<circle cx="214" cy="75" r="17" fill="#ffc052" stroke="#af600d" stroke-width="2"/>
+<circle cx="206" cy="57" r="17" fill="#ffc052" stroke="#af600d" stroke-width="2"/>
+<circle cx="214" cy="39" r="17" fill="#ffc052" stroke="#af600d" stroke-width="2"/>
+<circle cx="232" cy="31" r="17" fill="#ffc052" stroke="#af600d" stroke-width="2"/>
+<circle cx="250" cy="39" r="17" fill="#ffc052" stroke="#af600d" stroke-width="2"/>
+<circle cx="232" cy="57" r="20" fill="#835236" stroke="#133c4d" stroke-width="3"/>
+<path d="M40 80H129L218 49" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 80H129L218 49" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="218" cy="49" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M440 80H370L301 92" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M440 80H370L301 92" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="301" cy="92" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M40 240H141L243 188" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 240H141L243 188" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="243" cy="188" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M440 240H352L265 247" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M440 240H352L265 247" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="265" cy="247" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

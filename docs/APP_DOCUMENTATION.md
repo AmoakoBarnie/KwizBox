@@ -27,6 +27,15 @@ In online Free Play, choose BS4, BS5 or BS6 and Mathematics, English or Science.
 
 Choose **Submit answer** when you are ready. A correct set or sequence earns full credit. A miss earns zero and ends the Perfect Run goal for that round. Review the marked options or positions and read the explanation. Trying again in revision or the Mistake Notebook leaves the original score intact.
 
+### Matching and diagram labelling
+
+In online Free Play, choose BS4, BS5 or BS6. Mathematics and Science include both formats. English includes matching. Each question has four connections.
+
+- **Match pairs** — Tap one prompt and its answer, drag between the two columns or use Tab and Enter. Follow the numbered badges and lines to check your work.
+- **Label a diagram** — Choose a numbered marker and its label. Use **Zoom in** for detail or **Read markers** for a text description. Descriptions also appear if an image fails to load.
+
+Each answer can be used once. Choosing a label already in use moves it to the new prompt. Select the same pair again to undo it or use **Reset** to start over. Choose **Submit answer** once all four are connected. Feedback shows which connections to revisit. Only four correct connections earn credit. Mistake Revision and notebook practice leave the recorded score intact.
+
 ### Perfect Run and revision
 
 Turn on **Perfect Run goal** to aim for 12 correct answers. A miss lets you keep playing. A shorter round counts as practice, even if you get every answer right. Choose **Try Perfect Run Again** for a new quiz with the same class, subject, topic and subtopic. Some questions may repeat. Choose **Change selection** to try a broader topic.

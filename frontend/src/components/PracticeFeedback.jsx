@@ -1,7 +1,7 @@
 import { diagramAlt } from '../diagramAlt.js'
 import { useState } from 'react'
 import InteractiveAnswer from './InteractiveAnswer.jsx'
-import { answerText, isInteractive, practiceCorrect } from '../interactiveAnswers.js'
+import { answerText, isInteractive, isPair, practiceCorrect } from '../interactiveAnswers.js'
 import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
 import './PracticeFeedback.css'
 
@@ -12,14 +12,14 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
   return (
     <div className="practice-feedback">
       <div role="status">
-        {!reveal.is_correct && <strong>Answer · {answerText(question, reveal)}</strong>}
+        {!reveal.is_correct && !isPair(question) && <strong>Answer · {answerText(question, reveal)}</strong>}
         {reveal.explanation && <p>{reveal.explanation}</p>}
       </div>
       {recall && (
         <details className="recall">
           <summary>Try an earlier question again</summary>
           <small>Practice only · Your score stays the same</small>
-          {diagram && <img className="q-image" src={diagram} alt={diagramAlt(recall.question.image_url)} />}
+          {diagram && !isPair(recall.question) && <img className="q-image" src={diagram} alt={diagramAlt(recall.question.image_url)} />}
           <h3>{recall.question.question}</h3>
           {isInteractive(recall.question) ? (
             <InteractiveAnswer question={recall.question} choice={choice} disabled={choice !== null}
@@ -38,7 +38,7 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
             <div role="status">
               <strong>{practiceCorrect(recall.question, choice, recall)
                 ? 'You remembered it!'
-                : 'Answer · ' + answerText(recall.question, recall)}</strong>
+                : isPair(recall.question) ? 'Review the missed matches above.' : 'Answer · ' + answerText(recall.question, recall)}</strong>
               {recall.explanation && <p>{recall.explanation}</p>}
             </div>
           )}

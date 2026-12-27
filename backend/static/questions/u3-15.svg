@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>Objects in our solar system, not to scale</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<path d="M240 14V306M15 160H465" fill="none" stroke="#cededb" stroke-width="2"/>
+<g transform="translate(148 80)">
+<circle cx="0" cy="0" r="45" fill="#ffc052" stroke="#b86417" stroke-width="3"/>
+<path d="M51.00 0.00l10.00 0.00" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M44.17 25.50l8.66 5.00" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M25.50 44.17l5.00 8.66" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M0.00 51.00l0.00 10.00" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M-25.50 44.17l-5.00 8.66" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M-44.17 25.50l-8.66 5.00" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M-51.00 0.00l-10.00 0.00" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M-44.17 -25.50l-8.66 -5.00" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M-25.50 -44.17l-5.00 -8.66" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M-0.00 -51.00l-0.00 -10.00" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M25.50 -44.17l5.00 -8.66" fill="none" stroke="#d87c15" stroke-width="5"/>
+<path d="M44.17 -25.50l8.66 -5.00" fill="none" stroke="#d87c15" stroke-width="5"/>
+</g>
+<g transform="translate(332 80)">
+<circle cx="0" cy="0" r="36" fill="#d1d6da" stroke="#133c4d" stroke-width="3"/>
+<circle cx="-13" cy="-6" r="10" fill="#9fa9af" stroke="none" stroke-width="3"/>
+<circle cx="14" cy="7" r="7" fill="#abb0bc" stroke="none" stroke-width="3"/>
+<circle cx="-1" cy="21" r="5" fill="#9fa9af" stroke="none" stroke-width="3"/>
+</g>
+<g transform="translate(148 240)">
+<circle cx="0" cy="0" r="43" fill="#ffc052" stroke="#835236" stroke-width="3"/>
+<path d="M-39 6C-142 64 138 -13 39 -7" fill="none" stroke="#835236" stroke-width="10"/>
+<path d="M-39 6C-142 64 138 -13 39 -7" fill="none" stroke="#d7a571" stroke-width="5"/>
+</g>
+<g transform="translate(332 240)">
+<circle cx="0" cy="0" r="54" fill="#3186cb" stroke="#133c4d" stroke-width="3"/>
+<path d="M-45 -22L-20-46L-3 -22L-10 -7L-31 2L-42-2Z M-20 11L-6 1L9 13L0 43L-12 29Z M8 -26L32-36L47-10L22 0L24 21L8 6Z" fill="#bdecd7" stroke="#128767" stroke-width="2"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

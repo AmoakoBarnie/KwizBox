@@ -1,5 +1,18 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | Upgrade 3 matching and diagram labelling
+
+Tested the paired client and Rust build against disposable data. The [review record](UPGRADE_3_REVIEW.json) covers all 90 prompts, 360 answer mappings and all 120 numbered targets across 18 original diagrams. Two independent blind AI reviews agreed with each final key and checked the citations and artwork. This is an editorial review. External teacher sign-off remains separate.
+
+- `python3 scripts/build_reviewed_topics.py --check` passed. `python3 -m unittest discover -s scripts/tests -v` passed 59 tests. The bank audit returned zero issues across 3,066 items. Compared every earlier row to the 2,976-row baseline at `52dfa33`. Checked new stems against 7,964 normalized prior texts.
+- Exercised `kwizbox-db-maintenance install-reviewed-authored` in plan and apply modes with backups and foreign keys on. The 150 previous upgrade rows stayed unchanged. All 90 new rows matched, were active and passed integrity checks. The CLI refused a duplicate installation.
+- From `backend-rust/`, formatting, locked binary build and Clippy with warnings denied passed. `cargo test --locked --offline --all-targets --no-fail-fast` passed 269 tests. The ignored Daily simulation passed separately. Rust tested all 2,160 permutations, pack compatibility, admin validation, correction and replay.
+- From `frontend/`, `npm run build` succeeded with a chunk-size warning. `node --test --test-reporter=tap tests/*.test.js` passed 136 tests after removing an answer word from a hint. Chromium fixtures verified both admin previews and save payloads, touch drag, keyboard, reset and missing-image fallback.
+- `node tests/e2e-visual.mjs` submitted all 90 through the reviewed API, compared the served bytes of all 18 SVGs and checked a 320px Science round with Perfect Run, revision and notebook practice. A separate rewards-enabled fixture replayed submissions across all 240 questions in the three Free Play batches. Each earned one first-correct record, with no duplicates or foreign key errors.
+- `node tests/run-gameplay-browser.mjs` passed 12 audit and 12 UI scenarios. `node tests/auth-offline.mjs` passed all seven auth race tests.
+- From `backend/`, `./venv/bin/python -m pytest -q tests` passed 21 tests with ten warnings. The eight differential harness tests and 14 shared contract checks in `backend-rust/tests/differential/run_differential.py` passed.
+- `node tests/e2e-rust-gameplay.mjs` passed six built-app browser journeys and the reviewed learning checks across all three batches. The combined shell stopped during offline startup. A standalone `node tests/e2e-offline-start.mjs` rerun passed all nine scenarios.
+
 ## 2026-12-27 | Interface icons
 
 Frontend checks from `frontend/` on the branch based on `52dfa33` used Node 24 and Chromium with local API fixtures.

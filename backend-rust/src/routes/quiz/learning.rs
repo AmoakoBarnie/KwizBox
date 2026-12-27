@@ -21,6 +21,8 @@ pub(super) struct Selection {
     class_level: String,
     #[serde(default)]
     interactive_formats: bool,
+    #[serde(default)]
+    pair_formats: bool,
 }
 
 #[derive(Default)]
@@ -76,6 +78,7 @@ async fn notebook(
     class: &str,
     today: i64,
     interactive_formats: bool,
+    pair_formats: bool,
     topics: &mut Topics,
 ) -> Result<Vec<Value>, AppError> {
     let questions = sqlx::query_as::<_, QuestionRow>(
@@ -87,7 +90,9 @@ async fn notebook(
     .await?;
     let mut bank = HashMap::new();
     for q in questions {
-        if q.interactive() && !interactive_formats {
+        if (q.interactive() && !interactive_formats)
+            || (super::interactive::paired(&q.question_type) && !pair_formats)
+        {
             continue;
         }
         topics.entry(key(&q)).or_default().available += 1;
@@ -157,19 +162,19 @@ async fn notebook(
         .filter(|(id, last)| last.selected != bank[id].answer_index)
         .collect();
     misses.sort_unstable_by_key(|(id, last)| (std::cmp::Reverse(last.order), *id));
-    Ok(misses
+    misses
         .into_iter()
         .map(|(id, last)| {
             let q = &bank[&id];
             let mut feedback = json!({
-                "question": q.out(), "correct_index": q.answer_index,
+                "question": q.out()?, "correct_index": q.answer_index,
                 "selected_index": last.selected, "explanation": q.explanation,
                 "missed_at": last.order.0,
             });
             q.add_interactive_feedback(&mut feedback, last.selected);
-            feedback
+            Ok(feedback)
         })
-        .collect())
+        .collect()
 }
 
 // Session totals include short packs and completed duels. Count answers,
@@ -203,6 +208,7 @@ pub(super) async fn get_learning(
     Query(Selection {
         class_level,
         interactive_formats,
+        pair_formats,
     }): Query<Selection>,
 ) -> Result<Response, AppError> {
     if !VALID_CLASSES.contains(&class_level.as_str()) {
@@ -246,6 +252,7 @@ pub(super) async fn get_learning(
         &class_level,
         today,
         interactive_formats,
+        pair_formats,
         &mut topics,
     )
     .await?;

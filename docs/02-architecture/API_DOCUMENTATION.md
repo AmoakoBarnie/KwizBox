@@ -28,6 +28,12 @@ For example, for a two-answer question in a server-issued pack, post the followi
 
 Send the same response fields in the corresponding `answers` entry in `/quiz/submit`, with the attempt ID at the top level. Duplicate indices, out-of-range values, an incorrect count, a pre-encoded key or simultaneous text are invalid. A valid but incorrect answer earns zero. The server grades against the frozen pack on both calls. Feedback includes `selected_indices` and `correct_indices`. Use these arrays for display. The integer fields encode the response for comparisons and replay as described in [ADR 015](../07-project-history/decisions/ADR-015-interactive-answers.md).
 
+### Matching and diagram labelling
+
+Current online Free Play clients send `pair_formats: true` with `practice_catalogue`, `mixed_formats` and `interactive_formats` on packs. Include both capability flags on practice topic and notebook requests. The new types are `matching` and `diagram_label`. The server supplies four independent `prompts` and four `options`. Diagram prompts describe numbered markers 1–4 on the local `image_url`.
+
+For check and submit, use `selected_index: -1` and a permutation of zero-based choice indices in original **prompt** order. For example, `selected_indices: [2,0,3,1]` links the first prompt to the third choice. Shuffling the screen leaves this mapping unchanged. The server rejects duplicate or incomplete selections. A valid response earns credit only for an exact match. Feedback adds the two index arrays and `matched_count`. Unanswered packs omit keys and explanations.
+
 ## Base URL and conventions
 
 - Local Rust backend default: `http://localhost:8001`. Vite commonly uses

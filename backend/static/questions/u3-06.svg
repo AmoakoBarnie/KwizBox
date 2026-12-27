@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>Hundred squares</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<path d="M240 14V306M15 160H465" fill="none" stroke="#cededb" stroke-width="2"/>
+<g transform="translate(148 80)">
+<rect x="-60" y="-60" width="120" height="120" rx="0" fill="#ffffff" stroke="#133c4d" stroke-width="2"/>
+<rect x="-60" y="-60" width="120" height="24" rx="0" fill="#3186cb" stroke="none" stroke-width="0"/>
+<rect x="-60" y="-36" width="60" height="12" rx="0" fill="#3186cb" stroke="none" stroke-width="0"/>
+<path d="M-60 -60V60M-60 -60H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-48 -60V60M-60 -48H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-36 -60V60M-60 -36H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-24 -60V60M-60 -24H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-12 -60V60M-60 -12H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M0 -60V60M-60 0H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M12 -60V60M-60 12H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M24 -60V60M-60 24H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M36 -60V60M-60 36H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M48 -60V60M-60 48H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M60 -60V60M-60 60H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+</g>
+<g transform="translate(332 80)">
+<rect x="-60" y="-60" width="120" height="120" rx="0" fill="#ffffff" stroke="#133c4d" stroke-width="2"/>
+<rect x="-60" y="-60" width="120" height="96" rx="0" fill="#3186cb" stroke="none" stroke-width="0"/>
+<path d="M-60 -60V60M-60 -60H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-48 -60V60M-60 -48H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-36 -60V60M-60 -36H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-24 -60V60M-60 -24H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-12 -60V60M-60 -12H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M0 -60V60M-60 0H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M12 -60V60M-60 12H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M24 -60V60M-60 24H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M36 -60V60M-60 36H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M48 -60V60M-60 48H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M60 -60V60M-60 60H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+</g>
+<g transform="translate(148 240)">
+<rect x="-60" y="-60" width="120" height="120" rx="0" fill="#ffffff" stroke="#133c4d" stroke-width="2"/>
+<rect x="-60" y="-60" width="120" height="60" rx="0" fill="#3186cb" stroke="none" stroke-width="0"/>
+<path d="M-60 -60V60M-60 -60H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-48 -60V60M-60 -48H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-36 -60V60M-60 -36H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-24 -60V60M-60 -24H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-12 -60V60M-60 -12H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M0 -60V60M-60 0H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M12 -60V60M-60 12H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M24 -60V60M-60 24H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M36 -60V60M-60 36H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M48 -60V60M-60 48H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M60 -60V60M-60 60H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+</g>
+<g transform="translate(332 240)">
+<rect x="-60" y="-60" width="120" height="120" rx="0" fill="#ffffff" stroke="#133c4d" stroke-width="2"/>
+<rect x="-60" y="-60" width="120" height="12" rx="0" fill="#3186cb" stroke="none" stroke-width="0"/>
+<path d="M-60 -60V60M-60 -60H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-48 -60V60M-60 -48H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-36 -60V60M-60 -36H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-24 -60V60M-60 -24H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M-12 -60V60M-60 -12H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M0 -60V60M-60 0H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M12 -60V60M-60 12H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M24 -60V60M-60 24H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M36 -60V60M-60 36H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M48 -60V60M-60 48H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+<path d="M60 -60V60M-60 60H60" fill="none" stroke="#133c4d" stroke-width="1.2"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

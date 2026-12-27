@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With both Free Play batches this yields 2,976 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
+With all three Free Play batches this yields 3,066 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -34,6 +34,10 @@ With both Free Play batches this yields 2,976 unique rows, 18 subjects, nine cla
 ### Interactive answer keys
 
 The question type determines how to read `answer_index`. Multiple-answer sets use bits 0–3 for options A–D. Ordering uses a four-digit permutation of 1234. For example, C, A, D, B becomes 3142. The scored attempt stores its selected answer in the same representation. The [Rust codec](../../backend-rust/src/routes/quiz/interactive.rs) validates both. A value for these types must never be used as a direct array index. No persistent schema migration is needed.
+
+### Matching and diagram storage
+
+Batch `2026-12-27-visual-90` uses IDs −1132651 through −1132740. For matching and diagram labels only, each of `option_a` through `option_d` stores JSON `[prompt, choice]`. The columns are independent. Only the one-based permutation in `answer_index` connects them. For example 3142 assigns choice C to prompt 1, A to 2, D to 3 and B to 4. Admin edits use those cells and key, while learners receive separate arrays. The stored attempt and replay schema stays unchanged.
 
 ## Sources and conventions
 

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>Rectangular garden plots</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<path d="M240 14V306M15 160H465" fill="none" stroke="#cededb" stroke-width="2"/>
+<g transform="translate(148 80)">
+<rect x="-45.0" y="-30.0" width="90" height="60" rx="0" fill="#d1edda" stroke="#128767" stroke-width="3"/>
+<path d="M-30.0 -30.0v60" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-15.0 -30.0v60" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M0.0 -30.0v60" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M15.0 -30.0v60" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M30.0 -30.0v60" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-45.0 -15.0h90" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-45.0 0.0h90" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-45.0 15.0h90" fill="none" stroke="#128767" stroke-width="1"/>
+<text x="0" y="-38.0" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">6</text>
+<text x="-58.0" y="7" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">4</text>
+</g>
+<g transform="translate(332 80)">
+<rect x="-30.0" y="-15.0" width="60" height="30" rx="0" fill="#d1edda" stroke="#128767" stroke-width="3"/>
+<path d="M-15.0 -15.0v30" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M0.0 -15.0v30" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M15.0 -15.0v30" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-30.0 0.0h60" fill="none" stroke="#128767" stroke-width="1"/>
+<text x="0" y="-23.0" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">4</text>
+<text x="-43.0" y="7" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">2</text>
+</g>
+<g transform="translate(148 240)">
+<rect x="-52.5" y="-37.5" width="105" height="75" rx="0" fill="#d1edda" stroke="#128767" stroke-width="3"/>
+<path d="M-37.5 -37.5v75" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-22.5 -37.5v75" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-7.5 -37.5v75" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M7.5 -37.5v75" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M22.5 -37.5v75" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M37.5 -37.5v75" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-52.5 -22.5h105" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-52.5 -7.5h105" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-52.5 7.5h105" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-52.5 22.5h105" fill="none" stroke="#128767" stroke-width="1"/>
+<text x="0" y="-45.5" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">7</text>
+<text x="-65.5" y="7" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">5</text>
+</g>
+<g transform="translate(332 240)">
+<rect x="-37.5" y="-22.5" width="75" height="45" rx="0" fill="#d1edda" stroke="#128767" stroke-width="3"/>
+<path d="M-22.5 -22.5v45" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-7.5 -22.5v45" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M7.5 -22.5v45" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M22.5 -22.5v45" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-37.5 -7.5h75" fill="none" stroke="#128767" stroke-width="1"/>
+<path d="M-37.5 7.5h75" fill="none" stroke="#128767" stroke-width="1"/>
+<text x="0" y="-30.5" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">5</text>
+<text x="-50.5" y="7" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">3</text>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

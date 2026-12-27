@@ -93,6 +93,12 @@ curl -fsS -H 'Content-Type: application/json' \
 
 After building both applications, run `node tests/e2e-learning.mjs` in `frontend/` to test both batches against disposable SQLite. For a later approved production release follow the [cutover runbook](RUST_CUTOVER_RUNBOOK.md). Deploy the paired build with reviewed mode enabled before seeding. Check for ID and text collisions and verify a restore first. Keep a separate pre-install backup. Confirm both formats through all nine class and subject combinations after seeding. Older reviewed builds lack the new catalogue, so they cannot serve these rows. Avoid rolling back a populated database or losing learner activity just to withdraw a batch.
 
+## Try matching and diagrams
+
+Follow the local demo with a fresh database and `batch=2026-12-27-visual-90`. Expect 90 planned and then 90 inserted rows. Keep the static question directory configured. Use the preceding pack example with `"pair_formats":true` added to the JSON. BS4 Science returns five matching and five diagram questions in this isolated fixture.
+
+From `frontend/` after both builds, run `node tests/e2e-visual.mjs`. The test starts a separate Rust server with disposable SQLite, submits all 90 items, verifies every served SVG and exercises mobile practice. For production follow the [cutover runbook](RUST_CUTOVER_RUNBOOK.md) after release approval. Verify the backup and paired build first. Confirm 3,066 active reviewed questions only after installing this batch over the v56 inventory.
+
 ## Frontend
 
 ```bash

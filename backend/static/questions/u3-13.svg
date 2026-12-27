@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>Air passages and breathing muscles</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<path d="M139 80Q86 128 101 246Q104 271 172 249Q217 237 216 195V112Q204 38 139 80Z M341 80Q394 128 379 246Q376 271 308 249Q263 237 264 195V112Q276 38 341 80Z" fill="#f39486" stroke="#9e4755" stroke-width="4"/>
+<path d="M240 24V139L174 176M240 139L306 176" fill="none" stroke="#133c4d" stroke-width="23"/>
+<path d="M240 24V139L174 176M240 139L306 176" fill="none" stroke="#c5e6ff" stroke-width="15"/>
+<path d="M232 29h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M232 40h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M232 51h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M232 62h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M232 73h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M232 84h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M232 95h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M232 106h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M232 117h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M232 128h16" fill="none" stroke="#357ca2" stroke-width="3"/>
+<path d="M174 176l-21 38m21-38-30-9m162 9 21 38m-21-38 30-9" fill="none" stroke="#3186cb" stroke-width="8"/>
+<path d="M97 292Q239 210 383 292" fill="none" stroke="#a44a45" stroke-width="15"/>
+<path d="M40 80H139L239 48" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 80H139L239 48" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="239" cy="48" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M440 80H357L274 158" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M440 80H357L274 158" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="274" cy="158" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M40 240H84L129 216" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 240H84L129 216" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="129" cy="216" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M440 240H369L299 262" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M440 240H369L299 262" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="299" cy="262" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

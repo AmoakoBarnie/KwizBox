@@ -475,3 +475,4 @@ db.close()
 // Run the reviewed catalogue in a separate disposable database after closing
 // the synthetic parity fixture. This also exercises the Free Play formats.
 await import('./e2e-learning.mjs')
+await import('./e2e-visual.mjs')

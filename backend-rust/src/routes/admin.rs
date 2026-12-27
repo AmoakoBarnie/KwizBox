@@ -104,6 +104,8 @@ const VALID_QUESTION_TYPES: &[&str] = &[
     "picture_id",
     "multi_select",
     "ordering",
+    "matching",
+    "diagram_label",
 ];
 const CODE_CHARS: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -1176,6 +1178,21 @@ fn validate_question(
                 "{question_type} requires exactly 4 non-empty options"
             )));
         }
+        if super::quiz::interactive::paired(question_type) {
+            if super::quiz::interactive::pair_columns(options).is_none() {
+                return Err(AuthError::BadRequest(
+                    "Use four distinct prompts and four distinct answers.".into(),
+                ));
+            }
+            if !super::quiz::interactive::valid_pair_image(question_type, image_url) {
+                let message = if question_type == "matching" {
+                    "Matching questions use text only."
+                } else {
+                    "Choose a supported illustration for diagram labels."
+                };
+                return Err(AuthError::BadRequest(message.into()));
+            }
+        }
         if super::quiz::interactive::supported(question_type) {
             let labels: std::collections::HashSet<_> = options
                 .iter()
@@ -1188,7 +1205,7 @@ fn validate_question(
             }
             if super::quiz::interactive::decode(question_type, answer_index).is_none() {
                 return Err(AuthError::BadRequest(
-                    "Choose two or three correct options, or order all four items".into(),
+                    "Choose two or three correct options, or use all four exactly once".into(),
                 ));
             }
         } else if !(0..=3).contains(&answer_index) {

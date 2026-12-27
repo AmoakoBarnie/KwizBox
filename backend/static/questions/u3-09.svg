@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>A map of the village</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<path d="M139 59L341 261M139 261L341 59" fill="none" stroke="#d5c8a7" stroke-width="14"/>
+<circle cx="240" cy="160" r="51" fill="#ffffff" stroke="#92b7ac" stroke-width="3"/>
+<path d="M240 112L252 160H228Z" fill="#df604b" stroke="#133c4d" stroke-width="3"/>
+<path d="M240 208L228 160H252Z" fill="#c5e6ff" stroke="#133c4d" stroke-width="3"/>
+<text x="240" y="102" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="23">N</text>
+<text x="240" y="235" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">S</text>
+<text x="172" y="167" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">W</text>
+<text x="307" y="167" fill="#133c4d" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="20">E</text>
+<circle cx="240" cy="160" r="7" fill="#133c4d" stroke="#133c4d" stroke-width="3"/>
+<g transform="translate(129 62)">
+<rect x="-6" y="-2" width="12" height="39" rx="4" fill="#835236" stroke="#835236" stroke-width="2"/>
+<circle cx="0" cy="-14" r="25" fill="#128767" stroke="#133c4d" stroke-width="3"/>
+<circle cx="-15" cy="-5" r="16" fill="#62b77d" stroke="#133c4d" stroke-width="3"/>
+<circle cx="17" cy="-2" r="15" fill="#bdecd7" stroke="#133c4d" stroke-width="3"/>
+</g>
+<g transform="translate(350 58)">
+<rect x="-31" y="-15" width="62" height="48" rx="4" fill="#ffe9a5" stroke="#133c4d" stroke-width="2"/>
+<rect x="-10" y="4" width="20" height="29" rx="4" fill="#835236" stroke="#133c4d" stroke-width="2"/>
+<path d="M-39 -14L0 -44L39 -14Z" fill="#df604b" stroke="#133c4d" stroke-width="3"/>
+</g>
+<g transform="translate(126 254)">
+<rect x="-32" y="-23" width="64" height="46" rx="4" fill="#3186cb" stroke="#133c4d" stroke-width="2"/>
+<path d="M-25 -5q8 -7 16 0t16 0t16 0M-25 9q8 -7 16 0t16 0t16 0" fill="none" stroke="#ffffff" stroke-width="3"/>
+</g>
+<g transform="translate(356 257)">
+<rect x="-34" y="-19" width="68" height="40" rx="4" fill="#ffffff" stroke="#133c4d" stroke-width="2"/>
+<path d="M-43 -18L0 -43L43 -18Z" fill="#128767" stroke="#133c4d" stroke-width="3"/>
+<path d="M0 -10v23M-12 2h24" fill="none" stroke="#df604b" stroke-width="7"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

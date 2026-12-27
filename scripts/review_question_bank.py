@@ -56,7 +56,7 @@ def answer_letters(kind, key, size=4):
     if kind == "multi_select":
         if 0 < key < 16 and key.bit_count() in (2, 3):
             return "".join(c for i, c in enumerate("ABCD") if key & (1 << i))
-    elif kind == "ordering":
+    elif kind in {"ordering", "matching", "diagram_label"}:
         if sorted(str(key)) == list("1234"):
             return "".join("ABCD"[int(c) - 1] for c in str(key))
     elif 0 <= key < size:
@@ -88,7 +88,7 @@ def audit(rows):
             flags.append("missing_subject_or_topic")
         if row.get("difficulty") not in DIFFICULTIES:
             flags.append("invalid_difficulty")
-        if qtype not in {"mcq", "image_mcq", "true_false", "fill_blank", "blank_choice", "picture_id", "multi_select", "ordering"}:
+        if qtype not in {"mcq", "image_mcq", "true_false", "fill_blank", "blank_choice", "picture_id", "multi_select", "ordering", "matching", "diagram_label"}:
             flags.append("unknown_question_type")
         if len(choices) != (2 if qtype == "true_false" else 4) or not all(choices):
             flags.append("missing_or_extra_choices")
@@ -98,7 +98,23 @@ def audit(rows):
             flags.append("invalid_true_false_choices")
         if qtype in {"fill_blank", "blank_choice"} and stem.count("___") != 1:
             flags.append("invalid_blank")
-        if qtype in {"image_mcq", "picture_id"}:
+        if qtype in {"matching", "diagram_label"}:
+            try:
+                pairs = [json.loads(cell) for cell in choices]
+            except ValueError:
+                pairs = []
+            if len(pairs) != 4 or not all(
+                isinstance(pair, list) and len(pair) == 2
+                and all(isinstance(v, str) and clean(v) and not re.search(r"[\x00-\x1f\x7f-\x9f]", v)
+                        for v in pair) for pair in pairs
+            ) or any(len({clean(v).casefold() for v in col}) != 4 for col in zip(*pairs)):
+                flags.append("invalid_pair_columns")
+            image = row.get("image_url") or ""
+            if qtype == "matching" and image:
+                flags.append("unexpected_pair_image")
+            if qtype == "diagram_label" and not re.fullmatch(r"/media/questions/u3-(0[1-9]|1[0-8])\.svg", image):
+                flags.append("unapproved_diagram")
+        if qtype in {"image_mcq", "picture_id", "diagram_label"}:
             url = row.get("image_url") or ""
             prefix = "/media/questions/"
             name = url.removeprefix(prefix)

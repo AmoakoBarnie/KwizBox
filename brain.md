@@ -478,3 +478,7 @@ An empty options array on an issued typed question is intentional. Use the post-
 ## 2026-12-27 | Interactive Free Play
 
 Keep learner responses as option arrays on the wire. Decoding the stored answer as one option breaks review and notebook display. The combined learning browser fixture uses the real per-minute check limit, so test all 90 via graded packs and keep a focused four-question topic for browser interaction.
+
+## 2026-12-27 | Matching and diagrams
+
+Keep prompt indices independent of visible order and choice indices. The diagram marker positions are shared across all 18 assets. See ADR 016 and the per-item visual hashes before changing any of them.

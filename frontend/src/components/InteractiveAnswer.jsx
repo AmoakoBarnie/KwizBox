@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { moveOption, shuffledIndices } from '../interactiveAnswers.js'
+import PairAnswer from './PairAnswer.jsx'
+import { isPair, moveOption, shuffledIndices } from '../interactiveAnswers.js'
 import './InteractiveAnswer.css'
 
 function MultipleChoice({ options, required, selected, change, disabled, correct }) {
@@ -101,7 +102,12 @@ function Ordering({ options, selected, change, disabled, correct, reset }) {
 
 // Keep original option indices even when the displayed sequence changes.
 // A completed revision item can be reopened without losing its selection.
-export default function InteractiveAnswer({ question, onAnswer, disabled, choice, correct }) {
+export default function InteractiveAnswer(props) {
+  if (isPair(props.question)) return <PairAnswer {...props} />
+  return <SelectionAnswer {...props} />
+}
+
+function SelectionAnswer({ question, onAnswer, disabled, choice, correct }) {
   const ordering = question.question_type === 'ordering'
   const [initial] = useState(() => ordering ? shuffledIndices(question.options) : [])
   const [draft, change] = useState(initial)

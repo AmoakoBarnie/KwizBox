@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>A simplified section of the food pathway</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<path d="M218 51L218 136Q220 178 260 160" fill="none" stroke="#835236" stroke-width="23"/>
+<path d="M218 51L218 136Q220 178 260 160" fill="none" stroke="#f1b69c" stroke-width="16"/>
+<path d="M164 39Q215 10 262 39Q218 93 164 39Z" fill="#df604b" stroke="#133c4d" stroke-width="3"/>
+<path d="M170 40h85" fill="none" stroke="#ffffff" stroke-width="5"/>
+<path d="M207 108C217 150 227 138 252 115C297 79 346 167 287 184Q256 195 238 177Q208 157 199 190L180 184Q187 155 211 157L207 108Z" fill="#f39486" stroke="#835236" stroke-width="3"/>
+<path d="M193 184Q152 207 189 207H290Q320 225 287 230H189Q160 244 194 254H283Q319 269 286 279H188" fill="none" stroke="#835236" stroke-width="21"/>
+<path d="M193 184Q152 207 189 207H290Q320 225 287 230H189Q160 244 194 254H283Q319 269 286 279H188" fill="none" stroke="#f8c489" stroke-width="15"/>
+<path d="M40 80H112L184 43" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 80H112L184 43" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="184" cy="43" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M440 80H329L218 88" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M440 80H329L218 88" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="218" cy="88" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M40 240H113L187 230" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 240H113L187 230" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="187" cy="230" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M440 240H366L292 151" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M440 240H366L292 151" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="292" cy="151" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

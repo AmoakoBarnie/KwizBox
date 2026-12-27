@@ -457,3 +457,7 @@ Stephen requested a Free Play question engine and 60 new reviewed items. Added t
 ## 2026-12-27 | Interactive Free Play
 
 Following the v53 rollout of #93, the owner requested Upgrade 2 on GitHub. Added exact sets and ordered sequences, 90 curriculum-mapped items, two independent blind AI checks, a local installation rehearsal, learner and admin tests, and ADR 015. Production release remains separate.
+
+## 2026-12-27 | Matching and diagrams
+
+Implemented 90 BS4–BS6 tasks and 18 SVGs for the requested GitHub branch. Two blind AI reviews checked answers, curriculum pages and marker positions. Corrected wording, indicators and artwork and verified the disposable install. Production remains on v56.

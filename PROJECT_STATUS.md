@@ -1,8 +1,12 @@
 # PROJECT_STATUS.md
 
-## 2026-12-27 | Interface icons
+## 2026-12-27 | Matching and diagrams
 
-The frontend branch replaces app-provided emoji with local SVG artwork and plain text. Review is pending. This change has no backend, question catalogue or deployment changes.
+Upgrade 2 shipped in v56 with 2,976 active reviewed rows. Upgrade 3 brings the branch catalogue to 3,066 with 60 matching items, 30 diagram tasks and 18 original illustrations. See [test results](docs/05-testing/TEST_RESULTS.md). Merge, deployment and production installation are pending.
+
+## 2026-12-27 | Interface icons (v57)
+
+PR #96 shipped as v57. The SVG controls and existing question inventory passed live checks on the same machine and volume.
 
 ## 2026-12-27 | Interactive Free Play
 
