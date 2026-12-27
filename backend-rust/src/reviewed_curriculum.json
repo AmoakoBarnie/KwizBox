@@ -2911,11 +2911,15 @@
     "sub_topic": "Grammar",
     "sources": [
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=49",
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=56"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=56",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=51",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=52"
     ],
     "ids": [
       -1132307,
-      -1100321
+      -1100321,
+      -1133042,
+      -1133043
     ]
   },
   {
@@ -2965,12 +2969,14 @@
     "sources": [
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=44",
       "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=43",
-      "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45"
+      "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=45",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=45"
     ],
     "ids": [
       -1100374,
       -1100197,
-      -1100196
+      -1100196,
+      -1133041
     ]
   },
   {
@@ -2991,10 +2997,12 @@
     "topic": "Writing",
     "sub_topic": "Text Types and Purposes",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=64"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=64",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=68"
     ],
     "ids": [
-      -1100373
+      -1100373,
+      -1133045
     ]
   },
   {
@@ -3010,7 +3018,8 @@
     "ids": [
       -1100410,
       -1100360,
-      -1100359
+      -1100359,
+      -1133048
     ]
   },
   {
@@ -3019,10 +3028,12 @@
     "topic": "Grammar Usage",
     "sub_topic": "Punctuation and Capitalisation",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=90"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=90",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=90"
     ],
     "ids": [
-      -1100317
+      -1100317,
+      -1133049
     ]
   },
   {
@@ -3059,11 +3070,15 @@
     "sub_topic": "Comprehension",
     "sources": [
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=81",
-      "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82"
+      "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=82",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=83",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=84"
     ],
     "ids": [
       -1100409,
-      -1100199
+      -1100199,
+      -1133046,
+      -1133047
     ]
   },
   {
@@ -10335,6 +10350,30 @@
     ],
     "ids": [
       -1133034
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B7",
+    "topic": "Writing",
+    "sub_topic": "Production and Distribution of Writing",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=60"
+    ],
+    "ids": [
+      -1133044
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B8",
+    "topic": "Writing",
+    "sub_topic": "Text Types and Purposes",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=97"
+    ],
+    "ids": [
+      -1133050
     ]
   }
 ]
