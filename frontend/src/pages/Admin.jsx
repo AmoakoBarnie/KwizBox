@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { isInteractive, validSelection } from '../interactiveAnswers.js'
 import { api } from '../api.js'
 
 const ADMIN_TOKEN = 'ghana_admin_token'
@@ -211,7 +212,9 @@ function Questions({ token }) {
       <select value={f.question_type||''} onChange={e=>setF({...f,question_type:e.target.value||undefined})}><option value="">All types</option><option value="mcq">MCQ</option><option value="true_false">True/False</option><option value="image_mcq">Image MCQ</option>
           <option value="fill_blank">Typed blank</option>
           <option value="blank_choice">Blank with choices</option>
-          <option value="picture_id">Picture identification</option></select>
+          <option value="picture_id">Picture identification</option>
+          <option value="multi_select">Multiple correct answers</option>
+          <option value="ordering">Arrange in order</option></select>
       <button className="btn primary" onClick={()=>setEditing({class_level:'B4',subject:'Mathematics',topic:'',strand:'',difficulty:'Easy',question:'',options:['','','',''],answer_index:0,explanation:'',question_type:'mcq',image_url:''})}>+ New Question</button>
       {msg && <p className="hint">{msg}</p>}
       <table className="grid-table">
@@ -227,7 +230,7 @@ function Questions({ token }) {
           ))}
         </tbody>
       </table>
-      {editing && <QuestionEditor q={editing} onSave={save} onCancel={()=>setEditing(null)} />}
+      {editing && <QuestionEditor key={editing.id || 'new'} q={editing} onSave={save} onCancel={()=>setEditing(null)} />}
     </div>
   )
 }
@@ -238,23 +241,35 @@ function QuestionEditor({ q, onSave, onCancel }) {
   })))
   const set=(k,v)=>setD({...d,[k]:v})
   const setOpt=(i,v)=>{const o=[...d.options];o[i]=v;set('options',o)}
-  const setType=(t)=>{
-    if (t === 'true_false') {
-      setD({...d, question_type: t, options: [d.options[0]||'True', d.options[1]||'False'], answer_index: d.answer_index>1?0:d.answer_index})
-    } else if (t === 'image_mcq') {
-      const opts = [...(d.options||[])]
-      while (opts.length < 4) opts.push('')
-      setD({...d, question_type: t, options: opts.slice(0,4)})
-    } else {
-      const opts = [...(d.options||[])]
-      while (opts.length < 4) opts.push('')
-      setD({...d, question_type: t, options: opts.slice(0,4)})
-    }
+  const [error, setError] = useState('')
+  const setType = question_type => {
+    const tf = question_type === 'true_false'
+    const options = tf ? ['True', 'False'] : [...d.options, '', ''].slice(0, 4)
+    setD({ ...d, question_type, options, answer_index: 0 })
+    setError('')
   }
+  // Editors choose in plain language. Only the admin API uses the stored integer key.
+  const ordering = d.question_type === 'ordering'
+  const indices = ordering
+    ? (d.answer_index ? String(d.answer_index).split('').map(n => Number(n) - 1) : [])
+    : d.options.map((_, i) => i).filter(i => d.answer_index & (1 << i))
+  const toggleKey = i => {
+    if (!ordering) return set('answer_index', d.answer_index ^ (1 << i))
+    const next = indices.includes(i) ? indices.filter(n => n !== i) : [...indices, i]
+    set('answer_index', Number(next.map(n => n + 1).join('')))
+  }
+  const canSave = !isInteractive(d) || (validSelection(d, indices) &&
+    d.options.every(o => o.trim()) && new Set(d.options.map(o => o.trim().toLowerCase())).size === 4)
+  const save = async () => {
+    try { await onSave(d) } catch (err) { setError(err.message || 'Could not save this question.') }
+  }
+  useEffect(() => {
+    document.getElementById('question-editor')?.scrollIntoView({ block: 'start' })
+  }, [])
   const isTF = d.question_type === 'true_false'
   const shown = isTF ? (d.options||[]).slice(0,2) : (d.options||['','','',''])
   return (
-    <div className="modal">
+    <div id="question-editor" className="modal">
       <h3>{d.id?'Edit':'New'} Question</h3>
       <div className="row">
         <label>Type: <select value={d.question_type||'mcq'} onChange={e=>setType(e.target.value)}>
@@ -264,21 +279,39 @@ function QuestionEditor({ q, onSave, onCancel }) {
           <option value="fill_blank">Typed blank</option>
           <option value="blank_choice">Blank with choices</option>
           <option value="picture_id">Picture identification</option>
+          <option value="multi_select">Multiple correct answers</option>
+          <option value="ordering">Arrange in order</option>
         </select></label>
       </div>
       <input value={d.question} onChange={e=>set('question',e.target.value)} placeholder="Question" />
       <input value={d.image_url||''} onChange={e=>set('image_url',e.target.value)} placeholder="Image URL (optional, e.g. /media/questions/lever.svg)" />
       {d.question_type === 'fill_blank' && <p>Use one ___ blank. Enter the answer and three distinct review choices. Use digits for Mathematics or one English word for other subjects.</p>}
       {shown.map((o,i)=>(<input key={i} value={o} onChange={e=>setOpt(i,e.target.value)} placeholder={isTF ? (i===0?'True':'False') : `Option ${i+1}`} />))}
+      {isInteractive(d) && <fieldset style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+        <legend>{ordering ? 'Choose all four items in the correct order' : 'Choose two or three correct answers'}</legend>
+        {shown.map((option, i) => (
+          <button key={i} type="button" className={'btn small ' + (indices.includes(i) ? 'primary' : 'ghost')}
+            aria-pressed={indices.includes(i)} onClick={() => toggleKey(i)}
+            style={{ display: 'block', whiteSpace: 'normal', textAlign: 'left', maxWidth: '100%', marginBottom: 6 }}>
+            {indices.includes(i) && (ordering ? (indices.indexOf(i) + 1) + '. ' : '✓ ')}
+            {option || 'Option ' + (i + 1)}
+          </button>
+        ))}
+        <p aria-live="polite">Answer preview — {indices.map(i => shown[i] || 'Option ' + (i + 1)).join(ordering ? ' → ' : ' · ') || 'Choose an option'}</p>
+        <button className="btn ghost small" onClick={() => set('answer_index', 0)}>Clear answer</button>
+        {!canSave && <p>Enter four distinct options and complete the answer key before saving.</p>}
+        <p>Saving a draft does not publish it to the reviewed catalogue.</p>
+      </fieldset>}
       <div className="row">
-        <label>Answer: <select value={d.answer_index} onChange={e=>set('answer_index',+e.target.value)}>{shown.map((_,i)=><option key={i} value={i}>{isTF ? (i===0?'True':'False') : (i+1)}</option>)}</select></label>
+        {!isInteractive(d) && <label>Answer: <select value={d.answer_index} onChange={e=>set('answer_index',+e.target.value)}>{shown.map((_,i)=><option key={i} value={i}>{isTF ? (i===0?'True':'False') : (i+1)}</option>)}</select></label>}
         <label>Class: <select value={d.class_level} onChange={e=>set('class_level',e.target.value)}>{['B4','B5','B6','B7','B8','B9','S1','S2','S3'].map(c=><option key={c}>{c}</option>)}</select></label>
         <label>Subject: <select value={d.subject} onChange={e=>set('subject',e.target.value)}>{['Mathematics','Science','Computing','English','Social Studies','French','Ghanaian Language','History','Our World and Our People','Creative Arts','Physical Education','Religious and Moral Education','Career Technology','Arabic','Mixed'].map(c=><option key={c}>{c}</option>)}</select></label>
         <label>Difficulty: <select value={d.difficulty} onChange={e=>set('difficulty',e.target.value)}>{['Easy','Medium','Hard'].map(c=><option key={c}>{c}</option>)}</select></label>
       </div>
       <input value={d.topic} onChange={e=>set('topic',e.target.value)} placeholder="Topic" />
       <input value={d.explanation} onChange={e=>set('explanation',e.target.value)} placeholder="Explanation" />
-      <button className="btn primary" onClick={()=>onSave(d)}>Save</button>
+      {error && <p role="alert">{error}</p>}
+      <button className="btn primary" disabled={!canSave} onClick={save}>Save</button>
       <button className="btn ghost" onClick={onCancel}>Cancel</button>
     </div>
   )

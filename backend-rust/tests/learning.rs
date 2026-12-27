@@ -216,3 +216,124 @@ async fn activity_returns_two_utc_weeks_of_answer_counts_by_completion_date() {
     );
     assert_eq!(report["mistakes"], json!([]));
 }
+
+#[tokio::test]
+async fn interactive_formats_require_opt_in_and_grade_complete_responses_once() {
+    let env = Env::new().await;
+    let token = env.guest("reasoning").await;
+    let auth = Some(token.as_str());
+    for (kind, key, correct, wrong) in [
+        ("multi_select", 5, json!([0, 2]), json!([0, 1])),
+        ("ordering", 3142, json!([2, 0, 3, 1]), json!([2, 0, 1, 3])),
+    ] {
+        sqlx::query("UPDATE questions SET question_type = ?, answer_index = ? WHERE id = 8")
+            .bind(kind)
+            .bind(key)
+            .execute(&env.pool)
+            .await
+            .unwrap();
+        let mut body = json!({
+            "class_level":"B9", "subject":"Mathematics", "topic":"OtherProbe",
+            "practice_catalogue":true, "mixed_formats":true
+        });
+        assert_eq!(env.pack(body.clone(), auth).await.0, 404);
+        body["interactive_formats"] = json!(true);
+        assert_eq!(env.offline_pack(body.clone(), auth).await.0, 404);
+        for (flag, value) in [
+            ("daily", true),
+            ("mixed_formats", false),
+            ("practice_catalogue", false),
+        ] {
+            let mut forbidden = body.clone();
+            forbidden[flag] = json!(value);
+            assert_eq!(env.pack(forbidden, auth).await.0, 404);
+        }
+        for (flag, visible) in [("false", false), ("true", true)] {
+            let path =
+                format!("/curriculum/topics?practice_catalogue=true&interactive_formats={flag}");
+            let (status, _, topics) = env.get(&path, auth).await;
+            assert_eq!(status, 200);
+            assert_eq!(
+                topics["Mathematics"]["B9"].get("OtherProbe").is_some(),
+                visible
+            );
+        }
+        let (status, headers, pack) = env.pack(body.clone(), auth).await;
+        assert_eq!(status, 200, "{pack}");
+        assert_eq!(pack[0]["question_type"], kind);
+        for field in [
+            "answer_index",
+            "correct_index",
+            "correct_indices",
+            "explanation",
+        ] {
+            assert!(pack[0].get(field).is_none());
+        }
+        if kind == "multi_select" {
+            assert_eq!(pack[0]["required_count"], 2);
+        } else {
+            assert!(pack[0].get("required_count").is_none());
+        }
+        let attempt = headers["x-quiz-attempt-id"].to_str().unwrap();
+        body["attempt_id"] = json!(attempt);
+        body["question_ids"] = json!([8]);
+        for mut invalid in [
+            json!({"selected_index":key}),
+            json!({"selected_index":-1,"selected_indices":[0,0]}),
+            json!({"selected_index":-1,"selected_indices":correct,"answer_text":"forged"}),
+        ] {
+            invalid["question_id"] = json!(8);
+            invalid["attempt_id"] = json!(attempt);
+            assert_eq!(env.check(invalid.clone(), auth).await.0, 400);
+            body["answers"] = json!([invalid]);
+            assert_eq!(env.submit(body.clone(), auth).await.0, 400);
+        }
+        let mut check = json!({"question_id":8,"selected_index":-1,"selected_indices":correct});
+        assert_eq!(env.check(check.clone(), auth).await.0, 400);
+        check["attempt_id"] = json!(attempt);
+        let (status, _, mark) = env.check(check, auth).await;
+        assert_eq!(status, 200);
+        assert_eq!(mark["is_correct"], true);
+        assert_eq!(mark["correct_indices"], correct);
+        // Final grading must use the submitted response, irrespective of check.
+        body["answers"] = json!([{"question_id":8,"selected_index":-1,"selected_indices":wrong}]);
+        let (status, _, result) = env.submit(body.clone(), auth).await;
+        assert_eq!(status, 200, "{result}");
+        assert_eq!(result["correct"], 0);
+        let feedback = &result["feedback"][0];
+        assert_eq!(feedback["points"], 0);
+        assert_eq!(feedback["correct_indices"], correct);
+        assert_eq!(feedback["selected_indices"], wrong);
+        assert_eq!(feedback["question_type"], kind);
+        if kind == "multi_select" {
+            body["answers"][0]["selected_indices"] = json!([1, 0]);
+        }
+        assert_eq!(env.submit(body.clone(), auth).await.2, result);
+        body["answers"][0]["selected_indices"] = correct.clone();
+        assert_eq!(env.submit(body.clone(), auth).await.0, 409);
+        assert_eq!(learning(&env, &token).await["mistakes"], json!([]));
+        let report = env
+            .get(&format!("{LEARNING}&interactive_formats=true"), auth)
+            .await
+            .2;
+        let miss = &report["mistakes"][0];
+        assert_eq!(miss["selected_indices"], wrong);
+        assert_eq!(miss["correct_indices"], correct);
+        let (_, headers, _) = env.pack(body.clone(), auth).await;
+        body["attempt_id"] = json!(headers["x-quiz-attempt-id"].to_str().unwrap());
+        let (status, _, result) = env.submit(body, auth).await;
+        assert_eq!(status, 200, "{result}");
+        assert_eq!(result["correct"], 1);
+        let report = env
+            .get(&format!("{LEARNING}&interactive_formats=true"), auth)
+            .await
+            .2;
+        assert_eq!(report["mistakes"], json!([]));
+    }
+    let usage: (i64, i64) =
+        sqlx::query_as("SELECT times_answered, times_correct FROM questions WHERE id = 8")
+            .fetch_one(&env.pool)
+            .await
+            .unwrap();
+    assert_eq!(usage, (4, 2));
+}

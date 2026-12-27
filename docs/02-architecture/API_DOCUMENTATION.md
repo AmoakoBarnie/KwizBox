@@ -14,6 +14,20 @@ For online Free Play, send `practice_catalogue: true` and `mixed_formats: true` 
 
 Typed responses accept 1–32 ASCII letters for a word or digits for Mathematics after trimming. Comparison ignores letter case or leading zeroes. Only the reviewed key earns credit. A typed check returns `review_options` after the response for local recall. The server grades again on submit. Stored submissions retain the matched review index or −1 for another answer. Equivalent answers share retry identity. The server does not save the raw input. See [ADR 014](../07-project-history/decisions/ADR-014-free-play-formats.md).
 
+### Multiple answers and ordering
+
+The new client sends `interactive_formats: true` **in addition to** both Free Play flags above. For topic discovery use `/curriculum/topics?practice_catalogue=true&interactive_formats=true`. To include these questions in the notebook use `/quiz/learning?class_level=B4&interactive_formats=true`.
+
+Both types have four options. Keep their original zero-based indices even when shuffling the visible list. A `multi_select` question exposes `required_count` (2 or 3). An `ordering` response must contain all four indices in the chosen sequence. Neither pack contains the key.
+
+For example, for a two-answer question in a server-issued pack, post the following to `/quiz/check`.
+
+```json
+{"attempt_id":"<issued attempt>","question_id":-1132562,"selected_index":-1,"selected_indices":[3,2]}
+```
+
+Send the same response fields in the corresponding `answers` entry in `/quiz/submit`, with the attempt ID at the top level. Duplicate indices, out-of-range values, an incorrect count, a pre-encoded key or simultaneous text are invalid. A valid but incorrect answer earns zero. The server grades against the frozen pack on both calls. Feedback includes `selected_indices` and `correct_indices`. Use these arrays for display. The integer fields encode the response for comparisons and replay as described in [ADR 015](../07-project-history/decisions/ADR-015-interactive-answers.md).
+
 ## Base URL and conventions
 
 - Local Rust backend default: `http://localhost:8001`. Vite commonly uses

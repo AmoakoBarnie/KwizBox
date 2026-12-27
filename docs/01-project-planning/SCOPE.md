@@ -8,6 +8,10 @@
 
 The BS4–BS6 pilot introduces typed blanks, choice-based blanks and picture identification in online Free Play. New rows require curriculum and answer review. Expansion into Daily, Live Duel and offline packs is separate work.
 
+### Interactive Free Play
+
+Upgrade 2 covers reviewed multiple-answer and ordering questions, admin authoring, feedback and unscored review. The first 90 entries cover BS4–BS6 English, Mathematics and Science. Daily, duel and offline packs keep their existing question types.
+
 ## In scope for the remaining release path (M3-M4)
 
 M1, the SQLite-to-Postgres migration, was rejected on 2026-11-11 and is not

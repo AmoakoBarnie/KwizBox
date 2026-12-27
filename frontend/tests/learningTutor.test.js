@@ -46,10 +46,16 @@ test('reviewed questions receive two concise prompts independent of options and 
     for (const text of [...hints, tutorReflection(q)]) {
       assert.ok(text.length > 15 && text.length <= 110, String(id))
     }
-    const answer = normalise(q['option_' + 'abcd'[q.answer_index]])
+    // Check every correct option of a set and every step of a sequence.
+    const keys = q.question_type === 'ordering' ? [0, 1, 2, 3]
+      : q.question_type === 'multi_select' ? [0, 1, 2, 3].filter(i => q.answer_index & (1 << i))
+      : [q.answer_index]
+    const answers = keys.map(i => normalise(q['option_' + 'abcd'[i]]))
     for (const text of hints) {
       // Check whole words to avoid false positives from digits or substrings.
-      if (answer.length >= 4) assert.ok(!` ${normalise(text)} `.includes(` ${answer} `), String(id))
+      for (const answer of answers) {
+        if (answer.length >= 4) assert.ok(!` ${normalise(text)} `.includes(` ${answer} `), String(id))
+      }
       assert.notEqual(text, q.explanation, String(id))
     }
   }

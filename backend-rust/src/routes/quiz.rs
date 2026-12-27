@@ -29,6 +29,7 @@
 //! - `/quiz/progress` returns the same payload as the Python
 //!   `progress.build_progress`, including the XP level and weekly league.
 
+pub(crate) mod interactive;
 mod learning;
 mod practice;
 
@@ -91,6 +92,8 @@ pub struct PackRequest {
     pub text_only: bool,
     #[serde(default)]
     pub mixed_formats: bool,
+    #[serde(default)]
+    pub interactive_formats: bool,
 }
 
 fn default_count() -> i64 {
@@ -103,6 +106,8 @@ pub struct CheckRequest {
     pub selected_index: i64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub answer_text: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub selected_indices: Option<Vec<i64>>,
     #[serde(default)]
     pub attempt_id: Option<String>,
 }
@@ -133,6 +138,8 @@ pub struct AnswerSubmission {
     pub selected_index: i64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub answer_text: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub selected_indices: Option<Vec<i64>>,
     #[serde(default)]
     pub seconds_taken: Option<f64>,
     #[serde(default)]
@@ -152,6 +159,8 @@ pub struct QuestionOut {
     pub question: String,
     pub options: Vec<String>,
     pub question_type: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub required_count: Option<u32>,
     pub image_url: Option<String>,
 }
 
@@ -162,6 +171,10 @@ pub struct AnswerFeedback {
     pub question_id: i64,
     pub selected_index: i64,
     pub correct_index: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub selected_indices: Option<Vec<i64>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub correct_indices: Option<Vec<i64>>,
     pub is_correct: bool,
     pub explanation: Option<String>,
     pub question: String,
@@ -291,6 +304,8 @@ impl QuestionRow {
             question: self.question.clone(),
             options: self.options(),
             question_type: self.question_type.clone(),
+            required_count: (self.question_type == "multi_select")
+                .then(|| self.answer_index.count_ones()),
             image_url: self.image_url.clone(),
         }
     }
@@ -577,6 +592,8 @@ async fn pool_ids(
     }
     if !(online && body.mixed_formats && body.practice_catalogue && !body.daily) {
         qb.push(" AND id IN (SELECT id FROM classic_questions)");
+    } else if !body.interactive_formats {
+        qb.push(" AND COALESCE(question_type, 'mcq') NOT IN ('multi_select','ordering')");
     }
     if body.subject != "Mixed" {
         qb.push(" AND subject = ");
@@ -970,7 +987,16 @@ async fn check(
             .await?
             .ok_or_else(|| AppError::NotFoundDetail("Question not found".to_string()))?
     };
-    let selected = question.response_index(body.selected_index, body.answer_text.as_deref())?;
+    if question.interactive() && body.attempt_id.is_none() {
+        return Err(AppError::BadRequestDetail(
+            "This question requires an active quiz attempt".into(),
+        ));
+    }
+    let selected = question.grade_response(
+        body.selected_index,
+        body.answer_text.as_deref(),
+        body.selected_indices.as_deref(),
+    )?;
     let mut feedback = json!({
         "question_id": question.id,
         "selected_index": selected,
@@ -981,6 +1007,7 @@ async fn check(
     if question.question_type == "fill_blank" {
         feedback["review_options"] = json!(question.options());
     }
+    question.add_interactive_feedback(&mut feedback, selected);
     Ok(JsonExt(feedback).into_response())
 }
 
@@ -1032,11 +1059,18 @@ async fn submit(
     ensure_attempt_owner(&attempt, user.as_ref())?;
     let snapshot: Vec<QuestionRow> =
         serde_json::from_str(&attempt.questions_json).map_err(internal_json)?;
-    // Resolve typed answers again at final grading, including on a retry.
+    // Canonicalize typed and interactive answers again on submit, including retries.
     for (answer, question) in body.answers.iter_mut().zip(&snapshot) {
-        if question.question_type == "fill_blank" || answer.answer_text.is_some() {
-            answer.selected_index = question
-                .response_index(answer.selected_index, answer.answer_text.take().as_deref())?;
+        if question.question_type == "fill_blank"
+            || question.interactive()
+            || answer.answer_text.is_some()
+            || answer.selected_indices.is_some()
+        {
+            answer.selected_index = question.grade_response(
+                answer.selected_index,
+                answer.answer_text.take().as_deref(),
+                answer.selected_indices.take().as_deref(),
+            )?;
         }
     }
     let request_json = serde_json::to_string(&body).map_err(internal_json)?;
@@ -1079,6 +1113,7 @@ async fn submit(
     }
     for (answer, question) in body.answers.iter().zip(&snapshot) {
         if question.question_type != "fill_blank"
+            && !question.interactive()
             && (answer.selected_index < 0
                 || answer.selected_index as usize >= question.options().len())
         {
@@ -1133,7 +1168,9 @@ async fn submit(
         .await?;
 
         feedback.push(AnswerFeedback {
-            question_type: (question.question_type == "fill_blank")
+            correct_indices: interactive::decode(&question.question_type, question.answer_index),
+            selected_indices: interactive::decode(&question.question_type, answer.selected_index),
+            question_type: (question.question_type == "fill_blank" || question.interactive())
                 .then(|| question.question_type.clone()),
             question_id: question.id,
             selected_index: answer.selected_index,

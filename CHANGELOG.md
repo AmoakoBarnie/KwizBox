@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## Unreleased · Interactive Free Play
+
+- Added 45 multiple-answer and 45 ordering questions for BS4–BS6. Learners can use touch, drag controls or a keyboard.
+- Added exact server grading, missed-option and position feedback, revision and notebook support, plus admin answer previews. Daily, duel and offline question formats are unchanged.
+
 ## 2026-12-27 | Offline library and rewards
 
 - Save multiple practice packs, update them in low-data mode and keep local revision history. Offline play remains unscored on the server.

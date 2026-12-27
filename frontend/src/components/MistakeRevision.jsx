@@ -1,6 +1,8 @@
 import { diagramAlt } from '../diagramAlt.js'
 import { useMemo, useState } from 'react'
 import { mediaUrl } from '../api.js'
+import InteractiveAnswer from './InteractiveAnswer.jsx'
+import { answerText, isInteractive, practiceCorrect } from '../interactiveAnswers.js'
 import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
 import './MistakeRevision.css'
 
@@ -45,7 +47,7 @@ export default function MistakeRevision({ items }) {
   if (!items?.length) return null
 
   const completed = items.filter((item) => choices[item.question_id] != null).length
-  const correct = items.filter((item) => choices[item.question_id] === item.correct_index).length
+  const correct = items.filter((item) => practiceCorrect(item, choices[item.question_id], item)).length
   const accuracy = completed ? Math.round(100 * correct / completed) : null
 
   function choose(item, index) {
@@ -92,7 +94,11 @@ export default function MistakeRevision({ items }) {
                 )}
                 <p className="revision-question">{item.question}</p>
                 <div className="revision-options">
-                  {item.question_type === 'fill_blank' ? (
+                  {isInteractive(item) ? (
+                    <InteractiveAnswer question={item}
+                      choice={choice} disabled={answered} correct={item.correct_indices}
+                      onAnswer={indices => choose(item, indices)} />
+                  ) : item.question_type === 'fill_blank' ? (
                     <BlankAnswer numeric={item.options.every(o => /^\d+$/.test(o))} disabled={answered}
                       onAnswer={text => choose(item, practiceIndex(text, item.options))} />
                   ) : options.map((option, displayIndex) => {
@@ -118,9 +124,9 @@ export default function MistakeRevision({ items }) {
                 {answered && (
                   <div className="revision-feedback" role="status">
                     <strong>
-                      {choice === item.correct_index
+                      {practiceCorrect(item, choice, item)
                         ? 'You remembered it!'
-                        : `Correct answer: ${item.options[item.correct_index]}`}
+                        : `Correct answer: ${answerText(item, item)}`}
                     </strong>
                     {item.explanation && <p>{item.explanation}</p>}
                   </div>

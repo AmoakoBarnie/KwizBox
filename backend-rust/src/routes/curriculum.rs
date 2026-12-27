@@ -49,6 +49,8 @@ pub struct TopicsQuery {
     // Default remains compatible with old clients and Daily selectors.
     #[serde(default)]
     pub practice_catalogue: bool,
+    #[serde(default)]
+    pub interactive_formats: bool,
 }
 
 pub fn router() -> Router<AppState> {
@@ -138,6 +140,9 @@ async fn topics(
     let mut builder: sqlx::QueryBuilder<Sqlite> = sqlx::QueryBuilder::new(format!(
         "SELECT subject, class_level, topic, sub_topic FROM {view} WHERE is_active = 1 AND topic <> ''"
     ));
+    if query.practice_catalogue && !query.interactive_formats {
+        builder.push(" AND COALESCE(question_type, 'mcq') NOT IN ('multi_select','ordering')");
+    }
     if let Some(subject) = subject.as_deref() {
         builder.push(" AND subject = ");
         builder.push_bind(subject);

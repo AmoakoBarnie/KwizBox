@@ -18,6 +18,15 @@ In Free Play, choose BS4, BS5 or BS6 and a subject. Once the batch is installed,
 
 Press **Check answer** or Enter for a typed response. You can practise a miss again from the results screen or the Mistake Notebook without changing your score.
 
+### Multiple answers and ordering
+
+In online Free Play, choose BS4, BS5 or BS6 and Mathematics, English or Science. A round can mix earlier questions with these formats when the new batch is installed.
+
+- **Multiple correct answers** shows how many options you need. Select two or three. Tap a selected option again to replace it. The order of your taps makes no difference.
+- **Arrange in order** starts with four shuffled items. Drag the numbered handles or use the arrows. On a keyboard, Tab to an arrow and press Enter or Space. **Reset** restores the starting order.
+
+Choose **Submit answer** when you are ready. A correct set or sequence earns full credit. A miss earns zero and ends the Perfect Run goal for that round. Review the marked options or positions and read the explanation. Trying again in revision or the Mistake Notebook leaves the original score intact.
+
 ### Perfect Run and revision
 
 Turn on **Perfect Run goal** to aim for 12 correct answers. A miss lets you keep playing. A shorter round counts as practice, even if you get every answer right. Choose **Try Perfect Run Again** for a new quiz with the same class, subject, topic and subtopic. Some questions may repeat. Choose **Change selection** to try a broader topic.

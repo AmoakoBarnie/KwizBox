@@ -474,3 +474,7 @@ A Daily label can differ from a Free Play label for the same reviewed ID. The le
 ## 2026-12-26 | Typed responses
 
 An empty options array on an issued typed question is intentional. Use the post-check review options for recall. A wrong answer can have index −1, so the notebook must handle a miss with no corresponding option. Gate new formats before selection to preserve competitive pools.
+
+## 2026-12-27 | Interactive Free Play
+
+Keep learner responses as option arrays on the wire. Decoding the stored answer as one option breaks review and notebook display. The combined learning browser fixture uses the real per-minute check limit, so test all 90 via graded packs and keep a focused four-question topic for browser interaction.

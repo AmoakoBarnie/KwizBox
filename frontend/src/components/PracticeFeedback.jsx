@@ -1,5 +1,7 @@
 import { diagramAlt } from '../diagramAlt.js'
 import { useState } from 'react'
+import InteractiveAnswer from './InteractiveAnswer.jsx'
+import { answerText, isInteractive, practiceCorrect } from '../interactiveAnswers.js'
 import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
 import './PracticeFeedback.css'
 
@@ -10,7 +12,7 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
   return (
     <div className="practice-feedback">
       <div role="status">
-        {!reveal.is_correct && <strong>Answer · {(reveal.review_options || question.options)[reveal.correct_index]}</strong>}
+        {!reveal.is_correct && <strong>Answer · {answerText(question, reveal)}</strong>}
         {reveal.explanation && <p>{reveal.explanation}</p>}
       </div>
       {recall && (
@@ -19,7 +21,10 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
           <small>Practice only · Your score stays the same</small>
           {diagram && <img className="q-image" src={diagram} alt={diagramAlt(recall.question.image_url)} />}
           <h3>{recall.question.question}</h3>
-          {recall.question.question_type === 'fill_blank' ? (
+          {isInteractive(recall.question) ? (
+            <InteractiveAnswer question={recall.question} choice={choice} disabled={choice !== null}
+              correct={recall.correct_indices} onAnswer={indices => { setChoice(indices); onRecall() }} />
+          ) : recall.question.question_type === 'fill_blank' ? (
             <BlankAnswer numeric={recall.question.subject === 'Mathematics'} disabled={choice !== null}
               onAnswer={text => { setChoice(practiceIndex(text, recall.question.options)); onRecall() }} />
           ) : recall.question.options.map((text, index) => (
@@ -31,9 +36,9 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
           ))}
           {choice !== null && (
             <div role="status">
-              <strong>{choice === recall.correct_index
+              <strong>{practiceCorrect(recall.question, choice, recall)
                 ? 'You remembered it!'
-                : 'Answer · ' + recall.question.options[recall.correct_index]}</strong>
+                : 'Answer · ' + answerText(recall.question, recall)}</strong>
               {recall.explanation && <p>{recall.explanation}</p>}
             </div>
           )}
