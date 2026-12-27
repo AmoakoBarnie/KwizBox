@@ -8,7 +8,8 @@
 //!   difficulty, topic, sub-topic, count 1-20, excluded ids) and returns
 //!   questions without the answer key. Anonymous callers get a plain random
 //!   pack. Free Play reserves room for due reviews and related new questions
-//!   before filling from unseen and then older seen items. Daily packs
+//!   before filling from unseen and then older seen items. Reading sets
+//!   select whole passages and keep the three authored questions together. Daily packs
 //!   use a shared UTC selection, independent of personal history.
 //! - Every online pack issues an owner-bound, 24-hour `X-Quiz-Attempt-Id`
 //!   with a frozen question/key/options/config snapshot. Authenticated packs
@@ -32,6 +33,7 @@
 pub(crate) mod interactive;
 mod learning;
 mod practice;
+mod reading;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -96,6 +98,9 @@ pub struct PackRequest {
     pub interactive_formats: bool,
     #[serde(default)]
     pub pair_formats: bool,
+    // Explicit reading-only selection, never mixed into standard packs.
+    #[serde(default)]
+    pub reading_passages: bool,
 }
 
 fn default_count() -> i64 {
@@ -165,6 +170,8 @@ pub struct QuestionOut {
     pub question_type: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub required_count: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    passage: Option<reading::Passage>,
     pub image_url: Option<String>,
 }
 
@@ -189,6 +196,10 @@ pub struct AnswerFeedback {
     pub image_url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub matched_count: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    passage: Option<reading::Passage>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    evidence: Option<String>,
     pub points: i64,
 }
 
@@ -232,6 +243,9 @@ pub struct QuestionRow {
     explanation: Option<String>,
     question_type: String,
     image_url: Option<String>,
+    #[sqlx(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    reading: Option<reading::Reading>,
 }
 
 const QUESTION_COLUMNS: &str = "id, class_level, subject, topic, sub_topic, strand, \
@@ -315,7 +329,11 @@ impl QuestionRow {
             prompts = Some(left);
             options = right;
         }
+        if self.question_type == "reading" && self.reading.is_none() {
+            return Err(AppError::Unavailable);
+        }
         Ok(QuestionOut {
+            passage: self.reading.as_ref().map(|r| r.passage.clone()),
             id: self.id,
             class_level: self.class_level.clone(),
             subject: self.subject.clone(),
@@ -613,7 +631,9 @@ async fn pool_ids(
     if !online && body.text_only {
         qb.push(" AND COALESCE(image_url, '') = ''");
     }
-    if !(online && body.mixed_formats && body.practice_catalogue && !body.daily) {
+    if body.reading_passages {
+        qb.push(" AND question_type = 'reading'");
+    } else if !(online && body.mixed_formats && body.practice_catalogue && !body.daily) {
         qb.push(" AND id IN (SELECT id FROM classic_questions)");
     } else {
         interactive::restrict_pool(&mut qb, body.interactive_formats, body.pair_formats);
@@ -686,9 +706,11 @@ async fn select_pack_ids(
     }
 
     let mut rng = Rng::new();
-    let mut candidates = pool_ids.to_vec();
-
     let Some(user) = user else {
+        if body.reading_passages {
+            return Ok(reading::select(body, pool_ids, &[]));
+        }
+        let mut candidates = pool_ids.to_vec();
         shuffle(&mut rng, &mut candidates);
         candidates.truncate(count);
         return Ok(candidates);
@@ -707,6 +729,9 @@ async fn select_pack_ids(
     qb.push(") ORDER BY seen_at ASC, id ASC");
     let seen: Vec<i64> = qb.build_query_scalar().fetch_all(pool).await?;
 
+    if body.reading_passages {
+        return Ok(reading::select(body, pool_ids, &seen));
+    }
     let seen_ids: HashSet<i64> = seen.iter().copied().collect();
     let mut unseen: Vec<i64> = pool_ids
         .iter()
@@ -761,11 +786,13 @@ impl FromRequestParts<AppState> for OptionalUser {
 const OFFLINE_PACK_MAX_COUNT: i64 = 36;
 
 fn validate_pack(body: &PackRequest) -> Result<(), AppError> {
-    validate_pack_request(body, 20)
+    validate_pack_request(body, 20)?;
+    reading::validate(body, true)
 }
 
 fn validate_offline_pack(body: &PackRequest) -> Result<(), AppError> {
-    validate_pack_request(body, OFFLINE_PACK_MAX_COUNT)
+    validate_pack_request(body, OFFLINE_PACK_MAX_COUNT)?;
+    reading::validate(body, false)
 }
 
 fn validate_pack_request(body: &PackRequest, max_count: i64) -> Result<(), AppError> {
@@ -844,7 +871,13 @@ async fn pack(
     )
     .await?;
     let rows = fetch_rows(&state.pool, &chosen, request_pool(&body)).await?;
-    let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
+    let mut by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
+    if body.reading_passages {
+        reading::attach(&body.class_level, &mut by_id);
+        if by_id.len() != chosen.len() || by_id.values().any(|q| q.reading.is_none()) {
+            return Err(AppError::Unavailable);
+        }
+    }
     let snapshot: Vec<QuestionRow> = chosen
         .iter()
         .filter_map(|id| by_id.get(id).cloned())
@@ -1011,7 +1044,8 @@ async fn check(
             .await?
             .ok_or_else(|| AppError::NotFoundDetail("Question not found".to_string()))?
     };
-    if question.interactive() && body.attempt_id.is_none() {
+    if (question.interactive() || question.question_type == "reading") && body.attempt_id.is_none()
+    {
         return Err(AppError::BadRequestDetail(
             "This question requires an active quiz attempt".into(),
         ));
@@ -1036,6 +1070,11 @@ async fn check(
         feedback["prompts"] = json!(item.prompts);
         feedback["options"] = json!(item.options);
         feedback["image_url"] = json!(item.image_url);
+    }
+    if let Some(reading) = &question.reading {
+        feedback["passage"] = json!(reading.passage);
+        feedback["evidence"] = json!(reading.evidence);
+        feedback["question_type"] = json!("reading");
     }
     question.add_interactive_feedback(&mut feedback, selected);
     Ok(JsonExt(feedback).into_response())
@@ -1201,8 +1240,10 @@ async fn submit(
         feedback.push(AnswerFeedback {
             correct_indices: interactive::decode(&question.question_type, question.answer_index),
             selected_indices: interactive::decode(&question.question_type, answer.selected_index),
-            question_type: (question.question_type == "fill_blank" || question.interactive())
-                .then(|| question.question_type.clone()),
+            question_type: (question.question_type == "fill_blank"
+                || question.interactive()
+                || question.reading.is_some())
+            .then(|| question.question_type.clone()),
             question_id: question.id,
             selected_index: answer.selected_index,
             correct_index: question.answer_index,
@@ -1214,6 +1255,8 @@ async fn submit(
             image_url: item
                 .image_url
                 .filter(|_| question.question_type == "diagram_label"),
+            passage: item.passage,
+            evidence: question.reading.as_ref().map(|r| r.evidence.clone()),
             matched_count: question.matched_count(answer.selected_index),
             points,
         });
@@ -1594,15 +1637,24 @@ async fn mark_seen(
 
     for question_id in question_ids {
         // Never create a dangling seen row for a question that does not exist.
-        if !questions.contains_key(question_id) || existing.contains(question_id) {
+        let Some(question) = questions.get(question_id) else {
+            continue;
+        };
+        // Keep the original first-seen contract for individual questions.
+        // A short reading library rotates passages by their latest completion.
+        let refresh = question.reading.is_some();
+        if existing.contains(question_id) && !refresh {
             continue;
         }
         sqlx::query(
-            "INSERT INTO user_question_seen (user_id, question_id, seen_at) SELECT ?1, ?2, ?3 WHERE EXISTS (SELECT id FROM questions WHERE id = ?2) ON CONFLICT(user_id, question_id) DO NOTHING",
+            "INSERT INTO user_question_seen (user_id, question_id, seen_at)
+             SELECT ?1, ?2, ?3 WHERE EXISTS (SELECT id FROM questions WHERE id = ?2)
+             ON CONFLICT(user_id, question_id) DO UPDATE SET seen_at = excluded.seen_at WHERE ?4",
         )
         .bind(user_id)
         .bind(question_id)
         .bind(utc_now_string())
+        .bind(refresh)
         .execute(&mut *connection)
         .await?;
         existing.insert(*question_id);

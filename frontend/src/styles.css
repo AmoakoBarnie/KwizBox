@@ -572,10 +572,9 @@ html[data-mode=light] .hero .subtitle,
 html[data-mode=light] .hero .hero-badge { color: #284e41; }
 html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #073d2b, #007044); }
 
-/* Perfect Run goal: Free Play presentation only. The graded round, pack
-   selection and scoring are unchanged. */
-.perfect-run-option { margin-top: 2px; }
-.perfect-run-toggle {
+/* Free Play options share controls. Perfect Run only changes the goal. */
+.perfect-run-option, .reading-option { margin-top: 2px; }
+:is(.perfect-run-toggle, .reading-toggle) {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -588,13 +587,13 @@ html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #
   cursor: pointer;
   transition: background .2s, border-color .2s;
 }
-.perfect-run-toggle:hover { background: #ffffff14; border-color: #00d27e66; }
-.perfect-run-toggle.selected {
+:is(.perfect-run-toggle, .reading-toggle):hover { background: #ffffff14; border-color: #00d27e66; }
+:is(.perfect-run-toggle, .reading-toggle).selected {
   background: #00d27e14;
   border-color: #00d27e80;
   box-shadow: var(--shadow-glow);
 }
-.perfect-run-toggle input {
+:is(.perfect-run-toggle, .reading-toggle) input {
   width: 20px;
   height: 20px;
   flex: 0 0 auto;
@@ -612,7 +611,7 @@ html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #
   font-size: 12px;
   font-weight: 800;
 }
-.perfect-run-toggle.selected .perfect-run-state { background: var(--grad-gold); color: #3a2c00; }
+:is(.perfect-run-toggle, .reading-toggle).selected .perfect-run-state { background: var(--grad-gold); color: #3a2c00; }
 
 .perfect-run-banner {
   width: 100%;

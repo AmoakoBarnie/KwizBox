@@ -179,3 +179,44 @@ async fn pair_create_and_update_validate_both_columns_key_and_image() {
         assert_eq!(saved["options"], row["options"]);
     }
 }
+
+#[tokio::test]
+async fn reading_content_requires_review_but_can_be_withdrawn() {
+    let env = AdminEnv::new().await;
+    let token = env.super_token().await;
+    let path = "/admin/questions";
+    let row = json!({
+        "class_level":"B4","subject":"English","topic":"Reading","difficulty":"Medium",
+        "question":"Who came first?","question_type":"reading",
+        "options":["A","B","C","D"],"answer_index":0
+    });
+    assert_eq!(
+        env.call("POST", path, Some(&token), Some(&row)).await.0,
+        400
+    );
+    sqlx::query(include_str!("../src/install_reviewed_authored.sql"))
+        .bind(include_str!("../src/reviewed_questions.json"))
+        .bind("2026-12-27-reading-90")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    let target = format!("{path}/-1132741");
+    let update = json!({"question_type":"mcq"});
+    assert_eq!(
+        env.call("PUT", &target, Some(&token), Some(&update))
+            .await
+            .0,
+        400
+    );
+    assert_eq!(
+        env.call(
+            "POST",
+            &format!("{target}/active"),
+            Some(&token),
+            Some(&json!({"is_active":false}))
+        )
+        .await
+        .0,
+        200
+    );
+}

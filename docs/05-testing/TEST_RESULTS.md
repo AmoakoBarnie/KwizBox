@@ -1,5 +1,18 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | Upgrade 4 reading comprehension
+
+Base `dd98ac5`. All local checks used disposable data.
+
+- Two independent AI reviewers checked 30 original passages and all 90 questions against the cited NaCCA pages. Both solved 90/90 without keys, explanations or excerpts, reviewed language and readability, then rechecked the four revised sets. See [item evidence](UPGRADE_4_REVIEW.json). BS4 texts have 52–67 words, BS5 80–100 and BS6 94–122. This editorial review carries no external educator endorsement.
+- `python3 scripts/build_reviewed_topics.py --check` and `python3 -m unittest discover -s scripts/tests` passed (71 tests). The first 3,141 question records matched the base. All 90 additions match the reviewed keys and unique evidence excerpts.
+- Rehearsed `kwizbox-db-maintenance install-reviewed-authored` with a backup and batch `2026-12-27-reading-90`. The first concurrent rehearsal hit a pool timeout. The isolated rerun preserved 315 prior rows, inserted exactly 90 active matching records, passed integrity checks and refused a duplicate installation.
+- In `backend-rust`, `cargo fmt --all -- --check`, locked offline builds of both binaries, Clippy across all targets with warnings denied and `RUST_TEST_THREADS=2 cargo test --locked --offline --all-targets --no-fail-fast` passed (276 tests). Two database tests that timed out under concurrent load passed on rerun.
+- Ran the ignored `simulate_daily_rotation` separately. Reproduced the [scheduled expansion assumption](BUG_TRACKER.md) on unchanged main. Compared the corrected harness on the base and branch with `--ignored --nocapture`. All 2,624 ordered Daily exports matched across 82 selectors and 32 dates including the two lead-in days.
+- In `frontend`, `VITE_API_URL='' npm run build` passed with a bundle size warning. `node --test tests/*.test.js` passed 141 tests. The gameplay browser runner passed 24 checks, `auth-offline.mjs` passed seven and `e2e-offline-start.mjs` passed nine.
+- `node tests/e2e-rust-gameplay.mjs` passed the six core scenarios, earlier formats, learning, diagrams and reading. The reading suite exercised all 90 answers, retry handling and a 320px Perfect Run with revision and notebook practice. Fixed a test that assumed shuffled choice order. The combined run includes the upstream correction for an ambiguous answer locator. `node tests/e2e-jhs.mjs` passed its 45-item fixture.
+- Python reference `pytest -q tests` passed 21 tests with ten warnings. Differential harness discovery passed eight tests and `run_differential.py` passed all 14 shared contracts.
+
 ## 2026-12-27 | JHS interactive practice proposal
 
 Base `633c76b`. All checks used local code and disposable test data.

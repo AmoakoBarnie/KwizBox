@@ -84,7 +84,8 @@ through every step, including a turn. Respect reduced motion.
 |---|---|---|
 | REQ-CONT-U1 | Online Free Play supports typed and choice-based blanks and picture identification. Each of the 60 pilot items must match an indicator, two independent answer checks and a reviewed key. | Released in v53 |
 | REQ-CONT-U2 | Grade exact sets of two or three and sequences of four in online Free Play. Preserve revision, notebook and first-attempt scoring. Each class and subject pair has five questions of each format with a cited indicator and two independent blind keys. | Released in v56 |
-| REQ-CONT-U3 | Grade four connections per question. Provide keyboard, tap, drag, zoom, descriptions and corrections. Review 60 matches and 30 diagram tasks against the curriculum, two blind keys and the rendered artwork. | Implemented on the Upgrade 3 branch |
+| REQ-CONT-U3 | Grade four connections per question. Provide keyboard, tap, drag, zoom, descriptions and corrections. Review 60 matches and 30 diagram tasks against the curriculum, two blind keys and the rendered artwork. | Released in PR #97 |
+| REQ-CONT-U4 | Offer complete three-question passage groups in online English Free Play. Pause the speed timer for reading, support adjustable text and show evidence after answering. Check every passage and question against curriculum, answer and readability criteria. | Implemented on the Upgrade 4 branch |
 | REQ-CONT-001 | Multiple question types: mcq (4 options), true_false (2 options), image_mcq (with diagram) | Implemented (DB currently: 7,636 mcq + 74 image_mcq; true_false supported by code) |
 | REQ-CONT-002 | Every question carries a 1–4 sentence explanation | Implemented |
 | REQ-CONT-003 | Image questions served from `/media/questions/*.svg` (10 diagrams) | Implemented |

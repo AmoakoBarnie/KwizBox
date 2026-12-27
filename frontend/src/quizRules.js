@@ -1,3 +1,4 @@
+import { isReading, readingParams, supportsReading, validPassage } from './reading.js'
 import { isInteractive, isPair, validPairColumns, validSelection } from './interactiveAnswers.js'
 
 // Shared presentation/practice rules. Rust scoring remains authoritative.
@@ -49,15 +50,21 @@ export const PERFECT_RUN_TARGET = 12
 
 // Only replay the selection. Attempt IDs, answers and other modes stay out.
 export function perfectRunParams(cfg) {
-  const params = new URLSearchParams()
-  for (const field of ['class_level', 'subject', 'topic', 'sub_topic']) {
-    if (cfg[field]) params.set(field, cfg[field])
+  const reading = cfg.reading_passages && supportsReading(cfg)
+  const params = reading ? readingParams(cfg) : new URLSearchParams()
+  if (!reading) {
+    for (const field of ['class_level', 'subject', 'topic', 'sub_topic']) {
+      if (cfg[field]) params.set(field, cfg[field])
+    }
   }
   params.set('perfect_run', 'true')
   return params.toString()
 }
 
 function revisionFormat(entry) {
+  if (isReading(entry)) return {
+    question_type: 'reading', passage: entry.passage, evidence: entry.evidence,
+  }
   if (isInteractive(entry)) return {
     question_type: entry.question_type,
     correct_indices: entry.correct_indices,
@@ -75,6 +82,7 @@ function hasUsableRevisionContent(item) {
     && item.question.trim()
     && Array.isArray(item.options)
     && item.options.length > 0
+    && (!isReading(item) || validPassage(item.passage))
     && (!isPair(item) || validPairColumns(item))
     && (isInteractive(item) ? validSelection(item, item.correct_indices)
       : Number.isInteger(item.correct_index) && item.correct_index >= 0 && item.correct_index < item.options.length),

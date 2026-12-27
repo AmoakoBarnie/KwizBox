@@ -36,6 +36,16 @@ In online Free Play, choose BS4, BS5 or BS6. Mathematics and Science include bot
 
 Each answer can be used once. Choosing a label already in use moves it to the new prompt. Select the same pair again to undo it or use **Reset** to start over. Choose **Submit answer** once all four are connected. Feedback shows which connections to revisit. Only four correct connections earn credit. Mistake Revision and notebook practice leave the recorded score intact.
 
+### Reading comprehension
+
+Choose **Free Play**, select **BS4**, **BS5** or **BS6**, then **English**. Turn on **Reading comprehension** while online. A full round has four passages with three questions each. You can also turn on **Perfect Run** for a 12/12 challenge.
+
+- Read the first passage at your own pace. Use **A−** or **A+** to change the text size. Your device remembers your choice if storage is available.
+- Choose **Show question** to start answering. Use **Read passage** whenever you want to look back. The speed timer pauses while the passage is open and the answer choices are hidden.
+- After answering, look for **From the passage** or reopen the text to see the highlighted evidence. Review mistakes with the passage beside the question. Practising again leaves the original score unchanged.
+
+Each class has ten texts, including stories and informative writing. Signed-in rounds prioritise unread passages. Daily Challenge, duels, ordinary packs and offline downloads keep their existing question types.
+
 ### Perfect Run and revision
 
 Turn on **Perfect Run goal** to aim for 12 correct answers. A miss lets you keep playing. A shorter round counts as practice, even if you get every answer right. Choose **Try Perfect Run Again** for a new quiz with the same class, subject, topic and subtopic. Some questions may repeat. Choose **Change selection** to try a broader topic.

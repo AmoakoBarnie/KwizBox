@@ -23,6 +23,8 @@ pub(super) struct Selection {
     interactive_formats: bool,
     #[serde(default)]
     pair_formats: bool,
+    #[serde(default)]
+    reading_passages: bool,
 }
 
 #[derive(Default)]
@@ -69,34 +71,40 @@ fn same_question(old: &QuestionRow, live: &QuestionRow) -> bool {
         && old.answer_index == live.answer_index
         && old.image_url == live.image_url
         && old.question_type == live.question_type
+        && old.reading == live.reading
         && old.options() == live.options()
 }
 
 async fn notebook(
     conn: &mut SqliteConnection,
     user: i64,
-    class: &str,
+    selection: &Selection,
     today: i64,
-    interactive_formats: bool,
-    pair_formats: bool,
     topics: &mut Topics,
 ) -> Result<Vec<Value>, AppError> {
     let questions = sqlx::query_as::<_, QuestionRow>(
         "SELECT * FROM practice_questions \
          WHERE is_active = 1 AND class_level = ?1 AND topic <> ''",
     )
-    .bind(class)
+    .bind(&selection.class_level)
     .fetch_all(&mut *conn)
     .await?;
     let mut bank = HashMap::new();
     for q in questions {
-        if (q.interactive() && !interactive_formats)
-            || (super::interactive::paired(&q.question_type) && !pair_formats)
+        if (q.interactive() && !selection.interactive_formats)
+            || (super::interactive::paired(&q.question_type) && !selection.pair_formats)
+            || (q.question_type == "reading" && !selection.reading_passages)
         {
             continue;
         }
-        topics.entry(key(&q)).or_default().available += 1;
         bank.insert(q.id, q);
+    }
+    if selection.reading_passages {
+        super::reading::attach(&selection.class_level, &mut bank);
+        bank.retain(|_, q| q.question_type != "reading" || q.reading.is_some());
+    }
+    for q in bank.values() {
+        topics.entry(key(q)).or_default().available += 1;
     }
 
     // Stream this owner's completed attempts. There is no recency cut-off:
@@ -110,7 +118,7 @@ async fn notebook(
            AND a.completed_at IS NOT NULL AND s.status = 'completed'",
     )
     .bind(user)
-    .bind(class)
+    .bind(&selection.class_level)
     .fetch(&mut *conn);
     let mut latest = HashMap::<i64, LastAnswer>::new();
     while let Some((time, micros, session, frozen, request)) = rows.try_next().await? {
@@ -171,6 +179,9 @@ async fn notebook(
                 "selected_index": last.selected, "explanation": q.explanation,
                 "missed_at": last.order.0,
             });
+            if let Some(reading) = &q.reading {
+                feedback["evidence"] = json!(reading.evidence);
+            }
             q.add_interactive_feedback(&mut feedback, last.selected);
             Ok(feedback)
         })
@@ -205,12 +216,9 @@ async fn activity(
 pub(super) async fn get_learning(
     State(state): State<AppState>,
     auth: AuthUser,
-    Query(Selection {
-        class_level,
-        interactive_formats,
-        pair_formats,
-    }): Query<Selection>,
+    Query(selection): Query<Selection>,
 ) -> Result<Response, AppError> {
+    let class_level = &selection.class_level;
     if !VALID_CLASSES.contains(&class_level.as_str()) {
         return Err(AppError::BadRequestDetail("Invalid class level".into()));
     }
@@ -225,7 +233,7 @@ pub(super) async fn get_learning(
          FROM topic_progress WHERE user_id = ?1 AND class_level = ?2",
     )
     .bind(user)
-    .bind(&class_level)
+    .bind(class_level)
     .fetch_all(&mut *tx)
     .await?;
     for (subject, topic, answered, correct) in progress {
@@ -243,20 +251,11 @@ pub(super) async fn get_learning(
          FROM subject_progress WHERE user_id = ?1 AND class_level = ?2 ORDER BY subject",
     )
     .bind(user)
-    .bind(&class_level)
+    .bind(class_level)
     .fetch_all(&mut *tx)
     .await?;
-    let mistakes = notebook(
-        &mut tx,
-        user,
-        &class_level,
-        today,
-        interactive_formats,
-        pair_formats,
-        &mut topics,
-    )
-    .await?;
-    let activity = activity(&mut tx, user, &class_level, today).await?;
+    let mistakes = notebook(&mut tx, user, &selection, today, &mut topics).await?;
+    let activity = activity(&mut tx, user, class_level, today).await?;
     tx.commit().await?;
     let topics: Vec<_> = topics
         .iter()

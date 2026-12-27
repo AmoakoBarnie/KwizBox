@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## Unreleased — Reading comprehension
+
+- Choose reading practice in online BS4–BS6 English Free Play. Each class gets ten original passages and 30 questions.
+- Adjust the text size and revisit a passage without using up answer time. See the supporting words after answering and during mistake review.
+- Added curriculum, independent answer and readability review records, whole-passage rotation and browser coverage for all 90 questions.
+
 ## Unreleased · JHS practice
 
 - Added 45 proposed practice questions across JHS 1–3 Mathematics, Science and Computing. Each class and subject gets one diagram, one matching exercise, one multiple-answer question, one ordering task and one blank.

@@ -1,3 +1,4 @@
+import ReadingPanel from './ReadingPanel.jsx'
 import { diagramAlt } from '../diagramAlt.js'
 import { useEffect, useRef, useState } from 'react'
 import InteractiveAnswer from './InteractiveAnswer.jsx'
@@ -60,6 +61,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
         <>
           <p className="learn-label">{q.subject} · {q.topic}</p>
           {q.image_url && !isPair(q) && <img className="q-image" src={mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
+          {q.passage && <ReadingPanel passage={q.passage} evidence={answered ? item.evidence : null} />}
           <h3>{q.question}</h3>
           {isInteractive(q) ? (
             <InteractiveAnswer question={q} choice={choice} disabled={answered}

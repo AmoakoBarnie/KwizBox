@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-27 | Upgrade 4 reading comprehension
+
+Based on `dd98ac5`, the branch catalogue has 3,231 questions, including 90 reading items linked to 30 new passages. See the [review](docs/05-testing/UPGRADE_4_REVIEW.json) and [local test results](docs/05-testing/TEST_RESULTS.md). The branch covers online BS4–BS6 English Free Play. Merge, production installation and live verification remain separate steps.
+
 ## 2026-12-27 | JHS practice proposal
 
 Upgrade 3 merged in #97. All 90 of its questions and all 18 diagrams were served by the live app. The separate [JHS proposal](docs/05-testing/JHS_INTERACTIVE_45.json) brings the local catalogue to 3,111. Its 45 new rows passed the local install, scoring and browser checks. GitHub publication, installation and deployment of the JHS batch are pending.

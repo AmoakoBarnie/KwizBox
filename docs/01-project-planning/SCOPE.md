@@ -16,6 +16,8 @@ Upgrade 2 covers reviewed multiple-answer and ordering questions, admin authorin
 
 Upgrade 3 adds four-pair matching, numbered diagram labelling and their review controls in online Free Play for BS4–BS6. It uses 18 original SVGs. Daily, duels, offline packs and clients without format support keep their existing question pools.
 
+Upgrade 4 covers online BS4–BS6 English reading practice. The 30 original passages and 90 single-answer questions include curriculum references, independent answer checks, readability review and supporting text. Each passage stays available in feedback and revision.
+
 ## In scope for the remaining release path (M3-M4)
 
 M1, the SQLite-to-Postgres migration, was rejected on 2026-11-11 and is not

@@ -1,0 +1,1424 @@
+{
+  "batch": "2026-12-27-reading-90",
+  "baseline": "dd98ac5",
+  "curriculum_sha256": "31727bc67e6beba32a5687fa6cffca9b41a4d13c5220e236534f1566fc0d8bdd",
+  "passages": [
+    {
+      "id": "r4-01",
+      "genre": "Story",
+      "words": 63,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132741,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Bread",
+          "question_sha256": "11b2b6e36a4a6aa68d31225f319778339902d381dcfea4c3089863db206be207",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "a cart of bread"
+        },
+        {
+          "id": -1132742,
+          "indicator": "B4.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+          "answer": "Uncle Kweku oiled the wheels.",
+          "question_sha256": "5a40e81c7093fd7f1846f1abf8ac7f63f520df0a51d79e6b3b943aba436e0d94",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "Then he put oil on the wheels. For two days I missed the cart."
+        },
+        {
+          "id": -1132743,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "It let the child know the cart was near.",
+          "question_sha256": "776d0e46af3564e9d8e4dfe5c24afd3f56108395f3cccf768f3e5338cfae1f3f",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "Now the wheels are quiet, but I can hear my breakfast coming!"
+        }
+      ],
+      "passage_sha256": "399c732d4019102507fbde85c98dda4a72bc11482a337ea04d6274421ae3abaf",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r4-02",
+      "genre": "Notice",
+      "words": 60,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132744,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "In the library",
+          "question_sha256": "0e4dbc6ff530df6548f1a929c7049794104cd90bbcce6dbf63cecfd98009efe7",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "Please meet in the library instead."
+        },
+        {
+          "id": -1132745,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "A story to tell",
+          "question_sha256": "19e3172f74af61775ff572aa3e5a8187b636bd5ae70e0cb78da948a3aab6bf01",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "Bring one story to tell."
+        },
+        {
+          "id": -1132746,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Esi uses Fante, her home language, and a friend helps with English.",
+          "question_sha256": "3f04ca86d76026db08854f45f1a6ce83af29e62eac27aaa2e9d81f356bfca232",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "You may tell it in a language you use at home. A friend can help you share it in English."
+        }
+      ],
+      "passage_sha256": "0925d499e3993405bd865aab43aef037cff9f4c6680ea21e256230f360f2f992",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r4-03",
+      "genre": "Nature journal",
+      "words": 64,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132747,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Three",
+          "question_sha256": "0ea600d0d3bca5c730adecae75bc42f9b24246b37abe9d8b8107e48bd404f072",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "I planted three bean seeds in each."
+        },
+        {
+          "id": -1132748,
+          "indicator": "B4.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=53",
+          "answer": "Young plants coming out of the soil",
+          "question_sha256": "c80b6a1c9e17d46a4b15ad52f8a5bc5f68dc1645c2b699177bb8d4f1b3fc318c",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "On day five, I saw two shoots in the sunny pot and three in the shady one."
+        },
+        {
+          "id": -1132749,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "One more shoot in the shady pot",
+          "question_sha256": "dd58070c44bb4ef6097f70597eb549117674541c8461a93a2345b75cd6f980ed",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "two shoots in the sunny pot and three in the shady one"
+        }
+      ],
+      "passage_sha256": "39383a917d628a10c53487316ec1401f85eacc6b51e9872831fdf378a07353e0",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r4-04",
+      "genre": "Poem",
+      "words": 52,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132750,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Beside the door",
+          "question_sha256": "1e60e95eaabd791f6072b4f9842aec33ff64e2be8380f4970dc176d9b02429f9",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "I pull my chair beside the door"
+        },
+        {
+          "id": -1132751,
+          "indicator": "B4.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=53",
+          "answer": "Many more drops start to fall.",
+          "question_sha256": "55cdf99c43d6fefcf34e74560c5a531b2e1fb249097ae8aa0e613bdb41ea55a8",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "One soft tap upon the tin,\nthen a hundred join in."
+        },
+        {
+          "id": -1132752,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Carry the speaker like a boat",
+          "question_sha256": "0ff6c4f2a5f30ddd2464799bacffd8bed9309825667a8d058f4b6426f1648e41",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "I float a leaf across the yard\nand ride my boat to school."
+        }
+      ],
+      "passage_sha256": "2e2734930568a170378420817537610b35424fd21b9e5089208c9b59c5bda96b",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r4-05",
+      "genre": "Letter",
+      "words": 65,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132753,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Akua",
+          "question_sha256": "cca2efb2851da85a6e100d28a96563ed8cc194e18b43c24e098489eb2454665d",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "Your cousin,\nAkua"
+        },
+        {
+          "id": -1132754,
+          "indicator": "B4.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=53",
+          "answer": "A small piece of blue cloth",
+          "question_sha256": "97cf69980be4cd9d711074be3097866134462f7e97bbe92d31e22989532b13a2",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "We made a pocket from a scrap of blue cloth"
+        },
+        {
+          "id": -1132755,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "To give him a place to keep his glasses",
+          "question_sha256": "542e00a7c1b3ffd577b61393c39ed5bafe2b13a629135301035877518c137a8c",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "Grandpa kept losing his glasses."
+        }
+      ],
+      "passage_sha256": "e4454ca62afbdc25903fe71d488c9238ce75f89764ee5e7fd5ed4c1a20d4bc91",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r4-06",
+      "genre": "Fable",
+      "words": 61,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132756,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "A stone",
+          "question_sha256": "8f446d733fbcaf58547e062741e949d241fe20abea70aa3bca38c3d9e99d8723",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "Frog jumped onto a stone."
+        },
+        {
+          "id": -1132757,
+          "indicator": "B4.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+          "answer": "Turned to face them",
+          "question_sha256": "46301b00ff51e5d30a43ae5304ec180ee102b222488d1d19973807da20a51153",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "Frog turned round and sang to the guests."
+        },
+        {
+          "id": -1132758,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "To show that Frog could be heard far away",
+          "question_sha256": "db49f68872ebdd51c0d425bf504f053c7ddf3ed6bb1d09fd53ea6d42f7a5f009",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "Even the tiny mouse in the last row clapped."
+        }
+      ],
+      "passage_sha256": "f3465ec0189299a68b9a3c170c95a21c28d262b21f4531b7e87ed51af0624120",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r4-07",
+      "genre": "School report",
+      "words": 67,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132759,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Into the mud",
+          "question_sha256": "2d9603bb26e1db32d59fba986bada286f13a9ab0937a053cb4d852e18137094e",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "the bar of soap by the tap often fell into the mud"
+        },
+        {
+          "id": -1132760,
+          "indicator": "B4.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=53",
+          "answer": "Solid and holding its shape",
+          "question_sha256": "fb6536bcdb91748ea81551f00fed52b5a3b04221d79bda02d3b5f62bf280a7e3",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "At the end of the week the soap was still firm."
+        },
+        {
+          "id": -1132761,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "The holes let water drain away.",
+          "question_sha256": "bf9775a984754e96e6256193473b5677e80b052a7d592b43d200b6a64f97eedf",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "The water ran out."
+        }
+      ],
+      "passage_sha256": "04583f7b1eaa25427abdaff367ae52a504f4b44a39c3afde504be92179d371da",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r4-08",
+      "genre": "Instructions",
+      "words": 65,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132762,
+          "indicator": "B4.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+          "answer": "Let the stone dry",
+          "question_sha256": "1e34c68469a3c6a8061ad95a5a78e76225714223dcb410987d2deef271107532",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "Wash off the dirt and let the stone dry."
+        },
+        {
+          "id": -1132763,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "At the start of the row",
+          "question_sha256": "d1cd7e398ed7ccaac568a20c0758d67108973f604de7424e22fc7b13418b925a",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "Put the stone at the start of the row."
+        },
+        {
+          "id": -1132764,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "The picture of the crop",
+          "question_sha256": "f0b4c799c0580684c2ce1304e88955861c7591b122946f7630353b504677d2ed",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "Paint a picture of the crop on one side."
+        }
+      ],
+      "passage_sha256": "f54078ec92ed601957173bcb072f90de8bc5b19c4d36851544583e56c862a064",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r4-09",
+      "genre": "Story",
+      "words": 61,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132765,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "One",
+          "question_sha256": "c77c7d6364270dfcf93a0e8142bda95079d4aac2d1f2a25641d167213dbc4460",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "There was one orange left in the bowl."
+        },
+        {
+          "id": -1132766,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "He kept looking at the bowl.",
+          "question_sha256": "4f60bbfc3db9be4cd94125ac0fc9917d8dbe4bae41a42e2d420122539d6ef516",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "“You can have it,” said Ato, but he kept looking at the bowl."
+        },
+        {
+          "id": -1132767,
+          "indicator": "B4.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "One Fruit for Two",
+          "question_sha256": "4dd97726ee7fbe61d2099aebae82bf94a62b79c226acf23de7fe94a3f2831b76",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "She put half on a plate and pushed it across the table to Ato."
+        }
+      ],
+      "passage_sha256": "c134a962390d16da06a841c42f39b78ebef72f70c10d86bb4bc5730e9b647ef8",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r4-10",
+      "genre": "Community account",
+      "words": 67,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "items": [
+        {
+          "id": -1132768,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "The school’s first girls’ football team",
+          "question_sha256": "7a9c7933e4eb2859be58bb9cab07d41ab1c6fb88da0d9e6939c0b70cf5667319",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "It showed our school’s first girls’ football team."
+        },
+        {
+          "id": -1132769,
+          "indicator": "B4.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=53",
+          "answer": "Its colour had grown faint.",
+          "question_sha256": "0541bc550eab86040bb6e1b8852e2f2d00896acbfe0261dde7cd098dc50ec531",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "I brought a faded team shirt. The number on the back was hard to see."
+        },
+        {
+          "id": -1132770,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "To tell visitors who wore it and when",
+          "question_sha256": "80c43dbd9cfd658d40259519ff677bd79b3dc9ec60039f227d84eae0844b1c80",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "I wrote her name and the year under the shirt for visitors to read."
+        }
+      ],
+      "passage_sha256": "39cc409cd1ad473ebe239d149913654f494d31ed82c2f1ef55ba2fc899a8f30a",
+      "readability": "Both reviewers accepted the passage and its three questions for B4."
+    },
+    {
+      "id": "r5-01",
+      "genre": "Story",
+      "words": 89,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132771,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "Onions and an umbrella",
+          "question_sha256": "1fbf19a0b11f3de17d87e3ce8680453eb9c5c916c063c5d587e622c7e9f883a8",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "He was holding a bag of onions and a folded umbrella."
+        },
+        {
+          "id": -1132772,
+          "indicator": "B5.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+          "answer": "She put the onions into her basket.",
+          "question_sha256": "2ec1196f51060822284f27376500fe25b8f187ddcb28861a821c165e018a4ecc",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "On the way home, the bag split. Alima tipped the onions into her basket."
+        },
+        {
+          "id": -1132773,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "It allowed them to share the heavy load.",
+          "question_sha256": "ebe567a5b1671feb679a77c9a50e74c8090cd6e1b8b4492516335658c8174863",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "The load was heavy, so she held one handle and offered Yusif the other."
+        }
+      ],
+      "passage_sha256": "f48c891acec2552b84a53821417d57401d009cee7b0081d741ecf43477282369",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r5-02",
+      "genre": "Experiment report",
+      "words": 95,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132774,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "A pool of water",
+          "question_sha256": "b61dd816c6f9348234162d3e6538ce77c88be559c25ea517599febfb05baf3c2",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "After one minute, a pool remained on the concrete."
+        },
+        {
+          "id": -1132775,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "Square size and amount of water",
+          "question_sha256": "00ae5c11f731db400af2cbc7b2c1d0a5970f67cf79bec5acfc15074c2b9bdb08",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "We marked out three equal squares on level ground. One was bare soil, one was grass and one was concrete. We poured the same amount of water onto each square."
+        },
+        {
+          "id": -1132776,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "It would show whether the same pattern happens again.",
+          "question_sha256": "61de90b663527b7882967fbc6bee1d155baec9badc93e83e7a91d7ecc5d11980",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "Our teacher asked us to repeat the test on another day before drawing a conclusion."
+        }
+      ],
+      "passage_sha256": "d742ee3e128a452d2e4b2984d652ab1e3e14a2dd4c7a97128ffefade9b82ee95",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r5-03",
+      "genre": "Announcement",
+      "words": 94,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132777,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "By Tuesday afternoon",
+          "question_sha256": "0cbface564408e70374c8fb58cc48501ad151d3dae9ae0ae15bf1c5c26a40532",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "Leave the card in the blue box outside the office by Tuesday afternoon."
+        },
+        {
+          "id": -1132778,
+          "indicator": "B5.2.8.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+          "answer": "A brief plan of the story",
+          "question_sha256": "708e19040428014b31d91a9a913d17c689a531d5b82d14e009eaa33d62392635",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "Write your name and a short outline on a card."
+        },
+        {
+          "id": -1132779,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "A speaker may want the conversation to stay private.",
+          "question_sha256": "0c92886a4d70674a85eb52ecdb470c436cd2d2eadb448fe22e9b612243ede5e6",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "A person may be happy to speak to you but prefer to stay off the radio."
+        }
+      ],
+      "passage_sha256": "c9295ee2096a0be419257d5d67f245af4e04d05f7ef03e35c92d9258a30ae46e",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r5-04",
+      "genre": "Poem",
+      "words": 80,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132780,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "Red",
+          "question_sha256": "8e2a6d706fee1c4c7703ada8b4d1885ef65ca695b5bbc1b2f14e09464a502b46",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "and leaves a path of shining reds."
+        },
+        {
+          "id": -1132781,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "The shuttle",
+          "question_sha256": "b73a2c390e3b936e4e1429cfc35b0765ed9dfccad22bb94c9b4a8daf6f62d2ab",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "I hear a wooden shuttle call.\nIt slips between the waiting threads"
+        },
+        {
+          "id": -1132782,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "The weaving has stopped for now.",
+          "question_sha256": "e6d2869b636610bb0266c1bb5156b0712e34cc3bfd552de24033de874b21ca76",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "The bird is resting by my feet,\nits morning journey now complete."
+        }
+      ],
+      "passage_sha256": "3a062f222963bbf9ba4f2c5e86e04dbe37037fd23b968eac6a56620a899eb5cb",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r5-05",
+      "genre": "Letter",
+      "words": 96,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132783,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "The library",
+          "question_sha256": "8b3316486abc57f6e1fc0c774beb060aaec711ca01eef1a0f6e86e1f4b923983",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "I used it on my first walk to the library."
+        },
+        {
+          "id": -1132784,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "Another bakery had opened before the original one.",
+          "question_sha256": "81e91c072bd5fd3f2ee9974cf845ca02b5e720baed6a34708cb9ecf213cca11f",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "A second bakery has opened just before the old one."
+        },
+        {
+          "id": -1132785,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "It identifies which bakery marks the turn.",
+          "question_sha256": "d9e0a1914c78e136f755b013e687921b1e2d139bbae7debf4570da5a9e674ba9",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "Now it says to cross the bridge and turn at the bakery opposite the post office."
+        }
+      ],
+      "passage_sha256": "5a52b63a5cf240ebbda6b30ac46d715c91e3aa683bb2cb653e7516ba26d8d32e",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r5-06",
+      "genre": "Farm diary",
+      "words": 100,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132786,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "The school cook",
+          "question_sha256": "46ce4b5785e3d923578a4a3ae0b973d70e4edfb93ddcc7c40948e1cdde357924",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "Our cook needed tomatoes for stew that afternoon."
+        },
+        {
+          "id": -1132787,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "They could better withstand the journey.",
+          "question_sha256": "13d7df2c3b33a971d6a26e272c3a495c832f7c36a406d58ed5f6c81303a51efe",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "We kept the firmer ones for the trader because they were less likely to split on the road."
+        },
+        {
+          "id": -1132788,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "The shallow trays",
+          "question_sha256": "7d58fd3320e3c9c6e18f59d28e92df31d2ec391b0478acbb5d4b9cd9450db24d",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "After we showed her the trays, she left the sack folded on the bench."
+        }
+      ],
+      "passage_sha256": "e712d816b642b7356bc81b1446de2ef3cb46a38543d956df5634292154c908c7",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r5-07",
+      "genre": "Local history",
+      "words": 97,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132789,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "Opening Day",
+          "question_sha256": "043b81275effa7ba9077116aa33786ff4c1ee7096e0d9619eda20164cd5bee00",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "On the back someone had written “Opening Day”, but there was no date."
+        },
+        {
+          "id": -1132790,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "The steps and the striped tent",
+          "question_sha256": "fdebccbc64c4f198f6f54ed9f80d2854140b7f6bb3785dbd7775e44d3f503d4d",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "It showed the same steps and the same striped tent as the photograph."
+        },
+        {
+          "id": -1132791,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "The opening of the town library",
+          "question_sha256": "844ffee4eec807d7aaa8b68d01a3f5284dc36ae904590190797bcf2bd9ce2f1f",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "She lent us a programme for the opening of the town library. It showed the same steps and the same striped tent as the photograph."
+        }
+      ],
+      "passage_sha256": "5061f80e39be982917fde290958f84a0f68ddfe62efb651daa44c93d04987400",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r5-08",
+      "genre": "Fable",
+      "words": 98,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132792,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "One nut",
+          "question_sha256": "c505c7c9f804b9b61e9c89bf90ae55f4df16dbc8f5b1e442375d9fa0636b3ff2",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "Anyone who wished to rest there had to pay him a nut."
+        },
+        {
+          "id": -1132793,
+          "indicator": "B5.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+          "answer": "Marked the edge of the shadow",
+          "question_sha256": "7811659aff45720e389682839c8ae34107e55fdda8c603c8f52dfbcb225024fc",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "placed a small stone at the edge of the shadow and fell asleep."
+        },
+        {
+          "id": -1132794,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "By asking Hare to put the shadow back",
+          "question_sha256": "0945364e1f47fbb1e5d81d6f53376884a9c6997127c75db1825607fe3aa254eb",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "“First bring back the shade I paid for,” said Tortoise, pointing at the stone."
+        }
+      ],
+      "passage_sha256": "2a638a80544505085e63e0cd780a669da20c7fe2ff0ab5630a3ee8cd9d903f38",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r5-09",
+      "genre": "School news",
+      "words": 92,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132795,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "The bell rang.",
+          "question_sha256": "aecef88eabf86b8b0ead224ffb74728f68b83ef4f9611136165adfee4a6d6503",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "By the time the last pupil received a rope, the bell often rang."
+        },
+        {
+          "id": -1132796,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "Sharing the jobs and sorting the equipment",
+          "question_sha256": "8afea9a1e013ec7c0d6bc0128e0a368b8eb84f2f0abef3e02b8fde19fd155613",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "One pupil recorded names while another handed out equipment. They also arranged the ropes and balls in separate boxes."
+        },
+        {
+          "id": -1132797,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "The last pupil could play a full game.",
+          "question_sha256": "75258cb4473d443a9332593bcdd0f219bd8a11158a85eded8ed9849af38c6ab8",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "On Friday the last pupil in line had time to play a full game."
+        }
+      ],
+      "passage_sha256": "b41af6fb41ab4c9eb78121892da2ca315270a4ffc8820be9c9b10bedacc0572f",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r5-10",
+      "genre": "Personal account",
+      "words": 96,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "items": [
+        {
+          "id": -1132798,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "Listen",
+          "question_sha256": "d58e9eeb9da815a614f2d0f5a2102cf8cd76b7a855026142f4fb17a632e24a5d",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "Instead, Auntie Abena asked me to listen."
+        },
+        {
+          "id": -1132799,
+          "indicator": "B5.2.8.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+          "answer": "Stopped briefly",
+          "question_sha256": "0f06ae06347b1e4f57c57da1877b765eca36d77a3d89617afa298834c8ff0768",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "She tapped a short pattern on the table, paused and tapped it again."
+        },
+        {
+          "id": -1132800,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "The silence was part of the pattern.",
+          "question_sha256": "49782480df2bab52292220891f4b23fc7855fe337de53b0526f15b29eab4e478",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "On my second try, I counted the quiet space between the two sets of taps. This time she nodded and handed me the drum."
+        }
+      ],
+      "passage_sha256": "a7c62c7050254758a9a18f31fab81bbfc3e732940a619ff5f37ad01c85af291b",
+      "readability": "Both reviewers accepted the passage and its three questions for B5."
+    },
+    {
+      "id": "r6-01",
+      "genre": "Feature article",
+      "words": 111,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132801,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "By using a list kept by a shopkeeper",
+          "question_sha256": "873019a938341dbca4ed8c1d118ac29db0984bfae8895375196952feeb4c47ce",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "The librarian also left a list of titles with a nearby shopkeeper so that readers could request books for the following visit."
+        },
+        {
+          "id": -1132802,
+          "indicator": "B6.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "The arrival time changed while the parking place stayed the same.",
+          "question_sha256": "54a60ecc10afcb0abeba34ec9a4a685c5ae9789f54a819886f2951c917036a78",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "On the next visit, the driver parked at the same spot an hour before the market opened."
+        },
+        {
+          "id": -1132803,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "Changing the schedule made the library easier to use.",
+          "question_sha256": "42a2912924fb0d873db2c1bdd3b1ccb54387b298ab69c5ebee045cac8b010913",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "This time twenty children borrowed books."
+        }
+      ],
+      "passage_sha256": "06c4626a37219543b0e667345fc519c00909e31d6cf9cee035ba61337fce8d58",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    },
+    {
+      "id": "r6-02",
+      "genre": "Investigation",
+      "words": 110,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132804,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "A large tree provided shade.",
+          "question_sha256": "97ef6a84c96da6cccd23777d60b5c18ab7439d0978de369fe6fc394842b9a414",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "Most pupils voted for the space beside the football field because a large tree shaded it."
+        },
+        {
+          "id": -1132805,
+          "indicator": "B6.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "Field noises drew attention while visitors passed along the veranda.",
+          "question_sha256": "a5b1add8a4b5e36a3bfa244d8419f5d036481ea19f6bf8e907682cd4e49e1054",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "At the field, a cheer or a whistle often made readers look up. On the veranda, visitors sometimes passed through, but they rarely stopped to talk."
+        },
+        {
+          "id": -1132806,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "It revealed a problem with the popular site during actual reading.",
+          "question_sha256": "14359d0e41185dc5b35f0aa195517b819a6bde3cee9b857b74f0d176a4ab2c8b",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "More readers reported interruptions by the field."
+        }
+      ],
+      "passage_sha256": "3cf9401405599cc5f33eb466941a1c14c9d03c403c6d1e4dcde056d952093aa2",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    },
+    {
+      "id": "r6-03",
+      "genre": "Oral history",
+      "words": 113,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132807,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "Fitting a roof above the bench",
+          "question_sha256": "8fd4918d3bc522427e2f0e885fb225e4cd75bf12a6b04fe7af5d91344360e53a",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "A photograph taken between those times showed workers fitting a roof above the bench."
+        },
+        {
+          "id": -1132808,
+          "indicator": "B6.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "One remembered shelter and the other remembered getting wet.",
+          "question_sha256": "59e0867642ab05471c1889a27339bfb4e9a34f064e2f346f8bbf63308196139d",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "Auntie Rose remembered a long bench and a roof that sheltered passengers from the rain. Mr Mensah laughed in surprise. He remembered sitting on an open deck and getting soaked on the way to school."
+        },
+        {
+          "id": -1132809,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "They show how the ferry changed over time.",
+          "question_sha256": "b85b652542afd47b6a0f2e068f1231d7aaf84226cd75ebcc58523302614efde6",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "Mr Mensah had crossed the river as a child. Auntie Rose had started using the ferry many years later. A photograph taken between those times showed workers fitting a roof above the bench."
+        }
+      ],
+      "passage_sha256": "a72bd7dc59e7d204ac1179d280ad7183c7eff661819a0615344f013e1a36a938",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    },
+    {
+      "id": "r6-04",
+      "genre": "Letter to the editor",
+      "words": 115,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132810,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "Twelve",
+          "question_sha256": "68e079d2915d92d8fe835e3e3d24c92a2d853d8ddb3d02b315717b4923b5788f",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "Twelve have loose seats but strong frames."
+        },
+        {
+          "id": -1132811,
+          "indicator": "B6.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "Examine their condition carefully",
+          "question_sha256": "19dedb28fd2b846c4d1f864d11717243d26192249c985a0cede7d666dc517e82",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "A local carpenter has offered to inspect the chairs on Friday and give us a price for repairing the loose seats."
+        },
+        {
+          "id": -1132812,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "Clear the store after checking whether some chairs are worth repairing.",
+          "question_sha256": "9b32fe89bb71ccf0c72e60a177d5dc32ec16fe9a3d5fab323b778ae9c49e538b",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "I welcome the plan to clear the store behind our assembly hall. However, I hope the committee will examine the broken chairs before sending them all away."
+        }
+      ],
+      "passage_sha256": "d21db483e0bd8be3605e38fd718d38a96e23d9156df79672ca7c650f6b12b742",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    },
+    {
+      "id": "r6-05",
+      "genre": "Poem",
+      "words": 94,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132813,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "The hill",
+          "question_sha256": "8e1849d3cac1ef240ecc0b8295597aab1d982ff4332223b79846568ef5f17ce2",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "Read my letter from the hill."
+        },
+        {
+          "id": -1132814,
+          "indicator": "B6.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "It has risen over the sand and become louder.",
+          "question_sha256": "69f02ecf9017f6f8978739cd03d0d044d07911ba5d7b0dbd15ff2dc0613b6760",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "Today I drum against the posts.\nMy brown hands hide the sand."
+        },
+        {
+          "id": -1132815,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "Its flow will become quieter as the water falls.",
+          "question_sha256": "670a04e7859b9d13395aebfc5eb38d38ece74c538ef383079cdb58304f0c3332",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "When I can whisper once again,\nyou’ll see your path by me."
+        }
+      ],
+      "passage_sha256": "fb39a8fc55011155e5b4349e0d2825eac2c056494fef0963bc4e6336ec0c1fa0",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    },
+    {
+      "id": "r6-06",
+      "genre": "Business report",
+      "words": 113,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132816,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "Twenty",
+          "question_sha256": "1c5845030e6b9db04f2d21d9dadcd2d52b29fe5e1afb5d859cc07b8bb3e3bbfb",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "For the first event we made sixty cakes and sold forty."
+        },
+        {
+          "id": -1132817,
+          "indicator": "B6.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "The class made fewer cakes but sold more at the second event.",
+          "question_sha256": "2b82f518922844590413eddc400aa2e603694963313d76cbdbd9fbf99a080fe6",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "For the first event we made sixty cakes and sold forty. The rest went home with volunteers. For the second event we asked families to order in advance. We made forty-eight cakes and sold all of them."
+        },
+        {
+          "id": -1132818,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "It shows how many cakes were displayed, not how many were sold.",
+          "question_sha256": "e5aba87d7b137b56fb1d2b65b8ec655b5123ac3e4a75eed16315fdbf3179e70b",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "The rest went home with volunteers."
+        }
+      ],
+      "passage_sha256": "26f89139bbf9bc06804a234e832dc8f9997126d254b1dcbaaf886ed8e1653b00",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    },
+    {
+      "id": "r6-07",
+      "genre": "Environmental report",
+      "words": 116,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132819,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "Ten minutes",
+          "question_sha256": "aa7369fa9f6cc81cc451a33b8e4da48f634a38d32fdc1c2a1fa8512f9246aeb0",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "for ten minutes on Saturday morning. We recorded forty birds. A week later we returned at noon and counted only eighteen in the same length of time."
+        },
+        {
+          "id": -1132820,
+          "indicator": "B6.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "Where the pupils could not see them",
+          "question_sha256": "f0cf369f87933af074e6111060639cd79b6b0432c8c330a3840c18025d3e89b5",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "Some birds might have been behind the reeds, beyond our view."
+        },
+        {
+          "id": -1132821,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "It reports the count without assuming where unseen birds went.",
+          "question_sha256": "bb192dd2e318bcda405bd70694c7b2097a0a2c46ae00f7b2b10b13dd5ea3686f",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "Some birds might have been behind the reeds, beyond our view."
+        }
+      ],
+      "passage_sha256": "ea518f6f5c17722a98aa57cf2bd81d38f2a70f8454516946b4d75037776152be",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    },
+    {
+      "id": "r6-08",
+      "genre": "Story",
+      "words": 122,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132822,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "The narrator",
+          "question_sha256": "05e4b2ef6cdb444d39720b7070ffd12cf2236a0b21c7fd8a8deac4843a1d9a16",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "My drawing of a fishing canoe filled the cover."
+        },
+        {
+          "id": -1132823,
+          "indicator": "B6.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+          "answer": "Kojo pointed out the cover mistake.",
+          "question_sha256": "247278fc98421181776c1f9794a04bae65017dddb3bc8152562142dd6f3d0623",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "“My story starts on page four,” he said. “Her work starts here.” He tapped the cover."
+        },
+        {
+          "id": -1132824,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "He drew attention to his friend’s work before she complained.",
+          "question_sha256": "7d00e622183f441ace37a1aba6690999cf248ee5aa897fd6ef9880bda2ba8258",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "Before I could speak, Kojo took a copy to the editor."
+        }
+      ],
+      "passage_sha256": "a8e7eb34cc398a491da8003393f1d7725dfa11dcdea607155dc3cee47b025a2e",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    },
+    {
+      "id": "r6-09",
+      "genre": "Public notice",
+      "words": 116,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132825,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "A signed note allowing public playback",
+          "question_sha256": "57f0277657c9bbf0956b3ccae979ddfead7c817185a38e6964b39ae8091487b1",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "include a signed note giving permission to play it in public."
+        },
+        {
+          "id": -1132826,
+          "indicator": "B6.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "Delivery to the community centre by Monday afternoon",
+          "question_sha256": "dac4bad9a9ccade0de2cb749eac4526338dc6cdb8b2b994f95706e0dd9f5032e",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "Both kinds of entry must reach the community centre by Monday afternoon."
+        },
+        {
+          "id": -1132827,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "How the pupil fixed a gap by changing the thread spacing",
+          "question_sha256": "c599e86a2eee23b382b0dfc58058cd34093b1ff3b2acf0fdd520246243ed36ac",
+          "blind_keys": [
+            "A",
+            "A"
+          ],
+          "evidence": "Visitors will vote for the clearest explanation of how something was made."
+        }
+      ],
+      "passage_sha256": "05e8d8ce47c61b7323312204d59af487d9f4034f3a8e80c0b81887c1473b80b6",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    },
+    {
+      "id": "r6-10",
+      "genre": "Community story",
+      "words": 113,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "items": [
+        {
+          "id": -1132828,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "A bus stop",
+          "question_sha256": "4ad94c87268d0aae31cfa23a212f988736629af0bdc87a51a3d8a6deab106aeb",
+          "blind_keys": [
+            "B",
+            "B"
+          ],
+          "evidence": "the track led straight to the stop."
+        },
+        {
+          "id": -1132829,
+          "indicator": "B6.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "The first asked walkers to go round and the second gave them a path through.",
+          "question_sha256": "0392dcff1f35287dd15e83728314b0c27dfbaa19df4cb20e6fa00b58e00877f6",
+          "blind_keys": [
+            "D",
+            "D"
+          ],
+          "evidence": "We moved two beds and laid flat stones along the old track."
+        },
+        {
+          "id": -1132830,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "People used the path without damaging the plants.",
+          "question_sha256": "30bc70b2145ad53cb4a0f531052fb5f5a74915fa6e35477eff8134970398613b",
+          "blind_keys": [
+            "C",
+            "C"
+          ],
+          "evidence": "A month later, the stones were dusty from hundreds of feet. The young lettuce beside them stood in straight, unbroken rows."
+        }
+      ],
+      "passage_sha256": "9b42b67c1216a8420f4a90c86e1d1247902997dcd9cdfe0684b8707277107deb",
+      "readability": "Both reviewers accepted the passage and its three questions for B6."
+    }
+  ],
+  "review": "Two independent AI reviewers read all 30 original passages and 90 questions without seeing the keys, explanations or evidence. They checked the cited curriculum pages, age suitability, clarity and uniqueness of the answer. Both rechecked the four revised groups. This is editorial review without external teacher or NaCCA endorsement.",
+  "duplicate_screen": "No exact normalized passage or stem matches against 8129 prior texts in the baseline catalogue, curriculum output, scripts and testing evidence.",
+  "changes": [
+    "Clarified the home language in the club notice question and the imagined journey in the BS4 poem.",
+    "Asked readers to infer the choice of tomato container from the folded sack.",
+    "Distinguished possible hidden birds from observed counts in the BS6 lagoon report."
+  ]
+}

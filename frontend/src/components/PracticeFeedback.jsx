@@ -1,3 +1,4 @@
+import ReadingPanel from './ReadingPanel.jsx'
 import { diagramAlt } from '../diagramAlt.js'
 import { useState } from 'react'
 import InteractiveAnswer from './InteractiveAnswer.jsx'
@@ -20,6 +21,8 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
           <summary>Try an earlier question again</summary>
           <small>Practice only · Your score stays the same</small>
           {diagram && !isPair(recall.question) && <img className="q-image" src={diagram} alt={diagramAlt(recall.question.image_url)} />}
+          {recall.question.passage && <ReadingPanel passage={recall.question.passage}
+            evidence={choice !== null ? recall.evidence : null} />}
           <h3>{recall.question.question}</h3>
           {isInteractive(recall.question) ? (
             <InteractiveAnswer question={recall.question} choice={choice} disabled={choice !== null}

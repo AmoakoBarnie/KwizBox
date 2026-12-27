@@ -1382,6 +1382,13 @@ async fn update_question(
         .await?
         .ok_or_else(|| AuthError::NotFound("question not found".to_string()))?;
 
+    // Keep the dedicated activation route for withdrawals. The passage,
+    // evidence and answer must be reviewed and published together.
+    if current.question_type == "reading" {
+        return Err(AuthError::BadRequest(
+            "Reading questions are managed with their reviewed passage.".into(),
+        ));
+    }
     let new_type = body
         .question_type
         .clone()

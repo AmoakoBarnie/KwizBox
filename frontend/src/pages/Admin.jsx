@@ -217,7 +217,8 @@ function Questions({ token }) {
           <option value="multi_select">Multiple correct answers</option>
           <option value="ordering">Arrange in order</option>
           <option value="matching">Match pairs</option>
-          <option value="diagram_label">Label a diagram</option></select>
+          <option value="diagram_label">Label a diagram</option>
+          <option value="reading">Reading comprehension</option></select>
       <button className="btn primary" onClick={()=>setEditing({class_level:'B4',subject:'Mathematics',topic:'',strand:'',difficulty:'Easy',question:'',options:['','','',''],answer_index:0,explanation:'',question_type:'mcq',image_url:''})}>+ New Question</button>
       {msg && <p className="hint">{msg}</p>}
       <table className="grid-table">
@@ -228,7 +229,12 @@ function Questions({ token }) {
               <td>{q.id}</td><td>{q.question.slice(0,50)}…</td><td>{q.question_type||'mcq'}</td><td>{q.subject}</td>
               <td>{q.times_answered}</td><td>{q.correct_rate!=null?(q.correct_rate*100).toFixed(0)+'%':'-'}</td>
               <td><Icon name={q.is_active ? 'correct' : 'wrong'} label={q.is_active ? 'Active' : 'Inactive'} /></td>
-              <td><button className="btn small" onClick={()=>setEditing(q)}>Edit</button><button className="btn small" onClick={()=>tog(q)}>{q.is_active?'Off':'On'}</button><button className="btn small danger" onClick={()=>del(q.id)}>Del</button></td>
+              <td>
+                {q.question_type === 'reading' ? <small>Reviewed passage · Read only</small>
+                  : <button className="btn small" onClick={()=>setEditing(q)}>Edit</button>}
+                <button className="btn small" onClick={()=>tog(q)}>{q.is_active?'Off':'On'}</button>
+                {q.question_type !== 'reading' && <button className="btn small danger" onClick={()=>del(q.id)}>Del</button>}
+              </td>
             </tr>
           ))}
         </tbody>

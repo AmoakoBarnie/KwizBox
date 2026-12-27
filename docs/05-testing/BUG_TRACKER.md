@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-27 | Daily simulation on a scheduled expansion
+
+Reproduced on unchanged `dd98ac5`. When BS7 English grew from 12 to 17 eligible items on 29 December, the optional simulation expected seven repeats across the two decks and observed ten. The documented overlap minimum applies to a stable deck. The simulation now checks the scheduled additions and tests adjacent windows on the expanded deck, retaining the actual ordered exports for comparison. Daily selection code is unchanged.
+
 ## BUG-078 | 2026-12-27 | Profile settings gear covered by the theme switch
 
 The absolutely positioned gear lacked a positioned parent after the header animation ended. Anchoring it to the profile header keeps it separate from the fixed controls. Verified in light and dark modes with a sample learner.
