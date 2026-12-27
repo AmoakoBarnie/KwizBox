@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-27 | JHS practice proposal
+
+The candidate builds on #97 at `633c76b`. See [test results](docs/05-testing/TEST_RESULTS.md) and [item evidence](docs/05-testing/JHS_INTERACTIVE_45.json). All nine groups passed in a local browser. Recheck the base revision and ID availability before release. The JHS batch has only been installed in temporary fixtures.
+
 ## 2026-12-27 | Upgrade 3
 
 Branch `feat/upgrade-3-visual-matching` now includes v57. Review the [90 records](docs/05-testing/UPGRADE_3_REVIEW.json) and CI before merging. The [demo](docs/06-deployment/ENVIRONMENT_SETUP.md#try-matching-and-diagrams) uses batch `2026-12-27-visual-90`. The approved rollout needs the paired build, backup, explicit batch install and post-install checks.

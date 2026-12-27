@@ -240,6 +240,7 @@ function Questions({ token }) {
 
 const diagrams = Array.from({length: 18}, (_, i) =>
   '/media/questions/u3-' + String(i + 1).padStart(2, '0') + '.svg')
+  .concat(Array.from({length: 9}, (_, i) => '/media/questions/jhs-0' + (i + 1) + '.svg'))
 
 function readPair(cell) {
   try {
@@ -266,7 +267,7 @@ function PairEditor({ rows, diagram, image, indices, set, setOpt, canSave }) {
       {diagram && <>
         <label>Reviewed diagram <select value={image || ''} onChange={e => set('image_url', e.target.value)}>
           <option value="">Choose a diagram</option>
-          {diagrams.map((url, i) => <option key={url} value={url}>Diagram {i + 1}</option>)}
+          {diagrams.map((url, i) => <option key={url} value={url}>{i < 18 ? 'Diagram ' + (i + 1) : 'JHS diagram ' + (i - 17)}</option>)}
         </select></label>
         {diagrams.includes(image) && <img style={{ display: 'block', maxWidth: '100%' }}
           src={mediaUrl(image)} alt={rows.map(([prompt], i) => (i+1) + '. ' + prompt).join(' ')} />}

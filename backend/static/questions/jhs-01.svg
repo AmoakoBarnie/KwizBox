@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linejoin="round" stroke-linecap="round">
+<title>Four triangular pennants with dimensions in centimetres</title>
+<rect x="1" y="1" width="478" height="318" rx="16" fill="#f3f8f8" stroke="#c8dbde" stroke-width="1.6"/>
+<g transform="translate(0 0)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(151 0) scale(0.82 1) translate(-126 0)">
+<polygon points="88,119 184,119 88,55" fill="#c5ede3" stroke="#12384a" stroke-width="2"/>
+<rect x="88" y="109" width="10" height="10" rx="0" fill="#ffffff" stroke="#12384a" stroke-width="1.6"/>
+<text x="72" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">4</text>
+<text x="129" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">6</text>
+</g></g>
+<g transform="translate(240 0)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(89 0) scale(0.82 1) translate(-126 0)">
+<polygon points="72,119 200,119 72,87" fill="#c5ede3" stroke="#12384a" stroke-width="2"/>
+<rect x="72" y="109" width="10" height="10" rx="0" fill="#ffffff" stroke="#12384a" stroke-width="1.6"/>
+<text x="56" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">2</text>
+<text x="129" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">8</text>
+</g></g>
+<g transform="translate(0 160)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(151 0) scale(0.82 1) translate(-126 0)">
+<polygon points="96,119 176,119 96,23" fill="#c5ede3" stroke="#12384a" stroke-width="2"/>
+<rect x="96" y="109" width="10" height="10" rx="0" fill="#ffffff" stroke="#12384a" stroke-width="1.6"/>
+<text x="80" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">6</text>
+<text x="129" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">5</text>
+</g></g>
+<g transform="translate(240 160)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(89 0) scale(0.82 1) translate(-126 0)">
+<polygon points="64,119 208,119 64,55" fill="#c5ede3" stroke="#12384a" stroke-width="2"/>
+<rect x="64" y="109" width="10" height="10" rx="0" fill="#ffffff" stroke="#12384a" stroke-width="1.6"/>
+<text x="48" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">4</text>
+<text x="129" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">9</text>
+</g></g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">4</text>
+</g>
+</svg>

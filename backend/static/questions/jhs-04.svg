@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linejoin="round" stroke-linecap="round">
+<title>Points on a Cartesian plane with one unit per square</title>
+<rect x="1" y="1" width="478" height="318" rx="16" fill="#f3f8f8" stroke="#c8dbde" stroke-width="1.6"/>
+<path d="M104 24L104 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M104 24L376 24" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<text x="104" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">−4</text>
+<text x="224" y="301" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">−4</text>
+<path d="M138 24L138 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M104 58L376 58" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<text x="138" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">−3</text>
+<text x="224" y="267" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">−3</text>
+<path d="M172 24L172 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M104 92L376 92" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<text x="172" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">−2</text>
+<text x="224" y="233" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">−2</text>
+<path d="M206 24L206 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M104 126L376 126" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<text x="206" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">−1</text>
+<text x="224" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">−1</text>
+<path d="M240 24L240 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M104 160L376 160" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M274 24L274 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M104 194L376 194" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<text x="274" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">1</text>
+<text x="224" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">1</text>
+<path d="M308 24L308 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M104 228L376 228" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<text x="308" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">2</text>
+<text x="224" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">2</text>
+<path d="M342 24L342 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M104 262L376 262" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<text x="342" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">3</text>
+<text x="224" y="63" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">3</text>
+<path d="M376 24L376 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<path d="M104 296L376 296" fill="none" stroke="#b4ced3" stroke-width="1"/>
+<text x="376" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">4</text>
+<text x="224" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#426376">4</text>
+<path d="M97 160L388 160" fill="none" stroke="#12384a" stroke-width="2"/>
+<path d="M240 299L240 11" fill="none" stroke="#12384a" stroke-width="2"/>
+<polygon points="388,160 380,156 380,164" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<polygon points="240,11 236,19 244,19" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<text x="405" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">x</text>
+<text x="257" y="19" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">y</text>
+<text x="224" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#12384a">0</text>
+<circle cx="138" cy="92" r="6" fill="#08775d" stroke="#12384a" stroke-width="2"/>
+<circle cx="114" cy="92" r="14" fill="#ffc653" stroke="#12384a" stroke-width="2"/>
+<text x="114" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">1</text>
+<circle cx="274" cy="58" r="6" fill="#08775d" stroke="#12384a" stroke-width="2"/>
+<circle cx="298" cy="58" r="14" fill="#ffc653" stroke="#12384a" stroke-width="2"/>
+<text x="298" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">2</text>
+<circle cx="172" cy="262" r="6" fill="#08775d" stroke="#12384a" stroke-width="2"/>
+<circle cx="148" cy="262" r="14" fill="#ffc653" stroke="#12384a" stroke-width="2"/>
+<text x="148" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">3</text>
+<circle cx="342" cy="194" r="6" fill="#08775d" stroke="#12384a" stroke-width="2"/>
+<circle cx="366" cy="194" r="14" fill="#ffc653" stroke="#12384a" stroke-width="2"/>
+<text x="366" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">4</text>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">4</text>
+</g>
+</svg>

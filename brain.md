@@ -482,3 +482,7 @@ Keep learner responses as option arrays on the wire. Decoding the stored answer 
 ## 2026-12-27 | Matching and diagrams
 
 Keep prompt indices independent of visible order and choice indices. The diagram marker positions are shared across all 18 assets. See ADR 016 and the per-item visual hashes before changing any of them.
+
+## 2026-12-27 | Interactive JHS diagrams
+
+The client places interactive buttons at four fixed positions on a 480 by 320 drawing. An SVG that loads successfully can still be unusable under those buttons. The JHS fixture checks the actual overlay centres at 320 CSS pixels, marker text alternatives and correct submissions for every diagram.

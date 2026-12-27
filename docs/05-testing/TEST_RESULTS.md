@@ -1,5 +1,15 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | JHS interactive practice proposal
+
+Base `633c76b`. All checks used local code and disposable test data.
+
+- Content review. The [45 records](JHS_INTERACTIVE_45.json) bind the item text, answer, explanation, indicator and source page to each question. Diagram hashes bind the nine drawings. A comparison against 6,647 distinct normalised prompts found no exact repeats. Similar questions were reviewed, with revisions to overlapping tasks. A separate calculation and ordering check covered 27 items.
+- From the repository root, `python3 scripts/build_reviewed_topics.py --check` passed and `python3 -m unittest discover -s scripts/tests` passed 62 tests. The new tests check all 24 permutations for each of 27 sequence and pair tasks, all 16 masks for each multiple-answer item, and all four keys for each blank.
+- From `backend-rust/`, `cargo fmt --all -- --check`, `cargo clippy --locked --offline --all-targets -- -D warnings` and `cargo build --locked --bins` passed. `cargo test --locked --offline --all-targets --no-fail-fast` passed 269 tests. `cargo test --locked --lib simulate_daily_rotation -- --ignored` passed separately.
+- From `frontend/`, `node --test tests/*.test.js` passed 137 tests. `npm run build` passed with a chunk-size warning. `node tests/e2e-jhs.mjs` passed all nine five-question rounds at a 320-pixel viewport, including 36 marker positions.
+- The maintenance CLI rehearsal preserved all 3,066 previous rows, verified the temporary backup and inserted 45 active rows. A second installation was rejected. The quiz API returned all 45 expected questions and all nine images. Correct and deliberately incorrect responses scored 45/45 and 0/45, respectively. No production database was used for the rehearsal.
+
 ## 2026-12-27 | Upgrade 3 matching and diagram labelling
 
 Tested the paired client and Rust build against disposable data. The [review record](UPGRADE_3_REVIEW.json) covers all 90 prompts, 360 answer mappings and all 120 numbered targets across 18 original diagrams. Two independent blind AI reviews agreed with each final key and checked the citations and artwork. This is an editorial review. External teacher sign-off remains separate.

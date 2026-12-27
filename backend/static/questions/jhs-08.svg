@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linejoin="round" stroke-linecap="round">
+<title>Downward forces and contact areas shown from above</title>
+<rect x="1" y="1" width="478" height="318" rx="16" fill="#f3f8f8" stroke="#c8dbde" stroke-width="1.6"/>
+<g transform="translate(0 0)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(151 0) scale(0.82 1) translate(-126 0)">
+<text x="126" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#12384a">24 N</text>
+<rect x="69" y="57" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="69" y="95" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="107" y="57" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="107" y="95" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="145" y="57" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="145" y="95" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+</g></g>
+<g transform="translate(240 0)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(89 0) scale(0.82 1) translate(-126 0)">
+<text x="126" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#12384a">18 N</text>
+<rect x="69" y="76" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="107" y="76" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="145" y="76" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+</g></g>
+<g transform="translate(0 160)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(151 0) scale(0.82 1) translate(-126 0)">
+<text x="126" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#12384a">24 N</text>
+<rect x="50" y="57" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="50" y="95" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="88" y="57" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="88" y="95" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="126" y="57" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="126" y="95" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="164" y="57" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="164" y="95" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+</g></g>
+<g transform="translate(240 160)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(89 0) scale(0.82 1) translate(-126 0)">
+<text x="126" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#12384a">20 N</text>
+<rect x="88" y="57" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="88" y="95" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="126" y="57" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<rect x="126" y="95" width="38" height="38" rx="0" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+</g></g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">4</text>
+</g>
+</svg>

@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-27 | JHS practice proposal
+
+Upgrade 3 merged in #97. All 90 of its questions and all 18 diagrams were served by the live app. The separate [JHS proposal](docs/05-testing/JHS_INTERACTIVE_45.json) brings the local catalogue to 3,111. Its 45 new rows passed the local install, scoring and browser checks. GitHub publication, installation and deployment of the JHS batch are pending.
+
 ## 2026-12-27 | Matching and diagrams
 
 Upgrade 2 shipped in v56 with 2,976 active reviewed rows. Upgrade 3 brings the branch catalogue to 3,066 with 60 matching items, 30 diagram tasks and 18 original illustrations. See [test results](docs/05-testing/TEST_RESULTS.md). Merge, deployment and production installation are pending.

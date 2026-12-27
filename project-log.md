@@ -461,3 +461,7 @@ Following the v53 rollout of #93, the owner requested Upgrade 2 on GitHub. Added
 ## 2026-12-27 | Matching and diagrams
 
 Implemented 90 BS4–BS6 tasks and 18 SVGs for the requested GitHub branch. Two blind AI reviews checked answers, curriculum pages and marker positions. Corrected wording, indicators and artwork and verified the disposable install. Production remains on v56.
+
+## 2026-12-27 | JHS practice proposal
+
+Prepared 45 interactive items and nine diagrams for JHS 1–3. The batch uses the existing Free Play formats. Local tests verified formative feedback and scored attempts, and the 30-day Daily simulation passed. No JHS release was made.

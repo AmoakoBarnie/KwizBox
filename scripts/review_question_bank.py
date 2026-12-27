@@ -112,7 +112,7 @@ def audit(rows):
             image = row.get("image_url") or ""
             if qtype == "matching" and image:
                 flags.append("unexpected_pair_image")
-            if qtype == "diagram_label" and not re.fullmatch(r"/media/questions/u3-(0[1-9]|1[0-8])\.svg", image):
+            if qtype == "diagram_label" and not re.fullmatch(r"/media/questions/(?:u3-(?:0[1-9]|1[0-8])|jhs-0[1-9])\.svg", image):
                 flags.append("unapproved_diagram")
         if qtype in {"image_mcq", "picture_id", "diagram_label"}:
             url = row.get("image_url") or ""

@@ -1,0 +1,596 @@
+{
+  "batch": "2026-12-27-jhs-interactive-45",
+  "base": "633c76b0fb4063b294e1f2765a235f941035af8b",
+  "items": [
+    {
+      "id": -1132901,
+      "number": 1,
+      "indicator": "B7.3.2.2.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=96",
+      "answer": {
+        "1 · 6 by 4": "12 cm²",
+        "2 · 8 by 2": "8 cm²",
+        "3 · 5 by 6": "15 cm²",
+        "4 · 9 by 4": "18 cm²"
+      },
+      "reason": "The perpendicular sides give the base and height. Halve each product. In marker order, calculate 24 ÷ 2, 16 ÷ 2, 30 ÷ 2 and 36 ÷ 2.",
+      "question_sha256": "2927f95382867dd2ebcfe401cacaf88e837a41b6cba8d42063ab53beac110ec6",
+      "image_sha256": "5e53ddf79a061ace3a3fd13a823dcac774620dfc3351fadf92b1e4e419d0d4a7"
+    },
+    {
+      "id": -1132902,
+      "number": 2,
+      "indicator": "B7.2.3.1.4",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=76",
+      "answer": {
+        "3x + 2 = 23": "7",
+        "5x − 4 = 16": "4",
+        "2(x + 3) = 24": "9",
+        "x ÷ 4 + 5 = 8": "12"
+      },
+      "reason": "Undo the operations in reverse. The four calculations are 21 ÷ 3, 20 ÷ 5, 12 − 3 and 3 × 4.",
+      "question_sha256": "79df29a139abc78ae8f843163c10a570d130f858b166425e9282df4000c5d04c"
+    },
+    {
+      "id": -1132903,
+      "number": 3,
+      "indicator": "B7.1.4.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=55",
+      "answer": [
+        "9 gold, 15 green",
+        "18 gold, 30 green"
+      ],
+      "reason": "Multiply both parts of 3 to 5 by the same number. Multipliers of 3 and 6 give the two matching batches. Swapping the colours changes the ratio.",
+      "question_sha256": "b21179ac11105c69a14a3f11d8b94b59d8ef909d9e74694134537c139e131a20"
+    },
+    {
+      "id": -1132904,
+      "number": 4,
+      "indicator": "B7.1.3.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=49",
+      "answer": [
+        "7/12",
+        "59%",
+        "0.605",
+        "5/8"
+      ],
+      "reason": "As percentages the shares are about 58.33%, exactly 59%, 60.5% and 62.5%. Converting them to the same form makes the order clear.",
+      "question_sha256": "6934b5314ddcdfc42b163b0293f3a115ac736b969fe5d890a5ab6c9f1944ffe3"
+    },
+    {
+      "id": -1132905,
+      "number": 5,
+      "indicator": "B7.4.1.2.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=113",
+      "answer": "28",
+      "reason": "Five meetings totalled 5 × 26 = 130 attendances. The first four totalled 102, leaving 130 − 102 = 28.",
+      "question_sha256": "374ca8a835d61352e1147f451ea0648371cbcd143e135d6683e837e76fa3c7e5"
+    },
+    {
+      "id": -1132906,
+      "number": 6,
+      "indicator": "B7.4.4.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=72",
+      "answer": {
+        "1 · 5 N left, 8 N right": "3 N right",
+        "2 · 9 N left, 5 N right": "4 N left",
+        "3 · 6 N each way": "0 N",
+        "4 · 2 N left, 7 N right": "5 N right"
+      },
+      "reason": "Opposing forces subtract. The greater force sets the direction. Trolleys 1 and 4 have a greater force to the right. Trolley 2 has a greater force to the left, and the two forces on trolley 3 balance.",
+      "question_sha256": "f28939b1b8f4b4dd05f948fffed18fa09268dfd3256549090fbe6ef1630de9f7",
+      "image_sha256": "a04c1ec67dd050b4c5c9f25e42f2410f297681fac95b2c1f09e810e95d85170d"
+    },
+    {
+      "id": -1132907,
+      "number": 7,
+      "indicator": "B7.1.2.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=43",
+      "answer": {
+        "Chloroplast": "Captures light for photosynthesis",
+        "Cell wall": "Gives rigid support",
+        "Nucleus": "Contains most of the cell’s DNA",
+        "Cell membrane": "Controls what enters and leaves"
+      },
+      "reason": "Chlorophyll in chloroplasts absorbs light. The cell wall supports the cell, the nucleus holds most genetic information and the membrane regulates movement into and out of the cell.",
+      "question_sha256": "f991572bb39da923fc9e5f8cb53f5d5f8d4a1ca5cba106f3856607f6fbf6cd6e"
+    },
+    {
+      "id": -1132908,
+      "number": 8,
+      "indicator": "B7.2.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=44",
+      "answer": [
+        "Liquid water becomes water vapour.",
+        "Water vapour forms drops on the cover."
+      ],
+      "reason": "Evaporation changes liquid water into gas. Condensation changes the gas back into liquid. Moving or joining drops leaves the water liquid.",
+      "question_sha256": "1cf348c1a13205f4901d524b570fd63d8a4bc4fc37703df9132c9b9145a0cd97"
+    },
+    {
+      "id": -1132909,
+      "number": 9,
+      "indicator": "B7.3.1.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=54",
+      "answer": [
+        "Oesophagus",
+        "Stomach",
+        "Small intestine",
+        "Large intestine"
+      ],
+      "reason": "The oesophagus carries food to the stomach. Its contents pass into the small intestine, then the remaining material enters the large intestine.",
+      "question_sha256": "1e7ffe90fc92dce8a9b5fae0aef66c176f7f982aeaed278bf5fdf2d2cd07508c"
+    },
+    {
+      "id": -1132910,
+      "number": 10,
+      "indicator": "B7.4.4.2.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=76",
+      "answer": "15",
+      "reason": "Efficiency is useful work out divided by work in, multiplied by 100%. The efficiencies are 75% and 60%. Subtracting gives 15 percentage points.",
+      "question_sha256": "ad3f2882879d81bec392f2fbbc1733b5c1a1f3967dc2158406b2ca841d2d47f2"
+    },
+    {
+      "id": -1132911,
+      "number": 11,
+      "indicator": "B7.2.3.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=42",
+      "answer": {
+        "1 · Column B, row 1": "B2",
+        "2 · Column D, row 2": "D3",
+        "3 · Column A, row 3": "A4",
+        "4 · Column C, row 4": "C5"
+      },
+      "reason": "Moving one cell down leaves the column letter unchanged and increases the row number by one. B1 becomes B2, D2 becomes D3, A3 becomes A4 and C4 becomes C5.",
+      "question_sha256": "8fc33dbca28a5f034417458230cece69b2fadc5a41792ee261e64ead392f57bf",
+      "image_sha256": "6c749a1e21a532a52d4e85e6414c2a60945a5fc25903979c090d9dd8fcbbf31f"
+    },
+    {
+      "id": -1132912,
+      "number": 12,
+      "indicator": "B7.4.1.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=49",
+      "answer": {
+        "Number of desks, 32": "Integer",
+        "Length in metres, 2.75": "Floating-point number",
+        "Code, “007”": "String",
+        "Grade, ‘A’": "Character"
+      },
+      "reason": "Desks are counted in whole numbers. The length has a fractional part. A text string preserves the leading zeros of the code, and the grade is a single character.",
+      "question_sha256": "0187f8f59d655b217fed1591cbc06217e05e0bcac80e371e7b3a726fbb863371"
+    },
+    {
+      "id": -1132913,
+      "number": 13,
+      "indicator": "B7.2.3.3.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=44",
+      "answer": [
+        "=B2*C2+D2",
+        "=D2+(C2*B2)"
+      ],
+      "reason": "Multiply price by quantity, then add the delivery fee once. The order of the two factors and the order of the two amounts being added do not change the total.",
+      "question_sha256": "fedb974352126b9eb113645bcc670e8f58e955b7354bafdf4b479b03845e49f3"
+    },
+    {
+      "id": -1132914,
+      "number": 14,
+      "indicator": "B7.4.2.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=50",
+      "answer": [
+        "K",
+        "M",
+        "F",
+        "B"
+      ],
+      "reason": "A linear search examines one item at a time in list order. It stops at the fourth item, so T is never inspected.",
+      "question_sha256": "2091b367308007ea6111b3869ebf08be87172c822fb509bfb59bb96165460c5a"
+    },
+    {
+      "id": -1132915,
+      "number": 15,
+      "indicator": "B7.2.1.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=37",
+      "answer": "Undo",
+      "reason": "Undo reverses the most recent edit. Redo restores an undone edit, while Find Next and Select All only change the selection.",
+      "question_sha256": "71416dbe620be39ddae539d40b83c16ba4bb6f187fe6b97a9b82df9eac8a42ad"
+    },
+    {
+      "id": -1132916,
+      "number": 16,
+      "indicator": "B8.3.3.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=182",
+      "answer": {
+        "1 · (−3, 2)": "(−2, −3)",
+        "2 · (1, 3)": "(−3, 1)",
+        "3 · (−2, −3)": "(3, −2)",
+        "4 · (3, −1)": "(1, 3)"
+      },
+      "reason": "A quarter-turn anticlockwise about the origin sends (x, y) to (−y, x). For example, the old y-coordinate of point 1 is 2, so its new x-coordinate is −2. Its new y-coordinate is −3.",
+      "question_sha256": "ea5e0cac0fee2c664f99ce766bd7f0fb136166d5a7c046b42f83d5bf891ca896",
+      "image_sha256": "c4b97cdd716a344371531c474532d050284aaeec9309f146052f6d432fab23bc"
+    },
+    {
+      "id": -1132917,
+      "number": 17,
+      "indicator": "B8.2.2.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=149",
+      "answer": {
+        "2a + b²": "17",
+        "(a − b)²": "1",
+        "a² − b²": "7",
+        "3ab − 5": "31"
+      },
+      "reason": "Use powers before addition and subtraction. The calculations are 8 + 9, (4 − 3)², 16 − 9 and 3 × 4 × 3 − 5.",
+      "question_sha256": "fabf02b0e701c4f3e522ee2097217166645022a3a0a02ad15f66fdbe26cfaae7"
+    },
+    {
+      "id": -1132918,
+      "number": 18,
+      "indicator": "B8.2.3.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=151",
+      "answer": [
+        "3",
+        "5",
+        "6"
+      ],
+      "reason": "The cost must satisfy 4b + 7 < 35. Subtract 7 and divide by 4 to get b < 7. Exactly seven baskets would use the entire GH₵35.",
+      "question_sha256": "6fb6c373c463cbe9660660173ec023ff5f54add61127b19ac0a2e09f0a4b24ac"
+    },
+    {
+      "id": -1132919,
+      "number": 19,
+      "indicator": "B8.4.2.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=192",
+      "answer": [
+        "1 red and 7 blue",
+        "2 red and 6 blue",
+        "5 red and 3 blue",
+        "6 red and 2 blue"
+      ],
+      "reason": "All four bags have eight counters. Their red probabilities are 1/8, 2/8, 5/8 and 6/8, so the number of red counters determines the order.",
+      "question_sha256": "697a6077be66100c46bc0d70879dade975f8941fad9a7707b77cbac852cd565c"
+    },
+    {
+      "id": -1132920,
+      "number": 20,
+      "indicator": "B8.3.2.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=174",
+      "answer": "15",
+      "reason": "The diagonal is the hypotenuse. The missing side squared is 17² − 8² = 289 − 64 = 225. Its positive square root is 15.",
+      "question_sha256": "c467d91f8256d19bda896e6581dbbf1c66b88606d839b13c69cb9fc6d710e72e"
+    },
+    {
+      "id": -1132921,
+      "number": 21,
+      "indicator": "B8.1.1.2.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=91",
+      "answer": {
+        "1 · 3 protons, 4 neutrons": "3",
+        "2 · 1 proton, 1 neutron": "1",
+        "3 · 4 protons, 5 neutrons": "4",
+        "4 · 2 protons, 2 neutrons": "2"
+      },
+      "reason": "The positive charge of each proton is balanced by one electron in a neutral atom. Neutrons have no charge, so only the plus signs count.",
+      "question_sha256": "0333598965b40776a8557360978a9a0a223f271b41bbe2fbc586becb13acaf22",
+      "image_sha256": "f25e88e624893ad37485178aeec9ef287a739d6fbacc1770d1f595d1354514c9"
+    },
+    {
+      "id": -1132922,
+      "number": 22,
+      "indicator": "B8.1.1.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=90",
+      "answer": {
+        "Collect sand from sand and water": "Filtration",
+        "Recover water from salt solution": "Simple distillation",
+        "Remove iron filings from dry sand": "Magnetic separation",
+        "Separate two settled layers of oil and water": "Separating funnel"
+      },
+      "reason": "A filter traps insoluble grains. Distillation collects condensed water vapour. A magnet attracts iron, and a separating funnel lets the lower liquid layer drain away.",
+      "question_sha256": "c4db7f643889caae571ea878d892e140bc357ebb252ab6a28c22cd193d0b6c2d"
+    },
+    {
+      "id": -1132923,
+      "number": 23,
+      "indicator": "B8.2.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=94",
+      "answer": [
+        "A tree respires.",
+        "Dry wood burns in air.",
+        "A fungus respires as it breaks down leaves."
+      ],
+      "reason": "Respiration in plants and fungi releases carbon dioxide. Burning wood also releases it. Photosynthesis uses carbon dioxide to make sugars.",
+      "question_sha256": "8505f4d2f34cd4f52609eee9d87fe22e2e4e5472f48f4f9eb9d98b17d2e1f4b4",
+      "reference": "https://science.nasa.gov/wp-content/uploads/2023/10/Carbon_Cycle_04_20_20.pdf#page=2"
+    },
+    {
+      "id": -1132924,
+      "number": 24,
+      "indicator": "B8.3.3.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=104",
+      "answer": [
+        "Heron",
+        "Small fish",
+        "Water flea",
+        "Microscopic algae"
+      ],
+      "reason": "Work backwards by asking what each organism ate. The heron ate fish, the fish ate water fleas and the water fleas ate algae. The algae are the producers. Energy itself flows in the opposite direction.",
+      "question_sha256": "83f25c9f7832d4adf17479a4bb50f89f4fb48966fa2f06bf897a7510e6884924"
+    },
+    {
+      "id": -1132925,
+      "number": 25,
+      "indicator": "B8.1.1.2.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=92",
+      "answer": "two",
+      "reason": "The first atom has 2 + 8 + 3 = 13 electrons and therefore 13 protons. The other has 12 protons and 12 electrons. Its shell arrangement is 2, 8, 2.",
+      "question_sha256": "cb159b10e0f6a50e8f73de53640a1edcf52d19eb5556457b9ed3590f5ba7c614"
+    },
+    {
+      "id": -1132926,
+      "number": 26,
+      "indicator": "B8.2.4.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=61",
+      "answer": {
+        "1 · =SUM(B2:B5)": "40",
+        "2 · =AVERAGE(B2:B5)": "10",
+        "3 · =MAX(B2:B5)": "16",
+        "4 · =COUNT(B2:B5)": "4"
+      },
+      "reason": "The scores 6, 8, 10 and 16 add to 40. Dividing by four gives 10. The largest score is 16 and all four cells contain numbers.",
+      "question_sha256": "5d02efb5f48995f0a57aeac747b12fa61cc7b4245449bd765c42bb6e99d10a82",
+      "image_sha256": "661e1bc841ad4f85c4f357ce1509edbec029f2e871afe170e542d3373d1a810c"
+    },
+    {
+      "id": -1132927,
+      "number": 27,
+      "indicator": "B8.2.3.1.4",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=60",
+      "answer": {
+        "Make a tall page wider than it is high": "Landscape orientation",
+        "Leave more room for binding on the left": "Increase the left margin",
+        "Start the text closer to the top edge": "Decrease the top margin",
+        "Make a wide page taller than it is wide": "Portrait orientation"
+      },
+      "reason": "Orientation controls which dimension is longer. Margins set the space between an edge and the main content area. A larger left margin leaves room for binding.",
+      "question_sha256": "0cafcbf385459a44e031235d87900cf9293b4ac65e42708903beaeac2fdfa841"
+    },
+    {
+      "id": -1132928,
+      "number": 28,
+      "indicator": "B8.4.2.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=66",
+      "answer": [
+        "6",
+        "12",
+        "24"
+      ],
+      "reason": "The condition is tested before doubling. The inputs 3, 6 and 12 pass, so the displayed results are 6, 12 and 24. The next condition fails.",
+      "question_sha256": "fcb7f93aad0bf52ec9baf870a6452ca5d9a363a67a486b2da96afe70006226d3"
+    },
+    {
+      "id": -1132929,
+      "number": 29,
+      "indicator": "B8.4.2.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=66",
+      "answer": [
+        "Add 2 and 4",
+        "Divide 36 by 6",
+        "Multiply 6 by 3",
+        "Subtract 5 from 18"
+      ],
+      "reason": "Work inside the brackets first. Division and multiplication have equal priority and proceed from left to right here. Subtract last to obtain 13.",
+      "question_sha256": "296082cf426655a6112e22aa560fd1bc3394854a890099bf199d8ba5ab30d6f8"
+    },
+    {
+      "id": -1132930,
+      "number": 30,
+      "indicator": "B8.1.1.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=53",
+      "answer": "optical mark recognition",
+      "reason": "Optical mark recognition detects marks in predefined positions. A barcode reader reads encoded bars, while a graphics tablet records pen movement and a microphone captures sound.",
+      "question_sha256": "d3dece9da87410e8368b38774615e7445c9500c9eb6e7d46b78083e573d09e92"
+    },
+    {
+      "id": -1132931,
+      "number": 31,
+      "indicator": "B9.2.3.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=220",
+      "answer": {
+        "1 · Open at −2, shaded right": "x > −2",
+        "2 · Filled at 1, shaded left": "x ≤ 1",
+        "3 · Filled at −2, shaded right": "x ≥ −2",
+        "4 · Open at 1, shaded left": "x < 1"
+      },
+      "reason": "Values grow to the right. Lines 1 and 3 extend right from −2, but only line 3 includes −2. Lines 2 and 4 extend left from 1, but only line 2 includes 1.",
+      "question_sha256": "5d50b6dbadd55c0a895ad8e7a696ae2946b6593b85c6a4a654addd079c4b6ae4",
+      "image_sha256": "aef79acc6563c308452780341a3ef276c7335dc871f062f03694dff79b4f1b33"
+    },
+    {
+      "id": -1132932,
+      "number": 32,
+      "indicator": "B9.2.2.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=216",
+      "answer": {
+        "6x² + 9x": "3x(2x + 3)",
+        "6x² − 9x": "3x(2x − 3)",
+        "9x² + 6x": "3x(3x + 2)",
+        "9x² − 6x": "3x(3x − 2)"
+      },
+      "reason": "Each expression has a common factor of 3x. Divide both terms by 3x, keeping the sign of the second term. Expanding the brackets verifies each match.",
+      "question_sha256": "582911f1582078208a76e7ce405850023082edfd261fae8696b0bfbfcc816959"
+    },
+    {
+      "id": -1132933,
+      "number": 33,
+      "indicator": "B9.3.2.2.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=238",
+      "answer": [
+        "(2, 3)",
+        "(−4, −6)"
+      ],
+      "reason": "A quarter-turn sends (3, −2) to (2, 3). A non-zero multiple of (2, 3) is also perpendicular, so (−4, −6) works. In contrast, (−6, 4) lies along the original path.",
+      "question_sha256": "a57609fb9648bae97db1e8d17a3c0fbc54bbad355ccb64422d389a35ac7856b3"
+    },
+    {
+      "id": -1132934,
+      "number": 34,
+      "indicator": "B9.1.2.4.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=200",
+      "answer": [
+        "√18",
+        "2√8",
+        "√50",
+        "3√8"
+      ],
+      "reason": "Since √18 = 3√2, √8 = 2√2 and √50 = 5√2, the coefficients in order are 3, 4, 5 and 6. Remember to include the number outside each square root.",
+      "question_sha256": "f7a4f5b0075b689997f2369b1e1c7de192ff308fe594b392b2b6149ebff5c0a7"
+    },
+    {
+      "id": -1132935,
+      "number": 35,
+      "indicator": "B9.4.2.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=249",
+      "answer": "15",
+      "reason": "The first red has probability 4/10. Then three reds remain among nine tokens. The product (4/10) × (3/9) is 12/90, which reduces to 2/15.",
+      "question_sha256": "63cad2cc47590db904c3e7a49f01da1884911810b1221b12467a27f3eecada13"
+    },
+    {
+      "id": -1132936,
+      "number": 36,
+      "indicator": "B9.4.4.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=148",
+      "answer": {
+        "1 · 24 N on 6 squares": "4",
+        "2 · 18 N on 3 squares": "6",
+        "3 · 24 N on 8 squares": "3",
+        "4 · 20 N on 4 squares": "5"
+      },
+      "reason": "Pressure is perpendicular force divided by area. Divide 24 by 6, 18 by 3, 24 by 8 and 20 by 4. The same force produces less pressure on a larger area.",
+      "question_sha256": "490687e11d9ee39874ad3b47f9b8fa99e431da672d0e3efa9d4fea219cfe1bc5",
+      "image_sha256": "324aaf6a0bd01ff29406cc97888bfbe55b3012c8d712b114f48fae177b3c371e"
+    },
+    {
+      "id": -1132937,
+      "number": 37,
+      "indicator": "B9.1.2.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=128",
+      "answer": {
+        "Red blood cell": "Carries oxygen using haemoglobin",
+        "Nerve cell": "Transmits electrical impulses",
+        "Muscle cell": "Contracts to produce force",
+        "Sperm cell": "Delivers paternal genetic material to the egg"
+      },
+      "reason": "Haemoglobin binds oxygen. Nerve cells carry impulses, muscle cells shorten or produce tension, and the sperm cell carries a set of chromosomes to the egg.",
+      "question_sha256": "6d9412c3aa681c2efde37baa5728e42105d43a93b63bb75e32c0588274486d2c",
+      "reference": "https://openstax.org/books/biology/pages/35-1-neurons-and-glial-cells"
+    },
+    {
+      "id": -1132938,
+      "number": 38,
+      "indicator": "B9.4.1.2.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=145",
+      "answer": [
+        "Move the card towards the lamp.",
+        "Move the screen farther from the card."
+      ],
+      "reason": "Light spreads out from the point source. The shadow grows if the card blocks the rays closer to the lamp or if the screen catches those rays farther away. Moving card and screen closer together shrinks it.",
+      "question_sha256": "b586de208d09f1ab5d3bf8f2a66c46168df92a6607ec316303893cb4a2a0cf72"
+    },
+    {
+      "id": -1132939,
+      "number": 39,
+      "indicator": "B9.3.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=139",
+      "answer": [
+        "Pulmonary vein",
+        "Left atrium",
+        "Left ventricle",
+        "Aorta"
+      ],
+      "reason": "Blood returns from the lungs through a pulmonary vein. It enters the left atrium, passes to the left ventricle and is pumped into the aorta towards the body.",
+      "question_sha256": "af35458c58f411691849ed39aca68e57414140cbce9ae250cca28b4a0da83824",
+      "reference": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+    },
+    {
+      "id": -1132940,
+      "number": 40,
+      "indicator": "B9.4.1.2.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=144",
+      "answer": "0.42",
+      "reason": "Multiply each power by its own running time. The fan uses 300 Wh and the lamp uses 120 Wh. The total of 420 Wh is 0.42 kWh.",
+      "question_sha256": "e24d0c08c11d0d5e1ddc27b175f5bc106c57a0b30263c872072c1e96c1553daa",
+      "reference": "https://www1.eere.energy.gov/education/pdfs/lesson301.pdf#page=14"
+    },
+    {
+      "id": -1132941,
+      "number": 41,
+      "indicator": "B9.4.2.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=83",
+      "answer": {
+        "1 · x = 2": "5",
+        "2 · x = 5": "10",
+        "3 · x = 4": "7",
+        "4 · x = 8": "16"
+      },
+      "reason": "The decision sends 5 and 8 along the Yes path, which doubles x. The No path adds 3 to 2 and 4. Only one path is followed for each input.",
+      "question_sha256": "4e3fd6f31b7b393906808d64e843383e1edc2128c2104d38ade795fb072c9e9e",
+      "image_sha256": "dff3da930dfa454fa7c2debda940524be9ae9186a5a18c5acbac67fc121ed0f3"
+    },
+    {
+      "id": -1132942,
+      "number": 42,
+      "indicator": "B9.2.4.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=77",
+      "answer": {
+        "Show only pupils in Blue House": "Filter by house",
+        "List names from A to Z": "Sort names in ascending order",
+        "Allow only whole marks from 0 to 50": "Validate the marks column",
+        "Show the full list again after filtering": "Clear the filter"
+      },
+      "reason": "Filtering temporarily hides other rows. Sorting rearranges the rows. Validation limits what can be entered, and clearing a filter restores hidden rows.",
+      "question_sha256": "84716ad8273531ca0e57dfd99c7977bb49a987eb2c23db49356512c50bdbfa9e"
+    },
+    {
+      "id": -1132943,
+      "number": 43,
+      "indicator": "B9.4.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=82",
+      "answer": [
+        "19 → 10011",
+        "26 → 11010",
+        "13 → 1101"
+      ],
+      "reason": "Add the place values where the digit is 1. The correct sums are 16 + 2 + 1, 16 + 8 + 2 and 8 + 4 + 1. Binary 10110 is 22, while 21 is 10101.",
+      "question_sha256": "bfeff183ebc1c529d1e4d3c422adc6ba65a9159e83856b9d0e18c31457bc6361"
+    },
+    {
+      "id": -1132944,
+      "number": 44,
+      "indicator": "B9.2.4.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=77",
+      "answer": [
+        "Esi · 87",
+        "Kofi · 87",
+        "Ama · 82",
+        "Kojo · 79"
+      ],
+      "reason": "The two scores of 87 come first. Esi precedes Kofi in the alphabet. The other two rows follow in descending score order, 82 then 79.",
+      "question_sha256": "ef27920ca4b2b22e89958216131ca15c96185c14fd654ebb1c61824d40a71c82"
+    },
+    {
+      "id": -1132945,
+      "number": 45,
+      "indicator": "B9.2.4.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=78",
+      "answer": "Values, summarised by Sum",
+      "reason": "The Rows area groups the records by product. Sum in the Values area adds the sales amounts in each group. Count would report how many amounts were recorded.",
+      "question_sha256": "6ca52fb04241065a8b4dbed07f7962bd98ec2a34562dabaa0a9c32335389bb25",
+      "reference": "https://support.microsoft.com/en-us/excel/sum-values-in-a-pivottable"
+    }
+  ],
+  "source_pdf_sha256": {
+    "Mathematics": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+    "Science": "10e9fbec7adff109f4e1a67301c1f87a4b7cd62a39d9c3d9b2116314a34728b8",
+    "Computing": "4d157e4ed4acf74879a0b8f7378319221ee639f42ce0d3b5eb820029210253fe"
+  }
+}

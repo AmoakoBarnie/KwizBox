@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linejoin="round" stroke-linecap="round">
+<title>Opposing pushes on four trolleys</title>
+<rect x="1" y="1" width="478" height="318" rx="16" fill="#f3f8f8" stroke="#c8dbde" stroke-width="1.6"/>
+<g transform="translate(0 0)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(151 0) scale(0.82 1) translate(-126 0)">
+<rect x="100" y="75" width="40" height="28" rx="3" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<circle cx="109" cy="110" r="6" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<circle cx="131" cy="110" r="6" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<path d="M62 117L178 117" fill="none" stroke="#426376" stroke-width="2"/>
+<path d="M100 87L65 87" fill="none" stroke="#08775d" stroke-width="5"/>
+<polygon points="65,87 75,79 75,95" fill="#08775d" stroke="#08775d" stroke-width="2"/>
+<text x="64" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">5 N</text>
+<path d="M140 87L196 87" fill="none" stroke="#08775d" stroke-width="5"/>
+<polygon points="196,87 186,79 186,95" fill="#08775d" stroke="#08775d" stroke-width="2"/>
+<text x="176" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">8 N</text>
+</g></g>
+<g transform="translate(240 0)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(89 0) scale(0.82 1) translate(-126 0)">
+<rect x="100" y="75" width="40" height="28" rx="3" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<circle cx="109" cy="110" r="6" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<circle cx="131" cy="110" r="6" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<path d="M62 117L178 117" fill="none" stroke="#426376" stroke-width="2"/>
+<path d="M100 87L37 87" fill="none" stroke="#08775d" stroke-width="5"/>
+<polygon points="37,87 47,79 47,95" fill="#08775d" stroke="#08775d" stroke-width="2"/>
+<text x="64" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">9 N</text>
+<path d="M140 87L175 87" fill="none" stroke="#08775d" stroke-width="5"/>
+<polygon points="175,87 165,79 165,95" fill="#08775d" stroke="#08775d" stroke-width="2"/>
+<text x="176" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">5 N</text>
+</g></g>
+<g transform="translate(0 160)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(151 0) scale(0.82 1) translate(-126 0)">
+<rect x="100" y="75" width="40" height="28" rx="3" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<circle cx="109" cy="110" r="6" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<circle cx="131" cy="110" r="6" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<path d="M62 117L178 117" fill="none" stroke="#426376" stroke-width="2"/>
+<path d="M100 87L58 87" fill="none" stroke="#08775d" stroke-width="5"/>
+<polygon points="58,87 68,79 68,95" fill="#08775d" stroke="#08775d" stroke-width="2"/>
+<text x="64" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">6 N</text>
+<path d="M140 87L182 87" fill="none" stroke="#08775d" stroke-width="5"/>
+<polygon points="182,87 172,79 172,95" fill="#08775d" stroke="#08775d" stroke-width="2"/>
+<text x="176" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">6 N</text>
+</g></g>
+<g transform="translate(240 160)">
+<rect x="7" y="7" width="226" height="146" rx="12" fill="#ffffff" stroke="#d4e4e6" stroke-width="1.6"/>
+<g transform="translate(89 0) scale(0.82 1) translate(-126 0)">
+<rect x="100" y="75" width="40" height="28" rx="3" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<circle cx="109" cy="110" r="6" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<circle cx="131" cy="110" r="6" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<path d="M62 117L178 117" fill="none" stroke="#426376" stroke-width="2"/>
+<path d="M100 87L86 87" fill="none" stroke="#08775d" stroke-width="5"/>
+<polygon points="86,87 96,79 96,95" fill="#08775d" stroke="#08775d" stroke-width="2"/>
+<text x="64" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">2 N</text>
+<path d="M140 87L189 87" fill="none" stroke="#08775d" stroke-width="5"/>
+<polygon points="189,87 179,79 179,95" fill="#08775d" stroke="#08775d" stroke-width="2"/>
+<text x="176" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#12384a">7 N</text>
+</g></g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">4</text>
+</g>
+</svg>
