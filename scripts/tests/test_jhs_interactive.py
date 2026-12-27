@@ -95,3 +95,19 @@ class JuniorHighPractice(unittest.TestCase):
             self.assertEqual(row["is_active"], 1)
             for k in set(q) & set(row.keys()):
                 self.assertEqual(q[k], row[k])
+
+    def test_reviewed_replacements_and_spreadsheet_rows(self):
+        by_id = {q["id"]: q for q in self.rows}
+        self.assertEqual([by_id[i]["answer_index"] for i in
+                          (-1132903, -1132905, -1132914, -1132921, -1132932)],
+                         [5, 2, 3241, 3421, 3412])
+        # The numbered cell range shown in the SVG must match the stated
+        # formula range rather than showing values one row above it.
+        art = ET.parse(ROOT / "backend/static/questions/jhs-06.svg").getroot()
+        labels = [el.text for el in art.findall("{*}text") if el.get("x") == "206"]
+        values = [el.text for el in art.findall("{*}text")
+                  if el.get("x") == "261" and el.text != "B"]
+        self.assertEqual(labels, ["2", "3", "4", "5"])
+        self.assertEqual(values, ["6", "8", "10", "16"])
+        self.assertEqual([sum(map(int,values)),sum(map(int,values))//len(values),
+                          max(map(int,values)),len(values)], [40,10,16,4])

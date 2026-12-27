@@ -37,11 +37,11 @@
       "indicator": "B7.1.4.1.3",
       "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=55",
       "answer": [
-        "9 gold, 15 green",
-        "18 gold, 30 green"
+        "40 seedlings: 8, 12, 20",
+        "90 seedlings: 18, 27, 45"
       ],
-      "reason": "Multiply both parts of 3 to 5 by the same number. Multipliers of 3 and 6 give the two matching batches. Swapping the colours changes the ratio.",
-      "question_sha256": "b21179ac11105c69a14a3f11d8b94b59d8ef909d9e74694134537c139e131a20"
+      "reason": "There are 10 ratio parts. At totals 40 and 90, one part is 4 and 9 respectively, giving 8, 12, 20 and 18, 27, 45. The 60 row does not follow the ratio; the final row totals 95, not 100.",
+      "question_sha256": "53185647e5869f7acbf7f00607ba6eb8b4382e5f382a96dd75a86cab4d45bcec"
     },
     {
       "id": -1132904,
@@ -62,9 +62,9 @@
       "number": 5,
       "indicator": "B7.4.1.2.1",
       "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=113",
-      "answer": "28",
-      "reason": "Five meetings totalled 5 × 26 = 130 attendances. The first four totalled 102, leaving 130 − 102 = 28.",
-      "question_sha256": "374ca8a835d61352e1147f451ea0648371cbcd143e135d6683e837e76fa3c7e5"
+      "answer": "15",
+      "reason": "The original total is 7 × 16 = 112. Removing 6 and 31 leaves 75 across five counts, so 75 ÷ 5 = 15.",
+      "question_sha256": "f77dbbfe9b0d4695013e72843a2833bae9906afffec0b7a8933da36607562d0e"
     },
     {
       "id": -1132906,
@@ -177,13 +177,13 @@
       "indicator": "B7.4.2.1.2",
       "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=50",
       "answer": [
-        "K",
-        "M",
-        "F",
-        "B"
+        "Start at the first entry.",
+        "Compare the current entry with the target.",
+        "If it does not match, move on and repeat until the list ends.",
+        "Report that the target was not found."
       ],
-      "reason": "A linear search examines one item at a time in list order. It stops at the fourth item, so T is never inspected.",
-      "question_sha256": "2091b367308007ea6111b3869ebf08be87172c822fb509bfb59bb96165460c5a"
+      "reason": "Start at the first entry and compare it with the target. Since there is no match, advance and repeat until every entry has been checked. Only after exhausting the list should the program report that the target was not found.",
+      "question_sha256": "41633bdd33a5eaf340d1711671c704dd7fc6920ab86ad8e92d6e55d2b59a79f4"
     },
     {
       "id": -1132915,
@@ -265,13 +265,13 @@
       "indicator": "B8.1.1.2.1",
       "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=91",
       "answer": {
-        "1 · 3 protons, 4 neutrons": "3",
-        "2 · 1 proton, 1 neutron": "1",
-        "3 · 4 protons, 5 neutrons": "4",
-        "4 · 2 protons, 2 neutrons": "2"
+        "1 · 3 protons, 4 neutrons": "Z = 3, A = 7",
+        "2 · 1 proton, 1 neutron": "Z = 1, A = 2",
+        "3 · 4 protons, 5 neutrons": "Z = 4, A = 9",
+        "4 · 2 protons, 2 neutrons": "Z = 2, A = 4"
       },
-      "reason": "The positive charge of each proton is balanced by one electron in a neutral atom. Neutrons have no charge, so only the plus signs count.",
-      "question_sha256": "0333598965b40776a8557360978a9a0a223f271b41bbe2fbc586becb13acaf22",
+      "reason": "The atomic number Z is the number of protons. The mass number A is the total of protons and neutrons. The four nuclei have (Z, A) values (3, 7), (1, 2), (4, 9) and (2, 4).",
+      "question_sha256": "5778a777d40bb316670d9e896736350d633a0de686bdd7097889842d86d23041",
       "image_sha256": "f25e88e624893ad37485178aeec9ef287a739d6fbacc1770d1f595d1354514c9"
     },
     {
@@ -338,7 +338,7 @@
       },
       "reason": "The scores 6, 8, 10 and 16 add to 40. Dividing by four gives 10. The largest score is 16 and all four cells contain numbers.",
       "question_sha256": "5d02efb5f48995f0a57aeac747b12fa61cc7b4245449bd765c42bb6e99d10a82",
-      "image_sha256": "661e1bc841ad4f85c4f357ce1509edbec029f2e871afe170e542d3373d1a810c"
+      "image_sha256": "7a27c8ed854e0452c7325b88dc877b4eaf197dafcbeb9cc2676df729263026ea"
     },
     {
       "id": -1132927,
@@ -411,13 +411,13 @@
       "indicator": "B9.2.2.1.3",
       "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=216",
       "answer": {
-        "6x² + 9x": "3x(2x + 3)",
-        "6x² − 9x": "3x(2x − 3)",
-        "9x² + 6x": "3x(3x + 2)",
-        "9x² − 6x": "3x(3x − 2)"
+        "12m² − 8m": "4m(3m − 2)",
+        "−15ab + 10a": "5a(2 − 3b)",
+        "18rs + 12s": "6s(3r + 2)",
+        "14p²q − 21pq²": "7pq(2p − 3q)"
       },
-      "reason": "Each expression has a common factor of 3x. Divide both terms by 3x, keeping the sign of the second term. Expanding the brackets verifies each match.",
-      "question_sha256": "582911f1582078208a76e7ce405850023082edfd261fae8696b0bfbfcc816959"
+      "reason": "Extract the greatest common monomial with positive coefficient from each expression: 4m, 5a, 6s and 7pq respectively. Keep the signs when dividing each term by its factor. Expanding the brackets gives the original expressions.",
+      "question_sha256": "92c9ce542deac1066c72a03118e9666bdbb54680f92bccd29ab68d3c639b6d84"
     },
     {
       "id": -1132933,
