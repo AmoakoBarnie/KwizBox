@@ -22,6 +22,12 @@ pub struct Config {
     pub request_timeout_secs: u64,
     pub max_body_bytes: usize,
     pub enforce_foreign_keys: bool,
+    /// Stage gate for the learner rewards upgrade. Rewards are disabled by
+    /// default and must remain inert until their stage is explicitly enabled.
+    pub rewards_enabled: bool,
+    /// Stage 6 rollout allowlist: user ids that get rewards while the
+    /// global flag stays off (test accounts first, then gradual).
+    pub rewards_test_user_ids: std::collections::HashSet<i64>,
     pub access_token_ttl_secs: i64,
     pub admin_token_ttl_secs: i64,
     pub frontend_dist: String,
@@ -36,6 +42,25 @@ pub enum ConfigError {
     InvalidPort(String),
     #[error("ALLOWED_ORIGINS contains an invalid header value: {0:?}")]
     InvalidOrigin(String),
+}
+
+fn env_flag_value(value: Option<&str>) -> bool {
+    matches!(value.unwrap_or("false"), "1" | "true" | "yes" | "on")
+}
+
+fn env_flag(name: &str) -> bool {
+    env_flag_value(std::env::var(name).ok().as_deref())
+}
+
+/// Parse a comma-separated user-id list (rollout allowlist). Invalid or
+/// non-positive entries are ignored so a typo can never widen the rollout.
+fn parse_user_id_list(value: Option<&str>) -> std::collections::HashSet<i64> {
+    value
+        .unwrap_or_default()
+        .split(',')
+        .filter_map(|part| part.trim().parse::<i64>().ok())
+        .filter(|id| *id > 0)
+        .collect()
 }
 
 impl Config {
@@ -85,11 +110,12 @@ impl Config {
             .ok()
             .and_then(|value| value.parse().ok())
             .unwrap_or(2 * 1024 * 1024);
-        let enforce_foreign_keys = matches!(
-            std::env::var("ENABLE_FOREIGN_KEYS")
-                .as_deref()
-                .unwrap_or("false"),
-            "1" | "true" | "yes" | "on"
+        let enforce_foreign_keys = env_flag("ENABLE_FOREIGN_KEYS");
+        let rewards_enabled = env_flag("KWIZBOX_REWARDS_ENABLED");
+        let rewards_test_user_ids = parse_user_id_list(
+            std::env::var("KWIZBOX_REWARDS_TEST_USER_IDS")
+                .ok()
+                .as_deref(),
         );
         let access_token_ttl_secs = std::env::var("ACCESS_TOKEN_EXPIRE_MINUTES")
             .ok()
@@ -115,10 +141,55 @@ impl Config {
             request_timeout_secs,
             max_body_bytes,
             enforce_foreign_keys,
+            rewards_enabled,
+            rewards_test_user_ids,
             access_token_ttl_secs,
             admin_token_ttl_secs,
             frontend_dist,
             static_questions,
         })
+    }
+
+    /// Whether rewards are active for one learner: globally enabled, or
+    /// the learner is on the test-account rollout allowlist.
+    pub fn rewards_enabled_for(&self, user_id: i64) -> bool {
+        self.rewards_enabled || self.rewards_test_user_ids.contains(&user_id)
+    }
+
+    /// Whether rewards are active for anyone. Admin surfaces aggregate
+    /// every learner, so they key off the global switch or a non-empty
+    /// rollout allowlist.
+    pub fn any_rewards_enabled(&self) -> bool {
+        self.rewards_enabled || !self.rewards_test_user_ids.is_empty()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{env_flag_value, parse_user_id_list};
+
+    #[test]
+    fn env_flags_default_off_and_accept_existing_truthy_spellings() {
+        assert!(!env_flag_value(None));
+        assert!(!env_flag_value(Some("")));
+        assert!(!env_flag_value(Some("false")));
+        assert!(!env_flag_value(Some("0")));
+        assert!(env_flag_value(Some("1")));
+        assert!(env_flag_value(Some("true")));
+        assert!(env_flag_value(Some("yes")));
+        assert!(env_flag_value(Some("on")));
+    }
+
+    #[test]
+    fn user_id_lists_ignore_invalid_entries() {
+        assert!(parse_user_id_list(None).is_empty());
+        assert!(parse_user_id_list(Some("")).is_empty());
+        assert!(parse_user_id_list(Some(" , ,")).is_empty());
+        let ids = parse_user_id_list(Some("3, 17 ,42"));
+        assert_eq!(ids.len(), 3);
+        assert!(ids.contains(&3) && ids.contains(&17) && ids.contains(&42));
+        let cleaned = parse_user_id_list(Some("5,nope,-2,0,7x,5"));
+        assert_eq!(cleaned.len(), 1);
+        assert!(cleaned.contains(&5));
     }
 }

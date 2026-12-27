@@ -34,7 +34,7 @@ async fn fresh_schema_creates_legacy_and_gameplay_tables() {
     .fetch_one(&pool)
     .await
     .expect("table count");
-    assert_eq!(tables, 15);
+    assert_eq!(tables, 24);
 }
 
 #[tokio::test]
@@ -72,6 +72,52 @@ async fn existing_legacy_database_gets_additive_attempt_table_without_data_rewri
         .await
         .expect("challenge version table");
     assert_eq!(versions, 0, "legacy codes must not be marked as reviewed");
+    let transactions: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM reward_transactions")
+        .fetch_one(&pool)
+        .await
+        .expect("reward transaction table");
+    assert_eq!(transactions, 0);
+    let distinct_correct: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_question_correct")
+        .fetch_one(&pool)
+        .await
+        .expect("distinct-correct table");
+    assert_eq!(distinct_correct, 0);
+    let missions: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_missions")
+        .fetch_one(&pool)
+        .await
+        .expect("mission table");
+    assert_eq!(missions, 0);
+    let missed: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_question_missed")
+        .fetch_one(&pool)
+        .await
+        .expect("missed-question table");
+    assert_eq!(missed, 0);
+    let mission_progress: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM mission_question_progress")
+            .fetch_one(&pool)
+            .await
+            .expect("mission progress table");
+    assert_eq!(mission_progress, 0);
+    let achievements: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_achievements")
+        .fetch_one(&pool)
+        .await
+        .expect("achievement table");
+    assert_eq!(achievements, 0);
+    let cosmetics: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_cosmetics")
+        .fetch_one(&pool)
+        .await
+        .expect("cosmetic table");
+    assert_eq!(cosmetics, 0);
+    let theme_selection: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_theme_selection")
+        .fetch_one(&pool)
+        .await
+        .expect("theme selection table");
+    assert_eq!(theme_selection, 0);
+    let active_days: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_active_days")
+        .fetch_one(&pool)
+        .await
+        .expect("active-day table");
+    assert_eq!(active_days, 0);
 }
 
 #[tokio::test]

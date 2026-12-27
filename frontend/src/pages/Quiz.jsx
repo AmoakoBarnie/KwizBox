@@ -13,7 +13,7 @@ import { useDuelRoom } from '../duel.js'
 import Mascot from '../components/Mascot.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
 import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
-import { buildOfflineResult, getOfflinePack, offlineMediaUrls } from '../offlinePractice.js'
+import { buildOfflineResult, getOfflinePack, getOfflinePackById, offlineMediaUrls, recordOfflineAttempt } from '../offlinePractice.js'
 import {
   baseQuestionPoints,
   buildRevisionItems,
@@ -132,12 +132,15 @@ export default function Quiz() {
       // Offline mode: use the pack saved in IndexedDB/localStorage. Nothing is
       // fetched from the API, so this works with the network switched off.
       if (offline) {
-        const saved = await getOfflinePack()
+        const packId = params.get('pack')
+        const saved = packId ? await getOfflinePackById(packId) : await getOfflinePack()
         if (signal.aborted) return
         const usable = saved?.questions?.length
           && saved.questions.every((q) => Number.isInteger(q.answer_index))
         if (!usable) {
-          throw new Error('No usable offline pack was found on this device. Download one while online first.')
+          throw new Error(packId
+            ? 'That saved pack is no longer on this device. Pick another pack from your offline library.'
+            : 'No usable offline pack was found on this device. Download one while online first.')
         }
         setOfflinePack(saved)
         setPack(saved.questions)
@@ -277,7 +280,7 @@ export default function Quiz() {
       ? 'All 12 right! Finish the round to see your result.'
       : perfectProgress.stillPossible
         ? `${perfectProgress.correct} correct so far. Keep going — every remaining answer counts.`
-        : 'Try for 12/12 next round. Every answer still counts, and you can practise missed questions at the end.'
+        : 'Try for 12/12 next round. Every answer still counts, and you can practice missed questions at the end.'
 
   const interactive = isInteractive(q)
   const typed = q.question_type === 'fill_blank'
@@ -391,7 +394,12 @@ export default function Quiz() {
     if (offline) {
       setSubmitting(true); setErr('')
       try {
-        const result = buildOfflineResult(pack, finalAnswers)
+        const result = buildOfflineResult(pack, finalAnswers, {
+          pack_id: offlinePack?.id,
+          config: offlinePack?.config,
+        })
+        result._owner_id = user?.id ?? null
+        try { await recordOfflineAttempt(offlinePack?.id, result) } catch {}
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
         nav('/summary', { state: { result, cfg } })
@@ -428,6 +436,7 @@ export default function Quiz() {
           score: res.score,
         })
         const result = {
+          _owner_id: user?.id ?? null,
           session_id: res.session_id ?? 0,
           total: res.total,
           correct: res.correct,
@@ -453,6 +462,7 @@ export default function Quiz() {
           index: total, total, correct: graded, score: unofficialScore,
         })
         const result = {
+          _owner_id: user?.id ?? null,
           session_id: 0,
           total,
           correct: graded,
@@ -493,10 +503,15 @@ export default function Quiz() {
       const revisionItems = !cfg.daily && !roomCode
         ? buildRevisionItems(res.feedback, mediaByQuestionId)
         : []
-      try { localStorage.setItem('kwizbox_last_result', JSON.stringify(res)) } catch (e) {}
+      // Tag the result with its owner and keep wallet details out of the
+      // shared localStorage cache: another learner signing in on this
+      // device must never see this account's balance from a cached result.
+      const ownedResult = { ...res, _owner_id: user?.id ?? null }
+      const { rewards: _storedRewards, ...storedResult } = ownedResult
+      try { localStorage.setItem('kwizbox_last_result', JSON.stringify(storedResult)) } catch (e) {}
       try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(summaryCfg)) } catch (e) {}
       nav('/summary', {
-        state: { result: res, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin },
+        state: { result: ownedResult, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin },
       })
     } catch (e) {
       if (mounted.current) {
@@ -673,7 +688,9 @@ export default function Quiz() {
           {formatLabel && <p className="question-format">{formatLabel}</p>}
           {q.image_url && (
             <div className="q-image-wrap">
-              <img className="q-image" src={offline ? (offlineMedia[q.id] || mediaUrl(q.image_url)) : mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />
+              {offline && !offlineMedia[q.id]
+                ? <p>{diagramAlt(q.image_url)} · Diagram unavailable offline</p>
+                : <img className="q-image" src={offline ? offlineMedia[q.id] : mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
             </div>
           )}
           <h2>{q.question}</h2>

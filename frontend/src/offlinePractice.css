@@ -127,6 +127,21 @@
 .mode-pack .btn { width: 100%; }
 .mode-pack .offline-practice-status:empty { display: none; }
 .mode-pack p.hint { margin: 8px 0 0; }
-.saved-pack { text-align: center; }
-.saved-pack .row { justify-content: center; flex-wrap: wrap; }
-.saved-pack .offline-pack-summary { margin: 6px 0 12px; }
+.offline-library { margin: 18px auto 12px; padding: 18px; text-align: left; }
+.offline-library-head { margin-bottom: 10px; }
+.offline-library-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.offline-library-stats { margin: 4px 0 0; font-size: 12px; font-weight: 700; opacity: 0.82; }
+.offline-library-pack { padding: 12px 0; border-top: 1px solid rgba(128, 128, 128, 0.25); }
+.offline-library-pack .offline-pack-summary { margin: 4px 0 0; }
+.offline-pack-attempt { margin: 4px 0 0; font-size: 12px; font-weight: 700; color: #087949; }
+.offline-library-actions { margin-top: 10px; flex-wrap: wrap; }
+.offline-library-actions .btn { min-height: 40px; padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; }
+.offline-library .danger-link { color: #a93232; }
+.offline-progress { margin: 10px 0 2px; text-align: left; }
+.offline-progress-label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; }
+.offline-progress-track { height: 8px; border-radius: 999px; background: rgba(128, 128, 128, 0.25); overflow: hidden; }
+.offline-progress-fill { height: 100%; border-radius: 999px; background: #00aa69; transition: width 0.2s ease-out; }
+.offline-prefs { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; text-align: left; }
+.offline-pref { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.offline-pref select { margin-left: auto; min-height: 36px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(0, 122, 75, 0.42); background: rgba(255, 255, 255, 0.12); color: inherit; font: inherit; font-size: 13px; font-weight: 700; }
+.offline-pref select:disabled { opacity: 0.52; cursor: not-allowed; }

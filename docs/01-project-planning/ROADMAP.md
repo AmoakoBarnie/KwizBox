@@ -72,4 +72,11 @@ Acceptance criteria:
 
 ## M5: Post-release stabilization
 
-Hardening remainder (REMEDIATION_PLAN P1/P2), question bank growth through reviewed PRs, backup automation for the production database, then reopen the "Later" queue (offline packs, push, multi-language, analytics). Each one goes through the scope-change rule.
+Hardening remainder (REMEDIATION_PLAN P1/P2), question bank growth through reviewed PRs, backup automation for the production database, then reopen the "Later" queue (push, multi-language, analytics). Each one goes through the scope-change rule.
+
+Offline practice packs shipped first as a single saved pack, then grew into
+the Offline Library: multiple subject packs (up to 36 questions each) saved
+on the device with download progress, per-pack updates and removal, total
+storage usage, per-pack revision history, low-data mode, and optional
+Wi-Fi-only downloads. Offline results remain device-local and never affect
+official scores.

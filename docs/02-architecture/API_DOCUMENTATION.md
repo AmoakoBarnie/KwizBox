@@ -145,7 +145,8 @@ by the typed deserializer; they are not idempotency inputs.
 
 Finalization reads the attempt under `BEGIN IMMEDIATE`. The bound session,
 account totals, subject/topic mastery, period points, question usage, seen
-records and stored result are committed in one SQLite transaction. The route
+records, KwizCoin ledger awards (when rewards are enabled) and the stored
+result are committed in one SQLite transaction. The route
 does not choose the user's latest open session. Failure of any write rolls back
 all finalization writes.
 
@@ -162,7 +163,47 @@ completion, even if the player has subsequently played another quiz.
 
 Response fields remain `session_id`, `total`, `correct`, `accuracy`, `score`,
 `streak`, `points_breakdown`, `feedback`, `points_breakdown_list`, `best_streak`,
-`daily_streak` and `lifetime_score`. Anonymous practice returns `session_id: 0`
+`daily_streak` and `lifetime_score`. When `KWIZBOX_REWARDS_ENABLED` is on and
+the caller is a registered (non-guest) user, the response also carries a
+`rewards` block — `coins_earned`, `balance`, `first_correct_today`,
+`first_correct_daily_cap` and `rules_version` — awarding 1 KwizCoin for the
+first correct answer to each distinct question that UTC day, capped at 10 per
+day. The block is part of the stored response, so an identical retry returns
+it without crediting twice. Coins never affect XP, score or leaderboards.
+`GET /quiz/progress` (and the `progress` field of `/auth/me`) includes the
+same wallet block under `rewards` while the flag is on; `GET /rewards/wallet`
+returns the balance, today's first-correct progress and the 20 most recent
+ledger entries, and answers 404 while the flag is off. The submit `rewards`
+block also carries Stage 2 mission earnings — `mission_coins`,
+`total_coins_earned` and `completed_mission_ids` — when a verified submission
+completes a daily (5 coins) or weekly (20 coins) mission; the progress
+`rewards` block includes the current `missions` list, and
+`GET /rewards/missions` returns the same list (404 while the flag is off).
+Missions use active reviewed questions in the learner's class, including
+when selecting missed questions and the weakest subject. They count distinct questions in
+verified submissions, so repeats and ungraded in-round retries cannot farm
+them. On a comeback day (the first completed session after a 21+ day
+break between completed sessions) the daily revision mission target drops
+to at most 2. The submit `rewards` block also lists `new_badges` — trophies
+earned by that submission under server-evaluated rules, including the
+one-off `welcome_back` trophy for such a break — and the progress
+`rewards` block carries `achievements` (earned trophies with timestamps),
+`subject_ranks` (per class/subject rank with its distinct-evidence counts)
+and `personal_records` (best score/accuracy/perfect runs from comparable
+completed sessions), plus a `themes` shop block — the fixed-price catalogue
+with ownership flags, the equipped theme and the balance. `GET /shop/catalog`
+returns the same shop state; `POST /shop/purchase` `{theme_id,
+idempotency_key}` debits coins and grants ownership in one transaction
+(retrying with the same key or after purchase never charges twice, and an
+unaffordable theme answers 409); `POST /shop/equip` `{theme_id}` equips the
+free default or an owned theme on the account. During rollout, `KWIZBOX_REWARDS_TEST_USER_IDS` (comma-separated user ids)
+enables the same rewards surface — wallet, missions, trophies, shop — for
+just those accounts while the global flag stays off; admin exports then
+include the `kwizcoins` column. With neither switch on, every rewards
+surface stays inert and disabled outputs are unchanged. Shop routes answer 404 while
+the flag is off and reject guest accounts. Purchases are cosmetic only:
+they never change questions, scores, XP or rankings. Anonymous practice
+returns `session_id: 0`
 and zero account totals. Its result and once-only question usage are stored,
 but no user, quiz session or account credit is created.
 
@@ -199,10 +240,15 @@ scheduling and the retry guarantee after any future purge are unspecified.
 | Method & path | Purpose | Authentication |
 |---|---|---|
 | `POST /quiz/pack` | Issue an online pack and attempt | Optional user |
-| `POST /quiz/offline-pack` | Device-local practice pack with answer keys; no attempt/session/progress/seen writes; refuses daily packs | Optional user |
+| `POST /quiz/offline-pack` | Device-local practice with answer keys, 1–36 classic questions. Optional `text_only: true` excludes diagrams. Rejects Daily and makes no attempt, session, progress or seen writes. | Optional user |
 | `POST /quiz/check` | Grade one answer, using its frozen snapshot when an attempt is supplied | Optional user |
 | `POST /quiz/submit` | Finalize the bound normal attempt | Optional user, matching the issued owner |
 | `GET /quiz/progress` | Subject/topic progress and mastery | User |
+| `GET /rewards/wallet` | KwizCoin balance, today's first-correct progress and recent ledger entries; 404 while rewards are disabled | Registered user |
+| `GET /rewards/missions` | Current daily/weekly missions with progress and rewards; generated lazily; 404 while rewards are disabled | Registered user |
+| `GET /shop/catalog` | Theme catalogue with prices/ownership, equipped theme and KwizCoin balance; 404 while rewards are disabled | Registered user |
+| `POST /shop/purchase` | Buy a theme `{theme_id, idempotency_key}`: atomic ledger debit + ownership; 409 on insufficient coins; 400 on unknown theme/key | Registered user |
+| `POST /shop/equip` | Equip an owned or free theme `{theme_id}` on the account; 409 when not owned | Registered user |
 | `GET /quiz/learning?class_level=S1` | Private class-specific learning view | User, including an authenticated guest |
 | `GET /quiz/leaderboard` | Public individual lifetime or period leaderboard | None |
 | `GET /quiz/leaderboard/schools` | Public school ranking for the current month | None |

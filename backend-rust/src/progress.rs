@@ -17,14 +17,22 @@ use crate::xp::{league_info, level_info};
 /// Number of daily activity rows returned (8 weeks), matching Python.
 pub const ACTIVITY_DAYS: i64 = 56;
 
-pub async fn build_progress(pool: &SqlitePool, user_id: i64) -> Result<Value, AppError> {
+pub async fn build_progress(
+    pool: &SqlitePool,
+    user_id: i64,
+    rewards_enabled: bool,
+) -> Result<Value, AppError> {
     let Some(user) = auth::find_user(pool, user_id).await? else {
         return Err(AppError::NotFoundDetail("User not found".to_string()));
     };
-    build_progress_for(pool, &user).await
+    build_progress_for(pool, &user, rewards_enabled).await
 }
 
-async fn build_progress_for(pool: &SqlitePool, user: &auth::UserRow) -> Result<Value, AppError> {
+async fn build_progress_for(
+    pool: &SqlitePool,
+    user: &auth::UserRow,
+    rewards_enabled: bool,
+) -> Result<Value, AppError> {
     let mut subjects: Vec<Value> = Vec::new();
 
     let subject_rows: Vec<(String, String, i64, i64)> = sqlx::query_as(
@@ -97,7 +105,51 @@ async fn build_progress_for(pool: &SqlitePool, user: &auth::UserRow) -> Result<V
     let total_questions = user.total_questions.unwrap_or(0);
     let total_correct = user.total_correct.unwrap_or(0);
 
-    Ok(json!({
+    // Stage 1 wallet + Stage 2 missions: only when rewards are enabled,
+    // and never for guest accounts (guests cannot earn coins).
+    let rewards = if rewards_enabled && !user.is_guest {
+        let mut connection = pool.acquire().await?;
+        let mut wallet = crate::rewards::wallet_json(
+            crate::rewards::wallet_summary(&mut connection, user.id).await?,
+        );
+        let missions = crate::missions::ensure_missions(
+            &mut connection,
+            user.id,
+            user.class_level.as_deref(),
+            crate::timeutil::now_unix(),
+        )
+        .await?;
+        wallet["missions"] = json!(missions
+            .iter()
+            .map(|mission| mission.to_json())
+            .collect::<Vec<_>>());
+        // Stage 3: backfill trophies from server evidence, then read the
+        // earned list plus subject ranks and personal records.
+        crate::achievements::evaluate_achievements(
+            &mut connection,
+            user.id,
+            crate::timeutil::now_unix(),
+        )
+        .await?;
+        let achievements =
+            crate::achievements::earned_achievements(&mut connection, user.id).await?;
+        wallet["achievements"] = json!(achievements
+            .iter()
+            .map(|badge| badge.to_json())
+            .collect::<Vec<_>>());
+        let ranks = crate::achievements::subject_ranks(&mut connection, user.id).await?;
+        wallet["subject_ranks"] =
+            json!(ranks.iter().map(|rank| rank.to_json()).collect::<Vec<_>>());
+        let records = crate::achievements::personal_records(&mut connection, user.id).await?;
+        wallet["personal_records"] = records.to_json();
+        // Stage 4: shop catalogue with ownership flags and equipped theme.
+        wallet["themes"] = crate::shop::shop_json(&mut connection, user.id).await?;
+        Some(wallet)
+    } else {
+        None
+    };
+
+    let mut value = json!({
         "overall": {
             "questions_answered": total_questions,
             "correct": total_correct,
@@ -117,7 +169,11 @@ async fn build_progress_for(pool: &SqlitePool, user: &auth::UserRow) -> Result<V
         "weekly_points": weekly_points,
         "monthly_points": monthly_points,
         "activity": activity,
-    }))
+    });
+    if let Some(rewards) = rewards {
+        value["rewards"] = rewards;
+    }
+    Ok(value)
 }
 
 async fn period_points(

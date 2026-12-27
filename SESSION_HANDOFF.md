@@ -2,7 +2,11 @@
 
 ## 2026-12-27 | Upgrade 2
 
-The previous release is v53 (PR #93). It includes My Learning and the 60-question pilot. The new branch includes the web and Rust changes, tests and batch `2026-12-27-interactive-90`. See [test results](docs/05-testing/TEST_RESULTS.md) and [local reproduction](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-90-question-batch). Check CI for the exact commit before merging. No Upgrade 2 production installation or Android release has been requested.
+The last verified release in this handoff is v53 (PR #93). It includes My Learning and the 60-question pilot. The new branch includes the web and Rust changes, tests and batch `2026-12-27-interactive-90`. See [test results](docs/05-testing/TEST_RESULTS.md) and [local reproduction](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-90-question-batch). Check CI for the exact commit before merging. No Upgrade 2 production installation or Android release has been requested.
+
+## 2026-12-27 | Offline library and rewards
+
+Verify the combined commit in CI and follow the [Rust release procedure](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md) on the existing volume. Test the reward ledger with a temporary allowlisted account before wider activation. Keep the Daily schedule unchanged. The separate Upgrade 2 batch needs its own installation approval.
 
 ## 2026-12-26 | Upgrade 1
 

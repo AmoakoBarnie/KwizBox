@@ -270,17 +270,24 @@ export default function Settings() {
                 Remove downloaded practice and preferences from this browser. Public app files stay available for offline reopening. Your account progress is safe on the server.
               </p>
               <button className="btn" onClick={async () => {
-                localStorage.removeItem('kwizbox_badges')
-                localStorage.removeItem('kwizbox_last_result')
-                localStorage.removeItem('kwizbox_last_cfg')
-                localStorage.removeItem('stem_mode')
-                localStorage.removeItem('app_mode')
-                localStorage.removeItem('stem_mute')
-                // Legacy keys from earlier builds.
-                localStorage.removeItem('stem_theme')
-                localStorage.removeItem('stem_sound')
-                try { await clearOfflinePack() } catch {}
-                setToast({ msg: 'Local data cleared', type: 'success' })
+                try {
+                  localStorage.removeItem('kwizbox_badges_owner')
+                  localStorage.removeItem('kwizbox_badges')
+                  localStorage.removeItem('kwizbox_last_result')
+                  localStorage.removeItem('kwizbox_last_cfg')
+                  localStorage.removeItem('stem_mode')
+                  localStorage.removeItem('app_mode')
+                  localStorage.removeItem('stem_mute')
+                  // Legacy keys from earlier builds.
+                  localStorage.removeItem('kwiz_shop_theme')
+                  document.documentElement.removeAttribute('data-shop-theme')
+                  localStorage.removeItem('stem_theme')
+                  localStorage.removeItem('stem_sound')
+                  await clearOfflinePack()
+                  setToast({ msg: 'Local data cleared', type: 'success' })
+                } catch {
+                  setToast({ msg: 'Some local data could not be cleared. Please try again.', type: 'error' })
+                }
               }}>Clear Cache</button>
             </motion.div>
           </motion.div>

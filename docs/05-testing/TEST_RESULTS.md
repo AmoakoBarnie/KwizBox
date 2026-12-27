@@ -1,5 +1,13 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | Upgrade 2 with PR #94
+
+The original Upgrade 2 branch passed [all 11 CI jobs](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52070867017) at `27b0af5`. The branch then incorporated `e2d99c4` from main. Verify CI on the combined head separately.
+
+- Rebuilt the paired client and server. Formatting, Clippy, 130 frontend tests, 55 catalogue and script tests, 21 Python reference tests, eight differential harness tests and 14 shared contracts passed.
+- Repeated the batch installation rehearsal against the migrated schema. All 60 earlier items remained unchanged. All 90 new rows matched the reviewed catalogue. Duplicate installation was refused.
+- Enabled rewards for one temporary test account with foreign keys on. Nine mixed packs covered all 150 items. After replaying every submission, each question still had a single correct response and one first-correct record. There were no foreign key violations. No production switches were changed.
+
 ## 2026-12-27 | Upgrade 2 interactive Free Play
 
 Tested the combined feature through `f51a94e` against local disposable databases. The [review record](UPGRADE_2_REVIEW.json) covers all 90 items. Two independent AI reviewers checked each option and sequence without seeing the keys, matched the printed indicators on the cited pages and rechecked edits. No external teacher certification is claimed. A normalised screen found no matching stem among 7,874 earlier texts at `d8a74cf`.
@@ -11,6 +19,12 @@ Tested the combined feature through `f51a94e` against local disposable databases
 - `node tests/run-gameplay-browser.mjs` passed 12 audit and 10 UI scenarios. `node tests/auth-offline.mjs` passed seven. `node tests/e2e-offline-start.mjs` passed nine. `node tests/e2e-learning.mjs` verified the 60 and 90 question batches, short Perfect Run results, revision and notebook practice. The browser part uses a four-question Science topic to stay within the unchanged 30-check limit, with all 90 new items also graded via submission.
 - In `backend/`, with a disposable test secret, `./venv/bin/python -m pytest -q tests` passed 21 tests with ten warnings. The eight Python differential harness tests and 14 shared contract checks in `backend-rust/tests/differential/run_differential.py` passed.
 - A standalone rerun of `node tests/e2e-rust-gameplay.mjs` completed all six built-app scenarios and the reviewed learning checks after the first combined shell process was terminated. An additional BS4 Science browser fixture scored 12/12 on Perfect Run with ten interactive and two picture items.
+
+## 2026-12-27 | Offline library and rewards
+
+- The combined candidate passed 261 tests with `cargo test --locked --all-targets --no-fail-fast`, plus `cargo fmt --all -- --check`, `cargo build --locked --bins` and `cargo clippy --locked --all-targets -- -D warnings`. Regression cases cover a quiz spanning the 21-day threshold and ineligible mission questions.
+- The frontend production build and all 126 tests in `node --test tests/*.test.js` passed. The low-data regression simulates an older server ignoring the text-only filter. All 52 tests in `python3 -m unittest discover -s scripts/tests -v` passed.
+- Browser checks use disposable fixture accounts and SQLite databases. Live verification is a separate release step.
 
 ## 2026-12-26 | Upgrade 1 Free Play formats
 

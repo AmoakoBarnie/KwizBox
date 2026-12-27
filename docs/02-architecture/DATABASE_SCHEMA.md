@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **15 application tables**. The 13 baseline tables are joined by `quiz_attempts` and `challenge_question_versions`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **24 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics` and `user_theme_selection`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -40,7 +40,8 @@ The question type determines how to read `answer_index`. Multiple-answer sets us
 The schema sources are
 [0001_initial_sqlite_schema.sql](../../backend-rust/migrations/0001_initial_sqlite_schema.sql),
 [0002_quiz_attempts.sql](../../backend-rust/migrations/0002_quiz_attempts.sql),
-[0003_challenge_question_versions.sql](../../backend-rust/migrations/0003_challenge_question_versions.sql)
+[0003_challenge_question_versions.sql](../../backend-rust/migrations/0003_challenge_question_versions.sql),
+[0004_rewards.sql](../../backend-rust/migrations/0004_rewards.sql)
 and [schema.rs](../../backend-rust/src/schema.rs). The Python ORM and earlier
 migration captures remain historical compatibility references.
 
@@ -205,6 +206,42 @@ selects 12 questions and gives the challenge a 24-hour lifetime.
 
 Migration `0003` adds a text primary key `challenge_code` referencing `challenges.code` with cascading deletion and a required text `pack_digest`. Reviewed challenge creation records a digest of the ordered pack. [Retrieval and submission](../../backend-rust/src/routes/challenge.rs) check that the current pack still matches. Missing or changed versions require a new code. Existing scores remain intact. The digest cannot reconstruct the original questions.
 
+### reward_transactions
+
+Added by migration `0004`. The append-only KwizCoin ledger; a user's balance is `SUM(amount)` over their rows, never a separately stored counter. `event_key` is unique and scoped per awardable event (Stage 1: `first_correct:{user_id}:{utc_date}:{question_id}`), so retries, replays and repeated submissions cannot double-credit. `kind` names the award rule, `amount` is signed (credits positive in Stage 1), `rules_version` records the rule set in force, `question_id`/`attempt_id` link the graded evidence, `period_key` is the UTC day for daily-capped kinds, and `created_at` is a Unix timestamp. Awards are inserted inside the quiz-submit transaction, only for registered users on server-verified Free Play/Daily packs.
+
+### user_question_correct
+
+Added by migration `0004`. One row per distinct question a user has answered correctly at least once on a server-verified pack, with the question's subject, first/last correct timestamps (Unix) and `times_correct`. This is the distinct-correct evidence later subject ranks and personal records build on; it is tracked whether or not the answer earned coins (daily cap or same-day repeat).
+
+### user_missions
+
+Added by migration `0005`. One row per learner, period (`daily`/`weekly` with a UTC `period_key` date — the Monday for weeks), and mission kind; a unique index over `(user_id, period_kind, period_key, mission_kind, IFNULL(subject, ''))` makes lazy generation idempotent and completion once-per-period. `mission_kind` is one of `distinct_answered`, `revise_missed`, `subject_correct` or `active_days`; `subject` is set only for subject missions. Targets are clamped to what the learner's active class pool and evidence can supply. Completion flips `status` to `completed` and pays through the ledger with event key `mission_complete:{mission_id}` (5 coins daily, 20 weekly), inside the quiz-submit transaction.
+
+### user_question_missed
+
+Added by migration `0005`. One row per distinct question answered incorrectly on a verified submission, with first/last missed timestamps (Unix), `times_missed` and `resolved_at` (set when the same question is later answered correctly in a verified submission). Unresolved rows size and gate the `revise_missed` mission; ungraded in-round retries never write here.
+
+### mission_question_progress
+
+Added by migration `0005`. Primary key `(user_id, mission_id, question_id)` with `counted_at`. Records every distinct question counted toward a mission, so repeating a quiz cannot farm progress; only the first verified submission containing a question advances a given mission.
+
+### user_achievements
+
+Added by migration `0006`. One row per trophy a learner has earned on the server, keyed by `(user_id, badge_id)` with `earned_at` (Unix). Badge rules are ported from the frontend catalogue but evaluated only from server evidence — completed normal-pack sessions (never friend challenges), subject progress and account aggregates — inside the quiz-submit transaction, with lazy backfill on progress reads. The primary key makes evaluation idempotent across retries and devices; browser storage is never consulted. Stage 5 adds the server-evaluated `welcome_back` trophy (a 21+ day gap between completed normal-pack sessions; listed in the frontend catalogue for display only, never granted by local evaluation). No new tables: comeback revision missions reuse the Stage 2 mission tables.
+
+### user_cosmetics
+
+Added by migration `0007`. One row per owned cosmetic (currently themes), keyed by `(user_id, cosmetic_id)` with `purchased_at` (Unix). A purchase inserts this row and a negative `cosmetic_purchase` ledger entry (event key `cosmetic_purchase:{user_id}:{idempotency_key}`) in one transaction, after a balance check, so coins are debited exactly once and never without ownership; the primary key and the unique ledger key make retries idempotent.
+
+### user_theme_selection
+
+Added by migration `0007`. One row per learner holding the equipped `theme_id` and `updated_at`. Equipping validates server-side that the theme is the free default or owned, so the selection can be trusted across devices; a stored value outside the catalogue falls back to the default. Cosmetics are presentation-only and never affect questions, scores, XP or rankings.
+
+### user_active_days
+
+Added by migration `0005`. Primary key `(user_id, day_key)`, recording UTC days with a completed verified submission; backs the weekly `active_days` mission.
+
 ### challenge_sessions
 
 One row per player/challenge, enforced by a unique `(challenge_code, player_id)`
@@ -232,8 +269,8 @@ quiz/membership/challenge status changes together.
 
 For a fresh database, `ensure_schema` runs the SQLx migrations and verifies all
 required tables. For an existing database, it first verifies the 13 legacy
-tables/critical columns, then applies the additive `0002` and `0003` SQL in one
-transaction and verifies the required columns of both tables before serving requests.
+tables/critical columns, then applies the additive `0002`–`0007` SQL in one
+transaction and verifies the required columns of the new tables before serving requests.
 Existing user, question, session and progress rows are not rewritten.
 
 The existing-database path neither replays `0001` nor invents SQLx baseline
