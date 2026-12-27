@@ -469,3 +469,11 @@ Prepared 45 interactive items and nine diagrams for JHS 1–3. The batch uses th
 ## 2026-12-27 | Reading comprehension
 
 The owner requested Upgrade 4 through GitHub publication. Added online English reading in BS4–BS6 with 30 original texts, 90 questions and review evidence. Two independent AI reviewers solved every question blind and rechecked four revised groups. Verified the installation in disposable SQLite and exercised every item through the Rust API. Production rollout is outside this branch task.
+
+## 2026-12-27 | Reading extension for BS4–BS6
+
+Prepared 45 new questions across 15 English texts for the new reading mode. Verified the answer excerpts, mobile practice and a local installation. The batch awaits review and release.
+
+## 2026-12-27 | Reading Discovery for BS4–BS6
+
+Pushed the first reading extension as 6f80017, then prepared a further 45 questions with 15 new texts. Verified both batches together in disposable databases. The two additions await review and release.

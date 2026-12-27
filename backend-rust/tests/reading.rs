@@ -8,13 +8,20 @@ use std::collections::{HashMap, HashSet};
 
 async fn library() -> Env {
     let env = Env::new().await;
-    let installed = sqlx::query(include_str!("../src/install_reviewed_authored.sql"))
-        .bind(include_str!("../src/reviewed_questions.json"))
-        .bind("2026-12-27-reading-90")
-        .execute(&env.pool)
-        .await
-        .unwrap();
-    assert_eq!(installed.rows_affected(), 90);
+    for (batch, expected) in [
+        ("2026-12-27-reading-90", 90),
+        ("2026-12-27-reading-extension-45", 45),
+        ("2026-12-27-reading-discovery-45", 45),
+        ("2026-12-27-jhs-reading-72", 72),
+    ] {
+        let installed = sqlx::query(include_str!("../src/install_reviewed_authored.sql"))
+            .bind(include_str!("../src/reviewed_questions.json"))
+            .bind(batch)
+            .execute(&env.pool)
+            .await
+            .unwrap();
+        assert_eq!(installed.rows_affected(), expected);
+    }
     env
 }
 
@@ -91,7 +98,7 @@ async fn reading_is_an_explicit_online_selection_and_never_splits_a_story() {
         ("daily", json!(true)),
         ("practice_catalogue", json!(false)),
         ("subject", json!("Mixed")),
-        ("class_level", json!("B7")),
+        ("class_level", json!("S1")),
         ("count", json!(5)),
     ] {
         let mut bad = body.clone();
@@ -117,17 +124,18 @@ async fn reading_is_an_explicit_online_selection_and_never_splits_a_story() {
     assert_eq!(status, 200);
     assert!(duel.get("B4").is_none());
 
-    // Leave one excluded member of nine groups. Only the tenth may appear.
+    // Exclude a member of each group except the last. Only the last may appear.
     let stories: Vec<Value> =
         serde_json::from_str(include_str!("../src/reviewed_passages.json")).unwrap();
     let grade: Vec<_> = stories
         .iter()
         .filter(|s| s["class_level"] == "B4")
         .collect();
-    assert_eq!(grade.len(), 10);
+    assert_eq!(grade.len(), 20);
+    let (last, others) = grade.split_last().unwrap();
     let mut filter = body;
     filter["exclude_ids"] = Value::Array(
-        grade[..9]
+        others
             .iter()
             .map(|s| s["questions"][1]["id"].clone())
             .collect(),
@@ -135,7 +143,37 @@ async fn reading_is_an_explicit_online_selection_and_never_splits_a_story() {
     let (status, _, pack) = env.pack(filter, None).await;
     assert_eq!(status, 200);
     passages(&pack, 3);
-    assert_eq!(pack[0]["passage"]["id"], grade[9]["id"]);
+    assert_eq!(pack[0]["passage"]["id"], last["id"]);
+}
+
+#[tokio::test]
+async fn jhs_english_rotates_two_full_rounds_without_repeating_a_passage() {
+    let env = library().await;
+    for level in ["B7", "B8", "B9"] {
+        let token = env.guest(&format!("reader{level}")).await;
+        let auth = Some(token.as_str());
+        let mut config = selection();
+        config["class_level"] = json!(level);
+        assert_eq!(env.offline_pack(config.clone(), auth).await.0, 400);
+        let mut daily = config.clone();
+        daily["daily"] = json!(true);
+        assert_eq!(env.pack(daily, auth).await.0, 400);
+        let mut seen = HashSet::new();
+        for _ in 0..2 {
+            let (status, headers, pack) = env.pack(config.clone(), auth).await;
+            assert_eq!(status, 200, "{level}: {pack}");
+            let current = passages(&pack, 12);
+            assert!(current.is_disjoint(&seen));
+            seen.extend(current);
+            let attempt = headers["x-quiz-attempt-id"].to_str().unwrap();
+            let mut payload = response(&env, &pack, attempt, true).await;
+            payload["class_level"] = json!(level);
+            let (status, _, saved) = env.submit(payload, auth).await;
+            assert_eq!(status, 200, "{level}: {saved}");
+            assert_eq!(saved["correct"], 12);
+        }
+        assert_eq!(seen.len(), 8);
+    }
 }
 
 #[tokio::test]
@@ -145,15 +183,15 @@ async fn reading_attempts_freeze_evidence_and_rotate_complete_groups() {
     let auth = Some(token.as_str());
     let mut previous = HashSet::new();
     let mut all = HashSet::new();
-    for round in 0..5 {
+    for round in 0..6 {
         let (status, headers, pack) = env.pack(selection(), auth).await;
         assert_eq!(status, 200, "{pack}");
         let current = passages(&pack, 12);
         assert!(previous.is_disjoint(&current));
         all.extend(current.iter().cloned());
         previous = current;
-        if round == 2 {
-            assert_eq!(all.len(), 10);
+        if round == 4 {
+            assert_eq!(all.len(), 20);
         }
         let attempt = headers["x-quiz-attempt-id"].to_str().unwrap();
         let payload = response(&env, &pack, attempt, true).await;

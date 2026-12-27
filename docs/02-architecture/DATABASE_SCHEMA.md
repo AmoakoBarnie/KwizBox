@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With the reading batch this yields 3,231 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
+With all four reading batches this yields 3,403 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -42,6 +42,12 @@ Batch `2026-12-27-visual-90` uses IDs −1132651 through −1132740. For matchin
 Batch `2026-12-27-jhs-interactive-45` uses IDs −1132901 through −1132945. All 45 items use existing online practice formats. The nine new approved paths are `/media/questions/jhs-01.svg` through `/media/questions/jhs-09.svg`. The classic pool remains at 2,826 questions.
 
 ## Reading passages
+
+Batch `2026-12-27-jhs-reading-72` adds IDs −1133401 through −1133472. Each of B7, B8 and B9 has eight texts with three questions each. The four batches together give 84 passages and 252 questions. Reading remains an explicit online English Free Play mode.
+
+Batch `2026-12-27-reading-discovery-45` adds IDs −1133301 through −1133345. Its 15 texts use passage numbers 16–20 for each of BS4, BS5 and BS6. The three BS4–BS6 reading batches together contain 60 texts and 180 reading questions. These remain online Free Play content.
+
+Batch `2026-12-27-reading-extension-45` adds IDs −1133201 through −1133245 for English Free Play in BS4–BS6. Five more texts per class bring the reading catalogue to 45 texts and 135 questions. Deploying the rebuilt passage catalogue and installing the authored rows are separate operations.
 
 Batch `2026-12-27-reading-90` adds 90 reviewed English rows of type `reading` (IDs −1132741 through −1132830). [The passage catalogue](../../backend-rust/src/reviewed_passages.json) binds each title and text to three ordered IDs and their evidence excerpts. It is compiled into Rust. There is no new table or migration.
 

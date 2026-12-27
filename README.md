@@ -42,7 +42,7 @@ The [Free Play pilot](docs/APP_DOCUMENTATION.md#fill-in-the-blanks-and-picture-i
 
 [Matching and diagram labelling](docs/APP_DOCUMENTATION.md#matching-and-diagram-labelling) adds 60 matching questions and 30 diagram tasks using 18 original SVGs. Each BS4–BS6 class gets ten items per subject across Mathematics, English and Science. See the [review evidence](docs/05-testing/UPGRADE_3_REVIEW.json) and [local exercise](docs/06-deployment/ENVIRONMENT_SETUP.md#try-matching-and-diagrams).
 
-[Reading comprehension](docs/APP_DOCUMENTATION.md#reading-comprehension) gives each BS4–BS6 English class ten original passages with three questions each. See the [curriculum and answer review](docs/05-testing/UPGRADE_4_REVIEW.json) or [try the batch locally](docs/06-deployment/ENVIRONMENT_SETUP.md#try-reading-comprehension).
+[Reading comprehension](docs/APP_DOCUMENTATION.md#reading-comprehension) gives each BS4–BS6 English class 20 passages and each JHS 1–3 English class eight passages. Each passage has three questions. See the [JHS curriculum and answer review](docs/05-testing/JHS_READING_72.json) or [try the JHS batch locally](docs/05-testing/JHS_READING_72.md#trying-this-batch).
 
 The catalogue measures reviewed content in this checkout. A learner can see fewer questions because the database must contain matching active rows. Topic filters, difficulty and Daily eligibility can narrow the selection further. See [how to reproduce the counts](docs/02-architecture/DATABASE_SCHEMA.md#reviewed-content).
 

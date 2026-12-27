@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## Unreleased — Reading Discovery for BS4–BS6
+
+Added 15 more English passages and 45 questions in online Free Play. Basic 4 readers follow a note and a dialogue, Basic 5 readers work with a fable and an interview, and Basic 6 readers compare viewpoints and test a headline against the evidence.
+
+## Unreleased — Reading extension for BS4–BS6
+
+Prepared five additional English texts each for BS4, BS5 and BS6 in online Free Play. Learners practise finding details, inferring meaning and comparing accounts. Each of the 45 questions has an explanation and an exact passage excerpt for feedback.
+
 ## Unreleased — Reading comprehension
 
 - Choose reading practice in online BS4–BS6 English Free Play. Each class gets ten original passages and 30 questions.

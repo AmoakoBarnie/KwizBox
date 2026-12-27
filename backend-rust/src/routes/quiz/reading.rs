@@ -50,11 +50,15 @@ pub(super) fn validate(body: &PackRequest, online: bool) -> Result<(), AppError>
             || body.daily
             || !body.practice_catalogue
             || body.subject != "English"
-            || !matches!(body.class_level.as_str(), "B4" | "B5" | "B6")
+            || !matches!(
+                body.class_level.as_str(),
+                "B4" | "B5" | "B6" | "B7" | "B8" | "B9"
+            )
             || body.count % GROUP_SIZE as i64 != 0)
     {
         return Err(AppError::BadRequestDetail(
-            "Choose online BS4–BS6 English Free Play with three questions per passage.".into(),
+            "Choose online BS4–BS6 or JHS 1–3 English Free Play with three questions per passage."
+                .into(),
         ));
     }
     Ok(())

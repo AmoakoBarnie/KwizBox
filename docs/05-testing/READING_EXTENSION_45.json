@@ -1,0 +1,532 @@
+{
+  "batch": "2026-12-27-reading-extension-45",
+  "baseline": "0a0110c6a48e6a44b48b8799af307c7285af23f1",
+  "curriculum_sha256": "31727bc67e6beba32a5687fa6cffca9b41a4d13c5220e236534f1566fc0d8bdd",
+  "passages": [
+    {
+      "id": "r4-11",
+      "genre": "Story",
+      "words": 63,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "readability": "B4 · Short dialogue and visible clues help readers work out a mix-up.",
+      "items": [
+        {
+          "id": -1133201,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Under a bag",
+          "question_sha256": "6d678ab330537f3f739077fac58884b12987cd2cfc5031879375794aa6d92744",
+          "evidence": "found his right sandal under a bag"
+        },
+        {
+          "id": -1133202,
+          "indicator": "B4.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=53",
+          "answer": "It squeezed his toes.",
+          "question_sha256": "244b949ee6e15300e9881bb2179e41b069c5d1abbda301dd51526a90237ea6e3",
+          "evidence": "The other pinched his toes."
+        },
+        {
+          "id": -1133203,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Kojo had picked up one of her sandals.",
+          "question_sha256": "da1bd2d1526b5db17259f0fb0fe56884b9848c229415983281037479f3981cb5",
+          "evidence": "His sister held out her hand. “May I have my left one back?”"
+        }
+      ],
+      "passage_sha256": "e1ef5396671482527052d22d0279d5a885abbd6d826e63d2e88ae71e8e4bec65"
+    },
+    {
+      "id": "r4-12",
+      "genre": "Notice",
+      "words": 62,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "readability": "B4 · Three short sections divide preparation, starting signals and a rule for a problem.",
+      "items": [
+        {
+          "id": -1133204,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Beside their team flag",
+          "question_sha256": "116ea95eeafbaf720d6898fb088bf74d1f07bb20599fac8ed2559a5bfa2c48da",
+          "evidence": "Leave your shoes beside your team flag."
+        },
+        {
+          "id": -1133205,
+          "indicator": "B4.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+          "answer": "Get into the sack and wait.",
+          "question_sha256": "3263ca58f344cd145cdf056e44e3c6a917824eef63863afdaa5559cfc65a8e37",
+          "evidence": "At the first whistle, step into your sack and hold the top with both hands. Wait for the second whistle before you start to hop."
+        },
+        {
+          "id": -1133206,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Where he stopped",
+          "question_sha256": "8e1e0be95679c0460f6f642f438ed3165db522bd024fac65c5cef800405d3e26",
+          "evidence": "If your sack slips, stop and pull it up. You may then carry on from that spot."
+        }
+      ],
+      "passage_sha256": "14882b47bca39a558815758117d804e0e0093a3f21f72dfc9ccd1cad15565d8f"
+    },
+    {
+      "id": "r4-13",
+      "genre": "Poem",
+      "words": 57,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "readability": "B4 · Short lines repeat the same actions. The final clue asks readers to identify an unnamed companion.",
+      "items": [
+        {
+          "id": -1133207,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "She hops too.",
+          "question_sha256": "db5b6f1e24041562dc185a751c015883e6de3ea2cc1c9d3ebae302826d157b70",
+          "evidence": "I hop on one foot. So does she."
+        },
+        {
+          "id": -1133208,
+          "indicator": "B4.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+          "answer": "She stretches much farther across the ground.",
+          "question_sha256": "cb6acc250d9dac70cc731adb5ae6043c9d185e69f5678f450970d30296a1cbb0",
+          "evidence": "At noon she curls beneath my shoes.\nBy evening she can cross the lane."
+        },
+        {
+          "id": -1133209,
+          "indicator": "B4.2.7.1.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+          "answer": "The speaker’s shadow",
+          "question_sha256": "0659bb6e188ec69c5b051f6d26736c25ed9a0e4c629ea5d1bb1d6a5561634330",
+          "evidence": "At noon she curls beneath my shoes.\nBy evening she can cross the lane.\nA cloud slips past the sun above.\nI look down. There she is again!"
+        }
+      ],
+      "passage_sha256": "46987198e468347b999584610566fed150322fa8b2817bc101f26bcfc9e45f38"
+    },
+    {
+      "id": "r4-14",
+      "genre": "Instructions",
+      "words": 70,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "readability": "B4 · A craft activity uses familiar colours, one action per sentence and a clear end goal.",
+      "items": [
+        {
+          "id": -1133210,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "The fins",
+          "question_sha256": "2569623d86e4e14fab604b8052f2807dceccf4cef39bb960dc7b07af89c51cbe",
+          "evidence": "Colour the tail red and the fins yellow."
+        },
+        {
+          "id": -1133211,
+          "indicator": "B4.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+          "answer": "Mix up the pieces.",
+          "question_sha256": "370c5ab27911faf9bcda3500c81e144671da22aa6e7b8ee8574463d3dca6a8cb",
+          "evidence": "Ask an adult to cut along the lines. Mix up the pieces."
+        },
+        {
+          "id": -1133212,
+          "indicator": "B4.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "A picture puzzle",
+          "question_sha256": "b067f288281b2a42f5907034ffc1e20afd43cb7dcd59a9823a0ccdd54c004e27",
+          "evidence": "Can your friend turn them over and put the fish together?"
+        }
+      ],
+      "passage_sha256": "7aa438399d029a4f41d50ef8981b8713a832fed4eaf67da3911f7d7bb56dbf8c"
+    },
+    {
+      "id": "r4-15",
+      "genre": "Personal account",
+      "words": 64,
+      "indicator": "B4.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "readability": "B4 · The card, the star and the pen give concrete clues to the narrator’s intention.",
+      "items": [
+        {
+          "id": -1133213,
+          "indicator": "B4.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "Auntie Esi",
+          "question_sha256": "a14424f58d226dfdf3ca2f0cf0d56cebcc71aa9d61868f330c282da886ccfe35",
+          "evidence": "a card for Auntie Esi, who cooks our lunch"
+        },
+        {
+          "id": -1133214,
+          "indicator": "B4.2.7.1.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+          "answer": "He had been away on Monday.",
+          "question_sha256": "306ba6a722ece478c5ca19507a6cd55e37528276619e89e0dce77fc0f502fd00",
+          "evidence": "He had been away on Monday and had missed the card."
+        },
+        {
+          "id": -1133215,
+          "indicator": "B4.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=52",
+          "answer": "To find space for Malik’s name",
+          "question_sha256": "3c6d4643c88b62bed61106ed5145cde5e882cbb1969d5b67f2648413cf4a119b",
+          "evidence": "Soon the card was full.\n\nAt the gate I met Malik. He had been away on Monday and had missed the card. I turned it over and drew a small star on the back."
+        }
+      ],
+      "passage_sha256": "d0f518296e40581281c5c28bc29c0f886d47b78d1bd0359e77163e4291982d60"
+    },
+    {
+      "id": "r5-11",
+      "genre": "Behind the scenes",
+      "words": 92,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "readability": "B5 · A familiar school production makes an unfamiliar stage trick clear through the order of events.",
+      "items": [
+        {
+          "id": -1133216,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "The wall",
+          "question_sha256": "df6f33dcba0b32a1e7b5a1c8e4c2f2a3148bae3c6a86c9cc9bb46f4580f48aba",
+          "evidence": "We tried turning it on its side. The pointed end knocked against the wall."
+        },
+        {
+          "id": -1133217,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "The audience would see only the side facing them.",
+          "question_sha256": "2b2ccea2a6ee84cf787e5353e537facc0a80786cfbf67db1faaa57c90e779503",
+          "evidence": "“Which side will the audience see?” asked Emefa.\n\nWe cut the canoe in half from front to back. We carried one long side through the door and stood it in front of a bench."
+        },
+        {
+          "id": -1133218,
+          "indicator": "B5.2.8.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+          "answer": "Rock gently from side to side",
+          "question_sha256": "1524fea06e5c2389ec30c697a88dd45086ecbc33631afde49762c8ab57c27e3e",
+          "evidence": "When the actors sat behind it and dipped their paddles together, the children in the front row began to sway."
+        }
+      ],
+      "passage_sha256": "30b7a18e6f4c120311573b9e6e42aa5c113b3df1b3f802e7d490b809ffea0faa"
+    },
+    {
+      "id": "r5-12",
+      "genre": "Dialogue",
+      "words": 93,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "readability": "B5 · Alternating speakers narrow six possibilities to one. The title introduces a useful prefix.",
+      "items": [
+        {
+          "id": -1133219,
+          "indicator": "B5.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "Nobody had claimed it yet.",
+          "question_sha256": "b05bd76c33376f4bdd2601b15a7b2df80a64993fc1a96c473b8ece94fa250f73",
+          "evidence": "Six parcels waited for their owners in the school office."
+        },
+        {
+          "id": -1133220,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "Two of the parcels contained boots.",
+          "question_sha256": "e803886a7d320ced432ec3e7de055af14a114e2d6d818302d96ff40b168f41ca",
+          "evidence": "“Two parcels hold boots. What else did she send?”"
+        },
+        {
+          "id": -1133221,
+          "indicator": "B5.2.8.1.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+          "answer": "A joke from his aunt",
+          "question_sha256": "435d18f31515bc973bc795a0a3a40030a8f04c29761ad8ff55006005544d4ed2",
+          "evidence": "“She always puts a joke in the left boot.”\n\nMrs Mensah checked the delivery notes. Then she handed him a parcel. From the left boot he pulled a folded slip of paper and burst out laughing."
+        }
+      ],
+      "passage_sha256": "c56e79ecb2c53325c319f65db48258730982e565e30ecd2fc0e32defec3f7c0e"
+    },
+    {
+      "id": "r5-13",
+      "genre": "Sports report",
+      "words": 89,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "readability": "B5 · The report links a simple rule to a surprising result. A contrast supports reasoning without extra arithmetic.",
+      "items": [
+        {
+          "id": -1133222,
+          "indicator": "B5.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+          "answer": "Pouring water into the bottle",
+          "question_sha256": "47aedbd704609a7862a9899efad696f08983740445c5487b2e36b808d55a19b1",
+          "evidence": "One runner filled the cup, another carried it and a third poured the water into the bottle."
+        },
+        {
+          "id": -1133223,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "Half a cup",
+          "question_sha256": "0f5eaabd9738265ae5a3ad3649109ae7b006a2f79e29d8c98aeb88d1070c36ae",
+          "evidence": "When Gold reached the line, Green still needed half a cup."
+        },
+        {
+          "id": -1133224,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "Slow down at the bend.",
+          "question_sha256": "c9cdc28c2a0761d950ef926c8d89684501f1b00027e767196096fe0a8f0c2a5c",
+          "evidence": "Each time Green ran round the bend, water splashed onto the track. Gold walked round the bend and ran along the straight part."
+        }
+      ],
+      "passage_sha256": "741f3d9a52bdb6bbeacd3711a2b812b271a18888fd6588cc539b86f89a9895f7"
+    },
+    {
+      "id": "r5-14",
+      "genre": "Poem",
+      "words": 85,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "readability": "B5 · Three short scenes follow one day. The closing question invites the reader to connect the opening and ending.",
+      "items": [
+        {
+          "id": -1133225,
+          "indicator": "B5.2.7.1.4",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "A branch",
+          "question_sha256": "4cbe025f783e0e7eb24653fcb1101ca94142389f23fe859c101d185816bba0b7",
+          "evidence": "A wooden box becomes a seat,\na branch a shelf for me."
+        },
+        {
+          "id": -1133226,
+          "indicator": "B5.2.8.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+          "answer": "As daylight begins to fade",
+          "question_sha256": "efc91c11b78927a4db184791d7d9548c22adabe3935933ecf2b36b279292636b",
+          "evidence": "At dusk I lift the last belt down\nand pack the tools away.\nThe tree stands empty in the dark."
+        },
+        {
+          "id": -1133227,
+          "indicator": "B5.2.7.2.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "The shop is set up again each morning.",
+          "question_sha256": "2ab452943356c59d3d19ac265d032adc2309ad3b8b0087f0b40a828cab2a2ee4",
+          "evidence": "Come back when morning warms the box.\nI’ll build the shop once more."
+        }
+      ],
+      "passage_sha256": "9e2a12f26ccff57a4e4f56f99d70663844b61f36691ae305134728531412f441"
+    },
+    {
+      "id": "r5-15",
+      "genre": "Class meeting minutes",
+      "words": 90,
+      "indicator": "B5.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "readability": "B5 · The meeting changes method halfway through. Counting suggestions and tracking the postponed decision require close reading.",
+      "items": [
+        {
+          "id": -1133228,
+          "indicator": "B5.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "Friday",
+          "question_sha256": "1e174c6a2b50e6384b9d8231aaf73cf0c171a8723031d7ab01d0494d3e1227b7",
+          "evidence": "The class agreed to vote on Friday."
+        },
+        {
+          "id": -1133229,
+          "indicator": "B5.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=124",
+          "answer": "Their table could contribute without shouting.",
+          "question_sha256": "7e776eff2636644fe5c464a7bf007dbe1cd5a373abd4e536395479d2e34af1c9",
+          "evidence": "The secretary heard “Young Stars” three times but could not hear the pupils near the windows.\n\nAfter a short break, each table wrote one suggestion on a card. The secretary read all six cards aloud."
+        },
+        {
+          "id": -1133230,
+          "indicator": "B5.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=125",
+          "answer": "It was the same suggestion on two cards.",
+          "question_sha256": "cfab00bbc103e9cee185e0a85f9eb0375e21a324a2ef5673490e936c02aea775",
+          "evidence": "Two tables had chosen the same name, “Open Pages”, so she wrote it on the board only once."
+        }
+      ],
+      "passage_sha256": "44dfeb7f30f409c09bb865fb90a6a8ae04e686e3e44776d1547b683cf1aa56e9"
+    },
+    {
+      "id": "r6-11",
+      "genre": "Mystery",
+      "words": 119,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "readability": "B6 · A familiar clock provides a puzzle. The reader must separate a distracting event from the clue that explains the observations.",
+      "items": [
+        {
+          "id": -1133231,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "The roof of a delivery lorry",
+          "question_sha256": "30b8b37b0331be5473069a23209dfe9c29dbe45952d78bd6eed92f658750bef3",
+          "evidence": "a delivery lorry drew up beside the clock tower. Its high roof hid the clock face."
+        },
+        {
+          "id": -1133232,
+          "indicator": "B6.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "One showed five minutes to three and the other showed three.",
+          "question_sha256": "b1a14f56b470e5d9dc8da651d22185ddbc88da6b806a8993e7771c8f11a9dd68",
+          "evidence": "The long hand was still pointing to eleven.\n\nI crossed the road and looked up at the tower from the other side. The clock there showed three exactly."
+        },
+        {
+          "id": -1133233,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "The route home gave a view of a different clock face.",
+          "question_sha256": "a592cd066eb2c62ae9dddc233eb11d20165e5401e2633bc465b2f36646702999",
+          "evidence": "The tower had two faces. All week, I had been comparing a different face on each journey."
+        }
+      ],
+      "passage_sha256": "dc3917426ccd12472acfeceac08b72629fbdb141d5e7924aeb33f1956f6a31f4"
+    },
+    {
+      "id": "r6-12",
+      "genre": "Opinion column",
+      "words": 110,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "readability": "B6 · A short argument contrasts accurate figures with a claim that goes too far. The final line has a literal and a wider meaning.",
+      "items": [
+        {
+          "id": -1133234,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "To leave the timetable as it was",
+          "question_sha256": "43a92ad623c5caf0a96cabcc39204277324ddec398d20cd2cb01a91f6a0bcab0",
+          "evidence": "The other four wanted to keep the present timetable."
+        },
+        {
+          "id": -1133235,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "Sixteen of the twenty pupils we asked at the field wanted more football time.",
+          "question_sha256": "fe2299c518e07a20cfd75dc1ed380f73dd4cd8d1e4b17a96ee6a74d0405b737e",
+          "evidence": "At the gate to the football field, the two reporters had interviewed twenty pupils just before a match. Sixteen wanted more time for football."
+        },
+        {
+          "id": -1133236,
+          "indicator": "B6.2.7.1.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+          "answer": "To include pupils with different interests",
+          "question_sha256": "831a3ac8ff119403af906bb6e70d6c07327915d2775b6813c0880979572f0e0b",
+          "evidence": "I would also visit the art room, the library and the lunch area before writing about the whole school."
+        }
+      ],
+      "passage_sha256": "7ab2f1e85ccb520cc61d88912493bc386b4f4179d683e98987cb6cbe98c0532b"
+    },
+    {
+      "id": "r6-13",
+      "genre": "Paired diary entries",
+      "words": 116,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "readability": "B6 · Two narrators interpret the same object differently. Names and repeated dates make the change of viewpoint explicit.",
+      "items": [
+        {
+          "id": -1133237,
+          "indicator": "B6.2.7.1.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+          "answer": "A smaller brush",
+          "question_sha256": "4e9b9fbc697f1e3f06d81cb3c52719a1aea32d6d3044d9f0966423a52035a49c",
+          "evidence": "When I returned with a smaller brush, a goal net covered half the sun."
+        },
+        {
+          "id": -1133238,
+          "indicator": "B6.2.7.2.2",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "Sena saw a painted sun. Fiifi saw a sign for drying the net.",
+          "question_sha256": "61ab1e673a7c465b7b9bb3cb243258eee4830315afd12d8f44b72753cb153fd7",
+          "evidence": "I took the yellow circle for a sign marking the drying place. When Sena came round the corner with a brush, I learnt that my sign was really her painted sun."
+        },
+        {
+          "id": -1133239,
+          "indicator": "B6.2.7.2.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "Why the net was hanging there",
+          "question_sha256": "a463c3822454a67a91b7c85fe770543f532d66f7410d0f075b8528449a57cd2d",
+          "evidence": "The games teacher asked me to spread the wet net somewhere sunny. The only hooks I could reach were on the side of the classroom."
+        }
+      ],
+      "passage_sha256": "357dadacf2d8cafa21b9b565bc76846dc0695abb446c1f2e11813be2230695c1"
+    },
+    {
+      "id": "r6-14",
+      "genre": "Poem",
+      "words": 94,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "readability": "B6 · Four stanzas move from the whole market to a small scene. The light and footsteps allow readers to infer what happens.",
+      "items": [
+        {
+          "id": -1133240,
+          "indicator": "B6.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "It has been repaired.",
+          "question_sha256": "5f5012ce61b20f7ffcbdd51e36d8ce3696962f6d38126a4e9186f313212bc35a",
+          "evidence": "She fills the mended schoolbag up\nand tests each strap and ring."
+        },
+        {
+          "id": -1133241,
+          "indicator": "B6.2.7.2.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "The little shop can sleep.",
+          "question_sha256": "08fa5ede00564c8d0fe255c5d31bd089cc2de1a34cfe904e25a786ad09ee6544",
+          "evidence": "The little shop can sleep."
+        },
+        {
+          "id": -1133242,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "The work is finished and the shop light is switched off.",
+          "question_sha256": "a77a9eac65cc4ab097e790327b9144070d1371008d936c61253fca00aaa1ae8d",
+          "evidence": "The square of light slips off the road.\nThe little shop can sleep."
+        }
+      ],
+      "passage_sha256": "8b6f4aa2cb6fdd177ae67705c54499a134892306e2402febcf00c6db1b7759e9"
+    },
+    {
+      "id": "r6-15",
+      "genre": "Museum correspondence",
+      "words": 113,
+      "indicator": "B6.2.7.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "readability": "B6 · Two short letters distinguish an observed fact from a proposed date and a date in a register.",
+      "items": [
+        {
+          "id": -1133243,
+          "indicator": "B6.2.7.1.3",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "Three fish carved on the handle",
+          "question_sha256": "7c393c2e89f833ae10b1f8542d4dcb0d2aa0b2cc7a77ce7e33317db2a3daa2d2",
+          "evidence": "Look closely at the handle. It has the same unusual carving of three fish as the drum in your case."
+        },
+        {
+          "id": -1133244,
+          "indicator": "B6.2.7.3.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=201",
+          "answer": "A book or list of records about items in the museum",
+          "question_sha256": "dc11eda9e74a94dd848804628e1c2a83fdae07df6b7311cd95f1516c5363b1b3",
+          "evidence": "We checked the museum register after reading your letter. The date beside the drum records the year the museum received it."
+        },
+        {
+          "id": -1133245,
+          "indicator": "B6.2.7.2.1",
+          "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=200",
+          "answer": "The museum knows when it received the drum, but the year it was made remains uncertain.",
+          "question_sha256": "870d892f8acb7e329524ad1bed9495fc1e6c1a19e75af6f8aaacddcb4944f172",
+          "evidence": "The date beside the drum records the year the museum received it. The maker left no date on the drum itself."
+        }
+      ],
+      "passage_sha256": "e07a986602fb9a66fae29cbc851ba1d22e3f4fc2238e61ba6f45fb1c006b81d1"
+    }
+  ]
+}
