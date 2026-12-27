@@ -1512,10 +1512,12 @@
     "topic": "Communication Networks",
     "sub_topic": "Web Technologies",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=7"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=7",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=65"
     ],
     "ids": [
-      28565383
+      28565383,
+      -1133015
     ]
   },
   {
@@ -1578,7 +1580,8 @@
     "sub_topic": "Components of Computers and Computer Systems",
     "sources": [
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=6",
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=53"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=53",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=54"
     ],
     "ids": [
       163,
@@ -1588,7 +1591,8 @@
       26011485,
       36263108,
       36318480,
-      -1132930
+      -1132930,
+      -1133011
     ]
   },
   {
@@ -1669,7 +1673,8 @@
     ],
     "ids": [
       614,
-      17203472
+      17203472,
+      -1133025
     ]
   },
   {
@@ -1763,7 +1768,8 @@
       30202088,
       31085495,
       35244470,
-      -1132943
+      -1132943,
+      -1133024
     ]
   },
   {
@@ -1786,13 +1792,17 @@
     "topic": "Introduction to Computing",
     "sub_topic": "Components of Computers and Computer Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=7"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=7",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=70",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=71"
     ],
     "ids": [
       -1100230,
       442,
       632,
-      26097687
+      26097687,
+      -1133021,
+      -1133022
     ]
   },
   {
@@ -1854,7 +1864,8 @@
       35668415,
       -1132942,
       -1132944,
-      -1132945
+      -1132945,
+      -1133023
     ]
   },
   {
@@ -10269,6 +10280,31 @@
     "ids": [
       -1133004,
       -1133005
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "B8",
+    "topic": "Introduction to Computing",
+    "sub_topic": "Technology in the Community",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=55"
+    ],
+    "ids": [
+      -1133012,
+      -1133013
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "B8",
+    "topic": "Introduction to Computing",
+    "sub_topic": "Health and Safety in the Use of ICT Tools",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=56"
+    ],
+    "ids": [
+      -1133014
     ]
   }
 ]
