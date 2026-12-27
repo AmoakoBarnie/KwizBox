@@ -598,5 +598,305 @@
         "evidence": "A month later, the stones were dusty from hundreds of feet. The young lettuce beside them stood in straight, unbroken rows."
       }
     ]
+  },
+  {
+    "id": "r4-11",
+    "class_level": "B4",
+    "title": "Two Left Feet",
+    "text": "Kojo hurried to the door with two black sandals. He put one on. The other pinched his toes.\n\n“Have you grown two left feet?” his sister asked.\n\nKojo looked down. Both sandals curved the same way. He went back to the mat and found his right sandal under a bag. His sister held out her hand. “May I have my left one back?”",
+    "questions": [
+      {
+        "id": -1133201,
+        "evidence": "found his right sandal under a bag"
+      },
+      {
+        "id": -1133202,
+        "evidence": "The other pinched his toes."
+      },
+      {
+        "id": -1133203,
+        "evidence": "His sister held out her hand. “May I have my left one back?”"
+      }
+    ]
+  },
+  {
+    "id": "r4-12",
+    "class_level": "B4",
+    "title": "The Second Whistle",
+    "text": "Friday is our sack race. Bring your sack to the field after lunch. Leave your shoes beside your team flag.\n\nAt the first whistle, step into your sack and hold the top with both hands. Wait for the second whistle before you start to hop.\n\nIf your sack slips, stop and pull it up. You may then carry on from that spot.",
+    "questions": [
+      {
+        "id": -1133204,
+        "evidence": "Leave your shoes beside your team flag."
+      },
+      {
+        "id": -1133205,
+        "evidence": "At the first whistle, step into your sack and hold the top with both hands. Wait for the second whistle before you start to hop."
+      },
+      {
+        "id": -1133206,
+        "evidence": "If your sack slips, stop and pull it up. You may then carry on from that spot."
+      }
+    ]
+  },
+  {
+    "id": "r4-13",
+    "class_level": "B4",
+    "title": "My Quiet Partner",
+    "text": "I have a partner on the ground\nwho never makes a single sound.\nI lift my arm. She lifts hers too.\nI hop on one foot. So does she.\n\nAt noon she curls beneath my shoes.\nBy evening she can cross the lane.\nA cloud slips past the sun above.\nI look down. There she is again!",
+    "questions": [
+      {
+        "id": -1133207,
+        "evidence": "I hop on one foot. So does she."
+      },
+      {
+        "id": -1133208,
+        "evidence": "At noon she curls beneath my shoes.\nBy evening she can cross the lane."
+      },
+      {
+        "id": -1133209,
+        "evidence": "At noon she curls beneath my shoes.\nBy evening she can cross the lane.\nA cloud slips past the sun above.\nI look down. There she is again!"
+      }
+    ]
+  },
+  {
+    "id": "r4-14",
+    "class_level": "B4",
+    "title": "A Picture in Pieces",
+    "text": "Draw a fish on a piece of stiff paper. Colour the tail red and the fins yellow. Turn the paper over. Draw a line from top to bottom. Draw another across it to make four boxes.\n\nAsk an adult to cut along the lines. Mix up the pieces. Give them to a friend with the plain sides facing up. Can your friend turn them over and put the fish together?",
+    "questions": [
+      {
+        "id": -1133210,
+        "evidence": "Colour the tail red and the fins yellow."
+      },
+      {
+        "id": -1133211,
+        "evidence": "Ask an adult to cut along the lines. Mix up the pieces."
+      },
+      {
+        "id": -1133212,
+        "evidence": "Can your friend turn them over and put the fish together?"
+      }
+    ]
+  },
+  {
+    "id": "r4-15",
+    "class_level": "B4",
+    "title": "One More Name",
+    "text": "Our teacher asked us to sign a card for Auntie Esi, who cooks our lunch. I wrote my name in the middle. Soon the card was full.\n\nAt the gate I met Malik. He had been away on Monday and had missed the card. I turned it over and drew a small star on the back.\n\n“Your turn,” I said, passing him my pen.",
+    "questions": [
+      {
+        "id": -1133213,
+        "evidence": "a card for Auntie Esi, who cooks our lunch"
+      },
+      {
+        "id": -1133214,
+        "evidence": "He had been away on Monday and had missed the card."
+      },
+      {
+        "id": -1133215,
+        "evidence": "Soon the card was full.\n\nAt the gate I met Malik. He had been away on Monday and had missed the card. I turned it over and drew a small star on the back."
+      }
+    ]
+  },
+  {
+    "id": "r5-11",
+    "class_level": "B5",
+    "title": "Half a Canoe",
+    "text": "Our class play needed a canoe, but the doorway to the hall was narrow. The cardboard canoe we had made could not get through. We tried turning it on its side. The pointed end knocked against the wall.\n\n“Which side will the audience see?” asked Emefa.\n\nWe cut the canoe in half from front to back. We carried one long side through the door and stood it in front of a bench. When the actors sat behind it and dipped their paddles together, the children in the front row began to sway.",
+    "questions": [
+      {
+        "id": -1133216,
+        "evidence": "We tried turning it on its side. The pointed end knocked against the wall."
+      },
+      {
+        "id": -1133217,
+        "evidence": "“Which side will the audience see?” asked Emefa.\n\nWe cut the canoe in half from front to back. We carried one long side through the door and stood it in front of a bench."
+      },
+      {
+        "id": -1133218,
+        "evidence": "When the actors sat behind it and dipped their paddles together, the children in the front row began to sway."
+      }
+    ]
+  },
+  {
+    "id": "r5-12",
+    "class_level": "B5",
+    "title": "The Unclaimed Parcel",
+    "text": "Six parcels waited for their owners in the school office.\n\n“Which is mine?” asked Kobby. “Mine is wrapped in brown paper.”\n\n“So are all six,” said Mrs Mensah. “Tell me something I cannot see.”\n\n“My aunt sent me a pair of football boots.”\n\n“Two parcels hold boots. What else did she send?”\n\nKobby thought for a moment. “She always puts a joke in the left boot.”\n\nMrs Mensah checked the delivery notes. Then she handed him a parcel. From the left boot he pulled a folded slip of paper and burst out laughing.",
+    "questions": [
+      {
+        "id": -1133219,
+        "evidence": "Six parcels waited for their owners in the school office."
+      },
+      {
+        "id": -1133220,
+        "evidence": "“Two parcels hold boots. What else did she send?”"
+      },
+      {
+        "id": -1133221,
+        "evidence": "“She always puts a joke in the left boot.”\n\nMrs Mensah checked the delivery notes. Then she handed him a parcel. From the left boot he pulled a folded slip of paper and burst out laughing."
+      }
+    ]
+  },
+  {
+    "id": "r5-13",
+    "class_level": "B5",
+    "title": "A Race in Three Parts",
+    "text": "The relay teams had to carry a cup of water from the tap to a bottle. One runner filled the cup, another carried it and a third poured the water into the bottle. The first team to reach the red line on its bottle would win.\n\nGreen made eight trips while Gold made only six. Each time Green ran round the bend, water splashed onto the track. Gold walked round the bend and ran along the straight part. When Gold reached the line, Green still needed half a cup.",
+    "questions": [
+      {
+        "id": -1133222,
+        "evidence": "One runner filled the cup, another carried it and a third poured the water into the bottle."
+      },
+      {
+        "id": -1133223,
+        "evidence": "When Gold reached the line, Green still needed half a cup."
+      },
+      {
+        "id": -1133224,
+        "evidence": "Each time Green ran round the bend, water splashed onto the track. Gold walked round the bend and ran along the straight part."
+      }
+    ]
+  },
+  {
+    "id": "r5-14",
+    "class_level": "B5",
+    "title": "A Small Repair Shop",
+    "text": "At six each day our little shop\nunfolds beneath a tree.\nA wooden box becomes a seat,\na branch a shelf for me.\n\nI hang the belts on crooked twigs,\nset buckles in a row.\nMy mother takes a broken strap\nand shows me how to sew.\n\nAt dusk I lift the last belt down\nand pack the tools away.\nThe tree stands empty in the dark.\nWhere did our shop go?\n\nCome back when morning warms the box.\nI’ll build the shop once more.",
+    "questions": [
+      {
+        "id": -1133225,
+        "evidence": "A wooden box becomes a seat,\na branch a shelf for me."
+      },
+      {
+        "id": -1133226,
+        "evidence": "At dusk I lift the last belt down\nand pack the tools away.\nThe tree stands empty in the dark."
+      },
+      {
+        "id": -1133227,
+        "evidence": "Come back when morning warms the box.\nI’ll build the shop once more."
+      }
+    ]
+  },
+  {
+    "id": "r5-15",
+    "class_level": "B5",
+    "title": "Whose Turn to Speak?",
+    "text": "The class met on Tuesday to choose a name for its new magazine. At first, anyone could call out a name. The secretary heard “Young Stars” three times but could not hear the pupils near the windows.\n\nAfter a short break, each table wrote one suggestion on a card. The secretary read all six cards aloud. Two tables had chosen the same name, “Open Pages”, so she wrote it on the board only once.\n\nThe class agreed to vote on Friday. Until then, the list would stay on the board.",
+    "questions": [
+      {
+        "id": -1133228,
+        "evidence": "The class agreed to vote on Friday."
+      },
+      {
+        "id": -1133229,
+        "evidence": "The secretary heard “Young Stars” three times but could not hear the pupils near the windows.\n\nAfter a short break, each table wrote one suggestion on a card. The secretary read all six cards aloud."
+      },
+      {
+        "id": -1133230,
+        "evidence": "Two tables had chosen the same name, “Open Pages”, so she wrote it on the board only once."
+      }
+    ]
+  },
+  {
+    "id": "r6-11",
+    "class_level": "B6",
+    "title": "The Clock at the Junction",
+    "text": "Every afternoon the clock at the junction appeared to lose five minutes. At three o’clock by my watch, its long hand pointed to eleven. Yet each morning, on my way to school, the two clocks agreed.\n\nOn Thursday I waited at the junction from half past two. At five minutes to three, a delivery lorry drew up beside the clock tower. Its high roof hid the clock face. Five minutes later the lorry left. The long hand was still pointing to eleven.\n\nI crossed the road and looked up at the tower from the other side. The clock there showed three exactly. The tower had two faces. All week, I had been comparing a different face on each journey.",
+    "questions": [
+      {
+        "id": -1133231,
+        "evidence": "a delivery lorry drew up beside the clock tower. Its high roof hid the clock face."
+      },
+      {
+        "id": -1133232,
+        "evidence": "The long hand was still pointing to eleven.\n\nI crossed the road and looked up at the tower from the other side. The clock there showed three exactly."
+      },
+      {
+        "id": -1133233,
+        "evidence": "The tower had two faces. All week, I had been comparing a different face on each journey."
+      }
+    ]
+  },
+  {
+    "id": "r6-12",
+    "class_level": "B6",
+    "title": "A Vote at the Gate",
+    "text": "“Our whole school wants a longer football break,” read the first line of a report on the noticeboard. I was surprised. Nobody in my class remembered being asked.\n\nAt the gate to the football field, the two reporters had interviewed twenty pupils just before a match. Sixteen wanted more time for football. The other four wanted to keep the present timetable.\n\nThe reporters recorded the answers carefully. I would keep their figures but change their opening sentence. I would also visit the art room, the library and the lunch area before writing about the whole school. A good reporter needs a good place to stand, and sometimes more than one.",
+    "questions": [
+      {
+        "id": -1133234,
+        "evidence": "The other four wanted to keep the present timetable."
+      },
+      {
+        "id": -1133235,
+        "evidence": "At the gate to the football field, the two reporters had interviewed twenty pupils just before a match. Sixteen wanted more time for football."
+      },
+      {
+        "id": -1133236,
+        "evidence": "I would also visit the art room, the library and the lunch area before writing about the whole school."
+      }
+    ]
+  },
+  {
+    "id": "r6-13",
+    "class_level": "B6",
+    "title": "The Wall Between Us",
+    "text": "Monday, Sena\n\nI spent the afternoon painting a bright yellow sun on the wall beside our classroom. I left a wide strip of blue below it for the sea. When I returned with a smaller brush, a goal net covered half the sun. At first I thought someone had painted it there. Then I touched the damp rope.\n\nMonday, Fiifi\n\nThe games teacher asked me to spread the wet net somewhere sunny. The only hooks I could reach were on the side of the classroom. I took the yellow circle for a sign marking the drying place. When Sena came round the corner with a brush, I learnt that my sign was really her painted sun.",
+    "questions": [
+      {
+        "id": -1133237,
+        "evidence": "When I returned with a smaller brush, a goal net covered half the sun."
+      },
+      {
+        "id": -1133238,
+        "evidence": "I took the yellow circle for a sign marking the drying place. When Sena came round the corner with a brush, I learnt that my sign was really her painted sun."
+      },
+      {
+        "id": -1133239,
+        "evidence": "The games teacher asked me to spread the wet net somewhere sunny. The only hooks I could reach were on the side of the classroom."
+      }
+    ]
+  },
+  {
+    "id": "r6-14",
+    "class_level": "B6",
+    "title": "The Last Shop Awake",
+    "text": "The market folds its striped umbrellas.\nOne by one the traders leave.\nThe fruit stalls pull their shutters down.\nThe street begins to breathe.\n\nA single square of yellow light\nstill rests upon the ground.\nBehind the glass, two careful hands\nturn one last schoolbag round.\n\nA schoolgirl waits upon a stool,\nher books tied up with string.\nShe fills the mended schoolbag up\nand tests each strap and ring.\n\nThe square of light slips off the road.\nThe little shop can sleep.\nHer footsteps tap the paving stones\nand fade along the street.",
+    "questions": [
+      {
+        "id": -1133240,
+        "evidence": "She fills the mended schoolbag up\nand tests each strap and ring."
+      },
+      {
+        "id": -1133241,
+        "evidence": "The little shop can sleep."
+      },
+      {
+        "id": -1133242,
+        "evidence": "The square of light slips off the road.\nThe little shop can sleep."
+      }
+    ]
+  },
+  {
+    "id": "r6-15",
+    "class_level": "B6",
+    "title": "A Label for the Drum",
+    "text": "Dear Museum Team,\n\nYour label says that the drum in the entrance hall was made in 1985. My grandmother remembers playing it at a festival in 1982. I have enclosed a photograph from that day. Look closely at the handle. It has the same unusual carving of three fish as the drum in your case.\n\nYours sincerely,\nMansa\n\nDear Mansa,\n\nWe checked the museum register after reading your letter. The date beside the drum records the year the museum received it. The maker left no date on the drum itself. We have changed the label to read “Given to the museum in 1985”. May we display a copy of your photograph beside it?\n\nThe Museum Team",
+    "questions": [
+      {
+        "id": -1133243,
+        "evidence": "Look closely at the handle. It has the same unusual carving of three fish as the drum in your case."
+      },
+      {
+        "id": -1133244,
+        "evidence": "We checked the museum register after reading your letter. The date beside the drum records the year the museum received it."
+      },
+      {
+        "id": -1133245,
+        "evidence": "The date beside the drum records the year the museum received it. The maker left no date on the drum itself."
+      }
+    ]
   }
 ]

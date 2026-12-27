@@ -18,7 +18,8 @@ class ReadingCatalogue(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = load(ROOT / "docs/05-testing/UPGRADE_4_REVIEW.json")
-        cls.stories = load(SRC / "reviewed_passages.json")
+        initial = {v["id"] for v in cls.report["passages"]}
+        cls.stories = [s for s in load(SRC / "reviewed_passages.json") if s["id"] in initial]
         cls.rows = {q["id"]: q for q in load(SRC / "reviewed_questions.json")
                     if q.get("authored_batch") == cls.report["batch"]}
 

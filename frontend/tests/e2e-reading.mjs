@@ -4,7 +4,14 @@ import { join } from 'node:path'
 import { expect } from '@playwright/test'
 import { withReviewedBatch } from './reviewed-server.mjs'
 
-await withReviewedBatch('2026-12-27-reading-90', async ({ repo, browser, base, byId }) => {
+await checkBatch('2026-12-27-reading-90', [12, 12, 6], 90)
+await checkBatch('2026-12-27-reading-extension-45', [12, 3], 45)
+
+async function checkBatch(batch, counts, expected) {
+  return withReviewedBatch(batch, fixture => checkReading(fixture, counts, expected))
+}
+
+async function checkReading({ repo, browser, base, byId }, counts, expected) {
   const stories = JSON.parse(await readFile(join(repo, 'backend-rust/src/reviewed_passages.json'), 'utf8'))
   const evidence = new Map(stories.flatMap(s => s.questions.map(q => [q.id, q.evidence])))
   const ctx = await browser.newContext({ viewport: { width: 320, height: 760 }, reducedMotion: 'reduce', hasTouch: true })
@@ -15,7 +22,7 @@ await withReviewedBatch('2026-12-27-reading-90', async ({ repo, browser, base, b
       interactive_formats: true, pair_formats: true }
     assert.equal((await post('/quiz/pack', cfg)).status(), 404)
     const exclude_ids = []
-    for (const count of [12, 12, 6]) {
+    for (const count of counts) {
       const response = await post('/quiz/pack', { ...cfg, reading_passages: true, count, exclude_ids })
       assert.equal(response.status(), 200, await response.text())
       const pack = await response.json()
@@ -50,7 +57,7 @@ await withReviewedBatch('2026-12-27-reading-90', async ({ repo, browser, base, b
       }
     }
   }
-  assert.equal(seen.size, 90)
+  assert.equal(seen.size, expected)
   const login = await post('/auth/guest', { nickname: 'Reading learner', class_level: 'B4' })
   assert.equal(login.status(), 200)
   const page = await ctx.newPage()
@@ -117,5 +124,5 @@ await withReviewedBatch('2026-12-27-reading-90', async ({ repo, browser, base, b
   assert.deepEqual(await notebook(), before)
   assert.deepEqual(errors, [])
   await ctx.close()
-  console.log('PASS 30 passages, 90 answers, retries, 320px reading, Perfect Run, revision and notebook')
-})
+  console.log('PASS', expected / 3, 'passages,', expected, 'answers, retries, 320px reading, Perfect Run, revision and notebook')
+}

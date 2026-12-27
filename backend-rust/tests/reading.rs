@@ -15,6 +15,13 @@ async fn library() -> Env {
         .await
         .unwrap();
     assert_eq!(installed.rows_affected(), 90);
+    let extension = sqlx::query(include_str!("../src/install_reviewed_authored.sql"))
+        .bind(include_str!("../src/reviewed_questions.json"))
+        .bind("2026-12-27-reading-extension-45")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    assert_eq!(extension.rows_affected(), 45);
     env
 }
 
@@ -117,17 +124,17 @@ async fn reading_is_an_explicit_online_selection_and_never_splits_a_story() {
     assert_eq!(status, 200);
     assert!(duel.get("B4").is_none());
 
-    // Leave one excluded member of nine groups. Only the tenth may appear.
+    // Exclude a member of each group except the last. Only the last may appear.
     let stories: Vec<Value> =
         serde_json::from_str(include_str!("../src/reviewed_passages.json")).unwrap();
     let grade: Vec<_> = stories
         .iter()
         .filter(|s| s["class_level"] == "B4")
         .collect();
-    assert_eq!(grade.len(), 10);
+    assert_eq!(grade.len(), 15);
     let mut filter = body;
     filter["exclude_ids"] = Value::Array(
-        grade[..9]
+        grade[..14]
             .iter()
             .map(|s| s["questions"][1]["id"].clone())
             .collect(),
@@ -135,7 +142,7 @@ async fn reading_is_an_explicit_online_selection_and_never_splits_a_story() {
     let (status, _, pack) = env.pack(filter, None).await;
     assert_eq!(status, 200);
     passages(&pack, 3);
-    assert_eq!(pack[0]["passage"]["id"], grade[9]["id"]);
+    assert_eq!(pack[0]["passage"]["id"], grade[14]["id"]);
 }
 
 #[tokio::test]
@@ -152,8 +159,8 @@ async fn reading_attempts_freeze_evidence_and_rotate_complete_groups() {
         assert!(previous.is_disjoint(&current));
         all.extend(current.iter().cloned());
         previous = current;
-        if round == 2 {
-            assert_eq!(all.len(), 10);
+        if round == 3 {
+            assert_eq!(all.len(), 15);
         }
         let attempt = headers["x-quiz-attempt-id"].to_str().unwrap();
         let payload = response(&env, &pack, attempt, true).await;

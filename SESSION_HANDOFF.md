@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-27 | Reading extension for BS4–BS6
+
+Review batch `2026-12-27-reading-extension-45` and [its evidence](docs/05-testing/READING_EXTENSION_45.json). The proposed catalogue has 45 texts with three reading questions each. On approval, recheck the current catalogue, rebuild the binary, back up the database, install this batch and verify reading rounds for each class. No production changes were made for this batch.
+
 ## 2026-12-27 | Reading comprehension
 
 Branch `feat/upgrade-4-reading` adds batch `2026-12-27-reading-90` on top of the JHS changes through #102. See [ADR 017](docs/07-project-history/decisions/ADR-017-reading-passages.md), the [review](docs/05-testing/UPGRADE_4_REVIEW.json) and [local demo](docs/06-deployment/ENVIRONMENT_SETUP.md#try-reading-comprehension). The request covers branch publication. No production data was changed.

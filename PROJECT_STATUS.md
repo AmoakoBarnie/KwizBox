@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-27 | Reading extension for BS4–BS6
+
+Prepared 15 English passages and 45 reading questions on top of 0a0110c. Each class gets five passages. The proposed catalogue holds 3,286 questions, including 135 reading items. The previous 3,231 total predates ten French additions. This batch has only been installed in a disposable database.
+
 ## 2026-12-27 | Upgrade 4 reading comprehension
 
 Based on `dd98ac5`, the branch catalogue has 3,231 questions, including 90 reading items linked to 30 new passages. See the [review](docs/05-testing/UPGRADE_4_REVIEW.json) and [local test results](docs/05-testing/TEST_RESULTS.md). The branch covers online BS4–BS6 English Free Play. Merge, production installation and live verification remain separate steps.

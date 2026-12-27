@@ -1,5 +1,14 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | Reading extension for BS4–BS6
+
+Tested the proposed 45 questions on 0a0110c. The source report is [READING_EXTENSION_45.json](READING_EXTENSION_45.json).
+
+- `python -m unittest discover -s scripts/tests` passed 75 tests.
+- Rust tests passed 277 cases. The ignored daily rotation simulation passed separately. Formatting and Clippy passed.
+- `node tests/e2e-reading.mjs` in frontend passed both batches, covering 45 passages and 135 answers, grading, retries and notebook behaviour. All 45 new questions also passed a separate 320 px browser run with enlarged text.
+- Rehearsed `install-reviewed-authored` on temporary SQLite data with 3,241 prior records. The backup matched, 45 rows were added, all prior rows were unchanged, a duplicate install was refused and integrity and foreign key checks passed.
+
 ## 2026-12-27 | Upgrade 4 reading comprehension
 
 Base `dd98ac5`. All local checks used disposable data.
