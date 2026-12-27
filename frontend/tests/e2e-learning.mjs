@@ -211,7 +211,13 @@ async function checkFormats({ base, context, page, byId, database }) {
     const pending = page.waitForResponse(r => r.url() === base + '/quiz/pack')
     await page.goto(base + '/quiz?class_level=B4&subject=' + subject + '&perfect_run=true')
     const pack = await (await pending).json()
-    const missed = pack.find(typed) || pack[0]
+    // This diagram's correct answer is the letter B. After revision
+    // shuffles the choices, a different answer has the visible B badge.
+    // Exercise that ambiguity deterministically rather than by random order.
+    const missed = subject === 'Science'
+      ? pack.find(q => q.id === -1132543)
+      : pack.find(typed) || pack[0]
+    assert.ok(missed, 'Expected the B4 revision test question in the practice pack')
     for (const [index, q] of pack.entries()) {
       inspect(q)
       await expect(page.locator('.qcount')).toHaveText((index + 1) + '/' + pack.length)
@@ -238,7 +244,9 @@ async function checkFormats({ base, context, page, byId, database }) {
       await page.locator('.revision-item button').click()
     } else {
       await expect(page.locator('.revision-item img')).toBeVisible()
-      await page.locator('.revision-option').filter({ has: page.getByText(answer(missed), { exact: true }) }).first().click()
+      // Select the actual answer-text span, not the shuffled A/B/C/D badge.
+      await page.locator('.revision-option > span:nth-child(2)')
+        .and(page.getByText(answer(missed), { exact: true })).click()
     }
     await expect(page.locator('.revision-accuracy')).toContainText('100%')
   }

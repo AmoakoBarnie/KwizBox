@@ -1354,11 +1354,13 @@
     "topic": "Communication Networks",
     "sub_topic": "Internet and Social Media",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=6"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=6",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=46"
     ],
     "ids": [
       646,
-      36182671
+      36182671,
+      -1133003
     ]
   },
   {
@@ -1403,7 +1405,8 @@
     "topic": "Introduction to Computing",
     "sub_topic": "Components of Computers and Computer Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=5"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=5",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=32"
     ],
     "ids": [
       130,
@@ -1414,7 +1417,8 @@
       23020007,
       25988479,
       36256733,
-      36293956
+      36293956,
+      -1133001
     ]
   },
   {
@@ -1448,7 +1452,8 @@
       16831792,
       35321943,
       -1132911,
-      -1132913
+      -1132913,
+      -1133002
     ]
   },
   {
@@ -10251,6 +10256,19 @@
     ],
     "ids": [
       -1132698
+    ]
+  },
+  {
+    "subject": "Computing",
+    "class_level": "B7",
+    "topic": "Communication Networks",
+    "sub_topic": "Information Security",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=47"
+    ],
+    "ids": [
+      -1133004,
+      -1133005
     ]
   }
 ]

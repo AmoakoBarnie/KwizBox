@@ -1,0 +1,82 @@
+{
+  "batch": "2026-12-27-b7-computing-five-interactive",
+  "base": "48dbb9d9c0839d9cec5367152b22763709652162",
+  "status": "Local reviewed proposal, not installed; fresh production collision and exact CI checks required before release",
+  "items": [
+    {
+      "id": -1133001,
+      "indicator": "B7.1.1.1.4",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=32",
+      "answer": [
+        "Record concert on CD-R; reuse CD-RW for notes",
+        "Record concert on DVD+R; reuse DVD+RW for notes"
+      ],
+      "reason": "CD-R and DVD+R are recordable without erasing and rewriting; CD-RW and DVD+RW are rewritable. DVD-ROM is read-only and DVD-R is not erasable.",
+      "support": [
+        "NaCCA p32 distinguishes read-only, recordable and rewritable discs",
+        "https://dev.ecma-international.org/publications-and-standards/standards/ecma-395/"
+      ],
+      "question_sha256": "09b6b7025feb219dd7f6c185f6e09ad51caaf3505a27ef5fb84f570bda029ab5"
+    },
+    {
+      "id": -1133002,
+      "indicator": "B7.2.3.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=42",
+      "answer": "20",
+      "reason": "Excel displays the underlying numeric value 0.25 as 25%. The formula multiplies 0.25 by 80, so B1 displays 20.",
+      "support": [
+        "https://support.microsoft.com/en-us/excel/format-numbers-as-percentages-in-excel",
+        "https://support.microsoft.com/en-us/excel/format-numbers"
+      ],
+      "question_sha256": "72bf4d3f5eeb5ee7c2cf9a552f9392c78c0451c71109f7cd55fc969dc623e729"
+    },
+    {
+      "id": -1133003,
+      "indicator": "B7.3.2.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=46",
+      "answer": [
+        "Put each parent’s address in Bcc",
+        "Check that the attached notice contains no recipient addresses"
+      ],
+      "reason": "Bcc sends each recipient a copy without displaying the other Bcc addresses in the message header. Check the notice itself so the addresses are not accidentally included in its contents.",
+      "support": [
+        "https://support.microsoft.com/en-us/outlook/mail/show-hide-and-view-the-bcc-blind-carbon-copy-field-in-outlook-for-windows"
+      ],
+      "question_sha256": "ea0734f66b92126299b33e34a433a7bf56c2f32dff04b9b1471a07c8c36d26ae"
+    },
+    {
+      "id": -1133004,
+      "indicator": "B7.3.3.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=47",
+      "answer": {
+        "An unapproved reader sees a private file; nothing changes": "Confidentiality",
+        "A record is wrongly edited; authorised users can still open it": "Integrity",
+        "Approved users cannot open an unchanged private file": "Availability",
+        "A private file is disclosed, wrongly edited and made inaccessible": "All three principles"
+      },
+      "reason": "Confidentiality concerns disclosure to unauthorised readers. Integrity concerns unauthorised or improper alteration. Availability concerns authorised access when needed. The last incident affects all three.",
+      "support": [
+        "https://csrc.nist.gov/glossary/term/information_security"
+      ],
+      "question_sha256": "7a00f0790e42832093e0a79201ffcae18719e615ee7490d085511180b1ea60cc"
+    },
+    {
+      "id": -1133005,
+      "indicator": "B7.3.3.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=47",
+      "answer": [
+        "Read the creator’s stated classroom-only permission",
+        "Request permission for public website use",
+        "Receive permission and check the new conditions",
+        "Post the image following the agreed conditions"
+      ],
+      "reason": "Read the existing permission, request the additional use, wait for the creator to grant it and check the new conditions, then post only as agreed. Classroom printing permission does not itself grant online posting permission.",
+      "support": [
+        "Explicit permission conditions in the stem; NaCCA p47 intellectual property rights"
+      ],
+      "question_sha256": "03f7736bfad91366e65be92f2bda9847dd046172e18ef1909a86658014ea85df"
+    }
+  ],
+  "predecessor_count": 3111,
+  "predecessor_sha256": "5df83d5f2642e025bc89086b2127d7b8534bee96d14f531dd7ed9c5a32d95aeb"
+}
