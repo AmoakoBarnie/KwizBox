@@ -10,7 +10,10 @@ class B7ComputingFive(unittest.TestCase):
         data=load(SRC/'reviewed_questions.json')
         ev=load(ROOT/'docs/05-testing/B7_COMPUTING_FIVE_INTERACTIVE.json')
         new=[q for q in data if q.get('authored_batch')==ev['batch']]
-        old=[q for q in data if q.get('authored_batch')!=ev['batch']]
+        # Later reviewed batches may be appended after this release.
+        # Keep the exact predecessor prefix proof, rather than hashing later additions.
+        old=data[:ev['predecessor_count']]
+        self.assertEqual(data[ev['predecessor_count']:ev['predecessor_count']+5],new)
         self.assertEqual(len(new),5)
         self.assertEqual(hashlib.sha256(json.dumps(old,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),ev['predecessor_sha256'])
         self.assertEqual(audit(new)['issues'],[])

@@ -243,9 +243,9 @@ mod tests {
         assert_eq!(
             counts,
             std::collections::BTreeMap::from([
-                ("multi_select", 56),
-                ("ordering", 55),
-                ("matching", 70),
+                ("multi_select", 60),
+                ("ordering", 56),
+                ("matching", 71),
                 ("diagram_label", 39)
             ])
         );

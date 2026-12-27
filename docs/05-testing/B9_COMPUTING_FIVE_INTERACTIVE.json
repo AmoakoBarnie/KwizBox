@@ -1,0 +1,77 @@
+{
+  "batch": "2026-12-27-b9-computing-five-interactive",
+  "base": "d3594cc555e238881e3b359652b0f5f7268ae610",
+  "depends_on": "2026-12-27-b8-computing-five-interactive (unpublished)",
+  "status": "Local reviewed proposal, not installed; fresh production collision and exact CI checks required before release",
+  "items": [
+    {
+      "id": -1133021,
+      "indicator": "B9.1.1.1.4",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=70",
+      "answer": [
+        "The file is stored remotely and has not been downloaded.",
+        "Download an offline copy while connected before taking the laptop offline."
+      ],
+      "reason": "An online-only file does not yet have a local copy. It needs to be downloaded while the internet is available to open it offline later. Renaming cannot supply missing contents.",
+      "support": [
+        "https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows"
+      ],
+      "question_sha256": "378131827ac286e4354c3fc665df82409a4538c1b7cd829f18827978420d1183"
+    },
+    {
+      "id": -1133022,
+      "indicator": "B9.1.1.2.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=71",
+      "answer": "the operating system can automatically load an available compatible driver",
+      "reason": "Plug-and-play can detect connected hardware and use a compatible driver automatically. It does not mean that drivers or operating-system support are unnecessary.",
+      "support": [
+        "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/types-of-windows-drivers",
+        "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-"
+      ],
+      "question_sha256": "700aa945f208dd2ee78f0170dd52d2110e1e01db4642c2dbc869c737c989c00d"
+    },
+    {
+      "id": -1133023,
+      "indicator": "B9.2.4.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=78",
+      "answer": "A recorded macro",
+      "reason": "A macro can replay recorded commands. A theme changes appearance, a chart displays data and a validation list restricts inputs; none replays the described sequence.",
+      "support": [
+        "https://support.microsoft.com/en-us/excel/automate-tasks-with-the-macro-recorder"
+      ],
+      "question_sha256": "251dc6a70e3ea3fd097769be4a4ea8178da218ef9a4d05d011c86c5a6dfaf33b"
+    },
+    {
+      "id": -1133024,
+      "indicator": "B9.4.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=82",
+      "answer": {
+        "1C": "28",
+        "2A": "42",
+        "3F": "63",
+        "4B": "75"
+      },
+      "reason": "A=10, B=11, C=12 and F=15. Multiply the first digit by 16 and add the second: 1C=28, 2A=42, 3F=63 and 4B=75.",
+      "support": [
+        "https://publib.boulder.ibm.com/epubs/pdf/hcsb3b00.pdf#page=115"
+      ],
+      "question_sha256": "35d4692866c3adf13925ce08eae5ab6b9047a66a85d01e5017aa3b3e93030235"
+    },
+    {
+      "id": -1133025,
+      "indicator": "B9.3.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=79",
+      "answer": [
+        "Buy a pencil case by submitting a shop website order and pay cash when it arrives.",
+        "Order a book using an online store checkout and pay by card."
+      ],
+      "reason": "Both website/online-store orders are e-commerce even if payment differs. An electronic payment alone does not make a purchase ordered in person an online order.",
+      "support": [
+        "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/the-2025-oecd-definition-of-e-commerce-and-guidelines-for-interpretation_3e7e5a61/2254f1de-en.pdf#page=9"
+      ],
+      "question_sha256": "1574eae88ba3a58a0aa4662469d45784ca59d9aef72c01e64cd037931e304a70"
+    }
+  ],
+  "predecessor_count": 3121,
+  "predecessor_sha256": "ce39afe48c59481f729bd898f0a28cff066b4b5209f42164ca3792bc3a59a77f"
+}

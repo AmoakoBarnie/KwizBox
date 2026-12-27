@@ -1,0 +1,76 @@
+{
+  "batch": "2026-12-27-b8-computing-five-interactive",
+  "base": "d3594cc555e238881e3b359652b0f5f7268ae610",
+  "status": "Local reviewed proposal, not installed; fresh production collision and exact CI checks required before release",
+  "items": [
+    {
+      "id": -1133011,
+      "indicator": "B8.1.1.2.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=54",
+      "answer": [
+        "C: and D: can be separate volumes on one physical disk.",
+        "Files on both partitions may be lost if that physical disk fails."
+      ],
+      "reason": "A partition is a logical section of a physical drive. One disk can contain multiple volumes, but partitioning does not add storage capacity. A physical disk failure can affect both partitions.",
+      "support": [
+        "https://learn.microsoft.com/en-us/windows/win32/fileio/disk-devices-and-partitions"
+      ],
+      "question_sha256": "4b1895ee18576100710780e3c35cb84a54c71e09eb7fd9354a9e9f360d1855e3"
+    },
+    {
+      "id": -1133012,
+      "indicator": "B8.1.2.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=55",
+      "answer": "Voice typing (speech-to-text)",
+      "reason": "Voice typing uses speech recognition to convert speech into written text. Text-to-speech, by contrast, reads existing text aloud.",
+      "support": [
+        "https://support.microsoft.com/en-us/accessibility/windows/use-voice-typing-to-talk-instead-of-type-on-your-pc"
+      ],
+      "question_sha256": "921279cfb229b485cbd8d4d62b5165f4552d3b4770c1f8322002a443713e23cc"
+    },
+    {
+      "id": -1133013,
+      "indicator": "B8.1.2.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=55",
+      "answer": [
+        "Open the page history.",
+        "Compare revisions to identify the earlier correct location.",
+        "Edit the current page and correct only the location.",
+        "Preview to confirm the new time remains, then save the edit."
+      ],
+      "reason": "Consult the history and compare the revisions to find the correct location. Edit the current page rather than restoring the whole older version, so the later valid time change remains. Preview and save.",
+      "support": [
+        "https://www.mediawiki.org/wiki/Help:History",
+        "https://www.mediawiki.org/wiki/Help:Diff/en"
+      ],
+      "question_sha256": "ca90ed165d885715ea57661a07b62cd66d01a102d1077f532419127bc4201696"
+    },
+    {
+      "id": -1133014,
+      "indicator": "B8.1.3.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=56",
+      "answer": [
+        "Set printed notes on a holder near the monitor at about the same height.",
+        "Include short pauses to stand or change position."
+      ],
+      "reason": "A well-positioned document holder reduces the need to bend or turn the neck repeatedly. Regular short pauses and changes of position help avoid remaining in one posture for long periods.",
+      "support": [
+        "https://www.osha.gov/etools/computer-workstations/components/document-holders"
+      ],
+      "question_sha256": "1bb58e773633619fafd3fe819c99636c2738b48ac5c9933f09b1c6e713f09aac"
+    },
+    {
+      "id": -1133015,
+      "indicator": "B8.3.4.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=65",
+      "answer": "Ghana AND (cocoa OR cacao)",
+      "reason": "The AND requires Ghana in every result. The bracketed OR group accepts cocoa, cacao, or both. Requiring all three words would exclude useful documents mentioning only one spelling.",
+      "support": [
+        "https://guides.library.cornell.edu/evidence-synthesis/search-strategy"
+      ],
+      "question_sha256": "9babe15e034ba017f03eaab7d40e7bb53fcb6354aa3f8ba44502170c52a3326d"
+    }
+  ],
+  "predecessor_count": 3116,
+  "predecessor_sha256": "836c34e08da471753e271812bcfca9e3f8c6132cc03d0fa16c679c25e345890e"
+}
