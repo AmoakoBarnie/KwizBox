@@ -1,0 +1,48 @@
+"""Preserve question data and the existing Daily gate while expanding B9 English."""
+import hashlib,json,sqlite3,unittest
+from itertools import permutations
+from scripts.review_question_bank import audit
+from scripts.build_reviewed_topics import ROOT,SRC,MAP,load
+from scripts.tests.test_daily_catalogue_compatibility import projections
+
+def fp(obj):
+    return hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+
+class B9EnglishFive(unittest.TestCase):
+    def test_five_keys_curriculum_and_daily_gate(self):
+        data=load(SRC/'reviewed_questions.json')
+        ev=load(ROOT/'docs/05-testing/B9_ENGLISH_FIVE_REVIEWED.json')
+        new=[q for q in data if q.get('authored_batch')==ev['batch']]
+        old=data[:ev['predecessor_count']]
+        self.assertEqual(data[ev['predecessor_count']:ev['predecessor_count']+5],new)
+        self.assertEqual(len(new),5)
+        self.assertEqual(fp(old),ev['predecessor_sha256'])
+        self.assertEqual(audit(new)['issues'],[])
+        ids={q['id'] for q in new}
+        paths={i:p for p in load(MAP) for i in p['ids']}
+        gates=load(SRC/'routes/reviewed_daily_start_dates.json')
+        old_gates=dict(list(gates.items())[:ev['prior_gate_count']])
+        self.assertEqual(fp(old_gates),ev['prior_gate_sha256'])
+        self.assertEqual(set(map(int,list(gates)[ev['prior_gate_count']:ev['prior_gate_count']+5])),ids)
+        self.assertEqual({gates[str(i)] for i in ids},{ev['provisional_daily_start']})
+        self.assertEqual(len([q for q in old if (q['class_level'],q['subject'])==('B9','English')]),12)
+        for q,e in zip(new,ev['items'],strict=True):
+            self.assertEqual(q['id'],e['id'])
+            self.assertEqual((q['class_level'],q['subject'],q['question_type']),('B9','English','mcq'))
+            self.assertEqual((paths[q['id']]['topic'],paths[q['id']]['sub_topic']),(e['canonical_topic'],e['canonical_subtopic']))
+            self.assertIn(e['source'],paths[q['id']]['sources'])
+            self.assertEqual(hashlib.sha256(json.dumps(q,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),e['question_sha256'])
+            o=[q['option_'+x] for x in 'abcd']
+            self.assertEqual([i for i,x in enumerate(o) if x==e['answer']],[q['answer_index']])
+        self.assertEqual([p for p in permutations('PQRS') if p.index('P')<p.index('Q')<p.index('R') and p[-1]=='S'],[tuple('PQRS')])
+        classic=[q for q in old if q['question_type'] in ('mcq','image_mcq')]
+        for day in (20261227,20261228):
+            self.assertEqual(projections(classic,gates,day),projections(classic+new,gates,day))
+        self.assertEqual(len([q for q in classic+new if (q['class_level'],q['subject'])==('B9','English') and gates.get(str(q['id']),0)<=ev['provisional_daily_start']]),17)
+        db=sqlite3.connect(':memory:');self.addCleanup(db.close)
+        db.executescript((SRC.parent/'migrations/0001_initial_sqlite_schema.sql').read_text())
+        sql=(SRC/'install_reviewed_authored.sql').read_text()
+        self.assertEqual(db.execute(sql,(json.dumps(data),ev['batch'])).rowcount,5)
+        self.assertEqual(db.execute(sql,(json.dumps(data),ev['batch'])).rowcount,0)
+        self.assertEqual(db.execute('SELECT count(*) FROM questions').fetchone()[0],5)
+        self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
