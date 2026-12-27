@@ -1,0 +1,146 @@
+{
+  "batch": "2026-12-27-b7-french-ten-reviewed",
+  "base": "f87b0585f22cb967ee3368b465fbcd6a4f96e01e",
+  "provisional_daily_start": 20261229,
+  "status": "Reviewed proposal; Daily start must be after actual rollout UTC date",
+  "items": [
+    {
+      "id": -1133061,
+      "indicator": "B7.1.2.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=40",
+      "canonical_topic": "Faire connaissance",
+      "canonical_subtopic": "Se présenter et présenter quelqu’un",
+      "answer": "Lieu de naissance : Tamale ; domicile : Keta",
+      "reason": "Two different personal information fields must be correctly matched; only B preserves both facts.",
+      "support": [],
+      "question_sha256": "811e661737b6fb9de97401f67c39fdd380df516c73e93d5e22d742abcc09b3d2"
+    },
+    {
+      "id": -1133062,
+      "indicator": "B7.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=44",
+      "canonical_topic": "Faire connaissance",
+      "canonical_subtopic": "Exprimer ses goûts et ses préférences",
+      "answer": "Théâtre, musique, danse",
+      "reason": "Interpret three distinct degrees of liking and order them. Unlike the B4 intersecting weekly days question or S1 direct preference, no common-set reasoning or explicit préférer cue.",
+      "support": [],
+      "question_sha256": "a78dcad32d587d48000b17397b01aa5e08b691a30cb7859214c0eade2106bcca"
+    },
+    {
+      "id": -1133063,
+      "indicator": "B7.3.2.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=64",
+      "canonical_topic": "L’alimentation et la santé",
+      "canonical_subtopic": "Parler de l’hygiène et de la santé",
+      "answer": "Afi se brosse les dents deux fois par jour, son frère une fois.",
+      "reason": "Read frequency and contrast; no medical claim. D alone reflects both described routines.",
+      "support": [],
+      "question_sha256": "83b0699d7ccfbbb9e9fceeb72a04cb6ccb858d603a24f878657d74308a2cc39d"
+    },
+    {
+      "id": -1133064,
+      "indicator": "B7.3.2.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=64",
+      "canonical_topic": "L’alimentation et la santé",
+      "canonical_subtopic": "Parler de l’hygiène et de la santé",
+      "answer": "Une serviette",
+      "reason": "A toothbrush and comb have other functions; soap is already present. Unique everyday vocabulary.",
+      "support": [],
+      "question_sha256": "fc904ea87b71eeadf48aca36d1d2c3fa935583999a854303c572fcfedcc81042"
+    },
+    {
+      "id": -1133065,
+      "indicator": "B7.4.3.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=73",
+      "canonical_topic": "La localisation, les horaires et les déplacements",
+      "canonical_subtopic": "Demander et donner l’heure",
+      "answer": "13 h 10",
+      "reason": "One p.m. plus ten minutes equals 13:10. Not the existing clock-hands or quarter-hour tasks.",
+      "support": [],
+      "question_sha256": "a5edaf6a411aeb24fd153bd6b01d99a3b323e1e8fb2983d3d9258349c15180c7"
+    },
+    {
+      "id": -1133066,
+      "indicator": "B7.5.1.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=79",
+      "canonical_topic": "Les achats",
+      "canonical_subtopic": "Compter et faire des calculs",
+      "answer": "Le ticket 81",
+      "reason": "Read written bounds and apply inclusive range; only 81 satisfies 70 ≤ n ≤ 82.",
+      "support": [
+        "https://www.larousse.fr/dictionnaires/francais/soixante-dix/73248",
+        "https://www.larousse.fr/dictionnaires/francais/quatre-vingts/65591"
+      ],
+      "question_sha256": "b019fd8b62fc2941df6d8c7646ad2f14352233ee9efc67b1918a5b8f09fd8e6f"
+    },
+    {
+      "id": -1133067,
+      "indicator": "B7.2.2.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=57",
+      "canonical_topic": "L’environnement",
+      "canonical_subtopic": "Parler de son école",
+      "answer": "Au directeur",
+      "reason": "Specific school staff responsibility rather than identifying a room. B explicitly matches task.",
+      "support": [],
+      "question_sha256": "f191749f203d60049c67cb908cc0399775f3374099c495a67f457738bebb1ec5"
+    },
+    {
+      "id": -1133068,
+      "indicator": "B7.1.6.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=51",
+      "canonical_topic": "Faire connaissance",
+      "canonical_subtopic": "Parler de sa famille et les liens familiaux",
+      "answer": "Aucun",
+      "reason": "Enfant unique means only child; distinguish cousins from siblings, not the existing cousin-identity puzzle.",
+      "support": [],
+      "question_sha256": "592bccd75a1658478286701331b43fe753c2590b599726d07a11b4bfc2a8f1e3"
+    },
+    {
+      "id": -1133069,
+      "indicator": "B7.3.1.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=60",
+      "canonical_topic": "L’alimentation et la santé",
+      "canonical_subtopic": "Comprendre et s’exprimer sur les plats",
+      "answer": "Le riz",
+      "reason": "Sequence of meal courses; distinct from prior recipe ingredient substitution or cooking procedure.",
+      "support": [],
+      "question_sha256": "2560a0544a164612b33e00ce02bdb76a28b3240af36fbff8a8c65441ab30ce13"
+    },
+    {
+      "id": -1133070,
+      "indicator": "B7.2.1.1.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=54",
+      "canonical_topic": "L’environnement",
+      "canonical_subtopic": "Parler de son lieu d’habitation",
+      "answer": "Monter d’un étage",
+      "reason": "Use the French floor terminology to infer direction, not bedroom counts or left/right order.",
+      "support": [
+        "https://www.dictionnaire-academie.fr/article/A9R2471",
+        "https://www.dictionnaire-academie.fr/article/A9E2777"
+      ],
+      "question_sha256": "32d062370d9dde03c24da4458910e2ae5b84f262319699ec86f22e31f27b5581"
+    }
+  ],
+  "predecessor_count": 3231,
+  "predecessor_sha256": "4e527d26d76d4358866c5aad3ab953717f1d45fc82e816103f7a5801103031fe",
+  "prior_gate_count": 1432,
+  "prior_gate_sha256": "1bf49c9901bb00884d32e6092ad16c8178fb4aa7be94afa2b2858e3d73bcd3de",
+  "independent_key_order": "BADCADBACB",
+  "review_scope": {
+    "current_questions": 3231,
+    "archive_questions": 7890,
+    "pending_branches": [
+      "content/shs-36-reviewed-20261226",
+      "content/shs-questions",
+      "content/nine-class-practice-20261219"
+    ],
+    "normalised_distinct_prompts": 9272,
+    "method": "Exact and word/character TF-IDF retrieval plus manual French concept and distractor review. Earlier joint-preference intersection draft rejected due overlap with B4 common-day question; replaced by ordering intensity.",
+    "rebase_check": "90 new reading questions (all Basic 4–6 English); all 3141 original predecessor records exact, no ID or normalized prompt collisions with 10 B7 French. New reading passage catalogue and all existing source rows preserved."
+  },
+  "difficulty": {
+    "Easy": 3,
+    "Medium": 7
+  },
+  "new_canonical_paths": 4
+}

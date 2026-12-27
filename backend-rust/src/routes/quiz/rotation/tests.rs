@@ -326,3 +326,40 @@ fn b7_b8_english_additions_respect_daily_gate_and_existing_rotation() {
         }
     }
 }
+
+#[test]
+fn b7_french_additions_preserve_existing_daily_rotation() {
+    let groups = pools();
+    let launch = (2026, 12, 29);
+    let added = [
+        -1133061, -1133062, -1133063, -1133064, -1133065,
+        -1133066, -1133067, -1133068, -1133069, -1133070,
+    ];
+    for subject in ["French", "Mixed"] {
+        let body = request("B7", subject, 12);
+        let current = &groups[&("B7".into(), subject.into())];
+        assert!(added.iter().all(|id| current.contains(id)));
+        let old: Vec<_> = current
+            .iter()
+            .copied()
+            .filter(|id| !added.contains(id))
+            .collect();
+        for date in [(2026, 12, 27), (2026, 12, 28)] {
+            let before = available(&old, &body, date);
+            let after = available(current, &body, date);
+            assert_eq!(before, after);
+            assert_eq!(
+                select(&before, &body, date, Some(START)),
+                select(&after, &body, date, Some(START))
+            );
+        }
+        let eligible = available(current, &body, launch);
+        assert!(added.iter().all(|id| eligible.contains(id)));
+        if subject == "French" {
+            assert_eq!(eligible.len(), 22);
+        }
+        let pack = select(&eligible, &body, launch, Some(START));
+        assert_eq!(pack.len(), 12);
+        assert!(pack.iter().all(|id| eligible.contains(id)));
+    }
+}

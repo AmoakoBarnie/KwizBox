@@ -34,7 +34,7 @@ def projections(rows, dates, day):
 
 class DailyCatalogueCompatibility(unittest.TestCase):
     def test_predecessor_payload_and_ordered_daily_projections(self):
-        rows = [q for q in load(SRC / "reviewed_questions.json") if q.get("authored_batch") not in {"2026-12-25-b6-english-reviewed", "2026-12-27-b9-english-five-reviewed", "2026-12-27-b7-b8-english-ten-reviewed"}]
+        rows = [q for q in load(SRC / "reviewed_questions.json") if q.get("authored_batch") not in {"2026-12-25-b6-english-reviewed", "2026-12-27-b9-english-five-reviewed", "2026-12-27-b7-b8-english-ten-reviewed", "2026-12-27-b7-french-ten-reviewed"}]
         dates = load(SRC / "routes/reviewed_daily_start_dates.json")
         old = [q for q in rows if q.get("authored_batch") not in NEW_BATCHES]
         new = [q for q in rows if q.get("authored_batch") in NEW_BATCHES]
@@ -58,7 +58,7 @@ class DailyCatalogueCompatibility(unittest.TestCase):
         self.assertEqual(len(after[("B7", "Science", None, "The Human Body System", None)]), 7)
 
     def test_b6_english_rollout_preserves_previous_daily(self):
-        rows = [q for q in load(SRC / "reviewed_questions.json") if q.get("authored_batch") not in {"2026-12-27-b9-english-five-reviewed", "2026-12-27-b7-b8-english-ten-reviewed"}]
+        rows = [q for q in load(SRC / "reviewed_questions.json") if q.get("authored_batch") not in {"2026-12-27-b9-english-five-reviewed", "2026-12-27-b7-b8-english-ten-reviewed", "2026-12-27-b7-french-ten-reviewed"}]
         dates = load(SRC / "routes/reviewed_daily_start_dates.json")
         old = [q for q in rows if q.get("authored_batch") != "2026-12-25-b6-english-reviewed"]
         new = [q for q in rows if q.get("authored_batch") == "2026-12-25-b6-english-reviewed"]
