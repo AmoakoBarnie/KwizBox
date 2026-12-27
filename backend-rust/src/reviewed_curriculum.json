@@ -3098,12 +3098,16 @@
     "sources": [
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=119",
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=120",
-      "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=118"
+      "https://www.nacca.gov.gh/wp-content/uploads/2023/06/ENGLISH-LANGUAGE.pdf#page=118",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=120",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=121"
     ],
     "ids": [
       -1100368,
       -1100366,
-      -1100204
+      -1100204,
+      -1133032,
+      -1133033
     ]
   },
   {
@@ -3187,10 +3191,12 @@
     "topic": "Writing",
     "sub_topic": "Text Types and Purposes",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=128"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3.pdf#page=128",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=131"
     ],
     "ids": [
-      -1100367
+      -1100367,
+      -1133035
     ]
   },
   {
@@ -10305,6 +10311,30 @@
     ],
     "ids": [
       -1133014
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B9",
+    "topic": "Reading",
+    "sub_topic": "Summarising",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=117"
+    ],
+    "ids": [
+      -1133031
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B9",
+    "topic": "Writing",
+    "sub_topic": "Production and Distribution of Writing",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=127"
+    ],
+    "ids": [
+      -1133034
     ]
   }
 ]

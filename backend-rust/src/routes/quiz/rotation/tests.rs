@@ -238,3 +238,37 @@ fn later_passes_are_reproducible_across_input_orders() {
     }
     assert!(sets.len() > ids.len().div_ceil(12));
 }
+
+#[test]
+fn b9_english_additions_respect_daily_gate_and_existing_rotation() {
+    let groups = pools();
+    let added = [-1133031, -1133032, -1133033, -1133034, -1133035];
+    let launch = (2026, 12, 29);
+    for subject in ["English", "Mixed"] {
+        let body = request("B9", subject, 12);
+        let current = &groups[&("B9".into(), subject.into())];
+        assert!(added.iter().all(|id| current.contains(id)));
+        let old: Vec<_> = current
+            .iter()
+            .copied()
+            .filter(|id| !added.contains(id))
+            .collect();
+        for date in [(2026, 12, 27), (2026, 12, 28)] {
+            let before = available(&old, &body, date);
+            let after = available(current, &body, date);
+            assert_eq!(before, after);
+            assert_eq!(
+                select(&before, &body, date, Some(START)),
+                select(&after, &body, date, Some(START))
+            );
+        }
+        let eligible = available(current, &body, launch);
+        assert!(added.iter().all(|id| eligible.contains(id)));
+        if subject == "English" {
+            assert_eq!(eligible.len(), 17);
+        }
+        let pack = select(&eligible, &body, launch, Some(START));
+        assert_eq!(pack.len(), 12);
+        assert!(pack.iter().all(|id| eligible.contains(id)));
+    }
+}

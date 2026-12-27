@@ -1,0 +1,75 @@
+{
+  "batch": "2026-12-27-b9-english-five-reviewed",
+  "base": "11f559c0345e72d2944c3907d8d06fede0eac67c",
+  "provisional_daily_start": 20261229,
+  "status": "Reviewed draft; actual Daily start must be after verified UTC release date",
+  "items": [
+    {
+      "id": -1133031,
+      "indicator": "B9.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=117",
+      "canonical_topic": "Reading",
+      "canonical_subtopic": "Summarising",
+      "answer": "After the second queue was introduced, waiting time fell but more meals went uneaten.",
+      "reason": "Both measured results are essential; A adds praise and an unsupported claim; C assumes causation; D reverses both.",
+      "support": [],
+      "question_sha256": "c114b8a84df78faa7c605846efe02874d3007850ce64a209bea82f53e5384fc2"
+    },
+    {
+      "id": -1133032,
+      "indicator": "B9.3.1.2.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=120",
+      "canonical_topic": "Grammar Usage",
+      "canonical_subtopic": "Grammar",
+      "answer": "A identifies the trained prefects; B concerns all the prefects and adds information about their training.",
+      "reason": "Defining vs non-defining meaning, not simply identifying punctuation. Correct only D.",
+      "support": [
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/relative-clauses-defining-"
+      ],
+      "question_sha256": "58109f47247b595278029efdf063d60053731414b01a2eb7e2190eb0be6db2c2"
+    },
+    {
+      "id": -1133033,
+      "indicator": "B9.3.1.4.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=121",
+      "canonical_topic": "Grammar Usage",
+      "canonical_subtopic": "Grammar",
+      "answer": "Mr Aboagye told Mina to submit her signed form to his office on 8 June.",
+      "reason": "Preserves speaker, recipient, possessives, command and fixed date; the other versions alter action, ownership or due date.",
+      "support": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech"
+      ],
+      "question_sha256": "1a14d8b7f95128f8a9a98c607bab92d0209a0db1eb73ae3049c491599ad79f1b"
+    },
+    {
+      "id": -1133034,
+      "indicator": "B9.4.1.2.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=127",
+      "canonical_topic": "Writing",
+      "canonical_subtopic": "Production and Distribution of Writing",
+      "answer": "P–Q–R–S",
+      "reason": "Sequence P before Q, Q before R, R before S; only PQRS satisfies all three constraints over 24 permutations.",
+      "support": [
+        "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/"
+      ],
+      "question_sha256": "09bb970cd57a20eaf2be430ede85073645d38c91aa77662a5c730979776569ee"
+    },
+    {
+      "id": -1133035,
+      "indicator": "B9.4.2.2.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=131",
+      "canonical_topic": "Writing",
+      "canonical_subtopic": "Text Types and Purposes",
+      "answer": "Subject: Request for library use | Could we use the library for debate practice on Thursday, from 2 p.m. to 3 p.m.?",
+      "reason": "Matches the stated purpose and full details without assuming permission or changing the date.",
+      "support": [
+        "https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html"
+      ],
+      "question_sha256": "3d4a884e42b985ee0ee4918ca1295da862460453009a9b0f4b3faa4e5a474f50"
+    }
+  ],
+  "predecessor_count": 3126,
+  "predecessor_sha256": "1ed341bbdba0716061aa056381721e4c4891596445b33e613f4506a43dcb1478",
+  "prior_gate_sha256": "d5ccf87e646b23daf1394a8e6288932ffae601edb850e11ed2c2f50fa304f1ea",
+  "prior_gate_count": 1417
+}
