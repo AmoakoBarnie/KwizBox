@@ -1,3 +1,4 @@
+import { Icon } from './Icon.jsx'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect, useRef } from 'react'
 import './Mascot.css'
@@ -20,7 +21,7 @@ import './Mascot.css'
 
 const WORDS = {
   thinking: {
-    young: ['Tap your best answer! ✨', 'Think… then tap! 🤔', 'You can do it! 💪'],
+    young: ['Tap your best answer!', 'Think… then tap!', 'You can do it!'],
     old: [
       'Pick your best answer.',
       'Take your time — you got this.',
@@ -29,7 +30,7 @@ const WORDS = {
     ],
   },
   celebrate: {
-    young: ['Yay! You got it! 🎉', 'Boom! Correct! 🌟', 'So smart! 💡', 'Nailed it! 🚀'],
+    young: ['Yay! You got it!', 'Boom! Correct!', 'So smart!', 'Nailed it!'],
     old: [
       'Correct! Well done.',
       'That’s right — nicely done.',
@@ -39,7 +40,7 @@ const WORDS = {
     ],
   },
   encourage: {
-    young: ['Almost! Next one 👍', 'Mistakes help us learn 🌱', 'So close! Try again 💡', "Don't quit — you're improving 🔥"],
+    young: ['Almost! Next one', 'Mistakes help us learn', 'So close! Try again', "Don't quit — you're improving"],
     old: [
       'Almost — try the next one.',
       'No worries, mistakes help us learn.',
@@ -61,7 +62,7 @@ function pickPhrase(state, young) {
 }
 
 const CONFETTI_COLORS = ['#00d27e', '#ffd23f', '#ff4d5e', '#00b36b', '#f0b400', '#ffffff']
-const EMOJI = { thinking: '💭', celebrate: '🎉', encourage: '🌟' }
+const moodIcons = { thinking: 'chat', celebrate: 'trophy', encourage: 'star' }
 
 export default function SHSMascot({
   state = 'thinking',
@@ -417,7 +418,7 @@ export default function SHSMascot({
             exit={{ opacity: 0, scale: 0.7 }}
             transition={{ type: 'spring', stiffness: 300, damping: 18 }}
           >
-            <span className="ms-emoji">{EMOJI[state]}</span>
+            <Icon name={moodIcons[state]} />{' '}
             {visibleText}
             <span className="ms-dot" />
           </motion.div>

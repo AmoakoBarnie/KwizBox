@@ -266,6 +266,8 @@ try {
   await run('server trophies stay separate from local badges on Summary and Profile', async () => {
     const user = makeUser()
     user.progress.rewards = { achievements: [] }
+    user.progress.xp.icon = '\u{1F4A1}'
+    user.progress.league = { icon: '\u{1F947}', name: 'Gold', weekly_points: 420 }
     const f = await fixture({ user, summary: { result: { ...result, rewards: { new_badges: [] } }, cfg } })
     try {
       await f.page.goto(`${base}/summary`)
@@ -273,6 +275,9 @@ try {
       assert.equal(await f.page.evaluate(() => localStorage.getItem('kwizbox_badges')), null)
       await f.page.goto(`${base}/profile`)
       await expect(f.page.getByText('Audit learner', { exact: true }).first()).toBeVisible()
+      await expect(f.page.locator('.section-title .kw-icon').first()).toBeVisible()
+      await expect(f.page.locator('.league-chip .kw-icon')).toBeVisible()
+      assert.doesNotMatch(await f.page.locator('body').innerText(), /\p{Emoji_Presentation}/u)
       assert.equal(await f.page.evaluate(() => localStorage.getItem('kwizbox_badges')), null)
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
@@ -285,10 +290,11 @@ try {
       await expect.poll(() => f.page.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_badges') || '[]')))
         .toEqual(expect.arrayContaining(['first_quiz', 'subject_math', 'score_500', 'score_1000']))
       await f.page.getByRole('button', { name: 'Share Result', exact: false }).click()
-      await expect(f.page.locator('.share-stat').filter({ hasText: 'Best Streak' }).locator('.share-stat-num')).toHaveText('12🔥')
+      await expect(f.page.locator('.share-stat').filter({ hasText: 'Best Streak' }).locator('.share-stat-num')).toHaveText('12')
       await f.page.getByRole('button', { name: 'Copy Text', exact: false }).click()
       const shared = await f.page.evaluate(() => window.__copiedResult)
-      assert.match(shared, /BEST STREAK: 12🔥/)
+      assert.match(shared, /BEST STREAK: 12/)
+      assert.doesNotMatch(shared, /[\p{Emoji_Presentation}\uFE0F]/u)
       assert.match(shared, /Play now: https:\/\/kwizbox-gh\.fly\.dev\//)
       const downloadPromise = f.page.waitForEvent('download')
       await f.page.getByRole('button', { name: 'Save PNG', exact: false }).click()

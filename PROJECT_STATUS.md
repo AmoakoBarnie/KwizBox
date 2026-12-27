@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-27 | Interface icons
+
+The frontend branch replaces app-provided emoji with local SVG artwork and plain text. Review is pending. This change has no backend, question catalogue or deployment changes.
+
 ## 2026-12-27 | Interactive Free Play
 
 Upgrade 1 went live in v53 with 2,886 active reviewed rows. Upgrade 2 adds 90 reviewed items on a feature branch, for 2,976 in the Git catalogue. The [review record](docs/05-testing/UPGRADE_2_REVIEW.json) covers all nine class and subject combinations. A merge, paired deployment and approved production installation remain separate steps.

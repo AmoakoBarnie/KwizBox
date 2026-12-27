@@ -1,3 +1,4 @@
+import { Icon } from './Icon.jsx'
 import { useEffect, useRef, useState } from 'react'
 
 const GHANA = ['#006B3F', '#FCD116', '#CE1126', '#04a05f', '#ffffff', '#ffd23f', '#00b36b']
@@ -114,7 +115,7 @@ export default function Confetti({ perfect = false }) {
           }}
         >
           {p.shape === 'star' && (
-            <span style={{ color: p.color, fontSize: p.size * 1.4, lineHeight: 1, position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>★</span>
+            <span style={{ color: p.color, fontSize: p.size * 1.4, lineHeight: 1, position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="star" /></span>
           )}
         </div>
       ))}

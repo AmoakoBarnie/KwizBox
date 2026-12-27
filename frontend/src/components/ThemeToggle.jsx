@@ -1,7 +1,8 @@
+import { Icon } from './Icon.jsx'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-/** Theme toggle: dark ↔ light. Persists to localStorage. */
+/** Theme toggle: dark and light. Persists to localStorage. */
 export default function ThemeToggle() {
   const [mode, setMode] = useState(() => {
     try { return localStorage.getItem('stem_mode') || 'dark' } catch { return 'dark' }
@@ -27,7 +28,7 @@ export default function ThemeToggle() {
         animate={{ rotate: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 300, damping: 12 }}
       >
-        {mode === 'dark' ? '🌙' : '☀️'}
+        <Icon name={mode === 'dark' ? 'moon' : 'sun'} />
       </motion.span>
     </button>
   )

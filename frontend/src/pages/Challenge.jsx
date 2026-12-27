@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon.jsx'
 import DuelChat from '../components/DuelChat.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
 import { useEffect, useState, useSyncExternalStore } from 'react'
@@ -27,7 +28,7 @@ function CodeDisplay({ code }) {
           setTimeout(() => setCopied(false), 2000)
         }}
       >
-        {copied ? '✓ Copied!' : '📋 Copy code'}
+        <Icon name={copied ? 'check' : 'copy'} /> {copied ? 'Copied!' : 'Copy code'}
       </button>
     </div>
   )
@@ -39,7 +40,7 @@ function DuelLobby({ duel, others }) {
     <div className={`duel-lobby ${duel.status}`}>
       <span className={`duel-dot ${duel.status}`} aria-hidden="true" />
       <div className="duel-lobby-text">
-        <strong>{live ? '🟢 Live duel room' : duel.status === 'connecting' ? 'Connecting to duel room…' : 'Duel room offline'}</strong>
+        <strong>{live ? <><Icon name="online" /> Live duel room</> : duel.status === 'connecting' ? 'Connecting to duel room…' : 'Duel room offline'}</strong>
         <p className="hint" style={{ margin: '2px 0 0' }}>
           {!live
             ? 'Retrying automatically — your quiz still works either way.'
@@ -298,7 +299,7 @@ function Duel() {
             {shellStatus === 'waiting' && <p className="hint" role="status">{offlineShellMessages.waiting}</p>}
             <button className="btn primary" onClick={createChallenge} disabled={!canCreate}
               whileTap={{ scale: 0.97 }}>
-              {loading ? 'Creating...' : '🎯 Create challenge'}
+              {loading ? 'Creating...' : <><Icon name="target" /> Create challenge</>}
             </button>
             {isGuest && (
               <p className="hint">
@@ -334,7 +335,7 @@ function Duel() {
             </div>
             <button className="btn primary" onClick={joinChallenge} disabled={loading || !/^[A-Z0-9]{6}$/.test(code)}
               whileTap={{ scale: 0.97 }}>
-              {loading ? 'Joining...' : '🎮 Join challenge'}
+              {loading ? 'Joining...' : <><Icon name="controller" /> Join challenge</>}
             </button>
             <p className="hint">Already played? Enter the code to check the leaderboard.</p>
           </motion.div>
@@ -343,7 +344,7 @@ function Duel() {
         {/* ERROR */}
         {error && (
           <motion.p className="err" variants={fadeUp} custom={2} initial="hidden" animate="show">
-            ❌ {error}
+            <Icon name="wrong" /> {error}
           </motion.p>
         )}
 
@@ -354,15 +355,15 @@ function Duel() {
             <CodeDisplay code={myChallenge.code} />
             <DuelLobby duel={duel} others={others} />
             <div className="challenge-meta">
-              <span>🏫 Class {classLabel(myChallenge.class_level)}</span>
-              <span>📚 {myChallenge.subject}</span>
-              <span>📝 12 questions</span>
-              <span>⏰ 24 hours</span>
+              <span><Icon name="school" /> Class {classLabel(myChallenge.class_level)}</span>
+              <span><Icon name="books" /> {myChallenge.subject}</span>
+              <span><Icon name="notes" /> 12 questions</span>
+              <span><Icon name="time" /> 24 hours</span>
             </div>
             <div className="row" style={{ marginTop: 16 }}>
               <button className="btn primary" onClick={loadQuestions} disabled={loading}
                 whileTap={{ scale: 0.97 }}>
-                {questions.length > 0 ? `📖 Load my ${questions.length} questions` : '📖 Load my questions'}
+                <Icon name="books" /> {questions.length > 0 ? `Load my ${questions.length} questions` : 'Load my questions'}
               </button>
               <button className="btn" disabled={loading} onClick={() => switchMode('create')}
                 whileTap={{ scale: 0.97 }}>
@@ -382,7 +383,7 @@ function Duel() {
             <DuelLobby duel={duel} others={others} />
             <div className="row">
               <button className="btn primary" onClick={startQuiz} whileTap={{ scale: 0.97 }}>
-                ▶ Start my quiz
+                <Icon name="play" /> Start my quiz
               </button>
               <button className="btn" disabled={loading} onClick={() => switchMode('create')} whileTap={{ scale: 0.97 }}>
                 New challenge

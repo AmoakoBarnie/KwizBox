@@ -121,7 +121,7 @@ export async function buildShareCardPng({ result, cfg, user }) {
   ctx.fillText('KwizBox', left, 205)
   ctx.fillStyle = 'rgba(255, 255, 255, 0.62)'
   ctx.font = '600 26px "Segoe UI", system-ui, sans-serif'
-  ctx.fillText('STEM QUIZ RESULT · 🇬🇭', left, 246)
+  ctx.fillText('QUIZ RESULT · GHANA', left, 246)
 
   // ---- Player ----
   ctx.fillStyle = '#ffffff'
@@ -180,7 +180,7 @@ export async function buildShareCardPng({ result, cfg, user }) {
   // ---- Stat tiles ----
   const stats = [
     { value: `${correct}/${total}`, label: 'CORRECT' },
-    { value: `${bestStreak}🔥`, label: 'BEST STREAK' },
+    { value: bestStreak, label: 'BEST STREAK' },
     { value: result?.challenge?.code || (cfg?.daily ? 'DAILY' : 'QUIZ'), label: 'MODE' },
   ]
   const tileW = (right - left - 32) / 3
