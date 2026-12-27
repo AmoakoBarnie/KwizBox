@@ -2,5 +2,5 @@
   <rect width="64" height="64" rx="14" fill="#CE1126"/>
   <rect y="21" width="64" height="22" fill="#FFD23F"/>
   <rect y="43" width="64" height="21" fill="#00B36B"/>
-  <text x="32" y="42" font-size="28" font-weight="900" text-anchor="middle" fill="#000000" font-family="Arial, sans-serif">★</text>
+  <path fill="#000" d="M32 21l2.7 8.3h8.8l-7.1 5.1 2.7 8.3-7.1-5.1-7.1 5.1 2.7-8.3-7.1-5.1h8.8z"/>
 </svg>

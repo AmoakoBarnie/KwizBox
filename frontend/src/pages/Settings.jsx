@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon.jsx'
 import { classLabel } from '../classLevels.js'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -10,6 +11,12 @@ import Mascot from '../components/Mascot.jsx'
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.05 * i, duration: 0.4, ease: 'easeOut' } }),
+}
+
+// Keep the raw account download intact. The preview omits legacy display glyphs.
+function exportPreview(key, value) {
+  return key === 'icon' && typeof value === 'string' && /\p{Extended_Pictographic}/u.test(value)
+    ? undefined : value
 }
 
 function Toast({ msg, type = 'info', onDone }) {
@@ -258,7 +265,7 @@ export default function Settings() {
               </div>
               {exportData && (
                 <div className="settings-export-preview">
-                  <pre>{JSON.stringify(exportData, null, 2)}</pre>
+                  <pre>{JSON.stringify(exportData, exportPreview, 2)}</pre>
                 </div>
               )}
             </div>
@@ -301,13 +308,13 @@ export default function Settings() {
               </div>
               <div className="settings-policy-list">
                 <button className="settings-policy-btn" onClick={() => nav('/privacy-policy')}>
-                  <span>🔐</span> Privacy Policy <span className="settings-policy-arrow">→</span>
+                  <span><Icon name="lock" /></span> Privacy Policy <span className="settings-policy-arrow">→</span>
                 </button>
                 <button className="settings-policy-btn" onClick={() => nav('/terms-and-conditions')}>
-                  <span>📋</span> Terms &amp; Conditions <span className="settings-policy-arrow">→</span>
+                  <span><Icon name="copy" /></span> Terms &amp; Conditions <span className="settings-policy-arrow">→</span>
                 </button>
                 <button className="settings-policy-btn" onClick={() => nav('/cookie-policy')}>
-                  <span>🍪</span> Cookie Policy <span className="settings-policy-arrow">→</span>
+                  <span><Icon name="cookie" /></span> Cookie Policy <span className="settings-policy-arrow">→</span>
                 </button>
               </div>
             </div>

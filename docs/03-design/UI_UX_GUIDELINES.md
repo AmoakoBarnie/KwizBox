@@ -4,6 +4,10 @@
 > the live implementation (`frontend/src/styles.css`, components) so new work
 > stays consistent.
 
+## Interface icons
+
+Use the local SVG artwork in `frontend/src/components/Icon.jsx` for interface symbols. Keep text labels on actions and supply an accessible name when an icon conveys meaning alone. Use level numbers and league names to choose artwork. The API still supplies legacy icon fields for existing clients. Preserve learner-entered text and keep exported results readable in plain text.
+
 ## Identity
 
 - **Audience:** Ghanaian learners ~9–18 on low-end Android, often 3G.

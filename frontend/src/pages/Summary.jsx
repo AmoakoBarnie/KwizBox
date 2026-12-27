@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon.jsx'
 import { PairReview } from '../components/PairAnswer.jsx'
 import { answerText, isInteractive, isPair } from '../interactiveAnswers.js'
 import DuelChat from '../components/DuelChat.jsx'
@@ -56,7 +57,7 @@ function ExplanationSteps({ explanation }) {
 
   if (steps.length === 0) return null
   if (steps.length === 1) {
-    return <p className="rq-explain">💡 {steps[0]}</p>
+    return <p className="rq-explain"><Icon name="bulb" /> {steps[0]}</p>
   }
 
   return (
@@ -71,7 +72,7 @@ function ExplanationSteps({ explanation }) {
           </li>
         ))}
       </ol>
-      {!expanded && <p className="rq-explain rq-first">💡 {steps[0]}</p>}
+      {!expanded && <p className="rq-explain rq-first"><Icon name="bulb" /> {steps[0]}</p>}
     </div>
   )
 }
@@ -90,7 +91,7 @@ function renderReviewItem({ f, n }) {
       <p className="rq">
         <span className="rq-num">{n + 1}</span>
         <span className={`rq-tag ${f.is_correct ? 'ok' : 'no'}`}>
-          {f.is_correct ? '✅ Right' : '❌ Wrong'}
+          {f.is_correct ? <><Icon name="correct" /> Right</> : <><Icon name="wrong" /> Wrong</>}
         </span>
         {f.points != null && <span className="rq-points">+{f.points} pts</span>}
       </p>
@@ -147,7 +148,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
     try {
       const { blob, filename } = await makePng()
       downloadBlob(blob, filename)
-      onToast?.('Image saved — share it anywhere! 📷')
+      onToast?.('Image saved — share it anywhere!')
     } catch (e) {
       setPngErr(e.message || 'Could not create the image')
     } finally { setPngBusy(false) }
@@ -158,7 +159,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
     try {
       const { blob, filename } = await makePng()
       const how = await sharePngBlob(blob, filename, buildShareText(result, cfg, user))
-      onToast?.(how === 'shared' ? 'Shared! 📤' : 'Image saved — share it anywhere! 📷')
+      onToast?.(how === 'shared' ? 'Shared!' : 'Image saved — share it anywhere!')
     } catch (e) {
       if (e?.name !== 'AbortError') setPngErr(e.message || 'Could not create the image')
     } finally { setPngBusy(false) }
@@ -179,12 +180,12 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
         <div className="share-card">
           {/* Header */}
           <div className="share-card-header">
-            <div className="share-card-globe">🌍</div>
+            <div className="share-card-globe"><Icon name="globe" /></div>
             <div className="share-card-title">
               <div className="share-card-brand">KwizBox</div>
               <div className="share-card-sub">Quiz Result</div>
             </div>
-            <button className="share-card-close" onClick={onClose}>✕</button>
+            <button className="share-card-close" aria-label="Close share card" onClick={onClose}><Icon name="close" /></button>
           </div>
 
           {/* Player */}
@@ -219,7 +220,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
               <div className="share-stat-label">Accuracy</div>
             </div>
             <div className="share-stat">
-              <div className="share-stat-num">{bestStreak}🔥</div>
+              <div className="share-stat-num">{bestStreak}<Icon name="flame" /></div>
               <div className="share-stat-label">Best Streak</div>
             </div>
           </div>
@@ -248,7 +249,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
               disabled={pngBusy}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}
             >
-              <span className="share-action-icon">🖼️</span>
+              <span className="share-action-icon"><Icon name="picture" /></span>
               {pngBusy ? 'Preparing image…' : 'Share Image'}
             </motion.button>
             <motion.button
@@ -257,7 +258,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
               disabled={pngBusy}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}
             >
-              <span className="share-action-icon">⬇️</span>
+              <span className="share-action-icon"><Icon name="download" /></span>
               Save PNG
             </motion.button>
             <motion.button
@@ -265,7 +266,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
               onClick={onCopy}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}
             >
-              <span className="share-action-icon">📋</span>
+              <span className="share-action-icon"><Icon name="copy" /></span>
               Copy Text
             </motion.button>
             <motion.button
@@ -273,7 +274,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
               onClick={onShare}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}
             >
-              <span className="share-action-icon">📤</span>
+              <span className="share-action-icon"><Icon name="share" /></span>
               Share Text
             </motion.button>
             <motion.button
@@ -284,12 +285,12 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
               Close
             </motion.button>
           </div>
-          {pngErr && <p className="share-png-err" role="alert">⚠️ {pngErr}</p>}
+          {pngErr && <p className="share-png-err" role="alert"><Icon name="alert" /> {pngErr}</p>}
 
           {/* Footer */}
           <div className="share-card-footer">
-            <span>🇬🇭 KwizBox</span>
-            <span>Built with ❤️ for Ghana schools</span>
+            <span><Icon name="ghana" /> KwizBox</span>
+            <span>Made for Ghanaian schools</span>
           </div>
         </div>
       </motion.div>
@@ -334,7 +335,7 @@ function renderSummary({
   const perfectScore = perfectRunGoal ? perfectRunSuccess : pct === 100 && total >= 5
   const celebrate = pct >= 50
   const highScore = pct >= 80
-  let headline = perfectScore ? 'PERFECT SCORE! 🎯' : highScore ? 'Brilliant!' : pct >= 50 ? 'Good effort!' : 'Keep practising!'
+  let headline = perfectScore ? 'PERFECT SCORE!' : highScore ? 'Brilliant!' : pct >= 50 ? 'Good effort!' : 'Keep practising!'
   if (perfectRunSuccess) headline = 'Perfect Run complete!'
   if (shortPractice) headline = correct === total ? 'Perfect practice score!' : 'Practice complete!'
   const isSHS = typeof cfg?.class_level === 'string' && ['S1', 'S2', 'S3'].includes(cfg?.class_level)
@@ -360,7 +361,7 @@ function renderSummary({
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: perfectScore ? 300 : 220, damping: 12, delay: 0.05 }}
         >
-          {perfectScore ? '🏆' : highScore ? '🏆' : pct >= 50 ? '🎉' : '💪'}
+          <Icon name={perfectScore || highScore ? 'trophy' : pct >= 50 ? 'star' : 'plant'} />
         </motion.div>
 
         <motion.h2
@@ -388,7 +389,7 @@ function renderSummary({
 
       {offline && (
         <p className="offline-practice-banner summary-offline-banner" role="status">
-          📴 Offline practice result · saved on this device only. XP, badges and leaderboards were not updated.
+          <Icon name="offline" /> Offline practice result · saved on this device only. XP, badges and leaderboards were not updated.
           {result.offline_config?.subject && (
             <> Pack: {classLabel(result.offline_config?.class_level)} · {result.offline_config.subject}
               {result.offline_config.topic ? ` · ${result.offline_config.topic}` : ''}.</>
@@ -399,7 +400,7 @@ function renderSummary({
       {perfectRunGoal && (
         <div className={`perfect-run-result${perfectRunSuccess ? ' success' : ''}`} role="status">
           {perfectRunSuccess ? (
-            <p>💎 <strong>{correct}/{total} correct!</strong> You got every question right. Brilliant work!</p>
+            <p><Icon name="gem" /> <strong>{correct}/{total} correct!</strong> You got every question right. Brilliant work!</p>
           ) : shortPractice ? (
             <p>
               <strong>{correct}/{total} correct in practice.</strong> A Perfect Run needs all {PERFECT_RUN_TARGET} questions.
@@ -449,7 +450,7 @@ function renderSummary({
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ delay: 0.35, type: 'spring', stiffness: 300, damping: 14 }}
               >
-                ☀️ Daily Challenge
+                <Icon name="sun" /> Daily Challenge
               </motion.span>
             )}
             {result?.daily_streak > 0 && (
@@ -459,7 +460,7 @@ function renderSummary({
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ delay: 0.42, type: 'spring', stiffness: 300, damping: 14 }}
               >
-                🔥 {result.daily_streak}-day streak
+                <Icon name="flame" /> {result.daily_streak}-day streak
               </motion.span>
             )}
             {result?.challenge?.code && (
@@ -469,7 +470,7 @@ function renderSummary({
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ delay: 0.4, type: 'spring', stiffness: 300, damping: 14 }}
               >
-                ⚔️ Challenge {result.challenge.code}
+                <Icon name="duel" /> Challenge {result.challenge.code}
               </motion.span>
             )}
             {result?.unofficial && (
@@ -479,14 +480,14 @@ function renderSummary({
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.45 }}
               >
-                ⚠️ Unofficial result — {result.unofficial_reason || 'not saved to the challenge leaderboard'}. <button className="linklike" onClick={() => nav('/challenge')}>Challenge hub</button>
+                <Icon name="alert" /> Unofficial result — {result.unofficial_reason || 'not saved to the challenge leaderboard'}. <button className="linklike" onClick={() => nav('/challenge')}>Challenge hub</button>
               </motion.span>
             )}
           </motion.p>
 
           {totalCoinsEarned > 0 && (
             <p className="reward-coins" role="status">
-              🪙 +{coinsLabel(totalCoinsEarned)} earned
+              <Icon name="coin" /> +{coinsLabel(totalCoinsEarned)} earned
               {coinsEarned > 0 && missionEarned > 0
                 ? ` (${coinsLabel(coinsEarned)} + mission ${coinsLabel(missionEarned)})`
                 : ''}
@@ -495,7 +496,7 @@ function renderSummary({
           )}
           {missionEarned > 0 && (
             <p className="reward-mission" role="status">
-              🎯 Mission complete! +{coinsLabel(missionEarned)}
+              <Icon name="target" /> Mission complete! +{coinsLabel(missionEarned)}
             </p>
           )}
 
@@ -506,7 +507,7 @@ function renderSummary({
           <div className="summary-stat-cards">
             <motion.div className="stat-card"
               variants={statFade} custom={0} initial="hidden" animate="show" transition={{ delay: 0.38 }}>
-              <div className="stat-card-icon">🎯</div>
+              <div className="stat-card-icon"><Icon name="target" /></div>
               <div className="stat-card-body">
                 <b className="stat-card-value">{correct}/{total}</b>
                 <span className="stat-card-label">Correct</span>
@@ -514,7 +515,7 @@ function renderSummary({
             </motion.div>
             <motion.div className="stat-card"
               variants={statFade} custom={1} initial="hidden" animate="show" transition={{ delay: 0.44 }}>
-              <div className="stat-card-icon">🔥</div>
+              <div className="stat-card-icon"><Icon name="flame" /></div>
               <div className="stat-card-body">
                 <b className="stat-card-value">{bestStreak}</b>
                 <span className="stat-card-label">Best streak</span>
@@ -522,7 +523,7 @@ function renderSummary({
             </motion.div>
             <motion.div className="stat-card"
               variants={statFade} custom={2} initial="hidden" animate="show" transition={{ delay: 0.50 }}>
-              <div className="stat-card-icon">📊</div>
+              <div className="stat-card-icon"><Icon name="chart" /></div>
               <div className="stat-card-body">
                 <b className="stat-card-value" style={{ fontWeight: 800 }}>{pct}%</b>
                 <span className="stat-card-label">Accuracy</span>
@@ -550,7 +551,7 @@ function renderSummary({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45, type: 'spring', stiffness: 250, damping: 14 }}
             >
-              <span className="action-icon" aria-hidden="true">🔁</span>{' '}
+              <span className="action-icon" aria-hidden="true"><Icon name="refresh" /></span>{' '}
               {replayParams ? 'Try Perfect Run Again' : offline ? 'Practice again' : 'Play Again'}
             </motion.button>
             {replayParams && (
@@ -572,7 +573,7 @@ function renderSummary({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.55, type: 'spring', stiffness: 250, damping: 14 }}
               >
-                <span className="action-icon" aria-hidden="true">🏅</span>
+                <span className="action-icon" aria-hidden="true"><Icon name="gold" /></span>
                 {duelCode ? 'Duel room' : 'Leaderboard'}
               </motion.button>
             )}
@@ -588,21 +589,21 @@ function renderSummary({
                   onCopy={() => {
                     const text = buildShareText(result, cfg, user)
                     navigator.clipboard.writeText(text)
-                      .then(() => flash("Copied to clipboard! 📋"))
+                      .then(() => flash("Copied to clipboard!"))
                       .catch(() => flash("Copy failed"))
                   }}
                   onShare={() => {
                     const text = buildShareText(result, cfg, user)
                     if (navigator.share) {
                       navigator.share({ title: "KwizBox Result", text })
-                        .then(() => flash("Shared! 📤"))
+                        .then(() => flash("Shared!"))
                         .catch(() => {
                           navigator.clipboard.writeText(text)
-                            .then(() => flash("Copied to clipboard! 📋"))
+                            .then(() => flash("Copied to clipboard!"))
                         })
                     } else {
                       navigator.clipboard.writeText(text)
-                        .then(() => flash("Copied to clipboard! 📋"))
+                        .then(() => flash("Copied to clipboard!"))
                     }
                   }}
                 />
@@ -616,7 +617,7 @@ function renderSummary({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.62, type: "spring", stiffness: 250, damping: 14 }}
             >
-              <span className="action-icon">📤</span>
+              <span className="action-icon"><Icon name="share" /></span>
               Share Result
             </motion.button>
             <AnimatePresence>
@@ -647,7 +648,7 @@ function renderSummary({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
             >
-              <p className="gn-title">🎮 Nice game! Create a free account for your next quiz.</p>
+              <p className="gn-title"><Icon name="controller" /> Nice game! Create a free account for your next quiz.</p>
               <p className="gn-sub">Save future progress and join the leaderboard. Scores from this guest session will not transfer.</p>
               <div className="row">
                 <button className="btn primary" onClick={() => nav('/', { state: { openTab: 'signup' } })}>

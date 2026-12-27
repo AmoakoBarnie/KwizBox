@@ -1,3 +1,4 @@
+import { Icon } from './Icon.jsx'
 import { diagramAlt } from '../diagramAlt.js'
 import { useMemo, useState } from 'react'
 import { mediaUrl } from '../api.js'
@@ -63,7 +64,7 @@ export default function MistakeRevision({ items }) {
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <span>🔁 Revise mistakes</span>
+        <span><Icon name="refresh" /> Revise mistakes</span>
         <span>{completed === items.length ? `${correct}/${completed} correct` : `${items.length - completed} left`}</span>
       </button>
       <p className="hint">Practice only — your quiz score stays the same.</p>

@@ -688,3 +688,40 @@ html[data-mode=light][data-shop-theme] .hero-letter{background-image:linear-grad
 .shop-row-sub{font-size:12.5px;color:var(--muted)}
 .shop-btn{flex:0 0 auto;width:auto}
 .shop-msg{color:var(--gold);font-weight:700;font-size:14px;text-align:center;margin:8px 0 0}
+
+/* Keep SVG controls legible and the profile gear within its own header. */
+.sound-toggle, .landing .admin-shield, .profile .settings-gear { color: var(--ink); }
+.profile-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.profile .profile-header { padding-right: 42px; }
+.profile-identity { min-width: 0; }
+.profile-name { margin: 0 0 8px; }
+.profile-meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  padding: 4px 9px;
+  border-radius: 14px;
+  background: var(--glass);
+}
+.profile .stat-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.profile .stat-card-value { display: block; }
+.profile .stat-card-label { font-size: 13px; }
+.summary-actions .action-icon > .kw-icon { margin-inline-end: 4px; }
+.share-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 400px) {
+  .profile .profile-header { flex-direction: column; align-items: center; padding-right: 0; }
+  .profile .profile-identity { text-align: center; }
+  .profile .profile-meta-row { justify-content: center; }
+}

@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -5,12 +6,17 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { api } from '../api.js'
 
 const SCOPES = [
-  { key: 'global', label: '🌍 Global' },
-  { key: 'class', label: '🎓 By class' },
-  { key: 'schools', label: '🏫 Schools' },
-  { key: 'weekly', label: '📅 This week' },
-  { key: 'monthly', label: '🗓️ This month' },
+  { key: 'global', icon: 'globe', label: 'Global' },
+  { key: 'class', icon: 'cap', label: 'By class' },
+  { key: 'schools', icon: 'school', label: 'Schools' },
+  { key: 'weekly', icon: 'calendar', label: 'This week' },
+  { key: 'monthly', icon: 'month', label: 'This month' },
 ]
+
+function Rank({ rank }) {
+  const medal = ['gold', 'silver', 'bronze'][rank - 1]
+  return medal ? <Icon name={medal} label={`Rank ${rank}`} /> : rank
+}
 
 const rowVar = {
   hidden: { opacity: 0, x: -16 },
@@ -50,7 +56,7 @@ export default function Leaderboard() {
       <h2>Leaderboard</h2>
       <div className="tabs tabs-5">
         {SCOPES.map((s) => (
-          <button key={s.key} className={scope === s.key ? 'tab active' : 'tab'} onClick={() => setScope(s.key)}>{s.label}</button>
+          <button key={s.key} className={scope === s.key ? 'tab active' : 'tab'} onClick={() => setScope(s.key)}><Icon name={s.icon} /> {s.label}</button>
         ))}
       </div>
       {scope === 'class' && (
@@ -70,7 +76,7 @@ export default function Leaderboard() {
                 custom={i} variants={rowVar} initial="hidden" animate="show" exit={{ opacity: 0 }}>
                 <motion.span className="rank"
                   initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.04 * i + 0.1, type: 'spring', stiffness: 300, damping: 14 }}>
-                  {r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}
+                  <Rank rank={r.rank} />
                 </motion.span>
                 <span className="name">
                   {r.school_name}
@@ -90,7 +96,7 @@ export default function Leaderboard() {
                 custom={i} variants={rowVar} initial="hidden" animate="show" exit={{ opacity: 0 }}>
                 <motion.span className="rank"
                   initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.04 * i + 0.1, type: 'spring', stiffness: 300, damping: 14 }}>
-                  {r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}
+                  <Rank rank={r.rank} />
                 </motion.span>
                 <span className="name">{r.nickname}{r.class_level ? ` · ${classLabel(r.class_level)}` : ''}</span>
                 <span className="pts">{r.lifetime_score} pts</span>
@@ -107,7 +113,7 @@ export default function Leaderboard() {
         {scope === 'class' && 'All-time points within the selected class.'}
         {scope === 'schools' && 'School totals this month — every signed-in player adds their monthly points to their school code.'}
       </p>
-      <motion.button className="btn primary" onClick={() => nav('/play')} whileTap={{ scale: 0.96 }}>Play to climb! 🚀</motion.button>
+      <motion.button className="btn primary" onClick={() => nav('/play')} whileTap={{ scale: 0.96 }}>Play to climb! <Icon name="play" /></motion.button>
     </div>
   )
 }

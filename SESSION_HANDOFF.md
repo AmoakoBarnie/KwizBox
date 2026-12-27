@@ -2,7 +2,11 @@
 
 ## 2026-12-27 | Upgrade 3
 
-Branch `feat/upgrade-3-visual-matching` follows v56. Review the [90 records](docs/05-testing/UPGRADE_3_REVIEW.json) and CI before merging. The [demo](docs/06-deployment/ENVIRONMENT_SETUP.md#try-matching-and-diagrams) uses batch `2026-12-27-visual-90`. No production changes were requested for this step. A future approved rollout needs the paired build, backup, explicit batch install and post-install checks.
+Branch `feat/upgrade-3-visual-matching` now includes v57. Review the [90 records](docs/05-testing/UPGRADE_3_REVIEW.json) and CI before merging. The [demo](docs/06-deployment/ENVIRONMENT_SETUP.md#try-matching-and-diagrams) uses batch `2026-12-27-visual-90`. The approved rollout needs the paired build, backup, explicit batch install and post-install checks.
+
+## 2026-12-27 | Interface icons (v57)
+
+PR #96 shipped as v57. The SVG controls and existing question inventory passed live checks on the same machine and volume.
 
 ## 2026-12-27 | Upgrade 2
 

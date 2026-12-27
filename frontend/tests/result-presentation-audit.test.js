@@ -9,7 +9,7 @@ test('normal, challenge and offline results share the answer-streak contract', (
   for (const [result, expected] of [[normal, 12], [challenge, 8], [offline, 5]]) {
     assert.equal(bestAnswerStreak(result), expected)
     const shared = buildShareText(result, { class_level: 'B4', subject: 'Mathematics' }, { nickname: 'Learner' })
-    assert.match(shared, new RegExp(`BEST STREAK: ${expected}🔥`))
+    assert.match(shared, new RegExp(`BEST STREAK: ${expected}`))
     assert.match(shared, /Play now: https:\/\/kwizbox-gh\.fly\.dev\//)
     assert.equal(shared.includes('ghana-stem-trivia.app'), false)
   }

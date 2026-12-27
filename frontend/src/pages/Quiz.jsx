@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon.jsx'
 import { diagramAlt } from '../diagramAlt.js'
 import InteractiveAnswer from '../components/InteractiveAnswer.jsx'
 import { isInteractive, isPair, validPairColumns, validSelection } from '../interactiveAnswers.js'
@@ -555,20 +556,20 @@ export default function Quiz() {
         </div>
         <span className="qcount">{idx + 1}/{pack.length}</span>
         <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? 'Time spent on this question' : 'Answer fast for a speed bonus!'}>
-          ⏱ {elapsed}s{!challenge && elapsed <= 12 ? ' ⚡' : ''}
+          <Icon name="time" /> {elapsed}s{!challenge && elapsed <= 12 && <Icon name="bolt" label="Speed bonus" />}
         </span>
       </div>
 
       {offline && (
         <div className="offline-practice-banner" role="status">
-          📴 Offline practice · answers are checked on this device. Nothing is sent to your account.
+          <Icon name="offline" /> Offline practice · answers are checked on this device. Nothing is sent to your account.
         </div>
       )}
 
       {perfectRun && (
         <section className="perfect-run-banner" aria-label="Perfect Run progress">
           <div className="perfect-run-head">
-            <strong>{perfectRunShortPack ? 'Practice round' : '💎 Perfect Run goal'}</strong>
+            <strong>{perfectRunShortPack ? 'Practice round' : <><Icon name="gem" /> Perfect Run goal</>}</strong>
             <span>{perfectProgress.correct}/{pack.length} correct</span>
           </div>
           {!perfectRunShortPack && (
@@ -587,7 +588,7 @@ export default function Quiz() {
           {duel.opponent ? (
             <>
               <span className="duel-rival">
-                {duel.opponent.finished ? '🏁' : '⚔️'} {duel.opponent.nickname}
+                <Icon name={duel.opponent.finished ? 'finish' : 'duel'} /> {duel.opponent.nickname}
               </span>
               <span className="duel-rival-progress">
                 {duel.opponent.finished
@@ -600,7 +601,7 @@ export default function Quiz() {
             </>
           ) : (
             <span className="duel-waiting">
-              🔗 Share code <b>{roomCode}</b> — waiting for your friend to join…
+              <Icon name="link" /> Share code <b>{roomCode}</b> — waiting for your friend to join…
             </span>
           )}
           {duel.status !== 'open' && <span className="duel-offline">reconnecting…</span>}
@@ -629,7 +630,7 @@ export default function Quiz() {
                 repeatDelay: 0.15,
               }}
               style={streak >= 5 ? { textShadow: '0 0 20px rgba(255,210,63,0.8), 0 0 40px rgba(255,210,63,0.4)' } : {}}
-            >🔥</motion.span>
+            ><Icon name="flame" /></motion.span>
           )}
           {streak > 0 && (
             <motion.span
@@ -650,7 +651,7 @@ export default function Quiz() {
                 delay: 0.05,
               }}
               style={streak >= 5 ? { textShadow: '0 0 16px rgba(255,179,1,0.7)' } : {}}
-            >🔥</motion.span>
+            ><Icon name="flame" /></motion.span>
           )}
           <motion.span
             key={streak}
@@ -669,7 +670,7 @@ export default function Quiz() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2, type: 'spring', stiffness: 300, damping: 14 }}
             >
-              {streak >= 8 ? 'ON FIRE! 🔥🔥' : 'HOT STREAK!'}
+              {streak >= 8 ? 'ON FIRE!' : 'HOT STREAK!'}
             </motion.span>
           )}
         </div>
@@ -765,8 +766,8 @@ export default function Quiz() {
                   exit={{ opacity: 0 }}
                 >
                   {reveal.is_correct
-                    ? '✅ Nice! Correct!'
-                    : practice ? 'Not quite. Let’s work it out.' : '❌ Not quite — see the answer at the end.'}
+                    ? <><Icon name="correct" /> Nice! Correct!</>
+                    : practice ? 'Not quite. Let’s work it out.' : <><Icon name="wrong" /> Not quite — see the answer at the end.</>}
                 </motion.p>
                 {practice ? (
                   <PracticeFeedback question={q} reveal={reveal} recall={recall}
@@ -800,7 +801,7 @@ export default function Quiz() {
             exit={{ opacity: 0, y: -70, scale: 0.8 }}
             transition={{ duration: 0.55, ease: 'easeOut' }}
           >
-            +{popScore.pts} pts{popScore.combo > 1 ? `  🔥x${popScore.combo}` : ''}
+            +{popScore.pts} pts{popScore.combo > 1 ? <> <Icon name="flame" />x{popScore.combo}</> : ''}
           </motion.div>
         )}
       </AnimatePresence>
@@ -864,7 +865,7 @@ export default function Quiz() {
             }}
             whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
           >
-            {isLast ? (submitError ? 'Retry saving result' : 'See results 🎯') : 'Next question →'}
+            {isLast ? (submitError ? 'Retry saving result' : <>See results <Icon name="target" /></>) : 'Next question →'}
           </motion.button>
         </motion.div>
       )}

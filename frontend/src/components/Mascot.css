@@ -43,7 +43,6 @@
   transform: rotate(45deg);
 }
 
-.ms-bubble .ms-emoji { margin-right: 4px; }
 .ms-bubble .ms-dot {
   display: inline-block;
   width: 6px; height: 6px; border-radius: 50%;

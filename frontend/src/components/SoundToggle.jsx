@@ -1,3 +1,4 @@
+import { Icon } from './Icon.jsx'
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { isMuted, toggleMute, setMuted, initSound } from '../sound.js'
@@ -37,7 +38,7 @@ export default function SoundToggle() {
         animate={{ scale: 1, rotate: 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 12 }}
       >
-        {muted ? '🔇' : '🔊'}
+        <Icon name={muted ? 'mute' : 'sound'} />
       </motion.span>
     </button>
   )

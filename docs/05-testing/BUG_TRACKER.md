@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## BUG-078 | 2026-12-27 | Profile settings gear covered by the theme switch
+
+The absolutely positioned gear lacked a positioned parent after the header animation ended. Anchoring it to the profile header keeps it separate from the fixed controls. Verified in light and dark modes with a sample learner.
+
 ## BUG-077 | 2026-12-26 | Revision stayed available after reload
 
 Fixed on the feature branch. Browser history can restore navigation state on reload. The summary now checks the submitting document’s time origin before offering revision. The gameplay audit reloads a 10/12 summary and checks that the score remains and the button disappears.
