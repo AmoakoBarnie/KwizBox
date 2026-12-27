@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-27 | Reading Discovery for BS4–BS6
+
+The branch adds two batches to 0a0110c. Review [Reading Extension](docs/05-testing/READING_EXTENSION_45.json) and [Reading Discovery](docs/05-testing/READING_DISCOVERY_45.json) together. A release requires a rebuild, a checked database backup and installation of both `2026-12-27-reading-extension-45` and `2026-12-27-reading-discovery-45` if absent. Verify complete packs for all three classes after installation. No production installation was performed here.
+
 ## 2026-12-27 | Reading extension for BS4–BS6
 
 Review batch `2026-12-27-reading-extension-45` and [its evidence](docs/05-testing/READING_EXTENSION_45.json). The proposed catalogue has 45 texts with three reading questions each. On approval, recheck the current catalogue, rebuild the binary, back up the database, install this batch and verify reading rounds for each class. No production changes were made for this batch.

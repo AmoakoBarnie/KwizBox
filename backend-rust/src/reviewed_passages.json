@@ -898,5 +898,305 @@
         "evidence": "The date beside the drum records the year the museum received it. The maker left no date on the drum itself."
       }
     ]
+  },
+  {
+    "id": "r4-16",
+    "class_level": "B4",
+    "title": "Breakfast for Two",
+    "text": "Each morning, our brown hen went to the mirror beside the kitchen door. She saw a hen just like herself. When she bent her head, the other hen bent its head too.\n\nToday she brought a worm and put it down by the glass. She waited. Then she ate the whole worm herself.\n\n“Your friend is never hungry,” I said.",
+    "questions": [
+      {
+        "id": -1133301,
+        "evidence": "put it down by the glass"
+      },
+      {
+        "id": -1133302,
+        "evidence": "When she bent her head, the other hen bent its head too."
+      },
+      {
+        "id": -1133303,
+        "evidence": "She saw a hen just like herself. When she bent her head, the other hen bent its head too."
+      }
+    ]
+  },
+  {
+    "id": "r4-17",
+    "class_level": "B4",
+    "title": "A Note for Naa",
+    "text": "Naa,\n\nPlease take the empty tray back to Auntie Mansa after school. If her bread stall is shut, leave it with the woman who sells cloth next door.\n\nBring home the blue bowl from the stall if you see it. Do not worry if you cannot find it. I may have left it at Grandma’s house.\n\nMum",
+    "questions": [
+      {
+        "id": -1133304,
+        "evidence": "Please take the empty tray back to Auntie Mansa after school."
+      },
+      {
+        "id": -1133305,
+        "evidence": "If her bread stall is shut, leave it with the woman who sells cloth next door."
+      },
+      {
+        "id": -1133306,
+        "evidence": "leave it with the woman who sells cloth next door"
+      }
+    ]
+  },
+  {
+    "id": "r4-18",
+    "class_level": "B4",
+    "title": "The Button Boat",
+    "text": "A yellow button from my shirt\nbecame a boat today.\nI set it on a fallen leaf\nand watched it sail away.\n\nA twig lay low across the stream.\nMy little boat was stuck.\nI moved the twig, and off it went,\nright past a startled duck.\n\nI ran along the muddy bank\nand caught it in my cup.",
+    "questions": [
+      {
+        "id": -1133307,
+        "evidence": "A twig lay low across the stream.\nMy little boat was stuck."
+      },
+      {
+        "id": -1133308,
+        "evidence": "I ran along the muddy bank\nand caught it in my cup."
+      },
+      {
+        "id": -1133309,
+        "evidence": "I ran along the muddy bank\nand caught it in my cup."
+      }
+    ]
+  },
+  {
+    "id": "r4-19",
+    "class_level": "B4",
+    "title": "What the Bag Said",
+    "text": "Esi: My bag can speak.\n\nKofi: What does it say?\n\nEsi: Walk with me and listen.\n\nKofi: I hear “clink, clink” at every step. Stand still.\n\nEsi: It has stopped!\n\nKofi: Open the bag. Ah, your spoon is hitting the metal cup. Wrap the spoon in your clean cloth.\n\nEsi: Now I can walk past the sleeping baby!",
+    "questions": [
+      {
+        "id": -1133310,
+        "evidence": "Kofi: I hear “clink, clink” at every step. Stand still."
+      },
+      {
+        "id": -1133311,
+        "evidence": "your spoon is hitting the metal cup"
+      },
+      {
+        "id": -1133312,
+        "evidence": "Esi: Now I can walk past the sleeping baby!"
+      }
+    ]
+  },
+  {
+    "id": "r4-20",
+    "class_level": "B4",
+    "title": "Make a Name Tent",
+    "text": "Fold a piece of card in half. Open it flat again. Turn the card so that the fold runs from left to right.\n\nWrite your name in big letters below the fold. Draw a small picture beside your name.\n\nStand the card on your desk like a tent, with the fold at the top. Turn your name towards the people across the desk.",
+    "questions": [
+      {
+        "id": -1133313,
+        "evidence": "Fold a piece of card in half. Open it flat again."
+      },
+      {
+        "id": -1133314,
+        "evidence": "with the fold at the top"
+      },
+      {
+        "id": -1133315,
+        "evidence": "Turn your name towards the people across the desk."
+      }
+    ]
+  },
+  {
+    "id": "r5-16",
+    "class_level": "B5",
+    "title": "An Empty Seat",
+    "text": "I saved a seat in the front row for my father. He had promised to come and hear me read my story. As I stood up to read, his chair was still empty.\n\nFor five long minutes I looked only at my page. When I finished, someone at the back gave a whistle I knew well.\n\nThere stood Father, still in his work clothes. He had slipped in just as I began. The empty chair beside my bag had told me quite the wrong story.",
+    "questions": [
+      {
+        "id": -1133316,
+        "evidence": "The empty chair beside my bag had told me quite the wrong story."
+      },
+      {
+        "id": -1133317,
+        "evidence": "He had slipped in just as I began."
+      },
+      {
+        "id": -1133318,
+        "evidence": "someone at the back gave a whistle I knew well.\n\nThere stood Father, still in his work clothes. He had slipped in just as I began."
+      }
+    ]
+  },
+  {
+    "id": "r5-17",
+    "class_level": "B5",
+    "title": "How to Borrow a Costume",
+    "text": "The drama club lends costumes for school events. Each borrower must sign the red book and take a numbered tag. Keep the tag until you return the costume.\n\nIf a button comes off, put it in the little bag sewn inside the costume. Please do not sew it back yourself. Our tailor uses thread that matches the cloth.\n\nWhen you return the costume, give the tag to the club leader. The leader will cross out your name. An uncrossed name means the club is still expecting a costume back.",
+    "questions": [
+      {
+        "id": -1133319,
+        "evidence": "put it in the little bag sewn inside the costume"
+      },
+      {
+        "id": -1133320,
+        "evidence": "Each borrower must sign the red book and take a numbered tag."
+      },
+      {
+        "id": -1133321,
+        "evidence": "An uncrossed name means the club is still expecting a costume back."
+      }
+    ]
+  },
+  {
+    "id": "r5-18",
+    "class_level": "B5",
+    "title": "The Price of a Story",
+    "text": "Spider offered to sell stories at the market. “One cowrie for a tale you have never heard!” he called.\n\nTortoise paid a cowrie. Spider began a story about a greedy goat.\n\n“I told you that one last night,” Tortoise said. Spider tried a tale about a clever fish. Tortoise knew that one too.\n\nAt last Spider said, “This morning a customer paid me to tell him stories and knew every one I tried.”\n\nTortoise laughed. “That tale was born just now. Keep the cowrie.”",
+    "questions": [
+      {
+        "id": -1133322,
+        "evidence": "Spider tried a tale about a clever fish."
+      },
+      {
+        "id": -1133323,
+        "evidence": "This morning a customer paid me to tell him stories and knew every one I tried."
+      },
+      {
+        "id": -1133324,
+        "evidence": "That tale was born just now. Keep the cowrie."
+      }
+    ]
+  },
+  {
+    "id": "r5-19",
+    "class_level": "B5",
+    "title": "A Mirror for a Kite",
+    "text": "Reporter: Why do you carry a small mirror when you make a kite?\n\nBadu: It belonged to my mother. I use it to look under a cupboard.\n\nReporter: Do you build your kites on the floor?\n\nBadu: No. I work at a table. When I drop a steel pin, it often rolls under the heavy cupboard beside the table. I slide the mirror along the floor until I see the pin. Then I use a long magnet to pick it up.\n\nReporter: So the mirror never goes up in the air?\n\nBadu: Only when I lift it back onto the table!",
+    "questions": [
+      {
+        "id": -1133325,
+        "evidence": "It belonged to my mother."
+      },
+      {
+        "id": -1133326,
+        "evidence": "I slide the mirror along the floor until I see the pin. Then I use a long magnet to pick it up."
+      },
+      {
+        "id": -1133327,
+        "evidence": "Reporter: So the mirror never goes up in the air?\n\nBadu: Only when I lift it back onto the table!"
+      }
+    ]
+  },
+  {
+    "id": "r5-20",
+    "class_level": "B5",
+    "title": "A Tune for Two",
+    "text": "I learnt a tune upon my flute\nand played it every day.\nMy brother brought his wooden drum\nand asked if he could play.\n\nI took my time with every note.\nHe beat the drum too fast.\nHis sticks were still upon his knees\nbefore I played my last.\n\nWe tried a different way.\nHe tapped four beats before I blew\nand kept that steady pace.\nThis time the final note and beat\narrived at the same place.",
+    "questions": [
+      {
+        "id": -1133328,
+        "evidence": "His sticks were still upon his knees\nbefore I played my last."
+      },
+      {
+        "id": -1133329,
+        "evidence": "He tapped four beats before I blew\nand kept that steady pace."
+      },
+      {
+        "id": -1133330,
+        "evidence": "He tapped four beats before I blew\nand kept that steady pace.\nThis time the final note and beat\narrived at the same place."
+      }
+    ]
+  },
+  {
+    "id": "r6-16",
+    "class_level": "B6",
+    "title": "The Headline We Changed",
+    "text": "“New Path Cuts Journey Time in Half” was the headline I wrote for our school paper. On Monday I had walked from the bus stop to the school gate by the old road in twenty minutes. On Tuesday I used the new path and took ten.\n\nMy editor asked what I had done along the way. I remembered spending eight minutes on Monday helping a shopkeeper gather some spilled oranges. On Tuesday I made no stops.\n\nWe printed a sketch of the new path instead. Next week I shall walk both routes again, timing only the minutes I spend walking. My editor has kept a space for the result.",
+    "questions": [
+      {
+        "id": -1133331,
+        "evidence": "spending eight minutes on Monday helping a shopkeeper gather some spilled oranges"
+      },
+      {
+        "id": -1133332,
+        "evidence": "I remembered spending eight minutes on Monday helping a shopkeeper gather some spilled oranges. On Tuesday I made no stops."
+      },
+      {
+        "id": -1133333,
+        "evidence": "Next week I shall walk both routes again, timing only the minutes I spend walking."
+      }
+    ]
+  },
+  {
+    "id": "r6-17",
+    "class_level": "B6",
+    "title": "When the Lights Went Out",
+    "text": "[A school hall. Abena stands beside an empty chair. The lights go out.]\n\nAbena: Is anyone there?\n\n[A wooden stick taps three times. The audience gasps.]\n\nAbena: Grandfather, you are early!\n\n[The lights come on. A boy in a grey wig bows. The audience claps.]\n\nBackstage, after the show\n\nBoy: I thought I had spoilt everything. I was meant to wait for the bell, but I tapped too soon as I felt for the steps.\n\nAbena: I heard your stick before I heard the bell. I had to invent a line!\n\nBoy: You made it sound as if I was meant to come in then.",
+    "questions": [
+      {
+        "id": -1133334,
+        "evidence": "[A wooden stick taps three times. The audience gasps.]"
+      },
+      {
+        "id": -1133335,
+        "evidence": "I was meant to wait for the bell"
+      },
+      {
+        "id": -1133336,
+        "evidence": "Abena: Grandfather, you are early!"
+      }
+    ]
+  },
+  {
+    "id": "r6-18",
+    "class_level": "B6",
+    "title": "The Page with No Picture",
+    "text": "The cover of The Missing Goat shows a boy peering through a hole in a fence. Inside, nearly every page is crowded with pictures of places he searches. I especially liked the drawing of the market, where a pair of horns turns out to be two curled peppers.\n\nThen comes a whole page with just three words in the middle. “Behind you, Kweku!”\n\nI turned that page faster than any other. I wanted to see what Kweku would see when he looked round. My little sister disagreed. She wanted a drawing there so that she could spot the goat before Kweku did. For once, my favourite page was the one the artist left almost empty.",
+    "questions": [
+      {
+        "id": -1133337,
+        "evidence": "a boy peering through a hole in a fence"
+      },
+      {
+        "id": -1133338,
+        "evidence": "I wanted to see what Kweku would see when he looked round. My little sister disagreed. She wanted a drawing there so that she could spot the goat before Kweku did."
+      },
+      {
+        "id": -1133339,
+        "evidence": "Then comes a whole page with just three words in the middle. “Behind you, Kweku!”"
+      }
+    ]
+  },
+  {
+    "id": "r6-19",
+    "class_level": "B6",
+    "title": "The Red Thread",
+    "text": "As the bus pulled away from Tamale, I found a short red thread tied to the handle of my case. I smiled and settled into my seat.\n\nThree weeks earlier, my cousin and I had arrived at the same station with identical black cases. At home I opened mine and found a pair of football boots where my best dress should have been. My cousin arrived at our door holding my dress on its hanger. We laughed until our sides hurt.\n\nNow, through the bus window, I could see my cousin waving. A length of red thread hung from the little reel in his other hand.",
+    "questions": [
+      {
+        "id": -1133340,
+        "evidence": "Three weeks earlier, my cousin and I had arrived at the same station"
+      },
+      {
+        "id": -1133341,
+        "evidence": "Three weeks earlier, my cousin and I had arrived at the same station with identical black cases."
+      },
+      {
+        "id": -1133342,
+        "evidence": "my cousin and I had arrived at the same station with identical black cases"
+      }
+    ]
+  },
+  {
+    "id": "r6-20",
+    "class_level": "B6",
+    "title": "Who Gets the First Copy?",
+    "text": "At its last meeting, the school newspaper committee agreed to print one copy for each class. The newest issue would go to the class captain first and then pass from desk to desk.\n\nToday the captains reported that pupils at the last desk often received the paper after the weekly puzzle had closed. Some captains suggested printing more copies. The treasurer explained that all the paper bought for the term was already needed for the remaining issues.\n\nThe committee kept the printing plan but changed the puzzle rule. From next Monday, the puzzle will also appear on the noticeboard on the day each issue comes out. Entries will still close on Friday.",
+    "questions": [
+      {
+        "id": -1133343,
+        "evidence": "Some captains suggested printing more copies."
+      },
+      {
+        "id": -1133344,
+        "evidence": "all the paper bought for the term was already needed for the remaining issues"
+      },
+      {
+        "id": -1133345,
+        "evidence": "the puzzle will also appear on the noticeboard on the day each issue comes out. Entries will still close on Friday."
+      }
+    ]
   }
 ]

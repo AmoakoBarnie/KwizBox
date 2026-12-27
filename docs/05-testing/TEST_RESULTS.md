@@ -1,5 +1,15 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | Reading Discovery for BS4–BS6
+
+Checked the second batch against 6f80017. See [READING_DISCOVERY_45.json](READING_DISCOVERY_45.json) for source pages, answer keys, excerpts and hashes.
+
+- `python scripts/build_reviewed_topics.py --check` passed. `python -m unittest discover -s scripts/tests` passed all 75 tests. Each 45-item evidence report is checked against its own IDs and the full 180-item reading set is checked for complete passage links.
+- `cargo test --offline --locked --all-targets` passed 277 tests. The ignored rotation simulation passed separately. Rust formatting and Clippy with warnings denied passed.
+- `node tests/e2e-reading.mjs` covered all 180 answers in three batches, including grading, answer visibility, retries, Perfect Run and notebook checks. The separate offline preview passed 45 answer and excerpt checks with enlarged text at 320 px.
+- Two disposable SQLite runs of `install-reviewed-authored` applied both batches in opposite orders. Both finished with 3,331 rows. All 90 new rows matched the catalogue. The 3,241 original rows and test counters were unchanged, both backups matched their pre-install state and integrity checks passed. A repeat installation was rejected.
+- The 45 latest prompts had no exact normalised matches among the 6,867 comparison prompts. Similar wording was reviewed and a repeated prefix question was replaced.
+
 ## 2026-12-27 | Reading extension for BS4–BS6
 
 Tested the proposed 45 questions on 0a0110c. The source report is [READING_EXTENSION_45.json](READING_EXTENSION_45.json).

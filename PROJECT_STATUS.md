@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-27 | Reading Discovery for BS4–BS6
+
+The second English reading extension brings the branch to 60 passages and 180 questions. Each class now has 20 passages with three questions each. The complete branch catalogue holds 3,331 questions. Both 45-question additions have been rehearsed locally and await release.
+
 ## 2026-12-27 | Reading extension for BS4–BS6
 
 Prepared 15 English passages and 45 reading questions on top of 0a0110c. Each class gets five passages. The proposed catalogue holds 3,286 questions, including 135 reading items. The previous 3,231 total predates ten French additions. This batch has only been installed in a disposable database.

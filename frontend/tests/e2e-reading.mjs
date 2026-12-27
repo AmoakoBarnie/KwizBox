@@ -6,6 +6,7 @@ import { withReviewedBatch } from './reviewed-server.mjs'
 
 await checkBatch('2026-12-27-reading-90', [12, 12, 6], 90)
 await checkBatch('2026-12-27-reading-extension-45', [12, 3], 45)
+await checkBatch('2026-12-27-reading-discovery-45', [12, 3], 45)
 
 async function checkBatch(batch, counts, expected) {
   return withReviewedBatch(batch, fixture => checkReading(fixture, counts, expected))

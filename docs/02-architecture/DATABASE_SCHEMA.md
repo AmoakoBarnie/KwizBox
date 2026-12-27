@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With the proposed reading extension this yields 3,286 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
+With both reading extensions this yields 3,331 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -42,6 +42,8 @@ Batch `2026-12-27-visual-90` uses IDs −1132651 through −1132740. For matchin
 Batch `2026-12-27-jhs-interactive-45` uses IDs −1132901 through −1132945. All 45 items use existing online practice formats. The nine new approved paths are `/media/questions/jhs-01.svg` through `/media/questions/jhs-09.svg`. The classic pool remains at 2,826 questions.
 
 ## Reading passages
+
+Batch `2026-12-27-reading-discovery-45` adds IDs −1133301 through −1133345. Its 15 texts use passage numbers 16–20 for each of BS4, BS5 and BS6. With all three reading batches installed, the catalogue contains 60 texts and 180 reading questions. These remain online Free Play content.
 
 Batch `2026-12-27-reading-extension-45` adds IDs −1133201 through −1133245 for English Free Play in BS4–BS6. Five more texts per class bring the reading catalogue to 45 texts and 135 questions. Deploying the rebuilt passage catalogue and installing the authored rows are separate operations.
 

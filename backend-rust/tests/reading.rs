@@ -8,20 +8,19 @@ use std::collections::{HashMap, HashSet};
 
 async fn library() -> Env {
     let env = Env::new().await;
-    let installed = sqlx::query(include_str!("../src/install_reviewed_authored.sql"))
-        .bind(include_str!("../src/reviewed_questions.json"))
-        .bind("2026-12-27-reading-90")
-        .execute(&env.pool)
-        .await
-        .unwrap();
-    assert_eq!(installed.rows_affected(), 90);
-    let extension = sqlx::query(include_str!("../src/install_reviewed_authored.sql"))
-        .bind(include_str!("../src/reviewed_questions.json"))
-        .bind("2026-12-27-reading-extension-45")
-        .execute(&env.pool)
-        .await
-        .unwrap();
-    assert_eq!(extension.rows_affected(), 45);
+    for (batch, expected) in [
+        ("2026-12-27-reading-90", 90),
+        ("2026-12-27-reading-extension-45", 45),
+        ("2026-12-27-reading-discovery-45", 45),
+    ] {
+        let installed = sqlx::query(include_str!("../src/install_reviewed_authored.sql"))
+            .bind(include_str!("../src/reviewed_questions.json"))
+            .bind(batch)
+            .execute(&env.pool)
+            .await
+            .unwrap();
+        assert_eq!(installed.rows_affected(), expected);
+    }
     env
 }
 
@@ -131,10 +130,11 @@ async fn reading_is_an_explicit_online_selection_and_never_splits_a_story() {
         .iter()
         .filter(|s| s["class_level"] == "B4")
         .collect();
-    assert_eq!(grade.len(), 15);
+    assert_eq!(grade.len(), 20);
+    let (last, others) = grade.split_last().unwrap();
     let mut filter = body;
     filter["exclude_ids"] = Value::Array(
-        grade[..14]
+        others
             .iter()
             .map(|s| s["questions"][1]["id"].clone())
             .collect(),
@@ -142,7 +142,7 @@ async fn reading_is_an_explicit_online_selection_and_never_splits_a_story() {
     let (status, _, pack) = env.pack(filter, None).await;
     assert_eq!(status, 200);
     passages(&pack, 3);
-    assert_eq!(pack[0]["passage"]["id"], grade[14]["id"]);
+    assert_eq!(pack[0]["passage"]["id"], last["id"]);
 }
 
 #[tokio::test]
@@ -152,15 +152,15 @@ async fn reading_attempts_freeze_evidence_and_rotate_complete_groups() {
     let auth = Some(token.as_str());
     let mut previous = HashSet::new();
     let mut all = HashSet::new();
-    for round in 0..5 {
+    for round in 0..6 {
         let (status, headers, pack) = env.pack(selection(), auth).await;
         assert_eq!(status, 200, "{pack}");
         let current = passages(&pack, 12);
         assert!(previous.is_disjoint(&current));
         all.extend(current.iter().cloned());
         previous = current;
-        if round == 3 {
-            assert_eq!(all.len(), 15);
+        if round == 4 {
+            assert_eq!(all.len(), 20);
         }
         let attempt = headers["x-quiz-attempt-id"].to_str().unwrap();
         let payload = response(&env, &pack, attempt, true).await;

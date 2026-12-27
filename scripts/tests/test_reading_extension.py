@@ -17,29 +17,44 @@ def digest(value):
 class ReadingExtension(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = load(ROOT / "docs/05-testing/READING_EXTENSION_45.json")
+        cls.batches = {
+            "2026-12-27-reading-extension-45": ("READING_EXTENSION_45.json", -1133201),
+            "2026-12-27-reading-discovery-45": ("READING_DISCOVERY_45.json", -1133301),
+        }
         cls.stories = load(SRC / "reviewed_passages.json")
         cls.reading = [q for q in load(SRC / "reviewed_questions.json") if q["question_type"] == "reading"]
-        cls.new = {q["id"]: q for q in cls.reading if q["authored_batch"] == cls.report["batch"]}
+        cls.new = {q["id"]: q for q in cls.reading if q["authored_batch"] in cls.batches}
 
     def test_every_item_linked_once(self):
-        self.assertEqual(len(self.reading), 135)
-        self.assertEqual(Counter(s["class_level"] for s in self.stories), {"B4": 15, "B5": 15, "B6": 15})
+        self.assertEqual(len(self.reading), 180)
+        self.assertEqual(Counter(s["class_level"] for s in self.stories), {"B4": 20, "B5": 20, "B6": 20})
         for key in ("id", "title", "text"):
-            self.assertEqual(len({s[key].strip().casefold() for s in self.stories}), 45)
+            self.assertEqual(len({s[key].strip().casefold() for s in self.stories}), 60)
         ids = [r["id"] for s in self.stories for r in s["questions"]]
         self.assertCountEqual(ids, [r["id"] for r in self.reading])
         self.assertEqual(len(set(ids)), len(ids))
-        self.assertEqual(list(self.new), list(range(-1133201, -1133246, -1)))
+        for batch, (_, start) in self.batches.items():
+            actual = [i for i, q in self.new.items() if q["authored_batch"] == batch]
+            self.assertEqual(actual, list(range(start, start - 45, -1)))
+            self.assertEqual(Counter(self.new[i]["class_level"] for i in actual),
+                             {"B4": 15, "B5": 15, "B6": 15})
         self.assertEqual(audit(self.reading)["issues"], [])
         dates = load(SRC / "routes/reviewed_daily_start_dates.json")
         self.assertTrue(all(str(i) not in dates for i in ids))
 
     def test_evidence_and_curriculum(self):
+        for batch, (filename, _) in self.batches.items():
+            with self.subTest(batch=batch):
+                report = load(ROOT / "docs/05-testing" / filename)
+                self.assertEqual(report["batch"], batch)
+                self.check_report(report, {i: q for i, q in self.new.items() if q["authored_batch"] == batch})
+
+    def check_report(self, report, rows):
+        self.assertEqual(len(report["passages"]), 15)
         paths = {i: p for p in load(MAP) for i in p["ids"]}
         checked = []
         stories = {s["id"]: s for s in self.stories}
-        for review in self.report["passages"]:
+        for review in report["passages"]:
             story = stories[review["id"]]
             level = story["class_level"]
             self.assertEqual(digest(story), review["passage_sha256"])
@@ -49,7 +64,7 @@ class ReadingExtension(unittest.TestCase):
             self.assertEqual(len(words), review["words"])
             self.assertEqual(len(story["questions"]), 3)
             for ref, rec in zip(story["questions"], review["items"], strict=True):
-                q = self.new[ref["id"]]
+                q = rows[ref["id"]]
                 checked.append(q["id"])
                 self.assertEqual(q["id"], rec["id"])
                 self.assertEqual(digest(q), rec["question_sha256"])
@@ -64,7 +79,7 @@ class ReadingExtension(unittest.TestCase):
                 for entry in (rec, review):
                     self.assertRegex(entry["indicator"], level + r"\.2\.[78]\.\d+\.\d+$")
                     self.assertIn(entry["source"], path["sources"])
-        self.assertCountEqual(checked, list(self.new))
+        self.assertCountEqual(checked, list(rows))
 
     def test_additive_install(self):
         db = sqlite3.connect(":memory:")
@@ -74,7 +89,8 @@ class ReadingExtension(unittest.TestCase):
         sql = (SRC / "install_reviewed_authored.sql").read_text()
         self.assertEqual(db.execute(sql, (raw, "2026-12-27-reading-90")).rowcount, 90)
         old = dict(db.execute("SELECT id, question FROM questions"))
-        self.assertEqual(db.execute(sql, (raw, self.report["batch"])).rowcount, 45)
-        self.assertEqual(db.execute(sql, (raw, self.report["batch"])).rowcount, 0)
+        for batch in self.batches:
+            self.assertEqual(db.execute(sql, (raw, batch)).rowcount, 45)
+            self.assertEqual(db.execute(sql, (raw, batch)).rowcount, 0)
         expected = old | {i: row["question"] for i, row in self.new.items()}
         self.assertEqual(dict(db.execute("SELECT id, question FROM questions WHERE is_active=1")), expected)
