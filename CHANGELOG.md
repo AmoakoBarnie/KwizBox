@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## Unreleased · JHS practice
+
+- Added 45 proposed practice questions across JHS 1–3 Mathematics, Science and Computing. Each class and subject gets one diagram, one matching exercise, one multiple-answer question, one ordering task and one blank.
+- The question editor recognises the nine new diagrams. Daily Challenge and classic eligibility are unchanged.
+
 ## Unreleased · Matching and diagrams
 
 - Added 60 matching questions and 30 diagram tasks with 18 original illustrations in BS4–BS6 online Free Play.

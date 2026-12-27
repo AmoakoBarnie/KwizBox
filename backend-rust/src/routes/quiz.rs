@@ -1687,7 +1687,7 @@ mod tests {
             };
             assert_eq!(q.response_index(-1, Some(miss)).unwrap(), -1);
         }
-        assert_eq!(count, 24);
+        assert_eq!(count, 27);
     }
 
     #[test]

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linejoin="round" stroke-linecap="round">
+<title>A decision with four separate inputs</title>
+<rect x="1" y="1" width="478" height="318" rx="16" fill="#f3f8f8" stroke="#c8dbde" stroke-width="1.6"/>
+<text x="42" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#12384a">x = 2</text>
+<text x="438" y="129" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#12384a">x = 5</text>
+<text x="42" y="289" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#12384a">x = 4</text>
+<text x="438" y="289" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#12384a">x = 8</text>
+<rect x="171" y="12" width="138" height="37" rx="17" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<text x="240" y="37" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#12384a">Read x</text>
+<path d="M240 49L240 81" fill="none" stroke="#12384a" stroke-width="2"/>
+<polygon points="240,81 235,73 245,73" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<polygon points="240,82 316,132 240,182 164,132" fill="#fff0ca" stroke="#12384a" stroke-width="2"/>
+<text x="240" y="139" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#12384a">x ≥ 5?</text>
+<path d="M164 132L148 132" fill="none" stroke="#12384a" stroke-width="2"/>
+<path d="M148 132L148 216" fill="none" stroke="#12384a" stroke-width="2"/>
+<polygon points="148,216 143,208 153,208" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<text x="126" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#08775d">Yes</text>
+<rect x="84" y="217" width="128" height="65" rx="9" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<text x="148" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#12384a">Output</text>
+<text x="148" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#12384a">2 × x</text>
+<path d="M316 132L332 132" fill="none" stroke="#12384a" stroke-width="2"/>
+<path d="M332 132L332 216" fill="none" stroke="#12384a" stroke-width="2"/>
+<polygon points="332,216 327,208 337,208" fill="#12384a" stroke="#12384a" stroke-width="2"/>
+<text x="354" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#08775d">No</text>
+<rect x="268" y="217" width="128" height="65" rx="9" fill="#c5ede3" stroke="#12384a" stroke-width="1.6"/>
+<text x="332" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#12384a">Output</text>
+<text x="332" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#12384a">x + 3</text>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#12384a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">4</text>
+</g>
+</svg>

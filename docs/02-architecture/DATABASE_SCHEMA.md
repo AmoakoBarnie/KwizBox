@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With all three Free Play batches this yields 3,066 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
+With the proposed JHS practice batch this yields 3,111 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -38,6 +38,8 @@ The question type determines how to read `answer_index`. Multiple-answer sets us
 ### Matching and diagram storage
 
 Batch `2026-12-27-visual-90` uses IDs −1132651 through −1132740. For matching and diagram labels only, each of `option_a` through `option_d` stores JSON `[prompt, choice]`. The columns are independent. Only the one-based permutation in `answer_index` connects them. For example 3142 assigns choice C to prompt 1, A to 2, D to 3 and B to 4. Admin edits use those cells and key, while learners receive separate arrays. The stored attempt and replay schema stays unchanged.
+
+Batch `2026-12-27-jhs-interactive-45` uses IDs −1132901 through −1132945. All 45 items use existing online practice formats. The nine new approved paths are `/media/questions/jhs-01.svg` through `/media/questions/jhs-09.svg`. The classic pool remains at 2,826 questions.
 
 ## Sources and conventions
 

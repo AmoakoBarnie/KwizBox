@@ -60,6 +60,7 @@ pub(crate) fn valid_pair_image(kind: &str, image: Option<&str>) -> bool {
         "matching" => image.is_none_or(str::is_empty),
         "diagram_label" => image.is_some_and(|path| {
             (1..=18).any(|n| path == format!("/media/questions/u3-{n:02}.svg"))
+                || (1..=9).any(|n| path == format!("/media/questions/jhs-{n:02}.svg"))
         }),
         _ => false,
     }
@@ -183,6 +184,10 @@ mod tests {
             assert!(pair_columns(&cells).is_none(), "{bad}");
         }
         for path in [
+            "/media/questions/jhs-00.svg",
+            "/media/questions/jhs-10.svg",
+            "/media/questions/jhs-1.svg",
+            "/media/questions/jhs-09.svg?v=1",
             "/media/questions/u3-00.svg",
             "/media/questions/u3-1.svg",
             "/media/questions/u3-19.svg",
@@ -238,10 +243,10 @@ mod tests {
         assert_eq!(
             counts,
             std::collections::BTreeMap::from([
-                ("multi_select", 45),
-                ("ordering", 45),
-                ("matching", 60),
-                ("diagram_label", 30)
+                ("multi_select", 54),
+                ("ordering", 54),
+                ("matching", 69),
+                ("diagram_label", 39)
             ])
         );
     }
