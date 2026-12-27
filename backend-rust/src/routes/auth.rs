@@ -316,7 +316,13 @@ async fn register(
         &ver,
         state.config.access_token_ttl_secs,
     )?;
-    let progress = progress::build_progress(&state.pool, user.id).await.ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        user.id,
+        state.config.rewards_enabled_for(user.id),
+    )
+    .await
+    .ok();
     Ok(token_response(
         &token,
         &public_user_with_progress(&user, progress),
@@ -355,7 +361,13 @@ async fn login(
         &ver,
         state.config.access_token_ttl_secs,
     )?;
-    let progress = progress::build_progress(&state.pool, user.id).await.ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        user.id,
+        state.config.rewards_enabled_for(user.id),
+    )
+    .await
+    .ok();
     Ok(token_response(
         &token,
         &public_user_with_progress(&user, progress),
@@ -391,7 +403,13 @@ async fn guest(
         &ver,
         state.config.access_token_ttl_secs,
     )?;
-    let progress = progress::build_progress(&state.pool, user.id).await.ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        user.id,
+        state.config.rewards_enabled_for(user.id),
+    )
+    .await
+    .ok();
     Ok(token_response(
         &token,
         &public_user_with_progress(&user, progress),
@@ -400,9 +418,13 @@ async fn guest(
 }
 
 async fn me(State(state): State<AppState>, auth: crate::auth::AuthUser) -> Json<PublicUser> {
-    let progress = progress::build_progress(&state.pool, auth.user.id)
-        .await
-        .ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        auth.user.id,
+        state.config.rewards_enabled_for(auth.user.id),
+    )
+    .await
+    .ok();
     Json(public_user_with_progress(&auth.user, progress))
 }
 
@@ -417,7 +439,13 @@ async fn update_avatar(
         && body.accessory.is_none()
         && body.gender.is_none()
     {
-        let progress = progress::build_progress(&state.pool, user.id).await.ok();
+        let progress = progress::build_progress(
+            &state.pool,
+            user.id,
+            state.config.rewards_enabled_for(user.id),
+        )
+        .await
+        .ok();
         return Ok(Json(public_user_with_progress(user, progress)));
     }
 
@@ -463,7 +491,13 @@ async fn update_avatar(
         .await
         .map_err(|_| AuthError::Internal("Could not load avatar"))?
         .ok_or(AuthError::Internal("Could not load avatar"))?;
-    let progress = progress::build_progress(&state.pool, updated.id).await.ok();
+    let progress = progress::build_progress(
+        &state.pool,
+        updated.id,
+        state.config.rewards_enabled_for(updated.id),
+    )
+    .await
+    .ok();
     Ok(Json(public_user_with_progress(&updated, progress)))
 }
 
@@ -776,6 +810,42 @@ async fn delete_account(
             .execute(&mut *tx)
             .await?;
         sqlx::query("DELETE FROM subject_progress WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM reward_transactions WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_question_correct WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_missions WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM mission_question_progress WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_question_missed WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_active_days WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_achievements WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_cosmetics WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_theme_selection WHERE user_id = ?1")
             .bind(user.id)
             .execute(&mut *tx)
             .await?;

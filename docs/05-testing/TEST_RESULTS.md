@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | Offline library and rewards
+
+- The combined candidate passed 261 tests with `cargo test --locked --all-targets --no-fail-fast`, plus `cargo fmt --all -- --check`, `cargo build --locked --bins` and `cargo clippy --locked --all-targets -- -D warnings`. Regression cases cover a quiz spanning the 21-day threshold and ineligible mission questions.
+- The frontend production build and all 126 tests in `node --test tests/*.test.js` passed. The low-data regression simulates an older server ignoring the text-only filter. All 52 tests in `python3 -m unittest discover -s scripts/tests -v` passed.
+- Browser checks use disposable fixture accounts and SQLite databases. Live verification is a separate release step.
+
 ## 2026-12-26 | Upgrade 1 Free Play formats
 
 - Verified all 60 records against the cited pages in the Mathematics, English and Science curriculum PDFs. Two independent AI reviewers solved the questions without keys, checked the rendered diagrams, then rechecked all seven affected items after revisions. See [per-item evidence](UPGRADE_1_REVIEW.json). No external teacher approval is claimed.

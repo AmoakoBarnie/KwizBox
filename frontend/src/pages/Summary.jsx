@@ -12,7 +12,8 @@ import { levelUp } from '../sound.js'
 import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
-import { useState, useEffect } from 'react'
+import { coinsLabel, earnedCoins, missionCoins, serverBadgeIds, totalEarnedCoins, walletBalance } from '../rewards.js'
+import { useState, useEffect, useMemo, useRef } from 'react'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -299,6 +300,12 @@ function renderSummary({
   // server leaderboard was updated.
   const offline = result.offline === true
   const duelCode = !offline && result.challenge?.code
+  // KwizCoins are server-awarded on submit; offline results never carry a
+  // rewards block and must never imply coins were earned.
+  const coinsEarned = offline ? 0 : earnedCoins(result.rewards)
+  const missionEarned = offline ? 0 : missionCoins(result.rewards)
+  const totalCoinsEarned = offline ? 0 : totalEarnedCoins(result.rewards)
+  const coinBalance = walletBalance(result.rewards)
 
   const { total, correct, accuracy, score, streak, feedback } = result
   // `streak` on a normal submit is the DAY streak; the in-quiz best streak now
@@ -376,6 +383,10 @@ function renderSummary({
       {offline && (
         <p className="offline-practice-banner summary-offline-banner" role="status">
           📴 Offline practice result · saved on this device only. XP, badges and leaderboards were not updated.
+          {result.offline_config?.subject && (
+            <> Pack: {classLabel(result.offline_config?.class_level)} · {result.offline_config.subject}
+              {result.offline_config.topic ? ` · ${result.offline_config.topic}` : ''}.</>
+          )}
         </p>
       )}
 
@@ -392,7 +403,7 @@ function renderSummary({
             <p>
               <strong>{correct}/{total} correct.</strong>{' '}
               {revisionMistakes.length
-                ? 'Practise the questions you missed below, then try for 12 out of 12.'
+                ? 'Practice the questions you missed below, then try for 12 out of 12.'
                 : 'Try again for 12 out of 12.'}
             </p>
           )}
@@ -467,6 +478,21 @@ function renderSummary({
             )}
           </motion.p>
 
+          {totalCoinsEarned > 0 && (
+            <p className="reward-coins" role="status">
+              🪙 +{coinsLabel(totalCoinsEarned)} earned
+              {coinsEarned > 0 && missionEarned > 0
+                ? ` (${coinsLabel(coinsEarned)} + mission ${coinsLabel(missionEarned)})`
+                : ''}
+              {coinBalance != null ? ` · Balance: ${coinsLabel(coinBalance)}` : ''}
+            </p>
+          )}
+          {missionEarned > 0 && (
+            <p className="reward-mission" role="status">
+              🎯 Mission complete! +{coinsLabel(missionEarned)}
+            </p>
+          )}
+
           {duelCode && <DuelLeaderboard key={duelCode} code={duelCode} />}
           {duelCode && <DuelChat code={duelCode} stage="results" />}
 
@@ -505,8 +531,12 @@ function renderSummary({
               onClick={() => {
                 if (replayParams) {
                   nav(`/quiz?${replayParams}`, { state: { replayPerfectRun: true } })
+                } else if (offline) {
+                  nav(result.offline_pack_id
+                    ? `/quiz?offline=true&pack=${encodeURIComponent(result.offline_pack_id)}`
+                    : '/quiz?offline=true')
                 } else {
-                  nav(offline ? '/quiz?offline=true' : '/play')
+                  nav('/play')
                 }
               }}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
@@ -515,7 +545,7 @@ function renderSummary({
               transition={{ delay: 0.45, type: 'spring', stiffness: 250, damping: 14 }}
             >
               <span className="action-icon" aria-hidden="true">🔁</span>{' '}
-              {replayParams ? 'Try Perfect Run Again' : offline ? 'Practise again' : 'Play Again'}
+              {replayParams ? 'Try Perfect Run Again' : offline ? 'Practice again' : 'Play Again'}
             </motion.button>
             {replayParams && (
               <button
@@ -675,28 +705,42 @@ export default function Summary() {
   const effectiveResult = result || stored?.result
   const effectiveCfg = cfg ?? stored?.cfg
 
+  // History and the refresh cache may outlive a sign-out. Old unowned
+  // results may be viewed without rewards, but cannot issue badges.
+  const displayResult = useMemo(() => {
+    if (!effectiveResult) return null
+    if (effectiveResult._owner_id != null) {
+      return String(user?.id) === String(effectiveResult._owner_id) ? effectiveResult : null
+    }
+    return effectiveResult.rewards ? { ...effectiveResult, rewards: undefined } : effectiveResult
+  }, [effectiveResult, user?.id])
+
+  const announcedResult = useRef(null)
   useEffect(() => {
-    // Award the current online attempt, not the cached direct-navigation
-    // fallback. Cumulative counts come from refreshed server progress.
-    if (!result || !user || isGuest || result.offline || result.unofficial) return
-    const { newBadges, newlyAwarded } = evaluateBadges(result, cfg, loadBadges(), user.progress)
-    saveBadges(newBadges)
-    window.__lastQuizResult = result
+    if (!result || !displayResult || displayResult._owner_id == null || !user || isGuest
+        || displayResult.offline || displayResult.unofficial || announcedResult.current === result) return
+    if (window.__lastQuizUserId !== user.id) delete window.__lastQuizBadgeIds
+    window.__lastQuizResult = displayResult
     window.__lastQuizCfg = cfg
     window.__lastQuizUserId = user.id
-    if (newlyAwarded.length) {
-      window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...newlyAwarded]
+    // Use only the server's awards for rewards-enabled learners. Never
+    // copy them to the legacy badge cache or award them again on refresh.
+    const serverMode = Boolean(displayResult.rewards) || serverBadgeIds(user.progress?.rewards) !== null
+    let awards
+    if (serverMode) {
+      announcedResult.current = result
+      const ids = displayResult.rewards?.new_badges
+      awards = Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []
+    } else {
+      const legacy = evaluateBadges(displayResult, cfg, loadBadges(user.id), user.progress)
+      saveBadges(legacy.newBadges, user.id)
+      awards = legacy.newlyAwarded
+    }
+    if (awards.length) {
+      window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...awards]
       levelUp()
     }
-  }, [result, cfg, user?.id, user?.progress, isGuest])
-
-  // All hooks run unconditionally — the old effects sat below the `!result`
-  // early return, which changes hook order once a result arrives.
-  useEffect(() => {
-    if (!effectiveResult) return
-    localStorage.setItem('kwizbox_last_result', JSON.stringify(effectiveResult))
-    localStorage.setItem('kwizbox_last_cfg', JSON.stringify(effectiveCfg))
-  }, [effectiveResult, effectiveCfg])
+  }, [result, displayResult, cfg, user?.id, user?.progress, isGuest])
 
   // System preference auto-detect (if mode selector exists elsewhere, skip)
   useEffect(() => {
@@ -710,7 +754,7 @@ export default function Summary() {
     }
   }, [])
 
-  if (!effectiveResult) {
+  if (!displayResult) {
     return (
       <div className="screen center">
         <p>No results to show.</p>
@@ -720,7 +764,7 @@ export default function Summary() {
   }
 
   return renderSummary({
-    result: effectiveResult,
+    result: displayResult,
     cfg: effectiveCfg,
     nav, user, isGuest,
     fromStorage: !result,

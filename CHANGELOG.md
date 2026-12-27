@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## 2026-12-27 | Offline library and rewards
+
+- Save multiple practice packs, update them in low-data mode and keep local revision history. Offline play remains unscored on the server.
+- Added KwizCoins, missions, trophies, subject ranks, personal records and cosmetic themes for eligible accounts. Returning learners get a smaller revision goal after 21 days away.
+- Protected results and trophy announcements on shared devices. Daily, duels, My Learning and mixed-format Free Play keep their existing grading rules.
+
 ## 2026-12-26 | Free Play question formats
 
 - Added typed and choice-based blanks and picture identification, with unscored retries and Mistake Notebook support.

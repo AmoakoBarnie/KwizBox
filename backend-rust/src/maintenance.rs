@@ -77,6 +77,42 @@ async fn has_quiz_attempts(pool: &SqlitePool) -> Result<bool, AppError> {
         != 0)
 }
 
+async fn has_reward_tables(pool: &SqlitePool) -> Result<bool, AppError> {
+    Ok(count(
+        pool,
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='reward_transactions'",
+    )
+    .await?
+        != 0)
+}
+
+async fn has_mission_tables(pool: &SqlitePool) -> Result<bool, AppError> {
+    Ok(count(
+        pool,
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='user_missions'",
+    )
+    .await?
+        != 0)
+}
+
+async fn has_achievement_table(pool: &SqlitePool) -> Result<bool, AppError> {
+    Ok(count(
+        pool,
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='user_achievements'",
+    )
+    .await?
+        != 0)
+}
+
+async fn has_cosmetic_table(pool: &SqlitePool) -> Result<bool, AppError> {
+    Ok(count(
+        pool,
+        "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='user_cosmetics'",
+    )
+    .await?
+        != 0)
+}
+
 async fn quiz_attempt_orphans(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, AppError> {
     if !has_quiz_attempts(pool).await? {
         return Ok(Vec::new());
@@ -103,6 +139,50 @@ async fn table_counts(pool: &SqlitePool) -> Result<Vec<(&'static str, i64)>, App
         counts.push((
             "quiz_attempts",
             count(pool, "SELECT COUNT(*) FROM quiz_attempts").await?,
+        ));
+    }
+    if has_reward_tables(pool).await? {
+        counts.push((
+            "reward_transactions",
+            count(pool, "SELECT COUNT(*) FROM reward_transactions").await?,
+        ));
+        counts.push((
+            "user_question_correct",
+            count(pool, "SELECT COUNT(*) FROM user_question_correct").await?,
+        ));
+    }
+    if has_mission_tables(pool).await? {
+        counts.push((
+            "user_missions",
+            count(pool, "SELECT COUNT(*) FROM user_missions").await?,
+        ));
+        counts.push((
+            "user_question_missed",
+            count(pool, "SELECT COUNT(*) FROM user_question_missed").await?,
+        ));
+        counts.push((
+            "mission_question_progress",
+            count(pool, "SELECT COUNT(*) FROM mission_question_progress").await?,
+        ));
+        counts.push((
+            "user_active_days",
+            count(pool, "SELECT COUNT(*) FROM user_active_days").await?,
+        ));
+    }
+    if has_achievement_table(pool).await? {
+        counts.push((
+            "user_achievements",
+            count(pool, "SELECT COUNT(*) FROM user_achievements").await?,
+        ));
+    }
+    if has_cosmetic_table(pool).await? {
+        counts.push((
+            "user_cosmetics",
+            count(pool, "SELECT COUNT(*) FROM user_cosmetics").await?,
+        ));
+        counts.push((
+            "user_theme_selection",
+            count(pool, "SELECT COUNT(*) FROM user_theme_selection").await?,
         ));
     }
     Ok(counts)

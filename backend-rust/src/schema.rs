@@ -131,6 +131,64 @@ const TABLES: &[(&str, &[&str])] = &[
 
 const CHALLENGE_VERSION_COLUMNS: &[&str] = &["challenge_code", "pack_digest"];
 
+const REWARD_TRANSACTION_COLUMNS: &[&str] = &[
+    "id",
+    "user_id",
+    "event_key",
+    "kind",
+    "amount",
+    "rules_version",
+    "question_id",
+    "attempt_id",
+    "period_key",
+    "created_at",
+];
+
+const USER_QUESTION_CORRECT_COLUMNS: &[&str] = &[
+    "user_id",
+    "question_id",
+    "subject",
+    "first_correct_at",
+    "last_correct_at",
+    "times_correct",
+];
+
+const USER_MISSION_COLUMNS: &[&str] = &[
+    "id",
+    "user_id",
+    "period_kind",
+    "period_key",
+    "mission_kind",
+    "subject",
+    "target",
+    "progress",
+    "status",
+    "reward_coins",
+    "created_at",
+    "completed_at",
+];
+
+const USER_QUESTION_MISSED_COLUMNS: &[&str] = &[
+    "user_id",
+    "question_id",
+    "subject",
+    "first_missed_at",
+    "last_missed_at",
+    "times_missed",
+    "resolved_at",
+];
+
+const MISSION_QUESTION_PROGRESS_COLUMNS: &[&str] =
+    &["user_id", "mission_id", "question_id", "counted_at"];
+
+const USER_ACTIVE_DAY_COLUMNS: &[&str] = &["user_id", "day_key", "first_active_at"];
+
+const USER_ACHIEVEMENT_COLUMNS: &[&str] = &["user_id", "badge_id", "earned_at"];
+
+const USER_COSMETIC_COLUMNS: &[&str] = &["user_id", "cosmetic_id", "purchased_at"];
+
+const USER_THEME_SELECTION_COLUMNS: &[&str] = &["user_id", "theme_id", "updated_at"];
+
 const ATTEMPT_COLUMNS: &[&str] = &[
     "attempt_id",
     "user_id",
@@ -165,6 +223,18 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
             &[
                 ("quiz_attempts", ATTEMPT_COLUMNS),
                 ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+                ("reward_transactions", REWARD_TRANSACTION_COLUMNS),
+                ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),
+                ("user_missions", USER_MISSION_COLUMNS),
+                ("user_question_missed", USER_QUESTION_MISSED_COLUMNS),
+                (
+                    "mission_question_progress",
+                    MISSION_QUESTION_PROGRESS_COLUMNS,
+                ),
+                ("user_active_days", USER_ACTIVE_DAY_COLUMNS),
+                ("user_achievements", USER_ACHIEVEMENT_COLUMNS),
+                ("user_cosmetics", USER_COSMETIC_COLUMNS),
+                ("user_theme_selection", USER_THEME_SELECTION_COLUMNS),
             ],
         )
         .await?;
@@ -183,6 +253,18 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         ))
         .execute(&mut *tx)
         .await?;
+        sqlx::raw_sql(include_str!("../migrations/0004_rewards.sql"))
+            .execute(&mut *tx)
+            .await?;
+        sqlx::raw_sql(include_str!("../migrations/0005_missions.sql"))
+            .execute(&mut *tx)
+            .await?;
+        sqlx::raw_sql(include_str!("../migrations/0006_achievements.sql"))
+            .execute(&mut *tx)
+            .await?;
+        sqlx::raw_sql(include_str!("../migrations/0007_shop.sql"))
+            .execute(&mut *tx)
+            .await?;
         tx.commit().await?;
         verify_schema(pool).await?;
         verify_tables(
@@ -190,6 +272,18 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
             &[
                 ("quiz_attempts", ATTEMPT_COLUMNS),
                 ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+                ("reward_transactions", REWARD_TRANSACTION_COLUMNS),
+                ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),
+                ("user_missions", USER_MISSION_COLUMNS),
+                ("user_question_missed", USER_QUESTION_MISSED_COLUMNS),
+                (
+                    "mission_question_progress",
+                    MISSION_QUESTION_PROGRESS_COLUMNS,
+                ),
+                ("user_active_days", USER_ACTIVE_DAY_COLUMNS),
+                ("user_achievements", USER_ACHIEVEMENT_COLUMNS),
+                ("user_cosmetics", USER_COSMETIC_COLUMNS),
+                ("user_theme_selection", USER_THEME_SELECTION_COLUMNS),
             ],
         )
         .await?;

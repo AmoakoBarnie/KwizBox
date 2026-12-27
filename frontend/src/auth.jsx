@@ -1,7 +1,21 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { api } from './api.js'
+import { syncShopThemeForSession } from './rewards.js'
 
 const AuthContext = createContext(null)
+
+// Account-specific browser state that must not survive sign-out on a
+// shared device: the cached last result/config and the shop theme choice.
+function clearAccountLocalState() {
+  delete window.__lastQuizUserId
+  delete window.__lastQuizResult
+  delete window.__lastQuizCfg
+  delete window.__lastQuizBadgeIds
+  for (const key of ['kwizbox_badges', 'kwizbox_badges_owner', 'kwizbox_last_result', 'kwizbox_last_cfg', 'kwiz_shop_theme']) {
+    try { localStorage.removeItem(key) } catch {}
+  }
+  try { document.documentElement.removeAttribute('data-shop-theme') } catch {}
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
@@ -21,7 +35,12 @@ export function AuthProvider({ children }) {
     const version = sessionVersion.current
     const sequence = ++refreshSequence.current
     const me = await api.me()
-    if (version === sessionVersion.current && sequence === refreshSequence.current) setUser(me)
+    // Only the guarded (current-session, newest) reply may change the
+    // identity — and with it the shop theme. Stale replies are discarded.
+    if (version === sessionVersion.current && sequence === refreshSequence.current) {
+      setUser(me)
+      syncShopThemeForSession(me?.progress?.rewards)
+    }
     return me
   }, [])
 
@@ -43,9 +62,18 @@ export function AuthProvider({ children }) {
         && sequence === refreshSequence.current
       try {
         const me = await api.me()
-        if (current()) setUser(me)
+        if (current()) {
+          setUser(me)
+          // Boot revalidation is a session change: dress the device in
+          // this account's theme (Classic for guests / rewards-off),
+          // never the previous account's stored pick.
+          syncShopThemeForSession(me?.progress?.rewards)
+        }
       } catch (_) {
-        if (current()) setUser(null)
+        if (current()) {
+          setUser(null)
+          syncShopThemeForSession(null)
+        }
       } finally {
         if (active) setLoading(false)
       }
@@ -57,6 +85,9 @@ export function AuthProvider({ children }) {
       setUser(null)
       setToken(null)
       setLoading(false)
+      // No authenticated identity offline: fall back to Classic until
+      // reconnect revalidation re-applies this account's theme.
+      syncShopThemeForSession(null)
     }
     window.addEventListener('online', load)
     window.addEventListener('offline', goOffline)
@@ -73,7 +104,19 @@ export function AuthProvider({ children }) {
     // A pre-revocation /me response must not restore a successfully logged-out
     // identity after the logout response has already been accepted.
     sessionVersion.current += 1
-    setUser(navigator.onLine === false ? null : usr)
+    if (!usr || (user && user.id !== usr.id)) {
+      // Sign-out, account switch or deletion: drop account-specific local state so
+      // the next learner on a shared device never sees this account's
+      // cached result or paid theme. Offline library packs stay (they are
+      // device-local practice, cleared via Settings).
+      clearAccountLocalState()
+    }
+    const effectiveUser = navigator.onLine === false ? null : usr
+    setUser(effectiveUser)
+    // Every sign-in (including switching accounts without signing out)
+    // re-dresses the device in the new account's equipped theme, or
+    // Classic when the account has none (guests, rewards off).
+    syncShopThemeForSession(effectiveUser?.progress?.rewards)
     setToken(null)
     setLogoutError('')
   }

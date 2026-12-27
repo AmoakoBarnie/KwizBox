@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-27 | Offline library and rewards
+
+The combined Rust and web candidate preserves the 2,886-item Git catalogue. It adds the device library and server rewards behind the existing rollout switches. Production activation and live counts must be verified separately. See [checks](docs/05-testing/TEST_RESULTS.md).
+
 ## 2026-12-26 | Free Play pilot
 
 The Upgrade 1 branch includes three new response formats and 60 reviewed items. The catalogue totals 2,886. Live availability requires a paired Rust and frontend release and a separate approved batch installation. See [review evidence](docs/05-testing/UPGRADE_1_REVIEW.json).

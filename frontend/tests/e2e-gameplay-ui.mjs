@@ -18,6 +18,7 @@ const browser = await chromium.launch({
 let passed = 0
 const cfg = { class_level: 'B4', subject: 'Mathematics', daily: false }
 const result = {
+  _owner_id: 42,
   total: 12, correct: 12, accuracy: 1, score: 208, streak: 1, best_streak: 12,
   daily_streak: 1, lifetime_score: 1200,
   feedback: Array.from({ length: 12 }, (_, i) => ({ question_id: i + 1,
@@ -231,7 +232,7 @@ try {
   })
 
   await run('guest summary opens signup and retains the form after failed registration', async () => {
-    const f = await fixture({ user: makeUser({ id: 9, is_guest: true }), summary: { result, cfg } })
+    const f = await fixture({ user: makeUser({ id: 9, is_guest: true }), summary: { result: { ...result, _owner_id: 9 }, cfg } })
     f.server.registerFailures = 1
     try {
       await f.page.goto(`${base}/summary`)
@@ -248,6 +249,31 @@ try {
       await expect(f.page.getByRole('heading', { name: 'Choose how to play', exact: true })).toBeVisible()
       assert.equal(f.server.registerCalls, 2)
       assert.equal(f.server.user.is_guest, false)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('shared devices hide another account’s score and do not award its badges', async () => {
+    const f = await fixture({ user: makeUser({ id: 43 }), summary: { result, cfg } })
+    try {
+      await f.page.goto(`${base}/summary`)
+      await expect(f.page.getByText('No results to show.')).toBeVisible()
+      assert.equal(await f.page.evaluate(() => localStorage.getItem('kwizbox_badges')), null)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('server trophies stay separate from local badges on Summary and Profile', async () => {
+    const user = makeUser()
+    user.progress.rewards = { achievements: [] }
+    const f = await fixture({ user, summary: { result: { ...result, rewards: { new_badges: [] } }, cfg } })
+    try {
+      await f.page.goto(`${base}/summary`)
+      await expect(f.page.getByRole('button', { name: 'Share Result', exact: false })).toBeVisible()
+      assert.equal(await f.page.evaluate(() => localStorage.getItem('kwizbox_badges')), null)
+      await f.page.goto(`${base}/profile`)
+      await expect(f.page.getByText('Audit learner', { exact: true }).first()).toBeVisible()
+      assert.equal(await f.page.evaluate(() => localStorage.getItem('kwizbox_badges')), null)
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
@@ -319,7 +345,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/10 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/12 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

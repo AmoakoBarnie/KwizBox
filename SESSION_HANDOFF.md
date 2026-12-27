@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-27 | Offline library and rewards
+
+Verify the combined commit in CI and follow the [Rust release procedure](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md) on the existing volume. Test the reward ledger with a temporary allowlisted account before wider activation. Keep the Daily schedule and installed question set unchanged.
+
 ## 2026-12-26 | Upgrade 1
 
 Use [the pilot setup](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-60-question-batch) to reproduce the reviewed Free Play batch. Confirm CI on the branch before merging. No production database changes were made. Check for conflicting IDs and verify a backup before any later installation. Daily, duels and offline practice retain the previous formats.

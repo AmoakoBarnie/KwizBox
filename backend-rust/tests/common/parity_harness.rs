@@ -44,10 +44,39 @@ pub struct Env {
 #[allow(dead_code)] // helper surface; each test crate uses its subset
 impl Env {
     pub async fn new() -> Self {
+        Self::with_rewards_enabled(false).await
+    }
+
+    pub async fn with_rewards_enabled(rewards_enabled: bool) -> Self {
+        Self::build(rewards_enabled, Vec::new(), true).await
+    }
+
+    /// Rewards stay globally off, but the listed user ids (the Stage 6
+    /// rollout allowlist) get the full rewards surface.
+    pub async fn with_rewards_test_users(test_user_ids: &[i64]) -> Self {
+        Self::build(false, test_user_ids.to_vec(), true).await
+    }
+
+    /// Build an Env whose connections run with foreign-key enforcement
+    /// toggled, to prove reward cleanup does not rely on cascades.
+    pub async fn with_foreign_keys_enabled(foreign_keys_enabled: bool) -> Self {
+        Self::build(false, Vec::new(), foreign_keys_enabled).await
+    }
+
+    /// Rewards flag plus foreign-key enforcement, for combined scenarios.
+    pub async fn with_options(rewards_enabled: bool, foreign_keys_enabled: bool) -> Self {
+        Self::build(rewards_enabled, Vec::new(), foreign_keys_enabled).await
+    }
+
+    async fn build(
+        rewards_enabled: bool,
+        rewards_test_user_ids: Vec<i64>,
+        enforce_foreign_keys: bool,
+    ) -> Self {
         let _ = tracing_subscriber::fmt().with_test_writer().try_init();
         let dir = tempfile::tempdir().expect("temp dir");
         let path = dir.path().join("parity.db");
-        let pool = database::connect_path(&path, true)
+        let pool = database::connect_path(&path, enforce_foreign_keys)
             .await
             .expect("connect database");
         schema::ensure_schema(&pool).await.expect("schema");
@@ -61,7 +90,9 @@ impl Env {
             allowed_origins: vec!["http://localhost:5173".parse().expect("origin")],
             request_timeout_secs: 5,
             max_body_bytes: 64 * 1024,
-            enforce_foreign_keys: true,
+            enforce_foreign_keys,
+            rewards_enabled,
+            rewards_test_user_ids: rewards_test_user_ids.into_iter().collect(),
             access_token_ttl_secs: 60 * 60 * 24 * 30,
             admin_token_ttl_secs: 60 * 60 * 2,
             frontend_dist: "frontend/dist".to_string(),
@@ -1449,6 +1480,28 @@ pub async fn scenario_offline_pack(env: &Env) {
     ids.sort_unstable();
     assert_eq!(ids, vec![4, 5, 6, 7, 9]);
 
+    // Offline packs may request up to 36 questions (the library pack size);
+    // beyond that the request is rejected like other invalid pack counts.
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 36}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 200, "36-question offline pack failed: {body}");
+    assert_eq!(ids_of(&body).len(), 5);
+
+    let (status, _, _) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 37}),
+            None,
+        )
+        .await;
+    assert_eq!(
+        status, 422,
+        "offline pack above 36 questions must be rejected"
+    );
+
     // sub_topic filter is applied to the offline pool too.
     let (status, _, body) = env
         .offline_pack(
@@ -1490,6 +1543,35 @@ pub async fn scenario_offline_pack(env: &Env) {
         env.sessions_count().await,
         0,
         "offline pack must not create a session"
+    );
+
+    // text_only (low-data downloads) excludes questions whose stem needs a
+    // diagram; a normal download still returns them.
+    sqlx::query("UPDATE questions SET image_url = '/media/questions/parity.svg' WHERE id = 9")
+        .execute(&env.pool)
+        .await
+        .expect("give one pool question a diagram");
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 36, "text_only": true}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 200, "text-only offline pack failed: {body}");
+    let mut ids = ids_of(&body);
+    ids.sort_unstable();
+    assert_eq!(ids, vec![4, 5, 6, 7]);
+
+    let (status, _, body) = env
+        .offline_pack(
+            json!({"class_level": "B9", "subject": "Mathematics", "topic": "ParityProbe", "count": 36}),
+            None,
+        )
+        .await;
+    assert_eq!(status, 200, "full offline pack failed: {body}");
+    assert!(
+        ids_of(&body).contains(&9),
+        "normal packs keep diagram questions"
     );
 }
 

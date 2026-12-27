@@ -35,13 +35,16 @@ export const BADGES = [
   { id: 'daily_player',  name: 'Daily Devotee',  desc: 'Complete a Daily Challenge',         icon: '☀️' },
   { id: 'level_5',       name: 'Whiz Kid',       desc: 'Reach level 5 (1000 lifetime pts)',  icon: '🧠' },
   { id: 'level_10',      name: 'Kwiz Master',    desc: 'Reach level 10 (4500 lifetime pts)', icon: '👑' },
+  // Server-evaluated only (Stage 5): local evaluation has no session history.
+  { id: 'welcome_back',  name: 'Welcome Back',   desc: 'Finish a quiz after a break of 21+ days', icon: '🎈' },
 ]
 
 const BADGE_KEY = 'kwizbox_badges'
 
 /** Load earned badge IDs from localStorage (survives sessions). */
-export function loadBadges() {
+export function loadBadges(userId) {
   try {
+    if (userId == null || localStorage.getItem('kwizbox_badges_owner') !== String(userId)) return []
     const saved = JSON.parse(localStorage.getItem(BADGE_KEY) || '[]')
     return Array.isArray(saved) ? saved : []
   } catch {
@@ -50,8 +53,14 @@ export function loadBadges() {
 }
 
 /** Save earned badge IDs to localStorage. */
-export function saveBadges(earned) {
-  try { localStorage.setItem(BADGE_KEY, JSON.stringify(earned)) } catch {}
+export function saveBadges(earned, userId) {
+  if (userId == null) return
+  try {
+    // Invalidate the old owner before a write which may fail on quota.
+    localStorage.removeItem('kwizbox_badges_owner')
+    localStorage.setItem(BADGE_KEY, JSON.stringify(earned))
+    localStorage.setItem('kwizbox_badges_owner', String(userId))
+  } catch {}
 }
 
 /**

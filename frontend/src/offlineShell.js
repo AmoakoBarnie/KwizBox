@@ -88,7 +88,7 @@ export async function registerOfflineShell({ production, native = false }) {
 
 export const offlineShellMessages = {
   ready: 'Ready to reopen offline in this browser. Keep a saved question pack on this device.',
-  native: 'The app is installed on this device. Save a question pack to practise offline.',
+  native: 'The app is installed on this device. Save a question pack to practice offline.',
   preparing: 'Preparing offline reopening. Keep KwizBox open and connected until it is ready.',
   waiting: 'An app update is ready. After finishing your quiz, close all KwizBox tabs and reopen while connected.',
   unavailable: 'Offline reopening is not ready. Keep this page open to use saved questions, or reconnect and reload.',

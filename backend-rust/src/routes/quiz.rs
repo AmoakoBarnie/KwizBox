@@ -85,6 +85,10 @@ pub struct PackRequest {
     // older clients keep the original reviewed selector contract.
     #[serde(default)]
     pub practice_catalogue: bool,
+    // Offline low-data downloads only: exclude questions whose stem needs a
+    // diagram, so the saved pack needs no downloaded images to play.
+    #[serde(default)]
+    pub text_only: bool,
     #[serde(default)]
     pub mixed_formats: bool,
 }
@@ -567,6 +571,10 @@ async fn pool_ids(
         QueryBuilder::new(format!("SELECT id FROM {view} WHERE class_level = "));
     qb.push_bind(&body.class_level);
     qb.push(" AND is_active = 1");
+    // Filter the reviewed image field before selecting a low-data pack.
+    if !online && body.text_only {
+        qb.push(" AND COALESCE(image_url, '') = ''");
+    }
     if !(online && body.mixed_formats && body.practice_catalogue && !body.daily) {
         qb.push(" AND id IN (SELECT id FROM classic_questions)");
     }
@@ -707,17 +715,31 @@ impl FromRequestParts<AppState> for OptionalUser {
 // Handlers
 // ---------------------------------------------------------------------------
 
+/// Largest pack an offline download may request. Offline packs are saved in
+/// the device library (up to 36 questions per subject pack); live online
+/// packs keep the tighter cap of 20.
+const OFFLINE_PACK_MAX_COUNT: i64 = 36;
+
 fn validate_pack(body: &PackRequest) -> Result<(), AppError> {
+    validate_pack_request(body, 20)
+}
+
+fn validate_offline_pack(body: &PackRequest) -> Result<(), AppError> {
+    validate_pack_request(body, OFFLINE_PACK_MAX_COUNT)
+}
+
+fn validate_pack_request(body: &PackRequest, max_count: i64) -> Result<(), AppError> {
     if !VALID_CLASSES.contains(&body.class_level.as_str()) {
         return Err(AppError::UnprocessableDetail(format!(
             "class_level must be one of {}",
             VALID_CLASSES.join(", ")
         )));
     }
-    if !(1..=20).contains(&body.count) {
-        return Err(AppError::UnprocessableDetail(
-            "count must be between 1 and 20".to_string(),
-        ));
+    if !(1..=max_count).contains(&body.count) {
+        return Err(AppError::UnprocessableDetail(format!(
+            "count must be between 1 and {}",
+            max_count
+        )));
     }
     if let Some(difficulty) = &body.difficulty {
         if !VALID_DIFFICULTIES.contains(&difficulty.as_str()) {
@@ -883,7 +905,7 @@ async fn offline_pack(
     OptionalUser(user): OptionalUser,
     JsonExt(body): JsonExt<PackRequest>,
 ) -> Result<Response, AppError> {
-    validate_pack(&body)?;
+    validate_offline_pack(&body)?;
 
     // Daily challenges are live competitions: refusing the key keeps answers
     // from being downloaded ahead of play (ADR 0003, decision 3).
@@ -1075,6 +1097,7 @@ async fn submit(
     let mut per_difficulty: BTreeMap<String, i64> = BTreeMap::new();
     let mut feedback: Vec<AnswerFeedback> = Vec::new();
     let mut points_breakdown_list: Vec<PointEntry> = Vec::new();
+    let mut correct_questions: Vec<(i64, String)> = Vec::new();
 
     for answer in &body.answers {
         let Some(question) = by_id.get(&answer.question_id) else {
@@ -1085,6 +1108,7 @@ async fn submit(
         let mut points = 0i64;
         if is_correct {
             correct += 1;
+            correct_questions.push((question.id, question.subject.clone()));
             running_streak += 1;
             best_streak = best_streak.max(running_streak);
             points = question_points(&question.difficulty, answer.seconds_taken, running_streak);
@@ -1132,7 +1156,7 @@ async fn submit(
         round_to(correct as f64 / total as f64, 4)
     };
 
-    let (session_id, streak, daily_streak, lifetime_score) = match &user {
+    let (session_id, streak, daily_streak, lifetime_score, rewards) = match &user {
         Some(user) => {
             let mut user = sqlx::query_as::<_, UserRow>(auth::USER_BY_ID)
                 .bind(user.id)
@@ -1179,10 +1203,85 @@ async fn submit(
             update_progress(&mut tx, &mut user, &body, &by_id, score).await?;
             mark_seen(&mut tx, user.id, &body.question_ids, &by_id).await?;
 
+            // Stage 1 wallet + Stage 2 missions: award inside this
+            // transaction, after grading and progress, so the stored
+            // response, ledger and mission progress commit together.
+            // Guests and friend-challenge sessions never earn.
+            let rewards = if state.config.rewards_enabled_for(user.id) && !user.is_guest {
+                let challenge_code: Option<String> = sqlx::query_scalar::<_, Option<String>>(
+                    "SELECT challenge_code FROM quiz_sessions WHERE id = ?1",
+                )
+                .bind(session_id)
+                .fetch_optional(&mut *tx)
+                .await?
+                .flatten();
+                match challenge_code {
+                    Some(_) => None,
+                    None => {
+                        let reward_time = now_unix();
+                        let award = crate::rewards::award_first_correct(
+                            &mut tx,
+                            user.id,
+                            attempt_id,
+                            &correct_questions,
+                            reward_time,
+                        )
+                        .await?;
+                        let class_level = user.class_level.clone();
+                        let correct_ids: std::collections::HashSet<i64> =
+                            correct_questions.iter().map(|(id, _)| *id).collect();
+                        let graded_answers: Vec<(i64, String, bool)> = body
+                            .answers
+                            .iter()
+                            .filter_map(|answer| {
+                                let question = by_id.get(&answer.question_id)?;
+                                let is_correct = correct_ids.contains(&answer.question_id);
+                                Some((answer.question_id, question.subject.clone(), is_correct))
+                            })
+                            .collect();
+                        let completed_missions = crate::missions::record_submit(
+                            &mut tx,
+                            user.id,
+                            class_level.as_deref(),
+                            attempt_id,
+                            &graded_answers,
+                            reward_time,
+                        )
+                        .await?;
+                        // Stage 3 trophies: evaluate from server evidence
+                        // (this session is already marked completed above).
+                        let new_badges = crate::achievements::evaluate_achievements(
+                            &mut tx,
+                            user.id,
+                            reward_time,
+                        )
+                        .await?;
+                        Some(
+                            crate::rewards::merge_mission_earnings(
+                                &mut tx,
+                                user.id,
+                                award,
+                                &completed_missions,
+                                new_badges,
+                            )
+                            .await?,
+                        )
+                    }
+                }
+            } else {
+                None
+            };
+
             let streak = user.current_streak.unwrap_or(0);
-            (session_id, streak, streak, user.lifetime_score.unwrap_or(0))
+            (
+                session_id,
+                streak,
+                streak,
+                user.lifetime_score.unwrap_or(0),
+                rewards,
+            )
         }
-        None => (0, 0, 0, 0),
+        None => (0, 0, 0, 0, None),
     };
 
     let mut points_breakdown = Map::new();
@@ -1190,7 +1289,7 @@ async fn submit(
         points_breakdown.insert(difficulty, Value::from(points));
     }
 
-    let response = json!({
+    let mut response = json!({
         "session_id": session_id,
         "total": total,
         "correct": correct,
@@ -1204,6 +1303,9 @@ async fn submit(
         "daily_streak": daily_streak,
         "lifetime_score": lifetime_score,
     });
+    if let Some(rewards) = rewards {
+        response["rewards"] = crate::rewards::merged_award_json(&rewards);
+    }
     let stored = sqlx::query(
         "UPDATE quiz_attempts SET request_json = ?1, response_json = ?2, completed_at = ?3 \
          WHERE attempt_id = ?4 AND completed_at IS NULL",
@@ -1443,7 +1545,12 @@ async fn progress(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
 ) -> Result<JsonExt<Value>, AppError> {
-    let value = crate::progress::build_progress(&state.pool, auth.user.id).await?;
+    let value = crate::progress::build_progress(
+        &state.pool,
+        auth.user.id,
+        state.config.rewards_enabled_for(auth.user.id),
+    )
+    .await?;
     Ok(JsonExt(value))
 }
 
