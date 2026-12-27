@@ -332,8 +332,8 @@ fn b7_french_additions_preserve_existing_daily_rotation() {
     let groups = pools();
     let launch = (2026, 12, 29);
     let added = [
-        -1133061, -1133062, -1133063, -1133064, -1133065,
-        -1133066, -1133067, -1133068, -1133069, -1133070,
+        -1133061, -1133062, -1133063, -1133064, -1133065, -1133066, -1133067, -1133068, -1133069,
+        -1133070,
     ];
     for subject in ["French", "Mixed"] {
         let body = request("B7", subject, 12);
