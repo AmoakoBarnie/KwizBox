@@ -1,3 +1,4 @@
+import { checkInteractive } from './interactive-formats.mjs'
 // Only disposable, local data. Run after the Vite build and cargo build --bins.
 import assert from 'node:assert/strict'
 import { spawn, execFileSync } from 'node:child_process'
@@ -32,7 +33,7 @@ with db:
         VALUES (:id,:class_level,:subject,:topic,:strand,:difficulty,:question,
                 :option_a,:option_b,:option_c,:option_d,:answer_index,:explanation,1,:question_type)""",
         [q for q in json.load(open(sys.argv[3])) if q['class_level'] not in ('B4','B5','B6')])
-    db.execute(open(sys.argv[4]).read(), (open(sys.argv[3]).read(), '2026-12-26-free-play-60'))
+    db.execute(open(sys.argv[4]).read(), {"1": open(sys.argv[3]).read(), "2": "2026-12-26-free-play-60"})
 `, database, join(backend, 'migrations/0001_initial_sqlite_schema.sql'), catalogue, join(backend, 'src/install_reviewed_authored.sql')])
 
   const socket = createServer()
@@ -65,6 +66,7 @@ with db:
   pilotPage.on('pageerror', e => errors.push(e.message))
   await checkFormats({ base, context: primary, page: pilotPage, byId, database })
   await primary.close()
+  await checkInteractive({ browser, base, byId, database, backend, catalogue, errors })
   await page.goto(base + '/learning')
   await expect(button('Get started ›')).toBeVisible()
   const login = await context.request.post(base + '/auth/guest', {

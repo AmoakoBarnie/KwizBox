@@ -1,3 +1,4 @@
+import { answerText, isInteractive } from '../interactiveAnswers.js'
 import DuelChat from '../components/DuelChat.jsx'
 import { classLabel } from '../classLevels.js'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -94,8 +95,8 @@ function renderReviewItem({ f, n }) {
       <p className="rq-q">{f.question}</p>
       <p className="rq-a">
         Your answer:{' '}
-        <b>{f.question_type === 'fill_blank'
-          ? (f.options[f.selected_index] ?? 'Different answer')
+        <b>{isInteractive(f) || f.question_type === 'fill_blank'
+          ? answerText(f, f, 'selected')
           : f.selected_index >= 0
           ? `${String.fromCharCode(65 + f.selected_index)}. ${f.options[f.selected_index]}`
           : '— (no answer)'}
@@ -104,7 +105,7 @@ function renderReviewItem({ f, n }) {
       {!f.is_correct && (
         <p className="rq-correct">
           Correct answer:{' '}
-          <b>{f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{f.options[f.correct_index]}</b>
+          <b>{!isInteractive(f) && f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{answerText(f, f)}</b>
         </p>
       )}
       {f.explanation && <ExplanationSteps explanation={f.explanation} />}

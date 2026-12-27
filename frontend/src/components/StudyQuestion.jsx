@@ -1,5 +1,7 @@
 import { diagramAlt } from '../diagramAlt.js'
 import { useEffect, useRef, useState } from 'react'
+import InteractiveAnswer from './InteractiveAnswer.jsx'
+import { answerText, isInteractive, practiceCorrect } from '../interactiveAnswers.js'
 import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
 import { api, mediaUrl } from '../api.js'
 import { tutorHints, tutorReflection } from '../learningTutor.js'
@@ -59,7 +61,10 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
           <p className="learn-label">{q.subject} · {q.topic}</p>
           {q.image_url && <img className="q-image" src={mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
           <h3>{q.question}</h3>
-          <div className="learn-choices">
+          {isInteractive(q) ? (
+            <InteractiveAnswer question={q} choice={choice} disabled={answered}
+              correct={item.correct_indices} onAnswer={setChoice} />
+          ) : <div className="learn-choices">
             {q.question_type === 'fill_blank' ? (
               <BlankAnswer numeric={q.subject === 'Mathematics'} disabled={answered}
                 onAnswer={text => setChoice(practiceIndex(text, q.options))} />
@@ -70,7 +75,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
                 <span>{option}{answered && (index === item.correct_index ? ' ✓' : index === choice ? ' ✕' : '')}</span>
               </button>
             ))}
-          </div>
+          </div>}
           {reviewed && !answered && <>
             <div aria-live="polite">
               {hints.slice(0, step).map((hint, index) => <p className="learn-clue" key={hint}><b>Hint {index + 1}</b> {hint}</p>)}
@@ -83,9 +88,9 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
           </>}
           {answered && <>
             <div role="status" className="learn-clue">
-              <strong>{choice === item.correct_index ? 'You got it!' : 'Correct answer · ' + q.options[item.correct_index]}</strong>
+              <strong>{practiceCorrect(q, choice, item) ? 'You got it!' : 'Correct answer · ' + answerText(q, item)}</strong>
               {item.explanation && <p>{item.explanation}</p>}
-              {study.mistake && item.selected_index >= 0 && <p>In your quiz you chose <b>{q.options[item.selected_index]}</b>.</p>}
+              {study.mistake && item.selected_index >= 0 && <p>In your quiz you chose <b>{answerText(q, item, 'selected')}</b>.</p>}
               {reviewed && <p>{tutorReflection(q)}</p>}
             </div>
             <button className="btn primary" onClick={() => practise(q)}>Practise this topic in Free Play</button>

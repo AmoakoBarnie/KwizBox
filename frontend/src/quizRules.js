@@ -1,3 +1,5 @@
+import { isInteractive, validSelection } from './interactiveAnswers.js'
+
 // Shared presentation/practice rules. Rust scoring remains authoritative.
 // Keep the vectors in tests/quizRules.test.js in sync with backend-rust/src/scoring.rs.
 function roundHalfEven(value) {
@@ -55,6 +57,15 @@ export function perfectRunParams(cfg) {
   return params.toString()
 }
 
+function revisionFormat(entry) {
+  if (isInteractive(entry)) return {
+    question_type: entry.question_type,
+    correct_indices: entry.correct_indices,
+    selected_indices: entry.selected_indices,
+  }
+  return entry.question_type === 'fill_blank' ? { question_type: 'fill_blank' } : {}
+}
+
 function hasUsableRevisionContent(item) {
   return Boolean(
     item
@@ -63,9 +74,8 @@ function hasUsableRevisionContent(item) {
     && item.question.trim()
     && Array.isArray(item.options)
     && item.options.length > 0
-    && Number.isInteger(item.correct_index)
-    && item.correct_index >= 0
-    && item.correct_index < item.options.length,
+    && (isInteractive(item) ? validSelection(item, item.correct_indices)
+      : Number.isInteger(item.correct_index) && item.correct_index >= 0 && item.correct_index < item.options.length),
   )
 }
 
@@ -117,6 +127,7 @@ export function buildRevisionItems(feedback, mediaByQuestionId = {}) {
     seen.add(key)
     const item = {
       question_id: entry.question_id,
+      ...revisionFormat(entry),
       question: entry.question,
       options: Array.isArray(entry.options) ? [...entry.options] : [],
       correct_index: entry.correct_index,
@@ -167,7 +178,7 @@ export function eligibleRevisionItems({ result, cfg, revisionItems, fromStorage 
     // navigation-supplied item only contributes the retained image reference.
     const item = {
       question_id: feedback.question_id,
-      ...(feedback.question_type === 'fill_blank' && { question_type: 'fill_blank' }),
+      ...revisionFormat(feedback),
       question: feedback.question ?? supplied.question,
       options: Array.isArray(feedback.options) && feedback.options.length
         ? [...feedback.options]

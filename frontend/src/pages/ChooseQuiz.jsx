@@ -29,7 +29,7 @@ export default function ChooseQuiz() {
   const [curriculum, setCurriculum] = useState(null)
   const [curriculumError, setCurriculumError] = useState('')
   const [curriculumRetry, setCurriculumRetry] = useState(0)
-  const curriculumKey = JSON.stringify([cls, subject, daily])
+  const curriculumKey = JSON.stringify([cls, subject, offline, daily])
   const loaded = curriculum?.key === curriculumKey
   const byTopic = loaded ? curriculum.byTopic : {}
   const topics = Object.keys(byTopic).sort()
@@ -54,7 +54,7 @@ export default function ChooseQuiz() {
     let cancelled = false
     setCurriculumError('')
     if (!cls || !subject || !online) return
-    api.curriculum.topics(daily)
+    api.curriculum.topics(daily, offline)
       .then(data => {
         if (cancelled) return
         const next = data?.[subject]?.[cls] || {}
@@ -67,7 +67,7 @@ export default function ChooseQuiz() {
         if (!cancelled) setCurriculumError('Could not load topics. Check your connection and retry.')
       })
     return () => { cancelled = true }
-  }, [cls, subject, daily, curriculumRetry, online])
+  }, [cls, subject, offline, daily, curriculumRetry, online])
 
   // Load any pack saved on this device and track connection changes.
   useEffect(() => {

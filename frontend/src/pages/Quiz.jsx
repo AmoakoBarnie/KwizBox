@@ -1,4 +1,6 @@
 import { diagramAlt } from '../diagramAlt.js'
+import InteractiveAnswer from '../components/InteractiveAnswer.jsx'
+import { isInteractive, validSelection } from '../interactiveAnswers.js'
 import BlankAnswer from '../components/BlankAnswer.jsx'
 import PracticeFeedback from '../components/PracticeFeedback.jsx'
 import DuelChat from '../components/DuelChat.jsx'
@@ -201,6 +203,9 @@ export default function Quiz() {
 
   useEffect(() => {
     if (!pack) return
+    // A long sequence or its explanation can leave the next prompt above
+    // the viewport. Keep the start of the question in reach on phones.
+    if (idx && (isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
     const start = Date.now()
     pendingAnswer.current = null
     checking.current = false
@@ -274,8 +279,11 @@ export default function Quiz() {
         ? `${perfectProgress.correct} correct so far. Keep going — every remaining answer counts.`
         : 'Try for 12/12 next round. Every answer still counts, and you can practise missed questions at the end.'
 
+  const interactive = isInteractive(q)
   const typed = q.question_type === 'fill_blank'
   const formatLabel = {
+    multi_select: 'Multiple correct answers',
+    ordering: 'Arrange in order',
     fill_blank: 'Fill in the blank',
     blank_choice: 'Choose the missing answer',
     picture_id: 'Picture identification',
@@ -297,7 +305,8 @@ export default function Quiz() {
     checking.current = true
     setLocked(true)
     setCheckError('')
-    const response = typed ? { selected_index: -1, answer_text: i } : { selected_index: i }
+    const response = interactive ? { selected_index: -1, selected_indices: i }
+      : typed ? { selected_index: -1, answer_text: i } : { selected_index: i }
     const seconds_taken = pendingAnswer.current.seconds
     let checked
     try {
@@ -306,6 +315,7 @@ export default function Quiz() {
         : await api.check({ question_id: q.id, ...response, ...(!challenge && attemptId ? { attempt_id: attemptId } : {}) }, token)
       if (!mounted.current) return
       if (typeof checked?.is_correct !== 'boolean' || !Number.isInteger(checked.correct_index)
+          || (interactive && !validSelection(q, checked.correct_indices))
           || (typed && !checked.review_options?.[checked.correct_index])) {
         throw new Error('Invalid answer feedback')
       }
@@ -330,11 +340,11 @@ export default function Quiz() {
       : 0
     setStreak(newStreak)
     setCombo(newCombo)
-    setReveal({ is_correct, correct_index, explanation, review_options: checked.review_options })
+    setReveal(checked)
     if (practice && !is_correct) {
       setMisses(prev => [...prev, {
         index: idx, question: typed ? { ...q, options: checked.review_options } : q,
-        correct_index, explanation,
+        correct_index, correct_indices: checked.correct_indices, explanation,
       }])
     }
     if (practice && !offline) {
@@ -657,7 +667,7 @@ export default function Quiz() {
       {/* Question card */}
       <motion.div
         key={q.id}
-        className="question-card"
+        className={interactive ? 'question-card interactive' : 'question-card'}
       >
           <span className="badge">{questionBadge(q, !!reveal)}</span>
           {formatLabel && <p className="question-format">{formatLabel}</p>}
@@ -668,11 +678,15 @@ export default function Quiz() {
           )}
           <h2>{q.question}</h2>
 
+          {interactive && (
+            <InteractiveAnswer question={q} onAnswer={choose} disabled={locked || answered}
+              choice={reveal ? selected : null} correct={reveal?.correct_indices} />
+          )}
           {typed && (
             <BlankAnswer key={q.id} numeric={q.subject === 'Mathematics'}
               disabled={locked || answered || !!reveal} onAnswer={choose} />
           )}
-          <div className={`options${isTF ? ' tf' : ''}`}>
+          {!interactive && !typed && <div className={`options${isTF ? ' tf' : ''}`}>
             {q.options.map((opt, i) => {
               const isPicked = selected === i
               const correctIdx = reveal?.correct_index
@@ -711,7 +725,7 @@ export default function Quiz() {
                 </motion.button>
               )
             })}
-          </div>
+          </div>}
 
           <AnimatePresence>
             {reveal && (

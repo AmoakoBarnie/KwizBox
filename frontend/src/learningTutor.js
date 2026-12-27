@@ -137,6 +137,12 @@ function prompts({ class_level }) {
 }
 
 export function tutorHints(question) {
+  if (question.question_type === 'multi_select') return [
+    'Check each choice separately. Which ones meet every part of the question?', strategy(question),
+  ]
+  if (question.question_type === 'ordering') return [
+    'Find the first and last items. Which of the two remaining items comes next?', strategy(question),
+  ]
   const first = question.question_type === 'image_mcq'
     ? 'Find the part of the picture the question refers to. What can you see there?'
     : prompts(question)[0]

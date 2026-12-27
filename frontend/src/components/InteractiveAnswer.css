@@ -1,0 +1,127 @@
+.question-card.interactive h2 {
+  font-size: clamp(19px, 5vw, 24px);
+  line-height: 1.35;
+  margin: 10px 0 14px;
+  overflow-wrap: anywhere;
+}
+
+.interactive-answer {
+  --answer-accent: var(--green-dark);
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink);
+  text-align: left;
+  font: 650 16px/1.35 var(--font-body);
+  overflow-wrap: anywhere;
+}
+html[data-mode=light] .interactive-answer { --answer-accent: #076040; }
+.interaction-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+}
+.interaction-tip strong { color: var(--answer-accent); white-space: nowrap; }
+.interactive-answer button:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.interactive-answer button:disabled { cursor: default; }
+.interactive-answer .multi-choice, .interactive-answer .order-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 5px;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  border-radius: 14px;
+}
+.interactive-answer .multi-choice { padding: 10px; }
+.interactive-answer .multi-choice:enabled { cursor: pointer; }
+.interactive-answer .multi-choice:enabled:hover,
+.interactive-answer .order-controls button[aria-disabled=false]:enabled:hover {
+  border-color: var(--answer-accent);
+}
+.interactive-answer .multi-choice[aria-pressed=true]:not([data-verdict]), .order-row[data-target=true] {
+  background: #00d27e18;
+  border-color: var(--answer-accent);
+}
+.choice-box, .order-handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  border-radius: 7px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--muted);
+}
+.multi-choice[aria-pressed=true] .choice-box {
+  background: var(--green);
+  border-color: transparent;
+  color: #002f21;
+}
+.order-handle {
+  touch-action: none;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: #00d27e20;
+  color: var(--answer-accent);
+  cursor: grab;
+}
+.order-handle::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  width: 12px;
+  border-bottom: 2px dotted currentColor;
+}
+[data-verdict] .order-handle::after { display: none; }
+.order-handle:active { cursor: grabbing; }
+.order-text { flex: 1; }
+.order-controls { display: flex; flex: none; gap: 2px; }
+.interactive-answer .order-controls button, .interactive-answer .reset-order {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: var(--glass);
+  color: inherit;
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+.interactive-answer .reset-order { flex: none; white-space: nowrap; font-size: 14px; width: auto; padding: 0 12px; }
+.interactive-answer .order-controls button[aria-disabled=true] { opacity: .35; cursor: default; }
+.order-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.interactive-answer .submit-interactive { margin: 5px 0 0; min-height: 48px; }
+.interactive-answer .submit-interactive:disabled { opacity: .55; }
+.interactive-answer [data-verdict] strong { font-size: 13px; margin-left: auto; flex: none; }
+.interactive-answer [data-verdict=Right], .interactive-answer [data-verdict=Missed] {
+  background: #00d27e22;
+  border-color: var(--answer-accent);
+}
+.interactive-answer [data-verdict=Wrong] .choice-box { background: var(--red); color: #300; }
+.interactive-answer [data-verdict=Wrong] { background: #ff4d5e1c; border-color: var(--red); }
+.interactive-answer [data-verdict] .order-handle { cursor: default; touch-action: auto; }
+
+@media (max-width: 370px) {
+  .interactive-answer .order-row { gap: 6px; }
+  .interactive-answer .order-text { font-size: 15px; }
+  .interactive-answer .interaction-tip { flex-wrap: wrap; }
+  .interactive-answer .interaction-tip span { flex: 1 1 95px; }
+}
