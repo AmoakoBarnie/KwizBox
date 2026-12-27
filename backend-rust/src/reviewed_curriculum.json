@@ -4020,10 +4020,12 @@
     "topic": "Faire connaissance",
     "sub_topic": "Exprimer ses goûts et ses préférences",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=44"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=44",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=44"
     ],
     "ids": [
-      -1100206
+      -1100206,
+      -1133062
     ]
   },
   {
@@ -4032,10 +4034,12 @@
     "topic": "Faire connaissance",
     "sub_topic": "Parler de sa famille et les liens familiaux",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=51"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=51",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=51"
     ],
     "ids": [
-      -1100314
+      -1100314,
+      -1133068
     ]
   },
   {
@@ -4116,10 +4120,12 @@
     "topic": "L’alimentation et la santé",
     "sub_topic": "Comprendre et s’exprimer sur les plats",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=60"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=60",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=60"
     ],
     "ids": [
-      -1100351
+      -1100351,
+      -1133069
     ]
   },
   {
@@ -4128,10 +4134,12 @@
     "topic": "L’environnement",
     "sub_topic": "Parler de son lieu d’habitation",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=54"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=54",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=54"
     ],
     "ids": [
-      -1100402
+      -1100402,
+      -1133070
     ]
   },
   {
@@ -4140,10 +4148,12 @@
     "topic": "L’environnement",
     "sub_topic": "Parler de son école",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=57"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=57",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=57"
     ],
     "ids": [
-      -1100349
+      -1100349,
+      -1133067
     ]
   },
   {
@@ -10467,6 +10477,55 @@
     ],
     "ids": [
       -1133050
+    ]
+  },
+  {
+    "subject": "French",
+    "class_level": "B7",
+    "topic": "Faire connaissance",
+    "sub_topic": "Se présenter et présenter quelqu’un",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=40"
+    ],
+    "ids": [
+      -1133061
+    ]
+  },
+  {
+    "subject": "French",
+    "class_level": "B7",
+    "topic": "L’alimentation et la santé",
+    "sub_topic": "Parler de l’hygiène et de la santé",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=64"
+    ],
+    "ids": [
+      -1133063,
+      -1133064
+    ]
+  },
+  {
+    "subject": "French",
+    "class_level": "B7",
+    "topic": "La localisation, les horaires et les déplacements",
+    "sub_topic": "Demander et donner l’heure",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=73"
+    ],
+    "ids": [
+      -1133065
+    ]
+  },
+  {
+    "subject": "French",
+    "class_level": "B7",
+    "topic": "Les achats",
+    "sub_topic": "Compter et faire des calculs",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-5.pdf#page=79"
+    ],
+    "ids": [
+      -1133066
     ]
   }
 ]
