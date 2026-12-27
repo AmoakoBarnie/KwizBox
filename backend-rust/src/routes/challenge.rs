@@ -202,7 +202,7 @@ async fn pick_questions(
     count: usize,
 ) -> Result<Vec<i64>, AppError> {
     let ids: Vec<i64> = sqlx::query_scalar(
-        "SELECT id FROM learner_questions \
+        "SELECT id FROM classic_questions \
          WHERE class_level = ?1 AND subject = ?2 AND is_active = 1 \
          ORDER BY difficulty, id",
     )
@@ -233,7 +233,7 @@ async fn pick_questions(
 /// Read-only menu, using the same active learner rows and minimum as Create.
 async fn available_subjects(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
     let rows: Vec<(String, String)> = sqlx::query_as(
-        "SELECT class_level, subject FROM learner_questions
+        "SELECT class_level, subject FROM classic_questions
          WHERE is_active = 1 AND subject <> 'Mixed'
          GROUP BY class_level, subject HAVING COUNT(*) >= ?1
          ORDER BY class_level, subject",

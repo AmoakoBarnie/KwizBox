@@ -216,6 +216,9 @@ export default function ChooseQuiz() {
     try {
       setLibrary(await removeOfflinePack(pack.id))
       setOfflineMessage('Saved pack removed from this device.')
+    } catch {
+      setLibrary(await getOfflineLibrary())
+      setOfflineMessage('Some downloads could not be removed. Please try again.')
     } finally {
       setOfflineBusy(false)
     }
@@ -228,6 +231,9 @@ export default function ChooseQuiz() {
       setLibrary([])
       setPrefs(getOfflinePrefs())
       setOfflineMessage('All saved packs removed from this device.')
+    } catch {
+      setLibrary(await getOfflineLibrary())
+      setOfflineMessage('Some downloads could not be removed. Please try again.')
     } finally {
       setOfflineBusy(false)
     }

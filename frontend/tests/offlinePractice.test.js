@@ -435,3 +435,9 @@ test('download counts respect the low-data cap for new packs and updates', () =>
   assert.equal(effectiveDownloadCount(undefined, { lowData: true }), 12)
   assert.equal(effectiveDownloadCount(3.9, { lowData: false }), 3)
 })
+
+test('low-data packs exclude diagrams when a legacy server ignores text_only', async () => {
+  const fetchPack = async () => [{ id: 4, image_url: '/diagram.svg' }, { id: 5 }]
+  assert.deepEqual(await requestOfflinePack(fetchPack, { count: 12, text_only: true }), [{ id: 5 }])
+  assert.equal((await requestOfflinePack(fetchPack, { count: 12 })).length, 2)
+})

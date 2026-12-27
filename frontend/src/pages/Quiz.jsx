@@ -1,3 +1,5 @@
+import { diagramAlt } from '../diagramAlt.js'
+import BlankAnswer from '../components/BlankAnswer.jsx'
 import PracticeFeedback from '../components/PracticeFeedback.jsx'
 import DuelChat from '../components/DuelChat.jsx'
 import { useEffect, useRef, useState } from 'react'
@@ -97,6 +99,8 @@ export default function Quiz() {
   const liveCorrect = review.reduce((n, f) => n + (f.is_correct ? 1 : 0), 0)
   const liveScore = review.reduce((n, f) => n + (f.points || 0), 0)
 
+  const shortPractice = !offline && !roomCode && !challenge && params.get('practice') === 'short'
+    && params.get('daily') !== 'true' && params.get('perfect_run') !== 'true'
   const cfg = offline
     ? {
         class_level: offlinePack?.config?.class_level || 'B4',
@@ -111,7 +115,7 @@ export default function Quiz() {
         subject: challenge ? challenge.subject : (params.get('subject') || 'Mathematics'),
         topic: params.get('topic') || undefined,
         sub_topic: params.get('sub_topic') || undefined,
-        count: challenge ? (challenge.questions?.length || 12) : 12,
+        count: challenge ? (challenge.questions?.length || 12) : shortPractice ? 5 : 12,
         daily: params.get('daily') === 'true',
       }
 
@@ -273,6 +277,13 @@ export default function Quiz() {
         ? `${perfectProgress.correct} correct so far. Keep going — every remaining answer counts.`
         : 'Try for 12/12 next round. Every answer still counts, and you can practice missed questions at the end.'
 
+  const typed = q.question_type === 'fill_blank'
+  const formatLabel = {
+    fill_blank: 'Fill in the blank',
+    blank_choice: 'Choose the missing answer',
+    picture_id: 'Picture identification',
+  }[q.question_type]
+
   async function choose(i, retry = false) {
     if (checking.current || advancing.current || answered || reveal || checkBlocked) return
     if (retry) {
@@ -289,14 +300,16 @@ export default function Quiz() {
     checking.current = true
     setLocked(true)
     setCheckError('')
+    const response = typed ? { selected_index: -1, answer_text: i } : { selected_index: i }
     const seconds_taken = pendingAnswer.current.seconds
     let checked
     try {
       checked = offline
         ? { is_correct: i === q.answer_index, correct_index: q.answer_index, explanation: q.explanation }
-        : await api.check({ question_id: q.id, selected_index: i, ...(!challenge && attemptId ? { attempt_id: attemptId } : {}) }, token)
+        : await api.check({ question_id: q.id, ...response, ...(!challenge && attemptId ? { attempt_id: attemptId } : {}) }, token)
       if (!mounted.current) return
-      if (typeof checked?.is_correct !== 'boolean' || !Number.isInteger(checked.correct_index)) {
+      if (typeof checked?.is_correct !== 'boolean' || !Number.isInteger(checked.correct_index)
+          || (typed && !checked.review_options?.[checked.correct_index])) {
         throw new Error('Invalid answer feedback')
       }
     } catch (error) {
@@ -320,9 +333,12 @@ export default function Quiz() {
       : 0
     setStreak(newStreak)
     setCombo(newCombo)
-    setReveal({ is_correct, correct_index, explanation })
+    setReveal({ is_correct, correct_index, explanation, review_options: checked.review_options })
     if (practice && !is_correct) {
-      setMisses(prev => [...prev, { index: idx, question: q, correct_index, explanation }])
+      setMisses(prev => [...prev, {
+        index: idx, question: typed ? { ...q, options: checked.review_options } : q,
+        correct_index, explanation,
+      }])
     }
     if (practice && !offline) {
       // Record the first graded outcome once. A later recall retry does not
@@ -356,7 +372,7 @@ export default function Quiz() {
         points: pts,
       }])
     }
-    setAnswers((prev) => [...prev, { question_id: q.id, selected_index: i, seconds_taken }])
+    setAnswers((prev) => [...prev, { question_id: q.id, ...response, seconds_taken }])
     setHasSeenReveal(true)
     checking.current = false
   }
@@ -410,6 +426,7 @@ export default function Quiz() {
           score: res.score,
         })
         const result = {
+          _owner_id: user?.id ?? null,
           session_id: res.session_id ?? 0,
           total: res.total,
           correct: res.correct,
@@ -435,6 +452,7 @@ export default function Quiz() {
           index: total, total, correct: graded, score: unofficialScore,
         })
         const result = {
+          _owner_id: user?.id ?? null,
           session_id: 0,
           total,
           correct: graded,
@@ -627,7 +645,7 @@ export default function Quiz() {
             transition={{ type: 'spring', stiffness: 300, damping: 12 }}
             style={{ color: streak >= 5 ? 'var(--gold)' : 'var(--ink)', fontWeight: streak >= 5 ? 800 : 700 }}
           >
-            {streak}
+            {streak > 0 ? streak : null}
           </motion.span>
           {streak >= 5 && (
             <motion.span
@@ -657,13 +675,20 @@ export default function Quiz() {
         className="question-card"
       >
           <span className="badge">{questionBadge(q, !!reveal)}</span>
+          {formatLabel && <p className="question-format">{formatLabel}</p>}
           {q.image_url && (
             <div className="q-image-wrap">
-              <img className="q-image" src={offline ? (offlineMedia[q.id] || mediaUrl(q.image_url)) : mediaUrl(q.image_url)} alt="Question diagram" />
+              {offline && !offlineMedia[q.id]
+                ? <p>{diagramAlt(q.image_url)} · Diagram unavailable offline</p>
+                : <img className="q-image" src={offline ? offlineMedia[q.id] : mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
             </div>
           )}
           <h2>{q.question}</h2>
 
+          {typed && (
+            <BlankAnswer key={q.id} numeric={q.subject === 'Mathematics'}
+              disabled={locked || answered || !!reveal} onAnswer={choose} />
+          )}
           <div className={`options${isTF ? ' tf' : ''}`}>
             {q.options.map((opt, i) => {
               const isPicked = selected === i

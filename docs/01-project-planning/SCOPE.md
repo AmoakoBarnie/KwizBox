@@ -4,6 +4,10 @@
 > rule for changing it. Reflects the owner's decisions on the release path
 > and what is out of scope.
 
+### Free Play pilot
+
+The BS4–BS6 pilot introduces typed blanks, choice-based blanks and picture identification in online Free Play. New rows require curriculum and answer review. Expansion into Daily, Live Duel and offline packs is separate work.
+
 ## In scope for the remaining release path (M3-M4)
 
 M1, the SQLite-to-Postgres migration, was rejected on 2026-11-11 and is not
@@ -13,6 +17,10 @@ in this list. M2, the Fly.io deployment, is done (2026-11-14).
 2. Play Store submission: developer account, listing (screenshots, description, privacy policy), signed release artifact.
 3. Release hardening completion: finish REMEDIATION_PLAN/HARDENING_LOG items (P0/P1/P2), CORS finalization for the deployed frontend origin.
 4. Maintenance of the existing feature set: auth, quiz, challenges, leaderboards, admin, content tooling.
+
+## 2026-12-26 | Personal learning
+
+REQ-QUIZ-012 covers a learner’s own journey, daily plan, revision recommendations, mistake notebook, mastery map, weekly report and guided tutor. The feature uses the existing Rust service, graded attempts and reviewed catalogue.
 
 ## 2026-12-25 | Learning through questions
 
@@ -29,7 +37,7 @@ Within the chosen filters, Free Play can select related new examples and spaced 
 - Offline quiz packs beyond the PWA shell (low-connectivity areas).
 - Push notifications (daily reminders, streak alerts).
 - Multi-language (Twi, Ga, Ewe).
-- Analytics dashboards (popular topics, weak areas, engagement).
+- Cross-learner analytics dashboards (popular topics, weak areas, engagement).
 - Automatic level changes beyond the learner’s chosen filters.
 - Monetization and payments.
 

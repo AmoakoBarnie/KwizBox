@@ -13,7 +13,7 @@ import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
 import { coinsLabel, earnedCoins, missionCoins, serverBadgeIds, totalEarnedCoins, walletBalance } from '../rewards.js'
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -95,7 +95,9 @@ function renderReviewItem({ f, n }) {
       <p className="rq-q">{f.question}</p>
       <p className="rq-a">
         Your answer:{' '}
-        <b>{f.selected_index >= 0
+        <b>{f.question_type === 'fill_blank'
+          ? (f.options[f.selected_index] ?? 'Different answer')
+          : f.selected_index >= 0
           ? `${String.fromCharCode(65 + f.selected_index)}. ${f.options[f.selected_index]}`
           : '— (no answer)'}
         </b>
@@ -103,7 +105,7 @@ function renderReviewItem({ f, n }) {
       {!f.is_correct && (
         <p className="rq-correct">
           Correct answer:{' '}
-          <b>{String.fromCharCode(65 + f.correct_index)}. {f.options[f.correct_index]}</b>
+          <b>{f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{f.options[f.correct_index]}</b>
         </p>
       )}
       {f.explanation && <ExplanationSteps explanation={f.explanation} />}
@@ -624,6 +626,14 @@ function renderSummary({
             </AnimatePresence>
           </div>
 
+          {user && !offline && !duelCode && !result.unofficial && result.session_id > 0 && (
+            <button className="btn" onClick={() => nav('/learning?' + new URLSearchParams({
+              class_level: cfg?.class_level || user.class_level, view: mistakes.length ? 'notebook' : 'today',
+            }))}>
+              {mistakes.length ? 'Open Mistake Notebook' : 'My Learning'}
+            </button>
+          )}
+
           {/* Guest nudge — only when signed-in guest */}
           {user && isGuest && (
             <motion.div className="guest-nudge"
@@ -695,67 +705,42 @@ export default function Summary() {
   const effectiveResult = result || stored?.result
   const effectiveCfg = cfg ?? stored?.cfg
 
-  // Wallet details are only ever shown to the account that earned them.
-  // History state and the localStorage fallback can outlive a sign-out or
-  // be opened by another learner on a shared device, so a result whose
-  // owner does not match the active account is displayed reward-free.
+  // History and the refresh cache may outlive a sign-out. Old unowned
+  // results may be viewed without rewards, but cannot issue badges.
   const displayResult = useMemo(() => {
-    if (!effectiveResult) return effectiveResult
-    const ownerMatches = effectiveResult._owner_id != null && user
-      && String(user.id) === String(effectiveResult._owner_id)
-    return effectiveResult.rewards && !ownerMatches
-      ? { ...effectiveResult, rewards: undefined }
-      : effectiveResult
+    if (!effectiveResult) return null
+    if (effectiveResult._owner_id != null) {
+      return String(user?.id) === String(effectiveResult._owner_id) ? effectiveResult : null
+    }
+    return effectiveResult.rewards ? { ...effectiveResult, rewards: undefined } : effectiveResult
   }, [effectiveResult, user?.id])
 
+  const announcedResult = useRef(null)
   useEffect(() => {
-    // Award the current online attempt, not the cached direct-navigation
-    // fallback. Cumulative counts come from refreshed server progress.
-    if (!displayResult || !user || isGuest || displayResult.offline || displayResult.unofficial) return
-    const loaded = loadBadges()
+    if (!result || !displayResult || displayResult._owner_id == null || !user || isGuest
+        || displayResult.offline || displayResult.unofficial || announcedResult.current === result) return
+    if (window.__lastQuizUserId !== user.id) delete window.__lastQuizBadgeIds
     window.__lastQuizResult = displayResult
     window.__lastQuizCfg = cfg
     window.__lastQuizUserId = user.id
-    // Server-evaluated trophies (Stage 3) are the source of truth for
-    // rewards-enabled accounts: announce exactly what the server says
-    // was newly earned by this submit and mirror only those ids into
-    // the display-only local list. Local evaluation could otherwise
-    // announce badges the server never granted (e.g. client-graded
-    // duels), contradicting the Profile trophy grid. The account's
-    // mode comes from its progress payload, so duels on a rewards
-    // account announce nothing rather than falling back to local rules.
-    const serverMode = Boolean(displayResult?.rewards)
-      || serverBadgeIds(user?.progress?.rewards) !== null
-    const serverNew = Array.isArray(displayResult?.rewards?.new_badges)
-      ? displayResult.rewards.new_badges.filter((id) => typeof id === 'string')
-      : []
+    // Use only the server's awards for rewards-enabled learners. Never
+    // copy them to the legacy badge cache or award them again on refresh.
+    const serverMode = Boolean(displayResult.rewards) || serverBadgeIds(user.progress?.rewards) !== null
+    let awards
     if (serverMode) {
-      const announced = serverNew.filter((id) => !loaded.includes(id))
-      saveBadges([...loaded, ...serverNew.filter((id) => !loaded.includes(id))])
-      if (announced.length) {
-        window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...announced]
-        levelUp()
-      }
-      return
+      announcedResult.current = result
+      const ids = displayResult.rewards?.new_badges
+      awards = Array.isArray(ids) ? ids.filter((id) => typeof id === 'string') : []
+    } else {
+      const legacy = evaluateBadges(displayResult, cfg, loadBadges(user.id), user.progress)
+      saveBadges(legacy.newBadges, user.id)
+      awards = legacy.newlyAwarded
     }
-    // Legacy mode (rewards disabled): local evaluation only, as before.
-    const { newBadges, newlyAwarded } = evaluateBadges(displayResult, cfg, loaded, user.progress)
-    saveBadges(newBadges)
-    if (newlyAwarded.length) {
-      window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...newlyAwarded]
+    if (awards.length) {
+      window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...awards]
       levelUp()
     }
-  }, [displayResult, cfg, user?.id, user?.progress, isGuest])
-
-  // All hooks run unconditionally — the old effects sat below the `!result`
-  // early return, which changes hook order once a result arrives.
-  useEffect(() => {
-    if (!effectiveResult) return
-    // The shared cache copy never carries wallet details (see Quiz.jsx).
-    const { rewards: _storedRewards, ...storableResult } = effectiveResult
-    localStorage.setItem('kwizbox_last_result', JSON.stringify(storableResult))
-    localStorage.setItem('kwizbox_last_cfg', JSON.stringify(effectiveCfg))
-  }, [effectiveResult, effectiveCfg])
+  }, [result, displayResult, cfg, user?.id, user?.progress, isGuest])
 
   // System preference auto-detect (if mode selector exists elsewhere, skip)
   useEffect(() => {
@@ -769,7 +754,7 @@ export default function Summary() {
     }
   }, [])
 
-  if (!effectiveResult) {
+  if (!displayResult) {
     return (
       <div className="screen center">
         <p>No results to show.</p>

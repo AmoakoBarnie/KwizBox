@@ -1,0 +1,26 @@
+.blank-answer {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+  text-align: left;
+  font-weight: 700;
+}
+.blank-answer label { min-width: 0; }
+.blank-answer input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 7px;
+  padding: 12px 14px;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  background: var(--glass, transparent);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+}
+.blank-answer input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.blank-answer button:disabled { opacity: .65; cursor: default; }
+.question-format { font-weight: 700; margin: 8px 0; font-size: 14px; }
+
+.blank-answer input::placeholder { color: var(--muted); opacity: 1; }

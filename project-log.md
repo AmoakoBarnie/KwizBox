@@ -445,3 +445,11 @@ Updated onboarding, player instructions, architecture and release guidance again
 ## 2026-12-26 | Results and Perfect Run
 
 Stephen requested both review fixes and four follow-ups. Repaired summary rendering and removed revision on reload. Added retries with the same filters, independent revision accuracy, a 12/12 celebration and separate short-round feedback. Added browser and unit coverage on `arena/f283ad79-kwizbox`.
+
+## 2026-12-26 | My Learning
+
+Added personalised learning to the Rust and React clients on a feature branch based on `400995f`. The new notebook works across sessions alongside the immediate Free Play retry. The tutor selects local hints and displays reviewed explanations. See the [player guide](docs/APP_DOCUMENTATION.md#my-learning) and [test results](docs/05-testing/TEST_RESULTS.md). No production changes.
+
+## 2026-12-26 | Upgrade 1
+
+Stephen requested a Free Play question engine and 60 new reviewed items. Added typed blanks, choice completions and picture identification with ten original diagrams. Two blind AI reviews checked the keys and curriculum pages. A mixed-fraction problem, two grammar prompts and two diagrams were revised and rechecked. Tested with disposable databases. Publishing the branch leaves production unchanged.

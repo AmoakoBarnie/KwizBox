@@ -2,6 +2,18 @@
 
 See the [router](../../backend-rust/src/app.rs) for mounts and the [web client](../../frontend/src/api.js) for request construction. Verify a deployed image separately.
 
+## Free Play question formats
+
+For online Free Play, send `practice_catalogue: true` and `mixed_formats: true` to `POST /quiz/pack`. Older callers, Daily, duels and offline packs keep the classic pool. The Rust service uses the same attempt lifetime, owner and order checks across formats.
+
+| Type | Pack | Response on check and submit |
+| --- | --- | --- |
+| `blank_choice` | One blank and four completions | Original zero-based `selected_index` |
+| `picture_id` | Diagram URL and four options | Original zero-based `selected_index` |
+| `fill_blank` | Single blank and empty `options` | `selected_index: -1` and `answer_text` |
+
+Typed responses accept 1–32 ASCII letters for a word or digits for Mathematics after trimming. Comparison ignores letter case or leading zeroes. Only the reviewed key earns credit. A typed check returns `review_options` after the response for local recall. The server grades again on submit. Stored submissions retain the matched review index or −1 for another answer. Equivalent answers share retry identity. The server does not save the raw input. See [ADR 014](../07-project-history/decisions/ADR-014-free-play-formats.md).
+
 ## Base URL and conventions
 
 - Local Rust backend default: `http://localhost:8001`. Vite commonly uses
@@ -153,8 +165,8 @@ block also carries Stage 2 mission earnings — `mission_coins`,
 completes a daily (5 coins) or weekly (20 coins) mission; the progress
 `rewards` block includes the current `missions` list, and
 `GET /rewards/missions` returns the same list (404 while the flag is off).
-Missions are generated lazily from the learner's class pool, missed questions
-and weakest evidenced subject, and progress only on distinct questions in
+Missions use active reviewed questions in the learner's class, including
+when selecting missed questions and the weakest subject. They count distinct questions in
 verified submissions, so repeats and ungraded in-round retries cannot farm
 them. On a comeback day (the first completed session after a 21+ day
 break between completed sessions) the daily revision mission target drops
@@ -214,15 +226,16 @@ scheduling and the retry guarantee after any future purge are unspecified.
 | Method & path | Purpose | Authentication |
 |---|---|---|
 | `POST /quiz/pack` | Issue an online pack and attempt | Optional user |
-| `POST /quiz/offline-pack` | Device-local practice pack with answer keys; no attempt/session/progress/seen writes; refuses daily packs | Optional user |
+| `POST /quiz/offline-pack` | Device-local practice with answer keys, 1–36 classic questions. Optional `text_only: true` excludes diagrams. Rejects Daily and makes no attempt, session, progress or seen writes. | Optional user |
 | `POST /quiz/check` | Grade one answer, using its frozen snapshot when an attempt is supplied | Optional user |
 | `POST /quiz/submit` | Finalize the bound normal attempt | Optional user, matching the issued owner |
 | `GET /quiz/progress` | Subject/topic progress and mastery | User |
-| `GET /rewards/wallet` | KwizCoin balance, today's first-correct progress and recent ledger entries; 404 while rewards are disabled | User |
-| `GET /rewards/missions` | Current daily/weekly missions with progress and rewards; generated lazily; 404 while rewards are disabled | User |
+| `GET /rewards/wallet` | KwizCoin balance, today's first-correct progress and recent ledger entries; 404 while rewards are disabled | Registered user |
+| `GET /rewards/missions` | Current daily/weekly missions with progress and rewards; generated lazily; 404 while rewards are disabled | Registered user |
 | `GET /shop/catalog` | Theme catalogue with prices/ownership, equipped theme and KwizCoin balance; 404 while rewards are disabled | Registered user |
 | `POST /shop/purchase` | Buy a theme `{theme_id, idempotency_key}`: atomic ledger debit + ownership; 409 on insufficient coins; 400 on unknown theme/key | Registered user |
 | `POST /shop/equip` | Equip an owned or free theme `{theme_id}` on the account; 409 when not owned | Registered user |
+| `GET /quiz/learning?class_level=S1` | Private class-specific learning view | User, including an authenticated guest |
 | `GET /quiz/leaderboard` | Public individual lifetime or period leaderboard | None |
 | `GET /quiz/leaderboard/schools` | Public school ranking for the current month | None |
 | `GET /quiz/challenge/subjects` | Read class-specific named subjects with 12 or more active learner questions | None |
@@ -236,6 +249,20 @@ Normal quiz routes are also mounted under `/api/quiz`. Friend challenge routes
 are mounted only under `/quiz`. Offline answer keys are the deliberate exception
 to the public online-pack key restriction; see
 [the offline-practice decision](../adr/0003-offline-practice-answer-keys.md).
+
+### Personal learning
+
+`GET /quiz/learning?class_level=S1` also works under `/api/quiz`. Supply one B4–B9 or S1–S3 class code. Missing credentials return 401 and invalid classes return 400. The authenticated session supplies the owner. Successful responses carry `Cache-Control: private, no-store`.
+
+| Field | Meaning |
+|---|---|
+| `learner_id`, `class_level`, `today`, `reviewed` | Session owner for the client identity check, selected class, UTC date and whether the reviewed view is active |
+| `topics` | Playable subject/topic pairs with available count, answered and correct counts, mastery score and flag, and today’s answered and correct counts |
+| `subjects` | Stored per-subject totals for the selected class |
+| `mistakes` | One row per unresolved question, most recent first. Includes the current public question, previous choice, correct index, explanation and Unix time of the miss |
+| `activity` | UTC day, session count, total questions and correct answers on active days in the last 14 days including today |
+
+See [ADR 013](../07-project-history/decisions/ADR-013-my-learning.md) for alignment and privacy boundaries. A guided example requests one non-Daily practice question through the existing offline pack route and keeps it in memory.
 
 ### Friend challenge availability
 

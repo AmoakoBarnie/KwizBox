@@ -104,8 +104,8 @@ export default function CookiePolicy() {
               They are your own result data.
             </li>
             <li>
-              <code>kwizbox_badges</code>: a list of badges you have earned, kept so they
-              persist across sessions.
+              <code>kwizbox_badges</code> and <code>kwizbox_badges_owner</code> keep
+              locally earned badges linked to your account until you sign out.
             </li>
             <li>
               <code>stem_mode</code>, with <code>app_mode</code> as a fallback auto-detected

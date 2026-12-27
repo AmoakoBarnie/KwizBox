@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" width="400" height="210">
+<rect width="400" height="210" rx="16" fill="#f1f7fc"/>
+<g fill="none" stroke="#213b53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="54" y="10" width="100" height="12" rx="4" fill="#7792af"/>
+<path d="M105 21v33" fill="none" stroke="#213b53" stroke-width="3"/>
+<circle cx="105" cy="62" r="30" fill="#fbcb64"/>
+<circle cx="105" cy="62" r="6" fill="#784d32"/>
+<path d="M70 129V62A35 35 0 0 1 140 62V145" fill="none" stroke="#945b27" stroke-width="5"/>
+<rect x="46" y="129" width="48" height="43" rx="4" fill="#4c9ac9"/>
+<path d="M141 151v30l-8-10m8 10 8-10" fill="none" stroke="#213b53" stroke-width="3"/>
+<path d="M208 177L369 62V177Z" fill="#afcce3" stroke="#213b53" stroke-width="3"/>
+<path d="M260 140l-25-35 44-31 25 35Z" fill="#ffc768" stroke="#213b53" stroke-width="3"/>
+<circle cx="30" cy="57" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="30" y="63" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">P</text><circle cx="342" cy="134" r="15" fill="#173453" stroke="white" stroke-width="2"/><text x="342" y="140" font-family="sans-serif" text-anchor="middle" font-size="18" stroke="none" fill="white" font-weight="bold">Q</text>
+</g></svg>

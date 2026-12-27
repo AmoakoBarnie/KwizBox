@@ -45,6 +45,8 @@ async function request(method, path, body, token, { signal, includeHeaders = fal
 }
 
 export const api = {
+  learning: (classLevel, signal) => request('GET',
+    '/quiz/learning?' + new URLSearchParams({ class_level: classLevel }), undefined, undefined, { signal }),
   health: () => request('GET', '/health'),
   register: (data) => request('POST', '/auth/register', data),
   login: (data) => request('POST', '/auth/login', data),
@@ -68,7 +70,7 @@ export const api = {
   ],
   pack: (data, token) => request('POST', '/quiz/pack', { ...data, practice_catalogue: !data.daily }, token),
   packWithAttempt: async (data, token, signal) => {
-    const response = await request('POST', '/quiz/pack', { ...data, practice_catalogue: !data.daily }, token, { signal, includeHeaders: true })
+    const response = await request('POST', '/quiz/pack', { ...data, practice_catalogue: !data.daily, ...(!data.daily && { mixed_formats: true }) }, token, { signal, includeHeaders: true })
     const attemptId = response.headers.get('X-Quiz-Attempt-Id')
     if (!attemptId || !Array.isArray(response.data) || !response.data.length) {
       throw new Error('Could not start this quiz. Reload the page and try again.')
@@ -77,7 +79,7 @@ export const api = {
   },
   // Practice-only pack that includes answer keys so the device can grade
   // offline. Never used for XP/leaderboards; see ADR 0003.
-  offlinePack: (data, token) => request('POST', '/quiz/offline-pack', { ...data, practice_catalogue: true }, token),
+  offlinePack: (data, token, signal) => request('POST', '/quiz/offline-pack', { ...data, practice_catalogue: true }, token, { signal }),
   check: (data, token) => request('POST', '/quiz/check', data, token),
   submit: (data, token) => request('POST', '/quiz/submit', data, token),
   leaderboard: (params) => request('GET', `/quiz/leaderboard?${new URLSearchParams(params)}`),

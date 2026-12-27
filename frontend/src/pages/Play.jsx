@@ -13,6 +13,7 @@ export default function Play() {
         <Mascot state="thinking" size={120} classLevel={user?.class_level || 'B4'} avatar={user?.avatar} />
       </div>
       <PlayModes />
+      {user && <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>}
     </div>
   )
 }

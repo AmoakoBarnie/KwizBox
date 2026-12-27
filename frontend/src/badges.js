@@ -42,8 +42,9 @@ export const BADGES = [
 const BADGE_KEY = 'kwizbox_badges'
 
 /** Load earned badge IDs from localStorage (survives sessions). */
-export function loadBadges() {
+export function loadBadges(userId) {
   try {
+    if (userId == null || localStorage.getItem('kwizbox_badges_owner') !== String(userId)) return []
     const saved = JSON.parse(localStorage.getItem(BADGE_KEY) || '[]')
     return Array.isArray(saved) ? saved : []
   } catch {
@@ -52,8 +53,14 @@ export function loadBadges() {
 }
 
 /** Save earned badge IDs to localStorage. */
-export function saveBadges(earned) {
-  try { localStorage.setItem(BADGE_KEY, JSON.stringify(earned)) } catch {}
+export function saveBadges(earned, userId) {
+  if (userId == null) return
+  try {
+    // Invalidate the old owner before a write which may fail on quota.
+    localStorage.removeItem('kwizbox_badges_owner')
+    localStorage.setItem(BADGE_KEY, JSON.stringify(earned))
+    localStorage.setItem('kwizbox_badges_owner', String(userId))
+  } catch {}
 }
 
 /**

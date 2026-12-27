@@ -1,5 +1,31 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | Offline library and rewards
+
+- The combined candidate passed 261 tests with `cargo test --locked --all-targets --no-fail-fast`, plus `cargo fmt --all -- --check`, `cargo build --locked --bins` and `cargo clippy --locked --all-targets -- -D warnings`. Regression cases cover a quiz spanning the 21-day threshold and ineligible mission questions.
+- The frontend production build and all 126 tests in `node --test tests/*.test.js` passed. The low-data regression simulates an older server ignoring the text-only filter. All 52 tests in `python3 -m unittest discover -s scripts/tests -v` passed.
+- Browser checks use disposable fixture accounts and SQLite databases. Live verification is a separate release step.
+
+## 2026-12-26 | Upgrade 1 Free Play formats
+
+- Verified all 60 records against the cited pages in the Mathematics, English and Science curriculum PDFs. Two independent AI reviewers solved the questions without keys, checked the rendered diagrams, then rechecked all seven affected items after revisions. See [per-item evidence](UPGRADE_1_REVIEW.json). No external teacher approval is claimed.
+- `python3 scripts/build_reviewed_topics.py --check` passed. `python3 -m unittest discover -s scripts/tests -v` passed 52 tests. Verified the immutable question and artwork hashes, both reviewers’ answers, topic paths and balanced coverage. No normalized duplicates were found in the baseline text screen.
+- On a fresh database, `kwizbox-db-maintenance install-reviewed-authored` planned 60 inserts for `2026-12-26-free-play-60`, applied all 60 with a backup, and rejected a second installation. Integrity passed with zero foreign-key violations.
+- In `backend-rust/`, `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked --bins` passed. `cargo test --locked --all-targets --no-fail-fast` passed 198 tests. The one ignored simulation passed separately with `cargo test --locked --lib simulate_daily_rotation -- --ignored`.
+- In `frontend/`, `npm run build` passed with the existing chunk warning. `node --test tests/*.test.js` passed 101. `node tests/e2e-learning.mjs` exercised all 60 questions on Rust and temporary SQLite. Browser checks included a 320px quiz, rejected forged indices, save retries, mistake revision, the notebook and tutor. The fixture reported Python SQLite binding deprecation warnings.
+- `node tests/run-gameplay-browser.mjs` passed 12 audit and 10 UI cases. `node tests/auth-offline.mjs` passed 7, `node tests/e2e-rust-gameplay.mjs` passed 6 and `node tests/e2e-offline-start.mjs` passed 9.
+- In `backend/`, `./venv/bin/python -m pytest -q tests` passed 21 with 10 warnings. From the root, `python3 -m unittest discover -s backend-rust/tests/differential -p 'test_*.py' -v` passed 8 and `backend/venv/bin/python backend-rust/tests/differential/run_differential.py` passed 14/14 contract checks. No live content installation or physical Android testing was performed.
+
+## 2026-12-26 | My Learning
+
+Checked the application tree in `3e0df1b`, including Perfect Run from `400995f`. All database checks used disposable SQLite files.
+
+- In `backend-rust/`, `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked --bins` passed. `cargo test --locked --all-targets --no-fail-fast` passed 197 with one ignored. `cargo test --locked --lib simulate_daily_rotation -- --ignored` passed the remaining test.
+- In `frontend/`, `npm run build` passed with the chunk size warning. `node --test tests/*.test.js` passed 101/101. Tutor tests checked hint structure and independence from answer keys on all 2,826 reviewed questions and sampled retrieval behaviour. This does not assess the teaching quality of every hint.
+- With Chromium 158 selected through `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, `node tests/e2e-learning.mjs` passed with the reviewed catalogue. It exercises an SHS 1 guest, a short graded round, reload, notebook retry, hints, unchanged marks, plan credit, revision, report, map, journey, class switching, 320 and 1366 pixel widths and offline identity clearing.
+- `node tests/run-gameplay-browser.mjs` passed 12 audit and 10 UI cases. `node tests/auth-offline.mjs` passed 7/7, `node tests/e2e-rust-gameplay.mjs` passed 6/6 and `node tests/e2e-offline-start.mjs` passed 9/9. The system Chromium launcher was missing its binary, so the checks used a separate local Chromium executable.
+- Production, Android hardware and large account histories were outside these local checks.
+
 ## 2026-12-26 | Local Perfect Run and revision checks
 
 - In `frontend/`, `npm run build` passed with the existing chunk size warning. `node --test tests/*.test.js` passed 90/90.

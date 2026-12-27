@@ -1,5 +1,22 @@
 # CHANGELOG.md
 
+## 2026-12-27 | Offline library and rewards
+
+- Save multiple practice packs, update them in low-data mode and keep local revision history. Offline play remains unscored on the server.
+- Added KwizCoins, missions, trophies, subject ranks, personal records and cosmetic themes for eligible accounts. Returning learners get a smaller revision goal after 21 days away.
+- Protected results and trophy announcements on shared devices. Daily, duels, My Learning and mixed-format Free Play keep their existing grading rules.
+
+## 2026-12-26 | Free Play question formats
+
+- Added typed and choice-based blanks and picture identification, with unscored retries and Mistake Notebook support.
+- Added a reviewed pilot of 60 questions and ten diagrams for BS4–BS6 Mathematics, English and Science.
+
+## 2026-12-26 | My Learning
+
+- Open **My Learning** from Home, Play or Profile. Try a short daily plan, revisit a difficult topic or follow your subject journey.
+- Return to saved mistakes after a reload. Use optional AI Tutor hints on reviewed material without changing your mark.
+- See class-specific strengths, activity and changes in accuracy over two seven-day periods.
+
 ## 2026-12-26 | Free Play
 
 - Restored the results screen and limited **Revise mistakes** to the current Free Play session. Revision shows its own accuracy and leaves the quiz score unchanged.

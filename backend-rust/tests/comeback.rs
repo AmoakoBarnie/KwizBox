@@ -266,3 +266,17 @@ async fn comeback_lowers_revise_target_created_before_the_return_quiz() {
         "comeback must lower the pre-existing target: {lowered}"
     );
 }
+
+#[tokio::test]
+async fn time_spent_in_a_quiz_does_not_count_as_a_break() {
+    let env = Env::with_rewards_enabled(true).await;
+    let token = env.register("completion_time", "password123").await;
+    let user_id = env.user_id("completion_time").await;
+    seed_session(&env, user_id, "-21 days", None).await;
+    sqlx::query("UPDATE quiz_sessions SET ended_at = datetime('now', '-20 days', '-23 hours') WHERE user_id = ?1")
+        .bind(user_id).execute(&env.pool).await.unwrap();
+    play(&env, &token, 3, true).await;
+    assert!(!badge_ids(&progress_rewards(&env, &token).await)
+        .iter()
+        .any(|id| id == "welcome_back"));
+}

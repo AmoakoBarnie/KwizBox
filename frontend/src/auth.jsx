@@ -7,7 +7,11 @@ const AuthContext = createContext(null)
 // Account-specific browser state that must not survive sign-out on a
 // shared device: the cached last result/config and the shop theme choice.
 function clearAccountLocalState() {
-  for (const key of ['kwizbox_last_result', 'kwizbox_last_cfg', 'kwiz_shop_theme']) {
+  delete window.__lastQuizUserId
+  delete window.__lastQuizResult
+  delete window.__lastQuizCfg
+  delete window.__lastQuizBadgeIds
+  for (const key of ['kwizbox_badges', 'kwizbox_badges_owner', 'kwizbox_last_result', 'kwizbox_last_cfg', 'kwiz_shop_theme']) {
     try { localStorage.removeItem(key) } catch {}
   }
   try { document.documentElement.removeAttribute('data-shop-theme') } catch {}
@@ -100,8 +104,8 @@ export function AuthProvider({ children }) {
     // A pre-revocation /me response must not restore a successfully logged-out
     // identity after the logout response has already been accepted.
     sessionVersion.current += 1
-    if (!usr) {
-      // Sign-out / account deletion: drop account-specific local state so
+    if (!usr || (user && user.id !== usr.id)) {
+      // Sign-out, account switch or deletion: drop account-specific local state so
       // the next learner on a shared device never sees this account's
       // cached result or paid theme. Offline library packs stay (they are
       // device-local practice, cleared via Settings).

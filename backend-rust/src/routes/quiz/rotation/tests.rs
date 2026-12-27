@@ -33,11 +33,19 @@ fn pools() -> BTreeMap<(String, String), Vec<i64>> {
         id: i64,
         class_level: String,
         subject: String,
+        question_type: String,
     }
     let bank: Vec<Item> =
         serde_json::from_str(include_str!("../../../reviewed_questions.json")).unwrap();
     let mut groups = BTreeMap::<_, Vec<_>>::new();
     for q in bank {
+        // Match the classic_questions view used before Daily selection.
+        if matches!(
+            q.question_type.as_str(),
+            "fill_blank" | "blank_choice" | "picture_id"
+        ) {
+            continue;
+        }
         for scope in [q.subject, "Mixed".into()] {
             groups
                 .entry((q.class_level.clone(), scope))

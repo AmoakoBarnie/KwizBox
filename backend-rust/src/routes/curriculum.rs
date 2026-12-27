@@ -133,7 +133,7 @@ async fn topics(
     let view = if query.practice_catalogue {
         "practice_questions"
     } else {
-        "learner_questions"
+        "classic_questions"
     };
     let mut builder: sqlx::QueryBuilder<Sqlite> = sqlx::QueryBuilder::new(format!(
         "SELECT subject, class_level, topic, sub_topic FROM {view} WHERE is_active = 1 AND topic <> ''"

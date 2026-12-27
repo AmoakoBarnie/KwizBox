@@ -216,20 +216,19 @@ async fn session_evidence(
     Ok(evidence)
 }
 
-/// Completed normal-pack session start times (Unix seconds), ascending.
-/// `created_at` is stored as a UTC datetime string by the submit path;
-/// numeric legacy values are honoured too.
+/// Completed normal-pack session completion times (Unix seconds), ascending.
+/// Older sessions may have only a start time or a numeric timestamp.
 async fn completed_session_times(
     connection: &mut SqliteConnection,
     user_id: i64,
 ) -> Result<Vec<i64>, AppError> {
     let rows: Vec<(Option<i64>,)> = sqlx::query_as(
-        "SELECT CASE \
-             WHEN typeof(created_at) IN ('integer', 'real') THEN CAST(created_at AS INTEGER) \
-             ELSE CAST(strftime('%s', created_at) AS INTEGER) \
-         END AS ts \
-         FROM quiz_sessions \
-         WHERE user_id = ?1 AND status = 'completed' AND challenge_code IS NULL \
+        "SELECT CASE
+             WHEN typeof(activity_time) IN ('integer', 'real') THEN CAST(activity_time AS INTEGER)
+             ELSE CAST(strftime('%s', activity_time) AS INTEGER)
+         END AS ts
+         FROM (SELECT COALESCE(ended_at, created_at) AS activity_time FROM quiz_sessions
+               WHERE user_id = ?1 AND status = 'completed' AND challenge_code IS NULL)
          ORDER BY ts ASC",
     )
     .bind(user_id)
@@ -248,7 +247,7 @@ fn longest_break_secs(times: &[i64]) -> i64 {
 }
 
 /// Whether the learner returned today after a `COMEBACK_BREAK_SECS` break
-/// between their last two completed normal-pack sessions. Detected from
+/// between consecutive completed normal-pack sessions. Detected from
 /// learning activity (completed sessions), never from logins.
 pub async fn returned_after_break_today(
     connection: &mut SqliteConnection,
@@ -256,13 +255,10 @@ pub async fn returned_after_break_today(
     now: i64,
 ) -> Result<bool, AppError> {
     let times = completed_session_times(connection, user_id).await?;
-    if times.len() < 2 {
-        return Ok(false);
-    }
     let day_start = now - now.rem_euclid(86_400);
-    let latest = times[times.len() - 1];
-    let previous = times[times.len() - 2];
-    Ok(latest >= day_start && latest - previous >= COMEBACK_BREAK_SECS)
+    Ok(times.windows(2).any(|pair| {
+        (day_start..=now).contains(&pair[1]) && pair[1] - pair[0] >= COMEBACK_BREAK_SECS
+    }))
 }
 
 async fn user_evidence(

@@ -1,5 +1,7 @@
+import { diagramAlt } from '../diagramAlt.js'
 import { useMemo, useState } from 'react'
 import { mediaUrl } from '../api.js'
+import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
 import './MistakeRevision.css'
 
 // Deterministic per-question option order: revision tests retrieval rather
@@ -85,12 +87,15 @@ export default function MistakeRevision({ items }) {
                 <h3>Missed question {itemIndex + 1}</h3>
                 {item.image_url && (
                   <div className="q-image-wrap">
-                    <img className="q-image" src={mediaUrl(item.image_url)} alt="Question diagram" />
+                    <img className="q-image" src={mediaUrl(item.image_url)} alt={diagramAlt(item.image_url)} />
                   </div>
                 )}
                 <p className="revision-question">{item.question}</p>
                 <div className="revision-options">
-                  {options.map((option, displayIndex) => {
+                  {item.question_type === 'fill_blank' ? (
+                    <BlankAnswer numeric={item.options.every(o => /^\d+$/.test(o))} disabled={answered}
+                      onAnswer={text => choose(item, practiceIndex(text, item.options))} />
+                  ) : options.map((option, displayIndex) => {
                     const isCorrect = option.index === item.correct_index
                     const isPicked = choice === option.index
                     const className = `revision-option${answered && isCorrect ? ' correct' : ''}${answered && isPicked && !isCorrect ? ' wrong' : ''}`

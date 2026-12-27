@@ -167,6 +167,7 @@ export function eligibleRevisionItems({ result, cfg, revisionItems, fromStorage 
     // navigation-supplied item only contributes the retained image reference.
     const item = {
       question_id: feedback.question_id,
+      ...(feedback.question_type === 'fill_blank' && { question_type: 'fill_blank' }),
       question: feedback.question ?? supplied.question,
       options: Array.isArray(feedback.options) && feedback.options.length
         ? [...feedback.options]

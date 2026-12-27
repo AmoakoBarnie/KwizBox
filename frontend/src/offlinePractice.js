@@ -391,17 +391,23 @@ export async function removeOfflinePack(id) {
     writeFallbackLibrary(packs)
   } catch {}
   const remaining = await getOfflineLibrary()
+  if (remaining.some((pack) => pack.id === id)) throw new Error('Pack could not be removed.')
   await pruneMediaCache(remaining)
   return remaining
 }
 
 /** Remove every saved pack, the media cache, and offline preferences. */
 export async function clearOfflinePack() {
-  try { await idbClear() } catch {}
-  try { globalThis.localStorage?.removeItem(FALLBACK_KEY) } catch {}
-  try { globalThis.localStorage?.removeItem(LIBRARY_FALLBACK_KEY) } catch {}
-  try { globalThis.localStorage?.removeItem(PREFS_KEY) } catch {}
-  try { await globalThis.caches?.delete(MEDIA_CACHE) } catch {}
+  const results = await Promise.allSettled([
+    idbClear(),
+    ...[FALLBACK_KEY, LIBRARY_FALLBACK_KEY, PREFS_KEY].map(async (key) => {
+      globalThis.localStorage?.removeItem(key)
+    }),
+    globalThis.caches?.delete(MEDIA_CACHE),
+  ])
+  if (results.some((result) => result.status === 'rejected')) {
+    throw new Error('Some offline data could not be removed.')
+  }
 }
 
 /* ---------------- Revision history ---------------- */
@@ -466,15 +472,18 @@ export const LEGACY_OFFLINE_PACK_MAX_COUNT = 20
  * by the newer 36 cap in the other direction).
  */
 export async function requestOfflinePack(fetchPack, payload) {
+  let questions
   try {
-    return await fetchPack(payload)
+    questions = await fetchPack(payload)
   } catch (error) {
     const count = Number(payload?.count) || 0
-    if (error?.status === 422 && count > LEGACY_OFFLINE_PACK_MAX_COUNT) {
-      return fetchPack({ ...payload, count: LEGACY_OFFLINE_PACK_MAX_COUNT })
-    }
-    throw error
+    if (error?.status !== 422 || count <= LEGACY_OFFLINE_PACK_MAX_COUNT) throw error
+    questions = await fetchPack({ ...payload, count: LEGACY_OFFLINE_PACK_MAX_COUNT })
   }
+  // Older servers may ignore text_only, even on a successful request.
+  return payload?.text_only && Array.isArray(questions)
+    ? questions.filter((q) => !q.image_url)
+    : questions
 }
 
 /* ---------------- Preferences & connection ---------------- */

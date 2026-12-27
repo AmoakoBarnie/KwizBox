@@ -380,3 +380,32 @@ async fn disabled_flag_keeps_missions_inert() {
     assert_eq!(status, 200, "{progress}");
     assert!(progress.get("rewards").is_none(), "{progress}");
 }
+
+#[tokio::test]
+async fn missions_use_only_playable_questions_from_the_learners_class() {
+    let env = Env::with_rewards_enabled(true).await;
+    let token = env.register("ClassMissionUser", "password123").await;
+    let user_id = env.user_id("ClassMissionUser").await;
+    sqlx::query("UPDATE questions SET is_active = 0 WHERE id NOT IN (4, 5)")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    sqlx::query(
+        "INSERT INTO subject_progress (user_id, class_level, subject, questions_answered, correct)
+        VALUES (?1, 'B8', 'Science', 20, 0), (?1, 'B9', 'Mathematics', 20, 3)",
+    )
+    .bind(user_id)
+    .execute(&env.pool)
+    .await
+    .unwrap();
+    sqlx::query("INSERT INTO user_question_missed (user_id, question_id, subject, first_missed_at, last_missed_at, times_missed)
+        VALUES (?1, 6, 'Mathematics', 1, 1, 1)")
+        .bind(user_id).execute(&env.pool).await.unwrap();
+    let generated = missions(&env, &token).await;
+    let target = mission(&generated, "daily", "subject_correct");
+    assert_eq!(target["subject"], "Mathematics");
+    assert_eq!(target["target"], 2);
+    assert!(!generated
+        .iter()
+        .any(|m| m["mission_kind"] == "revise_missed"));
+}

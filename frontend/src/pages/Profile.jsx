@@ -6,7 +6,6 @@ import { useAuth } from '../auth.jsx'
 import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
 import {
   applyEquippedTheme,
-  applyShopTheme,
   coinsLabel,
   firstCorrectProgress,
   missionFraction,
@@ -70,7 +69,7 @@ function BadgeToast({ badge, onDone }) {
 export default function Profile() {
   const nav = useNavigate()
   const { user, isAuthed, logout, loggingOut, logoutError, updateAvatar, refreshUser } = useAuth()
-  const [earned, setEarned] = useState(() => loadBadges())
+  const [earned, setEarned] = useState(() => loadBadges(user?.id))
   const [toast, setToast] = useState(null)
   // Avatar state must be declared here — BEFORE the `!user` early return below.
   // Declaring it after the return meant the first render (user still loading)
@@ -88,8 +87,6 @@ export default function Profile() {
   useEffect(() => {
     if (user?.avatar) setAvatar(user.avatar)
   }, [user?.avatar?.skin, user?.avatar?.hat, user?.avatar?.accessory, user?.avatar?.gender])
-
-  useEffect(() => { saveBadges(earned) }, [earned])
 
   // Keep this device dressed in the account's equipped shop theme.
   useEffect(() => {
@@ -111,13 +108,15 @@ export default function Profile() {
     const sameUser = window.__lastQuizUserId === user.id
     const result = sameUser ? window.__lastQuizResult || null : null
     const cfg = sameUser ? window.__lastQuizCfg : null
-    const existing = loadBadges()
-    const { newBadges, newlyAwarded } = evaluateBadges(result, cfg, existing, user.progress)
+    const server = serverBadgeIds(user.progress?.rewards)
+    const { newBadges, newlyAwarded } = server === null
+      ? evaluateBadges(result, cfg, loadBadges(user.id), user.progress)
+      : { newBadges: server, newlyAwarded: [] }
     setEarned(newBadges)
-    saveBadges(newBadges)
+    if (server === null) saveBadges(newBadges, user.id)
     if (newlyAwarded.length) levelUp()
     const queued = sameUser ? window.__lastQuizBadgeIds || [] : []
-    const awards = [...queued, ...newlyAwarded]
+    const awards = [...queued, ...newlyAwarded].filter((id) => newBadges.includes(id))
     const latest = awards[awards.length - 1]
     const badge = BADGES.find((b) => b.id === latest)
     if (badge) setToast(badge)
@@ -197,7 +196,6 @@ export default function Profile() {
     setShopMsg('')
     try {
       await api.equipTheme({ theme_id: theme.id })
-      applyShopTheme(theme.id)
       setShopMsg(`${meta.label} equipped!`)
       setProgressRetry((n) => n + 1)
     } catch (err) {
@@ -288,6 +286,7 @@ export default function Profile() {
         <button className="btn small" onClick={() => setProgressRetry((n) => n + 1)}>Retry progress refresh</button>
       </div>}
 
+      <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
       {/* ---- Header card ---- */}
       <motion.div className="profile-header" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
         <div className="profile-avatar-ring">

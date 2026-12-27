@@ -134,45 +134,27 @@ async fn class_pool_size(
     Ok(pool)
 }
 
-/// Playable (reviewed, active) questions for one subject name — the
-/// denominator for clamping the weakest-subject mission target, since
-/// subject-correct counting matches on subject alone.
-async fn subject_pool_size(
-    connection: &mut SqliteConnection,
-    subject: &str,
-) -> Result<i64, AppError> {
-    let pool: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM learner_questions \
-         WHERE is_active = 1 AND subject = ?1",
-    )
-    .bind(subject)
-    .fetch_one(&mut *connection)
-    .await?;
-    Ok(pool)
-}
-
-/// The learner's weakest sufficiently-evidenced subject, if any.
+/// Pick the weakest evidenced subject with a playable pool in this class.
+/// Counting in the same query keeps the mission target attainable.
 async fn weakest_subject(
     connection: &mut SqliteConnection,
     user_id: i64,
-) -> Result<Option<String>, AppError> {
-    let rows: Vec<(String, i64, i64)> = sqlx::query_as(
-        "SELECT subject, COALESCE(questions_answered, 0), COALESCE(correct, 0) \
-         FROM subject_progress WHERE user_id = ?1",
+    class_level: Option<&str>,
+) -> Result<Option<(String, i64)>, AppError> {
+    Ok(sqlx::query_as(
+        "SELECT sp.subject, COUNT(q.id)
+         FROM subject_progress sp JOIN learner_questions q
+           ON q.subject = sp.subject AND q.class_level = sp.class_level AND q.is_active = 1
+         WHERE sp.user_id = ?1 AND (?2 IS NULL OR sp.class_level = ?2)
+           AND sp.questions_answered >= 10
+         GROUP BY sp.class_level, sp.subject
+         ORDER BY CAST(COALESCE(sp.correct, 0) AS REAL) / sp.questions_answered,
+                  sp.subject, sp.class_level LIMIT 1",
     )
     .bind(user_id)
-    .fetch_all(&mut *connection)
-    .await?;
-    let weakest = rows
-        .into_iter()
-        .filter(|(_, answered, _)| *answered >= 10)
-        .min_by(|a, b| {
-            let left = a.2 as f64 / a.1 as f64;
-            let right = b.2 as f64 / b.1 as f64;
-            left.partial_cmp(&right)
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-    Ok(weakest.map(|(subject, _, _)| subject))
+    .bind(class_level)
+    .fetch_optional(&mut *connection)
+    .await?)
 }
 
 /// Mission fields needed to lazily create one mission row.
@@ -280,10 +262,13 @@ pub async fn ensure_missions(
         .await?;
 
         let unresolved: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM user_question_missed \
-             WHERE user_id = ?1 AND resolved_at IS NULL",
+            "SELECT COUNT(*) FROM user_question_missed m
+             JOIN learner_questions q ON q.id = m.question_id AND q.is_active = 1
+             WHERE m.user_id = ?1 AND m.resolved_at IS NULL
+               AND (?2 IS NULL OR q.class_level = ?2)",
         )
         .bind(user_id)
+        .bind(class_level)
         .fetch_one(&mut *connection)
         .await?;
         // Comeback day (Stage 5): the first completed session after a
@@ -335,27 +320,23 @@ pub async fn ensure_missions(
             }
         }
 
-        if let Some(subject) = weakest_subject(connection, user_id).await? {
-            // Clamp the target to the reviewed pool for this subject: a
-            // fixed target could exceed what the playable catalogue can
-            // supply for a small subject.
-            let subject_pool = subject_pool_size(connection, &subject).await?;
-            if subject_pool > 0 {
-                insert_mission(
-                    connection,
-                    user_id,
-                    &NewMission {
-                        period_kind: "daily",
-                        period_key: &daily_key,
-                        mission_kind: KIND_SUBJECT_CORRECT,
-                        subject: Some(&subject),
-                        target: SUBJECT_CORRECT_TARGET.min(subject_pool),
-                        reward_coins: DAILY_MISSION_COINS,
-                    },
-                    now,
-                )
-                .await?;
-            }
+        if let Some((subject, subject_pool)) =
+            weakest_subject(connection, user_id, class_level).await?
+        {
+            insert_mission(
+                connection,
+                user_id,
+                &NewMission {
+                    period_kind: "daily",
+                    period_key: &daily_key,
+                    mission_kind: KIND_SUBJECT_CORRECT,
+                    subject: Some(&subject),
+                    target: SUBJECT_CORRECT_TARGET.min(subject_pool),
+                    reward_coins: DAILY_MISSION_COINS,
+                },
+                now,
+            )
+            .await?;
         }
 
         insert_mission(
@@ -397,25 +378,21 @@ async fn count_question(
     mission_id: i64,
     question_id: i64,
     now: i64,
+    class_level: Option<&str>,
 ) -> Result<bool, AppError> {
-    // A question deleted after its pack was issued must not abort the
-    // submission: its frozen-snapshot answer still grades, but no linked
-    // progress row may reference the missing id.
-    let still_exists: Option<i64> = sqlx::query_scalar("SELECT id FROM questions WHERE id = ?1")
-        .bind(question_id)
-        .fetch_optional(&mut *connection)
-        .await?;
-    if still_exists.is_none() {
-        return Ok(false);
-    }
+    // A frozen pack still grades after deletion or withdrawal. Only a
+    // currently playable question can advance this class's mission.
     let inserted = sqlx::query(
-        "INSERT OR IGNORE INTO mission_question_progress \
-         (user_id, mission_id, question_id, counted_at) VALUES (?1, ?2, ?3, ?4)",
+        "INSERT OR IGNORE INTO mission_question_progress
+         (user_id, mission_id, question_id, counted_at)
+         SELECT ?1, ?2, id, ?4 FROM learner_questions
+         WHERE id = ?3 AND is_active = 1 AND (?5 IS NULL OR class_level = ?5)",
     )
     .bind(user_id)
     .bind(mission_id)
     .bind(question_id)
     .bind(now)
+    .bind(class_level)
     .execute(&mut *connection)
     .await?;
     Ok(inserted.rows_affected() == 1)
@@ -506,7 +483,16 @@ pub async fn record_submit(
         match mission.mission_kind.as_str() {
             KIND_DISTINCT_ANSWERED => {
                 for (question_id, _, _) in answers {
-                    if count_question(connection, user_id, mission.id, *question_id, now).await? {
+                    if count_question(
+                        connection,
+                        user_id,
+                        mission.id,
+                        *question_id,
+                        now,
+                        class_level,
+                    )
+                    .await?
+                    {
                         progress += 1;
                     }
                 }
@@ -515,8 +501,15 @@ pub async fn record_submit(
                 for (question_id, subject, is_correct) in answers {
                     if *is_correct
                         && Some(subject.as_str()) == mission.subject.as_deref()
-                        && count_question(connection, user_id, mission.id, *question_id, now)
-                            .await?
+                        && count_question(
+                            connection,
+                            user_id,
+                            mission.id,
+                            *question_id,
+                            now,
+                            class_level,
+                        )
+                        .await?
                     {
                         progress += 1;
                     }
@@ -526,8 +519,15 @@ pub async fn record_submit(
                 for (question_id, _, is_correct) in answers {
                     if *is_correct
                         && was_unresolved.contains(question_id)
-                        && count_question(connection, user_id, mission.id, *question_id, now)
-                            .await?
+                        && count_question(
+                            connection,
+                            user_id,
+                            mission.id,
+                            *question_id,
+                            now,
+                            class_level,
+                        )
+                        .await?
                     {
                         progress += 1;
                     }

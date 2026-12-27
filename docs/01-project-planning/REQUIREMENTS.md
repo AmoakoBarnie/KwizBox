@@ -44,6 +44,7 @@ through every step, including a turn. Respect reduced motion.
 | REQ-QUIZ-009 | Scoring: Easy 10 / Medium 15 / Hard 25 points, × combo multiplier; streak tracking | Implemented |
 | REQ-QUIZ-010 | Badge system (24 badges) evaluated on quiz completion | Implemented (frontend, localStorage) |
 | REQ-QUIZ-011 | Free Play can schedule due reviews and related new examples. Both practice modes offer explanations and optional unscored recall after two more answers | [Selection rules](../04-development/ADAPTIVE_PRACTICE.md) |
+| REQ-QUIZ-012 | Learners can follow a class-specific journey, daily plan and revision list, retry saved mistakes with optional reviewed guidance, and view strengths and weekly change | [My Learning](../APP_DOCUMENTATION.md#my-learning) |
 
 ## Functional requirements — CHAL (friend challenges)
 
@@ -81,6 +82,7 @@ through every step, including a turn. Respect reduced motion.
 
 | ID | Requirement | Status |
 |---|---|---|
+| REQ-CONT-U1 | Online Free Play supports typed and choice-based blanks and picture identification. Each of the 60 pilot items must match an indicator, two independent answer checks and a reviewed key. | Implemented on the Upgrade 1 branch |
 | REQ-CONT-001 | Multiple question types: mcq (4 options), true_false (2 options), image_mcq (with diagram) | Implemented (DB currently: 7,636 mcq + 74 image_mcq; true_false supported by code) |
 | REQ-CONT-002 | Every question carries a 1–4 sentence explanation | Implemented |
 | REQ-CONT-003 | Image questions served from `/media/questions/*.svg` (10 diagrams) | Implemented |

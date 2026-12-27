@@ -29,6 +29,7 @@
 //! - `/quiz/progress` returns the same payload as the Python
 //!   `progress.build_progress`, including the XP level and weekly league.
 
+mod learning;
 mod practice;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -88,6 +89,8 @@ pub struct PackRequest {
     // diagram, so the saved pack needs no downloaded images to play.
     #[serde(default)]
     pub text_only: bool,
+    #[serde(default)]
+    pub mixed_formats: bool,
 }
 
 fn default_count() -> i64 {
@@ -98,6 +101,8 @@ fn default_count() -> i64 {
 pub struct CheckRequest {
     pub question_id: i64,
     pub selected_index: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub answer_text: Option<String>,
     #[serde(default)]
     pub attempt_id: Option<String>,
 }
@@ -126,6 +131,8 @@ pub struct SubmitRequest {
 pub struct AnswerSubmission {
     pub question_id: i64,
     pub selected_index: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub answer_text: Option<String>,
     #[serde(default)]
     pub seconds_taken: Option<f64>,
     #[serde(default)]
@@ -150,6 +157,8 @@ pub struct QuestionOut {
 
 #[derive(Serialize)]
 pub struct AnswerFeedback {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub question_type: Option<String>,
     pub question_id: i64,
     pub selected_index: i64,
     pub correct_index: i64,
@@ -207,6 +216,46 @@ difficulty, question, option_a, option_b, option_c, option_d, answer_index, \
 explanation, question_type, image_url";
 
 impl QuestionRow {
+    // Map the submitted response to the frozen answer space. Never store
+    // free-form learner text. -1 represents a miss outside the review choices.
+    fn response_index(&self, index: i64, text: Option<&str>) -> Result<i64, AppError> {
+        let options = self.options();
+        if self.question_type != "fill_blank" {
+            return if text.is_none() && (0..options.len() as i64).contains(&index) {
+                Ok(index)
+            } else {
+                Err(AppError::BadRequestDetail("Invalid answer option".into()))
+            };
+        }
+        let value = text.unwrap_or_default().trim();
+        if index != -1
+            || value.is_empty()
+            || value.len() > 32
+            || (self.subject != "Mathematics" && !value.bytes().all(|b| b.is_ascii_alphabetic()))
+        {
+            return Err(AppError::BadRequestDetail("Enter a short answer".into()));
+        }
+        let normalized = if self.subject == "Mathematics" {
+            if !value.bytes().all(|b| b.is_ascii_digit()) {
+                return Err(AppError::BadRequestDetail(
+                    "Use whole numbers in digits".into(),
+                ));
+            }
+            let digits = value.trim_start_matches('0');
+            if digits.is_empty() {
+                "0"
+            } else {
+                digits
+            }
+        } else {
+            value
+        };
+        Ok(options
+            .iter()
+            .position(|o| o.eq_ignore_ascii_case(normalized))
+            .map_or(-1, |i| i as i64))
+    }
+
     pub(crate) fn options(&self) -> Vec<String> {
         if self.question_type == "true_false" {
             let a = self
@@ -512,12 +561,23 @@ fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64>
 // Pack pool / selection
 // ---------------------------------------------------------------------------
 
-async fn pool_ids(state: &AppState, body: &PackRequest) -> Result<Vec<i64>, AppError> {
+async fn pool_ids(
+    state: &AppState,
+    body: &PackRequest,
+    online: bool,
+) -> Result<Vec<i64>, AppError> {
     let view = request_pool(body).view();
     let mut qb: QueryBuilder<Sqlite> =
         QueryBuilder::new(format!("SELECT id FROM {view} WHERE class_level = "));
     qb.push_bind(&body.class_level);
     qb.push(" AND is_active = 1");
+    // Filter the reviewed image field before selecting a low-data pack.
+    if !online && body.text_only {
+        qb.push(" AND COALESCE(image_url, '') = ''");
+    }
+    if !(online && body.mixed_formats && body.practice_catalogue && !body.daily) {
+        qb.push(" AND id IN (SELECT id FROM classic_questions)");
+    }
     if body.subject != "Mixed" {
         qb.push(" AND subject = ");
         qb.push_bind(&body.subject);
@@ -728,7 +788,7 @@ async fn pack(
 ) -> Result<Response, AppError> {
     validate_pack(&body)?;
 
-    let pool = pool_ids(&state, &body).await?;
+    let pool = pool_ids(&state, &body, true).await?;
     if pool.is_empty() {
         return Err(AppError::NotFoundDetail(
             "No questions found for this selection".to_string(),
@@ -754,7 +814,16 @@ async fn pack(
             "No questions found for this selection".to_string(),
         ));
     }
-    let out: Vec<QuestionOut> = snapshot.iter().map(QuestionRow::out).collect();
+    let out: Vec<QuestionOut> = snapshot
+        .iter()
+        .map(|row| {
+            let mut item = row.out();
+            if row.question_type == "fill_blank" {
+                item.options.clear();
+            }
+            item
+        })
+        .collect();
     let config = AttemptConfig {
         class_level: body.class_level.clone(),
         subject: body.subject.clone(),
@@ -846,20 +915,7 @@ async fn offline_pack(
         ));
     }
 
-    let mut pool = pool_ids(&state, &body).await?;
-    if body.text_only {
-        // Low-data packs skip diagram downloads, so drop every question
-        // whose stem references an image before selection. The questions
-        // table is the only store consulted here; pool membership and
-        // ordering are unchanged for the remaining ids.
-        let image_ids: Vec<i64> = sqlx::query_scalar(
-            "SELECT id FROM questions WHERE image_url IS NOT NULL AND image_url <> ''",
-        )
-        .fetch_all(&state.pool)
-        .await?;
-        let with_images: HashSet<i64> = image_ids.into_iter().collect();
-        pool.retain(|id| !with_images.contains(id));
-    }
+    let pool = pool_ids(&state, &body, false).await?;
     if pool.is_empty() {
         return Err(AppError::NotFoundDetail(
             "No questions found for this selection".to_string(),
@@ -914,26 +970,24 @@ async fn check(
             .await?
             .ok_or_else(|| AppError::NotFoundDetail("Question not found".to_string()))?
     };
-    if body.selected_index < 0 || body.selected_index as usize >= question.options().len() {
-        return Err(AppError::BadRequestDetail(
-            "Invalid answer option".to_string(),
-        ));
-    }
-
-    Ok(JsonExt(json!({
+    let selected = question.response_index(body.selected_index, body.answer_text.as_deref())?;
+    let mut feedback = json!({
         "question_id": question.id,
-        "selected_index": body.selected_index,
+        "selected_index": selected,
         "correct_index": question.answer_index,
-        "is_correct": body.selected_index == question.answer_index,
+        "is_correct": selected == question.answer_index,
         "explanation": question.explanation,
-    }))
-    .into_response())
+    });
+    if question.question_type == "fill_blank" {
+        feedback["review_options"] = json!(question.options());
+    }
+    Ok(JsonExt(feedback).into_response())
 }
 
 async fn submit(
     State(state): State<AppState>,
     OptionalUser(user): OptionalUser,
-    JsonExt(body): JsonExt<SubmitRequest>,
+    JsonExt(mut body): JsonExt<SubmitRequest>,
 ) -> Result<Response, AppError> {
     validate_submit(&body)?;
 
@@ -976,6 +1030,15 @@ async fn submit(
         .await?
         .ok_or_else(|| AppError::NotFoundDetail("Quiz attempt not found".to_string()))?;
     ensure_attempt_owner(&attempt, user.as_ref())?;
+    let snapshot: Vec<QuestionRow> =
+        serde_json::from_str(&attempt.questions_json).map_err(internal_json)?;
+    // Resolve typed answers again at final grading, including on a retry.
+    for (answer, question) in body.answers.iter_mut().zip(&snapshot) {
+        if question.question_type == "fill_blank" || answer.answer_text.is_some() {
+            answer.selected_index = question
+                .response_index(answer.selected_index, answer.answer_text.take().as_deref())?;
+        }
+    }
     let request_json = serde_json::to_string(&body).map_err(internal_json)?;
     if let Some(response_json) = &attempt.response_json {
         if attempt.request_json.as_deref() != Some(request_json.as_str()) {
@@ -1003,8 +1066,6 @@ async fn submit(
             "Quiz selection does not match its server attempt".to_string(),
         ));
     }
-    let snapshot: Vec<QuestionRow> =
-        serde_json::from_str(&attempt.questions_json).map_err(internal_json)?;
     let expected_ids: Vec<i64> = snapshot.iter().map(|question| question.id).collect();
     let answer_ids: Vec<i64> = body
         .answers
@@ -1017,7 +1078,10 @@ async fn submit(
         ));
     }
     for (answer, question) in body.answers.iter().zip(&snapshot) {
-        if answer.selected_index < 0 || answer.selected_index as usize >= question.options().len() {
+        if question.question_type != "fill_blank"
+            && (answer.selected_index < 0
+                || answer.selected_index as usize >= question.options().len())
+        {
             return Err(AppError::BadRequestDetail(
                 "Invalid answer option".to_string(),
             ));
@@ -1069,6 +1133,8 @@ async fn submit(
         .await?;
 
         feedback.push(AnswerFeedback {
+            question_type: (question.question_type == "fill_blank")
+                .then(|| question.question_type.clone()),
             question_id: question.id,
             selected_index: answer.selected_index,
             correct_index: question.answer_index,
@@ -1152,12 +1218,13 @@ async fn submit(
                 match challenge_code {
                     Some(_) => None,
                     None => {
+                        let reward_time = now_unix();
                         let award = crate::rewards::award_first_correct(
                             &mut tx,
                             user.id,
                             attempt_id,
                             &correct_questions,
-                            now_unix(),
+                            reward_time,
                         )
                         .await?;
                         let class_level = user.class_level.clone();
@@ -1178,7 +1245,7 @@ async fn submit(
                             class_level.as_deref(),
                             attempt_id,
                             &graded_answers,
-                            now_unix(),
+                            reward_time,
                         )
                         .await?;
                         // Stage 3 trophies: evaluate from server evidence
@@ -1186,7 +1253,7 @@ async fn submit(
                         let new_badges = crate::achievements::evaluate_achievements(
                             &mut tx,
                             user.id,
-                            now_unix(),
+                            reward_time,
                         )
                         .await?;
                         Some(
@@ -1499,6 +1566,7 @@ pub fn router() -> Router<AppState> {
         .route("/check", post(check))
         .route("/submit", post(submit))
         .route("/progress", get(progress))
+        .route("/learning", get(learning::get_learning))
 }
 
 // ---------------------------------------------------------------------------
@@ -1508,6 +1576,47 @@ pub fn router() -> Router<AppState> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn typed_responses_require_text_and_match_the_issued_key() {
+        let rows: Vec<QuestionRow> =
+            serde_json::from_str(include_str!("../reviewed_questions.json")).unwrap();
+        let mut count = 0;
+        for q in rows.iter().filter(|q| q.question_type == "fill_blank") {
+            count += 1;
+            let options = q.options();
+            let key = &options[q.answer_index as usize];
+            let formatted = if q.subject == "Mathematics" {
+                format!(" 00{key} ")
+            } else {
+                format!(" {} ", key.to_uppercase())
+            };
+            assert_eq!(
+                q.response_index(-1, Some(&formatted)).unwrap(),
+                q.answer_index
+            );
+            assert!(q.response_index(q.answer_index, None).is_err());
+            assert!(q.response_index(q.answer_index, Some(key)).is_err());
+            for invalid in [
+                "",
+                "   ",
+                "a b",
+                "3.0",
+                "9e3",
+                "1,000",
+                "123456789012345678901234567890123",
+            ] {
+                assert!(q.response_index(-1, Some(invalid)).is_err());
+            }
+            let miss = if q.subject == "Mathematics" {
+                "999999"
+            } else {
+                "different"
+            };
+            assert_eq!(q.response_index(-1, Some(miss)).unwrap(), -1);
+        }
+        assert_eq!(count, 24);
+    }
+
     #[test]
     fn daily_and_legacy_requests_keep_the_original_view() {
         for (daily, practice_catalogue, expected) in [
