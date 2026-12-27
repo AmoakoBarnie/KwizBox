@@ -1,5 +1,17 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | Upgrade 2 interactive Free Play
+
+Tested the combined feature through `f51a94e` against local disposable databases. The [review record](UPGRADE_2_REVIEW.json) covers all 90 items. Two independent AI reviewers checked each option and sequence without seeing the keys, matched the printed indicators on the cited pages and rechecked edits. No external teacher certification is claimed. A normalised screen found no matching stem among 7,874 earlier texts at `d8a74cf`.
+
+- `python3 scripts/build_reviewed_topics.py --check` passed. `python3 -m unittest discover -s scripts/tests -v` passed 55 tests, including review hashes, class and subject balance, invalid keys and preservation of stored values.
+- `kwizbox-db-maintenance install-reviewed-authored` planned and installed 90 reviewed rows with a backup after seeding the previous 60. It refused repeat installation. Both databases passed integrity and foreign key checks. All 60 earlier rows and all 90 new rows matched. A separate nine-pack Rust check submitted and replayed all 150 answers across both batches. Each question received exactly one credit.
+- From `backend-rust/`, `cargo fmt --all -- --check`, `cargo clippy --locked --offline --all-targets -- -D warnings` and `cargo build --locked --offline --bins` passed. `cargo test --locked --offline --all-targets --no-fail-fast` passed 202 tests. The ignored Daily simulation passed separately. Coverage includes malformed selections, frozen keys, retry identity, notebook history, admin validation and legacy modes.
+- From `frontend/`, `npm run build` passed with the existing large-chunk warning. `node --test --test-reporter=tap tests/*.test.js` passed 105 tests. A Chromium admin fixture verified both answer previews and save payloads. The mobile fixture checked drag, keyboard, reset and feedback at 320px.
+- `node tests/run-gameplay-browser.mjs` passed 12 audit and 10 UI scenarios. `node tests/auth-offline.mjs` passed seven. `node tests/e2e-offline-start.mjs` passed nine. `node tests/e2e-learning.mjs` verified the 60 and 90 question batches, short Perfect Run results, revision and notebook practice. The browser part uses a four-question Science topic to stay within the unchanged 30-check limit, with all 90 new items also graded via submission.
+- In `backend/`, with a disposable test secret, `./venv/bin/python -m pytest -q tests` passed 21 tests with ten warnings. The eight Python differential harness tests and 14 shared contract checks in `backend-rust/tests/differential/run_differential.py` passed.
+- A standalone rerun of `node tests/e2e-rust-gameplay.mjs` completed all six built-app scenarios and the reviewed learning checks after the first combined shell process was terminated. An additional BS4 Science browser fixture scored 12/12 on Perfect Run with ten interactive and two picture items.
+
 ## 2026-12-26 | Upgrade 1 Free Play formats
 
 - Verified all 60 records against the cited pages in the Mathematics, English and Science curriculum PDFs. Two independent AI reviewers solved the questions without keys, checked the rendered diagrams, then rechecked all seven affected items after revisions. See [per-item evidence](UPGRADE_1_REVIEW.json). No external teacher approval is claimed.

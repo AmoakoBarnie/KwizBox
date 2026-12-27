@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With the Free Play pilot this yields 2,886 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
+With both Free Play batches this yields 2,976 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -30,6 +30,10 @@ With the Free Play pilot this yields 2,886 unique rows, 18 subjects, nine classe
 | Playable questions | In reviewed mode, [learner_questions](../../backend-rust/src/learner_questions.sql) requires a matching active ID and the original or reviewed subject, class and question text. The reviewed row supplies the answer and explanation. |
 
 [Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) use matching curriculum paths for topic labels. Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
+
+### Interactive answer keys
+
+The question type determines how to read `answer_index`. Multiple-answer sets use bits 0–3 for options A–D. Ordering uses a four-digit permutation of 1234. For example, C, A, D, B becomes 3142. The scored attempt stores its selected answer in the same representation. The [Rust codec](../../backend-rust/src/routes/quiz/interactive.rs) validates both. A value for these types must never be used as a direct array index. No persistent schema migration is needed.
 
 ## Sources and conventions
 

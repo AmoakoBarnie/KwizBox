@@ -81,6 +81,18 @@ curl -fsS -H 'Content-Type: application/json' \
 
 Expect six picture questions. Use `node tests/e2e-learning.mjs` from `frontend/` after building both applications to exercise all 60 with isolated data. Production installation is separate and follows the [backup and release procedure](RUST_CUTOVER_RUNBOOK.md).
 
+## Try the 90-question batch
+
+For an isolated demo follow the local demo above, replacing its batch with `batch=2026-12-27-interactive-90`. Use an empty database and a fresh backup path. Expect 90 inserts planned, then 90 vetted rows inserted. This example returns five questions of each type when only that batch is installed.
+
+```bash
+curl -fsS -H 'Content-Type: application/json' \
+  -d '{"class_level":"B4","subject":"Science","practice_catalogue":true,"mixed_formats":true,"interactive_formats":true}' \
+  http://127.0.0.1:8001/quiz/pack
+```
+
+After building both applications, run `node tests/e2e-learning.mjs` in `frontend/` to test both batches against disposable SQLite. For a later approved production release follow the [cutover runbook](RUST_CUTOVER_RUNBOOK.md). Deploy the paired build with reviewed mode enabled before seeding. Check for ID and text collisions and verify a restore first. Keep a separate pre-install backup. Confirm both formats through all nine class and subject combinations after seeding. Older reviewed builds lack the new catalogue, so they cannot serve these rows. Avoid rolling back a populated database or losing learner activity just to withdraw a batch.
+
 ## Frontend
 
 ```bash

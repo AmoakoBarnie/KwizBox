@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-27 | Upgrade 2
+
+The previous release is v53 (PR #93). It includes My Learning and the 60-question pilot. The new branch includes the web and Rust changes, tests and batch `2026-12-27-interactive-90`. See [test results](docs/05-testing/TEST_RESULTS.md) and [local reproduction](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-90-question-batch). Check CI for the exact commit before merging. No Upgrade 2 production installation or Android release has been requested.
+
 ## 2026-12-26 | Upgrade 1
 
 Use [the pilot setup](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-60-question-batch) to reproduce the reviewed Free Play batch. Confirm CI on the branch before merging. No production database changes were made. Check for conflicting IDs and verify a backup before any later installation. Daily, duels and offline practice retain the previous formats.

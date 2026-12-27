@@ -453,3 +453,7 @@ Added personalised learning to the Rust and React clients on a feature branch ba
 ## 2026-12-26 | Upgrade 1
 
 Stephen requested a Free Play question engine and 60 new reviewed items. Added typed blanks, choice completions and picture identification with ten original diagrams. Two blind AI reviews checked the keys and curriculum pages. A mixed-fraction problem, two grammar prompts and two diagrams were revised and rechecked. Tested with disposable databases. Publishing the branch leaves production unchanged.
+
+## 2026-12-27 | Interactive Free Play
+
+Following the v53 rollout of #93, the owner requested Upgrade 2 on GitHub. Added exact sets and ordered sequences, 90 curriculum-mapped items, two independent blind AI checks, a local installation rehearsal, learner and admin tests, and ADR 015. Production release remains separate.
