@@ -1,5 +1,14 @@
 # TEST_RESULTS.md
 
+## 2026-12-27 | Interface icons
+
+Frontend checks from `frontend/` on the branch based on `52dfa33` used Node 24 and Chromium with local API fixtures.
+
+- `VITE_API_URL='' npm run build` succeeded. Vite retained the chunk size advisory.
+- `node --test tests/*.test.js` passed 131/131, including an interface emoji regression check.
+- `node tests/run-gameplay-browser.mjs` passed 12 gameplay checks and 12 UI checks. These include legacy XP and league icons, result copying and the PNG download.
+- The built app showed no emoji in rendered text, empty icon SVGs or horizontal overflow in 14 sample views across the landing page, profile, badges, shop, leaderboard, challenge, settings, data preview, admin login, summary and share modal. The landing page, profile and leaderboard were checked in both themes.
+
 ## 2026-12-27 | Upgrade 2 with PR #94
 
 The original Upgrade 2 branch passed [all 11 CI jobs](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52070867017) at `27b0af5`. The branch then incorporated `e2d99c4` from main. Verify CI on the combined head separately.

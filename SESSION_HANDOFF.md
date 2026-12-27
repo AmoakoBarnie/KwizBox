@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-27 | Interface icons
+
+Review the icon changes against main at `52dfa33`, which includes interactive Free Play. Check both themes, badges, share output and the profile gear on a phone. The changes are for review only. Release approval is still pending.
+
 ## 2026-12-27 | Upgrade 2
 
 The last verified release in this handoff is v53 (PR #93). It includes My Learning and the 60-question pilot. The new branch includes the web and Rust changes, tests and batch `2026-12-27-interactive-90`. See [test results](docs/05-testing/TEST_RESULTS.md) and [local reproduction](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-90-question-batch). Check CI for the exact commit before merging. No Upgrade 2 production installation or Android release has been requested.

@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon.jsx'
 import { CLASSES, classLabel, isSeniorClass } from '../classLevels.js'
 import PlayModes from '../components/PlayModes.jsx'
 import { useEffect, useState } from 'react'
@@ -89,6 +90,7 @@ export default function Landing() {
     <motion.a
       href="/admin"
       className="admin-shield"
+      aria-label="Admin login"
       title="Admin login"
       initial={{ opacity: 0, scale: 0.5 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -96,7 +98,7 @@ export default function Landing() {
       whileTap={{ scale: 0.92 }}
       transition={{ type: 'spring', stiffness: 260, damping: 18 }}
     >
-      🛡️
+      <Icon name="shield" />
     </motion.a>
 
     <motion.div className="hero" initial="hidden" animate="show">
@@ -112,7 +114,7 @@ export default function Landing() {
           <div className="row">
             <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
             <button className="btn" onClick={() => nav('/profile')}>My Progress</button>
-            {isAuthed && <button className="btn" onClick={() => nav('/settings')}>⚙️ Settings</button>}
+            {isAuthed && <button className="btn" onClick={() => nav('/settings')}><Icon name="settings" /> Settings</button>}
           </div>
           <button className="link" disabled={loggingOut} onClick={() => logout().catch(() => {})}>
             {loggingOut ? 'Logging out…' : 'Log out'}
@@ -172,7 +174,7 @@ export default function Landing() {
                   <label>School code (optional)
                     <input value={form.school_code} onChange={(e) => set('school_code', e.target.value)} placeholder="e.g. ADIS-7" />
                   </label>
-                  <button type="submit" className="btn primary" disabled={busy}>Start playing ▶</button>
+                  <button type="submit" className="btn primary" disabled={busy}>Start playing <Icon name="play" /></button>
                   <p className="hint">Guest progress is saved on this device only. Sign up to keep it forever and join leaderboards.</p>
                 </form>
               )}

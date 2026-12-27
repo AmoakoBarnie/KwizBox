@@ -55,7 +55,7 @@ try {
 
   // ---------- Creator opens the room ----------
   await A.page.goto(BASE + '/challenge', { waitUntil: 'load', timeout: 30000 })
-  await A.page.getByRole('button', { name: /🎯 Create challenge/ }).click()
+  await A.page.locator('button.btn.primary', { hasText: 'Create challenge' }).click()
   await A.page.waitForSelector('.code-big', { timeout: 20000 })
   const code = (await A.page.locator('.code-big').innerText()).trim()
   check(/^[A-Z0-9]{6}$/.test(code), `created challenge ${code}`)
@@ -68,7 +68,7 @@ try {
   await B.page.goto(BASE + '/challenge', { waitUntil: 'load', timeout: 30000 })
   await B.page.getByRole('button', { name: 'Join challenge' }).click()
   await B.page.locator('input[placeholder="e.g. A1B2C3"]').fill(code)
-  await B.page.getByRole('button', { name: /🎮 Join challenge/ }).click()
+  await B.page.locator('button.btn.primary', { hasText: 'Join challenge' }).click()
   await B.page.waitForSelector('.duel-lobby .duel-dot.open', { timeout: 20000 })
   check(await includes(B.page, '.duel-lobby', NICK_A), 'joiner sees the creator in the lobby')
 
@@ -81,10 +81,10 @@ try {
   check(avatars >= 2, `lobby shows ${avatars} player avatars`)
 
   // ---------- Both start the quiz ----------
-  await B.page.getByRole('button', { name: /▶ Start my quiz/ }).click()
+  await B.page.getByRole('button', { name: /Start my quiz/ }).click()
   await B.page.waitForURL('**/quiz?challenge=**', { timeout: 20000 })
   await A.page.getByRole('button', { name: /Load my questions/ }).click()
-  await A.page.getByRole('button', { name: /▶ Start my quiz/ }).click()
+  await A.page.getByRole('button', { name: /Start my quiz/ }).click()
   await A.page.waitForURL('**/quiz?challenge=**', { timeout: 20000 })
 
   await A.page.waitForSelector('.duel-strip', { timeout: 20000 })

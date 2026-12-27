@@ -1,0 +1,8 @@
+.kw-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: -.19em;
+  pointer-events: none;
+}
+.badge-item.locked .kw-icon { opacity: .75; }
+.rank .kw-icon { height: 1.42em; width: 1.42em; }

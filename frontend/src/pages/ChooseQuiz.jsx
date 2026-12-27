@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
 import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -569,7 +570,7 @@ export default function ChooseQuiz() {
                   onChange={(event) => setPerfectRun(event.target.checked)}
                 />
                 <span className="perfect-run-toggle-copy">
-                  <strong>💎 Perfect Run goal</strong>
+                  <strong><Icon name="gem" /> Perfect Run goal</strong>
                   <small>Try to get all 12 right. A miss keeps the round going.</small>
                 </span>
                 <span className="perfect-run-state" aria-hidden="true">{perfectRun ? 'On' : 'Off'}</span>
@@ -647,7 +648,7 @@ export default function ChooseQuiz() {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
         >
-          Start quiz 🚀
+          Start quiz <Icon name="play" />
         </motion.button>
 
         <p className="hint" style={{ textAlign: 'center', marginTop: 4 }}>

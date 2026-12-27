@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon.jsx'
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -59,7 +60,7 @@ export default function Admin() {
   return (
     <div className="screen admin">
       <div className="admin-nav">
-        <div className="admin-brand">🛡️ STEM Admin <span className="role-badge">{me.role}</span></div>
+        <div className="admin-brand"><Icon name="shield" /> STEM Admin <span className="role-badge">{me.role}</span></div>
         <div className="admin-tabs">
           {perms.has('users') && <button className={tab==='dashboard'?'tab active':'tab'} onClick={()=>setTab('dashboard')}>Dashboard</button>}
           {perms.has('users') && <button className={tab==='users'?'tab active':'tab'} onClick={()=>setTab('users')}>Users</button>}
@@ -101,7 +102,7 @@ function AdminLogin({ onLogin, err, busy }) {
   }
   return (
     <form className="screen admin-login" onSubmit={handleSubmit}>
-      <h2>🔐 Admin Login</h2>
+      <h2><Icon name="lock" /> Admin Login</h2>
       <p className="hint">Authorized staff only. Activity is logged.</p>
       {(localErr || err) && <p className="err">{(localErr || err)}</p>}
       <input placeholder="Username" value={u} onChange={e=>{setU(e.target.value); setLocalErr('')}} autoFocus />
@@ -158,7 +159,7 @@ function Users({ token }) {
         <tbody>
           {list.map(u=>(
             <tr key={u.id}>
-              <td>{u.id}</td><td>{u.nickname}{u.is_online?' 🟢':''}</td><td>{u.class_level}</td>
+              <td>{u.id}</td><td>{u.nickname}{u.is_online && <Icon name="online" label="Online" />}</td><td>{u.class_level}</td>
               <td>{u.school_code||'-'}</td><td>{u.lifetime_score}</td><td>{(u.accuracy*100).toFixed(0)}%</td>
               <td><span className={u.account_status==='disabled'?'badge off':'badge on'}>{u.account_status}</span></td>
               <td><button className="btn small" onClick={()=>open(u.id)}>View</button></td>
@@ -224,7 +225,7 @@ function Questions({ token }) {
             <tr key={q.id}>
               <td>{q.id}</td><td>{q.question.slice(0,50)}…</td><td>{q.question_type||'mcq'}</td><td>{q.subject}</td>
               <td>{q.times_answered}</td><td>{q.correct_rate!=null?(q.correct_rate*100).toFixed(0)+'%':'-'}</td>
-              <td>{q.is_active?'✅':'⛔'}</td>
+              <td><Icon name={q.is_active ? 'correct' : 'wrong'} label={q.is_active ? 'Active' : 'Inactive'} /></td>
               <td><button className="btn small" onClick={()=>setEditing(q)}>Edit</button><button className="btn small" onClick={()=>tog(q)}>{q.is_active?'Off':'On'}</button><button className="btn small danger" onClick={()=>del(q.id)}>Del</button></td>
             </tr>
           ))}
@@ -335,7 +336,7 @@ function SchoolCodes({ token }) {
       <table className="grid-table">
         <thead><tr><th>Code</th><th>Name</th><th>School</th><th>Used</th><th>Active</th><th></th></tr></thead>
         <tbody>{list.map(c=>(
-          <tr key={c.id}><td><code>{c.code}</code></td><td>{c.name}</td><td>{c.school||'-'}</td><td>{c.users_using}</td><td>{c.is_active?'✅':'⛔'}</td><td><button className="btn small" onClick={()=>tog(c)}>{c.is_active?'Disable':'Enable'}</button></td></tr>
+          <tr key={c.id}><td><code>{c.code}</code></td><td>{c.name}</td><td>{c.school||'-'}</td><td>{c.users_using}</td><td><Icon name={c.is_active ? 'correct' : 'wrong'} label={c.is_active ? 'Active' : 'Inactive'} /></td><td><button className="btn small" onClick={()=>tog(c)}>{c.is_active?'Disable':'Enable'}</button></td></tr>
         ))}</tbody>
       </table>
     </div>
@@ -391,7 +392,7 @@ function Monitor({ token }) {
         <Stat label="Abandoned" value={m.abandoned_games} />
         <Stat label="Playing Now" value={m.players_currently_playing} />
       </div>
-      <h3>🟢 LIVE PLAYERS</h3>
+      <h3><Icon name="online" /> LIVE PLAYERS</h3>
       <table className="grid-table">
         <thead><tr><th>Player</th><th>School</th><th>Score</th><th>Status</th><th>Started</th></tr></thead>
         <tbody>{m.live_players.map((p,i)=>(<tr key={i}><td>{p.nickname}</td><td>{p.school}</td><td>{p.score}</td><td>{p.status}</td><td>{p.started_at?.slice(11,19)}</td></tr>))}</tbody>
@@ -446,7 +447,7 @@ function Admins({ token }) {
       </div>
       <table className="grid-table">
         <thead><tr><th>Username</th><th>Role</th><th>Active</th></tr></thead>
-        <tbody>{list.map(a=>(<tr key={a.id}><td>{a.username}</td><td>{a.role}</td><td>{a.is_active?'✅':'⛔'}</td></tr>))}</tbody>
+        <tbody>{list.map(a=>(<tr key={a.id}><td>{a.username}</td><td>{a.role}</td><td><Icon name={a.is_active ? 'correct' : 'wrong'} label={a.is_active ? 'Active' : 'Inactive'} /></td></tr>))}</tbody>
       </table>
     </div>
   )

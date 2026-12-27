@@ -1,3 +1,4 @@
+import { Icon, LeagueIcon, LevelIcon } from '../components/Icon.jsx'
 import { classLabel } from '../classLevels.js'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -33,12 +34,12 @@ const pop = {
 // Display names/icons for the cosmetic shop themes (ids mirror the server
 // catalogue; prices and ownership always come from the server).
 const THEME_META = {
-  classic: { icon: '🌿', label: 'Classic' },
-  mono: { icon: '🩶', label: 'Mono' },
-  ocean: { icon: '🌊', label: 'Ocean' },
-  sunset: { icon: '🌇', label: 'Sunset' },
-  royal: { icon: '👑', label: 'Royal' },
-  neon: { icon: '⚡', label: 'Neon' },
+  classic: { icon: 'plant', label: 'Classic' },
+  mono: { icon: 'mono', label: 'Mono' },
+  ocean: { icon: 'waves', label: 'Ocean' },
+  sunset: { icon: 'sunset', label: 'Sunset' },
+  royal: { icon: 'crown', label: 'Royal' },
+  neon: { icon: 'bolt', label: 'Neon' },
 }
 
 function BadgeToast({ badge, onDone }) {
@@ -56,7 +57,7 @@ function BadgeToast({ badge, onDone }) {
         display: 'flex', alignItems: 'center', gap: 12, boxShadow: '0 8px 30px rgba(0,0,0,0.4)',
       }}
     >
-      <span style={{ fontSize: 32 }}>{badge.icon}</span>
+      <span style={{ fontSize: 32 }}><Icon name={badge.icon} /></span>
       <div>
         <div style={{ fontWeight: 800, color: 'var(--gold)', fontSize: 15 }}>{badge.name}</div>
         <div style={{ fontSize: 12, color: 'var(--muted)' }}>{badge.desc}</div>
@@ -222,14 +223,14 @@ export default function Profile() {
   }
 
   const statCards = [
-    {v: overall?.lifetime_score ?? user.lifetime_score,          l: 'Total points',        icon: '⭐'},
-    {v: overall?.questions_answered ?? user.total_questions,    l: 'Questions done',      icon: '📝'},
-    {v: <span style={{ color: 'var(--gold)', fontWeight: 800 }}>{Math.round((overall?.accuracy ?? 0) * 100)}%</span>, l: 'Overall accuracy', icon: '🎯'},
-    {v: `${overall?.current_streak ?? user.current_streak}🔥`,   l: 'Current streak',      icon: '🔥'},
-    {v: `${overall?.longest_streak ?? user.longest_streak}🔥`,   l: 'Best streak',         icon: '🏆'},
-    {v: overall?.correct ?? user.total_correct,                  l: 'Correct answers',     icon: '✅'},
-    {v: masteredCount,                                            l: 'Topics mastered',      icon: '🏅'},
-    ...(wallet != null ? [{v: wallet, l: 'KwizCoins', icon: '🪙'}] : []),
+    {v: overall?.lifetime_score ?? user.lifetime_score,          l: 'Total points',        icon: 'star'},
+    {v: overall?.questions_answered ?? user.total_questions,    l: 'Questions done',      icon: 'notes'},
+    {v: <span style={{ color: 'var(--gold)', fontWeight: 800 }}>{Math.round((overall?.accuracy ?? 0) * 100)}%</span>, l: 'Overall accuracy', icon: 'target'},
+    {v: overall?.current_streak ?? user.current_streak,   l: 'Current streak',      icon: 'flame'},
+    {v: overall?.longest_streak ?? user.longest_streak,   l: 'Best streak',         icon: 'trophy'},
+    {v: overall?.correct ?? user.total_correct,                  l: 'Correct answers',     icon: 'correct'},
+    {v: masteredCount,                                            l: 'Topics mastered',      icon: 'gold'},
+    ...(wallet != null ? [{v: wallet, l: 'KwizCoins', icon: 'coin'}] : []),
   ]
 
   const earnedCount = displayEarned.length
@@ -298,7 +299,7 @@ export default function Profile() {
             {user.class_level && <span className="profile-chip">Class {classLabel(user.class_level)}</span>}
             {user.school_code && <span className="profile-chip">School: {user.school_code}</span>}
             {isAuthed ? <span className="profile-chip profile-chip-gold">Signed in</span> : <span className="profile-chip profile-chip-outline">Guest</span>}
-            {wallet != null && <span className="profile-chip profile-chip-gold">🪙 {coinsLabel(wallet)}</span>}
+            {wallet != null && <span className="profile-chip profile-chip-gold"><Icon name="coin" /> {coinsLabel(wallet)}</span>}
           </div>
         </div>
         {/* Settings gear icon — top right */}
@@ -307,17 +308,18 @@ export default function Profile() {
           onClick={() => nav('/settings')}
           whileHover={{ scale: 1.1, rotate: 30 }}
           whileTap={{ scale: 0.9 }}
+          aria-label="Settings"
           title="Settings"
-        >⚙️</motion.button>
+        ><Icon name="settings" /></motion.button>
       </motion.div>
 
       {/* ---- Level & league (engagement) ---- */}
       {xp && (
         <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22 }}>
           <div className="section-header">
-            <h3 className="section-title">{xp.icon} Level {xp.level} — {xp.name}</h3>
+            <h3 className="section-title"><LevelIcon level={xp.level} /> Level {xp.level} — {xp.name}</h3>
             <span className="section-hint">
-              {league ? `${league.icon} ${league.name} league` : ''}
+              {league && <><LeagueIcon league={league.name} /> {league.name} league</>}
             </span>
           </div>
           <div className="xp-bar-wrap">
@@ -329,22 +331,22 @@ export default function Profile() {
             <span className="xp-bar-label">
               {xp.next_threshold != null
                 ? `${xp.points} / ${xp.next_threshold} pts → Level ${xp.level + 1}`
-                : `${xp.points} pts — max level! 👑`}
+                : `${xp.points} pts — max level!`}
             </span>
           </div>
           {league && (
             <div className="league-row">
-              <span className="league-chip">{league.icon} {league.name}</span>
+              <span className="league-chip"><LeagueIcon league={league.name} /> {league.name}</span>
               <span className="league-sub">
                 {league.next_name
-                  ? `${league.weekly_points} pts this week · ${league.points_to_next} more to ${league.next_name} ${league.next_name ? '' : ''}`
-                  : `${league.weekly_points} pts this week — top league! 💎`}
+                  ? `${league.weekly_points} pts this week · ${league.points_to_next} more to ${league.next_name}`
+                  : `${league.weekly_points} pts this week — top league!`}
               </span>
             </div>
           )}
           {firstCorrect && (
             <div className="league-row">
-              <span className="league-chip">🪙 {firstCorrect.today}/{firstCorrect.cap} today</span>
+              <span className="league-chip"><Icon name="coin" /> {firstCorrect.today}/{firstCorrect.cap} today</span>
               <span className="league-sub">
                 First correct answers earn 1 KwizCoin each, up to {firstCorrect.cap} a day.
               </span>
@@ -352,7 +354,7 @@ export default function Profile() {
           )}
           {records && records.sessions_completed > 0 && (
             <div className="league-row">
-              <span className="league-chip">🏆 Best score {records.best_score}</span>
+              <span className="league-chip"><Icon name="trophy" /> Best score {records.best_score}</span>
               <span className="league-sub">
                 Best accuracy {records.best_accuracy_percent == null ? `— (needs a ${records.comparable_min_questions}+ question round)` : `${records.best_accuracy_percent}%`} · Perfect runs {records.perfect_runs} · Longest streak {records.longest_quiz_streak} · Best day {records.best_day_score} pts
               </span>
@@ -365,7 +367,7 @@ export default function Profile() {
       {missions.length > 0 && (
         <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}>
           <div className="section-header">
-            <h3 className="section-title">🎯 Missions</h3>
+            <h3 className="section-title"><Icon name="target" /> Missions</h3>
             <span className="section-hint">Finish missions to earn KwizCoins</span>
           </div>
           {[
@@ -378,7 +380,7 @@ export default function Profile() {
                 <div key={m.id ?? `${m.period_kind}-${m.mission_kind}-${i}`} className={`mission-row${m.status === 'completed' ? ' mission-done' : ''}`}>
                   <div className="mission-info">
                     <span className="mission-title">
-                      {m.status === 'completed' ? '✅ ' : ''}{m.title}
+                      {m.status === 'completed' && <Icon name="correct" label="Completed" />} {m.title}
                     </span>
                     <span className="mission-desc">{m.description}</span>
                   </div>
@@ -390,7 +392,7 @@ export default function Profile() {
                     </div>
                     <span className="mission-count">{m.progress}/{m.target}</span>
                   </div>
-                  <span className="mission-reward">🪙 {m.reward_coins}</span>
+                  <span className="mission-reward"><Icon name="coin" /> {m.reward_coins}</span>
                 </div>
               ))}
             </div>
@@ -402,26 +404,26 @@ export default function Profile() {
       {shop && shop.catalog.length > 0 && (
         <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.245 }}>
           <div className="section-header">
-            <h3 className="section-title">🛍️ Theme Shop</h3>
+            <h3 className="section-title"><Icon name="shop" /> Theme Shop</h3>
             <span className="section-hint">KwizCoins buy looks only — never scores</span>
           </div>
           <div className="shop-list">
             {shop.catalog.map((theme) => {
-              const meta = THEME_META[theme.id] || { icon: '🎨', label: theme.id }
+              const meta = THEME_META[theme.id] || { icon: 'palette', label: theme.id }
               const equipped = shop.equippedTheme === theme.id
               const busy = shopBusy === theme.id
               const canAfford = wallet == null || wallet >= theme.price
               return (
                 <div key={theme.id} className={`shop-row${equipped ? ' shop-row-equipped' : ''}`}>
-                  <span className="shop-row-icon" aria-hidden="true">{meta.icon}</span>
+                  <span className="shop-row-icon" aria-hidden="true"><Icon name={meta.icon} /></span>
                   <div className="shop-row-info">
                     <span className="shop-row-name">{meta.label}</span>
                     <span className="shop-row-sub">
-                      {theme.price === 0 ? 'Free for everyone' : `🪙 ${theme.price} KwizCoins`}
+                      {theme.price === 0 ? 'Free for everyone' : <><Icon name="coin" /> {theme.price} KwizCoins</>}
                     </span>
                   </div>
                   {equipped ? (
-                    <button className="btn small shop-btn" disabled>Equipped ✓</button>
+                    <button className="btn small shop-btn" disabled>Equipped <Icon name="check" /></button>
                   ) : theme.owned ? (
                     <button className="btn small shop-btn" disabled={busy} onClick={() => equipShopTheme(theme)}>
                       {busy ? '…' : 'Equip'}
@@ -442,7 +444,7 @@ export default function Profile() {
       {/* ---- Avatar customization (Upgrade 8) ---- */}
       <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
         <div className="section-header">
-          <h3 className="section-title">🎨 My Avatar</h3>
+          <h3 className="section-title"><Icon name="palette" /> My Avatar</h3>
           <span className="section-hint">Pick your look — saved to your account</span>
         </div>
 
@@ -456,7 +458,7 @@ export default function Profile() {
                   exit={{ opacity: 0, scale: 0 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 14 }}
                 >
-                  💾 Saving
+                  <Icon name="download" /> Saving
                 </motion.span>
               )}
             </AnimatePresence>
@@ -465,7 +467,7 @@ export default function Profile() {
             Choose your 3D mascot
           </p>
           {saveErr && (
-            <p className="avatar-save-err" role="alert">⚠️ {saveErr}</p>
+            <p className="avatar-save-err" role="alert"><Icon name="alert" /> {saveErr}</p>
           )}
         </div>
 
@@ -473,8 +475,8 @@ export default function Profile() {
           <span className="avatar-group-label">Mascot gender</span>
           <div className="avatar-group-options">
             {[
-              { value: 'male', label: '👦 Boy' },
-              { value: 'female', label: '👧 Girl' },
+              { value: 'male', label: 'Boy' },
+              { value: 'female', label: 'Girl' },
             ].map((g) => (
               <button key={g.value}
                 className={`avatar-text-btn${avatar.gender === g.value ? ' selected' : ''}`}
@@ -546,7 +548,7 @@ export default function Profile() {
           {statCards.map((s, i) => (
             <motion.div key={s.l + i} className="stat-card"
               variants={pop} custom={i} initial="hidden" animate="show">
-              <div className="stat-card-icon">{s.icon}</div>
+              <div className="stat-card-icon"><Icon name={s.icon} /></div>
               <div className="stat-card-body">
                 <b className="stat-card-value">{s.v}</b>
                 <span className="stat-card-label">{s.l}</span>
@@ -560,9 +562,9 @@ export default function Profile() {
       {activity.length > 0 && (
         <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.33 }}>
           <div className="section-header">
-            <h3 className="section-title">📅 Daily streak</h3>
+            <h3 className="section-title"><Icon name="calendar" /> Daily streak</h3>
             <span className="section-hint">
-              {overall?.current_streak ?? user.current_streak ?? 0}🔥 day streak · last 8 weeks
+              {overall?.current_streak ?? user.current_streak ?? 0} day streak · last 8 weeks
             </span>
           </div>
           <div className="heat-grid" aria-label="Days played in the last 8 weeks">
@@ -571,14 +573,14 @@ export default function Profile() {
                 title={c.score ? `${c.day}: ${c.score} pts` : c.day} />
             ))}
           </div>
-          <p className="hint">Every square is a day — the brighter it glows, the more points you scored 🎮</p>
+          <p className="hint">Every square is a day — the brighter it glows, the more points you scored</p>
         </motion.div>
       )}
 
       {/* ---- Badges section ---- */}
       <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
         <div className="section-header">
-          <h3 className="section-title">🏅 Badges</h3>
+          <h3 className="section-title"><Icon name="gold" /> Badges</h3>
           <span className="section-hint">{earnedCount} / {totalCount} earned</span>
         </div>
         <div className="badge-grid">
@@ -588,7 +590,7 @@ export default function Profile() {
               <motion.div key={b.id} className={`badge-item ${isEarned ? 'earned' : 'locked'}`}
                 initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.05 * (i + 1) }}>
-                <span className="badge-icon">{isEarned ? b.icon : '❓'}</span>
+                <span className="badge-icon"><Icon name={isEarned ? b.icon : 'lock'} label={isEarned ? 'Earned' : 'Locked'} /></span>
                 <span className="badge-name">{b.name}</span>
                 <span className="badge-desc">{b.desc}</span>
               </motion.div>
@@ -609,13 +611,13 @@ export default function Profile() {
               <div className="subject-head">
                 <b>{s.subject}</b>
                 <span className="muted">{classLabel(s.class_level)} · <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{Math.round((s.accuracy ?? 0) * 100)}%</span> · {s.questions_answered} Qs</span>
-                {(() => { const entry = rankEntryForSubject(p?.rewards, s.class_level, s.subject); if (!entry) return null; if (entry.rank) return <span className="rank-chip">📊 {entry.rank}</span>; const next = entry.next_rank; return next ? <span className="rank-next" title={`${next.name}: ${next.min_distinct_seen} seen, ${next.min_distinct_correct} distinct correct of ${entry.pool_size} in pool, ${next.min_adjusted_accuracy_percent}% adjusted accuracy, ${next.min_mastered_topics} mastered topics`}>No rank yet · {next.name} needs {next.min_distinct_correct}/{entry.pool_size} correct</span> : null })()}
+                {(() => { const entry = rankEntryForSubject(p?.rewards, s.class_level, s.subject); if (!entry) return null; if (entry.rank) return <span className="rank-chip"><Icon name="chart" /> {entry.rank}</span>; const next = entry.next_rank; return next ? <span className="rank-next" title={`${next.name}: ${next.min_distinct_seen} seen, ${next.min_distinct_correct} distinct correct of ${entry.pool_size} in pool, ${next.min_adjusted_accuracy_percent}% adjusted accuracy, ${next.min_mastered_topics} mastered topics`}>No rank yet · {next.name} needs {next.min_distinct_correct}/{entry.pool_size} correct</span> : null })()}
               </div>
               <div className="topics">
                 {s.topics.map((t) => (
                   <motion.span key={t.topic} className={t.mastered ? 'topic-chip mastered' : 'topic-chip'}
                     initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}>
-                    {t.topic} {t.mastered ? '🏅' : `· ${Math.round((t.accuracy ?? 0) * 100)}%`}
+                    {t.topic} {t.mastered ? <Icon name="gold" label="Mastered" /> : `· ${Math.round((t.accuracy ?? 0) * 100)}%`}
                   </motion.span>
                 ))}
               </div>
@@ -635,7 +637,7 @@ export default function Profile() {
 
       {/* ---- Action buttons ---- */}
       <div className="row">
-        <motion.button className="btn primary" onClick={() => nav('/play')} whileTap={{ scale: 0.96 }}>Play ▶</motion.button>
+        <motion.button className="btn primary" onClick={() => nav('/play')} whileTap={{ scale: 0.96 }}>Play <Icon name="play" /></motion.button>
         <motion.button className="btn" onClick={() => nav('/leaderboard')} whileTap={{ scale: 0.96 }}>Leaderboard</motion.button>
         {isAuthed && <button className="link" disabled={loggingOut}
           onClick={() => logout().then(() => nav('/')).catch(() => {})}>{loggingOut ? 'Logging out…' : 'Log out'}</button>}

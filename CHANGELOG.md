@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## Unreleased · Interface icons
+
+- Replaced emoji with built-in SVG icons in gameplay, badges, rewards, results, leaderboards and account controls. Shared text and exported result cards use plain labels.
+- Kept the profile settings button clear of the sound and theme controls.
+
 ## Unreleased · Interactive Free Play
 
 - Added 45 multiple-answer and 45 ordering questions for BS4–BS6. Learners can use touch, drag controls or a keyboard.
