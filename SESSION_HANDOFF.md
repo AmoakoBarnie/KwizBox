@@ -1,5 +1,11 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-27 | Reading comprehension
+
+Branch `feat/upgrade-4-reading` adds batch `2026-12-27-reading-90` on top of the JHS changes through #102. See [ADR 017](docs/07-project-history/decisions/ADR-017-reading-passages.md), the [review](docs/05-testing/UPGRADE_4_REVIEW.json) and [local demo](docs/06-deployment/ENVIRONMENT_SETUP.md#try-reading-comprehension). The request covers branch publication. No production data was changed.
+
+Before a future release, check the latest main, CI and the actual mounted inventory. Use the reviewed maintenance workflow with a verified backup. Confirm the 90 active rows against the reviewed catalogue and serve all 30 complete texts in their respective classes. Verify the standard packs still exclude reading. No new environment setting or migration is required.
+
 ## 2026-12-27 | JHS practice proposal
 
 The candidate builds on #97 at `633c76b`. See [test results](docs/05-testing/TEST_RESULTS.md) and [item evidence](docs/05-testing/JHS_INTERACTIVE_45.json). All nine groups passed in a local browser. Recheck the base revision and ID availability before release. The JHS batch has only been installed in temporary fixtures.

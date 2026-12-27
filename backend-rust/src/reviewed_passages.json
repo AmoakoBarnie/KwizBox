@@ -1,0 +1,602 @@
+[
+  {
+    "id": "r4-01",
+    "class_level": "B4",
+    "title": "A Bell for the Cart",
+    "text": "Each morning, Uncle Kweku pushed a cart of bread down our lane. I used to hear the wheels squeak and run out with my coins. Then he put oil on the wheels. For two days I missed the cart.\n\nOn Friday, I gave him a small bell from my old bicycle. Now the wheels are quiet, but I can hear my breakfast coming!",
+    "questions": [
+      {
+        "id": -1132741,
+        "evidence": "a cart of bread"
+      },
+      {
+        "id": -1132742,
+        "evidence": "Then he put oil on the wheels. For two days I missed the cart."
+      },
+      {
+        "id": -1132743,
+        "evidence": "Now the wheels are quiet, but I can hear my breakfast coming!"
+      }
+    ]
+  },
+  {
+    "id": "r4-02",
+    "class_level": "B4",
+    "title": "A New Place for Story Club",
+    "text": "Story Club will meet on Wednesday after school. Our usual mango tree lost a big branch in the storm. Please meet in the library instead.\n\nBring one story to tell. You may tell it in a language you use at home. A friend can help you share it in English. Bring no chairs. There are enough seats in the library.",
+    "questions": [
+      {
+        "id": -1132744,
+        "evidence": "Please meet in the library instead."
+      },
+      {
+        "id": -1132745,
+        "evidence": "Bring one story to tell."
+      },
+      {
+        "id": -1132746,
+        "evidence": "You may tell it in a language you use at home. A friend can help you share it in English."
+      }
+    ]
+  },
+  {
+    "id": "r4-03",
+    "class_level": "B4",
+    "title": "Two Pots on the Step",
+    "text": "I filled two pots with the same soil. I planted three bean seeds in each. I gave both pots the same cup of water each day. One pot stood in the sun. The other stood in the shade.\n\nOn day five, I saw two shoots in the sunny pot and three in the shady one. I drew the pots before I went to school.",
+    "questions": [
+      {
+        "id": -1132747,
+        "evidence": "I planted three bean seeds in each."
+      },
+      {
+        "id": -1132748,
+        "evidence": "On day five, I saw two shoots in the sunny pot and three in the shady one."
+      },
+      {
+        "id": -1132749,
+        "evidence": "two shoots in the sunny pot and three in the shady one"
+      }
+    ]
+  },
+  {
+    "id": "r4-04",
+    "class_level": "B4",
+    "title": "Rain on Our Roof",
+    "text": "One soft tap upon the tin,\nthen a hundred join in.\nI pull my chair beside the door\nand watch the drops dance on the floor.\n\nA line of ants climbs up the wall.\nThe yard becomes a pool.\nI float a leaf across the yard\nand ride my boat to school.",
+    "questions": [
+      {
+        "id": -1132750,
+        "evidence": "I pull my chair beside the door"
+      },
+      {
+        "id": -1132751,
+        "evidence": "One soft tap upon the tin,\nthen a hundred join in."
+      },
+      {
+        "id": -1132752,
+        "evidence": "I float a leaf across the yard\nand ride my boat to school."
+      }
+    ]
+  },
+  {
+    "id": "r4-05",
+    "class_level": "B4",
+    "title": "A Pocket for Grandpa",
+    "text": "Dear Sena,\n\nGrandpa kept losing his glasses. Yesterday I found them under a pile of cloth in his shop. I asked Auntie to teach me to sew. We made a pocket from a scrap of blue cloth and fixed it to his apron.\n\nThis morning, Grandpa looked all over the table. Then he smiled and put his hand in his new pocket.\n\nYour cousin,\nAkua",
+    "questions": [
+      {
+        "id": -1132753,
+        "evidence": "Your cousin,\nAkua"
+      },
+      {
+        "id": -1132754,
+        "evidence": "We made a pocket from a scrap of blue cloth"
+      },
+      {
+        "id": -1132755,
+        "evidence": "Grandpa kept losing his glasses."
+      }
+    ]
+  },
+  {
+    "id": "r4-06",
+    "class_level": "B4",
+    "title": "The Tallest Singer",
+    "text": "Goat and Frog wanted to sing at the feast. “Only a tall singer can reach the back row,” said Goat. Frog jumped onto a stone. Goat stood on a log. Both sang to the trees.\n\n“We cannot hear you!” cried the guests behind them. Frog turned round and sang to the guests. Even the tiny mouse in the last row clapped.",
+    "questions": [
+      {
+        "id": -1132756,
+        "evidence": "Frog jumped onto a stone."
+      },
+      {
+        "id": -1132757,
+        "evidence": "Frog turned round and sang to the guests."
+      },
+      {
+        "id": -1132758,
+        "evidence": "Even the tiny mouse in the last row clapped."
+      }
+    ]
+  },
+  {
+    "id": "r4-07",
+    "class_level": "B4",
+    "title": "The Soap That Stayed",
+    "text": "At our school, the bar of soap by the tap often fell into the mud. We put it on a flat plate. The plate filled with water and the soap turned soft.\n\nNii made small holes in the bottom of a plastic dish. We put the soap in it by the tap. The water ran out. At the end of the week the soap was still firm.",
+    "questions": [
+      {
+        "id": -1132759,
+        "evidence": "the bar of soap by the tap often fell into the mud"
+      },
+      {
+        "id": -1132760,
+        "evidence": "At the end of the week the soap was still firm."
+      },
+      {
+        "id": -1132761,
+        "evidence": "The water ran out."
+      }
+    ]
+  },
+  {
+    "id": "r4-08",
+    "class_level": "B4",
+    "title": "A Garden Sign",
+    "text": "To make a sign for your garden, find a flat stone. Wash off the dirt and let the stone dry. Paint a picture of the crop on one side. Write its name on the other side.\n\nWait until the paint is dry. Put the stone at the start of the row. My little sister cannot read yet, but she can find the carrots by herself.",
+    "questions": [
+      {
+        "id": -1132762,
+        "evidence": "Wash off the dirt and let the stone dry."
+      },
+      {
+        "id": -1132763,
+        "evidence": "Put the stone at the start of the row."
+      },
+      {
+        "id": -1132764,
+        "evidence": "Paint a picture of the crop on one side."
+      }
+    ]
+  },
+  {
+    "id": "r4-09",
+    "class_level": "B4",
+    "title": "The Last Orange",
+    "text": "There was one orange left in the bowl. Ato reached for it. His sister Mansa reached for it too. “You can have it,” said Ato, but he kept looking at the bowl.\n\nMansa peeled the orange. She put half on a plate and pushed it across the table to Ato. They sat there, spitting the seeds into the same little cup.",
+    "questions": [
+      {
+        "id": -1132765,
+        "evidence": "There was one orange left in the bowl."
+      },
+      {
+        "id": -1132766,
+        "evidence": "“You can have it,” said Ato, but he kept looking at the bowl."
+      },
+      {
+        "id": -1132767,
+        "evidence": "She put half on a plate and pushed it across the table to Ato."
+      }
+    ]
+  },
+  {
+    "id": "r4-10",
+    "class_level": "B4",
+    "title": "The Old Team Shirt",
+    "text": "Our class took a box of old things to the school hall. I brought a faded team shirt. The number on the back was hard to see.\n\nGrandma pointed to a photo on the wall. It showed our school’s first girls’ football team. There was Grandma in the front row, wearing my shirt! I wrote her name and the year under the shirt for visitors to read.",
+    "questions": [
+      {
+        "id": -1132768,
+        "evidence": "It showed our school’s first girls’ football team."
+      },
+      {
+        "id": -1132769,
+        "evidence": "I brought a faded team shirt. The number on the back was hard to see."
+      },
+      {
+        "id": -1132770,
+        "evidence": "I wrote her name and the year under the shirt for visitors to read."
+      }
+    ]
+  },
+  {
+    "id": "r5-01",
+    "class_level": "B5",
+    "title": "The Basket with Two Handles",
+    "text": "At the market in Bolgatanga, Alima chose a basket with two handles. Her brother Yusif laughed. “You have only one free hand. Why pay for two handles?” He was holding a bag of onions and a folded umbrella.\n\nOn the way home, the bag split. Alima tipped the onions into her basket. The load was heavy, so she held one handle and offered Yusif the other.\n\nWhen a neighbour asked who owned the basket, Yusif looked down at their hands. “Today it belongs to both of us,” he said.",
+    "questions": [
+      {
+        "id": -1132771,
+        "evidence": "He was holding a bag of onions and a folded umbrella."
+      },
+      {
+        "id": -1132772,
+        "evidence": "On the way home, the bag split. Alima tipped the onions into her basket."
+      },
+      {
+        "id": -1132773,
+        "evidence": "The load was heavy, so she held one handle and offered Yusif the other."
+      }
+    ]
+  },
+  {
+    "id": "r5-02",
+    "class_level": "B5",
+    "title": "Three Patches of Ground",
+    "text": "After a shower, our science club noticed puddles beside the classroom but none under the grass. We wondered whether water entered every surface at the same speed.\n\nWe marked out three equal squares on level ground. One was bare soil, one was grass and one was concrete. We poured the same amount of water onto each square. After one minute, a pool remained on the concrete. The bare soil was damp, but we could see no pool on the grass.\n\nOur teacher asked us to repeat the test on another day before drawing a conclusion.",
+    "questions": [
+      {
+        "id": -1132774,
+        "evidence": "After one minute, a pool remained on the concrete."
+      },
+      {
+        "id": -1132775,
+        "evidence": "We marked out three equal squares on level ground. One was bare soil, one was grass and one was concrete. We poured the same amount of water onto each square."
+      },
+      {
+        "id": -1132776,
+        "evidence": "Our teacher asked us to repeat the test on another day before drawing a conclusion."
+      }
+    ]
+  },
+  {
+    "id": "r5-03",
+    "class_level": "B5",
+    "title": "Voices for the School Radio",
+    "text": "Can you tell a true story about our neighbourhood in two minutes? The school radio team is collecting stories for Friday’s programme, Our Street. You might describe a favourite place or interview someone who works nearby.\n\nWrite your name and a short outline on a card. Leave the card in the blue box outside the office by Tuesday afternoon. We will invite six pupils to record on Thursday.\n\nIf you are interviewing someone, ask for permission before recording. A person may be happy to speak to you but prefer to stay off the radio.",
+    "questions": [
+      {
+        "id": -1132777,
+        "evidence": "Leave the card in the blue box outside the office by Tuesday afternoon."
+      },
+      {
+        "id": -1132778,
+        "evidence": "Write your name and a short outline on a card."
+      },
+      {
+        "id": -1132779,
+        "evidence": "A person may be happy to speak to you but prefer to stay off the radio."
+      }
+    ]
+  },
+  {
+    "id": "r5-04",
+    "class_level": "B5",
+    "title": "The Weaver’s Yard",
+    "text": "Before the sun has cleared the wall,\nI hear a wooden shuttle call.\nIt slips between the waiting threads\nand leaves a path of shining reds.\n\nMy uncle stops to stretch his back.\nThe yard is quiet. Click and clack!\nThe little wooden bird takes flight\nand lays a stripe of yellow light.\n\nBy noon a strip of cloth is done.\nI hold it up against the sun.\nThe bird is resting by my feet,\nits morning journey now complete.",
+    "questions": [
+      {
+        "id": -1132780,
+        "evidence": "and leaves a path of shining reds."
+      },
+      {
+        "id": -1132781,
+        "evidence": "I hear a wooden shuttle call.\nIt slips between the waiting threads"
+      },
+      {
+        "id": -1132782,
+        "evidence": "The bird is resting by my feet,\nits morning journey now complete."
+      }
+    ]
+  },
+  {
+    "id": "r5-05",
+    "class_level": "B5",
+    "title": "A Map for Visitors",
+    "text": "Dear Auntie Efua,\n\nThank you for the map you drew when we moved to Cape Coast. I used it on my first walk to the library. Last week my cousin tried it too. He came back from the wrong street with a warm loaf of bread!\n\nThe map said to turn left at the bakery. A second bakery has opened just before the old one. I have added the bridge and the post office to the map. Now it says to cross the bridge and turn at the bakery opposite the post office.\n\nWith love,\nPaa",
+    "questions": [
+      {
+        "id": -1132783,
+        "evidence": "I used it on my first walk to the library."
+      },
+      {
+        "id": -1132784,
+        "evidence": "A second bakery has opened just before the old one."
+      },
+      {
+        "id": -1132785,
+        "evidence": "Now it says to cross the bridge and turn at the bakery opposite the post office."
+      }
+    ]
+  },
+  {
+    "id": "r5-06",
+    "class_level": "B5",
+    "title": "A Different Harvest",
+    "text": "Monday. We picked the first tomatoes from our school garden. Some were bright red and soft. Others were firm and just beginning to change colour. Our cook needed tomatoes for stew that afternoon. A trader wanted some for a journey to another town the next day.\n\nWe sorted the fruit into shallow trays. The cook took the ripe, soft tomatoes. We kept the firmer ones for the trader because they were less likely to split on the road.\n\nTuesday. The trader arrived with a deep sack. After we showed her the trays, she left the sack folded on the bench.",
+    "questions": [
+      {
+        "id": -1132786,
+        "evidence": "Our cook needed tomatoes for stew that afternoon."
+      },
+      {
+        "id": -1132787,
+        "evidence": "We kept the firmer ones for the trader because they were less likely to split on the road."
+      },
+      {
+        "id": -1132788,
+        "evidence": "After we showed her the trays, she left the sack folded on the bench."
+      }
+    ]
+  },
+  {
+    "id": "r5-07",
+    "class_level": "B5",
+    "title": "The Photograph with No Date",
+    "text": "Our class found a photograph of a crowded square in an old tin. On the back someone had written “Opening Day”, but there was no date. We wanted to know which building had opened.\n\nIn one corner we spotted a sign with the last three letters of the word “library”. A retired teacher recognised the steps. She lent us a programme for the opening of the town library. It showed the same steps and the same striped tent as the photograph.\n\nWe displayed the two items together and invited visitors to tell us what else they remembered.",
+    "questions": [
+      {
+        "id": -1132789,
+        "evidence": "On the back someone had written “Opening Day”, but there was no date."
+      },
+      {
+        "id": -1132790,
+        "evidence": "It showed the same steps and the same striped tent as the photograph."
+      },
+      {
+        "id": -1132791,
+        "evidence": "She lent us a programme for the opening of the town library. It showed the same steps and the same striped tent as the photograph."
+      }
+    ]
+  },
+  {
+    "id": "r5-08",
+    "class_level": "B5",
+    "title": "The Borrowed Shadow",
+    "text": "One hot day, Hare spread a mat under a tree and announced that he owned its shade. Anyone who wished to rest there had to pay him a nut. Tortoise gave him a nut, placed a small stone at the edge of the shadow and fell asleep.\n\nWhen Tortoise woke, the shadow had moved past the stone. Hare came to collect another nut.\n\n“First bring back the shade I paid for,” said Tortoise, pointing at the stone. Hare tugged at the mat. The shadow stayed where it was. By evening, everyone was resting under the tree for free.",
+    "questions": [
+      {
+        "id": -1132792,
+        "evidence": "Anyone who wished to rest there had to pay him a nut."
+      },
+      {
+        "id": -1132793,
+        "evidence": "placed a small stone at the edge of the shadow and fell asleep."
+      },
+      {
+        "id": -1132794,
+        "evidence": "“First bring back the shade I paid for,” said Tortoise, pointing at the stone."
+      }
+    ]
+  },
+  {
+    "id": "r5-09",
+    "class_level": "B5",
+    "title": "A Queue That Moved",
+    "text": "At break, pupils queued at one table to borrow skipping ropes and footballs. The games captain had to find each item and write down the borrower’s name. By the time the last pupil received a rope, the bell often rang.\n\nOn Monday the class tried a different system. One pupil recorded names while another handed out equipment. They also arranged the ropes and balls in separate boxes.\n\nOn Friday the last pupil in line had time to play a full game. The captain kept the same two boxes for the following week.",
+    "questions": [
+      {
+        "id": -1132795,
+        "evidence": "By the time the last pupil received a rope, the bell often rang."
+      },
+      {
+        "id": -1132796,
+        "evidence": "One pupil recorded names while another handed out equipment. They also arranged the ropes and balls in separate boxes."
+      },
+      {
+        "id": -1132797,
+        "evidence": "On Friday the last pupil in line had time to play a full game."
+      }
+    ]
+  },
+  {
+    "id": "r5-10",
+    "class_level": "B5",
+    "title": "My First Drum Lesson",
+    "text": "I thought my first drum lesson would begin with a loud beat. Instead, Auntie Abena asked me to listen. She tapped a short pattern on the table, paused and tapped it again. I copied the taps as quickly as I could. She shook her head.\n\nOn my second try, I counted the quiet space between the two sets of taps. This time she nodded and handed me the drum.\n\nThat evening my little brother asked what I had learnt. I tapped the pattern on his knee. “You stopped in the middle!” he said. “Exactly,” I replied.",
+    "questions": [
+      {
+        "id": -1132798,
+        "evidence": "Instead, Auntie Abena asked me to listen."
+      },
+      {
+        "id": -1132799,
+        "evidence": "She tapped a short pattern on the table, paused and tapped it again."
+      },
+      {
+        "id": -1132800,
+        "evidence": "On my second try, I counted the quiet space between the two sets of taps. This time she nodded and handed me the drum."
+      }
+    ]
+  },
+  {
+    "id": "r6-01",
+    "class_level": "B6",
+    "title": "A Library on Wheels",
+    "text": "When the library van first visited a village outside Tamale, it parked beside the market at noon. The librarian expected a crowd because the market was busy. Instead, only eight children borrowed books. Several others stopped to look, but they were helping at stalls and could not stay.\n\nOn the next visit, the driver parked at the same spot an hour before the market opened. This time twenty children borrowed books. The librarian also left a list of titles with a nearby shopkeeper so that readers could request books for the following visit.\n\n“We moved the library without moving the van,” the driver joked as he packed up the empty baskets.",
+    "questions": [
+      {
+        "id": -1132801,
+        "evidence": "The librarian also left a list of titles with a nearby shopkeeper so that readers could request books for the following visit."
+      },
+      {
+        "id": -1132802,
+        "evidence": "On the next visit, the driver parked at the same spot an hour before the market opened."
+      },
+      {
+        "id": -1132803,
+        "evidence": "This time twenty children borrowed books."
+      }
+    ]
+  },
+  {
+    "id": "r6-02",
+    "class_level": "B6",
+    "title": "The Quiet Corner",
+    "text": "Our school planned to turn an unused corner into a reading area. Most pupils voted for the space beside the football field because a large tree shaded it. A smaller group preferred the veranda behind the office.\n\nRather than decide immediately, we tried both places for a week each. At the field, a cheer or a whistle often made readers look up. On the veranda, visitors sometimes passed through, but they rarely stopped to talk. At the end of each week we asked readers how often they had lost their place.\n\nMore readers reported interruptions by the field. The class chose the veranda and agreed to put two benches there.",
+    "questions": [
+      {
+        "id": -1132804,
+        "evidence": "Most pupils voted for the space beside the football field because a large tree shaded it."
+      },
+      {
+        "id": -1132805,
+        "evidence": "At the field, a cheer or a whistle often made readers look up. On the veranda, visitors sometimes passed through, but they rarely stopped to talk."
+      },
+      {
+        "id": -1132806,
+        "evidence": "More readers reported interruptions by the field."
+      }
+    ]
+  },
+  {
+    "id": "r6-03",
+    "class_level": "B6",
+    "title": "Two Memories of the Ferry",
+    "text": "For our history display, we asked two neighbours about the old river ferry. Auntie Rose remembered a long bench and a roof that sheltered passengers from the rain. Mr Mensah laughed in surprise. He remembered sitting on an open deck and getting soaked on the way to school.\n\nAt first we planned to leave the roof out of our drawing. Then we checked the dates of their journeys. Mr Mensah had crossed the river as a child. Auntie Rose had started using the ferry many years later. A photograph taken between those times showed workers fitting a roof above the bench.\n\nWe decided to make two drawings, each with a date beneath it.",
+    "questions": [
+      {
+        "id": -1132807,
+        "evidence": "A photograph taken between those times showed workers fitting a roof above the bench."
+      },
+      {
+        "id": -1132808,
+        "evidence": "Auntie Rose remembered a long bench and a roof that sheltered passengers from the rain. Mr Mensah laughed in surprise. He remembered sitting on an open deck and getting soaked on the way to school."
+      },
+      {
+        "id": -1132809,
+        "evidence": "Mr Mensah had crossed the river as a child. Auntie Rose had started using the ferry many years later. A photograph taken between those times showed workers fitting a roof above the bench."
+      }
+    ]
+  },
+  {
+    "id": "r6-04",
+    "class_level": "B6",
+    "title": "A Place for the Broken Chairs",
+    "text": "Dear Editor,\n\nI welcome the plan to clear the store behind our assembly hall. However, I hope the committee will examine the broken chairs before sending them all away. Our class counted twenty chairs. Twelve have loose seats but strong frames. The remaining eight have cracked frames.\n\nA local carpenter has offered to inspect the chairs on Friday and give us a price for repairing the loose seats. We could then compare that price with the cost of buying twelve new chairs. Until the inspection, the chairs should remain in the locked store.\n\nI would like a clearer hall too. I simply want us to know what we are throwing away.\n\nYours faithfully,\nNana Yeboah",
+    "questions": [
+      {
+        "id": -1132810,
+        "evidence": "Twelve have loose seats but strong frames."
+      },
+      {
+        "id": -1132811,
+        "evidence": "A local carpenter has offered to inspect the chairs on Friday and give us a price for repairing the loose seats."
+      },
+      {
+        "id": -1132812,
+        "evidence": "I welcome the plan to clear the store behind our assembly hall. However, I hope the committee will examine the broken chairs before sending them all away."
+      }
+    ]
+  },
+  {
+    "id": "r6-05",
+    "class_level": "B6",
+    "title": "The River’s Letter",
+    "text": "I write to you in lines of foam\nthat curl around the stones.\nI carry news from hills upstream\nin many changing tones.\n\nLast month I slipped beneath the bridge,\na silver thread of song.\nYou sat upon my sandy bank\nand watched a leaf drift along.\n\nToday I drum against the posts.\nMy brown hands hide the sand.\nThe little path you took last month\nnow ends where waters stand.\n\nRead my letter from the hill.\nLet muddy lines run free.\nWhen I can whisper once again,\nyou’ll see your path by me.",
+    "questions": [
+      {
+        "id": -1132813,
+        "evidence": "Read my letter from the hill."
+      },
+      {
+        "id": -1132814,
+        "evidence": "Today I drum against the posts.\nMy brown hands hide the sand."
+      },
+      {
+        "id": -1132815,
+        "evidence": "When I can whisper once again,\nyou’ll see your path by me."
+      }
+    ]
+  },
+  {
+    "id": "r6-06",
+    "class_level": "B6",
+    "title": "The Cost of a Full Tray",
+    "text": "Our class sold small cakes at two school events. For the first event we made sixty cakes and sold forty. The rest went home with volunteers. For the second event we asked families to order in advance. We made forty-eight cakes and sold all of them.\n\nThe price of each cake stayed the same, as did the cost of the ingredients for each one. We paid the same fee for a table at both events. No other costs were recorded.\n\nAt the meeting, one pupil said the first event must have earned more because its tray had looked fuller. The treasurer turned the sales book round so that everyone could see the figures.",
+    "questions": [
+      {
+        "id": -1132816,
+        "evidence": "For the first event we made sixty cakes and sold forty."
+      },
+      {
+        "id": -1132817,
+        "evidence": "For the first event we made sixty cakes and sold forty. The rest went home with volunteers. For the second event we asked families to order in advance. We made forty-eight cakes and sold all of them."
+      },
+      {
+        "id": -1132818,
+        "evidence": "The rest went home with volunteers."
+      }
+    ]
+  },
+  {
+    "id": "r6-07",
+    "class_level": "B6",
+    "title": "A Count at the Lagoon",
+    "text": "Our wildlife club counted birds at the edge of a lagoon for ten minutes on Saturday morning. We recorded forty birds. A week later we returned at noon and counted only eighteen in the same length of time.\n\n“More than half the birds have left the lagoon,” I wrote in my notebook. Our leader asked me to look again. The tide was higher on the second visit, covering the patch of mud where we had seen many birds feeding. Some birds might have been behind the reeds, beyond our view.\n\nI crossed out my sentence and wrote, “We saw fewer birds on our second visit.” Next month we will try counting at similar times and tides.",
+    "questions": [
+      {
+        "id": -1132819,
+        "evidence": "for ten minutes on Saturday morning. We recorded forty birds. A week later we returned at noon and counted only eighteen in the same length of time."
+      },
+      {
+        "id": -1132820,
+        "evidence": "Some birds might have been behind the reeds, beyond our view."
+      },
+      {
+        "id": -1132821,
+        "evidence": "Some birds might have been behind the reeds, beyond our view."
+      }
+    ]
+  },
+  {
+    "id": "r6-08",
+    "class_level": "B6",
+    "title": "The Name on the Cover",
+    "text": "When the school magazine arrived, I opened it at once. My drawing of a fishing canoe filled the cover. Beneath it was a name in neat black letters. It was my friend Kojo’s name.\n\nKojo had written the story inside about his mother’s first canoe. I had spent three afternoons sketching the boat from different angles. For a moment I wanted to put the magazine back in its box.\n\nBefore I could speak, Kojo took a copy to the editor. “My story starts on page four,” he said. “Her work starts here.” He tapped the cover.\n\nThe editor printed small correction slips for the copies already in the hall. Kojo and I spent the rest of break putting one inside each copy.",
+    "questions": [
+      {
+        "id": -1132822,
+        "evidence": "My drawing of a fishing canoe filled the cover."
+      },
+      {
+        "id": -1132823,
+        "evidence": "“My story starts on page four,” he said. “Her work starts here.” He tapped the cover."
+      },
+      {
+        "id": -1132824,
+        "evidence": "Before I could speak, Kojo took a copy to the editor."
+      }
+    ]
+  },
+  {
+    "id": "r6-09",
+    "class_level": "B6",
+    "title": "Two Ways to Enter the Exhibition",
+    "text": "Our town will hold a craft exhibition on the last Saturday of the term. Pupils may enter an object they made or a short recording about a craft worker. Both kinds of entry must reach the community centre by Monday afternoon.\n\nFor an object, attach a card listing the materials and explaining one difficult step. For a recording, state the speaker’s name at the beginning and include a signed note giving permission to play it in public. Recordings must last no longer than three minutes.\n\nVisitors will vote for the clearest explanation of how something was made. A polished object alone may catch the eye, but the judges also want to understand the work behind it.",
+    "questions": [
+      {
+        "id": -1132825,
+        "evidence": "include a signed note giving permission to play it in public."
+      },
+      {
+        "id": -1132826,
+        "evidence": "Both kinds of entry must reach the community centre by Monday afternoon."
+      },
+      {
+        "id": -1132827,
+        "evidence": "Visitors will vote for the clearest explanation of how something was made."
+      }
+    ]
+  },
+  {
+    "id": "r6-10",
+    "class_level": "B6",
+    "title": "The Path Through the Garden",
+    "text": "A narrow track crossed the corner of our new community garden. Every morning people on their way to the bus stop followed it, stepping over the string we had stretched around our beds. We put up a sign asking them to use the road. By Friday the track was wider.\n\nAt a meeting, a neighbour drew the route on a sheet of paper. The road went all the way round the garden, while the track led straight to the stop. We moved two beds and laid flat stones along the old track.\n\nA month later, the stones were dusty from hundreds of feet. The young lettuce beside them stood in straight, unbroken rows.",
+    "questions": [
+      {
+        "id": -1132828,
+        "evidence": "the track led straight to the stop."
+      },
+      {
+        "id": -1132829,
+        "evidence": "We moved two beds and laid flat stones along the old track."
+      },
+      {
+        "id": -1132830,
+        "evidence": "A month later, the stones were dusty from hundreds of feet. The young lettuce beside them stood in straight, unbroken rows."
+      }
+    ]
+  }
+]

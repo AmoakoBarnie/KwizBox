@@ -99,6 +99,17 @@ Follow the local demo with a fresh database and `batch=2026-12-27-visual-90`. Ex
 
 From `frontend/` after both builds, run `node tests/e2e-visual.mjs`. The test starts a separate Rust server with disposable SQLite, submits all 90 items, verifies every served SVG and exercises mobile practice. For production follow the [cutover runbook](RUST_CUTOVER_RUNBOOK.md) after release approval. Verify the backup and paired build first. Confirm 3,066 active reviewed questions only after installing this batch over the v56 inventory.
 
+## Try reading comprehension
+
+In the [local demo](#local-demo), use a fresh temporary database and replace the batch assignment with `batch=2026-12-27-reading-90`. Expect 90 planned and 90 inserted rows. After starting the server, request four complete passages.
+
+```bash
+curl -fsS http://localhost:8001/quiz/pack -H 'Content-Type: application/json' \
+  -d '{"class_level":"B4","subject":"English","practice_catalogue":true,"reading_passages":true,"count":12}'
+```
+
+Each set of three questions should share its title and text with positions 1–3. The pack must omit the evidence and key. To exercise all three classes, build both Rust binaries and the frontend with an empty `VITE_API_URL`, install the browser test dependencies as below and run `node tests/e2e-reading.mjs` from `frontend`. The test starts its own temporary server and database. From the repository root run `python3 -m unittest scripts.tests.test_upgrade_four` to check the [review record](../05-testing/UPGRADE_4_REVIEW.json).
+
 ## Frontend
 
 ```bash

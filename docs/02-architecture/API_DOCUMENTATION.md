@@ -34,6 +34,18 @@ Current online Free Play clients send `pair_formats: true` with `practice_catalo
 
 For check and submit, use `selected_index: -1` and a permutation of zero-based choice indices in original **prompt** order. For example, `selected_indices: [2,0,3,1]` links the first prompt to the third choice. Shuffling the screen leaves this mapping unchanged. The server rejects duplicate or incomplete selections. A valid response earns credit only for an exact match. Feedback adds the two index arrays and `matched_count`. Unanswered packs omit keys and explanations.
 
+### Reading comprehension
+
+Send this body to `POST /quiz/pack` for a standard online reading round.
+
+```json
+{"class_level":"B4","subject":"English","practice_catalogue":true,"reading_passages":true,"count":12}
+```
+
+Use B4, B5 or B6 with English. Supply a multiple of three from 3 to 18. Only complete, eligible groups can appear, so a reduced pool may yield a shorter pack. Daily and offline requests reject the reading flag. Omitting the flag keeps reading out of ordinary packs.
+
+Each `reading` question has four options and a `passage` with `id`, `title`, `text` and one-based `position` in the group. Keep the server order. Send the attempt ID and the original zero-based `selected_index` through the usual check and submit flow. The pack excludes keys and evidence. Feedback includes `evidence`, a verbatim excerpt from the frozen passage. For signed-in notebook practice opt in with `GET /quiz/learning?class_level=B4&reading_passages=true`. See [ADR 017](../07-project-history/decisions/ADR-017-reading-passages.md).
+
 ## Base URL and conventions
 
 - Local Rust backend default: `http://localhost:8001`. Vite commonly uses

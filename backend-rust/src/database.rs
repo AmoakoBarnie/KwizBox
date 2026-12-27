@@ -63,7 +63,7 @@ async fn connect_with_options(
                 // pools, offline packs and clients keep their original contracts.
                 sqlx::query(
                     "CREATE TEMP VIEW classic_questions AS SELECT * FROM learner_questions
-                    WHERE COALESCE(question_type, 'mcq') NOT IN ('fill_blank','blank_choice','picture_id','multi_select','ordering','matching','diagram_label')",
+                    WHERE COALESCE(question_type, 'mcq') NOT IN ('fill_blank','blank_choice','picture_id','multi_select','ordering','matching','diagram_label','reading')",
                 )
                 .execute(&mut *conn)
                 .await?;

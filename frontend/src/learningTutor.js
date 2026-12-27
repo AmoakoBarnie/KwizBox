@@ -137,6 +137,10 @@ function prompts({ class_level }) {
 }
 
 export function tutorHints(question) {
+  if (question.question_type === 'reading') return [
+    'Find a word from the question in the passage. Read the lines around it.',
+    'Which choice can you support with a detail from the text? Check the other choices too.',
+  ]
   if (question.question_type === 'matching') return [
     'Try a pair you know first. Which clues help you connect what remains?',
     'Read each pair together. Would swapping any two choices make better sense?',
@@ -158,5 +162,6 @@ export function tutorHints(question) {
 }
 
 export function tutorReflection(question) {
+  if (question.question_type === 'reading') return 'How does the highlighted detail support your answer?'
   return prompts(question)[1]
 }

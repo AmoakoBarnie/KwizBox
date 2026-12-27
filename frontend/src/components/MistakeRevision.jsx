@@ -1,4 +1,5 @@
 import { Icon } from './Icon.jsx'
+import ReadingPanel from './ReadingPanel.jsx'
 import { diagramAlt } from '../diagramAlt.js'
 import { useMemo, useState } from 'react'
 import { mediaUrl } from '../api.js'
@@ -93,6 +94,7 @@ export default function MistakeRevision({ items }) {
                     <img className="q-image" src={mediaUrl(item.image_url)} alt={diagramAlt(item.image_url)} />
                   </div>
                 )}
+                {item.passage && <ReadingPanel passage={item.passage} evidence={answered ? item.evidence : null} />}
                 <p className="revision-question">{item.question}</p>
                 <div className="revision-options">
                   {isInteractive(item) ? (

@@ -1,4 +1,6 @@
 import { Icon } from '../components/Icon.jsx'
+import ReadingPanel from '../components/ReadingPanel.jsx'
+import { readingParams, supportsReading } from '../reading.js'
 import { PairReview } from '../components/PairAnswer.jsx'
 import { answerText, isInteractive, isPair } from '../interactiveAnswers.js'
 import DuelChat from '../components/DuelChat.jsx'
@@ -95,6 +97,7 @@ function renderReviewItem({ f, n }) {
         </span>
         {f.points != null && <span className="rq-points">+{f.points} pts</span>}
       </p>
+      {f.passage && <ReadingPanel passage={f.passage} evidence={f.evidence} />}
       <p className="rq-q">{f.question}</p>
       {isPair(f) ? (
         <PairReview question={f} choice={f.selected_indices} correct={f.correct_indices} />
@@ -327,7 +330,8 @@ function renderSummary({
   const perfectRunGoal = cfg?.perfect_run === true
     && !offline && !cfg.offline && !duelCode && !cfg.daily && !result.unofficial
   const shortPractice = perfectRunGoal && total < PERFECT_RUN_TARGET
-  const replayParams = perfectRunGoal ? perfectRunParams(cfg) : null
+  const replayReading = cfg?.reading_passages && supportsReading(cfg) && !offline && !duelCode && !result.unofficial
+  const replayParams = perfectRunGoal ? perfectRunParams(cfg) : replayReading ? readingParams(cfg).toString() : null
   const perfectRunSuccess = perfectRunGoal
     && total >= PERFECT_RUN_TARGET
     && correct === total
@@ -537,7 +541,7 @@ function renderSummary({
               className="btn action-btn primary action-btn-wide"
               onClick={() => {
                 if (replayParams) {
-                  nav(`/quiz?${replayParams}`, { state: { replayPerfectRun: true } })
+                  nav(`/quiz?${replayParams}`, { state: { replayPerfectRun: perfectRunGoal } })
                 } else if (offline) {
                   nav(result.offline_pack_id
                     ? `/quiz?offline=true&pack=${encodeURIComponent(result.offline_pack_id)}`
@@ -552,7 +556,7 @@ function renderSummary({
               transition={{ delay: 0.45, type: 'spring', stiffness: 250, damping: 14 }}
             >
               <span className="action-icon" aria-hidden="true"><Icon name="refresh" /></span>{' '}
-              {replayParams ? 'Try Perfect Run Again' : offline ? 'Practice again' : 'Play Again'}
+              {perfectRunGoal ? 'Try Perfect Run Again' : offline ? 'Practice again' : 'Play Again'}
             </motion.button>
             {replayParams && (
               <button

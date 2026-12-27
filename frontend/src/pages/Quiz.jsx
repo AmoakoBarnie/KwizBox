@@ -1,4 +1,6 @@
 import { Icon } from '../components/Icon.jsx'
+import ReadingPanel from '../components/ReadingPanel.jsx'
+import { answerClock, isReading, supportsReading, validReadingSet } from '../reading.js'
 import { diagramAlt } from '../diagramAlt.js'
 import InteractiveAnswer from '../components/InteractiveAnswer.jsx'
 import { isInteractive, isPair, validPairColumns, validSelection } from '../interactiveAnswers.js'
@@ -72,7 +74,8 @@ export default function Quiz() {
   const [recalled, setRecalled] = useState(false)
   const [attemptId, setAttemptId] = useState(null)
   const [startedAt, setStartedAt] = useState(null)
-  const [questionStartedAt, setQuestionStartedAt] = useState(null)
+  const clock = useRef(null)
+  const [passageOpen, setPassageOpen] = useState(false)
   const [elapsed, setElapsed] = useState(0)
   const [mascot, setMascot] = useState('thinking')
   const [streak, setStreak] = useState(0)
@@ -102,7 +105,12 @@ export default function Quiz() {
   const liveCorrect = review.reduce((n, f) => n + (f.is_correct ? 1 : 0), 0)
   const liveScore = review.reduce((n, f) => n + (f.points || 0), 0)
 
-  const shortPractice = !offline && !roomCode && !challenge && params.get('practice') === 'short'
+  const reading = !challenge && !roomCode && params.get('reading_passages') === 'true'
+    && supportsReading({
+      class_level: params.get('class_level') || 'B4', subject: params.get('subject'),
+      daily: params.get('daily') === 'true', offline,
+    })
+  const shortPractice = !reading && !offline && !roomCode && !challenge && params.get('practice') === 'short'
     && params.get('daily') !== 'true' && params.get('perfect_run') !== 'true'
   const cfg = offline
     ? {
@@ -116,8 +124,10 @@ export default function Quiz() {
     : {
         class_level: challenge ? challenge.class_level : (params.get('class_level') || 'B4'),
         subject: challenge ? challenge.subject : (params.get('subject') || 'Mathematics'),
-        topic: params.get('topic') || undefined,
-        sub_topic: params.get('sub_topic') || undefined,
+        ...(reading ? { reading_passages: true } : {
+          topic: params.get('topic') || undefined,
+          sub_topic: params.get('sub_topic') || undefined,
+        }),
         count: challenge ? (challenge.questions?.length || 12) : shortPractice ? 5 : 12,
         daily: params.get('daily') === 'true',
       }
@@ -172,7 +182,9 @@ export default function Quiz() {
       // An explicit second run may need the recent questions to reach 12.
       // Ask the server for a fresh pack without clearing other Free Play history.
       const replay = perfectRun && location.state?.replayPerfectRun === true
-      const filters = cfg.daily || replay ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
+      // The server rotates whole passages. Per-question exclusions can
+      // leave fewer than four complete passages for a Perfect Run.
+      const filters = cfg.daily || replay || reading ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
       let issued
       try {
         issued = await api.packWithAttempt(filters, token, signal)
@@ -184,10 +196,14 @@ export default function Quiz() {
         } else { throw e }
       }
       if (signal.aborted) return
+      if (reading && !validReadingSet(issued.questions)) {
+        throw new Error('Could not load a complete reading set. Please try again.')
+      }
       if (issued.questions.some(item => isPair(item) && !validPairColumns(item))) {
         throw new Error('Could not load all four pairs. Please try another round.')
       }
-      if (!cfg.daily) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
+      if (reading) setPassageOpen(true)
+      if (!cfg.daily && !reading) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
       setAttemptId(issued.attemptId)
       setPack(issued.questions); setStartedAt(Date.now())
     } catch (e) {
@@ -212,15 +228,15 @@ export default function Quiz() {
     if (!pack) return
     // A long sequence or its explanation can leave the next prompt above
     // the viewport. Keep the start of the question in reach on phones.
-    if (idx && (isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
+    if (idx && (isReading(pack[idx]) || isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
     const start = Date.now()
     pendingAnswer.current = null
     checking.current = false
     advancing.current = false
-    setQuestionStartedAt(start)
+    clock.current = answerClock(start, pack[idx]?.passage?.position === 1)
     setElapsed(0)
     const t = setInterval(() => {
-      if (!pendingAnswer.current) setElapsed(Math.max(0, Math.floor((Date.now() - start) / 1000)))
+      if (!pendingAnswer.current) setElapsed(Math.floor(clock.current.seconds(Date.now())))
     }, 1000)
     return () => clearInterval(t)
   }, [idx, pack])
@@ -286,6 +302,12 @@ export default function Quiz() {
         ? `${perfectProgress.correct} correct so far. Keep going — every remaining answer counts.`
         : 'Try for 12/12 next round. Every answer still counts, and you can practice missed questions at the end.'
 
+  const readingOnly = passageOpen && !reveal
+  function togglePassage(open) {
+    if (!reveal) clock.current?.setPaused(open, Date.now())
+    setPassageOpen(open)
+  }
+
   const interactive = isInteractive(q)
   const typed = q.question_type === 'fill_blank'
   const formatLabel = {
@@ -299,12 +321,12 @@ export default function Quiz() {
   }[q.question_type]
 
   async function choose(i, retry = false) {
-    if (checking.current || advancing.current || answered || reveal || checkBlocked) return
+    if (readingOnly || checking.current || advancing.current || answered || reveal || checkBlocked) return
     if (retry) {
       if (!pendingAnswer.current || pendingAnswer.current.index !== i) return
     } else {
       if (locked || pendingAnswer.current) return
-      const seconds = questionStartedAt === null ? null : Math.max(0, (Date.now() - questionStartedAt) / 1000)
+      const seconds = clock.current?.seconds(Date.now()) ?? null
       pendingAnswer.current = { index: i, seconds }
       setSelected(i)
       if (seconds !== null) setElapsed(Math.floor(seconds))
@@ -353,7 +375,7 @@ export default function Quiz() {
     if (practice && !is_correct) {
       setMisses(prev => [...prev, {
         index: idx, question: typed ? { ...q, options: checked.review_options } : q,
-        correct_index, correct_indices: checked.correct_indices, explanation,
+        correct_index, correct_indices: checked.correct_indices, explanation, evidence: checked.evidence,
       }])
     }
     if (practice && !offline) {
@@ -555,9 +577,10 @@ export default function Quiz() {
           </motion.div>
         </div>
         <span className="qcount">{idx + 1}/{pack.length}</span>
-        <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? 'Time spent on this question' : 'Answer fast for a speed bonus!'}>
+        {readingOnly ? <span className="q-timer" role="status">Timer paused</span>
+          : <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? 'Time spent on this question' : 'Answer fast for a speed bonus!'}>
           <Icon name="time" /> {elapsed}s{!challenge && elapsed <= 12 && <Icon name="bolt" label="Speed bonus" />}
-        </span>
+        </span>}
       </div>
 
       {offline && (
@@ -699,7 +722,11 @@ export default function Quiz() {
                 : <img className="q-image" src={offline ? offlineMedia[q.id] : mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
             </div>
           )}
-          <h2>{q.question}</h2>
+          {isReading(q) && <ReadingPanel passage={q.passage}
+            number={Math.floor(idx / 3) + 1} total={pack.length / 3}
+            open={passageOpen} onToggle={togglePassage} disabled={locked && !reveal}
+            evidence={reveal?.evidence} />}
+          {!readingOnly && <h2>{q.question}</h2>}
 
           {interactive && (
             <InteractiveAnswer question={q} onAnswer={choose} disabled={locked || answered}
@@ -709,7 +736,7 @@ export default function Quiz() {
             <BlankAnswer key={q.id} numeric={q.subject === 'Mathematics'}
               disabled={locked || answered || !!reveal} onAnswer={choose} />
           )}
-          {!interactive && !typed && <div className={`options${isTF ? ' tf' : ''}`}>
+          {!readingOnly && !interactive && !typed && <div className={`options${isTF ? ' tf' : ''}`}>
             {q.options.map((opt, i) => {
               const isPicked = selected === i
               const correctIdx = reveal?.correct_index
@@ -860,6 +887,7 @@ export default function Quiz() {
                 }
                 setHasSeenReveal(false)
                 setLocked(false); setSelected(null); setReveal(null); setMascot('thinking'); setCheckError('')
+                setPassageOpen(pack[idx + 1]?.passage?.position === 1)
                 setIdx((cur) => cur + 1)
               }
             }}

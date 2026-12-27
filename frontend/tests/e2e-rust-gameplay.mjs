@@ -476,3 +476,4 @@ db.close()
 // the synthetic parity fixture. This also exercises the Free Play formats.
 await import('./e2e-learning.mjs')
 await import('./e2e-visual.mjs')
+await import('./e2e-reading.mjs')

@@ -465,3 +465,7 @@ Implemented 90 BS4–BS6 tasks and 18 SVGs for the requested GitHub branch. Two 
 ## 2026-12-27 | JHS practice proposal
 
 Prepared 45 interactive items and nine diagrams for JHS 1–3. The batch uses the existing Free Play formats. Local tests verified formative feedback and scored attempts, and the 30-day Daily simulation passed. No JHS release was made.
+
+## 2026-12-27 | Reading comprehension
+
+The owner requested Upgrade 4 through GitHub publication. Added online English reading in BS4–BS6 with 30 original texts, 90 questions and review evidence. Two independent AI reviewers solved every question blind and rechecked four revised groups. Verified the installation in disposable SQLite and exercised every item through the Rust API. Production rollout is outside this branch task.

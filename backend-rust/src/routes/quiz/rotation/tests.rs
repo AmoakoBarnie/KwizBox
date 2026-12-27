@@ -49,6 +49,7 @@ fn pools() -> BTreeMap<(String, String), Vec<i64>> {
                 | "ordering"
                 | "matching"
                 | "diagram_label"
+                | "reading"
         ) {
             continue;
         }
@@ -163,6 +164,7 @@ fn simulate_daily_rotation() {
     for ((class, subject), pool) in pools() {
         let body = request(&class, &subject, 12);
         let mut previous: Vec<i64> = Vec::new();
+        let mut previous_ids = Vec::new();
         for d in -2..30 {
             let date = day(d);
             let ids = available(&pool, &body, date);
@@ -174,6 +176,19 @@ fn simulate_daily_rotation() {
             if d < 0 {
                 assert_eq!(v2, v1);
             } else {
+                // A scheduled expansion rebuilds the deck. The overlap guarantee
+                // applies to consecutive windows of the same deck. Still export
+                // the actual selections on both sides of every launch.
+                if d > 0 && ids != previous_ids {
+                    assert!(ids.len() > previous_ids.len());
+                    assert!(previous_ids.iter().all(|id| ids.contains(id)));
+                    let launch =
+                        i64::from(date.0) * 10_000 + i64::from(date.1) * 100 + i64::from(date.2);
+                    for id in ids.iter().filter(|id| !previous_ids.contains(id)) {
+                        assert_eq!(reviewed_daily_start_dates().get(id), Some(&launch));
+                    }
+                    previous = select(&ids, &body, day(d - 1), Some(START));
+                }
                 let fresh = ids.iter().filter(|id| !previous.contains(id)).count();
                 assert_eq!(
                     v2.iter().filter(|id| previous.contains(id)).count(),
@@ -184,6 +199,7 @@ fn simulate_daily_rotation() {
                 "DAILY\t{}",
                 json!([date, class, subject, ids.len(), v1, v2])
             );
+            previous_ids = ids;
             previous = v2;
         }
     }

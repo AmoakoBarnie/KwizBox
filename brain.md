@@ -486,3 +486,7 @@ Keep prompt indices independent of visible order and choice indices. The diagram
 ## 2026-12-27 | Interactive JHS diagrams
 
 The client places interactive buttons at four fixed positions on a 480 by 320 drawing. An SVG that loads successfully can still be unusable under those buttons. The JHS fixture checks the actual overlay centres at 320 CSS pixels, marker text alternatives and correct submissions for every diagram.
+
+## 2026-12-27 | Reading comprehension
+
+A reading question needs its passage and excerpt throughout an attempt. Freeze them with the question, then reveal the excerpt after the answer. Select whole groups so a disabled member never leaves a broken set. The Daily simulator also has to account for eligible JHS pools growing after the rotation epoch.

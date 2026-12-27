@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import { SUBJECTS } from '../subjects.js'
+import { readingParams, supportsReading } from '../reading.js'
 import { resolveCurriculumSelection } from '../quizRules.js'
 import Mascot from '../components/Mascot.jsx'
 import {
@@ -37,6 +38,9 @@ export default function ChooseQuiz() {
   const [subTopic, setSubTopic] = useState(params.get('sub_topic') || '')
   const offline = params.get('offline') === 'true'
   const daily = !offline && params.get('daily') === 'true'
+  const canRead = supportsReading({ class_level: cls, subject, daily, offline })
+  const [read, setRead] = useState(() => canRead && params.get('reading_passages') === 'true')
+  const reading = canRead && read
   const mode = offline ? 'Offline Practice' : daily ? 'Daily Challenge' : 'Free Play'
   const [perfectRun, setPerfectRun] = useState(
     () => !offline && !daily && params.get('perfect_run') === 'true',
@@ -113,18 +117,18 @@ export default function ChooseQuiz() {
 
   function start() {
     if (!ready || !online) return
-    const p = new URLSearchParams({ class_level: cls, subject })
-    if (topic) p.set('topic', topic)
-    if (subTopic) p.set('sub_topic', subTopic)
+    const p = reading ? readingParams({ class_level: cls, subject }) : new URLSearchParams({ class_level: cls, subject })
+    if (!reading && topic) p.set('topic', topic)
+    if (!reading && subTopic) p.set('sub_topic', subTopic)
     if (daily) p.set('daily', 'true')
     if (!offline && !daily && perfectRun) p.set('perfect_run', 'true')
     nav(`/quiz?${p.toString()}`)
   }
 
   const empty = loaded && subject !== 'Mixed' && topics.length === 0
-  const invalidFilter = loaded && ((topic && !topics.includes(topic)) ||
+  const invalidFilter = !reading && loaded && ((topic && !topics.includes(topic)) ||
     (subTopic && !subTopics.includes(subTopic)))
-  const ready = Boolean(cls && subject && loaded && !empty && !invalidFilter)
+  const ready = reading || Boolean(cls && subject && loaded && !empty && !invalidFilter)
   const libraryStats = offlineLibraryStats(library)
   const selectionSaved = offline && library.some((pack) => pack.id === offlinePackId({ class_level: cls, subject, topic, sub_topic: subTopic }))
   function offlineConfig() {
@@ -302,7 +306,7 @@ export default function ChooseQuiz() {
               <button
                 key={c}
                 className={`inline-chip${cls === c ? ' selected' : ''}`}
-                onClick={() => { if (c !== cls) { setCurriculum(null); setCurriculumError(''); setTopic(''); setSubTopic(''); setCls(c) } setOpen(null) }}
+                onClick={() => { if (c !== cls) { setCurriculum(null); setCurriculumError(''); setTopic(''); setSubTopic(''); setRead(false); setCls(c) } setOpen(null) }}
                 style={{ width: '100%', textAlign: 'left' }}
               >
                 {classLabel(c)}
@@ -333,7 +337,7 @@ export default function ChooseQuiz() {
               <button
                 key={s}
                 className={`inline-chip${subject === s ? ' selected' : ''}`}
-                onClick={() => { if (s !== subject) { setCurriculum(null); setCurriculumError(''); setTopic(''); setSubTopic(''); setSubject(s) } setOpen(null) }}
+                onClick={() => { if (s !== subject) { setCurriculum(null); setCurriculumError(''); setTopic(''); setSubTopic(''); setRead(false); setSubject(s) } setOpen(null) }}
                 style={{ width: '100%', textAlign: 'left' }}
               >
                 {s}
@@ -524,8 +528,24 @@ export default function ChooseQuiz() {
             </AnimatePresence>
           </div>
 
+          {canRead && (
+            <div className="section-row reading-option">
+              <label className={`reading-toggle${reading ? ' selected' : ''}`}>
+                <input type="checkbox" checked={reading} onChange={event => {
+                  setRead(event.target.checked)
+                  setOpen(null)
+                }} />
+                <span className="perfect-run-toggle-copy">
+                  <strong><Icon name="books" /> Reading comprehension</strong>
+                  <small>Read four passages and answer three questions on each. Take your time reading.</small>
+                </span>
+                <span className="perfect-run-state" aria-hidden="true">{reading ? 'On' : 'Off'}</span>
+              </label>
+            </div>
+          )}
+
           {/* Topic */}
-          <div className="section-row">
+          {!reading && <div className="section-row">
             <button className="section-row-btn" onClick={() => toggle('topic')} disabled={!loaded || empty} style={{ opacity: loaded && !empty ? 1 : 0.5 }}>
               <div className="section-row-label">
                 <span className="label-dot" />
@@ -539,10 +559,10 @@ export default function ChooseQuiz() {
             <AnimatePresence>
               {open === 'topic' && <TopicPanel />}
             </AnimatePresence>
-          </div>
+          </div>}
 
           {/* Sub-topic */}
-          {loaded && topic && (
+          {!reading && loaded && topic && (
             <div className="section-row">
               <button className="section-row-btn" onClick={() => toggle('subtopic')}>
                 <div className="section-row-label">
@@ -579,8 +599,8 @@ export default function ChooseQuiz() {
           )}
         </div>
 
-        {online && loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
-        {curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
+        {!reading && online && loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
+        {!reading && curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
 
       </>}
       {invalidFilter && <p role="alert">This saved topic is unavailable in this mode. Pick a topic or choose All topics before starting.</p>}
@@ -657,6 +677,7 @@ export default function ChooseQuiz() {
             : !ready
               ? (empty ? 'No questions yet for this class and subject. Choose another subject.'
                 : cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
+              : reading ? `${classLabel(cls)} · English · Reading comprehension`
               : `${classLabel(cls)} · ${subject}${topic ? ` · ${topic}` : ''} — up to 12 questions`}
         </p>
       </>}

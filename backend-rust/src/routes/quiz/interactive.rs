@@ -19,6 +19,8 @@ pub(crate) fn restrict_pool(
     interactive_formats: bool,
     pair_formats: bool,
 ) {
+    // Reading is selected as whole passages via its own Free Play opt-in.
+    builder.push(" AND COALESCE(question_type, 'mcq') <> 'reading'");
     if !interactive_formats {
         builder.push(" AND COALESCE(question_type, 'mcq') NOT IN ('multi_select','ordering')");
     }

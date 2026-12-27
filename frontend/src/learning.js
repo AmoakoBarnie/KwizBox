@@ -1,10 +1,15 @@
+import { isReading, readingParams, supportsReading } from './reading.js'
+
 // A server UTC date anchors every decision, including on devices in other zones.
 const dayMs = 86400000
 const dateAt = (day, offset) => new Date(Date.parse(day) + offset * dayMs).toISOString().slice(0, 10)
 export const topicKey = item => JSON.stringify([item.subject, item.topic])
 export const percentage = (correct, total) => total ? Math.round(100 * correct / total) + '%' : '—'
 
-export function practiceUrl(classLevel, { subject, topic }) {
+export function practiceUrl(classLevel, row) {
+  const { subject, topic } = row
+  const cfg = { class_level: classLevel, subject }
+  if (isReading(row) && supportsReading(cfg)) return '/quiz?' + readingParams(cfg)
   return '/quiz?' + new URLSearchParams({ class_level: classLevel, subject, topic, practice: 'short' })
 }
 
