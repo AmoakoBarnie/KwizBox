@@ -1,4 +1,5 @@
-import { answerText, isInteractive } from '../interactiveAnswers.js'
+import { PairReview } from '../components/PairAnswer.jsx'
+import { answerText, isInteractive, isPair } from '../interactiveAnswers.js'
 import DuelChat from '../components/DuelChat.jsx'
 import { classLabel } from '../classLevels.js'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -94,21 +95,25 @@ function renderReviewItem({ f, n }) {
         {f.points != null && <span className="rq-points">+{f.points} pts</span>}
       </p>
       <p className="rq-q">{f.question}</p>
-      <p className="rq-a">
-        Your answer:{' '}
-        <b>{isInteractive(f) || f.question_type === 'fill_blank'
-          ? answerText(f, f, 'selected')
-          : f.selected_index >= 0
-          ? `${String.fromCharCode(65 + f.selected_index)}. ${f.options[f.selected_index]}`
-          : '— (no answer)'}
-        </b>
-      </p>
-      {!f.is_correct && (
-        <p className="rq-correct">
-          Correct answer:{' '}
-          <b>{!isInteractive(f) && f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{answerText(f, f)}</b>
+      {isPair(f) ? (
+        <PairReview question={f} choice={f.selected_indices} correct={f.correct_indices} />
+      ) : <>
+        <p className="rq-a">
+          Your answer:{' '}
+          <b>{isInteractive(f) || f.question_type === 'fill_blank'
+            ? answerText(f, f, 'selected')
+            : f.selected_index >= 0
+            ? `${String.fromCharCode(65 + f.selected_index)}. ${f.options[f.selected_index]}`
+            : '— (no answer)'}
+          </b>
         </p>
-      )}
+        {!f.is_correct && (
+          <p className="rq-correct">
+            Correct answer:{' '}
+            <b>{!isInteractive(f) && f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{answerText(f, f)}</b>
+          </p>
+        )}
+      </>}
       {f.explanation && <ExplanationSteps explanation={f.explanation} />}
     </motion.div>
   )

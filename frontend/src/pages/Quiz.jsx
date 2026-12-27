@@ -1,6 +1,6 @@
 import { diagramAlt } from '../diagramAlt.js'
 import InteractiveAnswer from '../components/InteractiveAnswer.jsx'
-import { isInteractive, validSelection } from '../interactiveAnswers.js'
+import { isInteractive, isPair, validPairColumns, validSelection } from '../interactiveAnswers.js'
 import BlankAnswer from '../components/BlankAnswer.jsx'
 import PracticeFeedback from '../components/PracticeFeedback.jsx'
 import DuelChat from '../components/DuelChat.jsx'
@@ -183,6 +183,9 @@ export default function Quiz() {
         } else { throw e }
       }
       if (signal.aborted) return
+      if (issued.questions.some(item => isPair(item) && !validPairColumns(item))) {
+        throw new Error('Could not load all four pairs. Please try another round.')
+      }
       if (!cfg.daily) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
       setAttemptId(issued.attemptId)
       setPack(issued.questions); setStartedAt(Date.now())
@@ -285,6 +288,8 @@ export default function Quiz() {
   const interactive = isInteractive(q)
   const typed = q.question_type === 'fill_blank'
   const formatLabel = {
+    matching: 'Match the pairs',
+    diagram_label: 'Label the diagram',
     multi_select: 'Multiple correct answers',
     ordering: 'Arrange in order',
     fill_blank: 'Fill in the blank',
@@ -686,7 +691,7 @@ export default function Quiz() {
       >
           <span className="badge">{questionBadge(q, !!reveal)}</span>
           {formatLabel && <p className="question-format">{formatLabel}</p>}
-          {q.image_url && (
+          {q.image_url && !isPair(q) && (
             <div className="q-image-wrap">
               {offline && !offlineMedia[q.id]
                 ? <p>{diagramAlt(q.image_url)} · Diagram unavailable offline</p>

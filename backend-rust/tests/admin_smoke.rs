@@ -114,3 +114,68 @@ async fn interactive_create_and_update_validate_the_full_key() {
         assert_eq!(saved["answer_index"], valid);
     }
 }
+
+#[tokio::test]
+async fn pair_create_and_update_validate_both_columns_key_and_image() {
+    for (kind, image) in [
+        ("matching", None),
+        ("diagram_label", Some("/media/questions/u3-01.svg")),
+    ] {
+        let env = AdminEnv::new().await;
+        let token = env.super_token().await;
+        let cell = |left: &str, right: &str| json!([left, right]).to_string();
+        let cells = |first: String| {
+            json!([
+                first,
+                cell("two", "4"),
+                cell("three", "1"),
+                cell("four", "3")
+            ])
+        };
+        let mut row = json!({
+            "class_level":"B4","subject":"Mathematics","topic":"Whole Numbers",
+            "difficulty":"Easy","question":"Match the numbers.",
+            "question_type":kind,"options":cells(cell("one","2")),"answer_index":3142,
+            "image_url":"https://example.com/remote.svg"
+        });
+        let path = "/admin/questions";
+        assert_eq!(
+            env.call("POST", path, Some(&token), Some(&row)).await.0,
+            400
+        );
+        row["image_url"] = json!(image);
+        let (status, _, created) = env.call("POST", path, Some(&token), Some(&row)).await;
+        assert_eq!(status, 200, "{created}");
+        assert_eq!(created["answer_index"], 3142);
+        assert_eq!(created["options"], row["options"]);
+        let target = format!("{path}/{}", created["id"]);
+        for update in [
+            json!({"options":cells(cell(" TWO ","2"))}),
+            json!({"options":cells(cell("one"," 3 "))}),
+            json!({"options":cells(cell(" ","2"))}),
+            json!({"options":cells("one".to_string())}),
+            json!({"answer_index":3141}),
+            json!({"image_url":"/media/questions/u3-19.svg"}),
+            json!({"image_url":if image.is_some() { "" } else { "/media/questions/u3-02.svg" }}),
+        ] {
+            assert_eq!(
+                env.call("PUT", &target, Some(&token), Some(&update))
+                    .await
+                    .0,
+                400,
+                "{update}"
+            );
+        }
+        let (status, _, saved) = env
+            .call(
+                "PUT",
+                &target,
+                Some(&token),
+                Some(&json!({"difficulty":"Medium"})),
+            )
+            .await;
+        assert_eq!(status, 200, "{saved}");
+        assert_eq!(saved["image_url"], json!(image));
+        assert_eq!(saved["options"], row["options"]);
+    }
+}

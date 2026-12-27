@@ -94,6 +94,8 @@ pub struct PackRequest {
     pub mixed_formats: bool,
     #[serde(default)]
     pub interactive_formats: bool,
+    #[serde(default)]
+    pub pair_formats: bool,
 }
 
 fn default_count() -> i64 {
@@ -158,6 +160,8 @@ pub struct QuestionOut {
     pub difficulty: String,
     pub question: String,
     pub options: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prompts: Option<Vec<String>>,
     pub question_type: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub required_count: Option<u32>,
@@ -179,6 +183,12 @@ pub struct AnswerFeedback {
     pub explanation: Option<String>,
     pub question: String,
     pub options: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prompts: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_url: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub matched_count: Option<usize>,
     pub points: i64,
 }
 
@@ -292,8 +302,20 @@ impl QuestionRow {
         }
     }
 
-    pub fn out(&self) -> QuestionOut {
-        QuestionOut {
+    pub fn out(&self) -> Result<QuestionOut, AppError> {
+        let mut options = self.options();
+        let mut prompts = None;
+        if interactive::paired(&self.question_type) {
+            if !interactive::valid_pair_image(&self.question_type, self.image_url.as_deref())
+                || interactive::decode(&self.question_type, self.answer_index).is_none()
+            {
+                return Err(AppError::Unavailable);
+            }
+            let (left, right) = interactive::pair_columns(&options).ok_or(AppError::Unavailable)?;
+            prompts = Some(left);
+            options = right;
+        }
+        Ok(QuestionOut {
             id: self.id,
             class_level: self.class_level.clone(),
             subject: self.subject.clone(),
@@ -302,12 +324,13 @@ impl QuestionRow {
             strand: self.strand.clone(),
             difficulty: self.difficulty.clone(),
             question: self.question.clone(),
-            options: self.options(),
+            options,
+            prompts,
             question_type: self.question_type.clone(),
             required_count: (self.question_type == "multi_select")
                 .then(|| self.answer_index.count_ones()),
             image_url: self.image_url.clone(),
-        }
+        })
     }
 }
 
@@ -592,8 +615,8 @@ async fn pool_ids(
     }
     if !(online && body.mixed_formats && body.practice_catalogue && !body.daily) {
         qb.push(" AND id IN (SELECT id FROM classic_questions)");
-    } else if !body.interactive_formats {
-        qb.push(" AND COALESCE(question_type, 'mcq') NOT IN ('multi_select','ordering')");
+    } else {
+        interactive::restrict_pool(&mut qb, body.interactive_formats, body.pair_formats);
     }
     if body.subject != "Mixed" {
         qb.push(" AND subject = ");
@@ -834,13 +857,13 @@ async fn pack(
     let out: Vec<QuestionOut> = snapshot
         .iter()
         .map(|row| {
-            let mut item = row.out();
+            let mut item = row.out()?;
             if row.question_type == "fill_blank" {
                 item.options.clear();
             }
-            item
+            Ok(item)
         })
-        .collect();
+        .collect::<Result<_, AppError>>()?;
     let config = AttemptConfig {
         class_level: body.class_level.clone(),
         subject: body.subject.clone(),
@@ -947,14 +970,15 @@ async fn offline_pack(
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let out: Vec<OfflineQuestionOut> = chosen
         .iter()
-        .filter_map(|id| {
-            by_id.get(id).map(|row| OfflineQuestionOut {
-                question: row.out(),
+        .filter_map(|id| by_id.get(id))
+        .map(|row| {
+            Ok(OfflineQuestionOut {
+                question: row.out()?,
                 answer_index: row.answer_index,
                 explanation: row.explanation.clone().unwrap_or_default(),
             })
         })
-        .collect();
+        .collect::<Result<_, AppError>>()?;
 
     Ok(JsonExt(out).into_response())
 }
@@ -1006,6 +1030,12 @@ async fn check(
     });
     if question.question_type == "fill_blank" {
         feedback["review_options"] = json!(question.options());
+    }
+    if interactive::paired(&question.question_type) {
+        let item = question.out()?;
+        feedback["prompts"] = json!(item.prompts);
+        feedback["options"] = json!(item.options);
+        feedback["image_url"] = json!(item.image_url);
     }
     question.add_interactive_feedback(&mut feedback, selected);
     Ok(JsonExt(feedback).into_response())
@@ -1167,6 +1197,7 @@ async fn submit(
         .execute(&mut *tx)
         .await?;
 
+        let item = question.out()?;
         feedback.push(AnswerFeedback {
             correct_indices: interactive::decode(&question.question_type, question.answer_index),
             selected_indices: interactive::decode(&question.question_type, answer.selected_index),
@@ -1177,8 +1208,13 @@ async fn submit(
             correct_index: question.answer_index,
             is_correct,
             explanation: question.explanation.clone(),
-            question: question.question.clone(),
-            options: question.options(),
+            question: item.question,
+            options: item.options,
+            prompts: item.prompts,
+            image_url: item
+                .image_url
+                .filter(|_| question.question_type == "diagram_label"),
+            matched_count: question.matched_count(answer.selected_index),
             points,
         });
         points_breakdown_list.push(PointEntry {

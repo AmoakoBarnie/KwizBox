@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-27 | Matching and diagrams
+
+Upgrade 2 shipped in v56 with 2,976 active reviewed rows. Upgrade 3 brings the branch catalogue to 3,066 with 60 matching items, 30 diagram tasks and 18 original illustrations. See [test results](docs/05-testing/TEST_RESULTS.md). Merge, deployment and production installation are pending.
+
 ## 2026-12-27 | Interactive Free Play
 
 Upgrade 1 went live in v53 with 2,886 active reviewed rows. Upgrade 2 adds 90 reviewed items on a feature branch, for 2,976 in the Git catalogue. The [review record](docs/05-testing/UPGRADE_2_REVIEW.json) covers all nine class and subject combinations. A merge, paired deployment and approved production installation remain separate steps.

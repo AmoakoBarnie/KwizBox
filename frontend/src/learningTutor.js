@@ -137,6 +137,14 @@ function prompts({ class_level }) {
 }
 
 export function tutorHints(question) {
+  if (question.question_type === 'matching') return [
+    'Try a pair you know first. Which clues help you connect what remains?',
+    'Read each pair together. Would swapping any two choices make better sense?',
+  ]
+  if (question.question_type === 'diagram_label') return [
+    'Follow each numbered marker carefully. What detail makes that part different?',
+    'Compare the two trickiest labels. What would you expect to see at each marker?',
+  ]
   if (question.question_type === 'multi_select') return [
     'Check each choice separately. Which ones meet every part of the question?', strategy(question),
   ]

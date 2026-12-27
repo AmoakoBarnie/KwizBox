@@ -337,3 +337,134 @@ async fn interactive_formats_require_opt_in_and_grade_complete_responses_once() 
             .unwrap();
     assert_eq!(usage, (4, 2));
 }
+
+#[tokio::test]
+async fn pair_formats_require_both_capabilities_and_grade_four_distinct_choices() {
+    for (kind, image) in [
+        ("matching", None),
+        ("diagram_label", Some("/media/questions/u3-18.svg")),
+    ] {
+        let env = Env::new().await;
+        let token = env.guest("pairing").await;
+        let auth = Some(token.as_str());
+        sqlx::query(
+            r#"UPDATE questions SET question_type = ?, answer_index = 3142, image_url = ?,
+               option_a = '["one","2"]', option_b = '["two","4"]',
+               option_c = '["three","1"]', option_d = '["four","3"]' WHERE id = 8"#,
+        )
+        .bind(kind)
+        .bind(image)
+        .execute(&env.pool)
+        .await
+        .unwrap();
+
+        let mut body = json!({
+            "class_level":"B9", "subject":"Mathematics", "topic":"OtherProbe",
+            "practice_catalogue":true, "mixed_formats":true,
+            "interactive_formats":true, "pair_formats":true
+        });
+        assert_eq!(env.offline_pack(body.clone(), auth).await.0, 404);
+        for (flag, value) in [
+            ("daily", true),
+            ("mixed_formats", false),
+            ("practice_catalogue", false),
+            ("interactive_formats", false),
+            ("pair_formats", false),
+        ] {
+            let mut forbidden = body.clone();
+            forbidden[flag] = json!(value);
+            assert_eq!(env.pack(forbidden, auth).await.0, 404);
+        }
+        for (flags, visible) in [
+            ("interactive_formats=true", false),
+            ("pair_formats=true", false),
+            ("interactive_formats=true&pair_formats=true", true),
+        ] {
+            let path = format!("/curriculum/topics?practice_catalogue=true&{flags}");
+            let (status, _, topics) = env.get(&path, auth).await;
+            assert_eq!(status, 200);
+            assert_eq!(
+                topics["Mathematics"]["B9"].get("OtherProbe").is_some(),
+                visible
+            );
+        }
+
+        let (status, headers, pack) = env.pack(body.clone(), auth).await;
+        assert_eq!(status, 200, "{pack}");
+        let assert_columns = |q: &Value| {
+            assert_eq!(q["prompts"], json!(["one", "two", "three", "four"]));
+            assert_eq!(q["options"], json!(["2", "4", "1", "3"]));
+            assert_eq!(q["image_url"], json!(image));
+            assert_eq!(q["question_type"], kind);
+        };
+        assert_columns(&pack[0]);
+        for field in [
+            "answer_index",
+            "correct_index",
+            "correct_indices",
+            "matched_count",
+            "explanation",
+        ] {
+            assert!(pack[0].get(field).is_none());
+        }
+        let attempt = headers["x-quiz-attempt-id"].to_str().unwrap();
+        body["attempt_id"] = json!(attempt);
+        body["question_ids"] = json!([8]);
+        let answer = |indices: Value| {
+            json!({
+                "attempt_id":attempt, "question_id":8, "selected_index":-1, "selected_indices":indices
+            })
+        };
+        for invalid in [json!([2, 0, 3]), json!([2, 0, 3, 3]), json!([2, 0, 4, 1])] {
+            assert_eq!(env.check(answer(invalid.clone()), auth).await.0, 400);
+            body["answers"] = json!([answer(invalid)]);
+            assert_eq!(env.submit(body.clone(), auth).await.0, 400);
+        }
+        let correct = json!([2, 0, 3, 1]);
+        let partial = json!([2, 0, 1, 3]);
+        let (status, _, checked) = env.check(answer(partial.clone()), auth).await;
+        assert_eq!(status, 200, "{checked}");
+        assert_columns(&checked);
+        assert_eq!(checked["is_correct"], false);
+        assert_eq!(checked["matched_count"], 2);
+        assert_eq!(checked["correct_indices"], correct);
+        assert_eq!(checked["selected_indices"], partial);
+
+        body["answers"] = json!([answer(partial.clone())]);
+        let (status, _, result) = env.submit(body.clone(), auth).await;
+        assert_eq!(status, 200, "{result}");
+        assert_eq!(result["correct"], 0);
+        let feedback = &result["feedback"][0];
+        assert_columns(feedback);
+        assert_eq!(feedback["points"], 0);
+        assert_eq!(feedback["matched_count"], 2);
+        assert_eq!(feedback["correct_indices"], correct);
+        assert_eq!(feedback["selected_indices"], partial);
+        assert_eq!(env.submit(body.clone(), auth).await.2, result);
+        body["answers"][0]["selected_indices"] = correct.clone();
+        assert_eq!(env.submit(body.clone(), auth).await.0, 409);
+
+        for flags in ["interactive_formats=true", "pair_formats=true"] {
+            let (status, _, old) = env.get(&format!("{LEARNING}&{flags}"), auth).await;
+            assert_eq!(status, 200);
+            assert_eq!(old["mistakes"], json!([]));
+        }
+        let learning_path = format!("{LEARNING}&interactive_formats=true&pair_formats=true");
+        let report = env.get(&learning_path, auth).await.2;
+        let miss = &report["mistakes"][0];
+        assert_columns(&miss["question"]);
+        assert_eq!(miss["selected_indices"], partial);
+        assert_eq!(miss["correct_indices"], correct);
+        assert_eq!(miss["matched_count"], 2);
+
+        let (_, headers, _) = env.pack(body.clone(), auth).await;
+        body["attempt_id"] = json!(headers["x-quiz-attempt-id"].to_str().unwrap());
+        body["answers"] = json!([{"question_id":8,"selected_index":-1,"selected_indices":correct}]);
+        let (status, _, result) = env.submit(body, auth).await;
+        assert_eq!(status, 200, "{result}");
+        assert_eq!(result["correct"], 1);
+        assert_eq!(result["feedback"][0]["matched_count"], 4);
+        assert!(result["feedback"][0]["points"].as_i64().unwrap() > 0);
+        assert_eq!(env.get(&learning_path, auth).await.2["mistakes"], json!([]));
+    }
+}

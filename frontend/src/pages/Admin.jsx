@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { isInteractive, validSelection } from '../interactiveAnswers.js'
-import { api } from '../api.js'
+import { isInteractive, isPair, validPairColumns, validSelection } from '../interactiveAnswers.js'
+import { api, mediaUrl } from '../api.js'
 
 const ADMIN_TOKEN = 'ghana_admin_token'
 const ADMIN_INFO = 'ghana_admin_info'
@@ -214,7 +214,9 @@ function Questions({ token }) {
           <option value="blank_choice">Blank with choices</option>
           <option value="picture_id">Picture identification</option>
           <option value="multi_select">Multiple correct answers</option>
-          <option value="ordering">Arrange in order</option></select>
+          <option value="ordering">Arrange in order</option>
+          <option value="matching">Match pairs</option>
+          <option value="diagram_label">Label a diagram</option></select>
       <button className="btn primary" onClick={()=>setEditing({class_level:'B4',subject:'Mathematics',topic:'',strand:'',difficulty:'Easy',question:'',options:['','','',''],answer_index:0,explanation:'',question_type:'mcq',image_url:''})}>+ New Question</button>
       {msg && <p className="hint">{msg}</p>}
       <table className="grid-table">
@@ -235,6 +237,61 @@ function Questions({ token }) {
   )
 }
 
+const diagrams = Array.from({length: 18}, (_, i) =>
+  '/media/questions/u3-' + String(i + 1).padStart(2, '0') + '.svg')
+
+function readPair(cell) {
+  try {
+    const row = JSON.parse(cell)
+    if (Array.isArray(row) && row.length === 2 && row.every(v => typeof v === 'string')) return row
+  } catch { /* Incomplete drafts must be filled in before saving. */ }
+  return ['', '']
+}
+
+function PairEditor({ rows, diagram, image, indices, set, setOpt, canSave }) {
+  function edit(i, column, value) {
+    const row = [...rows[i]]
+    row[column] = value
+    setOpt(i, JSON.stringify(row))
+  }
+  function choose(i, index) {
+    const key = [...indices]
+    key[i] = index
+    set('answer_index', Number(key.map(n => n + 1).join('')))
+  }
+  return (
+    <fieldset style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+      <legend>{diagram ? 'Diagram and marker descriptions' : 'Match the two columns'}</legend>
+      {diagram && <>
+        <label>Reviewed diagram <select value={image || ''} onChange={e => set('image_url', e.target.value)}>
+          <option value="">Choose a diagram</option>
+          {diagrams.map((url, i) => <option key={url} value={url}>Diagram {i + 1}</option>)}
+        </select></label>
+        {diagrams.includes(image) && <img style={{ display: 'block', maxWidth: '100%' }}
+          src={mediaUrl(image)} alt={rows.map(([prompt], i) => (i+1) + '. ' + prompt).join(' ')} />}
+        <p>Describe each numbered marker so someone can solve the question without seeing the image.</p>
+      </>}
+      {rows.map(([left, right], i) => <div key={i}>
+        <label>{diagram ? 'Marker' : 'Prompt'} {i+1}
+          <input value={left} onChange={e => edit(i, 0, e.target.value)} />
+        </label>
+        <label>Choice {'ABCD'[i]}
+          <input value={right} onChange={e => edit(i, 1, e.target.value)} />
+        </label>
+      </div>)}
+      <h4>Answer preview</h4>
+      {rows.map(([prompt], i) => <label key={i} style={{display: 'block'}}>
+        {i+1}. {prompt} → <select aria-label={'Answer for ' + (i+1)} style={{maxWidth:'100%'}}
+          value={indices[i]} onChange={e => choose(i, Number(e.target.value))}>
+          {rows.map(([,choice], j) => <option key={j} value={j}>{'ABCD'[j]}. {choice}</option>)}
+        </select>
+      </label>)}
+      {!canSave && <p>Complete both columns with distinct entries, use each answer once and choose a diagram if needed.</p>}
+      <p>Saving a draft does not publish it to the reviewed catalogue.</p>
+    </fieldset>
+  )
+}
+
 function QuestionEditor({ q, onSave, onCancel }) {
   const [d, setD] = useState(JSON.parse(JSON.stringify({
     question_type: 'mcq', image_url: '', options: ['','','',''], ...q,
@@ -242,15 +299,22 @@ function QuestionEditor({ q, onSave, onCancel }) {
   const set=(k,v)=>setD({...d,[k]:v})
   const setOpt=(i,v)=>{const o=[...d.options];o[i]=v;set('options',o)}
   const [error, setError] = useState('')
+  const pair = isPair(d)
+  const diagram = d.question_type === 'diagram_label'
+  const rows = pair ? d.options.map(readPair) : []
   const setType = question_type => {
+    const nextPair = isPair({ question_type })
     const tf = question_type === 'true_false'
-    const options = tf ? ['True', 'False'] : [...d.options, '', ''].slice(0, 4)
-    setD({ ...d, question_type, options, answer_index: 0 })
+    const values = pair ? rows.map(row => row[1]) : [...d.options, '', ''].slice(0, 4)
+    const options = tf ? ['True', 'False'] : nextPair
+      ? values.map((value, i) => JSON.stringify([rows[i]?.[0] || '', value])) : values
+    setD({ ...d, question_type, options, image_url: nextPair || pair ? '' : d.image_url,
+      answer_index: nextPair ? (pair ? d.answer_index : 1234) : 0 })
     setError('')
   }
   // Editors choose in plain language. Only the admin API uses the stored integer key.
   const ordering = d.question_type === 'ordering'
-  const indices = ordering
+  const indices = pair || ordering
     ? (d.answer_index ? String(d.answer_index).split('').map(n => Number(n) - 1) : [])
     : d.options.map((_, i) => i).filter(i => d.answer_index & (1 << i))
   const toggleKey = i => {
@@ -258,7 +322,11 @@ function QuestionEditor({ q, onSave, onCancel }) {
     const next = indices.includes(i) ? indices.filter(n => n !== i) : [...indices, i]
     set('answer_index', Number(next.map(n => n + 1).join('')))
   }
-  const canSave = !isInteractive(d) || (validSelection(d, indices) &&
+  const canSave = pair ? validSelection(d, indices) &&
+    (!diagram || diagrams.includes(d.image_url)) && validPairColumns({
+      prompts: rows.map(row => row[0].replace(/\s+/g, ' ')),
+      options: rows.map(row => row[1].replace(/\s+/g, ' ')),
+    }) : !isInteractive(d) || (validSelection(d, indices) &&
     d.options.every(o => o.trim()) && new Set(d.options.map(o => o.trim().toLowerCase())).size === 4)
   const save = async () => {
     try { await onSave(d) } catch (err) { setError(err.message || 'Could not save this question.') }
@@ -281,13 +349,16 @@ function QuestionEditor({ q, onSave, onCancel }) {
           <option value="picture_id">Picture identification</option>
           <option value="multi_select">Multiple correct answers</option>
           <option value="ordering">Arrange in order</option>
+          <option value="matching">Match pairs</option>
+          <option value="diagram_label">Label a diagram</option>
         </select></label>
       </div>
       <input value={d.question} onChange={e=>set('question',e.target.value)} placeholder="Question" />
-      <input value={d.image_url||''} onChange={e=>set('image_url',e.target.value)} placeholder="Image URL (optional, e.g. /media/questions/lever.svg)" />
+      {!pair && <input value={d.image_url||''} onChange={e=>set('image_url',e.target.value)} placeholder="Image URL (optional, e.g. /media/questions/lever.svg)" />}
       {d.question_type === 'fill_blank' && <p>Use one ___ blank. Enter the answer and three distinct review choices. Use digits for Mathematics or one English word for other subjects.</p>}
-      {shown.map((o,i)=>(<input key={i} value={o} onChange={e=>setOpt(i,e.target.value)} placeholder={isTF ? (i===0?'True':'False') : `Option ${i+1}`} />))}
-      {isInteractive(d) && <fieldset style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+      {pair ? <PairEditor {...{ rows, diagram, indices, set, setOpt, canSave }} image={d.image_url} />
+        : shown.map((o,i)=>(<input key={i} value={o} onChange={e=>setOpt(i,e.target.value)} placeholder={isTF ? (i===0?'True':'False') : `Option ${i+1}`} />))}
+      {!pair && isInteractive(d) && <fieldset style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
         <legend>{ordering ? 'Choose all four items in the correct order' : 'Choose two or three correct answers'}</legend>
         {shown.map((option, i) => (
           <button key={i} type="button" className={'btn small ' + (indices.includes(i) ? 'primary' : 'ghost')}

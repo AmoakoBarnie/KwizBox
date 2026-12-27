@@ -46,7 +46,7 @@ async function request(method, path, body, token, { signal, includeHeaders = fal
 
 export const api = {
   learning: (classLevel, signal) => request('GET',
-    '/quiz/learning?' + new URLSearchParams({ class_level: classLevel, interactive_formats: true }), undefined, undefined, { signal }),
+    '/quiz/learning?' + new URLSearchParams({ class_level: classLevel, interactive_formats: true, pair_formats: true }), undefined, undefined, { signal }),
   health: () => request('GET', '/health'),
   register: (data) => request('POST', '/auth/register', data),
   login: (data) => request('POST', '/auth/login', data),
@@ -57,7 +57,7 @@ export const api = {
   curriculum: {
     manifest: () => request('GET', '/curriculum/manifest'),
     topics: (daily = false, offline = false) => request('GET', daily ? '/curriculum/topics'
-      : '/curriculum/topics?practice_catalogue=true' + (offline ? '' : '&interactive_formats=true')),
+      : '/curriculum/topics?practice_catalogue=true' + (offline ? '' : '&interactive_formats=true&pair_formats=true')),
   },
   securityQuestions: [
     "What is your favourite subject in school?",
@@ -73,7 +73,7 @@ export const api = {
   packWithAttempt: async (data, token, signal) => {
     const response = await request('POST', '/quiz/pack', {
       ...data, practice_catalogue: !data.daily,
-      ...(!data.daily && { mixed_formats: true, interactive_formats: true }),
+      ...(!data.daily && { mixed_formats: true, interactive_formats: true, pair_formats: true }),
     }, token, { signal, includeHeaders: true })
     const attemptId = response.headers.get('X-Quiz-Attempt-Id')
     if (!attemptId || !Array.isArray(response.data) || !response.data.length) {

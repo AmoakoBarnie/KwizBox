@@ -29,6 +29,10 @@ These were made by the project owner before 2026-11-10 and remain in force:
 | NaCCA curriculum tagging (class → subject → strand → topic) | DB schema |
 | bcrypt pinned 4.0.1 | `requirements.txt` (environmental constraint) |
 
+## 2026-12-27 | Matching and diagram labelling
+
+[ADR 016](decisions/ADR-016-matching-diagrams.md) describes four-pair grading, marker placement and client support.
+
 ## 2026-12-27 | Interactive Free Play
 
 [ADR 015](decisions/ADR-015-interactive-answers.md) covers set and sequence grading, replay and client compatibility.

@@ -2,7 +2,7 @@ import { diagramAlt } from '../diagramAlt.js'
 import { useMemo, useState } from 'react'
 import { mediaUrl } from '../api.js'
 import InteractiveAnswer from './InteractiveAnswer.jsx'
-import { answerText, isInteractive, practiceCorrect } from '../interactiveAnswers.js'
+import { answerText, isInteractive, isPair, practiceCorrect } from '../interactiveAnswers.js'
 import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
 import './MistakeRevision.css'
 
@@ -87,7 +87,7 @@ export default function MistakeRevision({ items }) {
             return (
               <article className="revision-item" key={item.question_id}>
                 <h3>Missed question {itemIndex + 1}</h3>
-                {item.image_url && (
+                {item.image_url && !isPair(item) && (
                   <div className="q-image-wrap">
                     <img className="q-image" src={mediaUrl(item.image_url)} alt={diagramAlt(item.image_url)} />
                   </div>
@@ -126,7 +126,7 @@ export default function MistakeRevision({ items }) {
                     <strong>
                       {practiceCorrect(item, choice, item)
                         ? 'You remembered it!'
-                        : `Correct answer: ${answerText(item, item)}`}
+                        : isPair(item) ? 'Review the missed matches above.' : `Correct answer: ${answerText(item, item)}`}
                     </strong>
                     {item.explanation && <p>{item.explanation}</p>}
                   </div>

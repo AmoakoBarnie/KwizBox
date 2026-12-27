@@ -2511,7 +2511,8 @@
       -1132524,
       -1132525,
       -1132594,
-      -1132600
+      -1132600,
+      -1132690
     ]
   },
   {
@@ -2525,7 +2526,8 @@
     "ids": [
       -1100315,
       -1132526,
-      -1132593
+      -1132593,
+      -1132688
     ]
   },
   {
@@ -2549,7 +2551,9 @@
       -1132592,
       -1132595,
       -1132596,
-      -1132597
+      -1132597,
+      -1132687,
+      -1132689
     ]
   },
   {
@@ -2623,10 +2627,18 @@
     "topic": "Reading",
     "sub_topic": "Vocabulary",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=49"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=49",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=47",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=48"
     ],
     "ids": [
-      -1100328
+      -1100328,
+      -1132681,
+      -1132682,
+      -1132683,
+      -1132684,
+      -1132685,
+      -1132686
     ]
   },
   {
@@ -2695,7 +2707,8 @@
     "topic": "Grammar Usage at Word and Phrase Levels",
     "sub_topic": "Determiners",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=133"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=133",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=134"
     ],
     "ids": [
       -1100386,
@@ -2703,7 +2716,8 @@
       -1100340,
       -1132530,
       -1132531,
-      -1132604
+      -1132604,
+      -1132696
     ]
   },
   {
@@ -2720,7 +2734,10 @@
       -1132528,
       -1132529,
       -1132601,
-      -1132602
+      -1132602,
+      -1132694,
+      -1132695,
+      -1132700
     ]
   },
   {
@@ -2734,7 +2751,8 @@
     "ids": [
       -1100384,
       -1132532,
-      -1132603
+      -1132603,
+      -1132697
     ]
   },
   {
@@ -2794,10 +2812,15 @@
     "topic": "Reading",
     "sub_topic": "Vocabulary",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=122"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=122",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=120",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=121"
     ],
     "ids": [
-      -1100312
+      -1100312,
+      -1132691,
+      -1132692,
+      -1132693
     ]
   },
   {
@@ -2813,7 +2836,8 @@
       -1132533,
       -1132534,
       -1132605,
-      -1132607
+      -1132607,
+      -1132699
     ]
   },
   {
@@ -5432,11 +5456,13 @@
     "topic": "Geometry and Measurement",
     "sub_topic": "Lines and Shapes",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=54"
     ],
     "ids": [
       -1000060,
-      9
+      9,
+      -1132660
     ]
   },
   {
@@ -5447,7 +5473,9 @@
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=57",
       "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf#page=65",
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=62"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=62",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=58",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=61"
     ],
     "ids": [
       -1000063,
@@ -5473,7 +5501,10 @@
       35793258,
       36948853,
       36948855,
-      -1132570
+      -1132570,
+      -1132655,
+      -1132658,
+      -1132659
     ]
   },
   {
@@ -5523,7 +5554,8 @@
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=39",
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=41"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=41",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=38"
     ],
     "ids": [
       6,
@@ -5534,7 +5566,10 @@
       36948849,
       36948850,
       -1132505,
-      -1132568
+      -1132568,
+      -1132654,
+      -1132656,
+      -1132657
     ]
   },
   {
@@ -5588,7 +5623,9 @@
       -1132502,
       -1132506,
       -1132563,
-      -1132565
+      -1132565,
+      -1132651,
+      -1132653
     ]
   },
   {
@@ -5621,7 +5658,8 @@
       -1132562,
       -1132564,
       -1132566,
-      -1132567
+      -1132567,
+      -1132652
     ]
   },
   {
@@ -5631,7 +5669,8 @@
     "sub_topic": "Patterns and Relationships",
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=104"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=104",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=106"
     ],
     "ids": [
       -1000075,
@@ -5640,7 +5679,8 @@
       36948885,
       -1132511,
       -1132575,
-      -1132579
+      -1132579,
+      -1132664
     ]
   },
   {
@@ -5701,13 +5741,16 @@
     "topic": "Geometry and Measurement",
     "sub_topic": "Lines and Shapes",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=114"
     ],
     "ids": [
       -1000072,
       39,
       517,
-      36948881
+      36948881,
+      -1132666,
+      -1132667
     ]
   },
   {
@@ -5717,7 +5760,8 @@
     "sub_topic": "Measurement",
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=18",
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=116"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=116",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=117"
     ],
     "ids": [
       40,
@@ -5727,7 +5771,9 @@
       578,
       639,
       36948882,
-      -1132512
+      -1132512,
+      -1132668,
+      -1132669
     ]
   },
   {
@@ -5739,7 +5785,8 @@
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=94",
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=95",
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=97",
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=96"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=96",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=100"
     ],
     "ids": [
       -1100307,
@@ -5774,7 +5821,9 @@
       36948879,
       36948880,
       -1132578,
-      -1132580
+      -1132580,
+      -1132663,
+      -1132670
     ]
   },
   {
@@ -5793,7 +5842,8 @@
       617,
       -1132513,
       -1132573,
-      -1132577
+      -1132577,
+      -1132662
     ]
   },
   {
@@ -5862,7 +5912,9 @@
       -1132571,
       -1132572,
       -1132574,
-      -1132576
+      -1132576,
+      -1132661,
+      -1132665
     ]
   },
   {
@@ -5940,7 +5992,8 @@
       -1000086,
       -1000083,
       73,
-      36948913
+      36948913,
+      -1132680
     ]
   },
   {
@@ -5975,7 +6028,9 @@
       36948907,
       -1132520,
       -1132582,
-      -1132588
+      -1132588,
+      -1132673,
+      -1132675
     ]
   },
   {
@@ -5985,7 +6040,8 @@
     "sub_topic": "Ratios and Proportion",
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=152",
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=153"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=153",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155"
     ],
     "ids": [
       79,
@@ -6006,7 +6062,10 @@
       36948906,
       -1132515,
       -1132581,
-      -1132587
+      -1132587,
+      -1132674,
+      -1132678,
+      -1132679
     ]
   },
   {
@@ -6046,7 +6105,10 @@
       -1132583,
       -1132585,
       -1132586,
-      -1132590
+      -1132590,
+      -1132671,
+      -1132676,
+      -1132677
     ]
   },
   {
@@ -6081,7 +6143,8 @@
       36948908,
       -1132516,
       -1132584,
-      -1132589
+      -1132589,
+      -1132672
     ]
   },
   {
@@ -8127,7 +8190,9 @@
       36948856,
       36948864,
       -1132621,
-      -1132622
+      -1132622,
+      -1132718,
+      -1132719
     ]
   },
   {
@@ -8151,14 +8216,16 @@
     "sub_topic": "Electricity and Electronics",
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=4",
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=33"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=33",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=32"
     ],
     "ids": [
       -1000064,
       223,
       526,
       34382127,
-      -1132624
+      -1132624,
+      -1132714
     ]
   },
   {
@@ -8178,7 +8245,8 @@
       -1132543,
       -1132544,
       -1132625,
-      -1132630
+      -1132630,
+      -1132713
     ]
   },
   {
@@ -8194,7 +8262,8 @@
       -1000065,
       17,
       515,
-      -1132629
+      -1132629,
+      -1132711
     ]
   },
   {
@@ -8255,7 +8324,8 @@
       36948857,
       -1132545,
       -1132546,
-      -1132623
+      -1132623,
+      -1132712
     ]
   },
   {
@@ -8270,7 +8340,9 @@
     "ids": [
       478,
       35145619,
-      -1132626
+      -1132626,
+      -1132715,
+      -1132720
     ]
   },
   {
@@ -8343,7 +8415,8 @@
       260,
       667,
       34490402,
-      -1132631
+      -1132631,
+      -1132721
     ]
   },
   {
@@ -8365,7 +8438,8 @@
       408,
       36948894,
       -1132632,
-      -1132638
+      -1132638,
+      -1132722
     ]
   },
   {
@@ -8383,7 +8457,9 @@
       35778591,
       -1132551,
       -1132552,
-      -1132634
+      -1132634,
+      -1132728,
+      -1132729
     ]
   },
   {
@@ -8409,7 +8485,8 @@
     "sub_topic": "Sources and Forms of Energy",
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5",
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=48"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=48",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=47"
     ],
     "ids": [
       -1000077,
@@ -8421,7 +8498,8 @@
       34351084,
       36717531,
       36948890,
-      -1132640
+      -1132640,
+      -1132724
     ]
   },
   {
@@ -8445,7 +8523,8 @@
       "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=53"
     ],
     "ids": [
-      -1000004
+      -1000004,
+      -1132725
     ]
   },
   {
@@ -8454,12 +8533,14 @@
     "topic": "Systems",
     "sub_topic": "Ecosystems",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=46"
     ],
     "ids": [
       -1100296,
       15236915,
-      36439783
+      36439783,
+      -1132723
     ]
   },
   {
@@ -8477,7 +8558,9 @@
       36650314,
       -1132549,
       -1132550,
-      -1132636
+      -1132636,
+      -1132726,
+      -1132727
     ]
   },
   {
@@ -8486,13 +8569,15 @@
     "topic": "Systems",
     "sub_topic": "Solar System",
     "sources": [
-      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5"
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=5",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=45"
     ],
     "ids": [
       34213149,
       34222796,
       34273696,
-      35998875
+      35998875,
+      -1132730
     ]
   },
   {
@@ -8513,7 +8598,8 @@
       34826293,
       36948922,
       -1132644,
-      -1132648
+      -1132648,
+      -1132732
     ]
   },
   {
@@ -8540,7 +8626,8 @@
     "sub_topic": "Materials",
     "sources": [
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=6",
-      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=57"
+      "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf#page=57",
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=56"
     ],
     "ids": [
       -1000087,
@@ -8550,7 +8637,8 @@
       283,
       455,
       567,
-      130570
+      130570,
+      -1132731
     ]
   },
   {
@@ -8570,7 +8658,9 @@
       36948917,
       36948918,
       36948925,
-      -1132642
+      -1132642,
+      -1132738,
+      -1132739
     ]
   },
   {
@@ -8589,7 +8679,8 @@
       36841879,
       36948916,
       -1132555,
-      -1132556
+      -1132556,
+      -1132735
     ]
   },
   {
@@ -8614,7 +8705,8 @@
       -1132557,
       -1132558,
       -1132641,
-      -1132650
+      -1132650,
+      -1132740
     ]
   },
   {
@@ -8660,7 +8752,8 @@
       414,
       15252201,
       36948921,
-      -1132649
+      -1132649,
+      -1132734
     ]
   },
   {
@@ -8677,7 +8770,9 @@
       621,
       -1132559,
       -1132560,
-      -1132646
+      -1132646,
+      -1132736,
+      -1132737
     ]
   },
   {
@@ -9931,7 +10026,8 @@
       -1132404,
       -1132537,
       -1132615,
-      -1132617
+      -1132617,
+      -1132705
     ]
   },
   {
@@ -9952,10 +10048,16 @@
     "topic": "Reading",
     "sub_topic": "Vocabulary",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=198"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=198",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=196",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=197"
     ],
     "ids": [
-      -1132406
+      -1132406,
+      -1132701,
+      -1132702,
+      -1132703,
+      -1132710
     ]
   },
   {
@@ -9974,7 +10076,10 @@
       -1132540,
       -1132611,
       -1132612,
-      -1132616
+      -1132616,
+      -1132707,
+      -1132708,
+      -1132709
     ]
   },
   {
@@ -9988,7 +10093,8 @@
     "ids": [
       -1132409,
       -1132538,
-      -1132613
+      -1132613,
+      -1132704
     ]
   },
   {
@@ -10002,7 +10108,8 @@
     "ids": [
       -1132410,
       -1132539,
-      -1132614
+      -1132614,
+      -1132706
     ]
   },
   {
@@ -10038,7 +10145,9 @@
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=29"
     ],
     "ids": [
-      -1132627
+      -1132627,
+      -1132716,
+      -1132717
     ]
   },
   {
@@ -10050,7 +10159,20 @@
       "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=59"
     ],
     "ids": [
-      -1132647
+      -1132647,
+      -1132733
+    ]
+  },
+  {
+    "subject": "English",
+    "class_level": "B5",
+    "topic": "Grammar Usage at Word and Phrase Levels",
+    "sub_topic": "Verbs",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=138"
+    ],
+    "ids": [
+      -1132698
     ]
   }
 ]

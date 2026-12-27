@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-27 | Upgrade 3
+
+Branch `feat/upgrade-3-visual-matching` follows v56. Review the [90 records](docs/05-testing/UPGRADE_3_REVIEW.json) and CI before merging. The [demo](docs/06-deployment/ENVIRONMENT_SETUP.md#try-matching-and-diagrams) uses batch `2026-12-27-visual-90`. No production changes were requested for this step. A future approved rollout needs the paired build, backup, explicit batch install and post-install checks.
+
 ## 2026-12-27 | Upgrade 2
 
 The last verified release in this handoff is v53 (PR #93). It includes My Learning and the 60-question pilot. The new branch includes the web and Rust changes, tests and batch `2026-12-27-interactive-90`. See [test results](docs/05-testing/TEST_RESULTS.md) and [local reproduction](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-90-question-batch). Check CI for the exact commit before merging. No Upgrade 2 production installation or Android release has been requested.

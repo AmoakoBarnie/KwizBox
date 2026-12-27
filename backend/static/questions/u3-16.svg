@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>Urinary system</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<path d="M148 99Q221 124 216 209M332 99Q259 124 264 209" fill="none" stroke="#835236" stroke-width="13"/>
+<path d="M148 99Q221 124 216 209M332 99Q259 124 264 209" fill="none" stroke="#ffc052" stroke-width="7"/>
+<path d="M171 77C217 8 96 6 99 91C99 171 193 157 167 118Q151 98 171 77 M309 77C263 8 384 6 381 91C381 171 287 157 313 118Q329 98 309 77" fill="#cb5962" stroke="#823449" stroke-width="4"/>
+<path d="M233 293V256C192 249 181 209 209 202Q241 195 271 202C299 209 288 249 247 256V293Z" fill="#ffc78c" stroke="#835236" stroke-width="3"/>
+<path d="M40 80H82L124 76" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 80H82L124 76" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="124" cy="76" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M440 80H356L272 145" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M440 80H356L272 145" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="272" cy="145" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M40 240H127L214 225" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 240H127L214 225" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="214" cy="225" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M440 240H340L240 278" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M440 240H340L240 278" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="240" cy="278" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

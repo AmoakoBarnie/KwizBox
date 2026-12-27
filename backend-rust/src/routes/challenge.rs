@@ -516,14 +516,11 @@ async fn challenge_questions(
     }
 
     // Preserve the order chosen when the challenge was created.
-    let questions: Vec<Value> = qids
+    let questions = qids
         .iter()
-        .filter_map(|id| {
-            by_id
-                .get(id)
-                .map(|question| serde_json::to_value(question.out()).expect("serialize question"))
-        })
-        .collect();
+        .filter_map(|id| by_id.get(id))
+        .map(QuestionRow::out)
+        .collect::<Result<Vec<_>, _>>()?;
 
     Ok(Json(json!({
         "code": challenge.code,

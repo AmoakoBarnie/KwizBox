@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" stroke-linecap="round" stroke-linejoin="round">
+<title>Closed circuit</title>
+<rect x="1" y="1" width="478" height="318" rx="20" fill="#f6faf5" stroke="#d3e0da" stroke-width="2"/>
+<path d="M140 45H340V250H140Z" fill="none" stroke="#133c4d" stroke-width="7"/>
+<circle cx="340" cy="128" r="37" fill="#ffdb79" stroke="#835236" stroke-width="3"/>
+<path d="M327 159L322 119L340 139L358 119L353 159" fill="none" stroke="#835236" stroke-width="4"/>
+<rect x="324" y="160" width="32" height="23" rx="4" fill="#64788a" stroke="#133c4d" stroke-width="2"/>
+<path d="M326 167h28m-28 8h28" fill="none" stroke="#ffffff" stroke-width="2"/>
+<rect x="114" y="100" width="52" height="98" rx="4" fill="#133c4d" stroke="#133c4d" stroke-width="2"/>
+<rect x="114" y="101" width="52" height="36" rx="4" fill="#ffc052" stroke="#133c4d" stroke-width="2"/>
+<rect x="127" y="90" width="26" height="10" rx="4" fill="#8197a1" stroke="#133c4d" stroke-width="2"/>
+<path d="M130 119h20m-10-10v20" fill="none" stroke="#133c4d" stroke-width="4"/>
+<path d="M130 175h20" fill="none" stroke="#ffffff" stroke-width="4"/>
+<rect x="178" y="231" width="125" height="42" rx="4" fill="#c5dcdf" stroke="#133c4d" stroke-width="2"/>
+<path d="M198 250h85" fill="none" stroke="#835236" stroke-width="10"/>
+<circle cx="198" cy="250" r="8" fill="#ffc052" stroke="#133c4d" stroke-width="3"/>
+<circle cx="283" cy="250" r="8" fill="#ffc052" stroke="#133c4d" stroke-width="3"/>
+<path d="M440 240H377L319 250" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M440 240H377L319 250" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="319" cy="250" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M40 80H90L141 148" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 80H90L141 148" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="141" cy="148" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M440 80L337 127" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M440 80L337 127" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="337" cy="127" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<path d="M40 240H122L205 249" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M40 240H122L205 249" fill="none" stroke="#133c4d" stroke-width="3"/>
+<circle cx="205" cy="249" r="5" fill="#133c4d" stroke="#ffffff" stroke-width="2"/>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">1</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="88" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">2</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="40" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">3</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133c4d" stroke="#ffffff" stroke-width="4"/>
+<text x="440" y="248" fill="#ffffff" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="24">4</text>
+</g>
+</svg>

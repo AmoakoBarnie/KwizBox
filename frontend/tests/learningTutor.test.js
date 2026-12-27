@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { isPair } from '../src/interactiveAnswers.js'
 import { tutorHints, tutorReflection } from '../src/learningTutor.js'
 
 const normalise = text => text.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim()
@@ -47,10 +48,13 @@ test('reviewed questions receive two concise prompts independent of options and 
       assert.ok(text.length > 15 && text.length <= 110, String(id))
     }
     // Check every correct option of a set and every step of a sequence.
-    const keys = q.question_type === 'ordering' ? [0, 1, 2, 3]
+    const keys = isPair(q) || q.question_type === 'ordering' ? [0, 1, 2, 3]
       : q.question_type === 'multi_select' ? [0, 1, 2, 3].filter(i => q.answer_index & (1 << i))
       : [q.answer_index]
-    const answers = keys.map(i => normalise(q['option_' + 'abcd'[i]]))
+    const answers = keys.map(i => {
+      const option = q['option_' + 'abcd'[i]]
+      return normalise(isPair(q) ? JSON.parse(option)[1] : option)
+    })
     for (const text of hints) {
       // Check whole words to avoid false positives from digits or substrings.
       for (const answer of answers) {

@@ -1,4 +1,4 @@
-import { isInteractive, validSelection } from './interactiveAnswers.js'
+import { isInteractive, isPair, validPairColumns, validSelection } from './interactiveAnswers.js'
 
 // Shared presentation/practice rules. Rust scoring remains authoritative.
 // Keep the vectors in tests/quizRules.test.js in sync with backend-rust/src/scoring.rs.
@@ -62,6 +62,7 @@ function revisionFormat(entry) {
     question_type: entry.question_type,
     correct_indices: entry.correct_indices,
     selected_indices: entry.selected_indices,
+    ...(isPair(entry) && { prompts: entry.prompts }),
   }
   return entry.question_type === 'fill_blank' ? { question_type: 'fill_blank' } : {}
 }
@@ -74,6 +75,7 @@ function hasUsableRevisionContent(item) {
     && item.question.trim()
     && Array.isArray(item.options)
     && item.options.length > 0
+    && (!isPair(item) || validPairColumns(item))
     && (isInteractive(item) ? validSelection(item, item.correct_indices)
       : Number.isInteger(item.correct_index) && item.correct_index >= 0 && item.correct_index < item.options.length),
   )
@@ -114,8 +116,8 @@ export function perfectRunProgress(outcomes, totalQuestions) {
 
 /**
  * Build current-session revision items from the incorrect entries in a
- * completed round's server feedback. The feedback response has no image URL,
- * so Quiz.jsx retains the issued pack's media reference by question ID.
+ * completed round's server feedback. Older formats use the issued pack's
+ * media reference when the feedback does not contain one.
  */
 export function buildRevisionItems(feedback, mediaByQuestionId = {}) {
   const seen = new Set()
@@ -133,7 +135,7 @@ export function buildRevisionItems(feedback, mediaByQuestionId = {}) {
       correct_index: entry.correct_index,
       selected_index: entry.selected_index,
       explanation: entry.explanation || '',
-      image_url: mediaByQuestionId?.[entry.question_id] || null,
+      image_url: entry.image_url || mediaByQuestionId?.[entry.question_id] || null,
     }
     if (hasUsableRevisionContent(item)) items.push(item)
   }
@@ -190,7 +192,7 @@ export function eligibleRevisionItems({ result, cfg, revisionItems, fromStorage 
         ? feedback.selected_index
         : supplied.selected_index,
       explanation: feedback.explanation ?? supplied.explanation ?? '',
-      image_url: supplied.image_url || feedback.image_url || null,
+      image_url: feedback.image_url || supplied.image_url || null,
     }
     if (hasUsableRevisionContent(item)) items.push(item)
   }
