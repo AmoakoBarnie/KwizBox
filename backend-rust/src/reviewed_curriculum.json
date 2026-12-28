@@ -29,13 +29,18 @@
     "topic": "Farming for Jobs and Incomes",
     "sub_topic": "Economic Production of Crops",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=37"
     ],
     "ids": [
       36948152,
       36948153,
       36948161,
-      36948168
+      36948168,
+      -1133614,
+      -1133617,
+      -1133618,
+      -1133622
     ]
   },
   {
@@ -57,11 +62,14 @@
     "topic": "New Dawn in Agriculture",
     "sub_topic": "Agricultural Machineries",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=33"
     ],
     "ids": [
       -1100256,
-      36948155
+      36948155,
+      -1133616,
+      -1133624
     ]
   },
   {
@@ -70,11 +78,13 @@
     "topic": "New Dawn in Agriculture",
     "sub_topic": "Emerging Technologies in Agriculture",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=29"
     ],
     "ids": [
       -1000032,
-      36948160
+      36948160,
+      -1133621
     ]
   },
   {
@@ -1907,7 +1917,8 @@
     "ids": [
       -1132311,
       -1100235,
-      -1100234
+      -1100234,
+      -1133612
     ]
   },
   {
@@ -1918,12 +1929,15 @@
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=95",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=97"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=97",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=98"
     ],
     "ids": [
       -1132312,
       -1100378,
-      -1100377
+      -1100377,
+      -1133605,
+      -1133607
     ]
   },
   {
@@ -1932,10 +1946,16 @@
     "topic": "Computational Thinking (Programming Logic)",
     "sub_topic": "Web Technologies",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=101",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=103",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=102"
     ],
     "ids": [
-      -1100380
+      -1100380,
+      -1133601,
+      -1133608,
+      -1133611
     ]
   },
   {
@@ -1944,11 +1964,15 @@
     "topic": "Computer Architecture and Organisation",
     "sub_topic": "Data Communication and Network Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=89",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=88"
     ],
     "ids": [
       -1100379,
-      -1100233
+      -1100233,
+      -1133604,
+      -1133609
     ]
   },
   {
@@ -1957,12 +1981,16 @@
     "topic": "Computer Architecture and Organisation",
     "sub_topic": "Data Storage and Manipulation",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=79",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=80"
     ],
     "ids": [
       -1100322,
       -1100232,
-      -1100231
+      -1100231,
+      -1133602,
+      -1133606
     ]
   },
   {
@@ -4807,7 +4835,8 @@
     "topic": "Navigating Our Environment",
     "sub_topic": "Maps, their Elements and Analyses",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=7"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=45"
     ],
     "ids": [
       -1100258,
@@ -4815,7 +4844,9 @@
       36947928,
       36947942,
       36947943,
-      36947950
+      36947950,
+      -1133625,
+      -1133631
     ]
   },
   {
@@ -10698,6 +10729,102 @@
     ],
     "ids": [
       -1133066
+    ]
+  },
+  {
+    "class_level": "S3",
+    "subject": "Computing",
+    "topic": "Computer Architecture and Organisation",
+    "sub_topic": "Computer Hardware and Software",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=85",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=84"
+    ],
+    "ids": [
+      -1133603,
+      -1133610
+    ]
+  },
+  {
+    "class_level": "S1",
+    "subject": "Agricultural Science",
+    "topic": "Farming for Jobs and Incomes",
+    "sub_topic": "Economic Production of Animals",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=39"
+    ],
+    "ids": [
+      -1133613,
+      -1133615,
+      -1133619,
+      -1133623
+    ]
+  },
+  {
+    "class_level": "S1",
+    "subject": "Agricultural Science",
+    "topic": "Agriculture and Climate",
+    "sub_topic": "Climate Change Mitigation Strategies",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf#page=52"
+    ],
+    "ids": [
+      -1133620
+    ]
+  },
+  {
+    "class_level": "S1",
+    "subject": "Geography",
+    "topic": "The Earth and Its Neighbourhoods",
+    "sub_topic": "The Earth and Its Features",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=33",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=34"
+    ],
+    "ids": [
+      -1133626,
+      -1133627,
+      -1133630,
+      -1133634
+    ]
+  },
+  {
+    "class_level": "S1",
+    "subject": "Geography",
+    "topic": "Navigating Our Environment",
+    "sub_topic": "Geospatial Data Collection, Representation and Interpretation",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=49"
+    ],
+    "ids": [
+      -1133628,
+      -1133632,
+      -1133636
+    ]
+  },
+  {
+    "class_level": "S1",
+    "subject": "Geography",
+    "topic": "The Earth and Its Neighbourhoods",
+    "sub_topic": "Rocks, Weathering, Soil and Mass Wasting",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=37"
+    ],
+    "ids": [
+      -1133629,
+      -1133635
+    ]
+  },
+  {
+    "class_level": "S1",
+    "subject": "Geography",
+    "topic": "Human and Environment",
+    "sub_topic": "Environmental Hazards and Their Management",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=62"
+    ],
+    "ids": [
+      -1133633
     ]
   }
 ]
