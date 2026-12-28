@@ -13,6 +13,27 @@ function Sword({ mirrored = false }) {
 }
 
 const artwork = {
+  trophy: <>
+    <path d="M23 15H7c0 17 5 26 24 28m26-28h16c0 17-5 26-24 28" fill="#ffb52e" />
+    <path fill="#ff991e" d="M35 40h10v16l9 7H26l9-7z" />
+    <path fill="#ffd641" d="M18 9h44c0 24-4 39-22 39S18 33 18 9Z" />
+    <path stroke="white" strokeWidth="4" d="M25 15q0 13 4 18" />
+    <path fill="white" strokeWidth="2.6" d="m41 16 3.5 7.5 8.5 1-6.5 6 2 8-7.5-4-7 4 1.5-8-6-6 8.5-1Z" />
+    <rect x="21" y="60" width="38" height="12" rx="4" fill="#4986de" />
+    <path stroke="#fff" d="M34 66h12" />
+  </>,
+  books: <>
+    <path fill="#4ea7ff" d="M5 22h70v45H48q-8 7-16 0H5Z" />
+    <path fill="#fff" d="M40 22Q29 13 10 14v46q18-1 30 5 12-6 30-5V14q-19-1-30 8Z" />
+    <path d="M40 24v38M18 39l13 3m-13 6 13 3m19-10 12-3m-12 12 12-3" stroke="#5095d2" strokeWidth="3" />
+    <path fill="#ffbb26" d="m43 5 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" />
+  </>,
+  shield: <>
+    <path fill="#54b7ff" d="M40 6q13 10 30 11v16q0 25-30 41Q10 58 10 33V17Q27 16 40 6Z" />
+    <path fill="#e6fcff" d="M40 15q11 7 22 9v9q0 19-22 32-22-13-22-32v-9q11-2 22-9Z" />
+    <path strokeWidth="9" d="m29 39 8 8 15-17" />
+    <path strokeWidth="4" stroke="#41e3ab" d="m29 39 8 8 15-17" />
+  </>,
   duel: <>
     <Sword />
     <Sword mirrored />

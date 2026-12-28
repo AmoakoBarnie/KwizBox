@@ -41,12 +41,11 @@ function Page({ children }) {
 export default function App() {
   const location = useLocation()
   const launch = launchRoutes.includes(location.pathname)
-  const still = useStillMascots()
   return (
     <AuthProvider>
       <MotionConfig reducedMotion="user">
-        <div className={launch ? 'launch-shell' : undefined}>
-          <AnimatedBg still={still || launch} />
+        <div className={launch ? 'launch-shell' : 'launch-shell campus-pages'}>
+          {launch && <AnimatedBg still />}
           <KenteFrame />
           <SoundToggle />
           <ThemeToggle />

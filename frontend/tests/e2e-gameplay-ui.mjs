@@ -227,6 +227,79 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('detail pages fit narrow screens and keep the chosen theme through Results', async () => {
+    const f = await fixture({ user: makeUser(), summary: { result, cfg } })
+    const { page } = f
+    try {
+      await page.setViewportSize({ width: 320, height: 720 })
+      await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+      await f.context.addInitScript(() => localStorage.setItem('stem_mode', 'light'))
+      await f.context.route('**/quiz/challenge/subjects', route => route.fulfill({ json: { B4: ['Science'] } }))
+      await f.context.route('**/quiz/learning?*', route => route.fulfill({ json: {
+        learner_id: 42, today: '2026-12-28', subjects: [], mistakes: [], activity: [],
+        topics: [{ subject: 'Science', topic: 'Light', correct: 0, questions_answered: 0, today: 0, today_correct: 0 }],
+      } }))
+      const routes = [
+        ['/challenge', '.challenge-screen .tabs'], ['/leaderboard', '.tabs-5'],
+        ['/settings', '.settings-tabs'], ['/profile', '.settings-gear'], ['/learning', '.learn-plan'],
+        ['/privacy-policy', '.policy-title'], ['/terms-and-conditions', '.policy-title'],
+        ['/cookie-policy', '.policy-title'], ['/thembekile', '.policy-title'],
+        ['/admin', '.admin-login'], ['/summary', '.summary-heading'],
+      ]
+      for (const [path, selector] of routes) {
+        await page.goto(base + path)
+        await expect(page.locator(selector)).toBeVisible()
+        await expect(page.locator('.campus-view')).toHaveCount(1)
+        await expect(page.locator('html')).toHaveAttribute('data-mode', 'light')
+        const fit = await page.evaluate(() => {
+          const sound = document.querySelector('.sound-toggle').getBoundingClientRect()
+          const back = document.querySelector('.back')?.getBoundingClientRect()
+          const header = document.querySelector('.campus-view').getBoundingClientRect()
+          return document.documentElement.scrollWidth <= innerWidth && sound.bottom <= header.top
+            && (!back || back.right < sound.left)
+        })
+        assert.ok(fit, path + ' fits within the viewport and leaves the controls clear')
+        if (path === '/learning') {
+          const heading = page.locator('.learn-plan h2')
+          assert.equal(await heading.evaluate(el => getComputedStyle(el).color),
+            await page.locator('.learning').evaluate(el => getComputedStyle(el).color))
+        }
+      }
+      await expect(page.locator('.result-confetti')).toHaveCount(0)
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await expect(page.locator('.result-confetti')).toHaveCount(1)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await expect(page.locator('.result-confetti')).toHaveCount(0)
+      await page.setViewportSize({ width: 1280, height: 820 })
+      const score = await page.locator('.summary-left').boundingBox()
+      const review = await page.locator('.summary-right').boundingBox()
+      assert.ok(score.x + score.width <= review.x)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('staff navigation keeps wide tables inside the phone viewport', async () => {
+    const f = await fixture()
+    try {
+      const { page, context } = f
+      await page.setViewportSize({ width: 320, height: 720 })
+      await context.addInitScript(() => localStorage.setItem('ghana_admin_token', 'local-fixture'))
+      await context.route('**/admin/me', r => r.fulfill({ json: { role: 'staff', permissions: ['users'] } }))
+      await context.route('**/admin/dashboard', r => r.fulfill({ json: {
+        registered_users: 2, active_players: 1, online_players: 1, total_questions: 24,
+        active_questions: 20, schools: 1, games_played: 1, avg_accuracy: 0.75, recent_activity: [],
+      } }))
+      await context.route('**/admin/users?*', r => r.fulfill({ json: [] }))
+      await page.goto(base + '/admin')
+      await expect(page.locator('.stat-grid > .stat-card')).toHaveCount(8)
+      await page.getByRole('button', { name: 'Users', exact: true }).click()
+      const table = page.locator('.grid-table')
+      await expect(table).toBeVisible()
+      assert.ok(await table.evaluate(el => el.scrollWidth > el.clientWidth && document.documentElement.scrollWidth <= innerWidth))
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('3D models render without WebGL and survive reload', async () => {
     const f = await fixture()
     try {
@@ -428,7 +501,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/14 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/16 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

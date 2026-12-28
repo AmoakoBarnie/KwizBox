@@ -1,3 +1,4 @@
+import CampusHeader from '../components/CampusHeader.jsx'
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
@@ -270,12 +271,11 @@ export default function Learning() {
 
   return <main className="screen learning">
     <button className="back" onClick={() => nav('/')}>‹ Home</button>
-    <div className="learn-line">
-      <h1>My Learning</h1>
+    <CampusHeader title="My Learning" icon="books">
       {user && <select aria-label="Learning class" value={classLevel} onChange={e => show(view, null, e.target.value)}>
         {CLASSES.map(code => <option key={code} value={code}>{classLabel(code)}</option>)}
       </select>}
-    </div>
+    </CampusHeader>
     {loading ? <p role="status">Checking your session…</p> : !user
       ? <section className="learn-panel">
         <p>Connect and sign in or play as a guest to start your learning journey.</p>

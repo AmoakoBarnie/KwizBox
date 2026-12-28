@@ -46,11 +46,13 @@
 | `src/App.jsx` | React Router routes, launch screen styles and motion preferences for page transitions |
 | `src/api.js` | The fetch client (all API calls go through this) |
 | `src/auth.jsx` | AuthContext — JWT lifecycle, auto-validation on mount |
-| `src/styles.css` | The complete design system (tokens, themes, glass cards, night sky) |
+| `src/styles.css` | Base controls, launch theme variables and shop palettes |
+| `src/campus.css`, `src/pages/QuizAndResults.css` | Shared surfaces and controls, page layout, answer feedback, score review and reduced-motion rules |
+| `src/components/CampusHeader.jsx` | Compact campus illustration and heading for Live Duel, Leaderboard, My Learning, staff login and policy pages |
 | `src/subjects.js` | Subject list + badge-subject mapping |
 | `src/badges.js` | 24 badge definitions + evaluation (localStorage) |
 | `src/sound.js` | SFX hooks (correct/wrong/streak/combo/click) |
-| `src/pages/` | Landing, ChooseQuiz, Challenge, Play (mode picker), Quiz, Summary, Leaderboard, Profile, Admin, Settings, PrivacyPolicy, TermsAndConditions, CookiePolicy |
+| `src/pages/` | Landing, ChooseQuiz, Challenge, Play (mode picker), Quiz, Summary, Leaderboard, Learning, Profile, Admin, Settings, PrivacyPolicy, TermsAndConditions, CookiePolicy |
 | `src/components/` | Mascot system (Mascot, Mascot3D, SoftwareMascot, WalkingMascot, HeroStage), AnimatedBg, KenteFrame, SoundToggle, ThemeToggle, Confetti |
 | `src/components/HeroStage.jsx`, `Campus.jsx`, `Wordmark.jsx` | Home schoolyard, responsive walking track and title. The scene follows the theme and system motion preference. |
 | `src/components/PlayBanner.jsx` | Compact schoolyard shared by Play and quiz setup |

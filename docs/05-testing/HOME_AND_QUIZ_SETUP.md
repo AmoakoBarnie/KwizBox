@@ -1,4 +1,29 @@
-# Home and quiz setup
+# Campus design across KwizBox
+
+## Full app review on 28 December 2026
+
+The follow-up to `f4cc05f` extends the design to Live Duel, questions, results, rankings, learning, accounts, admin and policies. Reuse the saved theme on Results and skip the confetti when reduced motion is enabled. This is a frontend change for draft review. No deployment or changes to quiz rules or policy text.
+
+### Local checks
+
+From `frontend`, `VITE_API_URL='' npm run build` passed with Vite’s chunk size advisory. The following checks passed.
+
+- `node --test tests/*.test.js` ran 147 unit tests.
+- `node tests/run-gameplay-browser.mjs` ran 12 gameplay audits and 16 UI checks. These include the 320 px layout, day theme after finishing a quiz, desktop results, reduced motion, question progress and staff table scrolling.
+- `node tests/auth-offline.mjs` ran seven offline session scenarios.
+
+The first pass hid earned points under reduced motion. The stationary points label restored that feedback. Light mode inspection also caught pale text on the learning plan. Its heading now follows the page text colour.
+
+Chromium used local fixtures. Inspected phone and desktop layouts and exercised all nine admin sections, all four learning views, four settings tabs, both duel forms, all five ranking scopes and the share dialog at 320 px. The three policy bodies are identical to the previous commit. Physical iOS and Android checks remain open.
+
+### Review steps
+
+1. Choose light mode and answer a question. Check the progress, points, results and answer review. Repeat with reduced motion.
+2. Try Live Duel and switch between creating and joining. Open Leaderboard and change its scope.
+3. Visit My Learning, Profile and Settings. Verify the selected mascot, class controls, badges and policy links.
+4. Check the staff dashboard with a local staff fixture. Scroll the Users table horizontally on a phone.
+
+## Initial scope for Home and quiz setup
 
 ## Draft review on 28 December 2026
 

@@ -15,7 +15,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api, mediaUrl } from '../api.js'
 import { useDuelRoom } from '../duel.js'
-import Mascot from '../components/Mascot.jsx'
+import Mascot, { useStillMascots } from '../components/Mascot.jsx'
+import Campus from '../components/Campus.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
 import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
 import { buildOfflineResult, getOfflinePack, getOfflinePackById, offlineMediaUrls, recordOfflineAttempt } from '../offlinePractice.js'
@@ -45,6 +46,7 @@ function recentIds(player) {
 const terminalQuizStatuses = new Set([400, 401, 403, 404, 409, 410, 422])
 
 export default function Quiz() {
+  const still = useStillMascots()
   const { token, user, loading: authLoading, refreshUser } = useAuth()
   const nav = useNavigate()
   const [params] = useSearchParams()
@@ -581,10 +583,11 @@ export default function Quiz() {
     <div className="screen quiz">
       {/* Top: back, progress, counter, timer */}
       <div className="quiz-top">
-        <button className="back" onClick={() => nav(challenge ? '/challenge' : offline ? '/choose-quiz?offline=true' : '/play')}>‹</button>
-        <div className="progress-wrap">
+        <button className="back" onClick={() => nav(challenge ? '/challenge' : offline ? '/choose-quiz?offline=true' : '/play')}>‹ Back</button>
+        <div className="progress-wrap" role="progressbar" aria-label="Question progress"
+          aria-valuemin={1} aria-valuenow={idx + 1} aria-valuemax={pack.length}>
           <div className="progress-track">
-            <motion.div className="progress-fill" animate={{ width: `${progress}%` }} transition={{ ease: 'easeOut', duration: 0.35 }} />
+            <motion.div className="progress-fill" initial={false} animate={{ width: `${progress}%` }} transition={{ ease: 'easeOut', duration: still ? 0 : 0.28 }} />
           </div>
           <motion.div className="progress-ticks">
             {Array.from({ length: pack.length }, (_, i) => (
@@ -651,7 +654,7 @@ export default function Quiz() {
       {roomCode && <DuelChat code={roomCode} duel={duel} stage="quiz" />}
 
       {/* Streak + combo bar */}
-      <div className="streak-bar">
+      <div className="streak-bar" hidden={!streak && combo <= 1}>
         <div className={`streak-wrap${streak >= 5 ? ' intense' : streak > 0 ? ' active' : ''}`}>
           {streak > 0 && (
             <motion.span
@@ -666,7 +669,7 @@ export default function Quiz() {
                 type: 'spring',
                 stiffness: streak >= 5 ? 400 : 300,
                 damping: streak >= 5 ? 8 : 12,
-                repeat: streak >= 5 ? Infinity : 0,
+                repeat: !still && streak >= 5 ? 1 : 0,
                 repeatDelay: 0.15,
               }}
               style={streak >= 5 ? { textShadow: '0 0 20px rgba(255,210,63,0.8), 0 0 40px rgba(255,210,63,0.4)' } : {}}
@@ -686,7 +689,7 @@ export default function Quiz() {
                 type: 'spring',
                 stiffness: streak >= 5 ? 350 : 250,
                 damping: streak >= 5 ? 10 : 14,
-                repeat: streak >= 5 ? Infinity : 0,
+                repeat: !still && streak >= 5 ? 1 : 0,
                 repeatDelay: 0.1,
                 delay: 0.05,
               }}
@@ -770,7 +773,7 @@ export default function Quiz() {
                   className={`option${tfClass}${isPicked ? ' picked' : ''}${showCorrect ? ' correct' : ''}${showWrong ? ' wrong' : ''}${showCorrectAnswer ? ' correct' : ''}`}
                   onClick={() => choose(i)}
                   disabled={locked || answered || !!reveal}
-                  initial={{ opacity: 0, x: -20, scale: 0.96 }}
+                  initial={still ? false : { opacity: 0.8, x: -4, scale: 1 }}
                   animate={showCorrect
                     ? { opacity: 1, x: 0, scale: [1, 1.05, 1] }
                     : showWrong
@@ -779,9 +782,9 @@ export default function Quiz() {
                     ? { opacity: 1, x: 0, scale: [1, 1.02, 1] }
                     : { opacity: 1, x: 0, scale: 1 }}
                   transition={{
-                    duration: showCorrect || showWrong ? 0.25 : 0.22,
-                    delay: (showCorrect || showWrong) ? 0 : 0.035 * i,
-                    type: 'spring', stiffness: 240, damping: 16
+                    duration: still ? 0 : showCorrect || showWrong ? 0.22 : 0.14,
+                    delay: still || reveal ? 0 : 0.018 * i,
+                    ease: 'easeOut'
                   }}
                   whileTap={{ scale: 0.96 }}
                 >
@@ -844,11 +847,11 @@ export default function Quiz() {
       <AnimatePresence>
         {popScore && (
           <motion.div
-            className="score-pop"
-            initial={{ opacity: 0, y: 20, scale: 0.6 }}
-            animate={{ opacity: 1, y: -40, scale: 1.1 }}
-            exit={{ opacity: 0, y: -70, scale: 0.8 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
+            className="score-pop" role="status"
+            initial={still ? false : { opacity: 0, y: 20, scale: 0.6 }}
+            animate={still ? { opacity: 1 } : { opacity: 1, y: -40, scale: 1.1 }}
+            exit={still ? { opacity: 0 } : { opacity: 0, y: -70, scale: 0.8 }}
+            transition={{ duration: still ? 0 : 0.55, ease: 'easeOut' }}
           >
             +{popScore.pts} pts{popScore.combo > 1 ? <> <Icon name="flame" />x{popScore.combo}</> : ''}
           </motion.div>
@@ -857,6 +860,7 @@ export default function Quiz() {
 
       {/* Keep one visible mascot in its own row, clear of the answer controls. */}
       <div className={`quiz-companion${reveal ? ' reacting' : ''}`} aria-hidden="true">
+        <Campus compact />
         <div className="quiz-mascot-track">
           <WalkingMascot
             type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
