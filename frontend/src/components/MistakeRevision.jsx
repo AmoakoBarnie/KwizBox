@@ -1,3 +1,5 @@
+import { PracticeCalculation, Solution } from './CalculationAnswer.jsx'
+import { isCalculation } from '../calculations.js'
 import { Icon } from './Icon.jsx'
 import ReadingPanel from './ReadingPanel.jsx'
 import { diagramAlt } from '../diagramAlt.js'
@@ -101,6 +103,8 @@ export default function MistakeRevision({ items }) {
                     <InteractiveAnswer question={item}
                       choice={choice} disabled={answered} correct={item.correct_indices}
                       onAnswer={indices => choose(item, indices)} />
+                  ) : isCalculation(item) ? (
+                    <PracticeCalculation question={item} disabled={answered} onChoice={index => choose(item, index)} />
                   ) : item.question_type === 'fill_blank' ? (
                     <BlankAnswer numeric={item.options.every(o => /^\d+$/.test(o))} disabled={answered}
                       onAnswer={text => choose(item, practiceIndex(text, item.options))} />
@@ -131,7 +135,7 @@ export default function MistakeRevision({ items }) {
                         ? 'You remembered it!'
                         : isPair(item) ? 'Review the missed matches above.' : `Correct answer: ${answerText(item, item)}`}
                     </strong>
-                    {item.explanation && <p>{item.explanation}</p>}
+                    <Solution question={item} explanation={item.explanation} />
                   </div>
                 )}
               </article>

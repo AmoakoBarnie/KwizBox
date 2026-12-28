@@ -46,6 +46,15 @@ Choose **Free Play**, select a class from **BS4–BS6** or **JHS 1–3**, then c
 
 Each class has ten texts, including stories and informative writing. Signed-in rounds prioritise unread passages. Daily Challenge, duels, ordinary packs and offline downloads keep their existing question types.
 
+### Mathematical calculations
+
+Choose **Free Play**, a class from **BS4–BS6** and **Mathematics** while online. Switch on **Mathematical calculations**. You can also turn on **Perfect Run** to aim for 12/12. Each class has 40 questions covering arithmetic, fractions, decimals, money, measurement, time and everyday problems.
+
+- Use the keypad or type a number. The unit appears beside the answer. If the prompt asks for metres, convert your result to metres and enter just the number.
+- Open **Working space** to draw, erase, undo or type your steps. Your work stays on this device and clears when you move to the next question. **Hint** and **Next hint** reveal two clues.
+- Equivalent answers such as `0.75`, `.75` and `6/8` usually earn the same credit. When the question asks for a simplest fraction, enter `3/4`. For a result of eight to one decimal place, enter `8.0`.
+- Select **Check answer** to see the solution step by step. Speed has no effect on marks. Streaks still count. Use Mistake Revision or the notebook to try again without changing the original score.
+
 ### Perfect Run and revision
 
 Turn on **Perfect Run goal** to aim for 12 correct answers. A miss lets you keep playing. A shorter round counts as practice, even if you get every answer right. Choose **Try Perfect Run Again** for a new quiz with the same class, subject, topic and subtopic. Some questions may repeat. Choose **Change selection** to try a broader topic.

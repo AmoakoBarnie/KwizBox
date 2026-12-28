@@ -1382,11 +1382,11 @@ async fn update_question(
         .await?
         .ok_or_else(|| AuthError::NotFound("question not found".to_string()))?;
 
-    // Keep the dedicated activation route for withdrawals. The passage,
-    // evidence and answer must be reviewed and published together.
-    if current.question_type == "reading" {
+    // Keep the dedicated activation route for withdrawals. The question and
+    // its companion passage or calculation rules must be reviewed together.
+    if matches!(current.question_type.as_str(), "reading" | "calculation") {
         return Err(AuthError::BadRequest(
-            "Reading questions are managed with their reviewed passage.".into(),
+            "This question must be updated with its reviewed learning material.".into(),
         ));
     }
     let new_type = body
@@ -1508,8 +1508,13 @@ async fn delete_question(
     Path(question_id): Path<i64>,
 ) -> Result<Json<Value>, AuthError> {
     admin.admin.require_permission("questions")?;
-    if fetch_question(&state.pool, question_id).await?.is_none() {
-        return Err(AuthError::NotFound("question not found".to_string()));
+    let current = fetch_question(&state.pool, question_id)
+        .await?
+        .ok_or_else(|| AuthError::NotFound("question not found".to_string()))?;
+    if matches!(current.question_type.as_str(), "reading" | "calculation") {
+        return Err(AuthError::BadRequest(
+            "Withdraw this reviewed question using the active switch.".into(),
+        ));
     }
     sqlx::query("DELETE FROM questions WHERE id = ?1")
         .bind(question_id)

@@ -1,5 +1,18 @@
 # TEST_RESULTS.md
 
+## 2026-12-28 | Upgrade 5 mathematical calculations
+
+Based on `225cacc`. All tests used local fixtures or disposable databases.
+
+- [Editorial records](UPGRADE_5_REVIEW.json) cover 120 original items, 29 curriculum indicators, 240 hints and 251 solution steps. Two independent AI reviewers solved each question from its prompt without keys or solutions. They checked the referenced pages, grade, wording and unit, then rechecked seven revisions. All answers agree under the requested format. This is an editorial review without external teacher endorsement.
+- `python3 scripts/build_reviewed_topics.py --check` and `python3 -m unittest discover -s scripts/tests -v` passed (81 tests). Recomputed every value with exact fractions and checked strict decimal places and simplest fractions. All 3,494 earlier question records, assignments and sources were preserved. The normalised duplicate check found no exact matches against 8,482 prior texts.
+- `kwizbox-db-maintenance install-reviewed-authored` planned and inserted 120 matching, active rows in a temporary database with 668 prior items. The backup comparison confirmed all prior rows were unchanged. The duplicate install was refused and integrity and foreign-key checks passed.
+- In `backend-rust`, formatting, locked offline binary builds, Clippy with warnings denied and `RUST_TEST_THREADS=2 cargo test --locked --offline --all-targets --no-fail-fast` passed 287 tests. The optional `simulate_daily_rotation` also passed separately.
+- In `frontend`, `VITE_API_URL='' npm run build` passed with the bundle size advisory. `node --test tests/*.test.js` passed all 147 tests after the tutor fixture was updated to include the public hints. The gameplay browser runner passed 24 checks, `auth-offline.mjs` passed seven and `e2e-offline-start.mjs` passed nine.
+- `node tests/e2e-calculations.mjs` covered 120 responses, replay, private notes, drawing, keypad, hints, Perfect Run, recall, revision and notebook practice. A separate 320px exercise entered all 120 answers through the built app, including equivalent forms, checked both hints and every solution line, and found no horizontal overflow.
+- With disposable test credentials, Python reference `pytest -q tests` passed 21 tests with ten warnings. The first run without the required test secret failed during setup. Differential harness discovery passed eight tests and `run_differential.py` passed all 14 shared contracts.
+- The built-app browser runs covered the six core Rust scenarios, previous Free Play formats, all four reading batches (84 passages and 252 answers), learning and all 18 Upgrade 3 diagrams. The JHS suite passed 45 items and 36 marker checks. Interrupted combined runs were repeated in separate processes. My Learning used its existing retry after the answer-check rate limit.
+
 ## 2026-12-27 | Reading Discovery for BS4–BS6
 
 Checked the second batch against 6f80017. See [READING_DISCOVERY_45.json](READING_DISCOVERY_45.json) for source pages, answer keys, excerpts and hashes.

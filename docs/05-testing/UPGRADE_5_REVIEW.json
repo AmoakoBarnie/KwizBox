@@ -1,0 +1,1814 @@
+{
+  "batch": "2026-12-28-calculations-120",
+  "baseline": "225cacc",
+  "curriculum_sha256": "2157c2b62d96824b4f8fc1b4c9d6c83bd4e596013678b179ef680ad9e4987b30",
+  "items": [
+    {
+      "id": -1133801,
+      "category": "Addition and subtraction",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "348+125-96",
+      "round_places": null,
+      "answer": "377",
+      "question_sha256": "1fde5e452490e890c19ecfd00a3066d22c2f1cd41fada6fa1fb67cc57fbfccca",
+      "metadata_sha256": "9543b364f605e0734de680471953a8ea6996be436f7d0ecc48c57d6575a66cdb",
+      "blind_answers": [
+        "377",
+        "377"
+      ]
+    },
+    {
+      "id": -1133802,
+      "category": "Addition and subtraction",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "216+184-73",
+      "round_places": null,
+      "answer": "327",
+      "question_sha256": "4adbeeefb86fc56fc084682dfaa58eda832503c1f42c3ab6052cd70433847949",
+      "metadata_sha256": "d1c198ea1d2afaf84efa0005b627259684a91134780390505297d2c2574a7c54",
+      "blind_answers": [
+        "327",
+        "327"
+      ]
+    },
+    {
+      "id": -1133803,
+      "category": "Addition and subtraction",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "600-237-159",
+      "round_places": null,
+      "answer": "204",
+      "question_sha256": "bbfd50914d27d1b45ddd4e8a19f22542d1bac368662d3eacf97a337bb1f130db",
+      "metadata_sha256": "4538a8e8062bfa6f2fb88e2e2b56fecc64f9ecc26b75024ea5d41164a45e4a9a",
+      "blind_answers": [
+        "204",
+        "204"
+      ]
+    },
+    {
+      "id": -1133804,
+      "category": "Addition and subtraction",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "720-285-198",
+      "round_places": null,
+      "answer": "237",
+      "question_sha256": "c2b96b65c773217b2a8e509f4f67bfa39bab9edbcae56891ab6c5fb66476f857",
+      "metadata_sha256": "ee5c6047cf3996d13fda18e32369d13145927b10f049e5b8f49d04e6dae81d68",
+      "blind_answers": [
+        "237",
+        "237"
+      ]
+    },
+    {
+      "id": -1133805,
+      "category": "Addition and subtraction",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "530-175+90",
+      "round_places": null,
+      "answer": "445",
+      "question_sha256": "f3c86c7ed5c49927ec34e11240d01a27abd3d9895e9de6096a4f8b8572a841f1",
+      "metadata_sha256": "9fd0bdcafae47863deaa13099685180cea1c097ea20c48dad6e00ed1f01cace7",
+      "blind_answers": [
+        "445",
+        "445"
+      ]
+    },
+    {
+      "id": -1133806,
+      "category": "Multiplication and division",
+      "indicator": "B4.1.2.3.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=34",
+      "expression": "4*126",
+      "round_places": null,
+      "answer": "504",
+      "question_sha256": "b873ab9124c750db42fa595aede1954452a0dcab3500c8de5995ea4b7a296fbf",
+      "metadata_sha256": "cc5c745b71cabaea4639294837334799f61a1218bcf4c21e133459ca7f0f661f",
+      "blind_answers": [
+        "504",
+        "504"
+      ]
+    },
+    {
+      "id": -1133807,
+      "category": "Multiplication and division",
+      "indicator": "B4.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=35",
+      "expression": "84/7",
+      "round_places": null,
+      "answer": "12",
+      "question_sha256": "8c690fba701840a77e9d88bbef33b971467d23f91575cb6bba61a7dc1d76d944",
+      "metadata_sha256": "4285464b26d80e8b8da7d93d6f63bc3b4f6ab0a10cbed3a0a32765fd493c7ecd",
+      "blind_answers": [
+        "12",
+        "12"
+      ]
+    },
+    {
+      "id": -1133808,
+      "category": "Multiplication and division",
+      "indicator": "B4.1.2.3.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=34",
+      "expression": "38*6",
+      "round_places": null,
+      "answer": "228",
+      "question_sha256": "04652740d9dcb590fe248f2031ea748868c00c762edc651ef90c904e4bf571bd",
+      "metadata_sha256": "ef529b425e6a564a6b702a5886dd55c7a689089364346be33e78bdf2c5dff16e",
+      "blind_answers": [
+        "228",
+        "228"
+      ]
+    },
+    {
+      "id": -1133809,
+      "category": "Multiplication and division",
+      "indicator": "B4.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=35",
+      "expression": "96/8",
+      "round_places": null,
+      "answer": "12",
+      "question_sha256": "464e05523ae616f40a3a7324d02a1008de3f274d48a894cfa2835219a04d12f6",
+      "metadata_sha256": "60c5db684e00c77d160ab8dd3b59f364ecd02bc0c1ac17ac1e70e29bab986ec1",
+      "blind_answers": [
+        "12",
+        "12"
+      ]
+    },
+    {
+      "id": -1133810,
+      "category": "Multiplication and division",
+      "indicator": "B4.1.2.3.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=34",
+      "expression": "205*3",
+      "round_places": null,
+      "answer": "615",
+      "question_sha256": "94e16b148d8399044145359cd03471e4ac263204ed5c0b3e802a0c31db41ea28",
+      "metadata_sha256": "5347f1733ec21e2e291013d346ad98bb2adcdb1971723fec445bc4da207005f4",
+      "blind_answers": [
+        "615",
+        "615"
+      ]
+    },
+    {
+      "id": -1133811,
+      "category": "Fractions",
+      "indicator": "B4.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=39",
+      "expression": "4/12",
+      "round_places": null,
+      "answer": "1/3",
+      "question_sha256": "405c1e5ef8aabe991f64a588b2f0f0e8a65a57d801c4ec151cb199c5cbabdff6",
+      "metadata_sha256": "c40998826f4c504382cc9b400d8531e8296ef899d19b3b99c24b6ce8a7c7bf59",
+      "blind_answers": [
+        "1/3",
+        "1/3"
+      ]
+    },
+    {
+      "id": -1133812,
+      "category": "Fractions",
+      "indicator": "B4.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=39",
+      "expression": "9/15",
+      "round_places": null,
+      "answer": "3/5",
+      "question_sha256": "64c2f0da6058af96664453e10fdae0f50374462a7d2c70bb3ba44d6a56b2f860",
+      "metadata_sha256": "5bc50ed1f487d566657c11d209e50310c7e920e19e5a0c1b2c9e1385222d586b",
+      "blind_answers": [
+        "3/5",
+        "3/5"
+      ]
+    },
+    {
+      "id": -1133813,
+      "category": "Fractions",
+      "indicator": "B4.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=39",
+      "expression": "6/16",
+      "round_places": null,
+      "answer": "3/8",
+      "question_sha256": "ae76af4d515d49129d1098e25fed8dfcc9226925a077310b5cd7fb3fdf4c138b",
+      "metadata_sha256": "461e20105ee52e37de0708c4ab405e60096a2191757b267243319ca5fa6a9118",
+      "blind_answers": [
+        "3/8",
+        "3/8"
+      ]
+    },
+    {
+      "id": -1133814,
+      "category": "Fractions",
+      "indicator": "B4.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=39",
+      "expression": "5/20",
+      "round_places": null,
+      "answer": "1/4",
+      "question_sha256": "18684bd0f66aae2136166f7e711c27167e69832c1412fbffc346ec5a9d7d011b",
+      "metadata_sha256": "cf1419b506c598e7f8f1fdba8187b110dbf5d1641eef8c490f3ca1e53564fab6",
+      "blind_answers": [
+        "1/4",
+        "1/4"
+      ]
+    },
+    {
+      "id": -1133815,
+      "category": "Fractions",
+      "indicator": "B4.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=39",
+      "expression": "12/18",
+      "round_places": null,
+      "answer": "2/3",
+      "question_sha256": "2bbfb53fbd76ceedf8b4b737b678945dea390bb1ee426f0a178667ca0b0e8b6e",
+      "metadata_sha256": "9cd8489a862410e3a952dcea9d99b4ad94bd5b6c008005aa7edc16bec085997a",
+      "blind_answers": [
+        "2/3",
+        "2/3"
+      ]
+    },
+    {
+      "id": -1133816,
+      "category": "Decimals",
+      "indicator": "B4.1.4.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=45",
+      "expression": "0.45+0.3",
+      "round_places": null,
+      "answer": "0.75",
+      "question_sha256": "f0f7827fe23c8e4776b8a96098b7f09a6eecf0e719af0b14af80533ae9672a80",
+      "metadata_sha256": "30663dfdcb0dc57bd824996d275f33c4f88b1c1bb39258300f69cb3fc61c9e63",
+      "blind_answers": [
+        "0.75",
+        "0.75"
+      ]
+    },
+    {
+      "id": -1133817,
+      "category": "Decimals",
+      "indicator": "B4.1.4.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=45",
+      "expression": "0.9-0.36",
+      "round_places": null,
+      "answer": "0.54",
+      "question_sha256": "a53f01277bea2064877295c2abe8eb1bfe52375532cf31d111983a85485ee4e6",
+      "metadata_sha256": "ae343b0788ef0b607279cc68f095df650d3b558d2708130c72c7457b10fdb662",
+      "blind_answers": [
+        "0.54",
+        "0.54"
+      ]
+    },
+    {
+      "id": -1133818,
+      "category": "Decimals",
+      "indicator": "B4.1.4.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=44",
+      "expression": "6.37",
+      "round_places": 1,
+      "answer": "6.4",
+      "question_sha256": "3e6a51f67735e762ab63700738fd4e041ec2d41ccfbce29817cb7cc1ca17a9ac",
+      "metadata_sha256": "0df7723821fd33af5cc041713214dac637b4d5877dbeadbf9b21bc7ceb5158af",
+      "blind_answers": [
+        "6.4",
+        "6.4"
+      ]
+    },
+    {
+      "id": -1133819,
+      "category": "Decimals",
+      "indicator": "B4.1.4.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=44",
+      "expression": "8.04",
+      "round_places": 1,
+      "answer": "8.0",
+      "question_sha256": "2076c7be4678a7bf761ea32fd1f4bf2707cdcddaca4a44943f5e6ad9c9721a9d",
+      "metadata_sha256": "6e39d436514538a69b832ebce9ebd05ed6d431b9a2bdf48a53692929dd7f236a",
+      "blind_answers": [
+        "8.0",
+        "8.0"
+      ]
+    },
+    {
+      "id": -1133820,
+      "category": "Decimals",
+      "indicator": "B4.1.4.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=45",
+      "expression": "0.28+0.32",
+      "round_places": null,
+      "answer": "0.60",
+      "question_sha256": "cf4f07e849f1976a307b40ca2bd682b5fd75d64ed3004220484373790603fe5a",
+      "metadata_sha256": "386fb483640ffc75e7fbe09d768ae3654596d6de4089ffec265dfb88b12c8a76",
+      "blind_answers": [
+        "0.60",
+        "0.60"
+      ]
+    },
+    {
+      "id": -1133821,
+      "category": "Money and shopping",
+      "indicator": "B4.1.4.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=45",
+      "expression": "1.25+0.6",
+      "round_places": null,
+      "answer": "1.85",
+      "question_sha256": "3f22790eb6535d7587ca97cc1b1c51192adfceae075af676fe829d4a6afcd890",
+      "metadata_sha256": "a78ffd8d6a611065091e74c2a26e314f434432e708a5804864584058afe294be",
+      "blind_answers": [
+        "1.85",
+        "1.85"
+      ]
+    },
+    {
+      "id": -1133822,
+      "category": "Money and shopping",
+      "indicator": "B4.1.4.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=45",
+      "expression": "5-2.75",
+      "round_places": null,
+      "answer": "2.25",
+      "question_sha256": "19d3b3bdb2b4f28a9c99b396be7f1c195e3c0c15b96685b71bebc4deaa31f13a",
+      "metadata_sha256": "f53e04c652f8604f2b0c126c6d186f9bd0ae3a1e3fcf6e5aa6c3420860cef0a4",
+      "blind_answers": [
+        "2.25",
+        "2.25"
+      ]
+    },
+    {
+      "id": -1133823,
+      "category": "Money and shopping",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "20-3*4",
+      "round_places": null,
+      "answer": "8.00",
+      "question_sha256": "75a070f629180e18dcd40a6c40ec32c07a057b69e0447121ceb523a3df76e37c",
+      "metadata_sha256": "bfe0e6f5c40b5c4018d637d524013bd9bd465241794847a9dd738cb9ea019c26",
+      "blind_answers": [
+        "8",
+        "8"
+      ]
+    },
+    {
+      "id": -1133824,
+      "category": "Money and shopping",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "4*50-85",
+      "round_places": null,
+      "answer": "115",
+      "question_sha256": "6d366c9b65ee8b647f8c92bfdbaa075e62f491b558c3720e3403c629a6b358ea",
+      "metadata_sha256": "8927d54ae3c4e62bdafb29dafcd494182a71e1a6de9ea2ca8ea3cce3e2b50512",
+      "blind_answers": [
+        "115",
+        "115"
+      ]
+    },
+    {
+      "id": -1133825,
+      "category": "Money and shopping",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "48-15-18",
+      "round_places": null,
+      "answer": "15.00",
+      "question_sha256": "a9407a258402b385745003da395253cb0f8a10bee2eda296135c1ff941d32681",
+      "metadata_sha256": "f1c5bde922a0166dd5e8c611ee9a9c6ecffaf8c13ad3969fd5c51805988126d2",
+      "blind_answers": [
+        "15",
+        "15"
+      ]
+    },
+    {
+      "id": -1133826,
+      "category": "Measurement",
+      "indicator": "B4.3.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=58",
+      "expression": "4*9",
+      "round_places": null,
+      "answer": "36",
+      "question_sha256": "8bf1396d2e593189db542f00e3655561a7b59ca03051d95396a202f201b19cbf",
+      "metadata_sha256": "0d78313b36aef52b93095daaae9c2817b339efe0ba4832ac04b10d6b271d161b",
+      "blind_answers": [
+        "36",
+        "36"
+      ]
+    },
+    {
+      "id": -1133827,
+      "category": "Measurement",
+      "indicator": "B4.3.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=58",
+      "expression": "2*(14+6)",
+      "round_places": null,
+      "answer": "40",
+      "question_sha256": "fe84cbc38ba3ec10ecdebea2e808d20e6678c2603b6fdf235acc0088477ff6db",
+      "metadata_sha256": "e2838dc8490e97b2fc709e7c67d004b9dc6412ab331dfca3bd7ee6b72607864c",
+      "blind_answers": [
+        "40",
+        "40"
+      ]
+    },
+    {
+      "id": -1133828,
+      "category": "Measurement",
+      "indicator": "B4.3.3.2.4",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=60",
+      "expression": "8*7",
+      "round_places": null,
+      "answer": "56",
+      "question_sha256": "dc2e52f238e7faa34993793eafdfe788a8a3504bceadd94038d3ec01fc6ce33a",
+      "metadata_sha256": "e3a1df345f386807b7bda8d8bcd98fb836bf63408daee922a8deb18a2c488276",
+      "blind_answers": [
+        "56",
+        "56"
+      ]
+    },
+    {
+      "id": -1133829,
+      "category": "Measurement",
+      "indicator": "B4.3.3.2.4",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=60",
+      "expression": "6*6",
+      "round_places": null,
+      "answer": "36",
+      "question_sha256": "3a93ae6a0c1285c85a064843dd967023e62439d8f490b490976423cf58e12bc0",
+      "metadata_sha256": "159591c5b715a7227add7dcd718474c70a16fb3b3797d59e1d95563b2b0f1886",
+      "blind_answers": [
+        "36",
+        "36"
+      ]
+    },
+    {
+      "id": -1133830,
+      "category": "Measurement",
+      "indicator": "B4.3.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=58",
+      "expression": "30/2-9",
+      "round_places": null,
+      "answer": "6",
+      "question_sha256": "c28109ec52f038572420ce05767485f20d9f606181bbb3f931c7ba8ce19779f3",
+      "metadata_sha256": "aced846bc50a4384e19fd7054ee56f5302961c151122298b8ba948729d070b03",
+      "blind_answers": [
+        "6",
+        "6"
+      ]
+    },
+    {
+      "id": -1133831,
+      "category": "Time and duration",
+      "indicator": "B4.3.3.3.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=62",
+      "expression": "60-45+10",
+      "round_places": null,
+      "answer": "25",
+      "question_sha256": "abe0b561b04b293962ff9778caf0da217f6fe9b5f4e85153a5ff60f0384916d9",
+      "metadata_sha256": "e2a3b34347177d27f05ac5f50a706d988e843a5e9b46cd63459688bf3090ac2b",
+      "blind_answers": [
+        "25",
+        "25"
+      ]
+    },
+    {
+      "id": -1133832,
+      "category": "Time and duration",
+      "indicator": "B4.3.3.3.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=62",
+      "expression": "47-12",
+      "round_places": null,
+      "answer": "35",
+      "question_sha256": "367b9cd756b862afc7260400ba987c0dca81c4d20c541aaeb6e9fa2d229836db",
+      "metadata_sha256": "eca9fb0e8319cc51433efe5f0ff706f048fad4b232de1f086d7e185c450a6781",
+      "blind_answers": [
+        "35",
+        "35"
+      ]
+    },
+    {
+      "id": -1133833,
+      "category": "Time and duration",
+      "indicator": "B4.3.3.3.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=62",
+      "expression": "60-35+25",
+      "round_places": null,
+      "answer": "50",
+      "question_sha256": "f0e3d04ac830c96034e2753c8bb390d43334b095c7b5a1190f76c8667226ad8b",
+      "metadata_sha256": "2ae6296ed3db7fc547358388b1792ab9feb49983252e53fae709dde83f915d2a",
+      "blind_answers": [
+        "50",
+        "50"
+      ]
+    },
+    {
+      "id": -1133834,
+      "category": "Time and duration",
+      "indicator": "B4.3.3.3.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=62",
+      "expression": "60+18",
+      "round_places": null,
+      "answer": "78",
+      "question_sha256": "969d32f96b9d1ae6f55ec42f5964fe6afaa1e543b53ed0c8fb600922c7b04f43",
+      "metadata_sha256": "fccb38e908efe00834a1874598b4eb53eb8cae7cb3b8975ace596f0d486744f1",
+      "blind_answers": [
+        "78",
+        "78"
+      ]
+    },
+    {
+      "id": -1133835,
+      "category": "Time and duration",
+      "indicator": "B4.3.3.3.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=62",
+      "expression": "60-50+30",
+      "round_places": null,
+      "answer": "40",
+      "question_sha256": "8bc4a4eb517a858544f24119b95ed91bdaa316d83b757fc8934fdd00ea80dd00",
+      "metadata_sha256": "d42fc79be614ded13343cfdbef8572f1f8080bb90feed6792c75dfe151abd2e7",
+      "blind_answers": [
+        "40",
+        "40"
+      ]
+    },
+    {
+      "id": -1133836,
+      "category": "Real-life word problems",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "7*8-13",
+      "round_places": null,
+      "answer": "43",
+      "question_sha256": "0b95038714c16436283954af1975219fe0bafc864a407fdd948f5ec65ed1fc72",
+      "metadata_sha256": "0d9acd893a5007c01c2a44c3604d46ff0878408cf800cde057db7bebfe2eef9a",
+      "blind_answers": [
+        "43",
+        "43"
+      ]
+    },
+    {
+      "id": -1133837,
+      "category": "Real-life word problems",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "(96-12)/6",
+      "round_places": null,
+      "answer": "14",
+      "question_sha256": "3ddc524c004f49feadc5c5d03006a7223d8b634ec079129d849796fb849b6fa8",
+      "metadata_sha256": "92891d50ecc4c1b6600f7b950a5a2cb7eb8b87cb30df9e1a564d1907bdd5a66d",
+      "blind_answers": [
+        "14",
+        "14"
+      ]
+    },
+    {
+      "id": -1133838,
+      "category": "Real-life word problems",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "5*9+8",
+      "round_places": null,
+      "answer": "53",
+      "question_sha256": "ffdbb0e7146fd678aa0f2fe12166316775de015b9307e8a5bd8230fa928db120",
+      "metadata_sha256": "e40a7e673f51257ae38d80813270d96ab1791c36512fe7ddf47abebf4fe8f58c",
+      "blind_answers": [
+        "53",
+        "53"
+      ]
+    },
+    {
+      "id": -1133839,
+      "category": "Real-life word problems",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "3*24-17+6",
+      "round_places": null,
+      "answer": "61",
+      "question_sha256": "6787ffea7bf41773513b5a680b011f4d1d5e017e29b263fb99996e7594026046",
+      "metadata_sha256": "8dca11abff83e28d6175db6de99d04ec2f00676bc69ac984993bb36e51927dd6",
+      "blind_answers": [
+        "61",
+        "61"
+      ]
+    },
+    {
+      "id": -1133840,
+      "category": "Real-life word problems",
+      "indicator": "B4.1.2.6.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=36",
+      "expression": "4*18/6",
+      "round_places": null,
+      "answer": "12",
+      "question_sha256": "e45fe81f5c4e728e246093ca2c3eb489e9ef96ac6b905017f80bd52db60c1f2a",
+      "metadata_sha256": "0bee5ed363a6ec80f8ad3c8a090a6090b93852eea549f655b5f53859596f2d67",
+      "blind_answers": [
+        "12",
+        "12"
+      ]
+    },
+    {
+      "id": -1133841,
+      "category": "Addition and subtraction",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "5000-1846-2379",
+      "round_places": null,
+      "answer": "775",
+      "question_sha256": "62c087b622f0500d638d93d38ffc8576bcd9223f5bdc06d89cb4c2304aa68d7d",
+      "metadata_sha256": "35ffe322773896bd422b59b93e1c86a2a2a99dac98563e2dc341a94ba23bba36",
+      "blind_answers": [
+        "775",
+        "775"
+      ]
+    },
+    {
+      "id": -1133842,
+      "category": "Addition and subtraction",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "4305-1728+945",
+      "round_places": null,
+      "answer": "3522",
+      "question_sha256": "da19c149207b3507cf4f12871ea685626281b1d9927b350f61806944b7fb056b",
+      "metadata_sha256": "3e7224401b6faaa04c23c86545d1c1af22df8445c6f185eb6a64b6fd30ff67a3",
+      "blind_answers": [
+        "3522",
+        "3522"
+      ]
+    },
+    {
+      "id": -1133843,
+      "category": "Addition and subtraction",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "6250-2186-3407",
+      "round_places": null,
+      "answer": "657",
+      "question_sha256": "5f3ca5d16682408027edfb809da8cef6a28d7155f174f835b3a80c9d45e183a8",
+      "metadata_sha256": "a2b0499931ad0884cdfc92dcd55c29fdae06234ce30b1e28dc2c975b01e99700",
+      "blind_answers": [
+        "657",
+        "657"
+      ]
+    },
+    {
+      "id": -1133844,
+      "category": "Addition and subtraction",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "3750-1485-1095",
+      "round_places": null,
+      "answer": "1170",
+      "question_sha256": "7405eeb4b4dc8d9b0c361852ac4f29c05dd9a07cceabcffc73b58c487d623102",
+      "metadata_sha256": "86cf7902bb193e58fe03866ea0ea23a0594c923876b142051e0df645ae892a5f",
+      "blind_answers": [
+        "1170",
+        "1170"
+      ]
+    },
+    {
+      "id": -1133845,
+      "category": "Addition and subtraction",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "2870-2635-180",
+      "round_places": null,
+      "answer": "55",
+      "question_sha256": "79ef68ed0d6cc3a1b607a55471f3b9ad5cd71ce6c452cd6f1c7587924b940e7b",
+      "metadata_sha256": "8b39e255eaebff3ae972628478ee05aea1eb0553f4199464f4e481129ec16c04",
+      "blind_answers": [
+        "55",
+        "55"
+      ]
+    },
+    {
+      "id": -1133846,
+      "category": "Multiplication and division",
+      "indicator": "B5.1.2.2.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=85",
+      "expression": "134*23",
+      "round_places": null,
+      "answer": "3082",
+      "question_sha256": "77e9cbda30602ca81b38b93abfd29e7b59b2122e7267628c587da95f44a75dde",
+      "metadata_sha256": "f12697c4632ee3b348f686132f2d4d0d53d09206bf393eb281e0513e665309c4",
+      "blind_answers": [
+        "3082",
+        "3082"
+      ]
+    },
+    {
+      "id": -1133847,
+      "category": "Multiplication and division",
+      "indicator": "B5.1.2.4.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "756/9",
+      "round_places": null,
+      "answer": "84",
+      "question_sha256": "95250a0d3dc1589895d805a06dbd0ef3e5b90b558866532202f2c58ffa40dfaf",
+      "metadata_sha256": "2620ee9d426590d55d7a958b8934e8bf73f7a0c4ac7a00558f67e9432c717126",
+      "blind_answers": [
+        "84",
+        "84"
+      ]
+    },
+    {
+      "id": -1133848,
+      "category": "Multiplication and division",
+      "indicator": "B5.1.2.2.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=85",
+      "expression": "36*48",
+      "round_places": null,
+      "answer": "1728",
+      "question_sha256": "3c7f869a2ab7942c7677d316de369c324f616f72aefbbb93c1b0c968997a2639",
+      "metadata_sha256": "56371dd7e46945f80c68534ca595831793f0e25fdc58488bb09cd82ef83423af",
+      "blind_answers": [
+        "1728",
+        "1728"
+      ]
+    },
+    {
+      "id": -1133849,
+      "category": "Multiplication and division",
+      "indicator": "B5.1.2.4.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "648/6",
+      "round_places": null,
+      "answer": "108",
+      "question_sha256": "01d501a841b7549629e5b554ed4da92f41672c5d88e1ccb8f9e6a2a04d9168b5",
+      "metadata_sha256": "f15dd5181be94809f940bb8622c989acf3a42a3f4ca79febd1e5a6b5b23b2fab",
+      "blind_answers": [
+        "108",
+        "108"
+      ]
+    },
+    {
+      "id": -1133850,
+      "category": "Multiplication and division",
+      "indicator": "B5.1.2.2.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=85",
+      "expression": "208*15",
+      "round_places": null,
+      "answer": "3120",
+      "question_sha256": "2015c49d1575a7924ce86a5b185bbaeda4266bcc80dea84ca8597e752f1dc9aa",
+      "metadata_sha256": "c6e2d5bb187bd1e30cf5c0fcd8fc9371c2f3676ca5cd43a4c8cc1f4983564f3c",
+      "blind_answers": [
+        "3120",
+        "3120"
+      ]
+    },
+    {
+      "id": -1133851,
+      "category": "Fractions",
+      "indicator": "B5.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=91",
+      "expression": "1/3+3/12",
+      "round_places": null,
+      "answer": "7/12",
+      "question_sha256": "55f09fb8b4bd21800b52263fe733b3c8b5b2bf4f6a5aee1aed7645fcee86915f",
+      "metadata_sha256": "8c6bc7167c7a7550d092c66d6f3d064fe8c7c03632abeb49a5d826115e5d0886",
+      "blind_answers": [
+        "7/12",
+        "7/12"
+      ]
+    },
+    {
+      "id": -1133852,
+      "category": "Fractions",
+      "indicator": "B5.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=91",
+      "expression": "5/6-1/3",
+      "round_places": null,
+      "answer": "1/2",
+      "question_sha256": "1bc9942c8cbaa58c446033fd80ab1c14efa905e769278caa86393337966f7b95",
+      "metadata_sha256": "080944cfb48fa2abb1bd10b1bde65348ed0e1f3d902471466c9883f0e99de32c",
+      "blind_answers": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "id": -1133853,
+      "category": "Fractions",
+      "indicator": "B5.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=91",
+      "expression": "3/8+1/4",
+      "round_places": null,
+      "answer": "5/8",
+      "question_sha256": "d8ab619548f55a28c83a8c74b50a7e30e618b39fdbff94ad004d6ddfdfe0cb2a",
+      "metadata_sha256": "472ca8e7e86d94cef84f3f8017e8f71d5108b7d3196826a2ce20a09c471efbcf",
+      "blind_answers": [
+        "5/8",
+        "5/8"
+      ]
+    },
+    {
+      "id": -1133854,
+      "category": "Fractions",
+      "indicator": "B5.1.3.1.6",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=92",
+      "expression": "42*2/7",
+      "round_places": null,
+      "answer": "12",
+      "question_sha256": "45f98ccad529a6c16c1b11dca55f8dd25afece04e29210db08b632ac96f096a4",
+      "metadata_sha256": "aeb2f5f358c5684950f472901a2e4b3b8b391c10b69f7ad930cf9d2ca7771558",
+      "blind_answers": [
+        "12",
+        "12"
+      ]
+    },
+    {
+      "id": -1133855,
+      "category": "Fractions",
+      "indicator": "B5.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=91",
+      "expression": "7/10-1/5",
+      "round_places": null,
+      "answer": "1/2",
+      "question_sha256": "21e5596aa277fb89b7e55f8996a2db1466cab63be860d9c75cb00e74112588a6",
+      "metadata_sha256": "9e96598bb9679a154c36dd0057e1cce8e6726e77508a2bb167ba6e241c37a1b5",
+      "blind_answers": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "id": -1133856,
+      "category": "Decimals",
+      "indicator": "B5.1.4.1.4",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=98",
+      "expression": "2.375+1.48",
+      "round_places": null,
+      "answer": "3.855",
+      "question_sha256": "de7d9ae1afee6a3a5710d7684e5c4a5a4df1a723bbcf80717681c4cbf125377d",
+      "metadata_sha256": "68f80268baafe9625466040823b7812c002d10fc59da4b34665432b3d303629c",
+      "blind_answers": [
+        "3.855",
+        "3.855"
+      ]
+    },
+    {
+      "id": -1133857,
+      "category": "Decimals",
+      "indicator": "B5.1.4.1.4",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=98",
+      "expression": "3.5-0.825",
+      "round_places": null,
+      "answer": "2.675",
+      "question_sha256": "8b651420b0d61569d3e0c8fbc0615b4e79a145b735d76a3a58817e8aefec59bf",
+      "metadata_sha256": "31830a82716bcddd5753879dfe9e721fb10d2348dcd56335b842f66c9df4fdd4",
+      "blind_answers": [
+        "2.675",
+        "2.675"
+      ]
+    },
+    {
+      "id": -1133858,
+      "category": "Decimals",
+      "indicator": "B5.1.4.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=97",
+      "expression": "9.786",
+      "round_places": 2,
+      "answer": "9.79",
+      "question_sha256": "35fbc1c5a0b47cb5131908865c7f11fb4eddf40668fea6c94c3d6b215176843c",
+      "metadata_sha256": "e55c381bc2af8e144ba5499fb1d3fbf70ce9a79fc6942410678466e78fcdb70f",
+      "blind_answers": [
+        "9.79",
+        "9.79"
+      ]
+    },
+    {
+      "id": -1133859,
+      "category": "Decimals",
+      "indicator": "B5.1.4.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=97",
+      "expression": "4.297",
+      "round_places": 2,
+      "answer": "4.30",
+      "question_sha256": "76101ef02863f489ca6bf9d666543f43152db2370d7d8928f78fe139a40f8e12",
+      "metadata_sha256": "69f15ea906094da741503ae820a0274276da4404c722f82d91e9dd295fd110c8",
+      "blind_answers": [
+        "4.30",
+        "4.30"
+      ]
+    },
+    {
+      "id": -1133860,
+      "category": "Decimals",
+      "indicator": "B5.1.4.1.5",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=98",
+      "expression": "6*0.125",
+      "round_places": null,
+      "answer": "0.75",
+      "question_sha256": "50cc1d7e5ba79851481d57ddde5b191a6d197644a85f8ddd17855e950b985ab5",
+      "metadata_sha256": "25bb568b120998ba2f54fe2105a2f83586f27e04e58b4d8ee13715a10904b88e",
+      "blind_answers": [
+        "0.75",
+        "0.75"
+      ]
+    },
+    {
+      "id": -1133861,
+      "category": "Money and shopping",
+      "indicator": "B5.1.4.1.5",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=98",
+      "expression": "8*2.35",
+      "round_places": null,
+      "answer": "18.80",
+      "question_sha256": "5ea302a6ed5b42d1bcae121223d1a20c05336b5030c7470c88175c768319cbdc",
+      "metadata_sha256": "74ec5755491ea4507c3dd2c96caa16d9ee5e048c2c46cbfb2eb74dbf697c1429",
+      "blind_answers": [
+        "18.80",
+        "18.8"
+      ]
+    },
+    {
+      "id": -1133862,
+      "category": "Money and shopping",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "20-3*4.5",
+      "round_places": null,
+      "answer": "6.50",
+      "question_sha256": "1d5659b507522b595e07ed2fb9f08bb6aa6f85b4f0d7bcadc4d2ecadb036bf5d",
+      "metadata_sha256": "30d41cf4a3ef673215c952caac05bd146360558dc1fa8d5536dbf589b14bd684",
+      "blind_answers": [
+        "6.50",
+        "6.5"
+      ]
+    },
+    {
+      "id": -1133863,
+      "category": "Money and shopping",
+      "indicator": "B5.1.5.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=99",
+      "expression": "64*25/100",
+      "round_places": null,
+      "answer": "16.00",
+      "question_sha256": "aee685a2147970bccd7287c4568586141c9b75bf84b08ca26971a80e38fd7191",
+      "metadata_sha256": "6a06c30e4a92d9bb9eb6daf70d643eedf0634f384b2934660b3308eeb7db15f1",
+      "blind_answers": [
+        "16",
+        "16"
+      ]
+    },
+    {
+      "id": -1133864,
+      "category": "Money and shopping",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "(75-15)/3",
+      "round_places": null,
+      "answer": "20.00",
+      "question_sha256": "b5320007faa3f4c57938c640c083d885d4098f74bf68cbed69b5588abab0bd5b",
+      "metadata_sha256": "dbcf6e7710033f95f9da495f5a97fe9a939095a99c36ed3ac2096416b0608b85",
+      "blind_answers": [
+        "20",
+        "20"
+      ]
+    },
+    {
+      "id": -1133865,
+      "category": "Money and shopping",
+      "indicator": "B5.1.4.1.4",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=98",
+      "expression": "13.75+6.05",
+      "round_places": null,
+      "answer": "19.80",
+      "question_sha256": "91363f3ef237f71ab936e7496d8a4c306e3b7fa5ceb1f3504f45551ee1d2b18a",
+      "metadata_sha256": "bffbac1fb61a57f99490ca837c667a09ad846221e109041aa388a112a60f69aa",
+      "blind_answers": [
+        "19.80",
+        "19.80"
+      ]
+    },
+    {
+      "id": -1133866,
+      "category": "Measurement",
+      "indicator": "B5.3.2.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=116",
+      "expression": "18+24+30",
+      "round_places": null,
+      "answer": "72",
+      "question_sha256": "e70a22396d16899f3d0589046731038e2216649365d4d5d69f932bac8fb37dca",
+      "metadata_sha256": "d3c84cd2e41348534433be429e3cd3394fa10fc16b2c6c6884ee61ae313582f2",
+      "blind_answers": [
+        "72",
+        "72"
+      ]
+    },
+    {
+      "id": -1133867,
+      "category": "Measurement",
+      "indicator": "B5.3.3.2.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=119",
+      "expression": "9*4*5",
+      "round_places": null,
+      "answer": "180",
+      "question_sha256": "48e7303a5fc67584e1135fc25e951d144da02f0cc6ab66a153141d8687c04c0e",
+      "metadata_sha256": "3b95aab3bfd6fe66dffe2a3e585f1880038df9acf38bd427d6e92b6505fd185e",
+      "blind_answers": [
+        "180",
+        "180"
+      ]
+    },
+    {
+      "id": -1133868,
+      "category": "Measurement",
+      "indicator": "B5.3.2.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=116",
+      "expression": "5*13",
+      "round_places": null,
+      "answer": "65",
+      "question_sha256": "3b8335c0cbf469db40020be81d268143627684f9fb1e2024c2ceff196bae865b",
+      "metadata_sha256": "c69612dda023340af4637ef32edd2315e0caba1dca126623b046effcf9a972f7",
+      "blind_answers": [
+        "65",
+        "65"
+      ]
+    },
+    {
+      "id": -1133869,
+      "category": "Measurement",
+      "indicator": "B5.3.3.2.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=119",
+      "expression": "6*7*8",
+      "round_places": null,
+      "answer": "336",
+      "question_sha256": "6f139a276ef44501979561e8a88a43ec1faf8530fed3001c90f3fe188e74d5f8",
+      "metadata_sha256": "7090d841318ff371bdea21fc46357ceb1d5f575080eb451246f8b0f50e43ede0",
+      "blind_answers": [
+        "336",
+        "336"
+      ]
+    },
+    {
+      "id": -1133870,
+      "category": "Measurement",
+      "indicator": "B5.3.2.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=116",
+      "expression": "2*(35+22)-4",
+      "round_places": null,
+      "answer": "110",
+      "question_sha256": "6b26100bb515ddab62cec94c07030fc22f62e0158ac5d0a93d442874b854235f",
+      "metadata_sha256": "1e45c87f311267ee06c55164418f9dd9ea794348b2009f405a604b7577bc7e0d",
+      "blind_answers": [
+        "110",
+        "110"
+      ]
+    },
+    {
+      "id": -1133871,
+      "category": "Time and duration",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "4*35+25",
+      "round_places": null,
+      "answer": "165",
+      "question_sha256": "a8a1a4a33daa74f1864f1e3c0bbd5e2a21c17c48365208e6f0db21966f67c975",
+      "metadata_sha256": "1d719092075067c0f717aa34a946f5afb66163b3aa89867eb08b49925725349c",
+      "blind_answers": [
+        "165",
+        "165"
+      ]
+    },
+    {
+      "id": -1133872,
+      "category": "Time and duration",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "2*60-15-20",
+      "round_places": null,
+      "answer": "85",
+      "question_sha256": "3890b42fcd863593e3150d4c3d15d8329b6807c2cc726a11c84c5f6d86a23338",
+      "metadata_sha256": "5cdac6240c804257fc9b8063b65880dfc162c56b39d0fc46ab20b438190c6f13",
+      "blind_answers": [
+        "85",
+        "85"
+      ]
+    },
+    {
+      "id": -1133873,
+      "category": "Time and duration",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "48*3+52",
+      "round_places": null,
+      "answer": "196",
+      "question_sha256": "0f92b3f14a45f66fefec9da3c6965d88e009136871f7b8499716ae5586cd8c8e",
+      "metadata_sha256": "9709f926b4b20e6a5a166f1f89ded0930cf4f237d4c219b9bb1bfb5edffe4885",
+      "blind_answers": [
+        "196",
+        "196"
+      ]
+    },
+    {
+      "id": -1133874,
+      "category": "Time and duration",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "60+45-38",
+      "round_places": null,
+      "answer": "67",
+      "question_sha256": "654a3ead854f6b09f22b471ed8253fec54b65995c8748fc4e18e3025805e94e4",
+      "metadata_sha256": "6d08ae32d27c01195049f900961cc3c0f4ea0853d92b4cad16b802954b352d4b",
+      "blind_answers": [
+        "67",
+        "67"
+      ]
+    },
+    {
+      "id": -1133875,
+      "category": "Time and duration",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "(90-10)/4",
+      "round_places": null,
+      "answer": "20",
+      "question_sha256": "96d51d8c34af35d856ffbcaed64f090a1e631a0727ab97fce3a5d8b0785df8ff",
+      "metadata_sha256": "936fa5c9c3433698f4d10ae9a87e8b998c4e22aaf4573fb62998d6aeaaba47f4",
+      "blind_answers": [
+        "20",
+        "20"
+      ]
+    },
+    {
+      "id": -1133876,
+      "category": "Real-life word problems",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "7*48-189",
+      "round_places": null,
+      "answer": "147",
+      "question_sha256": "7815d71b0f396aa30acf81503fa608616c46a65c6225fa68834af87e6423ddc7",
+      "metadata_sha256": "4310142636d7f950aa7a4b3001a03f75daafb45e88dfae4ab398bb1b3babb3db",
+      "blind_answers": [
+        "147",
+        "147"
+      ]
+    },
+    {
+      "id": -1133877,
+      "category": "Real-life word problems",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "432/36-2",
+      "round_places": null,
+      "answer": "10",
+      "question_sha256": "2f50dceb7a8f53f8a1438a2bfb3a8f9cd44c5e776405c1416f01c3f920d913fe",
+      "metadata_sha256": "e773315d13a4ac70ffeac7095b2f36c171ed124197342e4445bacae32d31b822",
+      "blind_answers": [
+        "10",
+        "10"
+      ]
+    },
+    {
+      "id": -1133878,
+      "category": "Real-life word problems",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "6*45/9",
+      "round_places": null,
+      "answer": "30",
+      "question_sha256": "4546a7e5d64a6dfb37013cf9c3e644d25afbf0b828c6e7f9dabc755900e67229",
+      "metadata_sha256": "49e2faa64443cddc5ee6f83336d3641cbd0a301b0b34dd4a501609df5975f425",
+      "blind_answers": [
+        "30",
+        "30"
+      ]
+    },
+    {
+      "id": -1133879,
+      "category": "Real-life word problems",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "(315-27)/8",
+      "round_places": null,
+      "answer": "36",
+      "question_sha256": "4cc9b2367311c6824b7b408b0ec755be4e26791bfbfdc1dff6e009be301c6db9",
+      "metadata_sha256": "b4bb0719b612d630c3a0b63df01c90467f7d6fdad3c896eb03f096dc7947a5a7",
+      "blind_answers": [
+        "36",
+        "36"
+      ]
+    },
+    {
+      "id": -1133880,
+      "category": "Real-life word problems",
+      "indicator": "B5.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=88",
+      "expression": "16*12+85",
+      "round_places": null,
+      "answer": "277",
+      "question_sha256": "e2565bd4a7aea9dc906b10ed65d08ef6ef0e060282981519cee6ffbecc5d6099",
+      "metadata_sha256": "a5f790ed65515226fa60747d62212fbcc53728113fe63be2b1af35ca6175cfab",
+      "blind_answers": [
+        "277",
+        "277"
+      ]
+    },
+    {
+      "id": -1133881,
+      "category": "Addition and subtraction",
+      "indicator": "B6.1.2.6.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=147",
+      "expression": "-17+42",
+      "round_places": null,
+      "answer": "25",
+      "question_sha256": "4faabfc5f2390ae97f17c4e2351c81b04a04bbfa5ce27dad618353de474d5e76",
+      "metadata_sha256": "67430ada171e805db5131826e3b1ed32817ac8fa808907d60ff6d42ea91f5886",
+      "blind_answers": [
+        "25",
+        "25"
+      ]
+    },
+    {
+      "id": -1133882,
+      "category": "Addition and subtraction",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "25000-8475-9680",
+      "round_places": null,
+      "answer": "6845",
+      "question_sha256": "b9613d03bc4e68692535f72b1564dc395e1a83a8721d28ba8b90ed42dc13ffed",
+      "metadata_sha256": "5ae8168fb0f9b99c118721415e8d794ad966f35d802e5097fbec2991c666e6ee",
+      "blind_answers": [
+        "6845",
+        "6845"
+      ]
+    },
+    {
+      "id": -1133883,
+      "category": "Addition and subtraction",
+      "indicator": "B6.1.2.6.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=147",
+      "expression": "68-29",
+      "round_places": null,
+      "answer": "39",
+      "question_sha256": "dc011a7655b041cd88dd132b73c4b9da194093ffdd370ef2d11c94d56869b59d",
+      "metadata_sha256": "f2d009c4eee1eebf5afb73dad847b09bfaa93f8e9dd631b5710bd13f670e5f7a",
+      "blind_answers": [
+        "39",
+        "39"
+      ]
+    },
+    {
+      "id": -1133884,
+      "category": "Addition and subtraction",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "12000-4875-5965",
+      "round_places": null,
+      "answer": "1160",
+      "question_sha256": "b895b5957a193c5cacd37b4f28679af906318528da04ea525c3f8fe0b7867ed1",
+      "metadata_sha256": "d6d912b6fa0f599e981ab772865a8b343a7c844d7d167454ebc30289c1b8510c",
+      "blind_answers": [
+        "1160",
+        "1160"
+      ]
+    },
+    {
+      "id": -1133885,
+      "category": "Addition and subtraction",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "18640-1896+2457",
+      "round_places": null,
+      "answer": "19201",
+      "question_sha256": "3a96dad415a6078e2a9778c0613e50a1e7400e35217b1e1b16d2076016e16763",
+      "metadata_sha256": "e924d404bff6bcb6e4bd781f6755437a1fe56d20fa2a59b8a6cad5b51a234bf6",
+      "blind_answers": [
+        "19201",
+        "19201"
+      ]
+    },
+    {
+      "id": -1133886,
+      "category": "Multiplication and division",
+      "indicator": "B6.1.2.2.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=143",
+      "expression": "124*215",
+      "round_places": null,
+      "answer": "26660",
+      "question_sha256": "02673e5a3ce8072973b8fed06b154ba7a142efdd04e0b534716920f6638c95b0",
+      "metadata_sha256": "9edf1c1ab0be0b1718465ccfdb63115df938cca3cfd6e7e1a1ba4c92a97c7541",
+      "blind_answers": [
+        "26660",
+        "26660"
+      ]
+    },
+    {
+      "id": -1133887,
+      "category": "Multiplication and division",
+      "indicator": "B6.1.2.4.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "936/8",
+      "round_places": null,
+      "answer": "117",
+      "question_sha256": "655dd1e8073466c846770b0b873cdf05b0a5f8a792136a923e98b6a2cea44b92",
+      "metadata_sha256": "274052f5a825312d814fbbe4276d753b41f65788438b12746e2e393ed9eecb7c",
+      "blind_answers": [
+        "117",
+        "117"
+      ]
+    },
+    {
+      "id": -1133888,
+      "category": "Multiplication and division",
+      "indicator": "B6.1.2.2.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=143",
+      "expression": "306*125",
+      "round_places": null,
+      "answer": "38250",
+      "question_sha256": "430950bcd1732462cb08faa3c6ad571717173c7bc3333ccf5c8b287ecc798ec2",
+      "metadata_sha256": "81f637817f268362307af8e6b143f31bb7e04456cb0ce2dd80eacedbe0068c0d",
+      "blind_answers": [
+        "38250",
+        "38250"
+      ]
+    },
+    {
+      "id": -1133889,
+      "category": "Multiplication and division",
+      "indicator": "B6.1.2.4.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "882/7",
+      "round_places": null,
+      "answer": "126",
+      "question_sha256": "0730cc6d660ed1e81f2c6d29fb8d720149ae92677faf24ecdf57df696b6bb671",
+      "metadata_sha256": "64a1ce6e76d7003562b70e67a9889609747fb383e1fc104ddc693f24cb8a5d0b",
+      "blind_answers": [
+        "126",
+        "126"
+      ]
+    },
+    {
+      "id": -1133890,
+      "category": "Multiplication and division",
+      "indicator": "B6.1.2.2.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=143",
+      "expression": "96*245",
+      "round_places": null,
+      "answer": "23520",
+      "question_sha256": "a9d9206f8ca2ab3be069b67c35ec4b7828bdf89cfeedcda10c422159171bf192",
+      "metadata_sha256": "f66957d11cc884b125ae13bf8d8217ac4a3354abca29dff30238d3e0067b626d",
+      "blind_answers": [
+        "23520",
+        "23520"
+      ]
+    },
+    {
+      "id": -1133891,
+      "category": "Fractions",
+      "indicator": "B6.1.3.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=150",
+      "expression": "3/8+5/12",
+      "round_places": null,
+      "answer": "19/24",
+      "question_sha256": "9cb054c288e802b7b97b00a7ff917b01c1b40b189c93e111ba1cb5f38d1d56ce",
+      "metadata_sha256": "dbab791289ee00b34e3ac4f8277536374e2b2b4087b9a3f6e093c44c6f9e3a94",
+      "blind_answers": [
+        "19/24",
+        "19/24"
+      ]
+    },
+    {
+      "id": -1133892,
+      "category": "Fractions",
+      "indicator": "B6.1.3.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=150",
+      "expression": "7/8-1/6",
+      "round_places": null,
+      "answer": "17/24",
+      "question_sha256": "a68bef0e5a0361102d62396a62755abfd28247489612e5802f08c60e3353a784",
+      "metadata_sha256": "7b0ca24182f61c8a30e3a24e083a0472f88e007f7bce71732e27306262e85562",
+      "blind_answers": [
+        "17/24",
+        "17/24"
+      ]
+    },
+    {
+      "id": -1133893,
+      "category": "Fractions",
+      "indicator": "B6.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=151",
+      "expression": "3/5*2/3",
+      "round_places": null,
+      "answer": "2/5",
+      "question_sha256": "17fb2ee11f1ed87dfa2d45b4b7ddb17e4624f8e548cc62f8a495cd5cce75cdb7",
+      "metadata_sha256": "dabb9e85ace80c3394d062aa0ce03813c772fddbd054534a51d2ad2712c3022e",
+      "blind_answers": [
+        "2/5",
+        "2/5"
+      ]
+    },
+    {
+      "id": -1133894,
+      "category": "Fractions",
+      "indicator": "B6.1.3.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=150",
+      "expression": "2+1/4-1-2/3",
+      "round_places": null,
+      "answer": "7/12",
+      "question_sha256": "17b0df81966e402ce3dd0cf0b4b39294630830db0060604fda6ef4d4c57c22c5",
+      "metadata_sha256": "a3feb42d7da5422c5ae65152bf5084cd86ed6d21a8d8e7bbf826119f466dbb76",
+      "blind_answers": [
+        "7/12",
+        "7/12"
+      ]
+    },
+    {
+      "id": -1133895,
+      "category": "Fractions",
+      "indicator": "B6.1.3.1.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=151",
+      "expression": "72*3/4*2/3",
+      "round_places": null,
+      "answer": "36",
+      "question_sha256": "1941f0bfb15f21e81de33ec89343616a0097938934d1c8762ee9bbe7f7a71e0c",
+      "metadata_sha256": "6222a1a8a20b8ce5116f0f32e34df4e2e102a23ee7e6c333775246e756c4f84d",
+      "blind_answers": [
+        "36",
+        "36"
+      ]
+    },
+    {
+      "id": -1133896,
+      "category": "Decimals",
+      "indicator": "B6.1.3.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=149",
+      "expression": "7/10",
+      "round_places": null,
+      "answer": "0.70",
+      "question_sha256": "777f3979606540af211f599ef9ed11b20348f1af9d6abf9f7f00b538317bd70a",
+      "metadata_sha256": "cc886b03d09b34cf3ba81f132073838af93c1bcb36f2fe5bf7953a7b501ccf87",
+      "blind_answers": [
+        "0.70",
+        "0.70"
+      ]
+    },
+    {
+      "id": -1133897,
+      "category": "Decimals",
+      "indicator": "B6.1.3.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=149",
+      "expression": "5/8",
+      "round_places": null,
+      "answer": "0.625",
+      "question_sha256": "84b9e6237e6c7f27ebeb8498114c1e35e39f85b3bda082b0b8dc1d771e1b0bd3",
+      "metadata_sha256": "d82b1ecd79a575e6efc6da7bb19dad1c20512f278368a6a919852f6f52c68ec2",
+      "blind_answers": [
+        "5/8",
+        "5/8"
+      ]
+    },
+    {
+      "id": -1133898,
+      "category": "Decimals",
+      "indicator": "B6.1.3.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=149",
+      "expression": "73/100",
+      "round_places": null,
+      "answer": "0.73",
+      "question_sha256": "177364ace94a759b1b09988b8635815cdff7ae247ce6f0f0f839e4e10d5e3a52",
+      "metadata_sha256": "9a1f5840bbcdfcc36acd70fc37f8725411be07925c1eda5e85d921249c4800d3",
+      "blind_answers": [
+        "0.73",
+        "0.73"
+      ]
+    },
+    {
+      "id": -1133899,
+      "category": "Decimals",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "1.5/4*10",
+      "round_places": null,
+      "answer": "3.75",
+      "question_sha256": "d445cf7f3307befcddad7a7f2c84a3701dab25ddb4186cd5b68b26bea559fa50",
+      "metadata_sha256": "4088bf0389c6ee8186543798fe7fbf8d4cd2ad888f7a390df8dec052a7731f60",
+      "blind_answers": [
+        "3.75",
+        "3.75"
+      ]
+    },
+    {
+      "id": -1133900,
+      "category": "Decimals",
+      "indicator": "B6.1.3.1.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=149",
+      "expression": "4/5",
+      "round_places": null,
+      "answer": "0.8",
+      "question_sha256": "2e5e9367c56a79a976903142c859dedae1f6a04d277fb8040250baff438e7aee",
+      "metadata_sha256": "c01fb2eb8c1fb2aa1c05585b3a35ba2446d9ab59ce9995bd600a4a169bd6be55",
+      "blind_answers": [
+        "0.8",
+        "0.8"
+      ]
+    },
+    {
+      "id": -1133901,
+      "category": "Money and shopping",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "37.5/5*8",
+      "round_places": null,
+      "answer": "60.00",
+      "question_sha256": "9c1166feaad2a75bd046eed3f2ddc7b7d74cbf79dc058c206beb626fb8fe299c",
+      "metadata_sha256": "8540e6783da448771facdf5065309a704d959e697ef7b60a88387bd62bb91c13",
+      "blind_answers": [
+        "60",
+        "60"
+      ]
+    },
+    {
+      "id": -1133902,
+      "category": "Money and shopping",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "18*6-43-12",
+      "round_places": null,
+      "answer": "53.00",
+      "question_sha256": "e61fe7301dc5695fe1e53aa342d88e213d91240c22a0d144d94a8b6034f3469f",
+      "metadata_sha256": "93bc71485a3059b67ed3a853e1362c62d73e12b010f750f5d560176ce632612d",
+      "blind_answers": [
+        "53",
+        "53"
+      ]
+    },
+    {
+      "id": -1133903,
+      "category": "Money and shopping",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "84/6*11",
+      "round_places": null,
+      "answer": "154.00",
+      "question_sha256": "97177b3b37d24ab9086616567d2f5f9019df707aa849c1092fe37c408b5f4e50",
+      "metadata_sha256": "5eab745e11aa31e6c86d4e3000aa7df7a2aa3a5ac8443215e4479e79a34ca13e",
+      "blind_answers": [
+        "154",
+        "154"
+      ]
+    },
+    {
+      "id": -1133904,
+      "category": "Money and shopping",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "42/3*2.5",
+      "round_places": null,
+      "answer": "35.00",
+      "question_sha256": "f3065adf19ceaba3e4248604c25c67a508d09da6b829338c2af242383f0e5dea",
+      "metadata_sha256": "d440049ad1151b6c75b265eb44be76f3018d6a5a1eec7df520d877c0051e1e6a",
+      "blind_answers": [
+        "35",
+        "35"
+      ]
+    },
+    {
+      "id": -1133905,
+      "category": "Money and shopping",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "25*32-275-186",
+      "round_places": null,
+      "answer": "339.00",
+      "question_sha256": "92f13e99542d46fe507c0502db0e4119c16a80bc1e005cff87bae927cecba7b1",
+      "metadata_sha256": "64fa63368660a34c74c16d24d1feb6eff75d4572dda2219f0ecf84bffe61741e",
+      "blind_answers": [
+        "339",
+        "339"
+      ]
+    },
+    {
+      "id": -1133906,
+      "category": "Measurement",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "35/5*2",
+      "round_places": null,
+      "answer": "14",
+      "question_sha256": "efc42b838ef154fdd903b5e959413435e96cc42afbcb901051a5e481c9543c18",
+      "metadata_sha256": "21b184a985515c1cb23e583002bef95d0a296fac2fb428bc72c189a87cb91351",
+      "blind_answers": [
+        "14",
+        "14"
+      ]
+    },
+    {
+      "id": -1133907,
+      "category": "Measurement",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "7.5/3*14",
+      "round_places": null,
+      "answer": "35",
+      "question_sha256": "82cfa57018c5acac35c1034e898df0a1e14e24c85cb888f9620eee7e99e1a99b",
+      "metadata_sha256": "88a110b765f5ad806b9ba84b1c68b954a6c0c49ce5ce7c8022199e942d2b388e",
+      "blind_answers": [
+        "35",
+        "35"
+      ]
+    },
+    {
+      "id": -1133908,
+      "category": "Measurement",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "450/6*16",
+      "round_places": null,
+      "answer": "1200",
+      "question_sha256": "89bfd22bd9a5d6627d11d7e079b8996f65b9a76e3e317f657eb7484db4e25068",
+      "metadata_sha256": "aabf2b3b66949a95cf8ad8629b643e7dbbbef2a4cb0fe8152049dc20082ee2e6",
+      "blind_answers": [
+        "1200",
+        "1200"
+      ]
+    },
+    {
+      "id": -1133909,
+      "category": "Measurement",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "36/8*13",
+      "round_places": null,
+      "answer": "58.5",
+      "question_sha256": "da8956f39ad817c506ee7171da8c79613d580a7c4b52895a55bc3ae70578ac3b",
+      "metadata_sha256": "03c94f951af9455329a2d599a257ff0634bbcec43e01dfb230feb924ed99ee78",
+      "blind_answers": [
+        "58.5",
+        "58.5"
+      ]
+    },
+    {
+      "id": -1133910,
+      "category": "Measurement",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "54/6*25",
+      "round_places": null,
+      "answer": "225",
+      "question_sha256": "1f92f5fc85a64ca91300c1590a197860edc13be436cc886032ded72c0c4553ce",
+      "metadata_sha256": "ac77d5fe5a8fbe96cb9dea2c86815c73c7b2c95da2412180cfb178c4a8b95bd2",
+      "blind_answers": [
+        "225",
+        "225"
+      ]
+    },
+    {
+      "id": -1133911,
+      "category": "Time and duration",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "450/(120/8)",
+      "round_places": null,
+      "answer": "30",
+      "question_sha256": "3d35016fc5c9ad838686e8253b034cd435154a2637d86a5892c23dc4646039f7",
+      "metadata_sha256": "98aa6e546578f729761c8e721cad6ebd2af4c8ecacb828fcbf402838e2e6079f",
+      "blind_answers": [
+        "30",
+        "30"
+      ]
+    },
+    {
+      "id": -1133912,
+      "category": "Time and duration",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "3*60+20-2*15",
+      "round_places": null,
+      "answer": "170",
+      "question_sha256": "5ca4d61a4940616201d572fb2d0b7d01d7650a5f2a2d29d7d86807a0bd4c898a",
+      "metadata_sha256": "f9a9e9cd732c8c9ea853656651e34684705dd54ff447ce34c28e3f2a5d7e70dc",
+      "blind_answers": [
+        "170",
+        "170"
+      ]
+    },
+    {
+      "id": -1133913,
+      "category": "Time and duration",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "90/(36/3)",
+      "round_places": null,
+      "answer": "7.5",
+      "question_sha256": "f9ba644a8f65bfe5fadf539f9ff081beb7f74ef2107a0f47bd81175aa6f6654f",
+      "metadata_sha256": "68e2061b804d75da6d89eb63dff9c3403a9e42949737c59a370069509eefedce",
+      "blind_answers": [
+        "7.5",
+        "7.5"
+      ]
+    },
+    {
+      "id": -1133914,
+      "category": "Time and duration",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "(3*60+30-30)/6",
+      "round_places": null,
+      "answer": "30",
+      "question_sha256": "02ba7797397ca712a263fcf09a07fa84aea75c530c9364bf1f99f0c4980b6671",
+      "metadata_sha256": "669cdac01c8a7caaa87892a12aeef88d5093eb8b77119fdc9ffd3f260f79e080",
+      "blind_answers": [
+        "30",
+        "30"
+      ]
+    },
+    {
+      "id": -1133915,
+      "category": "Time and duration",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "140/4*9",
+      "round_places": null,
+      "answer": "315",
+      "question_sha256": "55c2f19d303cfee2b15347aa64579ef10b6b52eb954832f6b362d3e048f99b67",
+      "metadata_sha256": "c394087b8811e939f30fd5f30bd9d1a7e378aa61317d4ca275ca72b0cc33e203",
+      "blind_answers": [
+        "315",
+        "315"
+      ]
+    },
+    {
+      "id": -1133916,
+      "category": "Real-life word problems",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "(24*36-72)/18",
+      "round_places": null,
+      "answer": "44",
+      "question_sha256": "3794056767067fb8700338a434a9b833dca5a5debd6121e94c301aae169f06cb",
+      "metadata_sha256": "6823408604756a5c1b0fbe540f947089f4e1d03dd59f62eabc074ac02da5bb77",
+      "blind_answers": [
+        "44",
+        "44"
+      ]
+    },
+    {
+      "id": -1133917,
+      "category": "Real-life word problems",
+      "indicator": "B6.1.4.1.2",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=153",
+      "expression": "96/(3+5)*5",
+      "round_places": null,
+      "answer": "60",
+      "question_sha256": "cede184d47e3c49222516c4afa10a4fb324d556d12be1e8c35f0eb12ef678804",
+      "metadata_sha256": "8f8959632a06bbb57844225b71f137d3d950f9f7ffe2847be9b09a9b75876ea6",
+      "blind_answers": [
+        "60",
+        "60"
+      ]
+    },
+    {
+      "id": -1133918,
+      "category": "Real-life word problems",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "(15*28-36)/12",
+      "round_places": null,
+      "answer": "32",
+      "question_sha256": "0b652be496e654d716a942c0e04499489fa0b4edc5d59be12f1ec267f56f7671",
+      "metadata_sha256": "6024dce0f2bc0f789f683faf1b3598228bf018c7e541b1aea94289e995a2f63b",
+      "blind_answers": [
+        "32",
+        "32"
+      ]
+    },
+    {
+      "id": -1133919,
+      "category": "Real-life word problems",
+      "indicator": "B6.1.4.2.3",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155",
+      "expression": "84/7*19",
+      "round_places": null,
+      "answer": "228",
+      "question_sha256": "5262bca5dec16b0948c03d146fbcf6afa6f337d8939cbc186a82dec0cbdd3d55",
+      "metadata_sha256": "564eb84571685ef1cb846e6890b93ec8548cdab17a544ecb2419fe08ea911f54",
+      "blind_answers": [
+        "228",
+        "228"
+      ]
+    },
+    {
+      "id": -1133920,
+      "category": "Real-life word problems",
+      "indicator": "B6.1.2.5.1",
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=145",
+      "expression": "25*32-80-585",
+      "round_places": null,
+      "answer": "135",
+      "question_sha256": "f251432eb1db2f3ce11b9027052b20c74b044ac6b46afe10ce547d30bce5593c",
+      "metadata_sha256": "21f983f6c432e8692de60f89ee130906916c81023bea675efef8adadd190979c",
+      "blind_answers": [
+        "135",
+        "135"
+      ]
+    }
+  ],
+  "review": "Two independent AI reviewers solved all 120 items without keys, hints or solutions and checked their units, clarity and cited pages in the NaCCA mathematics curriculum. Both rechecked the seven revisions. This is editorial review, without teacher or NaCCA endorsement. Numeric responses practise the calculation component of modelling indicators.",
+  "changes": [
+    "Required a simplified fraction for the ribbon question.",
+    "Aligned BS5 proper fractions to equivalent denominators and revised the book question to use thirds and twelfths.",
+    "Aligned the seedling fraction and bead ratio to the more specific indicators."
+  ],
+  "duplicate_screen": "No exact normalised stem matches against 8,482 distinct texts from the baseline bank, curriculum output, review records and scripts."
+}

@@ -1,3 +1,5 @@
+import { PracticeCalculation, Solution } from './CalculationAnswer.jsx'
+import { isCalculation } from '../calculations.js'
 import ReadingPanel from './ReadingPanel.jsx'
 import { diagramAlt } from '../diagramAlt.js'
 import { useEffect, useRef, useState } from 'react'
@@ -66,6 +68,8 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
           {isInteractive(q) ? (
             <InteractiveAnswer question={q} choice={choice} disabled={answered}
               correct={item.correct_indices} onAnswer={setChoice} />
+          ) : isCalculation(q) ? (
+            <PracticeCalculation question={q} disabled={answered} onChoice={setChoice} />
           ) : <div className="learn-choices">
             {q.question_type === 'fill_blank' ? (
               <BlankAnswer numeric={q.subject === 'Mathematics'} disabled={answered}
@@ -78,7 +82,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
               </button>
             ))}
           </div>}
-          {reviewed && !answered && <>
+          {reviewed && !answered && !isCalculation(q) && <>
             <div aria-live="polite">
               {hints.slice(0, step).map((hint, index) => <p className="learn-clue" key={hint}><b>Hint {index + 1}</b> {hint}</p>)}
             </div>
@@ -91,11 +95,11 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
           {answered && <>
             <div role="status" className="learn-clue">
               <strong>{practiceCorrect(q, choice, item) ? 'You got it!' : isPair(q) ? 'Review the missed matches above.' : 'Correct answer · ' + answerText(q, item)}</strong>
-              {item.explanation && <p>{item.explanation}</p>}
+              <Solution question={q} explanation={item.explanation} />
               {study.mistake && item.selected_index >= 0 && <p>In your quiz you chose <b>{answerText(q, item, 'selected')}</b>.</p>}
               {reviewed && <p>{tutorReflection(q)}</p>}
             </div>
-            <button className="btn primary" onClick={() => practise(q)}>Practise this topic in Free Play</button>
+            <button className="btn primary" onClick={() => practise(q)}>{isCalculation(q) ? 'Practise calculations in Free Play' : 'Practise this topic in Free Play'}</button>
           </>}
         </>
       )}

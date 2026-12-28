@@ -1,3 +1,5 @@
+import { PracticeCalculation, Solution } from './CalculationAnswer.jsx'
+import { isCalculation } from '../calculations.js'
 import ReadingPanel from './ReadingPanel.jsx'
 import { diagramAlt } from '../diagramAlt.js'
 import { useState } from 'react'
@@ -14,7 +16,7 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
     <div className="practice-feedback">
       <div role="status">
         {!reveal.is_correct && !isPair(question) && <strong>Answer · {answerText(question, reveal)}</strong>}
-        {reveal.explanation && <p>{reveal.explanation}</p>}
+        <Solution question={question} explanation={reveal.explanation} />
       </div>
       {recall && (
         <details className="recall">
@@ -27,6 +29,9 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
           {isInteractive(recall.question) ? (
             <InteractiveAnswer question={recall.question} choice={choice} disabled={choice !== null}
               correct={recall.correct_indices} onAnswer={indices => { setChoice(indices); onRecall() }} />
+          ) : isCalculation(recall.question) ? (
+            <PracticeCalculation question={recall.question} disabled={choice !== null}
+              onChoice={index => { setChoice(index); onRecall() }} />
           ) : recall.question.question_type === 'fill_blank' ? (
             <BlankAnswer numeric={recall.question.subject === 'Mathematics'} disabled={choice !== null}
               onAnswer={text => { setChoice(practiceIndex(text, recall.question.options)); onRecall() }} />
@@ -42,7 +47,7 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
               <strong>{practiceCorrect(recall.question, choice, recall)
                 ? 'You remembered it!'
                 : isPair(recall.question) ? 'Review the missed matches above.' : 'Answer · ' + answerText(recall.question, recall)}</strong>
-              {recall.explanation && <p>{recall.explanation}</p>}
+              <Solution question={recall.question} explanation={recall.explanation} />
             </div>
           )}
         </details>

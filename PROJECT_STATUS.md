@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-28 | Upgrade 5
+
+The branch adds 120 reviewed calculations on top of `225cacc`. The combined catalogue has 3,614 questions across 76 class and subject pairs. See the [review evidence](docs/05-testing/UPGRADE_5_REVIEW.json) and [local verification](docs/05-testing/TEST_RESULTS.md). Production installation and deployment are separate steps.
+
 ## 2026-12-27 | Reading Discovery for BS4–BS6
 
 The second English reading extension brings the branch to 60 passages and 180 questions. Each class now has 20 passages with three questions each. The complete branch catalogue holds 3,331 questions. Both 45-question additions have been rehearsed locally and await release.

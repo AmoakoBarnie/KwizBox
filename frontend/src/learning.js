@@ -1,3 +1,4 @@
+import { calculationParams, isCalculation, supportsCalculations } from './calculations.js'
 import { isReading, readingParams, supportsReading } from './reading.js'
 
 // A server UTC date anchors every decision, including on devices in other zones.
@@ -9,6 +10,7 @@ export const percentage = (correct, total) => total ? Math.round(100 * correct /
 export function practiceUrl(classLevel, row) {
   const { subject, topic } = row
   const cfg = { class_level: classLevel, subject }
+  if (isCalculation(row) && supportsCalculations(cfg)) return '/quiz?' + calculationParams(cfg)
   if (isReading(row) && supportsReading(cfg)) return '/quiz?' + readingParams(cfg)
   return '/quiz?' + new URLSearchParams({ class_level: classLevel, subject, topic, practice: 'short' })
 }

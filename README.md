@@ -34,7 +34,7 @@ A new SQLite file starts with an empty schema. The demo uses only reviewed quest
 
 ## Reviewed questions
 
-The [catalogue](backend-rust/src/reviewed_questions.json) contains **3,231 unique questions** across **18 subjects**, **9 class levels** and **73 class–subject combinations**. Each combination has at least 12 rows before runtime filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
+The [catalogue](backend-rust/src/reviewed_questions.json) contains **3,614 unique questions** across **18 subjects**, **9 class levels** and **76 class–subject combinations**. Each combination has at least 12 rows before runtime filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
 
 The [Free Play pilot](docs/APP_DOCUMENTATION.md#fill-in-the-blanks-and-picture-identification) adds 60 reviewed questions across BS4–BS6. [Local setup](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-60-question-batch) and [review evidence](docs/05-testing/UPGRADE_1_REVIEW.json) are available.
 
@@ -43,6 +43,8 @@ The [Free Play pilot](docs/APP_DOCUMENTATION.md#fill-in-the-blanks-and-picture-i
 [Matching and diagram labelling](docs/APP_DOCUMENTATION.md#matching-and-diagram-labelling) adds 60 matching questions and 30 diagram tasks using 18 original SVGs. Each BS4–BS6 class gets ten items per subject across Mathematics, English and Science. See the [review evidence](docs/05-testing/UPGRADE_3_REVIEW.json) and [local exercise](docs/06-deployment/ENVIRONMENT_SETUP.md#try-matching-and-diagrams).
 
 [Reading comprehension](docs/APP_DOCUMENTATION.md#reading-comprehension) gives each BS4–BS6 English class 20 passages and each JHS 1–3 English class eight passages. Each passage has three questions. See the [JHS curriculum and answer review](docs/05-testing/JHS_READING_72.json) or [try the JHS batch locally](docs/05-testing/JHS_READING_72.md#trying-this-batch).
+
+[Mathematical calculations](docs/APP_DOCUMENTATION.md#mathematical-calculations) adds 40 untimed Mathematics questions per BS4–BS6 class. Each includes two hints and a worked solution. See the [120 review records](docs/05-testing/UPGRADE_5_REVIEW.json) and [local demo](docs/06-deployment/ENVIRONMENT_SETUP.md#try-mathematical-calculations).
 
 The catalogue measures reviewed content in this checkout. A learner can see fewer questions because the database must contain matching active rows. Topic filters, difficulty and Daily eligibility can narrow the selection further. See [how to reproduce the counts](docs/02-architecture/DATABASE_SCHEMA.md#reviewed-content).
 

@@ -1,0 +1,1082 @@
+[
+  {
+    "id": -1133801,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Which delivery increased the stock?",
+      "Add the delivery before taking away the books given out."
+    ]
+  },
+  {
+    "id": -1133802,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Count both sales periods.",
+      "Subtract child tickets from all tickets."
+    ]
+  },
+  {
+    "id": -1133803,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Find how many she already has.",
+      "Take the total she owns away from her target."
+    ]
+  },
+  {
+    "id": -1133804,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Both sales reduce the stock.",
+      "Subtract Friday’s sale, then Saturday’s."
+    ]
+  },
+  {
+    "id": -1133805,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "A loss moves the score down.",
+      "Subtract the loss and add the gain."
+    ]
+  },
+  {
+    "id": -1133806,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Use equal groups.",
+      "Split 126 into 100, 20 and 6."
+    ]
+  },
+  {
+    "id": -1133807,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Divide the bibs into equal groups.",
+      "Split 84 into 70 and 14."
+    ]
+  },
+  {
+    "id": -1133808,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Each costume uses the same amount.",
+      "Multiply 30 and 8 separately by 6."
+    ]
+  },
+  {
+    "id": -1133809,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Find the number of groups.",
+      "How many groups fit into 80 and then into the rest?"
+    ]
+  },
+  {
+    "id": -1133810,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Repeat the daily amount three times.",
+      "Multiply 200 and 5 by 3."
+    ]
+  },
+  {
+    "id": -1133811,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "Put the green count above the total.",
+      "Divide both numbers by their greatest common factor."
+    ]
+  },
+  {
+    "id": -1133812,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "Start with orange trees over all trees.",
+      "Look for a common factor of 9 and 15."
+    ]
+  },
+  {
+    "id": -1133813,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "Count the red squares as the numerator.",
+      "Both numbers are even. Divide by their greatest common factor."
+    ]
+  },
+  {
+    "id": -1133814,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "Count the sections that are blue.",
+      "Put that count over the number of equal sections."
+    ]
+  },
+  {
+    "id": -1133815,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "Use the number served as the numerator.",
+      "Find the largest number that divides both 12 and 18."
+    ]
+  },
+  {
+    "id": -1133816,
+    "unit": "m",
+    "format": "number",
+    "hints": [
+      "Express both lengths in hundredths.",
+      "Write 0.3 as 0.30 before adding."
+    ]
+  },
+  {
+    "id": -1133817,
+    "unit": "m",
+    "format": "number",
+    "hints": [
+      "The parts add up to the whole.",
+      "Write 0.9 as 0.90 and subtract the known part."
+    ]
+  },
+  {
+    "id": -1133818,
+    "unit": "",
+    "format": "decimal_1",
+    "hints": [
+      "Locate the tenths digit.",
+      "If the hundredths digit is 5 or more, increase the tenths digit by one."
+    ]
+  },
+  {
+    "id": -1133819,
+    "unit": "",
+    "format": "decimal_1",
+    "hints": [
+      "The zero after the point holds the tenths place.",
+      "Look at the next digit to decide whether to round up."
+    ]
+  },
+  {
+    "id": -1133820,
+    "unit": "",
+    "format": "decimal_2",
+    "hints": [
+      "Imagine a grid of 100 cells.",
+      "Add the two counts of shaded cells and keep both decimal places."
+    ]
+  },
+  {
+    "id": -1133821,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Think of pesewas as hundredths of a cedi.",
+      "Add 125 pesewas and 60 pesewas."
+    ]
+  },
+  {
+    "id": -1133822,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Change is the amount left after paying.",
+      "Write GH₵5 as GH₵5.00 and line up the points."
+    ]
+  },
+  {
+    "id": -1133823,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Work out the cost of all the pens.",
+      "Subtract the total cost from the payment."
+    ]
+  },
+  {
+    "id": -1133824,
+    "unit": "pesewas",
+    "format": "number",
+    "hints": [
+      "Stay in pesewas throughout.",
+      "Multiply the coin value by the number of coins before subtracting."
+    ]
+  },
+  {
+    "id": -1133825,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Combine the two weeks of savings.",
+      "Subtract her savings from the price."
+    ]
+  },
+  {
+    "id": -1133826,
+    "unit": "cm",
+    "format": "number",
+    "hints": [
+      "Perimeter is the distance around the edge.",
+      "All four sides have equal length."
+    ]
+  },
+  {
+    "id": -1133827,
+    "unit": "m",
+    "format": "number",
+    "hints": [
+      "Count two long sides and two short sides.",
+      "Add one length and one width, then double."
+    ]
+  },
+  {
+    "id": -1133828,
+    "unit": "cm²",
+    "format": "number",
+    "hints": [
+      "Imagine covering the card with unit squares.",
+      "Multiply the number of squares in a row by the number of rows."
+    ]
+  },
+  {
+    "id": -1133829,
+    "unit": "m²",
+    "format": "number",
+    "hints": [
+      "Area measures the space inside.",
+      "Use the same measurement for length and width."
+    ]
+  },
+  {
+    "id": -1133830,
+    "unit": "cm",
+    "format": "number",
+    "hints": [
+      "Half the perimeter is one length plus one width.",
+      "Halve 30 and subtract the length."
+    ]
+  },
+  {
+    "id": -1133831,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Count up to the next whole hour.",
+      "Add the minutes before and after 8 am."
+    ]
+  },
+  {
+    "id": -1133832,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Both times are within one hour.",
+      "Subtract the starting minute from the ending minute."
+    ]
+  },
+  {
+    "id": -1133833,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Split the time at 4 pm.",
+      "Find the minutes to 4 pm and add the minutes after it."
+    ]
+  },
+  {
+    "id": -1133834,
+    "unit": "seconds",
+    "format": "number",
+    "hints": [
+      "One minute has 60 seconds.",
+      "Combine the full minute with the extra seconds."
+    ]
+  },
+  {
+    "id": -1133835,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "The lesson crosses noon.",
+      "Count the minutes up to noon, then add the rest."
+    ]
+  },
+  {
+    "id": -1133836,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "First count the crayons in all the boxes.",
+      "Multiply the box count by the number in each, then subtract the gift."
+    ]
+  },
+  {
+    "id": -1133837,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Do not share the eggs set aside.",
+      "Find the remaining eggs before dividing by the number of shops."
+    ]
+  },
+  {
+    "id": -1133838,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Count the chairs in rows first.",
+      "Add the extra chairs to the product."
+    ]
+  },
+  {
+    "id": -1133839,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Start with all three shelves.",
+      "Take away the loans and add the returns."
+    ]
+  },
+  {
+    "id": -1133840,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Find the combined collection.",
+      "Divide the total by the number per bag."
+    ]
+  },
+  {
+    "id": -1133841,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Find the combined reading total.",
+      "Subtract both months’ pages from the goal."
+    ]
+  },
+  {
+    "id": -1133842,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Track what leaves and what arrives.",
+      "Subtract the shipment, then add the delivery."
+    ]
+  },
+  {
+    "id": -1133843,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Combine the two known groups.",
+      "Take that total away from the crowd size."
+    ]
+  },
+  {
+    "id": -1133844,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Both days use the same stock.",
+      "Add the two amounts given out before subtracting."
+    ]
+  },
+  {
+    "id": -1133845,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Update blue’s score first.",
+      "Find the difference between red and the new blue score."
+    ]
+  },
+  {
+    "id": -1133846,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Break the number of sheets into tens and ones.",
+      "Multiply 134 by 20 and by 3, then add."
+    ]
+  },
+  {
+    "id": -1133847,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Look for a large multiple of 9.",
+      "Split 756 into 720 and 36."
+    ]
+  },
+  {
+    "id": -1133848,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Think of 48 as just under 50.",
+      "Multiply by 50, then remove two seats per row."
+    ]
+  },
+  {
+    "id": -1133849,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Use place value to split the dividend.",
+      "Divide 600 and 48 by 6 separately."
+    ]
+  },
+  {
+    "id": -1133850,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Use ten baskets and five baskets.",
+      "Five baskets hold half as much as ten."
+    ]
+  },
+  {
+    "id": -1133851,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "The parts must be the same size to add them.",
+      "Rewrite both fractions in twelfths."
+    ]
+  },
+  {
+    "id": -1133852,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "The amount poured out is measured against a full bottle.",
+      "Turn thirds into sixths before subtracting."
+    ]
+  },
+  {
+    "id": -1133853,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Both amounts refer to the same roll.",
+      "Write the quarter in eighths."
+    ]
+  },
+  {
+    "id": -1133854,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Find one equal part first.",
+      "Share 42 into seven groups and count two groups."
+    ]
+  },
+  {
+    "id": -1133855,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "Express both quantities in tenths.",
+      "Subtract the numerator for one fifth, then simplify."
+    ]
+  },
+  {
+    "id": -1133856,
+    "unit": "kg",
+    "format": "number",
+    "hints": [
+      "Line up the decimal points.",
+      "Write the second mass as 1.480 kg."
+    ]
+  },
+  {
+    "id": -1133857,
+    "unit": "L",
+    "format": "number",
+    "hints": [
+      "Use thousandths of a litre.",
+      "Subtract 825 from 3,500, then convert back."
+    ]
+  },
+  {
+    "id": -1133858,
+    "unit": "",
+    "format": "decimal_2",
+    "hints": [
+      "Keep the hundredths digit in view.",
+      "The third decimal digit tells you whether to increase it."
+    ]
+  },
+  {
+    "id": -1133859,
+    "unit": "",
+    "format": "decimal_2",
+    "hints": [
+      "Check whether the hundredths digit needs to increase.",
+      "Adding one hundredth to nine hundredths carries into tenths."
+    ]
+  },
+  {
+    "id": -1133860,
+    "unit": "m",
+    "format": "number",
+    "hints": [
+      "Use equal groups of thousandths.",
+      "Multiply 125 by 6 before restoring three decimal places."
+    ]
+  },
+  {
+    "id": -1133861,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Work in pesewas first.",
+      "Multiply 235 by the number of mangoes."
+    ]
+  },
+  {
+    "id": -1133862,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Find the cost of the books together.",
+      "Subtract that cost from the amount paid."
+    ]
+  },
+  {
+    "id": -1133863,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Find the reduction, not the final price.",
+      "A quarter is the same as 25%."
+    ]
+  },
+  {
+    "id": -1133864,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Find the money left for sharing.",
+      "Include Akua when counting the people."
+    ]
+  },
+  {
+    "id": -1133865,
+    "unit": "GH₵",
+    "format": "decimal_2",
+    "hints": [
+      "Align cedis and pesewas.",
+      "Add the pesewas and the whole cedis separately."
+    ]
+  },
+  {
+    "id": -1133866,
+    "unit": "m",
+    "format": "number",
+    "hints": [
+      "Walk once around all three sides.",
+      "Add the two shorter sides, then the longest."
+    ]
+  },
+  {
+    "id": -1133867,
+    "unit": "cm³",
+    "format": "number",
+    "hints": [
+      "Count the cubes in the bottom layer.",
+      "Multiply that count by the number of layers."
+    ]
+  },
+  {
+    "id": -1133868,
+    "unit": "cm",
+    "format": "number",
+    "hints": [
+      "Recall how many sides a pentagon has.",
+      "All five sides have equal length."
+    ]
+  },
+  {
+    "id": -1133869,
+    "unit": "cm³",
+    "format": "number",
+    "hints": [
+      "Count the cubes in one layer.",
+      "Multiply the cubes per layer by six."
+    ]
+  },
+  {
+    "id": -1133870,
+    "unit": "m",
+    "format": "number",
+    "hints": [
+      "First include all four sides.",
+      "Remove the gate width from the full perimeter."
+    ]
+  },
+  {
+    "id": -1133871,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Count the regular sessions first.",
+      "Add the extra practice only once."
+    ]
+  },
+  {
+    "id": -1133872,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Convert the hours to minutes.",
+      "Take away both the break and the talk."
+    ]
+  },
+  {
+    "id": -1133873,
+    "unit": "seconds",
+    "format": "number",
+    "hints": [
+      "Group the laps of equal length in time.",
+      "Add the final lap separately."
+    ]
+  },
+  {
+    "id": -1133874,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Write the whole running time in minutes.",
+      "Subtract the viewing time from the total."
+    ]
+  },
+  {
+    "id": -1133875,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Remove the opening music first.",
+      "Divide only the remaining time among the groups."
+    ]
+  },
+  {
+    "id": -1133876,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Combine all seven deliveries.",
+      "Subtract the total sold only once."
+    ]
+  },
+  {
+    "id": -1133877,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Work out how many full buses hold the whole school.",
+      "Subtract the buses that have already gone."
+    ]
+  },
+  {
+    "id": -1133878,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Find how many bars are in all six cartons.",
+      "Divide the total by the bundle size."
+    ]
+  },
+  {
+    "id": -1133879,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Only some tomatoes go into crates.",
+      "Subtract those set aside before sharing."
+    ]
+  },
+  {
+    "id": -1133880,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Convert packs to individual books.",
+      "Add the single books to the packed ones."
+    ]
+  },
+  {
+    "id": -1133881,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Moving right means adding.",
+      "Reach zero first, then use the remaining moves."
+    ]
+  },
+  {
+    "id": -1133882,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Both deliveries leave the depot.",
+      "Combine the deliveries before subtracting."
+    ]
+  },
+  {
+    "id": -1133883,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Adding a negative change reduces a score.",
+      "Subtract 30, then correct for the extra point."
+    ]
+  },
+  {
+    "id": -1133884,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Find the total received.",
+      "Subtract the delivered amount from the required amount."
+    ]
+  },
+  {
+    "id": -1133885,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "The removal decreases the stock.",
+      "Subtract the damaged books, then add the new books."
+    ]
+  },
+  {
+    "id": -1133886,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Break 215 into hundreds, tens and ones.",
+      "Multiply 124 by 200, 10 and 5."
+    ]
+  },
+  {
+    "id": -1133887,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Find a multiple of 8 near 936.",
+      "Split 936 into 800 and 136."
+    ]
+  },
+  {
+    "id": -1133888,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Use the zero in the tens place to simplify the work.",
+      "Multiply 125 by 300 and by 6."
+    ]
+  },
+  {
+    "id": -1133889,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Use groups of seven.",
+      "Split 882 into 700, 140 and 42."
+    ]
+  },
+  {
+    "id": -1133890,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Think of 96 as close to 100.",
+      "Multiply by 100 and remove the seats in four rows."
+    ]
+  },
+  {
+    "id": -1133891,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "Find a denominator shared by eighths and twelfths.",
+      "Use twenty-fourths for both parts."
+    ]
+  },
+  {
+    "id": -1133892,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "Subtract fractions of the same tank.",
+      "Convert both amounts to twenty-fourths."
+    ]
+  },
+  {
+    "id": -1133893,
+    "unit": "",
+    "format": "simplest_fraction",
+    "hints": [
+      "You need part of a part.",
+      "Multiply the fractions and simplify."
+    ]
+  },
+  {
+    "id": -1133894,
+    "unit": "m",
+    "format": "simplest_fraction",
+    "hints": [
+      "Express the mixed numbers as improper fractions.",
+      "Use twelfths so both lengths have matching units."
+    ]
+  },
+  {
+    "id": -1133895,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "First find the attendance.",
+      "Find two thirds of the attendance, not of the whole club."
+    ]
+  },
+  {
+    "id": -1133896,
+    "unit": "",
+    "format": "decimal_2",
+    "hints": [
+      "Compare both values as hundredths.",
+      "Write each as a fraction over 100."
+    ]
+  },
+  {
+    "id": -1133897,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Convert the fraction to a decimal.",
+      "Divide 5 by 8 and compare thousandths."
+    ]
+  },
+  {
+    "id": -1133898,
+    "unit": "",
+    "format": "decimal_2",
+    "hints": [
+      "Put all three values in the same form.",
+      "Use hundredths to compare them."
+    ]
+  },
+  {
+    "id": -1133899,
+    "unit": "L",
+    "format": "number",
+    "hints": [
+      "Find how much goes into one cup.",
+      "Divide the total by four, then scale up to ten cups."
+    ]
+  },
+  {
+    "id": -1133900,
+    "unit": "",
+    "format": "decimal_1",
+    "hints": [
+      "Express each amount in hundredths.",
+      "Compare the numerators when all denominators are 100."
+    ]
+  },
+  {
+    "id": -1133901,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Find the cost of one notebook.",
+      "Divide by five, then multiply by eight."
+    ]
+  },
+  {
+    "id": -1133902,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Profit is sales income less all costs.",
+      "Multiply for income and add the two costs."
+    ]
+  },
+  {
+    "id": -1133903,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Work out a single repair fee.",
+      "Scale the unit fee up to eleven repairs."
+    ]
+  },
+  {
+    "id": -1133904,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "First price one kilogram.",
+      "Use the cost of two kilograms plus half a kilogram."
+    ]
+  },
+  {
+    "id": -1133905,
+    "unit": "GH₵",
+    "format": "number",
+    "hints": [
+      "Find the whole collection first.",
+      "Subtract the combined expenses."
+    ]
+  },
+  {
+    "id": -1133906,
+    "unit": "cm",
+    "format": "number",
+    "hints": [
+      "Find how many 5 km sections are needed.",
+      "Each section corresponds to 2 cm on the map."
+    ]
+  },
+  {
+    "id": -1133907,
+    "unit": "m",
+    "format": "number",
+    "hints": [
+      "Find the thread length per band.",
+      "Multiply the length for one band by fourteen."
+    ]
+  },
+  {
+    "id": -1133908,
+    "unit": "mL",
+    "format": "number",
+    "hints": [
+      "Work out the milk per serving.",
+      "Scale the unit amount to sixteen servings."
+    ]
+  },
+  {
+    "id": -1133909,
+    "unit": "kg",
+    "format": "number",
+    "hints": [
+      "Use the same mass for each bag.",
+      "Divide the known mass by eight before multiplying."
+    ]
+  },
+  {
+    "id": -1133910,
+    "unit": "L",
+    "format": "number",
+    "hints": [
+      "Calculate litres per minute.",
+      "Multiply that rate by the new duration."
+    ]
+  },
+  {
+    "id": -1133911,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Find how many bags it seals each minute.",
+      "Divide the target by the number sealed per minute."
+    ]
+  },
+  {
+    "id": -1133912,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Convert the whole trip to minutes.",
+      "Remove the length of both stops."
+    ]
+  },
+  {
+    "id": -1133913,
+    "unit": "hours",
+    "format": "number",
+    "hints": [
+      "Start with the distance covered each hour.",
+      "Divide the longer distance by that hourly distance."
+    ]
+  },
+  {
+    "id": -1133914,
+    "unit": "minutes",
+    "format": "number",
+    "hints": [
+      "Find the elapsed time before subtracting breaks.",
+      "Divide only playing time among the games."
+    ]
+  },
+  {
+    "id": -1133915,
+    "unit": "seconds",
+    "format": "number",
+    "hints": [
+      "Find how long one bucket takes.",
+      "Use nine equal filling times."
+    ]
+  },
+  {
+    "id": -1133916,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Calculate the total number of pencils purchased.",
+      "Remove the reserve before sharing."
+    ]
+  },
+  {
+    "id": -1133917,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Count the total number of ratio parts.",
+      "Divide the total by all the parts and use the five gold parts."
+    ]
+  },
+  {
+    "id": -1133918,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Count all trees before the storm.",
+      "Subtract the damaged trees before dividing."
+    ]
+  },
+  {
+    "id": -1133919,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Calculate the number in one row.",
+      "Multiply that amount by the new row count."
+    ]
+  },
+  {
+    "id": -1133920,
+    "unit": "",
+    "format": "number",
+    "hints": [
+      "Find the seating capacity first.",
+      "Remove both reserved seats and seats already sold."
+    ]
+  }
+]

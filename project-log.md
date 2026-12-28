@@ -477,3 +477,7 @@ Prepared 45 new questions across 15 English texts for the new reading mode. Veri
 ## 2026-12-27 | Reading Discovery for BS4–BS6
 
 Pushed the first reading extension as 6f80017, then prepared a further 45 questions with 15 new texts. Verified both batches together in disposable databases. The two additions await review and release.
+
+## 2026-12-28 | Mathematical calculations
+
+Requested Upgrade 5 through GitHub publication. Added 40 calculation questions per BS4–BS6 class. Two independent AI reviewers solved all 120 without keys and rechecked seven revisions. Combined with the newer English, French and SHS batches before testing. No production writes.

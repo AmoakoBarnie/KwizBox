@@ -18,6 +18,8 @@ Upgrade 3 adds four-pair matching, numbered diagram labelling and their review c
 
 Upgrade 4 covers online BS4–BS6 English reading practice. The 30 original passages and 90 single-answer questions include curriculum references, independent answer checks, readability review and supporting text. Each passage stays available in feedback and revision.
 
+Upgrade 5 adds optional online calculation practice for BS4–BS6 Mathematics. It includes 120 original problems, fixed units, exact numeric grading, progressive hints, a private working space, step-by-step feedback and unscored review. Daily, duels and offline downloads keep their existing pools.
+
 ## In scope for the remaining release path (M3-M4)
 
 M1, the SQLite-to-Postgres migration, was rejected on 2026-11-11 and is not

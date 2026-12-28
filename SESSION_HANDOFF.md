@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-28 | Mathematical calculations
+
+Branch `feat/upgrade-5-calculations` targets GitHub publication. The local installation rehearsal used batch `2026-12-28-calculations-120`. See [the API](docs/02-architecture/API_DOCUMENTATION.md#mathematical-calculations), [ADR 018](docs/07-project-history/decisions/ADR-018-mathematical-calculations.md) and [review records](docs/05-testing/UPGRADE_5_REVIEW.json). Before a future rollout verify the latest main and production inventory, rehearse restoration and install the named batch with a backup. Check all 120 active rows, hints, solutions and equivalent answers through the deployed service. No new setting or migration is required.
+
 ## 2026-12-27 | Reading Discovery for BS4–BS6
 
 The branch adds two batches to 0a0110c. Review [Reading Extension](docs/05-testing/READING_EXTENSION_45.json) and [Reading Discovery](docs/05-testing/READING_DISCOVERY_45.json) together. A release requires a rebuild, a checked database backup and installation of both `2026-12-27-reading-extension-45` and `2026-12-27-reading-discovery-45` if absent. Verify complete packs for all three classes after installation. No production installation was performed here.

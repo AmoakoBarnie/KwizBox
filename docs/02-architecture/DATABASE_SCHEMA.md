@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With all four reading batches this yields 3,403 unique rows, 18 subjects, nine classes and 73 pools, all with at least 12 rows. Keep these three inventories separate.
+With the calculation batch this yields 3,614 unique rows, 18 subjects, nine classes and 76 pools, all with at least 12 rows. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -52,6 +52,12 @@ Batch `2026-12-27-reading-extension-45` adds IDs −1133201 through −1133245 f
 Batch `2026-12-27-reading-90` adds 90 reviewed English rows of type `reading` (IDs −1132741 through −1132830). [The passage catalogue](../../backend-rust/src/reviewed_passages.json) binds each title and text to three ordered IDs and their evidence excerpts. It is compiled into Rust. There is no new table or migration.
 
 The existing installer inserts the questions. Disabling one member removes that group from new reading packs and the notebook. Attempt snapshots retain the original text and evidence. Signed-in reading submissions refresh the existing seen time for each reading item so the next selection can prioritise less recent texts.
+
+## Mathematical calculations
+
+The reviewed installer adds batch `2026-12-28-calculations-120` with IDs −1133801 through −1133920. Each stored question uses four different numeric values and the existing answer index. The frontend offers free entry. [Calculation metadata](../../backend-rust/src/reviewed_calculations.json) supplies the fixed unit, format and two hints by ID. The server freezes this metadata with the options and explanation. Each line in the explanation is one step.
+
+A submitted value maps to a matching option or −1. Only the reviewed index earns credit. The original typed answer is discarded before the submission record is stored. Working notes and strokes stay on the device. No new tables or migrations are needed. Use activation controls to withdraw a linked question. Changes to the question or its metadata require a fresh review.
 
 ## Sources and conventions
 
