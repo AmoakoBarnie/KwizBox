@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-28 | Upgrade 6 listening practice
+
+The branch adds 60 original English recordings and 120 reviewed items to `202b0a9`, including the 18 JHS diagrams merged in #108. The source catalogue has 3,752 questions in 76 class and subject pairs. See [review evidence](docs/05-testing/UPGRADE_6_REVIEW.json) and [tests](docs/05-testing/TEST_RESULTS.md). The batch has only been installed on disposable databases.
+
 ## 2026-12-28 | JHS diagram practice
 
 The proposed batch adds 18 diagrams to b6540111. Each of the nine JHS class and subject combinations would have three interactive diagrams. The candidate catalogue contains 3,632 questions. Local checks passed. The owner approved publication and deployment. Verify production installation separately.

@@ -163,6 +163,24 @@ pub async fn fallback(State(state): State<AppState>, request: Request) -> Respon
     };
 
     if let Some(file_path) = contained_file(&root, &relative) {
+        // Keep media requests inside the same canonical path boundary as
+        // other assets. Byte ranges allow a replay to seek without a full
+        // download. Only public recordings get a reusable HTTP cache entry.
+        if trimmed.starts_with("listening/") && trimmed.ends_with(".mp3") {
+            let Ok(mut response) = tower_http::services::ServeFile::new(file_path)
+                .try_call(request)
+                .await
+            else {
+                return not_found_json();
+            };
+            if response.status().is_success() {
+                response.headers_mut().insert(
+                    header::CACHE_CONTROL,
+                    header::HeaderValue::from_static("public, max-age=86400"),
+                );
+            }
+            return response.into_response();
+        }
         let Ok(body) = std::fs::read(&file_path) else {
             return not_found_json();
         };

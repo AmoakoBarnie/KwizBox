@@ -1,3 +1,5 @@
+import ListeningPlayer from '../components/ListeningPlayer.jsx'
+import { isDictation, isListening, listeningParams, supportsListening } from '../listening.js'
 import { calculationParams, isCalculation, supportsCalculations } from '../calculations.js'
 import { Solution } from '../components/CalculationAnswer.jsx'
 import { Icon } from '../components/Icon.jsx'
@@ -99,6 +101,7 @@ function renderReviewItem({ f, n }) {
         </span>
         {f.points != null && <span className="rq-points">+{f.points} pts</span>}
       </p>
+      {isListening(f) && <ListeningPlayer audio={f.audio} reveal />}
       {f.passage && <ReadingPanel passage={f.passage} evidence={f.evidence} />}
       <p className="rq-q">{f.question}</p>
       {isPair(f) ? (
@@ -106,7 +109,7 @@ function renderReviewItem({ f, n }) {
       ) : <>
         <p className="rq-a">
           Your answer:{' '}
-          <b>{isInteractive(f) || isCalculation(f) || f.question_type === 'fill_blank'
+          <b>{isInteractive(f) || isCalculation(f) || isDictation(f) || f.question_type === 'fill_blank'
             ? answerText(f, f, 'selected')
             : f.selected_index >= 0
             ? `${String.fromCharCode(65 + f.selected_index)}. ${f.options[f.selected_index]}`
@@ -116,7 +119,7 @@ function renderReviewItem({ f, n }) {
         {!f.is_correct && (
           <p className="rq-correct">
             Correct answer:{' '}
-            <b>{!isInteractive(f) && !isCalculation(f) && f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{answerText(f, f)}</b>
+            <b>{!isInteractive(f) && !isCalculation(f) && !isDictation(f) && f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{answerText(f, f)}</b>
           </p>
         )}
       </>}
@@ -333,9 +336,11 @@ function renderSummary({
   const perfectRunGoal = cfg?.perfect_run === true
     && !offline && !cfg.offline && !duelCode && !cfg.daily && !result.unofficial
   const shortPractice = perfectRunGoal && total < PERFECT_RUN_TARGET
+  const replayListening = cfg?.listening && supportsListening(cfg) && !offline && !duelCode && !result.unofficial
   const replayReading = cfg?.reading_passages && supportsReading(cfg) && !offline && !duelCode && !result.unofficial
   const replayCalculations = cfg?.calculations && supportsCalculations(cfg) && !offline && !duelCode && !result.unofficial
   const replayParams = perfectRunGoal ? perfectRunParams(cfg)
+    : replayListening ? listeningParams(cfg).toString()
     : replayCalculations ? calculationParams(cfg).toString()
     : replayReading ? readingParams(cfg).toString() : null
   const perfectRunSuccess = perfectRunGoal
@@ -672,7 +677,7 @@ function renderSummary({
 
         {/* RIGHT COLUMN: review list */}
         <div className="summary-right">
-          {revisionMistakes.length > 0 && <MistakeRevision items={revisionMistakes} />}
+          {revisionMistakes.length > 0 && <MistakeRevision items={revisionMistakes} assisted={cfg?.transcript_assist} />}
           <p className="review-intro"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

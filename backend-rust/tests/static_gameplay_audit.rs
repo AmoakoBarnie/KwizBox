@@ -329,3 +329,55 @@ async fn requested_files_stay_inside_the_fixture_document_root() {
         assert!(!body.contains("ISOLATED_TEST_MARKER"));
     }
 }
+
+#[tokio::test]
+async fn listening_assets_support_cache_head_ranges_and_safe_misses() {
+    let (app, dir) = fixture().await;
+    let dist = dir.path().join("frontend/dist/listening");
+    std::fs::create_dir(&dist).unwrap();
+    std::fs::write(dist.join("u6-01.mp3"), "fixture-audio").unwrap();
+    let path = "/listening/u6-01.mp3";
+    for method in ["GET", "HEAD"] {
+        let (status, headers, body) = send(&app, method, path).await;
+        assert_eq!(status, 200);
+        assert_eq!(headers["content-type"], "audio/mpeg");
+        assert_eq!(headers["content-length"], "13");
+        assert_eq!(headers["cache-control"], "public, max-age=86400");
+        assert_eq!(headers["accept-ranges"], "bytes");
+        assert_eq!(
+            body,
+            if method == "HEAD" {
+                ""
+            } else {
+                "fixture-audio"
+            }
+        );
+    }
+    let range = |value| {
+        app.clone().oneshot(
+            Request::builder()
+                .uri(path)
+                .header("range", value)
+                .body(Body::empty())
+                .unwrap(),
+        )
+    };
+    let response = range("bytes=8-12").await.unwrap();
+    assert_eq!(response.status(), 206);
+    assert_eq!(response.headers()["content-range"], "bytes 8-12/13");
+    assert_eq!(response.headers()["content-type"], "audio/mpeg");
+    assert_eq!(response.headers()["cache-control"], "public, max-age=86400");
+    assert_eq!(to_bytes(response.into_body(), 64).await.unwrap(), "audio");
+    assert_eq!(range("bytes=500-").await.unwrap().status(), 416);
+    assert_eq!(send(&app, "POST", path).await.0, 405);
+    assert_eq!(get(&app, "/listening/missing.mp3").await.0, 404);
+    assert_eq!(
+        get(&app, "/listening/%2e%2e/listening/u6-01.mp3").await.0,
+        404
+    );
+    #[cfg(unix)]
+    {
+        std::os::unix::fs::symlink(dir.path().join("marker.txt"), dist.join("leak.mp3")).unwrap();
+        assert_eq!(get(&app, "/listening/leak.mp3").await.0, 404);
+    }
+}

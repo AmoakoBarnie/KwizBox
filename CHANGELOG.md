@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## Unreleased — English listening practice
+
+- Added 60 audio clips, 96 multiple-choice questions and 24 typed dictations for online BS4–BS6 Free Play.
+- Added headphone testing, adjustable playback, optional read-along transcripts, answer explanations and untimed practice with Perfect Run, recall, revision and notebook support.
+
 ## 2026-12-28 | JHS diagram practice
 
 Proposed 18 more four-marker diagrams for online Free Play in JHS 1–3 Mathematics, Science and Computing. Each diagram includes marker descriptions and feedback. The competitive question pool and scoring rules stay unchanged.

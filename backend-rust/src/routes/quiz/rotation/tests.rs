@@ -51,6 +51,8 @@ fn pools() -> BTreeMap<(String, String), Vec<i64>> {
                 | "diagram_label"
                 | "reading"
                 | "calculation"
+                | "listening"
+                | "dictation"
         ) {
             continue;
         }

@@ -129,6 +129,8 @@ const artwork = {
   sound: <>{speaker}<path stroke="currentColor" d="M16 9q2 3 0 6m3-10q6 7 0 14"/></>,
   mute: <>{speaker}<path stroke="currentColor" d="M16 9l6 6m0-6-6 6"/></>,
   moon: <path fill="#acedff" d="M19 19A10.5 10.5 0 0 1 8 1a11 11 0 0 0 14 14z"/>,
+  headphones: <g stroke="currentColor"><path d="M3 14v-2a9 9 0 1 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></g>,
+  pause: <path fill="currentColor" d="M5 3h5v18H5zm9 0h5v18h-5z"/>,
   play: <path fill="currentColor" d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1z"/>,
   controller: <path stroke="currentColor" d="M8 6h8q4 0 5 5l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-5 5-5zm-2 5h4m-2-2v4m7-1h.1m2-2h.1"/>,
   check: <path stroke="currentColor" strokeWidth="2.6" d="M4 12l5 5L20 6"/>,
