@@ -487,10 +487,19 @@ db.close()
   ;({ context, page } = state)
   await page.goto(base)
   await installed(page)
-  // Activation alone can race Chromium shutdown. Verify a controlled navigation
-  // and the same ready signal learners see before taking the profile offline.
-  const connected = await page.goto(`${base}/choose-quiz?offline=true`)
-  assert.equal(connected.fromServiceWorker(), true)
+  // The worker deliberately does not claim existing clients. An activated
+  // registration can still race the browser's first controlled navigation.
+  // Wait for actual service-worker control while online; never relax the
+  // following cold-offline response, ready-state or cache assertions.
+  await expect.poll(async () => {
+    const connected = await page.goto(`${base}/choose-quiz?offline=true`)
+    return connected?.fromServiceWorker() === true &&
+      await page.evaluate(() => Boolean(navigator.serviceWorker.controller))
+  }, {
+    message: 'An online navigation must be controlled before closing the browser',
+    timeout: 15000,
+    intervals: [250, 500, 1000],
+  }).toBe(true)
   await expect(page.locator('[data-offline-shell="ready"]')).toBeVisible({ timeout: 40000 })
   await assertPublicShellOnly(page)
   await noBrowserFailures(state)
