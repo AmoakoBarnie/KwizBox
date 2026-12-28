@@ -1,6 +1,6 @@
 # CHANGELOG.md
 
-## Unreleased — English listening practice
+## 2026-12-28 — English listening practice (v61)
 
 - Added 60 audio clips, 96 multiple-choice questions and 24 typed dictations for online BS4–BS6 Free Play.
 - Added headphone testing, adjustable playback, optional read-along transcripts, answer explanations and untimed practice with Perfect Run, recall, revision and notebook support.

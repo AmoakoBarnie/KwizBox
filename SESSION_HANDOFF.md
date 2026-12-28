@@ -2,7 +2,7 @@
 
 ## 2026-12-28 | Upgrade 6 listening practice
 
-The feature branch is `feat/upgrade-6-listening`. Review [ADR 019](docs/07-project-history/decisions/ADR-019-listening.md) and the [release checks](docs/05-testing/TEST_RESULTS.md). For a future release, confirm the live revision and inventory independently, rehearse backup restoration, deploy a verified build and dry-run only `2026-12-28-listening-120`. Apply with a backup only if all 120 IDs are free. Verify all audio URLs and both learner views. Do not infer what is installed from the size of the Git catalogue.
+Fly release v61 runs [`3ac1824`](https://github.com/AmoakoBarnie/KwizBox/commit/3ac18245b89874db25b91d0d580faa818ef55010). Batch `2026-12-28-listening-120` is installed and verified. No further installation is needed. See [ADR 019](docs/07-project-history/decisions/ADR-019-listening.md) and [live checks](docs/05-testing/TEST_RESULTS.md). Before another release, take a fresh inventory and backup. For a withdrawal, use the admin activation switch.
 
 ## 2026-12-28 | Mathematical calculations
 

@@ -2,7 +2,7 @@
 
 ## 2026-12-28 | Upgrade 6 listening practice
 
-The branch adds 60 original English recordings and 120 reviewed items to `202b0a9`, including the 18 JHS diagrams merged in #108. The source catalogue has 3,752 questions in 76 class and subject pairs. See [review evidence](docs/05-testing/UPGRADE_6_REVIEW.json) and [tests](docs/05-testing/TEST_RESULTS.md). The batch has only been installed on disposable databases.
+[Upgrade 6](https://github.com/AmoakoBarnie/KwizBox/pull/112) is live in v61 at [KwizBox](https://kwizbox-gh.fly.dev/). The production snapshot contained 9,310 active rows, including 3,752 reviewed questions available for practice. All 60 recordings and 120 English questions passed live verification. See the [review records](docs/05-testing/UPGRADE_6_REVIEW.json) and [release checks](docs/05-testing/TEST_RESULTS.md).
 
 ## 2026-12-28 | JHS diagram practice
 

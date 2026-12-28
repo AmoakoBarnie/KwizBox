@@ -485,3 +485,7 @@ Requested Upgrade 5 through GitHub publication. Added 40 calculation questions p
 ## 2026-12-28 | Upgrade 6
 
 Implemented and reviewed the requested 60 recordings and 120 English listening items on a feature branch based on #108. Tested locally on disposable data. Release and production installation are separate decisions.
+
+## 2026-12-28 | Upgrade 6 live verification
+
+Merged #112 and deployed v61 on the existing production volume. Installed only the 120 listening questions. Verified all 60 recordings in BS4–BS6 English Free Play.

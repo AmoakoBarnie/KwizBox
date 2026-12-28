@@ -358,4 +358,4 @@ for abandoned/expired attempts remains an explicit unresolved policy.
 
 Batch `2026-12-28-listening-120` uses IDs −1134201 through −1134320. Each BS4–BS6 English class has 32 `listening` rows and eight `dictation` rows. Each pair maps to one entry in `backend-rust/src/reviewed_listening.json`. The Vite build copies the same-origin MP3s under `frontend/public/listening`. The database holds the key and explanation. The attempt freezes the associated recording URL, category and transcript.
 
-The reviewed installer is insert-only. Withdraw an item using the activation switch. Do not replace the bytes behind an existing URL for a changed script. Allocate a fresh path and repeat the content review. The release needs no schema migration.
+The reviewed installer is insert-only. Withdraw an item using the activation switch. Do not replace the bytes behind an existing URL for a changed script. Allocate a fresh path and repeat the content review. The v61 installation required no schema migration. See the [release verification](../05-testing/TEST_RESULTS.md).

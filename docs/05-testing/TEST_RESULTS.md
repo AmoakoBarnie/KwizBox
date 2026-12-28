@@ -2,7 +2,19 @@
 
 ## 2026-12-28 | Upgrade 6 English listening
 
-Tested against `202b0a9` using disposable data. Production deployment and installation are separate.
+### Live verification
+
+[PR #112](https://github.com/AmoakoBarnie/KwizBox/pull/112) shipped to [KwizBox](https://kwizbox-gh.fly.dev/) as v61. All 11 jobs passed on the [pull request](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52327752692) and [main](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52329339748). The deployed image uses commit `3ac18245b89874db25b91d0d580faa818ef55010` and Linux/amd64 manifest `sha256:10cd31daa7c445399067c93e6cbe536d93100e83dcf3e36861d43cd1ab061daa`.
+
+- [Two runs](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52324270401) failed on a cold offline restart without a saved pack. The test now checks a worker-controlled navigation and the ready signal before shutdown. All nine offline scenarios passed locally three times after the change. The cold restart still requires a service worker response with networking disabled.
+- Verified the production backup checksum and restored all 24 tables. Both the rehearsal and the production dry run planned exactly 120 new rows. The installer made a second backup and inserted only `2026-12-28-listening-120`. SQLite integrity passed with zero foreign key violations.
+- The post-install snapshot contained 9,310 active rows. The reviewed and practice views each matched the full 3,752-question catalogue. All 9,190 earlier questions retained their content and activation state. All previous account and quiz session IDs were present.
+- All 129 public page, endpoint and asset checks passed before installation. The first post-install pass timed out fetching `u6-48.mp3`. All 129 checks passed on a full rerun. All 60 MP3s matched the reviewed bytes, including a separate check of media headers and partial requests. Chromium also played all 60 recordings to the end within 150 ms of the expected durations. A 320px Chromium run played each clip, checked all 120 answers, transcripts and explanations, and tested all three playback speeds across BS4–BS6. Each class also passed headphone-control, assisted-mode and Perfect Run setup checks.
+- The live checks created no learner accounts or scores. The released binary passed scoring, replay, recall, revision and notebook checks on disposable SQLite. Daily English and Mathematics samples matched their pre-release packs. Ordinary, classic and offline packs and duel subject availability passed compatibility checks.
+
+### Development checks
+
+Tested against `202b0a9` using disposable data.
 
 - [Review manifest](UPGRADE_6_REVIEW.json) binds 120 original questions to 60 recordings and 18 indicator pages in the English curriculum. Two independent AI reviewers solved all prompts from scripts without answer keys, checked the indicator pages and confirmed the six clarified items. The fishing-boat recording uses “The” instead of “A” at the start. Both answers depend on the repair and the palm tree. No exact normalised prompt matches were found against 8,620 previous texts.
 - Reviewed narration by ear for transcript agreement, clarity, pacing and answers. Checked four replacement takes, retained the clearer Kofi and sports-field readings, edited the boat story using portions of the two boat takes and a conjunction from the festival clip, and retained the original editor reading. Voices and accents vary. This was AI-assisted editorial review without a Ghanaian teacher or NaCCA endorsement. Spelling dictation supports written work and interpreting game rules prepares for giving instructions. These exercises do not test pronunciation production.
