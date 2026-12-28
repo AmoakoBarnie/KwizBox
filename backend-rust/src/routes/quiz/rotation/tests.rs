@@ -363,3 +363,41 @@ fn b7_french_additions_preserve_existing_daily_rotation() {
         assert!(pack.iter().all(|id| eligible.contains(id)));
     }
 }
+
+#[test]
+fn shs_three_reconciled_pools_preserve_daily_gates() {
+    let groups = pools();
+    let launch = (2026, 12, 29);
+    for (grade, named_subject, first, last, expected) in [
+        ("S3", "Computing", -1133612, -1133601, 24),
+        ("S1", "Agricultural Science", -1133624, -1133613, 26),
+        ("S1", "Geography", -1133636, -1133625, 27),
+    ] {
+        let added: Vec<_> = (first..=last).collect();
+        for subject in [named_subject, "Mixed"] {
+            let body = request(grade, subject, 12);
+            let current = &groups[&(grade.into(), subject.into())];
+            assert!(added.iter().all(|id| current.contains(id)));
+            let old: Vec<_> = current
+                .iter()
+                .copied()
+                .filter(|id| !added.contains(id))
+                .collect();
+            for date in [(2026, 12, 27), (2026, 12, 28)] {
+                let before = available(&old, &body, date);
+                let after = available(current, &body, date);
+                assert_eq!(before, after);
+                assert_eq!(
+                    select(&before, &body, date, Some(START)),
+                    select(&after, &body, date, Some(START))
+                );
+            }
+            let eligible = available(current, &body, launch);
+            assert!(added.iter().all(|id| eligible.contains(id)));
+            if subject == named_subject {
+                assert_eq!(eligible.len(), expected);
+            }
+            assert_eq!(select(&eligible, &body, launch, Some(START)).len(), 12);
+        }
+    }
+}
