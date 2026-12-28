@@ -9,7 +9,8 @@
 //!   questions without the answer key. Anonymous callers get a plain random
 //!   pack. Free Play reserves room for due reviews and related new questions
 //!   before filling from unseen and then older seen items. Reading sets
-//!   select whole passages and keep the three authored questions together. Daily packs
+//!   select whole passages and keep the three authored questions together.
+//!   Listening sets use at most one question per recording. Daily packs
 //!   use a shared UTC selection, independent of personal history.
 //! - Every online pack issues an owner-bound, 24-hour `X-Quiz-Attempt-Id`
 //!   with a frozen question/key/options/config snapshot. Authenticated packs
@@ -33,6 +34,7 @@
 mod calculation;
 pub(crate) mod interactive;
 mod learning;
+mod listening;
 mod practice;
 mod reading;
 
@@ -104,6 +106,10 @@ pub struct PackRequest {
     pub reading_passages: bool,
     #[serde(default)]
     pub calculations: bool,
+    #[serde(default)]
+    pub listening: bool,
+    #[serde(default)]
+    pub transcript_assist: bool,
 }
 
 fn default_count() -> i64 {
@@ -177,6 +183,8 @@ pub struct QuestionOut {
     passage: Option<reading::Passage>,
     #[serde(skip_serializing_if = "Option::is_none")]
     calculation: Option<calculation::Calculation>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    audio: Option<listening::Audio>,
     pub image_url: Option<String>,
 }
 
@@ -207,6 +215,8 @@ pub struct AnswerFeedback {
     evidence: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     calculation: Option<calculation::Calculation>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    audio: Option<listening::Audio>,
     pub points: i64,
 }
 
@@ -256,6 +266,9 @@ pub struct QuestionRow {
     #[sqlx(skip)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     calculation: Option<calculation::Calculation>,
+    #[sqlx(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    audio: Option<listening::Audio>,
 }
 
 const QUESTION_COLUMNS: &str = "id, class_level, subject, topic, sub_topic, strand, \
@@ -264,13 +277,19 @@ explanation, question_type, image_url";
 
 impl QuestionRow {
     fn typed(&self) -> bool {
-        matches!(self.question_type.as_str(), "fill_blank" | "calculation")
+        matches!(
+            self.question_type.as_str(),
+            "fill_blank" | "calculation" | "dictation"
+        )
     }
 
     // Map the submitted response to the frozen answer space. Never store
     // free-form learner text. -1 represents a miss outside the review choices.
     fn response_index(&self, index: i64, text: Option<&str>) -> Result<i64, AppError> {
         let options = self.options();
+        if self.question_type == "dictation" {
+            return listening::grade(index, text, &options);
+        }
         if self.question_type == "calculation" {
             if index != -1 {
                 return Err(AppError::BadRequestDetail("Type a numeric answer.".into()));
@@ -355,12 +374,14 @@ impl QuestionRow {
         }
         if (self.question_type == "reading" && self.reading.is_none())
             || (self.question_type == "calculation" && self.calculation.is_none())
+            || (listening::supported(&self.question_type) && self.audio.is_none())
         {
             return Err(AppError::Unavailable);
         }
         Ok(QuestionOut {
             passage: self.reading.as_ref().map(|r| r.passage.clone()),
             calculation: self.calculation.clone(),
+            audio: self.audio.clone(),
             id: self.id,
             class_level: self.class_level.clone(),
             subject: self.subject.clone(),
@@ -660,6 +681,14 @@ async fn pool_ids(
     }
     if body.reading_passages {
         qb.push(" AND question_type = 'reading'");
+    } else if body.listening {
+        // A transcript is an answer key for dictation. Exclude those
+        // questions before applying counts, history or any other filters.
+        if body.transcript_assist {
+            qb.push(" AND question_type = 'listening'");
+        } else {
+            qb.push(" AND question_type IN ('listening','dictation')");
+        }
     } else if body.calculations {
         qb.push(" AND question_type = 'calculation'");
     } else if !(online && body.mixed_formats && body.practice_catalogue && !body.daily) {
@@ -739,6 +768,9 @@ async fn select_pack_ids(
         if body.reading_passages {
             return Ok(reading::select(body, pool_ids, &[]));
         }
+        if body.listening {
+            return Ok(listening::select(body, pool_ids, &[]));
+        }
         let mut candidates = pool_ids.to_vec();
         shuffle(&mut rng, &mut candidates);
         candidates.truncate(count);
@@ -760,6 +792,9 @@ async fn select_pack_ids(
 
     if body.reading_passages {
         return Ok(reading::select(body, pool_ids, &seen));
+    }
+    if body.listening {
+        return Ok(listening::select(body, pool_ids, &seen));
     }
     let seen_ids: HashSet<i64> = seen.iter().copied().collect();
     let mut unseen: Vec<i64> = pool_ids
@@ -817,13 +852,15 @@ const OFFLINE_PACK_MAX_COUNT: i64 = 36;
 fn validate_pack(body: &PackRequest) -> Result<(), AppError> {
     validate_pack_request(body, 20)?;
     reading::validate(body, true)?;
-    calculation::validate(body, true)
+    calculation::validate(body, true)?;
+    listening::validate(body, true)
 }
 
 fn validate_offline_pack(body: &PackRequest) -> Result<(), AppError> {
     validate_pack_request(body, OFFLINE_PACK_MAX_COUNT)?;
     reading::validate(body, false)?;
-    calculation::validate(body, false)
+    calculation::validate(body, false)?;
+    listening::validate(body, false)
 }
 
 fn validate_pack_request(body: &PackRequest, max_count: i64) -> Result<(), AppError> {
@@ -909,6 +946,14 @@ async fn pack(
             return Err(AppError::Unavailable);
         }
     }
+    if body.listening {
+        for row in by_id.values_mut() {
+            if body.transcript_assist && row.question_type == "dictation" {
+                return Err(AppError::Unavailable);
+            }
+            listening::attach(row)?;
+        }
+    }
     if body.calculations {
         for row in by_id.values_mut() {
             calculation::attach(row)?;
@@ -927,6 +972,9 @@ async fn pack(
         .iter()
         .map(|row| {
             let mut item = row.out()?;
+            if let Some(audio) = item.audio.as_mut().filter(|_| !body.transcript_assist) {
+                audio.transcript = None;
+            }
             if row.typed() {
                 item.options.clear();
             }
@@ -1081,6 +1129,7 @@ async fn check(
             .ok_or_else(|| AppError::NotFoundDetail("Question not found".to_string()))?
     };
     if (question.interactive()
+        || listening::supported(&question.question_type)
         || matches!(question.question_type.as_str(), "reading" | "calculation"))
         && body.attempt_id.is_none()
     {
@@ -1105,7 +1154,11 @@ async fn check(
             json!(calculation.format_mismatch(body.answer_text.as_deref()));
         feedback["question_type"] = json!("calculation");
     }
-    if question.typed() {
+    if let Some(audio) = &question.audio {
+        feedback["question_type"] = json!(question.question_type);
+        feedback["audio"] = json!(audio);
+    }
+    if question.typed() || question.audio.is_some() {
         feedback["review_options"] = json!(question.options());
     }
     if interactive::paired(&question.question_type) {
@@ -1173,9 +1226,9 @@ async fn submit(
         serde_json::from_str(&attempt.questions_json).map_err(internal_json)?;
     // Canonicalize typed and interactive answers again on submit, including retries.
     for (answer, question) in body.answers.iter_mut().zip(&snapshot) {
-        // Calculation scores never depend on how quickly the learner works.
+        // Listening and calculations are untimed.
         // Ignore caller-supplied timing for both scoring and retry identity.
-        if question.calculation.is_some() {
+        if question.calculation.is_some() || question.audio.is_some() {
             answer.seconds_taken = None;
         }
         if question.typed()
@@ -1290,6 +1343,7 @@ async fn submit(
             selected_indices: interactive::decode(&question.question_type, answer.selected_index),
             question_type: (question.typed()
                 || question.interactive()
+                || question.audio.is_some()
                 || question.reading.is_some())
             .then(|| question.question_type.clone()),
             question_id: question.id,
@@ -1305,6 +1359,7 @@ async fn submit(
                 .filter(|_| question.question_type == "diagram_label"),
             passage: item.passage,
             calculation: item.calculation,
+            audio: item.audio,
             evidence: question.reading.as_ref().map(|r| r.evidence.clone()),
             matched_count: question.matched_count(answer.selected_index),
             points,
@@ -1691,7 +1746,9 @@ async fn mark_seen(
         };
         // The opt-in libraries recycle least recently answered items once
         // exhausted. Keep the first-seen contract elsewhere.
-        let refresh = question.reading.is_some() || question.calculation.is_some();
+        let refresh = question.reading.is_some()
+            || question.calculation.is_some()
+            || question.audio.is_some();
         if existing.contains(question_id) && !refresh {
             continue;
         }

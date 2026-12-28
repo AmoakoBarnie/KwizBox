@@ -1,15 +1,126 @@
-/* Only the moving silhouettes need a hit area. The 220px canvas margins
-   overlap, so they must never intercept the other character's taps. */
-.hero-stage > div.mascot-track {
-  pointer-events: auto;
-}
-.hero-stage .mascot-walker {
+/* A continuous scene. The horizon follows the track rather than the viewport. */
+.campus-view {
+  --sky: #092442;
+  --dusk: #266b8e;
+  --horizon: #ffbf89;
+  --cloud: #fed0bd69;
+  --ridge: #567798;
+  --hill: #245777;
+  --palm: #153f50;
+  --frond: #08515a;
+  --foliage: #065456;
+  --lawn: #398876;
+  --path: #c5906e;
+  --path-light: #e8ad86;
+  --school-wall: #bc7c60;
+  --school-front: #e5a376;
+  --school-roof: #a04243;
+  --school-trim: #773c40;
+  --school-window: #ffdf8b;
   pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--sky) 0%, var(--dusk) 49%, var(--horizon) 76%);
 }
-.hero-stage .mascot-3d * {
-  /* The WebGL wrapper sets pointer-events inline. */
-  pointer-events: none !important;
+html[data-mode=light]:not([data-shop-theme]) .campus-view {
+  --sky: #58bdf4;
+  --dusk: #9ce3ff;
+  --horizon: #fff1ac;
+  --cloud: #fffdf2d9;
+  --ridge: #7ac9b9;
+  --hill: #4bb895;
+  --palm: #925238;
+  --frond: #077864;
+  --foliage: #14956d;
+  --lawn: #87cf61;
+  --path: #ffd18e;
+  --path-light: #fff1bb;
+  --school-wall: #f1b66b;
+  --school-front: #ffe1a3;
+  --school-roof: #db5b40;
+  --school-trim: #97472f;
+  --school-window: #435970;
 }
+.campus-land { position: absolute; width: 100%; bottom: 0; left: 0; }
+.campus-sun {
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  right: 10%;
+  bottom: 54%;
+  border-radius: 50%;
+  box-shadow: inset -0.9rem -0.3rem #fff1b2;
+  transform: rotate(20deg);
+}
+.campus-stars {
+  position: absolute;
+  inset: 0 0 24%;
+  opacity: .85;
+  background:
+    radial-gradient(1.4px 1.4px at 24px 18px, #fff 70%, transparent) 0 0/104px 117px,
+    radial-gradient(1px 1px at 57px 44px, #ffe49e 85%, transparent) 0 0/119px 72px,
+    radial-gradient(1px 1px at 12px 39px, #fff 80%, transparent) 0 0/67px 92px;
+  mask-image: linear-gradient(#000 35%, transparent);
+}
+html[data-mode=light]:not([data-shop-theme]) .campus-stars { opacity: 0; }
+html[data-mode=light]:not([data-shop-theme]) .campus-sun {
+  box-shadow: 0 0 0 8px #fffad13d, 0 0 0 16px #fff6c126;
+  background: #ffeb7c;
+}
+.landing .hero-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  isolation: isolate;
+  padding: calc(72px + env(safe-area-inset-top)) 0 clamp(14px, 4vw, 28px);
+  max-width: none;
+}
+.hero-stage .hero-title-anim {
+  position: relative;
+  display: block;
+  width: min(63%, 304px);
+  margin: 0;
+  line-height: 0;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 4px 0 #071b39) drop-shadow(0 6px 7px #00112e40);
+}
+.hero-title-anim svg { width: 100%; }
+.landing .hero-stage .mascot-track {
+  pointer-events: auto;
+  position: relative;
+  width: 94%;
+  height: clamp(158px, 48vw, 220px);
+  margin: 2px 0 0;
+}
+@media (max-height: 720px) and (max-width: 899px) {
+  .landing .hero-stage .mascot-track { height: 150px; }
+  .hero-stage .hero-title-anim { width: min(58%, 210px); }
+}
+/* On wider phones, keep the foreground close to the characters' feet. */
+@media (min-width: 550px) and (max-width: 899px) {
+  .campus-land { bottom: -5vw; }
+  .landing .hero-stage .mascot-track { max-width: 520px; }
+}
+@media (min-width: 900px) {
+  .landing .hero-stage {
+    height: 100%;
+    justify-content: space-between;
+    padding: clamp(88px, 17vh, 180px) 0 min(2vw, 44px);
+  }
+  .hero-stage .hero-title-anim { width: min(75%, 480px); }
+  .landing .hero-stage .mascot-track {
+    height: clamp(222px, min(41vh, 28vw), 390px);
+    margin-top: 36px;
+    max-width: 780px;
+  }
+  .campus-land { width: max(100%, min(115%, 96vh)); left: 50%; transform: translateX(-50%); }
+  .campus-sun { right: 12%; bottom: 51%; }
+}
+/* Only silhouettes receive taps, even where the canvases overlap. */
+.hero-stage .mascot-walker { pointer-events: none; }
+.hero-stage .mascot-3d * { pointer-events: none !important; }
 .hero-stage .mascot-greet {
   position: absolute;
   inset: 5% 29%;
@@ -25,4 +136,37 @@
 .hero-stage .mascot-greet:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: -3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage .hero-title-anim { animation: title-settle .58s cubic-bezier(.22,.78,.34,1) backwards; }
+  .campus-land path { transition: fill .35s ease; }
+  .campus-stars { transition: opacity .3s ease; }
+  .campus-sun { transition: box-shadow .38s ease, background-color .38s ease; }
+  .campus-cloud { animation: cloud-drift 19s ease-in-out infinite alternate; }
+  .campus-cloud:nth-child(2) { animation-direction: alternate-reverse; animation-duration: 26s; }
+  .campus-flag { transform-box: fill-box; transform-origin: left; animation: flag-flutter 3.6s ease-in-out infinite; }
+}
+@keyframes title-settle {
+  0% { transform: translateY(-2px) scale(.84) rotate(-5deg); }
+  60% { transform: translateY(2px) scale(1.04) rotate(-2.5deg); }
+  100% { transform: rotate(-4deg); }
+}
+@keyframes cloud-drift { from { transform: translateX(-18px); } to { transform: translateX(22px); } }
+@keyframes flag-flutter { 50% { transform: skewY(-6deg) scaleX(.91); } }
+.wave-spark {
+  position: absolute;
+  width: 32%;
+  left: -2%;
+  top: 5%;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wave-spark { animation: wave-spark .72s ease-out; }
+}
+@keyframes wave-spark {
+  0% { transform: translateY(50%) scale(.35); opacity: 0; }
+  30% { transform: translateY(0) scale(1.1); opacity: 1; }
+  65% { opacity: 1; }
+  100% { transform: translateY(-42%) scale(.85); opacity: 0; }
 }

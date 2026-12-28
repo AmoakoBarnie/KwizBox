@@ -6,8 +6,9 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import './LandingClass.css'
+import './Home.css'
 import HeroStage from '../components/HeroStage.jsx'
-import Mascot from '../components/Mascot.jsx'
+import Mascot, { useStillMascots } from '../components/Mascot.jsx'
 
 function ClassPicker({ value, onChange, avatar }) {
   return (
@@ -32,14 +33,10 @@ const SEXES = [
   { value: 'other', label: 'Other' },
 ]
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.05 * i, duration: 0.4, ease: 'easeOut' } }),
-}
-
 export default function Landing() {
   const { guestLogin, login, register, user, logout, loggingOut, logoutError, isAuthed, isGuest } = useAuth()
   const nav = useNavigate()
+  const still = useStillMascots()
   const location = useLocation()
   // If we arrived from a guest game ("log in to continue"), open the Login tab.
   function afterAuth() {
@@ -85,164 +82,152 @@ export default function Landing() {
   }
 
   return (
-    <motion.div className="screen landing">
-    {/* shield admin button — landing page only */}
-    <motion.a
-      href="/admin"
-      className="admin-shield"
-      aria-label="Admin login"
-      title="Admin login"
-      initial={{ opacity: 0, scale: 0.5 }}
-      animate={{ opacity: 1, scale: 1 }}
-      whileHover={{ scale: 1.12 }}
-      whileTap={{ scale: 0.92 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-    >
-      <Icon name="shield" />
-    </motion.a>
-
-    <motion.div className="hero" initial="hidden" animate="show">
-      <motion.div className="flag-stripe" variants={fadeUp} custom={0} />
-      <HeroStage classLevel={preview ? selectedClass : user?.class_level} />
-    </motion.div>
-
-      {(!showAccountForm || !tab) && <PlayModes />}
-
-      {!showAccountForm ? (
-        <motion.div className="card center" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <p className="hi">Hi, <b>{user.nickname}</b> {isGuest ? <span className="pill">Guest</span> : null}</p>
-          <div className="row">
-            <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
-            <button className="btn" onClick={() => nav('/profile')}>My Progress</button>
-            {isAuthed && <button className="btn" onClick={() => nav('/settings')}><Icon name="settings" /> Settings</button>}
-          </div>
-          <button className="link" disabled={loggingOut} onClick={() => logout().catch(() => {})}>
-            {loggingOut ? 'Logging out…' : 'Log out'}
-          </button>
-          {logoutError && <p className="err" role="alert">{logoutError}</p>}
-        </motion.div>
-      ) : (
-        <motion.div className="card account-entry" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
-          {/* Always-visible choices — the form pops up only after a click */}
-          <div className="tabs">
-            <button className={tab === 'guest' ? 'tab active' : 'tab'} onClick={() => setTab('guest')}>Play as Guest</button>
-            <button className={tab === 'login' ? 'tab active' : 'tab'} onClick={() => setTab('login')}>Login</button>
-            <button className={tab === 'signup' ? 'tab active' : 'tab'} onClick={() => setTab('signup')}>Sign up</button>
-          </div>
-
-          {/* Pop-up panel: only shown once a choice is clicked */}
-          <AnimatePresence mode="wait">
-          {tab && (
-            <motion.div
-              className="popup-panel"
-              initial={{ opacity: 0, y: 16, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-            >
-              <button type="button" className="link back-link" onClick={() => setTab(null)}>← Back</button>
-
-              {tab === 'guest' && (
-                <form onSubmit={doGuest} className="form">
-                  <label>Nickname (optional)
-                    <input value={form.nickname} onChange={(e) => set('nickname', e.target.value)} placeholder="Guest" />
-                  </label>
-                  <ClassPicker value={selectedClass} onChange={level => set('class_level', level)} avatar={user?.avatar} />
-                  <label>Your age
-                    <select value={form.age} onChange={(e) => set('age', e.target.value)}>
-                      <option value="">Select age</option>
-                      {AGES.map((a) => <option key={a} value={a}>{a}</option>)}
-                    </select>
-                  </label>
-                  <fieldset className="form-fieldset">
-                    <legend>Sex</legend>
-                    <div className="sex-row">
-                      {SEXES.map((s) => (
-                        <label key={s.value} className={form.gender === s.value ? 'sex-chip selected' : 'sex-chip'}>
-                          <input
-                            type="radio"
-                            name="guest-sex"
-                            value={s.value}
-                            checked={form.gender === s.value}
-                            onChange={(e) => set('gender', e.target.value)}
-                          />
-                          {s.label}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                  <label>School code (optional)
-                    <input value={form.school_code} onChange={(e) => set('school_code', e.target.value)} placeholder="e.g. ADIS-7" />
-                  </label>
-                  <button type="submit" className="btn primary" disabled={busy}>Start playing <Icon name="play" /></button>
-                  <p className="hint">Guest progress is saved on this device only. Sign up to keep it forever and join leaderboards.</p>
-                </form>
-              )}
-
-              {tab === 'login' && (
-                <form onSubmit={doLogin} className="form">
-                  <label>Nickname
-                    <input value={form.nickname} onChange={(e) => set('nickname', e.target.value)} required />
-                  </label>
-                  <label>Password
-                    <input type="password" value={form.password} onChange={(e) => set('password', e.target.value)} required />
-                  </label>
-                  <button type="submit" className="btn primary" disabled={busy}>Login</button>
-                </form>
-              )}
-
-              {tab === 'signup' && (
-                <form onSubmit={doSignup} className="form">
-                  {isGuest && <p className="hint">Your new account will save future progress. Scores from this guest session will not transfer.</p>}
-                  <label>Nickname
-                    <input value={form.nickname} onChange={(e) => set('nickname', e.target.value)} required minLength={2} />
-                  </label>
-                  <label>Password
-                    <input type="password" value={form.password} onChange={(e) => set('password', e.target.value)} required minLength={4} />
-                  </label>
-                  <ClassPicker value={selectedClass} onChange={level => set('class_level', level)} avatar={user?.avatar} />
-                  <label>Your age
-                    <select value={form.age} onChange={(e) => set('age', e.target.value)}>
-                      <option value="">Select age</option>
-                      {AGES.map((a) => <option key={a} value={a}>{a}</option>)}
-                    </select>
-                  </label>
-                  <fieldset className="form-fieldset">
-                    <legend>Sex</legend>
-                    <div className="sex-row">
-                      {SEXES.map((s) => (
-                        <label key={s.value} className={form.gender === s.value ? 'sex-chip selected' : 'sex-chip'}>
-                          <input
-                            type="radio"
-                            name="signup-sex"
-                            value={s.value}
-                            checked={form.gender === s.value}
-                            onChange={(e) => set('gender', e.target.value)}
-                          />
-                          {s.label}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                  <label>School code (optional)
-                    <input value={form.school_code} onChange={(e) => set('school_code', e.target.value)} placeholder="e.g. ADIS-7" />
-                  </label>
-                  <button type="submit" className="btn primary" disabled={busy}>Create account</button>
-                </form>
-              )}
-
-              {err && <p className="err">{err}</p>}
-            </motion.div>
-          )}
-          </AnimatePresence>
-        </motion.div>
-      )}
-
-      <div className="policy-foot">
-        <a href="/privacy-policy" className="policy-link">Privacy Policy</a>
-        <a href="/terms-and-conditions" className="policy-link">Terms &amp; Conditions</a>
-        <a href="/cookie-policy" className="policy-link">Cookies &amp; Tracking</a>
+    <div className="screen landing">
+      <a href="/admin" className="admin-shield" aria-label="Admin login" title="Admin login">
+        <Icon name="shield" />
+      </a>
+      <div className="hero">
+        <HeroStage classLevel={preview ? selectedClass : user?.class_level} />
       </div>
-    </motion.div>
+      <div className="home-actions">
+        {(!showAccountForm || !tab) && <PlayModes />}
+
+        {!showAccountForm ? (
+          <div className="card center learner-menu">
+            <p className="hi">Hi, <b>{user.nickname}</b> {isGuest ? <span className="pill">Guest</span> : null}</p>
+            <div className="row">
+              <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
+              <button className="btn" onClick={() => nav('/profile')}>My Progress</button>
+              {isAuthed && <button className="btn" onClick={() => nav('/settings')}><Icon name="settings" /> Settings</button>}
+            </div>
+            <button className="link" disabled={loggingOut} onClick={() => logout().catch(() => {})}>
+              {loggingOut ? 'Logging out…' : 'Log out'}
+            </button>
+            {logoutError && <p className="err" role="alert">{logoutError}</p>}
+          </div>
+        ) : (
+          <div className="account-entry">
+            {/* Always-visible choices — the form pops up only after a click */}
+            <div className="tabs">
+              <button aria-pressed={tab === 'guest'} className={tab === 'guest' ? 'tab active' : 'tab'} onClick={() => setTab('guest')}>Play as Guest</button>
+              <button aria-pressed={tab === 'login'} className={tab === 'login' ? 'tab active' : 'tab'} onClick={() => setTab('login')}>Login</button>
+              <button aria-pressed={tab === 'signup'} className={tab === 'signup' ? 'tab active' : 'tab'} onClick={() => setTab('signup')}>Sign up</button>
+            </div>
+
+            {/* Pop-up panel: only shown once a choice is clicked */}
+            <AnimatePresence mode="wait">
+            {tab && (
+              <motion.div
+                className="popup-panel"
+                initial={still ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: still ? 0 : 0.16 }}
+              >
+                <button type="button" className="link back-link" onClick={() => setTab(null)}>← Back</button>
+
+                {tab === 'guest' && (
+                  <form onSubmit={doGuest} className="form">
+                    <label>Nickname (optional)
+                      <input value={form.nickname} onChange={(e) => set('nickname', e.target.value)} placeholder="Guest" />
+                    </label>
+                    <ClassPicker value={selectedClass} onChange={level => set('class_level', level)} avatar={user?.avatar} />
+                    <label>Your age
+                      <select value={form.age} onChange={(e) => set('age', e.target.value)}>
+                        <option value="">Select age</option>
+                        {AGES.map((a) => <option key={a} value={a}>{a}</option>)}
+                      </select>
+                    </label>
+                    <fieldset className="form-fieldset">
+                      <legend>Sex</legend>
+                      <div className="sex-row">
+                        {SEXES.map((s) => (
+                          <label key={s.value} className={form.gender === s.value ? 'sex-chip selected' : 'sex-chip'}>
+                            <input
+                              type="radio"
+                              name="guest-sex"
+                              value={s.value}
+                              checked={form.gender === s.value}
+                              onChange={(e) => set('gender', e.target.value)}
+                            />
+                            {s.label}
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <label>School code (optional)
+                      <input value={form.school_code} onChange={(e) => set('school_code', e.target.value)} placeholder="e.g. ADIS-7" />
+                    </label>
+                    <button type="submit" className="btn primary" disabled={busy}>Start playing <Icon name="play" /></button>
+                    <p className="hint">Guest progress is saved on this device only. Sign up to keep it forever and join leaderboards.</p>
+                  </form>
+                )}
+
+                {tab === 'login' && (
+                  <form onSubmit={doLogin} className="form">
+                    <label>Nickname
+                      <input value={form.nickname} onChange={(e) => set('nickname', e.target.value)} required />
+                    </label>
+                    <label>Password
+                      <input type="password" value={form.password} onChange={(e) => set('password', e.target.value)} required />
+                    </label>
+                    <button type="submit" className="btn primary" disabled={busy}>Login</button>
+                  </form>
+                )}
+
+                {tab === 'signup' && (
+                  <form onSubmit={doSignup} className="form">
+                    {isGuest && <p className="hint">Your new account will save future progress. Scores from this guest session will not transfer.</p>}
+                    <label>Nickname
+                      <input value={form.nickname} onChange={(e) => set('nickname', e.target.value)} required minLength={2} />
+                    </label>
+                    <label>Password
+                      <input type="password" value={form.password} onChange={(e) => set('password', e.target.value)} required minLength={4} />
+                    </label>
+                    <ClassPicker value={selectedClass} onChange={level => set('class_level', level)} avatar={user?.avatar} />
+                    <label>Your age
+                      <select value={form.age} onChange={(e) => set('age', e.target.value)}>
+                        <option value="">Select age</option>
+                        {AGES.map((a) => <option key={a} value={a}>{a}</option>)}
+                      </select>
+                    </label>
+                    <fieldset className="form-fieldset">
+                      <legend>Sex</legend>
+                      <div className="sex-row">
+                        {SEXES.map((s) => (
+                          <label key={s.value} className={form.gender === s.value ? 'sex-chip selected' : 'sex-chip'}>
+                            <input
+                              type="radio"
+                              name="signup-sex"
+                              value={s.value}
+                              checked={form.gender === s.value}
+                              onChange={(e) => set('gender', e.target.value)}
+                            />
+                            {s.label}
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <label>School code (optional)
+                      <input value={form.school_code} onChange={(e) => set('school_code', e.target.value)} placeholder="e.g. ADIS-7" />
+                    </label>
+                    <button type="submit" className="btn primary" disabled={busy}>Create account</button>
+                  </form>
+                )}
+
+                {err && <p className="err">{err}</p>}
+              </motion.div>
+            )}
+            </AnimatePresence>
+          </div>
+        )}
+
+        <div className="policy-foot">
+          <a href="/privacy-policy" className="policy-link">Privacy Policy</a>
+          <a href="/terms-and-conditions" className="policy-link">Terms &amp; Conditions</a>
+          <a href="/cookie-policy" className="policy-link">Cookies &amp; Tracking</a>
+        </div>
+      </div>
+    </div>
   )
 }

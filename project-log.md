@@ -481,3 +481,11 @@ Pushed the first reading extension as 6f80017, then prepared a further 45 questi
 ## 2026-12-28 | Mathematical calculations
 
 Requested Upgrade 5 through GitHub publication. Added 40 calculation questions per BS4–BS6 class. Two independent AI reviewers solved all 120 without keys and rechecked seven revisions. Combined with the newer English, French and SHS batches before testing. No production writes.
+
+## 2026-12-28 | Upgrade 6
+
+Implemented and reviewed the requested 60 recordings and 120 English listening items on a feature branch based on #108. Tested locally on disposable data. Release and production installation are separate decisions.
+
+## 2026-12-28 | Upgrade 6 live verification
+
+Merged #112 and deployed v61 on the existing production volume. Installed only the 120 listening questions. Verified all 60 recordings in BS4–BS6 English Free Play.

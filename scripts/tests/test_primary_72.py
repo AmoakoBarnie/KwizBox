@@ -32,7 +32,7 @@ class Primary72(unittest.TestCase):
 
     def test_append_only_and_balanced_pools(self):
         self.assertEqual(self.review['batch'], BATCH)
-        self.assertEqual(len(self.old), 3632)
+        self.assertEqual(len(self.old), 3752)
         self.assertEqual(fingerprint(self.old), self.review['predecessor_sha256'])
         self.assertEqual(self.catalogue[len(self.old):len(self.old) + 72], self.new)
         self.assertEqual([q['id'] for q in self.new], IDS)
@@ -54,7 +54,7 @@ class Primary72(unittest.TestCase):
         # Freeze earlier practice assignments independently of the older Daily labels.
         previous = sorted((q['id'], *path(self.paths[q['id']])) for q in self.old)
         self.assertEqual(fingerprint(previous),
-                         '7e437d48677357907917e69eacc6890800c9a87044d904e3dde57ca1fa918c1e')
+                         'f1299d676172084721b8eb7fe2d12bcf14b1648b5f3689936753e0d2d57c95c1')
         counts = Counter(item[1:] for item in previous if item[1:3] in POOLS)
         singletons = {p for p, count in counts.items() if count == 1}
         self.assertEqual(len(singletons), 31)

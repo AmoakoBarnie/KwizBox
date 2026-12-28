@@ -1,6 +1,6 @@
 # Primary practice review
 
-28 December 2026 · [Source revision](https://github.com/AmoakoBarnie/KwizBox/commit/202b0a9dbb7b27118dfb92d6f75aa7dbd084abc0) · [Coverage and item evidence](PRIMARY_72.json)
+28 December 2026 · [Source revision](https://github.com/AmoakoBarnie/KwizBox/commit/12cb8739d526882f9b2990ecb06fd07e2b335b39) · [Coverage and item evidence](PRIMARY_72.json)
 
 ## What learners gain
 
@@ -15,7 +15,7 @@ A full round uses 12 questions. Six of the 76 class and subject groups had exact
 | BS5 | Physical Education | 12 | 24 | 5 | 0 |
 | BS6 | Physical Education | 12 | 24 | 4 | 0 |
 
-The 72 questions cover 23 topics, 41 subtopics and 45 curriculum indicators. Across the entire practice map the number of topics with one question falls from 22 to 14. The number of subtopics with one question falls from 148 to 117. These counts use the curriculum map for practice, including all formats. The reviewed catalogue grows from 3,632 to 3,704 rows. Classic play grows from 2,942 to 3,014 before filters, withdrawals and Daily dates. A narrow filter can still return fewer than 12 questions.
+The 72 questions cover 23 topics, 41 subtopics and 45 curriculum indicators. Across the entire practice map the number of topics with one question falls from 22 to 14. The number of subtopics with one question falls from 148 to 117. These counts use the curriculum map for practice, including all formats. The reviewed catalogue grows from 3,752 to 3,824 rows. Classic play grows from 2,942 to 3,014 before filters, withdrawals and Daily dates. A narrow filter can still return fewer than 12 questions.
 
 ## How to review
 
@@ -26,7 +26,7 @@ The 72 questions cover 23 topics, 41 subtopics and 45 curriculum indicators. Acr
 
 ## Local test record
 
-The starting Git tree matched the upstream revision. The SQL checks used disposable SQLite databases.
+The initial run used the original base 202b0a9. The counts and prefix checks above now include the 120 listening questions from 12cb873. The SQL checks used disposable SQLite databases.
 
 - `python3 scripts/build_reviewed_topics.py --check` passed.
 - `python3 -m unittest discover -s scripts/tests -v` passed all 89 tests. An initial run exposed historical counts that included the new batch and an indicator format assumption. Historical tests now select their original cohorts. The two affected History items check the exact code printed on PDF page 50.

@@ -1,17 +1,17 @@
-import { useLayoutEffect, useMemo, useRef } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Mascot, { useStillMascots } from './Mascot.jsx'
 import { advance, makeTrack } from '../walkMotion.js'
 
 export default function WalkingMascot({
   gender = 'male', type = 'youth', size = 64, speed = 1, y = 0,
-  walking = true, onPass, avatar, classLevel, lane = 0, clock, fill = 0.82, reaction, interaction,
+  walking = true, avatar, classLevel, lane = 0, clock, fill = 0.82, reaction, interaction,
 }) {
   const still = useStillMascots() || !walking
   const element = useRef(null)
   const shadows = useRef([])
   const localClock = useRef({ time: 0 })
   const route = useRef(null)
-  const lastLetter = useRef(-1)
+  const [wave, setWave] = useState(0)
   const timer = clock || localClock
   const walk = useMemo(() => ({
     interactive: Boolean(interaction),
@@ -22,11 +22,6 @@ export default function WalkingMascot({
       const body = track.at(time)
       const x = track.center + body.x * track.scale
       element.current.style.transform = `translate3d(${x - size / 2}px, 0, 0)`
-      const letter = Math.floor(x / track.width * 7)
-      if (onPass && letter !== lastLetter.current) {
-        lastLetter.current = letter
-        onPass(letter)
-      }
       const attention = interaction?.sample(lane, time, now, x, 0.18 * size, track.steps)
       return { time, body, track, attention, lead: lane === 1 ? -1 : 1, greeting: lane !== 0, reaction }
     },
@@ -37,7 +32,7 @@ export default function WalkingMascot({
       shadow.style.transform = `translate3d(${x * scale}px,0,0) scaleX(${length})`
       shadow.style.opacity = String(0.52 - 2 * lift)
     },
-  }), [timer, speed, size, lane, onPass, reaction, interaction])
+  }), [timer, speed, size, lane, reaction, interaction])
 
   useLayoutEffect(() => {
     const node = element.current
@@ -64,7 +59,16 @@ export default function WalkingMascot({
       {interaction && !still && (
         <button type="button" className="mascot-greet"
           aria-label={gender === 'female' ? 'Wave to the girl' : 'Wave to the boy'}
-          onClick={() => interaction.greet(lane, timer.current.time)} />
+          onClick={() => {
+            if (interaction.greet(lane, timer.current.time)) setWave(n => n + 1)
+          }}>
+          {wave > 0 && (
+            <svg key={wave} className="wave-spark" aria-hidden="true" viewBox="0 0 40 40">
+              <path fill="#ffda4c" d="m15 4 3 11 10 3-10 4-3 10-4-10-10-4 10-3z"/>
+              <path fill="#fff" d="m31 0 2 6 6 2-6 2-2 7-2-7-6-2 6-2zM29 25l2 5 5 2-5 2-2 6-2-6-5-2 5-2z"/>
+            </svg>
+          )}
+        </button>
       )}
     </div>
   )

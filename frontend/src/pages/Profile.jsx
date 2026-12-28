@@ -1,3 +1,4 @@
+import Campus from '../components/Campus.jsx'
 import { Icon, LeagueIcon, LevelIcon } from '../components/Icon.jsx'
 import { classLabel } from '../classLevels.js'
 import { useState, useEffect } from 'react'
@@ -50,19 +51,14 @@ function BadgeToast({ badge, onDone }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -20, scale: 0.8 }}
       transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-      style={{
-        position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)',
-        zIndex: 60, background: 'var(--glass-strong)', backdropFilter: 'blur(18px)',
-        border: '1px solid var(--gold)', borderRadius: 18, padding: '14px 22px',
-        display: 'flex', alignItems: 'center', gap: 12, boxShadow: '0 8px 30px rgba(0,0,0,0.4)',
-      }}
+      role="status"
     >
       <span style={{ fontSize: 32 }}><Icon name={badge.icon} /></span>
       <div>
         <div style={{ fontWeight: 800, color: 'var(--gold)', fontSize: 15 }}>{badge.name}</div>
         <div style={{ fontSize: 12, color: 'var(--muted)' }}>{badge.desc}</div>
       </div>
-      <button className="btn small" onClick={onDone} style={{ width: 'auto', marginLeft: 8 }}>Nice!</button>
+      <button className="btn small" onClick={onDone}>Nice!</button>
     </motion.div>
   )
 }
@@ -287,9 +283,9 @@ export default function Profile() {
         <button className="btn small" onClick={() => setProgressRetry((n) => n + 1)}>Retry progress refresh</button>
       </div>}
 
-      <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
       {/* ---- Header card ---- */}
       <motion.div className="profile-header" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+        <Campus compact />
         <div className="profile-avatar-ring">
           <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
         </div>
@@ -312,6 +308,8 @@ export default function Profile() {
           title="Settings"
         ><Icon name="settings" /></motion.button>
       </motion.div>
+
+      <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
 
       {/* ---- Level & league (engagement) ---- */}
       {xp && (

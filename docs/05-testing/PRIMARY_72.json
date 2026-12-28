@@ -1,8 +1,8 @@
 {
   "batch": "2026-12-28-primary-72",
-  "base": "202b0a9dbb7b27118dfb92d6f75aa7dbd084abc0",
-  "predecessor_count": 3632,
-  "predecessor_sha256": "2e7b9511b568aa25173c6784e3f3a045e81381f718642326fbc0bac7d4f8e30d",
+  "base": "12cb8739d526882f9b2990ecb06fd07e2b335b39",
+  "predecessor_count": 3752,
+  "predecessor_sha256": "36337a0a0122e3de8efd9d69e4fdbd42fb3034f6e3ed43520fccb8388248667e",
   "prior_gate_count": 1533,
   "prior_gate_sha256": "5ce15bc961a16ea5796281220bcfd1233c889d552d02139c1ff8f337a65cc44d",
   "daily_start_utc": 20261230,

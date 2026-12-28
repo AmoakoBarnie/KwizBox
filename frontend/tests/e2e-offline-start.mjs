@@ -482,11 +482,29 @@ db.close()
 
   // With no downloaded pack, a previously installed shell still gives a usable
   // explanation and route back to saved practice instead of a network error.
+  phase = 'no saved pack, connected shell setup'
   state = await openProfile('no-saved-pack')
   ;({ context, page } = state)
   await page.goto(base)
   await installed(page)
+  // The worker deliberately does not claim existing clients. An activated
+  // registration can still race the browser's first controlled navigation.
+  // Wait for actual service-worker control while online; never relax the
+  // following cold-offline response, ready-state or cache assertions.
+  await expect.poll(async () => {
+    const connected = await page.goto(`${base}/choose-quiz?offline=true`)
+    return connected?.fromServiceWorker() === true &&
+      await page.evaluate(() => Boolean(navigator.serviceWorker.controller))
+  }, {
+    message: 'An online navigation must be controlled before closing the browser',
+    timeout: 15000,
+    intervals: [250, 500, 1000],
+  }).toBe(true)
+  await expect(page.locator('[data-offline-shell="ready"]')).toBeVisible({ timeout: 40000 })
+  await assertPublicShellOnly(page)
+  await noBrowserFailures(state)
   await context.close()
+  phase = 'no saved pack, cold restart offline'
   state = await openProfile('no-saved-pack', true)
   ;({ context, page } = state)
   const emptyCold = await page.goto(`${base}/quiz?offline=true`, { waitUntil: 'domcontentloaded' })

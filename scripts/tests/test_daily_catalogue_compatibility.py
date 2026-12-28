@@ -23,7 +23,7 @@ LATER_BATCHES = {
 def load(p):
     rows = json.loads(p.read_text())
     if p.name == "reviewed_questions.json":
-        return [q for q in rows if q["question_type"] not in {"fill_blank", "blank_choice", "picture_id", "multi_select", "ordering", "matching", "diagram_label", "reading", "calculation"}]
+        return [q for q in rows if q["question_type"] not in {"fill_blank", "blank_choice", "picture_id", "multi_select", "ordering", "matching", "diagram_label", "reading", "calculation", "listening", "dictation"}]
     return rows
 def fingerprint(obj):
     return hashlib.sha256(json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()

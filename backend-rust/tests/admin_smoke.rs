@@ -187,6 +187,8 @@ async fn linked_questions_require_review_but_can_be_withdrawn() {
     let path = "/admin/questions";
     for (kind, subject, batch, id) in [
         ("reading", "English", "2026-12-27-reading-90", -1132741),
+        ("listening", "English", "2026-12-28-listening-120", -1134201),
+        ("dictation", "English", "2026-12-28-listening-120", -1134211),
         (
             "calculation",
             "Mathematics",
