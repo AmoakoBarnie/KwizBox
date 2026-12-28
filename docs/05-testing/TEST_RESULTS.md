@@ -1,5 +1,13 @@
 # TEST_RESULTS.md
 
+## 2026-12-28 | Phase 1.2 | Snapshot verification
+
+`python3 -m unittest discover -s scripts/tests` passed 103 tests including eight new recovery tests. In `backend-rust`, `cargo test --locked --test maintenance` passed seven. With a disposable database containing 3,962 reviewed questions and synthetic progress, both the Rust restore and `python3 scripts/verify_restore.py` matched all 25 tables including migration metadata. Integrity passed with zero foreign key violations and unchanged backup SHA-256.
+
+Public GET requests on 28 December 2026 returned a healthy service and 76 pairs across 18 subjects. Comparing distinct subject, class, topic and subtopic paths under the all-active assumption, `/curriculum/topics` returned 2,387 of 2,430 classic paths. With `practice_catalogue`, `interactive_formats` and `pair_formats` true it returned 668 of 670 general practice paths. Specialist formats are separate. These are menu paths, not row counts. The app image, current active rows, last backup and private recovery remain unverified. No live accounts, attempts or writes.
+
+Independent review — Pass after corrections. The independent reviewer reproduced incomplete schemas, a view replacing a required table, absent migration files and duplicate question or curriculum IDs. The fixes rejected each case. All eight checks passed independently on Python 3.12 and 3.13. A separate synthetic run correctly distinguished 3,962 reviewed entries, 3,961 stored, 3,960 active and 3,959 matched.
+
 ## 2026-12-28 | Phase 1.1 | Guest progress
 
 In `frontend`, `VITE_API_URL='' npm run build` passed, `node --test tests/*.test.js` passed 152 tests and `node tests/run-gameplay-browser.mjs` passed 12 gameplay and 18 UI cases using local Chromium 158 via `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. In `backend-rust`, `cargo test --locked --test auth --test gameplay_integrity` passed 17 + 16 tests. No live data used. Integration base `d3ef600`. Two browser runs caught a lazy mascot import interrupted when the test switched offline. Waiting for both canvases before the switch preserved all offline assertions and the full rerun passed. On local Vite, `node tests/policy-check.mjs` rendered all three pages and `node tests/policy-facts.mjs` passed 33 assertions.

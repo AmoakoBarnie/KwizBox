@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-28 | Phase 1.2 | Snapshot verification
+
+Verify the live image, installed batches, active rows, snapshot schedule and current private restore on Fly before changing production data. No production database files were accessed. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
 ## 2026-12-28 | Phase 1.1 | Guest progress
 
 The notice is integrated into the campus layout on `d3ef600`. Verify the deployed inventory and recovery separately before changing live data. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.

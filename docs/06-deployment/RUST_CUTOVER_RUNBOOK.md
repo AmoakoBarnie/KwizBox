@@ -61,6 +61,8 @@ Use the [content and scheduling checklist](DEPLOYMENT_GUIDE.md#content-and-sched
    with WAL configuration, so exercise it on a separate copy or use Python's
    SQLite backup API with the original opened read-only. A synthetic rehearsal
    is already recorded in TEST_RESULTS, but does not replace the real backup gate.
+   The [local restore check](BACKUP_AND_RECOVERY.md#local-restore-check) automates
+   the private comparison against a standalone snapshot.
 6. Deploy the reviewed image using `flyctl deploy --app kwizbox-gh --config
    fly-rust.toml --image <full-reviewed-image-reference> --strategy immediate
    --ha=false --update-only`. Select the observed Machine where applicable.

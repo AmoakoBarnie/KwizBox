@@ -502,3 +502,7 @@ JHS diagram PR #108 claimed an overlapping draft ID range during development. Re
 ## 2026-12-28 | Phase 1.1 | Guest progress
 
 The cookie provides access to the online guest record. Losing it does not request deletion. Guest results cannot be recovered by nickname or carried into a new account. See the guest flow in the player guide.
+
+## 2026-12-28 | Phase 1.2 | Snapshot verification
+
+The 28 December public menu check returned 18 subjects and 76 class and subject pairs. Free Play exposed 668 paths out of 670 predicted at d72c954. SHS 1 Computing and Elective Mathematics each lacked one. The earlier v61 snapshot is historical evidence only.
