@@ -1,0 +1,2170 @@
+{
+  "batch": "2026-12-28-listening-120",
+  "curriculum_sha256": "31727bc67e6beba32a5687fa6cffca9b41a4d13c5220e236534f1566fc0d8bdd",
+  "items": [
+    {
+      "id": -1134201,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "On the school roof",
+      "question_sha256": "c730586cbf30fea45d5b65db3108f2f11a0b3d7adaddb0a9abf286c09a45be2a",
+      "metadata_sha256": "6b64f0f8b59a8b1fa226036b1f1319a2fd6435291b13745d15793c54637530e1",
+      "blind_answers": [
+        "On the school roof",
+        "On the school roof"
+      ]
+    },
+    {
+      "id": -1134202,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "The wind",
+      "question_sha256": "a9735c87534f2a0dd9ab1ef3ba3c32893b529baf50aa969d5c54e27d41267ae0",
+      "metadata_sha256": "6b64f0f8b59a8b1fa226036b1f1319a2fd6435291b13745d15793c54637530e1",
+      "blind_answers": [
+        "The wind",
+        "The wind"
+      ]
+    },
+    {
+      "id": -1134203,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "Under a basket",
+      "question_sha256": "22e2584a8de379129634e6372532d619a4988f3a3a25cb5e9eaf628595bf31c3",
+      "metadata_sha256": "56f5af04aa22170ae239eab43904194ac934d2be8999d0f1f55bfac30e013863",
+      "blind_answers": [
+        "Under a basket",
+        "Under a basket"
+      ]
+    },
+    {
+      "id": -1134204,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "The fruit seller",
+      "question_sha256": "25ee8f4f6a8f69eb8768205cbc3c63c9a610acb58d8c4e6b14aa01e8e4a01a48",
+      "metadata_sha256": "56f5af04aa22170ae239eab43904194ac934d2be8999d0f1f55bfac30e013863",
+      "blind_answers": [
+        "The fruit seller",
+        "The fruit seller"
+      ]
+    },
+    {
+      "id": -1134205,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "Ten",
+      "question_sha256": "368d03652a243f11397b10e18d30664cb3d6f044b0d10346c35da1a04d0a3dcd",
+      "metadata_sha256": "3f1ccb1a338f0acb4498e998aeee845a7319c6e78e97de7b1afab66f862c9356",
+      "blind_answers": [
+        "Ten",
+        "Ten"
+      ]
+    },
+    {
+      "id": -1134206,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "They were still expecting morning break.",
+      "question_sha256": "135de567bedaadeac69d1d61cb29c3e8833dbf5b310ece5e1e3daf4e2cb6b985",
+      "metadata_sha256": "3f1ccb1a338f0acb4498e998aeee845a7319c6e78e97de7b1afab66f862c9356",
+      "blind_answers": [
+        "They were still expecting morning break.",
+        "They were still expecting morning break."
+      ]
+    },
+    {
+      "id": -1134207,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "A goat",
+      "question_sha256": "fc5e427aa26d0454fd2e295292a97bde096b4fb0b03e16623a2a548c7cd1238a",
+      "metadata_sha256": "7a73d9daccf8577a2d196dd40f4312d58e2374c09e96400be33f9f96e624c31e",
+      "blind_answers": [
+        "A goat",
+        "A goat"
+      ]
+    },
+    {
+      "id": -1134208,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "Sheep",
+      "question_sha256": "92d31aee6dce90e61880a8226d16a607705e43208c58f0cc6b83777b61e36b31",
+      "metadata_sha256": "7a73d9daccf8577a2d196dd40f4312d58e2374c09e96400be33f9f96e624c31e",
+      "blind_answers": [
+        "Sheep",
+        "Sheep"
+      ]
+    },
+    {
+      "id": -1134209,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "It started to rain.",
+      "question_sha256": "74aaf73452dc29554547a81ba73fbae0842da4b000428f2cc732ffe044b932ce",
+      "metadata_sha256": "09a53320c2325222439af078ad885c6716559b09792696a89edc2e328a1fc38b",
+      "blind_answers": [
+        "It started to rain.",
+        "It started to rain."
+      ]
+    },
+    {
+      "id": -1134210,
+      "category": "Listening comprehension",
+      "indicator": "B4.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=31",
+      "answer": "It started on time.",
+      "question_sha256": "1a9ff744d1a9d059611caaeb35a12177a5c98d64bf08dcb12fd7bb2cbaf825b0",
+      "metadata_sha256": "09a53320c2325222439af078ad885c6716559b09792696a89edc2e328a1fc38b",
+      "blind_answers": [
+        "It started on time.",
+        "It started on time."
+      ]
+    },
+    {
+      "id": -1134211,
+      "category": "Dictation and spelling",
+      "indicator": "B4.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=92",
+      "answer": "yellow",
+      "question_sha256": "ef390f0136adafdb7abe35df8ba740adb9458c6209ec4cfb78961d3b1509fc66",
+      "metadata_sha256": "3bdb57b551b4cc69552e6ea7a40303e7a972d035e07ccb8cebba7b07f94fb376",
+      "blind_answers": [
+        "yellow",
+        "yellow"
+      ]
+    },
+    {
+      "id": -1134212,
+      "category": "Dictation and spelling",
+      "indicator": "B4.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=92",
+      "answer": "The yellow basket fell.",
+      "question_sha256": "879b5bfc92f47727550a442b543c1aeb902e01a845a014cd74798d969672f82d",
+      "metadata_sha256": "3bdb57b551b4cc69552e6ea7a40303e7a972d035e07ccb8cebba7b07f94fb376",
+      "blind_answers": [
+        "The yellow basket fell.",
+        "The yellow basket fell."
+      ]
+    },
+    {
+      "id": -1134213,
+      "category": "Dictation and spelling",
+      "indicator": "B4.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=92",
+      "answer": "away",
+      "question_sha256": "ac4660f282304499a0b1e81e1183b2f24312777653f86407580f575ca2978f95",
+      "metadata_sha256": "c748eddb62234356e821d07d76f1031207b3184a523e55f53db5a49121453302",
+      "blind_answers": [
+        "away",
+        "away"
+      ]
+    },
+    {
+      "id": -1134214,
+      "category": "Dictation and spelling",
+      "indicator": "B4.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=92",
+      "answer": "Seven birds flew away.",
+      "question_sha256": "e768ca82432fe46148e44a3bab9aca25315172c920b41e7cb8272231f4998624",
+      "metadata_sha256": "c748eddb62234356e821d07d76f1031207b3184a523e55f53db5a49121453302",
+      "blind_answers": [
+        "Seven birds flew away.",
+        "Seven birds flew away."
+      ]
+    },
+    {
+      "id": -1134215,
+      "category": "Dictation and spelling",
+      "indicator": "B4.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=92",
+      "answer": "rabbit",
+      "question_sha256": "2cc31c82049761d1306d62ed2f830dffa7db1bb5e4113edc4063182781c0b233",
+      "metadata_sha256": "30965761eb199bc6f29466330d8d57adb794acd3cdd7e529249746dccb58aa45",
+      "blind_answers": [
+        "rabbit",
+        "rabbit"
+      ]
+    },
+    {
+      "id": -1134216,
+      "category": "Dictation and spelling",
+      "indicator": "B4.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=92",
+      "answer": "A rabbit crossed the road.",
+      "question_sha256": "a0ea9312e8734b1c4354ae2b790a3830282a44d1f0ff4956bb16b6a1066b264c",
+      "metadata_sha256": "30965761eb199bc6f29466330d8d57adb794acd3cdd7e529249746dccb58aa45",
+      "blind_answers": [
+        "A rabbit crossed the road.",
+        "A rabbit crossed the road."
+      ]
+    },
+    {
+      "id": -1134217,
+      "category": "Dictation and spelling",
+      "indicator": "B4.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=92",
+      "answer": "bread",
+      "question_sha256": "7637a21a496767e427c218cb4438051a4d2f17c837bbdb64df0ebb23924e4c19",
+      "metadata_sha256": "eb72b7aff16d24fdcd9cd312f3a1a6701e5df3804408a04db02a6a051d39144b",
+      "blind_answers": [
+        "bread",
+        "bread"
+      ]
+    },
+    {
+      "id": -1134218,
+      "category": "Dictation and spelling",
+      "indicator": "B4.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=92",
+      "answer": "My sister sells bread.",
+      "question_sha256": "c452d4a8444b82f5eb1e559e9d1e39c70e0c1c94769ba2bb602683ade8b95c12",
+      "metadata_sha256": "eb72b7aff16d24fdcd9cd312f3a1a6701e5df3804408a04db02a6a051d39144b",
+      "blind_answers": [
+        "My sister sells bread.",
+        "My sister sells bread."
+      ]
+    },
+    {
+      "id": -1134219,
+      "category": "Pronunciation and phonics",
+      "indicator": "B4.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=41",
+      "answer": "f",
+      "question_sha256": "b6fdc78ebb66b40363880c46dd1e85fe94d5bb43de9a1ea26247c28843e40508",
+      "metadata_sha256": "54771581c5d06cc00c398f1e075f72e9ed94e34ba97148cf4a737439d151b242",
+      "blind_answers": [
+        "f",
+        "f"
+      ]
+    },
+    {
+      "id": -1134220,
+      "category": "Pronunciation and phonics",
+      "indicator": "B4.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=41",
+      "answer": "Fan",
+      "question_sha256": "c13f8f8bf41db15eef54c02f36faa7035aaaa4425da40a3f43fbb1d95158f5af",
+      "metadata_sha256": "54771581c5d06cc00c398f1e075f72e9ed94e34ba97148cf4a737439d151b242",
+      "blind_answers": [
+        "Fan",
+        "Fan"
+      ]
+    },
+    {
+      "id": -1134221,
+      "category": "Pronunciation and phonics",
+      "indicator": "B4.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=41",
+      "answer": "m",
+      "question_sha256": "ed3307b4278867ef3eed4d97b595eacccec76e23bbd320dbd05b2a1f4d5581dd",
+      "metadata_sha256": "c4617b8b1a14f40caafe2ffd51ea4bcff4ba426fa37e55c2f480e7d50f0204e7",
+      "blind_answers": [
+        "m",
+        "m"
+      ]
+    },
+    {
+      "id": -1134222,
+      "category": "Pronunciation and phonics",
+      "indicator": "B4.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=41",
+      "answer": "Bus",
+      "question_sha256": "038f755f1a4021a3fb6a3525826f0b00d5d7c5dc365456eeace3f19eb9315701",
+      "metadata_sha256": "c4617b8b1a14f40caafe2ffd51ea4bcff4ba426fa37e55c2f480e7d50f0204e7",
+      "blind_answers": [
+        "Bus",
+        "Bus"
+      ]
+    },
+    {
+      "id": -1134223,
+      "category": "Pronunciation and phonics",
+      "indicator": "B4.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=41",
+      "answer": "s",
+      "question_sha256": "b6c4600b6787003206113a572912cdfec73d064d2a4455a9b37fd56816f193d1",
+      "metadata_sha256": "833a12b45ffc3077b7c9b5af140d5ff9dc215f38dbd23ef16364d1e1ba001d68",
+      "blind_answers": [
+        "s",
+        "s"
+      ]
+    },
+    {
+      "id": -1134224,
+      "category": "Pronunciation and phonics",
+      "indicator": "B4.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=41",
+      "answer": "Salt",
+      "question_sha256": "62b36529afe08041c82d810662da1b80aae1cbb2cc7036cdf1d447809a322138",
+      "metadata_sha256": "833a12b45ffc3077b7c9b5af140d5ff9dc215f38dbd23ef16364d1e1ba001d68",
+      "blind_answers": [
+        "Salt",
+        "Salt"
+      ]
+    },
+    {
+      "id": -1134225,
+      "category": "Following spoken instructions",
+      "indicator": "B4.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=37",
+      "answer": "A star",
+      "question_sha256": "4bc242d91a640b34d5e35f000a862a3a65aa7cfd32a855a3673438ea3b79c0c5",
+      "metadata_sha256": "c1e140310dbe13909f46c309d17dd6432aaa6f739b1a60363d151cc1e3ee8d25",
+      "blind_answers": [
+        "A star",
+        "A star"
+      ]
+    },
+    {
+      "id": -1134226,
+      "category": "Following spoken instructions",
+      "indicator": "B4.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=37",
+      "answer": "Below the circle",
+      "question_sha256": "3857c45ec503e151693a5968bcabb62b3f0d555e7b7f37935e48f10c81f9933a",
+      "metadata_sha256": "c1e140310dbe13909f46c309d17dd6432aaa6f739b1a60363d151cc1e3ee8d25",
+      "blind_answers": [
+        "Below the circle",
+        "Below the circle"
+      ]
+    },
+    {
+      "id": -1134227,
+      "category": "Following spoken instructions",
+      "indicator": "B4.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=37",
+      "answer": "The blue one",
+      "question_sha256": "744c23a5cac080050b96e8fa4fbe435ebea668ba097964717b9d2f11b5585393",
+      "metadata_sha256": "16349f127ccfe9a672a3efa7fa261771ba2508bc7e73797663e4bf05bcd1abad",
+      "blind_answers": [
+        "The blue one",
+        "The blue one"
+      ]
+    },
+    {
+      "id": -1134228,
+      "category": "Following spoken instructions",
+      "indicator": "B4.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=37",
+      "answer": "Beside the door",
+      "question_sha256": "51bca9675722af28f955762119aebbbbd7f0da648fe8dbad74544fbfb3a6e11c",
+      "metadata_sha256": "16349f127ccfe9a672a3efa7fa261771ba2508bc7e73797663e4bf05bcd1abad",
+      "blind_answers": [
+        "Beside the door",
+        "Beside the door"
+      ]
+    },
+    {
+      "id": -1134229,
+      "category": "Following spoken instructions",
+      "indicator": "B4.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=37",
+      "answer": "Four",
+      "question_sha256": "e31f067af7a3edef86fa2f5ffe8e4c6abafcb6ad5eb214a56cc4b498ee7bd114",
+      "metadata_sha256": "8e82d6c2ccfab69d650a54d6c17f31189b7f412ffdcccbfb034337bbd68d6f0a",
+      "blind_answers": [
+        "Four",
+        "Four"
+      ]
+    },
+    {
+      "id": -1134230,
+      "category": "Following spoken instructions",
+      "indicator": "B4.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=37",
+      "answer": "Turn left",
+      "question_sha256": "9e0f9192e84799be84c3ca572d2501b25cc978db7470fae72f2d75dec4fcfb50",
+      "metadata_sha256": "8e82d6c2ccfab69d650a54d6c17f31189b7f412ffdcccbfb034337bbd68d6f0a",
+      "blind_answers": [
+        "Turn left",
+        "Turn left"
+      ]
+    },
+    {
+      "id": -1134231,
+      "category": "Vocabulary in context",
+      "indicator": "B4.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=54",
+      "answer": "Not wide",
+      "question_sha256": "c6f49b007aaf35f8ddbedeec8b014073158c22348746de398b6487d6893b7c84",
+      "metadata_sha256": "29792d7aaf99db4f972cfa692f97dfb3012a3712a9b88e5a89fda6995c419833",
+      "blind_answers": [
+        "Not wide",
+        "Not wide"
+      ]
+    },
+    {
+      "id": -1134232,
+      "category": "Vocabulary in context",
+      "indicator": "B4.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=54",
+      "answer": "Narrow",
+      "question_sha256": "23b92a51d8d7032006fa9a0176b7a8bb5ae892193d405e53960f2eb0854e9ed0",
+      "metadata_sha256": "29792d7aaf99db4f972cfa692f97dfb3012a3712a9b88e5a89fda6995c419833",
+      "blind_answers": [
+        "Narrow",
+        "Narrow"
+      ]
+    },
+    {
+      "id": -1134233,
+      "category": "Vocabulary in context",
+      "indicator": "B4.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=54",
+      "answer": "Moved quickly",
+      "question_sha256": "1142b96cbefcc4af9700c66b81d6f652248b93729913fe2921bfa209608ae387",
+      "metadata_sha256": "3c7e76434b4250308eae3fc1c9f5f9da96257b15c748f563eb88bd61c5c096ab",
+      "blind_answers": [
+        "Moved quickly",
+        "Moved quickly"
+      ]
+    },
+    {
+      "id": -1134234,
+      "category": "Vocabulary in context",
+      "indicator": "B4.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=54",
+      "answer": "Thirsty",
+      "question_sha256": "2aa59530d8e744e9bafd1c1dc5a11ebfee4386cec41b6ac0baabf3a6ed602207",
+      "metadata_sha256": "3c7e76434b4250308eae3fc1c9f5f9da96257b15c748f563eb88bd61c5c096ab",
+      "blind_answers": [
+        "Thirsty",
+        "Thirsty"
+      ]
+    },
+    {
+      "id": -1134235,
+      "category": "Vocabulary in context",
+      "indicator": "B4.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=54",
+      "answer": "Containing nothing",
+      "question_sha256": "ec9e64639d45eddd520fcc90e92e4c26ec4fb9b31c02825819b08171863f7187",
+      "metadata_sha256": "6729b34902cf74ca42f9622a985294d9eb569d07db2be6459ea138f25e57aaa0",
+      "blind_answers": [
+        "Containing nothing",
+        "Containing nothing"
+      ]
+    },
+    {
+      "id": -1134236,
+      "category": "Vocabulary in context",
+      "indicator": "B4.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=54",
+      "answer": "Gone",
+      "question_sha256": "56cc739fcf367081f438ebe3420530fbc9014298f54060f6245dec97d2299768",
+      "metadata_sha256": "6729b34902cf74ca42f9622a985294d9eb569d07db2be6459ea138f25e57aaa0",
+      "blind_answers": [
+        "Gone",
+        "Gone"
+      ]
+    },
+    {
+      "id": -1134237,
+      "category": "Listening and sequencing",
+      "indicator": "B4.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "answer": "It was sliced.",
+      "question_sha256": "a8b79c99f789c308a4802ab3f09101c3f4bce82091f77b5056d436754ffad1cc",
+      "metadata_sha256": "4c8ba42a7fed1da862ecf6e57d0a378e33fe57ca6fe733672f4e688200f956fb",
+      "blind_answers": [
+        "It was sliced.",
+        "It was sliced."
+      ]
+    },
+    {
+      "id": -1134238,
+      "category": "Listening and sequencing",
+      "indicator": "B4.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "answer": "Putting the pieces on a plate",
+      "question_sha256": "846b03b9c35a0271261fd8b87a4e879fa7d919bd5962f1742b0bad103cabc849",
+      "metadata_sha256": "4c8ba42a7fed1da862ecf6e57d0a378e33fe57ca6fe733672f4e688200f956fb",
+      "blind_answers": [
+        "Putting the pieces on a plate",
+        "Putting the pieces on a plate"
+      ]
+    },
+    {
+      "id": -1134239,
+      "category": "Listening and sequencing",
+      "indicator": "B4.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "answer": "A bell rang.",
+      "question_sha256": "f2008bd98e3741b54b0a6ed06ce5a749e1500b2966d28f5286514fc3a2c2a1ce",
+      "metadata_sha256": "f238cc693cd67e40a47936c5289d95910aca34471bd5e6320acbdbbbc7bf2b43",
+      "blind_answers": [
+        "A bell rang.",
+        "A bell rang."
+      ]
+    },
+    {
+      "id": -1134240,
+      "category": "Listening and sequencing",
+      "indicator": "B4.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=51",
+      "answer": "The crowd started clapping.",
+      "question_sha256": "d29c58616523a855a4d88d16e4fcfaadf524a8f0cc4dbca8bcf975f7e1c5355a",
+      "metadata_sha256": "f238cc693cd67e40a47936c5289d95910aca34471bd5e6320acbdbbbc7bf2b43",
+      "blind_answers": [
+        "The crowd started clapping.",
+        "The crowd started clapping."
+      ]
+    },
+    {
+      "id": -1134241,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "They needed to mend their net.",
+      "question_sha256": "1de1d510df77788cd4d1d4a48f8190dd04c3e38baea30e849f5e028ea6407de1",
+      "metadata_sha256": "e8c2e4d88501052147c1b7f994722bf48f1e09ed100999198dd992f9b30ce6b9",
+      "blind_answers": [
+        "They needed to mend their net.",
+        "They needed to mend their net."
+      ]
+    },
+    {
+      "id": -1134242,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "Under a palm tree",
+      "question_sha256": "8dfb860dae281d58b89c6679e4e1f6b5f587ee0fce398e2e06125c70f79f2f9e",
+      "metadata_sha256": "e8c2e4d88501052147c1b7f994722bf48f1e09ed100999198dd992f9b30ce6b9",
+      "blind_answers": [
+        "Under a palm tree",
+        "Under a palm tree"
+      ]
+    },
+    {
+      "id": -1134243,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "The school bus was full.",
+      "question_sha256": "4eab2f80c75d662e2a62aeb6bc46fc81bc0661ec885411dc06e82b2b3f7fe9a5",
+      "metadata_sha256": "2c73e9e9754705cf1bb751e6554acf4cc6212aeda21a99cdf576f463d8a659a8",
+      "blind_answers": [
+        "The school bus was full.",
+        "The school bus was full."
+      ]
+    },
+    {
+      "id": -1134244,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "A teacher",
+      "question_sha256": "f79c6fdffaefc1401385d4db5abcbfc8eadf3c26382e9de9488f0161e681ee25",
+      "metadata_sha256": "2c73e9e9754705cf1bb751e6554acf4cc6212aeda21a99cdf576f463d8a659a8",
+      "blind_answers": [
+        "A teacher",
+        "A teacher"
+      ]
+    },
+    {
+      "id": -1134245,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "To protect the seeds from birds",
+      "question_sha256": "fa5d255355d601b2fd44cc72181b410168730be9344da6bc914193bcb1e2bca4",
+      "metadata_sha256": "d11191955002163817ecde59cb726866ff3ed804264557cc0d9f1d517d5af7f9",
+      "blind_answers": [
+        "To protect the seeds from birds",
+        "To protect the seeds from birds"
+      ]
+    },
+    {
+      "id": -1134246,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "Two",
+      "question_sha256": "8c38667ae2e5de33ee04109005d7581e16643afb9bcb562e0f9d7a62ebb45a14",
+      "metadata_sha256": "d11191955002163817ecde59cb726866ff3ed804264557cc0d9f1d517d5af7f9",
+      "blind_answers": [
+        "Two",
+        "Two"
+      ]
+    },
+    {
+      "id": -1134247,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "The word in her notebook",
+      "question_sha256": "bb39a80dfcef914b15e243978bd898ef30348a3ee3904e8741dc380a1e44e6fa",
+      "metadata_sha256": "57d85d7eefc0f23d1be01f604db8d622abf0f7678649db53514cb5fbe90df45b",
+      "blind_answers": [
+        "The word in her notebook",
+        "The word in her notebook"
+      ]
+    },
+    {
+      "id": -1134248,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "Grace was checking the spelling in her mind.",
+      "question_sha256": "a4c7eb8414ffc625d84edb12754eb7f02452eff25cd8c8465be75ab3544958e1",
+      "metadata_sha256": "57d85d7eefc0f23d1be01f604db8d622abf0f7678649db53514cb5fbe90df45b",
+      "blind_answers": [
+        "Grace was checking the spelling in her mind.",
+        "Grace was checking the spelling in her mind."
+      ]
+    },
+    {
+      "id": -1134249,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "Three",
+      "question_sha256": "b958687d93c0b296cfecbad8ac2d7065d3cc694a8d1a8cb084e0a002c618b95d",
+      "metadata_sha256": "89fd117df343e2d9f2c37794613668708569bb72ed11bef699856afeecaea40f",
+      "blind_answers": [
+        "Three",
+        "Three"
+      ]
+    },
+    {
+      "id": -1134250,
+      "category": "Listening comprehension",
+      "indicator": "B5.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=102",
+      "answer": "A queue remained outside.",
+      "question_sha256": "350ac1fafe6472e090c28648e74daff9dd2eb5998195976cf72626399d175640",
+      "metadata_sha256": "89fd117df343e2d9f2c37794613668708569bb72ed11bef699856afeecaea40f",
+      "blind_answers": [
+        "A queue remained outside.",
+        "A queue remained outside."
+      ]
+    },
+    {
+      "id": -1134251,
+      "category": "Dictation and spelling",
+      "indicator": "B5.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=174",
+      "answer": "lantern",
+      "question_sha256": "2a8384e73c2eef42ad275f78cdc72fb4e87aa0dde18f76e2cbabda567e8586b5",
+      "metadata_sha256": "e4a2884721c50de1f70c7825bee54cb2b0fa3909a0db7ace45e638cdab87e89f",
+      "blind_answers": [
+        "lantern",
+        "lantern"
+      ]
+    },
+    {
+      "id": -1134252,
+      "category": "Dictation and spelling",
+      "indicator": "B5.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=174",
+      "answer": "The bright lantern shines.",
+      "question_sha256": "f39e0afb65e7ef197bf0f5aa53a3607dcc2b4e3d47b9d6efa5e106e07d6260a3",
+      "metadata_sha256": "e4a2884721c50de1f70c7825bee54cb2b0fa3909a0db7ace45e638cdab87e89f",
+      "blind_answers": [
+        "The bright lantern shines.",
+        "The bright lantern shines."
+      ]
+    },
+    {
+      "id": -1134253,
+      "category": "Dictation and spelling",
+      "indicator": "B5.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=174",
+      "answer": "groundnuts",
+      "question_sha256": "0d986aba9dd810c2036e3216678d7d0fbc968c38d4de79630b2ca32643ad7be8",
+      "metadata_sha256": "2529b93d7b10943f43e9a031848122ad3719b1b58b35a1a0bd69491544450680",
+      "blind_answers": [
+        "groundnuts",
+        "groundnuts"
+      ]
+    },
+    {
+      "id": -1134254,
+      "category": "Dictation and spelling",
+      "indicator": "B5.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=174",
+      "answer": "A farmer planted groundnuts.",
+      "question_sha256": "ecb8f49ba21fce73d53099d1808eeff03d57d44058382be002c7a5875fec159c",
+      "metadata_sha256": "2529b93d7b10943f43e9a031848122ad3719b1b58b35a1a0bd69491544450680",
+      "blind_answers": [
+        "A farmer planted groundnuts.",
+        "A farmer planted groundnuts."
+      ]
+    },
+    {
+      "id": -1134255,
+      "category": "Dictation and spelling",
+      "indicator": "B5.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=174",
+      "answer": "carried",
+      "question_sha256": "32dfe2551524262638456ed730144cd23f5d5b233f9e5306c3b38250791ffe2f",
+      "metadata_sha256": "4c2fcb5260c38fd3ba6be4ed6643652c3b125e960e4269b580ec72981f41fbff",
+      "blind_answers": [
+        "carried",
+        "carried"
+      ]
+    },
+    {
+      "id": -1134256,
+      "category": "Dictation and spelling",
+      "indicator": "B5.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=174",
+      "answer": "We carried fresh oranges.",
+      "question_sha256": "3c8d2c3efdf0df6fdb0e3a85f0b73ed833b239b52c1798765640e92c673981bb",
+      "metadata_sha256": "4c2fcb5260c38fd3ba6be4ed6643652c3b125e960e4269b580ec72981f41fbff",
+      "blind_answers": [
+        "We carried fresh oranges.",
+        "We carried fresh oranges."
+      ]
+    },
+    {
+      "id": -1134257,
+      "category": "Dictation and spelling",
+      "indicator": "B5.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=174",
+      "answer": "proudly",
+      "question_sha256": "511c4419f5a731b10ceec227368451750c8011dd4b7367b458ed2afea1529224",
+      "metadata_sha256": "7d03f01a79cd0e1ea1a6d468ab94bd1cf0be3ccd5d50654e4ef8c09071cfba32",
+      "blind_answers": [
+        "proudly",
+        "proudly"
+      ]
+    },
+    {
+      "id": -1134258,
+      "category": "Dictation and spelling",
+      "indicator": "B5.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=174",
+      "answer": "Our teacher smiled proudly.",
+      "question_sha256": "96a271af796a9d7ed6291181c1f12389d1de208791fc7d43fbc65fbb7df885da",
+      "metadata_sha256": "7d03f01a79cd0e1ea1a6d468ab94bd1cf0be3ccd5d50654e4ef8c09071cfba32",
+      "blind_answers": [
+        "Our teacher smiled proudly.",
+        "Our teacher smiled proudly."
+      ]
+    },
+    {
+      "id": -1134259,
+      "category": "Pronunciation and phonics",
+      "indicator": "B5.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=115",
+      "answer": "City",
+      "question_sha256": "710ff64be1d4bbbbee76b956285edbe48dbb500b8cee0a450546aaf6d52534d5",
+      "metadata_sha256": "accf33f3eabc7bd6dec6d5e75c183b18fbf8ad6173c696bac5596027c1cefcc2",
+      "blind_answers": [
+        "City",
+        "City"
+      ]
+    },
+    {
+      "id": -1134260,
+      "category": "Pronunciation and phonics",
+      "indicator": "B5.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=115",
+      "answer": "Crowd",
+      "question_sha256": "b53c8a23958d8916a2fc1b7a29d712a1f64b486ecd5c05cd60533f941638821e",
+      "metadata_sha256": "accf33f3eabc7bd6dec6d5e75c183b18fbf8ad6173c696bac5596027c1cefcc2",
+      "blind_answers": [
+        "Crowd",
+        "Crowd"
+      ]
+    },
+    {
+      "id": -1134261,
+      "category": "Pronunciation and phonics",
+      "indicator": "B5.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=115",
+      "answer": "Gentle",
+      "question_sha256": "3dca08c504749a2c1ebc9e4af6ba77ab3aace8aafe727dd9857ae5a9e450e933",
+      "metadata_sha256": "38d36f09835f92dff64529a872e5eee8df9a32b86f7786e383bdde6b7485c389",
+      "blind_answers": [
+        "Gentle",
+        "Gentle"
+      ]
+    },
+    {
+      "id": -1134262,
+      "category": "Pronunciation and phonics",
+      "indicator": "B5.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=115",
+      "answer": "Gift",
+      "question_sha256": "23eb1f23622ba1e8325a89aa97eaea3e35de389dc6ecd8561f21a78bea03f8eb",
+      "metadata_sha256": "38d36f09835f92dff64529a872e5eee8df9a32b86f7786e383bdde6b7485c389",
+      "blind_answers": [
+        "Gift",
+        "Gift"
+      ]
+    },
+    {
+      "id": -1134263,
+      "category": "Pronunciation and phonics",
+      "indicator": "B5.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=115",
+      "answer": "Cereal",
+      "question_sha256": "1c23ad14c057bbfefd5cae0a1072a86e37d787e441d7d35d056ce3ab86ef29f4",
+      "metadata_sha256": "dd59d529498a5fbcddb11bd190bc37340ed4f31de9c288a1a1c3799b18ffadd5",
+      "blind_answers": [
+        "Cereal",
+        "Cereal"
+      ]
+    },
+    {
+      "id": -1134264,
+      "category": "Pronunciation and phonics",
+      "indicator": "B5.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=115",
+      "answer": "Clean and cups",
+      "question_sha256": "200cfe0bdf9191eaac4df5da3f373882cef924c4247be3a7e68a2d9deb45380a",
+      "metadata_sha256": "dd59d529498a5fbcddb11bd190bc37340ed4f31de9c288a1a1c3799b18ffadd5",
+      "blind_answers": [
+        "Clean and cups",
+        "Clean and cups"
+      ]
+    },
+    {
+      "id": -1134265,
+      "category": "Following spoken instructions",
+      "indicator": "B5.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=109",
+      "answer": "The second on the right",
+      "question_sha256": "a0759985a999a9a21b2e45431786ec6b6e09abe0a96bb70e4651599da53def69",
+      "metadata_sha256": "61040f4f9ec42396447a7dd14719445899a1ef5ba92e427c66c28ce39570e95f",
+      "blind_answers": [
+        "The second on the right",
+        "The second on the right"
+      ]
+    },
+    {
+      "id": -1134266,
+      "category": "Following spoken instructions",
+      "indicator": "B5.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=109",
+      "answer": "Before the stairs",
+      "question_sha256": "52cfec68d5fabe75de5459a819801d07ef2e212dcf62c2dcaa453154009a8c58",
+      "metadata_sha256": "61040f4f9ec42396447a7dd14719445899a1ef5ba92e427c66c28ce39570e95f",
+      "blind_answers": [
+        "Before the stairs",
+        "Before the stairs"
+      ]
+    },
+    {
+      "id": -1134267,
+      "category": "Following spoken instructions",
+      "indicator": "B5.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=109",
+      "answer": "The back",
+      "question_sha256": "981e480583f0d1f7d44cef6e1d1857b9915a716b64f80121db2b96f0ca064b6b",
+      "metadata_sha256": "5eac97f705b4564ff51bc8c24978967826f955975c88d8fa4fd13a625f580fd1",
+      "blind_answers": [
+        "The back",
+        "The back"
+      ]
+    },
+    {
+      "id": -1134268,
+      "category": "Following spoken instructions",
+      "indicator": "B5.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=109",
+      "answer": "Write a greeting",
+      "question_sha256": "b4036c41c051296189403aee4b99649e9e20a2dfd6fcfe975868bb24b12053d4",
+      "metadata_sha256": "5eac97f705b4564ff51bc8c24978967826f955975c88d8fa4fd13a625f580fd1",
+      "blind_answers": [
+        "Write a greeting",
+        "Write a greeting"
+      ]
+    },
+    {
+      "id": -1134269,
+      "category": "Following spoken instructions",
+      "indicator": "B5.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=109",
+      "answer": "On top of the books",
+      "question_sha256": "144ce437563868e27e596ad356e1d19fea3fc685441d5f1a9677ef7fed256e90",
+      "metadata_sha256": "aa586f9fc2bd70a7af3a038a83b01af4ea1f626a26f3e814930e1774ed542282",
+      "blind_answers": [
+        "On top of the books",
+        "On top of the books"
+      ]
+    },
+    {
+      "id": -1134270,
+      "category": "Following spoken instructions",
+      "indicator": "B5.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=109",
+      "answer": "String",
+      "question_sha256": "e94816e2c11339c195438171e94f207bee4d0f38f115a4be78f54b9fe8f7e5fc",
+      "metadata_sha256": "aa586f9fc2bd70a7af3a038a83b01af4ea1f626a26f3e814930e1774ed542282",
+      "blind_answers": [
+        "String",
+        "String"
+      ]
+    },
+    {
+      "id": -1134271,
+      "category": "Vocabulary in context",
+      "indicator": "B5.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+      "answer": "Strong",
+      "question_sha256": "fa1e9105b7fd8ef91730f87c9f9df88fabcdb58fd365517776202b5917e02707",
+      "metadata_sha256": "4eb89c31e668026aa8ed118b97f28cbd8af86d29e62e8f6d50da625b128b86e2",
+      "blind_answers": [
+        "Strong",
+        "Strong"
+      ]
+    },
+    {
+      "id": -1134272,
+      "category": "Vocabulary in context",
+      "indicator": "B5.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+      "answer": "Rough",
+      "question_sha256": "7a6e1c180cf0fb19ead3091a4575cb25890d8f569168afcd985d34eb06cae942",
+      "metadata_sha256": "4eb89c31e668026aa8ed118b97f28cbd8af86d29e62e8f6d50da625b128b86e2",
+      "blind_answers": [
+        "Rough",
+        "Rough"
+      ]
+    },
+    {
+      "id": -1134273,
+      "category": "Vocabulary in context",
+      "indicator": "B5.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+      "answer": "Unwilling",
+      "question_sha256": "c97fb4d03268bf1c73daec1698fe7f630eff4641635d305270181d8d5d4df86f",
+      "metadata_sha256": "27982792e7781dea9a5a2b21f73cea48fc12d5d6c600e03f187c841a4abff662",
+      "blind_answers": [
+        "Unwilling",
+        "Unwilling"
+      ]
+    },
+    {
+      "id": -1134274,
+      "category": "Vocabulary in context",
+      "indicator": "B5.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+      "answer": "Microphone",
+      "question_sha256": "5f0fb51e99f6897275428a4cc2e112102633b623621c28cdd05927e4c99f80ed",
+      "metadata_sha256": "27982792e7781dea9a5a2b21f73cea48fc12d5d6c600e03f187c841a4abff662",
+      "blind_answers": [
+        "Microphone",
+        "Microphone"
+      ]
+    },
+    {
+      "id": -1134275,
+      "category": "Vocabulary in context",
+      "indicator": "B5.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+      "answer": "Easy to see through",
+      "question_sha256": "16f4812147b8aa599692c2e1c5ea08338502c1918a500007e181ea459d197bf7",
+      "metadata_sha256": "ecd968b12071b2f6d20f07790868295acd5ba2632c4d5a19ff6593fc459cdf19",
+      "blind_answers": [
+        "Easy to see through",
+        "Easy to see through"
+      ]
+    },
+    {
+      "id": -1134276,
+      "category": "Vocabulary in context",
+      "indicator": "B5.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=126",
+      "answer": "Every",
+      "question_sha256": "3cd4b533f7f7e979ed3ab50342492fc1b5401b6707e680fa96092340d76cc69b",
+      "metadata_sha256": "ecd968b12071b2f6d20f07790868295acd5ba2632c4d5a19ff6593fc459cdf19",
+      "blind_answers": [
+        "Every",
+        "Every"
+      ]
+    },
+    {
+      "id": -1134277,
+      "category": "Listening and sequencing",
+      "indicator": "B5.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "answer": "Painting the frame",
+      "question_sha256": "b4444adce9381fe613d9c3482ea2495d13a822ef4bdc358288604b769314f4e3",
+      "metadata_sha256": "d0f48d00a1e0478892e4c6700bb97eebe36250071db8ac8d3f9016c4b1c03a9e",
+      "blind_answers": [
+        "Painting the frame",
+        "Painting the frame"
+      ]
+    },
+    {
+      "id": -1134278,
+      "category": "Listening and sequencing",
+      "indicator": "B5.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "answer": "Putting the broom away",
+      "question_sha256": "9878340d9a2a56ce509a9d8968bbdf94529a298e7627d1dc516bcc6a39970ac0",
+      "metadata_sha256": "d0f48d00a1e0478892e4c6700bb97eebe36250071db8ac8d3f9016c4b1c03a9e",
+      "blind_answers": [
+        "Putting the broom away",
+        "Putting the broom away"
+      ]
+    },
+    {
+      "id": -1134279,
+      "category": "Listening and sequencing",
+      "indicator": "B5.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "answer": "Raised her hand",
+      "question_sha256": "915d54fd8ba43cc3fffded6fcc870623dce649f4a917c65d516e521963e7c2a9",
+      "metadata_sha256": "7a09cea75055e2e1d57e8d69cb8017ad77aea3def09f47bbf87f82a1057b8a84",
+      "blind_answers": [
+        "Raised her hand",
+        "Raised her hand"
+      ]
+    },
+    {
+      "id": -1134280,
+      "category": "Listening and sequencing",
+      "indicator": "B5.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=123",
+      "answer": "Formed a circle",
+      "question_sha256": "5020c49ea6d0722021f417d4f723885c7d93fe8be52487d7c772dcdcde7b7a0e",
+      "metadata_sha256": "7a09cea75055e2e1d57e8d69cb8017ad77aea3def09f47bbf87f82a1057b8a84",
+      "blind_answers": [
+        "Formed a circle",
+        "Formed a circle"
+      ]
+    },
+    {
+      "id": -1134281,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "She stopped to help a fallen rival.",
+      "question_sha256": "359db39786954c9f84722c1e1c643cb0616c3f631517bf1c6dfce9e132108695",
+      "metadata_sha256": "be83482f9394c8a39ba6128dfc5e668327ead0c88c91d7a34b84538244214d88",
+      "blind_answers": [
+        "She stopped to help a fallen rival.",
+        "She stopped to help a fallen rival."
+      ]
+    },
+    {
+      "id": -1134282,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "Kindness",
+      "question_sha256": "aa4272d6cfc52001dcee2c50de8579286f7d811bc12c1c3b21a5fd709b03f149",
+      "metadata_sha256": "be83482f9394c8a39ba6128dfc5e668327ead0c88c91d7a34b84538244214d88",
+      "blind_answers": [
+        "Kindness",
+        "Kindness"
+      ]
+    },
+    {
+      "id": -1134283,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "Younger children could not reach them.",
+      "question_sha256": "79a4c17868539fdcc326800a04162e3666d81bd141375afb5a0760449adaf5fe",
+      "metadata_sha256": "c1a7bbbe68ee59e87de467bbaa9fc0866128be2053228597f79f456ef5e7ac07",
+      "blind_answers": [
+        "Younger children could not reach them.",
+        "Younger children could not reach them."
+      ]
+    },
+    {
+      "id": -1134284,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "Dictionaries",
+      "question_sha256": "67e129c11254a3cc8d27ec58a83ab43a5866667376aca0a92170d152cabcf838",
+      "metadata_sha256": "c1a7bbbe68ee59e87de467bbaa9fc0866128be2053228597f79f456ef5e7ac07",
+      "blind_answers": [
+        "Dictionaries",
+        "Dictionaries"
+      ]
+    },
+    {
+      "id": -1134285,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "A photograph of the chart",
+      "question_sha256": "1182c36c8498a3cf32775957f96289b19206cf7e703f5cfa6a5cefef867c2343",
+      "metadata_sha256": "4ce59ad061e2013472ef363829a024cce679e90e8974ec1aa5f12d1eac63dd89",
+      "blind_answers": [
+        "A photograph of the chart",
+        "A photograph of the chart"
+      ]
+    },
+    {
+      "id": -1134286,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "A month",
+      "question_sha256": "8be85281a7f2ba0a795b1553ef807b118b7bda446a765fed742dbbcba9029944",
+      "metadata_sha256": "4ce59ad061e2013472ef363829a024cce679e90e8974ec1aa5f12d1eac63dd89",
+      "blind_answers": [
+        "A month",
+        "A month"
+      ]
+    },
+    {
+      "id": -1134287,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "Bees settled in the tree.",
+      "question_sha256": "015a3f1661bed6821656a49392624c8fdc086c266305d8632816f2325cba94a7",
+      "metadata_sha256": "b8d889c8ea96b171e6982d0ff4f239245d20628dc21afe14de75f7473b29fd45",
+      "blind_answers": [
+        "Bees settled in the tree.",
+        "Bees settled in the tree."
+      ]
+    },
+    {
+      "id": -1134288,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "To the community centre",
+      "question_sha256": "d0f42f080c34f3b6baf6880ee1b11a730b33217db8167ca5cc99f753c70bc762",
+      "metadata_sha256": "b8d889c8ea96b171e6982d0ff4f239245d20628dc21afe14de75f7473b29fd45",
+      "blind_answers": [
+        "To the community centre",
+        "To the community centre"
+      ]
+    },
+    {
+      "id": -1134289,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "The starting time",
+      "question_sha256": "5d2409b22ffdc583b0e91cfe97bc83c6fdf6691fc6e0acafec8caf5d8d62d505",
+      "metadata_sha256": "ce2ceeaaa43885ff1003d83c90d3a283760b98406cc3a6713e9d0b671a219eca",
+      "blind_answers": [
+        "The starting time",
+        "The starting time"
+      ]
+    },
+    {
+      "id": -1134290,
+      "category": "Listening comprehension",
+      "indicator": "B6.1.6.2.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=182",
+      "answer": "To leave time for questions",
+      "question_sha256": "fb155469b1584bb4f7a47fcd356b96b80d81723b3c133cd52bd5824df89601db",
+      "metadata_sha256": "ce2ceeaaa43885ff1003d83c90d3a283760b98406cc3a6713e9d0b671a219eca",
+      "blind_answers": [
+        "To leave time for questions",
+        "To leave time for questions"
+      ]
+    },
+    {
+      "id": -1134291,
+      "category": "Dictation and spelling",
+      "indicator": "B6.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "answer": "curious",
+      "question_sha256": "2e9098241e0cabac0b0ad06d30588c3300e7fc7516862ee13370d8a730c9de8f",
+      "metadata_sha256": "d86c06bd5c6e07c3c19469673e075b96e8de99dc1a9d2450d2da5066e499bdd3",
+      "blind_answers": [
+        "curious",
+        "curious"
+      ]
+    },
+    {
+      "id": -1134292,
+      "category": "Dictation and spelling",
+      "indicator": "B6.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "answer": "The curious visitor waited.",
+      "question_sha256": "d26e44dcd6197f639e8b59f5ecccaa7a9d8076b057ba443a34fa495846b76d24",
+      "metadata_sha256": "d86c06bd5c6e07c3c19469673e075b96e8de99dc1a9d2450d2da5066e499bdd3",
+      "blind_answers": [
+        "The curious visitor waited.",
+        "The curious visitor waited."
+      ]
+    },
+    {
+      "id": -1134293,
+      "category": "Dictation and spelling",
+      "indicator": "B6.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "answer": "beautiful",
+      "question_sha256": "a9b2e5c3cec000e5ca6dd0324f5827f7b2c928970445cf664fc7ba2aee837246",
+      "metadata_sha256": "d80d0d38ef12754e9fd2d7012f7b38febb557731c8755c8eea714a96788d5f3e",
+      "blind_answers": [
+        "beautiful",
+        "beautiful"
+      ]
+    },
+    {
+      "id": -1134294,
+      "category": "Dictation and spelling",
+      "indicator": "B6.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "answer": "A beautiful butterfly escaped.",
+      "question_sha256": "937ca689dbd5fb693a7e9d02336f20214202307efdfc3f75c50539dc7a0dda2c",
+      "metadata_sha256": "d80d0d38ef12754e9fd2d7012f7b38febb557731c8755c8eea714a96788d5f3e",
+      "blind_answers": [
+        "A beautiful butterfly escaped.",
+        "A beautiful butterfly escaped."
+      ]
+    },
+    {
+      "id": -1134295,
+      "category": "Dictation and spelling",
+      "indicator": "B6.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "answer": "musician",
+      "question_sha256": "0d081528adff8f6695d70060dfe0ace65cbb6c199611539cbbae7e4d3e059e9b",
+      "metadata_sha256": "0e5a0f018473ae03e0ca4104a72fb0ac085855add939c4479d1064ef5f7729ee",
+      "blind_answers": [
+        "musician",
+        "musician"
+      ]
+    },
+    {
+      "id": -1134296,
+      "category": "Dictation and spelling",
+      "indicator": "B6.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "answer": "The musician performed daily.",
+      "question_sha256": "80360ecc002601d91c4d4a83de2e3d01b0df16813bbbd8bbc9ba5c9b6051b784",
+      "metadata_sha256": "0e5a0f018473ae03e0ca4104a72fb0ac085855add939c4479d1064ef5f7729ee",
+      "blind_answers": [
+        "The musician performed daily.",
+        "The musician performed daily."
+      ]
+    },
+    {
+      "id": -1134297,
+      "category": "Dictation and spelling",
+      "indicator": "B6.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "answer": "everyone",
+      "question_sha256": "703da24e736bf208396973b01ba6c9dbb382011e71e6d3f5668d2a1dca88fc66",
+      "metadata_sha256": "c8732702afe03fe960e0456b7071c21a67b3b2a24788cbd61872106ac47f8c06",
+      "blind_answers": [
+        "everyone",
+        "everyone"
+      ]
+    },
+    {
+      "id": -1134298,
+      "category": "Dictation and spelling",
+      "indicator": "B6.5.10.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "answer": "Our friends welcomed everyone.",
+      "question_sha256": "b19675873317d527f8cd56aaad0008033920fec2a1d7080008a07551e39ccf17",
+      "metadata_sha256": "c8732702afe03fe960e0456b7071c21a67b3b2a24788cbd61872106ac47f8c06",
+      "blind_answers": [
+        "Our friends welcomed everyone.",
+        "Our friends welcomed everyone."
+      ]
+    },
+    {
+      "id": -1134299,
+      "category": "Pronunciation and phonics",
+      "indicator": "B6.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=192",
+      "answer": "Treasure and pleasure",
+      "question_sha256": "b92dcb6edcaf55d58826ccc385b2f38683875e00b14c93c224f22024ef4d5a11",
+      "metadata_sha256": "3956f648b9d9ee54483357b5f593f77031072f3d57fc4e8b21806f5dcff7f8bc",
+      "blind_answers": [
+        "Treasure and pleasure",
+        "Treasure and pleasure"
+      ]
+    },
+    {
+      "id": -1134300,
+      "category": "Pronunciation and phonics",
+      "indicator": "B6.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=192",
+      "answer": "sure",
+      "question_sha256": "527c1c7a9d570b393c3cd54c75b489734b5d2dea4a8969de3ac7a768128a5437",
+      "metadata_sha256": "3956f648b9d9ee54483357b5f593f77031072f3d57fc4e8b21806f5dcff7f8bc",
+      "blind_answers": [
+        "sure",
+        "sure"
+      ]
+    },
+    {
+      "id": -1134301,
+      "category": "Pronunciation and phonics",
+      "indicator": "B6.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=192",
+      "answer": "Creature and picture",
+      "question_sha256": "6fc0ed2523d10b6185df9a72e3dc09310e11e373db406ae7b1db77e6705b80c3",
+      "metadata_sha256": "d1e320170c72cad2c5121da6b7ca7eac341d299a4fcada4e0fd2d34328e8aa72",
+      "blind_answers": [
+        "Creature and picture",
+        "Creature and picture"
+      ]
+    },
+    {
+      "id": -1134302,
+      "category": "Pronunciation and phonics",
+      "indicator": "B6.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=192",
+      "answer": "ture",
+      "question_sha256": "216b1b4dc09d90249e418c9e1543b646e26b6503b6fcde4baaa17a90d28866ca",
+      "metadata_sha256": "d1e320170c72cad2c5121da6b7ca7eac341d299a4fcada4e0fd2d34328e8aa72",
+      "blind_answers": [
+        "ture",
+        "ture"
+      ]
+    },
+    {
+      "id": -1134303,
+      "category": "Pronunciation and phonics",
+      "indicator": "B6.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=192",
+      "answer": "Watch and catch",
+      "question_sha256": "f0b88c303bead5b8e7b0768f09101b63d9894e3a84e5461aabab7f4135a93165",
+      "metadata_sha256": "38b98cb7a434152df1111981b2f903bc77e0abbd711d5b9b92e1250c75582bae",
+      "blind_answers": [
+        "Watch and catch",
+        "Watch and catch"
+      ]
+    },
+    {
+      "id": -1134304,
+      "category": "Pronunciation and phonics",
+      "indicator": "B6.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=192",
+      "answer": "tch",
+      "question_sha256": "a36d8bc5549a35187a779f5a1e81169b91f3dc239b1c119c177b00d7925912dd",
+      "metadata_sha256": "38b98cb7a434152df1111981b2f903bc77e0abbd711d5b9b92e1250c75582bae",
+      "blind_answers": [
+        "tch",
+        "tch"
+      ]
+    },
+    {
+      "id": -1134305,
+      "category": "Following spoken instructions",
+      "indicator": "B6.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=187",
+      "answer": "Behind the line",
+      "question_sha256": "52a181c15a5a611a2b2392f99ad7e573459cd435f7ab8241e9fd7f965fc225eb",
+      "metadata_sha256": "087b06e145a87f8f3e677081ed4eaae816ff8d8af1bd67a2f2c96c34b97a1424",
+      "blind_answers": [
+        "Behind the line",
+        "Behind the line"
+      ]
+    },
+    {
+      "id": -1134306,
+      "category": "Following spoken instructions",
+      "indicator": "B6.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=187",
+      "answer": "Land the ring around the bottle",
+      "question_sha256": "ef1b9bd79f9ce8928fd7d5da5c44f1ed0e00bcfd976c74afa3a8b9665c45068e",
+      "metadata_sha256": "087b06e145a87f8f3e677081ed4eaae816ff8d8af1bd67a2f2c96c34b97a1424",
+      "blind_answers": [
+        "Land the ring around the bottle",
+        "Land the ring around the bottle"
+      ]
+    },
+    {
+      "id": -1134307,
+      "category": "Following spoken instructions",
+      "indicator": "B6.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=187",
+      "answer": "Move forward",
+      "question_sha256": "7704467687a8c1096071ee552d5006758dc4e24fadb3de539b085e02f712f727",
+      "metadata_sha256": "de4bb4d1f87ba33e2bde848f71ba731c91b606cf55e6b9d7907e200154358763",
+      "blind_answers": [
+        "Move forward",
+        "Move forward"
+      ]
+    },
+    {
+      "id": -1134308,
+      "category": "Following spoken instructions",
+      "indicator": "B6.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=187",
+      "answer": "Stay still until another signal",
+      "question_sha256": "48257810719f17324a63f1cbaca948ff2ed2d834041b43fff2ba38d7933be2e5",
+      "metadata_sha256": "de4bb4d1f87ba33e2bde848f71ba731c91b606cf55e6b9d7907e200154358763",
+      "blind_answers": [
+        "Stay still until another signal",
+        "Stay still until another signal"
+      ]
+    },
+    {
+      "id": -1134309,
+      "category": "Following spoken instructions",
+      "indicator": "B6.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=187",
+      "answer": "One or two",
+      "question_sha256": "2d652271b09ad8489ca6dccdb77bc24405f0ee7894282b4ce6f047ac5c31d8e0",
+      "metadata_sha256": "bf933b10e43c3c422813dc373a41b63f6c1e3646514b4b840386b0085ce0a8d3",
+      "blind_answers": [
+        "One or two",
+        "One or two"
+      ]
+    },
+    {
+      "id": -1134310,
+      "category": "Following spoken instructions",
+      "indicator": "B6.1.9.1.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=187",
+      "answer": "The player who takes the last stone",
+      "question_sha256": "17d8595fa1778b1e99eeb0511ce9131200818cb21281336f5a985dcd4d2ba09b",
+      "metadata_sha256": "bf933b10e43c3c422813dc373a41b63f6c1e3646514b4b840386b0085ce0a8d3",
+      "blind_answers": [
+        "The player who takes the last stone",
+        "The player who takes the last stone"
+      ]
+    },
+    {
+      "id": -1134311,
+      "category": "Vocabulary in context",
+      "indicator": "B6.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=202",
+      "answer": "Confused",
+      "question_sha256": "39d7cc7828ffd8b0cc88c8bfcdccc07127f2861264ba32f5f40aada2bbd1a29e",
+      "metadata_sha256": "de2fc0dd0b54c5679f488780200ac3f9a2ea5d3174d9a1787f7cd847d0e59483",
+      "blind_answers": [
+        "Confused",
+        "Confused"
+      ]
+    },
+    {
+      "id": -1134312,
+      "category": "Vocabulary in context",
+      "indicator": "B6.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=202",
+      "answer": "Empty",
+      "question_sha256": "d3d72a50e2a2e8575018d532947035c881a1cfe0806d3319d52d52511277603b",
+      "metadata_sha256": "de2fc0dd0b54c5679f488780200ac3f9a2ea5d3174d9a1787f7cd847d0e59483",
+      "blind_answers": [
+        "Empty",
+        "Empty"
+      ]
+    },
+    {
+      "id": -1134313,
+      "category": "Vocabulary in context",
+      "indicator": "B6.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=202",
+      "answer": "In short supply",
+      "question_sha256": "10fa22d50c7b1c2ec510f7e669c50eae7797999db8deebb15443dafb3cee9b70",
+      "metadata_sha256": "512fe53a3c7809ea64ad53ca550057934897e3fff84b6fdc4c367b3111d38909",
+      "blind_answers": [
+        "In short supply",
+        "In short supply"
+      ]
+    },
+    {
+      "id": -1134314,
+      "category": "Vocabulary in context",
+      "indicator": "B6.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=202",
+      "answer": "Queued",
+      "question_sha256": "fdf9ef54c592339cd92d982a7748b70f523f47736ba76f67da56c7c33c7584da",
+      "metadata_sha256": "512fe53a3c7809ea64ad53ca550057934897e3fff84b6fdc4c367b3111d38909",
+      "blind_answers": [
+        "Queued",
+        "Queued"
+      ]
+    },
+    {
+      "id": -1134315,
+      "category": "Vocabulary in context",
+      "indicator": "B6.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=202",
+      "answer": "Brief and clear",
+      "question_sha256": "0dd98af1c52416650e2d3ff7eab82c2e129de6325b277f215533812fdc396d01",
+      "metadata_sha256": "398fd4b98b58e66db7da3d18b226ab444dd5fa689ff5654b6c26f81df58a65a7",
+      "blind_answers": [
+        "Brief and clear",
+        "Brief and clear"
+      ]
+    },
+    {
+      "id": -1134316,
+      "category": "Vocabulary in context",
+      "indicator": "B6.2.8.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=202",
+      "answer": "Unnecessary",
+      "question_sha256": "00e40f7eccafc7fdba9ec95fbb2cea62fdb6fd23c34162077163dbeaece04ad2",
+      "metadata_sha256": "398fd4b98b58e66db7da3d18b226ab444dd5fa689ff5654b6c26f81df58a65a7",
+      "blind_answers": [
+        "Unnecessary",
+        "Unnecessary"
+      ]
+    },
+    {
+      "id": -1134317,
+      "category": "Listening and sequencing",
+      "indicator": "B6.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "answer": "Rehearsed",
+      "question_sha256": "6c3a065de49e98875c6a936cefcd7bdbb0d1d6dd15469434ccd3825b6303fa32",
+      "metadata_sha256": "9a8d82334374a258e0de14d2263dacb4756abeb9a922f46bcbd4a97aa4ef6553",
+      "blind_answers": [
+        "Rehearsed",
+        "Rehearsed"
+      ]
+    },
+    {
+      "id": -1134318,
+      "category": "Listening and sequencing",
+      "indicator": "B6.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "answer": "The choir performed.",
+      "question_sha256": "cba7b6d22237618bad5f4a75d8aa10fc38021becad0355b2143e9afefcfc6930",
+      "metadata_sha256": "9a8d82334374a258e0de14d2263dacb4756abeb9a922f46bcbd4a97aa4ef6553",
+      "blind_answers": [
+        "The choir performed.",
+        "The choir performed."
+      ]
+    },
+    {
+      "id": -1134319,
+      "category": "Listening and sequencing",
+      "indicator": "B6.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "answer": "The interview with the captain",
+      "question_sha256": "5e4410d013793ea8d56a5e190c29fc452aac67bb8cd56894d6fcabfdb017947d",
+      "metadata_sha256": "ca3a5af793ee0e8b1d786ebc94c3f52dcdb120ebd53835c46d175ecdb42fdcba",
+      "blind_answers": [
+        "The interview with the captain",
+        "The interview with the captain"
+      ]
+    },
+    {
+      "id": -1134320,
+      "category": "Listening and sequencing",
+      "indicator": "B6.2.7.1.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=199",
+      "answer": "Checked the score against the official record",
+      "question_sha256": "83ba380c0b1f82d1e71b462f8dcbea26e15b35d00463fe1a7a75f036b64c43c8",
+      "metadata_sha256": "ca3a5af793ee0e8b1d786ebc94c3f52dcdb120ebd53835c46d175ecdb42fdcba",
+      "blind_answers": [
+        "Checked the score against the official record",
+        "Checked the score against the official record"
+      ]
+    }
+  ],
+  "recordings": [
+    {
+      "url": "/listening/u6-01.mp3",
+      "sha256": "42ae27e1d90a8180c0bac03f2b45be59cb523df73bc518dd1b7c97545c5434f1",
+      "bytes": 93549,
+      "duration_ms": 11607,
+      "peak_dbfs": -2.41,
+      "rms_dbfs": -19.35,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-02.mp3",
+      "sha256": "0af1fad1f66c3c766b71f974d01552ebf2cd4ed976e27784d45229cd00a7df56",
+      "bytes": 92589,
+      "duration_ms": 11486,
+      "peak_dbfs": -2.14,
+      "rms_dbfs": -19.53,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-03.mp3",
+      "sha256": "163b68292ecf35a255acc529befb0be4b08f288726df3ca70883d002831ac049",
+      "bytes": 81837,
+      "duration_ms": 10135,
+      "peak_dbfs": -2.42,
+      "rms_dbfs": -18.23,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-04.mp3",
+      "sha256": "b3d5937a39c667dee3143e2df230a7b6db1a0fdd87d3767e5df3e992037f89ce",
+      "bytes": 80301,
+      "duration_ms": 9952,
+      "peak_dbfs": -2.33,
+      "rms_dbfs": -19.49,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-05.mp3",
+      "sha256": "8375d712dd59fa8384830f24956563bd9854f9d6dc8502371ad190ae4f86c255",
+      "bytes": 82029,
+      "duration_ms": 10157,
+      "peak_dbfs": -2.45,
+      "rms_dbfs": -18.57,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-06.mp3",
+      "sha256": "315e8255092c1d66b7045a5d22a228ddb9cd5991b93dfaa86d3d21dad842d02a",
+      "bytes": 22317,
+      "duration_ms": 2692,
+      "peak_dbfs": -3.56,
+      "rms_dbfs": -18.92,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-07.mp3",
+      "sha256": "aaeb236317e5ef115cb10e26aab6e92d6fde01069175438985720056e4b0aa5d",
+      "bytes": 23277,
+      "duration_ms": 2828,
+      "peak_dbfs": -5.77,
+      "rms_dbfs": -18.95,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-08.mp3",
+      "sha256": "cb422e10bea3d51d999e1ddd2863098e47e6f58740b1594722013a8d61c29634",
+      "bytes": 27309,
+      "duration_ms": 3321,
+      "peak_dbfs": -2.29,
+      "rms_dbfs": -18.7,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-09.mp3",
+      "sha256": "4912bc5b2c42eb17814b7bba1e7e2a0c8af3a787332c3a0f85d80f1446983c11",
+      "bytes": 23085,
+      "duration_ms": 2798,
+      "peak_dbfs": -5.02,
+      "rms_dbfs": -20.18,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-10.mp3",
+      "sha256": "0a231e6e4d7b886aa02b2a240ffc19be65072ca7bfcb1ba3e8d8e63325a2080b",
+      "bytes": 23469,
+      "duration_ms": 2834,
+      "peak_dbfs": -2.53,
+      "rms_dbfs": -19.85,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-11.mp3",
+      "sha256": "5a32c65255d5500ce490b0c771f01c22fb87f257afbc6f236b5fd0a0a52fea45",
+      "bytes": 26733,
+      "duration_ms": 3250,
+      "peak_dbfs": -6.06,
+      "rms_dbfs": -18.31,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-12.mp3",
+      "sha256": "22e92f4eb878d7bf5529598d99dc24ff7ac597674c21dce7146168f72ca6a717",
+      "bytes": 30381,
+      "duration_ms": 3716,
+      "peak_dbfs": -2.37,
+      "rms_dbfs": -19.94,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-13.mp3",
+      "sha256": "39694e48e0043c56a73f8a6db75eb34aae2b1bead805bced0799bd0334a4efdd",
+      "bytes": 74733,
+      "duration_ms": 9245,
+      "peak_dbfs": -2.46,
+      "rms_dbfs": -18.84,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-14.mp3",
+      "sha256": "1da9aa101dd2ecd7e45c02d2bcd2d0729fc3c6964089e89a17b8f93d7dfbd57f",
+      "bytes": 70893,
+      "duration_ms": 8768,
+      "peak_dbfs": -2.4,
+      "rms_dbfs": -19.67,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-15.mp3",
+      "sha256": "2b364120f368ba6b04073792a31388d58376b841396d90d9175788f79977476c",
+      "bytes": 67821,
+      "duration_ms": 8392,
+      "peak_dbfs": -2.54,
+      "rms_dbfs": -18.73,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-16.mp3",
+      "sha256": "a872d2d07a239a8799e837e29ae8e908d66282c5df679799a30750574cf2fbc9",
+      "bytes": 60525,
+      "duration_ms": 7472,
+      "peak_dbfs": -2.41,
+      "rms_dbfs": -19.15,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-17.mp3",
+      "sha256": "732b38ffa1d8a4d1dc98ee61b392adb395e43b113175fa4352aea86e593a2f52",
+      "bytes": 74157,
+      "duration_ms": 9174,
+      "peak_dbfs": -2.26,
+      "rms_dbfs": -19.22,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-18.mp3",
+      "sha256": "6215ff38a014d552c141cb157e189056c6b7387af35d0fd6682e62b5b43f6352",
+      "bytes": 45933,
+      "duration_ms": 5642,
+      "peak_dbfs": -2.4,
+      "rms_dbfs": -19.53,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-19.mp3",
+      "sha256": "4e988cecaff18dbd519f771fa01a24294882155fb043c4dc2a30fcab418fac94",
+      "bytes": 81069,
+      "duration_ms": 10041,
+      "peak_dbfs": -2.43,
+      "rms_dbfs": -19.46,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-20.mp3",
+      "sha256": "05797b7faaeced148acf6a8969d8470bff799c92aadd4b24c23b5ed5b89dc924",
+      "bytes": 75117,
+      "duration_ms": 9293,
+      "peak_dbfs": -2.27,
+      "rms_dbfs": -19.45,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-21.mp3",
+      "sha256": "34962a667bfab8d217c561090ceadc76c4e1580be2e804db8970018f2958644c",
+      "bytes": 97965,
+      "duration_ms": 12162,
+      "peak_dbfs": -2.37,
+      "rms_dbfs": -18.95,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-22.mp3",
+      "sha256": "2963f34315f89e039dfa4a66fa961179e43c4ae241ed64f5c7480790a983ccc1",
+      "bytes": 94509,
+      "duration_ms": 11716,
+      "peak_dbfs": -2.46,
+      "rms_dbfs": -19.55,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-23.mp3",
+      "sha256": "ae0ee4ba531e337abc4e0bbc466f849fcb82c884223bf3b3edfa5e59f7c2161f",
+      "bytes": 97005,
+      "duration_ms": 12032,
+      "peak_dbfs": -2.35,
+      "rms_dbfs": -18.1,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-24.mp3",
+      "sha256": "7c65242dd03e6a9ec54b7ac77951ed8959dd95507c7e824c2d6af5fdeb4b326b",
+      "bytes": 88941,
+      "duration_ms": 11023,
+      "peak_dbfs": -2.56,
+      "rms_dbfs": -19.66,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-25.mp3",
+      "sha256": "ab920bae3d94e22b921d9a066e91790c372b31209ce76ca3142f3eca1b7a3c79",
+      "bytes": 92589,
+      "duration_ms": 11493,
+      "peak_dbfs": -2.42,
+      "rms_dbfs": -19.5,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-26.mp3",
+      "sha256": "3de3e3b9b0f6ea29988f750185c4d21515bbcd7cb08c17b0ebe03fe1fde7a480",
+      "bytes": 23469,
+      "duration_ms": 2850,
+      "peak_dbfs": -2.59,
+      "rms_dbfs": -23.06,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-27.mp3",
+      "sha256": "cd229cf9e9d46c188ea3b8bb5c29f5e2a8d7b30e29ad0e27c3fd1334e7c5bad1",
+      "bytes": 23661,
+      "duration_ms": 2867,
+      "peak_dbfs": -2.39,
+      "rms_dbfs": -20.25,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-28.mp3",
+      "sha256": "58a527e4cc3ae494a3a2d9239abf7f83f78c29e98f4b67a046d49219a78d66ae",
+      "bytes": 23469,
+      "duration_ms": 2848,
+      "peak_dbfs": -2.46,
+      "rms_dbfs": -21.99,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-29.mp3",
+      "sha256": "55bc8739baf3f695f3477b1fe80a812f217a68292e9d5b91aa57903eadb53415",
+      "bytes": 23277,
+      "duration_ms": 2825,
+      "peak_dbfs": -2.52,
+      "rms_dbfs": -21.44,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-30.mp3",
+      "sha256": "7fff67691a28d66b72b38a511dc095cdb5ce8fa9b49bc9b982096a2cf683d55e",
+      "bytes": 26733,
+      "duration_ms": 3254,
+      "peak_dbfs": -2.31,
+      "rms_dbfs": -19.95,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-31.mp3",
+      "sha256": "e36d73478821c1ea283bd63917dfc67873955fb6bc23891107c9d5a98e88cb58",
+      "bytes": 31341,
+      "duration_ms": 3822,
+      "peak_dbfs": -2.24,
+      "rms_dbfs": -19.78,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-32.mp3",
+      "sha256": "e644402912134e0186371db269c1d454ad502fa40e62cfb951f427d3adf47bde",
+      "bytes": 31341,
+      "duration_ms": 3835,
+      "peak_dbfs": -2.26,
+      "rms_dbfs": -20.15,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-33.mp3",
+      "sha256": "98e31f5c1fa470211df1217d15e205051120331e632d3da6ce5046acb5fc8d77",
+      "bytes": 82221,
+      "duration_ms": 10184,
+      "peak_dbfs": -2.3,
+      "rms_dbfs": -19.62,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-34.mp3",
+      "sha256": "a8630e08605b287a6b25aa30aa70492c579699d1ebdfcc647008a472e8507934",
+      "bytes": 82797,
+      "duration_ms": 10250,
+      "peak_dbfs": -2.42,
+      "rms_dbfs": -19.56,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-35.mp3",
+      "sha256": "3becf61f7cd13abe7de4ffc9af1be15c4419a72e9da798772b238133b854983d",
+      "bytes": 87405,
+      "duration_ms": 10832,
+      "peak_dbfs": -2.37,
+      "rms_dbfs": -19.49,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-36.mp3",
+      "sha256": "b195c6a7bae2366e1a3bbb90c74eeaae8f314225ebd5f3d1337a14398ef6032b",
+      "bytes": 78573,
+      "duration_ms": 9723,
+      "peak_dbfs": -2.38,
+      "rms_dbfs": -19.43,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-37.mp3",
+      "sha256": "cac83b34a65965ac222b8ee6ee3457b3f6dac1a00257cc2e2c2911743e18ca82",
+      "bytes": 83565,
+      "duration_ms": 10353,
+      "peak_dbfs": -2.38,
+      "rms_dbfs": -19.3,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-38.mp3",
+      "sha256": "2db4c3cd289dd738c59d9c166073e603ed3ce1f232c549a494a1649e57c822b3",
+      "bytes": 64365,
+      "duration_ms": 7959,
+      "peak_dbfs": -2.32,
+      "rms_dbfs": -20.49,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-39.mp3",
+      "sha256": "ef4c018b5d171b6fd875594a6e2133f783a70dea509b79d2de063a7ebfc388bf",
+      "bytes": 100269,
+      "duration_ms": 12454,
+      "peak_dbfs": -2.29,
+      "rms_dbfs": -20.24,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-40.mp3",
+      "sha256": "5e73a3471d98aa6426324b0b435f61023f357cdffb8ce44c4aff3fea9d810a4b",
+      "bytes": 82797,
+      "duration_ms": 10250,
+      "peak_dbfs": -2.43,
+      "rms_dbfs": -20.04,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-41.mp3",
+      "sha256": "242db89e0f8e159960c2553423d0ff0d496b7f10dc2714e4f6a3000224c7bb9b",
+      "bytes": 111789,
+      "duration_ms": 13876,
+      "peak_dbfs": -2.29,
+      "rms_dbfs": -21.53,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-42.mp3",
+      "sha256": "24eacae330dcf26406b0b98def0cd1fb328741086146825045095592e21b9862",
+      "bytes": 111789,
+      "duration_ms": 13894,
+      "peak_dbfs": -5.32,
+      "rms_dbfs": -19.29,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-43.mp3",
+      "sha256": "9272aa080059fb7f4e31c0c076c29a1fd091a4d5502877a9c2f2a16ab22297a4",
+      "bytes": 97005,
+      "duration_ms": 12041,
+      "peak_dbfs": -3.68,
+      "rms_dbfs": -19.51,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-44.mp3",
+      "sha256": "d8c96f46b1e4eadbcb011f78321af6b7686b8fecf93176cf9b5d296105ca775a",
+      "bytes": 111789,
+      "duration_ms": 13876,
+      "peak_dbfs": -2.92,
+      "rms_dbfs": -18.83,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-45.mp3",
+      "sha256": "7073ee9f07ebc92c9e180fe369e9a168448b83bdf3eeeec6ab053d89f850b9d9",
+      "bytes": 111405,
+      "duration_ms": 13833,
+      "peak_dbfs": -2.45,
+      "rms_dbfs": -19.58,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-46.mp3",
+      "sha256": "e425788b011057f380e8af21ea06592d2bb79e3aabd4bb12b6153b426567a8fa",
+      "bytes": 23085,
+      "duration_ms": 2802,
+      "peak_dbfs": -3.58,
+      "rms_dbfs": -18.81,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-47.mp3",
+      "sha256": "5733c0ece5ef482f0544adab2f52de1ac41bf62b76656eca7fafae346a480c15",
+      "bytes": 23277,
+      "duration_ms": 2812,
+      "peak_dbfs": -2.44,
+      "rms_dbfs": -19.59,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-48.mp3",
+      "sha256": "2f3a1275e10cb33d4c5a3c395b8b69d3f30c28a479eefdc0daed01d17ec18257",
+      "bytes": 22893,
+      "duration_ms": 2767,
+      "peak_dbfs": -4.09,
+      "rms_dbfs": -18.71,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-49.mp3",
+      "sha256": "85d7f93d454920e5f5e27733a7bd4e81464c2f5bf404e4de7d89961b68736892",
+      "bytes": 22893,
+      "duration_ms": 2765,
+      "peak_dbfs": -4.04,
+      "rms_dbfs": -18.51,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-50.mp3",
+      "sha256": "0ce0ec6b1872b29dc2b873e28e0dbbf9bea225c727a5b6861693a22565d1d168",
+      "bytes": 19437,
+      "duration_ms": 2347,
+      "peak_dbfs": -4.23,
+      "rms_dbfs": -19.17,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-51.mp3",
+      "sha256": "298350d0f101f3b39235087f5b8c51309e1cb475530f8db2791794a1c455bfa0",
+      "bytes": 27117,
+      "duration_ms": 3302,
+      "peak_dbfs": -2.29,
+      "rms_dbfs": -19.55,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-52.mp3",
+      "sha256": "7eefdfdb64874d76caad3d2656e31f16a66c3d5223bbd2d003eb6bda0d68a171",
+      "bytes": 31725,
+      "duration_ms": 3866,
+      "peak_dbfs": -2.46,
+      "rms_dbfs": -18.59,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-53.mp3",
+      "sha256": "e85552aeddc3048527ea8a503c273feaf090b3846bd216d75c78a3de076975a8",
+      "bytes": 97005,
+      "duration_ms": 12043,
+      "peak_dbfs": -2.51,
+      "rms_dbfs": -19.48,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-54.mp3",
+      "sha256": "0100071f6f06a30326a77bd2912892b3bf5a28adfea79e2bdcd2a034429664c0",
+      "bytes": 93933,
+      "duration_ms": 11655,
+      "peak_dbfs": -2.25,
+      "rms_dbfs": -18.82,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-55.mp3",
+      "sha256": "4a722737bec0597f0bd2cdf6231ce0f54898ee93e75adf7dd59fd3fac4bec753",
+      "bytes": 89709,
+      "duration_ms": 11114,
+      "peak_dbfs": -2.39,
+      "rms_dbfs": -19.17,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-56.mp3",
+      "sha256": "61812ab106a5a7530aa35eda149829ea3584149cbaca62824cfbc13b6029a9c6",
+      "bytes": 82413,
+      "duration_ms": 10206,
+      "peak_dbfs": -2.22,
+      "rms_dbfs": -20.24,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-57.mp3",
+      "sha256": "3107a56ce79a7bd9ed21922882d9f0f7f1f589db05798393786053db12ed649b",
+      "bytes": 74541,
+      "duration_ms": 9224,
+      "peak_dbfs": -2.16,
+      "rms_dbfs": -19.96,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-58.mp3",
+      "sha256": "1017891dcfe5443444bf4e5c0765d65345779b71ae1e9ef51cb9fe37b0bd24d8",
+      "bytes": 82029,
+      "duration_ms": 10157,
+      "peak_dbfs": -2.23,
+      "rms_dbfs": -20.71,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-59.mp3",
+      "sha256": "54f16c0ad81d8c0e48e88e63120fbb99e4d897218623b5d52c1c8674b6ad862b",
+      "bytes": 96621,
+      "duration_ms": 11978,
+      "peak_dbfs": -2.12,
+      "rms_dbfs": -20.66,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    },
+    {
+      "url": "/listening/u6-60.mp3",
+      "sha256": "f9f0cec517ab5faa8fb47695466b74b76373fd607f808417995f7ab5d6896f54",
+      "bytes": 107373,
+      "duration_ms": 13327,
+      "peak_dbfs": -2.22,
+      "rms_dbfs": -20.49,
+      "transcript_review": "checked",
+      "listening_review": "checked"
+    }
+  ],
+  "method": "Independent AI reviewers solved each transcript and prompt without the key. Original synthetic narration was checked by ear against the text and for pacing and clarity. Accent varies. No teacher or official endorsement.",
+  "scope": "Guided practice. Dictation supports spelling, comprehension of game rules prepares for presenting instructions, and phonics recognition does not test spoken production."
+}

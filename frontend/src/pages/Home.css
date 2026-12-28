@@ -1,0 +1,111 @@
+.launch-shell .screen.landing {
+  padding: 0;
+  gap: 0;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  justify-content: flex-start;
+}
+.home-actions {
+  display: flex;
+  flex-flow: column;
+  align-self: center;
+  position: relative;
+  width: 100%;
+  max-width: 586px;
+  gap: 20px;
+  margin-top: -14px;
+  padding: 20px var(--side) calc(18px + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  background: var(--launch-bg);
+}
+.landing .hero { margin: 0; }
+.landing .account-entry .tabs {
+  border: none;
+  background: none;
+  padding: 0;
+  gap: 8px;
+  box-shadow: none;
+}
+.landing .account-entry .tab {
+  min-height: 46px;
+  font-size: clamp(13px, 3.5vw, 15px);
+  background: var(--launch-button);
+  color: var(--launch-ink);
+  border: 1px solid var(--launch-line);
+}
+.landing .account-entry .tab:first-child { flex: 1.52; }
+.landing .account-entry .tab.active, .landing .account-entry .tab:not(.active):hover {
+  background: var(--launch-ink);
+  color: var(--launch-bg);
+  box-shadow: none;
+}
+.landing .policy-foot {
+  padding: 10px 0 0;
+  margin: 0;
+  column-gap: 12px;
+  row-gap: 0;
+  border-color: var(--launch-line);
+}
+.landing .policy-link {
+  padding: 7px 0;
+  font-size: clamp(11px, 2.74vw, 13px);
+  color: var(--launch-soft);
+}
+.landing .policy-link:hover { text-decoration: underline; }
+.launch-shell .landing .learner-menu,
+.launch-shell .landing .popup-panel {
+  background: var(--launch-panel);
+  padding: 16px;
+  border: 1px solid var(--launch-line);
+  box-shadow: 0 5px 0 var(--launch-shadow);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  transform: none;
+}
+.landing .learner-menu { text-align: center; }
+.landing .learner-menu .row .btn { font-size: 14px; padding: 12px; min-height: 44px; }
+.landing .learner-menu .link { margin-top: 8px; }
+.landing .learner-menu .hi { margin-bottom: 14px; }
+.landing .form { margin-top: 5px; }
+.landing .form label { min-width: 0; font-size: 14px; }
+.landing .form-fieldset { min-width: 0; padding: 6px 10px 12px; }
+.landing .form .sex-chip { padding-inline: 2px; }
+.landing .form :is(input, select) {
+  min-width: 0;
+  background: var(--launch-bg);
+  color: var(--launch-ink);
+}
+.landing .form input::placeholder { color: var(--launch-soft); }
+.landing .form select option { color: var(--launch-ink); background: var(--launch-bg); }
+.landing .account-entry .hint { color: var(--launch-soft); }
+.landing .back-link { min-height: 40px; }
+@media (max-height: 760px), (max-width: 360px) {
+  .home-actions { gap: 14px; padding-top: 15px; }
+  .landing .policy-foot { padding-top: 4px; }
+}
+@media (min-width: 586px) and (max-width: 899px) {
+  .home-actions { margin-top: 0; padding-top: 26px; }
+}
+@media (min-width: 900px) {
+  .launch-shell .screen.landing {
+    display: grid;
+    grid-template-columns: 1fr max(47%, 460px);
+    align-items: center;
+  }
+  .landing .hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: 520px;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+  }
+  .home-actions {
+    margin: 0 auto;
+    padding: 84px clamp(24px, 3.5vw, 48px) 44px;
+    gap: 28px;
+  }
+  .landing .policy-foot { column-gap: 20px; }
+}

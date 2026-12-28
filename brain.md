@@ -495,6 +495,10 @@ A reading question needs its passage and excerpt throughout an attempt. Freeze t
 
 Numeric equivalence and required notation are separate checks. A reduced ratio alone loses the difference between 8 and 8.0, so keep decimal scale during grading. The tutor fixture must attach the two authored hints just as the server does.
 
+## 2026-12-28 | Listening practice
+
+JHS diagram PR #108 claimed an overlapping draft ID range during development. Recheck the remote catalogue before assigning IDs. Listening uses −1134201 through −1134320. Exclude both linked formats in all ordinary pool filters, including the daily simulation.
+
 ## 2026-12-28 | Phase 1.1 | Guest progress
 
 The cookie provides access to the online guest record. Losing it does not request deletion. Guest results cannot be recovered by nickname or carried into a new account. See the guest flow in the player guide.

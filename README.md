@@ -34,7 +34,11 @@ A new SQLite file starts with an empty schema. The demo uses only reviewed quest
 
 ## Reviewed questions
 
-The [catalogue](backend-rust/src/reviewed_questions.json) contains **3,632 unique questions** across **18 subjects**, **9 class levels** and **76 class–subject combinations**. Each combination has at least 12 rows before runtime filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
+The [catalogue](backend-rust/src/reviewed_questions.json) contains **3,962 unique questions** across **18 subjects**, **9 class levels** and **76 class–subject combinations**. Each combination has at least 12 rows before runtime filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
+
+The [primary practice batch](docs/05-testing/PRIMARY_72.md) adds 12 questions each to BS4 and BS5 French, BS4 History, and BS4–BS6 Physical Education. Each of these groups now has 24 questions in the catalogue.
+
+The [SHS 1 practice batch](docs/05-testing/SHS1_138.md) brings Computing to 72 questions and Elective Mathematics to 96. Each of the 14 subtopics has 12 questions across three difficulty levels.
 
 The [Free Play pilot](docs/APP_DOCUMENTATION.md#fill-in-the-blanks-and-picture-identification) adds 60 reviewed questions across BS4–BS6. [Local setup](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-60-question-batch) and [review evidence](docs/05-testing/UPGRADE_1_REVIEW.json) are available.
 
@@ -44,7 +48,11 @@ The [Free Play pilot](docs/APP_DOCUMENTATION.md#fill-in-the-blanks-and-picture-i
 
 [Reading comprehension](docs/APP_DOCUMENTATION.md#reading-comprehension) gives each BS4–BS6 English class 20 passages and each JHS 1–3 English class eight passages. Each passage has three questions. See the [JHS curriculum and answer review](docs/05-testing/JHS_READING_72.json) or [try the JHS batch locally](docs/05-testing/JHS_READING_72.md#trying-this-batch).
 
-[Mathematical calculations](docs/APP_DOCUMENTATION.md#mathematical-calculations) adds 40 untimed Mathematics questions per BS4–BS6 class. Each includes two hints and a worked solution. See the [120 review records](docs/05-testing/UPGRADE_5_REVIEW.json) and [local demo](docs/06-deployment/ENVIRONMENT_SETUP.md#try-mathematical-calculations).
+The [mathematical calculations activity](docs/APP_DOCUMENTATION.md#mathematical-calculations) includes 40 untimed questions for each of BS4, BS5 and BS6. Each includes two hints and a worked solution. See the [120 review records](docs/05-testing/UPGRADE_5_REVIEW.json) and [local demo](docs/06-deployment/ENVIRONMENT_SETUP.md#try-mathematical-calculations).
+
+[Listening practice](docs/APP_DOCUMENTATION.md#listening-practice) includes 60 original recordings with synthetic voices and 120 untimed English questions across BS4–BS6. Play online, replay a clip, type a dictation or read along with a transcript. See the [listening review records](docs/05-testing/UPGRADE_6_REVIEW.json).
+
+Open English listening practice online for [BS4](https://kwizbox-gh.fly.dev/choose-quiz?class_level=B4&subject=English&listening=true) · [BS5](https://kwizbox-gh.fly.dev/choose-quiz?class_level=B5&subject=English&listening=true) · [BS6](https://kwizbox-gh.fly.dev/choose-quiz?class_level=B6&subject=English&listening=true).
 
 The catalogue measures reviewed content in this checkout. A learner can see fewer questions because the database must contain matching active rows. Topic filters, difficulty and Daily eligibility can narrow the selection further. See [how to reproduce the counts](docs/02-architecture/DATABASE_SCHEMA.md#reviewed-content).
 

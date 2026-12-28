@@ -46,6 +46,20 @@ Use B4, B5, B6, B7, B8 or B9 with English. Supply a multiple of three from 3 to 
 
 Each `reading` question has four options and a `passage` with `id`, `title`, `text` and one-based `position` in the group. Keep the server order. Send the attempt ID and the original zero-based `selected_index` through the usual check and submit flow. The pack excludes keys and evidence. Feedback includes `evidence`, a verbatim excerpt from the frozen passage. For signed-in notebook practice opt in with `GET /quiz/learning?class_level=B4&reading_passages=true`. See [ADR 017](../07-project-history/decisions/ADR-017-reading-passages.md).
 
+### English listening
+
+Request a round with `POST /quiz/pack`.
+
+```json
+{"class_level":"B4","subject":"English","practice_catalogue":true,"listening":true,"count":12}
+```
+
+Only online BS4–BS6 English practice accepts this opt-in. Each pack has at most one question per recording. The class library has 20 clips. Adding `"transcript_assist":true` limits selection to the 16 multiple-choice clips per class and includes `audio.transcript`. A standard pack provides only `audio.url` and `audio.category`.
+
+Keep the issued attempt identifier. For `listening`, use a choice index. For `dictation`, send `selected_index: -1` and `answer_text` with at most 128 characters and at least one ASCII letter. The server compares the entire response ignoring case, whitespace differences, straight versus curly apostrophes and one final sentence mark. `POST /quiz/check` and submission feedback include the transcript. Timing does not change points or retry identity. Add `listening=true` to the learning query to include listening mistakes.
+
+`GET` and `HEAD /listening/u6-01.mp3` through `u6-60.mp3` serve public MPEG audio with range support and a one-day cache lifetime. No external speech service runs during play.
+
 ### Mathematical calculations
 
 Send the following body to `POST /quiz/pack` for a standard online round.

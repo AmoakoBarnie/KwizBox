@@ -1,4 +1,5 @@
 import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
+import Campus from '../components/Campus.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { classLabel } from '../classLevels.js'
 import { useState, useEffect } from 'react'
@@ -30,11 +31,11 @@ function Toast({ msg, type = 'info', onDone }) {
   if (!msg) return null
   const colors = type === 'error'
     ? { bg: 'rgba(200,50,50,0.95)', border: '#ff4d5e' }
-    : { bg: 'rgba(0,179,107,0.95)', border: '#00d27e' }
+    : { bg: '#006948', border: '#00d27e' }
   return (
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
+    <motion.div role={type === 'error' ? 'alert' : 'status'} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
       style={{
-        position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)',
+        position: 'fixed', bottom: 24, left: 14, right: 14, marginInline: 'auto',
         zIndex: 70, padding: '14px 22px', borderRadius: 14,
         fontSize: 15, fontWeight: 600, color: '#fff',
         maxWidth: 360, textAlign: 'center',
@@ -135,8 +136,9 @@ export default function Settings() {
 
       {/* Header — shows user's actual avatar */}
       <motion.div className="profile-header" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+        <Campus compact />
         <div className="profile-avatar-ring">
-          <Mascot type={isSHS ? 'shs' : 'youth'} gender={user.avatar?.gender} avatar={user.avatar} size={72} state="thinking" classLevel={user.class_level || (isSHS ? 'S2' : 'B7')} />
+          <Mascot type={isSHS ? 'shs' : 'youth'} gender={user.avatar?.gender} avatar={user.avatar} size={130} state="thinking" classLevel={user.class_level || (isSHS ? 'S2' : 'B7')} />
         </div>
         <div className="profile-identity">
           <h2 className="profile-name">{user.nickname}</h2>
@@ -150,7 +152,7 @@ export default function Settings() {
       {/* Tab nav */}
       <div className="settings-tabs">
         {tabs.map(t => (
-          <button key={t.id}
+          <button key={t.id} aria-pressed={tab === t.id}
             className={`settings-tab-btn${tab === t.id ? ' active' : ''}`}
             onClick={() => setTab(t.id)}>
             {t.label}

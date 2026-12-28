@@ -150,6 +150,185 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('campus adapts to desktop, motion preferences and independent greetings', async () => {
+    const f = await fixture()
+    try {
+      const { page } = f
+      await page.setViewportSize({ width: 1280, height: 800 })
+      await page.goto(base)
+      await expect(page.getByRole('heading', { name: 'KwizBox' })).toBeVisible()
+      await expect(page.locator('.hero-stage canvas')).toHaveCount(2, { timeout: 15000 })
+      const scene = await page.locator('.hero-stage').boundingBox()
+      const menu = await page.locator('.mode-grid').boundingBox()
+      assert.ok(scene.x + scene.width <= menu.x)
+      await expect(page.locator('.campus-cloud').first()).toHaveCSS('animation-name', 'none')
+      await expect(page.locator('.mascot-greet')).toHaveCount(0)
+
+      await page.setViewportSize({ width: 375, height: 812 })
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await expect(page.locator('.campus-cloud').first()).toHaveCSS('animation-name', 'cloud-drift')
+      await expect(page.locator('.mascot-greet')).toHaveCount(2)
+      await expect(page.locator('.mascot-3d[data-anim^="walk"] canvas')).toHaveCount(2)
+      // Tap the moving silhouettes at their current positions, not the
+      // transparent canvas margins. The other walker must stay interactive.
+      await expect.poll(() => page.evaluate(() => {
+        const buttons = [...document.querySelectorAll('.mascot-greet')]
+        return buttons.every(button => {
+          const { x, y, width, height } = button.getBoundingClientRect()
+          return document.elementFromPoint(x + width / 2, y + height / 2) === button
+        })
+      })).toBe(true)
+      for (const student of ['boy', 'girl']) {
+        const button = page.getByRole('button', { name: 'Wave to the ' + student })
+        await button.press('Enter')
+        await expect(button.locator('.wave-spark')).toHaveCount(1)
+      }
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await expect(page.locator('.wave-spark, .mascot-greet')).toHaveCount(0)
+      await expect(page.locator('.mascot-3d[data-anim^="idle"] canvas')).toHaveCount(2)
+      await expect(page.locator('.mode-tile').first()).toHaveCSS('animation-name', 'none')
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('offline mode and keyboard selection work on a narrow phone', async () => {
+    const f = await fixture()
+    try {
+      const { page, context } = f
+      await page.setViewportSize({ width: 320, height: 700 })
+      await page.goto(base)
+      await expect(page.locator('.mode-tile')).toHaveCount(4)
+      // Finish lazy campus imports before testing the transition to offline.
+      await expect(page.locator('.hero-stage canvas')).toHaveCount(2, { timeout: 15000 })
+      await context.setOffline(true)
+      await expect(page.locator('.mode-tile:disabled')).toHaveCount(3)
+      await expect(page.getByRole('button', { name: 'Offline Practice' })).toBeEnabled()
+      await context.setOffline(false)
+      await page.getByRole('button', { name: 'Free Play' }).click()
+      const grade = page.getByRole('button', { name: /Your class/ })
+      await grade.press('Enter')
+      await expect(grade).toHaveAttribute('aria-expanded', 'true')
+      await expect(page.locator('.class-grid button')).toHaveCount(9)
+      const cells = await page.locator('.class-grid button').evaluateAll(buttons =>
+        buttons.map(b => b.getBoundingClientRect().toJSON()))
+      assert.equal(new Set(cells.map(r => r.y)).size, 3)
+      assert.ok(cells.every(r => r.height >= 44 && r.width >= 44 && r.right <= 320))
+      await page.getByRole('button', { name: 'BS4', exact: true }).press('Enter')
+      await expect(grade).toBeFocused()
+      await expect(grade).toHaveAttribute('aria-expanded', 'false')
+      const subject = page.getByRole('button', { name: /^Subject/ })
+      await subject.press('Enter')
+      await page.getByRole('button', { name: 'Science', exact: true }).press('Escape')
+      await expect(subject).toBeFocused()
+      await expect(subject).toHaveAttribute('aria-expanded', 'false')
+      await subject.press('Enter')
+      await page.getByRole('button', { name: 'Mathematics', exact: true }).press('Enter')
+      await expect(page.locator('.start-btn')).toBeEnabled()
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('detail pages fit narrow screens and keep the chosen theme through Results', async () => {
+    const f = await fixture({ user: makeUser(), summary: { result, cfg } })
+    const { page } = f
+    try {
+      await page.setViewportSize({ width: 320, height: 720 })
+      await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+      await f.context.addInitScript(() => localStorage.setItem('stem_mode', 'light'))
+      await f.context.route('**/quiz/challenge/subjects', route => route.fulfill({ json: { B4: ['Science'] } }))
+      await f.context.route('**/quiz/learning?*', route => route.fulfill({ json: {
+        learner_id: 42, today: '2026-12-28', subjects: [], mistakes: [], activity: [],
+        topics: [{ subject: 'Science', topic: 'Light', correct: 0, questions_answered: 0, today: 0, today_correct: 0 }],
+      } }))
+      const routes = [
+        ['/challenge', '.challenge-screen .tabs'], ['/leaderboard', '.tabs-5'],
+        ['/settings', '.settings-tabs'], ['/profile', '.settings-gear'], ['/learning', '.learn-plan'],
+        ['/privacy-policy', '.policy-title'], ['/terms-and-conditions', '.policy-title'],
+        ['/cookie-policy', '.policy-title'], ['/thembekile', '.policy-title'],
+        ['/admin', '.admin-login'], ['/summary', '.summary-heading'],
+      ]
+      for (const [path, selector] of routes) {
+        await page.goto(base + path)
+        await expect(page.locator(selector)).toBeVisible()
+        await expect(page.locator('.campus-view')).toHaveCount(1)
+        await expect(page.locator('html')).toHaveAttribute('data-mode', 'light')
+        const fit = await page.evaluate(() => {
+          const sound = document.querySelector('.sound-toggle').getBoundingClientRect()
+          const back = document.querySelector('.back')?.getBoundingClientRect()
+          const header = document.querySelector('.campus-view').getBoundingClientRect()
+          return document.documentElement.scrollWidth <= innerWidth && sound.bottom <= header.top
+            && (!back || back.right < sound.left)
+        })
+        assert.ok(fit, path + ' fits within the viewport and leaves the controls clear')
+        if (path === '/learning') {
+          const heading = page.locator('.learn-plan h2')
+          assert.equal(await heading.evaluate(el => getComputedStyle(el).color),
+            await page.locator('.learning').evaluate(el => getComputedStyle(el).color))
+        }
+      }
+      await expect(page.locator('.result-confetti')).toHaveCount(0)
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await expect(page.locator('.result-confetti')).toHaveCount(1)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await expect(page.locator('.result-confetti')).toHaveCount(0)
+      await page.setViewportSize({ width: 1280, height: 820 })
+      const score = await page.locator('.summary-left').boundingBox()
+      const review = await page.locator('.summary-right').boundingBox()
+      assert.ok(score.x + score.width <= review.x)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('staff navigation keeps wide tables inside the phone viewport', async () => {
+    const f = await fixture()
+    try {
+      const { page, context } = f
+      await page.setViewportSize({ width: 320, height: 720 })
+      await context.addInitScript(() => localStorage.setItem('ghana_admin_token', 'local-fixture'))
+      await context.route('**/admin/me', r => r.fulfill({ json: { role: 'staff', permissions: ['users'] } }))
+      await context.route('**/admin/dashboard', r => r.fulfill({ json: {
+        registered_users: 2, active_players: 1, online_players: 1, total_questions: 24,
+        active_questions: 20, schools: 1, games_played: 1, avg_accuracy: 0.75, recent_activity: [],
+      } }))
+      await context.route('**/admin/users?*', r => r.fulfill({ json: [] }))
+      await page.goto(base + '/admin')
+      await expect(page.locator('.stat-grid > .stat-card')).toHaveCount(8)
+      await page.getByRole('button', { name: 'Users', exact: true }).click()
+      const table = page.locator('.grid-table')
+      await expect(table).toBeVisible()
+      assert.ok(await table.evaluate(el => el.scrollWidth > el.clientWidth && document.documentElement.scrollWidth <= innerWidth))
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('English listening keeps the transcript choice and untimed player on narrow screens', async () => {
+    const f = await fixture()
+    try {
+      const { page, context } = f
+      await page.setViewportSize({ width: 320, height: 720 })
+      await context.route('**/quiz/pack', route => route.fulfill({
+        headers: { 'X-Quiz-Attempt-Id': 'local-listening' },
+        json: [{ id: 1, subject: 'English', class_level: 'B5', question_type: 'listening',
+          question: 'What colour is the bag?', options: ['Blue', 'Green', 'Red', 'Pink'],
+          audio: { category: 'Listening comprehension', url: '/listening/u6-01.mp3', transcript: 'The bag is blue.' } }],
+      }))
+      await page.goto(base + '/choose-quiz?class_level=B5&subject=English')
+      const reading = page.locator('.reading-toggle input')
+      await reading.check()
+      await page.locator('.listening-toggle input').check()
+      await expect(reading).not.toBeChecked()
+      await page.locator('.listening-setup input').check()
+      await page.locator('.start-btn').click()
+      await expect(page.locator('.listening-play')).toBeVisible()
+      await expect(page.locator('.question-card > .badge')).toHaveText('English')
+      await expect(page.locator('.q-timer')).toHaveText('Untimed')
+      assert.equal(new URL(page.url()).searchParams.get('transcript_assist'), 'true')
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('3D models render without WebGL and survive reload', async () => {
     const f = await fixture()
     try {
@@ -242,7 +421,9 @@ try {
     try {
       await f.page.goto(base)
       await f.page.getByRole('button', { name: 'Play as Guest', exact: true }).click()
-      await checkNotice(f.page.locator('.popup-panel form'))
+      const notice = f.page.locator('.popup-panel form .hint:has(+ button[type="submit"])')
+      await expect(notice).toBeVisible()
+      await checkNotice(notice)
       f.server.user = makeUser({ is_guest: true })
       for (const path of ['/profile', '/settings']) {
         await f.page.goto(base + path)
@@ -377,7 +558,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/13 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/18 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

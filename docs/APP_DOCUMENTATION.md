@@ -2,6 +2,12 @@
 
 Choose a mode on Home or Play. Class labels run from BS4 to BS9 and SHS 1 to SHS 3. Available subjects depend on the selected class and mode.
 
+The theme button switches the schoolyard between day and night. Tap either walking mascot to wave. If you prefer a still scene, turn on reduced motion in your device settings.
+
+Open **Your class** to see all nine classes, then choose a subject. To close a list without changing your choice, press Escape or tap its heading again. Offline Practice remains available when the other modes show **Internet needed**.
+
+During a quiz, the segmented bar and counter show which question you are on. Reduced motion keeps earned points visible in a stationary label and turns off the perfect-score confetti. Results keep your chosen theme. On wider screens, the score and answer review sit side by side.
+
 ## Free Play
 
 Pick a subject and optionally narrow it to a topic. Choose a broad selection for a full round. After each answer, read the explanation when available. If you miss a question, answer two more to unlock an optional retry. A late miss may only appear in the results review.
@@ -45,6 +51,16 @@ Choose **Free Play**, select a class from **BS4–BS6** or **JHS 1–3**, then c
 - After answering, look for **From the passage** or reopen the text to see the highlighted evidence. Review mistakes with the passage beside the question. Practising again leaves the original score unchanged.
 
 Each class has ten texts, including stories and informative writing. Signed-in rounds prioritise unread passages. Daily Challenge, duels, ordinary packs and offline downloads keep their existing question types.
+
+### Listening practice
+
+Choose **Free Play → BS4, BS5 or BS6 → English → Listening practice** while online. Use **Test headphones** at a low volume. The app never records your voice.
+
+A standard round presents 12 different recordings. Select **Play**, pause, seek or replay as often as you like. Use the speed selector for 0.75×, 1× or 1.25×. The player silences game effects while speaking. Use Tab and Enter or Space for buttons, and arrow keys on the position and speed controls. Each recording downloads when you choose to play it. Use **Retry** after a connection problem.
+
+Choose an answer or type the requested word or sentence. Check the spelling. Capitalisation, extra spaces and one final full stop, exclamation mark or question mark do not affect dictation. Review the transcript and explanation after answering. **Read along with transcripts** displays the text from the start and leaves out dictations.
+
+There is no speed bonus. Perfect Run, recall, Mistake Revision and Mistake Notebook work with these questions. Practice retries do not change the original score. Daily, competitive and offline activities keep their usual question types.
 
 ### Mathematical calculations
 

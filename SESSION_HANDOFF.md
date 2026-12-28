@@ -2,7 +2,11 @@
 
 ## 2026-12-28 | Phase 1.1 | Guest progress
 
-Retain the shared notice when integrating the home redesign. Verify the deployed inventory and recovery separately before changing live data. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+The notice is integrated into the campus layout on `d3ef600`. Verify the deployed inventory and recovery separately before changing live data. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
+## 2026-12-28 | Upgrade 6 listening practice
+
+Fly release v61 runs [`3ac1824`](https://github.com/AmoakoBarnie/KwizBox/commit/3ac18245b89874db25b91d0d580faa818ef55010). Batch `2026-12-28-listening-120` is installed and verified. No further installation is needed. See [ADR 019](docs/07-project-history/decisions/ADR-019-listening.md) and [live checks](docs/05-testing/TEST_RESULTS.md). Before another release, take a fresh inventory and backup. For a withdrawal, use the admin activation switch.
 
 ## 2026-12-28 | Mathematical calculations
 

@@ -1,3 +1,5 @@
+import ListeningPlayer from '../components/ListeningPlayer.jsx'
+import { isDictation, isListening, supportsListening, validAudio, validListeningSet } from '../listening.js'
 import CalculationAnswer from '../components/CalculationAnswer.jsx'
 import { isCalculation, supportsCalculations, validCalculationSet } from '../calculations.js'
 import { Icon } from '../components/Icon.jsx'
@@ -15,7 +17,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api, mediaUrl } from '../api.js'
 import { useDuelRoom } from '../duel.js'
-import Mascot from '../components/Mascot.jsx'
+import Mascot, { useStillMascots } from '../components/Mascot.jsx'
+import Campus from '../components/Campus.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
 import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
 import { buildOfflineResult, getOfflinePack, getOfflinePackById, offlineMediaUrls, recordOfflineAttempt } from '../offlinePractice.js'
@@ -45,6 +48,7 @@ function recentIds(player) {
 const terminalQuizStatuses = new Set([400, 401, 403, 404, 409, 410, 422])
 
 export default function Quiz() {
+  const still = useStillMascots()
   const { token, user, loading: authLoading, refreshUser } = useAuth()
   const nav = useNavigate()
   const [params] = useSearchParams()
@@ -111,11 +115,13 @@ export default function Quiz() {
     class_level: params.get('class_level') || 'B4', subject: params.get('subject'),
     daily: params.get('daily') === 'true', offline,
   }
-  const reading = !challenge && !roomCode && params.get('reading_passages') === 'true'
+  const listening = !challenge && !roomCode && params.get('listening') === 'true'
+    && supportsListening(selection)
+  const reading = !listening && !challenge && !roomCode && params.get('reading_passages') === 'true'
     && supportsReading(selection)
   const calculations = !challenge && !roomCode && params.get('calculations') === 'true'
     && supportsCalculations(selection)
-  const shortPractice = !reading && !calculations && !offline && !roomCode && !challenge && params.get('practice') === 'short'
+  const shortPractice = !reading && !calculations && !listening && !offline && !roomCode && !challenge && params.get('practice') === 'short'
     && params.get('daily') !== 'true' && params.get('perfect_run') !== 'true'
   const cfg = offline
     ? {
@@ -129,7 +135,8 @@ export default function Quiz() {
     : {
         class_level: challenge ? challenge.class_level : (params.get('class_level') || 'B4'),
         subject: challenge ? challenge.subject : (params.get('subject') || 'Mathematics'),
-        ...(reading ? { reading_passages: true } : calculations ? { calculations: true } : {
+        ...(listening ? { listening: true, transcript_assist: params.get('transcript_assist') === 'true' }
+          : reading ? { reading_passages: true } : calculations ? { calculations: true } : {
           topic: params.get('topic') || undefined,
           sub_topic: params.get('sub_topic') || undefined,
         }),
@@ -189,7 +196,7 @@ export default function Quiz() {
       const replay = perfectRun && location.state?.replayPerfectRun === true
       // The server rotates whole passages. Per-question exclusions can
       // leave fewer than four complete passages for a Perfect Run.
-      const filters = cfg.daily || replay || reading || calculations ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
+      const filters = cfg.daily || replay || reading || calculations || listening ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
       let issued
       try {
         issued = await api.packWithAttempt(filters, token, signal)
@@ -203,6 +210,9 @@ export default function Quiz() {
       if (signal.aborted) return
       // Fail closed if an older server ignored the opt-in, or an ordinary
       // pack contains a calculation without its answer rules.
+      if (listening ? !validListeningSet(issued.questions, cfg) : issued.questions.some(isListening)) {
+        throw new Error('Could not load the listening questions. Please try again.')
+      }
       if (calculations ? !validCalculationSet(issued.questions, cfg.class_level)
         : issued.questions.some(isCalculation)) {
         throw new Error('Could not load the calculation questions. Please try again.')
@@ -214,7 +224,7 @@ export default function Quiz() {
         throw new Error('Could not load all four pairs. Please try another round.')
       }
       if (reading) setPassageOpen(true)
-      if (!cfg.daily && !reading && !calculations) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
+      if (!cfg.daily && !reading && !calculations && !listening) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
       setAttemptId(issued.attemptId)
       setPack(issued.questions); setStartedAt(Date.now())
     } catch (e) {
@@ -239,12 +249,12 @@ export default function Quiz() {
     if (!pack) return
     // A long sequence or its explanation can leave the next prompt above
     // the viewport. Keep the start of the question in reach on phones.
-    if (idx && (isCalculation(pack[idx]) || isReading(pack[idx]) || isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
+    if (idx && (isListening(pack[idx]) || isCalculation(pack[idx]) || isReading(pack[idx]) || isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
     const start = Date.now()
     pendingAnswer.current = null
     checking.current = false
     advancing.current = false
-    if (isCalculation(pack[idx])) {
+    if (isCalculation(pack[idx]) || isListening(pack[idx])) {
       clock.current = null
       return
     }
@@ -324,7 +334,7 @@ export default function Quiz() {
   }
 
   const interactive = isInteractive(q)
-  const typed = q.question_type === 'fill_blank' || isCalculation(q)
+  const typed = q.question_type === 'fill_blank' || isCalculation(q) || isDictation(q)
   const formatLabel = {
     calculation: 'Mathematical calculation',
     matching: 'Match the pairs',
@@ -362,6 +372,7 @@ export default function Quiz() {
         : await api.check({ question_id: q.id, ...response, ...(!challenge && attemptId ? { attempt_id: attemptId } : {}) }, token)
       if (!mounted.current) return
       if (typeof checked?.is_correct !== 'boolean' || !Number.isInteger(checked.correct_index)
+          || (isListening(q) && (!validAudio(checked.audio) || q.audio.url !== checked.audio.url))
           || (interactive && !validSelection(q, checked.correct_indices))
           || (typed && !checked.review_options?.[checked.correct_index])) {
         throw new Error('Invalid answer feedback')
@@ -390,7 +401,10 @@ export default function Quiz() {
     setReveal(checked)
     if (practice && !is_correct) {
       setMisses(prev => [...prev, {
-        index: idx, question: typed ? { ...q, options: checked.review_options } : q,
+        index: idx, question: {
+          ...q, ...(typed && { options: checked.review_options }),
+          ...(isListening(q) && { audio: checked.audio }),
+        },
         correct_index, correct_indices: checked.correct_indices, explanation, evidence: checked.evidence,
       }])
     }
@@ -581,10 +595,11 @@ export default function Quiz() {
     <div className="screen quiz">
       {/* Top: back, progress, counter, timer */}
       <div className="quiz-top">
-        <button className="back" onClick={() => nav(challenge ? '/challenge' : offline ? '/choose-quiz?offline=true' : '/play')}>‹</button>
-        <div className="progress-wrap">
+        <button className="back" onClick={() => nav(challenge ? '/challenge' : offline ? '/choose-quiz?offline=true' : '/play')}>‹ Back</button>
+        <div className="progress-wrap" role="progressbar" aria-label="Question progress"
+          aria-valuemin={1} aria-valuenow={idx + 1} aria-valuemax={pack.length}>
           <div className="progress-track">
-            <motion.div className="progress-fill" animate={{ width: `${progress}%` }} transition={{ ease: 'easeOut', duration: 0.35 }} />
+            <motion.div className="progress-fill" initial={false} animate={{ width: `${progress}%` }} transition={{ ease: 'easeOut', duration: still ? 0 : 0.28 }} />
           </div>
           <motion.div className="progress-ticks">
             {Array.from({ length: pack.length }, (_, i) => (
@@ -593,7 +608,7 @@ export default function Quiz() {
           </motion.div>
         </div>
         <span className="qcount">{idx + 1}/{pack.length}</span>
-        {isCalculation(q) ? <span className="q-timer" title="Take your time. No speed bonus.">Untimed</span>
+        {isCalculation(q) || isListening(q) ? <span className="q-timer" title="Take your time. No speed bonus.">Untimed</span>
           : readingOnly ? <span className="q-timer" role="status">Timer paused</span>
           : <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? 'Time spent on this question' : 'Answer fast for a speed bonus!'}>
           <Icon name="time" /> {elapsed}s{!challenge && elapsed <= 12 && <Icon name="bolt" label="Speed bonus" />}
@@ -651,7 +666,7 @@ export default function Quiz() {
       {roomCode && <DuelChat code={roomCode} duel={duel} stage="quiz" />}
 
       {/* Streak + combo bar */}
-      <div className="streak-bar">
+      <div className="streak-bar" hidden={!streak && combo <= 1}>
         <div className={`streak-wrap${streak >= 5 ? ' intense' : streak > 0 ? ' active' : ''}`}>
           {streak > 0 && (
             <motion.span
@@ -666,7 +681,7 @@ export default function Quiz() {
                 type: 'spring',
                 stiffness: streak >= 5 ? 400 : 300,
                 damping: streak >= 5 ? 8 : 12,
-                repeat: streak >= 5 ? Infinity : 0,
+                repeat: !still && streak >= 5 ? 1 : 0,
                 repeatDelay: 0.15,
               }}
               style={streak >= 5 ? { textShadow: '0 0 20px rgba(255,210,63,0.8), 0 0 40px rgba(255,210,63,0.4)' } : {}}
@@ -686,7 +701,7 @@ export default function Quiz() {
                 type: 'spring',
                 stiffness: streak >= 5 ? 350 : 250,
                 damping: streak >= 5 ? 10 : 14,
-                repeat: streak >= 5 ? Infinity : 0,
+                repeat: !still && streak >= 5 ? 1 : 0,
                 repeatDelay: 0.1,
                 delay: 0.05,
               }}
@@ -743,6 +758,8 @@ export default function Quiz() {
             number={Math.floor(idx / 3) + 1} total={pack.length / 3}
             open={passageOpen} onToggle={togglePassage} disabled={locked && !reveal}
             evidence={reveal?.evidence} />}
+          {isListening(q) && <ListeningPlayer audio={reveal?.audio ?? q.audio}
+            assisted={cfg.transcript_assist} reveal={!!reveal} />}
           {!readingOnly && <h2>{q.question}</h2>}
 
           {interactive && (
@@ -753,7 +770,7 @@ export default function Quiz() {
             <CalculationAnswer key={q.id} question={q}
               disabled={locked || answered || !!reveal} onAnswer={choose} />
           ) : typed && (
-            <BlankAnswer key={q.id} numeric={q.subject === 'Mathematics'}
+            <BlankAnswer key={q.id} dictation={isDictation(q)} numeric={q.subject === 'Mathematics'}
               disabled={locked || answered || !!reveal} onAnswer={choose} />
           )}
           {!readingOnly && !interactive && !typed && <div className={`options${isTF ? ' tf' : ''}`}>
@@ -770,7 +787,7 @@ export default function Quiz() {
                   className={`option${tfClass}${isPicked ? ' picked' : ''}${showCorrect ? ' correct' : ''}${showWrong ? ' wrong' : ''}${showCorrectAnswer ? ' correct' : ''}`}
                   onClick={() => choose(i)}
                   disabled={locked || answered || !!reveal}
-                  initial={{ opacity: 0, x: -20, scale: 0.96 }}
+                  initial={still ? false : { opacity: 0.8, x: -4, scale: 1 }}
                   animate={showCorrect
                     ? { opacity: 1, x: 0, scale: [1, 1.05, 1] }
                     : showWrong
@@ -779,9 +796,9 @@ export default function Quiz() {
                     ? { opacity: 1, x: 0, scale: [1, 1.02, 1] }
                     : { opacity: 1, x: 0, scale: 1 }}
                   transition={{
-                    duration: showCorrect || showWrong ? 0.25 : 0.22,
-                    delay: (showCorrect || showWrong) ? 0 : 0.035 * i,
-                    type: 'spring', stiffness: 240, damping: 16
+                    duration: still ? 0 : showCorrect || showWrong ? 0.22 : 0.14,
+                    delay: still || reveal ? 0 : 0.018 * i,
+                    ease: 'easeOut'
                   }}
                   whileTap={{ scale: 0.96 }}
                 >
@@ -819,7 +836,7 @@ export default function Quiz() {
                     : practice ? 'Not quite. Let’s work it out.' : <><Icon name="wrong" /> Not quite — see the answer at the end.</>}
                 </motion.p>
                 {practice ? (
-                  <PracticeFeedback question={q} reveal={reveal} recall={recall}
+                  <PracticeFeedback question={q} reveal={reveal} recall={recall} assisted={cfg.transcript_assist}
                     diagram={recall?.question.image_url && (offline
                       ? offlineMedia[recall.question.id]
                       : mediaUrl(recall.question.image_url))}
@@ -844,11 +861,11 @@ export default function Quiz() {
       <AnimatePresence>
         {popScore && (
           <motion.div
-            className="score-pop"
-            initial={{ opacity: 0, y: 20, scale: 0.6 }}
-            animate={{ opacity: 1, y: -40, scale: 1.1 }}
-            exit={{ opacity: 0, y: -70, scale: 0.8 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
+            className="score-pop" role="status"
+            initial={still ? false : { opacity: 0, y: 20, scale: 0.6 }}
+            animate={still ? { opacity: 1 } : { opacity: 1, y: -40, scale: 1.1 }}
+            exit={still ? { opacity: 0 } : { opacity: 0, y: -70, scale: 0.8 }}
+            transition={{ duration: still ? 0 : 0.55, ease: 'easeOut' }}
           >
             +{popScore.pts} pts{popScore.combo > 1 ? <> <Icon name="flame" />x{popScore.combo}</> : ''}
           </motion.div>
@@ -857,6 +874,7 @@ export default function Quiz() {
 
       {/* Keep one visible mascot in its own row, clear of the answer controls. */}
       <div className={`quiz-companion${reveal ? ' reacting' : ''}`} aria-hidden="true">
+        <Campus compact />
         <div className="quiz-mascot-track">
           <WalkingMascot
             type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}

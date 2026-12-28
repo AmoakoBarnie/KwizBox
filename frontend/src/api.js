@@ -46,7 +46,7 @@ async function request(method, path, body, token, { signal, includeHeaders = fal
 
 export const api = {
   learning: (classLevel, signal) => request('GET',
-    '/quiz/learning?' + new URLSearchParams({ class_level: classLevel, interactive_formats: true, pair_formats: true, reading_passages: true, calculations: true }), undefined, undefined, { signal }),
+    '/quiz/learning?' + new URLSearchParams({ class_level: classLevel, interactive_formats: true, pair_formats: true, reading_passages: true, calculations: true, listening: true }), undefined, undefined, { signal }),
   health: () => request('GET', '/health'),
   register: (data) => request('POST', '/auth/register', data),
   login: (data) => request('POST', '/auth/login', data),

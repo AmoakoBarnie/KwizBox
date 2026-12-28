@@ -51,6 +51,8 @@ fn pools() -> BTreeMap<(String, String), Vec<i64>> {
                 | "diagram_label"
                 | "reading"
                 | "calculation"
+                | "listening"
+                | "dictation"
         ) {
             continue;
         }
@@ -452,5 +454,49 @@ fn reconciled_shs_computing_and_elective_math_daily_gate() {
             available(&old, &body, date),
             available(current, &body, date)
         );
+    }
+}
+
+#[test]
+fn primary_expansion_preserves_daily_and_fills_two_rounds() {
+    let groups = pools();
+    let launch = (2026, 12, 30);
+    for (grade, name) in [
+        ("B4", "French"),
+        ("B4", "History"),
+        ("B4", "Physical Education"),
+        ("B5", "French"),
+        ("B5", "Physical Education"),
+        ("B6", "Physical Education"),
+    ] {
+        for subject in [name, "Mixed"] {
+            let body = request(grade, subject, 12);
+            let current = &groups[&(grade.into(), subject.into())];
+            let old: Vec<_> = current
+                .iter()
+                .copied()
+                .filter(|id| !(-1134172..=-1134101).contains(id))
+                .collect();
+            for date in [(2026, 12, 28), (2026, 12, 29)] {
+                let before = available(&old, &body, date);
+                let after = available(current, &body, date);
+                assert_eq!(before, after);
+                assert_eq!(
+                    select(&before, &body, date, Some(START)),
+                    select(&after, &body, date, Some(START))
+                );
+            }
+            let eligible = available(current, &body, launch);
+            let added = current.len() - old.len();
+            assert_eq!(eligible.len(), available(&old, &body, launch).len() + added);
+            if subject == name {
+                assert_eq!((added, eligible.len()), (12, 24));
+                let first = select(&eligible, &body, launch, Some(START));
+                let second = select(&eligible, &body, (2026, 12, 31), Some(START));
+                assert_eq!((first.len(), second.len()), (12, 12));
+                let seen: HashSet<_> = first.into_iter().chain(second).collect();
+                assert_eq!(seen, eligible.into_iter().collect());
+            }
+        }
     }
 }

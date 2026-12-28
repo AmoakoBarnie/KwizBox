@@ -1,3 +1,4 @@
+import CampusHeader from '../components/CampusHeader.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -54,24 +55,25 @@ export default function Admin() {
   }, [token])
 
   if (!token || !me) {
-    return <AdminLogin onLogin={doLogin} err={err} busy={busy} />
+    return <AdminLogin onHome={() => nav('/')} onLogin={doLogin} err={err} busy={busy} />
   }
 
   return (
     <div className="screen admin">
+      <button className="back" onClick={() => nav('/')}>‹ Home</button>
       <div className="admin-nav">
-        <div className="admin-brand"><Icon name="shield" /> STEM Admin <span className="role-badge">{me.role}</span></div>
-        <div className="admin-tabs">
-          {perms.has('users') && <button className={tab==='dashboard'?'tab active':'tab'} onClick={()=>setTab('dashboard')}>Dashboard</button>}
-          {perms.has('users') && <button className={tab==='users'?'tab active':'tab'} onClick={()=>setTab('users')}>Users</button>}
-          {perms.has('questions') && <button className={tab==='questions'?'tab active':'tab'} onClick={()=>setTab('questions')}>Questions</button>}
-          {perms.has('schools') && <button className={tab==='schools'?'tab active':'tab'} onClick={()=>setTab('schools')}>School Codes</button>}
-          {perms.has('leaderboard') && <button className={tab==='leaderboard'?'tab active':'tab'} onClick={()=>setTab('leaderboard')}>Leaderboards</button>}
-          {perms.has('monitor') && <button className={tab==='monitor'?'tab active':'tab'} onClick={()=>setTab('monitor')}>Live / Monitor</button>}
-          {perms.has('settings') && <button className={tab==='settings'?'tab active':'tab'} onClick={()=>setTab('settings')}>Settings</button>}
-          {perms.has('audit') && <button className={tab==='audit'?'tab active':'tab'} onClick={()=>setTab('audit')}>Audit Log</button>}
-          {perms.has('settings') && <button className={tab==='admins'?'tab active':'tab'} onClick={()=>setTab('admins')}>Admins</button>}
-        </div>
+        <div className="admin-brand"><Icon name="shield" /> KwizBox Admin <span className="role-badge">{me.role}</span></div>
+        <nav className="admin-tabs" aria-label="Admin sections">
+          {perms.has('users') && <button aria-pressed={tab==='dashboard'} className={tab==='dashboard'?'tab active':'tab'} onClick={()=>setTab('dashboard')}>Dashboard</button>}
+          {perms.has('users') && <button aria-pressed={tab==='users'} className={tab==='users'?'tab active':'tab'} onClick={()=>setTab('users')}>Users</button>}
+          {perms.has('questions') && <button aria-pressed={tab==='questions'} className={tab==='questions'?'tab active':'tab'} onClick={()=>setTab('questions')}>Questions</button>}
+          {perms.has('schools') && <button aria-pressed={tab==='schools'} className={tab==='schools'?'tab active':'tab'} onClick={()=>setTab('schools')}>School Codes</button>}
+          {perms.has('leaderboard') && <button aria-pressed={tab==='leaderboard'} className={tab==='leaderboard'?'tab active':'tab'} onClick={()=>setTab('leaderboard')}>Leaderboards</button>}
+          {perms.has('monitor') && <button aria-pressed={tab==='monitor'} className={tab==='monitor'?'tab active':'tab'} onClick={()=>setTab('monitor')}>Live / Monitor</button>}
+          {perms.has('settings') && <button aria-pressed={tab==='settings'} className={tab==='settings'?'tab active':'tab'} onClick={()=>setTab('settings')}>Settings</button>}
+          {perms.has('audit') && <button aria-pressed={tab==='audit'} className={tab==='audit'?'tab active':'tab'} onClick={()=>setTab('audit')}>Audit Log</button>}
+          {perms.has('settings') && <button aria-pressed={tab==='admins'} className={tab==='admins'?'tab active':'tab'} onClick={()=>setTab('admins')}>Admins</button>}
+        </nav>
         <button className="btn ghost" onClick={logout}>Logout</button>
       </div>
       <div className="admin-body">
@@ -92,7 +94,7 @@ export default function Admin() {
   )
 }
 
-function AdminLogin({ onLogin, err, busy }) {
+function AdminLogin({ onHome, onLogin, err, busy }) {
   const [u, setU] = useState(''); const [p, setP] = useState('')
   const [localErr, setLocalErr] = useState('')
   const handleSubmit = (e) => {
@@ -102,11 +104,11 @@ function AdminLogin({ onLogin, err, busy }) {
   }
   return (
     <form className="screen admin-login" onSubmit={handleSubmit}>
-      <h2><Icon name="lock" /> Admin Login</h2>
-      <p className="hint">Authorized staff only. Activity is logged.</p>
+      <button type="button" className="back" onClick={onHome}>‹ Home</button>
+      <CampusHeader title="Admin Login" icon="shield" />
       {(localErr || err) && <p className="err">{(localErr || err)}</p>}
-      <input placeholder="Username" value={u} onChange={e=>{setU(e.target.value); setLocalErr('')}} autoFocus />
-      <input type="password" placeholder="Password" value={p} onChange={e=>setP(e.target.value)} />
+      <input aria-label="Username" placeholder="Username" value={u} onChange={e=>{setU(e.target.value); setLocalErr('')}} autoFocus />
+      <input type="password" aria-label="Password" placeholder="Password" value={p} onChange={e=>setP(e.target.value)} />
       <button type="submit" className="btn primary big" disabled={busy}>Login</button>
       <p className="hint">Authorized staff only. Activity is logged and audited.</p>
     </form>
@@ -119,6 +121,7 @@ function Dashboard({ token }) {
   if (!d) return <div className="spinner" />
   return (
     <div>
+      <h2>Dashboard</h2>
       <div className="stat-grid">
         <Stat label="Registered Users" value={d.registered_users} />
         <Stat label="Active (24h)" value={d.active_players} />
@@ -219,6 +222,8 @@ function Questions({ token }) {
           <option value="matching">Match pairs</option>
           <option value="diagram_label">Label a diagram</option>
           <option value="reading">Reading comprehension</option>
+          <option value="listening">Listening</option>
+          <option value="dictation">Dictation</option>
           <option value="calculation">Mathematical calculation</option></select>
       <button className="btn primary" onClick={()=>setEditing({class_level:'B4',subject:'Mathematics',topic:'',strand:'',difficulty:'Easy',question:'',options:['','','',''],answer_index:0,explanation:'',question_type:'mcq',image_url:''})}>+ New Question</button>
       {msg && <p className="hint">{msg}</p>}
@@ -231,10 +236,10 @@ function Questions({ token }) {
               <td>{q.times_answered}</td><td>{q.correct_rate!=null?(q.correct_rate*100).toFixed(0)+'%':'-'}</td>
               <td><Icon name={q.is_active ? 'correct' : 'wrong'} label={q.is_active ? 'Active' : 'Inactive'} /></td>
               <td>
-                {['reading', 'calculation'].includes(q.question_type) ? <small>Reviewed {q.question_type === 'reading' ? 'passage' : 'calculation'} · Read only</small>
+                {['reading', 'calculation', 'listening', 'dictation'].includes(q.question_type) ? <small>Reviewed {q.question_type === 'reading' ? 'passage' : q.question_type} · Read only</small>
                   : <button className="btn small" onClick={()=>setEditing(q)}>Edit</button>}
                 <button className="btn small" onClick={()=>tog(q)}>{q.is_active?'Off':'On'}</button>
-                {!['reading', 'calculation'].includes(q.question_type) && <button className="btn small danger" onClick={()=>del(q.id)}>Del</button>}
+                {!['reading', 'calculation', 'listening', 'dictation'].includes(q.question_type) && <button className="btn small danger" onClick={()=>del(q.id)}>Del</button>}
               </td>
             </tr>
           ))}

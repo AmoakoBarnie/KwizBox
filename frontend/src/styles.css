@@ -574,7 +574,7 @@ html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #
 
 /* Free Play options share controls. Perfect Run only changes the goal. */
 .perfect-run-option, .reading-option { margin-top: 2px; }
-:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle) {
+:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle, .listening-toggle) {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -587,13 +587,13 @@ html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #
   cursor: pointer;
   transition: background .2s, border-color .2s;
 }
-:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle):hover { background: #ffffff14; border-color: #00d27e66; }
-:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle).selected {
+:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle, .listening-toggle):hover { background: #ffffff14; border-color: #00d27e66; }
+:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle, .listening-toggle).selected {
   background: #00d27e14;
   border-color: #00d27e80;
   box-shadow: var(--shadow-glow);
 }
-:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle) input {
+:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle, .listening-toggle) input {
   width: 20px;
   height: 20px;
   flex: 0 0 auto;
@@ -611,7 +611,7 @@ html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #
   font-size: 12px;
   font-weight: 800;
 }
-:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle).selected .perfect-run-state { background: var(--grad-gold); color: #3a2c00; }
+:is(.perfect-run-toggle, .reading-toggle, .calculation-toggle, .listening-toggle).selected .perfect-run-state { background: var(--grad-gold); color: #3a2c00; }
 
 .perfect-run-banner {
   width: 100%;
@@ -723,4 +723,105 @@ html[data-mode=light][data-shop-theme] .hero-letter{background-image:linear-grad
   .profile .profile-header { flex-direction: column; align-items: center; padding-right: 0; }
   .profile .profile-identity { text-align: center; }
   .profile .profile-meta-row { justify-content: center; }
+}
+
+/* The launch screens share a clear surface for the play and account controls. */
+.kente-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 51;
+}
+#root > div { min-height: 100%; }
+.launch-shell {
+  --launch-bg: #0c1c35;
+  --launch-panel: #142d4d;
+  --launch-line: #ffffff26;
+  --launch-soft: #bbcee5;
+  --launch-ink: #f6faff;
+  --launch-button: #244165;
+  --launch-key: #65efbf;
+  --launch-shadow: #051228;
+  --ink: var(--launch-ink);
+  --muted: var(--launch-soft);
+  --glass-border: var(--launch-line);
+  --glass: var(--launch-panel);
+  --glass-strong: var(--launch-button);
+  --control-top: calc(env(safe-area-inset-top) + 14px);
+  --side: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  min-height: 100vh;
+  background: var(--launch-bg);
+  color: var(--launch-ink);
+  position: relative;
+}
+html[data-mode=light]:not([data-shop-theme]) .launch-shell {
+  --launch-bg: #f5f8ff;
+  --launch-panel: #fff;
+  --launch-button: #e3ecfa;
+  --launch-soft: #445d79;
+  --launch-ink: #102846;
+  --launch-line: #15366c26;
+  --launch-shadow: #22436b14;
+  --launch-key: #007458;
+}
+html[data-shop-theme] .launch-shell {
+  --launch-bg: var(--bg-0);
+  --launch-panel: var(--bg-1);
+  --launch-button: var(--bg-2);
+  --launch-key: var(--green-dark);
+  --ink: inherit;
+  --muted: inherit;
+  --launch-ink: var(--ink);
+  --launch-soft: var(--muted);
+  color: var(--ink);
+}
+.launch-shell .bg-wrap { visibility: hidden; }
+.launch-shell .sound-toggle, .launch-shell .theme-toggle, .launch-shell .landing .admin-shield,
+.launch-shell .play > .back {
+  position: absolute;
+  top: var(--control-top);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #081e39a6;
+  color: white;
+  border: 1px solid #ffffff3b;
+  box-shadow: 0 3px 8px #051a3021;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+  z-index: 5;
+}
+.launch-shell .sound-toggle, .launch-shell .theme-toggle { z-index: 20; }
+.launch-shell .sound-toggle { right: calc(var(--side) + 52px); }
+.launch-shell .theme-toggle { right: var(--side); }
+.launch-shell .landing .admin-shield, .launch-shell .play > .back { left: var(--side); }
+.launch-shell .play > .back {
+  width: auto;
+  border-radius: 22px;
+  padding-inline: 16px;
+  font: 700 15px var(--font-body);
+}
+html[data-mode=light]:not([data-shop-theme]) .launch-shell :is(.theme-toggle,.sound-toggle,.admin-shield,.play > .back) {
+  background: #fffefaec;
+  color: var(--launch-ink);
+  border-color: var(--launch-line);
+}
+.launch-shell :is(button, a):focus-visible {
+  outline: 3px solid var(--launch-key);
+  outline-offset: 3px;
+}
+.launch-shell .btn.primary {
+  background: #4fe1b4;
+  color: #062d33;
+  box-shadow: 0 4px 0 #139c80;
+}
+.launch-shell .btn.primary::after { content: none; }
+.launch-shell .btn.primary:disabled {
+  background: var(--launch-button);
+  color: var(--launch-soft);
+  box-shadow: none;
+  opacity: 1;
 }

@@ -1,3 +1,5 @@
+import ListeningPlayer from '../components/ListeningPlayer.jsx'
+import { isDictation, isListening, listeningParams, supportsListening } from '../listening.js'
 import { calculationParams, isCalculation, supportsCalculations } from '../calculations.js'
 import { Solution } from '../components/CalculationAnswer.jsx'
 import { Icon } from '../components/Icon.jsx'
@@ -10,7 +12,8 @@ import { classLabel } from '../classLevels.js'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
-import Mascot from '../components/Mascot.jsx'
+import Mascot, { useStillMascots } from '../components/Mascot.jsx'
+import Campus from '../components/Campus.jsx'
 import DuelLeaderboard from '../components/DuelLeaderboard.jsx'
 import MistakeRevision from '../components/MistakeRevision.jsx'
 import Confetti from '../components/Confetti.jsx'
@@ -24,7 +27,7 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.06 * i, duration: 0.4, ease: 'easeOut' } }),
+  show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.035 * Math.min(i, 5), duration: 0.24, ease: 'easeOut' } }),
 }
 
 const statFade = {
@@ -90,7 +93,6 @@ function renderReviewItem({ f, n }) {
       custom={n}
       initial="hidden"
       animate="show"
-      transition={{ delay: 0.35 + 0.04 * n }}
     >
       <p className="rq">
         <span className="rq-num">{n + 1}</span>
@@ -99,6 +101,7 @@ function renderReviewItem({ f, n }) {
         </span>
         {f.points != null && <span className="rq-points">+{f.points} pts</span>}
       </p>
+      {isListening(f) && <ListeningPlayer audio={f.audio} reveal />}
       {f.passage && <ReadingPanel passage={f.passage} evidence={f.evidence} />}
       <p className="rq-q">{f.question}</p>
       {isPair(f) ? (
@@ -106,7 +109,7 @@ function renderReviewItem({ f, n }) {
       ) : <>
         <p className="rq-a">
           Your answer:{' '}
-          <b>{isInteractive(f) || isCalculation(f) || f.question_type === 'fill_blank'
+          <b>{isInteractive(f) || isCalculation(f) || isDictation(f) || f.question_type === 'fill_blank'
             ? answerText(f, f, 'selected')
             : f.selected_index >= 0
             ? `${String.fromCharCode(65 + f.selected_index)}. ${f.options[f.selected_index]}`
@@ -116,7 +119,7 @@ function renderReviewItem({ f, n }) {
         {!f.is_correct && (
           <p className="rq-correct">
             Correct answer:{' '}
-            <b>{!isInteractive(f) && !isCalculation(f) && f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{answerText(f, f)}</b>
+            <b>{!isInteractive(f) && !isCalculation(f) && !isDictation(f) && f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{answerText(f, f)}</b>
           </p>
         )}
       </>}
@@ -306,7 +309,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
 
 
 function renderSummary({
-  result, cfg, nav, user, isGuest, fromStorage = false, revisionItems = [],
+  result, cfg, nav, user, isGuest, still, fromStorage = false, revisionItems = [],
   showShareCard, setShowShareCard, shareToast, setShareToast,
 }) {
   // Offline results are device-local: never award badges/XP or imply that a
@@ -333,9 +336,11 @@ function renderSummary({
   const perfectRunGoal = cfg?.perfect_run === true
     && !offline && !cfg.offline && !duelCode && !cfg.daily && !result.unofficial
   const shortPractice = perfectRunGoal && total < PERFECT_RUN_TARGET
+  const replayListening = cfg?.listening && supportsListening(cfg) && !offline && !duelCode && !result.unofficial
   const replayReading = cfg?.reading_passages && supportsReading(cfg) && !offline && !duelCode && !result.unofficial
   const replayCalculations = cfg?.calculations && supportsCalculations(cfg) && !offline && !duelCode && !result.unofficial
   const replayParams = perfectRunGoal ? perfectRunParams(cfg)
+    : replayListening ? listeningParams(cfg).toString()
     : replayCalculations ? calculationParams(cfg).toString()
     : replayReading ? readingParams(cfg).toString() : null
   const perfectRunSuccess = perfectRunGoal
@@ -359,43 +364,56 @@ function renderSummary({
     <motion.div className={`screen summary${duelCode ? ' duel-summary' : ''}`}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
 
-      {/* Ghana flag gradient wash behind everything */}
-      <div className="summary-glow" aria-hidden="true" />
+      {perfectScore && !still && <Confetti />}
 
-      <AnimatePresence>{perfectScore && <Confetti perfect={true} />}</AnimatePresence>
-
-      {/* TOP ROW: trophy + heading */}
-      <div className="summary-top">
-        <motion.div className={`trophy trophy-${perfectScore ? 'gold' : highScore ? 'gold' : pct >= 50 ? 'green' : 'muted'}`}
-          initial={{ scale: 0, rotate: -30 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: 'spring', stiffness: perfectScore ? 300 : 220, damping: 12, delay: 0.05 }}
+      <header className="summary-top">
+        <Campus compact />
+        <motion.div className="mascot-frame"
+          initial={{ opacity: 0, scale: 0.8, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ delay: 0.18, type: 'spring', stiffness: 200, damping: 14 }}
         >
-          <Icon name={perfectScore || highScore ? 'trophy' : pct >= 50 ? 'star' : 'plant'} />
+          <Mascot
+            type={isSHS ? 'shs' : 'youth'}
+            state={celebrate ? 'celebrate' : 'encourage'}
+            size={130}
+            gender={user?.avatar?.gender}
+            classLevel={cfg?.class_level}
+            avatar={user?.avatar}
+          />
         </motion.div>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.12 }}
-          className={`summary-heading ${perfectScore ? 'gold' : highScore ? 'gold' : pct >= 50 ? 'green' : ''}`}
-        >
-          {headline}
-        </motion.h2>
-
-        {!perfectRunGoal && pct >= 50 && (
-          <motion.div className="summary-sub"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, type: 'spring', stiffness: 240, damping: 14 }}
+        <div className="result-title">
+          <motion.div className={`trophy trophy-${perfectScore ? 'gold' : highScore ? 'gold' : pct >= 50 ? 'green' : 'muted'}`}
+            initial={{ scale: 0, rotate: -30 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: perfectScore ? 300 : 220, damping: 12, delay: 0.05 }}
           >
-            {perfectScore ? 'Every answer correct — you are on fire!'
-              : highScore ? `So close to perfect! ${gotRight}/${total} right.`
-              : `You got ${gotRight} right out of ${total}. Keep going!`
-            }
+            <Icon name={perfectScore || highScore ? 'trophy' : pct >= 50 ? 'star' : 'plant'} />
           </motion.div>
-        )}
-      </div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.12 }}
+            className={`summary-heading ${perfectScore ? 'gold' : highScore ? 'gold' : pct >= 50 ? 'green' : ''}`}
+          >
+            {headline}
+          </motion.h2>
+
+          {!perfectRunGoal && pct >= 50 && (
+            <motion.div className="summary-sub"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, type: 'spring', stiffness: 240, damping: 14 }}
+            >
+              {perfectScore ? 'Every answer correct — you are on fire!'
+                : highScore ? `So close to perfect! ${gotRight}/${total} right.`
+                : `You got ${gotRight} right out of ${total}. Keep going!`
+              }
+            </motion.div>
+          )}
+        </div>
+      </header>
 
       {offline && (
         <p className="offline-practice-banner summary-offline-banner" role="status">
@@ -427,25 +445,10 @@ function renderSummary({
         </div>
       )}
 
-      {/* MAIN GRID: mascot + stats on left, review on right (stacked on mobile) */}
+      {/* MAIN GRID: score and stats on left, review on right (stacked on mobile) */}
       <div className="summary-grid">
         {/* LEFT COLUMN */}
         <div className="summary-left">
-          <motion.div className="mascot-frame"
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 0.18, type: 'spring', stiffness: 200, damping: 14 }}
-          >
-            <Mascot
-              type={isSHS ? 'shs' : 'youth'}
-              state={celebrate ? 'celebrate' : 'encourage'}
-              size={130}
-              gender={user?.avatar?.gender}
-              classLevel={cfg?.class_level}
-              avatar={user?.avatar}
-            />
-          </motion.div>
-
           {/* Score — with optional daily badge */}
           <motion.p className="big-score"
             initial={{ scale: 0.5, opacity: 0 }}
@@ -672,14 +675,10 @@ function renderSummary({
 
         {/* RIGHT COLUMN: review list */}
         <div className="summary-right">
-          {revisionMistakes.length > 0 && <MistakeRevision items={revisionMistakes} />}
-          <p className="review-intro"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-          >
+          {revisionMistakes.length > 0 && <MistakeRevision items={revisionMistakes} assisted={cfg?.transcript_assist} />}
+          <h2 className="review-title">Answer review</h2>
+          <p className="review-intro">
             You got <b>{gotRight}</b> right and <b>{mistakes.length}</b> wrong.
-            Here's every question with the answer and why:
           </p>
 
           <div className="review-list">
@@ -692,6 +691,7 @@ function renderSummary({
 }
 
 export default function Summary() {
+  const still = useStillMascots()
   const { state } = useLocation()
   const nav = useNavigate()
   const { user, isGuest } = useAuth()
@@ -759,18 +759,6 @@ export default function Summary() {
     }
   }, [result, displayResult, cfg, user?.id, user?.progress, isGuest])
 
-  // System preference auto-detect (if mode selector exists elsewhere, skip)
-  useEffect(() => {
-    // Check for existing html data-mode first, otherwise respect system preference
-    const html = document.documentElement
-    const savedMode = localStorage.getItem('app_mode')
-    if (!savedMode) {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-      html.setAttribute('data-mode', prefersDark ? 'dark' : 'light')
-      localStorage.setItem('app_mode', prefersDark ? 'dark' : 'light')
-    }
-  }, [])
-
   if (!displayResult) {
     return (
       <div className="screen center">
@@ -783,7 +771,7 @@ export default function Summary() {
   return renderSummary({
     result: displayResult,
     cfg: effectiveCfg,
-    nav, user, isGuest,
+    nav, user, isGuest, still,
     fromStorage: !result,
     revisionItems: result ? revisionItems : [],
     showShareCard, setShowShareCard, shareToast, setShareToast,

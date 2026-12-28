@@ -124,7 +124,8 @@ submission (integrity of competition).
 ## Child-data handling rules (this project's policy)
 
 - Guests and registered learners have server records with a nickname, class,
-  optional school code, age and sex. The service also records IP addresses.
+  optional school code, age and sex. Rust uses client IPs in memory for
+  rate limits. The Python reference also writes the last IP to account records.
   Only registered users set passwords. The guest cookie grants access to
   that guest’s online progress. Registration creates a separate record.
   Offline Practice results stay on the device.

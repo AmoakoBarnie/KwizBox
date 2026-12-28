@@ -1,13 +1,14 @@
+import CampusHeader from '../components/CampusHeader.jsx'
 import { useNavigate } from 'react-router-dom'
 
 export default function CookiePolicy() {
   const nav = useNavigate()
   return (
     <div className="policy-page">
-      <div className="policy-hero">
-        <h1 className="policy-title">Cookies and Tracking Policy</h1>
-        <p className="policy-sub">KwizBox. Last updated 19 December 2026</p>
-      </div>
+      <button type="button" className="back" onClick={() => nav('/')}>‹ Home</button>
+      <CampusHeader title="Cookies and Tracking Policy" icon="shield" policy>
+        <p className="policy-sub">KwizBox. Last updated 28 December 2026</p>
+      </CampusHeader>
 
       <div className="policy-body">
         <section className="policy-section">
@@ -127,8 +128,9 @@ export default function CookiePolicy() {
           <p>
             The login session is not stored in <code>localStorage</code>; it lives in the
             HttpOnly cookie described in section 3. None of this data is sent to third parties.
-            It stays on your device and, for registered users, on the app's server for quiz
-            progress and leaderboard data.
+            The server saves online quiz progress for guests and registered users.
+            Guest scores stay off public leaderboards and do not transfer at signup.
+            Offline Practice results stay on this device.
           </p>
         </section>
 

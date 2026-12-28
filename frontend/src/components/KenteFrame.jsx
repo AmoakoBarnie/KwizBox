@@ -1,41 +1,16 @@
-import { motion } from 'framer-motion'
-
-// Animated Kente "strips" that frame the top and bottom of every screen.
-// The strips are thin woven bands of the Ghana flag colours (green/gold/red/black)
-// with a slow travelling shimmer to suggest the loom.
-
-const COLORS = ['#006B3F', '#FCD116', '#CE1126', '#0b0b0b']
-
-function Strip({ top }) {
-  return (
-    <div
-      style={{
-        position: 'fixed',
-        left: 0, right: 0,
-        [top ? 'top' : 'bottom']: 0,
-        height: 10,
-        display: 'flex',
-        zIndex: 4,
-        pointerEvents: 'none',
-      }}
-    >
-      {COLORS.map((c, i) => (
-        <motion.div
-          key={c}
-          style={{ flex: 1, background: c }}
-          animate={{ opacity: [0.65, 1, 0.65] }}
-          transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.3, ease: 'easeInOut' }}
-        />
-      ))}
-    </div>
-  )
-}
-
+// A single woven edge leaves room for the phone's gesture area below.
 export default function KenteFrame() {
   return (
-    <>
-      <Strip top />
-      <Strip top={false} />
-    </>
+    <svg className="kente-edge" width="100%" height="7" aria-hidden="true">
+      <defs>
+        <pattern id="kente-weave" width="80" height="7" patternUnits="userSpaceOnUse">
+          <path fill="#fbc532" d="M0 0h80v7H0z" />
+          <path fill="#099764" d="M0 0h18v7H0zm40 0h18v7H40z" />
+          <path fill="#ea5246" d="M20 0h18v7H20zm40 0h18v7H60z" />
+          <path fill="#09263a" d="M0 0h8l4 3.5L8 7H0l4-3.5zm40 0h8l4 3.5L48 7h-8l4-3.5zM24 3.5 29 0l5 3.5L29 7zm40 0L69 0l5 3.5L69 7z" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="7" fill="url(#kente-weave)" />
+    </svg>
   )
 }

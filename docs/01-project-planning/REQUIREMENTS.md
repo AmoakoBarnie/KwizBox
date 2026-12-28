@@ -15,7 +15,7 @@
 |---|---|---|
 | REQ-AUTH-001 | Users can register with nickname, password, class level, optional school code, age and sex | Implemented (age/sex added in `7cb030a`) |
 | REQ-AUTH-002 | Users can log in with nickname + password and receive a JWT | Implemented |
-| REQ-AUTH-003 | Explain before play that online guest scores belong to a server session, stay off leaderboards and do not transfer at signup. Offline results stay on the device. | Implemented |
+| REQ-AUTH-003 | Allow guest play without registration. Keep guest scores off public leaderboards. Explain before play that online progress is saved on the server, does not transfer at signup and is separate from device-local Offline Practice. | Implemented |
 | REQ-AUTH-004 | Users can delete their own account (`DELETE /auth/me`) | Implemented |
 | REQ-AUTH-005 | Users can change their password (`PUT /auth/me/password`) | Implemented |
 | REQ-AUTH-006 | Users can customize an avatar (skin, hat, accessory, gender — `PATCH /auth/me/avatar`) | Implemented |
@@ -87,6 +87,7 @@ through every step, including a turn. Respect reduced motion.
 | REQ-CONT-U3 | Grade four connections per question. Provide keyboard, tap, drag, zoom, descriptions and corrections. Review 60 matches and 30 diagram tasks against the curriculum, two blind keys and the rendered artwork. | Released in PR #97 |
 | REQ-CONT-U4 | Offer complete three-question passage groups in online English Free Play. Pause the speed timer for reading, support adjustable text and show evidence after answering. Check every passage and question against curriculum, answer and readability criteria. | First release in PR #103 |
 | REQ-CONT-U5 | Support keyboard and keypad calculations in online BS4–BS6 Mathematics. Enforce requested notation, omit speed bonuses and provide two hints, working space and solution steps. Require curriculum references, two independent answers and arithmetic verification per question. | Implemented on the Upgrade 5 branch |
+| REQ-CONT-U6 | Provide 60 recordings and 120 reviewed English listening questions for BS4–BS6. Support untimed playback, replay, speed control, transcript assistance, dictation and revision. Require curriculum mapping, two independent answer checks, transcript and audio review. | Verified live in v61 |
 | REQ-CONT-001 | Multiple question types: mcq (4 options), true_false (2 options), image_mcq (with diagram) | Implemented (DB currently: 7,636 mcq + 74 image_mcq; true_false supported by code) |
 | REQ-CONT-002 | Every question carries a 1–4 sentence explanation | Implemented |
 | REQ-CONT-003 | Image questions served from `/media/questions/*.svg` (10 diagrams) | Implemented |

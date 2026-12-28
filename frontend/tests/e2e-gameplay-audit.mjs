@@ -264,6 +264,7 @@ try {
     await run('answer retry freezes time; save retry reuses the complete attempt payload', async () => {
       await page.goto(`${base}/quiz?class_level=B4&subject=Mathematics`)
       await expect(page.locator('.qcount')).toHaveText('1/2')
+      await expect(page.getByRole('progressbar', { name: 'Question progress' })).toHaveAttribute('aria-valuenow', '1')
       await expect(page.locator('.q-timer')).toContainText('0s')
       const issuedAttempt = packs.at(-1).attemptId
       await advance(page, 5000)
@@ -283,6 +284,7 @@ try {
       await expect(page.locator('.score-pop')).toContainText('+15 pts')
       await page.locator('.next-btn').click()
       await expect(page.locator('.qcount')).toHaveText('2/2')
+      await expect(page.getByRole('progressbar', { name: 'Question progress' })).toHaveAttribute('aria-valuenow', '2')
       await expect(page.locator('.q-timer')).toContainText('0s')
       await advance(page, 5000)
       await page.locator('button.option').first().click()
@@ -318,7 +320,7 @@ try {
       await selectQuiz(page, false)
       assert.equal(packs.at(-1).body.practice_catalogue, true)
       assert.deepEqual(packs.at(-1).body.exclude_ids, [1, 2], 'Free-play history is populated')
-      await page.getByRole('button', { name: '‹', exact: true }).click()
+      await page.getByRole('button', { name: '‹ Back', exact: true }).click()
       await selectQuiz(page, true)
       const daily = packs.at(-1)
       assert.equal(daily.body.daily, true)

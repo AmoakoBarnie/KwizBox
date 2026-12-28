@@ -5,6 +5,8 @@ import App from './App.jsx'
 import { Capacitor } from '@capacitor/core'
 import { registerOfflineShell } from './offlineShell.js'
 import './styles.css'
+import './campus.css'
+import './pages/QuizAndResults.css'
 
 registerOfflineShell({ production: import.meta.env.PROD, native: Capacitor.isNativePlatform() })
 

@@ -1,0 +1,39 @@
+.launch-shell .screen.play {
+  padding: calc(var(--control-top) + 62px) var(--side) calc(28px + env(safe-area-inset-bottom));
+  gap: 18px;
+}
+.launch-shell .screen.mode-picker { gap: 24px; }
+.play-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 152px;
+  padding: 0 0 0 6%;
+  border-radius: 24px;
+  box-shadow: 0 4px 0 var(--launch-shadow);
+}
+.play-banner .campus-view { z-index: -1; }
+.play-banner .campus-land { width: 100%; bottom: -4%; }
+.play-banner :is(.campus-sun, .campus-cloud) { display: none; }
+.play-banner .hero-title-anim { width: 57%; }
+.play-banner .mascot-3d { margin-right: 2%; filter: drop-shadow(0 3px 3px #0c1c3533); }
+.play-banner h2 {
+  margin: 0 0 18px;
+  font: 750 clamp(25px, 7.8vw, 38px)/1 var(--font-display);
+  color: #fff;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  text-shadow: 0 3px 0 #092442, 0 3px 8px #092442a8;
+  -webkit-text-stroke: 4px #092442;
+  paint-order: stroke fill;
+}
+@media (min-width: 450px) {
+  .play-banner { min-height: 182px; padding-right: 6%; }
+}
+@media (max-width: 360px) {
+  .play-banner .mascot-3d { margin-inline: -8px; }
+  .play-banner h2 { font-size: 23px; }
+}
