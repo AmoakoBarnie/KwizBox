@@ -5,7 +5,7 @@ import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import { CLASSES, classLabel } from '../classLevels.js'
 import {
-  dailyPlan, learningPath, masteryMap, percentage, practiceUrl, revisionTopics, topicKey, weeklyReport,
+  dailyPlan, learningPath, listeningTopic, masteryMap, percentage, practiceUrl, revisionTopics, topicKey, weeklyReport,
 } from '../learning.js'
 import StudyQuestion from '../components/StudyQuestion.jsx'
 import './Learning.css'
@@ -21,7 +21,8 @@ const shortDate = date => new Date(date).toLocaleDateString('en-GB', { day: 'num
 function Plan({ data, practise, guide, show }) {
   const plan = dailyPlan(data)
   const done = plan.filter(row => row.done).length
-  const example = plan.find(row => !row.done) || plan[0]
+  const guided = plan.filter(row => !listeningTopic(row))
+  const example = guided.find(row => !row.done) || guided[0]
   const revise = revisionTopics(data.topics, data.mistakes)
   const [all, setAll] = useState(false)
   return <>
@@ -46,7 +47,7 @@ function Plan({ data, practise, guide, show }) {
         <span><small>{row.done ? 'Done' : row.goal} · {row.subject}</small><b>{row.topic}</b></span>
         <span className="learn-action">{row.done ? 'Replay' : 'Start'} ›</span>
       </button>)}
-      <p className="learn-note">Up to 5 questions per round · Resets at midnight UTC</p>
+      <p className="learn-note">Up to 5 questions per round{plan.some(listeningTopic) && ' (12 for listening)'} · Resets at midnight UTC</p>
     </section>
     <section className="learn-panel">
       <h2>Smart Revision</h2>
@@ -69,7 +70,7 @@ function Plan({ data, practise, guide, show }) {
       {data.mistakes.length > 0 && <button className="learn-cta" onClick={() => show('notebook')}>
         Review mistakes ({data.mistakes.length}) ›</button>}
     </section>
-    {data.reviewed && <section className="learn-panel learn-line learn-coach">
+    {data.reviewed && example && <section className="learn-panel learn-line learn-coach">
       <div><h2>AI Tutor</h2>
         <p className="learn-note">Try a guided example from {example.topic}. No timer or points.</p>
       </div>
@@ -104,7 +105,7 @@ function Journey({ data, practise, guide, subject, selectSubject }) {
             </>}
             <div className="learn-buttons">
               <button className="learn-cta" onClick={() => practise(row)}>{row.mastered ? 'Review' : 'Practise'} ›</button>
-              {data.reviewed && <button className="learn-text" onClick={() => guide(row)}>AI Tutor</button>}
+              {data.reviewed && !listeningTopic(row) && <button className="learn-text" onClick={() => guide(row)}>AI Tutor</button>}
             </div>
           </div>
         </li>)}

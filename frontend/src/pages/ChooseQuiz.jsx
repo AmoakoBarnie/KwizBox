@@ -1,3 +1,5 @@
+import { listeningParams, supportsListening } from '../listening.js'
+import { ListeningSetup } from '../components/ListeningPlayer.jsx'
 import { calculationParams, supportsCalculations } from '../calculations.js'
 import { Icon } from '../components/Icon.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
@@ -93,10 +95,17 @@ export default function ChooseQuiz() {
   const selection = { class_level: cls, subject, daily, offline }
   const canRead = supportsReading(selection)
   const canCalculate = supportsCalculations(selection)
-  const [activity, setActivity] = useState(() =>
-    (canRead && params.get('reading_passages') === 'true')
-    || (canCalculate && params.get('calculations') === 'true'))
-  const special = activity && (canRead || canCalculate)
+  const canListen = supportsListening(selection)
+  const [activity, setActivity] = useState(() => {
+    if (canListen && params.get('listening') === 'true') return 'listening'
+    if (canRead && params.get('reading_passages') === 'true') return 'reading'
+    if (canCalculate && params.get('calculations') === 'true') return 'calculations'
+    return ''
+  })
+  const [assisted, setAssisted] = useState(() => params.get('transcript_assist') === 'true')
+  const listening = canListen && activity === 'listening'
+  const otherActivity = (canRead && activity === 'reading') || (canCalculate && activity === 'calculations')
+  const special = listening || otherActivity
   const mode = offline ? 'Offline Practice' : daily ? 'Daily Challenge' : 'Free Play'
   const [perfectRun, setPerfectRun] = useState(
     () => !offline && !daily && params.get('perfect_run') === 'true',
@@ -176,12 +185,13 @@ export default function ChooseQuiz() {
     setCurriculumError('')
     setTopic('')
     setSubTopic('')
-    setActivity(false)
+    setActivity('')
   }
 
   function start() {
     if (!ready || !online) return
     const p = !special ? new URLSearchParams({ class_level: cls, subject })
+      : listening ? listeningParams({ ...selection, transcript_assist: assisted })
       : canCalculate ? calculationParams(selection) : readingParams(selection)
     if (!special && topic) p.set('topic', topic)
     if (!special && subTopic) p.set('sub_topic', subTopic)
@@ -423,9 +433,9 @@ export default function ChooseQuiz() {
 
           {(canRead || canCalculate) && (
             <div className="section-row reading-option">
-              <label className={`${canRead ? 'reading-toggle' : 'calculation-toggle'}${special ? ' selected' : ''}`}>
-                <input type="checkbox" checked={special} onChange={event => {
-                  setActivity(event.target.checked)
+              <label className={`${canRead ? 'reading-toggle' : 'calculation-toggle'}${otherActivity ? ' selected' : ''}`}>
+                <input type="checkbox" checked={otherActivity} onChange={event => {
+                  setActivity(event.target.checked ? (canRead ? 'reading' : 'calculations') : '')
                   setOpen(null)
                 }} />
                 <span className="perfect-run-toggle-copy">
@@ -437,8 +447,25 @@ export default function ChooseQuiz() {
                     <small>Solve 12 problems at your own pace with a keypad, hints and space to work.</small>
                   </>}
                 </span>
-                <span className="perfect-run-state" aria-hidden="true">{special ? 'On' : 'Off'}</span>
+                <span className="perfect-run-state" aria-hidden="true">{otherActivity ? 'On' : 'Off'}</span>
               </label>
+            </div>
+          )}
+
+          {canListen && (
+            <div className="section-row reading-option">
+              <label className={`listening-toggle${listening ? ' selected' : ''}`}>
+                <input type="checkbox" checked={listening} onChange={event => {
+                  setActivity(event.target.checked ? 'listening' : '')
+                  setOpen(null)
+                }} />
+                <span className="perfect-run-toggle-copy">
+                  <strong><Icon name="headphones" /> Listening practice</strong>
+                  <small>Listen to 12 recordings. Replay at your own pace without a timer.</small>
+                </span>
+                <span className="perfect-run-state" aria-hidden="true">{listening ? 'On' : 'Off'}</span>
+              </label>
+              {listening && <ListeningSetup assisted={assisted} onChange={setAssisted} />}
             </div>
           )}
 
@@ -548,6 +575,7 @@ export default function ChooseQuiz() {
             : !ready
               ? (empty ? 'No questions yet for this class and subject. Choose another subject.'
                 : cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
+              : listening ? `${classLabel(cls)} · English · Listening${assisted ? " with transcripts" : ""}`
               : special && canRead ? `${classLabel(cls)} · English · Reading comprehension`
               : special ? `${classLabel(cls)} · Mathematics · Calculations`
               : `${classLabel(cls)} · ${subject}${topic ? ` · ${topic}` : ''} — up to 12 questions`}

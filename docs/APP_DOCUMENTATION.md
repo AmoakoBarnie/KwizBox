@@ -52,6 +52,16 @@ Choose **Free Play**, select a class from **BS4–BS6** or **JHS 1–3**, then c
 
 Each class has ten texts, including stories and informative writing. Signed-in rounds prioritise unread passages. Daily Challenge, duels, ordinary packs and offline downloads keep their existing question types.
 
+### Listening practice
+
+Choose **Free Play → BS4, BS5 or BS6 → English → Listening practice** while online. Use **Test headphones** at a low volume. The app never records your voice.
+
+A standard round presents 12 different recordings. Select **Play**, pause, seek or replay as often as you like. Use the speed selector for 0.75×, 1× or 1.25×. The player silences game effects while speaking. Use Tab and Enter or Space for buttons, and arrow keys on the position and speed controls. Each recording downloads when you choose to play it. Use **Retry** after a connection problem.
+
+Choose an answer or type the requested word or sentence. Check the spelling. Capitalisation, extra spaces and one final full stop, exclamation mark or question mark do not affect dictation. Review the transcript and explanation after answering. **Read along with transcripts** displays the text from the start and leaves out dictations.
+
+There is no speed bonus. Perfect Run, recall, Mistake Revision and Mistake Notebook work with these questions. Practice retries do not change the original score. Daily, competitive and offline activities keep their usual question types.
+
 ### Mathematical calculations
 
 Choose **Free Play**, a class from **BS4–BS6** and **Mathematics** while online. Switch on **Mathematical calculations**. You can also turn on **Perfect Run** to aim for 12/12. Each class has 40 questions covering arithmetic, fractions, decimals, money, measurement, time and everyday problems.

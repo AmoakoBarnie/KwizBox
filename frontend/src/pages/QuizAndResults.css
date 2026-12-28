@@ -148,3 +148,18 @@
 }
 .campus-pages .share-toast { color: var(--navy); background: var(--yellow); left: 0; right: 0; margin: auto; width: fit-content; }
 .campus-pages .share-card { background: var(--launch-panel); box-shadow: var(--lift); border-color: var(--launch-line); }
+
+/* Use the campus palette for the player in quiz, review and learning views. */
+.campus-pages .screen .listening-player {
+  --player-ink: var(--ink);
+  --player-accent: var(--launch-key);
+  --player-bg: var(--launch-panel);
+  --player-line: var(--launch-line);
+  background: var(--launch-panel);
+  border: var(--outline);
+  box-shadow: var(--lift);
+}
+.campus-pages .listening-player .listening-tools .listening-play {
+  background: var(--mint);
+  color: var(--navy);
+}

@@ -300,6 +300,33 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('English listening keeps the transcript choice and untimed player on narrow screens', async () => {
+    const f = await fixture()
+    try {
+      const { page, context } = f
+      await page.setViewportSize({ width: 320, height: 720 })
+      await context.route('**/quiz/pack', route => route.fulfill({
+        headers: { 'X-Quiz-Attempt-Id': 'local-listening' },
+        json: [{ id: 1, subject: 'English', class_level: 'B5', question_type: 'listening',
+          question: 'What colour is the bag?', options: ['Blue', 'Green', 'Red', 'Pink'],
+          audio: { category: 'Listening comprehension', url: '/listening/u6-01.mp3', transcript: 'The bag is blue.' } }],
+      }))
+      await page.goto(base + '/choose-quiz?class_level=B5&subject=English')
+      const reading = page.locator('.reading-toggle input')
+      await reading.check()
+      await page.locator('.listening-toggle input').check()
+      await expect(reading).not.toBeChecked()
+      await page.locator('.listening-setup input').check()
+      await page.locator('.start-btn').click()
+      await expect(page.locator('.listening-play')).toBeVisible()
+      await expect(page.locator('.question-card > .badge')).toHaveText('English')
+      await expect(page.locator('.q-timer')).toHaveText('Untimed')
+      assert.equal(new URL(page.url()).searchParams.get('transcript_assist'), 'true')
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('3D models render without WebGL and survive reload', async () => {
     const f = await fixture()
     try {
@@ -501,7 +528,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/16 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/17 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

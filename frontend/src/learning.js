@@ -1,3 +1,4 @@
+import { isListening, listeningParams, supportsListening } from './listening.js'
 import { calculationParams, isCalculation, supportsCalculations } from './calculations.js'
 import { isReading, readingParams, supportsReading } from './reading.js'
 
@@ -7,9 +8,16 @@ const dateAt = (day, offset) => new Date(Date.parse(day) + offset * dayMs).toISO
 export const topicKey = item => JSON.stringify([item.subject, item.topic])
 export const percentage = (correct, total) => total ? Math.round(100 * correct / total) + '%' : '—'
 
+// The learning API groups questions by topic and omits individual formats.
+// Listening-only topics cannot supply offline examples for guided practice.
+export function listeningTopic(row) {
+  return row.subject === 'English' && row.topic === 'Listening practice'
+}
+
 export function practiceUrl(classLevel, row) {
   const { subject, topic } = row
   const cfg = { class_level: classLevel, subject }
+  if ((isListening(row) || listeningTopic(row)) && supportsListening(cfg)) return '/quiz?' + listeningParams(cfg)
   if (isCalculation(row) && supportsCalculations(cfg)) return '/quiz?' + calculationParams(cfg)
   if (isReading(row) && supportsReading(cfg)) return '/quiz?' + readingParams(cfg)
   return '/quiz?' + new URLSearchParams({ class_level: classLevel, subject, topic, practice: 'short' })

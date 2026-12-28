@@ -19,8 +19,8 @@ pub(crate) fn restrict_pool(
     interactive_formats: bool,
     pair_formats: bool,
 ) {
-    // Both specialist libraries require an explicit Free Play selection.
-    builder.push(" AND COALESCE(question_type, 'mcq') NOT IN ('reading','calculation')");
+    // Specialist libraries require an explicit Free Play selection.
+    builder.push(" AND COALESCE(question_type, 'mcq') NOT IN ('reading','calculation','listening','dictation')");
     if !interactive_formats {
         builder.push(" AND COALESCE(question_type, 'mcq') NOT IN ('multi_select','ordering')");
     }

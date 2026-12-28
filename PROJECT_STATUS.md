@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-28 | Upgrade 6 listening practice
+
+[Upgrade 6](https://github.com/AmoakoBarnie/KwizBox/pull/112) is live in v61 at [KwizBox](https://kwizbox-gh.fly.dev/). The production snapshot contained 9,310 active rows, including 3,752 reviewed questions available for practice. All 60 recordings and 120 English questions passed live verification. See the [review records](docs/05-testing/UPGRADE_6_REVIEW.json) and [release checks](docs/05-testing/TEST_RESULTS.md).
+
 ## 2026-12-28 | JHS diagram practice
 
 The proposed batch adds 18 diagrams to b6540111. Each of the nine JHS class and subject combinations would have three interactive diagrams. The candidate catalogue contains 3,632 questions. Local checks passed. The owner approved publication and deployment. Verify production installation separately.

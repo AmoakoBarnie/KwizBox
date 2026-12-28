@@ -482,11 +482,20 @@ db.close()
 
   // With no downloaded pack, a previously installed shell still gives a usable
   // explanation and route back to saved practice instead of a network error.
+  phase = 'no saved pack, connected shell setup'
   state = await openProfile('no-saved-pack')
   ;({ context, page } = state)
   await page.goto(base)
   await installed(page)
+  // Activation alone can race Chromium shutdown. Verify a controlled navigation
+  // and the same ready signal learners see before taking the profile offline.
+  const connected = await page.goto(`${base}/choose-quiz?offline=true`)
+  assert.equal(connected.fromServiceWorker(), true)
+  await expect(page.locator('[data-offline-shell="ready"]')).toBeVisible({ timeout: 40000 })
+  await assertPublicShellOnly(page)
+  await noBrowserFailures(state)
   await context.close()
+  phase = 'no saved pack, cold restart offline'
   state = await openProfile('no-saved-pack', true)
   ;({ context, page } = state)
   const emptyCold = await page.goto(`${base}/quiz?offline=true`, { waitUntil: 'domcontentloaded' })

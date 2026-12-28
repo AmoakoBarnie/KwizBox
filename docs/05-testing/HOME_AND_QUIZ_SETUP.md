@@ -2,15 +2,17 @@
 
 ## Full app review on 28 December 2026
 
-The follow-up to `f4cc05f` extends the design to Live Duel, questions, results, rankings, learning, accounts, admin and policies. Reuse the saved theme on Results and skip the confetti when reduced motion is enabled. This is a frontend change for draft review. No deployment or changes to quiz rules or policy text.
+The follow-up integrates the English listening work from `d1fb5e2` and extends the design to Live Duel, questions, results, rankings, learning, accounts, admin and policies. Reuse the saved theme on Results and skip the confetti when reduced motion is enabled. This is a frontend change for draft review. No deployment or changes to scoring or policy text.
 
 ### Local checks
 
 From `frontend`, `VITE_API_URL='' npm run build` passed with Vite’s chunk size advisory. The following checks passed.
 
-- `node --test tests/*.test.js` ran 147 unit tests.
-- `node tests/run-gameplay-browser.mjs` ran 12 gameplay audits and 16 UI checks. These include the 320 px layout, day theme after finishing a quiz, desktop results, reduced motion, question progress and staff table scrolling.
+- `node --test tests/*.test.js` ran 152 unit tests.
+- `node tests/run-gameplay-browser.mjs` ran 12 gameplay audits and 17 UI checks. These include the 320 px layout, day theme after finishing a quiz, desktop results, reduced motion, question progress and staff table scrolling.
 - `node tests/auth-offline.mjs` ran seven offline session scenarios.
+
+In BS5 English Free Play, switching from reading to listening preserved the transcript choice and displayed an untimed player. A separate 320 px preview check played and paused the first bundled recording, switched to 0.75× speed and matched the displayed transcript to the clip.
 
 The first pass hid earned points under reduced motion. The stationary points label restored that feedback. Light mode inspection also caught pale text on the learning plan. Its heading now follows the page text colour.
 

@@ -222,6 +222,8 @@ function Questions({ token }) {
           <option value="matching">Match pairs</option>
           <option value="diagram_label">Label a diagram</option>
           <option value="reading">Reading comprehension</option>
+          <option value="listening">Listening</option>
+          <option value="dictation">Dictation</option>
           <option value="calculation">Mathematical calculation</option></select>
       <button className="btn primary" onClick={()=>setEditing({class_level:'B4',subject:'Mathematics',topic:'',strand:'',difficulty:'Easy',question:'',options:['','','',''],answer_index:0,explanation:'',question_type:'mcq',image_url:''})}>+ New Question</button>
       {msg && <p className="hint">{msg}</p>}
@@ -234,10 +236,10 @@ function Questions({ token }) {
               <td>{q.times_answered}</td><td>{q.correct_rate!=null?(q.correct_rate*100).toFixed(0)+'%':'-'}</td>
               <td><Icon name={q.is_active ? 'correct' : 'wrong'} label={q.is_active ? 'Active' : 'Inactive'} /></td>
               <td>
-                {['reading', 'calculation'].includes(q.question_type) ? <small>Reviewed {q.question_type === 'reading' ? 'passage' : 'calculation'} · Read only</small>
+                {['reading', 'calculation', 'listening', 'dictation'].includes(q.question_type) ? <small>Reviewed {q.question_type === 'reading' ? 'passage' : q.question_type} · Read only</small>
                   : <button className="btn small" onClick={()=>setEditing(q)}>Edit</button>}
                 <button className="btn small" onClick={()=>tog(q)}>{q.is_active?'Off':'On'}</button>
-                {!['reading', 'calculation'].includes(q.question_type) && <button className="btn small danger" onClick={()=>del(q.id)}>Del</button>}
+                {!['reading', 'calculation', 'listening', 'dictation'].includes(q.question_type) && <button className="btn small danger" onClick={()=>del(q.id)}>Del</button>}
               </td>
             </tr>
           ))}

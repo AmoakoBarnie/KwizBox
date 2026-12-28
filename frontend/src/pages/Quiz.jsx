@@ -1,3 +1,5 @@
+import ListeningPlayer from '../components/ListeningPlayer.jsx'
+import { isDictation, isListening, supportsListening, validAudio, validListeningSet } from '../listening.js'
 import CalculationAnswer from '../components/CalculationAnswer.jsx'
 import { isCalculation, supportsCalculations, validCalculationSet } from '../calculations.js'
 import { Icon } from '../components/Icon.jsx'
@@ -113,11 +115,13 @@ export default function Quiz() {
     class_level: params.get('class_level') || 'B4', subject: params.get('subject'),
     daily: params.get('daily') === 'true', offline,
   }
-  const reading = !challenge && !roomCode && params.get('reading_passages') === 'true'
+  const listening = !challenge && !roomCode && params.get('listening') === 'true'
+    && supportsListening(selection)
+  const reading = !listening && !challenge && !roomCode && params.get('reading_passages') === 'true'
     && supportsReading(selection)
   const calculations = !challenge && !roomCode && params.get('calculations') === 'true'
     && supportsCalculations(selection)
-  const shortPractice = !reading && !calculations && !offline && !roomCode && !challenge && params.get('practice') === 'short'
+  const shortPractice = !reading && !calculations && !listening && !offline && !roomCode && !challenge && params.get('practice') === 'short'
     && params.get('daily') !== 'true' && params.get('perfect_run') !== 'true'
   const cfg = offline
     ? {
@@ -131,7 +135,8 @@ export default function Quiz() {
     : {
         class_level: challenge ? challenge.class_level : (params.get('class_level') || 'B4'),
         subject: challenge ? challenge.subject : (params.get('subject') || 'Mathematics'),
-        ...(reading ? { reading_passages: true } : calculations ? { calculations: true } : {
+        ...(listening ? { listening: true, transcript_assist: params.get('transcript_assist') === 'true' }
+          : reading ? { reading_passages: true } : calculations ? { calculations: true } : {
           topic: params.get('topic') || undefined,
           sub_topic: params.get('sub_topic') || undefined,
         }),
@@ -191,7 +196,7 @@ export default function Quiz() {
       const replay = perfectRun && location.state?.replayPerfectRun === true
       // The server rotates whole passages. Per-question exclusions can
       // leave fewer than four complete passages for a Perfect Run.
-      const filters = cfg.daily || replay || reading || calculations ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
+      const filters = cfg.daily || replay || reading || calculations || listening ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
       let issued
       try {
         issued = await api.packWithAttempt(filters, token, signal)
@@ -205,6 +210,9 @@ export default function Quiz() {
       if (signal.aborted) return
       // Fail closed if an older server ignored the opt-in, or an ordinary
       // pack contains a calculation without its answer rules.
+      if (listening ? !validListeningSet(issued.questions, cfg) : issued.questions.some(isListening)) {
+        throw new Error('Could not load the listening questions. Please try again.')
+      }
       if (calculations ? !validCalculationSet(issued.questions, cfg.class_level)
         : issued.questions.some(isCalculation)) {
         throw new Error('Could not load the calculation questions. Please try again.')
@@ -216,7 +224,7 @@ export default function Quiz() {
         throw new Error('Could not load all four pairs. Please try another round.')
       }
       if (reading) setPassageOpen(true)
-      if (!cfg.daily && !reading && !calculations) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
+      if (!cfg.daily && !reading && !calculations && !listening) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
       setAttemptId(issued.attemptId)
       setPack(issued.questions); setStartedAt(Date.now())
     } catch (e) {
@@ -241,12 +249,12 @@ export default function Quiz() {
     if (!pack) return
     // A long sequence or its explanation can leave the next prompt above
     // the viewport. Keep the start of the question in reach on phones.
-    if (idx && (isCalculation(pack[idx]) || isReading(pack[idx]) || isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
+    if (idx && (isListening(pack[idx]) || isCalculation(pack[idx]) || isReading(pack[idx]) || isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
     const start = Date.now()
     pendingAnswer.current = null
     checking.current = false
     advancing.current = false
-    if (isCalculation(pack[idx])) {
+    if (isCalculation(pack[idx]) || isListening(pack[idx])) {
       clock.current = null
       return
     }
@@ -326,7 +334,7 @@ export default function Quiz() {
   }
 
   const interactive = isInteractive(q)
-  const typed = q.question_type === 'fill_blank' || isCalculation(q)
+  const typed = q.question_type === 'fill_blank' || isCalculation(q) || isDictation(q)
   const formatLabel = {
     calculation: 'Mathematical calculation',
     matching: 'Match the pairs',
@@ -364,6 +372,7 @@ export default function Quiz() {
         : await api.check({ question_id: q.id, ...response, ...(!challenge && attemptId ? { attempt_id: attemptId } : {}) }, token)
       if (!mounted.current) return
       if (typeof checked?.is_correct !== 'boolean' || !Number.isInteger(checked.correct_index)
+          || (isListening(q) && (!validAudio(checked.audio) || q.audio.url !== checked.audio.url))
           || (interactive && !validSelection(q, checked.correct_indices))
           || (typed && !checked.review_options?.[checked.correct_index])) {
         throw new Error('Invalid answer feedback')
@@ -392,7 +401,10 @@ export default function Quiz() {
     setReveal(checked)
     if (practice && !is_correct) {
       setMisses(prev => [...prev, {
-        index: idx, question: typed ? { ...q, options: checked.review_options } : q,
+        index: idx, question: {
+          ...q, ...(typed && { options: checked.review_options }),
+          ...(isListening(q) && { audio: checked.audio }),
+        },
         correct_index, correct_indices: checked.correct_indices, explanation, evidence: checked.evidence,
       }])
     }
@@ -596,7 +608,7 @@ export default function Quiz() {
           </motion.div>
         </div>
         <span className="qcount">{idx + 1}/{pack.length}</span>
-        {isCalculation(q) ? <span className="q-timer" title="Take your time. No speed bonus.">Untimed</span>
+        {isCalculation(q) || isListening(q) ? <span className="q-timer" title="Take your time. No speed bonus.">Untimed</span>
           : readingOnly ? <span className="q-timer" role="status">Timer paused</span>
           : <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? 'Time spent on this question' : 'Answer fast for a speed bonus!'}>
           <Icon name="time" /> {elapsed}s{!challenge && elapsed <= 12 && <Icon name="bolt" label="Speed bonus" />}
@@ -746,6 +758,8 @@ export default function Quiz() {
             number={Math.floor(idx / 3) + 1} total={pack.length / 3}
             open={passageOpen} onToggle={togglePassage} disabled={locked && !reveal}
             evidence={reveal?.evidence} />}
+          {isListening(q) && <ListeningPlayer audio={reveal?.audio ?? q.audio}
+            assisted={cfg.transcript_assist} reveal={!!reveal} />}
           {!readingOnly && <h2>{q.question}</h2>}
 
           {interactive && (
@@ -756,7 +770,7 @@ export default function Quiz() {
             <CalculationAnswer key={q.id} question={q}
               disabled={locked || answered || !!reveal} onAnswer={choose} />
           ) : typed && (
-            <BlankAnswer key={q.id} numeric={q.subject === 'Mathematics'}
+            <BlankAnswer key={q.id} dictation={isDictation(q)} numeric={q.subject === 'Mathematics'}
               disabled={locked || answered || !!reveal} onAnswer={choose} />
           )}
           {!readingOnly && !interactive && !typed && <div className={`options${isTF ? ' tf' : ''}`}>
@@ -822,7 +836,7 @@ export default function Quiz() {
                     : practice ? 'Not quite. Let’s work it out.' : <><Icon name="wrong" /> Not quite — see the answer at the end.</>}
                 </motion.p>
                 {practice ? (
-                  <PracticeFeedback question={q} reveal={reveal} recall={recall}
+                  <PracticeFeedback question={q} reveal={reveal} recall={recall} assisted={cfg.transcript_assist}
                     diagram={recall?.question.image_url && (offline
                       ? offlineMedia[recall.question.id]
                       : mediaUrl(recall.question.image_url))}

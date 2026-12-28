@@ -27,6 +27,8 @@ pub(super) struct Selection {
     reading_passages: bool,
     #[serde(default)]
     calculations: bool,
+    #[serde(default)]
+    listening: bool,
 }
 
 #[derive(Default)]
@@ -75,6 +77,7 @@ fn same_question(old: &QuestionRow, live: &QuestionRow) -> bool {
         && old.question_type == live.question_type
         && old.reading == live.reading
         && old.calculation == live.calculation
+        && old.audio == live.audio
         && old.options() == live.options()
 }
 
@@ -102,6 +105,11 @@ async fn notebook(
         }
         if q.question_type == "calculation"
             && (!selection.calculations || super::calculation::attach(&mut q).is_err())
+        {
+            continue;
+        }
+        if super::listening::supported(&q.question_type)
+            && (!selection.listening || super::listening::attach(&mut q).is_err())
         {
             continue;
         }

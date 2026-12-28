@@ -58,7 +58,7 @@
 .quiz-options .inline-chip.selected { background: #68eabb; color: #092c37; box-shadow: none; }
 .quiz-options .inline-chip:focus-visible { outline-offset: -3px; }
 .quiz-options .inline-chip.selected:focus-visible { outline-color: #092c37; }
-.quiz-options :is(.perfect-run-toggle, .reading-toggle, .calculation-toggle) {
+.quiz-options :is(.perfect-run-toggle, .reading-toggle, .calculation-toggle, .listening-toggle) {
   border: 1px solid var(--launch-line);
   border-radius: 14px;
   background: var(--launch-bg);
