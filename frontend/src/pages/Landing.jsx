@@ -1,3 +1,4 @@
+import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { CLASSES, classLabel, isSeniorClass } from '../classLevels.js'
 import PlayModes from '../components/PlayModes.jsx'
@@ -158,8 +159,8 @@ export default function Landing() {
                     <label>School code (optional)
                       <input value={form.school_code} onChange={(e) => set('school_code', e.target.value)} placeholder="e.g. ADIS-7" />
                     </label>
+                    <GuestProgressNotice compact />
                     <button type="submit" className="btn primary" disabled={busy}>Start playing <Icon name="play" /></button>
-                    <p className="hint">Guest progress is saved on this device only. Sign up to keep it forever and join leaderboards.</p>
                   </form>
                 )}
 

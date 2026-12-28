@@ -198,6 +198,8 @@ try {
       await page.setViewportSize({ width: 320, height: 700 })
       await page.goto(base)
       await expect(page.locator('.mode-tile')).toHaveCount(4)
+      // Finish lazy campus imports before testing the transition to offline.
+      await expect(page.locator('.hero-stage canvas')).toHaveCount(2, { timeout: 15000 })
       await context.setOffline(true)
       await expect(page.locator('.mode-tile:disabled')).toHaveCount(3)
       await expect(page.getByRole('button', { name: 'Offline Practice' })).toBeEnabled()
@@ -408,6 +410,34 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('guest notices distinguish server progress, signup and offline results', async () => {
+    const f = await fixture()
+    async function checkNotice(locator) {
+      await expect(locator).toContainText('We save your online guest progress on our server.')
+      await expect(locator).toContainText('It won’t transfer when you sign up.')
+      await expect(locator).toContainText('Offline Practice results stay on this device.')
+      await expect(f.page.locator('body')).not.toContainText(/device-only|forever|only on this device|on this device only/i)
+    }
+    try {
+      await f.page.goto(base)
+      await f.page.getByRole('button', { name: 'Play as Guest', exact: true }).click()
+      const notice = f.page.locator('.popup-panel form .hint:has(+ button[type="submit"])')
+      await expect(notice).toBeVisible()
+      await checkNotice(notice)
+      f.server.user = makeUser({ is_guest: true })
+      for (const path of ['/profile', '/settings']) {
+        await f.page.goto(base + path)
+        await checkNotice(f.page.locator('.guest-nudge'))
+      }
+      await expect(f.page.getByText('Guest session', { exact: true })).toBeVisible()
+      f.server.user = makeUser()
+      await f.page.goto(base + '/settings')
+      await expect(f.page.getByText('Registered account', { exact: true })).toBeVisible()
+      await expect(f.page.locator('.guest-nudge')).toHaveCount(0)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('guest summary opens signup and retains the form after failed registration', async () => {
     const f = await fixture({ user: makeUser({ id: 9, is_guest: true }), summary: { result: { ...result, _owner_id: 9 }, cfg } })
     f.server.registerFailures = 1
@@ -528,7 +558,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/17 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/18 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

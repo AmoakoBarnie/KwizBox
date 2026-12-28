@@ -1,3 +1,4 @@
+import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import Campus from '../components/Campus.jsx'
 import { Icon, LeagueIcon, LevelIcon } from '../components/Icon.jsx'
 import { classLabel } from '../classLevels.js'
@@ -628,8 +629,7 @@ export default function Profile() {
       {!isAuthed && (
         <motion.div className="guest-nudge"
           initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
-          <p className="gn-title">This is a guest session — progress is stored only on this device.</p>
-          <p className="gn-sub">Sign up to keep your progress forever and join leaderboards.</p>
+          <GuestProgressNotice />
         </motion.div>
       )}
 

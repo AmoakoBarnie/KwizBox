@@ -489,3 +489,7 @@ Implemented and reviewed the requested 60 recordings and 120 English listening i
 ## 2026-12-28 | Upgrade 6 live verification
 
 Merged #112 and deployed v61 on the existing production volume. Installed only the 120 listening questions. Verified all 60 recordings in BS4–BS6 English Free Play.
+
+## 2026-12-28 | Phase 1.1 | Guest progress
+
+Home, Profile and Settings explain where online guest progress is saved, what happens at signup and which results stay on the device. In `frontend`, `VITE_API_URL='' npm run build` passed, `node --test tests/*.test.js` passed 152 tests and `node tests/run-gameplay-browser.mjs` passed 12 gameplay and 18 UI cases using local Chromium 158 via `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. In `backend-rust`, `cargo test --locked --test auth --test gameplay_integrity` passed 17 + 16 tests. No live data used.

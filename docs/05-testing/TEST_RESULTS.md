@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-28 | Phase 1.1 | Guest progress
+
+In `frontend`, `VITE_API_URL='' npm run build` passed, `node --test tests/*.test.js` passed 152 tests and `node tests/run-gameplay-browser.mjs` passed 12 gameplay and 18 UI cases using local Chromium 158 via `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. In `backend-rust`, `cargo test --locked --test auth --test gameplay_integrity` passed 17 + 16 tests. No live data used. Integration base `d3ef600`. Two browser runs caught a lazy mascot import interrupted when the test switched offline. Waiting for both canvases before the switch preserved all offline assertions and the full rerun passed. On local Vite, `node tests/policy-check.mjs` rendered all three pages and `node tests/policy-facts.mjs` passed 33 assertions.
+
+Independent review — Pass after a separate review of the integrated campus layout, visibility, guest scoring and policy consistency. The revised guide distinguishes persisted points from public rankings and Rust IP handling from the Python reference. On the original branch a separate reviewer checked guest registration and grading, local offline results, 24 offline tests and the notice at 320 × 600. No data collection changed. Corrected the architecture guide’s incomplete description of optional guest fields. The system browser was missing and the Playwright download failed, so the local run used a standalone Chromium binary.
+
 ## 2026-12-28 | Upgrade 6 English listening
 
 ### Live verification

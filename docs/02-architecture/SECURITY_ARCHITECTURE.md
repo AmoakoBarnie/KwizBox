@@ -123,8 +123,12 @@ submission (integrity of competition).
 
 ## Child-data handling rules (this project's policy)
 
-- Data collected at sign-up: nickname, class level, optional school code,
-  **age and sex**, password (hashed). Guests: nickname + class level only.
+- Guests and registered learners have server records with a nickname, class,
+  optional school code, age and sex. Rust uses client IPs in memory for
+  rate limits. The Python reference also writes the last IP to account records.
+  Only registered users set passwords. The guest cookie grants access to
+  that guest’s online progress. Registration creates a separate record.
+  Offline Practice results stay on the device.
 - Minimize: no email/phone required (columns exist but optional — review
   whether to collect at all).
 - Never expose age/sex/IP on leaderboards or public endpoints; restrict in

@@ -7,7 +7,7 @@ export default function CookiePolicy() {
     <div className="policy-page">
       <button type="button" className="back" onClick={() => nav('/')}>‹ Home</button>
       <CampusHeader title="Cookies and Tracking Policy" icon="shield" policy>
-        <p className="policy-sub">KwizBox. Last updated 19 December 2026</p>
+        <p className="policy-sub">KwizBox. Last updated 28 December 2026</p>
       </CampusHeader>
 
       <div className="policy-body">
@@ -128,8 +128,9 @@ export default function CookiePolicy() {
           <p>
             The login session is not stored in <code>localStorage</code>; it lives in the
             HttpOnly cookie described in section 3. None of this data is sent to third parties.
-            It stays on your device and, for registered users, on the app's server for quiz
-            progress and leaderboard data.
+            The server saves online quiz progress for guests and registered users.
+            Guest scores stay off public leaderboards and do not transfer at signup.
+            Offline Practice results stay on this device.
           </p>
         </section>
 

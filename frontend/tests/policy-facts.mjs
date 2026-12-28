@@ -25,9 +25,12 @@ try {
   const term = await text('/terms-and-conditions');
 
   console.log('Privacy Policy:');
-  check(/IP address/.test(priv), 'discloses IP address collection (last_ip is stored)');
+  check(/IP address/.test(priv), 'discloses IP address use');
   check(/age/.test(priv) && /sex/.test(priv), 'discloses age + sex collection');
   check(/guest session/i.test(priv) && /does.*create a record/i.test(priv), 'corrects the old "guests store nothing" claim');
+  check(/Signing up does not transfer your guest scores/.test(priv), 'explains signup starts separate progress');
+  check(/server saves online quiz progress for guests/.test(cook), 'covers online guest storage');
+  check(/Online guest scores stay off public leaderboards/.test(term), 'distinguishes ranking from storage');
   check(/bcrypt/.test(priv), 'says passwords are bcrypt-hashed');
   check(/30 days/.test(priv), 'states the real 30-day token expiry');
   check(/2 hours/.test(priv), 'states the real 2-hour admin token expiry');

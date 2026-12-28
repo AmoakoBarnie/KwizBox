@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
     <div className="policy-page">
       <button type="button" className="back" onClick={() => nav('/')}>‹ Home</button>
       <CampusHeader title="Privacy Policy" icon="shield" policy>
-        <p className="policy-sub">KwizBox. Last updated 24 December 2026</p>
+        <p className="policy-sub">KwizBox. Last updated 28 December 2026</p>
       </CampusHeader>
 
       <div className="policy-body">
@@ -31,8 +31,9 @@ export default function PrivacyPolicy() {
             <li>
               <strong>Guest mode</strong> (Play as Guest): you do not create a password and
               you do not need to give a real name. Starting a guest session does create a
-              record on our server with your nickname, class level, the age and sex you
-              select, and your IP address. Section 3 describes it in full.
+              record on our server with your nickname, class level and any optional details
+              you provide. We save online guest progress separately from registered accounts.
+              Signing up does not transfer your guest scores.
             </li>
             <li>
               <strong>Registered mode</strong> (Sign up): you choose a nickname and a
@@ -70,9 +71,8 @@ export default function PrivacyPolicy() {
               <strong>School code:</strong> optional, only if your school gave you one.
             </li>
             <li>
-              <strong>IP address:</strong> recorded when an account or guest session is created,
-              and again when you log in. This is standard server practice for basic abuse
-              prevention and debugging. It is not used for advertising or profiling.
+              <strong>IP address:</strong> used to limit repeated requests and prevent abuse.
+              Older accounts may also have a previously recorded IP address. It is not used for advertising or profiling.
             </li>
             <li>
               <strong>Gameplay data:</strong> quiz results, scores, streaks, accuracy, and earned
