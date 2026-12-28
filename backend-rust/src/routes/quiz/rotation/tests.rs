@@ -376,7 +376,11 @@ fn shs_three_reconciled_pools_preserve_daily_gates() {
         let added: Vec<_> = (first..=last).collect();
         for subject in [named_subject, "Mixed"] {
             let body = request(grade, subject, 12);
-            let current = &groups[&(grade.into(), subject.into())];
+            let current: Vec<_> = groups[&(grade.into(), subject.into())]
+                .iter()
+                .copied()
+                .filter(|id| !(-1133755..=-1133701).contains(id))
+                .collect();
             assert!(added.iter().all(|id| current.contains(id)));
             let old: Vec<_> = current
                 .iter()
@@ -385,19 +389,67 @@ fn shs_three_reconciled_pools_preserve_daily_gates() {
                 .collect();
             for date in [(2026, 12, 27), (2026, 12, 28)] {
                 let before = available(&old, &body, date);
-                let after = available(current, &body, date);
+                let after = available(&current, &body, date);
                 assert_eq!(before, after);
                 assert_eq!(
                     select(&before, &body, date, Some(START)),
                     select(&after, &body, date, Some(START))
                 );
             }
-            let eligible = available(current, &body, launch);
+            let eligible = available(&current, &body, launch);
             assert!(added.iter().all(|id| eligible.contains(id)));
             if subject == named_subject {
                 assert_eq!(eligible.len(), expected);
             }
             assert_eq!(select(&eligible, &body, launch, Some(START)).len(), 12);
         }
+    }
+}
+
+#[test]
+fn reconciled_shs_computing_and_elective_math_daily_gate() {
+    let groups = pools();
+    let launch = (2026, 12, 29);
+    for (grade, subject, expected) in [
+        ("S1", "Computing", 15),
+        ("S1", "Elective Mathematics", 15),
+        ("S2", "Computing", 16),
+        ("S3", "Computing", 33),
+    ] {
+        let current = &groups[&(grade.into(), subject.into())];
+        let body = request(grade, subject, 12);
+        let old: Vec<_> = current
+            .iter()
+            .copied()
+            .filter(|id| !(-1133755..=-1133701).contains(id))
+            .collect();
+        for date in [(2026, 12, 27), (2026, 12, 28)] {
+            let before = available(&old, &body, date);
+            let after = available(current, &body, date);
+            assert_eq!(before, after);
+            assert_eq!(
+                select(&before, &body, date, Some(START)),
+                select(&after, &body, date, Some(START))
+            );
+        }
+        let eligible = available(current, &body, launch);
+        assert_eq!(eligible.len(), expected);
+        let pack = select(&eligible, &body, launch, Some(START));
+        assert_eq!(pack.len(), 12);
+        assert!(pack.iter().all(|id| eligible.contains(id)));
+    }
+    for grade in ["S1", "S2", "S3"] {
+        let body = request(grade, "Mixed", 12);
+        let current = &groups[&(grade.into(), "Mixed".into())];
+        let old: Vec<_> = current
+            .iter()
+            .copied()
+            .filter(|id| !(-1133755..=-1133701).contains(id))
+            .collect();
+        let date = (2026, 12, 28);
+        assert_eq!(
+            available(&old, &body, date),
+            available(current, &body, date)
+        );
     }
 }
