@@ -1,3 +1,4 @@
+import { calculationParams, isCalculation, supportsCalculations, validCalculation } from './calculations.js'
 import { isReading, readingParams, supportsReading, validPassage } from './reading.js'
 import { isInteractive, isPair, validPairColumns, validSelection } from './interactiveAnswers.js'
 
@@ -51,8 +52,9 @@ export const PERFECT_RUN_TARGET = 12
 // Only replay the selection. Attempt IDs, answers and other modes stay out.
 export function perfectRunParams(cfg) {
   const reading = cfg.reading_passages && supportsReading(cfg)
-  const params = reading ? readingParams(cfg) : new URLSearchParams()
-  if (!reading) {
+  const calculations = cfg.calculations && supportsCalculations(cfg)
+  const params = reading ? readingParams(cfg) : calculations ? calculationParams(cfg) : new URLSearchParams()
+  if (!reading && !calculations) {
     for (const field of ['class_level', 'subject', 'topic', 'sub_topic']) {
       if (cfg[field]) params.set(field, cfg[field])
     }
@@ -62,6 +64,9 @@ export function perfectRunParams(cfg) {
 }
 
 function revisionFormat(entry) {
+  if (isCalculation(entry)) return {
+    question_type: 'calculation', calculation: entry.calculation,
+  }
   if (isReading(entry)) return {
     question_type: 'reading', passage: entry.passage, evidence: entry.evidence,
   }
@@ -82,6 +87,7 @@ function hasUsableRevisionContent(item) {
     && item.question.trim()
     && Array.isArray(item.options)
     && item.options.length > 0
+    && (!isCalculation(item) || validCalculation(item.calculation))
     && (!isReading(item) || validPassage(item.passage))
     && (!isPair(item) || validPairColumns(item))
     && (isInteractive(item) ? validSelection(item, item.correct_indices)

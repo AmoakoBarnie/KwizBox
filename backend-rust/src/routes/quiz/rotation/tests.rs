@@ -50,6 +50,7 @@ fn pools() -> BTreeMap<(String, String), Vec<i64>> {
                 | "matching"
                 | "diagram_label"
                 | "reading"
+                | "calculation"
         ) {
             continue;
         }

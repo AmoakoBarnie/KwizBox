@@ -25,6 +25,8 @@ pub(super) struct Selection {
     pair_formats: bool,
     #[serde(default)]
     reading_passages: bool,
+    #[serde(default)]
+    calculations: bool,
 }
 
 #[derive(Default)]
@@ -72,6 +74,7 @@ fn same_question(old: &QuestionRow, live: &QuestionRow) -> bool {
         && old.image_url == live.image_url
         && old.question_type == live.question_type
         && old.reading == live.reading
+        && old.calculation == live.calculation
         && old.options() == live.options()
 }
 
@@ -90,10 +93,15 @@ async fn notebook(
     .fetch_all(&mut *conn)
     .await?;
     let mut bank = HashMap::new();
-    for q in questions {
+    for mut q in questions {
         if (q.interactive() && !selection.interactive_formats)
             || (super::interactive::paired(&q.question_type) && !selection.pair_formats)
             || (q.question_type == "reading" && !selection.reading_passages)
+        {
+            continue;
+        }
+        if q.question_type == "calculation"
+            && (!selection.calculations || super::calculation::attach(&mut q).is_err())
         {
             continue;
         }

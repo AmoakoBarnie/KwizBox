@@ -110,6 +110,17 @@ curl -fsS http://localhost:8001/quiz/pack -H 'Content-Type: application/json' \
 
 Each set of three questions should share its title and text with positions 1–3. The pack must omit the evidence and key. To exercise all three classes, build both Rust binaries and the frontend with an empty `VITE_API_URL`, install the browser test dependencies as below and run `node tests/e2e-reading.mjs` from `frontend`. The test starts its own temporary server and database. From the repository root run `python3 -m unittest scripts.tests.test_upgrade_four` to check the [review record](../05-testing/UPGRADE_4_REVIEW.json).
 
+## Try mathematical calculations
+
+Use a fresh temporary database in the [local demo](#local-demo). Set `batch=2026-12-28-calculations-120` before the maintenance steps. Expect 120 planned inserts and 120 installed rows. With the server running, request a standard calculation round.
+
+```bash
+curl -fsS http://localhost:8001/quiz/pack -H 'Content-Type: application/json' \
+  -d '{"class_level":"B5","subject":"Mathematics","practice_catalogue":true,"calculations":true,"count":12}'
+```
+
+Check for empty options, two hints and a unit and format on every item. Run `python3 -m unittest scripts.tests.test_upgrade_five` from the repository root and `cargo test --locked --test calculations` in `backend-rust`. After building both binaries and the same-origin frontend and installing Chromium, run `node tests/e2e-calculations.mjs` from `frontend`. This creates a disposable database.
+
 ## Frontend
 
 ```bash

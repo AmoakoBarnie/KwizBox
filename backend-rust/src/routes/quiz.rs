@@ -30,6 +30,7 @@
 //! - `/quiz/progress` returns the same payload as the Python
 //!   `progress.build_progress`, including the XP level and weekly league.
 
+mod calculation;
 pub(crate) mod interactive;
 mod learning;
 mod practice;
@@ -101,6 +102,8 @@ pub struct PackRequest {
     // Explicit reading-only selection, never mixed into standard packs.
     #[serde(default)]
     pub reading_passages: bool,
+    #[serde(default)]
+    pub calculations: bool,
 }
 
 fn default_count() -> i64 {
@@ -172,6 +175,8 @@ pub struct QuestionOut {
     pub required_count: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     passage: Option<reading::Passage>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    calculation: Option<calculation::Calculation>,
     pub image_url: Option<String>,
 }
 
@@ -200,6 +205,8 @@ pub struct AnswerFeedback {
     passage: Option<reading::Passage>,
     #[serde(skip_serializing_if = "Option::is_none")]
     evidence: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    calculation: Option<calculation::Calculation>,
     pub points: i64,
 }
 
@@ -246,6 +253,9 @@ pub struct QuestionRow {
     #[sqlx(skip)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     reading: Option<reading::Reading>,
+    #[sqlx(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    calculation: Option<calculation::Calculation>,
 }
 
 const QUESTION_COLUMNS: &str = "id, class_level, subject, topic, sub_topic, strand, \
@@ -253,10 +263,24 @@ difficulty, question, option_a, option_b, option_c, option_d, answer_index, \
 explanation, question_type, image_url";
 
 impl QuestionRow {
+    fn typed(&self) -> bool {
+        matches!(self.question_type.as_str(), "fill_blank" | "calculation")
+    }
+
     // Map the submitted response to the frozen answer space. Never store
     // free-form learner text. -1 represents a miss outside the review choices.
     fn response_index(&self, index: i64, text: Option<&str>) -> Result<i64, AppError> {
         let options = self.options();
+        if self.question_type == "calculation" {
+            if index != -1 {
+                return Err(AppError::BadRequestDetail("Type a numeric answer.".into()));
+            }
+            return self
+                .calculation
+                .as_ref()
+                .ok_or(AppError::Unavailable)?
+                .grade(text, &options);
+        }
         if self.question_type != "fill_blank" {
             return if text.is_none() && (0..options.len() as i64).contains(&index) {
                 Ok(index)
@@ -329,11 +353,14 @@ impl QuestionRow {
             prompts = Some(left);
             options = right;
         }
-        if self.question_type == "reading" && self.reading.is_none() {
+        if (self.question_type == "reading" && self.reading.is_none())
+            || (self.question_type == "calculation" && self.calculation.is_none())
+        {
             return Err(AppError::Unavailable);
         }
         Ok(QuestionOut {
             passage: self.reading.as_ref().map(|r| r.passage.clone()),
+            calculation: self.calculation.clone(),
             id: self.id,
             class_level: self.class_level.clone(),
             subject: self.subject.clone(),
@@ -633,6 +660,8 @@ async fn pool_ids(
     }
     if body.reading_passages {
         qb.push(" AND question_type = 'reading'");
+    } else if body.calculations {
+        qb.push(" AND question_type = 'calculation'");
     } else if !(online && body.mixed_formats && body.practice_catalogue && !body.daily) {
         qb.push(" AND id IN (SELECT id FROM classic_questions)");
     } else {
@@ -787,12 +816,14 @@ const OFFLINE_PACK_MAX_COUNT: i64 = 36;
 
 fn validate_pack(body: &PackRequest) -> Result<(), AppError> {
     validate_pack_request(body, 20)?;
-    reading::validate(body, true)
+    reading::validate(body, true)?;
+    calculation::validate(body, true)
 }
 
 fn validate_offline_pack(body: &PackRequest) -> Result<(), AppError> {
     validate_pack_request(body, OFFLINE_PACK_MAX_COUNT)?;
-    reading::validate(body, false)
+    reading::validate(body, false)?;
+    calculation::validate(body, false)
 }
 
 fn validate_pack_request(body: &PackRequest, max_count: i64) -> Result<(), AppError> {
@@ -878,6 +909,11 @@ async fn pack(
             return Err(AppError::Unavailable);
         }
     }
+    if body.calculations {
+        for row in by_id.values_mut() {
+            calculation::attach(row)?;
+        }
+    }
     let snapshot: Vec<QuestionRow> = chosen
         .iter()
         .filter_map(|id| by_id.get(id).cloned())
@@ -891,7 +927,7 @@ async fn pack(
         .iter()
         .map(|row| {
             let mut item = row.out()?;
-            if row.question_type == "fill_blank" {
+            if row.typed() {
                 item.options.clear();
             }
             Ok(item)
@@ -1044,7 +1080,9 @@ async fn check(
             .await?
             .ok_or_else(|| AppError::NotFoundDetail("Question not found".to_string()))?
     };
-    if (question.interactive() || question.question_type == "reading") && body.attempt_id.is_none()
+    if (question.interactive()
+        || matches!(question.question_type.as_str(), "reading" | "calculation"))
+        && body.attempt_id.is_none()
     {
         return Err(AppError::BadRequestDetail(
             "This question requires an active quiz attempt".into(),
@@ -1062,7 +1100,12 @@ async fn check(
         "is_correct": selected == question.answer_index,
         "explanation": question.explanation,
     });
-    if question.question_type == "fill_blank" {
+    if let Some(calculation) = &question.calculation {
+        feedback["format_mismatch"] =
+            json!(calculation.format_mismatch(body.answer_text.as_deref()));
+        feedback["question_type"] = json!("calculation");
+    }
+    if question.typed() {
         feedback["review_options"] = json!(question.options());
     }
     if interactive::paired(&question.question_type) {
@@ -1130,7 +1173,12 @@ async fn submit(
         serde_json::from_str(&attempt.questions_json).map_err(internal_json)?;
     // Canonicalize typed and interactive answers again on submit, including retries.
     for (answer, question) in body.answers.iter_mut().zip(&snapshot) {
-        if question.question_type == "fill_blank"
+        // Calculation scores never depend on how quickly the learner works.
+        // Ignore caller-supplied timing for both scoring and retry identity.
+        if question.calculation.is_some() {
+            answer.seconds_taken = None;
+        }
+        if question.typed()
             || question.interactive()
             || answer.answer_text.is_some()
             || answer.selected_indices.is_some()
@@ -1181,7 +1229,7 @@ async fn submit(
         ));
     }
     for (answer, question) in body.answers.iter().zip(&snapshot) {
-        if question.question_type != "fill_blank"
+        if !question.typed()
             && !question.interactive()
             && (answer.selected_index < 0
                 || answer.selected_index as usize >= question.options().len())
@@ -1240,7 +1288,7 @@ async fn submit(
         feedback.push(AnswerFeedback {
             correct_indices: interactive::decode(&question.question_type, question.answer_index),
             selected_indices: interactive::decode(&question.question_type, answer.selected_index),
-            question_type: (question.question_type == "fill_blank"
+            question_type: (question.typed()
                 || question.interactive()
                 || question.reading.is_some())
             .then(|| question.question_type.clone()),
@@ -1256,6 +1304,7 @@ async fn submit(
                 .image_url
                 .filter(|_| question.question_type == "diagram_label"),
             passage: item.passage,
+            calculation: item.calculation,
             evidence: question.reading.as_ref().map(|r| r.evidence.clone()),
             matched_count: question.matched_count(answer.selected_index),
             points,
@@ -1640,9 +1689,9 @@ async fn mark_seen(
         let Some(question) = questions.get(question_id) else {
             continue;
         };
-        // Keep the original first-seen contract for individual questions.
-        // A short reading library rotates passages by their latest completion.
-        let refresh = question.reading.is_some();
+        // The opt-in libraries recycle least recently answered items once
+        // exhausted. Keep the first-seen contract elsewhere.
+        let refresh = question.reading.is_some() || question.calculation.is_some();
         if existing.contains(question_id) && !refresh {
             continue;
         }

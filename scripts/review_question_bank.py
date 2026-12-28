@@ -88,7 +88,7 @@ def audit(rows):
             flags.append("missing_subject_or_topic")
         if row.get("difficulty") not in DIFFICULTIES:
             flags.append("invalid_difficulty")
-        if qtype not in {"mcq", "image_mcq", "true_false", "fill_blank", "blank_choice", "picture_id", "multi_select", "ordering", "matching", "diagram_label", "reading"}:
+        if qtype not in {"mcq", "image_mcq", "true_false", "fill_blank", "blank_choice", "picture_id", "multi_select", "ordering", "matching", "diagram_label", "reading", "calculation"}:
             flags.append("unknown_question_type")
         if len(choices) != (2 if qtype == "true_false" else 4) or not all(choices):
             flags.append("missing_or_extra_choices")

@@ -1,3 +1,5 @@
+import CalculationAnswer from '../components/CalculationAnswer.jsx'
+import { isCalculation, supportsCalculations, validCalculationSet } from '../calculations.js'
 import { Icon } from '../components/Icon.jsx'
 import ReadingPanel from '../components/ReadingPanel.jsx'
 import { answerClock, isReading, supportsReading, validReadingSet } from '../reading.js'
@@ -105,12 +107,15 @@ export default function Quiz() {
   const liveCorrect = review.reduce((n, f) => n + (f.is_correct ? 1 : 0), 0)
   const liveScore = review.reduce((n, f) => n + (f.points || 0), 0)
 
+  const selection = {
+    class_level: params.get('class_level') || 'B4', subject: params.get('subject'),
+    daily: params.get('daily') === 'true', offline,
+  }
   const reading = !challenge && !roomCode && params.get('reading_passages') === 'true'
-    && supportsReading({
-      class_level: params.get('class_level') || 'B4', subject: params.get('subject'),
-      daily: params.get('daily') === 'true', offline,
-    })
-  const shortPractice = !reading && !offline && !roomCode && !challenge && params.get('practice') === 'short'
+    && supportsReading(selection)
+  const calculations = !challenge && !roomCode && params.get('calculations') === 'true'
+    && supportsCalculations(selection)
+  const shortPractice = !reading && !calculations && !offline && !roomCode && !challenge && params.get('practice') === 'short'
     && params.get('daily') !== 'true' && params.get('perfect_run') !== 'true'
   const cfg = offline
     ? {
@@ -124,7 +129,7 @@ export default function Quiz() {
     : {
         class_level: challenge ? challenge.class_level : (params.get('class_level') || 'B4'),
         subject: challenge ? challenge.subject : (params.get('subject') || 'Mathematics'),
-        ...(reading ? { reading_passages: true } : {
+        ...(reading ? { reading_passages: true } : calculations ? { calculations: true } : {
           topic: params.get('topic') || undefined,
           sub_topic: params.get('sub_topic') || undefined,
         }),
@@ -184,7 +189,7 @@ export default function Quiz() {
       const replay = perfectRun && location.state?.replayPerfectRun === true
       // The server rotates whole passages. Per-question exclusions can
       // leave fewer than four complete passages for a Perfect Run.
-      const filters = cfg.daily || replay || reading ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
+      const filters = cfg.daily || replay || reading || calculations ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
       let issued
       try {
         issued = await api.packWithAttempt(filters, token, signal)
@@ -196,6 +201,12 @@ export default function Quiz() {
         } else { throw e }
       }
       if (signal.aborted) return
+      // Fail closed if an older server ignored the opt-in, or an ordinary
+      // pack contains a calculation without its answer rules.
+      if (calculations ? !validCalculationSet(issued.questions, cfg.class_level)
+        : issued.questions.some(isCalculation)) {
+        throw new Error('Could not load the calculation questions. Please try again.')
+      }
       if (reading && !validReadingSet(issued.questions)) {
         throw new Error('Could not load a complete reading set. Please try again.')
       }
@@ -203,7 +214,7 @@ export default function Quiz() {
         throw new Error('Could not load all four pairs. Please try another round.')
       }
       if (reading) setPassageOpen(true)
-      if (!cfg.daily && !reading) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
+      if (!cfg.daily && !reading && !calculations) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
       setAttemptId(issued.attemptId)
       setPack(issued.questions); setStartedAt(Date.now())
     } catch (e) {
@@ -228,11 +239,15 @@ export default function Quiz() {
     if (!pack) return
     // A long sequence or its explanation can leave the next prompt above
     // the viewport. Keep the start of the question in reach on phones.
-    if (idx && (isReading(pack[idx]) || isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
+    if (idx && (isCalculation(pack[idx]) || isReading(pack[idx]) || isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
     const start = Date.now()
     pendingAnswer.current = null
     checking.current = false
     advancing.current = false
+    if (isCalculation(pack[idx])) {
+      clock.current = null
+      return
+    }
     clock.current = answerClock(start, pack[idx]?.passage?.position === 1)
     setElapsed(0)
     const t = setInterval(() => {
@@ -309,8 +324,9 @@ export default function Quiz() {
   }
 
   const interactive = isInteractive(q)
-  const typed = q.question_type === 'fill_blank'
+  const typed = q.question_type === 'fill_blank' || isCalculation(q)
   const formatLabel = {
+    calculation: 'Mathematical calculation',
     matching: 'Match the pairs',
     diagram_label: 'Label the diagram',
     multi_select: 'Multiple correct answers',
@@ -577,7 +593,8 @@ export default function Quiz() {
           </motion.div>
         </div>
         <span className="qcount">{idx + 1}/{pack.length}</span>
-        {readingOnly ? <span className="q-timer" role="status">Timer paused</span>
+        {isCalculation(q) ? <span className="q-timer" title="Take your time. No speed bonus.">Untimed</span>
+          : readingOnly ? <span className="q-timer" role="status">Timer paused</span>
           : <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? 'Time spent on this question' : 'Answer fast for a speed bonus!'}>
           <Icon name="time" /> {elapsed}s{!challenge && elapsed <= 12 && <Icon name="bolt" label="Speed bonus" />}
         </span>}
@@ -732,7 +749,10 @@ export default function Quiz() {
             <InteractiveAnswer question={q} onAnswer={choose} disabled={locked || answered}
               choice={reveal ? selected : null} correct={reveal?.correct_indices} />
           )}
-          {typed && (
+          {isCalculation(q) ? (
+            <CalculationAnswer key={q.id} question={q}
+              disabled={locked || answered || !!reveal} onAnswer={choose} />
+          ) : typed && (
             <BlankAnswer key={q.id} numeric={q.subject === 'Mathematics'}
               disabled={locked || answered || !!reveal} onAnswer={choose} />
           )}
@@ -794,6 +814,8 @@ export default function Quiz() {
                 >
                   {reveal.is_correct
                     ? <><Icon name="correct" /> Nice! Correct!</>
+                    : isCalculation(q) && reveal.format_mismatch
+                    ? 'Check the requested answer format.'
                     : practice ? 'Not quite. Let’s work it out.' : <><Icon name="wrong" /> Not quite — see the answer at the end.</>}
                 </motion.p>
                 {practice ? (

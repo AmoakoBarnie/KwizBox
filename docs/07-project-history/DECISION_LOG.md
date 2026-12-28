@@ -29,6 +29,10 @@ These were made by the project owner before 2026-11-10 and remain in force:
 | NaCCA curriculum tagging (class → subject → strand → topic) | DB schema |
 | bcrypt pinned 4.0.1 | `requirements.txt` (environmental constraint) |
 
+## 2026-12-28 | Mathematical calculations
+
+[ADR 018](decisions/ADR-018-mathematical-calculations.md) records numeric equivalence, format checks, working-space privacy and untimed scoring.
+
 ## 2026-12-27 | Reading comprehension
 
 [ADR 017](decisions/ADR-017-reading-passages.md) describes complete passage selection, frozen evidence and reading time.

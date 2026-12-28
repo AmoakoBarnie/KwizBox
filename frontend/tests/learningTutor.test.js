@@ -9,7 +9,8 @@ const reviewed = name => JSON.parse(readFileSync(
   new URL(`../../backend-rust/src/reviewed_${name}.json`, import.meta.url), 'utf8',
 ))
 const paths = new Map(reviewed('curriculum').flatMap(path => path.ids.map(id => [id, path])))
-const questions = new Map(reviewed('questions').map(q => [q.id, { ...q, ...paths.get(q.id) }]))
+const specs = new Map(reviewed('calculations').map(({ id, ...spec }) => [id, spec]))
+const questions = new Map(reviewed('questions').map(q => [q.id, { ...q, ...paths.get(q.id), calculation: specs.get(q.id) }]))
 
 test('tutor selects strategies for reviewed prompts and their practice classification', () => {
   for (const [id, strategy] of [
@@ -40,8 +41,8 @@ test('unfamiliar terms fall back safely, including ambiguous subject vocabulary'
 test('reviewed questions receive two concise prompts independent of options and keys', () => {
   assert.ok(questions.size)
   for (const [id, q] of questions) {
-    const { class_level, subject, topic, sub_topic, question, question_type } = q
-    const hints = tutorHints({ class_level, subject, topic, sub_topic, question, question_type })
+    const { class_level, subject, topic, sub_topic, question, question_type, calculation } = q
+    const hints = tutorHints({ class_level, subject, topic, sub_topic, question, question_type, calculation })
     assert.deepEqual(hints, tutorHints(q), String(id))
     assert.equal(new Set(hints).size, 2)
     for (const text of [...hints, tutorReflection(q)]) {

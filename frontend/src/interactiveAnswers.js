@@ -1,3 +1,5 @@
+import { isCalculation, withUnit } from './calculations.js'
+
 // The server grades scored rounds. These helpers work with original option
 // indices from a pack and the arrays returned after answering.
 export function isPair(question) {
@@ -44,6 +46,10 @@ export function practiceCorrect(question, choice, feedback) {
 
 export function answerText(question, feedback, kind = 'correct') {
   const options = feedback.review_options || question.options
+  if (isCalculation(question)) {
+    const value = options[feedback[kind + '_index']]
+    return value == null ? 'Different answer' : withUnit(value, question.calculation?.unit)
+  }
   if (!isInteractive(question)) return options[feedback[kind + '_index']] ?? 'Different answer'
   const indices = feedback[kind + '_indices']
   if (!validSelection(question, indices)) return 'Answer unavailable'

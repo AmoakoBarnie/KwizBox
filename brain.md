@@ -490,3 +490,7 @@ The client places interactive buttons at four fixed positions on a 480 by 320 dr
 ## 2026-12-27 | Reading comprehension
 
 A reading question needs its passage and excerpt throughout an attempt. Freeze them with the question, then reveal the excerpt after the answer. Select whole groups so a disabled member never leaves a broken set. The Daily simulator also has to account for eligible JHS pools growing after the rotation epoch.
+
+## 2026-12-28 | Mathematical calculations
+
+Numeric equivalence and required notation are separate checks. A reduced ratio alone loses the difference between 8 and 8.0, so keep decimal scale during grading. The tutor fixture must attach the two authored hints just as the server does.

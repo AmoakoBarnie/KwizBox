@@ -1,3 +1,5 @@
+import { calculationParams, isCalculation, supportsCalculations } from '../calculations.js'
+import { Solution } from '../components/CalculationAnswer.jsx'
 import { Icon } from '../components/Icon.jsx'
 import ReadingPanel from '../components/ReadingPanel.jsx'
 import { readingParams, supportsReading } from '../reading.js'
@@ -104,7 +106,7 @@ function renderReviewItem({ f, n }) {
       ) : <>
         <p className="rq-a">
           Your answer:{' '}
-          <b>{isInteractive(f) || f.question_type === 'fill_blank'
+          <b>{isInteractive(f) || isCalculation(f) || f.question_type === 'fill_blank'
             ? answerText(f, f, 'selected')
             : f.selected_index >= 0
             ? `${String.fromCharCode(65 + f.selected_index)}. ${f.options[f.selected_index]}`
@@ -114,11 +116,12 @@ function renderReviewItem({ f, n }) {
         {!f.is_correct && (
           <p className="rq-correct">
             Correct answer:{' '}
-            <b>{!isInteractive(f) && f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{answerText(f, f)}</b>
+            <b>{!isInteractive(f) && !isCalculation(f) && f.question_type !== 'fill_blank' && String.fromCharCode(65 + f.correct_index) + '. '}{answerText(f, f)}</b>
           </p>
         )}
       </>}
-      {f.explanation && <ExplanationSteps explanation={f.explanation} />}
+      {isCalculation(f) ? <Solution question={f} explanation={f.explanation} />
+        : f.explanation && <ExplanationSteps explanation={f.explanation} />}
     </motion.div>
   )
 }
@@ -331,7 +334,10 @@ function renderSummary({
     && !offline && !cfg.offline && !duelCode && !cfg.daily && !result.unofficial
   const shortPractice = perfectRunGoal && total < PERFECT_RUN_TARGET
   const replayReading = cfg?.reading_passages && supportsReading(cfg) && !offline && !duelCode && !result.unofficial
-  const replayParams = perfectRunGoal ? perfectRunParams(cfg) : replayReading ? readingParams(cfg).toString() : null
+  const replayCalculations = cfg?.calculations && supportsCalculations(cfg) && !offline && !duelCode && !result.unofficial
+  const replayParams = perfectRunGoal ? perfectRunParams(cfg)
+    : replayCalculations ? calculationParams(cfg).toString()
+    : replayReading ? readingParams(cfg).toString() : null
   const perfectRunSuccess = perfectRunGoal
     && total >= PERFECT_RUN_TARGET
     && correct === total

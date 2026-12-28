@@ -46,6 +46,20 @@ Use B4, B5, B6, B7, B8 or B9 with English. Supply a multiple of three from 3 to 
 
 Each `reading` question has four options and a `passage` with `id`, `title`, `text` and one-based `position` in the group. Keep the server order. Send the attempt ID and the original zero-based `selected_index` through the usual check and submit flow. The pack excludes keys and evidence. Feedback includes `evidence`, a verbatim excerpt from the frozen passage. For signed-in notebook practice opt in with `GET /quiz/learning?class_level=B4&reading_passages=true`. See [ADR 017](../07-project-history/decisions/ADR-017-reading-passages.md).
 
+### Mathematical calculations
+
+Send the following body to `POST /quiz/pack` for a standard online round.
+
+```json
+{"class_level":"B5","subject":"Mathematics","practice_catalogue":true,"calculations":true,"count":12}
+```
+
+The option supports B4, B5 and B6. Daily, offline and reading requests reject it. Each `calculation` item has an empty `options` array and a `calculation` object containing `unit`, `format` and two `hints`. No keys or solutions appear in a pack.
+
+Use the issued attempt ID for check and submit. For each answer send `question_id`, `selected_index: -1` and a string `answer_text`, for example `"6.50"`. Omit units. Use nonnegative whole numbers, decimals or fractions with a nonzero denominator. Thousands separators must group three digits in the integer part. Limit input to 32 ASCII characters after trimming, 12 digits in a whole number or decimal, or 12 per fraction component. Invalid syntax is a bad request.
+
+The server compares exact values. The default format is `number`. The formats `simplest_fraction`, `decimal_1` and `decimal_2` also require the stated notation. An otherwise valid number in the wrong format counts as a miss. The check returns `format_mismatch`, `review_options`, `correct_index` and a newline-separated explanation. Calculation timing is ignored. For notebook practice include `calculations=true` in `GET /quiz/learning?class_level=B5&calculations=true`. See [ADR 018](../07-project-history/decisions/ADR-018-mathematical-calculations.md).
+
 ## Base URL and conventions
 
 - Local Rust backend default: `http://localhost:8001`. Vite commonly uses

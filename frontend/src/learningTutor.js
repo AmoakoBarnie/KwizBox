@@ -137,6 +137,10 @@ function prompts({ class_level }) {
 }
 
 export function tutorHints(question) {
+  if (question.question_type === 'calculation') return question.calculation?.hints ?? [
+    'Which quantities and units will you use?',
+    'Check your calculation by working backwards.',
+  ]
   if (question.question_type === 'reading') return [
     'Find a word from the question in the passage. Read the lines around it.',
     'Which choice can you support with a detail from the text? Check the other choices too.',
@@ -162,6 +166,7 @@ export function tutorHints(question) {
 }
 
 export function tutorReflection(question) {
+  if (question.question_type === 'calculation') return 'Can you check this answer using another method?'
   if (question.question_type === 'reading') return 'How does the highlighted detail support your answer?'
   return prompts(question)[1]
 }

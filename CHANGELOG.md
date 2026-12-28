@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## Unreleased — Mathematical calculations
+
+- Added 120 BS4–BS6 problems in online Mathematics Free Play with keyboard and keypad input, drawing, notes and progressive hints.
+- Added exact answer comparison, optional notation requirements, fixed units and worked solutions. Speed does not affect these scores. Perfect Run, recall, revision and notebook practice support calculations.
+- Protected linked calculations and reading questions from direct admin deletion. Use the activation switch for withdrawals.
+
 ## Unreleased — Reading Discovery for BS4–BS6
 
 Added 15 more English passages and 45 questions in online Free Play. Basic 4 readers follow a note and a dialogue, Basic 5 readers work with a fable and an interview, and Basic 6 readers compare viewpoints and test a headline against the evidence.
