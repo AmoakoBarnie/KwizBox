@@ -1,60 +1,94 @@
 .play-modes { width: 100%; text-align: center; }
-.play-modes h2 { font: 700 21px/1.25 var(--font-display); margin: 0 0 14px; color: var(--ink); }
-.mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.mode-duel { --tint: #ff927f; --base: #582e36; --pale: #ffede9; }
-.mode-offline { --tint: #77cafc; --base: #163f5d; --pale: #e6f5ff; }
-.mode-daily { --tint: #ffcf59; --base: #52401c; --pale: #fff5d8; }
-.mode-free { --tint: #53e7ab; --base: #084c3b; --pale: #dff9eb; }
+.play-modes h2 {
+  font: 750 clamp(23px, 5vw, 29px)/1.2 var(--font-display);
+  letter-spacing: -.035em;
+  margin: 0 0 18px;
+}
+.mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+.mode-duel { --tint: #ffb098; --base: #ff887e; --rim: #d75058; }
+.mode-offline { --tint: #9fe7ff; --base: #61beff; --rim: #347dd7; }
+.mode-daily { --tint: #ffe889; --base: #ffbf41; --rim: #d98612; }
+.mode-free { --tint: #96f6c3; --base: #48dcb2; --rim: #11977c; }
 .mode-tile {
   font-family: var(--font-body);
   display: flex;
+  position: relative;
+  isolation: isolate;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 14px 4px 16px;
-  border-radius: 19px;
-  border: 1px solid var(--tint);
-  background: linear-gradient(155deg, var(--base), #06251ff7 110%);
-  color: #fff;
-  box-shadow: 0 4px 0 #031e1966, inset 0 1px 0 #ffffff12;
+  padding: 12px 5px 14px;
+  border-radius: 20px;
+  border: 0;
+  color: #10233f;
+  background:
+    radial-gradient(ellipse 78% 96% at 95% 115%, #fff2 65%, transparent 66%),
+    radial-gradient(ellipse 75% 103% at -15% -18%, #fff3 64%, transparent 65%),
+    linear-gradient(145deg, var(--tint), var(--base) 88%);
+  box-shadow: inset 0 2px 0 #ffffff85, 0 5px 0 var(--rim), 0 10px 14px #020d201f;
   cursor: pointer;
-  transition: transform .15s, box-shadow .15s;
   -webkit-tap-highlight-color: transparent;
 }
-.mode-tile svg { filter: drop-shadow(0 3px 2px #011a2180); margin-bottom: 5px; }
-.mode-tile strong { font-size: clamp(14px, 4.2vw, 18px); line-height: 1.25; font-weight: 800; }
-.mode-tile small { margin-top: 4px; font-size: clamp(12px, 3.25vw, 14px); line-height: 1.3; color: var(--tint); }
-.mode-tile:disabled { filter: grayscale(.8); opacity: .68; cursor: default; }
-.mode-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-@media (hover: hover) {
-  .mode-tile:enabled:hover { transform: translateY(-3px); box-shadow: 0 4px 0 var(--tint); }
+.mode-icon {
+  display: block;
+  width: clamp(50px, 15vw, 70px);
+  height: auto;
+  margin-bottom: 6px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 0 #12203c29);
 }
-.mode-tile:enabled:active { transform: translateY(2px); box-shadow: none; }
-html[data-mode=light] .mode-tile { background: var(--pale); color: var(--ink); box-shadow: 0 3px 0 var(--tint); }
-html[data-mode=light] .mode-tile small { color: #30574f; }
-html[data-mode=light] .mode-tile svg { filter: drop-shadow(0 1px 2px #062a3399); }
-.screen.landing { gap: 18px; }
-.landing .hero { margin-top: 9px; }
-.screen.mode-picker { gap: 12px; }
-.mode-picker .mode-mascot { display: flex; justify-content: center; }
+.mode-arrow {
+  position: absolute;
+  width: clamp(20px, 5.4vw, 26px);
+  right: 10px;
+  top: 10px;
+  background: #ffffff66;
+  border-radius: 50%;
+}
+.mode-tile strong { font-size: clamp(14px, 4.5vw, 20px); line-height: 1.22; font-weight: 800; letter-spacing: -.035em; }
+.mode-tile small { margin-top: 3px; font: 550 clamp(12px, 3.35vw, 15px)/1.3 var(--font-body); }
+.mode-tile:disabled {
+  filter: grayscale(.87);
+  box-shadow: 0 4px 0 #747b8e;
+  opacity: .76;
+  cursor: default;
+}
+.mode-tile:enabled:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 0 #ffffff60, 0 1px 0 var(--rim);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mode-tile {
+    animation: deal-mode .32s cubic-bezier(.2,.68,.34,1.25) backwards;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .mode-tile:nth-child(2) { animation-delay: .045s; }
+  .mode-tile:nth-child(3) { animation-delay: .09s; }
+  .mode-tile:nth-child(4) { animation-delay: .135s; }
+  .mode-tile:enabled:focus-visible .mode-icon { animation: play-lift .46s ease-out; }
+  .mode-icon .mode-star { transform-origin: 40px 49px; }
+  @media (hover: hover) {
+    .mode-tile:enabled:hover:not(:active) { transform: translateY(-3px); }
+    .mode-tile:enabled:hover .mode-icon { animation: play-lift .46s ease-out; }
+    .mode-tile:enabled:hover .mode-star { animation: turn-star .5s ease-out; }
+    .mode-tile:enabled:hover .mode-download { animation: download-drop .42s ease-out; }
+  }
+}
+@keyframes deal-mode { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+@keyframes play-lift { 35% { transform: translateY(-4px) rotate(-6deg); } 70% { transform: rotate(4deg); } }
+@keyframes turn-star { to { transform: rotate(144deg); } }
+@keyframes download-drop { 50% { transform: translateY(6px); } }
 @media (max-height: 760px), (max-width: 360px) {
-  .screen.landing, .screen.mode-picker { gap: 12px; }
-  .mode-grid { gap: 10px; }
-  .mode-tile { padding-block: 8px 10px; }
-  .mode-tile svg { width: 36px; height: 36px; margin-bottom: 3px; }
-  .play-modes h2 { margin-bottom: 10px; font-size: 19px; }
-  .landing .card { padding: 12px; }
+  .mode-grid { gap: 14px 10px; }
+  .mode-tile { padding: 8px 3px 10px; border-radius: 16px; }
+  .mode-icon { width: 44px; margin-bottom: 4px; }
+  .play-modes h2 { margin-bottom: 12px; font-size: 21px; }
+  .mode-arrow { width: 18px; right: 8px; top: 8px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .mode-tile { transition: none; }
-}
-.screen.play > .back { align-self: flex-start; }
-.landing .play-modes + .account-entry { padding: 0; border: none; background: transparent; box-shadow: none; }
-.landing .tabs .tab:first-child { flex: 1.45; }
-.landing .tabs .tab { color: var(--ink); font-size: clamp(12px, 3.55vw, 14px); }
-.landing .tabs .tab.active { color: #032f23; }
-html[data-mode=light] .landing .tabs { background: #ffffffa8; }
-.landing .policy-foot { margin-top: 0; padding-top: 12px; }
-@media (max-height: 690px) {
-  .landing .tabs .tab { padding-block: 10px; }
+@media (min-width: 900px) and (min-height: 690px) {
+  .mode-tile { padding: 22px 4px; }
+  .mode-grid { gap: 23px 18px; }
+  .mode-icon { width: 78px; margin-bottom: 12px; }
+  .play-modes h2 { margin-bottom: 26px; font-size: 32px; }
+  .mode-tile strong { font-size: clamp(18px, 1.65vw, 23px); }
 }

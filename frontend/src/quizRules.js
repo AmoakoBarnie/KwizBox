@@ -30,7 +30,7 @@ export function questionPoints(difficulty, secondsTaken, streak) {
 
 // Detailed curriculum labels can name the answer. Reveal them with feedback.
 export function questionBadge({ subject, difficulty, topic, sub_topic }, answered) {
-  const basic = `${subject} · ${difficulty}`
+  const basic = [subject, difficulty].filter(Boolean).join(' · ')
   if (!answered) return basic
   const detail = sub_topic && sub_topic !== 'General' && sub_topic !== topic
   return basic + (topic ? ` · ${topic}` : '') + (detail ? ` › ${sub_topic}` : '')

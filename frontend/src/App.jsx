@@ -1,6 +1,7 @@
-import { Routes, Route, Navigate, useLocation, useRoutes } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import { MotionConfig, motion } from 'framer-motion'
 import { AuthProvider } from './auth.jsx'
+import { useStillMascots } from './components/Mascot.jsx'
 import AnimatedBg from './components/AnimatedBg.jsx'
 import KenteFrame from './components/KenteFrame.jsx'
 import SoundToggle from './components/SoundToggle.jsx'
@@ -20,15 +21,15 @@ import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
 import TermsAndConditions from './pages/TermsAndConditions.jsx'
 import CookiePolicy from './pages/CookiePolicy.jsx'
 
-const spring = { type: 'spring', stiffness: 260, damping: 26 }
+const launchRoutes = ['/', '/signup', '/login', '/play', '/choose-quiz']
 
 function Page({ children }) {
+  const still = useStillMascots()
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -14, scale: 0.98 }}
-      transition={spring}
+      initial={still ? false : { opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18, ease: 'easeOut' }}
       className="app"
       id="main-content"
     >
@@ -39,31 +40,36 @@ function Page({ children }) {
 
 export default function App() {
   const location = useLocation()
+  const launch = launchRoutes.includes(location.pathname)
   return (
     <AuthProvider>
-      <AnimatedBg />
-      <KenteFrame />
-      <SoundToggle />
-      <ThemeToggle />
-      <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Page><Landing /></Page>} />
-          <Route path="/login" element={<Page><Landing /></Page>} />
-          <Route path="/signup" element={<Page><Landing /></Page>} />
-          <Route path="/choose-quiz" element={<Page><ChooseQuiz /></Page>} />
-          <Route path="/play" element={<Page><Play /></Page>} />
-          <Route path="/challenge" element={<Page><Challenge /></Page>} />
-          <Route path="/quiz" element={<Page><Quiz /></Page>} />
-          <Route path="/summary" element={<Page><Summary /></Page>} />
-          <Route path="/leaderboard" element={<Page><Leaderboard /></Page>} />
-          <Route path="/learning" element={<Page><Learning /></Page>} />
-          <Route path="/profile" element={<Page><Profile /></Page>} />
-          <Route path="/settings" element={<Page><Settings /></Page>} />
-          <Route path="/admin" element={<Page><Admin /></Page>} />
-          <Route path="/privacy-policy" element={<Page><PrivacyPolicy /></Page>} />
-          <Route path="/terms-and-conditions" element={<Page><TermsAndConditions /></Page>} />
-          <Route path="/cookie-policy" element={<Page><CookiePolicy /></Page>} />
-          <Route path="/thembekile" element={<Page><PrivacyPolicy /></Page>} />
-        </Routes>
+      <MotionConfig reducedMotion="user">
+        <div className={launch ? 'launch-shell' : 'launch-shell campus-pages'}>
+          {launch && <AnimatedBg still />}
+          <KenteFrame />
+          <SoundToggle />
+          <ThemeToggle />
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Page><Landing /></Page>} />
+            <Route path="/login" element={<Page><Landing /></Page>} />
+            <Route path="/signup" element={<Page><Landing /></Page>} />
+            <Route path="/choose-quiz" element={<Page><ChooseQuiz /></Page>} />
+            <Route path="/play" element={<Page><Play /></Page>} />
+            <Route path="/challenge" element={<Page><Challenge /></Page>} />
+            <Route path="/quiz" element={<Page><Quiz /></Page>} />
+            <Route path="/summary" element={<Page><Summary /></Page>} />
+            <Route path="/leaderboard" element={<Page><Leaderboard /></Page>} />
+            <Route path="/learning" element={<Page><Learning /></Page>} />
+            <Route path="/profile" element={<Page><Profile /></Page>} />
+            <Route path="/settings" element={<Page><Settings /></Page>} />
+            <Route path="/admin" element={<Page><Admin /></Page>} />
+            <Route path="/privacy-policy" element={<Page><PrivacyPolicy /></Page>} />
+            <Route path="/terms-and-conditions" element={<Page><TermsAndConditions /></Page>} />
+            <Route path="/cookie-policy" element={<Page><CookiePolicy /></Page>} />
+            <Route path="/thembekile" element={<Page><PrivacyPolicy /></Page>} />
+          </Routes>
+        </div>
+      </MotionConfig>
     </AuthProvider>
   )
 }

@@ -1,13 +1,14 @@
+import CampusHeader from '../components/CampusHeader.jsx'
 import { useNavigate } from 'react-router-dom'
 
 export default function TermsAndConditions() {
   const nav = useNavigate()
   return (
     <div className="policy-page">
-      <div className="policy-hero">
-        <h1 className="policy-title">Terms and Conditions</h1>
+      <button type="button" className="back" onClick={() => nav('/')}>‹ Home</button>
+      <CampusHeader title="Terms and Conditions" icon="shield" policy>
         <p className="policy-sub">KwizBox. Last updated 19 December 2026</p>
-      </div>
+      </CampusHeader>
 
       <div className="policy-body">
         <section className="policy-section">

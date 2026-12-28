@@ -2,6 +2,12 @@
 
 Choose a mode on Home or Play. Class labels run from BS4 to BS9 and SHS 1 to SHS 3. Available subjects depend on the selected class and mode.
 
+The theme button switches the schoolyard between day and night. Tap either walking mascot to wave. If you prefer a still scene, turn on reduced motion in your device settings.
+
+Open **Your class** to see all nine classes, then choose a subject. To close a list without changing your choice, press Escape or tap its heading again. Offline Practice remains available when the other modes show **Internet needed**.
+
+During a quiz, the segmented bar and counter show which question you are on. Reduced motion keeps earned points visible in a stationary label and turns off the perfect-score confetti. Results keep your chosen theme. On wider screens, the score and answer review sit side by side.
+
 ## Free Play
 
 Pick a subject and optionally narrow it to a topic. Choose a broad selection for a full round. After each answer, read the explanation when available. If you miss a question, answer two more to unlock an optional retry. A late miss may only appear in the results review.

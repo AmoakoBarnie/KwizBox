@@ -1,3 +1,4 @@
+import CampusHeader from '../components/CampusHeader.jsx'
 import { Icon } from '../components/Icon.jsx'
 import DuelChat from '../components/DuelChat.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
@@ -71,8 +72,8 @@ export default function Challenge() {
   return (
     <div className="screen challenge-screen">
       <button className="back" onClick={() => nav('/')}>‹ Home</button>
+      <CampusHeader title="Live duel" icon="duel" />
       <div className="card center">
-        <h2 className="kente-title">Live duel</h2>
         <p>Sign in to create a challenge. If a friend sent you a code, you can join as a guest.</p>
         <div className="row">
           <button className="btn primary" onClick={() => nav('/login', { state: { duel: true } })}>Login</button>
@@ -233,19 +234,17 @@ function Duel() {
   return (
     <div className="screen challenge-screen">
       <button className="back" onClick={() => nav('/')}>‹ Home</button>
+      <CampusHeader title="Live duel" icon="duel" />
       <motion.div className="card" variants={fadeUp} custom={0} initial="hidden" animate="show">
-        <h2 style={{ margin: '0 0 4px', fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 800 }}>
-          Live duel
-        </h2>
         <p className="hint" style={{ margin: '0 0 16px' }}>
           Answer the same 12 questions and follow your friend’s progress live.
         </p>
 
         <div className="tabs" style={{ marginBottom: 16 }}>
-          <button className={`tab ${mode === 'create' ? 'active' : ''}`} disabled={loading} onClick={() => switchMode('create')}>
+          <button aria-pressed={mode === 'create'} className={`tab ${mode === 'create' ? 'active' : ''}`} disabled={loading} onClick={() => switchMode('create')}>
             Create challenge
           </button>
-          <button className={`tab ${mode === 'join' ? 'active' : ''}`} disabled={loading} onClick={() => switchMode('join')}>
+          <button aria-pressed={mode === 'join'} className={`tab ${mode === 'join' ? 'active' : ''}`} disabled={loading} onClick={() => switchMode('join')}>
             Join challenge
           </button>
         </div>

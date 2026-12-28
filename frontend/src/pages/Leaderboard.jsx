@@ -1,3 +1,4 @@
+import CampusHeader from '../components/CampusHeader.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
 import { useEffect, useState } from 'react'
@@ -19,8 +20,8 @@ function Rank({ rank }) {
 }
 
 const rowVar = {
-  hidden: { opacity: 0, x: -16 },
-  show: (i) => ({ opacity: 1, x: 0, transition: { delay: 0.04 * i, duration: 0.3 } }),
+  hidden: { opacity: 0, x: -6 },
+  show: (i) => ({ opacity: 1, x: 0, transition: { delay: 0.035 * Math.min(i, 6), duration: 0.3 } }),
 }
 
 export default function Leaderboard() {
@@ -53,16 +54,16 @@ export default function Leaderboard() {
   return (
     <div className="screen leaderboard">
       <button className="back" onClick={() => nav('/')}>‹ Back</button>
-      <h2>Leaderboard</h2>
+      <CampusHeader title="Leaderboard" icon="trophy" />
       <div className="tabs tabs-5">
         {SCOPES.map((s) => (
-          <button key={s.key} className={scope === s.key ? 'tab active' : 'tab'} onClick={() => setScope(s.key)}><Icon name={s.icon} /> {s.label}</button>
+          <button key={s.key} aria-pressed={scope === s.key} className={scope === s.key ? 'tab active' : 'tab'} onClick={() => setScope(s.key)}><Icon name={s.icon} /> {s.label}</button>
         ))}
       </div>
       {scope === 'class' && (
         <div className="grid grid-3 class-pick">
           {CLASSES.map((c) => (
-            <button key={c} className={classLevel === c ? 'chip selected' : 'chip'} onClick={() => setClassLevel(c)}>{classLabel(c)}</button>
+            <button key={c} aria-pressed={classLevel === c} className={classLevel === c ? 'chip selected' : 'chip'} onClick={() => setClassLevel(c)}>{classLabel(c)}</button>
           ))}
         </div>
       )}
@@ -72,10 +73,10 @@ export default function Leaderboard() {
           {schoolRows.length === 0 && <p className="hint">No school scores yet this month — add your school code when you sign up to join the race!</p>}
           <AnimatePresence>
             {schoolRows.map((r, i) => (
-              <motion.li key={r.school_code} className="board-row"
+              <motion.li key={r.school_code} className="board-row" data-rank={r.rank}
                 custom={i} variants={rowVar} initial="hidden" animate="show" exit={{ opacity: 0 }}>
                 <motion.span className="rank"
-                  initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.04 * i + 0.1, type: 'spring', stiffness: 300, damping: 14 }}>
+                  initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.035 * Math.min(i, 6) + 0.1, type: 'spring', stiffness: 300, damping: 14 }}>
                   <Rank rank={r.rank} />
                 </motion.span>
                 <span className="name">
@@ -92,10 +93,10 @@ export default function Leaderboard() {
           {rows.length === 0 && <p className="hint">No scores yet — be the first!</p>}
           <AnimatePresence>
             {rows.map((r, i) => (
-              <motion.li key={r.rank} className="board-row"
+              <motion.li key={r.rank} className="board-row" data-rank={r.rank}
                 custom={i} variants={rowVar} initial="hidden" animate="show" exit={{ opacity: 0 }}>
                 <motion.span className="rank"
-                  initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.04 * i + 0.1, type: 'spring', stiffness: 300, damping: 14 }}>
+                  initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.035 * Math.min(i, 6) + 0.1, type: 'spring', stiffness: 300, damping: 14 }}>
                   <Rank rank={r.rank} />
                 </motion.span>
                 <span className="name">{r.nickname}{r.class_level ? ` · ${classLabel(r.class_level)}` : ''}</span>

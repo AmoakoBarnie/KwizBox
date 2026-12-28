@@ -16,7 +16,9 @@ export function createHeroMotion() {
     greet(lane, time) {
       const actor = walkers.get(lane)
       // Finish the current greeting before accepting another.
-      if (actor && time - actor.start >= 3.1) actor.start = time
+      if (!actor || time - actor.start < 3.1) return false
+      actor.start = time
+      return true
     },
     sample(lane, time, now, x, eyeY, steps) {
       let actor = walkers.get(lane)
