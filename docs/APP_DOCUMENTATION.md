@@ -2,7 +2,7 @@
 
 Choose a mode on Home or Play. Class labels run from BS4 to BS9 and SHS 1 to SHS 3. Available subjects depend on the selected class and mode.
 
-The theme button switches the schoolyard between day and night. Tap either walking mascot to wave. If you prefer a still scene, turn on reduced motion in your device settings.
+The sun or moon button switches your theme between light and dark mode. Tap either walking mascot to wave. If you prefer a still scene, turn on reduced motion in your device settings.
 
 Open **Your class** to see all nine classes, then choose a subject. To close a list without changing your choice, press Escape or tap its heading again. Offline Practice remains available when the other modes show **Internet needed**.
 
@@ -98,6 +98,14 @@ Only the host and first other participant can use room chat. A guest can take th
 ## Progress and accounts
 
 Use a registered account to return to your profile and track progress. Guest play also uses a server session. A guest nickname alone cannot recover that session. Profile shows progress and badges. Leaderboards let players compare scores by class, school or time period.
+
+### Theme Shop
+
+If your registered account has rewards enabled, choose **Theme Shop** on Home or scroll to it under **My Progress**. Tap any picture for a free preview. Use the arrows to browse and the close button or Escape to return to the shop.
+
+Classic keeps the schoolyard. Try a moonlit mountain trail in Mono, a coral reef in Ocean, a beach in Sunset, a palace in Royal or a glowing city in Neon. Each theme has a light and a dark version.
+
+Check the price and your KwizCoin balance before you choose **Buy**. Select **Equip** to use a theme you own. You can return to Classic for free. Your account remembers your choice. Themes have no effect on questions, scores or rankings.
 
 ## My Learning
 

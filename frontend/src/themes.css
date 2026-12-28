@@ -1,0 +1,178 @@
+/* The account owns the shell palette. A shop preview gets these same tokens
+   on its own element, without touching the account or the document. */
+html[data-shop-theme="mono"] .launch-shell, [data-palette="mono"] {
+  --launch-bg: #121419;
+  --launch-panel: #20232b;
+  --launch-button: #363a44;
+  --launch-key: #f6f7ff;
+  --launch-soft: #c4c9d6;
+  --paper: #f1f2f5;
+  --shade: #dce0e8;
+  --deep: #252831;
+  --action: #e2e5ef;
+  --action-rim: #858d9f;
+  --blue: #b8c2cf;
+  --yellow: #fff;
+  --tile-warm: #a4acbb;
+}
+html[data-shop-theme="ocean"] .launch-shell, [data-palette="ocean"] {
+  --launch-bg: #04223b;
+  --launch-panel: #083454;
+  --launch-button: #135071;
+  --launch-key: #59eeef;
+  --launch-soft: #aad9eb;
+  --paper: #e6faff;
+  --shade: #c6edf7;
+  --deep: #005977;
+  --action: #4ae3dc;
+  --action-rim: #088c9c;
+  --blue: #6acbff;
+  --yellow: #ffe494;
+  --tile-warm: #ffab8d;
+}
+html[data-shop-theme="sunset"] .launch-shell, [data-palette="sunset"] {
+  --launch-bg: #31172c;
+  --launch-panel: #4a2338;
+  --launch-button: #71364b;
+  --launch-key: #ffbf89;
+  --launch-soft: #faccc4;
+  --paper: #fff1e6;
+  --shade: #ffdec9;
+  --deep: #92351b;
+  --action: #ffa575;
+  --action-rim: #bc5131;
+  --blue: #ebb7ff;
+  --yellow: #ffda70;
+  --tile-warm: #ff8b97;
+}
+html[data-shop-theme="royal"] .launch-shell, [data-palette="royal"] {
+  --launch-bg: #211544;
+  --launch-panel: #382264;
+  --launch-button: #553585;
+  --launch-key: #ffdb79;
+  --launch-soft: #ddc9ff;
+  --paper: #f4eeff;
+  --shade: #e6daff;
+  --deep: #552396;
+  --action: #ffcf58;
+  --action-rim: #c07c21;
+  --blue: #c2a4ff;
+  --yellow: #ffe592;
+  --tile-warm: #fc98bd;
+}
+html[data-shop-theme="neon"] .launch-shell, [data-palette="neon"] {
+  --launch-bg: #0e0929;
+  --launch-panel: #21134b;
+  --launch-button: #37246d;
+  --launch-key: #64f8ff;
+  --launch-soft: #cdc0ff;
+  --paper: #f1efff;
+  --shade: #dce1ff;
+  --deep: #3d209f;
+  --action: #36f3fb;
+  --action-rim: #0095c3;
+  --blue: #b69aff;
+  --yellow: #cdff64;
+  --tile-warm: #ff86ed;
+}
+
+html[data-shop-theme] .launch-shell, [data-palette]:not([data-palette="classic"]) {
+  --launch-ink: #fcfaff;
+  --launch-shadow: #0004;
+  --launch-line: #ffffff30;
+  --green: var(--launch-key);
+  --green-dark: var(--launch-key);
+  --green-deep: #10233f;
+  --gold: var(--yellow);
+  --grad: linear-gradient(125deg, var(--blue), var(--action));
+}
+html[data-mode=light][data-shop-theme] .launch-shell,
+html[data-mode=light] [data-palette]:not([data-palette="classic"]) {
+  --launch-bg: var(--paper);
+  --launch-panel: #fff;
+  --launch-button: var(--shade);
+  --launch-soft: #49536a;
+  --launch-ink: #14203a;
+  --launch-key: var(--deep);
+  --launch-line: #14203a2b;
+  --launch-shadow: #14203a1a;
+  --gold: #874400;
+}
+
+html[data-shop-theme] .mode-duel { --base: var(--tile-warm); }
+html[data-shop-theme] .mode-offline { --base: var(--blue); }
+html[data-shop-theme] .mode-free { --base: var(--action); }
+html[data-shop-theme] .mode-daily { --base: var(--yellow); }
+html[data-shop-theme] .mode-tile {
+  --tint: color-mix(in srgb, var(--base) 63%, white);
+  --rim: color-mix(in srgb, var(--base) 60%, #08162d);
+}
+html[data-shop-theme=neon] .mode-tile:enabled {
+  box-shadow: inset 0 2px 0 white, 0 4px 0 var(--rim), 0 0 18px color-mix(in srgb, var(--base) 30%, transparent);
+}
+
+/* Sky extends above the artwork on tall screens. Only the landscape moves. */
+.campus-view[data-scene=mono] {
+  background: linear-gradient(#111722, #444d60 47%, #eeeef6 78%);
+}
+.campus-view[data-scene=ocean] {
+  background: radial-gradient(ellipse at 40% 0%, #b8fff9, transparent 43%),
+    linear-gradient(#10d7d5, #0e99cb 45%, #03538f 83%);
+}
+[data-scene=ocean]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 150deg at 61% -45%, transparent 11deg, #ebffff30 11deg 17deg,
+    transparent 17deg 28deg, #ebffff2b 28deg 44deg, transparent 44deg 49deg,
+    #ebffff1f 49deg 53deg, transparent 53deg 58deg, #ebffff29 58deg 68deg, transparent 68deg);
+}
+.campus-view[data-scene=sunset] {
+  background: linear-gradient(#6e3477, #f65265 26%, #ff9651 49%, #ffd973 72%);
+}
+.campus-view[data-scene=royal] {
+  background: linear-gradient(#25135b, #7740ce 40%, #fc9bcd 70%);
+}
+.campus-view[data-scene=neon] {
+  background: linear-gradient(#070635, #300d83 33%, #ad2ed1 54%, #ff4fbf 72%);
+}
+[data-scene=ocean] .campus-stars, [data-scene=sunset] .campus-stars { display: none; }
+html[data-mode=light] [data-scene=mono] { background: linear-gradient(#596477, #d6dce6 66%); }
+html[data-mode=light] [data-scene=ocean] { background: linear-gradient(#92ffed, #0bbae5 47%, #0773ab 78%); }
+html[data-mode=light] [data-scene=sunset] { background: linear-gradient(#ff8278, #ffb454 49%, #ffde76 70%); }
+html[data-mode=light] [data-scene=royal] { background: linear-gradient(#7046cf, #ca8bff 46%, #ffbdce 72%); }
+html[data-mode=light] [data-scene=neon] { background: linear-gradient(#2f28bb, #964aff 46%, #fa5ece 70%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-comet { animation: comet-pass 7s ease-in infinite; }
+  .theme-mist { animation: mist-roll 13s ease-in-out infinite alternate; }
+  .theme-shoal { animation: reef-swim 7s ease-in-out infinite alternate; }
+  .theme-shoal-back { animation-direction: alternate-reverse; animation-duration: 10s; }
+  .theme-bubble { animation: bubble-rise 5s linear infinite; }
+  .theme-flock { animation: coastal-flight 12s ease-in-out infinite alternate; }
+  .theme-shimmer { animation: sea-light 2.4s ease-in-out infinite alternate; }
+  .theme-glint { transform-box: fill-box; transform-origin: center; animation: gem-light 3s ease-in-out infinite; }
+  .theme-orbit { animation: planet-hover 5s ease-in-out alternate infinite; }
+  .theme-grid { animation: grid-light 3s ease-in-out infinite alternate; }
+  /* Avoid distracting learners while answering a question or painting six
+     animated thumbnails below the fold. The full preview plays on demand. */
+  :is(.quiz-companion, .theme-card) .campus-view * { animation: none; }
+}
+@keyframes comet-pass {
+  0%, 30%, 100% { opacity: 0; }
+  0% { transform: translate(85px, -46px); }
+  12% { opacity: 1; }
+  30%, 100% { transform: translate(-70px, 39px); }
+}
+@keyframes mist-roll { from { transform: translateX(-17px); } to { transform: translateX(17px); } }
+@keyframes reef-swim { from { transform: translate(18px, -10px); } to { transform: translate(-59px, 12px); } }
+@keyframes bubble-rise {
+  from { transform: translateY(32px); opacity: 0; }
+  20%, 65% { opacity: .83; }
+  to { transform: translate(9px, -89px); opacity: 0; }
+}
+@keyframes coastal-flight { to { transform: translate(97px, -23px); } }
+@keyframes sea-light { to { opacity: .48; transform: translateX(12px); } }
+@keyframes gem-light { 50% { opacity: .35; transform: scale(.44); } }
+@keyframes planet-hover { to { transform: translateY(-12px); } }
+@keyframes grid-light { from { opacity: .55; } to { opacity: 1; } }

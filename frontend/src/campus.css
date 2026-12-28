@@ -4,14 +4,12 @@
   --lift: 0 4px 0 var(--launch-shadow);
   --outline: 1px solid var(--launch-line);
   --pad: clamp(14px, 3vw, 22px);
-  --mint: #4fe1b4;
+  --mint: var(--action);
   --yellow: #ffd465;
   --coral: #ff9f90;
   --blue: #8ad5ff;
   --navy: #092442;
   color-scheme: dark;
-}
-html:not([data-shop-theme]) .campus-pages {
   --green: var(--launch-key);
   --green-dark: var(--launch-key);
   --grad: linear-gradient(120deg, #66ebc3, var(--mint));
@@ -20,7 +18,7 @@ html:not([data-shop-theme]) .campus-pages {
   --bg-2: var(--launch-button);
   --red: #ff9a96;
 }
-html[data-mode=light]:not([data-shop-theme]) .campus-pages {
+html[data-mode=light] .campus-pages {
   color-scheme: light;
   --gold: #945000;
   --gold-dark: #824200;
@@ -278,7 +276,7 @@ html[data-mode=light]:not([data-shop-theme]) .campus-pages {
 }
 .campus-pages .stat-card:nth-child(4n+2) { background: var(--yellow); }
 .campus-pages .stat-card:nth-child(4n+3) { background: var(--mint); }
-.campus-pages .stat-card:nth-child(4n+4) { background: var(--coral); }
+.campus-pages .stat-card:nth-child(4n+4) { background: var(--tile-warm, var(--coral)); }
 .campus-pages .stat-card-icon { font-size: 22px; }
 .campus-pages .stat-card-icon svg { filter: drop-shadow(0 1px 0 #09244244); }
 .campus-pages .stat-card-value, .admin .stat-value { display: block; font: 800 clamp(19px, 5.5vw, 25px) var(--font-display); color: var(--navy); }

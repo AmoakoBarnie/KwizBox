@@ -64,6 +64,10 @@
   transform: none;
 }
 .landing .learner-menu { text-align: center; }
+.landing .learner-menu .row.with-shop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .landing .learner-menu .row .btn { font-size: 14px; padding: 12px; min-height: 44px; }
 .landing .learner-menu .link { margin-top: 8px; }
 .landing .learner-menu .hi { margin-bottom: 14px; }
@@ -82,6 +86,7 @@
 .landing .back-link { min-height: 40px; }
 @media (max-height: 760px), (max-width: 360px) {
   .home-actions { gap: 14px; padding-top: 15px; }
+  .landing .learner-menu .row.with-shop .btn { padding-inline: 4px; font-size: 13px; }
   .landing .policy-foot { padding-top: 4px; }
 }
 @media (min-width: 586px) and (max-width: 899px) {

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
+import { shopThemes } from '../rewards.js'
 import './LandingClass.css'
 import './Home.css'
 import HeroStage from '../components/HeroStage.jsx'
@@ -35,6 +36,7 @@ const SEXES = [
 
 export default function Landing() {
   const { guestLogin, login, register, user, logout, loggingOut, logoutError, isAuthed, isGuest } = useAuth()
+  const hasShop = isAuthed && shopThemes(user.progress?.rewards)?.catalog.length > 0
   const nav = useNavigate()
   const still = useStillMascots()
   const location = useLocation()
@@ -95,9 +97,12 @@ export default function Landing() {
         {!showAccountForm ? (
           <div className="card center learner-menu">
             <p className="hi">Hi, <b>{user.nickname}</b> {isGuest ? <span className="pill">Guest</span> : null}</p>
-            <div className="row">
+            <div className={hasShop ? 'row with-shop' : 'row'}>
               <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
               <button className="btn" onClick={() => nav('/profile')}>My Progress</button>
+              {hasShop && (
+                <button className="btn" onClick={() => nav('/profile#theme-shop')}><Icon name="shop" /> Theme Shop</button>
+              )}
               {isAuthed && <button className="btn" onClick={() => nav('/settings')}><Icon name="settings" /> Settings</button>}
             </div>
             <button className="link" disabled={loggingOut} onClick={() => logout().catch(() => {})}>

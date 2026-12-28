@@ -182,7 +182,7 @@ export const KNOWN_THEMES = ['classic', 'mono', 'ocean', 'sunset', 'royal', 'neo
 
 const SHOP_THEME_KEY = 'kwiz_shop_theme'
 
-function knownTheme(id) {
+export function knownTheme(id) {
   return typeof id === 'string' && KNOWN_THEMES.includes(id) ? id : 'classic'
 }
 

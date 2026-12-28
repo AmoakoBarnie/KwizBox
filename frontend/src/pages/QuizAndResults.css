@@ -49,14 +49,15 @@
 .quiz .options .option.picked { box-shadow: inset 0 0 0 2px var(--launch-key); }
 .quiz .options .option.correct, .quiz .options .option.wrong {
   color: var(--navy);
-  background: var(--mint);
+  background: #4fe1b4;
   border-color: transparent;
   box-shadow: 0 4px 0 #148968;
 }
 .quiz .options .option.wrong { background: var(--coral); box-shadow: 0 4px 0 #b75555; }
 .quiz .options .option:is(.correct, .wrong) .opt-key { color: var(--navy); background: #fffc; }
 .quiz .feedback-line { font: 750 18px/1.4 var(--font-display); }
-.quiz .feedback-line.correct { color: var(--launch-key); }
+.quiz .feedback-line.correct { color: #65efbf; }
+html[data-mode=light] .quiz .feedback-line.correct { color: #007458; }
 .quiz .feedback-line.wrong { color: var(--red); }
 .quiz .quiz-companion { border-radius: 16px; }
 .quiz .quiz-companion .campus-view::after { display: none; }

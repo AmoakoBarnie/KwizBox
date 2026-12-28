@@ -57,7 +57,7 @@ try {
       configureServer(vite) {
         vite.middlewares.use((request, response, next) => {
           const path = new URL(request.url, 'http://127.0.0.1').pathname
-          if (/^\/(auth|curriculum|health)(\/|$)/.test(path)
+          if (/^\/(auth|curriculum|health|shop)(\/|$)/.test(path)
               || /^\/quiz\/(pack|offline-pack|check|submit|leaderboard|challenge|progress|streak-calendar|league)(\/|$)/.test(path)) {
             unmocked.push(`${request.method} ${path}`)
             response.writeHead(501, { 'Content-Type': 'application/json' })
