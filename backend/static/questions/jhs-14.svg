@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Pairs of joined square tiles</title>
+<desc id="desc">Marker 1. 32 and 8 cm². Marker 2. 27 and 12 cm². Marker 3. 50 and 18 cm². Marker 4. 48 and 27 cm².</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<rect x="5" y="18.0" width="96.0" height="96.0" fill="#bcf0df" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="101.0" y="66.0" width="48.0" height="48.0" fill="#ffda86" stroke="#133950" rx="0" stroke-width="2"/>
+<text x="53.0" y="74" font-size="23" fill="#133950">32</text>
+<text x="125.0" y="98.0" font-size="23" fill="#133950">8</text>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<rect x="5" y="22.799" width="86.4" height="86.4" fill="#bcf0df" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="91.4" y="51.600" width="57.599" height="57.599" fill="#ffda86" stroke="#133950" rx="0" stroke-width="2"/>
+<text x="48.2" y="74" font-size="23" fill="#133950">27</text>
+<text x="120.2" y="88.4" font-size="23" fill="#133950">12</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<rect x="5" y="21.0" width="90.0" height="90.0" fill="#bcf0df" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="95.0" y="57.0" width="54.0" height="54.0" fill="#ffda86" stroke="#133950" rx="0" stroke-width="2"/>
+<text x="50.0" y="74" font-size="23" fill="#133950">50</text>
+<text x="122.0" y="92.0" font-size="23" fill="#133950">18</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<rect x="5" y="24.857" width="82.285" height="82.285" fill="#bcf0df" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="87.285" y="45.428" width="61.714" height="61.714" fill="#ffda86" stroke="#133950" rx="0" stroke-width="2"/>
+<text x="46.142" y="74" font-size="23" fill="#133950">48</text>
+<text x="118.142" y="84.285" font-size="23" fill="#133950">27</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

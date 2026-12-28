@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With the calculation batch this yields 3,614 unique rows, 18 subjects, nine classes and 76 pools, all with at least 12 rows. Keep these three inventories separate.
+With the JHS diagram extension this yields 3,632 unique rows, 18 subjects, nine classes and 76 pools, all with at least 12 rows. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -39,7 +39,9 @@ The question type determines how to read `answer_index`. Multiple-answer sets us
 
 Batch `2026-12-27-visual-90` uses IDs −1132651 through −1132740. For matching and diagram labels only, each of `option_a` through `option_d` stores JSON `[prompt, choice]`. The columns are independent. Only the one-based permutation in `answer_index` connects them. For example 3142 assigns choice C to prompt 1, A to 2, D to 3 and B to 4. Admin edits use those cells and key, while learners receive separate arrays. The stored attempt and replay schema stays unchanged.
 
-Batch `2026-12-27-jhs-interactive-45` uses IDs −1132901 through −1132945. All 45 items use existing online practice formats. The nine new approved paths are `/media/questions/jhs-01.svg` through `/media/questions/jhs-09.svg`. The classic pool remains at 2,826 questions.
+Batch `2026-12-27-jhs-interactive-45` uses IDs −1132901 through −1132945. All 45 items use existing online practice formats. The nine new approved paths are `/media/questions/jhs-01.svg` through `/media/questions/jhs-09.svg`. The classic pool at that release contained 2,826 questions.
+
+The proposed extension `2026-12-28-jhs-diagrams-18` adds IDs −1134001 through −1134018 and assets `jhs-10.svg` through `jhs-27.svg`. It retains all prior IDs, the 2,942 classic questions on b6540111 and the existing four-pair format. [Item evidence](../05-testing/JHS_DIAGRAMS_18.json) includes indicator pages and artwork hashes. No migration or history rewrite is required.
 
 ## Reading passages
 

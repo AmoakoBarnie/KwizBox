@@ -1347,7 +1347,8 @@
     "topic": "Communication Networks",
     "sub_topic": "Computer Networks",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=6"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=6",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=45"
     ],
     "ids": [
       -1000102,
@@ -1355,7 +1356,8 @@
       24290602,
       31756975,
       32467452,
-      36948959
+      36948959,
+      -1134014
     ]
   },
   {
@@ -1416,7 +1418,8 @@
     "sub_topic": "Components of Computers and Computer Systems",
     "sources": [
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=5",
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=32"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=32",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=33"
     ],
     "ids": [
       130,
@@ -1428,7 +1431,8 @@
       25988479,
       36256733,
       36293956,
-      -1133001
+      -1133001,
+      -1134013
     ]
   },
   {
@@ -1556,7 +1560,8 @@
     "topic": "Computational Thinking",
     "sub_topic": "Introduction to Programming",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=7"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=7",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=65"
     ],
     "ids": [
       165,
@@ -1568,7 +1573,8 @@
       15626778,
       30102112,
       36945183,
-      36948989
+      36948989,
+      -1134016
     ]
   },
   {
@@ -1665,12 +1671,14 @@
     "topic": "Productivity Software",
     "sub_topic": "Introduction to Word Processing",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=6"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=6",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=57"
     ],
     "ids": [
       -1100228,
       -1000114,
-      17619125
+      17619125,
+      -1134015
     ]
   },
   {
@@ -1760,7 +1768,8 @@
       472,
       608,
       20565939,
-      36949023
+      36949023,
+      -1134018
     ]
   },
   {
@@ -1884,11 +1893,13 @@
     "topic": "Productivity Software",
     "sub_topic": "Introduction to Presentation Software",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=7"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=7",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=75"
     ],
     "ids": [
       400,
-      16666983
+      16666983,
+      -1134017
     ]
   },
   {
@@ -6597,13 +6608,15 @@
     "topic": "Algebra",
     "sub_topic": "Algebraic Expressions",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=5"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=5",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=65"
     ],
     "ids": [
       -1000096,
       104,
       304,
-      36948938
+      36948938,
+      -1134002
     ]
   },
   {
@@ -6761,7 +6774,8 @@
       1815,
       1818,
       1819,
-      -1132904
+      -1132904,
+      -1134001
     ]
   },
   {
@@ -6962,7 +6976,8 @@
     "sub_topic": "Data",
     "sources": [
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=187",
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=6"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=6",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=188"
     ],
     "ids": [
       -1000014,
@@ -6985,7 +7000,8 @@
       1941,
       1944,
       36945186,
-      36948972
+      36948972,
+      -1134004
     ]
   },
   {
@@ -7023,11 +7039,13 @@
     "topic": "Number",
     "sub_topic": "Number and Numeration Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=6"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=6",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=123"
     ],
     "ids": [
       463,
-      563
+      563,
+      -1134003
     ]
   },
   {
@@ -7097,7 +7115,8 @@
     "sub_topic": "Measurement",
     "sources": [
       "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=7",
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=238"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=238",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=236"
     ],
     "ids": [
       171,
@@ -7106,7 +7125,8 @@
       381,
       512,
       36948999,
-      -1132933
+      -1132933,
+      -1134006
     ]
   },
   {
@@ -7217,7 +7237,8 @@
       380,
       548,
       651,
-      -1132934
+      -1132934,
+      -1134005
     ]
   },
   {
@@ -9410,7 +9431,8 @@
     "topic": "Forces and Energy",
     "sub_topic": "Energy",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=6"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=6",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=66"
     ],
     "ids": [
       -1000099,
@@ -9427,7 +9449,8 @@
       36948758,
       36948762,
       36948765,
-      36948779
+      36948779,
+      -1134007
     ]
   },
   {
@@ -9518,14 +9541,16 @@
     "topic": "Systems",
     "sub_topic": "Farming Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=6"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=6",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=61"
     ],
     "ids": [
       116,
       3781925,
       36948731,
       36948732,
-      36948734
+      36948734,
+      -1134008
     ]
   },
   {
@@ -9591,12 +9616,14 @@
     "topic": "Cycles",
     "sub_topic": "Crop Production",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=7"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=7",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=98"
     ],
     "ids": [
       157,
       2497426,
-      3195999
+      3195999,
+      -1134009
     ]
   },
   {
@@ -9806,10 +9833,12 @@
     "topic": "Systems",
     "sub_topic": "Human Body Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=7"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=7",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=101"
     ],
     "ids": [
-      -1100176
+      -1100176,
+      -1134010
     ]
   },
   {
@@ -9874,10 +9903,12 @@
     "topic": "Diversity of Matter",
     "sub_topic": "Materials",
     "sources": [
-      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=8"
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=8",
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=124"
     ],
     "ids": [
-      36945218
+      36945218,
+      -1134011
     ]
   },
   {
@@ -10032,7 +10063,8 @@
       13301755,
       36637150,
       36949009,
-      -1132939
+      -1132939,
+      -1134012
     ]
   },
   {

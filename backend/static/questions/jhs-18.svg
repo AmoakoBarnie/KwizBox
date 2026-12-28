@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Okra in two seedbeds</title>
+<desc id="desc">Marker 1. R 24 cm, 2 flowers. F 30 cm, 1 flower. Marker 2. R 32 cm, 3 flowers. F 20 cm, 2 flowers. Marker 3. R 18 cm, 1 flower. F 28 cm, 3 flowers. Marker 4. R 28 cm, 2 flowers. F 24 cm, 3 flowers.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<path d="M4 92 L150 92" fill="none" stroke="#133950" stroke-width="3"/>
+<rect x="17" y="44" width="44" height="48" fill="#bcf0df" stroke="#133950" rx="1" stroke-width="2"/>
+<text x="39" y="38" font-size="21" fill="#133950">24</text>
+<text x="39" y="85" font-size="21" fill="#133950">R</text>
+<circle cx="28" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="28" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="23" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="33" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="28" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<circle cx="50" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="50" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="45" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="55" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="50" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<rect x="93" y="32" width="44" height="60" fill="#ffda86" stroke="#133950" rx="1" stroke-width="2"/>
+<text x="115" y="26" font-size="21" fill="#133950">30</text>
+<text x="115" y="85" font-size="21" fill="#133950">F</text>
+<circle cx="115" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="115" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="110" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="120" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="115" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<path d="M4 92 L150 92" fill="none" stroke="#133950" stroke-width="3"/>
+<rect x="17" y="28" width="44" height="64" fill="#bcf0df" stroke="#133950" rx="1" stroke-width="2"/>
+<text x="39" y="22" font-size="21" fill="#133950">32</text>
+<text x="39" y="85" font-size="21" fill="#133950">R</text>
+<circle cx="17" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="17" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="12" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="22" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="17" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<circle cx="39" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="39" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="34" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="44" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="39" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<circle cx="61" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="61" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="56" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="66" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="61" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<rect x="93" y="52" width="44" height="40" fill="#ffda86" stroke="#133950" rx="1" stroke-width="2"/>
+<text x="115" y="46" font-size="21" fill="#133950">20</text>
+<text x="115" y="85" font-size="21" fill="#133950">F</text>
+<circle cx="104" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="104" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="99" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="109" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="104" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<circle cx="126" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="126" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="121" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="131" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="126" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<path d="M4 92 L150 92" fill="none" stroke="#133950" stroke-width="3"/>
+<rect x="17" y="56" width="44" height="36" fill="#bcf0df" stroke="#133950" rx="1" stroke-width="2"/>
+<text x="39" y="50" font-size="21" fill="#133950">18</text>
+<text x="39" y="85" font-size="21" fill="#133950">R</text>
+<circle cx="39" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="39" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="34" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="44" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="39" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<rect x="93" y="36" width="44" height="56" fill="#ffda86" stroke="#133950" rx="1" stroke-width="2"/>
+<text x="115" y="30" font-size="21" fill="#133950">28</text>
+<text x="115" y="85" font-size="21" fill="#133950">F</text>
+<circle cx="93" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="93" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="88" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="98" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="93" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<circle cx="115" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="115" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="110" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="120" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="115" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<circle cx="137" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="137" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="132" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="142" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="137" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<path d="M4 92 L150 92" fill="none" stroke="#133950" stroke-width="3"/>
+<rect x="17" y="36" width="44" height="56" fill="#bcf0df" stroke="#133950" rx="1" stroke-width="2"/>
+<text x="39" y="30" font-size="21" fill="#133950">28</text>
+<text x="39" y="85" font-size="21" fill="#133950">R</text>
+<circle cx="28" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="28" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="23" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="33" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="28" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<circle cx="50" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="50" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="45" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="55" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="50" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<rect x="93" y="44" width="44" height="48" fill="#ffda86" stroke="#133950" rx="1" stroke-width="2"/>
+<text x="115" y="38" font-size="21" fill="#133950">24</text>
+<text x="115" y="85" font-size="21" fill="#133950">F</text>
+<circle cx="93" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="93" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="88" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="98" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="93" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<circle cx="115" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="115" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="110" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="120" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="115" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+<circle cx="137" cy="110" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="137" cy="120" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="132" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="142" cy="115" r="4" fill="#08685f" stroke="#08685f" stroke-width="1"/>
+<circle cx="137" cy="115" r="3" fill="#ffda86" stroke="#133950" stroke-width="1"/>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

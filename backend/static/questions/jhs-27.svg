@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">An expert system for the recycling team</title>
+<desc id="desc">Marker 1. Paper 3, cans 1. Marker 2. Paper 2, cans 2. Marker 3. Paper 4, cans 3. Marker 4. Paper 1, cans 1.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<text x="39" y="27" font-size="21" fill="#133950">Paper</text>
+<rect x="12" y="101" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 109 L49 109" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="12" y="79" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 87 L49 87" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="12" y="57" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 65 L49 65" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="12" y="35" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<text x="115" y="27" font-size="21" fill="#133950">Cans</text>
+<rect x="88" y="101" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M105 109 L125 109" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="88" y="79" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<rect x="88" y="57" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<rect x="88" y="35" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<text x="39" y="27" font-size="21" fill="#133950">Paper</text>
+<rect x="12" y="101" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 109 L49 109" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="12" y="79" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 87 L49 87" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="12" y="57" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<rect x="12" y="35" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<text x="115" y="27" font-size="21" fill="#133950">Cans</text>
+<rect x="88" y="101" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M105 109 L125 109" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="88" y="79" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M105 87 L125 87" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="88" y="57" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<rect x="88" y="35" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<text x="39" y="27" font-size="21" fill="#133950">Paper</text>
+<rect x="12" y="101" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 109 L49 109" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="12" y="79" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 87 L49 87" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="12" y="57" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 65 L49 65" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="12" y="35" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 43 L49 43" fill="none" stroke="#ffffff" stroke-width="3"/>
+<text x="115" y="27" font-size="21" fill="#133950">Cans</text>
+<rect x="88" y="101" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M105 109 L125 109" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="88" y="79" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M105 87 L125 87" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="88" y="57" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M105 65 L125 65" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="88" y="35" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<text x="39" y="27" font-size="21" fill="#133950">Paper</text>
+<rect x="12" y="101" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M29 109 L49 109" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="12" y="79" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<rect x="12" y="57" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<rect x="12" y="35" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<text x="115" y="27" font-size="21" fill="#133950">Cans</text>
+<rect x="88" y="101" width="54" height="17" fill="#08685f" stroke="#133950" rx="2" stroke-width="2"/>
+<path d="M105 109 L125 109" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="88" y="79" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<rect x="88" y="57" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+<rect x="88" y="35" width="54" height="17" fill="#ffffff" stroke="#133950" rx="2" stroke-width="2"/>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

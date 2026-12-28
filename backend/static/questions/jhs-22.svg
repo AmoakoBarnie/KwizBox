@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Finding a file in nested folders</title>
+<desc id="desc">Marker 1. Art inside Club. Marker 2. Team inside Art. Marker 3. Club inside Art. Marker 4. Art inside Team.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<path d="M19 26 V65 H42 M47 72 V109 H68" fill="none" stroke="#08685f" stroke-width="3"/>
+<path d="M5 7 h13 l5 5 h12 v19 h-30 z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M6 16 L34 16" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="76" y="29" font-size="22" fill="#133950">Club</text>
+<path d="M33 50 h13 l5 5 h12 v19 h-30 z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M34 59 L62 59" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="104" y="72" font-size="22" fill="#133950">Art</text>
+<path d="M62 93 H79 L86 100 V123 H62 Z" fill="#ffffff" stroke="#133950" stroke-width="2"/>
+<path d="M79 93 V100 H86 M68 107 H80 M68 113 H80" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="118" y="116" font-size="23" fill="#133950">List</text>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<path d="M19 26 V65 H42 M47 72 V109 H68" fill="none" stroke="#08685f" stroke-width="3"/>
+<path d="M5 7 h13 l5 5 h12 v19 h-30 z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M6 16 L34 16" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="76" y="29" font-size="22" fill="#133950">Art</text>
+<path d="M33 50 h13 l5 5 h12 v19 h-30 z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M34 59 L62 59" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="104" y="72" font-size="22" fill="#133950">Team</text>
+<path d="M62 93 H79 L86 100 V123 H62 Z" fill="#ffffff" stroke="#133950" stroke-width="2"/>
+<path d="M79 93 V100 H86 M68 107 H80 M68 113 H80" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="118" y="116" font-size="23" fill="#133950">List</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<path d="M19 26 V65 H42 M47 72 V109 H68" fill="none" stroke="#08685f" stroke-width="3"/>
+<path d="M5 7 h13 l5 5 h12 v19 h-30 z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M6 16 L34 16" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="76" y="29" font-size="22" fill="#133950">Art</text>
+<path d="M33 50 h13 l5 5 h12 v19 h-30 z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M34 59 L62 59" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="104" y="72" font-size="22" fill="#133950">Club</text>
+<path d="M62 93 H79 L86 100 V123 H62 Z" fill="#ffffff" stroke="#133950" stroke-width="2"/>
+<path d="M79 93 V100 H86 M68 107 H80 M68 113 H80" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="118" y="116" font-size="23" fill="#133950">List</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<path d="M19 26 V65 H42 M47 72 V109 H68" fill="none" stroke="#08685f" stroke-width="3"/>
+<path d="M5 7 h13 l5 5 h12 v19 h-30 z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M6 16 L34 16" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="76" y="29" font-size="22" fill="#133950">Team</text>
+<path d="M33 50 h13 l5 5 h12 v19 h-30 z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M34 59 L62 59" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="104" y="72" font-size="22" fill="#133950">Art</text>
+<path d="M62 93 H79 L86 100 V123 H62 Z" fill="#ffffff" stroke="#133950" stroke-width="2"/>
+<path d="M79 93 V100 H86 M68 107 H80 M68 113 H80" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="118" y="116" font-size="23" fill="#133950">List</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

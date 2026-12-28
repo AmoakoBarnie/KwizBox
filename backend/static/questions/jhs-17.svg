@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Four farm plans</title>
+<desc id="desc">Marker 1. Plot A: maize then beans. Marker 2. Maize and goats together. Marker 3. Maize: plot A then plot B. Marker 4. Maize and beans together.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<rect x="4" y="4" width="146" height="37" fill="#bcf0df" stroke="#133950" rx="7" stroke-width="2"/>
+<text x="77" y="30" font-size="22" fill="#133950">A · Maize</text>
+<path d="M77 48 V82 M65 70 L77 82 L89 70" fill="none" stroke="#08685f" stroke-width="5"/>
+<rect x="4" y="91" width="146" height="37" fill="#ffda86" stroke="#133950" rx="7" stroke-width="2"/>
+<text x="77" y="117" font-size="22" fill="#133950">A · Beans</text>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<rect x="4" y="4" width="146" height="37" fill="#bcf0df" stroke="#133950" rx="7" stroke-width="2"/>
+<text x="77" y="30" font-size="22" fill="#133950">Maize</text>
+<path d="M77 50 V82 M61 66 H93" fill="none" stroke="#08685f" stroke-width="5"/>
+<rect x="4" y="91" width="146" height="37" fill="#ffda86" stroke="#133950" rx="7" stroke-width="2"/>
+<text x="77" y="117" font-size="22" fill="#133950">Goats</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<rect x="4" y="4" width="146" height="37" fill="#bcf0df" stroke="#133950" rx="7" stroke-width="2"/>
+<text x="77" y="30" font-size="22" fill="#133950">A · Maize</text>
+<path d="M77 48 V82 M65 70 L77 82 L89 70" fill="none" stroke="#08685f" stroke-width="5"/>
+<rect x="4" y="91" width="146" height="37" fill="#ffda86" stroke="#133950" rx="7" stroke-width="2"/>
+<text x="77" y="117" font-size="22" fill="#133950">B · Maize</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<rect x="4" y="4" width="146" height="37" fill="#bcf0df" stroke="#133950" rx="7" stroke-width="2"/>
+<text x="77" y="30" font-size="22" fill="#133950">Maize</text>
+<path d="M77 50 V82 M61 66 H93" fill="none" stroke="#08685f" stroke-width="5"/>
+<rect x="4" y="91" width="146" height="37" fill="#ffda86" stroke="#133950" rx="7" stroke-width="2"/>
+<text x="77" y="117" font-size="22" fill="#133950">Beans</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

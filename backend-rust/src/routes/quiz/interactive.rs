@@ -62,7 +62,7 @@ pub(crate) fn valid_pair_image(kind: &str, image: Option<&str>) -> bool {
         "matching" => image.is_none_or(str::is_empty),
         "diagram_label" => image.is_some_and(|path| {
             (1..=18).any(|n| path == format!("/media/questions/u3-{n:02}.svg"))
-                || (1..=9).any(|n| path == format!("/media/questions/jhs-{n:02}.svg"))
+                || (1..=27).any(|n| path == format!("/media/questions/jhs-{n:02}.svg"))
         }),
         _ => false,
     }
@@ -187,7 +187,7 @@ mod tests {
         }
         for path in [
             "/media/questions/jhs-00.svg",
-            "/media/questions/jhs-10.svg",
+            "/media/questions/jhs-28.svg",
             "/media/questions/jhs-1.svg",
             "/media/questions/jhs-09.svg?v=1",
             "/media/questions/u3-00.svg",
@@ -248,7 +248,7 @@ mod tests {
                 ("multi_select", 60),
                 ("ordering", 56),
                 ("matching", 71),
-                ("diagram_label", 39)
+                ("diagram_label", 57)
             ])
         );
     }
