@@ -34,7 +34,11 @@ A new SQLite file starts with an empty schema. The demo uses only reviewed quest
 
 ## Reviewed questions
 
-The [catalogue](backend-rust/src/reviewed_questions.json) contains **3,752 unique questions** across **18 subjects**, **9 class levels** and **76 class–subject combinations**. Each combination has at least 12 rows before runtime filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
+The [catalogue](backend-rust/src/reviewed_questions.json) contains **3,962 unique questions** across **18 subjects**, **9 class levels** and **76 class–subject combinations**. Each combination has at least 12 rows before runtime filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
+
+The [primary practice batch](docs/05-testing/PRIMARY_72.md) adds 12 questions each to BS4 and BS5 French, BS4 History, and BS4–BS6 Physical Education. Each of these groups now has 24 questions in the catalogue.
+
+The [SHS 1 practice batch](docs/05-testing/SHS1_138.md) brings Computing to 72 questions and Elective Mathematics to 96. Each of the 14 subtopics has 12 questions across three difficulty levels.
 
 The [Free Play pilot](docs/APP_DOCUMENTATION.md#fill-in-the-blanks-and-picture-identification) adds 60 reviewed questions across BS4–BS6. [Local setup](docs/06-deployment/ENVIRONMENT_SETUP.md#try-the-60-question-batch) and [review evidence](docs/05-testing/UPGRADE_1_REVIEW.json) are available.
 
