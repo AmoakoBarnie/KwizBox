@@ -150,6 +150,83 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('campus adapts to desktop, motion preferences and independent greetings', async () => {
+    const f = await fixture()
+    try {
+      const { page } = f
+      await page.setViewportSize({ width: 1280, height: 800 })
+      await page.goto(base)
+      await expect(page.getByRole('heading', { name: 'KwizBox' })).toBeVisible()
+      await expect(page.locator('.hero-stage canvas')).toHaveCount(2, { timeout: 15000 })
+      const scene = await page.locator('.hero-stage').boundingBox()
+      const menu = await page.locator('.mode-grid').boundingBox()
+      assert.ok(scene.x + scene.width <= menu.x)
+      await expect(page.locator('.campus-cloud').first()).toHaveCSS('animation-name', 'none')
+      await expect(page.locator('.mascot-greet')).toHaveCount(0)
+
+      await page.setViewportSize({ width: 375, height: 812 })
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await expect(page.locator('.campus-cloud').first()).toHaveCSS('animation-name', 'cloud-drift')
+      await expect(page.locator('.mascot-greet')).toHaveCount(2)
+      await expect(page.locator('.mascot-3d[data-anim^="walk"] canvas')).toHaveCount(2)
+      // Tap the moving silhouettes at their current positions, not the
+      // transparent canvas margins. The other walker must stay interactive.
+      await expect.poll(() => page.evaluate(() => {
+        const buttons = [...document.querySelectorAll('.mascot-greet')]
+        return buttons.every(button => {
+          const { x, y, width, height } = button.getBoundingClientRect()
+          return document.elementFromPoint(x + width / 2, y + height / 2) === button
+        })
+      })).toBe(true)
+      for (const student of ['boy', 'girl']) {
+        const button = page.getByRole('button', { name: 'Wave to the ' + student })
+        await button.press('Enter')
+        await expect(button.locator('.wave-spark')).toHaveCount(1)
+      }
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await expect(page.locator('.wave-spark, .mascot-greet')).toHaveCount(0)
+      await expect(page.locator('.mascot-3d[data-anim^="idle"] canvas')).toHaveCount(2)
+      await expect(page.locator('.mode-tile').first()).toHaveCSS('animation-name', 'none')
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('offline mode and keyboard selection work on a narrow phone', async () => {
+    const f = await fixture()
+    try {
+      const { page, context } = f
+      await page.setViewportSize({ width: 320, height: 700 })
+      await page.goto(base)
+      await expect(page.locator('.mode-tile')).toHaveCount(4)
+      await context.setOffline(true)
+      await expect(page.locator('.mode-tile:disabled')).toHaveCount(3)
+      await expect(page.getByRole('button', { name: 'Offline Practice' })).toBeEnabled()
+      await context.setOffline(false)
+      await page.getByRole('button', { name: 'Free Play' }).click()
+      const grade = page.getByRole('button', { name: /Your class/ })
+      await grade.press('Enter')
+      await expect(grade).toHaveAttribute('aria-expanded', 'true')
+      await expect(page.locator('.class-grid button')).toHaveCount(9)
+      const cells = await page.locator('.class-grid button').evaluateAll(buttons =>
+        buttons.map(b => b.getBoundingClientRect().toJSON()))
+      assert.equal(new Set(cells.map(r => r.y)).size, 3)
+      assert.ok(cells.every(r => r.height >= 44 && r.width >= 44 && r.right <= 320))
+      await page.getByRole('button', { name: 'BS4', exact: true }).press('Enter')
+      await expect(grade).toBeFocused()
+      await expect(grade).toHaveAttribute('aria-expanded', 'false')
+      const subject = page.getByRole('button', { name: /^Subject/ })
+      await subject.press('Enter')
+      await page.getByRole('button', { name: 'Science', exact: true }).press('Escape')
+      await expect(subject).toBeFocused()
+      await expect(subject).toHaveAttribute('aria-expanded', 'false')
+      await subject.press('Enter')
+      await page.getByRole('button', { name: 'Mathematics', exact: true }).press('Enter')
+      await expect(page.locator('.start-btn')).toBeEnabled()
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('3D models render without WebGL and survive reload', async () => {
     const f = await fixture()
     try {
@@ -351,7 +428,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/12 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/14 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

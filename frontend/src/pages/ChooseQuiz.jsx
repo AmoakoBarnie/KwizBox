@@ -1,7 +1,7 @@
 import { calculationParams, supportsCalculations } from '../calculations.js'
 import { Icon } from '../components/Icon.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
@@ -9,7 +9,9 @@ import { api } from '../api.js'
 import { SUBJECTS } from '../subjects.js'
 import { readingParams, supportsReading } from '../reading.js'
 import { resolveCurriculumSelection } from '../quizRules.js'
-import Mascot from '../components/Mascot.jsx'
+import PlayBanner from '../components/PlayBanner.jsx'
+import { useStillMascots } from '../components/Mascot.jsx'
+import './ChooseQuiz.css'
 import {
   OFFLINE_PACK_SIZES,
   cacheOfflineMedia,
@@ -29,8 +31,57 @@ import { getOfflineShellStatus, offlineShellMessages, refreshOfflineShellStatus,
 import '../offlinePractice.css'
 
 
+// Keep the panel mounted across background updates so a choice stays
+// under a learner’s finger while curriculum data arrives.
+function ChoiceRow({ label, icon, selected, options, display, placeholder, expanded, toggle, choose, disabled, grid }) {
+  const trigger = useRef(null)
+  const still = useStillMascots()
+  function close() {
+    if (!expanded) return
+    toggle()
+    trigger.current.focus({ preventScroll: true })
+  }
+  return (
+    <div className="section-row" onKeyDown={event => {
+      if (event.key === 'Escape' && expanded) close()
+    }}>
+      <button ref={trigger} className="section-row-btn" aria-expanded={expanded} onClick={toggle} disabled={disabled}>
+        <span className="section-row-label"><Icon name={icon} />{label}</span>
+        <span className="section-row-value">
+          <span className={selected ? '' : 'placeholder'}>{selected ? display(selected) : placeholder}</span>
+          <span aria-hidden="true" className="section-arrow" />
+        </span>
+      </button>
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            initial={still ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: still ? 0 : .18, ease: 'easeOut' }}
+            style={{ overflow: 'hidden' }}
+          >
+            <div className="inline-panel">
+              <div className={grid ? 'inline-panel-body class-grid' : 'inline-panel-body inline-panel-body-scroll'}>
+                {options.map(option => (
+                  <button key={option} className={selected === option ? 'inline-chip selected' : 'inline-chip'}
+                    aria-pressed={selected === option} onClick={() => { choose(option); close() }}>
+                    {display(option)}
+                    {selected === option && <span className="popup-check" aria-hidden="true">✓</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 export default function ChooseQuiz() {
   const { user } = useAuth()
+  const still = useStillMascots()
   const nav = useNavigate()
   const [params] = useSearchParams()
   const [cls, setCls] = useState(params.get('class_level') || user?.class_level || '')
@@ -118,6 +169,14 @@ export default function ChooseQuiz() {
   function toggle(s) {
     if (s === 'topic' && (!cls || !subject)) return
     setOpen(open === s ? null : s)
+  }
+
+  function resetFilters() {
+    setCurriculum(null)
+    setCurriculumError('')
+    setTopic('')
+    setSubTopic('')
+    setActivity(false)
   }
 
   function start() {
@@ -293,157 +352,11 @@ export default function ChooseQuiz() {
     }
   }
 
-  /* ===== Inline expandable panel for each section ===== */
-  function ClassPanel() {
-    return (
-      <motion.div
-        initial={{ opacity: 0, height: 0 }}
-        animate={{ opacity: 1, height: 'auto' }}
-        exit={{ opacity: 0, height: 0 }}
-        transition={{ duration: 0.2, ease: 'easeOut', type: 'spring', stiffness: 220, damping: 14 }}
-        style={{ overflow: 'hidden' }}
-      >
-        <div className="inline-panel">
-          <div className="inline-panel-head">
-            <span style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>Class {classLabel(cls)}</span>
-          </div>
-          <div className="inline-panel-body">
-            {CLASSES.map(c => (
-              <button
-                key={c}
-                className={`inline-chip${cls === c ? ' selected' : ''}`}
-                onClick={() => { if (c !== cls) { setCurriculum(null); setCurriculumError(''); setTopic(''); setSubTopic(''); setActivity(false); setCls(c) } setOpen(null) }}
-                style={{ width: '100%', textAlign: 'left' }}
-              >
-                {classLabel(c)}
-                {cls === c && <span className="popup-check">✓</span>}
-              </button>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-    )
-  }
-
-  function SubjectPanel() {
-    return (
-      <motion.div
-        initial={{ opacity: 0, height: 0 }}
-        animate={{ opacity: 1, height: 'auto' }}
-        exit={{ opacity: 0, height: 0 }}
-        transition={{ duration: 0.2, ease: 'easeOut', type: 'spring', stiffness: 220, damping: 14 }}
-        style={{ overflow: 'hidden' }}
-      >
-        <div className="inline-panel">
-          <div className="inline-panel-head">
-            <span style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>{subject}</span>
-          </div>
-          <div className="inline-panel-body inline-panel-body-scroll">
-            {SUBJECTS.map(s => (
-              <button
-                key={s}
-                className={`inline-chip${subject === s ? ' selected' : ''}`}
-                onClick={() => { if (s !== subject) { setCurriculum(null); setCurriculumError(''); setTopic(''); setSubTopic(''); setActivity(false); setSubject(s) } setOpen(null) }}
-                style={{ width: '100%', textAlign: 'left' }}
-              >
-                {s}
-                {subject === s && <span className="popup-check">✓</span>}
-              </button>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-    )
-  }
-
-  function TopicPanel() {
-    return (
-      <motion.div
-        initial={{ opacity: 0, height: 0 }}
-        animate={{ opacity: 1, height: 'auto' }}
-        exit={{ opacity: 0, height: 0 }}
-        transition={{ duration: 0.2, ease: 'easeOut', type: 'spring', stiffness: 220, damping: 14 }}
-        style={{ overflow: 'hidden' }}
-      >
-        <div className="inline-panel">
-          <div className="inline-panel-body">
-            <button
-              className={`inline-chip${topic === '' ? ' selected' : ''}`}
-              onClick={() => { setTopic(''); setSubTopic(''); setOpen(null) }}
-              style={{ width: '100%', textAlign: 'left' }}
-            >
-              All topics
-              {topic === '' && <span className="popup-check">✓</span>}
-            </button>
-            {topics.map(t => (
-              <button
-                key={t}
-                className={`inline-chip${topic === t ? ' selected' : ''}`}
-                onClick={() => { if (t !== topic) { setTopic(t); setSubTopic('') } setOpen(null) }}
-                style={{ width: '100%', textAlign: 'left' }}
-              >
-                {t}
-                {topic === t && <span className="popup-check">✓</span>}
-              </button>
-            ))}
-            {online && loadingTopics && <div className="hint" style={{ textAlign: 'center', padding: '8px' }}>Loading…</div>}
-          </div>
-        </div>
-      </motion.div>
-    )
-  }
-
-  function SubTopicPanel() {
-    return (
-      <motion.div
-        initial={{ opacity: 0, height: 0 }}
-        animate={{ opacity: 1, height: 'auto' }}
-        exit={{ opacity: 0, height: 0 }}
-        transition={{ duration: 0.2, ease: 'easeOut', type: 'spring', stiffness: 220, damping: 14 }}
-        style={{ overflow: 'hidden' }}
-      >
-        <div className="inline-panel">
-          <div className="inline-panel-body">
-            <button
-              className={`inline-chip${subTopic === '' ? ' selected' : ''}`}
-              onClick={() => { setSubTopic(''); setOpen(null) }}
-              style={{ width: '100%', textAlign: 'left' }}
-            >
-              All sub-topics
-              {subTopic === '' && <span className="popup-check">✓</span>}
-            </button>
-            {subTopics.map(st => (
-              <button
-                key={st}
-                className={`inline-chip${subTopic === st ? ' selected' : ''}`}
-                onClick={() => { setSubTopic(st); setOpen(null) }}
-                style={{ width: '100%', textAlign: 'left' }}
-              >
-                {st}
-                {subTopic === st && <span className="popup-check">✓</span>}
-              </button>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-    )
-  }
-
   return (
-    <div className="screen play">
+    <div className="screen play quiz-setup">
       <button className="back" onClick={() => nav('/play', { state: { quizSelection: { classLevel: cls, subject } } })}>‹ Play modes</button>
 
-      <motion.h2 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} style={{ textAlign: 'center', margin: 0 }}>
-        {mode}
-      </motion.h2>
-
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} style={{ display: 'flex', justifyContent: 'center', marginBottom: 4 }}>
-        {['S1', 'S2', 'S3'].includes(cls)
-          ? <Mascot type="shs" state="thinking" size={80} gender={user?.avatar?.gender} avatar={user?.avatar} classLevel={cls} />
-          : <Mascot type="youth" state="thinking" size={80} gender={user?.avatar?.gender} avatar={user?.avatar} classLevel={cls || 'B4'} />
-        }
-      </motion.div>
-
+      <PlayBanner mode={mode} classLevel={cls} avatar={user?.avatar} />
       {daily && <p className="hint">Play up to 12 questions from today’s selection.</p>}
       {offline && (
         <section className="card offline-library" aria-label="Offline library">
@@ -498,41 +411,15 @@ export default function ChooseQuiz() {
 
       {(!offline || online) && <>
         {/* Selection rows — click to expand inline */}
-        <div className="card" style={{ padding: '14px 14px' }}>
+        <div className="card quiz-options">
 
-          {/* Your class */}
-          <div className="section-row">
-            <button className="section-row-btn" onClick={() => toggle('class')}>
-              <div className="section-row-label">
-                <span className="label-dot" />
-                <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Your class</span>
-              </div>
-              <div className="section-row-value">
-                <span className={cls ? '' : 'placeholder'}>{classLabel(cls) || '— pick —'}</span>
-                <span className="section-arrow">{open === 'class' ? '▴' : '▾'}</span>
-              </div>
-            </button>
-            <AnimatePresence>
-              {open === 'class' && <ClassPanel />}
-            </AnimatePresence>
-          </div>
+          <ChoiceRow label="Your class" icon="cap" grid selected={cls} options={CLASSES}
+            display={classLabel} placeholder="Choose" expanded={open === 'class'} toggle={() => toggle('class')}
+            choose={value => { if (cls !== value) { resetFilters(); setCls(value) } }} />
 
-          {/* Subject */}
-          <div className="section-row">
-            <button className="section-row-btn" onClick={() => toggle('subject')}>
-              <div className="section-row-label">
-                <span className="label-dot" />
-                <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Subject</span>
-              </div>
-              <div className="section-row-value">
-                <span className={subject ? '' : 'placeholder'}>{subject || '— pick —'}</span>
-                <span className="section-arrow">{open === 'subject' ? '▴' : '▾'}</span>
-              </div>
-            </button>
-            <AnimatePresence>
-              {open === 'subject' && <SubjectPanel />}
-            </AnimatePresence>
-          </div>
+          <ChoiceRow label="Subject" icon="books" selected={subject} options={SUBJECTS}
+            display={value => value} placeholder="Choose" expanded={open === 'subject'} toggle={() => toggle('subject')}
+            choose={value => { if (subject !== value) { resetFilters(); setSubject(value) } }} />
 
           {(canRead || canCalculate) && (
             <div className="section-row reading-option">
@@ -555,40 +442,17 @@ export default function ChooseQuiz() {
             </div>
           )}
 
-          {/* Topic */}
-          {!special && <div className="section-row">
-            <button className="section-row-btn" onClick={() => toggle('topic')} disabled={!loaded || empty} style={{ opacity: loaded && !empty ? 1 : 0.5 }}>
-              <div className="section-row-label">
-                <span className="label-dot" />
-                <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Topic</span>
-              </div>
-              <div className="section-row-value">
-                <span className={topic ? '' : 'placeholder'}>{topic || (!ready ? '— pick class & subject —' : 'All topics')}</span>
-                <span className="section-arrow">{open === 'topic' ? '▴' : '▾'}</span>
-              </div>
-            </button>
-            <AnimatePresence>
-              {open === 'topic' && <TopicPanel />}
-            </AnimatePresence>
-          </div>}
+          {!special && (
+            <ChoiceRow label="Topic" icon="target" selected={topic} options={['', ...topics]}
+              display={value => value || 'All topics'} placeholder={ready ? 'All topics' : 'Choose class & subject'}
+              disabled={!loaded || empty} expanded={open === 'topic'} toggle={() => toggle('topic')}
+              choose={value => { if (value !== topic || !value) { setTopic(value); setSubTopic('') } }} />
+          )}
 
-          {/* Sub-topic */}
           {!special && loaded && topic && (
-            <div className="section-row">
-              <button className="section-row-btn" onClick={() => toggle('subtopic')}>
-                <div className="section-row-label">
-                  <span className="label-dot" />
-                  <span style={{ fontWeight: 600, fontSize: 13, color: 'var(--muted)' }}>Sub-topic</span>
-                </div>
-                <div className="section-row-value">
-                  <span className={subTopic ? '' : 'placeholder'}>{subTopic || 'All sub-topics'}</span>
-                  <span className="section-arrow">{open === 'subtopic' ? '▴' : '▾'}</span>
-                </div>
-              </button>
-              <AnimatePresence>
-                {open === 'subtopic' && <SubTopicPanel />}
-              </AnimatePresence>
-            </div>
+            <ChoiceRow label="Sub-topic" icon="notes" selected={subTopic} options={['', ...subTopics]}
+              display={value => value || 'All sub-topics'} placeholder="All sub-topics"
+              expanded={open === 'subtopic'} toggle={() => toggle('subtopic')} choose={setSubTopic} />
           )}
 
           {/* Free Play only: the goal changes presentation, never the pack or grading. */}
@@ -673,11 +537,7 @@ export default function ChooseQuiz() {
           className="btn primary big start-btn"
           onClick={start}
           disabled={!ready || !online}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
+          whileTap={still ? undefined : { scale: 0.98 }}
         >
           Start quiz <Icon name="play" />
         </motion.button>

@@ -11,7 +11,14 @@ const SPARKLES = Array.from({ length: 14 }).map((_, i) => ({
   dur: 3 + Math.random() * 3,
 }))
 
-export default function AnimatedBg() {
+export default function AnimatedBg({ still }) {
+  if (still) {
+    return (
+      <div className="bg-wrap" aria-hidden="true">
+        <div className="orb o1" /><div className="orb o2" /><div className="orb o3" />
+      </div>
+    )
+  }
   return (
     <div className="bg-wrap" aria-hidden="true">
       <motion.div
