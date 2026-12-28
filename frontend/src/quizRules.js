@@ -1,3 +1,4 @@
+import { isListening, listeningParams, supportsListening, validAudio } from './listening.js'
 import { calculationParams, isCalculation, supportsCalculations, validCalculation } from './calculations.js'
 import { isReading, readingParams, supportsReading, validPassage } from './reading.js'
 import { isInteractive, isPair, validPairColumns, validSelection } from './interactiveAnswers.js'
@@ -53,8 +54,9 @@ export const PERFECT_RUN_TARGET = 12
 export function perfectRunParams(cfg) {
   const reading = cfg.reading_passages && supportsReading(cfg)
   const calculations = cfg.calculations && supportsCalculations(cfg)
-  const params = reading ? readingParams(cfg) : calculations ? calculationParams(cfg) : new URLSearchParams()
-  if (!reading && !calculations) {
+  const listening = cfg.listening && supportsListening(cfg)
+  const params = listening ? listeningParams(cfg) : reading ? readingParams(cfg) : calculations ? calculationParams(cfg) : new URLSearchParams()
+  if (!reading && !calculations && !listening) {
     for (const field of ['class_level', 'subject', 'topic', 'sub_topic']) {
       if (cfg[field]) params.set(field, cfg[field])
     }
@@ -64,6 +66,7 @@ export function perfectRunParams(cfg) {
 }
 
 function revisionFormat(entry) {
+  if (isListening(entry)) return { question_type: entry.question_type, audio: entry.audio }
   if (isCalculation(entry)) return {
     question_type: 'calculation', calculation: entry.calculation,
   }
@@ -87,6 +90,7 @@ function hasUsableRevisionContent(item) {
     && item.question.trim()
     && Array.isArray(item.options)
     && item.options.length > 0
+    && (!isListening(item) || validAudio(item.audio))
     && (!isCalculation(item) || validCalculation(item.calculation))
     && (!isReading(item) || validPassage(item.passage))
     && (!isPair(item) || validPairColumns(item))

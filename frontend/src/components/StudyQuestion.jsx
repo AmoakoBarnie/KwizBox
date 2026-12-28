@@ -1,3 +1,5 @@
+import ListeningPlayer from './ListeningPlayer.jsx'
+import { isDictation, isListening } from '../listening.js'
 import { PracticeCalculation, Solution } from './CalculationAnswer.jsx'
 import { isCalculation } from '../calculations.js'
 import ReadingPanel from './ReadingPanel.jsx'
@@ -5,7 +7,7 @@ import { diagramAlt } from '../diagramAlt.js'
 import { useEffect, useRef, useState } from 'react'
 import InteractiveAnswer from './InteractiveAnswer.jsx'
 import { answerText, isInteractive, isPair, practiceCorrect } from '../interactiveAnswers.js'
-import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
+import { PracticeBlank } from './BlankAnswer.jsx'
 import { api, mediaUrl } from '../api.js'
 import { tutorHints, tutorReflection } from '../learningTutor.js'
 
@@ -63,6 +65,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
         <>
           <p className="learn-label">{q.subject} · {q.topic}</p>
           {q.image_url && !isPair(q) && <img className="q-image" src={mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
+          {isListening(q) && <ListeningPlayer audio={q.audio} reveal={answered} />}
           {q.passage && <ReadingPanel passage={q.passage} evidence={answered ? item.evidence : null} />}
           <h3>{q.question}</h3>
           {isInteractive(q) ? (
@@ -71,9 +74,8 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
           ) : isCalculation(q) ? (
             <PracticeCalculation question={q} disabled={answered} onChoice={setChoice} />
           ) : <div className="learn-choices">
-            {q.question_type === 'fill_blank' ? (
-              <BlankAnswer numeric={q.subject === 'Mathematics'} disabled={answered}
-                onAnswer={text => setChoice(practiceIndex(text, q.options))} />
+            {q.question_type === 'fill_blank' || isDictation(q) ? (
+              <PracticeBlank question={q} disabled={answered} onChoice={setChoice} />
             ) : q.options.map((option, index) => (
               <button key={index} disabled={answered} onClick={() => setChoice(index)}
                 data-answer={!answered ? '' : index === item.correct_index ? 'right' : index === choice ? 'wrong' : ''}>
@@ -99,7 +101,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
               {study.mistake && item.selected_index >= 0 && <p>In your quiz you chose <b>{answerText(q, item, 'selected')}</b>.</p>}
               {reviewed && <p>{tutorReflection(q)}</p>}
             </div>
-            <button className="btn primary" onClick={() => practise(q)}>{isCalculation(q) ? 'Practise calculations in Free Play' : 'Practise this topic in Free Play'}</button>
+            <button className="btn primary" onClick={() => practise(q)}>{isListening(q) ? 'Practise listening in Free Play' : isCalculation(q) ? 'Practise calculations in Free Play' : 'Practise this topic in Free Play'}</button>
           </>}
         </>
       )}

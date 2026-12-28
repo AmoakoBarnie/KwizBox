@@ -1383,8 +1383,11 @@ async fn update_question(
         .ok_or_else(|| AuthError::NotFound("question not found".to_string()))?;
 
     // Keep the dedicated activation route for withdrawals. The question and
-    // its companion passage or calculation rules must be reviewed together.
-    if matches!(current.question_type.as_str(), "reading" | "calculation") {
+    // its companion passage, recording or calculation rules must be reviewed together.
+    if matches!(
+        current.question_type.as_str(),
+        "reading" | "calculation" | "listening" | "dictation"
+    ) {
         return Err(AuthError::BadRequest(
             "This question must be updated with its reviewed learning material.".into(),
         ));
@@ -1511,7 +1514,10 @@ async fn delete_question(
     let current = fetch_question(&state.pool, question_id)
         .await?
         .ok_or_else(|| AuthError::NotFound("question not found".to_string()))?;
-    if matches!(current.question_type.as_str(), "reading" | "calculation") {
+    if matches!(
+        current.question_type.as_str(),
+        "reading" | "calculation" | "listening" | "dictation"
+    ) {
         return Err(AuthError::BadRequest(
             "Withdraw this reviewed question using the active switch.".into(),
         ));

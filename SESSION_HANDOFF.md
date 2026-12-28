@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-28 | Upgrade 6 listening practice
+
+The feature branch is `feat/upgrade-6-listening`. Review [ADR 019](docs/07-project-history/decisions/ADR-019-listening.md) and the [release checks](docs/05-testing/TEST_RESULTS.md). For a future release, confirm the live revision and inventory independently, rehearse backup restoration, deploy a verified build and dry-run only `2026-12-28-listening-120`. Apply with a backup only if all 120 IDs are free. Verify all audio URLs and both learner views. Do not infer what is installed from the size of the Git catalogue.
+
 ## 2026-12-28 | Mathematical calculations
 
 Branch `feat/upgrade-5-calculations` targets GitHub publication. The local installation rehearsal used batch `2026-12-28-calculations-120`. See [the API](docs/02-architecture/API_DOCUMENTATION.md#mathematical-calculations), [ADR 018](docs/07-project-history/decisions/ADR-018-mathematical-calculations.md) and [review records](docs/05-testing/UPGRADE_5_REVIEW.json). Before a future rollout verify the latest main and production inventory, rehearse restoration and install the named batch with a backup. Check all 120 active rows, hints, solutions and equivalent answers through the deployed service. No new setting or migration is required.

@@ -60,3 +60,5 @@ A new ADR is required for technology additions, removals or replacements; data m
 
 [ADR 012](decisions/ADR-012-duel-chat.md) records the two seats,
 short retention, authenticated delivery and per-duel mute.
+
+[ADR 019](decisions/ADR-019-listening.md) records online listening practice, recording reuse, assistance and untimed scoring.

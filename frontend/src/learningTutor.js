@@ -137,6 +137,14 @@ function prompts({ class_level }) {
 }
 
 export function tutorHints(question) {
+  if (question.question_type === 'dictation') return [
+    'Listen once for the whole sentence. Which part does the question ask you to write?',
+    'Replay at a slower speed. Check the first and last sounds of each word.',
+  ]
+  if (question.question_type === 'listening') return [
+    'Listen again with the question in mind. Which words help you decide?',
+    'Pause after the clue. Say your answer aloud before looking at the choices.',
+  ]
   if (question.question_type === 'calculation') return question.calculation?.hints ?? [
     'Which quantities and units will you use?',
     'Check your calculation by working backwards.',
@@ -166,6 +174,8 @@ export function tutorHints(question) {
 }
 
 export function tutorReflection(question) {
+  if (question.question_type === 'dictation') return 'How does your spelling compare with the transcript?'
+  if (question.question_type === 'listening') return 'Which words in the recording support your answer?'
   if (question.question_type === 'calculation') return 'Can you check this answer using another method?'
   if (question.question_type === 'reading') return 'How does the highlighted detail support your answer?'
   return prompts(question)[1]

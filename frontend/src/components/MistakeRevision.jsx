@@ -1,3 +1,5 @@
+import ListeningPlayer from './ListeningPlayer.jsx'
+import { isDictation, isListening } from '../listening.js'
 import { PracticeCalculation, Solution } from './CalculationAnswer.jsx'
 import { isCalculation } from '../calculations.js'
 import { Icon } from './Icon.jsx'
@@ -7,7 +9,7 @@ import { useMemo, useState } from 'react'
 import { mediaUrl } from '../api.js'
 import InteractiveAnswer from './InteractiveAnswer.jsx'
 import { answerText, isInteractive, isPair, practiceCorrect } from '../interactiveAnswers.js'
-import BlankAnswer, { practiceIndex } from './BlankAnswer.jsx'
+import { PracticeBlank } from './BlankAnswer.jsx'
 import './MistakeRevision.css'
 
 // Deterministic per-question option order: revision tests retrieval rather
@@ -39,7 +41,7 @@ function displayOptionsFor(item) {
  * Local, unscored practice using only incorrect items from the just-completed
  * Free Play round. It makes no API calls and cannot change the graded result.
  */
-export default function MistakeRevision({ items }) {
+export default function MistakeRevision({ items, assisted }) {
   const [open, setOpen] = useState(false)
   const [choices, setChoices] = useState({})
   const panelId = 'mistake-revision-panel'
@@ -96,6 +98,7 @@ export default function MistakeRevision({ items }) {
                     <img className="q-image" src={mediaUrl(item.image_url)} alt={diagramAlt(item.image_url)} />
                   </div>
                 )}
+                {isListening(item) && <ListeningPlayer audio={item.audio} reveal={answered} assisted={assisted && !isDictation(item)} />}
                 {item.passage && <ReadingPanel passage={item.passage} evidence={answered ? item.evidence : null} />}
                 <p className="revision-question">{item.question}</p>
                 <div className="revision-options">
@@ -105,9 +108,8 @@ export default function MistakeRevision({ items }) {
                       onAnswer={indices => choose(item, indices)} />
                   ) : isCalculation(item) ? (
                     <PracticeCalculation question={item} disabled={answered} onChoice={index => choose(item, index)} />
-                  ) : item.question_type === 'fill_blank' ? (
-                    <BlankAnswer numeric={item.options.every(o => /^\d+$/.test(o))} disabled={answered}
-                      onAnswer={text => choose(item, practiceIndex(text, item.options))} />
+                  ) : item.question_type === 'fill_blank' || isDictation(item) ? (
+                    <PracticeBlank question={item} disabled={answered} onChoice={index => choose(item, index)} />
                   ) : options.map((option, displayIndex) => {
                     const isCorrect = option.index === item.correct_index
                     const isPicked = choice === option.index

@@ -1,5 +1,17 @@
 # TEST_RESULTS.md
 
+## 2026-12-28 | Upgrade 6 English listening
+
+Tested against `202b0a9` using disposable data. Production deployment and installation are separate.
+
+- [Review manifest](UPGRADE_6_REVIEW.json) binds 120 original questions to 60 recordings and 18 indicator pages in the English curriculum. Two independent AI reviewers solved all prompts from scripts without answer keys, checked the indicator pages and confirmed the six clarified items. The fishing-boat recording uses “The” instead of “A” at the start. Both answers depend on the repair and the palm tree. No exact normalised prompt matches were found against 8,620 previous texts.
+- Reviewed narration by ear for transcript agreement, clarity, pacing and answers. Checked four replacement takes, retained the clearer Kofi and sports-field readings, edited the boat story using portions of the two boat takes and a conjunction from the festival clip, and retained the original editor reading. Voices and accents vary. This was AI-assisted editorial review without a Ghanaian teacher or NaCCA endorsement. Spelling dictation supports written work and interpreting game rules prepares for giving instructions. These exercises do not test pronunciation production.
+- FFmpeg decoded every 24 kHz mono MP3. The set totals 3,911,244 bytes and about eight minutes. The review file includes individual durations, levels and SHA-256 hashes. Chromium decoded all 60 files from the built app. The player fetches audio on demand.
+- `python3 scripts/build_reviewed_topics.py --check` passed. The question bank audit flagged zero of 3,752 rows. `python3 -m unittest discover -s scripts/tests -v` passed 86 tests. The SQLite installation rehearsal preserved 806 prior rows, inserted 120 active exact matches, checked integrity and foreign keys and rejected a repeated installation.
+- Rust formatting, locked binary builds, Clippy with warnings denied and `RUST_TEST_THREADS=2 cargo test --locked --offline --all-targets --no-fail-fast` passed 295 tests. The optional daily simulation passed separately with 2,720 records. Tests cover frozen grading, assisted-mode exclusions, rotation, no speed bonus, notebook, retries, rewards, admin withdrawal, cache headers and byte ranges.
+- The Python reference suite passed 21 tests with ten warnings. The differential harness passed eight tests and all 14 shared contracts.
+- The Vite production build passed with its bundle-size advisory. `node --test tests/*.test.js` passed 152 tests. Gameplay UI and authentication race suites passed. `node tests/e2e-rust-gameplay.mjs` exercised six full-stack scenarios plus reviewed activities including all 120 listening answers. A separate `node tests/e2e-listening.mjs` run passed at 320px with headphone check, replay, speed, media retry, assisted transcripts, typed answers, Perfect Run, recall, revision and notebook. Visual inspection at 375px covered setup, playback and transcript feedback. All nine offline-start and service-worker migration cases passed. Both JHS browser runs passed at 320px, including all 45 previous items and the 18 diagrams in #108. Verified the 3,632 prior questions and 668 previous curriculum assignments remained unchanged. All 60 built MP3s matched the reviewed files byte for byte.
+
 ## 2026-12-28 | Upgrade 5 mathematical calculations
 
 Based on `225cacc`. All tests used local fixtures or disposable databases.

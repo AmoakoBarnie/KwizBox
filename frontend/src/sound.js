@@ -16,11 +16,15 @@
 
 let ctx = null
 let muted = false
-let volume = 0.18 // Global volume control 0.0 - 1.0
+let effects = null
+let narrator = null
 
 function getCtx() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)()
+    effects = ctx.createGain()
+    effects.connect(ctx.destination)
+    updateEffects()
   }
   if (ctx.state === 'suspended') {
     ctx.resume()
@@ -38,18 +42,53 @@ export function isMuted() {
 }
 
 export function toggleMute() {
-  muted = !muted
+  setMuted(!muted)
   return muted
 }
 
 export function setMuted(v) {
   muted = v
+  updateEffects()
+}
+
+function updateEffects() {
+  if (effects) effects.gain.value = muted || narrator ? 0 : 1
+}
+
+// One narration at a time, including in recall and summary. Duck the entire
+// effects output, even tones already scheduled before playback started.
+export function startNarration(element) {
+  if (narrator !== element) narrator?.pause()
+  narrator = element
+  updateEffects()
+}
+
+export function endNarration(element) {
+  if (narrator !== element) return
+  narrator = null
+  updateEffects()
+}
+
+// An explicit sound check is independent of the effects mute preference.
+export function testHeadphones() {
+  const c = getCtx()
+  const osc = c.createOscillator()
+  const gain = c.createGain()
+  osc.frequency.value = 500
+  const t = c.currentTime
+  gain.gain.setValueAtTime(0, t)
+  gain.gain.linearRampToValueAtTime(0.07, t + 0.04)
+  gain.gain.linearRampToValueAtTime(0, t + 0.65)
+  osc.connect(gain).connect(c.destination)
+  osc.start(t)
+  osc.stop(t + 0.65)
+  return () => osc.disconnect()
 }
 
 /** Play a single tone. */
 function tone(freq, start, dur, type = 'sine', vol = 0.18, ramp = true) {
   const c = getCtx()
-  if (muted) return
+  if (muted || narrator) return
   const t = start ?? c.currentTime
   const osc = c.createOscillator()
   const gain = c.createGain()
@@ -61,7 +100,7 @@ function tone(freq, start, dur, type = 'sine', vol = 0.18, ramp = true) {
   } else {
     gain.gain.exponentialRampToValueAtTime(0.001, t + dur)
   }
-  osc.connect(gain).connect(c.destination)
+  osc.connect(gain).connect(effects)
   osc.start(t)
   osc.stop(t + dur + 0.02)
 }
@@ -101,7 +140,7 @@ export function wrong() {
   osc.frequency.linearRampToValueAtTime(180, now + 0.25)
   gain.gain.setValueAtTime(0.1, now)
   gain.gain.linearRampToValueAtTime(0, now + 0.3)
-  osc.connect(gain).connect(c.destination)
+  osc.connect(gain).connect(effects)
   osc.start(now)
   osc.stop(now + 0.35)
 }
@@ -140,7 +179,7 @@ export function click() {
   osc.frequency.setValueAtTime(900, now)
   gain.gain.setValueAtTime(0.06, now)
   gain.gain.linearRampToValueAtTime(0, now + 0.04)
-  osc.connect(gain).connect(c.destination)
+  osc.connect(gain).connect(effects)
   osc.start(now)
   osc.stop(now + 0.05)
 }
