@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## Unreleased — Primary practice
+
+Added 72 multiple-choice questions with explanations across BS4–5 French, BS4 History and BS4–6 Physical Education. All 31 subtopics that had one question in those groups now have at least two in the catalogue.
+
 ## 2026-12-28 | JHS diagram practice
 
 Proposed 18 more four-marker diagrams for online Free Play in JHS 1–3 Mathematics, Science and Computing. Each diagram includes marker descriptions and feedback. The competitive question pool and scoring rules stay unchanged.

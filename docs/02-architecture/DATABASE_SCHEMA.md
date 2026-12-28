@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With the JHS diagram extension this yields 3,632 unique rows, 18 subjects, nine classes and 76 pools, all with at least 12 rows. Keep these three inventories separate.
+With the [primary practice batch](../05-testing/PRIMARY_72.md) this yields 3,704 unique rows, 18 subjects, nine classes and 76 pools. The smallest has 15 rows before filters. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
