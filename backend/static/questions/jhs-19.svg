@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Inside a human tooth</title>
+<desc id="desc">Marker 1. Centre of the tooth. Marker 2. Outer covering of crown. Marker 3. Outer covering of root. Marker 4. Layer just beneath crown covering.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<path d="M34 60 C30 45 16 7 37 5 H95 C116 7 102 45 98 60 Z" fill="#d1ebfb" stroke="#133950" stroke-width="2"/>
+<path d="M34 60 C36 86 48 126 66 128 C84 126 96 86 98 60 Z" fill="#bcf0df" stroke="#133950" stroke-width="2"/>
+<path d="M46 60 C43 44 32 18 45 18 H87 C100 18 89 44 86 60 C84 87 75 115 66 122 C57 115 48 87 46 60 Z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M56 56 Q47 28 66 32 Q85 28 76 56 L66 120 Z" fill="#fd9186" stroke="#133950" stroke-width="2"/>
+<path d="M149 46 L66 46" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M149 46 L66 46" fill="none" stroke="#133950" stroke-width="4"/>
+<circle cx="66" cy="46" r="5" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<path d="M34 60 C30 45 16 7 37 5 H95 C116 7 102 45 98 60 Z" fill="#d1ebfb" stroke="#133950" stroke-width="2"/>
+<path d="M34 60 C36 86 48 126 66 128 C84 126 96 86 98 60 Z" fill="#bcf0df" stroke="#133950" stroke-width="2"/>
+<path d="M46 60 C43 44 32 18 45 18 H87 C100 18 89 44 86 60 C84 87 75 115 66 122 C57 115 48 87 46 60 Z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M56 56 Q47 28 66 32 Q85 28 76 56 L66 120 Z" fill="#fd9186" stroke="#133950" stroke-width="2"/>
+<path d="M149 28 L99 28" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M149 28 L99 28" fill="none" stroke="#133950" stroke-width="4"/>
+<circle cx="99" cy="28" r="5" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<path d="M34 60 C30 45 16 7 37 5 H95 C116 7 102 45 98 60 Z" fill="#d1ebfb" stroke="#133950" stroke-width="2"/>
+<path d="M34 60 C36 86 48 126 66 128 C84 126 96 86 98 60 Z" fill="#bcf0df" stroke="#133950" stroke-width="2"/>
+<path d="M46 60 C43 44 32 18 45 18 H87 C100 18 89 44 86 60 C84 87 75 115 66 122 C57 115 48 87 46 60 Z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M56 56 Q47 28 66 32 Q85 28 76 56 L66 120 Z" fill="#fd9186" stroke="#133950" stroke-width="2"/>
+<path d="M149 80 L89 80" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M149 80 L89 80" fill="none" stroke="#133950" stroke-width="4"/>
+<circle cx="89" cy="80" r="5" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<path d="M34 60 C30 45 16 7 37 5 H95 C116 7 102 45 98 60 Z" fill="#d1ebfb" stroke="#133950" stroke-width="2"/>
+<path d="M34 60 C36 86 48 126 66 128 C84 126 96 86 98 60 Z" fill="#bcf0df" stroke="#133950" stroke-width="2"/>
+<path d="M46 60 C43 44 32 18 45 18 H87 C100 18 89 44 86 60 C84 87 75 115 66 122 C57 115 48 87 46 60 Z" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M56 56 Q47 28 66 32 Q85 28 76 56 L66 120 Z" fill="#fd9186" stroke="#133950" stroke-width="2"/>
+<path d="M149 39 L83 39" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M149 39 L83 39" fill="none" stroke="#133950" stroke-width="4"/>
+<circle cx="83" cy="39" r="5" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

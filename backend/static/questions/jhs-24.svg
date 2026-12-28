@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Borders on a four-cell table</title>
+<desc id="desc">Marker 1. Frame and cross. Marker 2. Line down the middle. Marker 3. Frame alone. Marker 4. Line across the middle.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<text x="44" y="50" font-size="25" fill="#133950">A</text>
+<text x="110" y="50" font-size="25" fill="#133950">B</text>
+<text x="44" y="100" font-size="25" fill="#133950">C</text>
+<text x="110" y="100" font-size="25" fill="#133950">D</text>
+<rect x="11" y="16" width="132" height="100" fill="none" stroke="#08685f" rx="0" stroke-width="4"/>
+<path d="M11 66 L143 66" fill="none" stroke="#08685f" stroke-width="4"/>
+<path d="M77 16 L77 116" fill="none" stroke="#08685f" stroke-width="4"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<text x="44" y="50" font-size="25" fill="#133950">A</text>
+<text x="110" y="50" font-size="25" fill="#133950">B</text>
+<text x="44" y="100" font-size="25" fill="#133950">C</text>
+<text x="110" y="100" font-size="25" fill="#133950">D</text>
+<path d="M77 16 L77 116" fill="none" stroke="#08685f" stroke-width="4"/>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<text x="44" y="50" font-size="25" fill="#133950">A</text>
+<text x="110" y="50" font-size="25" fill="#133950">B</text>
+<text x="44" y="100" font-size="25" fill="#133950">C</text>
+<text x="110" y="100" font-size="25" fill="#133950">D</text>
+<rect x="11" y="16" width="132" height="100" fill="none" stroke="#08685f" rx="0" stroke-width="4"/>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<text x="44" y="50" font-size="25" fill="#133950">A</text>
+<text x="110" y="50" font-size="25" fill="#133950">B</text>
+<text x="44" y="100" font-size="25" fill="#133950">C</text>
+<text x="110" y="100" font-size="25" fill="#133950">D</text>
+<path d="M11 66 L143 66" fill="none" stroke="#08685f" stroke-width="4"/>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

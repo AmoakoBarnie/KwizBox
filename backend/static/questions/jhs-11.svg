@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Two-step number machines</title>
+<desc id="desc">Marker 1. Triple, then add 4. Marker 2. Add 4, then triple. Marker 3. Subtract 4, then triple. Marker 4. Triple, then subtract 4.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<text x="77" y="21" font-size="25" fill="#133950">x</text>
+<path d="M77 25V41 M70 34L77 41L84 34" fill="none" stroke="#08685f" stroke-width="3"/>
+<rect x="28" y="44" width="98" height="32" fill="#bcf0df" stroke="#133950" rx="8" stroke-width="2"/>
+<text x="77" y="68" font-size="24" fill="#133950">× 3</text>
+<path d="M77 78V95 M70 88L77 95L84 88" fill="none" stroke="#08685f" stroke-width="3"/>
+<rect x="28" y="98" width="98" height="32" fill="#ffda86" stroke="#133950" rx="8" stroke-width="2"/>
+<text x="77" y="122" font-size="24" fill="#133950">+ 4</text>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<text x="77" y="21" font-size="25" fill="#133950">x</text>
+<path d="M77 25V41 M70 34L77 41L84 34" fill="none" stroke="#08685f" stroke-width="3"/>
+<rect x="28" y="44" width="98" height="32" fill="#bcf0df" stroke="#133950" rx="8" stroke-width="2"/>
+<text x="77" y="68" font-size="24" fill="#133950">+ 4</text>
+<path d="M77 78V95 M70 88L77 95L84 88" fill="none" stroke="#08685f" stroke-width="3"/>
+<rect x="28" y="98" width="98" height="32" fill="#ffda86" stroke="#133950" rx="8" stroke-width="2"/>
+<text x="77" y="122" font-size="24" fill="#133950">× 3</text>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<text x="77" y="21" font-size="25" fill="#133950">x</text>
+<path d="M77 25V41 M70 34L77 41L84 34" fill="none" stroke="#08685f" stroke-width="3"/>
+<rect x="28" y="44" width="98" height="32" fill="#bcf0df" stroke="#133950" rx="8" stroke-width="2"/>
+<text x="77" y="68" font-size="24" fill="#133950">− 4</text>
+<path d="M77 78V95 M70 88L77 95L84 88" fill="none" stroke="#08685f" stroke-width="3"/>
+<rect x="28" y="98" width="98" height="32" fill="#ffda86" stroke="#133950" rx="8" stroke-width="2"/>
+<text x="77" y="122" font-size="24" fill="#133950">× 3</text>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<text x="77" y="21" font-size="25" fill="#133950">x</text>
+<path d="M77 25V41 M70 34L77 41L84 34" fill="none" stroke="#08685f" stroke-width="3"/>
+<rect x="28" y="44" width="98" height="32" fill="#bcf0df" stroke="#133950" rx="8" stroke-width="2"/>
+<text x="77" y="68" font-size="24" fill="#133950">× 3</text>
+<path d="M77 78V95 M70 88L77 95L84 88" fill="none" stroke="#08685f" stroke-width="3"/>
+<rect x="28" y="98" width="98" height="32" fill="#ffda86" stroke="#133950" rx="8" stroke-width="2"/>
+<text x="77" y="122" font-size="24" fill="#133950">− 4</text>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

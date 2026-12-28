@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Two animations on a slide</title>
+<desc id="desc">Marker 1. B runs 2 to 3 s. Marker 2. B runs 1 to 2 s. Marker 3. B runs 3 to 4 s. Marker 4. B runs 0 to 1 s.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<text x="36" y="29" font-size="21" fill="#133950">0</text>
+<path d="M36 39 L36 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="62" y="29" font-size="21" fill="#133950">1</text>
+<path d="M62 39 L62 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="88" y="29" font-size="21" fill="#133950">2</text>
+<path d="M88 39 L88 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="114" y="29" font-size="21" fill="#133950">3</text>
+<path d="M114 39 L114 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="140" y="29" font-size="21" fill="#133950">4</text>
+<path d="M140 39 L140 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="14" y="66" font-size="22" fill="#133950">A</text>
+<rect x="36" y="44" width="52" height="28" fill="#bcf0df" stroke="#133950" rx="3" stroke-width="2"/>
+<text x="14" y="109" font-size="22" fill="#133950">B</text>
+<rect x="88" y="87" width="26" height="28" fill="#ffda86" stroke="#133950" rx="3" stroke-width="2"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<text x="36" y="29" font-size="21" fill="#133950">0</text>
+<path d="M36 39 L36 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="62" y="29" font-size="21" fill="#133950">1</text>
+<path d="M62 39 L62 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="88" y="29" font-size="21" fill="#133950">2</text>
+<path d="M88 39 L88 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="114" y="29" font-size="21" fill="#133950">3</text>
+<path d="M114 39 L114 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="140" y="29" font-size="21" fill="#133950">4</text>
+<path d="M140 39 L140 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="14" y="66" font-size="22" fill="#133950">A</text>
+<rect x="36" y="44" width="52" height="28" fill="#bcf0df" stroke="#133950" rx="3" stroke-width="2"/>
+<text x="14" y="109" font-size="22" fill="#133950">B</text>
+<rect x="62" y="87" width="26" height="28" fill="#ffda86" stroke="#133950" rx="3" stroke-width="2"/>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<text x="36" y="29" font-size="21" fill="#133950">0</text>
+<path d="M36 39 L36 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="62" y="29" font-size="21" fill="#133950">1</text>
+<path d="M62 39 L62 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="88" y="29" font-size="21" fill="#133950">2</text>
+<path d="M88 39 L88 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="114" y="29" font-size="21" fill="#133950">3</text>
+<path d="M114 39 L114 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="140" y="29" font-size="21" fill="#133950">4</text>
+<path d="M140 39 L140 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="14" y="66" font-size="22" fill="#133950">A</text>
+<rect x="36" y="44" width="52" height="28" fill="#bcf0df" stroke="#133950" rx="3" stroke-width="2"/>
+<text x="14" y="109" font-size="22" fill="#133950">B</text>
+<rect x="114" y="87" width="26" height="28" fill="#ffda86" stroke="#133950" rx="3" stroke-width="2"/>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<text x="36" y="29" font-size="21" fill="#133950">0</text>
+<path d="M36 39 L36 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="62" y="29" font-size="21" fill="#133950">1</text>
+<path d="M62 39 L62 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="88" y="29" font-size="21" fill="#133950">2</text>
+<path d="M88 39 L88 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="114" y="29" font-size="21" fill="#133950">3</text>
+<path d="M114 39 L114 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="140" y="29" font-size="21" fill="#133950">4</text>
+<path d="M140 39 L140 118" fill="none" stroke="#a6bcc6" stroke-width="2"/>
+<text x="14" y="66" font-size="22" fill="#133950">A</text>
+<rect x="36" y="44" width="52" height="28" fill="#bcf0df" stroke="#133950" rx="3" stroke-width="2"/>
+<text x="14" y="109" font-size="22" fill="#133950">B</text>
+<rect x="36" y="87" width="26" height="28" fill="#ffda86" stroke="#133950" rx="3" stroke-width="2"/>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

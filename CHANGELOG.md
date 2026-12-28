@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-28 | JHS diagram practice
+
+Proposed 18 more four-marker diagrams for online Free Play in JHS 1–3 Mathematics, Science and Computing. Each diagram includes marker descriptions and feedback. The competitive question pool and scoring rules stay unchanged.
+
 ## Unreleased — Mathematical calculations
 
 - Added 120 BS4–BS6 problems in online Mathematics Free Play with keyboard and keypad input, drawing, notes and progressive hints.

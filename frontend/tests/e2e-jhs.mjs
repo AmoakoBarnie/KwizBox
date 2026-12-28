@@ -15,6 +15,11 @@ const backend = join(repo, 'backend-rust')
 const dir = await mkdtemp(join(tmpdir(), 'kwizbox-visual-'))
 const database = join(dir, 'learning.db')
 const indices = row => Array.from(String(row.answer_index), n => Number(n) - 1)
+// Set JHS_DIAGRAMS=1 for the extension only, with two questions per pool.
+const extra = process.env.JHS_DIAGRAMS === '1'
+const width = Number(process.env.JHS_WIDTH || 320)
+const batch = extra ? '2026-12-28-jhs-diagrams-18' : '2026-12-27-jhs-interactive-45'
+const count = extra ? 2 : 5
 let server, browser
 
 try {
@@ -26,8 +31,8 @@ import json, sqlite3, sys
 db = sqlite3.connect(sys.argv[1])
 db.executescript(open(sys.argv[2]).read())
 with db:
-    db.execute(open(sys.argv[4]).read(), {"1": open(sys.argv[3]).read(), "2": "2026-12-27-jhs-interactive-45"})
-`, database, join(backend, 'migrations/0001_initial_sqlite_schema.sql'), catalogue, join(backend, 'src/install_reviewed_authored.sql')])
+    db.execute(open(sys.argv[4]).read(), {"1": open(sys.argv[3]).read(), "2": sys.argv[5]})
+`, database, join(backend, 'migrations/0001_initial_sqlite_schema.sql'), catalogue, join(backend, 'src/install_reviewed_authored.sql'), batch])
 
   const socket = createServer()
   socket.listen(0, '127.0.0.1')
@@ -52,7 +57,7 @@ with db:
   let checks = 0
   for (const grade of ['B7', 'B8', 'B9']) {
     if (checks === 30) await new Promise(resolve => setTimeout(resolve, 62000))
-    const context = await browser.newContext({ viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' })
+    const context = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
     const login = await context.request.post(base + '/auth/guest', {
       headers: { Origin: base }, data: { nickname: 'JHS tester ' + grade, class_level: grade },
     })
@@ -64,11 +69,13 @@ with db:
       const pending = page.waitForResponse(r => r.url() === base + '/quiz/pack')
       await page.goto(base + '/quiz?class_level=' + grade + '&subject=' + subject + '&perfect_run=true')
       const pack = await (await pending).json()
-      assert.equal(pack.length, 5, JSON.stringify(pack))
-      assert.equal(new Set(pack.map(q => q.id)).size, 5)
+      assert.equal(pack.length, count, JSON.stringify(pack))
+      assert.equal(new Set(pack.map(q => q.id)).size, count)
       for (const [i, q] of pack.entries()) {
-        await expect(page.locator('.qcount')).toHaveText((i + 1) + '/5')
+        await expect(page.locator('.qcount')).toHaveText((i + 1) + '/' + count)
         const row = byId.get(q.id)
+        assert.equal(row.authored_batch, batch)
+        for (const field of ['answer_index', 'correct_indices', 'explanation']) assert.ok(!(field in q))
         assert.equal(row.class_level, grade)
         assert.equal(row.subject, subject)
         const card = page.locator('.question-card')
@@ -77,17 +84,28 @@ with db:
           if (q.question_type === 'diagram_label') {
             const img = page.locator('.pair-diagram img')
             await expect.poll(() => img.evaluate(el => el.naturalWidth)).toBe(480)
-            const box = await img.boundingBox()
             const markers = page.locator('.pair-marker')
             await expect(markers).toHaveCount(4)
-            for (let j = 0; j < 4; j++) {
-              const target = await markers.nth(j).boundingBox()
-              assert.ok(Math.abs(target.x + target.width / 2 - box.x - box.width * (j % 2 ? 440 : 40) / 480) < 1)
-              assert.ok(Math.abs(target.y + target.height / 2 - box.y - box.height * (j < 2 ? 80 : 240) / 320) < 1)
+            for (const zoom of [false, true]) {
+              if (zoom) await page.locator('.pair-zoom').click()
+              await expect.poll(async () => (await markers.first().boundingBox()).width).toBeGreaterThanOrEqual(44)
+              const box = await img.boundingBox()
+              assert.ok(Math.abs(box.height - box.width * 2 / 3) < 1)
+              for (let j = 0; j < 4; j++) {
+                const target = await markers.nth(j).boundingBox()
+                assert.ok(target.width >= 44 && target.height >= 44, JSON.stringify({ target, box, zoom, id: q.id }))
+                assert.ok(Math.abs(target.x + target.width / 2 - box.x - box.width * (j % 2 ? 440 : 40) / 480) < 1)
+                assert.ok(Math.abs(target.y + target.height / 2 - box.y - box.height * (j < 2 ? 80 : 240) / 320) < 1)
+                assert.ok((await markers.nth(j).getAttribute('aria-label')).includes(q.prompts[j]))
+              }
             }
-            if (process.env.JHS_SHOTS) await card.screenshot({ path: join(process.env.JHS_SHOTS, grade + '-' + subject + '.png') })
+            await page.locator('.pair-zoom').click()
+            if (process.env.JHS_SHOTS) {
+              await card.screenshot({ path: join(process.env.JHS_SHOTS, row.image_url.split('/').pop() + '.png') })
+            }
             await page.locator('.pair-describe').click()
-            await expect(page.locator('.pair-descriptions')).toContainText(q.prompts[0])
+            for (const prompt of q.prompts) await expect(page.locator('.pair-descriptions')).toContainText(prompt)
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
             await page.locator('.pair-describe').click()
           }
           await respond(card, row)
@@ -105,14 +123,14 @@ with db:
         checks++
         await page.locator('.next-btn').click()
       }
-      await expect(page.locator('.perfect-run-result')).toContainText('5/5')
-      console.log(grade, subject, '5/5')
+      await expect(page.locator('.perfect-run-result')).toContainText(count + '/' + count)
+      console.log(grade, subject, count + '/' + count)
     }
     await context.close()
   }
-  assert.equal(checks, 45)
+  assert.equal(checks, count * 9)
   assert.deepEqual(errors, [])
-  console.log('PASS 45 JHS items and 36 aligned markers at 320px')
+  console.log('PASS', checks, 'JHS items and', extra ? 72 : 36, 'aligned markers at fit and zoom, width', width)
 } finally {
   await browser?.close()
   if (server && server.exitCode === null) {
@@ -131,8 +149,14 @@ async function respond(container, row) {
   const left = i => container.locator((diagram ? '.pair-marker' : '.pair-prompt') + '[data-index="' + i + '"]')
   const right = i => container.locator('.pair-choice[data-index="' + i + '"]')
   for (const [i, choice] of expected.entries()) {
-    await left(i).press('Enter')
-    await right(choice).press('Space')
+    if (extra && width === 320) {
+      await left(i).tap()
+      await right(choice).tap()
+    } else {
+      await left(i).press('Enter')
+      await right(choice).press('Space')
+    }
+    if (i < 3) await expect(submit).toBeDisabled()
   }
   await submit.click()
   await expect(container.locator('.pair-tally')).toHaveText('4 of 4 correct')

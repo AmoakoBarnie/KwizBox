@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Paired fraction strips</title>
+<desc id="desc">Marker 1. Top 3/4, bottom 1/3. Marker 2. Top 5/6, bottom 1/2. Marker 3. Top 4/5, bottom 1/2. Marker 4. Top 2/3, bottom 1/5.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<rect x="5.0" y="17" width="36.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M11.0 46 L35.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="41.0" y="17" width="36.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M47.0 46 L71.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="77.0" y="17" width="36.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M83.0 46 L107.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="113.0" y="17" width="36.0" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="5.0" y="79" width="48.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M11.0 108 L47.0 86" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="53.0" y="79" width="48.0" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="101.0" y="79" width="48.0" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<rect x="5.0" y="17" width="24.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M11.0 46 L23.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="29.0" y="17" width="24.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M35.0 46 L47.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="53.0" y="17" width="24.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M59.0 46 L71.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="77.0" y="17" width="24.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M83.0 46 L95.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="101.0" y="17" width="24.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M107.0 46 L119.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="125.0" y="17" width="24.0" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="5.0" y="79" width="72.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M11.0 108 L71.0 86" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="77.0" y="79" width="72.0" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<rect x="5.0" y="17" width="28.8" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M11.0 46 L27.8 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="33.8" y="17" width="28.8" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M39.8 46 L56.6 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="62.6" y="17" width="28.8" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M68.6 46 L85.4 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="91.4" y="17" width="28.8" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M97.4 46 L114.2 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="120.2" y="17" width="28.8" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="5.0" y="79" width="72.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M11.0 108 L71.0 86" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="77.0" y="79" width="72.0" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<rect x="5.0" y="17" width="48.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M11.0 46 L47.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="53.0" y="17" width="48.0" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M59.0 46 L95.0 24" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="101.0" y="17" width="48.0" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="5.0" y="79" width="28.8" height="36" fill="#08685f" stroke="#133950" rx="0" stroke-width="2"/>
+<path d="M11.0 108 L27.8 86" fill="none" stroke="#ffffff" stroke-width="3"/>
+<rect x="33.8" y="79" width="28.8" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="62.6" y="79" width="28.8" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="91.4" y="79" width="28.8" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+<rect x="120.2" y="79" width="28.8" height="36" fill="#ffffff" stroke="#133950" rx="0" stroke-width="2"/>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

@@ -1,0 +1,363 @@
+{
+  "batch": "2026-12-28-jhs-diagrams-18",
+  "base": "b6540111e533fd2a2a9cd3aaf1951c7a9e4f8dcf",
+  "predecessor_count": 3614,
+  "predecessor_sha256": "e75ebe036a006d3e354c7445bc140bed019fc5ca5606292e0497b2edb5895823",
+  "items": [
+    {
+      "id": -1134001,
+      "number": 10,
+      "title": "Paired fraction strips",
+      "indicator": "B7.1.3.2.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=49",
+      "alignment": "Read two unlike fractions from equal wholes and subtract using equivalent fractions.",
+      "answer": {
+        "Top 3/4, bottom 1/3": "5/12",
+        "Top 5/6, bottom 1/2": "1/3",
+        "Top 4/5, bottom 1/2": "3/10",
+        "Top 2/3, bottom 1/5": "7/15"
+      },
+      "question_sha256": "72f48f7f2985bb39a2120a861255d5084fad79e8254b0958dfbd0c49b84951c9",
+      "image_sha256": "77714903a7a5618d8a44ad372da648826018e0ddfad2a4470cc59b8b06cade81",
+      "distinctness": "Subtract unlike fractions after reading two partitions. The existing strip items 206 and 36948850 use a mixed quantity or equivalent shading.",
+      "difficulty_basis": "Read two scales and convert to a common denominator.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134002,
+      "number": 11,
+      "title": "Two-step number machines",
+      "indicator": "B7.2.2.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=65",
+      "alignment": "Translate a sequence of operations into a simple expression, preserving the order with brackets.",
+      "answer": {
+        "Triple, then add 4": "3x + 4",
+        "Add 4, then triple": "3(x + 4)",
+        "Subtract 4, then triple": "3(x − 4)",
+        "Triple, then subtract 4": "3x − 4"
+      },
+      "question_sha256": "5fa7b6631dd16da8fcde49dfa139be90559d0a31861d33e3ebdf7bb103433757",
+      "image_sha256": "223c692ad75e6002733f09a7c2f53e751b6cce2afae2cca0e890d12b196f2537",
+      "distinctness": "Item 71 infers a rule from numbers. Here the learner builds expressions directly from ordered instructions and must place brackets correctly.",
+      "difficulty_basis": "Translate two explicit operations without evaluating a value.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134003,
+      "number": 12,
+      "title": "Factor sets A and B",
+      "indicator": "B8.1.1.2.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=123",
+      "alignment": "Place candidate factors in two sets by testing divisibility and identifying their intersection.",
+      "answer": {
+        "In both A and B": "10",
+        "In A only": "8",
+        "Outside both sets": "7",
+        "In B only": "6"
+      },
+      "question_sha256": "a7e58f378bc456b67915f4e5711238c18cdc65594ffb61fad8e266d4c80f988f",
+      "image_sha256": "fe983162c88168b73990ea09aa2fc11915cf89f14dea7b9664cf04d41c0e81cc",
+      "distinctness": "Item 463 asks for a common-factor list. These crosses require four different membership tests, including neither set, with new operands.",
+      "difficulty_basis": "Test each candidate for divisibility twice.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134004,
+      "number": 13,
+      "title": "Stem-and-leaf displays",
+      "indicator": "B8.4.1.2.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=188",
+      "alignment": "Decode ungrouped observations and distinguish the median of an even set from the most frequent value.",
+      "answer": {
+        "12, 15, 15, 19, 21, 27": "17 and 15",
+        "11, 13, 18, 22, 25, 25": "20 and 25",
+        "12, 16, 18, 18, 23, 24": "18 and 18",
+        "14, 16, 16, 24, 26, 28": "20 and 16"
+      },
+      "question_sha256": "7fba562107994cacac7d2959bddba28a2f5b35d290dcb69e0e457bad485a1118",
+      "image_sha256": "206870e9e7a95b7b4ef7c47b8abea0817cb4bd86dac896142620425b90343364",
+      "distinctness": "The range question −1000014 and the count in 36945186 use stem plots differently. Both central tendency measures must be right here.",
+      "difficulty_basis": "Decode four plots, average the middle pair and identify a unique mode in each.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134005,
+      "number": 14,
+      "title": "Pairs of joined square tiles",
+      "indicator": "B9.1.2.4.3",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=200",
+      "alignment": "Simplify square roots by extracting square factors, then combine like surds along an outer boundary.",
+      "answer": {
+        "32 and 8 cm²": "20√2 cm",
+        "27 and 12 cm²": "16√3 cm",
+        "50 and 18 cm²": "26√2 cm",
+        "48 and 27 cm²": "22√3 cm"
+      },
+      "question_sha256": "a4e0231519ea2599793d8085604cbb3411c6a33189ffb5d91adc27d288c3ab82",
+      "image_sha256": "3f2041514895af641009ade9ec64f4d5e44dd4f6878585e04dde176cfbf74b84",
+      "distinctness": "Item −1132934 orders radicals. This task recovers sides from areas and removes a shared boundary before combining surds.",
+      "difficulty_basis": "Combine geometric reasoning and exact radical simplification.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134006,
+      "number": 15,
+      "title": "Nets of closed cuboids",
+      "indicator": "B9.3.2.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=236",
+      "alignment": "Interpret the arrangement of a cuboid net and recover unmarked face areas using opposite pairs.",
+      "answer": {
+        "Top 12, sides 20 and 15": "94 cm²",
+        "Top 20, sides 30 and 24": "148 cm²",
+        "Top 15, sides 30 and 18": "126 cm²",
+        "Top 30, sides 42 and 35": "214 cm²"
+      },
+      "question_sha256": "8b7cbaaf6d0cb41b628a1d5b50b36031abb5ebdfad8d6c9d0c00bef84a8d677d",
+      "image_sha256": "98a4bc50a555250c90849f449a86ed98b5697ab9db9cd68255dfa2eab9594148",
+      "distinctness": "Item −1000084 identifies a missing face by dimensions. Here the learner infers three unlabelled areas and totals six faces.",
+      "difficulty_basis": "Recognise opposite faces and double three summed areas.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134007,
+      "number": 16,
+      "title": "Two light beams and a screen",
+      "indicator": "B7.4.1.3.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=66",
+      "alignment": "Extend straight rays in air to predict which receivers get light when an opaque screen moves.",
+      "answer": {
+        "Bar across the upper path only": "Q only",
+        "Bar between the two paths": "P and Q",
+        "Bar across both paths": "Neither P nor Q",
+        "Bar across the lower path only": "P only"
+      },
+      "question_sha256": "e30c891e5dc062ccb3b81600fcfcdd83268692b27f3366dd91a924b1462e5917",
+      "image_sha256": "d2fa6daf859e004e17108b33357810b1fa9400adbdf82f9edbbcce5202068f3f",
+      "distinctness": "An initial idea using pierced cards overlapped with −1000099 and was replaced. Two independent beams now need tracing to two receivers.",
+      "difficulty_basis": "Follow two paths and distinguish all four possibilities.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134008,
+      "number": 17,
+      "title": "Four farm plans",
+      "indicator": "B7.3.4.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=61",
+      "alignment": "Classify farming systems by what is grown or reared together and what changes over time.",
+      "answer": {
+        "Plot A: maize then beans": "Crop rotation",
+        "Maize and goats together": "Mixed farming",
+        "Maize: plot A then plot B": "Land rotation",
+        "Maize and beans together": "Mixed cropping"
+      },
+      "question_sha256": "978498ba10ae817d3470d84ca0ce5ef0804c4f7c5b031053b2283ccbb0f58b4c",
+      "image_sha256": "64582fad6e1dc2bf7ae7b7611df642f57af182e5a429c5f93423261d95ca7a6c",
+      "distinctness": "Item 36948731 recognises one mixed crop. Here the learner compares crop changes, land changes, shared fields and livestock across four plans.",
+      "difficulty_basis": "Interpret two different symbols and distinguish place from time.",
+      "additional_sources": {
+        "University of Cape Coast · Farming systems": "https://ioe.ucc.edu.gh/sites/default/files/2023-05/EIN%20056%20-%20General%20Science.pdf#page=109",
+        "Ghana Ministry of Food and Agriculture · Land rotation": "https://mofa.gov.gh/site/images/pdf/1.Ghana_ESMF_P178132_FSRP_27Feb2022.pdf#page=93"
+      }
+    },
+    {
+      "id": -1134009,
+      "number": 18,
+      "title": "Okra in two seedbeds",
+      "indicator": "B8.2.3.2.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=98",
+      "alignment": "Read paired measurements from different seedbeds and compare crop height and flowering independently.",
+      "answer": {
+        "R 24 cm, 2 flowers. F 30 cm, 1 flower": "F taller, R more flowers",
+        "R 32 cm, 3 flowers. F 20 cm, 2 flowers": "R taller, R more flowers",
+        "R 18 cm, 1 flower. F 28 cm, 3 flowers": "F taller, F more flowers",
+        "R 28 cm, 2 flowers. F 24 cm, 3 flowers": "R taller, F more flowers"
+      },
+      "question_sha256": "15c7958c9eba9ec1232059c14832bc8a95e3630ebdb96a8a655371c69ee8d188",
+      "image_sha256": "4957d24896f082924066ad22d17df3dbdc3cca8fe2d2706cbe43c5e6685cc529",
+      "distinctness": "Item 667 asks what to measure. The new charts supply observations and require two simultaneous comparisons. No claim about which seedbed causes better growth is made.",
+      "difficulty_basis": "Read a bar length and count symbols for each plant.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134010,
+      "number": 19,
+      "title": "Inside a human tooth",
+      "indicator": "B8.3.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=101",
+      "alignment": "Locate four tissues in a section through a mammalian tooth, distinguishing the coverings of the crown and root.",
+      "answer": {
+        "Centre of the tooth": "Pulp",
+        "Outer covering of crown": "Enamel",
+        "Outer covering of root": "Cementum",
+        "Layer just beneath crown covering": "Dentine"
+      },
+      "question_sha256": "43b40772b79042812503b1aad02f7a6b160429d5f1e0be5f111863aca6eb85cf",
+      "image_sha256": "eaf049ac4491583138a2cdd208277e223c565c6e93770322642310a2c9c990c6",
+      "distinctness": "The crown-covering recall item in the drafts covers one tissue. This section distinguishes the pulp, both coverings and dentine by position.",
+      "difficulty_basis": "Locate four regions of an anatomical section.",
+      "additional_sources": {
+        "Cleveland Clinic · Tooth structure": "https://my.clevelandclinic.org/health/body/24655-teeth"
+      }
+    },
+    {
+      "id": -1134011,
+      "number": 20,
+      "title": "Reading molecular models",
+      "indicator": "B9.1.1.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=124",
+      "alignment": "Read chemical symbols and count atoms in models to recover molecular formulae of binary compounds.",
+      "answer": {
+        "O, C, O": "CO₂",
+        "H, O, H": "H₂O",
+        "N, H, H, H": "NH₃",
+        "C, H, H, H, H": "CH₄"
+      },
+      "question_sha256": "3e20c1f413eb518bef2897ad290d6725b9dd572452e98ff913630ccb614e7d0e",
+      "image_sha256": "9d310a03f358e3b0e0ae000a422f802a0fe7898694e16e54fa70c3877b15bd6f",
+      "distinctness": "Item 36945218 selects a binary compound. This task counts each atom type and translates models to formulae.",
+      "difficulty_basis": "Count directly and interpret the omitted subscript 1.",
+      "additional_sources": {
+        "Open University · Molecular formulae": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=2158&section=6.4"
+      }
+    },
+    {
+      "id": -1134012,
+      "number": 21,
+      "title": "What blood components do",
+      "indicator": "B9.3.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=139",
+      "alignment": "Relate the appearances of the four main blood components to their distinct roles in the circulatory system.",
+      "answer": {
+        "Large cell with a nucleus": "Fights infection",
+        "Liquid in the tube": "Suspends blood cells",
+        "Discs with pale centres": "Carries most oxygen",
+        "Tiny cell fragments": "Helps seal vessel damage"
+      },
+      "question_sha256": "62de79d47fdf4b3b6fa8a7f2be81c4ac3c1031b84502807a153b76c00ed009b7",
+      "image_sha256": "baa57f677eac93489888d6f5681b5ff30c683bbc6ceb9b31a721cd0efaf8977f",
+      "distinctness": "Item −1132939 orders blood flow. Single-function recall appears in historical material. This task connects appearance to function across all four blood components.",
+      "difficulty_basis": "Identify the component from its form before inferring its role.",
+      "additional_sources": {
+        "American Society of Hematology · Blood basics": "https://www.hematology.org/Resources/Patients/Blood-Basics"
+      }
+    },
+    {
+      "id": -1134013,
+      "number": 22,
+      "title": "Finding a file in nested folders",
+      "indicator": "B7.1.1.2.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=33",
+      "alignment": "Read folder trees to locate a file in a subfolder. Each route has two folder names and one file.",
+      "answer": {
+        "Art inside Club": "Club\\Art",
+        "Team inside Art": "Art\\Team",
+        "Club inside Art": "Art\\Club",
+        "Art inside Team": "Team\\Art"
+      },
+      "question_sha256": "83f9351886efeb0a3daa9668cb45964dbbe9fd055550b4c4c74dfaaab7615ed7",
+      "image_sha256": "ec44efe1b0cb4cd7ea07cd452468784f7ea8ce9c36057d5d33dac94c3197a850",
+      "distinctness": "Item −1133708 names the abstract structure. This task traces paths and distinguishes opposite orders of the same folder names.",
+      "difficulty_basis": "Follow two nesting levels in the direction shown.",
+      "additional_sources": {
+        "Microsoft Learn · File paths": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file"
+      }
+    },
+    {
+      "id": -1134014,
+      "number": 23,
+      "title": "Following cables from A to E",
+      "indicator": "B7.3.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=45",
+      "alignment": "Interpret the links between network devices in different layouts. Compare routes when there is more than one.",
+      "answer": {
+        "AB, BC, CD, DE, BD": "3 cables",
+        "AB, BC, CD, DE, EA": "1 cable",
+        "AB, BC, CD, DE": "4 cables",
+        "AB, BC, BD, BE": "2 cables"
+      },
+      "question_sha256": "3ad1a62c695c5df7720f121994bdeb4aaf405afa1c68f297f5055412b0e6f17d",
+      "image_sha256": "9130a3494453a85e2f251142ce10309201af74b9f2448a514e75e2fabd4e6fe3",
+      "distinctness": "Item 32467452 counts all links in a full mesh. This question finds the shortest route for each pair of endpoints. This is an application of topology diagrams, not a test of drawing skill.",
+      "difficulty_basis": "Compare paths, including a shortcut, using only cable counts.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134015,
+      "number": 24,
+      "title": "Borders on a four-cell table",
+      "indicator": "B8.2.1.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=57",
+      "alignment": "Identify the visible effect of adding horizontal, vertical and outside borders to a Word table without changing its cells.",
+      "answer": {
+        "Frame and cross": "All borders",
+        "Line down the middle": "Inside vertical only",
+        "Frame alone": "Outside only",
+        "Line across the middle": "Inside horizontal only"
+      },
+      "question_sha256": "63c1b085d9d1705d7f74a1416f8ffb1ca0f4d220d30e7c4e64623e950485a432",
+      "image_sha256": "b46810470fe8a0c079b03277b8a406389196cb8c3730335277c855cee7e66eaf",
+      "distinctness": "Item 17619125 concerns merging cells. Here all four cells stay in place while border visibility changes.",
+      "difficulty_basis": "Recognise the effect of one formatting operation.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134016,
+      "number": 25,
+      "title": "Four tests of each logical expression",
+      "indicator": "B8.4.1.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=65",
+      "alignment": "Infer expressions by checking logical operators against four input combinations, including negation.",
+      "answer": {
+        "Outputs 0 0 1 0": "A AND (NOT B)",
+        "Outputs 0 1 1 1": "A OR B",
+        "Outputs 1 1 0 1": "(NOT A) OR B",
+        "Outputs 0 0 0 1": "A AND B"
+      },
+      "question_sha256": "3f88a9302e1154e316e62bd92895918b3da621f23442a648b0c07678ec5a4be7",
+      "image_sha256": "0be18e10862908c7f7f71487872405e8cc095bd34a964dcbe817af9a22fca5a3",
+      "distinctness": "Item −1133733 simplifies a Boolean expression. Here each candidate must reproduce a full four-column output pattern.",
+      "difficulty_basis": "Check all input combinations with parentheses and negation.",
+      "additional_sources": {}
+    },
+    {
+      "id": -1134017,
+      "number": 26,
+      "title": "Two animations on a slide",
+      "indicator": "B9.2.2.1.2",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=75",
+      "alignment": "Read a slide animation timeline and distinguish automatic start settings with and without a delay.",
+      "answer": {
+        "B runs 2 to 3 s": "After Previous, 0 s",
+        "B runs 1 to 2 s": "With Previous, 1 s",
+        "B runs 3 to 4 s": "After Previous, 1 s",
+        "B runs 0 to 1 s": "With Previous, 0 s"
+      },
+      "question_sha256": "5cbd23d5e61b36ba6c59fab15c76927fe0dab12c7df858b99756f7eba5ceb0f0",
+      "image_sha256": "fa4f430f34c65c0924585590c0dcf600658a3b5a8d098d70d4cc551b47414fae",
+      "distinctness": "Item 17771669 concerns slide transitions. This question distinguishes two start triggers and two delay values within a slide.",
+      "difficulty_basis": "Read start times relative to the beginning or end of the preceding effect.",
+      "additional_sources": {
+        "Microsoft Support · Animation timing": "https://support.microsoft.com/en-au/powerpoint/set-the-start-time-and-speed-of-an-animation-effect?nochrome=true"
+      }
+    },
+    {
+      "id": -1134018,
+      "number": 27,
+      "title": "An expert system for the recycling team",
+      "indicator": "B9.4.4.1.1",
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=85",
+      "alignment": "Use two independent IF–THEN rules to infer all applicable recommendations from a pair of readings.",
+      "answer": {
+        "Paper 3, cans 1": "Paper only",
+        "Paper 2, cans 2": "Cans only",
+        "Paper 4, cans 3": "Collect both",
+        "Paper 1, cans 1": "Collect neither"
+      },
+      "question_sha256": "f3f85071f9b4b0a7cf3664817a76457423e59d90c68a533130f3c93f9913013e",
+      "image_sha256": "71b72854c86db9534c6f8f544070993a90d3ae953fab3d3740b55cf5ec169933",
+      "distinctness": "Item 399 applies one direct rule. This task evaluates two independent thresholds, including equality, and combines the outcomes.",
+      "difficulty_basis": "Check both thresholds even if the first rule fires.",
+      "additional_sources": {}
+    }
+  ]
+}

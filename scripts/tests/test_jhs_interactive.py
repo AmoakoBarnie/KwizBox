@@ -76,7 +76,7 @@ class JuniorHighPractice(unittest.TestCase):
                 self.assertEqual(marker.find("{*}text").text, str(n))
                 circle = marker.find("{*}circle")
                 self.assertEqual((circle.get("cx"), circle.get("cy")), (str(x), str(y)))
-            for name in ("jhs-00.svg", "jhs-10.svg", "jhs-1.svg", "jhs-01.svg?x"):
+            for name in ("jhs-00.svg", "jhs-28.svg", "jhs-1.svg", "jhs-01.svg?x"):
                 bad = dict(q, image_url="/media/questions/" + name)
                 self.assertIn("unapproved_diagram", audit([bad])["issues"][0]["flags"])
         self.assertEqual(len(digests), 9)

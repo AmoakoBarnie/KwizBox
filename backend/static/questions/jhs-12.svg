@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<title id="title">Factor sets A and B</title>
+<desc id="desc">Marker 1. In both A and B. Marker 2. In A only. Marker 3. Outside both sets. Marker 4. In B only.</desc>
+<rect x="0" y="0" width="480" height="320" fill="#edf4f6" stroke="none" rx="14" stroke-width="2"/>
+<rect x="5" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-1" transform="translate(70 14)">
+<rect x="2" y="2" width="150" height="128" fill="#ffffff" stroke="#133950" rx="7" stroke-width="2"/>
+<circle cx="52" cy="79" r="45" fill="#bcf0df" stroke="#133950" stroke-width="2"/>
+<circle cx="102" cy="79" r="45" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="39" y="29" font-size="23" fill="#133950">A</text>
+<text x="107" y="29" font-size="23" fill="#133950">B</text>
+<circle cx="77" cy="79" r="12" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M72 74 L82 84" fill="none" stroke="#133950" stroke-width="3"/>
+<path d="M72 84 L82 74" fill="none" stroke="#133950" stroke-width="3"/>
+</g>
+<g id="marker-1">
+<circle cx="40" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="89" font-size="26" fill="#ffffff">1</text>
+</g>
+<rect x="245" y="5" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-2" transform="translate(256 14)">
+<rect x="2" y="2" width="150" height="128" fill="#ffffff" stroke="#133950" rx="7" stroke-width="2"/>
+<circle cx="52" cy="79" r="45" fill="#bcf0df" stroke="#133950" stroke-width="2"/>
+<circle cx="102" cy="79" r="45" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="39" y="29" font-size="23" fill="#133950">A</text>
+<text x="107" y="29" font-size="23" fill="#133950">B</text>
+<circle cx="32" cy="79" r="12" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M27 74 L37 84" fill="none" stroke="#133950" stroke-width="3"/>
+<path d="M27 84 L37 74" fill="none" stroke="#133950" stroke-width="3"/>
+</g>
+<g id="marker-2">
+<circle cx="440" cy="80" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="89" font-size="26" fill="#ffffff">2</text>
+</g>
+<rect x="5" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-3" transform="translate(70 174)">
+<rect x="2" y="2" width="150" height="128" fill="#ffffff" stroke="#133950" rx="7" stroke-width="2"/>
+<circle cx="52" cy="79" r="45" fill="#bcf0df" stroke="#133950" stroke-width="2"/>
+<circle cx="102" cy="79" r="45" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="39" y="29" font-size="23" fill="#133950">A</text>
+<text x="107" y="29" font-size="23" fill="#133950">B</text>
+<circle cx="134" cy="18" r="12" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M129 13 L139 23" fill="none" stroke="#133950" stroke-width="3"/>
+<path d="M129 23 L139 13" fill="none" stroke="#133950" stroke-width="3"/>
+</g>
+<g id="marker-3">
+<circle cx="40" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="249" font-size="26" fill="#ffffff">3</text>
+</g>
+<rect x="245" y="165" width="230" height="150" fill="#ffffff" stroke="#b9cfd7" rx="12" stroke-width="1.5"/>
+<g id="panel-4" transform="translate(256 174)">
+<rect x="2" y="2" width="150" height="128" fill="#ffffff" stroke="#133950" rx="7" stroke-width="2"/>
+<circle cx="52" cy="79" r="45" fill="#bcf0df" stroke="#133950" stroke-width="2"/>
+<circle cx="102" cy="79" r="45" fill="none" stroke="#133950" stroke-width="2"/>
+<text x="39" y="29" font-size="23" fill="#133950">A</text>
+<text x="107" y="29" font-size="23" fill="#133950">B</text>
+<circle cx="122" cy="79" r="12" fill="#ffda86" stroke="#133950" stroke-width="2"/>
+<path d="M117 74 L127 84" fill="none" stroke="#133950" stroke-width="3"/>
+<path d="M117 84 L127 74" fill="none" stroke="#133950" stroke-width="3"/>
+</g>
+<g id="marker-4">
+<circle cx="440" cy="240" r="24" fill="#133950" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="249" font-size="26" fill="#ffffff">4</text>
+</g>
+</svg>

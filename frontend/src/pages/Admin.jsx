@@ -247,7 +247,7 @@ function Questions({ token }) {
 
 const diagrams = Array.from({length: 18}, (_, i) =>
   '/media/questions/u3-' + String(i + 1).padStart(2, '0') + '.svg')
-  .concat(Array.from({length: 9}, (_, i) => '/media/questions/jhs-0' + (i + 1) + '.svg'))
+  .concat(Array.from({length: 27}, (_, i) => '/media/questions/jhs-' + String(i + 1).padStart(2, '0') + '.svg'))
 
 function readPair(cell) {
   try {

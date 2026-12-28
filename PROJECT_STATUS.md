@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-28 | JHS diagram practice
+
+The proposed batch adds 18 diagrams to b6540111. Each of the nine JHS class and subject combinations would have three interactive diagrams. The candidate catalogue contains 3,632 questions. Local checks passed. The owner approved publication and deployment. Verify production installation separately.
+
 ## 2026-12-28 | Upgrade 5
 
 The branch adds 120 reviewed calculations on top of `225cacc`. The combined catalogue has 3,614 questions across 76 class and subject pairs. See the [review evidence](docs/05-testing/UPGRADE_5_REVIEW.json) and [local verification](docs/05-testing/TEST_RESULTS.md). Production installation and deployment are separate steps.
