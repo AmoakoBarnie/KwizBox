@@ -21,7 +21,8 @@ Landing (/)
   → guest results graded but NOT persisted to leaderboards (by design)
 ```
 
-A guest picks a nickname and a class level, then starts. No account is created.
+The guest form explains storage before play. Starting creates a server guest
+record. A later signup creates a separate account without the guest scores.
 The quiz is 12 questions with a timer on each one. Right after answering, the
 player gets immediate feedback and the mascot reacts. On the summary screen the
 player sees score, accuracy, grade and stat rings, and can share a card by copying
@@ -99,6 +100,6 @@ audit log and CSV exports. Roles decide what each admin can do, through
 - Pool exhausted, meaning every question has been seen: the repeat cycle resets.
   This is a test case.
 - Expired challenge code: the join screen shows a clear error. This is a test case.
-- Guest localStorage cleared: progress is gone by design, and the UI says so.
+- Losing the guest cookie ends access to server progress. Clearing site data can also remove local practice. Neither action requests deletion of the server record.
 - Reduced-motion users: all JS-driven animation has to hold still.
   `verify-reduced-motion.mjs` checks this.

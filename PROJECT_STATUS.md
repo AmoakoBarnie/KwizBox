@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-28 | Phase 1.1 | Guest progress
+
+Home, Profile and Settings explain where online guest progress is saved, what happens at signup and which results stay on the device. Retain the shared notice when integrating the home redesign. Verify the deployed inventory and recovery separately before changing live data.
+
 ## 2026-12-28 | JHS diagram practice
 
 The proposed batch adds 18 diagrams to b6540111. Each of the nine JHS class and subject combinations would have three interactive diagrams. The candidate catalogue contains 3,632 questions. Local checks passed. The owner approved publication and deployment. Verify production installation separately.

@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-28 | Phase 1.1 | Guest progress
+
+In `frontend`, `VITE_API_URL='' npm run build` passed, `node --test tests/*.test.js` passed 147 tests and `node tests/run-gameplay-browser.mjs` passed 12 gameplay and 13 UI cases using local Chromium 158 via `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. In `backend-rust`, `cargo test --locked --test auth --test gameplay_integrity` passed 17 + 16 tests. No live data used.
+
+Independent review — Pass. A separate reviewer checked guest registration and grading, local offline results, 24 offline tests and the notice at 320 × 600. No data collection changed. Corrected the architecture guide’s incomplete description of optional guest fields. The system browser was missing and the Playwright download failed, so the local run used a standalone Chromium binary.
+
 ## 2026-12-28 | Upgrade 5 mathematical calculations
 
 Based on `225cacc`. All tests used local fixtures or disposable databases.

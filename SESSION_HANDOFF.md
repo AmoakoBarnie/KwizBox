@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-28 | Phase 1.1 | Guest progress
+
+Retain the shared notice when integrating the home redesign. Verify the deployed inventory and recovery separately before changing live data. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
 ## 2026-12-28 | Mathematical calculations
 
 Branch `feat/upgrade-5-calculations` targets GitHub publication. The local installation rehearsal used batch `2026-12-28-calculations-120`. See [the API](docs/02-architecture/API_DOCUMENTATION.md#mathematical-calculations), [ADR 018](docs/07-project-history/decisions/ADR-018-mathematical-calculations.md) and [review records](docs/05-testing/UPGRADE_5_REVIEW.json). Before a future rollout verify the latest main and production inventory, rehearse restoration and install the named batch with a backup. Check all 120 active rows, hints, solutions and equivalent answers through the deployed service. No new setting or migration is required.

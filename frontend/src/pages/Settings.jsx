@@ -1,3 +1,4 @@
+import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { classLabel } from '../classLevels.js'
 import { useState, useEffect } from 'react'
@@ -181,12 +182,11 @@ export default function Settings() {
                 </div>
                 <div className="settings-info-row">
                   <span className="settings-info-label">Type</span>
-                  <span className="settings-info-value">{user.is_guest ? 'Guest (device-only)' : 'Registered account'}</span>
+                  <span className="settings-info-value">{user.is_guest ? 'Guest session' : 'Registered account'}</span>
                 </div>
                 {user.is_guest && (
                   <motion.div className="guest-nudge" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-                    <p className="gn-title">Guest progress is stored on this device only.</p>
-                    <p className="gn-sub">Sign up to keep progress forever and join leaderboards.</p>
+                    <GuestProgressNotice />
                   </motion.div>
                 )}
               </div>

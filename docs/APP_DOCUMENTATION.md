@@ -81,7 +81,7 @@ Only the host and first other participant can use room chat. A guest can take th
 
 ## Progress and accounts
 
-Use a registered account to return to your profile and track progress. Guest play also uses a server session. A guest nickname alone cannot recover that session. Profile shows progress and badges. Leaderboards let players compare scores by class, school or time period.
+Use a registered account to return to your profile and track progress. KwizBox saves online guest progress on the server. You need the guest session on your device to see it. A nickname cannot recover the session. Signing up starts a separate account with new scores. Offline Practice results stay on your device. Profile shows progress and badges. Leaderboards let players compare scores by class, school or time period.
 
 ## My Learning
 
