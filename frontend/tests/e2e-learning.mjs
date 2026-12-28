@@ -100,8 +100,27 @@ with db:
     assert.equal(q.topic, config.topic)
     assert.equal(q.subject, config.subject)
     assert.equal(q.class_level, 'S1')
-    const wrong = (byId.get(q.id).answer_index + 1) % q.options.length
+    const row = byId.get(q.id)
+    const correct = q.options.indexOf(row['option_' + 'abcd'[row.answer_index]])
+    assert.ok(correct >= 0, 'Expected the correct answer in the displayed option order')
+    const wrong = (correct + 1) % q.options.length
+    const pendingCheck = page.waitForResponse(r => r.url() === base + '/quiz/check')
     await page.locator('button.option').nth(wrong).click()
+    let checked = await pendingCheck
+    // Earlier disposable browser journeys share the real IP-based check limit.
+    // If they filled this minute's window, use the same on-screen retry as a learner.
+    if (checked.status() === 429) {
+      console.log('Waiting for the shared answer-check window before retrying My Learning')
+      const retry = button('Retry answer check')
+      await expect(retry).toBeVisible()
+      await delay(61000)
+      const pendingRetry = page.waitForResponse(r => r.url() === base + '/quiz/check')
+      await retry.click()
+      checked = await pendingRetry
+    }
+    assert.equal(checked.status(), 200, await checked.text())
+    assert.equal((await checked.json()).is_correct, false)
+    await expect(page.locator('.feedback-line')).toHaveClass(/wrong/)
     await page.locator('.next-btn').click()
   }
   await button('Open Mistake Notebook').click()
