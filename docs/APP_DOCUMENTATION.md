@@ -85,9 +85,11 @@ Choose your class and subject. The day changes at midnight UTC. Compare results 
 
 ## Offline Practice
 
-1. While connected, open Offline Practice and download a pack.
+1. While connected, open Offline Practice and download a pack. **Low-data mode** shows choices with text-only questions and saves up to 12. Switch it off to include diagrams.
 2. On the web, wait for the app shell to be ready before closing the app. Android bundles its own shell.
 3. Reopen on the same device and browser profile. Choose Offline Practice to play the saved pack.
+
+If a diagram cannot be saved, the download stops before replacing an existing pack. If images go missing later, reconnect, turn off low-data mode and tap **Restore diagrams** beside the pack. This keeps its questions and practice history. Use **Update** to replace the questions.
 
 The device grades answers locally. Offline scores stay off the leaderboard. If browser storage is cleared or evicted, reconnect to restore the shell and download another pack.
 

@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+The offline picker and download now apply the same classic and low-data filters. Downloads verify required diagrams before replacing a pack. Restore diagrams repairs missing images without changing questions or history.
+
 ## 2026-12-29 | Phase 1.4 | Available quiz subjects
 
 The quiz menu explains unavailable saved classes and subjects, keeps valid links and requires an explicit replacement. All subjects appears only for two or more regular subject pools. Dedicated activities stay selectable.

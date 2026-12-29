@@ -36,8 +36,12 @@ exception:
    banner, hides the leaderboard action, and offers “Practise again”.
 6. **Media is cached explicitly.** Question diagrams are fetched into Cache
    Storage (`kwizbox-offline-media`) at download time and read back as object
-   URLs during offline play, because the PWA service worker is currently
-   disabled and Cache Storage does not intercept requests on its own.
+   URLs during offline play. The shell worker handles public app assets separately.
+   As of 29 December 2026 the browser checks each required same-origin
+   diagram before replacing the pack, including a read back from the media
+   cache. The player checks again before timing or grading. A failed check
+   offers recovery through the library. Restoration fetches only missing
+   or invalid images and leaves the pack and local results unchanged.
 
 ## Consequences
 

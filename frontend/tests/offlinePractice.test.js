@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   buildOfflineResult,
+  cacheOfflineMedia,
   clearOfflinePack,
   connectionIsMetered,
   effectiveDownloadCount,
@@ -440,4 +441,35 @@ test('low-data packs exclude diagrams when a legacy server ignores text_only', a
   const fetchPack = async () => [{ id: 4, image_url: '/diagram.svg' }, { id: 5 }]
   assert.deepEqual(await requestOfflinePack(fetchPack, { count: 12, text_only: true }), [{ id: 5 }])
   assert.equal((await requestOfflinePack(fetchPack, { count: 12 })).length, 2)
+})
+
+test('diagram caching counts unavailable, duplicate, failed and unreadable media before saving', async () => {
+  const original = { caches: globalThis.caches, location: globalThis.location, fetch: globalThis.fetch }
+  const questions = ['a.svg', 'a.svg', 'bad.svg', 'lost.svg', 'https://elsewhere.test/not-local'].map(image_url => ({ image_url }))
+  try {
+    delete globalThis.caches
+    assert.deepEqual(await cacheOfflineMedia(questions), { total: 4, cached: 0, skipped: false })
+    assert.deepEqual(await cacheOfflineMedia([{ id: 1 }]), { total: 0, cached: 0, skipped: false })
+    const calls = []
+    const entries = new Map()
+    globalThis.location = { origin: 'https://kwizbox.test' }
+    globalThis.caches = { async open() { return {
+      async match(href) { return entries.get(href)?.clone() },
+      async put(href, response) { if (href.endsWith('a.svg')) entries.set(href, response) },
+    } } }
+    globalThis.fetch = async href => {
+      calls.push(href)
+      return href.endsWith('/bad.svg')
+        ? new Response('<html>Not found</html>')
+        : new Response('<svg xmlns="http://www.w3.org/2000/svg"/>', { headers: { 'Content-Type': 'image/svg+xml' } })
+    }
+    assert.deepEqual(await cacheOfflineMedia(questions), { total: 4, cached: 1, skipped: false })
+    assert.equal((await cacheOfflineMedia(questions.slice(0, 2))).cached, 1)
+    assert.deepEqual(calls.map(href => new URL(href).pathname), ['/a.svg', '/bad.svg', '/lost.svg'])
+  } finally {
+    for (const [key, value] of Object.entries(original)) {
+      if (value === undefined) delete globalThis[key]
+      else globalThis[key] = value
+    }
+  }
 })

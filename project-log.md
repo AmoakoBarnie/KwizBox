@@ -509,3 +509,7 @@ All players now use nine server-validated quick replies. Families can turn chat 
 ## 2026-12-29 | Phase 1.4 | Available quiz subjects
 
 The quiz menu explains unavailable saved classes and subjects, keeps valid links and requires an explicit replacement. All subjects appears only for two or more regular subject pools. Dedicated activities stay selectable. On `acc1fd3` plus this patch, `npm run build` passed. `node --test tests/*.test.js` passed 157 tests. `node tests/run-gameplay-browser.mjs` passed 14 gameplay and 24 UI checks with local fixtures, including 320px stale-link recovery, class changes, empty menus and retry. `cargo test --locked --test curriculum_parity_live` passed four tests against the disposable database.
+
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+The offline picker and download now apply the same classic and low-data filters. Downloads verify required diagrams before replacing a pack. Restore diagrams repairs missing images without changing questions or history. On `f783982` plus this patch, `cargo test --locked --test curriculum_parity_live --test gameplay_integrity` passed 21 tests after adding the required strand to the synthetic B8 fixture. Rust formatting, locked build and Clippy with warnings denied passed. `npm run build`, `node --test tests/*.test.js` (158) and `node tests/run-gameplay-browser.mjs` (38) passed. `node tests/e2e-offline-start.mjs` passed all nine scenarios twice, including invalid image data, eviction, repair and a cold restart using Chromium, Rust and isolated SQLite.

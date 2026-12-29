@@ -518,3 +518,7 @@ A guest record can be removed and its numeric ID reused. Check the join and crea
 ## 2026-12-29 | Phase 1.4 | Available quiz subjects
 
 An empty subject map can represent a dedicated activity. Count topic-bearing subjects when deciding whether a mixed round is available. A saved link must never select a different subject by itself.
+
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+Use the effective image field for both topic discovery and downloads. Verify diagram decoding and cache readback before saving. An activated service worker can still leave the current page uncontrolled, so require a controlled navigation before the offline restart.

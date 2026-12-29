@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+Low-data choices included image-only topics. Saving questions before checking the media cache could silently replace a playable pack with an incomplete one. The browser test also raced the first worker-controlled navigation in #121.
+
 ## 2026-12-29 | Phase 1.4 | Available quiz subjects
 
 An old subject link silently cleared the selection. A single ordinary subject plus an activity-only subject could incorrectly enable All subjects. A failed refresh could leave old choices on screen.

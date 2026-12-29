@@ -684,6 +684,9 @@ fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64>
 // Pack pool / selection
 // ---------------------------------------------------------------------------
 
+// Low-data discovery and downloads must use the same effective image field.
+pub(super) const TEXT_ONLY: &str = " AND COALESCE(image_url, '') = ''";
+
 async fn pool_ids(
     state: &AppState,
     body: &PackRequest,
@@ -696,7 +699,7 @@ async fn pool_ids(
     qb.push(" AND is_active = 1");
     // Filter the reviewed image field before selecting a low-data pack.
     if !online && body.text_only {
-        qb.push(" AND COALESCE(image_url, '') = ''");
+        qb.push(TEXT_ONLY);
     }
     if body.reading_passages {
         qb.push(" AND question_type = 'reading'");
