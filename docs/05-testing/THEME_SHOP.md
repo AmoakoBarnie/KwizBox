@@ -1,5 +1,17 @@
 # Theme Shop review
 
+## Illustrated progress and badge details · 29 December 2026
+
+The follow-up to `c118424` adds theme artwork to the three score cards, an emblem on the level bar and a stage behind the existing 3D avatar. Badge details use the user's current theme. The existing achievement list decides whether to show the medal or a lock.
+
+1. Open My Progress. Compare the score cards and the level bar with the saved progress. Switch to Avatar and check that the stage sits behind the selected model.
+2. Open Rewards or Badges. Select an earned medal with Enter. Check the name and celebration, then press Escape and check that the same badge has focus.
+3. Open a locked badge. Check the goal and the absence of confetti. Use **Back to badges** to return. Repeat with reduced motion, including an earned badge.
+
+From `frontend/`, `VITE_API_URL='' npm run build` passed with the Vite chunk size advisory. `node --test tests/*.test.js` passed 152 tests, `node tests/run-gameplay-browser.mjs` passed 12 gameplay audits and 24 UI tests, and `node tests/auth-offline.mjs` passed 7 checks. The medal test verified keyboard focus, reduced motion, theme selection, unchanged balance and no account writes.
+
+Local Chromium checks covered the four sections across six themes, two modes and three widths (320, 390 and 1280 px). All 144 layout checks passed. Earned and locked details opened in each theme using test accounts. Physical device testing remains separate.
+
 ## My Progress navigation · 29 December 2026
 
 The follow-up to the theme merge at `d6cde73` moves the catalogue into **My Progress → Shop**. The Home shortcut opens the same section at `/profile#theme-shop`. Settings opens `/profile#avatar`. Profiles without a catalogue fall back to Overview even if an old bookmark points to the shop. The account response still determines ownership and balance.

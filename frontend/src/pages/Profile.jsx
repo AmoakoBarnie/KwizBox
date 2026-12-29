@@ -2,12 +2,13 @@ import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import Campus from '../components/Campus.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { classLabel } from '../classLevels.js'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
 import {
+  accountTheme,
   coinsLabel,
   firstCorrectProgress,
   missionFraction,
@@ -18,7 +19,10 @@ import {
 } from '../rewards.js'
 import ThemeShop from '../components/ThemeShop.jsx'
 import { levelUp } from '../sound.js'
-import Mascot from '../components/Mascot.jsx'
+import Mascot, { useStillMascots } from '../components/Mascot.jsx'
+import Confetti from '../components/Confetti.jsx'
+import { BadgeMedal, MascotStage } from '../components/ProgressArt.jsx'
+import { ThemeSeal } from '../components/ThemeArt.jsx'
 import ProgressOverview from './ProgressOverview.jsx'
 
 function BadgeToast({ badge, onDone }) {
@@ -41,10 +45,36 @@ function BadgeToast({ badge, onDone }) {
   )
 }
 
-function Badges({ catalogue, earned }) {
+function BadgeDetail({ badge, earned, theme, onDismiss }) {
+  const dialog = useRef(null)
+  const still = useStillMascots()
+  useEffect(() => {
+    if (!dialog.current.open) dialog.current.showModal()
+  }, [])
+  return (
+    <dialog ref={dialog} className="badge-detail" aria-labelledby="badge-title"
+      aria-describedby="badge-state badge-goal" onClose={onDismiss}>
+      <div className="medal-stage">
+        <Campus compact />
+        {earned && !still && <Confetti theme={theme} />}
+        <BadgeMedal badge={badge} earned={earned} />
+      </div>
+      <div className="badge-detail-copy">
+        <div id="badge-state"><ThemeSeal theme={theme}>{earned ? 'Badge earned' : 'How to unlock'}</ThemeSeal></div>
+        <h2 id="badge-title">{badge.name}</h2>
+        <p id="badge-goal">{badge.desc}</p>
+        <button type="button" className="btn primary" onClick={() => dialog.current.close()}>Back to badges</button>
+      </div>
+    </dialog>
+  )
+}
+
+function Badges({ catalogue, earned, theme }) {
   const unlocked = catalogue.filter(b => earned.includes(b.id))
   const locked = catalogue.filter(b => !earned.includes(b.id))
   const [showAll, setShowAll] = useState(false)
+  const [selectedId, setSelectedId] = useState(null)
+  const selected = catalogue.find(b => b.id === selectedId)
   const visible = [...unlocked, ...locked]
   const limit = 6
   return (
@@ -57,11 +87,12 @@ function Badges({ catalogue, earned }) {
         {(showAll ? visible : visible.slice(0, limit)).map(b => {
           const hasBadge = earned.includes(b.id)
           return (
-            <div key={b.id} className={'badge-item ' + (hasBadge ? 'earned' : 'locked')}>
-              <span className="badge-icon"><Icon name={hasBadge ? b.icon : 'lock'} label={hasBadge ? 'Earned' : 'Locked'} /></span>
+            <button type="button" key={b.id} className={'badge-item ' + (hasBadge ? 'earned' : 'locked')}
+              aria-haspopup="dialog" onClick={() => setSelectedId(b.id)}>
+              <BadgeMedal badge={b} earned={hasBadge} />
               <span className="badge-name">{b.name}</span>
               <span className="badge-desc">{b.desc}</span>
-            </div>
+            </button>
           )
         })}
       </div>
@@ -69,6 +100,8 @@ function Badges({ catalogue, earned }) {
         onClick={() => setShowAll(!showAll)}>
         {showAll ? 'Show fewer badges' : 'Show all ' + visible.length + ' badges'}
       </button>}
+      {selected && <BadgeDetail badge={selected} earned={earned.includes(selected.id)}
+        theme={theme} onDismiss={() => setSelectedId(null)} />}
     </section>
   )
 }
@@ -227,6 +260,7 @@ export default function Profile() {
       <motion.div className="profile-header" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
         <Campus compact />
         <div className="profile-avatar-ring">
+          <MascotStage />
           <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
         </div>
         <div className="profile-identity">
@@ -303,7 +337,7 @@ export default function Profile() {
                 ))}
               </section>
             )}
-            <Badges catalogue={badgeCatalogue} earned={displayEarned} />
+            <Badges key={user.id} catalogue={badgeCatalogue} earned={displayEarned} theme={accountTheme(user)} />
           </div>
         )}
         {view === 'avatar' && (
@@ -315,6 +349,7 @@ export default function Profile() {
 
             <div className="avatar-preview-card">
               <div className="avatar-preview-inner">
+                <MascotStage />
                 <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
                 <AnimatePresence>
                   {saving && (

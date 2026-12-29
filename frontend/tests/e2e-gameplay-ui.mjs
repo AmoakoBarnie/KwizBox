@@ -596,6 +596,57 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('medals distinguish earned and locked badges, respect motion settings and never change the account', async () => {
+    const user = makeUser()
+    user.progress.rewards = {
+      balance: 25,
+      achievements: [{ badge_id: 'streak_3' }],
+      themes: { equipped_theme: 'royal', themes: [{ id: 'royal', owned: true, price: 90 }] },
+    }
+    const f = await fixture({ user })
+    const { page } = f
+    const writes = []
+    page.on('request', req => {
+      if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method())) writes.push(req.url())
+    })
+    try {
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.goto(base + '/profile')
+      await expect(page.locator('.progress-highlights .stat-art')).toHaveCount(3)
+      await expect(page.locator('.xp-track [role=progressbar]')).toHaveAttribute('aria-valuenow', '40')
+      await expect(page.locator('.xp-marker')).toHaveCSS('animation-name', 'none')
+      await page.getByRole('link', { name: 'Badges' }).click()
+      const medal = page.getByRole('button', { name: /Earned On Fire/ })
+      const detail = page.getByRole('dialog')
+      await medal.press('Enter')
+      await expect(detail).toHaveAccessibleName('On Fire')
+      await expect(detail).toContainText('Badge earned')
+      await expect(detail.locator('.campus-view')).toHaveAttribute('data-scene', 'royal')
+      await expect(detail.locator('.badge-medal')).toHaveCSS('animation-name', 'none')
+      await expect(detail.locator('.result-confetti')).toHaveCount(0)
+      await page.keyboard.press('Escape')
+      await expect(medal).toBeFocused()
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await medal.click()
+      await expect(detail.locator('.badge-medal')).toHaveCSS('animation-name', 'reveal-medal')
+      await expect(detail.locator('.result-confetti')).toHaveAttribute('data-burst', 'royal')
+      await detail.getByRole('button', { name: 'Back to badges' }).click()
+      await expect(medal).toBeFocused()
+      const locked = page.getByRole('button', { name: /Locked First Quiz/ })
+      await locked.click()
+      await expect(detail).toContainText('How to unlock')
+      await expect(detail).toContainText('Complete your first quiz')
+      await expect(detail.locator('.result-confetti')).toHaveCount(0)
+      assert.ok(await detail.evaluate(el => el.scrollWidth <= el.clientWidth))
+      await page.keyboard.press('Escape')
+      await expect(locked).toBeFocused()
+      await expect(page.locator('.profile-meta-row')).toContainText('25 KwizCoins')
+      await expect(page.locator('.badge-item.earned')).toHaveCount(1)
+      assert.deepEqual(writes, [])
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('a guest opening an unavailable shop returns to an empty progress overview', async () => {
     const f = await fixture({ user: makeUser({ is_guest: true, progress: { subjects: [], overall: { lifetime_score: 0 } } }) })
     try {

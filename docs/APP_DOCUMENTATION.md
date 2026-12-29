@@ -101,6 +101,8 @@ Open **My Progress** from Home. **Overview** shows total points, accuracy and yo
 
 Choose **Rewards** to see missions and badges. If there are no missions or daily coins, this section is called **Badges**. Earned badges appear first. Use **Show all** to see the full collection. **Avatar** lets you choose a mascot and review saved preferences. The gear opens Settings.
 
+Tap an earned badge to see its medal in your theme. Tap a locked badge to see how to earn it. Choose **Back to badges** or press Escape to return to the collection. These previews are free. Turn on reduced motion in your device settings to skip the medal animation and celebration.
+
 Use a registered account to return to your profile and track progress. KwizBox saves online guest progress on the server. You need the guest session on your device to see it. A nickname cannot recover the session. Signing up starts a separate account with new scores. Offline Practice results stay on your device. Leaderboards let players compare scores by class, school or time period.
 
 ### Theme Shop
