@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A tinted copy of the full-colour bitmap would lose the white K. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="23" android:translateY="23"
+        android:scaleX="0.96875" android:scaleY="0.96875">
+        <path android:fillColor="#000000" android:pathData="M28.3,1 Q32,-0.7 35.7,1 L56.1,10.3 Q58.5,11.4 59.7,13.3 L35.5,25.3 Q32.2,27 28.9,25.4 L4.5,13.3 Q5.7,11.4 8.1,10.3 Z"/>
+        <path android:fillColor="#000000" android:pathData="M3,16.3 L12,20.8 V54 L6.7,51.2 Q3,49.3 3,45 Z M22.5,26 L30.4,29.8 L22.5,38 Z M22.5,46 L36,62.5 Q32,64.6 28,62.5 L22.5,59.6 Z M61,16.3 V45.1 Q61,49.1 57.1,51.2 L46,57.3 L32.9,41.3 L47,23.3 Z"/>
+    </group>
+</vector>

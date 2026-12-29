@@ -116,9 +116,17 @@ export async function buildShareCardPng({ result, cfg, user }) {
 
   // ---- Brand ----
   ctx.textBaseline = 'alphabetic'
-  ctx.fillStyle = '#ffd23f'
-  ctx.font = '800 56px "Segoe UI", system-ui, -apple-system, sans-serif'
-  ctx.fillText('KwizBox', left, 205)
+  const logo = new Image()
+  logo.src = '/kwizbox-logo.svg'
+  try {
+    await logo.decode()
+    ctx.drawImage(logo, left, 129, 281, 89)
+  } catch {
+    // An unavailable image must never stop a learner saving a result.
+    ctx.fillStyle = '#ffd23f'
+    ctx.font = '800 56px system-ui, sans-serif'
+    ctx.fillText('KwizBox', left, 205)
+  }
   ctx.fillStyle = 'rgba(255, 255, 255, 0.62)'
   ctx.font = '600 26px "Segoe UI", system-ui, sans-serif'
   ctx.fillText('QUIZ RESULT · GHANA', left, 246)

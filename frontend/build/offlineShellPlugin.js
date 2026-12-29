@@ -14,7 +14,12 @@ const manifest = {
   display: 'standalone',
   background_color: '#ffffff',
   theme_color: '#0b7a4b',
-  icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+  icons: [
+    { src: '/kwizbox-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: '/kwizbox-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: '/kwizbox-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+  ],
 }
 
 // Hash the actual emitted bytes, including the worker implementation. A failed
@@ -50,7 +55,8 @@ export function offlineShellPlugin() {
       const outDir = resolve(options.dir || resolve(config.root, config.build.outDir))
       const names = Object.keys(bundle).filter((name) => name === 'index.html'
         || /^assets\/[^/]+\.(?:js|css)$/.test(name))
-      names.push('favicon.svg', 'manifest.webmanifest')
+      names.push('favicon.ico', 'apple-touch-icon.png', 'kwizbox-logo.svg', 'manifest.webmanifest',
+        ...manifest.icons.map(icon => icon.src.slice(1)))
       const files = await Promise.all(names.map(async (name) => ({
         url: `/${name}`, source: await readFile(resolve(outDir, name)),
       })))
