@@ -29,7 +29,7 @@ use axum::{
     routing::get,
     Json, Router,
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 use sqlx::Sqlite;
 
@@ -60,6 +60,20 @@ pub struct TopicsQuery {
     pub activity_subjects: bool,
     #[serde(default)]
     pub text_only: bool,
+    #[serde(default)]
+    pub availability: bool,
+}
+
+#[derive(Default, Serialize)]
+struct SubjectSize {
+    total: usize,
+    topics: BTreeMap<String, TopicSize>,
+}
+
+#[derive(Default, Serialize)]
+struct TopicSize {
+    total: usize,
+    sub_topics: BTreeMap<String, usize>,
 }
 
 pub fn router() -> Router<AppState> {
@@ -183,6 +197,12 @@ async fn topics(
     let subject = query.subject.filter(|value| !value.is_empty());
     let class_level = query.class_level.filter(|value| !value.is_empty());
 
+    // The expanded response is opt-in, scoped to one class and read-only.
+    if query.availability && class_level.is_none() {
+        return Err(AppError::BadRequestDetail(
+            "Choose a class for round sizes.".into(),
+        ));
+    }
     let practice = query.practice_catalogue && !query.daily && !query.text_only;
     let view = if practice {
         "practice_questions"
@@ -221,7 +241,33 @@ async fn topics(
         BTreeMap::new();
     // An activity-only subject may be selected without inventing a topic
     // that would fail to return any questions in the standard mode.
-    if practice && query.activity_subjects {
+    let mut sizes = BTreeMap::<String, SubjectSize>::new();
+    let mut activities = super::quiz::ActivitySizes::default();
+    if practice && query.activity_subjects && query.availability {
+        let grade = class_level.as_deref().expect("checked class");
+        let extra = sqlx::query_as(
+            "SELECT id, subject, question_type FROM practice_questions
+             WHERE is_active=1 AND class_level=?1 AND (?2 IS NULL OR subject=?2)
+             AND question_type IN ('reading','calculation','listening','dictation')",
+        )
+        .bind(grade)
+        .bind(subject.as_deref())
+        .fetch_all(&state.pool)
+        .await?;
+        activities = super::quiz::activity_sizes(grade, extra);
+        for (name, count) in [
+            ("English", activities.reading + activities.listening),
+            ("Mathematics", activities.calculations),
+        ] {
+            if count > 0 {
+                grouped
+                    .entry(name.into())
+                    .or_default()
+                    .entry(grade.into())
+                    .or_default();
+            }
+        }
+    } else if practice && query.activity_subjects {
         let extra: Vec<(String,String)> = sqlx::query_as(
             "SELECT DISTINCT subject, class_level FROM practice_questions
              WHERE is_active = 1 AND question_type IN ('reading','calculation','listening','dictation')
@@ -231,10 +277,26 @@ async fn topics(
             grouped.entry(name).or_default().entry(grade).or_default();
         }
     }
-    let day = crate::timeutil::utc_now_date();
+    let now = crate::timeutil::now_unix();
+    let day = crate::timeutil::civil_from_days(now.div_euclid(86400));
+    let mut mixed = BTreeSet::new();
     for (id, subject, class_level, topic, sub_topic) in rows {
         if query.daily && !super::quiz::daily_available(id, &class_level, &subject, day) {
             continue;
+        }
+        if query.availability {
+            // Named launches can precede the shared Daily release by one day.
+            if !query.daily || super::quiz::daily_available(id, &class_level, "Mixed", day) {
+                mixed.insert(subject.clone());
+                sizes.entry("Mixed".to_owned()).or_default().total += 1;
+            }
+            let counts = sizes.entry(subject.clone()).or_default();
+            counts.total += 1;
+            let scope = counts.topics.entry(topic.clone()).or_default();
+            scope.total += 1;
+            if let Some(name) = sub_topic.as_ref().filter(|name| !name.is_empty()) {
+                *scope.sub_topics.entry(name.clone()).or_default() += 1;
+            }
         }
         let sub_topics = grouped
             .entry(subject)
@@ -266,5 +328,14 @@ async fn topics(
         root.insert(subject, Value::Object(levels_map));
     }
 
+    if query.availability {
+        if mixed.len() < 2 {
+            sizes.remove("Mixed");
+        }
+        return Ok(Json(json!({
+            "topics": root, "sizes": sizes, "activities": activities,
+            "refresh_in": query.daily.then_some(86400 - now.rem_euclid(86400))
+        })));
+    }
     Ok(Json(Value::Object(root)))
 }

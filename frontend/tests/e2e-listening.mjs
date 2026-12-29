@@ -65,9 +65,9 @@ await withReviewedBatch('2026-12-28-listening-120', async ({ repo, browser, base
   await page.goto(choose)
   const reading = page.locator('.reading-toggle input')
   const listening = page.locator('.listening-toggle input')
-  await reading.check()
   await listening.check()
-  await expect(reading).not.toBeChecked()
+  // This fixture installs only the listening batch.
+  await expect(reading).toHaveCount(0)
   const setup = page.locator('.listening-setup')
   await setup.locator('button').press('Enter')
   await expect(setup.getByRole('status')).toContainText('beep')

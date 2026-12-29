@@ -46,10 +46,17 @@ export function resolveCurriculumSelection(byTopic, requestedTopic, requestedSub
   return { topics, topic, subTopics, subTopic }
 }
 
-// Perfect Run is a Free Play presentation goal only. It never changes the
-// server-selected pack, the graded answers, scoring, XP, or badge eligibility:
-// a round still needs 12 correct graded answers out of at least 12 questions.
+// The grading rule stays fixed even if the available pool shrinks.
 export const PERFECT_RUN_TARGET = 12
+
+// A missing preview from an older release is different from an empty pool.
+export function roundCapacity(sizes, subject, topic, subTopic) {
+  if (!sizes) return null
+  const pool = sizes[subject]
+  if (!topic) return pool?.total ?? 0
+  const scope = pool?.topics?.[topic]
+  return (subTopic ? scope?.sub_topics?.[subTopic] : scope?.total) ?? 0
+}
 
 // Only replay the selection. Attempt IDs, answers and other modes stay out.
 export function perfectRunParams(cfg) {

@@ -51,6 +51,14 @@ pub(super) fn validate(body: &PackRequest, online: bool) -> Result<(), AppError>
     Ok(())
 }
 
+pub(super) fn available(pool: &[i64]) -> usize {
+    let bank = catalogue();
+    pool.iter()
+        .filter_map(|id| bank.get(id).map(|clip| &clip.url))
+        .collect::<HashSet<_>>()
+        .len()
+}
+
 pub(super) fn select(body: &PackRequest, pool: &[i64], seen: &[i64]) -> Vec<i64> {
     let bank = catalogue();
     // Use only the active, filtered pool. Break ties between unanswered

@@ -75,13 +75,15 @@ Choose **Free Play**, a class from **BS4–BS6** and **Mathematics** while onlin
 
 ### Perfect Run and revision
 
+Check the round length under **Start quiz**. A short selection still works for practice. To try for 12 correct answers, broaden the topic or choose another subject. **Perfect Run goal** becomes available when the selection has at least 12 questions. Reading counts complete passages. Listening counts distinct recordings and adjusts when you choose transcripts.
+
 Turn on **Perfect Run goal** to aim for 12 correct answers. A miss lets you keep playing. A shorter round counts as practice, even if you get every answer right. Choose **Try Perfect Run Again** for a new quiz with the same class, subject, topic and subtopic. Some questions may repeat. Choose **Change selection** to try a broader topic.
 
 After any online Free Play round with missed questions, open **Revise mistakes** before refreshing the results page. Answer each question once and read the explanation. Revision accuracy counts only the questions you have tried again. Your original quiz score stays the same.
 
 ## Daily Challenge
 
-Choose your class and subject. The day changes at midnight UTC. Compare results with someone using the same selection. Different filters or a change to the available bank can produce different questions. Personal Free Play history does not change the Daily pack.
+Choose your class and subject. The menu refreshes at midnight UTC and shows only choices that have opened for Daily. All subjects can receive a new batch later than a single subject. Compare results with someone using the same selection. Different filters or a change to the available bank can produce different questions. Personal Free Play history does not change the Daily pack.
 
 ## Offline Practice
 

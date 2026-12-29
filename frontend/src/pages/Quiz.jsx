@@ -203,12 +203,9 @@ export default function Quiz() {
         setPack(c.questions); setStartedAt(Date.now())
         return
       }
-      // An explicit second run may need the recent questions to reach 12.
-      // Ask the server for a fresh pack without clearing other Free Play history.
-      const replay = perfectRun && location.state?.replayPerfectRun === true
-      // The server rotates whole passages. Per-question exclusions can
-      // leave fewer than four complete passages for a Perfect Run.
-      const filters = cfg.daily || replay || reading || calculations || listening ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
+      // Browser exclusions could turn an eligible 12-question selection into
+      // a short pack. The server still prefers unseen items and grades normally.
+      const filters = cfg.daily || perfectRun || reading || calculations || listening ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
       let issued
       try {
         issued = await api.packWithAttempt(filters, token, signal)

@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+The chooser shows the available round length, refreshes Daily choices at the server’s UTC boundary and offers Perfect Run only with 12 questions. It counts complete passages, separate recordings and eligible calculations. Short rounds stay playable. Grading is unchanged. Use the web app and Rust API together. Older API responses can still supply ordinary topics but cannot confirm a Perfect Run. Continue with the automated catalogue audit.
+
 ## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
 
 The offline picker and download now apply the same classic and low-data filters. Downloads verify required diagrams before replacing a pack. Restore diagrams repairs missing images without changing questions or history. Run the menu and pack checks on the deployed catalogue when a release is authorized. Continue with Daily and Perfect Run eligibility.

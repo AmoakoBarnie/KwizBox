@@ -10,7 +10,7 @@ import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import { subjectLabel, subjectsForClass } from '../subjects.js'
 import { readingParams, supportsReading } from '../reading.js'
-import { resolveCurriculumSelection } from '../quizRules.js'
+import { PERFECT_RUN_TARGET, resolveCurriculumSelection, roundCapacity } from '../quizRules.js'
 import PlayBanner from '../components/PlayBanner.jsx'
 import { useStillMascots } from '../components/Mascot.jsx'
 import './ChooseQuiz.css'
@@ -95,21 +95,15 @@ export default function ChooseQuiz() {
   const offline = params.get('offline') === 'true'
   const daily = !offline && params.get('daily') === 'true'
   const selection = { class_level: cls, subject, daily, offline }
-  const canRead = supportsReading(selection)
-  const canCalculate = supportsCalculations(selection)
-  const canListen = supportsListening(selection)
   const [activity, setActivity] = useState(() => {
-    if (canListen && params.get('listening') === 'true') return 'listening'
-    if (canRead && params.get('reading_passages') === 'true') return 'reading'
-    if (canCalculate && params.get('calculations') === 'true') return 'calculations'
+    if (supportsListening(selection) && params.get('listening') === 'true') return 'listening'
+    if (supportsReading(selection) && params.get('reading_passages') === 'true') return 'reading'
+    if (supportsCalculations(selection) && params.get('calculations') === 'true') return 'calculations'
     return ''
   })
   const [assisted, setAssisted] = useState(() => params.get('transcript_assist') === 'true')
-  const listening = canListen && activity === 'listening'
-  const otherActivity = (canRead && activity === 'reading') || (canCalculate && activity === 'calculations')
-  const special = listening || otherActivity
   const mode = offline ? 'Offline Practice' : daily ? 'Daily Challenge' : 'Free Play'
-  const [perfectRun, setPerfectRun] = useState(
+  const [wantsPerfect, setPerfectRun] = useState(
     () => !offline && !daily && params.get('perfect_run') === 'true',
   )
   const [curriculum, setCurriculum] = useState(null)
@@ -119,7 +113,15 @@ export default function ChooseQuiz() {
   const textOnly = offline && prefs.lowData
   const curriculumKey = JSON.stringify([cls, offline, daily, textOnly])
   const loaded = curriculum?.key === curriculumKey
-  const available = loaded ? subjectsForClass(curriculum.data, cls) : []
+  const available = loaded ? subjectsForClass(curriculum.data, cls, curriculum.sizes) : []
+  const activities = loaded ? curriculum.activities : null
+  const canRead = supportsReading(selection) && activities?.reading > 0
+  const canCalculate = supportsCalculations(selection) && activities?.calculations > 0
+  const canListen = supportsListening(selection) && activities?.listening > 0
+  const listening = canListen && activity === 'listening'
+  const otherActivity = (canRead && activity === 'reading') || (canCalculate && activity === 'calculations')
+  const special = listening || otherActivity
+  const activityUnavailable = loaded && Boolean(activity) && !special
   const byTopic = loaded ? curriculum.data?.[subject]?.[cls] || {} : {}
   const { topics, subTopics } = resolveCurriculumSelection(byTopic, topic, subTopic, true)
   const loadingTopics = Boolean(cls && !loaded && !curriculumError)
@@ -144,22 +146,28 @@ export default function ChooseQuiz() {
     setCurriculumError('')
     if (!cls || !online) return
     setCurriculum(null)
-    api.curriculum.topics(daily, offline, textOnly)
-      .then(data => {
+    let midnight
+    api.curriculum.topics(daily, offline, textOnly, cls)
+      .then(result => {
         if (cancelled) return
-        if (!subjectsForClass(data, cls).includes(subject)) {
+        const data = result.topics ?? result
+        const { sizes, activities, refresh_in: refreshIn } = result
+        if (daily && refreshIn > 0) {
+          midnight = setTimeout(() => setCurriculumRetry(n => n + 1), refreshIn * 1000)
+        }
+        if (!subjectsForClass(data, cls, sizes).includes(subject)) {
           if (subject) setUnavailableSubject(true)
           setSubject('')
           setTopic('')
           setSubTopic('')
           setActivity('')
         }
-        setCurriculum({ key: curriculumKey, data })
+        setCurriculum({ key: curriculumKey, data, sizes, activities })
       })
       .catch(() => {
         if (!cancelled) setCurriculumError('Could not load topics. Check your connection and retry.')
       })
-    return () => { cancelled = true }
+    return () => { cancelled = true; clearTimeout(midnight) }
   }, [cls, offline, daily, textOnly, curriculumRetry, online])
 
   // Load the offline library saved on this device and track connection changes.
@@ -209,7 +217,15 @@ export default function ChooseQuiz() {
   const empty = loaded && Boolean(subject) && subject !== 'Mixed' && topics.length === 0
   const invalidFilter = !special && loaded && ((topic && !topics.includes(topic)) ||
     (subTopic && !subTopics.includes(subTopic)))
-  const ready = available.includes(subject) && (special || (!empty && !invalidFilter))
+  const capacity = !loaded || offline ? null : special
+    ? activities[listening && assisted ? 'assisted' : activity] ?? 0
+    : roundCapacity(curriculum.sizes, subject, topic, subTopic)
+  const ready = available.includes(subject) && !activityUnavailable && capacity !== 0 &&
+    (special || (!empty && !invalidFilter))
+  const canPerfect = ready && !daily && !offline && capacity >= PERFECT_RUN_TARGET
+  const perfectRun = canPerfect && wantsPerfect
+  const length = Math.min(PERFECT_RUN_TARGET, capacity ?? PERFECT_RUN_TARGET)
+  const roundLabel = `up to ${length} question${length === 1 ? '' : 's'}`
   const libraryStats = offlineLibraryStats(library)
   const selectionSaved = offline && library.some((pack) => pack.id === offlinePackId({ class_level: cls, subject, topic, sub_topic: subTopic }))
   function offlineConfig() {
@@ -472,10 +488,10 @@ export default function ChooseQuiz() {
                 <span className="perfect-run-toggle-copy">
                   {canRead ? <>
                     <strong><Icon name="books" /> Reading comprehension</strong>
-                    <small>Read four passages and answer three questions on each. Take your time reading.</small>
+                    <small>Answer three questions per passage. Take your time reading.</small>
                   </> : <>
                     <strong><Icon name="math" /> Mathematical calculations</strong>
-                    <small>Solve 12 problems at your own pace with a keypad, hints and space to work.</small>
+                    <small>Solve problems at your own pace with a keypad, hints and space to work.</small>
                   </>}
                 </span>
                 <span className="perfect-run-state" aria-hidden="true">{otherActivity ? 'On' : 'Off'}</span>
@@ -492,7 +508,7 @@ export default function ChooseQuiz() {
                 }} />
                 <span className="perfect-run-toggle-copy">
                   <strong><Icon name="headphones" /> Listening practice</strong>
-                  <small>Listen to 12 recordings. Replay at your own pace without a timer.</small>
+                  <small>Replay each recording at your own pace without a timer.</small>
                 </span>
                 <span className="perfect-run-state" aria-hidden="true">{listening ? 'On' : 'Off'}</span>
               </label>
@@ -513,18 +529,25 @@ export default function ChooseQuiz() {
               expanded={open === 'subtopic'} toggle={() => toggle('subtopic')} choose={setSubTopic} />
           )}
 
-          {/* Free Play only: the goal changes presentation, never the pack or grading. */}
+          {activityUnavailable && <div role="alert">
+            <p>This activity is unavailable. Choose another activity or subject.</p>
+            {!empty && <button className="btn" onClick={() => setActivity('')}>Use standard questions</button>}
+          </div>}
+          {listening && assisted && !capacity && <p role="alert">No recordings with transcripts are available. Turn off Read along to continue.</p>}
           {!offline && !daily && (
             <div className="section-row perfect-run-option">
               <label className={`perfect-run-toggle${perfectRun ? ' selected' : ''}`}>
                 <input
                   type="checkbox"
+                  disabled={!canPerfect}
                   checked={perfectRun}
                   onChange={(event) => setPerfectRun(event.target.checked)}
                 />
                 <span className="perfect-run-toggle-copy">
                   <strong><Icon name="gem" /> Perfect Run goal</strong>
-                  <small>Try to get all 12 right. A miss keeps the round going.</small>
+                  <small>{canPerfect ? 'Try to get all 12 right. A miss keeps the round going.'
+                    : ready && capacity !== null ? 'Practise this shorter round or choose a wider selection for 12 questions.'
+                      : 'Choose a selection with 12 questions.'}</small>
                 </span>
                 <span className="perfect-run-state" aria-hidden="true">{perfectRun ? 'On' : 'Off'}</span>
               </label>
@@ -611,10 +634,10 @@ export default function ChooseQuiz() {
               ? (empty ? 'Choose an activity above or another subject.'
                 : loadingTopics ? 'Waiting for curriculum topics'
                   : invalidFilter ? 'Choose an available topic to begin.' : 'Pick a class and subject to begin')
-              : listening ? `${classLabel(cls)} · English Language · Listening${assisted ? " with transcripts" : ""}`
-              : special && canRead ? `${classLabel(cls)} · English Language · Reading comprehension`
-              : special ? `${classLabel(cls)} · Mathematics · Calculations`
-              : `${classLabel(cls)} · ${subjectLabel(subject, cls)}${topic ? ` · ${topic}` : ''} — up to 12 questions`}
+              : listening ? `${classLabel(cls)} · English Language · Listening${assisted ? " with transcripts" : ""} — ${roundLabel}`
+              : special && canRead ? `${classLabel(cls)} · English Language · Reading comprehension — ${roundLabel}`
+              : special ? `${classLabel(cls)} · Mathematics · Calculations — ${roundLabel}`
+              : `${classLabel(cls)} · ${subjectLabel(subject, cls)}${topic ? ` · ${topic}` : ''} — ${roundLabel}`}
         </p>
       </>}
     </div>
