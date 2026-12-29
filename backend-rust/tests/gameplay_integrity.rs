@@ -641,3 +641,69 @@ async fn free_play_revisits_a_miss_only_when_due_and_in_scope() {
         1
     );
 }
+
+#[tokio::test]
+async fn offline_menus_and_packs_share_the_classic_and_text_only_filters() {
+    let env = Env::new().await;
+    for (id, topic, kind, image, active) in [
+        (78001, "Networks", "mcq", None, true),
+        (
+            78002,
+            "Diagram",
+            "image_mcq",
+            Some("/media/questions/diagram.svg"),
+            true,
+        ),
+        (
+            78003,
+            "Technology in the Community",
+            "blank_choice",
+            None,
+            true,
+        ),
+        (78004, "Withdrawn", "mcq", None, false),
+    ] {
+        sqlx::query("INSERT INTO questions (id,class_level,subject,topic,sub_topic,strand,difficulty,question,option_a,option_b,option_c,option_d,answer_index,explanation,is_active,question_type,image_url)
+        VALUES (?,'B8','Computing','Digital',?,'Digital','Easy','Fixture?','A','B','C','D',0,'Fixture',?,?,?)")
+            .bind(id).bind(topic).bind(active).bind(kind).bind(image).execute(&env.pool).await.unwrap();
+    }
+    let path = "/curriculum/topics?class_level=B8&subject=Computing";
+    let practice = env
+        .get(&format!("{path}&practice_catalogue=true"), None)
+        .await
+        .2;
+    assert_eq!(
+        practice["Computing"]["B8"]["Digital"],
+        json!(["Diagram", "Networks", "Technology in the Community"])
+    );
+    for text_only in [false, true] {
+        let (status, _, menu) = env
+            .get(&format!("{path}&text_only={text_only}"), None)
+            .await;
+        assert_eq!(status, 200);
+        let topics = menu["Computing"]["B8"]["Digital"].as_array().unwrap();
+        assert_eq!(topics.len(), if text_only { 1 } else { 2 });
+        for name in [
+            "Networks",
+            "Diagram",
+            "Technology in the Community",
+            "Withdrawn",
+        ] {
+            let body = json!({"class_level":"B8", "subject":"Computing", "topic":"Digital",
+                "sub_topic":name,"count":12,"practice_catalogue":true,"text_only":text_only});
+            let (code, _, pack) = env
+                .call("POST", "/quiz/offline-pack", None, Some(&body))
+                .await;
+            if topics.contains(&json!(name)) {
+                assert_eq!(code, 200, "{pack}");
+                assert_eq!(
+                    pack[0]["id"],
+                    if name == "Networks" { 78001 } else { 78002 }
+                );
+                assert!(!text_only || pack[0]["image_url"].is_null());
+            } else {
+                assert_eq!(code, 404, "{name}");
+            }
+        }
+    }
+}

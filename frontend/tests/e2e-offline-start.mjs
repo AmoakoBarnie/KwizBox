@@ -139,6 +139,23 @@ async function installed(page) {
   }, undefined, { timeout: 30000 })
 }
 
+async function controlledNavigation(page, url) {
+  // The worker deliberately does not claim existing clients. An activated
+  // registration can still race the browser's first controlled navigation.
+  // Wait for actual service-worker control while online; never relax the
+  // following cold-offline response, ready-state or cache assertions.
+  await expect.poll(async () => {
+    const connected = await page.goto(url)
+    return connected?.fromServiceWorker() === true &&
+      await page.evaluate(() => Boolean(navigator.serviceWorker.controller))
+  }, {
+    message: 'An online navigation must be controlled before closing the browser',
+    timeout: 15000,
+    intervals: [250, 500, 1000],
+  }).toBe(true)
+  await expect(page.locator('[data-offline-shell="ready"]')).toBeVisible({ timeout: 40000 })
+}
+
 async function cachesOn(page) {
   return page.evaluate(async () => {
     const inventory = {}
@@ -237,6 +254,20 @@ db.close()
   assert.equal(initial.status(), 200)
   assert.ok(initial.headers()['content-security-policy'])
   await expect(page.getByRole('button', { name: 'Save for offline', exact: true })).toBeEnabled()
+  // This fixture has only image questions. Low data must remove the whole selection.
+  const lowData = page.getByRole('checkbox', { name: /Low-data mode/ })
+  await lowData.check()
+  await expect(page.getByText(/No reviewed subjects are available/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Save for offline', exact: true })).toBeDisabled()
+  await lowData.uncheck()
+  await page.goto(initial.url())
+  const diagramFile = join(temporary, 'media', 'offline-fixture.svg')
+  const diagram = await readFile(diagramFile)
+  await writeFile(diagramFile, 'not a diagram')
+  await page.getByRole('button', { name: 'Save for offline', exact: true }).click()
+  await expect(page.getByText(/Some diagrams could not be saved/)).toBeVisible()
+  await expect(page.getByRole('button', { name: /Practice offline/ })).toHaveCount(0)
+  await writeFile(diagramFile, diagram)
   const packDownload = page.waitForResponse(response => response.url() === `${base}/quiz/offline-pack`)
   await page.getByRole('button', { name: 'Save for offline', exact: true }).click()
   const packResponse = await packDownload
@@ -246,9 +277,7 @@ db.close()
   assert.ok(pack.every(question => question.answer_index === 0))
   await expect(page.getByRole('button', { name: /Practice offline/ })).toBeEnabled()
   await installed(page)
-  await page.reload()
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
-  await expect(page.locator('[data-offline-shell="ready"]')).toBeVisible()
+  await controlledNavigation(page, page.url())
   const installedCaches = await assertPublicShellOnly(page)
   const downloadCaches = await cachesOn(page)
   assert.ok(downloadCaches['kwizbox-offline-media'].includes('/media/questions/offline-fixture.svg'))
@@ -272,7 +301,19 @@ db.close()
   assert.ok(repairedCaches['unrelated-app-data'].includes('/repair-marker'))
   assert.ok(repairedCaches['kwizbox-offline-media'].includes('/media/questions/offline-fixture.svg'))
   await expect(page.getByRole('button', { name: /Practice offline/ })).toBeEnabled()
-  console.log('PASS real chooser download, complete emitted worker install, missing-file repair and separate practice media')
+  phase = 'evicted practice diagram'
+  await page.evaluate(async () => (await caches.open('kwizbox-offline-media')).delete('/media/questions/offline-fixture.svg'))
+  await page.getByRole('button', { name: /Practice offline/ }).click()
+  await expect(page.getByText(/This pack needs missing diagrams/)).toBeVisible()
+  await expect(page.locator('.qcount')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Back to selection' }).click()
+  const downloads = () => state.requests.filter(r => r.path === '/quiz/offline-pack').length
+  const beforeRepair = downloads()
+  await page.getByRole('button', { name: 'Restore diagrams' }).click()
+  await expect(page.getByText(/Diagrams are ready/)).toBeVisible()
+  assert.equal(downloads(), beforeRepair)
+  assert.ok((await cachesOn(page))['kwizbox-offline-media'].includes('/media/questions/offline-fixture.svg'))
+  console.log('PASS low-data filter, failed image, real download, worker control, shell and diagram repair without replacing questions')
 
   const registration = await context.request.post(`${base}/auth/register`, {
     headers: { Origin: base },
@@ -487,20 +528,7 @@ db.close()
   ;({ context, page } = state)
   await page.goto(base)
   await installed(page)
-  // The worker deliberately does not claim existing clients. An activated
-  // registration can still race the browser's first controlled navigation.
-  // Wait for actual service-worker control while online; never relax the
-  // following cold-offline response, ready-state or cache assertions.
-  await expect.poll(async () => {
-    const connected = await page.goto(`${base}/choose-quiz?offline=true`)
-    return connected?.fromServiceWorker() === true &&
-      await page.evaluate(() => Boolean(navigator.serviceWorker.controller))
-  }, {
-    message: 'An online navigation must be controlled before closing the browser',
-    timeout: 15000,
-    intervals: [250, 500, 1000],
-  }).toBe(true)
-  await expect(page.locator('[data-offline-shell="ready"]')).toBeVisible({ timeout: 40000 })
+  await controlledNavigation(page, `${base}/choose-quiz?offline=true`)
   await assertPublicShellOnly(page)
   await noBrowserFailures(state)
   await context.close()

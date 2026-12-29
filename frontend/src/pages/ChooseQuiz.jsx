@@ -115,7 +115,9 @@ export default function ChooseQuiz() {
   const [curriculum, setCurriculum] = useState(null)
   const [curriculumError, setCurriculumError] = useState('')
   const [curriculumRetry, setCurriculumRetry] = useState(0)
-  const curriculumKey = JSON.stringify([cls, offline, daily])
+  const [prefs, setPrefs] = useState(getOfflinePrefs)
+  const textOnly = offline && prefs.lowData
+  const curriculumKey = JSON.stringify([cls, offline, daily, textOnly])
   const loaded = curriculum?.key === curriculumKey
   const available = loaded ? subjectsForClass(curriculum.data, cls) : []
   const byTopic = loaded ? curriculum.data?.[subject]?.[cls] || {} : {}
@@ -123,7 +125,6 @@ export default function ChooseQuiz() {
   const loadingTopics = Boolean(cls && !loaded && !curriculumError)
   const [open, setOpen] = useState(null) // 'class' | 'subject' | 'topic' | 'subtopic'
   const [library, setLibrary] = useState([])
-  const [prefs, setPrefs] = useState(getOfflinePrefs)
   const [offlineBusy, setOfflineBusy] = useState(false)
   const [offlineMessage, setOfflineMessage] = useState('')
   const [downloadState, setDownloadState] = useState(null)
@@ -143,7 +144,7 @@ export default function ChooseQuiz() {
     setCurriculumError('')
     if (!cls || !online) return
     setCurriculum(null)
-    api.curriculum.topics(daily, offline)
+    api.curriculum.topics(daily, offline, textOnly)
       .then(data => {
         if (cancelled) return
         if (!subjectsForClass(data, cls).includes(subject)) {
@@ -159,7 +160,7 @@ export default function ChooseQuiz() {
         if (!cancelled) setCurriculumError('Could not load topics. Check your connection and retry.')
       })
     return () => { cancelled = true }
-  }, [cls, offline, daily, curriculumRetry, online])
+  }, [cls, offline, daily, textOnly, curriculumRetry, online])
 
   // Load the offline library saved on this device and track connection changes.
   useEffect(() => {
@@ -225,6 +226,34 @@ export default function ChooseQuiz() {
     setPrefs(saveOfflinePrefs(patch))
   }
 
+  async function saveDiagrams(questions, key) {
+    const { cached, total } = await cacheOfflineMedia(questions, ({ done, total }) => {
+      setDownloadState({ key, stage: 'media', done, total })
+    })
+    if (cached < total) {
+      throw new Error('Some diagrams could not be saved. Check your connection and storage, or choose low-data mode.')
+    }
+  }
+
+  async function restoreDiagrams(pack) {
+    if (!online || offlineBusy) return
+    if (prefs.lowData || wifiBlocked) {
+      setOfflineMessage(prefs.lowData ? 'Turn off low-data mode to restore diagrams.' : 'Connect to Wi-Fi to restore diagrams.')
+      return
+    }
+    setOfflineBusy(true)
+    setOfflineMessage('')
+    try {
+      await saveDiagrams(pack.questions, pack.id)
+      setOfflineMessage('Diagrams are ready. Your questions and practice history are unchanged.')
+    } catch (error) {
+      setOfflineMessage(error.message)
+    } finally {
+      setOfflineBusy(false)
+      setDownloadState(null)
+    }
+  }
+
   async function fetchAndSavePack(config, count, { busyKey, isUpdate }) {
     setOfflineBusy(true)
     setOfflineMessage('')
@@ -242,16 +271,10 @@ export default function ChooseQuiz() {
       if (!Array.isArray(questions) || questions.length === 0) {
         throw new Error('No questions are available for this selection.')
       }
+      // Verify all diagrams before replacing a previous working download.
+      await saveDiagrams(questions, busyKey)
       setDownloadState({ key: busyKey, stage: 'saving', done: questions.length, total: questions.length })
       const saved = await saveOfflinePack({ config, questions, created_at: new Date().toISOString() })
-      if (!prefs.lowData) {
-        setDownloadState({ key: busyKey, stage: 'media', done: 0, total: 0 })
-        try {
-          await cacheOfflineMedia(questions, ({ done, total }) => {
-            setDownloadState({ key: busyKey, stage: 'media', done, total })
-          })
-        } catch {}
-      }
       setLibrary(await getOfflineLibrary())
       setOfflineMessage(isUpdate
         ? `Pack updated — ${saved.questions.length} questions saved on this device.`
@@ -328,8 +351,8 @@ export default function ChooseQuiz() {
     if (!downloadState || downloadState.key !== key) return null
     const { stage, done, total } = downloadState
     const percent = stage === 'questions' ? 15
-      : stage === 'saving' ? 40
-        : total ? 40 + Math.round((60 * done) / total) : 40
+      : stage === 'saving' ? 95
+        : total ? 20 + Math.round((70 * done) / total) : 20
     const label = stage === 'questions' ? 'Downloading questions…'
       : stage === 'saving' ? `Saving ${total} questions on this device…`
         : total ? `Saving images ${done} of ${total}…` : 'Saving images…'
@@ -410,6 +433,9 @@ export default function ChooseQuiz() {
                 <div className="row offline-library-actions">
                   <button className="btn primary" onClick={() => startOfflinePractice(pack)} disabled={offlineBusy}>Practice offline</button>
                   <button className="btn" onClick={() => updateLibraryPack(pack)} disabled={offlineBusy || !online}>Update</button>
+                  {pack.questions.some(q => q.image_url) && (
+                    <button className="btn" onClick={() => restoreDiagrams(pack)} disabled={offlineBusy || !online}>Restore diagrams</button>
+                  )}
                   <button className="link danger-link" onClick={() => removeLibraryPack(pack)} disabled={offlineBusy}>Remove</button>
                 </div>
               </div>
@@ -532,6 +558,7 @@ export default function ChooseQuiz() {
             <label className="offline-pref">
               <input
                 type="checkbox"
+                disabled={offlineBusy}
                 checked={prefs.lowData}
                 onChange={(e) => updatePrefs({ lowData: e.target.checked })}
               />
@@ -556,11 +583,11 @@ export default function ChooseQuiz() {
             </p>
           )}
           {online && prefs.lowData && (
-            <p className="hint" role="status">Low-data mode downloads 12 questions per pack and skips images.</p>
+            <p className="hint" role="status">Low-data mode offers up to 12 questions without images. Turn it off for more choices.</p>
           )}
           <p className="offline-practice-status" role="status">
             {!online
-              ? (library.length ? 'You are offline. Your saved packs above are ready to play.' : 'You are offline. Connect once to save your first practice pack.')
+              ? (library.length ? 'You are offline. Choose a saved pack above.' : 'You are offline. Connect once to save your first practice pack.')
               : offlineMessage}
           </p>
           <p className="offline-shell-status hint" role="status" data-offline-shell={shellStatus}>{offlineShellMessages[shellStatus]}</p>

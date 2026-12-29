@@ -167,6 +167,16 @@ export default function Quiz() {
             ? 'That saved pack is no longer on this device. Pick another pack from your offline library.'
             : 'No usable offline pack was found on this device. Download one while online first.')
         }
+        // Never start the timer or accept answers without a required diagram.
+        const media = await offlineMediaUrls(saved.questions)
+        const release = () => Object.values(media).forEach(url => URL.revokeObjectURL(url))
+        if (signal.aborted) return release()
+        if (saved.questions.some(q => q.image_url && !media[q.id])) {
+          release()
+          throw new Error('This pack needs missing diagrams. Reconnect and choose Restore diagrams in your offline library, or pick another pack.')
+        }
+        signal.addEventListener('abort', release, { once: true })
+        setOfflineMedia(media)
         setOfflinePack(saved)
         setPack(saved.questions)
         setStartedAt(Date.now())
@@ -267,27 +277,6 @@ export default function Quiz() {
     }, 1000)
     return () => clearInterval(t)
   }, [idx, pack])
-
-  // Downloaded diagrams use their own explicit media cache, separate from
-  // the public app shell. Object URLs are revoked
-  // when the pack changes or the screen unmounts.
-  useEffect(() => {
-    if (!offline || !pack) return
-    let cancelled = false
-    let objectUrls = []
-    offlineMediaUrls(pack).then((map) => {
-      if (cancelled) {
-        Object.values(map).forEach((url) => URL.revokeObjectURL(url))
-        return
-      }
-      objectUrls = Object.values(map)
-      setOfflineMedia(map)
-    }).catch(() => {})
-    return () => {
-      cancelled = true
-      objectUrls.forEach((url) => URL.revokeObjectURL(url))
-    }
-  }, [offline, pack])
 
   // Broadcast display progress after every answer / question change.
   useEffect(() => {

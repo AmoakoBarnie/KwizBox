@@ -144,7 +144,7 @@ pack.
 
 ### Selection rules
 
-Free Play requests `GET /curriculum/topics?practice_catalogue=true&interactive_formats=true&pair_formats=true&activity_subjects=true`. A class key with an empty topic map identifies an activity-only subject. Keep it selectable on its own. Offer All subjects (`Mixed`) when at least two standard subjects have topics for that class and mode. Daily uses `?daily=true`. An unavailable saved selection requires an explicit replacement.
+Free Play requests `GET /curriculum/topics?practice_catalogue=true&interactive_formats=true&pair_formats=true&activity_subjects=true`. A class key with an empty topic map identifies an activity-only subject. Keep it selectable on its own. Offer All subjects (`Mixed`) when at least two standard subjects have topics for that class and mode. Daily uses `?daily=true`. Offline uses the default classic menu, with `?text_only=true` in low-data mode. Pass the same `text_only` boolean to `POST /quiz/offline-pack`. The low-data filter uses the mapped image field before grouping. It excludes practice-only formats even if a practice flag is also present and does not alter Daily. An unavailable saved selection requires an explicit replacement.
 
 With a user session and practice mode enabled, [adaptive selection](../04-development/ADAPTIVE_PRACTICE.md) uses up to 32 completed non-Daily attempts in scope. Offline downloads use unseen-first selection. Recall prompts run locally and never submit a second answer.
 

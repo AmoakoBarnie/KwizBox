@@ -58,6 +58,8 @@ pub struct TopicsQuery {
     pub daily: bool,
     #[serde(default)]
     pub activity_subjects: bool,
+    #[serde(default)]
+    pub text_only: bool,
 }
 
 pub fn router() -> Router<AppState> {
@@ -181,7 +183,7 @@ async fn topics(
     let subject = query.subject.filter(|value| !value.is_empty());
     let class_level = query.class_level.filter(|value| !value.is_empty());
 
-    let practice = query.practice_catalogue && !query.daily;
+    let practice = query.practice_catalogue && !query.daily && !query.text_only;
     let view = if practice {
         "practice_questions"
     } else {
@@ -190,6 +192,9 @@ async fn topics(
     let mut builder: sqlx::QueryBuilder<Sqlite> = sqlx::QueryBuilder::new(format!(
         "SELECT id, subject, class_level, topic, sub_topic FROM {view} WHERE is_active = 1 AND topic <> ''"
     ));
+    if query.text_only && !query.daily {
+        builder.push(super::quiz::TEXT_ONLY);
+    }
     if practice {
         super::quiz::interactive::restrict_pool(
             &mut builder,
