@@ -1,373 +1,345 @@
-import { useSyncExternalStore } from 'react'
-import { chatAllowed, setChatAllowed, watchChatPreference } from '../duelChatPreference.js'
-import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
-import Campus from '../components/Campus.jsx'
-import { Icon } from '../components/Icon.jsx'
-import { classLabel } from '../classLevels.js'
-import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
-import { clearOfflinePack } from '../offlinePractice.js'
+import { chatAllowed, setChatAllowed, watchChatPreference } from '../duelChatPreference.js'
+import { clearOfflinePack, getOfflineLibrary, offlineLibraryStats } from '../offlinePractice.js'
+import { classLabel, isSeniorClass } from '../classLevels.js'
+import { shopThemes } from '../rewards.js'
+import { useDevicePreferences } from '../components/DevicePreferences.jsx'
+import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
+import Campus from '../components/Campus.jsx'
 import Mascot from '../components/Mascot.jsx'
+import { Icon } from '../components/Icon.jsx'
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 16 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.05 * i, duration: 0.4, ease: 'easeOut' } }),
-}
-
-// Keep the raw account download intact. The preview omits legacy display glyphs.
-function exportPreview(key, value) {
-  return key === 'icon' && typeof value === 'string' && /\p{Extended_Pictographic}/u.test(value)
-    ? undefined : value
-}
-
-function Toast({ msg, type = 'info', onDone }) {
-  useEffect(() => {
-    if (!msg) return
-    const t = setTimeout(onDone, 3500)
-    return () => clearTimeout(t)
-  }, [msg, onDone])
-
-  if (!msg) return null
-  const colors = type === 'error'
-    ? { bg: 'rgba(200,50,50,0.95)', border: '#ff4d5e' }
-    : { bg: '#006948', border: '#00d27e' }
+function Switch({ label, checked, onChange, icon }) {
   return (
-    <motion.div role={type === 'error' ? 'alert' : 'status'} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
-      style={{
-        position: 'fixed', bottom: 24, left: 14, right: 14, marginInline: 'auto',
-        zIndex: 70, padding: '14px 22px', borderRadius: 14,
-        fontSize: 15, fontWeight: 600, color: '#fff',
-        maxWidth: 360, textAlign: 'center',
-        boxShadow: '0 8px 30px rgba(0,0,0,0.4)',
-        background: colors.bg, border: `1px solid ${colors.border}`,
-      }}>
-      {msg}
-    </motion.div>
+    <label className="preference-switch">
+      <Icon name={icon} />
+      <span>{label}</span>
+      <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} />
+    </label>
+  )
+}
+
+function Account({ user }) {
+  const nav = useNavigate()
+  const device = useDevicePreferences()
+  const replies = useSyncExternalStore(watchChatPreference, chatAllowed)
+  const [chatError, setChatError] = useState(false)
+  const [warning, setWarning] = useState('')
+  const hasShop = !user.is_guest && shopThemes(user.progress?.rewards)?.catalog.length > 0
+
+  function save(action) {
+    setWarning(action() ? '' : 'This change only lasts until you reload. Browser storage is unavailable.')
+  }
+
+  return (
+    <>
+      <section className="preference-card">
+        <h2>My account</h2>
+        <dl className="account-fields">
+          <div><dt>Nickname</dt><dd>{user.nickname}</dd></div>
+          <div><dt>Class</dt><dd>{classLabel(user.class_level) || 'Not set'}</dd></div>
+          <div><dt>School code</dt><dd>{user.school_code || 'None'}</dd></div>
+          <div><dt>Account type</dt><dd>{user.is_guest ? 'Guest session' : 'Registered account'}</dd></div>
+        </dl>
+        {user.is_guest && (
+          <div className="guest-nudge">
+            <GuestProgressNotice />
+            <div className="row">
+              <Link className="btn primary" to="/signup">Create account</Link>
+              <Link className="btn" to="/login">Log in</Link>
+            </div>
+          </div>
+        )}
+        <button className="preference-link" onClick={() => nav('/profile#avatar')}>
+          <Icon name="palette" />Edit my avatar<span aria-hidden="true">›</span>
+        </button>
+        {hasShop && <Link className="preference-link" to="/profile#theme-shop">
+          <Icon name="shop" />Theme Shop<span aria-hidden="true">›</span>
+        </Link>}
+      </section>
+
+      <section className="preference-card">
+        <h2>On this device</h2>
+        <Switch label="Sound effects" icon={device.muted ? 'mute' : 'sound'}
+          checked={!device.muted} onChange={() => save(device.toggleSound)} />
+        <Switch label="Dark mode" icon="moon" checked={device.dark} onChange={() => save(device.toggleMode)} />
+        {warning && <p role="status">{warning}</p>}
+      </section>
+
+      <section className="preference-card">
+        <h2>Family settings</h2>
+        <Switch label="Allow duel replies on this device" icon="chat" checked={replies}
+          onChange={value => setChatError(!setChatAllowed(value))} />
+        {chatError && <p role="alert">Could not save the family setting on this device.</p>}
+        <p>Switch this off to hide preset replies for everyone using this browser. Learners can still play duels.</p>
+      </section>
+    </>
+  )
+}
+
+function Security({ user, pending, run, onPasswordChanged }) {
+  const { changePassword, deleteAccount } = useAuth()
+  const nav = useNavigate()
+  const [confirmed, setConfirmed] = useState(false)
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+
+  function update(e) {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    const next = data.get('next')
+    if ([...next].length < 6 || [...next].length > 100) {
+      return setError('Use between 6 and 100 characters for the new password.')
+    }
+    if (next !== data.get('repeat')) return setError('New passwords do not match.')
+    setError('')
+    run('change', async () => {
+      try {
+        const changed = await changePassword({ current_password: data.get('current'), new_password: next })
+        if (changed) onPasswordChanged()
+      } catch (err) {
+        setError(err.message || 'Could not change your password. Please try again.')
+      }
+    })
+  }
+
+  function remove() {
+    if (!confirmed || (!user.is_guest && !password)) return
+    run('delete', async () => {
+      await deleteAccount(user.is_guest ? {} : { password })
+      nav('/', { replace: true })
+    })
+  }
+
+  return (
+    <>
+      <section className="preference-card">
+        <h2>{user.is_guest ? 'Guest security' : 'Change password'}</h2>
+        {user.is_guest ? (
+          <>
+            <p>Guests have no password. Create an account to protect future progress. Guest scores won’t transfer.</p>
+            <Link className="btn primary" to="/signup">Create account</Link>
+          </>
+        ) : (
+          <form onSubmit={update} className="settings-form">
+            <p>Changing your password signs you out on all devices. Log back in with the new password.</p>
+            <label>Current password
+              <input name="current" type="password" autoComplete="current-password" required />
+            </label>
+            <label>New password (6–100 characters)
+              <input name="next" type="password" autoComplete="new-password" required />
+            </label>
+            <label>Confirm new password
+              <input name="repeat" type="password" autoComplete="new-password" required />
+            </label>
+            {error && <p role="alert">{error}</p>}
+            <button type="submit" className="btn primary" disabled={!!pending}>
+              {pending === 'change' ? 'Updating…' : 'Update Password'}
+            </button>
+          </form>
+        )}
+      </section>
+
+      <section className="preference-card delete-card">
+        <h2>{user.is_guest ? 'Delete guest account' : 'Delete account'}</h2>
+        <p>This permanently removes your account, scores and progress. Downloaded practice stays on the device until you clear it under Data.</p>
+        {!user.is_guest && (
+          <label className="confirm-password">Enter password to confirm
+            <input type="password" autoComplete="current-password" value={password}
+              onChange={e => setPassword(e.target.value)} />
+          </label>
+        )}
+        <label className="confirmation">
+          <input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />
+          I understand this will permanently delete my account and data.
+        </label>
+        <button className="btn danger" disabled={!!pending || !confirmed || (!user.is_guest && !password)}
+          onClick={remove}>{pending === 'delete' ? 'Deleting…' : 'Delete My Account'}</button>
+      </section>
+    </>
+  )
+}
+
+function download(data) {
+  const file = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(file)
+  link.download = 'kwizbox-account.json'
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+}
+
+function Data({ user, pending, run }) {
+  const [stats, setStats] = useState(null)
+  const [confirm, setConfirm] = useState(false)
+  const [update, refresh] = useState(0)
+  const device = useDevicePreferences()
+
+  useEffect(() => {
+    let active = true
+    getOfflineLibrary().then(packs => {
+      if (active) setStats(offlineLibraryStats(packs))
+    }).catch(() => { if (active) setStats(null) })
+    return () => { active = false }
+  }, [update])
+
+  function clear() {
+    run('clear', async () => {
+      // Leave device-wide family restrictions, login and the public shell alone.
+      for (const key of [
+        'kwizbox_badges_owner', 'kwizbox_badges', 'kwizbox_last_result', 'kwizbox_last_cfg',
+        'stem_mode', 'app_mode', 'stem_mute', 'kwiz_shop_theme', 'stem_theme', 'stem_sound',
+      ]) localStorage.removeItem(key)
+      delete window.__lastQuizUserId
+      delete window.__lastQuizResult
+      delete window.__lastQuizCfg
+      delete window.__lastQuizBadgeIds
+      device.reset()
+      await clearOfflinePack()
+      setConfirm(false)
+      refresh(n => n + 1)
+      return 'Local data cleared'
+    })
+  }
+
+  return (
+    <>
+      <section className="preference-card">
+        <h2>Export my data</h2>
+        <p>Download your profile, scores and progress summary as a JSON file. This personal file excludes offline results. Save it somewhere private.</p>
+        <button className="btn primary" disabled={!!pending} onClick={() => run('export', async () => {
+          const data = await api.me()
+          if (data.id !== user.id) throw new Error('Account changed. Reload Settings before exporting.')
+          download(data)
+          return 'Download requested. Check your downloads for kwizbox-account.json.'
+        })}>
+          <Icon name="download" /> {pending === 'export' ? 'Preparing…' : 'Export Data'}
+        </button>
+      </section>
+      <section className="preference-card">
+        <h2>Offline Practice</h2>
+        {stats && <p>{stats.pack_count} saved {stats.pack_count === 1 ? 'pack' : 'packs'} · {stats.question_count} questions on this device</p>}
+        <Link className="preference-link" to="/choose-quiz?offline=true">
+          <Icon name="offline" />Manage packs and download settings<span aria-hidden="true">›</span>
+        </Link>
+      </section>
+      <section className="preference-card">
+        <h2>Clear local data</h2>
+        <p>Remove downloaded packs, offline results and cached scores for everyone on this browser. Sound, display and download preferences will reset.</p>
+        <p>Your online progress, equipped theme and family setting will stay unchanged. The app can still open offline.</p>
+        {confirm ? (
+          <div role="group" aria-label="Confirm clearing local data">
+            <p>This cannot be undone. Clear the data on this device?</p>
+            <div className="row">
+              <button autoFocus className="btn" disabled={!!pending} onClick={() => setConfirm(false)}>Cancel</button>
+              <button className="btn danger" disabled={!!pending} onClick={clear}>
+                {pending === 'clear' ? 'Clearing…' : 'Clear local data'}
+              </button>
+            </div>
+          </div>
+        ) : <button className="btn" disabled={!!pending} onClick={() => setConfirm(true)}>Clear Cache</button>}
+      </section>
+    </>
+  )
+}
+
+const tabs = ['Account', 'Security', 'Data']
+
+function SettingsPanel({ user, onPasswordChanged }) {
+  const { logout, loggingOut, logoutError } = useAuth()
+  const nav = useNavigate()
+  const { hash, state } = useLocation()
+  const tab = tabs.find(t => '#' + t.toLowerCase() === hash) || 'Account'
+  const [pending, setPending] = useState('')
+  const [notice, setNotice] = useState(null)
+
+  async function run(action, task) {
+    if (pending || loggingOut) return
+    setPending(action)
+    setNotice(null)
+    try {
+      const message = await task()
+      if (message) setNotice({ message })
+    } catch (error) {
+      const message = action === 'clear'
+        ? 'Some data could not be cleared. Check your storage settings and try again.'
+        : error.message || 'Something went wrong. Please try again.'
+      setNotice({ message, error: true })
+    } finally {
+      setPending('')
+    }
+  }
+
+  return (
+    <main className="screen settings">
+      <button className="back" onClick={() => nav(state?.from === '/' ? '/' : '/profile')}>‹ Back</button>
+      <header className="profile-header">
+        <Campus compact />
+        <div className="profile-avatar-ring">
+          <Mascot type={isSeniorClass(user.class_level) ? 'shs' : 'youth'} gender={user.avatar?.gender}
+            avatar={user.avatar} size={130} state="thinking" classLevel={user.class_level || 'B7'} />
+        </div>
+        <div className="profile-identity">
+          <h1 className="profile-name">Settings</h1>
+          <div className="profile-meta-row">
+            <span className="profile-chip">{user.nickname}</span>
+            {user.class_level && <span className="profile-chip profile-chip-gold">{classLabel(user.class_level)}</span>}
+          </div>
+        </div>
+      </header>
+
+      <nav className="settings-tabs" aria-label="Settings sections">
+        {tabs.map(t => (
+          <button key={t} aria-pressed={tab === t} disabled={!!pending || loggingOut}
+            className={'settings-tab-btn' + (tab === t ? ' active' : '')}
+            onClick={() => {
+              setNotice(null)
+              nav('/settings' + (t === 'Account' ? '' : '#' + t.toLowerCase()), { replace: true, state })
+            }}>{t}</button>
+        ))}
+        <Link className="settings-tab-btn" to="/about" state={{ from: '/settings' }}>About</Link>
+      </nav>
+
+      {tab === 'Account' && <Account user={user} />}
+      {tab === 'Security' && <Security user={user} pending={pending || loggingOut} run={run} onPasswordChanged={onPasswordChanged} />}
+      {tab === 'Data' && <Data user={user} pending={pending || loggingOut} run={run} />}
+      {notice && <p className="preference-notice" role={notice.error ? 'alert' : 'status'}>{notice.message}</p>}
+
+      <button className="btn" disabled={!!pending || loggingOut}
+        onClick={() => logout().then(() => nav('/', { replace: true })).catch(() => {})}>
+        {loggingOut ? 'Logging out…' : 'Log out'}
+      </button>
+      {logoutError && <p className="err" role="alert">{logoutError}</p>}
+    </main>
   )
 }
 
 export default function Settings() {
-  const { user, token, logout, loggingOut, logoutError, deleteAccount } = useAuth()
-  const nav = useNavigate()
+  const { user, loading } = useAuth()
+  const [changed, setChanged] = useState(false)
+  const { hash } = useLocation()
+  if (hash === '#about' || hash === '#policies') return <Navigate to="/about" replace />
+  if (loading) return <main className="screen center"><p role="status">Loading settings…</p></main>
+  if (user) return <SettingsPanel key={user.id} user={user} onPasswordChanged={() => setChanged(true)} />
 
-  const repliesEnabled = useSyncExternalStore(watchChatPreference, chatAllowed)
-  const [tab, setTab] = useState('account')
-  const [toast, setToast] = useState(null)
-
-  const [pwCurrent, setPwCurrent] = useState('')
-  const [pwNew, setPwNew] = useState('')
-  const [pwConfirm, setPwConfirm] = useState('')
-
-  const [delPassword, setDelPassword] = useState('')
-  const [delConfirm, setDelConfirm] = useState(false)
-
-  const [exportData, setExportData] = useState(null)
-
-  if (!user) {
-    return (
-      <div className="screen center">
-        <p>You are not signed in.</p>
-        <button className="btn primary" onClick={() => nav('/')}>Get started</button>
-      </div>
-    )
-  }
-
-  const isSHS = user.class_level && ['S1', 'S2', 'S3'].includes(user.class_level)
-  const MascotComp = Mascot
-
-  async function handleChangePassword(e) {
-    e.preventDefault()
-    if (!pwCurrent) { setToast({ msg: 'Enter current password', type: 'error' }); return }
-    if (pwNew.length < 6) { setToast({ msg: 'Password must be at least 6 characters', type: 'error' }); return }
-    if (pwNew !== pwConfirm) { setToast({ msg: 'New passwords do not match', type: 'error' }); return }
-    try {
-      await api.changePassword({ current_password: pwCurrent, new_password: pwNew }, token)
-      setPwCurrent(''); setPwNew(''); setPwConfirm('')
-      setToast({ msg: 'Password updated successfully', type: 'success' })
-    } catch (err) {
-      setToast({ msg: err.message || 'Failed to change password', type: 'error' })
-    }
-  }
-
-  async function handleDeleteAccount() {
-    if (!delConfirm) return
-    if (!user.is_guest && !delPassword) { setToast({ msg: 'Enter your password', type: 'error' }); return }
-    try {
-      await deleteAccount({ password: delPassword })
-      nav('/')
-    } catch (err) {
-      setToast({ msg: err.message || 'Failed to delete account', type: 'error' })
-    }
-  }
-
-  async function handleExport() {
-    try {
-      const me = await api.me(token)
-      setExportData(me)
-      setToast({ msg: 'Data ready — scroll down to view or download', type: 'success' })
-    } catch (err) {
-      setToast({ msg: 'Failed to export data', type: 'error' })
-    }
-  }
-
-  function downloadExport() {
-    if (!exportData) return
-    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `stem-trivia-${user.nickname}-data.json`
-    a.click()
-    URL.revokeObjectURL(url)
-  }
-
-  const tabs = [
-    { id: 'account', label: 'Account' },
-    { id: 'security', label: 'Security' },
-    { id: 'data', label: 'Data' },
-    { id: 'about', label: 'Policies' },
-  ]
-
+  const offline = navigator.onLine === false
   return (
-    <motion.div className="screen settings"
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
-
-      <button className="back" onClick={() => nav('/profile')}>‹ Back</button>
-
-      {/* Header — shows user's actual avatar */}
-      <motion.div className="profile-header" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-        <Campus compact />
-        <div className="profile-avatar-ring">
-          <Mascot type={isSHS ? 'shs' : 'youth'} gender={user.avatar?.gender} avatar={user.avatar} size={130} state="thinking" classLevel={user.class_level || (isSHS ? 'S2' : 'B7')} />
-        </div>
-        <div className="profile-identity">
-          <h2 className="profile-name">{user.nickname}</h2>
-          <div className="profile-meta-row">
-            {user.class_level && <span className="profile-chip">{classLabel(user.class_level)}</span>}
-            <span className="profile-chip profile-chip-gold">Settings</span>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Tab nav */}
-      <div className="settings-tabs">
-        {tabs.map(t => (
-          <button key={t.id} aria-pressed={tab === t.id}
-            className={`settings-tab-btn${tab === t.id ? ' active' : ''}`}
-            onClick={() => setTab(t.id)}>
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Tab content */}
-      <AnimatePresence mode="wait">
-        {tab === 'account' && (
-          <motion.div key="account" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-            <div className="subjects">
-              <div className="section-header">
-                <h3 className="section-title">Account Details</h3>
-                <span className="section-hint">Your profile information</span>
-              </div>
-              <div className="settings-info-list">
-                <div className="settings-info-row">
-                  <span className="settings-info-label">Nickname</span>
-                  <span className="settings-info-value">{user.nickname}</span>
-                </div>
-                <div className="settings-info-row">
-                  <span className="settings-info-label">Class</span>
-                  <span className="settings-info-value">{classLabel(user.class_level) || 'Not set'}</span>
-                </div>
-                <div className="settings-info-row">
-                  <span className="settings-info-label">School code</span>
-                  <span className="settings-info-value">{user.school_code || 'None'}</span>
-                </div>
-                <div className="settings-info-row">
-                  <span className="settings-info-label">Type</span>
-                  <span className="settings-info-value">{user.is_guest ? 'Guest session' : 'Registered account'}</span>
-                </div>
-                {user.is_guest && (
-                  <motion.div className="guest-nudge" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-                    <GuestProgressNotice />
-                  </motion.div>
-                )}
-              </div>
-            </div>
-            <motion.div className="subjects" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-              <div className="section-header">
-                <h3 className="section-title">Family settings</h3>
-              </div>
-              <label>
-                <input type="checkbox" checked={repliesEnabled}
-                  onChange={e => {
-                    if (!setChatAllowed(e.target.checked)) setToast({ msg: 'Could not save this setting on this device.', type: 'error' })
-                  }} /> Allow duel replies on this device
-              </label>
-              <p className="hint">Applies to everyone using this browser. Turning this off hides chat and stops replies. Duels still work.</p>
-              <div className="section-header">
-                <h3 className="section-title">Customization</h3>
-              </div>
-              <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
-                <button className="link" onClick={() => nav('/profile#avatar')}>Edit my avatar →</button>
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {tab === 'security' && (
-          <motion.div key="security" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-            <div className="subjects">
-              <div className="section-header">
-                <h3 className="section-title">Change Password</h3>
-                <span className="section-hint">{user.is_guest ? 'Guests cannot set a password' : 'Enter current + new password'}</span>
-              </div>
-              {user.is_guest ? (
-                <p style={{ fontSize: 14, color: 'var(--muted)' }}>Guest accounts don't have passwords. Sign up for full account security.</p>
-              ) : (
-                <form onSubmit={handleChangePassword} className="settings-form">
-                  <label>Current password
-                    <input type="password" value={pwCurrent} onChange={e => setPwCurrent(e.target.value)} required />
-                  </label>
-                  <label>New password (min 6 chars)
-                    <input type="password" value={pwNew} onChange={e => setPwNew(e.target.value)} required minLength={6} />
-                  </label>
-                  <label>Confirm new password
-                    <input type="password" value={pwConfirm} onChange={e => setPwConfirm(e.target.value)} required minLength={6} />
-                  </label>
-                  <button type="submit" className="btn primary">Update Password</button>
-                </form>
-              )}
-            </div>
-
-            <motion.div className="subjects danger-zone" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-              <div className="section-header">
-                <h3 className="section-title">Delete Account</h3>
-                <span className="section-hint">This action is permanent and cannot be undone</span>
-              </div>
-              <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 14 }}>
-                Deleting your account removes all progress, scores, badges, and personal data. This cannot be reversed.
-              </p>
-              {!user.is_guest && (
-                <label style={{ marginBottom: 12 }}>Enter password to confirm
-                  <input type="password" value={delPassword} onChange={e => setDelPassword(e.target.value)} placeholder="Your password" />
-                </label>
-              )}
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14, fontSize: 14 }}>
-                <input type="checkbox" checked={delConfirm} onChange={e => setDelConfirm(e.target.checked)} style={{ width: 'auto', margin: 0 }} />
-                I understand this will permanently delete my account and data.
-              </label>
-              <button className="btn danger" disabled={!delConfirm} onClick={handleDeleteAccount}>Delete My Account</button>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {tab === 'data' && (
-          <motion.div key="data" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-            <div className="subjects">
-              <div className="section-header">
-                <h3 className="section-title">Export My Data</h3>
-                <span className="section-hint">Download all your progress as JSON</span>
-              </div>
-              <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 14 }}>
-                Export your profile, progress, scores, and badges. Download a copy of your data.
-              </p>
-              <div className="settings-btn-row">
-                <button className="btn primary" onClick={handleExport}>Export Data</button>
-                {exportData && <button className="btn" onClick={downloadExport}>Download JSON</button>}
-              </div>
-              {exportData && (
-                <div className="settings-export-preview">
-                  <pre>{JSON.stringify(exportData, exportPreview, 2)}</pre>
-                </div>
-              )}
-            </div>
-            <motion.div className="subjects" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-              <div className="section-header">
-                <h3 className="section-title">Clear Local Data</h3>
-              </div>
-              <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 14 }}>
-                Remove downloaded practice and preferences from this browser. Public app files stay available for offline reopening. Your account progress is safe on the server.
-              </p>
-              <button className="btn" onClick={async () => {
-                try {
-                  localStorage.removeItem('kwizbox_badges_owner')
-                  localStorage.removeItem('kwizbox_badges')
-                  localStorage.removeItem('kwizbox_last_result')
-                  localStorage.removeItem('kwizbox_last_cfg')
-                  localStorage.removeItem('stem_mode')
-                  localStorage.removeItem('app_mode')
-                  localStorage.removeItem('stem_mute')
-                  // Clearing the cache does not unequip the account's active theme.
-                  localStorage.removeItem('kwiz_shop_theme')
-                  localStorage.removeItem('stem_theme')
-                  localStorage.removeItem('stem_sound')
-                  await clearOfflinePack()
-                  setToast({ msg: 'Local data cleared', type: 'success' })
-                } catch {
-                  setToast({ msg: 'Some local data could not be cleared. Please try again.', type: 'error' })
-                }
-              }}>Clear Cache</button>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {tab === 'about' && (
-          <motion.div key="about" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-            <div className="subjects">
-              <div className="section-header">
-                <h3 className="section-title">Policies</h3>
-              </div>
-              <div className="settings-policy-list">
-                <button className="settings-policy-btn" onClick={() => nav('/privacy-policy')}>
-                  <span><Icon name="lock" /></span> Privacy Policy <span className="settings-policy-arrow">→</span>
-                </button>
-                <button className="settings-policy-btn" onClick={() => nav('/terms-and-conditions')}>
-                  <span><Icon name="copy" /></span> Terms &amp; Conditions <span className="settings-policy-arrow">→</span>
-                </button>
-                <button className="settings-policy-btn" onClick={() => nav('/cookie-policy')}>
-                  <span><Icon name="cookie" /></span> Cookie Policy <span className="settings-policy-arrow">→</span>
-                </button>
-              </div>
-            </div>
-            <motion.div className="subjects" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-              <div className="section-header">
-                <h3 className="section-title">About</h3>
-              </div>
-              <div className="settings-info-list">
-                <div className="settings-info-row">
-                  <span className="settings-info-label">App</span>
-                  <span className="settings-info-value">KwizBox</span>
-                </div>
-                <div className="settings-info-row">
-                  <span className="settings-info-label">Version</span>
-                  <span className="settings-info-value">1.0.0</span>
-                </div>
-                <div className="settings-info-row">
-                  <span className="settings-info-label">Curriculum</span>
-                  <span className="settings-info-value">NaCCA-aligned · WASSCE-track</span>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {!user.is_guest && (
-        <div className="row" style={{ marginTop: 8 }}>
-          <button className="link" disabled={loggingOut}
-            onClick={() => logout().then(() => nav('/')).catch(() => {})}>
-            {loggingOut ? 'Logging out…' : 'Log out'}
-          </button>
-          {logoutError && <p className="err" role="alert">{logoutError}</p>}
-        </div>
-      )}
-
-      <AnimatePresence>
-        {toast && <Toast msg={toast.msg} type={toast.type} onDone={() => setToast(null)} />}
-      </AnimatePresence>
-    </motion.div>
+    <main className="screen settings">
+      <Link className="back" to="/">‹ Home</Link>
+      <section className="preference-card">
+        <h1>Settings</h1>
+        {changed && <p role="status">Password updated. Log in with your new password.</p>}
+        {offline && <p>Reconnect to manage your account.</p>}
+        {!offline && !changed && <p>Log in to manage your account and preferences.</p>}
+        {!offline && <Link className="btn primary" to="/login">Log in</Link>}
+        <Link className="preference-link" to="/choose-quiz?offline=true"><Icon name="offline" />Offline Practice</Link>
+        <Link className="preference-link" to="/about" state={{ from: '/settings' }}><Icon name="books" />About KwizBox</Link>
+      </section>
+    </main>
   )
 }

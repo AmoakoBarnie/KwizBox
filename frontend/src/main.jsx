@@ -10,6 +10,7 @@ import './pages/QuizAndResults.css'
 import './themes.css'
 import './themeControls.css'
 import './pages/Profile.css'
+import './pages/Settings.css'
 
 registerOfflineShell({ production: import.meta.env.PROD, native: Capacitor.isNativePlatform() })
 

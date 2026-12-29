@@ -1,0 +1,135 @@
+.campus-pages :is(.settings, .about-page) {
+  gap: 16px;
+  --separator: 1px solid var(--launch-line);
+}
+.settings .profile-chip { max-width: 100%; white-space: normal; }
+.settings .profile-identity { min-width: 0; }
+.settings .profile-meta-row { flex-wrap: wrap; }
+.settings a.back, .settings a.settings-tab-btn, .settings a.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+.preference-card {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 10px;
+  background: var(--launch-panel);
+  box-shadow: var(--lift);
+  border: var(--outline);
+  border-radius: 20px;
+  padding: var(--pad);
+}
+.preference-card :is(h1, h2, h3, p, dl, dd, ul) { margin: 0; }
+.preference-card h2 { font: 750 19px/1.3 var(--font-display); }
+.preference-card h3 { font: 750 16px/1.35 var(--font-body); }
+.preference-card p, .preference-notice { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.preference-card .guest-nudge { display: grid; gap: 8px; padding: 12px; box-shadow: none; background: var(--launch-bg); }
+.preference-card .guest-nudge .gn-title { color: var(--ink); }
+.preference-card .guest-nudge a { min-height: 44px; }
+.account-fields > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 9px;
+  font-size: 15px;
+  border-bottom: var(--separator);
+}
+.account-fields dt { color: var(--muted); }
+.account-fields dd { margin-left: auto; text-align: right; font-weight: 700; }
+.preference-link, .preference-switch {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  min-height: 48px;
+  padding: 7px 0;
+  color: var(--ink);
+  font: 650 15px/1.4 var(--font-body);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+.preference-link {
+  text-decoration: none;
+  border: var(--outline);
+  border-radius: 13px;
+  padding: 8px 12px;
+  width: 100%;
+  background: var(--launch-bg);
+}
+.preference-link:hover { border-color: var(--launch-key); }
+.preference-link span { margin-left: auto; color: var(--muted); font-size: 21px; }
+.preference-card .kw-icon { font-size: 18px; }
+.preference-switch + .preference-switch { border-top: var(--separator); }
+.preference-switch input {
+  appearance: none;
+  flex: 0 0 46px;
+  margin: 0 0 0 auto;
+  width: 46px;
+  height: 26px;
+  border-radius: 20px;
+  padding: 3px;
+  border: 1px solid var(--muted);
+  background: var(--launch-bg);
+  cursor: pointer;
+}
+.preference-switch input::before {
+  display: block;
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.preference-switch input:checked { background: var(--action); border-color: var(--action); }
+.preference-switch input:checked::before { transform: translateX(20px); background: #092442; }
+@media (forced-colors: active) {
+  .preference-switch input { appearance: auto; }
+  .preference-switch input::before { display: none; }
+}
+.settings .settings-form label, .settings .confirm-password {
+  display: grid;
+  gap: 6px;
+  font: 650 15px/1.45 var(--font-body);
+  color: var(--ink);
+}
+.settings .confirmation {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+}
+.settings .confirmation input { flex: none; margin: 0; width: 21px; height: 21px; }
+.settings .delete-card { border-color: color-mix(in srgb, var(--red) 48%, transparent); }
+.settings :is(.delete-card h2, [role=alert]) { color: var(--red); }
+.settings .preference-notice {
+  padding: 14px;
+  background: var(--launch-panel);
+  border-radius: 14px;
+  border: var(--outline);
+  margin: 0;
+  font-weight: 700;
+}
+.about-version {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-top: 8px;
+  border-radius: 24px;
+  color: #fff;
+  background: #092442;
+  font: 700 13px/1.4 var(--font-body);
+}
+.about-modes { padding: 0; list-style: none; }
+.about-modes li { display: flex; gap: 14px; align-items: center; padding: 12px 0; }
+.about-modes li + li { border-top: var(--separator); }
+.about-modes li:last-child { padding-bottom: 0; }
+.about-modes .mode-icon { flex: none; width: 44px; height: 44px; }
+.about-modes p { margin-top: 2px; }

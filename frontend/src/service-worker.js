@@ -9,7 +9,7 @@ const CACHE_NAME = CACHE_PREFIX + VERSION
 const ASSETS = new Set(PRECACHE.map((entry) => entry.url))
 const PAGES = new Set([
   '/', '/index.html', '/login', '/signup', '/choose-quiz', '/play', '/quiz',
-  '/summary', '/challenge', '/leaderboard', '/learning', '/profile', '/settings',
+  '/summary', '/challenge', '/leaderboard', '/learning', '/profile', '/settings', '/about',
   '/privacy-policy', '/terms-and-conditions', '/cookie-policy', '/thembekile',
 ])
 
