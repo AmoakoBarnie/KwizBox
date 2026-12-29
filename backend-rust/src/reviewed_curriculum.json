@@ -434,6 +434,29 @@
     "class_level": "S2",
     "subject": "Biology",
     "topic": "Diversity of Living Things and their Environment",
+    "sub_topic": "Diseases and Infections",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=82"
+    ],
+    "ids": [
+      -1134788,
+      -1134789,
+      -1134790,
+      -1134791,
+      -1134792,
+      -1134793,
+      -1134794,
+      -1134795,
+      -1134796,
+      -1134797,
+      -1134798,
+      -1134799
+    ]
+  },
+  {
+    "class_level": "S2",
+    "subject": "Biology",
+    "topic": "Diversity of Living Things and their Environment",
     "sub_topic": "Ecology",
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=80"
@@ -442,7 +465,15 @@
       -1100148,
       36944437,
       36944439,
-      36944444
+      36944444,
+      -1134780,
+      -1134781,
+      -1134782,
+      -1134783,
+      -1134784,
+      -1134785,
+      -1134786,
+      -1134787
     ]
   },
   {
@@ -454,7 +485,41 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=76"
     ],
     "ids": [
-      -1100147
+      -1100147,
+      -1134769,
+      -1134770,
+      -1134771,
+      -1134772,
+      -1134773,
+      -1134774,
+      -1134775,
+      -1134776,
+      -1134777,
+      -1134778,
+      -1134779
+    ]
+  },
+  {
+    "class_level": "S2",
+    "subject": "Biology",
+    "topic": "Exploring Biology in Society",
+    "sub_topic": "Biology and Entrepreneurship",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=68"
+    ],
+    "ids": [
+      -1134735,
+      -1134736,
+      -1134737,
+      -1134738,
+      -1134739,
+      -1134740,
+      -1134741,
+      -1134742,
+      -1134743,
+      -1134744,
+      -1134745,
+      -1134746
     ]
   },
   {
@@ -466,7 +531,18 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=66"
     ],
     "ids": [
-      -1100145
+      -1100145,
+      -1134724,
+      -1134725,
+      -1134726,
+      -1134727,
+      -1134728,
+      -1134729,
+      -1134730,
+      -1134731,
+      -1134732,
+      -1134733,
+      -1134734
     ]
   },
   {
@@ -475,11 +551,46 @@
     "topic": "Life in the Fundamental Unit",
     "sub_topic": "Cell Structure and Functions",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=72"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=72",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=73"
     ],
     "ids": [
       -1100146,
-      36944193
+      36944193,
+      -1134759,
+      -1134760,
+      -1134761,
+      -1134762,
+      -1134763,
+      -1134764,
+      -1134765,
+      -1134766,
+      -1134767,
+      -1134768
+    ]
+  },
+  {
+    "class_level": "S2",
+    "subject": "Biology",
+    "topic": "Life in the Fundamental Unit",
+    "sub_topic": "Movement of Substances in Living Organisms",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=7",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=70"
+    ],
+    "ids": [
+      -1134747,
+      -1134748,
+      -1134749,
+      -1134750,
+      -1134751,
+      -1134752,
+      -1134753,
+      -1134754,
+      -1134755,
+      -1134756,
+      -1134757,
+      -1134758
     ]
   },
   {
@@ -495,7 +606,14 @@
       36944432,
       36944433,
       36944438,
-      36944442
+      36944442,
+      -1134800,
+      -1134801,
+      -1134802,
+      -1134803,
+      -1134804,
+      -1134805,
+      -1134806
     ]
   },
   {
@@ -510,7 +628,15 @@
       36944192,
       36944434,
       36944441,
-      36945230
+      36945230,
+      -1134807,
+      -1134808,
+      -1134809,
+      -1134810,
+      -1134811,
+      -1134812,
+      -1134813,
+      -1134814
     ]
   },
   {
@@ -2214,11 +2340,22 @@
     "topic": "Computational Thinking (Programming Logic)",
     "sub_topic": "Algorithm and Data Structure",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=66"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=66",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=65"
     ],
     "ids": [
       -1133738,
-      -1133737
+      -1133737,
+      -1134632,
+      -1134633,
+      -1134634,
+      -1134635,
+      -1134636,
+      -1134637,
+      -1134638,
+      -1134639,
+      -1134640,
+      -1134641
     ]
   },
   {
@@ -2235,7 +2372,14 @@
       -1133741,
       -1133740,
       -1133739,
-      -1133736
+      -1133736,
+      -1134642,
+      -1134643,
+      -1134644,
+      -1134645,
+      -1134646,
+      -1134647,
+      -1134648
     ]
   },
   {
@@ -2251,7 +2395,15 @@
       -1133746,
       -1133745,
       -1133744,
-      -1133743
+      -1133743,
+      -1134649,
+      -1134650,
+      -1134651,
+      -1134652,
+      -1134653,
+      -1134654,
+      -1134655,
+      -1134656
     ]
   },
   {
@@ -2260,10 +2412,22 @@
     "topic": "Computer Architecture & Organisation",
     "sub_topic": "Computer Hardware and Software",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=57"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=57",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=58"
     ],
     "ids": [
-      -1133734
+      -1133734,
+      -1134610,
+      -1134611,
+      -1134612,
+      -1134613,
+      -1134614,
+      -1134615,
+      -1134616,
+      -1134617,
+      -1134618,
+      -1134619,
+      -1134620
     ]
   },
   {
@@ -2272,10 +2436,22 @@
     "topic": "Computer Architecture & Organisation",
     "sub_topic": "Data Communication and Network Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=62"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=62",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=61"
     ],
     "ids": [
-      -1133735
+      -1133735,
+      -1134621,
+      -1134622,
+      -1134623,
+      -1134624,
+      -1134625,
+      -1134626,
+      -1134627,
+      -1134628,
+      -1134629,
+      -1134630,
+      -1134631
     ]
   },
   {
@@ -2290,7 +2466,16 @@
     "ids": [
       -1133733,
       -1133732,
-      -1133731
+      -1133731,
+      -1134601,
+      -1134602,
+      -1134603,
+      -1134604,
+      -1134605,
+      -1134606,
+      -1134607,
+      -1134608,
+      -1134609
     ]
   },
   {
@@ -3059,6 +3244,30 @@
     "class_level": "S2",
     "subject": "Elective Mathematics",
     "topic": "Calculus",
+    "sub_topic": "Applications of Calculus",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=401",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=410"
+    ],
+    "ids": [
+      -1134689,
+      -1134690,
+      -1134691,
+      -1134692,
+      -1134693,
+      -1134694,
+      -1134695,
+      -1134696,
+      -1134697,
+      -1134698,
+      -1134699,
+      -1134700
+    ]
+  },
+  {
+    "class_level": "S2",
+    "subject": "Elective Mathematics",
+    "topic": "Calculus",
     "sub_topic": "Principles of Calculus",
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=375",
@@ -3068,7 +3277,8 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=392",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=394",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=395",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=396"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=396",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=384"
     ],
     "ids": [
       -1100262,
@@ -3078,7 +3288,11 @@
       36944339,
       36944937,
       36944939,
-      36945006
+      36945006,
+      -1134685,
+      -1134686,
+      -1134687,
+      -1134688
     ]
   },
   {
@@ -3089,12 +3303,22 @@
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=361",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=367",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=369"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=369",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=373"
     ],
     "ids": [
       36944293,
       36944503,
-      36944938
+      36944938,
+      -1134676,
+      -1134677,
+      -1134678,
+      -1134679,
+      -1134680,
+      -1134681,
+      -1134682,
+      -1134683,
+      -1134684
     ]
   },
   {
@@ -3104,11 +3328,25 @@
     "sub_topic": "Spatial Sense",
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=329",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=353"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=353",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=334",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=338",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=344",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=356"
     ],
     "ids": [
       36944502,
-      36944940
+      36944940,
+      -1134666,
+      -1134667,
+      -1134668,
+      -1134669,
+      -1134670,
+      -1134671,
+      -1134672,
+      -1134673,
+      -1134674,
+      -1134675
     ]
   },
   {
@@ -3119,10 +3357,46 @@
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=418",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=428",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=430"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=430",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=424",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=429"
     ],
     "ids": [
-      36944941
+      36944941,
+      -1134713,
+      -1134714,
+      -1134715,
+      -1134716,
+      -1134717,
+      -1134718,
+      -1134719,
+      -1134720,
+      -1134721,
+      -1134722,
+      -1134723
+    ]
+  },
+  {
+    "class_level": "S2",
+    "subject": "Elective Mathematics",
+    "topic": "Handling Data",
+    "sub_topic": "Organising, Representing and Interpreting Data",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=416"
+    ],
+    "ids": [
+      -1134701,
+      -1134702,
+      -1134703,
+      -1134704,
+      -1134705,
+      -1134706,
+      -1134707,
+      -1134708,
+      -1134709,
+      -1134710,
+      -1134711,
+      -1134712
     ]
   },
   {
@@ -3135,12 +3409,28 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=320",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=323",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=324",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=327"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=327",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=278",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=282",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=288",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=289",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=292",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=297",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf#page=304"
     ],
     "ids": [
       36944292,
       36944504,
-      36944942
+      36944942,
+      -1134657,
+      -1134658,
+      -1134659,
+      -1134660,
+      -1134661,
+      -1134662,
+      -1134663,
+      -1134664,
+      -1134665
     ]
   },
   {
