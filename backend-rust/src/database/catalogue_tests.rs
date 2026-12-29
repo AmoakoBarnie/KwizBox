@@ -39,7 +39,7 @@ fn selection(class: &str, subject: &str, mode: &str) -> Value {
     })
 }
 
-async fn verify(router: &Router, body: &Value, capacity: &Value, offline: bool) {
+async fn verify(router: &Router, body: &Value, capacity: &Value, offline: bool) -> HashSet<i64> {
     let count = capacity.as_u64().expect("menu must report a count");
     assert!(count > 0, "empty choice: {body}");
     let path = if offline {
@@ -63,7 +63,7 @@ async fn verify(router: &Router, body: &Value, capacity: &Value, offline: bool) 
             assert_eq!(q[field], body[field], "{body}");
         }
         assert_eq!(q.get("answer_index").is_some(), offline);
-        if offline {
+        if offline || body["mixed_formats"] == false {
             assert!(matches!(
                 q["question_type"].as_str(),
                 Some("mcq" | "image_mcq" | "true_false")
@@ -73,6 +73,60 @@ async fn verify(router: &Router, body: &Value, capacity: &Value, offline: bool) 
             }
         }
     }
+    seen
+}
+
+// Count only ordinary, mapped questions. An activity such as a listening
+// passage cannot supply the second half of a pair of classic rounds.
+#[tokio::test]
+async fn every_two_round_classic_pool_supports_disjoint_packs() {
+    let (_dir, _pool, router) = installed_catalogue().await;
+    let catalogue = Catalogue::load();
+    let mut sizes = HashMap::new();
+    for path in &catalogue.paths {
+        let count = path
+            .ids
+            .iter()
+            .filter(|id| {
+                matches!(
+                    catalogue.questions[id]["question_type"].as_str(),
+                    Some("mcq" | "image_mcq" | "true_false")
+                )
+            })
+            .count();
+        *sizes
+            .entry((path.class_level.as_str(), path.subject.as_str()))
+            .or_insert(0) += count;
+    }
+    // The two batches in #110 should still offer two rounds even if the
+    // runtime map later moves items between subjects or teaching years.
+    for scope in [
+        ("B4", "French"),
+        ("B4", "History"),
+        ("B4", "Physical Education"),
+        ("B5", "French"),
+        ("B5", "Physical Education"),
+        ("B6", "Physical Education"),
+        ("S1", "Computing"),
+        ("S1", "Elective Mathematics"),
+    ] {
+        assert!(sizes[&scope] >= 24, "lost second round for {scope:?}");
+    }
+    let mut checked = 0;
+    for ((class, subject), count) in sizes {
+        if count < 24 {
+            continue;
+        }
+        for offline in [false, true] {
+            let mut body = selection(class, subject, "classic");
+            let first = verify(&router, &body, &json!(count), offline).await;
+            body["exclude_ids"] = json!(first);
+            let second = verify(&router, &body, &json!(count - first.len()), offline).await;
+            assert!(first.is_disjoint(&second), "repeated ID for {body}");
+        }
+        checked += 1;
+    }
+    println!("{checked} classic pools supplied disjoint rounds in Free Play and Offline Practice");
 }
 
 #[derive(serde::Deserialize)]
@@ -226,8 +280,7 @@ async fn check_class(router: &Router, class: &str, mode: &str, catalogue: &Catal
     checked
 }
 
-#[tokio::test]
-async fn every_reviewed_menu_choice_yields_a_playable_pack() {
+async fn installed_catalogue() -> (tempfile::TempDir, sqlx::SqlitePool, Router) {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("catalogue.db");
     let pool = connect_with_options(options_for(&path, true), true)
@@ -264,6 +317,12 @@ async fn every_reviewed_menu_choice_yields_a_playable_pack() {
             pool: pool.clone(),
             rate_limiter: RateLimiter::new(),
         });
+    (dir, pool, router)
+}
+
+#[tokio::test]
+async fn every_reviewed_menu_choice_yields_a_playable_pack() {
+    let (_dir, pool, router) = installed_catalogue().await;
     let catalogue = Catalogue::load();
     for mode in ["offline", "low-data", "free"] {
         let mut choices = 0;

@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-29 | Phase 2.1 | Two-round coverage
+
+Reconcile the 108 proposals in #66 against current IDs, answers and explanations. Keep prior results intact. Teacher sign-off and private recovery verification remain open.
+
 ## 2026-12-29 | Calculation workspace gestures
 
 Open Mathematics → Mathematical calculation → Working space. Draw through either edge of the white pad, then swipe above and below the workspace. Only the outside swipes should scroll the page. The local preview uses simulated touch and pen input. Check on a phone before release.
