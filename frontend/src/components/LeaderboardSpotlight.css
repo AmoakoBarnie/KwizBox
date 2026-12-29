@@ -1,0 +1,38 @@
+.leaderboard .board-account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font: 700 14px/1.3 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--control-shape);
+  color: var(--launch-ink);
+  background: var(--panel-gloss), var(--launch-panel);
+  box-shadow: var(--lift);
+}
+.board-account > svg { flex: none; }
+.board-account .theme-mark { width: 30px; height: 30px; }
+.board-account strong {
+  margin-left: auto;
+  color: var(--launch-key);
+  font: 800 17px/1.15 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.leaderboard .board-account:hover { border-color: var(--launch-key); }
+.leaderboard .board-school-label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+.leaderboard .board-row[data-own-school=true],
+.duel-board li.duel-self {
+  outline: 2px solid var(--launch-key);
+  outline-offset: 2px;
+}
+.duel-board li.duel-self {
+  background: color-mix(in srgb, var(--launch-key) 12%, var(--launch-panel));
+}

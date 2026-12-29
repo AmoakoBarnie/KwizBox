@@ -1,5 +1,17 @@
 # TEST_RESULTS.md
 
+## 2026-12-29 | Learner interface preview
+
+The frontend built on the 7234f67 snapshot with `npm run build`. Vite reported the existing large chunk warning. The following commands passed from the frontend folder using Chromium and a local preview with fixture APIs.
+
+- `node --test tests/*.test.js` passed 161 tests.
+- `node tests/auth-offline.mjs` passed 7 cases.
+- `node tests/e2e-quiz-setup.mjs` passed 3 cases covering the saved class, late account response and offline save.
+- `node tests/e2e-gameplay-audit.mjs` passed 17 cases.
+- `node tests/e2e-gameplay-ui.mjs` passed 26 cases, including current-topic selection, six shop previews and unscored revision.
+
+Additional local checks covered 92 screen layouts on the initial design build and 32 interactions on the updated catalogue. The latter included all six themes, a 320 px viewport, distinct subject icons, choice expansion, Daily feedback, mission links and score preservation. Fixture testing does not verify a deployed server or a physical phone.
+
 ## 2026-12-29 | Phase 1 production checks
 
 All 11 [main checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52530865325) passed for `e12be34`. See the [public comparison](PHASE_1_AUDIT.md#public-production-checks) for scope and counts.

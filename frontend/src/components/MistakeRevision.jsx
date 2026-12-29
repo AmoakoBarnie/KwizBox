@@ -69,8 +69,9 @@ export default function MistakeRevision({ items, assisted }) {
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <span><Icon name="refresh" /> Revise mistakes</span>
-        <span>{completed === items.length ? `${correct}/${completed} correct` : `${items.length - completed} left`}</span>
+        <span><Icon name="refresh" /> {open ? 'Hide practice' : completed ? 'Review practice'
+          : `Retry ${items.length} ${items.length === 1 ? 'question' : 'questions'}`}</span>
+        {completed > 0 && <span>{completed === items.length ? `${correct}/${completed} correct` : `${items.length - completed} left`}</span>}
       </button>
       <p className="hint">Practice only — your quiz score stays the same.</p>
 

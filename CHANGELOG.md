@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Learner interface preview
+
+Added a five-stop topic trail and a free shop preview across all six themes. Updated missions, the sign-up header, subject selection, offline pack progress, duels, the leaderboard and results. Checked practice answers can include a local illustration. Fixed the saved-class warning on reload and clarified Daily feedback.
+
 ## 2026-12-29 | Phase 1.7 | Catalogue regression audit
 
 The normal Rust suite now checks every reviewed Free Play, Offline and low-data menu choice against the teaching map and pack handlers, plus 1,188 Daily cases around release dates. See the [Phase 1 audit](docs/05-testing/PHASE_1_AUDIT.md).

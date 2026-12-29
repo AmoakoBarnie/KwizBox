@@ -258,7 +258,7 @@ export default function Quiz() {
     if (!pack) return
     // A long sequence or its explanation can leave the next prompt above
     // the viewport. Keep the start of the question in reach on phones.
-    if (idx && (isListening(pack[idx]) || isCalculation(pack[idx]) || isReading(pack[idx]) || isInteractive(pack[idx]) || isInteractive(pack[idx - 1]))) window.scrollTo(0, 0)
+    if (idx) window.scrollTo(0, 0)
     const start = Date.now()
     pendingAnswer.current = null
     checking.current = false
@@ -572,6 +572,51 @@ export default function Quiz() {
     }
   }
 
+  const choices = !readingOnly && !interactive && !typed && (
+    <div className={`options${isTF ? ' tf' : ''}`}>
+      {q.options.map((opt, i) => {
+        const isPicked = selected === i
+        const correctIdx = reveal?.correct_index
+        const showCorrect = reveal && reveal.is_correct && isPicked
+        const showWrong = reveal && !reveal.is_correct && isPicked
+        const showCorrectAnswer = reveal && !reveal.is_correct && i === correctIdx && i !== selected
+        const tfClass = isTF ? (i === 0 ? ' tf-true' : ' tf-false') : ''
+        return (
+          <motion.button
+            key={i}
+            className={`option${tfClass}${isPicked ? ' picked' : ''}${showCorrect ? ' correct' : ''}${showWrong ? ' wrong' : ''}${showCorrectAnswer ? ' correct' : ''}`}
+            onClick={() => choose(i)}
+            disabled={locked || answered || !!reveal}
+            initial={still ? false : { opacity: 0.8, x: -4, scale: 1 }}
+            animate={showCorrect
+              ? { opacity: 1, x: 0, scale: [1, 1.05, 1] }
+              : showWrong
+              ? { opacity: 1, x: [0, -8, 8, -5, 0], scale: 1 }
+              : showCorrectAnswer
+              ? { opacity: 1, x: 0, scale: [1, 1.02, 1] }
+              : { opacity: 1, x: 0, scale: 1 }}
+            transition={{
+              duration: still ? 0 : showCorrect || showWrong ? 0.22 : 0.14,
+              delay: still || reveal ? 0 : 0.018 * i,
+              ease: 'easeOut'
+            }}
+            whileTap={{ scale: 0.96 }}
+          >
+            {!isTF && <span className="opt-key">{String.fromCharCode(65 + i)}</span>}
+            <span className="opt-text">
+              {opt}
+              {showCorrect && <span className="opt-mark good"> ✓</span>}
+              {showWrong && <span className="opt-mark bad"> ✗</span>}
+              {showCorrectAnswer && <span className="opt-mark good"> ✓</span>}
+            </span>
+          </motion.button>
+        )
+      })}
+    </div>
+  )
+  // Keep the passage, audio player and specialised answer controls with their feedback.
+  const compare = practice && !!reveal && !!choices && !isReading(q) && !isListening(q)
+
   const theme = accountTheme(user)
   const oppTotal = duel.opponent?.total || pack.length || 1
   const oppDone = duel.opponent?.finished
@@ -580,7 +625,7 @@ export default function Quiz() {
   const oppPct = Math.max(0, Math.min(100, Math.round((oppDone / oppTotal) * 100)))
 
   return (
-    <div className="screen quiz" data-answers={theme}>
+    <div className="screen quiz" data-answers={theme} data-comparing={compare || undefined}>
       {/* Top: back, progress, counter, timer */}
       <div className="quiz-top">
         <button className="back" onClick={() => nav(challenge ? '/challenge' : offline ? '/choose-quiz?offline=true' : '/play')}>‹ Back</button>
@@ -751,84 +796,38 @@ export default function Quiz() {
             <BlankAnswer key={q.id} dictation={isDictation(q)} numeric={q.subject === 'Mathematics'}
               disabled={locked || answered || !!reveal} onAnswer={choose} />
           )}
-          {!readingOnly && !interactive && !typed && <div className={`options${isTF ? ' tf' : ''}`}>
-            {q.options.map((opt, i) => {
-              const isPicked = selected === i
-              const correctIdx = reveal?.correct_index
-              const showCorrect = reveal && reveal.is_correct && isPicked
-              const showWrong = reveal && !reveal.is_correct && isPicked
-              const showCorrectAnswer = reveal && !reveal.is_correct && i === correctIdx && i !== selected
-              const tfClass = isTF ? (i === 0 ? ' tf-true' : ' tf-false') : ''
-              return (
-                <motion.button
-                  key={i}
-                  className={`option${tfClass}${isPicked ? ' picked' : ''}${showCorrect ? ' correct' : ''}${showWrong ? ' wrong' : ''}${showCorrectAnswer ? ' correct' : ''}`}
-                  onClick={() => choose(i)}
-                  disabled={locked || answered || !!reveal}
-                  initial={still ? false : { opacity: 0.8, x: -4, scale: 1 }}
-                  animate={showCorrect
-                    ? { opacity: 1, x: 0, scale: [1, 1.05, 1] }
-                    : showWrong
-                    ? { opacity: 1, x: [0, -8, 8, -5, 0], scale: 1 }
-                    : showCorrectAnswer
-                    ? { opacity: 1, x: 0, scale: [1, 1.02, 1] }
-                    : { opacity: 1, x: 0, scale: 1 }}
-                  transition={{
-                    duration: still ? 0 : showCorrect || showWrong ? 0.22 : 0.14,
-                    delay: still || reveal ? 0 : 0.018 * i,
-                    ease: 'easeOut'
-                  }}
-                  whileTap={{ scale: 0.96 }}
-                >
-                  {!isTF && <span className="opt-key">{String.fromCharCode(65 + i)}</span>}
-                  <span className="opt-text">
-                    {opt}
-                    {showCorrect && <span className="opt-mark good"> ✓</span>}
-                    {showWrong && <span className="opt-mark bad"> ✗</span>}
-                    {showCorrectAnswer && <span className="opt-mark good"> ✓</span>}
-                  </span>
-                </motion.button>
-              )
-            })}
-          </div>}
+          {!compare && choices}
 
           <AnimatePresence>
             {reveal && (
               <motion.div
                 className="feedback-line-wrap"
-                initial={{ opacity: 0, y: 10 }}
+                initial={still ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
-                transition={{ duration: 0.22 }}
+                transition={{ duration: still ? 0 : 0.22 }}
               >
-                <motion.p
-                  className={`feedback-line ${reveal.is_correct ? 'correct' : 'wrong'}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                >
-                  {reveal.is_correct
-                    ? <><Icon name="correct" /> Nice! Correct!</>
-                    : isCalculation(q) && reveal.format_mismatch
-                    ? 'Check the requested answer format.'
-                    : practice ? 'Not quite. Let’s work it out.' : <><Icon name="wrong" /> Not quite — see the answer at the end.</>}
-                </motion.p>
+                {!compare && (
+                  <p className={`feedback-line ${reveal.is_correct ? 'correct' : 'wrong'}`}>
+                    {reveal.is_correct
+                      ? <><Icon name="correct" /> Nice! Correct!</>
+                      : isCalculation(q) && reveal.format_mismatch
+                      ? 'Check the requested answer format.'
+                      : practice ? 'Not quite. Let’s work it out.' : <><Icon name="wrong" /> Not quite.</>}
+                  </p>
+                )}
                 {practice ? (
                   <PracticeFeedback question={q} reveal={reveal} recall={recall} assisted={cfg.transcript_assist}
+                    selected={compare ? selected : null} theme={theme}
                     diagram={recall?.question.image_url && (offline
                       ? offlineMedia[recall.question.id]
                       : mediaUrl(recall.question.image_url))}
                     onRecall={() => setRecalled(true)}
                   />
                 ) : !reveal.is_correct && (
-                  <motion.p
-                    className="feedback-hint"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                  >
-                    The correct answer will be highlighted. We'll show the full explanation on the results page.
-                  </motion.p>
+                  <p className="feedback-hint" role="status">
+                    The tick marks the correct answer.{reveal.explanation && ' See why after this round.'}
+                  </p>
                 )}
               </motion.div>
             )}
@@ -850,28 +849,6 @@ export default function Quiz() {
         )}
       </AnimatePresence>
 
-      {/* Keep one visible mascot in its own row, clear of the answer controls. */}
-      <div className={`quiz-companion${reveal ? ' reacting' : ''}`} aria-hidden="true">
-        <Campus compact />
-        <div className="quiz-mascot-track">
-          <WalkingMascot
-            type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
-            gender={user?.avatar?.gender || 'female'}
-            size={64}
-            reaction={mascot}
-            speed={1}
-            y={6}
-            avatar={user?.avatar}
-            classLevel={cfg.class_level}
-          />
-        </div>
-        <div className="mascot-anchor">
-          <Mascot type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
-            state={mascot} size={76} gender={user?.avatar?.gender}
-            classLevel={cfg.class_level} avatar={user?.avatar} />
-        </div>
-      </div>
-
       {checkError && (
         <div className="next-row" role="alert">
           <p className="err">{checkError}</p>
@@ -890,7 +867,8 @@ export default function Quiz() {
 
       {/* Next / See results button */}
       {hasSeenReveal && !submitBlocked && (
-        <motion.div className="next-row" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12, type: 'spring', stiffness: 300, damping: 16 }}>
+        <motion.div className="next-row" initial={still ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }} transition={still ? { duration: 0 } : { delay: 0.12, type: 'spring', stiffness: 300, damping: 16 }}>
           <motion.button
             className="btn primary big next-btn"
             disabled={submitting}
@@ -917,6 +895,34 @@ export default function Quiz() {
       )}
 
       {submitting && <div className="spinner" />}
+      {compare && (
+        <details className="practice-choices">
+          <summary>All answer choices</summary>
+          {choices}
+        </details>
+      )}
+
+      {/* Keep one visible mascot in its own row, clear of the answer controls. */}
+      <div className={`quiz-companion${reveal ? ' reacting' : ''}`} aria-hidden="true">
+        <Campus compact />
+        <div className="quiz-mascot-track">
+          <WalkingMascot
+            type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
+            gender={user?.avatar?.gender || 'female'}
+            size={64}
+            reaction={mascot}
+            speed={1}
+            y={6}
+            avatar={user?.avatar}
+            classLevel={cfg.class_level}
+          />
+        </div>
+        <div className="mascot-anchor">
+          <Mascot type={['S1', 'S2', 'S3'].includes(cfg.class_level) ? 'shs' : 'youth'}
+            state={mascot} size={76} gender={user?.avatar?.gender}
+            classLevel={cfg.class_level} avatar={user?.avatar} />
+        </div>
+      </div>
     </div>
   )
 }

@@ -1,5 +1,9 @@
 import { useSyncExternalStore } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../auth.jsx'
+import { accountTheme, missionFraction, sanitizeMissions } from '../rewards.js'
+import { CLASSES } from '../classLevels.js'
+import { ThemeMark } from './ThemeArt.jsx'
 import ModeIcon from './ModeIcon.jsx'
 import './PlayModes.css'
 
@@ -19,10 +23,43 @@ const modes = [
   { id: 'free', title: 'Free Play', detail: 'Pick a topic' },
 ]
 
+// Use the account snapshot already loaded for Home. The private notebook
+// and the full topic catalogue are only needed after the learner opens them.
+function TodayMission({ daily, user }) {
+  const nav = useNavigate()
+  const next = daily.find(mission => mission.status !== 'completed')
+  const target = new URLSearchParams({ class_level: user.class_level, view: 'today' })
+  if (next?.subject) {
+    target.set('view', 'journey')
+    target.set('subject', next.subject)
+  }
+  const fraction = next ? missionFraction(next) : 1
+  return (
+    <button type="button" className="today-mission" onClick={() => nav('/learning?' + target)}>
+      <span className="today-emblem" style={{ '--mission-angle': (360 * fraction) + 'deg' }}>
+        <ThemeMark theme={accountTheme(user)} />
+      </span>
+      <span className="today-copy">
+        <small>{next ? 'Today’s mission' : 'Daily missions complete'}
+          {next && <span> · {next.progress}/{next.target}</span>}
+        </small>
+        <strong>{next ? next.description || next.title : 'Explore my learning plan'}</strong>
+      </span>
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.5"
+          strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  )
+}
+
 export default function PlayModes() {
   const nav = useNavigate()
   const { state } = useLocation()
   const online = useSyncExternalStore(listen, () => navigator.onLine !== false)
+  const { user, isAuthed } = useAuth()
+  const daily = online && isAuthed && CLASSES.includes(user.class_level)
+    ? sanitizeMissions(user.progress?.rewards).filter(m => m.period_kind === 'daily') : []
 
   function choose(id) {
     const selection = state?.quizSelection
@@ -39,7 +76,8 @@ export default function PlayModes() {
 
   return (
     <section className="play-modes" aria-labelledby="play-heading">
-      <h2 id="play-heading">Choose how to play</h2>
+      <h2 id="play-heading" className={daily.length ? 'mission-heading' : undefined}>Choose how to play</h2>
+      {daily.length > 0 && <TodayMission daily={daily} user={user} />}
       <div className="mode-grid">
         {modes.map(({ id, title, detail }) => {
           const disabled = !online && id !== 'offline'

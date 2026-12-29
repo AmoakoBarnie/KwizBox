@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { api } from '../api.js'
 import { useAuth } from '../auth.jsx'
 import { coinsLabel } from '../rewards.js'
+import TopicTrail from './TopicTrail.jsx'
 import Campus from './Campus.jsx'
 import Confetti from './Confetti.jsx'
 import { useStillMascots } from './Mascot.jsx'
@@ -161,12 +162,13 @@ export default function ThemeShop({ shop, wallet }) {
               onClick={() => dialog.current.close()}><Icon name="close" /></button>
           </div>
           <div className="sample-tabs" role="group" aria-label="Preview type">
-            {['Scene', 'Quiz', 'Victory'].map(tab => (
+            {['Scene', 'Trail', 'Quiz', 'Victory'].map(tab => (
               <button type="button" key={tab} aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>
             ))}
           </div>
           <div className="sample-stage" key={theme.id}>
             {view === 'Scene' && <div className="shop-landscape"><Campus preview={theme.id} /></div>}
+            {view === 'Trail' && <TopicTrail theme={theme.id} total={5} completed={2} selected={2} />}
             {view === 'Quiz' && <SampleQuiz theme={theme.id} />}
             {view === 'Victory' && <SampleVictory theme={theme.id} />}
           </div>
@@ -180,7 +182,7 @@ export default function ThemeShop({ shop, wallet }) {
             <button className="preview-control" aria-label="Next theme"
               disabled={busy || catalog.length < 2} onClick={() => step(1)}>›</button>
           </div>
-          <p id="preview-description">{description}</p>
+          <p id="preview-description">{view === 'Trail' ? 'Sample journey · 2 of 5 topics mastered' : description}</p>
           <div className="preview-wallet">
             {wallet != null && <>You have <Coins count={wallet} /></>}
             {wallet == null && 'Balance unavailable'}

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import './DuelLeaderboard.css'
+import './LeaderboardSpotlight.css'
 
 // The Rust API serializes the SQLite UTC timestamp without a zone suffix.
 // An open room can age out without a status change in the database.

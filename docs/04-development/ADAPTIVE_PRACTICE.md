@@ -27,3 +27,7 @@ The server runs the following algorithm before issuing a scored attempt. It uses
 The review intervals and quotas are initial settings. They are scheduling preferences, not claims about a learner's mastery. No additional learner data is stored. The selector does not change Daily Challenge, Live Duel, legacy packs or offline downloads.
 
 Implementation lives in [the selector](../../backend-rust/src/routes/quiz/practice.rs), [Quiz](../../frontend/src/pages/Quiz.jsx) and [PracticeFeedback](../../frontend/src/components/PracticeFeedback.jsx).
+
+## Showing progress and explanations
+
+The trail shows up to five nearby topics. The full list stays open for review, and changing the highlighted topic leaves the server mastery record untouched. The Theme Shop uses sample markers. In practice, local diagrams supplement supported checked answers about gravity, fractions and water. Text explanations remain available, and existing question diagrams take precedence. Results keep the original question numbers when learners sort missed answers first. Only eligible current-session Free Play answers enter unscored revision.

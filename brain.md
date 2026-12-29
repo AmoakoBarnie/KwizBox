@@ -534,3 +534,7 @@ After #125, 4,781 reviewed records mapped to 4,774 playable entries in a full fi
 ## 2026-12-29 | Phase 1 production checks
 
 The public curriculum manifest describes the teaching map. The two offline menus list paths, while class-specific previews also show pool sizes. Compare Daily countdowns against each response’s UTC time. Identical public results do not establish the installed row IDs or the running image digest.
+
+## 2026-12-29 | Learner interface preview
+
+Journey uses the first open topic from learningPath. A marker changes the selected topic only. Preserve revisionTimeOrigin when testing retries. Local revision is restricted to an eligible Free Play result in the document that submitted it. A fresh page can still show the score without offering local revision.

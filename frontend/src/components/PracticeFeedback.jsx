@@ -8,17 +8,54 @@ import { useState } from 'react'
 import InteractiveAnswer from './InteractiveAnswer.jsx'
 import { answerText, isInteractive, isPair, practiceCorrect } from '../interactiveAnswers.js'
 import { PracticeBlank } from './BlankAnswer.jsx'
+import { ThemeMark } from './ThemeArt.jsx'
+import PracticeDiagram from './PracticeDiagram.jsx'
+import { practiceVisual } from '../practiceVisual.js'
 import './PracticeFeedback.css'
+
+function CompareAnswers({ question, reveal, choice, theme }) {
+  const answer = answerText(question, reveal)
+  const visual = practiceVisual(question, answer, reveal.explanation)
+  return (
+    <>
+      <div className={`feedback-line practice-compare ${reveal.is_correct ? 'correct' : 'wrong'}`}>
+        {!reveal.is_correct && (
+          <div>
+            <span>Your answer</span>
+            <strong className="practice-miss">{question.options[choice]} <span aria-hidden="true">✗</span></strong>
+          </div>
+        )}
+        <div>
+          <span>{reveal.is_correct ? 'Correct!' : 'Correct answer'}</span>
+          <strong>{answer} <span aria-hidden="true">✓</span></strong>
+        </div>
+      </div>
+      {reveal.explanation && (
+        <section className="practice-why">
+          {visual && <PracticeDiagram visual={visual} />}
+          <div className="practice-reason">
+            <h3><ThemeMark theme={theme} /> {visual?.title ?? 'Why this works'}</h3>
+            <Solution question={question} explanation={reveal.explanation} />
+          </div>
+        </section>
+      )}
+    </>
+  )
+}
 
 // The scored answer has already been checked and its timer stopped. This
 // optional recall uses only feedback already shown to the learner.
-export default function PracticeFeedback({ question, reveal, recall, diagram, onRecall, assisted }) {
+export default function PracticeFeedback({ question, reveal, recall, diagram, onRecall, assisted, selected, theme }) {
   const [choice, setChoice] = useState(null)
   return (
     <div className="practice-feedback">
       <div role="status">
-        {!reveal.is_correct && !isPair(question) && <strong>Answer · {answerText(question, reveal)}</strong>}
-        <Solution question={question} explanation={reveal.explanation} />
+        {selected != null ? (
+          <CompareAnswers question={question} reveal={reveal} choice={selected} theme={theme} />
+        ) : <>
+          {!reveal.is_correct && !isPair(question) && <strong>Answer · {answerText(question, reveal)}</strong>}
+          <Solution question={question} explanation={reveal.explanation} />
+        </>}
       </div>
       {recall && (
         <details className="recall">

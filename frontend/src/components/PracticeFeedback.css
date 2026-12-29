@@ -39,3 +39,92 @@
 .quiz-companion:not(.reacting) .mascot-anchor,
 .quiz-companion.reacting .quiz-mascot-track { visibility: hidden; }
 .quiz-companion, .quiz-companion * { pointer-events: none !important; }
+
+/* A checked single choice has no remaining input. Lead with the comparison,
+   then the checked explanation and Next. All options remain inspectable. */
+.campus-pages .screen.quiz[data-comparing] { gap: 12px; }
+.quiz[data-comparing] .question-card > h2 { margin-bottom: 12px; }
+.quiz[data-comparing] .quiz-companion { height: 86px; }
+.quiz .feedback-hint { margin: 5px 0 0; }
+.quiz .feedback-line.practice-compare, .practice-why {
+  border: 1px solid var(--panel-edge, var(--launch-line));
+  background: var(--launch-panel);
+}
+.quiz .feedback-line.practice-compare {
+  background-image: linear-gradient(112deg, color-mix(in srgb, var(--launch-key) 7%, transparent), transparent);
+  border-radius: var(--control-shape, 14px);
+  padding: 10px clamp(14px, 4vw, 21px);
+  font: 500 14px/1.4 var(--font-body);
+}
+.practice-compare > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--launch-soft);
+}
+.practice-compare > div + div { margin-top: 5px; }
+.practice-compare strong {
+  min-width: 0;
+  margin-left: auto;
+  color: var(--launch-key);
+  font-size: 15px;
+  text-align: right;
+}
+.practice-compare .practice-miss { color: var(--red); }
+.practice-why {
+  margin-top: 12px;
+  box-shadow: var(--lift);
+  overflow: hidden;
+  border-radius: var(--panel-shape, 20px);
+  background-image: linear-gradient(120deg, color-mix(in srgb, var(--blue) 8%, transparent), transparent);
+}
+.practice-reason { padding: 13px 15px; }
+.practice-reason h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 750 16px/1.24 var(--font-display);
+  color: var(--launch-key);
+  margin: 0 0 6px;
+}
+.practice-reason .theme-mark { width: 21px; height: 21px; flex-shrink: 0; }
+.practice-reason p { margin: 0; }
+.practice-figure {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  color: var(--reward, var(--yellow));
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--blue) 40%, var(--accent-ink)), var(--accent-ink));
+  font: 750 15px var(--font-display);
+}
+.practice-choices summary {
+  padding: 12px 0;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: center;
+  font: 700 14px/1.45 var(--font-body);
+  color: var(--launch-key);
+}
+.practice-choices .options { padding: 4px 0 10px; }
+@media (max-width: 350px) {
+  .campus-pages .screen.quiz[data-comparing] { gap: 10px; }
+  .quiz .feedback-line.practice-compare { font-size: 13px; }
+  .quiz[data-comparing] .practice-reason { padding: 11px 13px; font-size: 14px; }
+}
+@media (max-height: 720px) {
+  /* Small screens keep the choices in place while the answer is checked. */
+  .campus-pages .screen.quiz { gap: 10px; }
+  .screen.quiz .question-card > h2 { margin-block: 10px 12px; }
+  .screen.quiz .options { gap: 9px; }
+  .screen.quiz .options .option { min-height: 48px; padding-block: 6px; }
+  .screen.quiz .options .opt-key { height: 32px; width: 32px; flex-basis: 32px; }
+  .screen.quiz .feedback-hint { font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .practice-arrow { animation: explain-direction .45s ease-out both; }
+}
+@keyframes explain-direction {
+  from { opacity: 0; stroke-dasharray: 0 90; }
+  to { opacity: 1; stroke-dasharray: 90 90; }
+}

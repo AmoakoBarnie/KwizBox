@@ -525,3 +525,7 @@ The normal Rust suite now checks every reviewed Free Play, Offline and low-data 
 ## 2026-12-29 | Phase 1 production checks
 
 Compared the public app with the reviewed build after #126 and repeated the restore on a disposable database. [Results and limits](docs/05-testing/PHASE_1_AUDIT.md#public-production-checks) are recorded separately from the local pack tests. No redeploy, content insert, live quiz or database restore was performed on Fly.
+
+## 2026-12-29 | Learner interface preview
+
+Implemented the six-theme learning trail, practice explanations, round review, mission links, quiz setup and related phone improvements for group review. Verified against the updated subject catalogue. No remote branch, pull request or deployment was created for this preview.

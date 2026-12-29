@@ -1,6 +1,7 @@
 import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import Campus from '../components/Campus.jsx'
 import { Icon } from '../components/Icon.jsx'
+import { subjectLabel } from '../subjects.js'
 import { classLabel } from '../classLevels.js'
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -191,6 +192,9 @@ export default function Profile() {
   const dailyMissions = missions.filter((m) => m.period_kind === 'daily')
   const weeklyMissions = missions.filter((m) => m.period_kind === 'weekly')
 
+  const nextMission = missions.find(m => m.status === 'active' && m.subject)
+    ?? dailyMissions.find(m => m.status === 'active')
+
   // Stage 4 shop: catalogue, ownership and equipped theme are server-sent.
   const shop = shopThemes(p?.rewards)
 
@@ -331,6 +335,14 @@ export default function Profile() {
                           <span className="mission-count">{m.progress}/{m.target}</span>
                         </div>
                         <span className="mission-reward"><Icon name="coin" label="KwizCoins" /> {m.reward_coins}</span>
+                        {m === nextMission && user.class_level && (
+                          <Link className="mission-practice" to={'/learning?' + new URLSearchParams({
+                            class_level: user.class_level,
+                            ...(m.subject ? { view: 'journey', subject: m.subject } : { view: 'today' }),
+                          })}>
+                            <Icon name="books" /> {m.subject ? 'Explore ' + subjectLabel(m.subject, user.class_level) : 'Open today’s plan'} ›
+                          </Link>
+                        )}
                       </div>
                     ))}
                   </div>
