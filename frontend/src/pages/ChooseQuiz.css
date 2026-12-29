@@ -55,7 +55,7 @@
 }
 .quiz-options .class-grid .inline-chip { justify-content: center; padding: 8px 2px; gap: 4px; }
 .quiz-options .inline-chip:hover { border-color: var(--launch-key); }
-.quiz-options .inline-chip.selected { background: #68eabb; color: #092c37; box-shadow: none; }
+.quiz-options .inline-chip.selected { background: var(--action); color: #092c37; box-shadow: none; }
 .quiz-options .inline-chip:focus-visible { outline-offset: -3px; }
 .quiz-options .inline-chip.selected:focus-visible { outline-color: #092c37; }
 .quiz-options :is(.perfect-run-toggle, .reading-toggle, .calculation-toggle, .listening-toggle) {
@@ -67,7 +67,7 @@
 }
 .quiz-options label.selected { border-color: var(--launch-key); box-shadow: none; }
 .quiz-options .perfect-run-toggle-copy small { font-size: 13px; }
-.quiz-options label input { accent-color: #039871; }
+.quiz-options label input { accent-color: var(--launch-key); }
 .quiz-options .perfect-run-state { background: var(--launch-button); }
 .quiz-setup .start-btn { margin-top: 0; min-height: 56px; }
 .quiz-setup.play > .hint { font-size: 14px; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }

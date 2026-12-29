@@ -1,0 +1,477 @@
+/* One set of materials for the active game and for each isolated preview.
+   The paper, ink and contrast colours come from themes.css in both modes. */
+[data-palette="classic"] {
+  --print: url('./art/themes/classic.svg');
+  --panel-shape: 20px;
+  --control-shape: 15px;
+  --key-shape: 10px;
+  --ribbon: repeating-linear-gradient(125deg, #3ad8ac 0 10px, #9ef4cb 10px 14px, #ffdf64 14px 20px);
+  --panel-edge: var(--launch-line);
+  --accent-ink: #062337;
+  --reward: #ffd659;
+  --blue: #8ad5ff;
+  --intro: star-hop;
+}
+[data-palette="mono"] {
+  --print: url('./art/themes/mono.svg');
+  --panel-shape: 4px 22px;
+  --control-shape: 3px 15px;
+  --key-shape: 3px 10px;
+  --ribbon: repeating-linear-gradient(115deg, #bfcada 0 6px, #fff 6px 10px, #8895aa 10px 14px);
+  --panel-edge: color-mix(in srgb, var(--launch-key) 38%, transparent);
+  --accent-ink: #161d29;
+  --reward: #e7eef6;
+  --intro: peak-rise;
+  --weave-1: #f0f2f5;
+  --weave-2: #8d96a9;
+  --weave-3: #b6c0d0;
+  --weave-4: #151923;
+}
+[data-palette="ocean"] {
+  --print: url('./art/themes/ocean.svg');
+  --panel-shape: 30px 16px 30px 16px;
+  --control-shape: 32px;
+  --key-shape: 50%;
+  --ribbon: radial-gradient(circle at 7px 5px, #e8ffff 1.5px, transparent 2px) 0 0/17px 12px,
+    linear-gradient(0deg, #23bedd 15%, #62ffe0 85%);
+  --panel-edge: color-mix(in srgb, var(--launch-key) 35%, transparent);
+  --accent-ink: #042c4b;
+  --reward: #61f2e9;
+  --intro: pearl-rise;
+  --weave-1: #ffe6af;
+  --weave-2: #12b7d7;
+  --weave-3: #69f6da;
+  --weave-4: #075884;
+}
+[data-palette="sunset"] {
+  --print: url('./art/themes/sunset.svg');
+  --panel-shape: 26px 26px 10px 10px;
+  --control-shape: 16px 16px 7px 7px;
+  --key-shape: 50% 50% 6px 6px;
+  --ribbon: linear-gradient(90deg, #fd667b, #ff9c58 50%, #ffe86a);
+  --panel-edge: color-mix(in srgb, var(--launch-key) 33%, transparent);
+  --accent-ink: #491a30;
+  --reward: #ffbd71;
+  --intro: sun-rise;
+  --weave-1: #ffda78;
+  --weave-2: #ff715d;
+  --weave-3: #ffab56;
+  --weave-4: #762546;
+}
+[data-palette="royal"] {
+  --print: url('./art/themes/royal.svg');
+  --panel-shape: 22px;
+  --control-shape: 14px;
+  --key-shape: 8px 8px 50% 50%;
+  --ribbon: repeating-linear-gradient(45deg, #f5aa35 0 6px, #ffe890 6px 12px, #fff8b2 12px 16px);
+  --panel-edge: color-mix(in srgb, var(--gold) 62%, transparent);
+  --accent-ink: #341452;
+  --reward: #ffd55a;
+  --intro: crown-set;
+  --weave-1: #ffdd69;
+  --weave-2: #793fc3;
+  --weave-3: #fff2ae;
+  --weave-4: #3d1a70;
+}
+[data-palette="neon"] {
+  --print: url('./art/themes/neon.svg');
+  --panel-shape: 21px 5px;
+  --control-shape: 16px 3px;
+  --key-shape: 12px 2px;
+  --ribbon: repeating-linear-gradient(118deg, #21fafa 0 11px, #e067fa 11px 14px, #922de4 14px 18px);
+  --panel-edge: color-mix(in srgb, var(--launch-key) 48%, transparent);
+  --accent-ink: #1b0a3d;
+  --reward: #a8feff;
+  --intro: turbo-entry;
+  --weave-1: #163060;
+  --weave-2: #30edf7;
+  --weave-3: #ff5edc;
+  --weave-4: #441577;
+}
+.launch-shell[data-palette] {
+  --outline: 1px solid var(--panel-edge);
+  --radius-sm: var(--control-shape);
+  --panel-gloss: linear-gradient(117deg, color-mix(in srgb, var(--launch-key) 7%, transparent), transparent 48%);
+  --lift: 0 4px 0 var(--launch-shadow), inset 0 2px 0 #fff1;
+  --aura: color-mix(in srgb, var(--launch-key) 12%, transparent);
+  background-image: radial-gradient(ellipse at 48% -85px, var(--aura), transparent 58%);
+  background-size: 100% 620px;
+  background-repeat: no-repeat;
+}
+.launch-shell[data-palette=mono] {
+  --panel-gloss: linear-gradient(125deg, #9aa6ba18 16%, transparent 16% 81%, #abbad81a 81%);
+  --lift: 3px 4px 0 var(--launch-shadow);
+}
+.launch-shell[data-palette=sunset] {
+  --panel-gloss: linear-gradient(0deg, #ed5a5d11, transparent 38%, #ffbc5914);
+  --lift: 0 4px 0 var(--launch-shadow), inset 0 2px 0 #ffd49a28;
+}
+.launch-shell[data-palette=royal] {
+  --panel-gloss: radial-gradient(ellipse at 50% 0, #b481ff2e, transparent 75%);
+  --lift: 0 4px 0 var(--launch-shadow), inset 0 0 0 3px var(--launch-panel), inset 0 0 0 4px #caa04266;
+}
+.launch-shell[data-palette=neon] {
+  --panel-gloss: linear-gradient(125deg, #52eeff13, transparent 49%, #f047f51c);
+  --lift: -2px 3px 0 #7031c7, 0 2px 15px #415ffe22;
+}
+.launch-shell[data-palette] .home-actions {
+  background-image: radial-gradient(ellipse at 50% 0, var(--aura), transparent 58%);
+}
+.launch-shell[data-palette] :is(.home-actions, .card, .subjects, .quiz-options, .policy-section,
+    .learn-panel, .review, .duel-board, .duel-chat, .how-it-works, .guest-nudge, .share-card,
+    .campus-header, .summary-top, .profile-header, .play-banner, .quiz-companion, .listening-player) {
+  border-radius: var(--panel-shape);
+}
+.launch-shell[data-palette] :is(.landing .learner-menu, .subjects, .quiz-options, .policy-section,
+    .learn-panel, .review, .duel-board, .duel-chat, .how-it-works, .guest-nudge, .share-card,
+    .admin .card, .listening-player) {
+  background-image: var(--panel-gloss);
+  border-color: var(--panel-edge);
+  box-shadow: var(--lift);
+}
+.launch-shell[data-palette] :is(.campus-header, .profile-header, .play-banner, .quiz-companion, .summary-top) {
+  outline: 2px solid var(--panel-edge);
+  outline-offset: -2px;
+  box-shadow: var(--lift);
+}
+.launch-shell[data-palette=royal] :is(.campus-header, .profile-header, .play-banner, .quiz-companion, .summary-top) {
+  outline: 3px double #ffdb75;
+  outline-offset: -4px;
+}
+.launch-shell[data-palette] :is(.btn, .inline-chip, .section-row-btn, .chip, .board-row, .stat-card,
+    .tab, .learn-nav button, .settings-tab-btn, .admin-tabs button, .learn-cta, .avatar-text-btn,
+    .avatar-swatch-btn, .rq-explain, .q-timer, .inline-panel, .listening-play, .listening-tools button) {
+  border-radius: var(--control-shape);
+}
+.launch-shell[data-palette] :is(.sound-toggle, .theme-toggle, .admin-shield, .back, .settings-gear),
+[data-palette].theme-dialog .preview-control {
+  border-radius: var(--key-shape);
+}
+.launch-shell[data-palette] .back { border-radius: var(--control-shape); }
+.launch-shell[data-palette] :is(.btn:not(.primary,.danger), .inline-chip:not(.selected), .section-row-btn, .board-row:not([data-rank="1"])) {
+  background-image: var(--panel-gloss);
+  border-color: var(--panel-edge);
+}
+.launch-shell[data-palette] :is(.settings-tabs, .tabs, .learn-nav) {
+  border-radius: var(--panel-shape);
+  border-color: var(--panel-edge);
+}
+
+/* Crest and ornaments frame the game without adding controls to the tab order. */
+.theme-seal {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.theme-mark { display: inline-block; width: 1em; height: 1em; vertical-align: middle; }
+.theme-ornament { width: min(14vw, 65px); flex: 0 1 auto; min-width: 0; }
+.theme-ornament:last-child { transform: scaleX(-1); }
+.page-emblem {
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  z-index: 4;
+  top: var(--control-top);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  height: 44px;
+  color: var(--launch-key);
+}
+.page-emblem .theme-mark { width: 42px; height: 42px; filter: drop-shadow(0 2px 0 #02052260); }
+.page-emblem .theme-ornament { width: clamp(12px, calc(50vw - 148px), 54px); }
+/* The longer Play modes label needs more room than the usual back control. */
+.launch-shell:has(.quiz-setup) .page-emblem .theme-ornament { width: clamp(12px, calc(50vw - 182px), 54px); }
+@media (max-width: 392px) {
+  .launch-shell:has(.quiz-setup) .page-emblem .theme-ornament { display: none; }
+  .launch-shell .quiz-setup > .back { padding-inline: 8px; font-size: 14px; }
+}
+.launch-shell:has(.landing) .page-emblem { color: #fff6d8; filter: drop-shadow(0 1px 2px #0c1b47aa); }
+.launch-shell[data-palette=royal] .page-emblem { color: var(--gold); }
+.launch-shell[data-palette=neon] .page-emblem { filter: drop-shadow(0 0 7px #15dcff80); }
+@media (min-width: 900px) {
+  .launch-shell:has(.landing) .page-emblem { left: calc(100% - max(23.5%, 230px)); color: var(--launch-key); filter: none; }
+}
+@media (max-width: 319px) {
+  .page-emblem { display: none; }
+}
+
+/* Each play tile is printed with its own landscape, drawn at the same scale
+   as the label and mode artwork. Disabled controls retain their native state. */
+.launch-shell[data-palette] .mode-tile {
+  background: var(--print) center/100% 100%, linear-gradient(146deg, var(--tint), var(--base));
+  border-radius: var(--panel-shape);
+  color: var(--accent-ink);
+}
+.launch-shell[data-palette] .mode-arrow { border-radius: var(--key-shape); }
+.launch-shell[data-palette=mono] .mode-icon { filter: grayscale(1) contrast(1.2) drop-shadow(3px 3px 0 #12203c38); }
+.launch-shell[data-palette=mono] .mode-tile { box-shadow: 4px 5px 0 var(--rim), inset 0 0 0 2px #fffb; }
+.launch-shell[data-palette=ocean] .mode-tile {
+  border-radius: 36px 22px 36px 22px;
+  box-shadow: inset 0 3px 0 #fff9, inset 0 -4px 0 #0a44721a, 0 5px 0 var(--rim);
+}
+.launch-shell[data-palette=sunset] .mode-tile {
+  border-radius: 38px 38px 12px 12px;
+  --tint: #ffe0a0;
+  --base: #ff9a77;
+}
+.launch-shell[data-palette=sunset] .mode-offline { --base: #eea3bf; --tint: #ffccaa; }
+.launch-shell[data-palette=sunset] .mode-daily { --base: #ffbb5c; --tint: #ffed9b; }
+.launch-shell[data-palette=sunset] .mode-free { --base: #ff9678; --tint: #ffcb9d; }
+.launch-shell[data-palette=royal] .mode-tile {
+  --base: #4d2587;
+  --tint: #834aba;
+  color: #fff7d9;
+  box-shadow: 0 4px 0 #996123, inset 0 0 0 2px #ffe08e, inset 0 0 0 4px #351252;
+}
+.launch-shell[data-palette=royal] .mode-duel { --base: #6d1d63; --tint: #ae427e; }
+.launch-shell[data-palette=royal] .mode-offline { --base: #273983; --tint: #5969bd; }
+.launch-shell[data-palette=royal] .mode-free { --base: #502260; --tint: #7c369b; }
+.launch-shell[data-palette=royal] .mode-arrow { color: #381762; background: #ffe697; }
+.launch-shell[data-palette=neon] .mode-tile {
+  color: white;
+  background: var(--print) center/100% 100%, radial-gradient(ellipse at 50% 20%, #492488, #120d3a 90%);
+  box-shadow: inset 0 0 0 2px var(--base), 0 4px 0 var(--rim), 0 0 15px color-mix(in srgb, var(--base) 25%, transparent);
+}
+.launch-shell[data-palette=neon] .mode-icon { filter: drop-shadow(0 0 5px var(--base)); }
+.launch-shell[data-palette=neon] .mode-arrow { background: var(--base); color: #180d3c; }
+.launch-shell .mode-tile:is(:enabled:active, :disabled) { box-shadow: none; }
+
+/* Keep text and touch targets intact on small screens. The illustration sits
+   underneath each button, with details concentrated at its right edge. */
+[data-palette] :is(.btn.primary, .theme-action, .learn-cta, .listening-play):enabled {
+  background: linear-gradient(115deg, #fff5, transparent 50%), var(--action);
+  border-radius: var(--control-shape);
+  color: var(--accent-ink);
+  box-shadow: 0 4px 0 var(--action-rim), inset 0 2px 0 #ffffff52;
+}
+.launch-shell[data-palette=classic] .btn.primary:enabled,
+.theme-dialog[data-palette=classic] .theme-action:enabled {
+  background: var(--print) center/100% 100% no-repeat, linear-gradient(120deg, #71f2bf, #4fe1b4);
+}
+.launch-shell[data-palette=mono] .btn.primary:enabled,
+.theme-dialog[data-palette=mono] .theme-action:enabled {
+  background: linear-gradient(125deg, #fff 20%, #edf1fa 20% 64%, #ced5e3 64%);
+  box-shadow: 3px 4px 0 var(--action-rim), inset 0 0 0 2px #fff8;
+}
+.launch-shell[data-palette=ocean] .btn.primary:enabled,
+.theme-dialog[data-palette=ocean] .theme-action:enabled {
+  background: radial-gradient(circle at 88% 30%, #ffffff70 4px, transparent 5px), radial-gradient(circle at 93% 53%, #ffffff52 6px, transparent 7px), linear-gradient(#91fff1, #3fdbdf);
+  box-shadow: 0 4px 0 var(--action-rim), inset 0 3px 0 #fff8;
+}
+.launch-shell[data-palette=sunset] .btn.primary:enabled,
+.theme-dialog[data-palette=sunset] .theme-action:enabled {
+  background: linear-gradient(165deg, #ffda72, #ff996c);
+  box-shadow: 0 4px 0 #c04c48, inset 0 3px 0 #fff5;
+}
+.launch-shell[data-palette=royal] .btn.primary:enabled,
+.theme-dialog[data-palette=royal] .theme-action:enabled {
+  background: linear-gradient(145deg, #ffdc80, #fff3a1 40%, #ffcf57 75%);
+  box-shadow: 0 4px 0 var(--action-rim), inset 0 0 0 2px #fff3ae, inset 0 0 0 4px #d18f30;
+}
+.launch-shell[data-palette=neon] .btn.primary:enabled,
+.theme-dialog[data-palette=neon] .theme-action:enabled {
+  background: repeating-linear-gradient(115deg, transparent 0 4px, #ffffff20 4px 6px), linear-gradient(110deg, #6dfff4, #41ddff);
+  box-shadow: 0 3px 0 #367ce2, 2px 5px 0 #ed65ff, 0 0 17px #32dbfe40;
+}
+[data-palette] .theme-action:disabled { border-radius: var(--control-shape); }
+.launch-shell[data-palette] .stat-card {
+  background-image: var(--panel-gloss);
+  box-shadow: 0 4px 0 var(--launch-shadow), inset 0 2px 0 #fff7;
+}
+.launch-shell[data-palette=royal] .stat-card { box-shadow: 0 3px 0 #855417, inset 0 0 0 2px #ffeba6; }
+.launch-shell[data-palette=neon] .stat-card { box-shadow: 3px 3px 0 #b346eb, inset 0 2px 0 #fff7; }
+.launch-shell[data-palette=mono] .stat-card-icon { filter: grayscale(1); }
+.launch-shell[data-palette] :is(.xp-bar-fill, .perfect-run-track span, .offline-progress-fill) {
+  background: var(--ribbon);
+}
+
+/* Quiz and sample share the same fill, marker and answer styling. */
+:is(.quiz, .sample-quiz) .progress-wrap { position: relative; flex: 1; min-width: 0; }
+:is(.quiz, .sample-quiz) .progress-track {
+  position: relative;
+  height: 14px;
+  background: var(--launch-button);
+  border-radius: var(--control-shape);
+  overflow: hidden;
+  outline: 1px solid var(--panel-edge);
+}
+:is(.quiz, .sample-quiz) .progress-fill {
+  height: 100%;
+  background: var(--ribbon);
+}
+.progress-wrap .progress-ticks { display: flex; position: absolute; inset: 0; }
+.progress-ticks .tick { flex: 1; }
+.progress-ticks .tick + .tick { border-left: 2px solid var(--launch-bg); }
+.progress-marker {
+  display: grid;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  filter: drop-shadow(0 2px 1px #0f183e55);
+}
+.launch-shell[data-palette=mono] .progress-ticks .tick { transform: skew(-20deg); }
+.launch-shell[data-palette=royal] .progress-track { outline: 2px solid #d49631; }
+.launch-shell[data-palette=neon] .progress-track { box-shadow: 0 0 11px #40f3ff4d; }
+.launch-shell[data-palette] .quiz .badge {
+  color: var(--accent-ink);
+  border-radius: var(--control-shape);
+  background: var(--action);
+}
+:is(.quiz, .sample-quiz) .options .option {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--control-shape);
+}
+:is(.quiz, .sample-quiz) .options .option:not(.correct, .wrong) {
+  color: var(--launch-ink);
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--lift);
+  background: var(--launch-panel);
+}
+:is(.quiz, .sample-quiz) .option:not(.correct, .wrong)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--print) right center / 112px 100% no-repeat;
+  opacity: .55;
+  mask-image: linear-gradient(to left, black, transparent min(45%, 112px));
+}
+[data-answers=neon] .option:not(.correct, .wrong)::before { opacity: .36; }
+[data-answers=royal] .option:not(.correct, .wrong)::before { opacity: .9; }
+:is(.quiz, .sample-quiz) .options .option:enabled:is(:focus-visible, :hover) { border-color: var(--launch-key); }
+:is(.quiz, .sample-quiz) .options .opt-key {
+  background: var(--action);
+  color: var(--accent-ink);
+  border-radius: var(--key-shape);
+  box-shadow: inset 0 -3px 0 #00173429;
+}
+[data-answers=classic] .option:nth-child(1) .opt-key { background: #8ad5ff; }
+[data-answers=classic] .option:nth-child(2) .opt-key { background: #ffd465; }
+[data-answers=classic] .option:nth-child(3) .opt-key { background: #ff9f90; }
+[data-answers=royal] .option .opt-key { box-shadow: inset 0 0 0 2px #ffefb3, 0 2px 0 #995707; }
+[data-answers=neon] .option:nth-child(2n) .opt-key { background: #ff8ee2; }
+:is(.quiz, .sample-quiz) .options .option:is(.correct, .wrong) .opt-key {
+  color: #10233f;
+  background: #fffc;
+  box-shadow: none;
+}
+
+/* A score remains readable even with text zoom, a long daily result or the
+   system's reduced motion preference. */
+.quiz .score-pop {
+  border: 2px solid var(--reward);
+  color: var(--reward);
+  border-radius: var(--control-shape);
+  text-shadow: none;
+}
+.quiz .score-pop .theme-mark { width: 1.12em; height: 1.12em; vertical-align: -.22em; }
+[data-palette] { --prize-rim: var(--action-rim); }
+[data-palette=classic] { --prize-rim: #ed9834; }
+.theme-trophy { width: 85px; display: block; margin: auto; filter: drop-shadow(0 3px 0 #0c1c3559); }
+.quiz .quiz-companion { height: clamp(80px, 14vh, 128px); }
+.quiz .quiz-companion .mascot-anchor { position: absolute; inset: auto 0 2px; }
+.summary .big-score, .sample-win {
+  border-radius: var(--panel-shape);
+  background: var(--panel-gloss), var(--launch-panel);
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--lift);
+  padding: 14px 8px;
+}
+.summary .big-score .theme-ornament, .sample-win .theme-ornament { color: var(--launch-key); }
+.launch-shell[data-palette=mono] .big-score { font-variant-numeric: tabular-nums; letter-spacing: .035em; }
+.launch-shell[data-palette=royal] .big-score { color: var(--gold); font-family: Georgia, serif; }
+.launch-shell[data-palette=neon] .big-score { color: var(--launch-key); text-shadow: 0 0 16px #17d4f944; }
+.launch-shell[data-palette] .reward-coins {
+  color: var(--accent-ink);
+  background: var(--reward);
+  border-radius: var(--control-shape);
+}
+.launch-shell[data-palette] :is(.reward-mission, .mission-reward) { color: var(--launch-key); }
+@media (prefers-reduced-motion: no-preference) {
+  .page-emblem .theme-mark, .theme-trophy,
+  .score-pop .theme-mark, .reward-coins .kw-icon {
+    animation: var(--intro) .66s ease-out backwards;
+    transform-origin: center;
+  }
+  .prize-spark { animation: gem-light 1.25s ease-in-out 2; transform-box: fill-box; transform-origin: center; }
+  .progress-marker { transition: left .28s ease-out; }
+  .progress-wrap .progress-fill { transition: width .28s ease-out; }
+  .theme-seal .theme-ornament { animation: ink-in .4s .13s ease-out backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .launch-shell:has(.score-pop) .page-emblem { visibility: hidden; }
+  .quiz .score-pop .theme-mark { display: none; }
+}
+@keyframes ink-in { from { opacity: 0; } }
+@keyframes star-hop { from { transform: scale(.45) rotate(-35deg); } 65% { transform: scale(1.12); } }
+@keyframes peak-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pearl-rise { from { transform: translateY(11px) rotate(-14deg); } 65% { transform: translateY(-4px) rotate(9deg); } }
+@keyframes sun-rise { from { opacity: 0; transform: translate(-6px, 8px) rotate(-25deg); } }
+@keyframes crown-set { from { transform: translateY(-12px) rotate(12deg); } 65% { transform: translateY(3px) rotate(-6deg); } }
+@keyframes turbo-entry { from { opacity: 0; transform: translateX(-18px) skewX(-20deg); } 50% { transform: translateX(3px); } }
+
+/* Confine the preview burst to its sample, with a separate travel distance. */
+.result-confetti {
+  --travel: 92vh;
+  pointer-events: none;
+  position: fixed;
+  z-index: 25;
+  inset: 0;
+  overflow: hidden;
+}
+.result-confetti svg {
+  position: absolute;
+  top: -24px;
+  width: var(--size);
+  height: var(--size);
+  color: var(--reward);
+  animation: spark-fall ease-in both;
+}
+.result-confetti svg:nth-child(3n) { color: var(--blue); }
+.result-confetti svg:nth-child(3n+1) { color: var(--action); }
+.result-confetti[data-burst=mono] svg { animation-name: snow-drift; filter: drop-shadow(0 0 2px #233146); }
+.result-confetti[data-burst=ocean] svg { top: auto; bottom: -24px; animation-name: bubble-up; color: #5edff9; }
+.result-confetti[data-burst=sunset] svg { animation-name: petal-fall; color: #ffad4d; }
+.result-confetti[data-burst=sunset] svg:nth-child(odd) { color: #ff6578; }
+.result-confetti[data-burst=royal] svg { animation-name: jewel-fall; filter: drop-shadow(0 0 3px #ffb931); }
+.result-confetti[data-burst=neon] svg { animation-name: bolt-fall; filter: drop-shadow(0 0 4px currentColor); }
+.result-confetti[data-burst=neon] svg:nth-child(odd) { color: #fd60e6; }
+@keyframes spark-fall {
+  from { transform: translateY(0); }
+  65% { opacity: 1; }
+  to { transform: translate(var(--drift), var(--travel)) rotate(450deg); opacity: 0; }
+}
+@keyframes snow-drift {
+  from { transform: translateY(0); }
+  45% { transform: translate(var(--drift), calc(var(--travel) * .36)) rotate(60deg); opacity: 1; }
+  to { transform: translateY(var(--travel)) rotate(110deg); opacity: 0; }
+}
+@keyframes bubble-up {
+  from { transform: scale(.5); }
+  60% { opacity: 1; }
+  to { transform: translate(var(--drift), calc(-1 * var(--travel))) scale(1.4); opacity: 0; }
+}
+@keyframes petal-fall {
+  from { transform: translateX(28px); }
+  40% { transform: translate(-24px, calc(var(--travel) * .3)) rotate(110deg); opacity: 1; }
+  to { transform: translate(var(--drift), var(--travel)) rotate(340deg); opacity: 0; }
+}
+@keyframes jewel-fall {
+  from { transform: rotateY(0deg); }
+  65% { opacity: 1; }
+  to { transform: translate(var(--drift), var(--travel)) rotateY(480deg); opacity: 0; }
+}
+@keyframes bolt-fall {
+  from { transform: translateX(65px); }
+  55% { opacity: 1; }
+  to { transform: translate(-90px, var(--travel)) scale(.6); opacity: 0; }
+}

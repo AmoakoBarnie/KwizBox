@@ -46,7 +46,11 @@
 | `src/App.jsx` | React Router routes, launch screen styles and motion preferences for page transitions |
 | `src/api.js` | The fetch client (all API calls go through this) |
 | `src/auth.jsx` | AuthContext — JWT lifecycle, auto-validation on mount |
-| `src/styles.css` | Base controls, launch theme variables and shop palettes |
+| `src/styles.css`, `src/themes.css` | Base controls, screen palettes, scene motion and scoped shop previews |
+| `src/components/ThemeShop.jsx`, `ThemeShop.css` | Profile catalogue, preview dialog, purchase and equip actions. Refreshes the account to show confirmed ownership, selection and balance. |
+| `src/components/ThemeScenes.jsx` | Local vector scenes shared by the shop, Home, Play and compact headers through `Campus.jsx` |
+| `src/components/ThemeArt.jsx`, `src/themeControls.css`, `src/art/themes/` | Shared emblems, progress markers, trophies, tile and answer illustrations and control shapes for each theme. The shop preview can use a different theme from the surrounding page. |
+| `src/components/Confetti.jsx` | One short celebration per perfect score or Victory preview. Both skip the effect when reduced motion is on. |
 | `src/campus.css`, `src/pages/QuizAndResults.css` | Shared surfaces and controls, page layout, answer feedback, score review and reduced-motion rules |
 | `src/components/CampusHeader.jsx` | Compact campus illustration and heading for Live Duel, Leaderboard, My Learning, staff login and policy pages |
 | `src/subjects.js` | Subject list + badge-subject mapping |

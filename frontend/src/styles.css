@@ -662,32 +662,6 @@ html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #
   background: rgba(0, 210, 126, .12);
 }
 
-/* Cosmetic shop themes (Reward System Stage 4): presentation-only colour
-   palettes layered over the light/dark modes via data-shop-theme. */
-html[data-shop-theme="ocean"]{--green:#0ea5e9;--green-dark:#38bdf8;--green-deep:#082f49;--gold:#fbbf24;--gold-dark:#f59e0b;--bg-0:#04121f;--bg-1:#06202f;--bg-2:#0b2a3d;--ink:#e0f2fe;--muted:#8fb8cc;--grad:linear-gradient(120deg,#0ea5e9,#22d3ee)}
-html[data-shop-theme="sunset"]{--green:#f97316;--green-dark:#fb923c;--green-deep:#431407;--gold:#fde047;--gold-dark:#facc15;--bg-0:#1c0a02;--bg-1:#2b1206;--bg-2:#3b1a08;--ink:#fff7e6;--muted:#d8b48f;--grad:linear-gradient(120deg,#f97316,#f43f5e)}
-html[data-shop-theme="royal"]{--green:#8b5cf6;--green-dark:#a78bfa;--green-deep:#2e1065;--gold:#fbbf24;--gold-dark:#f59e0b;--bg-0:#12041f;--bg-1:#1d0a33;--bg-2:#2a1250;--ink:#ede9fe;--muted:#b8a6d9;--grad:linear-gradient(120deg,#8b5cf6,#d946ef)}
-html[data-shop-theme="neon"]{--green:#22d3ee;--green-dark:#e879f9;--green-deep:#0b0620;--gold:#a3e635;--gold-dark:#84cc16;--bg-0:#050510;--bg-1:#0a0a24;--bg-2:#160a2e;--ink:#f0fdff;--muted:#94a3c8;--grad:linear-gradient(120deg,#22d3ee,#e879f9)}
-html[data-shop-theme="mono"]{--green:#9aa3a8;--green-dark:#c3ccd1;--green-deep:#1f2426;--gold:#d4d4d8;--gold-dark:#a1a1aa;--bg-0:#0c0d0e;--bg-1:#141518;--bg-2:#1c1e20;--ink:#f4f4f5;--muted:#a1a1aa;--grad:linear-gradient(120deg,#9aa3a8,#d4d4d8)}
-/* Shop palettes are dark by design: in light mode they must also take
-   dark glass surfaces, otherwise pale theme ink (e.g. ocean #e0f2fe)
-   lands on translucent white cards/answer buttons and disappears. */
-html[data-mode=light][data-shop-theme]{--glass:rgba(8,20,32,.55);--glass-strong:rgba(8,20,32,.72);--glass-border:rgba(255,255,255,.18);--shadow:0 10px 40px rgba(0,0,0,.35);--shadow-glow:0 8px 30px rgba(0,0,0,.3)}
-html[data-mode=light][data-shop-theme] .landing .card{background:var(--glass)}
-html[data-mode=light][data-shop-theme] .challenge-screen select{color-scheme:dark;background:var(--glass-strong)}
-html[data-mode=light][data-shop-theme] .hero .feature b{color:var(--green-dark)}
-html[data-mode=light][data-shop-theme] .landing .hint,html[data-mode=light][data-shop-theme] .hero .subtitle,html[data-mode=light][data-shop-theme] .hero .hero-badge{color:var(--muted)}
-html[data-mode=light][data-shop-theme] .hero-letter{background-image:linear-gradient(120deg,#fff 20%,var(--green-dark) 80%)}
-.shop-list{display:flex;flex-direction:column;gap:8px;width:100%}
-.shop-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#ffffff0a;border:1px solid var(--glass-border);border-radius:12px}
-.shop-row-equipped{border-color:var(--gold);box-shadow:0 0 14px #ffd23f26}
-.shop-row-icon{font-size:24px;flex:0 0 auto}
-.shop-row-info{flex:1;display:flex;flex-direction:column;min-width:0}
-.shop-row-name{font-weight:700;font-size:15px;color:var(--ink)}
-.shop-row-sub{font-size:12.5px;color:var(--muted)}
-.shop-btn{flex:0 0 auto;width:auto}
-.shop-msg{color:var(--gold);font-weight:700;font-size:14px;text-align:center;margin:8px 0 0}
-
 /* Keep SVG controls legible and the profile gear within its own header. */
 .sound-toggle, .landing .admin-shield, .profile .settings-gear { color: var(--ink); }
 .profile-header {
@@ -734,7 +708,7 @@ html[data-mode=light][data-shop-theme] .hero-letter{background-image:linear-grad
   z-index: 51;
 }
 #root > div { min-height: 100%; }
-.launch-shell {
+.launch-shell, [data-palette="classic"] {
   --launch-bg: #0c1c35;
   --launch-panel: #142d4d;
   --launch-line: #ffffff26;
@@ -743,6 +717,10 @@ html[data-mode=light][data-shop-theme] .hero-letter{background-image:linear-grad
   --launch-button: #244165;
   --launch-key: #65efbf;
   --launch-shadow: #051228;
+  --action: #4fe1b4;
+  --action-rim: #139c80;
+}
+.launch-shell {
   --ink: var(--launch-ink);
   --muted: var(--launch-soft);
   --glass-border: var(--launch-line);
@@ -755,7 +733,7 @@ html[data-mode=light][data-shop-theme] .hero-letter{background-image:linear-grad
   color: var(--launch-ink);
   position: relative;
 }
-html[data-mode=light]:not([data-shop-theme]) .launch-shell {
+html[data-mode=light] :is(.launch-shell, [data-palette="classic"]) {
   --launch-bg: #f5f8ff;
   --launch-panel: #fff;
   --launch-button: #e3ecfa;
@@ -764,17 +742,6 @@ html[data-mode=light]:not([data-shop-theme]) .launch-shell {
   --launch-line: #15366c26;
   --launch-shadow: #22436b14;
   --launch-key: #007458;
-}
-html[data-shop-theme] .launch-shell {
-  --launch-bg: var(--bg-0);
-  --launch-panel: var(--bg-1);
-  --launch-button: var(--bg-2);
-  --launch-key: var(--green-dark);
-  --ink: inherit;
-  --muted: inherit;
-  --launch-ink: var(--ink);
-  --launch-soft: var(--muted);
-  color: var(--ink);
 }
 .launch-shell .bg-wrap { visibility: hidden; }
 .launch-shell .sound-toggle, .launch-shell .theme-toggle, .launch-shell .landing .admin-shield,
@@ -804,7 +771,7 @@ html[data-shop-theme] .launch-shell {
   padding-inline: 16px;
   font: 700 15px var(--font-body);
 }
-html[data-mode=light]:not([data-shop-theme]) .launch-shell :is(.theme-toggle,.sound-toggle,.admin-shield,.play > .back) {
+html[data-mode=light] .launch-shell :is(.theme-toggle,.sound-toggle,.admin-shield,.play > .back) {
   background: #fffefaec;
   color: var(--launch-ink);
   border-color: var(--launch-line);
@@ -814,9 +781,9 @@ html[data-mode=light]:not([data-shop-theme]) .launch-shell :is(.theme-toggle,.so
   outline-offset: 3px;
 }
 .launch-shell .btn.primary {
-  background: #4fe1b4;
-  color: #062d33;
-  box-shadow: 0 4px 0 #139c80;
+  background: var(--action);
+  color: #062337;
+  box-shadow: 0 4px 0 var(--action-rim);
 }
 .launch-shell .btn.primary::after { content: none; }
 .launch-shell .btn.primary:disabled {

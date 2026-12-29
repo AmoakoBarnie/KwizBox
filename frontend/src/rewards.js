@@ -182,8 +182,14 @@ export const KNOWN_THEMES = ['classic', 'mono', 'ocean', 'sunset', 'royal', 'neo
 
 const SHOP_THEME_KEY = 'kwiz_shop_theme'
 
-function knownTheme(id) {
+export function knownTheme(id) {
   return typeof id === 'string' && KNOWN_THEMES.includes(id) ? id : 'classic'
+}
+
+// A preview never changes this value. Only a revalidated account chooses
+// the appearance of navigation, gameplay and results.
+export function accountTheme(user) {
+  return knownTheme(user?.progress?.rewards?.themes?.equipped_theme)
 }
 
 /**

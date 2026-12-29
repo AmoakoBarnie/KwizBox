@@ -16,13 +16,14 @@ import Mascot, { useStillMascots } from '../components/Mascot.jsx'
 import Campus from '../components/Campus.jsx'
 import DuelLeaderboard from '../components/DuelLeaderboard.jsx'
 import MistakeRevision from '../components/MistakeRevision.jsx'
+import { ThemeTrophy, ThemeSeal } from '../components/ThemeArt.jsx'
 import Confetti from '../components/Confetti.jsx'
 import { evaluateBadges, loadBadges, saveBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
 import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
-import { coinsLabel, earnedCoins, missionCoins, serverBadgeIds, totalEarnedCoins, walletBalance } from '../rewards.js'
+import { accountTheme, coinsLabel, earnedCoins, missionCoins, serverBadgeIds, totalEarnedCoins, walletBalance } from '../rewards.js'
 import { useState, useEffect, useMemo, useRef } from 'react'
 
 const fadeUp = {
@@ -314,6 +315,7 @@ function renderSummary({
 }) {
   // Offline results are device-local: never award badges/XP or imply that a
   // server leaderboard was updated.
+  const theme = accountTheme(user)
   const offline = result.offline === true
   const duelCode = !offline && result.challenge?.code
   // KwizCoins are server-awarded on submit; offline results never carry a
@@ -364,7 +366,7 @@ function renderSummary({
     <motion.div className={`screen summary${duelCode ? ' duel-summary' : ''}`}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
 
-      {perfectScore && !still && <Confetti />}
+      {perfectScore && !still && <Confetti theme={theme} />}
 
       <header className="summary-top">
         <Campus compact />
@@ -388,7 +390,7 @@ function renderSummary({
             animate={{ scale: 1, rotate: 0 }}
             transition={{ type: 'spring', stiffness: perfectScore ? 300 : 220, damping: 12, delay: 0.05 }}
           >
-            <Icon name={perfectScore || highScore ? 'trophy' : pct >= 50 ? 'star' : 'plant'} />
+            {highScore ? <ThemeTrophy theme={theme} /> : <Icon name={pct >= 50 ? 'star' : 'plant'} />}
           </motion.div>
 
           <motion.h2
@@ -455,7 +457,9 @@ function renderSummary({
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 0.25 }}
           >
-            {score} <span className="score-unit">pts</span>
+            <ThemeSeal theme={theme}>
+              <span>{score} <span className="score-unit">pts</span></span>
+            </ThemeSeal>
             {cfg?.daily && (
               <motion.span
                 className="daily-badge"

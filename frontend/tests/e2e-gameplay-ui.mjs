@@ -120,6 +120,7 @@ try {
     try {
       await f.page.goto(base)
       await expect(f.page.getByRole('button', { name: 'My Progress' })).toBeVisible()
+      await expect(f.page.getByRole('button', { name: 'Theme Shop' })).toHaveCount(0)
       const intro = 'Master your subjects, challenge your friends and track your progress from Primary 4 to SHS 3.'
       await expect(f.page.getByRole('heading', { name: 'Choose how to play' })).toBeVisible()
       await expect(f.page.locator('meta[name="description"]')).toHaveAttribute('content', intro)
@@ -316,6 +317,9 @@ try {
       await page.goto(base + '/choose-quiz?class_level=B5&subject=English')
       const reading = page.locator('.reading-toggle input')
       await reading.check()
+      const back = await page.locator('.quiz-setup > .back').boundingBox()
+      const crest = await page.locator('.page-emblem .theme-mark').boundingBox()
+      assert.ok(back && crest && back.x + back.width < crest.x, 'Play modes must leave room for the theme emblem')
       await page.locator('.listening-toggle input').check()
       await expect(reading).not.toBeChecked()
       await page.locator('.listening-setup input').check()
@@ -542,6 +546,181 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
+  await run('a free preview never spends coins, equips a theme or loses the shop scroll position', async () => {
+    const user = makeUser()
+    const ids = ['classic', 'mono', 'ocean', 'sunset', 'royal', 'neon']
+    user.progress.rewards = { balance: 45, themes: {
+      equipped_theme: 'mono',
+      themes: ids.map((id, i) => ({ id, price: [0, 30, 40, 60, 90, 120][i], owned: i < 2 })),
+    } }
+    const f = await fixture({ user })
+    const { page } = f
+    const writes = []
+    await page.route('**/shop/**', route => {
+      writes.push(route.request().url())
+      return route.abort()
+    })
+    try {
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.goto(base)
+      const shortcut = page.getByRole('button', { name: 'Theme Shop' })
+      await expect(shortcut).toBeVisible()
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+      await shortcut.click()
+      const shop = page.locator('#theme-shop')
+      await expect(shop).toBeInViewport()
+      await expect(shop.locator('.theme-card')).toHaveCount(6)
+      await expect(shop.locator('[aria-current]')).toHaveAttribute('data-palette', 'mono')
+      const trigger = page.getByRole('button', { name: /Preview Classic/ })
+      await trigger.click()
+      const dialog = page.getByRole('dialog')
+      const skies = new Set()
+      for (const id of ids) {
+        const scene = dialog.locator('.campus-view')
+        await expect(scene).toHaveAttribute('data-scene', id)
+        skies.add(await scene.evaluate(el => getComputedStyle(el).backgroundImage))
+        assert.equal(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth), true)
+        await expect(page.locator('html')).toHaveAttribute('data-shop-theme', 'mono')
+        if (id === 'ocean') {
+          await expect(scene.locator('.theme-shoal').first()).toHaveCSS('animation-name', 'none')
+          await page.emulateMedia({ reducedMotion: 'no-preference' })
+          await expect(scene.locator('.theme-shoal').first()).toHaveCSS('animation-name', 'reef-swim')
+          await page.emulateMedia({ reducedMotion: 'reduce' })
+        }
+        if (id !== 'neon') await page.keyboard.press('ArrowRight')
+      }
+      assert.equal(skies.size, ids.length)
+      await expect(dialog.getByRole('button', { name: /Buy for/ })).toBeDisabled()
+      await expect(dialog.getByRole('status')).toContainText('75 KwizCoins more')
+      await page.keyboard.press('Escape')
+      await expect(trigger).toBeFocused()
+      await expect(trigger).toBeInViewport()
+      assert.equal(await page.evaluate(() => localStorage.getItem('kwiz_shop_theme')), 'mono')
+      assert.deepEqual(writes, [])
+      await page.route('**/shop/equip', route => {
+        writes.push(route.request().postDataJSON())
+        user.progress.rewards.themes.equipped_theme = 'classic'
+        return route.fulfill({ json: { status: 'equipped' } })
+      })
+      await trigger.click()
+      await dialog.getByRole('button', { name: 'Equip Classic' }).click()
+      await expect(page.locator('.profile-header .campus-view')).toHaveAttribute('data-scene', 'classic')
+      assert.equal(await page.locator('html').getAttribute('data-shop-theme'), null)
+      assert.equal(await page.evaluate(() => localStorage.getItem('kwiz_shop_theme')), null)
+      assert.deepEqual(writes, [{ theme_id: 'classic' }])
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('each theme previews its own progress and victory without playing or spending', async () => {
+    const user = makeUser()
+    const ids = ['classic', 'mono', 'ocean', 'sunset', 'royal', 'neon']
+    user.progress.rewards = { balance: 75, themes: { equipped_theme: 'neon',
+      themes: ids.map((id, i) => ({ id, price: [0, 30, 40, 60, 90, 120][i], owned: i === 0 || i === 5 })),
+    } }
+    const f = await fixture({ user })
+    const { page } = f
+    const writes = []
+    page.on('request', r => { if (r.method() === 'POST') writes.push(r.url()) })
+    try {
+      await page.setViewportSize({ width: 320, height: 660 })
+      await page.goto(base + '/profile#theme-shop')
+      await page.getByRole('button', { name: /Preview Classic/ }).click()
+      const dialog = page.getByRole('dialog')
+      const ribbons = new Set()
+      const bursts = new Set()
+      for (const id of ids) {
+        await expect(dialog).toHaveAttribute('data-palette', id)
+        await dialog.getByRole('button', { name: 'Quiz', exact: true }).click()
+        await expect(dialog.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
+        ribbons.add(await dialog.locator('.progress-fill').evaluate(el => getComputedStyle(el).backgroundImage))
+        await dialog.locator('.option').first().click()
+        await expect(dialog.getByText('Try again', { exact: true })).toBeVisible()
+        await dialog.locator('.option').last().click()
+        await expect(dialog.getByText('Correct!', { exact: true })).toBeVisible()
+        await dialog.getByRole('button', { name: 'Victory' }).click()
+        await expect(dialog.locator('.theme-trophy')).toBeVisible()
+        await expect(dialog.locator('.result-confetti')).toHaveCount(0)
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+        const burst = dialog.locator('.result-confetti')
+        await expect(burst).toHaveAttribute('data-burst', id)
+        bursts.add(await burst.locator('svg').first().evaluate(el => getComputedStyle(el).animationName))
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await expect(burst).toHaveCount(0)
+        assert.ok(await dialog.evaluate(el => el.clientWidth >= el.scrollWidth))
+        await dialog.getByRole('button', { name: 'Next theme' }).click()
+      }
+      assert.equal(ribbons.size, ids.length)
+      assert.equal(bursts.size, ids.length)
+      assert.deepEqual(writes, [])
+      await expect(page.locator('.launch-shell')).toHaveAttribute('data-palette', 'neon')
+      await expect(dialog.locator('.preview-wallet')).toContainText('75 KwizCoins')
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('theme purchases and equip require server confirmation, survive reload and clear at logout', async () => {
+    const user = makeUser()
+    const ocean = { id: 'ocean', price: 40, owned: false }
+    const rewards = { balance: 60, themes: {
+      equipped_theme: 'classic', themes: [{ id: 'classic', price: 0, owned: true }, ocean],
+    } }
+    user.progress.rewards = rewards
+    const f = await fixture({ user })
+    const { page } = f
+    const purchases = []
+    const equips = []
+    let rejectRead = false
+    await page.route('**/auth/me', route => rejectRead
+      ? route.fulfill({ status: 503, json: { detail: 'Temporary failure' } }) : route.fallback())
+    await page.route('**/shop/purchase', route => {
+      purchases.push(route.request().postDataJSON())
+      ocean.owned = true
+      rewards.balance = 20
+      rejectRead = true
+      return route.fulfill({ json: { status: 'purchased', balance: 20 } })
+    })
+    await page.route('**/shop/equip', route => {
+      equips.push(route.request().postDataJSON())
+      if (equips.length === 1) return route.fulfill({ status: 503, json: { detail: 'Temporary failure' } })
+      rewards.themes.equipped_theme = equips.at(-1).theme_id
+      return route.fulfill({ json: { status: 'equipped' } })
+    })
+    try {
+      await page.goto(base + '/profile')
+      await page.getByRole('button', { name: /Preview Ocean/ }).click()
+      const dialog = page.getByRole('dialog')
+      await dialog.getByRole('button', { name: /Buy for 40 KwizCoins/ }).click()
+      await expect(dialog.getByRole('button', { name: 'Refresh shop' })).toBeVisible()
+      rejectRead = false
+      await dialog.getByRole('button', { name: 'Refresh shop' }).click()
+      await expect(dialog.locator('.preview-wallet')).toContainText('20 KwizCoins')
+      assert.equal(purchases.length, 1)
+      assert.equal(purchases[0].theme_id, 'ocean')
+      assert.ok(purchases[0].idempotency_key.length > 0)
+      assert.deepEqual(Object.keys(purchases[0]).sort(), ['idempotency_key', 'theme_id'])
+      const equip = dialog.getByRole('button', { name: 'Equip Ocean' })
+      await equip.click()
+      await expect(dialog.getByRole('status')).toContainText('Could not equip Ocean')
+      await expect(page.locator('.profile-header .campus-view')).toHaveAttribute('data-scene', 'classic')
+      await equip.click()
+      await expect(page.locator('.profile-header .campus-view')).toHaveAttribute('data-scene', 'ocean')
+      await expect(page.locator('html')).toHaveAttribute('data-shop-theme', 'ocean')
+      assert.deepEqual(equips, [{ theme_id: 'ocean' }, { theme_id: 'ocean' }])
+      await page.goto(base)
+      const shell = page.locator('.launch-shell')
+      await expect(page.locator('.hero-stage .campus-view')).toHaveAttribute('data-scene', 'ocean')
+      const before = await shell.evaluate(el => getComputedStyle(el).backgroundColor)
+      await page.locator('.theme-toggle').click()
+      await expect(shell).not.toHaveCSS('background-color', before)
+      await expect(page.locator('html')).toHaveAttribute('data-shop-theme', 'ocean')
+      await page.getByRole('button', { name: 'Log out', exact: true }).click()
+      await expect(page.locator('.hero-stage .campus-view')).toHaveAttribute('data-scene', 'classic')
+      await expect(page.getByRole('button', { name: 'Theme Shop' })).toHaveCount(0)
+      assert.equal(await page.evaluate(() => localStorage.getItem('kwiz_shop_theme')), null)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
   await run('successful account deletion clears auth without logging out a deleted identity', async () => {
     const f = await fixture({ user: makeUser() })
     try {
@@ -558,7 +737,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/18 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/21 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

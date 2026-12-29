@@ -1,6 +1,8 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { MotionConfig, motion } from 'framer-motion'
-import { AuthProvider } from './auth.jsx'
+import { AuthProvider, useAuth } from './auth.jsx'
+import { accountTheme } from './rewards.js'
+import { ThemeSeal } from './components/ThemeArt.jsx'
 import { useStillMascots } from './components/Mascot.jsx'
 import AnimatedBg from './components/AnimatedBg.jsx'
 import KenteFrame from './components/KenteFrame.jsx'
@@ -38,17 +40,30 @@ function Page({ children }) {
   )
 }
 
+function GameShell({ launch, page, children }) {
+  const { user } = useAuth()
+  const theme = accountTheme(user)
+  return (
+    <div data-palette={theme} className={launch ? 'launch-shell' : 'launch-shell campus-pages'}>
+      {launch && <AnimatedBg still />}
+      <KenteFrame />
+      <div key={theme + page} className="page-emblem" aria-hidden="true">
+        <ThemeSeal theme={theme} />
+      </div>
+      <SoundToggle />
+      <ThemeToggle />
+      {children}
+    </div>
+  )
+}
+
 export default function App() {
   const location = useLocation()
   const launch = launchRoutes.includes(location.pathname)
   return (
     <AuthProvider>
       <MotionConfig reducedMotion="user">
-        <div className={launch ? 'launch-shell' : 'launch-shell campus-pages'}>
-          {launch && <AnimatedBg still />}
-          <KenteFrame />
-          <SoundToggle />
-          <ThemeToggle />
+        <GameShell launch={launch} page={location.pathname}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Page><Landing /></Page>} />
             <Route path="/login" element={<Page><Landing /></Page>} />
@@ -68,7 +83,7 @@ export default function App() {
             <Route path="/cookie-policy" element={<Page><CookiePolicy /></Page>} />
             <Route path="/thembekile" element={<Page><PrivacyPolicy /></Page>} />
           </Routes>
-        </div>
+        </GameShell>
       </MotionConfig>
     </AuthProvider>
   )
