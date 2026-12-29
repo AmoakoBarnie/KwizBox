@@ -510,3 +510,7 @@ The 28 December public menu check returned 18 subjects and 76 class and subject 
 ## 2026-12-29 | Stored scope and teaching scope
 
 A reviewed question can be stored under a different class or subject from its teaching path. Perform source and withdrawal checks before applying an explicit transfer. Isolate browser batches by both scopes. Old duel digests include the original labels, so keep the matching version during each open challenge.
+
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+A guest record can be removed and its numeric ID reused. Check the join and creation times within the write, even for a room that has never held messages. Deletion of either account clears its blocks.

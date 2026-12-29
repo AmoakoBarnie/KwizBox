@@ -297,3 +297,7 @@ the safety bundle.
 the authenticated chat endpoints. The existing WebSocket carries a
 content-free refresh signal. Keep chat addresses and bodies out of
 client telemetry, public caches, score exports and shared result cards.
+
+## 2026-12-28 | Preset replies and family settings
+
+[ADR 021](../07-project-history/decisions/ADR-021-duel-controls.md) supersedes the message input rules. Age is optional and unverified. The same fixed choices apply to every account. The family switch is a browser preference. A server-side pair block works across devices. Reports expose only aggregates per reported account to staff with user-management access.

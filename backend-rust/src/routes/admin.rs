@@ -2135,6 +2135,21 @@ struct AuditQuery {
     limit: Option<i64>,
 }
 
+// Review counts by reported account. Do not expose reporters or messages.
+async fn chat_reports(
+    State(state): State<AppState>,
+    admin: AdminUser,
+) -> Result<Json<Vec<serde_json::Value>>, AuthError> {
+    admin.admin.require_permission("users")?;
+    let rows: Vec<(i64, i64, i64, bool)> = sqlx::query_as(
+        "SELECT blocked_id, COUNT(*), MAX(reported_at), COALESCE(u.is_guest,0)
+         FROM duel_chat_blocks JOIN users u ON u.id = blocked_id
+         WHERE reported_at IS NOT NULL GROUP BY blocked_id ORDER BY MAX(reported_at) DESC, blocked_id",
+    ).fetch_all(&state.pool).await.map_err(|_| AuthError::Internal("Could not load chat reports"))?;
+    Ok(Json(rows.into_iter().map(|(player, reports, latest, guest)|
+        serde_json::json!({"player":player,"reports":reports,"latest":latest,"guest":guest})).collect()))
+}
+
 async fn audit_log(
     State(state): State<AppState>,
     admin: AdminUser,
@@ -2477,6 +2492,8 @@ async fn cleanup_guests_inner(
          AND u.created_at IS NOT NULL \
          AND julianday(u.created_at) <= julianday('now', ?1) \
          AND NOT EXISTS (SELECT 1 FROM quiz_sessions s WHERE s.user_id = u.id) \
+         AND NOT EXISTS (SELECT 1 FROM challenge_sessions d WHERE d.player_id = u.id) \
+         AND NOT EXISTS (SELECT 1 FROM challenges c WHERE c.creator_id = u.id) \
          ORDER BY u.id",
     )
     .bind(format!("-{days_old} days"))
@@ -2545,6 +2562,11 @@ async fn cleanup_guests_inner(
             .execute(&mut *tx)
             .await
             .map_err(|_| AuthError::Internal("Could not clean guest theme selection"))?;
+        sqlx::query("DELETE FROM duel_chat_blocks WHERE blocker_id = ?1 OR blocked_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest chat preferences"))?;
         sqlx::query("DELETE FROM quiz_attempts WHERE user_id = ?1")
             .bind(user_id)
             .execute(&mut *tx)
@@ -2614,6 +2636,7 @@ pub fn router() -> Router<AppState> {
         Router::new()
             .route("/dashboard", get(dashboard))
             .route("/users", get(list_users))
+            .route("/chat-reports", get(chat_reports))
             .route("/users/{user_id}", get(user_detail))
             .route("/users/{user_id}/status", post(set_user_status))
             .route("/questions", get(list_questions))

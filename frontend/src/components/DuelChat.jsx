@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { api } from '../api.js'
 import { useAuth } from '../auth.jsx'
+import { chatAllowed, watchChatPreference } from '../duelChatPreference.js'
 import './DuelChat.css'
 
 const replies = {
@@ -18,7 +19,8 @@ function remember(key, value) {
 
 export default function DuelChat({ code, duel, stage }) {
   const { user } = useAuth()
-  if (!user?.id || !code) return null
+  const enabled = useSyncExternalStore(watchChatPreference, chatAllowed)
+  if (!enabled || !user?.id || !code) return null
   return <Chat key={user.id + ':' + code} room={user.id + ':' + code} code={code} stage={stage}
     revision={duel?.chatRevision} connected={duel?.status === 'open'} />
 }
@@ -28,7 +30,7 @@ function Chat({ room, code, stage, revision, connected }) {
   const [muted, setMuted] = useState(() => preference(key) === 'muted')
   const [open, setOpen] = useState(stage === 'lobby' && !muted)
   const [history, setHistory] = useState(null)
-  const [draft, setDraft] = useState('')
+  const [control, setControl] = useState(null)
   const [error, setError] = useState('')
   const [offline, setOffline] = useState(false)
   const [closed, setClosed] = useState('')
@@ -44,7 +46,6 @@ function Chat({ room, code, stage, revision, connected }) {
   function failure(err) {
     if ([401, 403, 404, 410].includes(err.status)) {
       setHistory(null)
-      setDraft('')
       setClosed(err.status === 403 ? 'Chat is for the host and the first player to join.' : 'This duel chat is closed.')
       return true
     }
@@ -98,21 +99,32 @@ function Chat({ room, code, stage, revision, connected }) {
     setSeen(latest)
   }, [open, latest, muted, key])
 
-  async function send(value, typed = false) {
-    const text = value.trim()
+  async function send(text) {
     if (!text || sending || !active || offline) return
-    if (Array.from(text).length > 160) { setError('Keep your message to 160 characters.'); return }
     setError('')
     setSending(true)
     try {
       const next = await api.challenge.say(code, text)
       setHistory(next)
-      if (typed) setDraft('')
     } catch (err) {
       if (!failure(err)) setError([400, 429].includes(err.status) ? err.message : 'Could not confirm delivery. Check the chat before resending.')
     } finally {
       setSending(false)
     }
+  }
+
+  async function confirmControl() {
+    if (sending || !control) return
+    setSending(true)
+    setError('')
+    try {
+      const result = await api.challenge.chatControl(code, control.action, control.seat)
+      if (!result.blocked) throw new Error()
+      setHistory(null)
+      setClosed(result.reported ? 'Report sent. Chat blocked with this player.' : 'Chat blocked with this player.')
+    } catch (err) {
+      if (!failure(err)) setError('Could not confirm the block. Please try again.')
+    } finally { setSending(false) }
   }
 
   function toggleMute() {
@@ -121,7 +133,7 @@ function Chat({ room, code, stage, revision, connected }) {
     setOpen(muted)
     setHistory(null)
     setError('')
-    setDraft('')
+    setControl(null)
   }
 
   if (closed) return <p className="hint" role="status">{closed}</p>
@@ -140,9 +152,10 @@ function Chat({ room, code, stage, revision, connected }) {
         <button type="button" className="chat-mute" disabled={sending} onClick={toggleMute}>{muted ? 'Unmute' : 'Mute'}</button>
       </div>
       {open && !muted && <>
+        <p className="chat-info">Only share a duel code with friends you know. Use quick replies and tell a trusted adult if you feel uncomfortable.</p>
         <div className="chat-log" role="log" aria-label="Messages" aria-live="polite" ref={log}>
           {messages.map(m => <div key={m.id} className={m.mine ? 'chat-bubble chat-me' : 'chat-bubble'}>
-            <strong>{m.mine ? 'You' : m.name}</strong>
+            <strong>{m.mine ? 'You' : 'Opponent'}</strong>
             <span dir="auto">{m.text}</span>
           </div>)}
           {!messages.length && <span className="chat-info">{!history ? 'Connecting to chat…'
@@ -151,15 +164,22 @@ function Chat({ room, code, stage, revision, connected }) {
         <div className="chat-replies">
           {replies[stage].map(text => <button type="button" key={text} disabled={disabled} onClick={() => send(text)}>{text}</button>)}
         </div>
-        <form className="chat-form" onSubmit={e => { e.preventDefault(); send(draft, true) }}>
-          <input aria-label="Duel message" value={draft} onChange={e => {setDraft(e.target.value); setError('')}}
-            placeholder="Write a message" autoComplete="off" maxLength={160} enterKeyHint="send" readOnly={sending}/>
-          <button type="submit" className="chat-send" disabled={disabled || !draft.trim()}>{sending ? '…' : 'Send'}</button>
-        </form>
+        {history?.seat && !history.waiting && <div className="chat-controls">
+          {control ? <>
+            <p className="chat-info">Stop chat with this player in all duels. You can still play.
+              {control.action === 'report' && ' Staff receive a report without chat messages.'}</p>
+            <button type="button" disabled={disabled} onClick={confirmControl}>
+              {control.action === 'report' ? 'Confirm report and block' : 'Confirm block'}
+            </button>
+            <button type="button" disabled={sending} onClick={() => setControl(null)}>Cancel</button>
+          </> : <>
+            <button type="button" disabled={disabled} onClick={() => setControl({ action: 'block', seat: history.seat })}>Block chat</button>
+            <button type="button" disabled={disabled} onClick={() => setControl({ action: 'report', seat: history.seat })}>Report and block</button>
+          </>}
+        </div>}
         {(error || offline) && <p className="chat-notice" role="alert">{error || 'Chat is offline. Reconnecting…'}</p>}
         <div className="chat-info chat-foot">
           <span>{stage === 'results' ? 'Chat closes 5 minutes after the duel.' : 'Be kind. Keep personal details private.'}</span>
-          <span>{draft.length}/160</span>
         </div>
       </>}
     </section>

@@ -501,3 +501,7 @@ Added a private, read-only snapshot rehearsal that compares schema, data and SHA
 ## 2026-12-29 | NaCCA curriculum alignment
 
 Audited all 3,962 reviewed assignments in e714eb3 with the latest layout. Proposed 1,079 changes within the same class and subject, 35 transfers and seven exclusions. Checked release batches separately from the current catalogue and tested the new selection paths in disposable databases. The owner approved merging the reviewed changes. Deployment remains a separate decision.
+
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+All players now use nine server-validated quick replies. Families can turn chat off in this browser. Both seats can mute, block across duels or report and block. Staff with user management permission see aggregate reports without transcripts. Migration 0008 stores account pairs and an optional report time. On `74dc41d` plus this patch, `cargo test --locked --test admin_parity --test admin_smoke --test duel_chat --test schema --test auth` passed 43 tests. `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked` passed. `python3 -m unittest discover -s scripts/tests` passed 111 tests.

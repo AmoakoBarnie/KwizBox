@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react'
+import { chatAllowed, setChatAllowed, watchChatPreference } from '../duelChatPreference.js'
 import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import Campus from '../components/Campus.jsx'
 import { Icon } from '../components/Icon.jsx'
@@ -51,6 +53,7 @@ export default function Settings() {
   const { user, token, logout, loggingOut, logoutError, deleteAccount } = useAuth()
   const nav = useNavigate()
 
+  const repliesEnabled = useSyncExternalStore(watchChatPreference, chatAllowed)
   const [tab, setTab] = useState('account')
   const [toast, setToast] = useState(null)
 
@@ -194,6 +197,16 @@ export default function Settings() {
               </div>
             </div>
             <motion.div className="subjects" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+              <div className="section-header">
+                <h3 className="section-title">Family settings</h3>
+              </div>
+              <label>
+                <input type="checkbox" checked={repliesEnabled}
+                  onChange={e => {
+                    if (!setChatAllowed(e.target.checked)) setToast({ msg: 'Could not save this setting on this device.', type: 'error' })
+                  }} /> Allow duel replies on this device
+              </label>
+              <p className="hint">Applies to everyone using this browser. Turning this off hides chat and stops replies. Duels still work.</p>
               <div className="section-header">
                 <h3 className="section-title">Customization</h3>
               </div>

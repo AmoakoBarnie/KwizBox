@@ -7,7 +7,7 @@ export default function CookiePolicy() {
     <div className="policy-page">
       <button type="button" className="back" onClick={() => nav('/')}>‹ Home</button>
       <CampusHeader title="Cookies and Tracking Policy" icon="shield" policy>
-        <p className="policy-sub">KwizBox. Last updated 28 December 2026</p>
+        <p className="policy-sub">KwizBox. Last updated 29 December 2026</p>
       </CampusHeader>
 
       <div className="policy-body">
@@ -115,6 +115,11 @@ export default function CookiePolicy() {
             </li>
             <li>
               <code>stem_mute</code>: whether sound effects are muted.
+            </li>
+            <li>
+              <code>kwizbox:duel-chat-disabled</code> remembers when you disable duel replies
+              for this browser. Session storage remembers mute and read status for each
+              duel. These settings contain no messages.
             </li>
             <li>
               <code>kwiz_shop_theme</code>: the colour theme selected in the Theme Shop,

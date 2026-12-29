@@ -1,5 +1,13 @@
 # TEST_RESULTS.md
 
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+On `74dc41d` plus this patch, `cargo test --locked --test admin_parity --test admin_smoke --test duel_chat --test schema --test auth` passed 43 tests. `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked` passed. `python3 -m unittest discover -s scripts/tests` passed 111 tests.
+
+`npm run build`, `node --test tests/*.test.js` (156), `node tests/run-gameplay-browser.mjs` (36), `node tests/policy-check.mjs` (three pages) and `node tests/policy-facts.mjs` (33 assertions) passed. The six core `node tests/e2e-rust-gameplay.mjs` scenarios passed with a local Rust server, SQLite and Chromium, including guests, mute, the browser preference, reporting, blocks and scoring.
+
+Independent review — Passed after corrections. The independent reviewers checked the moderation toggle, guest links and cleanup, message labels and stale confirmations. The final reviewer reran all four chat tests and independently verified the timestamp checks in SQLite, including legacy nulls and ID reuse.
+
 ## 29 December 2026 | NaCCA curriculum alignment
 
 Local results against the full e714eb3 catalogue and disposable SQLite, including the 210 additions scheduled for Daily on 30 December. These results cover the local test database only.

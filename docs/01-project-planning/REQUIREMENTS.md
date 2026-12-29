@@ -119,7 +119,8 @@ with the actual command and outcome.
 
 ## 2026-12-24 | Live duel chat
 
-On creating a duel the host can type a greeting or send a quick reply.
-The first player who joins, including a guest, can reply. Chat remains
-available during the quiz and briefly on the results screen. Each
-player can mute it. No spectator or leaderboard viewer may read chat.
+Updated 29 December for Phase 1. Only the host and the first opponent
+may exchange preset replies. Guests may be that opponent. Keep room mute,
+allow families to switch off all chat in this browser and let either player
+block or report the other. Keep message contents out of reports. See
+[ADR 021](../07-project-history/decisions/ADR-021-duel-controls.md).

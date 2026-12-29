@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+All players now use nine server-validated quick replies. Families can turn chat off in this browser. Both seats can mute, block across duels or report and block. Staff with user management permission see aggregate reports without transcripts. Migration 0008 stores account pairs and an optional report time. Ship the web and Rust changes together after private backup verification. Assign staff to review reports before release. The reversible browser switch does not verify an adult or follow a family across devices.
+
 ## 2026-12-29 | Curriculum alignment approved for merge
 
 Reviewed e714eb3 including the 72 new primary and 138 SHS 1 items. Of 3,962 reviewed records, 3,955 have a teaching path across nine classes, 18 subject keys and 692 class-specific sub-topics. Seven are withheld. See [ADR 020](docs/07-project-history/decisions/ADR-020-nacca-alignment.md) for the compatibility and release plan. Production deployment requires separate approval.

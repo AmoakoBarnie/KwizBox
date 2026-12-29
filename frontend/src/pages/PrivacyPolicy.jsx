@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
     <div className="policy-page">
       <button type="button" className="back" onClick={() => nav('/')}>‹ Home</button>
       <CampusHeader title="Privacy Policy" icon="shield" policy>
-        <p className="policy-sub">KwizBox. Last updated 28 December 2026</p>
+        <p className="policy-sub">KwizBox. Last updated 29 December 2026</p>
       </CampusHeader>
 
       <div className="policy-body">
@@ -130,12 +130,19 @@ export default function PrivacyPolicy() {
         <section className="policy-section">
           <h2 className="policy-h2">6. Data storage and retention</h2>
           <p>
-            Duel chat is optional. The host and the first player to join can read messages and
-            see each other’s nicknames. Only share a code with someone you know. Mute hides
+            Duel chat is optional. Only the host and the first other player can exchange
+            preset replies. Share a code only with someone you know. Mute hides
             the conversation on this device. It does not delete messages for the other player.
             The server keeps up to 30 recent messages in memory for up to 30 minutes.
             Access ends five minutes after the duel finishes or when the code expires,
             whichever comes first. Restarting the server clears chat.
+          </p>
+          <p>
+            Blocking stops chat between the two accounts across duels. We store the account
+            IDs for this purpose. Reporting also records the report time. Staff who manage
+            accounts can see the reported player ID, guest status, report count and latest report
+            date. Reports contain no chat messages. Deleting either account removes the
+            corresponding block and report. The family switch only affects this browser.
           </p>
           <p>
             Account and quiz data is stored in a SQLite database on the server that hosts the app. It stays with

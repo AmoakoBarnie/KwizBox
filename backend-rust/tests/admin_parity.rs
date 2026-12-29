@@ -1350,6 +1350,35 @@ async fn cleanup_guests_dry_run_and_execution() {
     sqlx::raw_sql("CREATE TRIGGER require_attempt_cleanup BEFORE DELETE ON users WHEN EXISTS(SELECT 1 FROM quiz_attempts WHERE user_id=OLD.id) BEGIN SELECT RAISE(ABORT,'attempts must be deleted first'); END;")
         .execute(&env.pool).await.unwrap();
 
+    // A guest may have a duel seat and a block before submitting any quiz.
+    sqlx::raw_sql("INSERT INTO challenges(code,creator_id,class_level,subject,question_ids,status)
+        VALUES('ABC888',1,'B4','Science','[]','open');
+        INSERT INTO challenge_sessions(challenge_code,player_id,score,correct,wrong,total,accuracy,status)
+        VALUES('ABC888',6,0,0,0,0,0,'pending');
+        INSERT INTO duel_chat_blocks(blocker_id,blocked_id,reported_at) VALUES(6,1,55),(2,6,NULL);")
+        .execute(&env.pool).await.unwrap();
+    let (_, _, seated) = env
+        .delete("DELETE", "/admin/cleanup/guests", Some(&token), None)
+        .await;
+    assert_eq!(seated["guest_count"], 0);
+    sqlx::query("DELETE FROM challenge_sessions WHERE player_id=6")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+
+    sqlx::query("UPDATE challenges SET creator_id=6 WHERE code='ABC888'")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    let (_, _, owner) = env
+        .delete("DELETE", "/admin/cleanup/guests", Some(&token), None)
+        .await;
+    assert_eq!(owner["guest_count"], 0);
+    sqlx::query("DELETE FROM challenges WHERE code='ABC888'")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+
     // Default is a dry run; frank (id 6) is the only sessionless old guest.
     // carol (id 3) is old but has an abandoned session, so she is kept.
     let (status, _, body) = env
@@ -1388,6 +1417,11 @@ async fn cleanup_guests_dry_run_and_execution() {
     assert_eq!(body["ids"], Value::Null);
     assert!(!env.user_nicknames().await.contains(&"frank".to_string()));
     assert!(env.user_nicknames().await.contains(&"carol".to_string()));
+    let blocks: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM duel_chat_blocks")
+        .fetch_one(&env.pool)
+        .await
+        .unwrap();
+    assert_eq!(blocks, 0);
     let attempt_owners: Vec<Option<i64>> =
         sqlx::query_scalar("SELECT user_id FROM quiz_attempts ORDER BY attempt_id")
             .fetch_all(&env.pool)

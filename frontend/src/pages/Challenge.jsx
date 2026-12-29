@@ -351,7 +351,7 @@ function Duel() {
         {/* CREATED CHALLENGE — share code */}
         {myChallenge && mode === 'awaiting' && (
           <motion.div variants={fadeUp} custom={2} initial="hidden" animate="show">
-            <p className="hint" style={{ margin: '0 0 8px' }}>Your challenge is ready! Share the code only with your friend. The first player to join gets access to chat.</p>
+            <p className="hint" style={{ margin: '0 0 8px' }}>Your challenge is ready! Share the code only with your friend. Only the first player to join can exchange quick replies with you.</p>
             <CodeDisplay code={myChallenge.code} />
             <DuelLobby duel={duel} others={others} />
             <div className="challenge-meta">

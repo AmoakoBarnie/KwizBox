@@ -359,6 +359,8 @@ Source: [challenge routes](../../backend-rust/src/routes/challenge.rs).
 
 ### Duel chat
 
+The same chat POST accepts one of nine exact preset texts for every player. Other texts return 400. Read the opaque `seat` tag from chat when both players are present. Capture it when opening confirmation, then send `{"action":"block","seat":"…"}` or `{"action":"report","seat":"…"}` to stop replies in both directions. The server derives the other seat. A changed seat or stale tag after a restart returns 410 without recording the action. Reporting also blocks. Repeating either action preserves the first report. Blocked reads and replies return 410. A block leaves play and scoring unchanged. Staff with the users permission can read `GET /admin/chat-reports` for the reported player ID, guest flag, count and latest timestamp only. See [ADR 021](../07-project-history/decisions/ADR-021-duel-controls.md).
+
 Chat uses authenticated HTTP requests. The host can post before anyone joins. The first other participant can be a guest. The socket signals updates without transmitting message text. The server holds up to 30 messages per room in memory for up to 30 minutes. Access ends at expiry or five minutes after completion, whichever comes first. See [chat implementation](../../backend-rust/src/routes/duel_chat.rs) and [ADR-012](../07-project-history/decisions/ADR-012-duel-chat.md).
 
 ### Live duel relay
