@@ -1,5 +1,16 @@
 # TEST_RESULTS.md
 
+## 2026-12-29 | Phase 1 production checks
+
+All 11 [main checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52530865325) passed for `e12be34`. See the [public comparison](PHASE_1_AUDIT.md#public-production-checks) for scope and counts.
+
+- Used `curl -fsS` on [KwizBox](https://kwizbox-gh.fly.dev) for health, readiness, page HTML, the worker, its eight files and the public curriculum. Compared HTTP 200 bodies against the local build. Used the query parameters in [the web client](../../frontend/src/api.js) for the manifest, both offline trees and nine pairs of class previews. Compared parsed JSON with a local Rust server using all 4,781 reviewed entries. All 21 matched after checking the variable Daily countdown separately.
+- Compared each referenced diagram and listening clip with its build source. All 58 SVG and 60 MP3 responses matched byte for byte, with the expected content types.
+- In `frontend`, ran `node tests/e2e-rust-gameplay.mjs` on a disposable Rust and SQLite instance. All six core browser scenarios passed, including guest previews, quiz retries, duel controls, report and block, registration, sign-out and return login.
+- Repeated `kwizbox-db-maintenance backup`, `python3 scripts/verify_restore.py "$SNAPSHOT" --sha256 "$RECORDED_SHA256"`, then `kwizbox-db-maintenance restore` on a disposable copy and `verify` on its output with synthetic progress. All 26 tables matched, integrity passed, foreign-key violations were zero and the original checksum held. No production backup was accessed.
+
+Independent review — A separate AI reviewer recomputed menu counts from the teaching map and checked the saved public responses. The reviewer verified the offline shell against its integrity entries and compared all 118 media responses with the source files.
+
 ## 2026-12-29 | Phase 1.7 | Catalogue regression audit
 
 On `49ba74f` plus this patch, `cargo test --locked --lib every_ -- --nocapture` passed five tests including 1,666 standard offline, 1,666 low-data and 1,684 Free Play selections. `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 4,224 group/date cases. Rust formatting, all-target Clippy with warnings denied and a locked binary build passed. The Rust and Python restore rehearsal on synthetic progress and 4,781 entries matched all 26 tables. Integrity and checksum passed, with zero foreign-key violations.

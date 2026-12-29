@@ -521,3 +521,7 @@ The chooser shows the available round length, refreshes Daily choices at the ser
 ## 2026-12-29 | Phase 1.7 | Catalogue regression audit
 
 The normal Rust suite now checks every reviewed Free Play, Offline and low-data menu choice against the teaching map and pack handlers, plus 1,188 Daily cases around release dates. See the [Phase 1 audit](docs/05-testing/PHASE_1_AUDIT.md). On `49ba74f` plus this patch, `cargo test --locked --lib every_ -- --nocapture` passed five tests including 1,666 standard offline, 1,666 low-data and 1,684 Free Play selections. `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 4,224 group/date cases. Rust formatting, all-target Clippy with warnings denied and a locked binary build passed. The Rust and Python restore rehearsal on synthetic progress and 4,781 entries matched all 26 tables. Integrity and checksum passed, with zero foreign-key violations.
+
+## 2026-12-29 | Phase 1 production checks
+
+Compared the public app with the reviewed build after #126 and repeated the restore on a disposable database. [Results and limits](docs/05-testing/PHASE_1_AUDIT.md#public-production-checks) are recorded separately from the local pack tests. No redeploy, content insert, live quiz or database restore was performed on Fly.

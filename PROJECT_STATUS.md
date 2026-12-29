@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Phase 1 production checks
+
+The [public checks](docs/05-testing/PHASE_1_AUDIT.md#public-production-checks) matched the Phase 1 web build and all 21 curriculum responses. No deployment or database change was made during this check. Confirm the running Fly image, production inventory, migration 0008 and a current private restore before any further rollout. Confirm who reviews duel reports.
+
 ## 2026-12-29 | Phase 1.7 | Catalogue regression audit
 
 The normal Rust suite now checks every reviewed Free Play, Offline and low-data menu choice against the teaching map and pack handlers, plus 1,188 Daily cases around release dates. See the [Phase 1 audit](docs/05-testing/PHASE_1_AUDIT.md). Before production rollout, verify the Fly release, active inventory and a current private restore, assign staff to review duel reports and coordinate web and Rust deployment at a UTC boundary. This change contains tests and documentation only.
