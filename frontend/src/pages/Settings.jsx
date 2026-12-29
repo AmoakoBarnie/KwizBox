@@ -198,7 +198,7 @@ export default function Settings() {
                 <h3 className="section-title">Customization</h3>
               </div>
               <p style={{ fontSize: 14, color: 'var(--muted)', margin: 0 }}>
-                <button className="link" onClick={() => nav('/profile')}>Go to Profile →</button> to change avatar, skin, hats, and accessories.
+                <button className="link" onClick={() => nav('/profile#avatar')}>Edit my avatar →</button>
               </p>
             </motion.div>
           </motion.div>

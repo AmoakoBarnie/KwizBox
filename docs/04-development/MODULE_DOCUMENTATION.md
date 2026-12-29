@@ -48,6 +48,8 @@
 | `src/auth.jsx` | AuthContext — JWT lifecycle, auto-validation on mount |
 | `src/styles.css`, `src/themes.css` | Base controls, screen palettes, scene motion and scoped shop previews |
 | `src/components/ThemeShop.jsx`, `ThemeShop.css` | Profile catalogue, preview dialog, purchase and equip actions. Refreshes the account to show confirmed ownership, selection and balance. |
+| `src/pages/Profile.jsx`, `Profile.css` | My Progress navigation and account controls. The URL fragments `#rewards`, `#avatar` and `#theme-shop` select a section. Only the selected section mounts. Missing or unavailable sections open Overview. |
+| `src/pages/ProgressOverview.jsx` | Renders the account's scores, level, weekly league, subject and topic accuracy, 56 days of UTC activity and personal records. |
 | `src/components/ThemeScenes.jsx` | Local vector scenes shared by the shop, Home, Play and compact headers through `Campus.jsx` |
 | `src/components/ThemeArt.jsx`, `src/themeControls.css`, `src/art/themes/` | Shared emblems, progress markers, trophies, tile and answer illustrations and control shapes for each theme. The shop preview can use a different theme from the surrounding page. |
 | `src/components/Confetti.jsx` | One short celebration per perfect score or Victory preview. Both skip the effect when reduced motion is on. |

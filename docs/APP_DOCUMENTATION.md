@@ -97,11 +97,15 @@ Only the host and first other participant can use room chat. A guest can take th
 
 ## Progress and accounts
 
-Use a registered account to return to your profile and track progress. KwizBox saves online guest progress on the server. You need the guest session on your device to see it. A nickname cannot recover the session. Signing up starts a separate account with new scores. Offline Practice results stay on your device. Profile shows progress and badges. Leaderboards let players compare scores by class, school or time period.
+Open **My Progress** from Home. **Overview** shows total points, accuracy and your day streak first. Check your level, recent activity and personal bests below. Tap a subject with an arrow to see its topics. **My Learning** opens your plan and **Play** starts the quiz picker.
+
+Choose **Rewards** to see missions and badges. If there are no missions or daily coins, this section is called **Badges**. Earned badges appear first. Use **Show all** to see the full collection. **Avatar** lets you choose a mascot and review saved preferences. The gear opens Settings.
+
+Use a registered account to return to your profile and track progress. KwizBox saves online guest progress on the server. You need the guest session on your device to see it. A nickname cannot recover the session. Signing up starts a separate account with new scores. Offline Practice results stay on your device. Leaderboards let players compare scores by class, school or time period.
 
 ### Theme Shop
 
-If your registered account has rewards enabled, choose **Theme Shop** on Home or scroll to it under **My Progress**. Tap any picture for a free preview. Use the arrows to browse and the close button or Escape to return to the shop.
+If your registered account has rewards enabled, choose **Theme Shop** on Home or **Shop** under **My Progress**. Tap any picture for a free preview. Use the arrows to browse and the close button or Escape to return to the shop.
 
 In the preview, choose **Scene** to explore the landscape, **Quiz** to try 5 + 3 or **Victory** to see the perfect score celebration. You can try all three even if the theme is locked. The practice question gives no points and does not affect your progress or balance.
 
