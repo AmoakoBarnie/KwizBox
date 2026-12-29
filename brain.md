@@ -526,3 +526,7 @@ Use the effective image field for both topic discovery and downloads. Verify dia
 ## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
 
 A question count alone cannot measure a reading or listening round. Count complete passage triples and distinct recordings after applying the transcript filter. Evaluate Mixed separately on days with an early named release.
+
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+After #125, 4,781 reviewed records mapped to 4,774 playable entries in a full fixture. Menu checks need to distinguish subject and activity eligibility, especially while 47 new class and subject combinations await their Daily launch on 1 January 2027.

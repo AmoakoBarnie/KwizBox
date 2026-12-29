@@ -3,6 +3,21 @@
 > Part of `docs/05-testing/`. What is tested, how, and where, plus what is not
 > yet covered. Inventory verified 2026-11-10.
 
+## Phase 1 checks
+
+See the [29 December 2026 audit](PHASE_1_AUDIT.md) for findings, pull requests and remaining release checks. The existing Rust job runs the catalogue and year-end Daily regressions automatically through `cargo test --locked --all-targets --no-fail-fast`. The catalogue test creates a temporary installation from repository data. It checks the menu against an independent reading of the teaching map and calls the pack handlers in process.
+
+To repeat the focused checks from `backend-rust`, run the following commands.
+
+```sh
+cargo test --locked --lib every_reviewed_menu_choice -- --nocapture
+cargo test --locked --lib every_daily_group
+cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture
+cargo test --locked --test round_availability --test gameplay_integrity --test duel_chat
+```
+
+The third command exports a longer review of 32 dates. At the repository root, run `python3 -m unittest discover -s scripts/tests` for recovery and catalogue checks. For the browser runs, build the Rust binaries and same-origin frontend first. From `frontend` run `node --test tests/*.test.js`, `node tests/run-gameplay-browser.mjs`, `node tests/e2e-rust-gameplay.mjs` and `node tests/e2e-offline-start.mjs`. The browser suites use local fixtures or disposable databases.
+
 ## Test levels
 
 | Level | Scope | Where |

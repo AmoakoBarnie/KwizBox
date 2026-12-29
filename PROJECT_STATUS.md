@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+The normal Rust suite now checks every reviewed Free Play, Offline and low-data menu choice against the teaching map and pack handlers, plus 1,188 Daily cases around release dates. See the [Phase 1 audit](docs/05-testing/PHASE_1_AUDIT.md). Before production rollout, verify the Fly release, active inventory and a current private restore, assign staff to review duel reports and coordinate web and Rust deployment at a UTC boundary. This change contains tests and documentation only.
+
 ## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
 
 The chooser shows the available round length, refreshes Daily choices at the server’s UTC boundary and offers Perfect Run only with 12 questions. It counts complete passages, separate recordings and eligible calculations. Short rounds stay playable. Grading is unchanged. Use the web app and Rust API together. Older API responses can still supply ordinary topics but cannot confirm a Perfect Run. Continue with the automated catalogue audit.

@@ -165,11 +165,22 @@ fn stable_windows_attain_overlap_floor_and_use_the_whole_pool() {
 #[test]
 #[ignore = "30-day catalogue comparison with two lead-in days"]
 fn simulate_daily_rotation() {
+    check_daily_rotation(-2..30, true);
+}
+
+#[test]
+fn every_daily_group_crosses_the_year_end_launches() {
+    // Cover the old selector, the rotation boundary and all scheduled
+    // launches through 1 January without exporting individual IDs in CI.
+    check_daily_rotation(-2..7, false);
+}
+
+fn check_daily_rotation(days: std::ops::Range<i64>, export: bool) {
     for ((class, subject), pool) in pools() {
         let body = request(&class, &subject, 12);
         let mut previous: Vec<i64> = Vec::new();
         let mut previous_ids = Vec::new();
-        for d in -2..30 {
+        for d in days.clone() {
             let date = day(d);
             let ids = available(&pool, &body, date);
             let v1 = daily_pack_ids(&ids, 12, date);
@@ -199,10 +210,12 @@ fn simulate_daily_rotation() {
                     v2.len().saturating_sub(fresh)
                 );
             }
-            println!(
-                "DAILY\t{}",
-                json!([date, class, subject, ids.len(), v1, v2])
-            );
+            if export {
+                println!(
+                    "DAILY\t{}",
+                    json!([date, class, subject, ids.len(), v1, v2])
+                );
+            }
             previous_ids = ids;
             previous = v2;
         }

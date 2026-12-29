@@ -233,3 +233,6 @@ mod tests {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod catalogue_tests;

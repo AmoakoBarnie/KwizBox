@@ -1,5 +1,13 @@
 # TEST_RESULTS.md
 
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+On `49ba74f` plus this patch, `cargo test --locked --lib every_ -- --nocapture` passed five tests including 1,666 standard offline, 1,666 low-data and 1,684 Free Play selections. `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 4,224 group/date cases. Rust formatting, all-target Clippy with warnings denied and a locked binary build passed. The Rust and Python restore rehearsal on synthetic progress and 4,781 entries matched all 26 tables. Integrity and checksum passed, with zero foreign-key violations.
+
+`python3 -m unittest discover -s scripts/tests` passed 114 tests. `npm run build`, `node --test tests/*.test.js` (159), `node tests/run-gameplay-browser.mjs` (41), `node tests/e2e-offline-start.mjs` (nine), `node tests/policy-check.mjs` (three pages) and `node tests/policy-facts.mjs` (33 assertions) passed.
+
+Independent review — Pass. The independent reviewer reproduced the 5,016 selections, 4,224 Daily cases, 4,774 mapped IDs, seven withheld entries, 58 images and 60 audio files. They checked the 26-table restore log, test commands and [consolidated audit](PHASE_1_AUDIT.md). Production data and physical devices were outside this test run.
+
 ## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
 
 On `e59d686` plus this patch, `cargo test --locked --test round_availability --test curriculum_parity_live --test reading --test listening --test calculations --lib` passed 104 tests. The separate `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 2,720 draws. Rust formatting, build and Clippy with warnings denied passed.
