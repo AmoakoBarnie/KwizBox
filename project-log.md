@@ -537,3 +537,11 @@ Prepared a local fix for the request to keep page scrolling outside the Mathemat
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 Reviewed the already merged #110 against the current curriculum. Added an API regression for two distinct rounds with exclusions and recorded the baseline. No catalogue or live data changed.
+
+## 2026-12-29 | KwizBox game audio
+
+Stephen requested sound throughout the game. Added a local title theme, adaptive mode mixes, event cues, accessible controls and regression tests on a feature branch. The shared engine preserves earlier mute preferences and gives listening lessons priority. The only Rust change outside tests is an MP3 media type. See ADR 022 and TEST_RESULTS.md for checks and release limits.
+
+Integrated upstream work through `d4e4e9e`, including the learner Settings redesign and K cube. The header, device preferences and Audio panel subscribe to the same mute choice. The account switch now reads Game audio because it controls both music and effects. Clear local data resets these preferences without touching family restrictions.
+
+The npm audit on #131 flagged the Android build tool’s existing tar dependency. Updated only its scoped override to 8.2.3 and retained Capacitor CLI 6.2.2. The clean install, separate audit, real template extraction, 182 frontend tests and production web build passed locally.

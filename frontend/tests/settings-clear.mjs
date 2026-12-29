@@ -18,6 +18,7 @@ const KEYS = [
   'stem_mode',
   'app_mode',
   'stem_mute',
+  'kwizbox_audio_v1',
   // Legacy keys written by older builds.
   'stem_theme',
   'stem_sound',

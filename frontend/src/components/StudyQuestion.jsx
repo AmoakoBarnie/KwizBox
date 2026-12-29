@@ -11,6 +11,7 @@ import { answerText, isInteractive, isPair, practiceCorrect } from '../interacti
 import { PracticeBlank } from './BlankAnswer.jsx'
 import { api, mediaUrl } from '../api.js'
 import { tutorHints, tutorReflection } from '../learningTutor.js'
+import { playSound } from '../sound.js'
 
 // Both sources are unscored. A notebook item was graded in an earlier quiz.
 // A guided example uses the existing practice-only pack without saving a pack.
@@ -40,7 +41,10 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
         question.topic !== topic || !question.options?.[question.answer_index]) throw new Error()
       setItem({ question, correct_index: question.answer_index, explanation: question.explanation })
     }).catch(() => {
-      if (!controller.signal.aborted) setError(true)
+      if (!controller.signal.aborted) {
+        setError(true)
+        playSound('error')
+      }
     })
     return () => controller.abort()
   }, [study, classLevel, reviewed, attempt])
@@ -52,11 +56,16 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
   const q = item?.question
   const hints = q && reviewed ? tutorHints(q) : []
   const answered = choice !== null
+  function choose(answer) {
+    if (answered) return
+    setChoice(answer)
+    playSound(practiceCorrect(q, answer, item) ? 'correct' : 'wrong')
+  }
   return (
-    <dialog className="learn-dialog" ref={dialog} onCancel={close} aria-labelledby="study-title">
+    <dialog className="learn-dialog" ref={dialog} onCancel={() => { playSound('close'); close() }} aria-labelledby="study-title">
       <div className="learn-line">
         <h2 id="study-title">{study.mistake ? 'Try it again' : 'AI Tutor'}</h2>
-        <button className="learn-text" onClick={close}>Close</button>
+        <button className="learn-text" data-sound="close" onClick={close}>Close</button>
       </div>
       <p className="learn-note">Practice only · Your marks stay the same.</p>
       {error ? <div role="alert">
@@ -71,14 +80,14 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
           <h3>{q.question}</h3>
           {isInteractive(q) ? (
             <InteractiveAnswer question={q} choice={choice} disabled={answered}
-              correct={item.correct_indices} onAnswer={setChoice} />
+              correct={item.correct_indices} onAnswer={choose} />
           ) : isCalculation(q) ? (
-            <PracticeCalculation question={q} disabled={answered} onChoice={setChoice} />
+            <PracticeCalculation question={q} disabled={answered} onChoice={choose} />
           ) : <div className="learn-choices">
             {q.question_type === 'fill_blank' || isDictation(q) ? (
-              <PracticeBlank question={q} disabled={answered} onChoice={setChoice} />
+              <PracticeBlank question={q} disabled={answered} onChoice={choose} />
             ) : q.options.map((option, index) => (
-              <button key={index} disabled={answered} onClick={() => setChoice(index)}
+              <button key={index} data-sound="none" disabled={answered} onClick={() => choose(index)}
                 data-answer={!answered ? '' : index === item.correct_index ? 'right' : index === choice ? 'wrong' : ''}>
                 <b>{String.fromCharCode(65 + index)}</b>
                 <span>{option}{answered && (index === item.correct_index ? ' ✓' : index === choice ? ' ✕' : '')}</span>
@@ -90,7 +99,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
               {hints.slice(0, step).map((hint, index) => <p className="learn-clue" key={hint}><b>Hint {index + 1}</b> {hint}</p>)}
             </div>
             {step < hints.length && (
-              <button className="learn-text" onClick={() => setStep(s => s + 1)}>
+              <button className="learn-text" data-sound="hint" onClick={() => setStep(s => s + 1)}>
                 {step ? 'One more hint' : 'Ask AI Tutor for a hint'}
               </button>
             )}

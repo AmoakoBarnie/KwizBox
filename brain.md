@@ -546,3 +546,7 @@ A second contact on the calculation pad can receive its own implicit pointer cap
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 The historical topic map can understate how many subtopics now have just one question. Use current placements and distinguish classic pool sizes from totals including specialised activities.
+
+## 2026-12-29 | Audio pitfalls
+
+Keep a single Web Audio context across React routes. A late decode must consult the current request, including mute, narration and visibility. A stopped recording can fire an old pause event after another starts. Check the active element before releasing suppression. The quiz clock counts up and some questions are untimed. Do not add countdown alarms or infer a result from elapsed time. Compare actual samples at the final gain node when testing mute in headless Chromium.

@@ -141,7 +141,7 @@ export default function CalculationAnswer({ question, disabled, onAnswer }) {
           onClick={() => setWorking(value => !value)}>
           <Icon name="pen" /> {working ? 'Hide work' : 'Working space'}
         </button>
-        {!disabled && <button type="button" className="calc-hint" disabled={step === hints.length}
+        {!disabled && <button type="button" className="calc-hint" data-sound="hint" disabled={step === hints.length}
           onClick={() => setStep(i => Math.min(i + 1, hints.length))}>
           <Icon name="bulb" /> {step === 0 ? 'Hint' : step < hints.length ? 'Next hint' : 'All hints'}
         </button>}
@@ -176,7 +176,7 @@ export default function CalculationAnswer({ question, disabled, onAnswer }) {
             </button>
           ))}
         </div>
-        <button type="submit" className="btn primary calc-submit" disabled={!parsed}>Check answer</button>
+        <button type="submit" data-sound="none" className="btn primary calc-submit" disabled={!parsed}>Check answer</button>
       </>}
     </form>
   )

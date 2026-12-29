@@ -8,6 +8,14 @@ Open **Your class** to see all nine classes, then choose a subject. To close a l
 
 During a quiz, the segmented bar and counter show which question you are on. Reduced motion keeps earned points visible in a stationary label and turns off the perfect-score confetti. Results keep your chosen theme. On wider screens, the score and answer review sit side by side.
 
+## Music and sound
+
+Tap the speaker to mute or restore game audio. Tap the sliders beside it to open **Audio controls**, or open **Settings → Audio**. Adjust Master, Music or Effects volume and choose **Preview effect** to hear the correct-answer sound. The settings stay on this device.
+
+Music starts after you use a control. It softens during study and speeds up in Live Duel. **Quiet mode** keeps only answer and error sounds. For silent study, mute game audio. English recordings and the headphone check use their own controls. A playing recording silences other game sounds.
+
+Downloaded quizzes still work without music. If you have heard the theme online and your browser kept it, it can play offline too. **Reset audio** restores the default levels.
+
 ## Free Play
 
 Choose your class to see the subjects available in this mode. **All subjects** appears when at least two subjects have standard questions. A subject with only an activity, such as reading, stays available separately. If a saved link no longer works, choose a new class, subject or topic. No different round starts automatically.

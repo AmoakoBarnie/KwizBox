@@ -37,7 +37,7 @@ export default function HeroStage({ classLevel }) {
       onPointerCancel={() => interaction?.clear()} onBlur={() => interaction?.clear()}>
       <Campus />
       <Wordmark />
-      <div ref={track} className="mascot-track">
+      <div ref={track} className="mascot-track" data-sound="mascot">
         <WalkingMascot lane={-1} clock={clock} interaction={interaction} size={size} fill={0.88}
           gender="male" classLevel={classLevel} />
         <WalkingMascot lane={1} clock={clock} interaction={interaction} size={size} fill={0.88}

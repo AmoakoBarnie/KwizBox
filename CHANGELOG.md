@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Music and game feedback
+
+Added an original highlife-inspired theme with quieter quiz music and a faster duel mix. New sounds cover controls, mascot greetings, practice, study hints, live duels, results, rewards and downloads. The sliders beside the speaker open volume controls and Quiet mode. English recordings keep priority, and existing mute choices carry over.
+
+Updated the Android build tool’s tar package to 8.2.3. Capacitor CLI stays on 6.2.2.
+
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 Added an automated check for two non-overlapping classic rounds in Free Play and Offline Practice. See the [Phase 2 audit](docs/05-testing/PHASE_2_AUDIT.md).
