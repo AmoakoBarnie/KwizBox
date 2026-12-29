@@ -177,6 +177,8 @@ html[data-mode=light] .quiz .feedback-line.correct { color: #007458; }
   }
 }
 .campus-pages .share-toast { color: var(--navy); background: var(--yellow); left: 0; right: 0; margin: auto; width: fit-content; }
+.share-card-title { min-width: 0; text-align: left; }
+.share-card-title .brand-logo { max-width: 148px; margin-bottom: 6px; }
 .campus-pages .share-card { background: var(--launch-panel); box-shadow: var(--lift); border-color: var(--launch-line); }
 
 /* Use the campus palette for the player in quiz, review and learning views. */

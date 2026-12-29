@@ -10,6 +10,7 @@ import { useDevicePreferences } from '../components/DevicePreferences.jsx'
 import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import Campus from '../components/Campus.jsx'
 import Mascot from '../components/Mascot.jsx'
+import { BrandIcon } from '../components/Wordmark.jsx'
 import { Icon } from '../components/Icon.jsx'
 
 function Switch({ label, checked, onChange, icon }) {
@@ -338,7 +339,7 @@ export default function Settings() {
         {!offline && !changed && <p>Log in to manage your account and preferences.</p>}
         {!offline && <Link className="btn primary" to="/login">Log in</Link>}
         <Link className="preference-link" to="/choose-quiz?offline=true"><Icon name="offline" />Offline Practice</Link>
-        <Link className="preference-link" to="/about" state={{ from: '/settings' }}><Icon name="books" />About KwizBox</Link>
+        <Link className="preference-link" to="/about" state={{ from: '/settings' }}><BrandIcon size={20} />About KwizBox</Link>
       </section>
     </main>
   )
