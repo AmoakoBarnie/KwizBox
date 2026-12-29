@@ -144,7 +144,9 @@ pack.
 
 ### Selection rules
 
-Free Play requests `GET /curriculum/topics?practice_catalogue=true`. With a user session and practice mode enabled, [adaptive selection](../04-development/ADAPTIVE_PRACTICE.md) uses up to 32 completed non-Daily attempts in scope. Offline downloads use unseen-first selection. Recall prompts run locally and never submit a second answer.
+Free Play requests `GET /curriculum/topics?practice_catalogue=true&interactive_formats=true&pair_formats=true&activity_subjects=true`. A class key with an empty topic map identifies an activity-only subject. Keep it selectable on its own. Offer All subjects (`Mixed`) when at least two standard subjects have topics for that class and mode. Daily uses `?daily=true`. An unavailable saved selection requires an explicit replacement.
+
+With a user session and practice mode enabled, [adaptive selection](../04-development/ADAPTIVE_PRACTICE.md) uses up to 32 completed non-Daily attempts in scope. Offline downloads use unseen-first selection. Recall prompts run locally and never submit a second answer.
 
 Daily uses the original topic labels and ignores personal history. In reviewed mode the server applies [row eligibility dates](../../backend-rust/src/routes/reviewed_daily_start_dates.json) and [named pool launches](../../backend-rust/src/routes/reviewed_daily_named_launches.json) before [UTC rotation](../../backend-rust/README.md#selecting-questions). A row can be available for practice before Daily.
 

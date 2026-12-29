@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+On `acc1fd3` plus this patch, `npm run build` passed. `node --test tests/*.test.js` passed 157 tests. `node tests/run-gameplay-browser.mjs` passed 14 gameplay and 24 UI checks with local fixtures, including 320px stale-link recovery, class changes, empty menus and retry. `cargo test --locked --test curriculum_parity_live` passed four tests against the disposable database.
+
+Independent review — Pass. The independent reviewer ran all five curriculum unit tests and four chooser scenarios, then separately checked reading, listening, calculation links and unavailable Daily and Offline subjects in a browser. No blockers.
+
 ## 2026-12-29 | Phase 1.3 | Duel chat controls
 
 On `74dc41d` plus this patch, `cargo test --locked --test admin_parity --test admin_smoke --test duel_chat --test schema --test auth` passed 43 tests. `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked` passed. `python3 -m unittest discover -s scripts/tests` passed 111 tests.

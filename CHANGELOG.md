@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+The quiz menu explains unavailable saved classes and subjects, keeps valid links and requires an explicit replacement. All subjects appears only for two or more regular subject pools. Dedicated activities stay selectable.
+
 ## 2026-12-29 | Phase 1.3 | Duel chat controls
 
 All players now use nine server-validated quick replies. Families can turn chat off in this browser. Both seats can mute, block across duels or report and block. Staff with user management permission see aggregate reports without transcripts. Migration 0008 stores account pairs and an optional report time.
