@@ -155,6 +155,15 @@ export function AuthProvider({ children }) {
     register: (data) => authenticate('register', data),
     login: (data) => authenticate('login', data),
     guestLogin: (data) => authenticate('guest', data),
+    // PUT /auth/me/password revokes existing sessions. Do not leave the
+    // previous learner's profile visible or clear a newer login on success.
+    async changePassword(data) {
+      const version = sessionVersion.current
+      await api.changePassword(data)
+      if (version !== sessionVersion.current) return false
+      persist(null)
+      return true
+    },
     async deleteAccount(data) {
       const version = ++sessionVersion.current
       await api.deleteAccount(data)

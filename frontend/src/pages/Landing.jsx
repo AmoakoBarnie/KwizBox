@@ -104,7 +104,7 @@ export default function Landing() {
               {hasShop && (
                 <button className="btn" onClick={() => nav('/profile#theme-shop')}><Icon name="shop" /> Theme Shop</button>
               )}
-              {isAuthed && <button className="btn" onClick={() => nav('/settings')}><Icon name="settings" /> Settings</button>}
+              <button className="btn" onClick={() => nav('/settings', { state: { from: '/' } })}><Icon name="settings" /> Settings</button>
             </div>
             <button className="link" disabled={loggingOut} onClick={() => logout().catch(() => {})}>
               {loggingOut ? 'Logging out…' : 'Log out'}
@@ -229,6 +229,7 @@ export default function Landing() {
         )}
 
         <div className="policy-foot">
+          <a href="/about" className="policy-link">About KwizBox</a>
           <a href="/privacy-policy" className="policy-link">Privacy Policy</a>
           <a href="/terms-and-conditions" className="policy-link">Terms &amp; Conditions</a>
           <a href="/cookie-policy" className="policy-link">Cookies &amp; Tracking</a>
