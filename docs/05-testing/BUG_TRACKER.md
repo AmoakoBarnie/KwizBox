@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+A successful individual pack did not establish that every advertised choice worked, or that valid paths had not disappeared. The regression test checks both directions against the independent teaching map and exercises shared and specialist modes.
+
 ## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
 
 The browser offered 12-question goals from class labels even for narrow topics and incomplete activities. Recent browser exclusions could also shorten an eligible Perfect Run. The preview uses active pools and the initial goal now follows the same history rules as a repeat.
