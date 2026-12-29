@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import { api } from '../api.js'
 import { useAuth } from '../auth.jsx'
 import { coinsLabel } from '../rewards.js'
@@ -57,8 +56,6 @@ function Coins({ count }) {
 
 export default function ThemeShop({ shop, wallet }) {
   const { refreshUser } = useAuth()
-  const { hash } = useLocation()
-  const section = useRef(null)
   const dialog = useRef(null)
   const [view, setView] = useState('Scene')
   const [selection, setSelection] = useState(null)
@@ -72,13 +69,6 @@ export default function ThemeShop({ shop, wallet }) {
   const equipped = theme?.id === equippedTheme
   const [name, description] = scenes[selection] || []
   const shortfall = theme && !theme.owned && wallet != null ? theme.price - wallet : 0
-
-  useEffect(() => {
-    if (hash === '#theme-shop') {
-      section.current.focus({ preventScroll: true })
-      section.current.scrollIntoView({ block: 'start' })
-    }
-  }, [hash])
 
   useEffect(() => {
     if (open) dialog.current.showModal()
@@ -129,11 +119,10 @@ export default function ThemeShop({ shop, wallet }) {
   }
 
   return (
-    <section id="theme-shop" className="subjects theme-shop" tabIndex={-1}
-      aria-labelledby="shop-heading" ref={section}>
+    <section id="theme-shop" className="subjects theme-shop" aria-labelledby="shop-heading">
       <div className="shop-header">
-        <h3 className="section-title" id="shop-heading"><Icon name="shop" /> Theme Shop</h3>
-        {wallet != null && <Coins count={wallet} />}
+        <h2 className="section-title" id="shop-heading"><Icon name="shop" /> Theme Shop</h2>
+        <span className="section-hint">{catalog.filter(item => item.owned).length} of {catalog.length} owned</span>
       </div>
       <p className="shop-hint">Pick a theme to preview it for free.</p>
       <div className="shop-grid">

@@ -1,9 +1,9 @@
 import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import Campus from '../components/Campus.jsx'
-import { Icon, LeagueIcon, LevelIcon } from '../components/Icon.jsx'
+import { Icon } from '../components/Icon.jsx'
 import { classLabel } from '../classLevels.js'
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { BADGES, loadBadges, saveBadges, evaluateBadges } from '../badges.js'
@@ -11,8 +11,6 @@ import {
   coinsLabel,
   firstCorrectProgress,
   missionFraction,
-  personalRecordsOf,
-  rankEntryForSubject,
   sanitizeMissions,
   serverBadgeIds,
   shopThemes,
@@ -21,16 +19,7 @@ import {
 import ThemeShop from '../components/ThemeShop.jsx'
 import { levelUp } from '../sound.js'
 import Mascot from '../components/Mascot.jsx'
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 14 },
-  show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.05 * i, duration: 0.35, ease: 'easeOut' } }),
-}
-
-const pop = {
-  hidden: { opacity: 0, scale: 0.7 },
-  show: (i = 0) => ({ opacity: 1, scale: 1, transition: { delay: 0.04 * i, type: 'spring', stiffness: 280, damping: 16 } }),
-}
+import ProgressOverview from './ProgressOverview.jsx'
 
 function BadgeToast({ badge, onDone }) {
   return (
@@ -52,8 +41,41 @@ function BadgeToast({ badge, onDone }) {
   )
 }
 
+function Badges({ catalogue, earned }) {
+  const unlocked = catalogue.filter(b => earned.includes(b.id))
+  const locked = catalogue.filter(b => !earned.includes(b.id))
+  const [showAll, setShowAll] = useState(false)
+  const visible = [...unlocked, ...locked]
+  const limit = 6
+  return (
+    <section className="subjects progress-badges">
+      <div className="section-header">
+        <h2 className="section-title"><Icon name="gold" /> Badges</h2>
+        <span className="section-hint">{unlocked.length} / {catalogue.length} earned</span>
+      </div>
+      <div id="badge-list" className="badge-grid">
+        {(showAll ? visible : visible.slice(0, limit)).map(b => {
+          const hasBadge = earned.includes(b.id)
+          return (
+            <div key={b.id} className={'badge-item ' + (hasBadge ? 'earned' : 'locked')}>
+              <span className="badge-icon"><Icon name={hasBadge ? b.icon : 'lock'} label={hasBadge ? 'Earned' : 'Locked'} /></span>
+              <span className="badge-name">{b.name}</span>
+              <span className="badge-desc">{b.desc}</span>
+            </div>
+          )
+        })}
+      </div>
+      {visible.length > limit && <button className="btn" aria-expanded={showAll} aria-controls="badge-list"
+        onClick={() => setShowAll(!showAll)}>
+        {showAll ? 'Show fewer badges' : 'Show all ' + visible.length + ' badges'}
+      </button>}
+    </section>
+  )
+}
+
 export default function Profile() {
   const nav = useNavigate()
+  const { hash } = useLocation()
   const { user, isAuthed, logout, loggingOut, logoutError, updateAvatar, refreshUser } = useAuth()
   const [earned, setEarned] = useState(() => loadBadges(user?.id))
   const [toast, setToast] = useState(null)
@@ -66,6 +88,10 @@ export default function Profile() {
   const [saveErr, setSaveErr] = useState('')
   const [progressError, setProgressError] = useState('')
   const [progressRetry, setProgressRetry] = useState(0)
+
+  // Replacing the section must not carry a long badge list's scroll offset
+  // into a different view. Opening a preview leaves the section unchanged.
+  useEffect(() => { window.scrollTo(0, 0) }, [hash])
 
   // Pull the server's saved avatar in once the session loads (or after a save).
   useEffect(() => {
@@ -115,14 +141,6 @@ export default function Profile() {
   }
 
   const p = user.progress
-  const overall = p?.overall
-  const subjects = p?.subjects || []
-  const masteredCount = p?.topics_mastered || 0
-  // Engagement payload (backend/src/progress.py): XP level from lifetime
-  // points, weekly league, and daily activity for the streak calendar.
-  const xp = p?.xp || null
-  const league = p?.league || null
-  const activity = p?.activity || []
   // KwizCoins wallet (server-sent only; absent while rewards are disabled
   // or for guest accounts, which cannot earn in the first wallet stage).
   const wallet = walletBalance(p?.rewards)
@@ -137,42 +155,22 @@ export default function Profile() {
   // can never be earned, so exclude it from the catalogue there to keep
   // totals from shifting when rewards are toggled.
   const badgeCatalogue = serverBadges ? BADGES : BADGES.filter((b) => b.id !== 'welcome_back')
-  const records = personalRecordsOf(p?.rewards)
   const dailyMissions = missions.filter((m) => m.period_kind === 'daily')
   const weeklyMissions = missions.filter((m) => m.period_kind === 'weekly')
 
   // Stage 4 shop: catalogue, ownership and equipped theme are server-sent.
   const shop = shopThemes(p?.rewards)
 
-  // Streak-calendar cells: the last 56 days (8 weeks), keyed by UTC date to
-  // match the backend's func.date(created_at) aggregation. Each cell is one
-  // day; intensity buckets by points scored that day.
-  const actMap = {}
-  activity.forEach((a) => { if (a && a.day) actMap[a.day] = a })
-  const heatCells = []
-  for (let i = 55; i >= 0; i--) {
-    const d = new Date()
-    d.setUTCDate(d.getUTCDate() - i)
-    const day = d.toISOString().slice(0, 10)
-    const a = actMap[day]
-    const score = a ? a.score || 0 : 0
-    const level = score === 0 ? 0 : score < 40 ? 1 : score < 100 ? 2 : 3
-    heatCells.push({ day, score, level })
-  }
-
-  const statCards = [
-    {v: overall?.lifetime_score ?? user.lifetime_score,          l: 'Total points',        icon: 'star'},
-    {v: overall?.questions_answered ?? user.total_questions,    l: 'Questions done',      icon: 'notes'},
-    {v: <span style={{ color: 'var(--gold)', fontWeight: 800 }}>{Math.round((overall?.accuracy ?? 0) * 100)}%</span>, l: 'Overall accuracy', icon: 'target'},
-    {v: overall?.current_streak ?? user.current_streak,   l: 'Current streak',      icon: 'flame'},
-    {v: overall?.longest_streak ?? user.longest_streak,   l: 'Best streak',         icon: 'trophy'},
-    {v: overall?.correct ?? user.total_correct,                  l: 'Correct answers',     icon: 'correct'},
-    {v: masteredCount,                                            l: 'Topics mastered',      icon: 'gold'},
-    ...(wallet != null ? [{v: wallet, l: 'KwizCoins', icon: 'coin'}] : []),
+  const sections = [
+    { id: 'overview', label: 'Overview', icon: 'chart' },
+    { id: 'rewards', label: missions.length || firstCorrect ? 'Rewards' : 'Badges', icon: 'gold' },
+    { id: 'avatar', label: 'Avatar', icon: 'palette' },
   ]
-
-  const earnedCount = displayEarned.length
-  const totalCount = badgeCatalogue.length
+  if (isAuthed && shop?.catalog.length > 0) {
+    sections.push({ id: 'theme-shop', label: 'Shop', icon: 'shop' })
+  }
+  // A link to an unavailable shop falls back to the learner's own overview.
+  const view = sections.find(section => '#' + section.id === hash)?.id || 'overview'
 
   const AVATAR_SKINS = [
     { value: 'warm',  label: 'Warm',  color: '#a86b3c' },
@@ -232,11 +230,12 @@ export default function Profile() {
           <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
         </div>
         <div className="profile-identity">
+          <h1 className="progress-title">My Progress</h1>
           <h2 className="profile-name">{user.nickname}</h2>
           <div className="profile-meta-row">
             {user.class_level && <span className="profile-chip">Class {classLabel(user.class_level)}</span>}
-            {user.school_code && <span className="profile-chip">School: {user.school_code}</span>}
-            {isAuthed ? <span className="profile-chip profile-chip-gold">Signed in</span> : <span className="profile-chip profile-chip-outline">Guest</span>}
+            {user.school_code && <span className="profile-chip">School {user.school_code}</span>}
+            {!isAuthed && <span className="profile-chip">Guest</span>}
             {wallet != null && <span className="profile-chip profile-chip-gold"><Icon name="coin" /> {coinsLabel(wallet)}</span>}
           </div>
         </div>
@@ -251,297 +250,170 @@ export default function Profile() {
         ><Icon name="settings" /></motion.button>
       </motion.div>
 
-      <button className="btn primary" onClick={() => nav('/learning')}>My Learning</button>
+      <nav className="progress-nav" aria-label="My Progress">
+        {sections.map(section => (
+          <Link key={section.id} data-view={section.id} replace
+            to={section.id === 'overview' ? '/profile' : '/profile#' + section.id}
+            aria-current={section.id === view ? 'page' : undefined}>
+            <Icon name={section.icon} /> {section.label}
+          </Link>
+        ))}
+      </nav>
 
-      {/* ---- Level & league (engagement) ---- */}
-      {xp && (
-        <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22 }}>
-          <div className="section-header">
-            <h3 className="section-title"><LevelIcon level={xp.level} /> Level {xp.level} — {xp.name}</h3>
-            <span className="section-hint">
-              {league && <><LeagueIcon league={league.name} /> {league.name} league</>}
-            </span>
-          </div>
-          <div className="xp-bar-wrap">
-            <div className="xp-bar" role="progressbar"
-              aria-valuenow={Math.round((xp.progress || 0) * 100)} aria-valuemin={0} aria-valuemax={100}
-              aria-label={`Level ${xp.level} progress`}>
-              <div className="xp-bar-fill" style={{ width: `${Math.round((xp.progress || 0) * 100)}%` }} />
-            </div>
-            <span className="xp-bar-label">
-              {xp.next_threshold != null
-                ? `${xp.points} / ${xp.next_threshold} pts → Level ${xp.level + 1}`
-                : `${xp.points} pts — max level!`}
-            </span>
-          </div>
-          {league && (
-            <div className="league-row">
-              <span className="league-chip"><LeagueIcon league={league.name} /> {league.name}</span>
-              <span className="league-sub">
-                {league.next_name
-                  ? `${league.weekly_points} pts this week · ${league.points_to_next} more to ${league.next_name}`
-                  : `${league.weekly_points} pts this week — top league!`}
-              </span>
-            </div>
-          )}
-          {firstCorrect && (
-            <div className="league-row">
-              <span className="league-chip"><Icon name="coin" /> {firstCorrect.today}/{firstCorrect.cap} today</span>
-              <span className="league-sub">
-                First correct answers earn 1 KwizCoin each, up to {firstCorrect.cap} a day.
-              </span>
-            </div>
-          )}
-          {records && records.sessions_completed > 0 && (
-            <div className="league-row">
-              <span className="league-chip"><Icon name="trophy" /> Best score {records.best_score}</span>
-              <span className="league-sub">
-                Best accuracy {records.best_accuracy_percent == null ? `— (needs a ${records.comparable_min_questions}+ question round)` : `${records.best_accuracy_percent}%`} · Perfect runs {records.perfect_runs} · Longest streak {records.longest_quiz_streak} · Best day {records.best_day_score} pts
-              </span>
-            </div>
-          )}
-        </motion.div>
-      )}
-
-      {/* ---- Daily & weekly missions (Reward System Stage 2) ---- */}
-      {missions.length > 0 && (
-        <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}>
-          <div className="section-header">
-            <h3 className="section-title"><Icon name="target" /> Missions</h3>
-            <span className="section-hint">Finish missions to earn KwizCoins</span>
-          </div>
-          {[
-            { label: 'Today', items: dailyMissions },
-            { label: 'This week', items: weeklyMissions },
-          ].filter((g) => g.items.length > 0).map((group) => (
-            <div key={group.label} className="mission-group">
-              <span className="mission-group-label">{group.label}</span>
-              {group.items.map((m, i) => (
-                <div key={m.id ?? `${m.period_kind}-${m.mission_kind}-${i}`} className={`mission-row${m.status === 'completed' ? ' mission-done' : ''}`}>
-                  <div className="mission-info">
-                    <span className="mission-title">
-                      {m.status === 'completed' && <Icon name="correct" label="Completed" />} {m.title}
-                    </span>
-                    <span className="mission-desc">{m.description}</span>
+      <div className="progress-view" key={view}>
+        {view === 'overview' && <ProgressOverview user={user} />}
+        {view === 'theme-shop' && <ThemeShop key={user.id} shop={shop} wallet={wallet} />}
+        {view === 'rewards' && (
+          <div className="progress-rewards">
+            {(missions.length > 0 || firstCorrect) && (
+              <section className="subjects progress-missions">
+                <h2 className="section-title"><Icon name="target" /> {missions.length ? 'Missions' : 'Daily coins'}</h2>
+                {firstCorrect && (
+                  <div className="first-correct">
+                    <strong><Icon name="coin" /> {firstCorrect.today}/{firstCorrect.cap} today</strong>
+                    <span>Earn 1 KwizCoin for each first correct answer, up to {firstCorrect.cap} a day.</span>
                   </div>
-                  <div className="mission-bar-wrap">
-                    <div className="mission-bar" role="progressbar"
-                      aria-valuenow={m.progress} aria-valuemin={0} aria-valuemax={m.target}
-                      aria-label={`${m.title}: ${m.progress} of ${m.target}`}>
-                      <div className="mission-bar-fill" style={{ width: `${Math.round(missionFraction(m) * 100)}%` }} />
-                    </div>
-                    <span className="mission-count">{m.progress}/{m.target}</span>
+                )}
+                {[
+                  { label: 'Today', items: dailyMissions },
+                  { label: 'This week', items: weeklyMissions },
+                ].filter((g) => g.items.length > 0).map((group) => (
+                  <div key={group.label} className="mission-group">
+                    <span className="mission-group-label">{group.label}</span>
+                    {group.items.map((m, i) => (
+                      <div key={m.id ?? `${m.period_kind}-${m.mission_kind}-${i}`} className={`mission-row${m.status === 'completed' ? ' mission-done' : ''}`}>
+                        <div className="mission-info">
+                          <span className="mission-title">
+                            {m.status === 'completed' && <Icon name="correct" label="Completed" />} {m.title}
+                          </span>
+                          {m.description && <span className="mission-desc">{m.description}</span>}
+                        </div>
+                        <div className="mission-bar-wrap">
+                          <div className="mission-bar" role="progressbar"
+                            aria-valuenow={m.progress} aria-valuemin={0} aria-valuemax={m.target}
+                            aria-label={`${m.title}: ${m.progress} of ${m.target}`}>
+                            <div className="mission-bar-fill" style={{ width: `${Math.round(missionFraction(m) * 100)}%` }} />
+                          </div>
+                          <span className="mission-count">{m.progress}/{m.target}</span>
+                        </div>
+                        <span className="mission-reward"><Icon name="coin" label="KwizCoins" /> {m.reward_coins}</span>
+                      </div>
+                    ))}
                   </div>
-                  <span className="mission-reward"><Icon name="coin" /> {m.reward_coins}</span>
-                </div>
-              ))}
+                ))}
+              </section>
+            )}
+            <Badges catalogue={badgeCatalogue} earned={displayEarned} />
+          </div>
+        )}
+        {view === 'avatar' && (
+          <section className="subjects progress-avatar">
+            <div className="section-header">
+              <h2 className="section-title"><Icon name="palette" /> My Avatar</h2>
+              <span className="section-hint">Changes save automatically</span>
             </div>
-          ))}
-        </motion.div>
-      )}
 
-      {/* ---- Cosmetic theme shop (Reward System Stage 4) ---- */}
-      {isAuthed && shop?.catalog.length > 0 && (
-        <ThemeShop key={user.id} shop={shop} wallet={wallet} />
-      )}
-
-      {/* ---- Avatar customization (Upgrade 8) ---- */}
-      <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
-        <div className="section-header">
-          <h3 className="section-title"><Icon name="palette" /> My Avatar</h3>
-          <span className="section-hint">Pick your look — saved to your account</span>
-        </div>
-
-        <div className="avatar-preview-card">
-          <div className="avatar-preview-inner">
-            <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
-            <AnimatePresence>
-              {saving && (
-                <motion.span className="saving-dot"
-                  initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 14 }}
-                >
-                  <Icon name="download" /> Saving
-                </motion.span>
+            <div className="avatar-preview-card">
+              <div className="avatar-preview-inner">
+                <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
+                <AnimatePresence>
+                  {saving && (
+                    <motion.span className="saving-dot"
+                      initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 14 }}
+                    >
+                      <Icon name="download" /> Saving
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </div>
+              {saveErr && (
+                <p className="avatar-save-err" role="alert"><Icon name="alert" /> {saveErr}</p>
               )}
-            </AnimatePresence>
-          </div>
-          <p className="hint" style={{ textAlign: 'center', margin: '6px 0 0' }}>
-            Choose your 3D mascot
-          </p>
-          {saveErr && (
-            <p className="avatar-save-err" role="alert"><Icon name="alert" /> {saveErr}</p>
-          )}
-        </div>
-
-        <div className="avatar-group">
-          <span className="avatar-group-label">Mascot gender</span>
-          <div className="avatar-group-options">
-            {[
-              { value: 'male', label: 'Boy' },
-              { value: 'female', label: 'Girl' },
-            ].map((g) => (
-              <button key={g.value}
-                className={`avatar-text-btn${avatar.gender === g.value ? ' selected' : ''}`}
-                onClick={() => pickGender(g.value)}
-              >
-                {g.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <details>
-          <summary>Saved avatar details</summary>
-          <p className="hint">These preferences stay on your account. The 3D models have fixed skin tones, uniforms and accessories.</p>
-          <div className="avatar-group">
-            <span className="avatar-group-label">Skin tone</span>
-            <div className="avatar-group-options">
-              {AVATAR_SKINS.map(s => (
-                <button key={s.value}
-                  className={`avatar-swatch-btn${avatar.skin === s.value ? ' selected' : ''}`}
-                  onClick={() => pickSkin(s.value)}
-                  title={s.label}
-                  style={{ '--swatch': s.color }}
-                >
-                  <span className="avatar-swatch-dot" />
-                  <span className="avatar-swatch-label">{s.label}</span>
-                </button>
-              ))}
             </div>
-          </div>
 
-          <div className="avatar-group">
-            <span className="avatar-group-label">Hat</span>
-            <div className="avatar-group-options">
-              {AVATAR_HATS.map(h => (
-                <button key={h.value}
-                  className={`avatar-text-btn${avatar.hat === h.value ? ' selected' : ''}`}
-                  onClick={() => pickHat(h.value)}
-                >
-                  {h.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="avatar-group">
-            <span className="avatar-group-label">Accessory</span>
-            <div className="avatar-group-options">
-              {AVATAR_ACCESSORIES.map(a => (
-                <button key={a.value}
-                  className={`avatar-text-btn${avatar.accessory === a.value ? ' selected' : ''}`}
-                  onClick={() => pickAcc(a.value)}
-                >
-                  {a.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </details>
-      </motion.div>
-
-      {/* ---- Stats ---- */}
-      <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-        <div className="section-header">
-          <h3 className="section-title">Your stats</h3>
-          <span className="section-hint">All-time progress</span>
-        </div>
-        <div className="stat-cards">
-          {statCards.map((s, i) => (
-            <motion.div key={s.l + i} className="stat-card"
-              variants={pop} custom={i} initial="hidden" animate="show">
-              <div className="stat-card-icon"><Icon name={s.icon} /></div>
-              <div className="stat-card-body">
-                <b className="stat-card-value">{s.v}</b>
-                <span className="stat-card-label">{s.l}</span>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* ---- Streak calendar (engagement): last 8 weeks ---- */}
-      {activity.length > 0 && (
-        <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.33 }}>
-          <div className="section-header">
-            <h3 className="section-title"><Icon name="calendar" /> Daily streak</h3>
-            <span className="section-hint">
-              {overall?.current_streak ?? user.current_streak ?? 0} day streak · last 8 weeks
-            </span>
-          </div>
-          <div className="heat-grid" aria-label="Days played in the last 8 weeks">
-            {heatCells.map((c) => (
-              <span key={c.day} className={`heat-cell h${c.level}`}
-                title={c.score ? `${c.day}: ${c.score} pts` : c.day} />
-            ))}
-          </div>
-          <p className="hint">Every square is a day — the brighter it glows, the more points you scored</p>
-        </motion.div>
-      )}
-
-      {/* ---- Badges section ---- */}
-      <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
-        <div className="section-header">
-          <h3 className="section-title"><Icon name="gold" /> Badges</h3>
-          <span className="section-hint">{earnedCount} / {totalCount} earned</span>
-        </div>
-        <div className="badge-grid">
-          {badgeCatalogue.map((b, i) => {
-            const isEarned = displayEarned.includes(b.id)
-            return (
-              <motion.div key={b.id} className={`badge-item ${isEarned ? 'earned' : 'locked'}`}
-                initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.05 * (i + 1) }}>
-                <span className="badge-icon"><Icon name={isEarned ? b.icon : 'lock'} label={isEarned ? 'Earned' : 'Locked'} /></span>
-                <span className="badge-name">{b.name}</span>
-                <span className="badge-desc">{b.desc}</span>
-              </motion.div>
-            )
-          })}
-        </div>
-      </motion.div>
-
-      {/* ---- Accuracy by subject ---- */}
-      {subjects.length > 0 && (
-        <motion.div className="subjects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-          <div className="section-header">
-            <h3 className="section-title">Accuracy by subject</h3>
-            <span className="section-hint">{subjects.length} subjects</span>
-          </div>
-          {subjects.map((s) => (
-            <div key={s.class_level + s.subject} className="subject-block">
-              <div className="subject-head">
-                <b>{s.subject}</b>
-                <span className="muted">{classLabel(s.class_level)} · <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{Math.round((s.accuracy ?? 0) * 100)}%</span> · {s.questions_answered} Qs</span>
-                {(() => { const entry = rankEntryForSubject(p?.rewards, s.class_level, s.subject); if (!entry) return null; if (entry.rank) return <span className="rank-chip"><Icon name="chart" /> {entry.rank}</span>; const next = entry.next_rank; return next ? <span className="rank-next" title={`${next.name}: ${next.min_distinct_seen} seen, ${next.min_distinct_correct} distinct correct of ${entry.pool_size} in pool, ${next.min_adjusted_accuracy_percent}% adjusted accuracy, ${next.min_mastered_topics} mastered topics`}>No rank yet · {next.name} needs {next.min_distinct_correct}/{entry.pool_size} correct</span> : null })()}
-              </div>
-              <div className="topics">
-                {s.topics.map((t) => (
-                  <motion.span key={t.topic} className={t.mastered ? 'topic-chip mastered' : 'topic-chip'}
-                    initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}>
-                    {t.topic} {t.mastered ? <Icon name="gold" label="Mastered" /> : `· ${Math.round((t.accuracy ?? 0) * 100)}%`}
-                  </motion.span>
+            <div className="avatar-group">
+              <span className="avatar-group-label">Choose your 3D mascot</span>
+              <div className="avatar-group-options">
+                {[
+                  { value: 'male', label: 'Boy' },
+                  { value: 'female', label: 'Girl' },
+                ].map((g) => (
+                  <button key={g.value}
+                    aria-pressed={avatar.gender === g.value}
+                    className={`avatar-text-btn${avatar.gender === g.value ? ' selected' : ''}`}
+                    onClick={() => pickGender(g.value)}
+                  >
+                    {g.label}
+                  </button>
                 ))}
               </div>
             </div>
-          ))}
-        </motion.div>
-      )}
+
+            <details>
+              <summary>Saved avatar details</summary>
+              <p className="hint">These preferences stay on your account. The 3D models have fixed skin tones, uniforms and accessories.</p>
+              <div className="avatar-group">
+                <span className="avatar-group-label">Skin tone</span>
+                <div className="avatar-group-options">
+                  {AVATAR_SKINS.map(s => (
+                    <button key={s.value}
+                      aria-pressed={avatar.skin === s.value}
+                      className={`avatar-swatch-btn${avatar.skin === s.value ? ' selected' : ''}`}
+                      onClick={() => pickSkin(s.value)}
+                      title={s.label}
+                      style={{ '--swatch': s.color }}
+                    >
+                      <span className="avatar-swatch-dot" />
+                      <span className="avatar-swatch-label">{s.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="avatar-group">
+                <span className="avatar-group-label">Hat</span>
+                <div className="avatar-group-options">
+                  {AVATAR_HATS.map(h => (
+                    <button key={h.value}
+                      aria-pressed={avatar.hat === h.value}
+                      className={`avatar-text-btn${avatar.hat === h.value ? ' selected' : ''}`}
+                      onClick={() => pickHat(h.value)}
+                    >
+                      {h.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="avatar-group">
+                <span className="avatar-group-label">Accessory</span>
+                <div className="avatar-group-options">
+                  {AVATAR_ACCESSORIES.map(a => (
+                    <button key={a.value}
+                      aria-pressed={avatar.accessory === a.value}
+                      className={`avatar-text-btn${avatar.accessory === a.value ? ' selected' : ''}`}
+                      onClick={() => pickAcc(a.value)}
+                    >
+                      {a.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </details>
+          </section>
+        )}
+      </div>
 
       {/* ---- Guest nudge ---- */}
       {!isAuthed && (
-        <motion.div className="guest-nudge"
-          initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
-          <GuestProgressNotice />
-        </motion.div>
+        <div className="guest-nudge"><GuestProgressNotice /></div>
       )}
 
       {/* ---- Action buttons ---- */}
-      <div className="row">
-        <motion.button className="btn primary" onClick={() => nav('/play')} whileTap={{ scale: 0.96 }}>Play <Icon name="play" /></motion.button>
-        <motion.button className="btn" onClick={() => nav('/leaderboard')} whileTap={{ scale: 0.96 }}>Leaderboard</motion.button>
+      <div className="row progress-footer">
+        <motion.button className="btn" onClick={() => nav('/leaderboard')} whileTap={{ scale: 0.96 }}><Icon name="trophy" /> Leaderboard</motion.button>
         {isAuthed && <button className="link" disabled={loggingOut}
           onClick={() => logout().then(() => nav('/')).catch(() => {})}>{loggingOut ? 'Logging out…' : 'Log out'}</button>}
       </div>

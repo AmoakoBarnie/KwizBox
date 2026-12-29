@@ -1,5 +1,21 @@
 # Theme Shop review
 
+## My Progress navigation · 29 December 2026
+
+The follow-up to the theme merge at `d6cde73` moves the catalogue into **My Progress → Shop**. The Home shortcut opens the same section at `/profile#theme-shop`. Settings opens `/profile#avatar`. Profiles without a catalogue fall back to Overview even if an old bookmark points to the shop. The account response still determines ownership and balance.
+
+The production build passed locally with the Vite chunk size advisory. From `frontend/`, `node --test tests/*.test.js` passed 152 tests, `node tests/run-gameplay-browser.mjs` passed 12 gameplay audits and 23 UI tests, and `node tests/auth-offline.mjs` passed 7 checks.
+
+In Chromium, all four sections fit at 320, 390 and 1280 CSS pixels across the six themes in both modes. The first pass found insufficient space beside the Settings gear. After reserving space, all 144 combinations passed the layout checks. The sample account at 390 px showed total points 316 px from the top, down from 2187 px.
+
+1. Open Overview and check total points, accuracy, day streak, level, activity and personal records. Expand a subject with the keyboard to see its topics.
+2. Open Rewards and check mission counts, earned badges first, **Show all** and **Show fewer**. Check that section navigation stays reachable while scrolling a long collection.
+3. Follow **Edit my avatar** from Settings, change the mascot and check that other saved fields survive. Reload the section.
+4. Open the shop from Home and from Profile. Preview a locked theme, close it and confirm keyboard focus returns to its card. Check the account balance in the profile header and preview.
+5. With a guest session, confirm that a direct shop link falls back to Overview, the guest notice remains visible and the catalogue is absent.
+
+Local checks used fixtures. Real device testing and deployment remain separate.
+
 ## 29 December 2026
 
 The draft incorporates main through `6715f10`, including the guest progress notice. The equipped theme now sets the page emblem, frame colours, panel shapes, play tiles, answer keys, progress marker and trophy. The shop uses the same illustrations as Home, Play, quiz setup and the compact page headers. The player guide covers [access and controls](../APP_DOCUMENTATION.md#theme-shop).

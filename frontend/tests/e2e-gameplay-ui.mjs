@@ -375,6 +375,8 @@ try {
         return route.fulfill({ json: f.server.user })
       })
       await f.page.goto(base + '/profile')
+      await expect(f.page.locator('.mascot-3d[data-stage="shs"][data-model="male"] canvas')).toHaveCount(1, { timeout: 15000 })
+      await f.page.getByRole('link', { name: 'Avatar', exact: true }).click()
       await expect(f.page.locator('.mascot-3d[data-stage="shs"][data-model="male"] canvas')).toHaveCount(2, { timeout: 15000 })
       await expect(f.page.getByRole('button', { name: /2D/ })).toHaveCount(0)
       await f.page.getByRole('button', { name: /Girl/ }).click()
@@ -546,6 +548,69 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
+  await run('My Progress puts scores first and keeps topics, missions, badges and avatar controls reachable', async () => {
+    const user = makeUser({ nickname: 'Example learner with a long name', school_code: 'SAMPLE' })
+    user.progress.subjects[0].topics = [{ topic: 'Fractions', accuracy: 1, mastered: true }]
+    user.progress.activity = [{ day: new Date().toISOString().slice(0, 10), score: 0 }]
+    user.progress.rewards = {
+      achievements: [{ badge_id: 'score_1000' }], balance: 12,
+      missions: [{ id: 'one', period_kind: 'daily', progress: 2, target: 5, title: 'Keep going', reward_coins: 5 }],
+      personal_records: { sessions_completed: 1, best_score: 98, best_accuracy_percent: null },
+    }
+    const f = await fixture({ user })
+    const { page } = f
+    try {
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.goto(base + '/profile')
+      await expect(page.getByRole('heading', { name: 'My Progress' })).toBeVisible()
+      const identity = await page.locator('.profile-identity').boundingBox()
+      const gear = await page.locator('.settings-gear').boundingBox()
+      assert.ok(identity && gear && identity.x + identity.width < gear.x, 'name clears Settings')
+      await expect(page.locator('.progress-highlights')).toBeInViewport({ ratio: 1 })
+      await expect(page.locator('.stat-card').filter({ hasText: 'Questions done' }).locator('.stat-card-value')).toHaveText('24')
+      await expect(page.locator('.progress-activity .heat-grid .heat-cell')).toHaveCount(56)
+      await expect(page.locator('.heat-grid .h1')).toHaveCount(1)
+      await expect(page.locator('.progress-records')).toContainText('98 pts')
+      await expect(page.locator('.progress-subject .topics')).toBeHidden()
+      await page.locator('.progress-subject summary').press('Enter')
+      await expect(page.getByText('Fractions', { exact: true })).toBeVisible()
+      await page.getByRole('link', { name: 'Rewards' }).click()
+      await expect(page.getByRole('progressbar', { name: /Keep going/ })).toHaveAttribute('aria-valuenow', '2')
+      await expect(page.locator('.badge-item')).toHaveCount(6)
+      await expect(page.locator('.badge-item').first()).toContainText('Master')
+      await page.getByRole('button', { name: 'Show all 32 badges' }).click()
+      await expect(page.locator('.badge-item')).toHaveCount(32)
+      await page.locator('.badge-item').last().scrollIntoViewIfNeeded()
+      await expect(page.locator('.progress-nav')).toBeInViewport()
+      await page.getByRole('button', { name: 'Show fewer badges' }).click()
+      await expect(page.locator('.badge-item')).toHaveCount(6)
+      await page.getByRole('button', { name: 'Settings' }).click()
+      await page.getByRole('button', { name: /Edit my avatar/ }).click()
+      await expect(page.getByRole('link', { name: 'Avatar' })).toHaveAttribute('aria-current', 'page')
+      await expect(page.getByRole('button', { name: 'Boy' })).toHaveAttribute('aria-pressed', 'true')
+      await page.reload()
+      await expect(page.getByRole('heading', { name: 'My Avatar' })).toBeVisible()
+      await page.getByRole('link', { name: 'Overview' }).click()
+      await expect(page.locator('.progress-highlights')).toBeVisible()
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('a guest opening an unavailable shop returns to an empty progress overview', async () => {
+    const f = await fixture({ user: makeUser({ is_guest: true, progress: { subjects: [], overall: { lifetime_score: 0 } } }) })
+    try {
+      const { page } = f
+      await page.goto(base + '/profile#theme-shop')
+      await expect(page.getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page')
+      await expect(page.locator('#theme-shop, .progress-nav [data-view="theme-shop"]')).toHaveCount(0)
+      await expect(page.locator('.progress-subjects')).toContainText('Finish a quiz')
+      await expect(page.locator('.guest-nudge')).toBeVisible()
+      await page.getByRole('link', { name: 'Badges' }).click()
+      await expect(page.getByRole('button', { name: 'Show all 31 badges' })).toBeVisible()
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('a free preview never spends coins, equips a theme or loses the shop scroll position', async () => {
     const user = makeUser()
     const ids = ['classic', 'mono', 'ocean', 'sunset', 'royal', 'neon']
@@ -567,9 +632,11 @@ try {
       await expect(shortcut).toBeVisible()
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
       await shortcut.click()
+      await expect(page.getByRole('link', { name: 'Shop', exact: true })).toHaveAttribute('aria-current', 'page')
       const shop = page.locator('#theme-shop')
       await expect(shop).toBeInViewport()
       await expect(shop.locator('.theme-card')).toHaveCount(6)
+      await expect(shop.getByText('2 of 6 owned')).toBeVisible()
       await expect(shop.locator('[aria-current]')).toHaveAttribute('data-palette', 'mono')
       const trigger = page.getByRole('button', { name: /Preview Classic/ })
       await trigger.click()
@@ -688,6 +755,7 @@ try {
     })
     try {
       await page.goto(base + '/profile')
+      await page.getByRole('link', { name: 'Shop', exact: true }).click()
       await page.getByRole('button', { name: /Preview Ocean/ }).click()
       const dialog = page.getByRole('dialog')
       await dialog.getByRole('button', { name: /Buy for 40 KwizCoins/ }).click()
@@ -737,7 +805,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/21 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed} gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }
