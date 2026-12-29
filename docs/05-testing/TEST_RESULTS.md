@@ -14,7 +14,9 @@ The preinstalled browser launcher had no binary. A separate local Chromium insta
 
 An initial CI run identified a wider Play modes label at 320 px and flagged a long dummy question identifier in two test assertions. Bound that button's width and replaced the duplicate literal with a short fixture. No scan exemptions were added. Rebuilt and repeated 178/178 frontend tests. The separate `node tests/auth-offline.mjs` passed all seven authentication race scenarios.
 
-This environment had no Cargo. The new MP3 MIME and missing-file test in `backend-rust/tests/static_gameplay_audit.rs` needs Rust CI. Physical iPhone and Android playback, Bluetooth interruptions, live two-player audio and production deployment were outside the local checks.
+The offline music check on the Vite development server initially disconnected while the mascot module was still loading. Awaiting both canvas elements before the network cut fixed the race without excluding page errors. All three audio groups passed on that server in isolated Chromium. They also passed on a WebKit 27.2 production preview using local API fixtures supplied by the preview server for requests that bypass Playwright routing under the service worker.
+
+The [Rust job](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52566749907/job/162647956443) tested the same Rust files on the initial draft. The MP3 MIME and missing-file case passed, along with 9/9 built-worker, Rust and offline scenarios. The local environment had no Cargo. Physical iPhone and Android playback, Bluetooth interruptions, live two-player audio and production deployment remain unverified.
 
 ## 2026-12-29 | Calculation workspace gestures
 

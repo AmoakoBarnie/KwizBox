@@ -125,6 +125,9 @@ try {
   await page.reload()
   await expect(mute).toHaveAttribute('aria-pressed', 'true')
   assert.equal(await page.evaluate(() => window.audioProbe.contexts), 0)
+  // The dev server serves the 3D scene as a lazy module. Let the page
+  // finish loading before simulating a network loss during music playback.
+  await expect(page.locator('.mascot-3d canvas')).toHaveCount(2, { timeout: 20000 })
   await context.setOffline(true)
   await mute.tap()
   await audible()

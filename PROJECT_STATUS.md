@@ -2,7 +2,7 @@
 
 ## 2026-12-29 | Game audio for review
 
-Game music, interaction sounds and audio controls are on the feature branch. Local tests cover the production web build, playback, cached music, narration priority and mute. Remaining release checks include Rust CI, physical mobile devices and live two-player audio. No production change in this session.
+Game music, interaction sounds and audio controls are on the feature branch. Local tests cover the production web build, playback, cached music, narration priority and mute. The Rust MP3 test passed on GitHub. Release checks include final branch CI, physical mobile devices and live two-player audio. No production change in this session.
 
 ## 2026-12-29 | Calculation workspace gestures
 
