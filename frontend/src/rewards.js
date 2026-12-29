@@ -186,6 +186,12 @@ export function knownTheme(id) {
   return typeof id === 'string' && KNOWN_THEMES.includes(id) ? id : 'classic'
 }
 
+// A preview never changes this value. Only a revalidated account chooses
+// the appearance of navigation, gameplay and results.
+export function accountTheme(user) {
+  return knownTheme(user?.progress?.rewards?.themes?.equipped_theme)
+}
+
 /**
  * Shop state from a server wallet/`rewards` block: the sanitized theme
  * catalogue (prices and ownership are server-sent only) plus the equipped

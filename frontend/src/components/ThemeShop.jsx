@@ -4,6 +4,9 @@ import { api } from '../api.js'
 import { useAuth } from '../auth.jsx'
 import { coinsLabel } from '../rewards.js'
 import Campus from './Campus.jsx'
+import Confetti from './Confetti.jsx'
+import { useStillMascots } from './Mascot.jsx'
+import { ThemeMark, ThemeProgress, ThemeSeal, ThemeTrophy } from './ThemeArt.jsx'
 import { Icon } from './Icon.jsx'
 import './ThemeShop.css'
 
@@ -16,6 +19,38 @@ const scenes = {
   neon: ['Neon', 'Light up the city under an electric sky.'],
 }
 
+// These examples are local to the dialog. No quiz session, answers, points
+// or rewards are created when a player tries a theme.
+function SampleQuiz({ theme }) {
+  const [choice, setChoice] = useState(null)
+  return (
+    <div className="sample-quiz" data-answers={theme}>
+      <ThemeProgress theme={theme} value={3} total={5} />
+      <strong>5 + 3 = ?</strong>
+      <div className="options">
+        {[6, 8].map((number, i) => (
+          <button type="button" key={number} onClick={() => setChoice(number)}
+            className={`option${choice === number ? number === 8 ? ' correct' : ' wrong' : ''}`}>
+            <span className="opt-key">{i === 0 ? 'A' : 'B'}</span>{number}
+          </button>
+        ))}
+      </div>
+      <span aria-live="polite">{choice == null ? 'Try an answer' : choice === 8 ? 'Correct!' : 'Try again'}</span>
+    </div>
+  )
+}
+
+function SampleVictory({ theme }) {
+  const still = useStillMascots()
+  return (
+    <div className="sample-win">
+      {!still && <Confetti theme={theme} />}
+      <ThemeTrophy theme={theme} />
+      <ThemeSeal theme={theme}>Perfect score!</ThemeSeal>
+    </div>
+  )
+}
+
 function Coins({ count }) {
   return <span className="shop-coins"><Icon name="coin" /> {coinsLabel(count)}</span>
 }
@@ -25,6 +60,7 @@ export default function ThemeShop({ shop, wallet }) {
   const { hash } = useLocation()
   const section = useRef(null)
   const dialog = useRef(null)
+  const [view, setView] = useState('Scene')
   const [selection, setSelection] = useState(null)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
@@ -108,9 +144,10 @@ export default function ThemeShop({ shop, wallet }) {
           return (
             <button type="button" className="theme-card" key={item.id} data-palette={item.id}
               aria-current={active ? 'true' : undefined} aria-haspopup="dialog"
-              aria-label={`Preview ${label}, ${status}`} disabled={busy} onClick={() => preview(item.id)}>
+              aria-label={`Preview ${label}, ${status}`} disabled={busy}
+              onClick={() => { setView('Scene'); preview(item.id) }}>
               <span className="shop-landscape"><Campus preview={item.id} /></span>
-              <strong>{label}</strong>
+              <strong><ThemeMark theme={item.id} /> {label}</strong>
               <span className="theme-status">
                 {active ? <Icon name="check" /> : !item.owned && <Icon name="coin" />}
                 {item.owned || active ? status : item.price}
@@ -134,7 +171,16 @@ export default function ThemeShop({ shop, wallet }) {
             <button className="preview-control" aria-label="Close preview"
               onClick={() => dialog.current.close()}><Icon name="close" /></button>
           </div>
-          <div className="shop-landscape" key={theme.id}><Campus preview={theme.id} /></div>
+          <div className="sample-tabs" role="group" aria-label="Preview type">
+            {['Scene', 'Quiz', 'Victory'].map(tab => (
+              <button type="button" key={tab} aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>
+            ))}
+          </div>
+          <div className="sample-stage" key={theme.id}>
+            {view === 'Scene' && <div className="shop-landscape"><Campus preview={theme.id} /></div>}
+            {view === 'Quiz' && <SampleQuiz theme={theme.id} />}
+            {view === 'Victory' && <SampleVictory theme={theme.id} />}
+          </div>
           <div className="preview-controls">
             <button className="preview-control" aria-label="Previous theme"
               disabled={busy || catalog.length < 2} onClick={() => step(-1)}>‹</button>

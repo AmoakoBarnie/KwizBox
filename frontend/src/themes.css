@@ -107,10 +107,6 @@ html[data-shop-theme] .mode-tile {
   --tint: color-mix(in srgb, var(--base) 63%, white);
   --rim: color-mix(in srgb, var(--base) 60%, #08162d);
 }
-html[data-shop-theme=neon] .mode-tile:enabled {
-  box-shadow: inset 0 2px 0 white, 0 4px 0 var(--rim), 0 0 18px color-mix(in srgb, var(--base) 30%, transparent);
-}
-
 /* Sky extends above the artwork on tall screens. Only the landscape moves. */
 .campus-view[data-scene=mono] {
   background: linear-gradient(#111722, #444d60 47%, #eeeef6 78%);

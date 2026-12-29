@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## 2026-12-28 | Phase 1.2 | Snapshot verification
+
+Added a private, read-only snapshot rehearsal that compares schema, data and SHA-256 and reports aggregate catalogue counts.
+
+## 2026-12-28 | Phase 1.1 | Guest progress
+
+Home, Profile and Settings explain where online guest progress is saved, what happens at signup and which results stay on the device.
+
 ## 2026-12-28 — English listening practice (v61)
 
 - Added 60 audio clips, 96 multiple-choice questions and 24 typed dictations for online BS4–BS6 Free Play.

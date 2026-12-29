@@ -1,5 +1,5 @@
 import { useAuth } from '../auth.jsx'
-import { knownTheme } from '../rewards.js'
+import { accountTheme, knownTheme } from '../rewards.js'
 import { themeScenes } from './ThemeScenes.jsx'
 
 // The same skyline sits behind the walkers and the smaller play screens.
@@ -47,7 +47,7 @@ function School() {
 
 export default function Campus({ compact = false, preview }) {
   const { user } = useAuth()
-  const scene = knownTheme(preview ?? user?.progress?.rewards?.themes?.equipped_theme)
+  const scene = preview ? knownTheme(preview) : accountTheme(user)
   const Landscape = themeScenes[scene]
   return (
     <span className="campus-view" data-scene={scene} aria-hidden="true">

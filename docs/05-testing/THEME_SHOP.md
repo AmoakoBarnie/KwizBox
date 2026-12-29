@@ -1,17 +1,19 @@
 # Theme Shop review
 
-## 28 December 2026
+## 29 December 2026
 
-The frontend changes are based on `19af2b9`. The shop now uses the same illustrations as Home, Play, quiz setup and the compact page headers. Players can preview any listed theme before spending coins. The player guide covers [access and controls](../APP_DOCUMENTATION.md#theme-shop).
+The draft incorporates main through `6715f10`, including the guest progress notice. The equipped theme now sets the page emblem, frame colours, panel shapes, play tiles, answer keys, progress marker and trophy. The shop uses the same illustrations as Home, Play, quiz setup and the compact page headers. The player guide covers [access and controls](../APP_DOCUMENTATION.md#theme-shop).
 
-| Theme | Illustration and motion |
-| --- | --- |
-| Classic | The original schoolyard, moving clouds and Ghanaian flag |
-| Mono | Silver peaks, moving mist and a shooting star |
-| Ocean | Reef fish, coral and rising bubbles |
-| Sunset | Palms, gliding birds and reflections on the water |
-| Royal | Palace towers, fluttering flags and twinkling stars |
-| Neon | A glowing skyline, floating planet and pulsing grid |
+| Theme | Illustration and motion | Perfect score effect |
+| --- | --- | --- |
+| Classic | The original schoolyard, moving clouds and Ghanaian flag | Stars |
+| Mono | Silver peaks, moving mist and a shooting star | Snowflakes |
+| Ocean | Reef fish, coral and rising bubbles | Bubbles |
+| Sunset | Palms, gliding birds and reflections on the water | Petals |
+| Royal | Palace towers, fluttering flags and twinkling stars | Jewels |
+| Neon | A glowing skyline, floating planet and pulsing grid | Lightning bolts |
+
+Open any listed theme and switch between Scene, Quiz and Victory. Answer the sample question incorrectly, then correctly. These views run entirely in the dialog. They do not start a quiz, award points, buy a theme or change the equipped theme. Reduced motion skips the celebration.
 
 The server still controls account eligibility, prices, the wallet, ownership and the equipped theme. A preview changes only the dialog. After either purchase or equip, the same guarded account refresh used for Profile supplies the result. If that refresh fails, the retry reads account state without repeating the purchase. The changes require no new assets from a network service, package installation, server configuration or data migration.
 
@@ -23,12 +25,12 @@ Run these commands from `frontend/` with Chromium available to Playwright.
 | --- | --- |
 | `VITE_API_URL='' npm run build` | Passed with the Vite chunk size advisory |
 | `node --test tests/*.test.js` | 152 passed |
-| `node tests/run-gameplay-browser.mjs` | 12 gameplay audits and 19 UI tests passed |
+| `node tests/run-gameplay-browser.mjs` | 12 gameplay audits and 21 UI tests passed |
 | `node tests/auth-offline.mjs` | 7 account and connectivity tests passed |
 
 The first offline menu run interrupted Vite's lazy mascot import. That scenario now waits for both renderers before it goes offline. The new shop tests cover free previews, keyboard controls, focus and scroll restoration, reduced motion, insufficient funds, Classic restoration, purchase refresh failure, equip failure and retry, reload, light mode and logout.
 
-The production build ran locally with fixture accounts. The browser review covered 17 phone views at 320 px and three desktop views at 1280 px. The review found no horizontal page overflow or uncaught page errors. Each scene also appeared on Home in light and dark modes. A simulated purchase rejection kept the existing balance and selection. These tests used no live account or currency.
+The local Chromium review covered six themes across 18 phone views at 320 px and three desktop views at 1280 px, including the legacy route. The first pass found that Play modes overlapped the emblem on narrow screens. The revised button spacing and shorter ornament cleared all 126 combinations with no detected control overlap, horizontal page overflow or uncaught page errors. Home also showed each scene in light and dark modes. A simulated purchase rejection kept the existing balance and selection. The browser tests verified different progress fills and celebration animations for all six previews and no POST requests while previewing. These tests used no live account or currency.
 
 ## Review before release
 

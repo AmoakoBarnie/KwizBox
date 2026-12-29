@@ -15,7 +15,7 @@
 |---|---|---|
 | REQ-AUTH-001 | Users can register with nickname, password, class level, optional school code, age and sex | Implemented (age/sex added in `7cb030a`) |
 | REQ-AUTH-002 | Users can log in with nickname + password and receive a JWT | Implemented |
-| REQ-AUTH-003 | Anyone can play as a guest (nickname + class level) with a device-local session; guests are graded but **not** persisted to leaderboards | Implemented |
+| REQ-AUTH-003 | Allow guest play without registration. Keep guest scores off public leaderboards. Explain before play that online progress is saved on the server, does not transfer at signup and is separate from device-local Offline Practice. | Implemented |
 | REQ-AUTH-004 | Users can delete their own account (`DELETE /auth/me`) | Implemented |
 | REQ-AUTH-005 | Users can change their password (`PUT /auth/me/password`) | Implemented |
 | REQ-AUTH-006 | Users can customize an avatar (skin, hat, accessory, gender — `PATCH /auth/me/avatar`) | Implemented |

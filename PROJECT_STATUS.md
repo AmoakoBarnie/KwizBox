@@ -1,5 +1,13 @@
 # PROJECT_STATUS.md
 
+## 2026-12-28 | Phase 1.2 | Snapshot verification
+
+Added a private, read-only snapshot rehearsal that compares schema, data and SHA-256 and reports aggregate catalogue counts. Verify the live image, installed batches, active rows, snapshot schedule and current private restore on Fly before changing production data. No production database files were accessed.
+
+## 2026-12-28 | Phase 1.1 | Guest progress
+
+Home, Profile and Settings explain where online guest progress is saved, what happens at signup and which results stay on the device. The notice is integrated into the campus layout on `d3ef600`. Verify the deployed inventory and recovery separately before changing live data.
+
 ## 2026-12-28 | Upgrade 6 listening practice
 
 [Upgrade 6](https://github.com/AmoakoBarnie/KwizBox/pull/112) is live in v61 at [KwizBox](https://kwizbox-gh.fly.dev/). The production snapshot contained 9,310 active rows, including 3,752 reviewed questions available for practice. All 60 recordings and 120 English questions passed live verification. See the [review records](docs/05-testing/UPGRADE_6_REVIEW.json) and [release checks](docs/05-testing/TEST_RESULTS.md).

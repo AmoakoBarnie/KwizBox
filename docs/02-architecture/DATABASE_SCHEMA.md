@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With the listening batch this yields 3,752 unique rows, 18 subjects, nine classes and 76 pools, all with at least 12 rows. Keep these three inventories separate.
+With the [primary](../05-testing/PRIMARY_72.md) and [SHS 1](../05-testing/SHS1_138.md) additions this yields 3,962 unique rows, 18 subjects, nine classes and 76 pools. The smallest has 16 rows before filters. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |

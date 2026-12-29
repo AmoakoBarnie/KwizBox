@@ -1,3 +1,5 @@
+import { ThemeMark, ThemeProgress } from '../components/ThemeArt.jsx'
+import { accountTheme } from '../rewards.js'
 import ListeningPlayer from '../components/ListeningPlayer.jsx'
 import { isDictation, isListening, supportsListening, validAudio, validListeningSet } from '../listening.js'
 import CalculationAnswer from '../components/CalculationAnswer.jsx'
@@ -584,7 +586,7 @@ export default function Quiz() {
     }
   }
 
-  const progress = ((idx + 1) / pack.length) * 100
+  const theme = accountTheme(user)
   const oppTotal = duel.opponent?.total || pack.length || 1
   const oppDone = duel.opponent?.finished
     ? oppTotal
@@ -592,21 +594,11 @@ export default function Quiz() {
   const oppPct = Math.max(0, Math.min(100, Math.round((oppDone / oppTotal) * 100)))
 
   return (
-    <div className="screen quiz">
+    <div className="screen quiz" data-answers={theme}>
       {/* Top: back, progress, counter, timer */}
       <div className="quiz-top">
         <button className="back" onClick={() => nav(challenge ? '/challenge' : offline ? '/choose-quiz?offline=true' : '/play')}>‹ Back</button>
-        <div className="progress-wrap" role="progressbar" aria-label="Question progress"
-          aria-valuemin={1} aria-valuenow={idx + 1} aria-valuemax={pack.length}>
-          <div className="progress-track">
-            <motion.div className="progress-fill" initial={false} animate={{ width: `${progress}%` }} transition={{ ease: 'easeOut', duration: still ? 0 : 0.28 }} />
-          </div>
-          <motion.div className="progress-ticks">
-            {Array.from({ length: pack.length }, (_, i) => (
-              <span key={i} className={`tick${i <= idx ? ' done' : ''}`} />
-            ))}
-          </motion.div>
-        </div>
+        <ThemeProgress theme={theme} value={idx + 1} total={pack.length} />
         <span className="qcount">{idx + 1}/{pack.length}</span>
         {isCalculation(q) || isListening(q) ? <span className="q-timer" title="Take your time. No speed bonus.">Untimed</span>
           : readingOnly ? <span className="q-timer" role="status">Timer paused</span>
@@ -867,7 +859,7 @@ export default function Quiz() {
             exit={still ? { opacity: 0 } : { opacity: 0, y: -70, scale: 0.8 }}
             transition={{ duration: still ? 0 : 0.55, ease: 'easeOut' }}
           >
-            +{popScore.pts} pts{popScore.combo > 1 ? <> <Icon name="flame" />x{popScore.combo}</> : ''}
+            <ThemeMark theme={theme} /> +{popScore.pts} pts{popScore.combo > 1 ? <> <Icon name="flame" />x{popScore.combo}</> : ''}
           </motion.div>
         )}
       </AnimatePresence>

@@ -7,7 +7,7 @@ export default function TermsAndConditions() {
     <div className="policy-page">
       <button type="button" className="back" onClick={() => nav('/')}>‹ Home</button>
       <CampusHeader title="Terms and Conditions" icon="shield" policy>
-        <p className="policy-sub">KwizBox. Last updated 19 December 2026</p>
+        <p className="policy-sub">KwizBox. Last updated 28 December 2026</p>
       </CampusHeader>
 
       <div className="policy-body">
@@ -60,9 +60,9 @@ export default function TermsAndConditions() {
           <h2 className="policy-h2">5. Guest usage</h2>
           <p>
             You can use the App without an account, and a guest session needs no password.
-            Starting a guest session does create a lightweight server record: nickname, class,
-            optional age and sex, and IP address. The Privacy Policy lists exactly what is
-            stored. Leaderboard participation requires a registered account.
+            Starting a guest session creates a server record with your nickname, class and any
+            optional details you provide. Online guest scores stay off public leaderboards
+            and do not transfer when you sign up. See the Privacy Policy for details.
           </p>
         </section>
 

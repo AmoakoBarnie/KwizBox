@@ -19,7 +19,7 @@ The question bank holds 7,922 questions, 7,858 of them active. It grew from 3,23
 
 - **Primary users:** learners from Primary 4 (B4) through JHS 3 (B9), about 9 to 16 years old, plus senior-level students (S1 to S3, SHS 1 to 3) added in later phases.
 - **Secondary:** teachers, who get school codes and class leaderboards, parents, and school administrators. Administrators get a dashboard for users, questions, school codes, audit, and exports.
-- **Guest mode:** anyone can play without registering. The session stays on the device, and guests stay off the leaderboards by design.
+- **Guest mode:** anyone can play without registering. The device holds a session cookie. Online progress belongs to a server guest record, stays off leaderboards and does not transfer at signup.
 
 ## What success looks like
 

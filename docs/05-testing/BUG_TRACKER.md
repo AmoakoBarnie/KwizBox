@@ -1,5 +1,13 @@
 # BUG_TRACKER.md
 
+## 2026-12-28 | Phase 1.2 | Snapshot verification
+
+Counts alone could conceal changed progress. The new local check compares rows, requires the release schema and rejects duplicate catalogue and curriculum IDs. The public menus cannot prove a batch is installed.
+
+## 2026-12-28 | Phase 1.1 | Guest progress
+
+The three screens promised device-only storage or permanent retention on signup. The guest form now gives the shared explanation before the play button. Registered accounts keep their own label.
+
 ## 2026-12-28 | Calculation integration
 
 The tutor regression fixture loaded stems without their companion hints. It now attaches the public calculation metadata and checks both prompts independently of the answers. The admin screen hid deletion of linked material while the API still accepted it. Linked questions now require the activation switch for withdrawal.

@@ -18,39 +18,21 @@ Landing (/)
       → mascot reacts (celebrate/encourage); streak/combo tracked
   → Summary (/summary): score, accuracy, grade, stat rings, confetti,
       share-card modal (copy / Web Share API)
-  → guest results graded but NOT persisted to leaderboards (by design)
+  → guest progress saved on the server and excluded from public rankings
 ```
 
-A guest picks a nickname and a class level, then starts. No account is created.
-The quiz is 12 questions with a timer on each one. Right after answering, the
-player gets immediate feedback and the mascot reacts. On the summary screen the
-player sees score, accuracy, grade and stat rings, and can share a card by copying
-it or using the Web Share API. Guest results are graded, but by design they are
-never written to leaderboards.
+The guest form explains storage before play. Starting creates a server guest
+record. A later signup creates a separate account without the guest scores.
+Both guest and registered online attempts can update scores, seen questions,
+mastery and weekly or monthly totals. Public rankings filter out guests.
+Offline Practice grades on the device without updating these totals.
 
 ## 2. Registered learner
 
-```
-Landing → Sign up (nickname, password, class, school code?, age, sex)
-  → POST /auth/register → JWT (30 days)
-  → same quiz flow as guest, BUT:
-      questions exclude already-seen (user_question_seen)
-      sessions persist; SubjectProgress/TopicProgress/mastery update
-      LeaderboardPeriod buckets (weekly/monthly) update
-      badges (24) evaluate on completion (device-local)
-  → Profile (/profile): stats, mastery, badge grid
-  → Leaderboard (/leaderboard): global/class/school/weekly/monthly
-  → Settings (/settings): theme, sound, avatar customization
-```
-
-Sign-up asks for a nickname, password, class, an optional school code, age and sex.
-The JWT lasts 30 days. The quiz flow is the same as a guest's, with four changes:
-packs skip questions the player has already seen, sessions are saved, subject and
-topic progress plus mastery update, and the weekly and monthly leaderboard buckets
-update. The 24 badges are evaluated when a run finishes, and they are stored on
-the device. From there the player opens Profile for stats, mastery and the badge
-grid, Leaderboard for the five scopes, or Settings for theme, sound and avatar
-customization.
+Choose **Sign up** and provide a nickname, password and class. A school code,
+age and sex are optional. The new account starts its own progress. Sign in
+again to return to it. Use Profile to see stats, mastery and badges.
+Leaderboard shows public rankings. Settings includes account and data controls.
 
 ## 3. Friend challenge
 
@@ -99,6 +81,6 @@ audit log and CSV exports. Roles decide what each admin can do, through
 - Pool exhausted, meaning every question has been seen: the repeat cycle resets.
   This is a test case.
 - Expired challenge code: the join screen shows a clear error. This is a test case.
-- Guest localStorage cleared: progress is gone by design, and the UI says so.
+- Losing the guest cookie ends access to server progress. Clearing site data can also remove local practice. Neither action requests deletion of the server record.
 - Reduced-motion users: all JS-driven animation has to hold still.
   `verify-reduced-motion.mjs` checks this.

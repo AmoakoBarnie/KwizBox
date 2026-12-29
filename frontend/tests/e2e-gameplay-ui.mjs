@@ -199,8 +199,7 @@ try {
       await page.setViewportSize({ width: 320, height: 700 })
       await page.goto(base)
       await expect(page.locator('.mode-tile')).toHaveCount(4)
-      // The mode tiles mount before the lazy mascot module has loaded in Vite.
-      // Exercise the loaded menu going offline, after both renderers are ready.
+      // Finish lazy campus imports before testing the transition to offline.
       await expect(page.locator('.hero-stage canvas')).toHaveCount(2, { timeout: 15000 })
       await context.setOffline(true)
       await expect(page.locator('.mode-tile:disabled')).toHaveCount(3)
@@ -318,6 +317,9 @@ try {
       await page.goto(base + '/choose-quiz?class_level=B5&subject=English')
       const reading = page.locator('.reading-toggle input')
       await reading.check()
+      const back = await page.locator('.quiz-setup > .back').boundingBox()
+      const crest = await page.locator('.page-emblem .theme-mark').boundingBox()
+      assert.ok(back && crest && back.x + back.width < crest.x, 'Play modes must leave room for the theme emblem')
       await page.locator('.listening-toggle input').check()
       await expect(reading).not.toBeChecked()
       await page.locator('.listening-setup input').check()
@@ -408,6 +410,34 @@ try {
       await expect(f.page.getByRole('button', { name: 'Play as Guest', exact: true })).toBeVisible()
       assert.equal(f.server.logoutCalls, 2)
       assert.equal(f.server.user, null)
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('guest notices distinguish server progress, signup and offline results', async () => {
+    const f = await fixture()
+    async function checkNotice(locator) {
+      await expect(locator).toContainText('We save your online guest progress on our server.')
+      await expect(locator).toContainText('It won’t transfer when you sign up.')
+      await expect(locator).toContainText('Offline Practice results stay on this device.')
+      await expect(f.page.locator('body')).not.toContainText(/device-only|forever|only on this device|on this device only/i)
+    }
+    try {
+      await f.page.goto(base)
+      await f.page.getByRole('button', { name: 'Play as Guest', exact: true }).click()
+      const notice = f.page.locator('.popup-panel form .hint:has(+ button[type="submit"])')
+      await expect(notice).toBeVisible()
+      await checkNotice(notice)
+      f.server.user = makeUser({ is_guest: true })
+      for (const path of ['/profile', '/settings']) {
+        await f.page.goto(base + path)
+        await checkNotice(f.page.locator('.guest-nudge'))
+      }
+      await expect(f.page.getByText('Guest session', { exact: true })).toBeVisible()
+      f.server.user = makeUser()
+      await f.page.goto(base + '/settings')
+      await expect(f.page.getByText('Registered account', { exact: true })).toBeVisible()
+      await expect(f.page.locator('.guest-nudge')).toHaveCount(0)
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
@@ -582,6 +612,53 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('each theme previews its own progress and victory without playing or spending', async () => {
+    const user = makeUser()
+    const ids = ['classic', 'mono', 'ocean', 'sunset', 'royal', 'neon']
+    user.progress.rewards = { balance: 75, themes: { equipped_theme: 'neon',
+      themes: ids.map((id, i) => ({ id, price: [0, 30, 40, 60, 90, 120][i], owned: i === 0 || i === 5 })),
+    } }
+    const f = await fixture({ user })
+    const { page } = f
+    const writes = []
+    page.on('request', r => { if (r.method() === 'POST') writes.push(r.url()) })
+    try {
+      await page.setViewportSize({ width: 320, height: 660 })
+      await page.goto(base + '/profile#theme-shop')
+      await page.getByRole('button', { name: /Preview Classic/ }).click()
+      const dialog = page.getByRole('dialog')
+      const ribbons = new Set()
+      const bursts = new Set()
+      for (const id of ids) {
+        await expect(dialog).toHaveAttribute('data-palette', id)
+        await dialog.getByRole('button', { name: 'Quiz', exact: true }).click()
+        await expect(dialog.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
+        ribbons.add(await dialog.locator('.progress-fill').evaluate(el => getComputedStyle(el).backgroundImage))
+        await dialog.locator('.option').first().click()
+        await expect(dialog.getByText('Try again', { exact: true })).toBeVisible()
+        await dialog.locator('.option').last().click()
+        await expect(dialog.getByText('Correct!', { exact: true })).toBeVisible()
+        await dialog.getByRole('button', { name: 'Victory' }).click()
+        await expect(dialog.locator('.theme-trophy')).toBeVisible()
+        await expect(dialog.locator('.result-confetti')).toHaveCount(0)
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+        const burst = dialog.locator('.result-confetti')
+        await expect(burst).toHaveAttribute('data-burst', id)
+        bursts.add(await burst.locator('svg').first().evaluate(el => getComputedStyle(el).animationName))
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await expect(burst).toHaveCount(0)
+        assert.ok(await dialog.evaluate(el => el.clientWidth >= el.scrollWidth))
+        await dialog.getByRole('button', { name: 'Next theme' }).click()
+      }
+      assert.equal(ribbons.size, ids.length)
+      assert.equal(bursts.size, ids.length)
+      assert.deepEqual(writes, [])
+      await expect(page.locator('.launch-shell')).toHaveAttribute('data-palette', 'neon')
+      await expect(dialog.locator('.preview-wallet')).toContainText('75 KwizCoins')
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
   await run('theme purchases and equip require server confirmation, survive reload and clear at logout', async () => {
     const user = makeUser()
     const ocean = { id: 'ocean', price: 40, owned: false }
@@ -660,7 +737,7 @@ try {
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
   })
-  console.log(`${passed}/19 gameplay UI regressions passed (mocked local API; no production writes).`)
+  console.log(`${passed}/21 gameplay UI regressions passed (mocked local API; no production writes).`)
 } finally {
   await browser.close()
 }

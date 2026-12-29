@@ -97,11 +97,13 @@ Only the host and first other participant can use room chat. A guest can take th
 
 ## Progress and accounts
 
-Use a registered account to return to your profile and track progress. Guest play also uses a server session. A guest nickname alone cannot recover that session. Profile shows progress and badges. Leaderboards let players compare scores by class, school or time period.
+Use a registered account to return to your profile and track progress. KwizBox saves online guest progress on the server. You need the guest session on your device to see it. A nickname cannot recover the session. Signing up starts a separate account with new scores. Offline Practice results stay on your device. Profile shows progress and badges. Leaderboards let players compare scores by class, school or time period.
 
 ### Theme Shop
 
 If your registered account has rewards enabled, choose **Theme Shop** on Home or scroll to it under **My Progress**. Tap any picture for a free preview. Use the arrows to browse and the close button or Escape to return to the shop.
+
+In the preview, choose **Scene** to explore the landscape, **Quiz** to try 5 + 3 or **Victory** to see the perfect score celebration. You can try all three even if the theme is locked. The practice question gives no points and does not affect your progress or balance.
 
 Classic keeps the schoolyard. Try a moonlit mountain trail in Mono, a coral reef in Ocean, a beach in Sunset, a palace in Royal or a glowing city in Neon. Each theme has a light and a dark version.
 

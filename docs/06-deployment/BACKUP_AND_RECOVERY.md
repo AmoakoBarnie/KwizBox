@@ -32,6 +32,18 @@ For local work, confirm the database path exists and points to the intended file
 
 For both environments, record SHA-256, keep the original snapshot private, restore to a separate file and check integrity, foreign keys, schema and row counts. Rehearse on a disposable copy so opening it in WAL mode cannot modify the authoritative backup.
 
+#### Local restore check
+
+On a private machine with Python 3.11+ and SQLite 3.38+, use a **closed, standalone backup** made by the helper above. Use the SHA-256 recorded on Fly at backup time. Keep the snapshot and temporary directory outside the repository. Never point this command at a live volume, a database with pending journal files or a database supplied by an untrusted party.
+
+```bash
+python3 scripts/verify_restore.py "$SNAPSHOT" --sha256 "$RECORDED_SHA256"
+```
+
+The [checker](../../scripts/verify_restore.py) opens the snapshot read-only, restores to a private temporary file, compares schema and rows, checks integrity and foreign keys on both copies and rechecks the original digest. It removes the temporary file on exit. A mismatch fails the command. It never replaces a database. All table and column names required by the checked-out migrations must be present. For an earlier snapshot, run the check from its corresponding release and evaluate upgrades separately.
+
+Keep only the aggregate evidence in release notes. Record the checked-out revision, Fly image, backup time, successful verification and the returned counts. `stored` includes inactive rows. `active` includes unreviewed material. `active_reviewed` counts matches under the checked-out Rust learner view, while `practice_mapped` counts those joined to the practice curriculum. Compare these with `reviewed_in_checkout` and investigate gaps before installing a batch. A successful restore alone cannot confirm the deployed image, snapshot schedule or mode eligibility.
+
 ### B. Git bundle (whole-repo single-file backup, good for offline drives)
 
 ```bash
