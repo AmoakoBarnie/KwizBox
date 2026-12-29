@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-29 | Phase 1 production checks
+
+Start with the [public results and open checks](docs/05-testing/PHASE_1_AUDIT.md#public-production-checks). Compare the current Fly release and active batches with the tested source before considering a deploy or an insert. Follow the [Rust runbook](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md#release-procedure) for the private backup and restore. Keep production data private. Confirm report coverage with the operator.
+
 ## 2026-12-29 | Phase 1.7 | Catalogue regression audit
 
 Before production rollout, verify the Fly release, active inventory and a current private restore, assign staff to review duel reports and coordinate web and Rust deployment at a UTC boundary. This change contains tests and documentation only. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.

@@ -530,3 +530,7 @@ A question count alone cannot measure a reading or listening round. Count comple
 ## 2026-12-29 | Phase 1.7 | Catalogue regression audit
 
 After #125, 4,781 reviewed records mapped to 4,774 playable entries in a full fixture. Menu checks need to distinguish subject and activity eligibility, especially while 47 new class and subject combinations await their Daily launch on 1 January 2027.
+
+## 2026-12-29 | Phase 1 production checks
+
+The public curriculum manifest describes the teaching map. The two offline menus list paths, while class-specific previews also show pool sizes. Compare Daily countdowns against each response’s UTC time. Identical public results do not establish the installed row IDs or the running image digest.

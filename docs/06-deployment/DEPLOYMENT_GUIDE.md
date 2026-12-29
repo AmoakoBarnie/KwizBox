@@ -4,6 +4,8 @@
 
 Use the [Rust runbook](RUST_CUTOVER_RUNBOOK.md) and [Fly configuration](../../fly-rust.toml). The table describes the intended topology. Confirm the running image, Machine and volume before a release. A merged pull request alone cannot establish the deployed version.
 
+See the [29 December Phase 1 checks](../05-testing/PHASE_1_AUDIT.md#public-production-checks) for the public comparison and remaining private release evidence.
+
 ### Content and scheduling
 
 - The configuration enables foreign-key enforcement and reviewed questions. Compare [stored, reviewed and playable inventories](../02-architecture/DATABASE_SCHEMA.md#reviewed-content) separately.
