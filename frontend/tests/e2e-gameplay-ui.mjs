@@ -99,9 +99,10 @@ async function fixture(options = {}) {
     return json({ detail: `Unmocked auth endpoint ${path}` }, 501)
   })
   await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({ json: {
-    Mathematics: { B4: { Numbers: ['Addition'] } },
+    activities: { reading: 12, listening: 12, assisted: 12 },
+    topics: { Mathematics: { B4: { Numbers: ['Addition'] } },
     Science: { B4: { Cycles: ['Earth Science'] } },
-    English: { B5: { 'Oral Language': ['Listening Comprehension'] } },
+    English: { B5: { 'Oral Language': ['Listening Comprehension'] } } },
   } }))
   await context.route('**/quiz/leaderboard**', route => route.fulfill({ json: [] }))
   const page = await context.newPage()

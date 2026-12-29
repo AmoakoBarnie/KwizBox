@@ -522,3 +522,7 @@ An empty subject map can represent a dedicated activity. Count topic-bearing sub
 ## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
 
 Use the effective image field for both topic discovery and downloads. Verify diagram decoding and cache readback before saving. An activated service worker can still leave the current page uncontrolled, so require a controlled navigation before the offline restart.
+
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+A question count alone cannot measure a reading or listening round. Count complete passage triples and distinct recordings after applying the transcript filter. Evaluate Mixed separately on days with an early named release.

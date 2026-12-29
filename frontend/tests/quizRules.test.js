@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { baseQuestionPoints, questionBadge, questionPoints, resolveCurriculumSelection } from '../src/quizRules.js'
+import { baseQuestionPoints, questionBadge, questionPoints, resolveCurriculumSelection, roundCapacity } from '../src/quizRules.js'
 
 const vectors = [
   [
@@ -132,4 +132,14 @@ test('Daily deep links retain explicit legacy or unavailable scope instead of wi
   const missing = resolveCurriculumSelection(old, 'Systems', 'Human Body Systems', true)
   assert.equal(missing.topic, 'Systems')
   assert.equal(missing.subTopic, 'Human Body Systems')
+})
+
+test('round capacity distinguishes missing previews from empty and narrow scopes', () => {
+  const sizes = { Science: { total: 15, topics: { Energy: { total: 12, sub_topics: { Heat: 11 } } } } }
+  assert.equal(roundCapacity(null, 'Science'), null)
+  assert.equal(roundCapacity(sizes, 'Science'), 15)
+  assert.equal(roundCapacity(sizes, 'Science', 'Energy'), 12)
+  assert.equal(roundCapacity(sizes, 'Science', 'Energy', 'Heat'), 11)
+  assert.equal(roundCapacity(sizes, 'Science', 'Energy', 'Sound'), 0)
+  assert.equal(roundCapacity(sizes, 'History'), 0)
 })

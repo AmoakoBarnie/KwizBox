@@ -1,5 +1,13 @@
 # TEST_RESULTS.md
 
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+On `e59d686` plus this patch, `cargo test --locked --test round_availability --test curriculum_parity_live --test reading --test listening --test calculations --lib` passed 104 tests. The separate `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 2,720 draws. Rust formatting, build and Clippy with warnings denied passed.
+
+`npm run build`, `node --test tests/*.test.js` (159) and `node tests/run-gameplay-browser.mjs` (41) passed. The midnight fixture now waits for the first menu before changing the day, since development mode can request a menu twice. The built Rust app passed `node tests/e2e-reading.mjs`, `node tests/e2e-calculations.mjs` and `node tests/e2e-listening.mjs` with disposable data.
+
+Independent review — Pass. The independent reviewer ran 31 Node tests, three Rust integration tests and the date boundary check. Separate browser fixtures confirmed that three reading questions and 11 calculations allow practice, 12 distinct recordings enable the goal and an empty assisted pool prevents starting. Shared Daily eligibility was checked separately.
+
 ## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
 
 On `f783982` plus this patch, `cargo test --locked --test curriculum_parity_live --test gameplay_integrity` passed 21 tests after adding the required strand to the synthetic B8 fixture. Rust formatting, locked build and Clippy with warnings denied passed. `npm run build`, `node --test tests/*.test.js` (158) and `node tests/run-gameplay-browser.mjs` (38) passed. `node tests/e2e-offline-start.mjs` passed all nine scenarios twice, including invalid image data, eviction, repair and a cold restart using Chromium, Rust and isolated SQLite.

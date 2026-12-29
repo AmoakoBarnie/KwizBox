@@ -56,9 +56,11 @@ export const api = {
   updateAvatar: (data, token) => request('PATCH', '/auth/me/avatar', data, token),
   curriculum: {
     manifest: () => request('GET', '/curriculum/manifest'),
-    topics: (daily = false, offline = false, textOnly = false) => request('GET', daily ? '/curriculum/topics?daily=true'
-      : offline ? (textOnly ? '/curriculum/topics?text_only=true' : '/curriculum/topics')
-      : '/curriculum/topics?practice_catalogue=true&interactive_formats=true&pair_formats=true&activity_subjects=true'),
+    topics: (daily, offline, textOnly, level) => {
+      if (offline) return request('GET', textOnly ? '/curriculum/topics?text_only=true' : '/curriculum/topics')
+      const mode = daily ? 'daily=true' : 'practice_catalogue=true&interactive_formats=true&pair_formats=true&activity_subjects=true'
+      return request('GET', `/curriculum/topics?${mode}&availability=true&class_level=${encodeURIComponent(level)}`)
+    },
   },
   securityQuestions: [
     "What is your favourite subject in school?",

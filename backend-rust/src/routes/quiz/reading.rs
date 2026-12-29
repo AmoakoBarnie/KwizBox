@@ -71,6 +71,10 @@ fn eligible(class: &str, pool: &HashSet<i64>) -> Vec<&'static Story> {
         .collect()
 }
 
+pub(super) fn available(class: &str, pool: &[i64]) -> usize {
+    eligible(class, &pool.iter().copied().collect()).len() * GROUP_SIZE
+}
+
 pub(super) fn select(body: &PackRequest, pool: &[i64], seen: &[i64]) -> Vec<i64> {
     let mut groups = eligible(&body.class_level, &pool.iter().copied().collect());
     let mut rng = Rng::new();

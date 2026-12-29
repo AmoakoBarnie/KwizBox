@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+The browser offered 12-question goals from class labels even for narrow topics and incomplete activities. Recent browser exclusions could also shorten an eligible Perfect Run. The preview uses active pools and the initial goal now follows the same history rules as a repeat.
+
 ## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
 
 Low-data choices included image-only topics. Saving questions before checking the media cache could silently replace a playable pack with an incomplete one. The browser test also raced the first worker-controlled navigation in #121.

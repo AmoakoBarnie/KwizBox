@@ -32,12 +32,12 @@ export function subjectLabel(subject, level) {
 }
 
 // Only the server knows which reviewed paths are active for this mode.
-export function subjectsForClass(catalogue, level) {
+export function subjectsForClass(catalogue, level, sizes) {
   if (!level) return []
   const choices = SUBJECTS.filter(name => Object.hasOwn(catalogue?.[name] || {}, level))
   // Empty maps identify dedicated activities, which never enter a mixed round.
   const standard = choices.filter(name => Object.keys(catalogue[name][level]).length > 0)
-  return standard.length > 1 ? [...choices, 'Mixed'] : choices
+  return standard.length > 1 && (!sizes || sizes.Mixed?.total > 0) ? [...choices, 'Mixed'] : choices
 }
 
 export function editorPaths(manifest, level) {

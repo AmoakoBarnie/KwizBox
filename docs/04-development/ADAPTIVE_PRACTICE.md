@@ -10,7 +10,7 @@ The retry reads only the already checked question. It makes no request, adds no 
 
 ## After a Free Play round
 
-The optional Perfect Run goal uses the original grades and needs a full 12/12. Only the explicit **Try Perfect Run Again** action omits recent client exclusions for the next request. This lets small pools supply another full pack. Keep the curriculum filters and request a new attempt. The goal flag stays in the client, and the server still selects and grades the pack.
+The optional Perfect Run goal uses the original grades and needs a full 12/12. Both the initial Perfect Run and **Try Perfect Run Again** omit recent browser exclusions. This keeps a pool of 12 eligible even after a learner tries some of its questions. Ordinary Free Play still sends recent exclusions. The chooser checks the read-only class preview before enabling the goal. A later withdrawal can shorten a round, which then counts as practice. Keep the curriculum filters and request a new attempt. The goal flag stays in the client, and the server still selects and grades the pack.
 
 The results screen builds revision items from incorrect graded answers and matches diagrams from the issued pack by question ID. It scores shuffled choices by original option index. The numerator counts correct retries and the denominator counts answered revision items. This practice makes no grading requests. The panel is available only in the browser document that submitted the quiz. Refreshing keeps the summary and removes the panel.
 

@@ -42,7 +42,11 @@ async function fixture() {
     return route.continue()
   })
   await context.route('**/auth/me', route => route.fulfill({ status: 401, json: { detail: 'Not authenticated' } }))
-  await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({ json: curriculum }))
+  await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({ json: {
+    topics: curriculum,
+    sizes: { Mathematics: { total: 18, topics: { Geometry: { total: 4, sub_topics: { Angles: 4 } },
+      Numbers: { total: 14, sub_topics: { Addition: 12, Fractions: 2 } } } } },
+  } }))
   const page = await context.newPage()
   page.setDefaultTimeout(10000)
   const errors = []
@@ -402,6 +406,76 @@ try {
       await expect(f.page.locator('.start-btn')).toBeEnabled()
       await expect(f.page.getByRole('heading', { name: 'Daily Challenge', exact: true })).toBeVisible()
       assert.equal(attempts, 2)
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
+  await run('short topics play as practice and cannot inherit a Perfect Run request', async () => {
+    const f = await fixture()
+    try {
+      const { page, context } = f
+      await context.route('**/quiz/pack', route => route.fulfill({
+        headers: { 'X-Quiz-Attempt-Id': 'short-practice' }, json: questions,
+      }))
+      await page.goto(base + '/choose-quiz?class_level=B4&subject=Mathematics&topic=Numbers&sub_topic=Fractions&perfect_run=true')
+      await expect(page.getByText(/up to 2 questions/)).toBeVisible()
+      const goal = page.locator('.perfect-run-toggle input')
+      await expect(goal).toBeDisabled()
+      await expect(goal).not.toBeChecked()
+      await expect(page.locator('.calculation-toggle')).toHaveCount(0)
+      await page.locator('.start-btn').click()
+      await expect(page.locator('.qcount')).toHaveText('1/2')
+      assert.equal(new URL(page.url()).searchParams.has('perfect_run'), false)
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
+  await run('activity and transcript eligibility follow the installed groups', async () => {
+    const f = await fixture()
+    try {
+      const { page, context } = f
+      await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({ json: {
+        topics: { English: { B4: { Reading: [] } } }, sizes: { English: { total: 13 } },
+        activities: { reading: 0, listening: 12, assisted: 8, calculations: 0 },
+      } }))
+      await page.goto(base + '/choose-quiz?class_level=B4&subject=English&reading_passages=true')
+      await expect(page.getByRole('alert')).toContainText('activity is unavailable')
+      await expect(page.locator('.reading-toggle')).toHaveCount(0)
+      await expect(page.locator('.start-btn')).toBeDisabled()
+      await page.locator('.listening-toggle input').check()
+      await expect(page.getByRole('alert')).toHaveCount(0)
+      await page.locator('.perfect-run-toggle input').check()
+      await page.locator('.listening-setup input').check()
+      await expect(page.getByText(/up to 8 questions/)).toBeVisible()
+      await expect(page.locator('.perfect-run-toggle input')).toBeDisabled()
+      await expect(page.locator('.start-btn')).toBeEnabled()
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
+  await run('Daily reloads eligible choices at the server day boundary', async () => {
+    const f = await fixture()
+    try {
+      let beforeMidnight = true
+      let refreshed = false
+      await f.context.route(/\/curriculum\/topics(?:\?.*)?$/, route => {
+        const params = new URL(route.request().url()).searchParams
+        assert.equal(params.get('daily'), 'true')
+        assert.equal(params.get('class_level'), 'S1')
+        assert.equal(params.get('availability'), 'true')
+        const today = beforeMidnight
+        if (!today) refreshed = true
+        return route.fulfill({ json: { topics: today ? {} : { Computing: { S1: { Data: [] } } },
+          sizes: today ? {} : { Computing: { total: 10 } }, refresh_in: today ? 1 : 86400 } })
+      })
+      await f.page.goto(base + '/choose-quiz?class_level=S1&daily=true')
+      await expect(f.page.getByText(/No reviewed subjects/)).toBeVisible()
+      beforeMidnight = false
+      await f.page.locator('.section-row-btn').nth(1).click()
+      await f.page.getByRole('button', { name: 'Computing', exact: true }).click()
+      await expect(f.page.getByText(/up to 10 questions/)).toBeVisible()
+      assert.equal(refreshed, true)
+      await expect(f.page.locator('.perfect-run-toggle')).toHaveCount(0)
       assertClean(f)
     } finally { await f.context.close() }
   })

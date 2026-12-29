@@ -40,6 +40,12 @@ fn catalogue() -> &'static HashMap<i64, Calculation> {
     })
 }
 
+pub(super) fn available(pool: &[i64]) -> usize {
+    pool.iter()
+        .filter(|id| catalogue().contains_key(id))
+        .count()
+}
+
 pub(super) fn validate(body: &PackRequest, online: bool) -> Result<(), AppError> {
     if body.calculations
         && (!online

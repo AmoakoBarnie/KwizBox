@@ -146,9 +146,22 @@ pack.
 
 Free Play requests `GET /curriculum/topics?practice_catalogue=true&interactive_formats=true&pair_formats=true&activity_subjects=true`. A class key with an empty topic map identifies an activity-only subject. Keep it selectable on its own. Offer All subjects (`Mixed`) when at least two standard subjects have topics for that class and mode. Daily uses `?daily=true`. Offline uses the default classic menu, with `?text_only=true` in low-data mode. Pass the same `text_only` boolean to `POST /quiz/offline-pack`. The low-data filter uses the mapped image field before grouping. It excludes practice-only formats even if a practice flag is also present and does not alter Daily. An unavailable saved selection requires an explicit replacement.
 
+For an online chooser append `&availability=true&class_level=B4` to the relevant topics request. This read-only preview requires one class. Omitting `availability` keeps the original topic tree for older clients.
+
+| Field | Meaning |
+| --- | --- |
+| `topics` | Existing topic tree for that mode and class, including subjects that have only playable activities |
+| `sizes[subject].total` | Active regular questions before the 12-question cap or local history exclusions |
+| `sizes[subject].topics[name]` | Topic total and a `sub_topics` map of counts |
+| `sizes.Mixed` | Total when at least two standard subjects qualify for the shared pool |
+| `activities` | Counts for `reading` in complete triples, `listening` in unique clips, `assisted` without dictation and `calculations` with reviewed metadata |
+| `refresh_in` | Seconds to the next UTC day for Daily, otherwise null |
+
+The preview returns no question IDs or answers. It creates no attempt. The actual pack rechecks eligibility. The web chooser uses a maximum of 12 and requires a full pool for Perfect Run.
+
 With a user session and practice mode enabled, [adaptive selection](../04-development/ADAPTIVE_PRACTICE.md) uses up to 32 completed non-Daily attempts in scope. Offline downloads use unseen-first selection. Recall prompts run locally and never submit a second answer.
 
-Daily uses the original topic labels and ignores personal history. In reviewed mode the server applies [row eligibility dates](../../backend-rust/src/routes/reviewed_daily_start_dates.json) and [named pool launches](../../backend-rust/src/routes/reviewed_daily_named_launches.json) before [UTC rotation](../../backend-rust/README.md#selecting-questions). A row can be available for practice before Daily.
+Daily uses the reviewed teaching map in reviewed mode and ignores personal history. In reviewed mode the server applies [row eligibility dates](../../backend-rust/src/routes/reviewed_daily_start_dates.json) and [named pool launches](../../backend-rust/src/routes/reviewed_daily_named_launches.json) before [UTC rotation](../../backend-rust/README.md#selecting-questions). A row can be available for practice before Daily.
 
 ### `POST /quiz/check`
 
