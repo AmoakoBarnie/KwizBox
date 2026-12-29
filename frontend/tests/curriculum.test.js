@@ -47,3 +47,17 @@ test('audio-only learning links work with canonical headings', () => {
   assert.match(practiceUrl('B6',row),/listening=true/)
   assert.equal(listeningTopic({...row,listening_only:false}),false)
 })
+
+test('All subjects requires two standard pools in the selected class', () => {
+  const catalogue = {
+    English: { B4: {} },
+    Mathematics: { B4: { Fractions: [] } },
+    Science: { B5: { Energy: [] } },
+    Archived: { B4: { Old: [] } },
+  }
+  assert.deepEqual(subjectsForClass(catalogue, 'B4'), ['Mathematics', 'English'])
+  catalogue.Science.B4 = { Water: [] }
+  assert.deepEqual(subjectsForClass(catalogue, 'B4'), ['Mathematics', 'Science', 'English', 'Mixed'])
+  assert.deepEqual(subjectsForClass(catalogue, 'B5'), ['Science'])
+  assert.deepEqual(subjectsForClass(catalogue, ''), [])
+})

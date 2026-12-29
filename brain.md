@@ -514,3 +514,7 @@ A reviewed question can be stored under a different class or subject from its te
 ## 2026-12-29 | Phase 1.3 | Duel chat controls
 
 A guest record can be removed and its numeric ID reused. Check the join and creation times within the write, even for a room that has never held messages. Deletion of either account clears its blocks.
+
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+An empty subject map can represent a dedicated activity. Count topic-bearing subjects when deciding whether a mixed round is available. A saved link must never select a different subject by itself.

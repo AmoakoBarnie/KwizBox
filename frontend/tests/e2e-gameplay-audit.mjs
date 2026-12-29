@@ -347,6 +347,65 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('stale subject links require an explicit replacement and class changes clear the selection', async () => {
+    const f = await fixture()
+    const { page, context } = f
+    try {
+      await page.setViewportSize({ width: 320, height: 660 })
+      await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({ json: {
+        ...curriculum, English: { B4: {} }, Science: { B5: { Light: [] } }, History: { B5: { Trade: [] } },
+      } }))
+      await page.goto(`${base}/choose-quiz?class_level=B4&subject=Physics&topic=Motion&sub_topic=Speed`)
+      const rows = page.locator('.section-row-btn')
+      const chips = page.locator('.inline-chip')
+      const start = page.locator('.start-btn')
+      await expect(page.getByRole('alert')).toContainText('saved subject is unavailable')
+      await expect(start).toBeDisabled()
+      await rows.nth(1).click()
+      await expect(chips).toHaveText(['Mathematics', 'English Language'])
+      await page.getByRole('button', { name: 'Mathematics', exact: true }).click()
+      await expect(page.getByRole('alert')).toHaveCount(0)
+      await expect(rows.nth(2)).toContainText('All topics')
+      await expect(start).toBeEnabled()
+      await rows.first().click()
+      await page.getByRole('button', { name: 'BS5', exact: true }).click()
+      await expect(start).toBeDisabled()
+      await rows.nth(1).click()
+      await expect(chips).toHaveText(['Science', 'History of Ghana', 'All subjects'])
+      await page.getByRole('button', { name: 'All subjects', exact: true }).click()
+      await expect(start).toBeEnabled()
+      await rows.first().click()
+      await page.getByRole('button', { name: 'BS6', exact: true }).click()
+      await expect(page.getByText(/Choose another class or play mode/)).toBeVisible()
+      await expect(rows.nth(1)).toBeDisabled()
+      await expect(start).toBeDisabled()
+      assertClean(f)
+    } finally { await context.close() }
+  })
+
+  await run('invalid saved class and a failed subject lookup recover without changing modes', async () => {
+    const f = await fixture()
+    try {
+      let attempts = 0
+      await f.context.route(/\/curriculum\/topics(?:\?.*)?$/, route => {
+        attempts++
+        return attempts === 1 ? route.fulfill({ status: 503, json: {} }) : route.fulfill({ json: curriculum })
+      })
+      await f.page.goto(`${base}/choose-quiz?class_level=B1&daily=true&subject=English`)
+      await expect(f.page.getByRole('alert')).toContainText('saved class is unavailable')
+      await f.page.locator('.section-row-btn').first().click()
+      await f.page.getByRole('button', { name: 'BS4', exact: true }).click()
+      await expect(f.page.locator('.start-btn')).toBeDisabled()
+      await f.page.getByRole('button', { name: 'Retry loading topics' }).click()
+      await f.page.locator('.section-row-btn').nth(1).click()
+      await f.page.getByRole('button', { name: 'Mathematics', exact: true }).click()
+      await expect(f.page.locator('.start-btn')).toBeEnabled()
+      await expect(f.page.getByRole('heading', { name: 'Daily Challenge', exact: true })).toBeVisible()
+      assert.equal(attempts, 2)
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
   await run('Daily saved filters use the classic pool and unknown scope cannot widen', async () => {
     const f = await fixture()
     try {

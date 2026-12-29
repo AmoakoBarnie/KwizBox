@@ -505,3 +505,7 @@ Audited all 3,962 reviewed assignments in e714eb3 with the latest layout. Propos
 ## 2026-12-29 | Phase 1.3 | Duel chat controls
 
 All players now use nine server-validated quick replies. Families can turn chat off in this browser. Both seats can mute, block across duels or report and block. Staff with user management permission see aggregate reports without transcripts. Migration 0008 stores account pairs and an optional report time. On `74dc41d` plus this patch, `cargo test --locked --test admin_parity --test admin_smoke --test duel_chat --test schema --test auth` passed 43 tests. `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked` passed. `python3 -m unittest discover -s scripts/tests` passed 111 tests.
+
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+The quiz menu explains unavailable saved classes and subjects, keeps valid links and requires an explicit replacement. All subjects appears only for two or more regular subject pools. Dedicated activities stay selectable. On `acc1fd3` plus this patch, `npm run build` passed. `node --test tests/*.test.js` passed 157 tests. `node tests/run-gameplay-browser.mjs` passed 14 gameplay and 24 UI checks with local fixtures, including 320px stale-link recovery, class changes, empty menus and retry. `cargo test --locked --test curriculum_parity_live` passed four tests against the disposable database.

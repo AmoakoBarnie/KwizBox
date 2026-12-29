@@ -86,7 +86,9 @@ export default function ChooseQuiz() {
   const still = useStillMascots()
   const nav = useNavigate()
   const [params] = useSearchParams()
-  const [cls, setCls] = useState(params.get('class_level') || user?.class_level || '')
+  const initialClass = params.get('class_level') || user?.class_level || ''
+  const [cls, setCls] = useState(CLASSES.includes(initialClass) ? initialClass : '')
+  const [unavailableSubject, setUnavailableSubject] = useState(false)
   const [subject, setSubject] = useState(params.get('subject') || '')
   const [topic, setTopic] = useState(params.get('topic') || '')
   const [subTopic, setSubTopic] = useState(params.get('sub_topic') || '')
@@ -140,10 +142,12 @@ export default function ChooseQuiz() {
     let cancelled = false
     setCurriculumError('')
     if (!cls || !online) return
+    setCurriculum(null)
     api.curriculum.topics(daily, offline)
       .then(data => {
         if (cancelled) return
         if (!subjectsForClass(data, cls).includes(subject)) {
+          if (subject) setUnavailableSubject(true)
           setSubject('')
           setTopic('')
           setSubTopic('')
@@ -183,6 +187,7 @@ export default function ChooseQuiz() {
   }
 
   function resetFilters() {
+    setUnavailableSubject(false)
     setTopic('')
     setSubTopic('')
     setActivity('')
@@ -501,7 +506,9 @@ export default function ChooseQuiz() {
           )}
         </div>
 
-        {loaded && !available.length && <p role="status">No reviewed subjects are available for this class in this mode.</p>}
+        {!cls && initialClass && <p role="alert">This saved class is unavailable. Choose a class to see subjects.</p>}
+        {loaded && !available.length && <p role="status">No reviewed subjects are available for this class in this mode. Choose another class or play mode.</p>}
+        {loaded && available.length > 0 && unavailableSubject && <p role="alert">This saved subject is unavailable for this class and mode. Choose another subject to continue.</p>}
         {online && loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
         {curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
 
@@ -574,8 +581,9 @@ export default function ChooseQuiz() {
           {!online
             ? 'Reconnect to start or choose Offline Practice from Play modes.'
             : !ready
-              ? (empty ? 'No questions yet for this class and subject. Choose another subject.'
-                : cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
+              ? (empty ? 'Choose an activity above or another subject.'
+                : loadingTopics ? 'Waiting for curriculum topics'
+                  : invalidFilter ? 'Choose an available topic to begin.' : 'Pick a class and subject to begin')
               : listening ? `${classLabel(cls)} · English Language · Listening${assisted ? " with transcripts" : ""}`
               : special && canRead ? `${classLabel(cls)} · English Language · Reading comprehension`
               : special ? `${classLabel(cls)} · Mathematics · Calculations`

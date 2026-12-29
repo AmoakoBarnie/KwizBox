@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+Continue with low-data pack availability and offline image recovery. Preserve the active curriculum filtering introduced in #118. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
 ## 2026-12-29 | Phase 1.3 | Duel chat controls
 
 Ship the web and Rust changes together after private backup verification. Assign staff to review reports before release. The reversible browser switch does not verify an adult or follow a family across devices. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.

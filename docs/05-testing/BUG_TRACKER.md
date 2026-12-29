@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+An old subject link silently cleared the selection. A single ordinary subject plus an activity-only subject could incorrectly enable All subjects. A failed refresh could leave old choices on screen.
+
 ## 2026-12-29 | Phase 1.3 | Duel chat controls
 
 The old chat allowed typing at any age and offered only local mute. Control confirmation now checks the original seat and join time so a replacement player cannot inherit an earlier report or block.

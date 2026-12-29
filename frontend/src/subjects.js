@@ -35,8 +35,9 @@ export function subjectLabel(subject, level) {
 export function subjectsForClass(catalogue, level) {
   if (!level) return []
   const choices = SUBJECTS.filter(name => Object.hasOwn(catalogue?.[name] || {}, level))
-  if (choices.every(name => !Object.keys(catalogue[name][level]).length)) return choices
-  return choices.length > 1 ? [...choices, 'Mixed'] : choices
+  // Empty maps identify dedicated activities, which never enter a mixed round.
+  const standard = choices.filter(name => Object.keys(catalogue[name][level]).length > 0)
+  return standard.length > 1 ? [...choices, 'Mixed'] : choices
 }
 
 export function editorPaths(manifest, level) {

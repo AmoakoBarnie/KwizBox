@@ -10,6 +10,8 @@ During a quiz, the segmented bar and counter show which question you are on. Red
 
 ## Free Play
 
+Choose your class to see the subjects available in this mode. **All subjects** appears when at least two subjects have standard questions. A subject with only an activity, such as reading, stays available separately. If a saved link no longer works, choose a new class, subject or topic. No different round starts automatically.
+
 Pick a subject and optionally narrow it to a topic. Choose a broad selection for a full round. After each answer, read the explanation when available. If you miss a question, answer two more to unlock an optional retry. A late miss may only appear in the results review.
 
 A retry gives you another chance to recall the answer without changing your mark, streak or XP. Later rounds can draw on your completed answers to revisit difficult material. See [how questions are chosen](04-development/ADAPTIVE_PRACTICE.md).
