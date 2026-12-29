@@ -343,10 +343,36 @@
     "class_level": "S1",
     "subject": "Biology",
     "topic": "Diversity of Living Things and their Environment",
+    "sub_topic": "Diseases and Infections",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=58"
+    ],
+    "ids": [
+      -1134946,
+      -1134947,
+      -1134948,
+      -1134949,
+      -1134950,
+      -1134951,
+      -1134952,
+      -1134953,
+      -1134954,
+      -1134955,
+      -1134956,
+      -1134957
+    ]
+  },
+  {
+    "class_level": "S1",
+    "subject": "Biology",
+    "topic": "Diversity of Living Things and their Environment",
     "sub_topic": "Ecology",
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=50",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=52"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=52",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=54",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=55",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=56"
     ],
     "ids": [
       36944190,
@@ -354,7 +380,38 @@
       36944624,
       36944626,
       36944876,
-      36944881
+      36944881,
+      -1134940,
+      -1134941,
+      -1134942,
+      -1134943,
+      -1134944,
+      -1134945
+    ]
+  },
+  {
+    "class_level": "S1",
+    "subject": "Biology",
+    "topic": "Diversity of Living Things and their Environment",
+    "sub_topic": "Living Organisms",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=43",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=44",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=45"
+    ],
+    "ids": [
+      -1134928,
+      -1134929,
+      -1134930,
+      -1134931,
+      -1134932,
+      -1134933,
+      -1134934,
+      -1134935,
+      -1134936,
+      -1134937,
+      -1134938,
+      -1134939
     ]
   },
   {
@@ -368,7 +425,17 @@
     ],
     "ids": [
       -1100134,
-      -1100133
+      -1100133,
+      -1134909,
+      -1134910,
+      -1134911,
+      -1134912,
+      -1134913,
+      -1134914,
+      -1134915,
+      -1134916,
+      -1134917,
+      -1134918
     ]
   },
   {
@@ -379,13 +446,22 @@
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=29",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=31",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=32"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=32",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=30"
     ],
     "ids": [
       -1100259,
       -1100132,
       -1100131,
-      36944872
+      36944872,
+      -1134901,
+      -1134902,
+      -1134903,
+      -1134904,
+      -1134905,
+      -1134906,
+      -1134907,
+      -1134908
     ]
   },
   {
@@ -400,7 +476,16 @@
     "ids": [
       36944879,
       36944884,
-      36945841
+      36945841,
+      -1134919,
+      -1134920,
+      -1134921,
+      -1134922,
+      -1134923,
+      -1134924,
+      -1134925,
+      -1134926,
+      -1134927
     ]
   },
   {
@@ -413,7 +498,17 @@
     ],
     "ids": [
       36944882,
-      36945225
+      36945225,
+      -1134958,
+      -1134959,
+      -1134960,
+      -1134961,
+      -1134962,
+      -1134963,
+      -1134964,
+      -1134965,
+      -1134966,
+      -1134967
     ]
   },
   {
@@ -422,12 +517,22 @@
     "topic": "Systems of Life",
     "sub_topic": "Plant Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=62"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=62",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=63"
     ],
     "ids": [
       36944878,
       36944883,
-      36945231
+      36945231,
+      -1134968,
+      -1134969,
+      -1134970,
+      -1134971,
+      -1134972,
+      -1134973,
+      -1134974,
+      -1134975,
+      -1134976
     ]
   },
   {

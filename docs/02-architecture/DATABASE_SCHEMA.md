@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.md) and [SHS 2](../05-testing/SHS2_214.md) additions this yields 4,176 unique rows, 18 subjects, nine classes and 76 pools. The smallest source pool has 18 rows. The smallest mapped pool has 17 before live and date filters. Keep these three inventories separate.
+With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.md), [SHS 2](../05-testing/SHS2_214.md), [coverage](../05-testing/COVERAGE_605.md) and [SHS 1 Biology](../05-testing/SHS1_BIOLOGY_76.md) additions this yields 4,857 unique IDs, 28 subjects, nine classes and 123 pools. The smallest source and mapped pools each have 12 questions before live and date filters. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -29,7 +29,7 @@ With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.
 | Reviewed catalogue | The JSON embedded at build time. Adding an authored batch to Git alone leaves the mounted database unchanged. |
 | Playable questions | In reviewed mode, [learner_questions](../../backend-rust/src/learner_questions.sql) requires a matching active ID and the original or reviewed subject, class and question text. The reviewed row supplies the answer and explanation. |
 
-[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) require a supported curriculum path and a match on ID, original class and subject. The path supplies the current teaching labels. Of 4,176 reviewed records, 4,169 remain before live and format filters. All 76 class–subject pairs have at least 12 classic questions in the complete fixture. Seven excluded IDs stay in the source bank. Classic selection uses the same mapping with its format filter. Old challenge versions still resolve the original payload. See [ADR 020](../07-project-history/decisions/ADR-020-nacca-alignment.md). Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
+[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) require a supported curriculum path and a match on ID, original class and subject. The path supplies the current teaching labels. Of 4,857 reviewed records, 4,850 remain before live and format filters. The map covers 1,066 class-specific subtopics and includes 4,040 classic questions. All 123 class–subject pairs have at least 12 classic questions in the complete fixture. Seven excluded IDs stay in the source bank. Classic selection uses the same mapping with its format filter. Old challenge versions still resolve the original payload. See [ADR 020](../07-project-history/decisions/ADR-020-nacca-alignment.md). Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
 
 ### Interactive answer keys
 
