@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+The [nine-class comparison](docs/05-testing/PHASE_2_AUDIT.md) confirms 88 unchanged items, 18 edited items and two holds. #67 already contains the accepted work from #66.
+
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 The 210 items in #110 passed blind AI review. The fixture has 64 of 123 classic pools ready for two full rounds. [Phase 2 evidence](docs/05-testing/PHASE_2_AUDIT.md) separates those results from teacher approval and active production inventory.

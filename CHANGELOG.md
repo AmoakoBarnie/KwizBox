@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+Recorded all 108 draft decisions and added a check against importing superseded IDs from #66. The 106 existing questions and their dates stay intact.
+
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 Added an automated check for two non-overlapping classic rounds in Free Play and Offline Practice. See the [Phase 2 audit](docs/05-testing/PHASE_2_AUDIT.md).

@@ -537,3 +537,7 @@ Prepared a local fix for the request to keep page scrolling outside the Mathemat
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 Reviewed the already merged #110 against the current curriculum. Added an API regression for two distinct rounds with exclusions and recorded the baseline. No catalogue or live data changed.
+
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+Reconciled #66 against #67 by source ordinal, reviewed differing answers and kept the existing curriculum labels and learner IDs. The old draft remains separate from the reconciliation.

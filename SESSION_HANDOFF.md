@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+Skip the #66 installer. Keep all existing IDs. Improve SHS 1 Mathematics variety and expand the 59 smaller classic pools with distinct examples and checked explanations.
+
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 Reconcile the 108 proposals in #66 against current IDs, answers and explanations. Keep prior results intact. Teacher sign-off and private recovery verification remain open.
