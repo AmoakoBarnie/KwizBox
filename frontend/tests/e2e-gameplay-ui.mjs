@@ -43,7 +43,10 @@ const makeUser = (overrides = {}) => ({
 })
 
 async function fixture(options = {}) {
-  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, reducedMotion: 'reduce' })
+  const context = await browser.newContext({
+    viewport: { width: 412, height: 915 }, reducedMotion: 'reduce',
+    hasTouch: !!options.touch, isMobile: !!options.touch,
+  })
   const server = { user: options.user || null, logoutCalls: 0, logoutFailures: 0,
     registerCalls: 0, registerFailures: 0, meCalls: 0, deleteCalls: 0 }
   await context.addInitScript(({ webgl, summary }) => {
@@ -119,6 +122,70 @@ async function run(name, fn) {
 }
 
 try {
+  await run('calculation strokes stay on the paper while swipes starting above and below scroll the page', async () => {
+    const f = await fixture({ user: makeUser(), touch: true })
+    const { page, context } = f
+    try {
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.route('**/quiz/pack', route => route.fulfill({
+        headers: { 'X-Quiz-Attempt-Id': 'working-space' },
+        json: [{
+          id: 31, question_type: 'calculation', subject: 'Mathematics', class_level: 'B4',
+          question: 'What is 24 × 3?', options: [],
+          calculation: { unit: '', format: 'number', hints: ['Split the tens.', 'Multiply each part.'] },
+        }],
+      }))
+      await page.goto(base + '/quiz?subject=Mathematics&class_level=B4&calculations=true')
+      await page.locator('.calc-work-toggle').tap()
+      const paper = page.locator('.calc-paper')
+      const strokes = paper.locator('polyline')
+      const scroll = () => page.evaluate(() => scrollY)
+      const client = await context.newCDPSession(page)
+      const touch = (type, ...touchPoints) => client.send('Input.dispatchTouchEvent', { type, touchPoints })
+      const swipe = async (from, to) => {
+        await touch('touchStart', { x: 140, y: from })
+        for (let i = 1; i <= 10; i++) {
+          await touch('touchMove', { x: 140, y: from + (to - from) * i / 10 })
+        }
+        await touch('touchEnd')
+      }
+      await paper.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top - 170))
+      await expect.poll(scroll).toBeGreaterThan(0)
+      const before = await scroll()
+      const { y, height } = await paper.boundingBox()
+      const middle = y + height / 2
+      await swipe(middle, y - 35)
+      await expect(strokes).toHaveCount(1)
+      assert.equal(await scroll(), before)
+
+      // A second contact must not reset the active pointer when it lifts.
+      const first = { x: 110, y: middle, id: 1 }
+      const other = { x: 195, y: middle, id: 2 }
+      await touch('touchStart', first)
+      await touch('touchStart', first, other)
+      await touch('touchEnd', other)
+      const initial = await strokes.last().getAttribute('points')
+      await touch('touchMove', { ...first, y: middle + 38 })
+      await expect(strokes.last()).not.toHaveAttribute('points', initial)
+      await touch('touchCancel')
+      await swipe(middle, y + height + 35)
+      await expect(strokes).toHaveCount(3)
+      assert.equal(await scroll(), before)
+
+      const work = await page.locator('.calc-work').boundingBox()
+      await swipe(work.y + work.height + 12, middle)
+      await expect.poll(scroll).toBeGreaterThan(before)
+      // Reset the scroll position for a separate swipe above the drawing area.
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      await expect.poll(scroll).toBe(0)
+      const top = (await page.locator('.calc-work').boundingBox()).y
+      await swipe(top - 15, top - 115)
+      await expect.poll(scroll).toBeGreaterThan(0)
+      await expect(strokes).toHaveCount(3)
+      assert.deepEqual(f.errors, [])
+    } finally { await context.close() }
+  })
+
   await run('mobile landing controls and glows fit the screen in both themes', async () => {
     const f = await fixture({ user: makeUser() })
     try {

@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Calculation workspace gestures
+
+Writing or erasing on the Mathematics pad keeps the page in place even if the stroke crosses the edge. Learners can scroll by swiping above or below the workspace. Lifting a second finger no longer interrupts the stroke.
+
 ## 2026-12-29 | Learner interface preview
 
 Added a five-stop topic trail and a free shop preview across all six themes. Updated missions, the sign-up header, subject selection, offline pack progress, duels, the leaderboard and results. Checked practice answers can include a local illustration. Fixed the saved-class warning on reload and clarified Daily feedback.

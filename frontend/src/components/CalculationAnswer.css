@@ -80,8 +80,12 @@ html[data-mode=light] :is(.calc-answer, .calc-solution) {
   background: white;
   border-radius: 8px;
   touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   cursor: crosshair;
 }
+.calc-paper polyline { pointer-events: none; }
 .calc-work textarea {
   width: 100%;
   min-width: 0;
