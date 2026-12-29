@@ -111,6 +111,42 @@ pub struct PackRequest {
     pub transcript_assist: bool,
 }
 
+#[derive(Default, Serialize)]
+pub(super) struct ActivitySizes {
+    pub reading: usize,
+    pub listening: usize,
+    pub assisted: usize,
+    pub calculations: usize,
+}
+
+// Count active rows only. A partial story and two questions on one clip
+// must never inflate the length of a round.
+pub(super) fn activity_sizes(class: &str, rows: Vec<(i64, String, String)>) -> ActivitySizes {
+    let mut stories = Vec::new();
+    let mut clips = Vec::new();
+    let mut assisted = Vec::new();
+    let mut sums = Vec::new();
+    let primary = matches!(class, "B4" | "B5" | "B6");
+    for (id, subject, kind) in rows {
+        match (subject.as_str(), kind.as_str()) {
+            ("English", "reading") => stories.push(id),
+            ("English", "listening") if primary => {
+                clips.push(id);
+                assisted.push(id);
+            }
+            ("English", "dictation") if primary => clips.push(id),
+            ("Mathematics", "calculation") if primary => sums.push(id),
+            _ => {}
+        }
+    }
+    ActivitySizes {
+        reading: reading::available(class, &stories),
+        listening: listening::available(&clips),
+        assisted: listening::available(&assisted),
+        calculations: calculation::available(&sums),
+    }
+}
+
 fn default_count() -> i64 {
     12
 }
@@ -684,6 +720,9 @@ fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64>
 // Pack pool / selection
 // ---------------------------------------------------------------------------
 
+// Low-data discovery and downloads must use the same effective image field.
+pub(super) const TEXT_ONLY: &str = " AND COALESCE(image_url, '') = ''";
+
 async fn pool_ids(
     state: &AppState,
     body: &PackRequest,
@@ -696,7 +735,7 @@ async fn pool_ids(
     qb.push(" AND is_active = 1");
     // Filter the reviewed image field before selecting a low-data pack.
     if !online && body.text_only {
-        qb.push(" AND COALESCE(image_url, '') = ''");
+        qb.push(TEXT_ONLY);
     }
     if body.reading_passages {
         qb.push(" AND question_type = 'reading'");
@@ -1944,6 +1983,23 @@ mod tests {
         assert!(select(start, "S1", "Mixed", &pool).is_empty());
         assert!(select(start, "S1", "Physics", &pool).is_empty());
         assert_eq!(select((2026, 12, 18), "S1", "Mixed", &pool).len(), 28);
+    }
+
+    #[test]
+    fn computing_opens_at_utc_midnight_without_changing_prior_draws() {
+        let start = reviewed_daily_start_dates();
+        let launches = reviewed_daily_named_launches();
+        let pool = [-1133701];
+        for subject in ["Computing", "Mixed"] {
+            assert!(
+                daily_eligible_pool(&pool, start, (2026, 12, 28), "S1", subject, launches)
+                    .is_empty()
+            );
+            assert_eq!(
+                daily_eligible_pool(&pool, start, (2026, 12, 29), "S1", subject, launches),
+                pool
+            );
+        }
     }
 
     #[test]

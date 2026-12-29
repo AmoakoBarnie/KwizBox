@@ -1,6 +1,9 @@
+import TopicTrail from '../components/TopicTrail.jsx'
+import { accountTheme } from '../rewards.js'
+import { Icon } from '../components/Icon.jsx'
 import CampusHeader from '../components/CampusHeader.jsx'
 import { subjectLabel } from '../subjects.js'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
@@ -81,38 +84,80 @@ function Plan({ data, practise, guide, show }) {
 }
 
 function Journey({ data, practise, guide, subject, selectSubject }) {
+  const { user } = useAuth()
+  const focus = useRef(null)
+  const [picked, setPicked] = useState(null)
   const subjects = [...new Set(data.topics.map(row => row.subject))]
   const current = subjects.includes(subject) ? subject : (revisionTopics(data.topics, data.mistakes)[0]?.subject || dailyPlan(data)[0].subject)
   const path = learningPath(data.topics, current)
   const done = path.filter(row => row.mastered).length
-  return <section className="learn-panel">
-    <h2>My Learning Journey</h2>
-    <select aria-label="Journey subject" value={current} onChange={e => selectSubject(e.target.value)}>
-      {subjects.map(name => <option key={name} value={name}>{subjectLabel(name, data.class_level)}</option>)}
-    </select>
-    <p className="learn-note">{done} of {path.length} topics mastered · {done === path.length
-      ? 'Well done! Revisit any topic.' : 'Aim for 80% mastery. It depends on accuracy and how many questions you answer.'}</p>
+  const selected = path.findIndex(row => topicKey(row) === picked)
+  const index = selected >= 0 ? selected : Math.min(done, path.length - 1)
+  const topic = path[index]
+  const choose = i => setPicked(topicKey(path[i]))
+  const mastery = row => row.questions_answered < 5
+    ? (row.questions_answered ? row.questions_answered + ' of 5 answers' : 'New topic')
+    : Math.floor((row.mastery_score + Number.EPSILON) * 100) + '% mastery'
+
+  return <section className="learning-journey" aria-label="My Learning Journey">
+    <div className="journey-picker">
+      <select aria-label="Journey subject" value={current} onChange={e => selectSubject(e.target.value)}>
+        {subjects.map(name => <option key={name} value={name}>{subjectLabel(name, data.class_level)}</option>)}
+      </select>
+      <span>{done} of {path.length} mastered</span>
+    </div>
+    <div className="journey-focus" ref={focus} tabIndex={-1}>
+      <TopicTrail theme={accountTheme(user)} total={path.length} completed={done} selected={index}
+        topics={path} onPick={choose} />
+      <div className="journey-copy">
+        <div aria-live="polite" aria-atomic="true">
+          <div className="journey-mastery">
+            <strong>{topic.mastered ? 'Mastered' : topic.status === 'Current' ? 'Current topic' : topic.status}</strong>
+            <span>{mastery(topic)}</span>
+          </div>
+          <h2>{topic.topic}</h2>
+        </div>
+        {topic.questions_answered >= 5 ? <>
+          <div className="journey-meter">
+            <progress aria-label={topic.topic + ' mastery'} value={topic.mastery_score} max="1" />
+          </div>
+          <div className="journey-count">
+            <span>{topic.correct} of {topic.questions_answered} correct</span>
+            <span>Goal 80%</span>
+          </div>
+        </> : <p className="learn-note">Mastery starts at 5 answers. Aim for 80%.</p>}
+        <div className="journey-actions">
+          <button className="learn-cta" onClick={() => practise(topic)}>
+            {topic.mastered ? 'Review' : 'Practise'} <span aria-hidden="true">→</span>
+          </button>
+          {data.reviewed && !listeningTopic(topic) &&
+            <button className="journey-tutor" onClick={() => guide(topic)}><Icon name="books" /> AI Tutor</button>}
+        </div>
+      </div>
+    </div>
+    <div className="journey-key">
+      <h3>All topics</h3><small>{done === path.length ? 'All mastered!' : 'Choose any topic'}</small>
+    </div>
     <ol className="learn-path">
       {path.map((row, i) =>
         <li key={row.topic} data-stage={row.status} aria-current={row.status === 'Current' ? 'step' : undefined}>
-          <span className="learn-number">{row.mastered ? '✓' : i + 1}</span>
-          <div>
-            <small>{row.status}</small>
-            <h3>{row.topic}</h3>
-            {row.questions_answered > 0 && <>
-              <progress aria-label={row.topic + ' mastery'} value={row.mastery_score} max="1" />
-              <p className="learn-note">{row.correct}/{row.questions_answered} correct · {row.questions_answered < 5
-                ? 'Mastery starts at 5 answers' : Math.floor(100 * row.mastery_score) + '% mastery'}</p>
-            </>}
-            <div className="learn-buttons">
-              <button className="learn-cta" onClick={() => practise(row)}>{row.mastered ? 'Review' : 'Practise'} ›</button>
-              {data.reviewed && !listeningTopic(row) && <button className="learn-text" onClick={() => guide(row)}>AI Tutor</button>}
-            </div>
-          </div>
+          <button className="journey-select" aria-pressed={index === i} onClick={() => {
+            choose(i)
+            focus.current?.focus({ preventScroll: true })
+            focus.current?.scrollIntoView({ block: 'center' })
+          }}>
+            <span className="learn-number">{row.mastered ? '✓' : i + 1}</span>
+            <span>{row.topic}<small>{row.status} · {mastery(row)}</small></span>
+          </button>
+          <button className="learn-text" onClick={() => practise(row)}>
+            {row.mastered ? 'Review' : 'Practise'} ›
+          </button>
         </li>)}
     </ol>
+    <p className="learn-note">Mastery depends on accuracy and how many questions you answer.</p>
   </section>
 }
+
 
 function Notebook({ data, retry, show }) {
   const [filter, setFilter] = useState('')
@@ -252,7 +297,7 @@ function Dashboard({ learner, classLevel, view, show, subject }) {
     </nav>
     {view === 'progress' ? <Report {...actions} /> : !data.topics.length
       ? <p className="learn-panel">There are no active topics for this class yet. Choose another class above.</p>
-      : view === 'journey' ? <Journey {...actions} />
+      : view === 'journey' ? <Journey key={subject} {...actions} />
       : view === 'notebook' ? <Notebook {...actions} />
       : <Plan {...actions} />}
     {study && <StudyQuestion study={study} classLevel={classLevel} reviewed={data.reviewed}
@@ -271,7 +316,7 @@ export default function Learning() {
     window.scrollTo(0, 0)
   }
 
-  return <main className="screen learning">
+  return <main className="screen learning" data-view={view}>
     <button className="back" onClick={() => nav('/')}>‹ Home</button>
     <CampusHeader title="My Learning" icon="books">
       {user && <select aria-label="Learning class" value={classLevel} onChange={e => show(view, null, e.target.value)}>

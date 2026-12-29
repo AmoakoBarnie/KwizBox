@@ -3,7 +3,8 @@
 //! and the two seats in the actual challenge.
 use std::{
     collections::{HashMap, VecDeque},
-    sync::{Arc, Mutex},
+    hash::{BuildHasher, RandomState},
+    sync::{Arc, LazyLock, Mutex},
     time::Duration,
 };
 
@@ -32,7 +33,6 @@ const AFTER_GAME: i64 = 5 * 60;
 struct Message {
     id: u64,
     sender: i64,
-    name: String,
     text: String,
     sent_at: i64,
 }
@@ -40,7 +40,7 @@ struct Message {
 #[derive(Default)]
 struct Chat {
     messages: VecDeque<Message>,
-    rival: Option<i64>,
+    seat: Option<String>,
     closes: i64,
 }
 
@@ -48,38 +48,37 @@ struct Chat {
 type Rooms = Arc<Mutex<HashMap<(i64, i64), Chat>>>;
 
 #[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Post {
-    text: String,
+#[serde(untagged, deny_unknown_fields)]
+enum Post {
+    Reply { text: String },
+    Control { action: Control, seat: String },
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Control {
+    Block,
+    Report,
+}
+
+const REPLIES: [&str; 9] = [
+    "Ready?",
+    "I’m ready!",
+    "Good luck!",
+    "Nice one!",
+    "Keep going!",
+    "So close!",
+    "Good game!",
+    "Well played!",
+    "Rematch?",
+];
+
 fn clean(input: &str) -> Result<String, &'static str> {
-    let text = input.trim();
-    if text.is_empty() || text.chars().count() > 160 {
-        return Err("Write a message of 1–160 characters.");
-    }
-    if text.chars().any(|c| {
-        c.is_control()
-            || matches!(c,
-        '\u{200b}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}' | '\u{feff}')
-    }) {
-        return Err("Use one line of plain text.");
-    }
-    // Discourage common contact details. This is not a general content filter.
-    let lower = text.to_lowercase();
-    if lower.contains(['@', '＠'])
-        || lower.contains("://")
-        || lower.contains("www.")
-        || lower.chars().filter(|c| c.is_numeric()).count() >= 7
-        || lower.split_whitespace().any(|word| {
-            word.split(['.', '。'])
-                .skip(1)
-                .any(|part| part.chars().take_while(|c| c.is_alphabetic()).count() >= 2)
-        })
-    {
-        return Err("Keep phone numbers, links and contact details out of chat.");
-    }
-    Ok(text.to_owned())
+    REPLIES
+        .iter()
+        .find(|&&reply| reply == input)
+        .map(|reply| (*reply).to_owned())
+        .ok_or("Choose a quick reply.")
 }
 
 fn reject(status: StatusCode, detail: &str) -> Response {
@@ -105,22 +104,16 @@ async fn exchange(
 ) -> Result<Response, AppError> {
     let code = code.to_ascii_uppercase();
     let user = auth.user;
-    let Some((id, host, expires, status, rival, last_finish)) = sqlx::query_as::<
+    let Some((id, host, expires, status, rival, joined, created, last_finish)) = sqlx::query_as::<
         _,
-        (
-            i64,
-            i64,
-            Option<String>,
-            String,
-            Option<i64>,
-            Option<String>,
-        ),
+        (i64, i64, Option<String>, String, Option<i64>, Option<String>, Option<String>, Option<String>),
     >(
-        "SELECT c.id, c.creator_id, c.expires_at, c.status,
-           (SELECT s.player_id FROM challenge_sessions s WHERE s.challenge_code=c.code
-            AND s.player_id <> c.creator_id ORDER BY s.id LIMIT 1),
+        "SELECT c.id, c.creator_id, c.expires_at, c.status, first.player_id, first.started_at, c.created_at,
            (SELECT MAX(s.completed_at) FROM challenge_sessions s WHERE s.challenge_code=c.code)
-         FROM challenges c WHERE c.code=?1",
+         FROM challenges c LEFT JOIN challenge_sessions first ON first.id=(
+           SELECT s.id FROM challenge_sessions s WHERE s.challenge_code=c.code
+           AND s.player_id <> c.creator_id ORDER BY s.id LIMIT 1)
+         WHERE c.code=?1",
     )
     .bind(&code)
     .fetch_optional(&state.pool)
@@ -150,18 +143,93 @@ async fn exchange(
         rooms.lock().expect("chat lock").remove(&key);
         return Err(AppError::GoneDetail("This duel chat has closed.".into()));
     }
+    // Derive the other seat here. The client never supplies a player ID.
+    let opponent = if user.id == host { rival } else { Some(host) };
+    // A confirmation can outlive both the opponent and in-memory messages.
+    // This opaque comparison tag never grants access or selects the target.
+    static SEATS: LazyLock<RandomState> = LazyLock::new(RandomState::new);
+    let seat = rival.map(|r| {
+        format!(
+            "{:016x}",
+            SEATS.hash_one((&code, key, &created, r, &joined))
+        )
+    });
+    if let Some(Post::Control { action, seat: seen }) = post {
+        let Some(other) = opponent else {
+            return Ok(reject(
+                StatusCode::BAD_REQUEST,
+                "Wait for a player to join.",
+            ));
+        };
+        if seat.as_ref() != Some(&seen)
+            || rooms
+                .lock()
+                .expect("chat lock")
+                .get(&key)
+                .is_some_and(|room| room.seat.is_some() && room.seat != seat)
+        {
+            return Err(AppError::GoneDetail("This duel chat has closed.".into()));
+        }
+        let reported = matches!(action, Control::Report);
+        // Recheck the seats in the write itself in case a deletion intervened.
+        let changed = sqlx::query(
+            "INSERT INTO duel_chat_blocks(blocker_id, blocked_id, reported_at)
+             SELECT ?1, ?2, ?3 FROM challenges c
+             JOIN challenge_sessions first ON first.id=(
+                 SELECT id FROM challenge_sessions WHERE challenge_code=c.code
+                 AND player_id<>c.creator_id ORDER BY id LIMIT 1)
+             WHERE c.id=?4 AND c.code=?5 AND c.creator_id=?6 AND first.player_id=?7
+             AND first.started_at IS ?8 AND c.created_at IS ?9
+             ON CONFLICT(blocker_id, blocked_id) DO UPDATE SET
+             reported_at=COALESCE(duel_chat_blocks.reported_at, excluded.reported_at)",
+        )
+        .bind(user.id)
+        .bind(other)
+        .bind(reported.then_some(now))
+        .bind(id)
+        .bind(&code)
+        .bind(host)
+        .bind(rival)
+        .bind(&joined)
+        .bind(&created)
+        .execute(&state.pool)
+        .await?;
+        if changed.rows_affected() == 0 {
+            return Err(AppError::GoneDetail("This duel chat has closed.".into()));
+        }
+        rooms.lock().expect("chat lock").remove(&key);
+        super::duel::broadcast_to(&code, &json!({"type":"chat_changed"}), None).await;
+        return Ok((
+            [(header::CACHE_CONTROL, "private, no-store")],
+            Json(json!({"blocked": true, "reported": reported})),
+        )
+            .into_response());
+    }
+    if let Some(other) = opponent {
+        let blocked: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM duel_chat_blocks WHERE
+            (blocker_id=?1 AND blocked_id=?2) OR (blocker_id=?2 AND blocked_id=?1))",
+        )
+        .bind(user.id)
+        .bind(other)
+        .fetch_one(&state.pool)
+        .await?;
+        if blocked {
+            return Err(AppError::GoneDetail("This duel chat is closed.".into()));
+        }
+    }
     let mut changed = false;
     let messages: Vec<Value> = {
         let mut all = rooms.lock().expect("chat lock");
         // A deleted or replaced guest session must not hand its chat to
         // a later entrant. Never reassign an occupied seat.
         if let Some(room) = all.get_mut(&key) {
-            if room.rival.is_some() && room.rival != rival {
+            if room.seat.is_some() && room.seat != seat {
                 return Err(AppError::GoneDetail("This duel chat has closed.".into()));
             }
-            room.rival = rival;
+            room.seat.clone_from(&seat);
         }
-        if let Some(Post { text }) = post {
+        if let Some(Post::Reply { text }) = post {
             let text = match clean(&text) {
                 Ok(text) => text,
                 Err(reason) => return Ok(reject(StatusCode::BAD_REQUEST, reason)),
@@ -199,7 +267,7 @@ async fn exchange(
                 });
                 Chat::default()
             });
-            chat.rival = rival;
+            chat.seat.clone_from(&seat);
             let next = chat.messages.back().map_or(1, |m| m.id + 1);
             if chat.messages.len() >= HISTORY {
                 chat.messages.pop_front();
@@ -207,7 +275,6 @@ async fn exchange(
             chat.messages.push_back(Message {
                 id: next,
                 sender: user.id,
-                name: user.nickname,
                 text,
                 sent_at: now,
             });
@@ -221,7 +288,7 @@ async fn exchange(
                     .iter()
                     .map(|m| {
                         json!({
-                            "id": m.id, "name": m.name, "mine": m.sender == user.id,
+                            "id": m.id, "mine": m.sender == user.id,
                             "text": m.text, "sent_at": m.sent_at,
                         })
                     })
@@ -235,7 +302,7 @@ async fn exchange(
     Ok((
         [(header::CACHE_CONTROL, "private, no-store")],
         Json(json!({
-            "messages":messages, "seconds_left":closes-now, "waiting":rival.is_none()
+            "messages":messages, "seconds_left":closes-now, "waiting":rival.is_none(), "seat":seat
         })),
     )
         .into_response())
@@ -259,7 +326,7 @@ async fn send(
 ) -> Result<Response, AppError> {
     let Json(post) = match payload {
         Ok(post) => post,
-        Err(e) => return Ok(reject(e.status(), "Send one plain text message.")),
+        Err(e) => return Ok(reject(e.status(), "Choose a quick reply or chat control.")),
     };
     exchange(state, rooms, auth, code, Some(post)).await
 }
@@ -275,20 +342,19 @@ pub fn router() -> Router<AppState> {
 mod tests {
     use super::*;
     #[test]
-    fn plain_messages_only() {
-        assert_eq!(clean("  Ready? 👋  ").unwrap(), "Ready? 👋");
-        assert!(clean(&"🚀".repeat(160)).is_ok());
-        for s in [
+    fn preset_replies_only() {
+        for text in REPLIES {
+            assert_eq!(clean(text).unwrap(), text);
+        }
+        for text in [
             "",
-            " x\ny ",
+            "Hello",
+            "Ready? ",
+            "Ready?\nHi",
             "054-123-4567",
             "user@example.org",
-            "hello\u{202e}!",
-            "https://abc",
-            "abc.com/path",
-            &"🚀".repeat(161),
         ] {
-            assert!(clean(s).is_err());
+            assert!(clean(text).is_err());
         }
     }
 }

@@ -1,0 +1,3637 @@
+{
+  "batch": "2026-12-29-coverage-605",
+  "daily_start": 20270101,
+  "business_scope": "https://curriculumresources.edu.gh/wp-content/uploads/2024/10/Business-Studies.pdf#page=15",
+  "items": [
+    {
+      "id": -1140001,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=35",
+      "answer": "Loss of water",
+      "scope": "subject"
+    },
+    {
+      "id": -1140002,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=35",
+      "answer": "Arrivals and departures",
+      "scope": "subject"
+    },
+    {
+      "id": -1140003,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=40",
+      "answer": "I can repair bicycles",
+      "scope": "subject"
+    },
+    {
+      "id": -1140004,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=40",
+      "answer": "I revised my model after three failed trials",
+      "scope": "subject"
+    },
+    {
+      "id": -1140005,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=46",
+      "answer": "Consultation in traditional government",
+      "scope": "subject"
+    },
+    {
+      "id": -1140006,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=48",
+      "answer": "Legislature and executive",
+      "scope": "subject"
+    },
+    {
+      "id": -1140007,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=48",
+      "answer": "Judiciary",
+      "scope": "subject"
+    },
+    {
+      "id": -1140008,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=50",
+      "answer": "Barter",
+      "scope": "subject"
+    },
+    {
+      "id": -1140009,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=50",
+      "answer": "They can trade their surpluses",
+      "scope": "subject"
+    },
+    {
+      "id": -1140010,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=53",
+      "answer": "Portuguese",
+      "scope": "subject"
+    },
+    {
+      "id": -1140011,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=54",
+      "answer": "Imported beads beside local trade weights",
+      "scope": "subject"
+    },
+    {
+      "id": -1140012,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=57",
+      "answer": "Less labour for planting",
+      "scope": "subject"
+    },
+    {
+      "id": -1140013,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=73",
+      "answer": "Attend the planning meeting",
+      "scope": "subject"
+    },
+    {
+      "id": -1140014,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=75",
+      "answer": "She chose to give her time freely",
+      "scope": "subject"
+    },
+    {
+      "id": -1140015,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=77",
+      "answer": "Mediation",
+      "scope": "subject"
+    },
+    {
+      "id": -1140016,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=77",
+      "answer": "The arbitrator decides the dispute",
+      "scope": "subject"
+    },
+    {
+      "id": -1140017,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=79",
+      "answer": "Nationalism",
+      "scope": "subject"
+    },
+    {
+      "id": -1140018,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=82",
+      "answer": "The basis of political authority",
+      "scope": "subject"
+    },
+    {
+      "id": -1140019,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=83",
+      "answer": "A president replaced the British monarch as head of state",
+      "scope": "subject"
+    },
+    {
+      "id": -1140020,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=86",
+      "answer": "Freedom from discrimination",
+      "scope": "subject"
+    },
+    {
+      "id": -1140021,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=91",
+      "answer": "New residents moving in",
+      "scope": "subject"
+    },
+    {
+      "id": -1140022,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=91",
+      "answer": "29",
+      "scope": "subject"
+    },
+    {
+      "id": -1140023,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=91",
+      "answer": "39",
+      "scope": "subject"
+    },
+    {
+      "id": -1140024,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=92",
+      "answer": "An age and sex pyramid",
+      "scope": "subject"
+    },
+    {
+      "id": -1140025,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=97",
+      "answer": "The purpose of the gathering",
+      "scope": "subject"
+    },
+    {
+      "id": -1140026,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=100",
+      "answer": "Fans continue running in empty classrooms",
+      "scope": "subject"
+    },
+    {
+      "id": -1140027,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=101",
+      "answer": "A 30-year pattern of wet seasons",
+      "scope": "subject"
+    },
+    {
+      "id": -1140028,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=104",
+      "answer": "The key",
+      "scope": "subject"
+    },
+    {
+      "id": -1140029,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=104",
+      "answer": "Down",
+      "scope": "subject"
+    },
+    {
+      "id": -1140030,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=104",
+      "answer": "1 to 40,000",
+      "scope": "subject"
+    },
+    {
+      "id": -1140031,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=107",
+      "answer": "Traders from both sides return safely",
+      "scope": "subject"
+    },
+    {
+      "id": -1140032,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=109",
+      "answer": "The shelf label and receipt for the same size of item",
+      "scope": "subject"
+    },
+    {
+      "id": -1140033,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=109",
+      "answer": "The right to information",
+      "scope": "subject"
+    },
+    {
+      "id": -1140034,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=112",
+      "answer": "Productive investment",
+      "scope": "subject"
+    },
+    {
+      "id": -1140035,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=114",
+      "answer": "Results of the elections that returned civilians to office",
+      "scope": "subject"
+    },
+    {
+      "id": -1140036,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf#page=116",
+      "answer": "Respect for the electoral result",
+      "scope": "subject"
+    },
+    {
+      "id": -1140037,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=33",
+      "answer": "Omniscience",
+      "scope": "subject"
+    },
+    {
+      "id": -1140038,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=35",
+      "answer": "Several forms of worship can occur in one service",
+      "scope": "subject"
+    },
+    {
+      "id": -1140039,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=37",
+      "answer": "Confession and intercession",
+      "scope": "subject"
+    },
+    {
+      "id": -1140040,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=39",
+      "answer": "Words honouring God",
+      "scope": "subject"
+    },
+    {
+      "id": -1140041,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=41",
+      "answer": "Extended family",
+      "scope": "subject"
+    },
+    {
+      "id": -1140042,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=42",
+      "answer": "Supporting an older relative",
+      "scope": "subject"
+    },
+    {
+      "id": -1140043,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=43",
+      "answer": "Hear both accounts before agreeing on duties",
+      "scope": "subject"
+    },
+    {
+      "id": -1140044,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=46",
+      "answer": "Wait for a pause",
+      "scope": "subject"
+    },
+    {
+      "id": -1140045,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=49",
+      "answer": "Peer pressure",
+      "scope": "subject"
+    },
+    {
+      "id": -1140046,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=52",
+      "answer": "Organising a repair service to meet local demand",
+      "scope": "subject"
+    },
+    {
+      "id": -1140047,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=54",
+      "answer": "Ask households about their washing needs",
+      "scope": "subject"
+    },
+    {
+      "id": -1140048,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=55",
+      "answer": "Hiring two assistants",
+      "scope": "subject"
+    },
+    {
+      "id": -1140049,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=58",
+      "answer": "Protecting water sources",
+      "scope": "subject"
+    },
+    {
+      "id": -1140050,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=59",
+      "answer": "Outdooring",
+      "scope": "subject"
+    },
+    {
+      "id": -1140051,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=63",
+      "answer": "Marriage",
+      "scope": "subject"
+    },
+    {
+      "id": -1140052,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=66",
+      "answer": "Solidarity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140053,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=67",
+      "answer": "A duty assigned by the school",
+      "scope": "subject"
+    },
+    {
+      "id": -1140054,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=69",
+      "answer": "Decline and consult a teacher",
+      "scope": "subject"
+    },
+    {
+      "id": -1140055,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=75",
+      "answer": "Return the extra payment",
+      "scope": "subject"
+    },
+    {
+      "id": -1140056,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=76",
+      "answer": "Unit of account",
+      "scope": "subject"
+    },
+    {
+      "id": -1140057,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=77",
+      "answer": "Payment for weaving a mat",
+      "scope": "subject"
+    },
+    {
+      "id": -1140058,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=79",
+      "answer": "GH₵15",
+      "scope": "subject"
+    },
+    {
+      "id": -1140059,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=82",
+      "answer": "Bribery",
+      "scope": "subject"
+    },
+    {
+      "id": -1140060,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=82",
+      "answer": "Misuse of entrusted funds",
+      "scope": "subject"
+    },
+    {
+      "id": -1140061,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=87",
+      "answer": "Clearing woodland for a quarry",
+      "scope": "subject"
+    },
+    {
+      "id": -1140062,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=90",
+      "answer": "Shared water benefits present and future users",
+      "scope": "subject"
+    },
+    {
+      "id": -1140063,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=91",
+      "answer": "Prayers of gratitude during the rites",
+      "scope": "subject"
+    },
+    {
+      "id": -1140064,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=93",
+      "answer": "Generosity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140065,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=94",
+      "answer": "Allow respectful alternatives to a religious observance",
+      "scope": "subject"
+    },
+    {
+      "id": -1140066,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=95",
+      "answer": "Verify the claim with reliable representatives",
+      "scope": "subject"
+    },
+    {
+      "id": -1140067,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=96",
+      "answer": "Organise a joint clean-up",
+      "scope": "subject"
+    },
+    {
+      "id": -1140068,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=99",
+      "answer": "Guiding a decision on scholarships",
+      "scope": "subject"
+    },
+    {
+      "id": -1140069,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=100",
+      "answer": "Integrity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140070,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=103",
+      "answer": "Correct the false report and speak truthfully afterwards",
+      "scope": "subject"
+    },
+    {
+      "id": -1140071,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=104",
+      "answer": "The agreed duties are complete",
+      "scope": "subject"
+    },
+    {
+      "id": -1140072,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf#page=105",
+      "answer": "5:50",
+      "scope": "subject"
+    },
+    {
+      "id": -1140073,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=42",
+      "answer": "Tripping",
+      "scope": "subject"
+    },
+    {
+      "id": -1140074,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=46",
+      "answer": "Paper",
+      "scope": "subject"
+    },
+    {
+      "id": -1140075,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=48",
+      "answer": "Hardwood",
+      "scope": "subject"
+    },
+    {
+      "id": -1140076,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=52",
+      "answer": "Thermochromism",
+      "scope": "subject"
+    },
+    {
+      "id": -1140077,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=54",
+      "answer": "Millet and beans",
+      "scope": "subject"
+    },
+    {
+      "id": -1140078,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=55",
+      "answer": "Try square",
+      "scope": "subject"
+    },
+    {
+      "id": -1140079,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=57",
+      "answer": "Dressmaking shears",
+      "scope": "subject"
+    },
+    {
+      "id": -1140080,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=59",
+      "answer": "Adhesive",
+      "scope": "subject"
+    },
+    {
+      "id": -1140081,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=62",
+      "answer": "To protect the surface",
+      "scope": "subject"
+    },
+    {
+      "id": -1140082,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=64",
+      "answer": "Foundation",
+      "scope": "subject"
+    },
+    {
+      "id": -1140083,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=68",
+      "answer": "Short dashes",
+      "scope": "subject"
+    },
+    {
+      "id": -1140084,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=70",
+      "answer": "Make a portable book holder for a small desk",
+      "scope": "subject"
+    },
+    {
+      "id": -1140085,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=84",
+      "answer": "Compost",
+      "scope": "subject"
+    },
+    {
+      "id": -1140086,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=85",
+      "answer": "Elasticity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140087,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=86",
+      "answer": "Compare marks left by the same point under equal pressure",
+      "scope": "subject"
+    },
+    {
+      "id": -1140088,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=87",
+      "answer": "Photochromic",
+      "scope": "subject"
+    },
+    {
+      "id": -1140089,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=89",
+      "answer": "Flexible tape",
+      "scope": "subject"
+    },
+    {
+      "id": -1140090,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=90",
+      "answer": "15.6 cm",
+      "scope": "subject"
+    },
+    {
+      "id": -1140091,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=99",
+      "answer": "A turned hem",
+      "scope": "subject"
+    },
+    {
+      "id": -1140092,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=100",
+      "answer": "Tension",
+      "scope": "subject"
+    },
+    {
+      "id": -1140093,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=100",
+      "answer": "Compression",
+      "scope": "subject"
+    },
+    {
+      "id": -1140094,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=102",
+      "answer": "Double both width and length",
+      "scope": "subject"
+    },
+    {
+      "id": -1140095,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=104",
+      "answer": "Compare loaded handle comfort",
+      "scope": "subject"
+    },
+    {
+      "id": -1140096,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=112",
+      "answer": "Dressmaker",
+      "scope": "subject"
+    },
+    {
+      "id": -1140097,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=117",
+      "answer": "The exact location of the loose floor tile",
+      "scope": "subject"
+    },
+    {
+      "id": -1140098,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=122",
+      "answer": "150 g",
+      "scope": "subject"
+    },
+    {
+      "id": -1140099,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=123",
+      "answer": "Flexibility and tensile strength",
+      "scope": "subject"
+    },
+    {
+      "id": -1140100,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=125",
+      "answer": "Uncoated mild steel",
+      "scope": "subject"
+    },
+    {
+      "id": -1140101,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=129",
+      "answer": "Vernier callipers",
+      "scope": "subject"
+    },
+    {
+      "id": -1140102,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=133",
+      "answer": "Machine screws and nuts",
+      "scope": "subject"
+    },
+    {
+      "id": -1140103,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=138",
+      "answer": "Hinge",
+      "scope": "subject"
+    },
+    {
+      "id": -1140104,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=139",
+      "answer": "Two turns anticlockwise",
+      "scope": "subject"
+    },
+    {
+      "id": -1140105,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=142",
+      "answer": "One square and four triangles",
+      "scope": "subject"
+    },
+    {
+      "id": -1140106,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=143",
+      "answer": "Plan",
+      "scope": "subject"
+    },
+    {
+      "id": -1140107,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=145",
+      "answer": "Observe those pupils writing at existing desks",
+      "scope": "subject"
+    },
+    {
+      "id": -1140108,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf#page=148",
+      "answer": "Baking",
+      "scope": "subject"
+    },
+    {
+      "id": -1140109,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=38",
+      "answer": "Feet put forward",
+      "scope": "subject"
+    },
+    {
+      "id": -1140110,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=40",
+      "answer": "A shared closing cue",
+      "scope": "subject"
+    },
+    {
+      "id": -1140111,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=41",
+      "answer": "Step clap turn tap, step clap turn tap",
+      "scope": "subject"
+    },
+    {
+      "id": -1140112,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=42",
+      "answer": "Flexibility",
+      "scope": "subject"
+    },
+    {
+      "id": -1140113,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=42",
+      "answer": "Repeated controlled curl-ups",
+      "scope": "subject"
+    },
+    {
+      "id": -1140114,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=43",
+      "answer": "Continuous skipping",
+      "scope": "subject"
+    },
+    {
+      "id": -1140115,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=44",
+      "answer": "Balance",
+      "scope": "subject"
+    },
+    {
+      "id": -1140116,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=45",
+      "answer": "Badminton",
+      "scope": "subject"
+    },
+    {
+      "id": -1140117,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=46",
+      "answer": "100 m sprint",
+      "scope": "subject"
+    },
+    {
+      "id": -1140118,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=46",
+      "answer": "3.21 m",
+      "scope": "subject"
+    },
+    {
+      "id": -1140119,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=49",
+      "answer": "Netball",
+      "scope": "subject"
+    },
+    {
+      "id": -1140120,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=49",
+      "answer": "Move into unoccupied space",
+      "scope": "subject"
+    },
+    {
+      "id": -1140121,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=53",
+      "answer": "Affordability",
+      "scope": "subject"
+    },
+    {
+      "id": -1140122,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=53",
+      "answer": "Culture",
+      "scope": "subject"
+    },
+    {
+      "id": -1140123,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=57",
+      "answer": "To settle disputed points consistently",
+      "scope": "subject"
+    },
+    {
+      "id": -1140124,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=58",
+      "answer": "Several dancers coordinate movements",
+      "scope": "subject"
+    },
+    {
+      "id": -1140125,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=59",
+      "answer": "24",
+      "scope": "subject"
+    },
+    {
+      "id": -1140126,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=60",
+      "answer": "Strength",
+      "scope": "subject"
+    },
+    {
+      "id": -1140127,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=61",
+      "answer": "Distance in a fixed time",
+      "scope": "subject"
+    },
+    {
+      "id": -1140128,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=62",
+      "answer": "Stability",
+      "scope": "subject"
+    },
+    {
+      "id": -1140129,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=63",
+      "answer": "Deep right inside the court",
+      "scope": "subject"
+    },
+    {
+      "id": -1140130,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=64",
+      "answer": "1.5 seconds",
+      "scope": "subject"
+    },
+    {
+      "id": -1140131,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=65",
+      "answer": "Set",
+      "scope": "subject"
+    },
+    {
+      "id": -1140132,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=66",
+      "answer": "Move into a clear passing lane across the court",
+      "scope": "subject"
+    },
+    {
+      "id": -1140133,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=73",
+      "answer": "Rules, layout and scoring",
+      "scope": "subject"
+    },
+    {
+      "id": -1140134,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=74",
+      "answer": "Moving from a crouch to standing",
+      "scope": "subject"
+    },
+    {
+      "id": -1140135,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=74",
+      "answer": "Travel diagonally",
+      "scope": "subject"
+    },
+    {
+      "id": -1140136,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=75",
+      "answer": "More correct repetitions before fatigue",
+      "scope": "subject"
+    },
+    {
+      "id": -1140137,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=76",
+      "answer": "Greater flexibility",
+      "scope": "subject"
+    },
+    {
+      "id": -1140138,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=76",
+      "answer": "A lower centre of gravity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140139,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=77",
+      "answer": "To coordinate handover timing",
+      "scope": "subject"
+    },
+    {
+      "id": -1140140,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=77",
+      "answer": "12.9 s",
+      "scope": "subject"
+    },
+    {
+      "id": -1140141,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=78",
+      "answer": "In court",
+      "scope": "subject"
+    },
+    {
+      "id": -1140142,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=78",
+      "answer": "Pass to the free teammate",
+      "scope": "subject"
+    },
+    {
+      "id": -1140143,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=79",
+      "answer": "Use players near both touchlines",
+      "scope": "subject"
+    },
+    {
+      "id": -1140144,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf#page=79",
+      "answer": "28",
+      "scope": "subject"
+    },
+    {
+      "id": -1140145,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=46",
+      "answer": "Texture",
+      "scope": "subject"
+    },
+    {
+      "id": -1140146,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=46",
+      "answer": "Line",
+      "scope": "subject"
+    },
+    {
+      "id": -1140147,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=48",
+      "answer": "Emphasis",
+      "scope": "subject"
+    },
+    {
+      "id": -1140148,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=49",
+      "answer": "Clay",
+      "scope": "subject"
+    },
+    {
+      "id": -1140149,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=52",
+      "answer": "Highlight",
+      "scope": "subject"
+    },
+    {
+      "id": -1140150,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=53",
+      "answer": "The user’s problem",
+      "scope": "subject"
+    },
+    {
+      "id": -1140151,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=57",
+      "answer": "A bowl and three oranges",
+      "scope": "subject"
+    },
+    {
+      "id": -1140152,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=59",
+      "answer": "Motif",
+      "scope": "subject"
+    },
+    {
+      "id": -1140153,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=61",
+      "answer": "Two",
+      "scope": "subject"
+    },
+    {
+      "id": -1140154,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=62",
+      "answer": "Triple",
+      "scope": "subject"
+    },
+    {
+      "id": -1140155,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=66",
+      "answer": "Charcoal on paper",
+      "scope": "subject"
+    },
+    {
+      "id": -1140156,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=74",
+      "answer": "Local occupations",
+      "scope": "subject"
+    },
+    {
+      "id": -1140157,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=80",
+      "answer": "Empty areas around and between parts",
+      "scope": "subject"
+    },
+    {
+      "id": -1140158,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=81",
+      "answer": "Unity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140159,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=81",
+      "answer": "Asymmetrical balance",
+      "scope": "subject"
+    },
+    {
+      "id": -1140160,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=82",
+      "answer": "Charcoal stick",
+      "scope": "subject"
+    },
+    {
+      "id": -1140161,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=85",
+      "answer": "To compare possible solutions",
+      "scope": "subject"
+    },
+    {
+      "id": -1140162,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=86",
+      "answer": "A useful improvement is implemented",
+      "scope": "subject"
+    },
+    {
+      "id": -1140163,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=88",
+      "answer": "Overlap",
+      "scope": "subject"
+    },
+    {
+      "id": -1140164,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=89",
+      "answer": "The impression reverses the block",
+      "scope": "subject"
+    },
+    {
+      "id": -1140165,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=89",
+      "answer": "Raised areas",
+      "scope": "subject"
+    },
+    {
+      "id": -1140166,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=91",
+      "answer": "Tempo",
+      "scope": "subject"
+    },
+    {
+      "id": -1140167,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=91",
+      "answer": "Accelerando",
+      "scope": "subject"
+    },
+    {
+      "id": -1140168,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=95",
+      "answer": "Sketches of the actual litter sites",
+      "scope": "subject"
+    },
+    {
+      "id": -1140169,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=108",
+      "answer": "Form",
+      "scope": "subject"
+    },
+    {
+      "id": -1140170,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=110",
+      "answer": "Rhythm",
+      "scope": "subject"
+    },
+    {
+      "id": -1140171,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=110",
+      "answer": "Proportion",
+      "scope": "subject"
+    },
+    {
+      "id": -1140172,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=111",
+      "answer": "Cross-hatching",
+      "scope": "subject"
+    },
+    {
+      "id": -1140173,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=114",
+      "answer": "To reveal features hidden in a single view",
+      "scope": "subject"
+    },
+    {
+      "id": -1140174,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=115",
+      "answer": "Observations of their hands during use",
+      "scope": "subject"
+    },
+    {
+      "id": -1140175,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=116",
+      "answer": "24 cm wide, supports 4 kg",
+      "scope": "subject"
+    },
+    {
+      "id": -1140176,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=118",
+      "answer": "The mould cavity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140177,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=118",
+      "answer": "To reproduce the same surface detail",
+      "scope": "subject"
+    },
+    {
+      "id": -1140178,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=121",
+      "answer": "Three",
+      "scope": "subject"
+    },
+    {
+      "id": -1140179,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=126",
+      "answer": "Dated works in chronological order",
+      "scope": "subject"
+    },
+    {
+      "id": -1140180,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf#page=129",
+      "answer": "The final entrance was late by two beats",
+      "scope": "subject"
+    },
+    {
+      "id": -1140181,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=39",
+      "answer": "Afua",
+      "scope": "subject"
+    },
+    {
+      "id": -1140182,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=39",
+      "answer": "Ama follows Kofi",
+      "scope": "subject"
+    },
+    {
+      "id": -1140183,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=41",
+      "answer": "Family or lineage",
+      "scope": "subject"
+    },
+    {
+      "id": -1140184,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=45",
+      "answer": "Mepa wo kyɛw",
+      "scope": "subject"
+    },
+    {
+      "id": -1140185,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=49",
+      "answer": "ɛ and ɔ",
+      "scope": "subject"
+    },
+    {
+      "id": -1140186,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=51",
+      "answer": "Tone",
+      "scope": "subject"
+    },
+    {
+      "id": -1140187,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=52",
+      "answer": "Akonnwa",
+      "scope": "subject"
+    },
+    {
+      "id": -1140188,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=55",
+      "answer": "I go to school",
+      "scope": "subject"
+    },
+    {
+      "id": -1140189,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=56",
+      "answer": "Ama",
+      "scope": "subject"
+    },
+    {
+      "id": -1140190,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=57",
+      "answer": "Kumasi",
+      "scope": "subject"
+    },
+    {
+      "id": -1140191,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=58",
+      "answer": "tɔ",
+      "scope": "subject"
+    },
+    {
+      "id": -1140192,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=61",
+      "answer": "Traders arrange tomatoes at dawn",
+      "scope": "subject"
+    },
+    {
+      "id": -1140193,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=66",
+      "answer": "Family lineage",
+      "scope": "subject"
+    },
+    {
+      "id": -1140194,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=68",
+      "answer": "The circumstances and saying behind the name",
+      "scope": "subject"
+    },
+    {
+      "id": -1140195,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=70",
+      "answer": "Reduced contact through migration",
+      "scope": "subject"
+    },
+    {
+      "id": -1140196,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=72",
+      "answer": "Destoolment",
+      "scope": "subject"
+    },
+    {
+      "id": -1140197,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=73",
+      "answer": "Adekyee biara",
+      "scope": "subject"
+    },
+    {
+      "id": -1140198,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=75",
+      "answer": "The speaker’s pitch and sentence context",
+      "scope": "subject"
+    },
+    {
+      "id": -1140199,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=78",
+      "answer": "Good morning",
+      "scope": "subject"
+    },
+    {
+      "id": -1140200,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=79",
+      "answer": "Ɔ-",
+      "scope": "subject"
+    },
+    {
+      "id": -1140201,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=80",
+      "answer": "Mɛkɔ",
+      "scope": "subject"
+    },
+    {
+      "id": -1140202,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=80",
+      "answer": "An action in progress",
+      "scope": "subject"
+    },
+    {
+      "id": -1140203,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=81",
+      "answer": "Loss, search, recovery",
+      "scope": "subject"
+    },
+    {
+      "id": -1140204,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=82",
+      "answer": "Cooperate on difficult tasks",
+      "scope": "subject"
+    },
+    {
+      "id": -1140205,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=84",
+      "answer": "To communicate the family’s position",
+      "scope": "subject"
+    },
+    {
+      "id": -1140206,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=85",
+      "answer": "Circumstances of birth",
+      "scope": "subject"
+    },
+    {
+      "id": -1140207,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=87",
+      "answer": "Long-term separation from the family community",
+      "scope": "subject"
+    },
+    {
+      "id": -1140208,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=88",
+      "answer": "Linguist or spokesperson",
+      "scope": "subject"
+    },
+    {
+      "id": -1140209,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=89",
+      "answer": "Meda mo ase",
+      "scope": "subject"
+    },
+    {
+      "id": -1140210,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=92",
+      "answer": "Say a minimal tone pair in context",
+      "scope": "subject"
+    },
+    {
+      "id": -1140211,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=95",
+      "answer": "Come here",
+      "scope": "subject"
+    },
+    {
+      "id": -1140212,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=95",
+      "answer": "We will go tomorrow",
+      "scope": "subject"
+    },
+    {
+      "id": -1140213,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=96",
+      "answer": "Mmofra",
+      "scope": "subject"
+    },
+    {
+      "id": -1140214,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=96",
+      "answer": "Change nnipa to onipa",
+      "scope": "subject"
+    },
+    {
+      "id": -1140215,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=98",
+      "answer": "A specific request for action",
+      "scope": "subject"
+    },
+    {
+      "id": -1140216,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf#page=99",
+      "answer": "Shared knowledge of the speech pattern",
+      "scope": "subject"
+    },
+    {
+      "id": -1140217,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=42",
+      "answer": "صباح الخير",
+      "scope": "subject"
+    },
+    {
+      "id": -1140218,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=43",
+      "answer": "عفواً",
+      "scope": "subject"
+    },
+    {
+      "id": -1140219,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=44",
+      "answer": "كبير",
+      "scope": "subject"
+    },
+    {
+      "id": -1140220,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=45",
+      "answer": "Happy",
+      "scope": "subject"
+    },
+    {
+      "id": -1140221,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=46",
+      "answer": "اجلس",
+      "scope": "subject"
+    },
+    {
+      "id": -1140222,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=51",
+      "answer": "قطة",
+      "scope": "subject"
+    },
+    {
+      "id": -1140223,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=52",
+      "answer": "ب",
+      "scope": "subject"
+    },
+    {
+      "id": -1140224,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=54",
+      "answer": "بُ",
+      "scope": "subject"
+    },
+    {
+      "id": -1140225,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=56",
+      "answer": "On the tree",
+      "scope": "subject"
+    },
+    {
+      "id": -1140226,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=60",
+      "answer": "Right to left",
+      "scope": "subject"
+    },
+    {
+      "id": -1140227,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=62",
+      "answer": "كتاب",
+      "scope": "subject"
+    },
+    {
+      "id": -1140228,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=63",
+      "answer": "؟",
+      "scope": "subject"
+    },
+    {
+      "id": -1140229,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=76",
+      "answer": "اسمي سلمى",
+      "scope": "subject"
+    },
+    {
+      "id": -1140230,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=77",
+      "answer": "I wake up early every day",
+      "scope": "subject"
+    },
+    {
+      "id": -1140231,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=80",
+      "answer": "مع السلامة",
+      "scope": "subject"
+    },
+    {
+      "id": -1140232,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=84",
+      "answer": "مدرسة جديدة",
+      "scope": "subject"
+    },
+    {
+      "id": -1140233,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=86",
+      "answer": "قصيرة",
+      "scope": "subject"
+    },
+    {
+      "id": -1140234,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=89",
+      "answer": "In the bin",
+      "scope": "subject"
+    },
+    {
+      "id": -1140235,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=91",
+      "answer": "Problem and solution",
+      "scope": "subject"
+    },
+    {
+      "id": -1140236,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=93",
+      "answer": "البيت الأبيض",
+      "scope": "subject"
+    },
+    {
+      "id": -1140237,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=95",
+      "answer": "It started to rain",
+      "scope": "subject"
+    },
+    {
+      "id": -1140238,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=101",
+      "answer": "257",
+      "scope": "subject"
+    },
+    {
+      "id": -1140239,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=102",
+      "answer": "الساعة الثالثة",
+      "scope": "subject"
+    },
+    {
+      "id": -1140240,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=104",
+      "answer": "إلى",
+      "scope": "subject"
+    },
+    {
+      "id": -1140241,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=116",
+      "answer": "السيد المدير المحترم",
+      "scope": "subject"
+    },
+    {
+      "id": -1140242,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=118",
+      "answer": "هل يمكنك أن تعيد ذلك؟",
+      "scope": "subject"
+    },
+    {
+      "id": -1140243,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=124",
+      "answer": "كتبنا",
+      "scope": "subject"
+    },
+    {
+      "id": -1140244,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=125",
+      "answer": "سيدرسون",
+      "scope": "subject"
+    },
+    {
+      "id": -1140245,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=129",
+      "answer": "Waited at the station",
+      "scope": "subject"
+    },
+    {
+      "id": -1140246,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=131",
+      "answer": "Last week",
+      "scope": "subject"
+    },
+    {
+      "id": -1140247,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=131",
+      "answer": "يقرأ علي الآن",
+      "scope": "subject"
+    },
+    {
+      "id": -1140248,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=132",
+      "answer": "Choose another day to borrow books there",
+      "scope": "subject"
+    },
+    {
+      "id": -1140249,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=135",
+      "answer": "أم",
+      "scope": "subject"
+    },
+    {
+      "id": -1140250,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=136",
+      "answer": "سماء",
+      "scope": "subject"
+    },
+    {
+      "id": -1140251,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=138",
+      "answer": "أعتذر عن التأخير",
+      "scope": "subject"
+    },
+    {
+      "id": -1140252,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf#page=140",
+      "answer": "Group related ideas into ordered paragraphs",
+      "scope": "subject"
+    },
+    {
+      "id": -1140253,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=89",
+      "answer": "L’architecte",
+      "scope": "subject"
+    },
+    {
+      "id": -1140254,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=93",
+      "answer": "Puis-je parler à Awa, s’il vous plaît ?",
+      "scope": "subject"
+    },
+    {
+      "id": -1140255,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=97",
+      "answer": "Désolé, je ne suis pas libre.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140256,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=100",
+      "answer": "De l’autre côté, face à la maison",
+      "scope": "subject"
+    },
+    {
+      "id": -1140257,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=107",
+      "answer": "Un parapluie",
+      "scope": "subject"
+    },
+    {
+      "id": -1140258,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=110",
+      "answer": "Une heure vingt-cinq",
+      "scope": "subject"
+    },
+    {
+      "id": -1140259,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=114",
+      "answer": "Douze œufs",
+      "scope": "subject"
+    },
+    {
+      "id": -1140260,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=118",
+      "answer": "Combien coûtent ces oranges ?",
+      "scope": "subject"
+    },
+    {
+      "id": -1140261,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=122",
+      "answer": "Je voudrais une chambre pour deux nuits.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140262,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=125",
+      "answer": "Des chaussettes",
+      "scope": "subject"
+    },
+    {
+      "id": -1140263,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=131",
+      "answer": "Un pinceau",
+      "scope": "subject"
+    },
+    {
+      "id": -1140264,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=134",
+      "answer": "Jeudi",
+      "scope": "subject"
+    },
+    {
+      "id": -1140265,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=138",
+      "answer": "Réutiliser une gourde",
+      "scope": "subject"
+    },
+    {
+      "id": -1140266,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=141",
+      "answer": "Deux kilos de riz, s’il vous plaît.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140267,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=144",
+      "answer": "Un guide touristique",
+      "scope": "subject"
+    },
+    {
+      "id": -1140268,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=148",
+      "answer": "Nous avons pris le train.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140269,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=151",
+      "answer": "Kojo dit qu’il est malade.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140270,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=155",
+      "answer": "allions",
+      "scope": "subject"
+    },
+    {
+      "id": -1140271,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=157",
+      "answer": "Bonne chance !",
+      "scope": "subject"
+    },
+    {
+      "id": -1140272,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=160",
+      "answer": "Je suis fier parce que j’ai réussi.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140273,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=164",
+      "answer": "Attention, le sol est glissant !",
+      "scope": "subject"
+    },
+    {
+      "id": -1140274,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=167",
+      "answer": "Je préfère le train car il est moins cher.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140275,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=169",
+      "answer": "Le titre",
+      "scope": "subject"
+    },
+    {
+      "id": -1140276,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf#page=173",
+      "answer": "Enregistre le fichier.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140277,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=29",
+      "answer": "Specify a measurable water loss over equal times",
+      "scope": "subject"
+    },
+    {
+      "id": -1140278,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=31",
+      "answer": "Copper is more ductile",
+      "scope": "subject"
+    },
+    {
+      "id": -1140279,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=32",
+      "answer": "1 to 2",
+      "scope": "subject"
+    },
+    {
+      "id": -1140280,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=37",
+      "answer": "A smaller concentration difference",
+      "scope": "subject"
+    },
+    {
+      "id": -1140281,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=38",
+      "answer": "Stigma",
+      "scope": "subject"
+    },
+    {
+      "id": -1140282,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=43",
+      "answer": "Remove the shade while keeping the angle and load fixed",
+      "scope": "subject"
+    },
+    {
+      "id": -1140283,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=47",
+      "answer": "27 N east",
+      "scope": "subject"
+    },
+    {
+      "id": -1140284,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=50",
+      "answer": "LED",
+      "scope": "subject"
+    },
+    {
+      "id": -1140285,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=50",
+      "answer": "Oppose the flow of charge",
+      "scope": "subject"
+    },
+    {
+      "id": -1140286,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=55",
+      "answer": "Broken glass on a playground",
+      "scope": "subject"
+    },
+    {
+      "id": -1140287,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=61",
+      "answer": "One end attracts water and the other associates with oil",
+      "scope": "subject"
+    },
+    {
+      "id": -1140288,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=62",
+      "answer": "Duration of fermentation",
+      "scope": "subject"
+    },
+    {
+      "id": -1140289,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=66",
+      "answer": "The mixture becomes less acidic but remains acidic",
+      "scope": "subject"
+    },
+    {
+      "id": -1140290,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=66",
+      "answer": "pH 7",
+      "scope": "subject"
+    },
+    {
+      "id": -1140291,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=70",
+      "answer": "A lower concentration of urea",
+      "scope": "subject"
+    },
+    {
+      "id": -1140292,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=70",
+      "answer": "Carbon dioxide is a waste of cellular respiration",
+      "scope": "subject"
+    },
+    {
+      "id": -1140293,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=71",
+      "answer": "It increases",
+      "scope": "subject"
+    },
+    {
+      "id": -1140294,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=74",
+      "answer": "30 minutes",
+      "scope": "subject"
+    },
+    {
+      "id": -1140295,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=74",
+      "answer": "10 W",
+      "scope": "subject"
+    },
+    {
+      "id": -1140296,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=79",
+      "answer": "7 N",
+      "scope": "subject"
+    },
+    {
+      "id": -1140297,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=79",
+      "answer": "Increases by 2 N",
+      "scope": "subject"
+    },
+    {
+      "id": -1140298,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=82",
+      "answer": "Adding controlled impurities",
+      "scope": "subject"
+    },
+    {
+      "id": -1140299,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=82",
+      "answer": "It has one more valence electron than silicon",
+      "scope": "subject"
+    },
+    {
+      "id": -1140300,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=88",
+      "answer": "The pieces are larger than the openings",
+      "scope": "subject"
+    },
+    {
+      "id": -1140301,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=93",
+      "answer": "Its components can be separated physically",
+      "scope": "subject"
+    },
+    {
+      "id": -1140302,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=93",
+      "answer": "Nitrogen",
+      "scope": "subject"
+    },
+    {
+      "id": -1140303,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=95",
+      "answer": "Hydrocarbons have different boiling ranges",
+      "scope": "subject"
+    },
+    {
+      "id": -1140304,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=99",
+      "answer": "Brain and spinal cord",
+      "scope": "subject"
+    },
+    {
+      "id": -1140305,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=99",
+      "answer": "Motor neurone",
+      "scope": "subject"
+    },
+    {
+      "id": -1140306,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=101",
+      "answer": "Tendon",
+      "scope": "subject"
+    },
+    {
+      "id": -1140307,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=104",
+      "answer": "Parallel but travelling the opposite way",
+      "scope": "subject"
+    },
+    {
+      "id": -1140308,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=104",
+      "answer": "Its speed decreases while its direction stays the same",
+      "scope": "subject"
+    },
+    {
+      "id": -1140309,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=107",
+      "answer": "13 N",
+      "scope": "subject"
+    },
+    {
+      "id": -1140310,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=109",
+      "answer": "Microphone",
+      "scope": "subject"
+    },
+    {
+      "id": -1140311,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=114",
+      "answer": "Scars can be acquired after birth",
+      "scope": "subject"
+    },
+    {
+      "id": -1140312,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=115",
+      "answer": "A Y-bearing sperm",
+      "scope": "subject"
+    },
+    {
+      "id": -1140313,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=27",
+      "answer": "Referee",
+      "scope": "subject"
+    },
+    {
+      "id": -1140314,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=27",
+      "answer": "Coach",
+      "scope": "subject"
+    },
+    {
+      "id": -1140315,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=30",
+      "answer": "Participants move rhythmically for enjoyment",
+      "scope": "subject"
+    },
+    {
+      "id": -1140316,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=31",
+      "answer": "Rehearse transitions against a common pulse",
+      "scope": "subject"
+    },
+    {
+      "id": -1140317,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=34",
+      "answer": "Forward roll",
+      "scope": "subject"
+    },
+    {
+      "id": -1140318,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=35",
+      "answer": "Static balance",
+      "scope": "subject"
+    },
+    {
+      "id": -1140319,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=38",
+      "answer": "Inside of the foot",
+      "scope": "subject"
+    },
+    {
+      "id": -1140320,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=38",
+      "answer": "To cushion the ball",
+      "scope": "subject"
+    },
+    {
+      "id": -1140321,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=38",
+      "answer": "To keep the ball within reach",
+      "scope": "subject"
+    },
+    {
+      "id": -1140322,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=44",
+      "answer": "Maintaining supportive friendships",
+      "scope": "subject"
+    },
+    {
+      "id": -1140323,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=45",
+      "answer": "Transport access",
+      "scope": "subject"
+    },
+    {
+      "id": -1140324,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=46",
+      "answer": "Emotional",
+      "scope": "subject"
+    },
+    {
+      "id": -1140325,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=50",
+      "answer": "Successful passes divided by attempts",
+      "scope": "subject"
+    },
+    {
+      "id": -1140326,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=51",
+      "answer": "Ball held in both hands near the chest",
+      "scope": "subject"
+    },
+    {
+      "id": -1140327,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=51",
+      "answer": "Turning on that foot",
+      "scope": "subject"
+    },
+    {
+      "id": -1140328,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=52",
+      "answer": "Service",
+      "scope": "subject"
+    },
+    {
+      "id": -1140329,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=52",
+      "answer": "Forearm pass",
+      "scope": "subject"
+    },
+    {
+      "id": -1140330,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=53",
+      "answer": "The flat playing face",
+      "scope": "subject"
+    },
+    {
+      "id": -1140331,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=56",
+      "answer": "Communicable",
+      "scope": "subject"
+    },
+    {
+      "id": -1140332,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=58",
+      "answer": "Competing demands on time",
+      "scope": "subject"
+    },
+    {
+      "id": -1140333,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=61",
+      "answer": "Oware",
+      "scope": "subject"
+    },
+    {
+      "id": -1140334,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=61",
+      "answer": "Knowledge of the game's cultural history",
+      "scope": "subject"
+    },
+    {
+      "id": -1140335,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=65",
+      "answer": "No visible loss of contact with the ground",
+      "scope": "subject"
+    },
+    {
+      "id": -1140336,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=65",
+      "answer": "12 minutes",
+      "scope": "subject"
+    },
+    {
+      "id": -1140337,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=69",
+      "answer": "Diagonally into the opposite service court",
+      "scope": "subject"
+    },
+    {
+      "id": -1140338,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=69",
+      "answer": "Let it bounce before hitting it",
+      "scope": "subject"
+    },
+    {
+      "id": -1140339,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=70",
+      "answer": "Recover towards the appropriate base position",
+      "scope": "subject"
+    },
+    {
+      "id": -1140340,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=71",
+      "answer": "Deuce",
+      "scope": "subject"
+    },
+    {
+      "id": -1140341,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=71",
+      "answer": "In play",
+      "scope": "subject"
+    },
+    {
+      "id": -1140342,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=71",
+      "answer": "One",
+      "scope": "subject"
+    },
+    {
+      "id": -1140343,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=77",
+      "answer": "A loose cover over a drain on the pitch",
+      "scope": "subject"
+    },
+    {
+      "id": -1140344,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=78",
+      "answer": "Independent evidence for the claim",
+      "scope": "subject"
+    },
+    {
+      "id": -1140345,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=79",
+      "answer": "Damage to relationships",
+      "scope": "subject"
+    },
+    {
+      "id": -1140346,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=80",
+      "answer": "A rehabilitation programme",
+      "scope": "subject"
+    },
+    {
+      "id": -1140347,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=86",
+      "answer": "Playing a board game while seated",
+      "scope": "subject"
+    },
+    {
+      "id": -1140348,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf#page=87",
+      "answer": "Social connection",
+      "scope": "subject"
+    },
+    {
+      "id": -1140349,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=26",
+      "answer": "Amount owed to a parts supplier",
+      "scope": "subject"
+    },
+    {
+      "id": -1140350,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=29",
+      "answer": "GH₵5,400",
+      "scope": "subject"
+    },
+    {
+      "id": -1140351,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=30",
+      "answer": "Assets and liabilities each rise by GH₵700",
+      "scope": "subject"
+    },
+    {
+      "id": -1140352,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=39",
+      "answer": "Sales invoice",
+      "scope": "subject"
+    },
+    {
+      "id": -1140353,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=51",
+      "answer": "GH₵270 excess credit",
+      "scope": "subject"
+    },
+    {
+      "id": -1140354,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=59",
+      "answer": "GH₵3,150",
+      "scope": "subject"
+    },
+    {
+      "id": -1140355,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=63",
+      "answer": "GH₵1,400",
+      "scope": "subject"
+    },
+    {
+      "id": -1140356,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=84",
+      "answer": "GH₵250",
+      "scope": "subject"
+    },
+    {
+      "id": -1140357,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=85",
+      "answer": "Wages of the factory security guard",
+      "scope": "subject"
+    },
+    {
+      "id": -1140358,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=90",
+      "answer": "GH₵1,700",
+      "scope": "subject"
+    },
+    {
+      "id": -1140359,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=100",
+      "answer": "GH₵300",
+      "scope": "subject"
+    },
+    {
+      "id": -1140360,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=101",
+      "answer": "GH₵72",
+      "scope": "subject"
+    },
+    {
+      "id": -1140361,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=12",
+      "answer": "Going concern",
+      "scope": "subject"
+    },
+    {
+      "id": -1140362,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=13",
+      "answer": "Business entity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140363,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=12",
+      "answer": "GH₵240",
+      "scope": "subject"
+    },
+    {
+      "id": -1140364,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=14",
+      "answer": "Estimate the likely loss from available evidence",
+      "scope": "subject"
+    },
+    {
+      "id": -1140365,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=42",
+      "answer": "Complete omission",
+      "scope": "subject"
+    },
+    {
+      "id": -1140366,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=41",
+      "answer": "The errors compensate for each other",
+      "scope": "subject"
+    },
+    {
+      "id": -1140367,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=61",
+      "answer": "Credit the bank column",
+      "scope": "subject"
+    },
+    {
+      "id": -1140368,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=60",
+      "answer": "GH₵3,250",
+      "scope": "subject"
+    },
+    {
+      "id": -1140369,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=90",
+      "answer": "Accumulated fund",
+      "scope": "subject"
+    },
+    {
+      "id": -1140370,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=88",
+      "answer": "GH₵5,650",
+      "scope": "subject"
+    },
+    {
+      "id": -1140371,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=152",
+      "answer": "One custom-built library cabinet",
+      "scope": "subject"
+    },
+    {
+      "id": -1140372,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf#page=152",
+      "answer": "GH₵200",
+      "scope": "subject"
+    },
+    {
+      "id": -1140373,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=9",
+      "answer": "Refuse to record a fictitious sale",
+      "scope": "subject"
+    },
+    {
+      "id": -1140374,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=10",
+      "answer": "Self-interest",
+      "scope": "subject"
+    },
+    {
+      "id": -1140375,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=20",
+      "answer": "3 to 1",
+      "scope": "subject"
+    },
+    {
+      "id": -1140376,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=23",
+      "answer": "1.5 to 1",
+      "scope": "subject"
+    },
+    {
+      "id": -1140377,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=25",
+      "answer": "6 times",
+      "scope": "subject"
+    },
+    {
+      "id": -1140378,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=38",
+      "answer": "GH₵5,250",
+      "scope": "subject"
+    },
+    {
+      "id": -1140379,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=40",
+      "answer": "Debit of the partner's current account",
+      "scope": "subject"
+    },
+    {
+      "id": -1140380,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=71",
+      "answer": "GH₵50",
+      "scope": "subject"
+    },
+    {
+      "id": -1140381,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=79",
+      "answer": "GH₵10",
+      "scope": "subject"
+    },
+    {
+      "id": -1140382,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=96",
+      "answer": "GH₵150 adverse",
+      "scope": "subject"
+    },
+    {
+      "id": -1140383,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=104",
+      "answer": "GH₵15",
+      "scope": "subject"
+    },
+    {
+      "id": -1140384,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf#page=106",
+      "answer": "45",
+      "scope": "subject"
+    },
+    {
+      "id": -1140385,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=17",
+      "answer": "Sole proprietorship",
+      "scope": "subject"
+    },
+    {
+      "id": -1140386,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=23",
+      "answer": "Partnership agreement",
+      "scope": "subject"
+    },
+    {
+      "id": -1140387,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=28",
+      "answer": "A stake in the company",
+      "scope": "subject"
+    },
+    {
+      "id": -1140388,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=55",
+      "answer": "Planning",
+      "scope": "subject"
+    },
+    {
+      "id": -1140389,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=66",
+      "answer": "Organising",
+      "scope": "subject"
+    },
+    {
+      "id": -1140390,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=100",
+      "answer": "Democratic",
+      "scope": "subject"
+    },
+    {
+      "id": -1140391,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=117",
+      "answer": "Investigate the gap, correct the cause and check new results",
+      "scope": "subject"
+    },
+    {
+      "id": -1140392,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=134",
+      "answer": "Technological change",
+      "scope": "subject"
+    },
+    {
+      "id": -1140393,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=137",
+      "answer": "A change of government",
+      "scope": "subject"
+    },
+    {
+      "id": -1140394,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=156",
+      "answer": "Multinational enterprise",
+      "scope": "subject"
+    },
+    {
+      "id": -1140395,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=160",
+      "answer": "Export of goods",
+      "scope": "subject"
+    },
+    {
+      "id": -1140396,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf#page=161",
+      "answer": "Import followed by domestic sales",
+      "scope": "subject"
+    },
+    {
+      "id": -1140397,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=12",
+      "answer": "The cause of the delays",
+      "scope": "subject"
+    },
+    {
+      "id": -1140398,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=21",
+      "answer": "Delegation",
+      "scope": "subject"
+    },
+    {
+      "id": -1140399,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=21",
+      "answer": "The supervisor retains ultimate accountability",
+      "scope": "subject"
+    },
+    {
+      "id": -1140400,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=27",
+      "answer": "Feedback",
+      "scope": "subject"
+    },
+    {
+      "id": -1140401,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=36",
+      "answer": "A dated written circular kept on file",
+      "scope": "subject"
+    },
+    {
+      "id": -1140402,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=160",
+      "answer": "Interviewing shortlisted applicants",
+      "scope": "subject"
+    },
+    {
+      "id": -1140403,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=169",
+      "answer": "Supervised practice on a training till",
+      "scope": "subject"
+    },
+    {
+      "id": -1140404,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=175",
+      "answer": "Introduce the workplace, procedures and colleagues",
+      "scope": "subject"
+    },
+    {
+      "id": -1140405,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=58",
+      "answer": "I will sell you this desk for GH₵300 if you agree today",
+      "scope": "subject"
+    },
+    {
+      "id": -1140406,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=63",
+      "answer": "I agree to buy the 20 books for GH₵200",
+      "scope": "subject"
+    },
+    {
+      "id": -1140407,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=144",
+      "answer": "Tariff",
+      "scope": "subject"
+    },
+    {
+      "id": -1140408,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf#page=148",
+      "answer": "A limit on physical quantity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140409,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=18",
+      "answer": "Batch production",
+      "scope": "subject"
+    },
+    {
+      "id": -1140410,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=19",
+      "answer": "It supports a steady high-volume flow",
+      "scope": "subject"
+    },
+    {
+      "id": -1140411,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=35",
+      "answer": "Obtain required inputs on suitable terms",
+      "scope": "subject"
+    },
+    {
+      "id": -1140412,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=37",
+      "answer": "40 at GH₵21 each plus GH₵50 delivery in two days",
+      "scope": "subject"
+    },
+    {
+      "id": -1140413,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=65",
+      "answer": "Demographic",
+      "scope": "subject"
+    },
+    {
+      "id": -1140414,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=68",
+      "answer": "Place",
+      "scope": "subject"
+    },
+    {
+      "id": -1140415,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=87",
+      "answer": "Penetration pricing",
+      "scope": "subject"
+    },
+    {
+      "id": -1140416,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=72",
+      "answer": "Sales promotion",
+      "scope": "subject"
+    },
+    {
+      "id": -1140417,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=75",
+      "answer": "Primary research data",
+      "scope": "subject"
+    },
+    {
+      "id": -1140418,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=134",
+      "answer": "Managing risk through a small trial",
+      "scope": "subject"
+    },
+    {
+      "id": -1140419,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=149",
+      "answer": "Cash flow forecast",
+      "scope": "subject"
+    },
+    {
+      "id": -1140420,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf#page=138",
+      "answer": "Revise the forecast and test demand with a wider sample",
+      "scope": "subject"
+    },
+    {
+      "id": -1140421,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=44",
+      "answer": "The maker of all things",
+      "scope": "subject"
+    },
+    {
+      "id": -1140422,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=45",
+      "answer": "It can block the flow of rainwater",
+      "scope": "subject"
+    },
+    {
+      "id": -1140423,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=45",
+      "answer": "Restore plant cover",
+      "scope": "subject"
+    },
+    {
+      "id": -1140424,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=46",
+      "answer": "Private worship",
+      "scope": "subject"
+    },
+    {
+      "id": -1140425,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=46",
+      "answer": "Singing praises and offering prayer",
+      "scope": "subject"
+    },
+    {
+      "id": -1140426,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=47",
+      "answer": "Eid al-Fitr",
+      "scope": "subject"
+    },
+    {
+      "id": -1140427,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=47",
+      "answer": "A shared observance of a sacred event",
+      "scope": "subject"
+    },
+    {
+      "id": -1140428,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=49",
+      "answer": "Arriving as agreed to set out the seats",
+      "scope": "subject"
+    },
+    {
+      "id": -1140429,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=50",
+      "answer": "Returning extra change to a seller",
+      "scope": "subject"
+    },
+    {
+      "id": -1140430,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=50",
+      "answer": "Verbal praise",
+      "scope": "subject"
+    },
+    {
+      "id": -1140431,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=52",
+      "answer": "It makes the workload fair",
+      "scope": "subject"
+    },
+    {
+      "id": -1140432,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=52",
+      "answer": "Tell the family early and agree on another time to help",
+      "scope": "subject"
+    },
+    {
+      "id": -1140433,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=54",
+      "answer": "Let each contribute a skill",
+      "scope": "subject"
+    },
+    {
+      "id": -1140434,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=55",
+      "answer": "Practise telling stories and seek feedback",
+      "scope": "subject"
+    },
+    {
+      "id": -1140435,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=56",
+      "answer": "Smoke can drift into other homes",
+      "scope": "subject"
+    },
+    {
+      "id": -1140436,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=57",
+      "answer": "Use an old bucket as a flower pot",
+      "scope": "subject"
+    },
+    {
+      "id": -1140437,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=58",
+      "answer": "Accept a sincere apology and seek peace",
+      "scope": "subject"
+    },
+    {
+      "id": -1140438,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=58",
+      "answer": "Respect",
+      "scope": "subject"
+    },
+    {
+      "id": -1140439,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=59",
+      "answer": "Show a newcomer how to find the classroom",
+      "scope": "subject"
+    },
+    {
+      "id": -1140440,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=60",
+      "answer": "Disciples",
+      "scope": "subject"
+    },
+    {
+      "id": -1140441,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=61",
+      "answer": "Members can raise needs others may overlook",
+      "scope": "subject"
+    },
+    {
+      "id": -1140442,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=62",
+      "answer": "Read a short passage together each evening",
+      "scope": "subject"
+    },
+    {
+      "id": -1140443,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=63",
+      "answer": "Take responsibility for the effects of one's actions",
+      "scope": "subject"
+    },
+    {
+      "id": -1140444,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=64",
+      "answer": "Agree on turns so each older child can study undisturbed",
+      "scope": "subject"
+    },
+    {
+      "id": -1140445,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=66",
+      "answer": "God as maker of creation",
+      "scope": "subject"
+    },
+    {
+      "id": -1140446,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=67",
+      "answer": "Flowers provide food and bees transfer pollen",
+      "scope": "subject"
+    },
+    {
+      "id": -1140447,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=68",
+      "answer": "Value living things even when their roles differ",
+      "scope": "subject"
+    },
+    {
+      "id": -1140448,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=69",
+      "answer": "Gratitude",
+      "scope": "subject"
+    },
+    {
+      "id": -1140449,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=69",
+      "answer": "Seeking guidance",
+      "scope": "subject"
+    },
+    {
+      "id": -1140450,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=70",
+      "answer": "Festival, community and purpose",
+      "scope": "subject"
+    },
+    {
+      "id": -1140451,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=71",
+      "answer": "Elders retell the events being remembered",
+      "scope": "subject"
+    },
+    {
+      "id": -1140452,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=71",
+      "answer": "They can explain the meaning of a ceremony in their own words",
+      "scope": "subject"
+    },
+    {
+      "id": -1140453,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=73",
+      "answer": "A log of weekly visits to organise books",
+      "scope": "subject"
+    },
+    {
+      "id": -1140454,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=74",
+      "answer": "Agree on a timetable and follow it",
+      "scope": "subject"
+    },
+    {
+      "id": -1140455,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=75",
+      "answer": "Report the cost and return the balance",
+      "scope": "subject"
+    },
+    {
+      "id": -1140456,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf#page=75",
+      "answer": "Offer help privately and avoid spreading the story",
+      "scope": "subject"
+    },
+    {
+      "id": -1140457,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=29",
+      "answer": "A steady beat",
+      "scope": "subject"
+    },
+    {
+      "id": -1140458,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=30",
+      "answer": "Ananse eats alone",
+      "scope": "subject"
+    },
+    {
+      "id": -1140459,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=33",
+      "answer": "Wobɛba?",
+      "scope": "subject"
+    },
+    {
+      "id": -1140460,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=37",
+      "answer": "Water",
+      "scope": "subject"
+    },
+    {
+      "id": -1140461,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=40",
+      "answer": "A full stop",
+      "scope": "subject"
+    },
+    {
+      "id": -1140462,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=42",
+      "answer": "Ama, Esi ne Yaw",
+      "scope": "subject"
+    },
+    {
+      "id": -1140463,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=43",
+      "answer": "Ɛnnora",
+      "scope": "subject"
+    },
+    {
+      "id": -1140464,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=48",
+      "answer": "Me adamfo pa",
+      "scope": "subject"
+    },
+    {
+      "id": -1140465,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=50",
+      "answer": "kɔɔ",
+      "scope": "subject"
+    },
+    {
+      "id": -1140466,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=52",
+      "answer": "ase",
+      "scope": "subject"
+    },
+    {
+      "id": -1140467,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=55",
+      "answer": "ne",
+      "scope": "subject"
+    },
+    {
+      "id": -1140468,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=51",
+      "answer": "Large and small",
+      "scope": "subject"
+    },
+    {
+      "id": -1140469,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=58",
+      "answer": "A lullaby",
+      "scope": "subject"
+    },
+    {
+      "id": -1140470,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=60",
+      "answer": "Spider and chicken",
+      "scope": "subject"
+    },
+    {
+      "id": -1140471,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=61",
+      "answer": "Atɛre",
+      "scope": "subject"
+    },
+    {
+      "id": -1140472,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=62",
+      "answer": "Kafra",
+      "scope": "subject"
+    },
+    {
+      "id": -1140473,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=64",
+      "answer": "The church building",
+      "scope": "subject"
+    },
+    {
+      "id": -1140474,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=72",
+      "answer": "Quotation marks",
+      "scope": "subject"
+    },
+    {
+      "id": -1140475,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=75",
+      "answer": "Ɔyɛ tenten",
+      "scope": "subject"
+    },
+    {
+      "id": -1140476,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=80",
+      "answer": "Yɛkɔ Kumasi.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140477,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=82",
+      "answer": "Medi ɛmo daa.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140478,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=83",
+      "answer": "kɔkɔɔ",
+      "scope": "subject"
+    },
+    {
+      "id": -1140479,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=85",
+      "answer": "Nanso",
+      "scope": "subject"
+    },
+    {
+      "id": -1140480,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=87",
+      "answer": "Mabrɛ",
+      "scope": "subject"
+    },
+    {
+      "id": -1140481,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=91",
+      "answer": "The occasion and who sings it",
+      "scope": "subject"
+    },
+    {
+      "id": -1140482,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=92",
+      "answer": "Peace",
+      "scope": "subject"
+    },
+    {
+      "id": -1140483,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=94",
+      "answer": "Nkran",
+      "scope": "subject"
+    },
+    {
+      "id": -1140484,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=95",
+      "answer": "My father",
+      "scope": "subject"
+    },
+    {
+      "id": -1140485,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=98",
+      "answer": "ky",
+      "scope": "subject"
+    },
+    {
+      "id": -1140486,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=99",
+      "answer": "Yaw's destination",
+      "scope": "subject"
+    },
+    {
+      "id": -1140487,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=101",
+      "answer": "Ama bought and cooked rice and shared it with Esi",
+      "scope": "subject"
+    },
+    {
+      "id": -1140488,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=103",
+      "answer": "Date, place and activity",
+      "scope": "subject"
+    },
+    {
+      "id": -1140489,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=111",
+      "answer": "Maba",
+      "scope": "subject"
+    },
+    {
+      "id": -1140490,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=113",
+      "answer": "On the table",
+      "scope": "subject"
+    },
+    {
+      "id": -1140491,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=115",
+      "answer": "It rains",
+      "scope": "subject"
+    },
+    {
+      "id": -1140492,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf#page=116",
+      "answer": "Kuadwuma",
+      "scope": "subject"
+    },
+    {
+      "id": -1140493,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=28",
+      "answer": "A group of shapes or colours appearing again",
+      "scope": "subject"
+    },
+    {
+      "id": -1140494,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=29",
+      "answer": "Sketch stalls and activities seen at the market",
+      "scope": "subject"
+    },
+    {
+      "id": -1140495,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=31",
+      "answer": "A traditional dance",
+      "scope": "subject"
+    },
+    {
+      "id": -1140496,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=35",
+      "answer": "Lay paper over it and rub gently with the side of a crayon",
+      "scope": "subject"
+    },
+    {
+      "id": -1140497,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=37",
+      "answer": "Palms",
+      "scope": "subject"
+    },
+    {
+      "id": -1140498,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=39",
+      "answer": "Pieces of paper arranged and glued to a surface",
+      "scope": "subject"
+    },
+    {
+      "id": -1140499,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=41",
+      "answer": "Bend the knees and rise slowly with effort",
+      "scope": "subject"
+    },
+    {
+      "id": -1140500,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=43",
+      "answer": "Date and venue",
+      "scope": "subject"
+    },
+    {
+      "id": -1140501,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=49",
+      "answer": "Place a title and maker's name beside the model",
+      "scope": "subject"
+    },
+    {
+      "id": -1140502,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=52",
+      "answer": "Practise waiting for the other actor's final word",
+      "scope": "subject"
+    },
+    {
+      "id": -1140503,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=58",
+      "answer": "The yellow boat stands out against dark water",
+      "scope": "subject"
+    },
+    {
+      "id": -1140504,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=60",
+      "answer": "Which action showed you that the traveller had returned?",
+      "scope": "subject"
+    },
+    {
+      "id": -1140505,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=63",
+      "answer": "Buildings present in one view but absent in the other",
+      "scope": "subject"
+    },
+    {
+      "id": -1140506,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=66",
+      "answer": "Changes of voice and gesture",
+      "scope": "subject"
+    },
+    {
+      "id": -1140507,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=69",
+      "answer": "See how each colour appears on that surface",
+      "scope": "subject"
+    },
+    {
+      "id": -1140508,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=70",
+      "answer": "The raised veins can transfer a pattern",
+      "scope": "subject"
+    },
+    {
+      "id": -1140509,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=72",
+      "answer": "Repeat the steps at a faster pace",
+      "scope": "subject"
+    },
+    {
+      "id": -1140510,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=74",
+      "answer": "A decorative border",
+      "scope": "subject"
+    },
+    {
+      "id": -1140511,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=76",
+      "answer": "Show wrappers blocking a drain beside rising water",
+      "scope": "subject"
+    },
+    {
+      "id": -1140512,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=78",
+      "answer": "Pupils separate reusable containers for another use",
+      "scope": "subject"
+    },
+    {
+      "id": -1140513,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=79",
+      "answer": "An early sketch alongside the finished work",
+      "scope": "subject"
+    },
+    {
+      "id": -1140514,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=82",
+      "answer": "Time and cues for each change",
+      "scope": "subject"
+    },
+    {
+      "id": -1140515,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=89",
+      "answer": "Evenness of the weaving and finish of edges",
+      "scope": "subject"
+    },
+    {
+      "id": -1140516,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=95",
+      "answer": "Practise voice projection and check from the rear",
+      "scope": "subject"
+    },
+    {
+      "id": -1140517,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=98",
+      "answer": "A shrinking blue drop suggests a dwindling supply",
+      "scope": "subject"
+    },
+    {
+      "id": -1140518,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=101",
+      "answer": "Describe how each uses gestures to greet guests",
+      "scope": "subject"
+    },
+    {
+      "id": -1140519,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=104",
+      "answer": "Fold equal-sized samples and compare how well each stands",
+      "scope": "subject"
+    },
+    {
+      "id": -1140520,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=106",
+      "answer": "Dynamics",
+      "scope": "subject"
+    },
+    {
+      "id": -1140521,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=108",
+      "answer": "Stability of the base",
+      "scope": "subject"
+    },
+    {
+      "id": -1140522,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=109",
+      "answer": "A symbol",
+      "scope": "subject"
+    },
+    {
+      "id": -1140523,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=111",
+      "answer": "The groups take turns filling equal containers",
+      "scope": "subject"
+    },
+    {
+      "id": -1140524,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=112",
+      "answer": "Place each model next to its own sketch",
+      "scope": "subject"
+    },
+    {
+      "id": -1140525,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=115",
+      "answer": "Lighting operator",
+      "scope": "subject"
+    },
+    {
+      "id": -1140526,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=119",
+      "answer": "Allow space to walk around each secure stand",
+      "scope": "subject"
+    },
+    {
+      "id": -1140527,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=127",
+      "answer": "More first-time viewers explain its intended meaning correctly",
+      "scope": "subject"
+    },
+    {
+      "id": -1140528,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf#page=129",
+      "answer": "The pause before the reveal built suspense",
+      "scope": "subject"
+    },
+    {
+      "id": -1140529,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=52",
+      "answer": "How did people prepare food?",
+      "scope": "subject"
+    },
+    {
+      "id": -1140530,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=52",
+      "answer": "Some practices continue while others change",
+      "scope": "subject"
+    },
+    {
+      "id": -1140531,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=53",
+      "answer": "Kofi Annan",
+      "scope": "subject"
+    },
+    {
+      "id": -1140532,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=54",
+      "answer": "Forced labour on plantations",
+      "scope": "subject"
+    },
+    {
+      "id": -1140533,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=54",
+      "answer": "Atlantic Ocean",
+      "scope": "subject"
+    },
+    {
+      "id": -1140534,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=55",
+      "answer": "Its admission register for 1930",
+      "scope": "subject"
+    },
+    {
+      "id": -1140535,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=56",
+      "answer": "It moved bulky minerals towards ships for export",
+      "scope": "subject"
+    },
+    {
+      "id": -1140536,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=56",
+      "answer": "Port delivery records for several years before and after opening",
+      "scope": "subject"
+    },
+    {
+      "id": -1140537,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=57",
+      "answer": "To state grievances and request a change",
+      "scope": "subject"
+    },
+    {
+      "id": -1140538,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=58",
+      "answer": "National Congress of British West Africa",
+      "scope": "subject"
+    },
+    {
+      "id": -1140539,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=59",
+      "answer": "A record of his speech at the conference",
+      "scope": "subject"
+    },
+    {
+      "id": -1140540,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=60",
+      "answer": "They felt promised benefits had not been delivered",
+      "scope": "subject"
+    },
+    {
+      "id": -1140541,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=62",
+      "answer": "It prepared some learners for clerical work",
+      "scope": "subject"
+    },
+    {
+      "id": -1140542,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=62",
+      "answer": "Inland experiences may be missing",
+      "scope": "subject"
+    },
+    {
+      "id": -1140543,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=63",
+      "answer": "Which decisions could the chief make without the officer's approval?",
+      "scope": "subject"
+    },
+    {
+      "id": -1140544,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=63",
+      "answer": "Colonial officials take over duties previously carried out through chiefs",
+      "scope": "subject"
+    },
+    {
+      "id": -1140545,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=64",
+      "answer": "Convention People's Party",
+      "scope": "subject"
+    },
+    {
+      "id": -1140546,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=64",
+      "answer": "Self-government for the Gold Coast",
+      "scope": "subject"
+    },
+    {
+      "id": -1140547,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=65",
+      "answer": "The disturbances of 1948",
+      "scope": "subject"
+    },
+    {
+      "id": -1140548,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=65",
+      "answer": "1948 disturbances, formation of CPP, independence",
+      "scope": "subject"
+    },
+    {
+      "id": -1140549,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=66",
+      "answer": "Approval of a constitution, elections, inauguration of an elected president",
+      "scope": "subject"
+    },
+    {
+      "id": -1140550,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=67",
+      "answer": "NDC and NPP",
+      "scope": "subject"
+    },
+    {
+      "id": -1140551,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=68",
+      "answer": "National Liberation Council",
+      "scope": "subject"
+    },
+    {
+      "id": -1140552,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf#page=68",
+      "answer": "A military coup",
+      "scope": "subject"
+    },
+    {
+      "id": -1140553,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=92",
+      "answer": "À demain !",
+      "scope": "subject"
+    },
+    {
+      "id": -1140554,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=93",
+      "answer": "J’ai onze ans.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140555,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=94",
+      "answer": "Voici mon ami Paul.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140556,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=96",
+      "answer": "sportive",
+      "scope": "subject"
+    },
+    {
+      "id": -1140557,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=97",
+      "answer": "Ma tante",
+      "scope": "subject"
+    },
+    {
+      "id": -1140558,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=98",
+      "answer": "Bedroom",
+      "scope": "subject"
+    },
+    {
+      "id": -1140559,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=100",
+      "answer": "À la bibliothèque.",
+      "scope": "subject"
+    },
+    {
+      "id": -1140560,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=102",
+      "answer": "Fish",
+      "scope": "subject"
+    },
+    {
+      "id": -1140561,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=109",
+      "answer": "Trente",
+      "scope": "subject"
+    },
+    {
+      "id": -1140562,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=111",
+      "answer": "8.15 am",
+      "scope": "subject"
+    },
+    {
+      "id": -1140563,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=113",
+      "answer": "Vendredi",
+      "scope": "subject"
+    },
+    {
+      "id": -1140564,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=116",
+      "answer": "Oui, avec plaisir !",
+      "scope": "subject"
+    },
+    {
+      "id": -1140565,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=93",
+      "answer": "The main events in your own words",
+      "scope": "strand"
+    },
+    {
+      "id": -1140566,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=174",
+      "answer": "Introduce the problem, describe key events, then tell the outcome",
+      "scope": "strand"
+    },
+    {
+      "id": -1140567,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf#page=244",
+      "answer": "A football story, a biography and a book of folktales",
+      "scope": "strand"
+    },
+    {
+      "id": -1140568,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=73",
+      "answer": "122 beats per minute",
+      "scope": "strand"
+    },
+    {
+      "id": -1140569,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=86",
+      "answer": "Adwoa keeps a steady jog for the whole time",
+      "scope": "strand"
+    },
+    {
+      "id": -1140570,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf#page=99",
+      "answer": "Begin at a sustainable pace",
+      "scope": "strand"
+    },
+    {
+      "id": -1140571,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf#page=69",
+      "answer": "J’aime danser.",
+      "scope": "strand"
+    },
+    {
+      "id": -1140572,
+      "source": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/COMPUTING-B4-B6.pdf#page=74",
+      "answer": "Eye strain",
+      "scope": "strand"
+    },
+    {
+      "id": -1140573,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=47",
+      "answer": "Price per unit",
+      "scope": "strand"
+    },
+    {
+      "id": -1140574,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=82",
+      "answer": "Only certain electron energies are allowed",
+      "scope": "strand"
+    },
+    {
+      "id": -1140575,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=91",
+      "answer": "Carbon dioxide",
+      "scope": "strand"
+    },
+    {
+      "id": -1140576,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=57",
+      "answer": "(4, 10)",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140577,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf#page=116",
+      "answer": "Drawing a consonant",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140578,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=34",
+      "answer": "A virtual museum tour",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140579,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=51",
+      "answer": "A programmed arm places tins in cartons",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140580,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=51",
+      "answer": "Gamification",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140581,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=63",
+      "answer": "Publishing and sharing video clips",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140582,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=64",
+      "answer": "Modification",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140583,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf#page=68",
+      "answer": "Connected processing units pass signals to one another",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140584,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=78",
+      "answer": "To reduce rusting",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140585,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=84",
+      "answer": "Meteorologist",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140586,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=85",
+      "answer": "The panels generate electricity without burning petrol",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140587,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=96",
+      "answer": "Pupa",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140588,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=105",
+      "answer": "Grow vegetables using composted litter from the hens",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140589,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=113",
+      "answer": "Rake",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140590,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=118",
+      "answer": "The designed dryer",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140591,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=131",
+      "answer": "It moults as a nymph without a pupal stage",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140592,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=150",
+      "answer": "Steel holds a cutting edge and wood offers a comfortable grip",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140593,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=152",
+      "answer": "It does not spread from one person to another by contact",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140594,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=155",
+      "answer": "Oil is less dense than water and the two do not mix readily",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140595,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=159",
+      "answer": "Stem and leaf",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140596,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=41",
+      "answer": "Departure day, time and meeting place",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140597,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=42",
+      "answer": "Sit and ship",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140598,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=47",
+      "answer": "Pupils established and cared for young trees",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140599,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=57",
+      "answer": "Kofi, where is the register?",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140600,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=74",
+      "answer": "The speaker adjusted the register to the relationship",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140601,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=77",
+      "answer": "Each speaker's claim paired with the reason given",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140602,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=91",
+      "answer": "Again",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140603,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=102",
+      "answer": "Visits peaked on Tuesday and then fell by six",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140604,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=108",
+      "answer": "Two dated shots showing a rise against the same fixed gauge",
+      "scope": "sub-strand"
+    },
+    {
+      "id": -1140605,
+      "source": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf#page=124",
+      "answer": "Proved unreliable when examined",
+      "scope": "sub-strand"
+    }
+  ]
+}

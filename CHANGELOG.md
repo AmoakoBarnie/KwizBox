@@ -1,5 +1,33 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Calculation workspace gestures
+
+Writing or erasing on the Mathematics pad keeps the page in place even if the stroke crosses the edge. Learners can scroll by swiping above or below the workspace. Lifting a second finger no longer interrupts the stroke.
+
+## 2026-12-29 | Learner interface preview
+
+Added a five-stop topic trail and a free shop preview across all six themes. Updated missions, the sign-up header, subject selection, offline pack progress, duels, the leaderboard and results. Checked practice answers can include a local illustration. Fixed the saved-class warning on reload and clarified Daily feedback.
+
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+The normal Rust suite now checks every reviewed Free Play, Offline and low-data menu choice against the teaching map and pack handlers, plus 1,188 Daily cases around release dates. See the [Phase 1 audit](docs/05-testing/PHASE_1_AUDIT.md).
+
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+The chooser shows the available round length, refreshes Daily choices at the server’s UTC boundary and offers Perfect Run only with 12 questions. It counts complete passages, separate recordings and eligible calculations. Short rounds stay playable. Grading is unchanged.
+
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+The offline picker and download now apply the same classic and low-data filters. Downloads verify required diagrams before replacing a pack. Restore diagrams repairs missing images without changing questions or history.
+
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+The quiz menu explains unavailable saved classes and subjects, keeps valid links and requires an explicit replacement. All subjects appears only for two or more regular subject pools. Dedicated activities stay selectable.
+
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+All players now use nine server-validated quick replies. Families can turn chat off in this browser. Both seats can mute, block across duels or report and block. Staff with user management permission see aggregate reports without transcripts. Migration 0008 stores account pairs and an optional report time.
+
 ## 2026-12-29 | Class-specific curriculum alignment
 
 - Match the class, subject, topic and sub-topic across new quizzes, downloads and the question editor.

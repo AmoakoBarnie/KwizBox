@@ -26,14 +26,14 @@ class Alignment(unittest.TestCase):
         for path in (MAP, RELEASE_MAP, EXCEPTIONS, SRC / 'reviewed_questions.json'):
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), self.evidence[path.name])
         self.assertEqual(len(self.old), 3962)
-        self.assertEqual(len(self.active), 4245)
-        later = {'2026-12-29-shs2-214', '2026-12-29-shs1-biology-76'}
+        self.assertEqual(len(self.active), 4850)
+        later = {'2026-12-29-shs2-214', '2026-12-29-coverage-605', '2026-12-29-shs1-biology-76'}
         added = {q['id'] for q in self.bank if q.get('authored_batch') in later}
         self.assertEqual(set(self.active) - set(self.old), added)
         prior = set(self.old) & set(self.active)
         self.assertEqual(len(prior), 3955)
         self.assertEqual(len({self.active[i] for i in prior}), 692)
-        self.assertEqual(len(set(self.active.values())), 699)
+        self.assertEqual(len(set(self.active.values())), 1066)
         self.assertEqual(sum(self.active[i] != self.old[i] for i in prior), 1114)
         self.assertEqual(sum(self.active[i][:2] != self.old[i][:2] for i in prior), 35)
         self.assertEqual(set(self.old) - set(self.active),
@@ -60,7 +60,7 @@ class Alignment(unittest.TestCase):
     def test_minimum_per_duel_and_no_new_same_class_stem_collisions(self):
         classic = Counter(self.active[q['id']][:2] for q in self.bank
                           if q['id'] in self.active and q['question_type'] in ('mcq', 'image_mcq'))
-        self.assertEqual(len(classic), 76)
+        self.assertEqual(len(classic), 123)
         self.assertGreaterEqual(min(classic.values()), 12)
 
         def duplicate_sets(assignments):

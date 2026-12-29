@@ -1,5 +1,37 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Calculation workspace gestures
+
+The Mathematics drawing pad now keeps the page steady while a learner writes or erases. Local browser checks cover all six themes. Physical phone verification and release are still pending.
+
+## 2026-12-29 | Learner interface preview
+
+The web changes are ready for review on the 7234f67 catalogue. Current learning, grading, rewards and theme ownership rules still apply. Local checks use sample accounts. Publication and deployment are pending review.
+
+## 2026-12-29 | Phase 1 production checks
+
+The [public checks](docs/05-testing/PHASE_1_AUDIT.md#public-production-checks) matched the Phase 1 web build and all 21 curriculum responses. No deployment or database change was made during this check. Confirm the running Fly image, production inventory, migration 0008 and a current private restore before any further rollout. Confirm who reviews duel reports.
+
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+The normal Rust suite now checks every reviewed Free Play, Offline and low-data menu choice against the teaching map and pack handlers, plus 1,188 Daily cases around release dates. See the [Phase 1 audit](docs/05-testing/PHASE_1_AUDIT.md). Before production rollout, verify the Fly release, active inventory and a current private restore, assign staff to review duel reports and coordinate web and Rust deployment at a UTC boundary. This change contains tests and documentation only.
+
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+The chooser shows the available round length, refreshes Daily choices at the server’s UTC boundary and offers Perfect Run only with 12 questions. It counts complete passages, separate recordings and eligible calculations. Short rounds stay playable. Grading is unchanged. Use the web app and Rust API together. Older API responses can still supply ordinary topics but cannot confirm a Perfect Run. Continue with the automated catalogue audit.
+
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+The offline picker and download now apply the same classic and low-data filters. Downloads verify required diagrams before replacing a pack. Restore diagrams repairs missing images without changing questions or history. Run the menu and pack checks on the deployed catalogue when a release is authorized. Continue with Daily and Perfect Run eligibility.
+
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+The quiz menu explains unavailable saved classes and subjects, keeps valid links and requires an explicit replacement. All subjects appears only for two or more regular subject pools. Dedicated activities stay selectable. Continue with low-data pack availability and offline image recovery. Preserve the active curriculum filtering introduced in #118.
+
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+All players now use nine server-validated quick replies. Families can turn chat off in this browser. Both seats can mute, block across duels or report and block. Staff with user management permission see aggregate reports without transcripts. Migration 0008 stores account pairs and an optional report time. Ship the web and Rust changes together after private backup verification. Assign staff to review reports before release. The reversible browser switch does not verify an adult or follow a family across devices.
+
 ## 2026-12-29 | Curriculum alignment approved for merge
 
 Reviewed e714eb3 including the 72 new primary and 138 SHS 1 items. Of 3,962 reviewed records, 3,955 have a teaching path across nine classes, 18 subject keys and 692 class-specific sub-topics. Seven are withheld. See [ADR 020](docs/07-project-history/decisions/ADR-020-nacca-alignment.md) for the compatibility and release plan. Production deployment requires separate approval.

@@ -65,6 +65,8 @@ export function useDuelRoom(code, nickname) {
 
     const connect = () => {
       if (!aliveRef.current) return
+      // A newly opened connection still needs a fresh presence snapshot.
+      setPlayers([])
       setStatus('connecting')
       let ws
       try {

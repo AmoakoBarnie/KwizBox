@@ -25,7 +25,7 @@ test('every reviewed class offers exactly the supported subject keys', () => {
   }
   const grades = [...new Set(paths.map(p => p.class_level))]
   assert.equal(grades.length, 9)
-  assert.equal(Object.keys(all).length, 18)
+  assert.equal(Object.keys(all).length, 28)
   for (const level of grades) {
     const expected = new Set(paths.filter(p => p.class_level === level).map(p => p.subject))
     assert.deepEqual(new Set(subjectsForClass(all, level)), new Set([...expected, 'Mixed']))
@@ -46,4 +46,18 @@ test('audio-only learning links work with canonical headings', () => {
   assert.equal(listeningTopic(row), true)
   assert.match(practiceUrl('B6',row),/listening=true/)
   assert.equal(listeningTopic({...row,listening_only:false}),false)
+})
+
+test('All subjects requires two standard pools in the selected class', () => {
+  const catalogue = {
+    English: { B4: {} },
+    Mathematics: { B4: { Fractions: [] } },
+    Science: { B5: { Energy: [] } },
+    Archived: { B4: { Old: [] } },
+  }
+  assert.deepEqual(subjectsForClass(catalogue, 'B4'), ['Mathematics', 'English'])
+  catalogue.Science.B4 = { Water: [] }
+  assert.deepEqual(subjectsForClass(catalogue, 'B4'), ['Mathematics', 'Science', 'English', 'Mixed'])
+  assert.deepEqual(subjectsForClass(catalogue, 'B5'), ['Science'])
+  assert.deepEqual(subjectsForClass(catalogue, ''), [])
 })

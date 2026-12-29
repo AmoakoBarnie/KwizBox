@@ -501,3 +501,35 @@ Added a private, read-only snapshot rehearsal that compares schema, data and SHA
 ## 2026-12-29 | NaCCA curriculum alignment
 
 Audited all 3,962 reviewed assignments in e714eb3 with the latest layout. Proposed 1,079 changes within the same class and subject, 35 transfers and seven exclusions. Checked release batches separately from the current catalogue and tested the new selection paths in disposable databases. The owner approved merging the reviewed changes. Deployment remains a separate decision.
+
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+All players now use nine server-validated quick replies. Families can turn chat off in this browser. Both seats can mute, block across duels or report and block. Staff with user management permission see aggregate reports without transcripts. Migration 0008 stores account pairs and an optional report time. On `74dc41d` plus this patch, `cargo test --locked --test admin_parity --test admin_smoke --test duel_chat --test schema --test auth` passed 43 tests. `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked` passed. `python3 -m unittest discover -s scripts/tests` passed 111 tests.
+
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+The quiz menu explains unavailable saved classes and subjects, keeps valid links and requires an explicit replacement. All subjects appears only for two or more regular subject pools. Dedicated activities stay selectable. On `acc1fd3` plus this patch, `npm run build` passed. `node --test tests/*.test.js` passed 157 tests. `node tests/run-gameplay-browser.mjs` passed 14 gameplay and 24 UI checks with local fixtures, including 320px stale-link recovery, class changes, empty menus and retry. `cargo test --locked --test curriculum_parity_live` passed four tests against the disposable database.
+
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+The offline picker and download now apply the same classic and low-data filters. Downloads verify required diagrams before replacing a pack. Restore diagrams repairs missing images without changing questions or history. On `f783982` plus this patch, `cargo test --locked --test curriculum_parity_live --test gameplay_integrity` passed 21 tests after adding the required strand to the synthetic B8 fixture. Rust formatting, locked build and Clippy with warnings denied passed. `npm run build`, `node --test tests/*.test.js` (158) and `node tests/run-gameplay-browser.mjs` (38) passed. `node tests/e2e-offline-start.mjs` passed all nine scenarios twice, including invalid image data, eviction, repair and a cold restart using Chromium, Rust and isolated SQLite.
+
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+The chooser shows the available round length, refreshes Daily choices at the server’s UTC boundary and offers Perfect Run only with 12 questions. It counts complete passages, separate recordings and eligible calculations. Short rounds stay playable. Grading is unchanged. On `e59d686` plus this patch, `cargo test --locked --test round_availability --test curriculum_parity_live --test reading --test listening --test calculations --lib` passed 104 tests. The separate `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 2,720 draws. Rust formatting, build and Clippy with warnings denied passed.
+
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+The normal Rust suite now checks every reviewed Free Play, Offline and low-data menu choice against the teaching map and pack handlers, plus 1,188 Daily cases around release dates. See the [Phase 1 audit](docs/05-testing/PHASE_1_AUDIT.md). On `49ba74f` plus this patch, `cargo test --locked --lib every_ -- --nocapture` passed five tests including 1,666 standard offline, 1,666 low-data and 1,684 Free Play selections. `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 4,224 group/date cases. Rust formatting, all-target Clippy with warnings denied and a locked binary build passed. The Rust and Python restore rehearsal on synthetic progress and 4,781 entries matched all 26 tables. Integrity and checksum passed, with zero foreign-key violations.
+
+## 2026-12-29 | Phase 1 production checks
+
+Compared the public app with the reviewed build after #126 and repeated the restore on a disposable database. [Results and limits](docs/05-testing/PHASE_1_AUDIT.md#public-production-checks) are recorded separately from the local pack tests. No redeploy, content insert, live quiz or database restore was performed on Fly.
+
+## 2026-12-29 | Learner interface preview
+
+Implemented the six-theme learning trail, practice explanations, round review, mission links, quiz setup and related phone improvements for group review. Verified against the updated subject catalogue. No remote branch, pull request or deployment was created for this preview.
+
+## 2026-12-29 | Calculation workspace gestures
+
+Prepared a local fix for the request to keep page scrolling outside the Mathematics drawing pad. Tested the shared component across all six themes and recorded a phone-sized preview for review.

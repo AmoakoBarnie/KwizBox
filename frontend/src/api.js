@@ -56,8 +56,11 @@ export const api = {
   updateAvatar: (data, token) => request('PATCH', '/auth/me/avatar', data, token),
   curriculum: {
     manifest: () => request('GET', '/curriculum/manifest'),
-    topics: (daily = false, offline = false) => request('GET', daily ? '/curriculum/topics?daily=true' : offline ? '/curriculum/topics'
-      : '/curriculum/topics?practice_catalogue=true&interactive_formats=true&pair_formats=true&activity_subjects=true'),
+    topics: (daily, offline, textOnly, level) => {
+      if (offline) return request('GET', textOnly ? '/curriculum/topics?text_only=true' : '/curriculum/topics')
+      const mode = daily ? 'daily=true' : 'practice_catalogue=true&interactive_formats=true&pair_formats=true&activity_subjects=true'
+      return request('GET', `/curriculum/topics?${mode}&availability=true&class_level=${encodeURIComponent(level)}`)
+    },
   },
   securityQuestions: [
     "What is your favourite subject in school?",
@@ -95,6 +98,7 @@ export const api = {
   challenge: {
     subjects: (signal) => request('GET', '/quiz/challenge/subjects', undefined, undefined, { signal }),
     chat: (code, signal) => request('GET', `/quiz/challenge/${encodeURIComponent(code)}/chat`, undefined, undefined, { signal }),
+    chatControl: (code, action, seat) => request('POST', `/quiz/challenge/${encodeURIComponent(code)}/chat`, { action, seat }),
     say: (code, text) => request('POST', `/quiz/challenge/${encodeURIComponent(code)}/chat`, { text }),
     create: (data, token) => request('POST', '/quiz/challenge/create', data, token),
     // NOTE: there is no /quiz/challenge/{code}/join endpoint — joining simply
@@ -130,6 +134,7 @@ export const api = {
     cleanupGuests: (params, token) => request('DELETE', `/admin/cleanup/guests?${new URLSearchParams(params || {})}`, undefined, token),
     settings: (token) => request('GET', '/admin/settings', undefined, token),
     updateSetting: (key, data, token) => request('PUT', `/admin/settings/${key}`, data, token),
+    chatReports: (token) => request('GET', '/admin/chat-reports', undefined, token),
     audit: (token) => request('GET', '/admin/audit', undefined, token),
     admins: (token) => request('GET', '/admin/admins', undefined, token),
     createAdmin: (data, token) => request('POST', '/admin/admins', data, token),

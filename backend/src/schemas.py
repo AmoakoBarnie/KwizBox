@@ -12,7 +12,6 @@ SUBJECTS = [
     "French",
     "Ghanaian Language",
     "History",
-    "Our World and Our People",
     "Creative Arts",
     "Physical Education",
     "Religious and Moral Education",
@@ -28,6 +27,12 @@ SUBJECTS = [
     "Government",
     "Geography",
     "Agricultural Science",
+    "Accounting",
+    "Business Management",
+    "Core Physical Education and Health",
+    "Creative Arts and Design",
+    "General Science",
+    "Physical Education and Health",
 ]
 DIFFICULTIES = ["Easy", "Medium", "Hard"]
 

@@ -86,21 +86,55 @@ html[data-mode=light] .learning {
 }
 .learn-coach { background: linear-gradient(110deg, #22cb9c17, #ffd23f0d),var(--learn-surface); }
 .learn-coach h2 { margin-bottom: 4px; }
-.learn-path { margin: 0; padding: 0; list-style: none; }
-.learn-path li { position: relative; display: grid; grid-template-columns: 32px 1fr; gap: 15px; padding: 6px 0 20px; }
-.learn-path li:last-child { padding-bottom: 0; }
-.learn-path li:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 38px; bottom: -6px; border-left: 2px dashed var(--glass-border); }
-.learn-path .learn-number { color: var(--learn-muted); background: var(--bg-1); border: 1px solid var(--glass-border); }
-.learn-path [data-stage=Completed] .learn-number { color: var(--green-deep); background: var(--grad); }
-.learn-path [aria-current] .learn-number { color: var(--green-deep); background: var(--grad-gold); box-shadow: 0 0 0 5px #ffd23f26; }
-.learn-path [aria-current] small { color: var(--learn-warm); font-weight: 800; }
-.learn-path [aria-current] .learn-cta { color: var(--green-deep); background: var(--grad-gold); border-color: transparent; }
-.learn-path progress {
-  appearance: none; width: 100%; height: 8px; border: 0; border-radius: 5px;
-  background: var(--glass-border); accent-color: var(--green);
+.campus-pages .learning[data-view=journey] { gap: 11px; }
+.campus-pages .learning[data-view=journey] .campus-header { min-height: 96px; padding-block: 9px; }
+.campus-pages .learning[data-view=journey] .campus-heading h1 { font-size: 23px; }
+.campus-pages .learning[data-view=journey] .campus-heading select { min-height: 42px; margin-top: 6px; }
+.learning-journey { text-align: left; min-width: 0; }
+.journey-picker, .journey-count, .journey-mastery, .journey-key, .learn-path li {
+  display: flex; justify-content: space-between; gap: 10px; align-items: center;
 }
-.learn-path progress::-webkit-progress-bar { background: transparent; }
-.learn-path progress::-webkit-progress-value { background: var(--green); border-radius: 5px; }
+.journey-picker, .journey-count { color: var(--learn-muted); font-size: 13px; }
+.journey-picker { margin: 0 0 9px; }
+.learning .journey-picker select { min-width: 0; max-width: 56%; width: auto; min-height: 44px; }
+.journey-focus {
+  border: 1px solid var(--launch-line); border-radius: 21px; box-shadow: var(--lift);
+  background: var(--learn-surface); overflow: hidden; scroll-margin: 16px;
+}
+.journey-focus:focus-visible { outline: 3px solid var(--learn-accent); outline-offset: 2px; }
+.journey-copy { padding: var(--learn-pad); color: var(--ink); }
+.journey-mastery { flex-wrap: wrap; color: var(--learn-warm); font-size: 13px; font-weight: 750; }
+.journey-mastery strong { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; color: var(--learn-accent); }
+.journey-copy h2 { margin: 5px 0 8px; font-size: clamp(21px, 5.8vw, 26px); }
+.journey-meter { position: relative; margin: 10px 0 6px; }
+.journey-meter::after {
+  content: ''; position: absolute; inset: -3px auto -3px 80%; width: 3px; border-radius: 2px; background: var(--learn-warm);
+}
+.journey-meter progress {
+  display: block; appearance: none; width: 100%; height: 8px; border: 0;
+  border-radius: 5px; background: var(--launch-line); accent-color: var(--learn-accent);
+}
+.journey-meter progress::-webkit-progress-bar { background: transparent; }
+.journey-meter progress::-webkit-progress-value { background: var(--learn-accent); border-radius: 5px; }
+.journey-actions { display: flex; gap: 10px; margin: 13px 0 2px; }
+.journey-actions button {
+  display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1;
+  border-radius: 24px; border: 1px solid var(--launch-line); box-shadow: var(--lift);
+}
+.journey-actions .journey-tutor { color: var(--ink); background: var(--launch-button); }
+.journey-key { margin: 22px 0 4px; }
+.learn-path { margin: 0 0 14px; padding: 0; list-style: none; }
+.learn-path li { padding: 10px 0; border-bottom: 1px solid var(--launch-line); }
+.journey-select {
+  display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 12px;
+  background: none; padding: 0; border: none; text-align: left; color: var(--ink);
+}
+.journey-select small { margin-top: 3px; font-size: 12px; }
+.learn-path .learn-number { color: var(--learn-muted); background: var(--bg-1); border: 1px solid var(--launch-line); }
+.learn-path [data-stage=Completed] .learn-number { color: var(--green-deep); background: var(--grad); }
+.learn-path [aria-current] .learn-number { color: var(--green-deep); background: var(--grad-gold); }
+.journey-select[aria-pressed=true] .learn-number { outline: 2px solid var(--learn-accent); outline-offset: 2px; }
+
 .learn-entry { display: flex; flex-direction: column; gap: 5px; }
 .learn-dialog {
   width: min(480px, 94vw); max-height: 89dvh; background: var(--bg-1);

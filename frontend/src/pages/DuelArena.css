@@ -1,0 +1,77 @@
+.challenge-screen .duel-lobby {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 14px 0;
+}
+.challenge-screen .duel-lineup {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 5px;
+  align-items: center;
+  padding: 10px clamp(7px, 2vw, 14px);
+  background: linear-gradient(117deg, var(--action) 49.6%, var(--accent-ink) 50%, var(--reward) 50.4%);
+  border-radius: var(--control-shape);
+  box-shadow: inset 0 -3px 0 #06183224;
+  color: var(--accent-ink);
+  isolation: isolate;
+}
+.duel-lineup::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--print) center / cover;
+  opacity: .42;
+}
+.duel-lineup .duel-seat {
+  display: flex;
+  gap: clamp(4px, 1.6vw, 10px);
+  align-items: center;
+  min-width: 0;
+  line-height: 1.2;
+  font: 800 clamp(15px, 3.5vw, 18px)/1.25 var(--font-display);
+  text-align: left;
+}
+.duel-lineup .duel-seat.rival { justify-content: flex-end; text-align: right; }
+.duel-seat small { display: block; margin-top: 2px; font: 650 clamp(12px, 2.8vw, 14px)/1.2 var(--font-body); }
+.duel-lineup .duel-avatar {
+  flex: none;
+  margin: 0;
+  width: clamp(30px, 9vw, 46px);
+  height: auto;
+  aspect-ratio: 1;
+  color: inherit;
+  border: 0;
+  background: none;
+  filter: drop-shadow(0 2px 0 #00173140);
+}
+.duel-lineup .duel-avatar svg { width: 100%; height: auto; }
+.duel-versus {
+  padding: 7px 6px;
+  border-radius: var(--key-shape);
+  color: var(--launch-ink);
+  background: var(--launch-bg);
+  font: 900 italic 16px/1 var(--font-display);
+  transform: rotate(-6deg);
+}
+.challenge-screen .duel-intro { text-align: center; margin: 9px 0 14px; }
+.duel-lobby-text > strong { display: flex; margin-top: 12px; align-items: center; gap: 8px; }
+.duel-lobby-text .hint { margin: 3px 0 0; }
+@media (max-width: 380px) {
+  .duel-lobby .duel-seat { flex-flow: column; text-align: center; }
+  .duel-lobby .duel-seat.rival { flex-direction: column-reverse; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duel-seat { animation: enter-duel .32s ease-out both; }
+  .duel-seat.rival { --duel-offset: 7px; }
+  @keyframes enter-duel {
+    from { opacity: .2; transform: translateX(var(--duel-offset, -7px)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duel-lobby .duel-dot { animation: none; }
+}

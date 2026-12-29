@@ -510,3 +510,35 @@ The 28 December public menu check returned 18 subjects and 76 class and subject 
 ## 2026-12-29 | Stored scope and teaching scope
 
 A reviewed question can be stored under a different class or subject from its teaching path. Perform source and withdrawal checks before applying an explicit transfer. Isolate browser batches by both scopes. Old duel digests include the original labels, so keep the matching version during each open challenge.
+
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+A guest record can be removed and its numeric ID reused. Check the join and creation times within the write, even for a room that has never held messages. Deletion of either account clears its blocks.
+
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+An empty subject map can represent a dedicated activity. Count topic-bearing subjects when deciding whether a mixed round is available. A saved link must never select a different subject by itself.
+
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+Use the effective image field for both topic discovery and downloads. Verify diagram decoding and cache readback before saving. An activated service worker can still leave the current page uncontrolled, so require a controlled navigation before the offline restart.
+
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+A question count alone cannot measure a reading or listening round. Count complete passage triples and distinct recordings after applying the transcript filter. Evaluate Mixed separately on days with an early named release.
+
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+After #125, 4,781 reviewed records mapped to 4,774 playable entries in a full fixture. Menu checks need to distinguish subject and activity eligibility, especially while 47 new class and subject combinations await their Daily launch on 1 January 2027.
+
+## 2026-12-29 | Phase 1 production checks
+
+The public curriculum manifest describes the teaching map. The two offline menus list paths, while class-specific previews also show pool sizes. Compare Daily countdowns against each response’s UTC time. Identical public results do not establish the installed row IDs or the running image digest.
+
+## 2026-12-29 | Learner interface preview
+
+Journey uses the first open topic from learningPath. A marker changes the selected topic only. Preserve revisionTimeOrigin when testing retries. Local revision is restricted to an eligible Free Play result in the document that submitted it. A fresh page can still show the score without offering local revision.
+
+## 2026-12-29 | Calculation workspace gestures
+
+A second contact on the calculation pad can receive its own implicit pointer capture. Only the active pointer may finish the stroke on release, cancellation or loss of capture. Scope touch cancellation to the drawing SVG so outside swipes still scroll.

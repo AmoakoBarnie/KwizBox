@@ -1,5 +1,37 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-29 | Calculation workspace gestures
+
+Open Mathematics → Mathematical calculation → Working space. Draw through either edge of the white pad, then swipe above and below the workspace. Only the outside swipes should scroll the page. The local preview uses simulated touch and pen input. Check on a phone before release.
+
+## 2026-12-29 | Learner interface preview
+
+Review the six themes and the 320 px phone flow before publication. Test on a physical Android phone, including large text, a metered connection, offline relaunch and a two-player duel. Use a local preview for the browser tests in the test results. No changes to the API or database are required.
+
+## 2026-12-29 | Phase 1 production checks
+
+Start with the [public results and open checks](docs/05-testing/PHASE_1_AUDIT.md#public-production-checks). Compare the current Fly release and active batches with the tested source before considering a deploy or an insert. Follow the [Rust runbook](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md#release-procedure) for the private backup and restore. Keep production data private. Confirm report coverage with the operator.
+
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+Before production rollout, verify the Fly release, active inventory and a current private restore, assign staff to review duel reports and coordinate web and Rust deployment at a UTC boundary. This change contains tests and documentation only. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+Use the web app and Rust API together. Older API responses can still supply ordinary topics but cannot confirm a Perfect Run. Continue with the automated catalogue audit. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+Run the menu and pack checks on the deployed catalogue when a release is authorized. Continue with Daily and Perfect Run eligibility. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+Continue with low-data pack availability and offline image recovery. Preserve the active curriculum filtering introduced in #118. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+Ship the web and Rust changes together after private backup verification. Assign staff to review reports before release. The reversible browser switch does not verify an adult or follow a family across devices. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
 ## 2026-12-29 | Curriculum alignment approved for merge
 
 The 35 transfers and seven exclusions are documented in [curriculum exceptions](backend-rust/src/curriculum_exceptions.json). Reconcile later additions before any release. See [local results](docs/05-testing/TEST_RESULTS.md) and [ADR 020](docs/07-project-history/decisions/ADR-020-nacca-alignment.md). Check the deployed active rows and the UTC day boundary before any approved change. Preserve the reader for both duel versions.

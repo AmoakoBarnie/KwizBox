@@ -165,11 +165,22 @@ fn stable_windows_attain_overlap_floor_and_use_the_whole_pool() {
 #[test]
 #[ignore = "30-day catalogue comparison with two lead-in days"]
 fn simulate_daily_rotation() {
+    check_daily_rotation(-2..30, true);
+}
+
+#[test]
+fn every_daily_group_crosses_the_year_end_launches() {
+    // Cover the old selector, the rotation boundary and all scheduled
+    // launches through 1 January without exporting individual IDs in CI.
+    check_daily_rotation(-2..7, false);
+}
+
+fn check_daily_rotation(days: std::ops::Range<i64>, export: bool) {
     for ((class, subject), pool) in pools() {
         let body = request(&class, &subject, 12);
         let mut previous: Vec<i64> = Vec::new();
         let mut previous_ids = Vec::new();
-        for d in -2..30 {
+        for d in days.clone() {
             let date = day(d);
             let ids = available(&pool, &body, date);
             let v1 = daily_pack_ids(&ids, 12, date);
@@ -199,10 +210,12 @@ fn simulate_daily_rotation() {
                     v2.len().saturating_sub(fresh)
                 );
             }
-            println!(
-                "DAILY\t{}",
-                json!([date, class, subject, ids.len(), v1, v2])
-            );
+            if export {
+                println!(
+                    "DAILY\t{}",
+                    json!([date, class, subject, ids.len(), v1, v2])
+                );
+            }
             previous_ids = ids;
             previous = v2;
         }
@@ -501,6 +514,83 @@ fn primary_expansion_preserves_daily_and_fills_two_rounds() {
                 assert_eq!((first.len(), second.len()), (12, 12));
                 let seen: HashSet<_> = first.into_iter().chain(second).collect();
                 assert_eq!(seen, eligible.into_iter().collect());
+            }
+        }
+    }
+}
+
+#[test]
+fn coverage_additions_are_invisible_until_their_daily_start() {
+    let mut new_pools = 0;
+    let mut additions = 0;
+    let all = pools();
+    assert_eq!(all.len(), 123 + 9);
+    for ((class, subject), pool) in all {
+        let body = request(&class, &subject, 12);
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|id| !(-1140605..=-1140001).contains(id))
+            .collect();
+        if subject != "Mixed" {
+            additions += pool.len() - prior.len();
+        }
+        for date in [(2026, 12, 29), (2026, 12, 30), (2026, 12, 31)] {
+            let before = available(&prior, &body, date);
+            let after = available(&pool, &body, date);
+            assert_eq!(before, after);
+            assert_eq!(
+                select(&before, &body, date, Some(START)),
+                select(&after, &body, date, Some(START))
+            );
+        }
+        let launch = (2027, 1, 1);
+        let eligible = available(&pool, &body, launch);
+        assert_eq!(eligible.len(), pool.len());
+        if prior.is_empty() {
+            new_pools += 1;
+            assert_eq!(pool.len(), 12);
+            let mut selected = select(&eligible, &body, launch, Some(START));
+            selected.sort_unstable();
+            assert_eq!(selected, pool);
+        }
+    }
+    assert_eq!((new_pools, additions), (47, 605));
+}
+
+#[test]
+fn shs1_biology_respects_daily_start_in_named_and_mixed_rounds() {
+    let groups = pools();
+    let added = -1134976..=-1134901;
+    for subject in ["Biology", "Mixed"] {
+        let body = request("S1", subject, 12);
+        let pool = &groups[&("S1".into(), subject.into())];
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|id| !added.contains(id))
+            .collect();
+        for date in [(2026, 12, 29), (2026, 12, 30)] {
+            let before = available(&prior, &body, date);
+            let after = available(pool, &body, date);
+            assert_eq!(before, after);
+            for start in [None, Some(START)] {
+                assert_eq!(
+                    select(&before, &body, date, start),
+                    select(&after, &body, date, start)
+                );
+            }
+        }
+        // The January expansion has its own date and must not displace these IDs.
+        for date in [(2026, 12, 31), (2027, 1, 1)] {
+            let ids = available(pool, &body, date);
+            assert!(added.clone().all(|id| ids.contains(&id)));
+            assert_eq!(ids.len(), available(&prior, &body, date).len() + 76);
+            for start in [None, Some(START)] {
+                let pack = select(&ids, &body, date, start);
+                assert_eq!(pack.len(), 12);
+                assert_eq!(pack.iter().collect::<HashSet<_>>().len(), 12);
+                assert!(pack.iter().all(|id| ids.contains(id)));
             }
         }
     }

@@ -43,7 +43,10 @@ const makeUser = (overrides = {}) => ({
 })
 
 async function fixture(options = {}) {
-  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, reducedMotion: 'reduce' })
+  const context = await browser.newContext({
+    viewport: { width: 412, height: 915 }, reducedMotion: 'reduce',
+    hasTouch: !!options.touch, isMobile: !!options.touch,
+  })
   const server = { user: options.user || null, logoutCalls: 0, logoutFailures: 0,
     registerCalls: 0, registerFailures: 0, meCalls: 0, deleteCalls: 0 }
   await context.addInitScript(({ webgl, summary }) => {
@@ -65,6 +68,7 @@ async function fixture(options = {}) {
     Object.defineProperty(navigator, 'clipboard', { configurable: true,
       value: { writeText: async (text) => { window.__copiedResult = text } } })
     if (summary && location.pathname === '/summary') {
+      if (summary.revisionItems) summary.revisionTimeOrigin = performance.timeOrigin
       history.replaceState({ usr: summary, key: 'audit-summary', idx: 0 }, '', location.href)
     }
   }, { webgl: options.webgl || 'disabled', summary: options.summary || null })
@@ -99,9 +103,10 @@ async function fixture(options = {}) {
     return json({ detail: `Unmocked auth endpoint ${path}` }, 501)
   })
   await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({ json: {
-    Mathematics: { B4: { Numbers: ['Addition'] } },
+    activities: { reading: 12, listening: 12, assisted: 12 },
+    topics: { Mathematics: { B4: { Numbers: ['Addition'] } },
     Science: { B4: { Cycles: ['Earth Science'] } },
-    English: { B5: { 'Oral Language': ['Listening Comprehension'] } },
+    English: { B5: { 'Oral Language': ['Listening Comprehension'] } } },
   } }))
   await context.route('**/quiz/leaderboard**', route => route.fulfill({ json: [] }))
   const page = await context.newPage()
@@ -117,6 +122,74 @@ async function run(name, fn) {
 }
 
 try {
+  await run('calculation strokes stay on the paper while swipes starting above and below scroll the page', async () => {
+    const f = await fixture({ user: makeUser(), touch: true })
+    const { page, context } = f
+    try {
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.route('**/quiz/pack', route => route.fulfill({
+        headers: { 'X-Quiz-Attempt-Id': 'working-space' },
+        json: [{
+          id: 31, question_type: 'calculation', subject: 'Mathematics', class_level: 'B4',
+          question: 'What is 24 × 3?', options: [],
+          calculation: { unit: '', format: 'number', hints: ['Split the tens.', 'Multiply each part.'] },
+        }],
+      }))
+      await page.goto(base + '/quiz?subject=Mathematics&class_level=B4&calculations=true')
+      await page.locator('.calc-work-toggle').tap()
+      const paper = page.locator('.calc-paper')
+      const strokes = paper.locator('polyline')
+      const scroll = () => page.evaluate(() => scrollY)
+      const client = await context.newCDPSession(page)
+      const touch = (type, ...touchPoints) => client.send('Input.dispatchTouchEvent', { type, touchPoints })
+      const swipe = async (from, to) => {
+        await touch('touchStart', { x: 140, y: from })
+        for (let i = 1; i <= 10; i++) {
+          await touch('touchMove', { x: 140, y: from + (to - from) * i / 10 })
+        }
+        await touch('touchEnd')
+      }
+      await paper.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().top - 170))
+      await expect.poll(scroll).toBeGreaterThan(0)
+      const before = await scroll()
+      const { y, height } = await paper.boundingBox()
+      const middle = y + height / 2
+      await swipe(middle, y - 35)
+      await expect(strokes).toHaveCount(1)
+      assert.equal(await scroll(), before)
+
+      // A second contact must not reset the active pointer when it lifts.
+      const first = { x: 110, y: middle, id: 1 }
+      const other = { x: 195, y: middle, id: 2 }
+      await touch('touchStart', first)
+      await touch('touchStart', first, other)
+      await touch('touchEnd', other)
+      const initial = await strokes.last().getAttribute('points')
+      await touch('touchMove', { ...first, y: middle + 38 })
+      await expect(strokes.last()).not.toHaveAttribute('points', initial)
+      await touch('touchCancel')
+      await swipe(middle, y + height + 35)
+      await expect(strokes).toHaveCount(3)
+      assert.equal(await scroll(), before)
+
+      const work = await page.locator('.calc-work').boundingBox()
+      // Wait for the swipe's momentum to finish before resetting the page.
+      await page.evaluate(() => {
+        document.addEventListener('scrollend', () => { window.__swipeFinished = true }, { once: true })
+      })
+      await swipe(work.y + work.height + 12, middle)
+      await page.waitForFunction(() => window.__swipeFinished, null, { timeout: 5000 })
+      await expect.poll(scroll).toBeGreaterThan(before)
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      await expect.poll(scroll).toBe(0)
+      const top = (await page.locator('.calc-work').boundingBox()).y
+      await swipe(top - 15, top - 115)
+      await expect.poll(scroll).toBeGreaterThan(0)
+      await expect(strokes).toHaveCount(3)
+      assert.deepEqual(f.errors, [])
+    } finally { await context.close() }
+  })
+
   await run('mobile landing controls and glows fit the screen in both themes', async () => {
     const f = await fixture({ user: makeUser() })
     try {
@@ -296,9 +369,29 @@ try {
         active_questions: 20, schools: 1, games_played: 1, avg_accuracy: 0.75, recent_activity: [],
       } }))
       await context.route('**/admin/users?*', r => r.fulfill({ json: [] }))
+      await context.route('**/admin/chat-reports', r => r.fulfill({ json: [
+        { player: 2, reports: 1, latest: 555, guest: false },
+        { player: 6, reports: 1, latest: 333, guest: true },
+      ] }))
+      let active = true
+      await context.route('**/admin/users/2', r => r.fulfill({ json: {
+        id: 2, games: [], accuracy: 0, nickname: 'Fixture', account_status: active ? 'active' : 'disabled',
+      } }))
+      await context.route('**/admin/users/2/status', r => {
+        active = r.request().postDataJSON().is_active
+        return r.fulfill({ json: {} })
+      })
       await page.goto(base + '/admin')
       await expect(page.locator('.stat-grid > .stat-card')).toHaveCount(8)
       await page.getByRole('button', { name: 'Users', exact: true }).click()
+      await page.getByText(/Duel chat reports/).click()
+      await expect(page.getByText('Guest #6', { exact: true })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Review player #6' })).toHaveCount(0)
+      await page.getByRole('button', { name: 'Review player #2' }).click()
+      await page.getByRole('button', { name: 'Disable account' }).click()
+      await page.getByRole('button', { name: 'Activate account' }).click()
+      await expect(page.getByRole('button', { name: 'Disable account' })).toBeVisible()
+      await page.locator('.modal').getByRole('button', { name: 'Close' }).click()
       const table = page.locator('.grid-table')
       await expect(table).toBeVisible()
       assert.ok(await table.evaluate(el => el.scrollWidth > el.clientWidth && document.documentElement.scrollWidth <= innerWidth))
@@ -733,6 +826,67 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('Journey puts the current topic first, lets the learner switch and never locks a completed topic', async () => {
+    const f = await fixture({ user: makeUser() })
+    const { page } = f
+    const topics = Array.from({ length: 9 }, (_, i) => ({
+      subject: 'Science', topic: 'Topic ' + (i + 1), mastered: i < 6,
+      questions_answered: i < 7 ? 10 : 0, correct: i < 6 ? 9 : i === 6 ? 6 : 0,
+      mastery_score: i < 6 ? 0.83 : i === 6 ? 0.58 : 0, today: 0, today_correct: 0,
+    }))
+    try {
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.route('**/quiz/learning*', route => route.fulfill({ json: {
+        learner_id: 42, class_level: 'B4', today: new Date().toISOString().slice(0, 10),
+        topics, subjects: [], reviewed: [], mistakes: [], activity: [],
+      } }))
+      await page.goto(base + '/learning?view=journey&subject=Science')
+      await expect(page.locator('.journey-focus h2')).toHaveText('Topic 7')
+      await expect(page.locator('.journey-mastery')).toContainText('58% mastery')
+      await expect(page.locator('.journey-actions .learn-cta')).toBeInViewport({ ratio: 1 })
+      await expect(page.locator('.learn-path li')).toHaveCount(9)
+      await expect(page.locator('.trail-stop')).toHaveCount(5)
+      await page.locator('.trail-stop').last().click()
+      await expect(page.locator('.journey-focus h2')).toHaveText('Topic 9')
+      await page.locator('.journey-select').first().click()
+      await expect(page.locator('.journey-focus h2')).toHaveText('Topic 1')
+      await expect(page.locator('.journey-actions .learn-cta')).toContainText('Review')
+      await expect(page.locator('[aria-current=step]')).toContainText('Topic 7')
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('results preserve original numbers, retry only eligible questions and keep the score fixed', async () => {
+    const feedback = result.feedback.map((q, n) => n === 3 || n === 11
+      ? { ...q, selected_index: 1, is_correct: false, points: 0 } : q)
+    const round = { ...result, session_id: 71, correct: 10, total: 12, score: 100, accuracy: 10 / 12, feedback }
+    const f = await fixture({ user: makeUser(), summary: {
+      result: round, cfg, revisionItems: round.feedback.filter(q => !q.is_correct),
+    } })
+    const { page } = f
+    try {
+      const submissions = []
+      page.on('request', r => { if (r.method() === 'POST') submissions.push(r.url()) })
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.goto(base + '/summary')
+      const toggle = page.locator('.mistake-revision-toggle')
+      await expect(toggle).toBeInViewport({ ratio: 1 })
+      await expect(toggle).toContainText('Retry 2 questions')
+      await expect(page.locator('.round-strip [data-result=missed]')).toHaveText(['4', '12'])
+      await expect(page.locator('.review .rq-num').first()).toHaveText('4')
+      await page.getByLabel('Answer order').selectOption('original')
+      await expect(page.locator('.review .rq-num').first()).toHaveText('1')
+      await toggle.click()
+      await expect(page.locator('.revision-item')).toHaveCount(2)
+      await page.locator('.revision-option').first().click()
+      await expect(page.locator('.revision-progress')).toContainText('1 of 2 revised')
+      await expect(page.locator('.big-score')).toHaveText('100')
+      assert.deepEqual(submissions, [])
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+
   await run('each theme previews its own progress and victory without playing or spending', async () => {
     const user = makeUser()
     const ids = ['classic', 'mono', 'ocean', 'sunset', 'royal', 'neon']
@@ -752,6 +906,9 @@ try {
       const bursts = new Set()
       for (const id of ids) {
         await expect(dialog).toHaveAttribute('data-palette', id)
+        await dialog.getByRole('button', { name: 'Trail', exact: true }).click()
+        await expect(dialog.locator('.topic-trail')).toHaveAttribute('data-trail', id)
+        await expect(dialog.locator('.trail-stone[data-complete]')).toHaveCount(2)
         await dialog.getByRole('button', { name: 'Quiz', exact: true }).click()
         await expect(dialog.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
         ribbons.add(await dialog.locator('.progress-fill').evaluate(el => getComputedStyle(el).backgroundImage))

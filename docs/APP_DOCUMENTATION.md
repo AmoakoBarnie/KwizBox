@@ -10,6 +10,8 @@ During a quiz, the segmented bar and counter show which question you are on. Red
 
 ## Free Play
 
+Choose your class to see the subjects available in this mode. **All subjects** appears when at least two subjects have standard questions. A subject with only an activity, such as reading, stays available separately. If a saved link no longer works, choose a new class, subject or topic. No different round starts automatically.
+
 Pick a subject and optionally narrow it to a topic. Choose a broad selection for a full round. After each answer, read the explanation when available. If you miss a question, answer two more to unlock an optional retry. A late miss may only appear in the results review.
 
 A retry gives you another chance to recall the answer without changing your mark, streak or XP. Later rounds can draw on your completed answers to revisit difficult material. See [how questions are chosen](04-development/ADAPTIVE_PRACTICE.md).
@@ -73,19 +75,23 @@ Choose **Free Play**, a class from **BS4–BS6** and **Mathematics** while onlin
 
 ### Perfect Run and revision
 
+Check the round length under **Start quiz**. A short selection still works for practice. To try for 12 correct answers, broaden the topic or choose another subject. **Perfect Run goal** becomes available when the selection has at least 12 questions. Reading counts complete passages. Listening counts distinct recordings and adjusts when you choose transcripts.
+
 Turn on **Perfect Run goal** to aim for 12 correct answers. A miss lets you keep playing. A shorter round counts as practice, even if you get every answer right. Choose **Try Perfect Run Again** for a new quiz with the same class, subject, topic and subtopic. Some questions may repeat. Choose **Change selection** to try a broader topic.
 
 After any online Free Play round with missed questions, open **Revise mistakes** before refreshing the results page. Answer each question once and read the explanation. Revision accuracy counts only the questions you have tried again. Your original quiz score stays the same.
 
 ## Daily Challenge
 
-Choose your class and subject. The day changes at midnight UTC. Compare results with someone using the same selection. Different filters or a change to the available bank can produce different questions. Personal Free Play history does not change the Daily pack.
+Choose your class and subject. The menu refreshes at midnight UTC and shows only choices that have opened for Daily. All subjects can receive a new batch later than a single subject. Compare results with someone using the same selection. Different filters or a change to the available bank can produce different questions. Personal Free Play history does not change the Daily pack.
 
 ## Offline Practice
 
-1. While connected, open Offline Practice and download a pack.
+1. While connected, open Offline Practice and download a pack. **Low-data mode** shows choices with text-only questions and saves up to 12. Switch it off to include diagrams.
 2. On the web, wait for the app shell to be ready before closing the app. Android bundles its own shell.
 3. Reopen on the same device and browser profile. Choose Offline Practice to play the saved pack.
+
+If a diagram cannot be saved, the download stops before replacing an existing pack. If images go missing later, reconnect, turn off low-data mode and tap **Restore diagrams** beside the pack. This keeps its questions and practice history. Use **Update** to replace the questions.
 
 The device grades answers locally. Offline scores stay off the leaderboard. If browser storage is cleared or evicted, reconnect to restore the shell and download another pack.
 
@@ -93,7 +99,13 @@ The device grades answers locally. Offline scores stay off the leaderboard. If b
 
 Choose a class and an available subject. Share the six-character code privately with your intended opponent. Codes expire after 24 hours. The room shows progress, while the server calculates the official result from submitted answers. If the questions have changed and the server rejects the code, create a new duel.
 
-Only the host and first other participant can use room chat. A guest can take that seat. Keep personal details out of messages. Mute hides chat on this device for the duel. Messages are temporary and the server can read them. See the [chat rules and limits](07-project-history/decisions/ADR-012-duel-chat.md).
+Share your duel code only with someone you know. The host and first opponent can tap quick replies in the lobby, during play and briefly after results. A guest can take the second seat. Tell a trusted adult if you feel uncomfortable.
+
+- **Mute** hides this room’s messages. **Settings → Account → Family settings** turns off replies across this browser, including on shared devices. Anyone with access to that browser can change the switch.
+- **Block chat** stops replies both ways with this account in current and future duels. You can still play. **Report and block** also alerts staff. Confirm the action or tap **Cancel**. A block remains until either account is deleted. Reports include no conversation.
+- Staff with user-management access can open **Users → Duel chat reports** to review totals and the most recent date per account. Guest reports show counts without a profile link. Check the account and context before acting. A count alone cannot establish misconduct.
+
+See the [chat controls](07-project-history/decisions/ADR-021-duel-controls.md).
 
 ## Progress and accounts
 

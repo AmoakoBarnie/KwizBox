@@ -1,34 +1,14 @@
+import { motion } from 'framer-motion'
 import { Icon } from './Icon.jsx'
-import { useState, useEffect, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { isMuted, toggleMute, setMuted, initSound } from '../sound.js'
-
-const MUTE_KEY = 'stem_mute'
+import { useDevicePreferences } from './DevicePreferences.jsx'
 
 export default function SoundToggle() {
-  const [muted, setMutedState] = useState(() => {
-    try {
-      return localStorage.getItem(MUTE_KEY) === '1' || isMuted()
-    } catch {
-      return false
-    }
-  })
-
-  useEffect(() => {
-    setMuted(muted)
-    try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0') } catch {}
-  }, [muted])
-
-  const handleClick = useCallback(() => {
-    initSound() // Initialize AudioContext on first user interaction
-    toggleMute()
-    setMutedState(isMuted())
-  }, [])
+  const { muted, toggleSound } = useDevicePreferences()
 
   return (
     <button
       className="sound-toggle"
-      onClick={handleClick}
+      onClick={toggleSound}
       aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
       title={muted ? 'Unmute' : 'Mute'}
     >

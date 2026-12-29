@@ -549,44 +549,64 @@ export function offlineLibraryStats(packs = []) {
 
 /* ---------------- Media caching ---------------- */
 
-/**
- * Download question diagrams into the offline media cache.
- *
- * Accepts either an `onProgress({ done, total })` callback or an options
- * object `{ onProgress, skipMedia }`. Low-data mode passes `skipMedia` so
- * images are not fetched or stored. Returns `{ cached, total, skipped }`.
- */
+// Check the actual image, including legacy entries that may contain an HTML fallback.
+async function diagramUrl(response) {
+  if (!response?.ok || !response.headers.get('content-type')?.startsWith('image/')) return null
+  const blob = await response.blob()
+  if (!blob.size) return null
+  const url = URL.createObjectURL(blob)
+  try {
+    if (typeof Image !== 'undefined') {
+      const image = new Image()
+      image.src = url
+      await image.decode()
+    }
+    return url
+  } catch {
+    URL.revokeObjectURL(url)
+    return null
+  }
+}
+
+async function usableDiagram(response) {
+  const url = await diagramUrl(response)
+  if (!url) return false
+  URL.revokeObjectURL(url)
+  return true
+}
+
+/** Count every required diagram, including ones the browser cannot store. */
 export async function cacheOfflineMedia(questions, optionsOrOnProgress) {
   const options = typeof optionsOrOnProgress === 'function'
     ? { onProgress: optionsOrOnProgress }
     : (optionsOrOnProgress || {})
   const onProgress = typeof options.onProgress === 'function' ? options.onProgress : null
   if (options.skipMedia) return { cached: 0, total: 0, skipped: true }
-  if (typeof caches === 'undefined' || typeof fetch === 'undefined' || typeof location === 'undefined') {
-    return { cached: 0, total: 0, skipped: false }
-  }
-  const urls = [...new Set((questions || []).map((question) => question.image_url).filter(Boolean))]
-    .map((url) => {
-      try { return new URL(url, location.origin) } catch { return null }
-    })
-    .filter((url) => url && url.origin === location.origin)
-
-  const cache = await caches.open(MEDIA_CACHE)
+  const paths = [...new Set((questions || []).map(q => q.image_url).filter(Boolean))]
+  const total = paths.length
+  if (!total) return { cached: 0, total, skipped: false }
+  let cache
+  try { cache = await caches.open(MEDIA_CACHE) } catch { return { cached: 0, total, skipped: false } }
   let cached = 0
-  if (onProgress) onProgress({ done: 0, total: urls.length })
-  for (const url of urls) {
+  onProgress?.({ done: 0, total })
+  for (const path of paths) {
     try {
-      const response = await fetch(url.href)
-      if (response.ok) {
-        await cache.put(url.href, response.clone())
-        cached += 1
+      const url = new URL(path, location.origin)
+      if (url.origin !== location.origin) continue
+      if (!await usableDiagram(await cache.match(url.href))) {
+        const response = await fetch(url.href, { cache: 'no-store' })
+        if (!await usableDiagram(response.clone())) continue
+        await cache.put(url.href, response)
+        if (!await usableDiagram(await cache.match(url.href))) continue
       }
+      cached++
     } catch {
-      // A failed image simply falls back to the network URL when online.
+      // Report the shortfall to the caller. Preserve any previous pack.
+    } finally {
+      onProgress?.({ done: cached, total })
     }
-    if (onProgress) onProgress({ done: cached, total: urls.length })
   }
-  return { cached, total: urls.length, skipped: false }
+  return { cached, total, skipped: false }
 }
 
 /**
@@ -610,9 +630,10 @@ export async function offlineMediaUrls(questions) {
       const href = new URL(question.image_url, location.origin).href
       const cache = await caches.open(MEDIA_CACHE)
       const response = await cache.match(href)
-      if (response) map[question.id] = URL.createObjectURL(await response.blob())
+      const url = await diagramUrl(response)
+      if (url) map[question.id] = url
     } catch {
-      // A missing/blocked cache entry simply falls back to the network URL.
+      // The player checks for incomplete media before starting the clock.
     }
   }))
   return map

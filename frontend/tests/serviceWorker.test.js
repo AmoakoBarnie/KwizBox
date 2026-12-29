@@ -140,6 +140,10 @@ test('offline deep links receive exact shell and its CSP, without changing query
   const response = await h.request('/quiz?offline=true&challenge=ABC123&topic=Fractions#answer', { mode: 'navigate' })
   assert.equal(await response.text(), files[0].source)
   assert.equal(response.headers.get('Content-Security-Policy'), "default-src 'self'")
+  for (const path of ['/about', '/settings#data']) {
+    const page = await h.request(path, { mode: 'navigate' })
+    assert.equal(await page.text(), files[0].source)
+  }
   const learning = await h.request('/learning?view=notebook', { mode: 'navigate' })
   assert.equal(await learning.text(), files[0].source)
   assert.equal(h.fetched.length, files.length)

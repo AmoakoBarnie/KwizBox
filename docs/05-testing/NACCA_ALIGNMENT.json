@@ -128,7 +128,8 @@
       "sha256": "b4ebb7ea1e46a6fc874d0bb535981f29e8d92837d60c0d898ade7b2b8fd83656",
       "classes": [
         "B4",
-        "B5"
+        "B5",
+        "B6"
       ],
       "subject": "French"
     },
@@ -137,7 +138,9 @@
       "pages": 185,
       "sha256": "f90993e43ecc3509db61f710a7a187c8284ffb1526054e6436b7d3752c68f638",
       "classes": [
-        "B7"
+        "B7",
+        "B8",
+        "B9"
       ],
       "subject": "French"
     },
@@ -179,7 +182,9 @@
       "pages": 70,
       "sha256": "85600aa3d094a78549a8e7bf614d2c4a22ed1238b8213405fb0625ae9dd0f828",
       "classes": [
-        "B4"
+        "B4",
+        "B5",
+        "B6"
       ],
       "subject": "History"
     },
@@ -303,20 +308,213 @@
         66
       ],
       "note": "Page 66 was checked through the indexed NaCCA text for B4.1.4.1.4. The other edition also defines tripod in its glossary."
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Social-Studies_CCP_JHS-1-3_Revised-1-1.pdf",
+      "pages": 129,
+      "sha256": "568ab837e541565ad3dbfbe5b691f49b6bdd15224d2d83859db12338d3b58692",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Social Studies"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/RELIGIOUS-AND-MORAL-EDUCATION-JHS1-JHS3.pdf",
+      "pages": 114,
+      "sha256": "8ac4e955e2977a2cadf9fa6d0e18c544fcf029faae85d549ed7abedb92cf25a4",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Religious and Moral Education"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/Career-Technology-JHS1-JHS3.pdf",
+      "pages": 165,
+      "sha256": "c9a2c685038d550acafdcea378d1b7d16d81d28cb8643c1287019da4178bb179",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Career Technology"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/PHYSICAL-EDUCATION-AND-HEALTH-JHS1-JHS3.pdf",
+      "pages": 93,
+      "sha256": "1bbdc4cd05b0c56512f60b231e9fde99a8c2947f17b78ee40f04f6b03bf4d02c",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Physical Education and Health"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/CREATIVE-ARTS-AND-DESIGN-JHS1-JHS3.pdf",
+      "pages": 136,
+      "sha256": "72fef0cb24e07307df33251e6e4b17e11214f719cab6863c82058c6f1e3d7d3c",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Creative Arts and Design"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/GHANAIAN-LANGUAGE-JHS1-JHS3.pdf",
+      "pages": 107,
+      "sha256": "cb16d15f9766dec29734057627c49dc6ef40b3250212c71e96d6b0571177e077",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Ghanaian Language"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ARABIC-JHS1-JHS3.pdf",
+      "pages": 154,
+      "sha256": "a402063569aee0590587d700d73f02fd7b9950dea7f036a327b7b88e0d6bb479",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Arabic"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf",
+      "pages": 118,
+      "sha256": "0cf66119eab18ff75641f8c5e8223df0465b7441cfe8e70fb24ebca40799445e",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "General Science"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/PHYSICAL-EDUCATION-HEALTH-CORE-Curriculum.pdf",
+      "pages": 88,
+      "sha256": "57c53773999e469ac9935e8295661c9d590b51bbef1faab9a2101bf277d174bf",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Core Physical Education and Health"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf",
+      "pages": 145,
+      "sha256": "a3325f56787204d791098d3ecc8b5f8ba9aad004c57ac77b75d43933674951ae",
+      "classes": [
+        "S1"
+      ],
+      "subject": "Accounting"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-2_-LV-Online.pdf",
+      "pages": 179,
+      "sha256": "6e31cb5696e604c8b472391cfc254f600a7d4c605f0986f388d9d1df06d4c800",
+      "classes": [
+        "S2"
+      ],
+      "subject": "Accounting"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2026/09/Accounting_LM_Y3_Online_LV.pdf",
+      "pages": 119,
+      "sha256": "daac6cf39bf80069369381f9ea0ebd79b66da285772abd03029e4511da6e83b0",
+      "classes": [
+        "S3"
+      ],
+      "subject": "Accounting"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-Year-1-LM-LV.pdf",
+      "pages": 198,
+      "sha256": "a0b1ba8348b6cd431db544392b1e4a8ec23cfd0b0c8a83d6be4bc85c8985a9c6",
+      "classes": [
+        "S1"
+      ],
+      "subject": "Business Management"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Business-Management-2-covered-lv.pdf",
+      "pages": 212,
+      "sha256": "c0d972cac9193c625267da837a38669dd26271f49a9ba2ac3e7f4c32407267aa",
+      "classes": [
+        "S2"
+      ],
+      "subject": "Business Management"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2026/11/Business-Management-Year-3-LM-LV.pdf",
+      "pages": 175,
+      "sha256": "663e3ae3f1307ea998626b1f4d05a1b7ec719efb01833c841c61d169ee0144ed",
+      "classes": [
+        "S3"
+      ],
+      "subject": "Business Management"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6.pdf",
+      "pages": 77,
+      "sha256": "8dfa701d7e0d1ef318ce0ffdbb8e0363395e5ed5b26798cf58937c47010d04e9",
+      "classes": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Religious and Moral Education"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/GHANAIAN-LANGUAGE-B4-B6.pdf",
+      "pages": 119,
+      "sha256": "3dad5f474de7d6428131efdf138e4030709448fd57ec800d551d1966bf53f9f0",
+      "classes": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Ghanaian Language"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/CREATIVE-ARTS-B4-B6-.pdf",
+      "pages": 142,
+      "sha256": "848d2d6eac17570e2f3b3b7a492787abd50fab70daa722d8eb0c1a312a516b9f",
+      "classes": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Creative Arts"
     }
   ],
-  "reviewed_curriculum.json": "586316e7bd60f3795a7abdd4becdec060315b5d13c7dd4f44a161cfe7ad60497",
+  "reviewed_curriculum.json": "288a050e7b97e936a4c77a42e559096d0fbbf81733af043c648e57e72a272941",
   "curriculum_exceptions.json": "3354344892115c531b34374a16ac3dafdb02321bfbb25689c2017e115020dd1b",
-  "reviewed_questions.json": "1f82f603d45aefcfce80650ec0d47d3ba8535a2108a99d309f8cd4be3c1e1f98",
+  "reviewed_questions.json": "0cc3e77b7c49b24f10aa67bbf8262a245e2fd1fd176e552127bc3f22fb97b306",
   "CURRICULUM_AT_E714EB3.json": "6e4eb2081ca7513b29bcd6b7a7ca90fc936282b108deede049e77c5526dcb758",
   "before_shs2": {
     "revision": "2b2d1aafa70146b6102c5e94c59e4a916620e040",
     "reviewed_questions.json": "d55b68d259bf64319f277a31770e93ffa88548248f6fd042502c68fe3143b5fb",
     "reviewed_curriculum.json": "a2ec2542e0a6d4e5147ffa27a796a365dc2126a4678316cb6c10c3d70d3d896d"
   },
-  "before_shs1_biology": {
-    "revision": "74dc41d83f70eb78beae0fcf0ac52e7a9d4d76c3",
+  "before_coverage": {
+    "revision": "72fc8cf0082305dfe77b0ecb91ab868ba7afb7c0",
     "reviewed_questions.json": "d12c8271019e8f588882564037f714757e249167da57b1d4fb6da936204026ce",
-    "reviewed_curriculum.json": "91d2db6009b11e2dc85c1ed1a430ec005329feca1afc7f6da8ba47b1e0c3ae49"
+    "reviewed_curriculum.json": "91d2db6009b11e2dc85c1ed1a430ec005329feca1afc7f6da8ba47b1e0c3ae49",
+    "routes/reviewed_daily_start_dates.json": "ee791b7ae936360fc886ae5daa46d1059f82c51a9c7a8658ed9dd989ce1e06f4"
+  },
+  "before_shs1_biology": {
+    "revision": "49ba74f47acd0c08cd4403780865835943960592",
+    "reviewed_questions.json": "dc0e70a2a5175042ec77d52923b42dab509f5e9daf47f69fd6d7e8a895b00d3c",
+    "reviewed_curriculum.json": "3a7c024fe0499d627fa7f2650f5d63de04edbe50c67dc12deaaf28c9bfdd735a",
+    "routes/reviewed_daily_start_dates.json": "3094c992eb91c06a663e022205aa1511291ebe75f7544d5fe362c35d61a31ee9"
   }
 }

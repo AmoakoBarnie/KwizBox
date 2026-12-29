@@ -1,5 +1,33 @@
 # BUG_TRACKER.md
 
+## 2026-12-29 | Calculation workspace gestures
+
+Reproduced in mobile Chromium emulation. With two fingers on the pad, lifting the second could end the first stroke because the capture-loss handler cleared the active pointer unconditionally. The handler now checks the pointer ID. A local browser test verifies the original stroke continues and outside swipes still scroll.
+
+## 2026-12-29 | Learner interface preview
+
+The quiz chooser used its mount-time class even if the account was still loading. Deriving the saved class until a manual choice arrives fixes direct visits and preserves links. Daily feedback now acknowledges the visible tick. The current topic, Next and eligible retries have moved up on short screens. Long passages and expanded answers can still scroll.
+
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+A successful individual pack did not establish that every advertised choice worked, or that valid paths had not disappeared. The regression test checks both directions against the independent teaching map and exercises shared and specialist modes.
+
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+The browser offered 12-question goals from class labels even for narrow topics and incomplete activities. Recent browser exclusions could also shorten an eligible Perfect Run. The preview uses active pools and the initial goal now follows the same history rules as a repeat.
+
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+Low-data choices included image-only topics. Saving questions before checking the media cache could silently replace a playable pack with an incomplete one. The browser test also raced the first worker-controlled navigation in #121.
+
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+An old subject link silently cleared the selection. A single ordinary subject plus an activity-only subject could incorrectly enable All subjects. A failed refresh could leave old choices on screen.
+
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+The old chat allowed typing at any age and offered only local mute. Control confirmation now checks the original seat and join time so a replacement player cannot inherit an earlier report or block.
+
 ## 2026-12-29 | Inconsistent curriculum filters
 
 Reviewed Free Play, classic modes and the editor drew labels from different sources. The fix uses a reviewed grade-specific map and rejects stale class selections. A test for 60 authored questions admitted a 61st record after the evaporation item moved to Basic 5. The fixture now excludes incoming transfers as well as primary source rows. The full-bank regression separately requires that transfer.

@@ -17,6 +17,16 @@ export const SUBJECTS = [
   'Government',
   'Geography',
   'Agricultural Science',
+  'Accounting',
+  'Arabic',
+  'Business Management',
+  'Career Technology',
+  'Core Physical Education and Health',
+  'Creative Arts',
+  'Creative Arts and Design',
+  'General Science',
+  'Ghanaian Language',
+  'Physical Education and Health',
 ]
 
 // These keys also identify saved sessions and API filters. Translate at display time.
@@ -32,11 +42,12 @@ export function subjectLabel(subject, level) {
 }
 
 // Only the server knows which reviewed paths are active for this mode.
-export function subjectsForClass(catalogue, level) {
+export function subjectsForClass(catalogue, level, sizes) {
   if (!level) return []
   const choices = SUBJECTS.filter(name => Object.hasOwn(catalogue?.[name] || {}, level))
-  if (choices.every(name => !Object.keys(catalogue[name][level]).length)) return choices
-  return choices.length > 1 ? [...choices, 'Mixed'] : choices
+  // Empty maps identify dedicated activities, which never enter a mixed round.
+  const standard = choices.filter(name => Object.keys(catalogue[name][level]).length > 0)
+  return standard.length > 1 && (!sizes || sizes.Mixed?.total > 0) ? [...choices, 'Mixed'] : choices
 }
 
 export function editorPaths(manifest, level) {

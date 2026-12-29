@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { calculationIndex, formatInstructions, isCalculation, matchesFormat, parseNumber } from '../calculations.js'
 import { Icon } from './Icon.jsx'
 import './CalculationAnswer.css'
@@ -12,6 +12,22 @@ function WorkingSpace() {
   const [strokes, setStrokes] = useState([])
   const [erase, setErase] = useState(false)
   const active = useRef(null)
+  const paper = useRef(null)
+
+  useEffect(() => {
+    // Touch events stay on the element where the gesture began, even past
+    // its edge. Keep the fallback for mobile WebViews local to the paper.
+    const surface = paper.current
+    function holdPage(event) {
+      if (event.cancelable) event.preventDefault()
+    }
+    surface.addEventListener('touchstart', holdPage, { passive: false })
+    surface.addEventListener('touchmove', holdPage, { passive: false })
+    return () => {
+      surface.removeEventListener('touchstart', holdPage)
+      surface.removeEventListener('touchmove', holdPage)
+    }
+  }, [])
 
   function point(event) {
     const box = event.currentTarget.getBoundingClientRect()
@@ -21,10 +37,15 @@ function WorkingSpace() {
   }
   function start(event) {
     if (active.current !== null || event.button !== 0) return
+    event.preventDefault()
     active.current = event.pointerId
     event.currentTarget.setPointerCapture(event.pointerId)
     const p = point(event)
     setStrokes(lines => [...lines, { erase, points: p + ' ' + p }])
+  }
+  function finish(event) {
+    // Another finger lifting must not interrupt the writing hand.
+    if (active.current === event.pointerId) active.current = null
   }
   function move(event) {
     if (active.current !== event.pointerId) return
@@ -39,10 +60,10 @@ function WorkingSpace() {
   return (
     <div className="calc-work">
       <small>Draw or type your working. It clears on the next question.</small>
-      <svg className="calc-paper" role="img" aria-label="Drawing space for your working"
+      <svg ref={paper} className="calc-paper" role="img" aria-label="Drawing space for your working"
         viewBox="0 0 600 360" preserveAspectRatio="none"
         onPointerDown={start} onPointerMove={move}
-        onLostPointerCapture={() => { active.current = null }}>
+        onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}>
         {strokes.map((line, i) => (
           <polyline key={i} fill="none" stroke={line.erase ? 'white' : '#193c64'}
             strokeWidth={line.erase ? 34 : 4} strokeLinecap="round" strokeLinejoin="round"

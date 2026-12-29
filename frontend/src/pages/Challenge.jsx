@@ -1,3 +1,6 @@
+import { accountTheme } from '../rewards.js'
+import { ThemeMark } from '../components/ThemeArt.jsx'
+import './DuelArena.css'
 import CampusHeader from '../components/CampusHeader.jsx'
 import { subjectLabel } from '../subjects.js'
 import { Icon } from '../components/Icon.jsx'
@@ -36,31 +39,55 @@ function CodeDisplay({ code }) {
   )
 }
 
-function DuelLobby({ duel, others }) {
-  const live = duel.status === 'open'
+// The crests belong to the viewer's chosen theme. They do not expose a
+// friend's account details, avatar or subscription to any shop theme.
+function DuelLineup({ local, visitor, present = false }) {
+  const { user } = useAuth()
+  const theme = accountTheme(user)
   return (
-    <div className={`duel-lobby ${duel.status}`}>
-      <span className={`duel-dot ${duel.status}`} aria-hidden="true" />
+    <div className="duel-lineup">
+      <div className="duel-seat">
+        <span className="duel-avatar"><ThemeMark theme={theme} /></span>
+        <span><strong>You</strong>{local && <small>{local}</small>}</span>
+      </div>
+      <span className="duel-versus" aria-label="versus">VS</span>
+      <div className="duel-seat rival">
+        <span><strong>Friend</strong>{visitor && <small>{visitor}</small>}</span>
+        <span className="duel-avatar">
+          <svg viewBox="0 0 44 44" fill="none" stroke="var(--accent-ink)" strokeWidth="2.4"
+            strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+            <path fill="var(--blue)" d="M22 2 40 9v13Q39 35 22 42 6 35 4 22V9Z" />
+            <path fill="var(--reward)" d="M22 7 35 12v10q-1 9-13 15Q10 31 9 22V12Z" />
+            {present
+              ? <path d="m15 21 5 5 9-10" strokeWidth="3.7" />
+              : <path fill="var(--accent-ink)" stroke="none" d="m22 12 3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z" />}
+          </svg>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function DuelLobby({ duel, others, loaded = false }) {
+  const live = duel.status === 'open'
+  const present = live && others.length > 0
+  // The relay reports presence, not the other player's readiness to start.
+  const visitor = !live ? 'Unknown' : present ? 'In room' : 'Waiting'
+  return (
+    <div className={`duel-lobby ${duel.status}`} role="status">
+      <DuelLineup local={loaded ? 'Quiz ready' : 'Code ready'} visitor={visitor} present={present} />
       <div className="duel-lobby-text">
-        <strong>{live ? <><Icon name="online" /> Live duel room</> : duel.status === 'connecting' ? 'Connecting to duel room…' : 'Duel room offline'}</strong>
-        <p className="hint" style={{ margin: '2px 0 0' }}>
+        <strong><span className={`duel-dot ${duel.status}`} aria-hidden="true" />
+          {live ? 'Live duel room' : duel.status === 'connecting' ? 'Connecting to duel room…' : 'Duel room offline'}
+        </strong>
+        <p className="hint">
           {!live
-            ? 'Retrying automatically — your quiz still works either way.'
-            : others.length
+            ? 'Reconnecting automatically. You can still play.'
+            : present
               ? `${others.join(', ')} ${others.length === 1 ? 'is' : 'are'} here. Start together for a live race!`
               : 'Waiting for your friend to enter the code…'}
         </p>
       </div>
-      {live && duel.players.length > 0 && (
-        <div className="duel-avatars" aria-label={`${duel.players.length} players in the room`}>
-          {duel.players.slice(0, 4).map((name, i) => (
-            <span key={`${name}-${i}`} className={`duel-avatar${name === others[0] ? ' rival' : ''}`} title={name}>
-              {name.charAt(0).toUpperCase()}
-            </span>
-          ))}
-          {duel.players.length > 4 && <span className="duel-more">+{duel.players.length - 4}</span>}
-        </div>
-      )}
     </div>
   )
 }
@@ -237,9 +264,10 @@ function Duel() {
       <button className="back" onClick={() => nav('/')}>‹ Home</button>
       <CampusHeader title="Live duel" icon="duel" />
       <motion.div className="card" variants={fadeUp} custom={0} initial="hidden" animate="show">
-        <p className="hint" style={{ margin: '0 0 16px' }}>
-          Answer the same 12 questions and follow your friend’s progress live.
-        </p>
+        {!myChallenge && <>
+          <DuelLineup />
+          <p className="hint duel-intro">Race through the same 12 questions together.</p>
+        </>}
 
         <div className="tabs" style={{ marginBottom: 16 }}>
           <button aria-pressed={mode === 'create'} className={`tab ${mode === 'create' ? 'active' : ''}`} disabled={loading} onClick={() => switchMode('create')}>
@@ -351,7 +379,7 @@ function Duel() {
         {/* CREATED CHALLENGE — share code */}
         {myChallenge && mode === 'awaiting' && (
           <motion.div variants={fadeUp} custom={2} initial="hidden" animate="show">
-            <p className="hint" style={{ margin: '0 0 8px' }}>Your challenge is ready! Share the code only with your friend. The first player to join gets access to chat.</p>
+            <p className="hint" style={{ margin: '0 0 8px' }}>Your challenge is ready! Share the code only with your friend. Only the first player to join can exchange quick replies with you.</p>
             <CodeDisplay code={myChallenge.code} />
             <DuelLobby duel={duel} others={others} />
             <div className="challenge-meta">
@@ -380,7 +408,7 @@ function Duel() {
               You have {questions.length} {subjectLabel(myChallenge?.subject, myChallenge?.class_level)} questions for Class {classLabel(myChallenge?.class_level)}.
               Your friend uses the same code to get the exact same questions.
             </p>
-            <DuelLobby duel={duel} others={others} />
+            <DuelLobby duel={duel} others={others} loaded />
             <div className="row">
               <button className="btn primary" onClick={startQuiz} whileTap={{ scale: 0.97 }}>
                 <Icon name="play" /> Start my quiz

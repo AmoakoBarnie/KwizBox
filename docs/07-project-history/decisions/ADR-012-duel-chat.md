@@ -1,5 +1,7 @@
 # ADR 012 | Private duel chat
 
+Partly superseded by [ADR 021](ADR-021-duel-controls.md) on 29 December 2026.
+
 Accepted 24 December 2026. The owner chose typed chat, quick replies,
 room limits and mute for live duels.
 

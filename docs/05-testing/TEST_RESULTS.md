@@ -1,5 +1,72 @@
 # TEST_RESULTS.md
 
+## 2026-12-29 | Calculation workspace gestures
+
+From `frontend/`, `npm run build` succeeded with a chunk size warning. `node --test tests/*.test.js` passed 161/161. Against a local Vite preview, `node tests/e2e-gameplay-ui.mjs http://127.0.0.1:5182` passed 27/27 using mock responses. The regression covers both stroke boundaries, lifting a second finger, cancellation and separate swipes starting above and below the workspace.
+
+Additional Chromium checks across six themes used simulated touch and pen input at 320 or 390 CSS pixels wide. Erasing, undo, clearing, typed notes, keypad entry and reset on the next question passed. No physical device was used.
+
+On the first run of PR #129, Chromium continued scrolling after the test reset the viewport. The test now waits for the first swipe's `scrollend` event before resetting. The gesture test passed ten consecutive local runs, and `node tests/run-gameplay-browser.mjs` passed all 17 audit and 27 UI tests.
+
+## 2026-12-29 | Learner interface preview
+
+The frontend built on the 7234f67 snapshot with `npm run build`. Vite reported the existing large chunk warning. The following commands passed from the frontend folder using Chromium and a local preview with fixture APIs.
+
+- `node --test tests/*.test.js` passed 161 tests.
+- `node tests/auth-offline.mjs` passed 7 cases.
+- `node tests/e2e-quiz-setup.mjs` passed 3 cases covering the saved class, late account response and offline save.
+- `node tests/e2e-gameplay-audit.mjs` passed 17 cases.
+- `node tests/e2e-gameplay-ui.mjs` passed 26 cases, including current-topic selection, six shop previews and unscored revision.
+
+Additional local checks covered 92 screen layouts on the initial design build and 32 interactions on the updated catalogue. The latter included all six themes, a 320 px viewport, distinct subject icons, choice expansion, Daily feedback, mission links and score preservation. Fixture testing does not verify a deployed server or a physical phone.
+
+## 2026-12-29 | Phase 1 production checks
+
+All 11 [main checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52530865325) passed for `e12be34`. See the [public comparison](PHASE_1_AUDIT.md#public-production-checks) for scope and counts.
+
+- Used `curl -fsS` on [KwizBox](https://kwizbox-gh.fly.dev) for health, readiness, page HTML, the worker, its eight files and the public curriculum. Compared HTTP 200 bodies against the local build. Used the query parameters in [the web client](../../frontend/src/api.js) for the manifest, both offline trees and nine pairs of class previews. Compared parsed JSON with a local Rust server using all 4,781 reviewed entries. All 21 matched after checking the variable Daily countdown separately.
+- Compared each referenced diagram and listening clip with its build source. All 58 SVG and 60 MP3 responses matched byte for byte, with the expected content types.
+- In `frontend`, ran `node tests/e2e-rust-gameplay.mjs` on a disposable Rust and SQLite instance. All six core browser scenarios passed, including guest previews, quiz retries, duel controls, report and block, registration, sign-out and return login.
+- Repeated `kwizbox-db-maintenance backup`, `python3 scripts/verify_restore.py "$SNAPSHOT" --sha256 "$RECORDED_SHA256"`, then `kwizbox-db-maintenance restore` on a disposable copy and `verify` on its output with synthetic progress. All 26 tables matched, integrity passed, foreign-key violations were zero and the original checksum held. No production backup was accessed.
+
+Independent review — A separate AI reviewer recomputed menu counts from the teaching map and checked the saved public responses. The reviewer verified the offline shell against its integrity entries and compared all 118 media responses with the source files.
+
+## 2026-12-29 | Phase 1.7 | Catalogue regression audit
+
+On `49ba74f` plus this patch, `cargo test --locked --lib every_ -- --nocapture` passed five tests including 1,666 standard offline, 1,666 low-data and 1,684 Free Play selections. `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 4,224 group/date cases. Rust formatting, all-target Clippy with warnings denied and a locked binary build passed. The Rust and Python restore rehearsal on synthetic progress and 4,781 entries matched all 26 tables. Integrity and checksum passed, with zero foreign-key violations.
+
+`python3 -m unittest discover -s scripts/tests` passed 114 tests. `npm run build`, `node --test tests/*.test.js` (159), `node tests/run-gameplay-browser.mjs` (41), `node tests/e2e-offline-start.mjs` (nine), `node tests/policy-check.mjs` (three pages) and `node tests/policy-facts.mjs` (33 assertions) passed.
+
+Independent review — Pass. The independent reviewer reproduced the 5,016 selections, 4,224 Daily cases, 4,774 mapped IDs, seven withheld entries, 58 images and 60 audio files. They checked the 26-table restore log, test commands and [consolidated audit](PHASE_1_AUDIT.md). Production data and physical devices were outside this test run.
+
+## 2026-12-29 | Phase 1.6 | Daily and Perfect Run eligibility
+
+On `e59d686` plus this patch, `cargo test --locked --test round_availability --test curriculum_parity_live --test reading --test listening --test calculations --lib` passed 104 tests. The separate `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 2,720 draws. Rust formatting, build and Clippy with warnings denied passed.
+
+`npm run build`, `node --test tests/*.test.js` (159) and `node tests/run-gameplay-browser.mjs` (41) passed. The midnight fixture now waits for the first menu before changing the day, since development mode can request a menu twice. The built Rust app passed `node tests/e2e-reading.mjs`, `node tests/e2e-calculations.mjs` and `node tests/e2e-listening.mjs` with disposable data.
+
+Independent review — Pass. The independent reviewer ran 31 Node tests, three Rust integration tests and the date boundary check. Separate browser fixtures confirmed that three reading questions and 11 calculations allow practice, 12 distinct recordings enable the goal and an empty assisted pool prevents starting. Shared Daily eligibility was checked separately.
+
+## 2026-12-29 | Phase 1.5 | Offline choices and diagrams
+
+On `f783982` plus this patch, `cargo test --locked --test curriculum_parity_live --test gameplay_integrity` passed 21 tests after adding the required strand to the synthetic B8 fixture. Rust formatting, locked build and Clippy with warnings denied passed. `npm run build`, `node --test tests/*.test.js` (158) and `node tests/run-gameplay-browser.mjs` (38) passed. `node tests/e2e-offline-start.mjs` passed all nine scenarios twice, including invalid image data, eviction, repair and a cold restart using Chromium, Rust and isolated SQLite.
+
+Independent review — Pass. A separate reviewer ran 23 Node tests and verified failed updates preserved the previous questions and practice history in a browser. Missing images blocked play, restoration recovered the original pack and low-data mode prevented image requests. The worker test still requires a real cold restart.
+
+## 2026-12-29 | Phase 1.4 | Available quiz subjects
+
+On `acc1fd3` plus this patch, `npm run build` passed. `node --test tests/*.test.js` passed 157 tests. `node tests/run-gameplay-browser.mjs` passed 14 gameplay and 24 UI checks with local fixtures, including 320px stale-link recovery, class changes, empty menus and retry. `cargo test --locked --test curriculum_parity_live` passed four tests against the disposable database.
+
+Independent review — Pass. The independent reviewer ran all five curriculum unit tests and four chooser scenarios, then separately checked reading, listening, calculation links and unavailable Daily and Offline subjects in a browser. No blockers.
+
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+On `74dc41d` plus this patch, `cargo test --locked --test admin_parity --test admin_smoke --test duel_chat --test schema --test auth` passed 43 tests. `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked` passed. `python3 -m unittest discover -s scripts/tests` passed 111 tests.
+
+`npm run build`, `node --test tests/*.test.js` (156), `node tests/run-gameplay-browser.mjs` (36), `node tests/policy-check.mjs` (three pages) and `node tests/policy-facts.mjs` (33 assertions) passed. The six core `node tests/e2e-rust-gameplay.mjs` scenarios passed with a local Rust server, SQLite and Chromium, including guests, mute, the browser preference, reporting, blocks and scoring.
+
+Independent review — Passed after corrections. The independent reviewers checked the moderation toggle, guest links and cleanup, message labels and stale confirmations. The final reviewer reran all four chat tests and independently verified the timestamp checks in SQLite, including legacy nulls and ID reuse.
+
 ## 29 December 2026 | NaCCA curriculum alignment
 
 Local results against the full e714eb3 catalogue and disposable SQLite, including the 210 additions scheduled for Daily on 30 December. These results cover the local test database only.

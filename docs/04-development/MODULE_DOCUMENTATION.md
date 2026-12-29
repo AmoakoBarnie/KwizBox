@@ -47,6 +47,7 @@
 | `src/api.js` | The fetch client (all API calls go through this) |
 | `src/auth.jsx` | AuthContext — JWT lifecycle, auto-validation on mount |
 | `src/styles.css`, `src/themes.css` | Base controls, screen palettes, scene motion and scoped shop previews |
+| `src/components/CalculationAnswer.jsx`, `CalculationAnswer.css` | Shared Mathematics working space, hints and answer entry. The drawing SVG captures the writing pointer and prevents native scrolling for touches that start on the pad. Swipes above and below the workspace retain normal page scrolling. |
 | `src/components/ThemeShop.jsx`, `ThemeShop.css` | Profile catalogue, preview dialog, purchase and equip actions. Refreshes the account to show confirmed ownership, selection and balance. |
 | `src/pages/Profile.jsx`, `Profile.css` | My Progress navigation and account controls. The URL fragments `#rewards`, `#avatar` and `#theme-shop` select a section. Only the selected section mounts. Missing or unavailable sections open Overview. |
 | `src/pages/ProgressOverview.jsx` | Renders the account's scores, level, weekly league, subject and topic accuracy, 56 days of UTC activity and personal records. |

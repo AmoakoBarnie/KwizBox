@@ -2,6 +2,7 @@ import { listeningParams, supportsListening } from '../listening.js'
 import { ListeningSetup } from '../components/ListeningPlayer.jsx'
 import { calculationParams, supportsCalculations } from '../calculations.js'
 import { Icon } from '../components/Icon.jsx'
+import SubjectIcon from '../components/SubjectIcon.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -10,7 +11,7 @@ import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import { subjectLabel, subjectsForClass } from '../subjects.js'
 import { readingParams, supportsReading } from '../reading.js'
-import { resolveCurriculumSelection } from '../quizRules.js'
+import { PERFECT_RUN_TARGET, resolveCurriculumSelection, roundCapacity } from '../quizRules.js'
 import PlayBanner from '../components/PlayBanner.jsx'
 import { useStillMascots } from '../components/Mascot.jsx'
 import './ChooseQuiz.css'
@@ -35,7 +36,7 @@ import '../offlinePractice.css'
 
 // Keep the panel mounted across background updates so a choice stays
 // under a learner’s finger while curriculum data arrives.
-function ChoiceRow({ label, icon, selected, options, display, placeholder, expanded, toggle, choose, disabled, grid }) {
+function ChoiceRow({ label, icon, selected, options, display, placeholder, expanded, toggle, choose, disabled, grid, subjects }) {
   const trigger = useRef(null)
   const still = useStillMascots()
   function close() {
@@ -44,11 +45,13 @@ function ChoiceRow({ label, icon, selected, options, display, placeholder, expan
     trigger.current.focus({ preventScroll: true })
   }
   return (
-    <div className="section-row" onKeyDown={event => {
+    <div className={subjects ? 'section-row subject-choices' : 'section-row'} onKeyDown={event => {
       if (event.key === 'Escape' && expanded) close()
     }}>
       <button ref={trigger} className="section-row-btn" aria-expanded={expanded} onClick={toggle} disabled={disabled}>
-        <span className="section-row-label"><Icon name={icon} />{label}</span>
+        <span className="section-row-label">
+          {subjects && selected ? <SubjectIcon subject={selected} /> : <Icon name={icon} />}{label}
+        </span>
         <span className="section-row-value">
           <span className={selected ? '' : 'placeholder'}>{selected ? display(selected) : placeholder}</span>
           <span aria-hidden="true" className="section-arrow" />
@@ -68,7 +71,8 @@ function ChoiceRow({ label, icon, selected, options, display, placeholder, expan
                 {options.map(option => (
                   <button key={option} className={selected === option ? 'inline-chip selected' : 'inline-chip'}
                     aria-pressed={selected === option} onClick={() => { choose(option); close() }}>
-                    {display(option)}
+                    {subjects && <span className="subject-stamp"><SubjectIcon subject={option} /></span>}
+                    <span>{display(option)}</span>
                     {selected === option && <span className="popup-check" aria-hidden="true">✓</span>}
                   </button>
                 ))}
@@ -81,47 +85,58 @@ function ChoiceRow({ label, icon, selected, options, display, placeholder, expan
   )
 }
 
+function requestedActivity(params, selection) {
+  if (supportsListening(selection) && params.get('listening') === 'true') return 'listening'
+  if (supportsReading(selection) && params.get('reading_passages') === 'true') return 'reading'
+  if (supportsCalculations(selection) && params.get('calculations') === 'true') return 'calculations'
+  return ''
+}
+
 export default function ChooseQuiz() {
   const { user } = useAuth()
   const still = useStillMascots()
   const nav = useNavigate()
   const [params] = useSearchParams()
-  const [cls, setCls] = useState(params.get('class_level') || user?.class_level || '')
+  // A direct visit can render before the saved account arrives. An explicit
+  // link or a choice already made on this screen must always take priority.
+  const initialClass = params.get('class_level') || user?.class_level || ''
+  const [chosenClass, setCls] = useState('')
+  const cls = chosenClass || (CLASSES.includes(initialClass) ? initialClass : '')
+  const [unavailableSubject, setUnavailableSubject] = useState(false)
   const [subject, setSubject] = useState(params.get('subject') || '')
   const [topic, setTopic] = useState(params.get('topic') || '')
   const [subTopic, setSubTopic] = useState(params.get('sub_topic') || '')
   const offline = params.get('offline') === 'true'
   const daily = !offline && params.get('daily') === 'true'
   const selection = { class_level: cls, subject, daily, offline }
-  const canRead = supportsReading(selection)
-  const canCalculate = supportsCalculations(selection)
-  const canListen = supportsListening(selection)
-  const [activity, setActivity] = useState(() => {
-    if (canListen && params.get('listening') === 'true') return 'listening'
-    if (canRead && params.get('reading_passages') === 'true') return 'reading'
-    if (canCalculate && params.get('calculations') === 'true') return 'calculations'
-    return ''
-  })
+  const [chosenActivity, setActivity] = useState(null)
+  const activity = chosenActivity ?? requestedActivity(params, selection)
   const [assisted, setAssisted] = useState(() => params.get('transcript_assist') === 'true')
-  const listening = canListen && activity === 'listening'
-  const otherActivity = (canRead && activity === 'reading') || (canCalculate && activity === 'calculations')
-  const special = listening || otherActivity
   const mode = offline ? 'Offline Practice' : daily ? 'Daily Challenge' : 'Free Play'
-  const [perfectRun, setPerfectRun] = useState(
+  const [wantsPerfect, setPerfectRun] = useState(
     () => !offline && !daily && params.get('perfect_run') === 'true',
   )
   const [curriculum, setCurriculum] = useState(null)
   const [curriculumError, setCurriculumError] = useState('')
   const [curriculumRetry, setCurriculumRetry] = useState(0)
-  const curriculumKey = JSON.stringify([cls, offline, daily])
+  const [prefs, setPrefs] = useState(getOfflinePrefs)
+  const textOnly = offline && prefs.lowData
+  const curriculumKey = JSON.stringify([cls, offline, daily, textOnly])
   const loaded = curriculum?.key === curriculumKey
-  const available = loaded ? subjectsForClass(curriculum.data, cls) : []
+  const available = loaded ? subjectsForClass(curriculum.data, cls, curriculum.sizes) : []
+  const activities = loaded ? curriculum.activities : null
+  const canRead = supportsReading(selection) && activities?.reading > 0
+  const canCalculate = supportsCalculations(selection) && activities?.calculations > 0
+  const canListen = supportsListening(selection) && activities?.listening > 0
+  const listening = canListen && activity === 'listening'
+  const otherActivity = (canRead && activity === 'reading') || (canCalculate && activity === 'calculations')
+  const special = listening || otherActivity
+  const activityUnavailable = loaded && Boolean(activity) && !special
   const byTopic = loaded ? curriculum.data?.[subject]?.[cls] || {} : {}
   const { topics, subTopics } = resolveCurriculumSelection(byTopic, topic, subTopic, true)
   const loadingTopics = Boolean(cls && !loaded && !curriculumError)
   const [open, setOpen] = useState(null) // 'class' | 'subject' | 'topic' | 'subtopic'
   const [library, setLibrary] = useState([])
-  const [prefs, setPrefs] = useState(getOfflinePrefs)
   const [offlineBusy, setOfflineBusy] = useState(false)
   const [offlineMessage, setOfflineMessage] = useState('')
   const [downloadState, setDownloadState] = useState(null)
@@ -140,22 +155,30 @@ export default function ChooseQuiz() {
     let cancelled = false
     setCurriculumError('')
     if (!cls || !online) return
-    api.curriculum.topics(daily, offline)
-      .then(data => {
+    setCurriculum(null)
+    let midnight
+    api.curriculum.topics(daily, offline, textOnly, cls)
+      .then(result => {
         if (cancelled) return
-        if (!subjectsForClass(data, cls).includes(subject)) {
+        const data = result.topics ?? result
+        const { sizes, activities, refresh_in: refreshIn } = result
+        if (daily && refreshIn > 0) {
+          midnight = setTimeout(() => setCurriculumRetry(n => n + 1), refreshIn * 1000)
+        }
+        if (!subjectsForClass(data, cls, sizes).includes(subject)) {
+          if (subject) setUnavailableSubject(true)
           setSubject('')
           setTopic('')
           setSubTopic('')
           setActivity('')
         }
-        setCurriculum({ key: curriculumKey, data })
+        setCurriculum({ key: curriculumKey, data, sizes, activities })
       })
       .catch(() => {
         if (!cancelled) setCurriculumError('Could not load topics. Check your connection and retry.')
       })
-    return () => { cancelled = true }
-  }, [cls, offline, daily, curriculumRetry, online])
+    return () => { cancelled = true; clearTimeout(midnight) }
+  }, [cls, offline, daily, textOnly, curriculumRetry, online])
 
   // Load the offline library saved on this device and track connection changes.
   useEffect(() => {
@@ -183,6 +206,7 @@ export default function ChooseQuiz() {
   }
 
   function resetFilters() {
+    setUnavailableSubject(false)
     setTopic('')
     setSubTopic('')
     setActivity('')
@@ -203,7 +227,15 @@ export default function ChooseQuiz() {
   const empty = loaded && Boolean(subject) && subject !== 'Mixed' && topics.length === 0
   const invalidFilter = !special && loaded && ((topic && !topics.includes(topic)) ||
     (subTopic && !subTopics.includes(subTopic)))
-  const ready = available.includes(subject) && (special || (!empty && !invalidFilter))
+  const capacity = !loaded || offline ? null : special
+    ? activities[listening && assisted ? 'assisted' : activity] ?? 0
+    : roundCapacity(curriculum.sizes, subject, topic, subTopic)
+  const ready = available.includes(subject) && !activityUnavailable && capacity !== 0 &&
+    (special || (!empty && !invalidFilter))
+  const canPerfect = ready && !daily && !offline && capacity >= PERFECT_RUN_TARGET
+  const perfectRun = canPerfect && wantsPerfect
+  const length = Math.min(PERFECT_RUN_TARGET, capacity ?? PERFECT_RUN_TARGET)
+  const roundLabel = `up to ${length} question${length === 1 ? '' : 's'}`
   const libraryStats = offlineLibraryStats(library)
   const selectionSaved = offline && library.some((pack) => pack.id === offlinePackId({ class_level: cls, subject, topic, sub_topic: subTopic }))
   function offlineConfig() {
@@ -218,6 +250,34 @@ export default function ChooseQuiz() {
 
   function updatePrefs(patch) {
     setPrefs(saveOfflinePrefs(patch))
+  }
+
+  async function saveDiagrams(questions, key) {
+    const { cached, total } = await cacheOfflineMedia(questions, ({ done, total }) => {
+      setDownloadState({ key, stage: 'media', done, total })
+    })
+    if (cached < total) {
+      throw new Error('Some diagrams could not be saved. Check your connection and storage, or choose low-data mode.')
+    }
+  }
+
+  async function restoreDiagrams(pack) {
+    if (!online || offlineBusy) return
+    if (prefs.lowData || wifiBlocked) {
+      setOfflineMessage(prefs.lowData ? 'Turn off low-data mode to restore diagrams.' : 'Connect to Wi-Fi to restore diagrams.')
+      return
+    }
+    setOfflineBusy(true)
+    setOfflineMessage('')
+    try {
+      await saveDiagrams(pack.questions, pack.id)
+      setOfflineMessage('Diagrams are ready. Your questions and practice history are unchanged.')
+    } catch (error) {
+      setOfflineMessage(error.message)
+    } finally {
+      setOfflineBusy(false)
+      setDownloadState(null)
+    }
   }
 
   async function fetchAndSavePack(config, count, { busyKey, isUpdate }) {
@@ -237,16 +297,10 @@ export default function ChooseQuiz() {
       if (!Array.isArray(questions) || questions.length === 0) {
         throw new Error('No questions are available for this selection.')
       }
+      // Verify all diagrams before replacing a previous working download.
+      await saveDiagrams(questions, busyKey)
       setDownloadState({ key: busyKey, stage: 'saving', done: questions.length, total: questions.length })
       const saved = await saveOfflinePack({ config, questions, created_at: new Date().toISOString() })
-      if (!prefs.lowData) {
-        setDownloadState({ key: busyKey, stage: 'media', done: 0, total: 0 })
-        try {
-          await cacheOfflineMedia(questions, ({ done, total }) => {
-            setDownloadState({ key: busyKey, stage: 'media', done, total })
-          })
-        } catch {}
-      }
       setLibrary(await getOfflineLibrary())
       setOfflineMessage(isUpdate
         ? `Pack updated — ${saved.questions.length} questions saved on this device.`
@@ -322,9 +376,9 @@ export default function ChooseQuiz() {
   function downloadProgressBar(key) {
     if (!downloadState || downloadState.key !== key) return null
     const { stage, done, total } = downloadState
-    const percent = stage === 'questions' ? 15
-      : stage === 'saving' ? 40
-        : total ? 40 + Math.round((60 * done) / total) : 40
+    // Only diagram caching reports a measurable total. Avoid invented
+    // percentages during the network request or the local write.
+    const measured = stage === 'media' && total > 0
     const label = stage === 'questions' ? 'Downloading questions…'
       : stage === 'saving' ? `Saving ${total} questions on this device…`
         : total ? `Saving images ${done} of ${total}…` : 'Saving images…'
@@ -334,11 +388,11 @@ export default function ChooseQuiz() {
         <div
           className="offline-progress-track"
           role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={1000}
-          aria-valuenow={percent * 10}
+          aria-label={label}
+          aria-valuemax={measured ? total : undefined}
+          aria-valuenow={measured ? done : undefined}
         >
-          <div className="offline-progress-fill" style={{ width: `${percent}%` }} />
+          <div className="offline-progress-fill" style={measured ? { width: `${100 * done / total}%` } : undefined} />
         </div>
       </div>
     )
@@ -367,11 +421,11 @@ export default function ChooseQuiz() {
       <button className="back" onClick={() => nav('/play', { state: { quizSelection: { classLevel: cls, subject } } })}>‹ Play modes</button>
 
       <PlayBanner mode={mode} classLevel={cls} avatar={user?.avatar} />
-      {daily && <p className="hint">Play up to 12 questions from today’s selection.</p>}
-      {offline && (
+      {daily && <p className="hint">Play today’s selection for your class.</p>}
+      {offline && (library.length > 0 || !online) && (
         <section className="card offline-library" aria-label="Offline library">
           <div className="offline-library-head">
-            <h3>Offline library</h3>
+            <h3><Icon name="books" /> Offline library</h3>
             <p className="offline-library-stats" role="status">
               {libraryStats.pack_count} saved pack{libraryStats.pack_count === 1 ? '' : 's'}
               {' · '}{libraryStats.question_count} questions
@@ -379,15 +433,16 @@ export default function ChooseQuiz() {
             </p>
           </div>
           {library.length === 0 ? (
-            <p className="hint">
-              Nothing saved yet. Choose a class and subject below, then tap
-              “Save for offline” to download a pack you can play without data.
-            </p>
+            <p className="hint">Nothing saved on this device yet.</p>
           ) : library.map((pack) => {
             const lastAttempt = pack.history?.[pack.history.length - 1]
             return (
               <div className="offline-library-pack" key={pack.id}>
-                <strong>{classLabel(pack.config?.class_level)} · {subjectLabel(pack.config?.subject, pack.config?.class_level)}</strong>
+                <div className="pack-title">
+                  <span className="subject-stamp"><SubjectIcon subject={pack.config.subject} /></span>
+                  <strong>{classLabel(pack.config.class_level)} · {subjectLabel(pack.config.subject, pack.config.class_level)}</strong>
+                  <span className="pack-saved"><Icon name="check" /> Saved</span>
+                </div>
                 <p className="offline-pack-summary">
                   {pack.questions.length} questions
                   {pack.config?.topic ? ` · ${pack.config.topic}` : ''}
@@ -405,6 +460,9 @@ export default function ChooseQuiz() {
                 <div className="row offline-library-actions">
                   <button className="btn primary" onClick={() => startOfflinePractice(pack)} disabled={offlineBusy}>Practice offline</button>
                   <button className="btn" onClick={() => updateLibraryPack(pack)} disabled={offlineBusy || !online}>Update</button>
+                  {pack.questions.some(q => q.image_url) && (
+                    <button className="btn" onClick={() => restoreDiagrams(pack)} disabled={offlineBusy || !online}>Restore diagrams</button>
+                  )}
                   <button className="link danger-link" onClick={() => removeLibraryPack(pack)} disabled={offlineBusy}>Remove</button>
                 </div>
               </div>
@@ -415,9 +473,7 @@ export default function ChooseQuiz() {
           )}
         </section>
       )}
-      {offline && online && <p className="hint">{library.length
-        ? 'Saved packs are listed above. Choose a new class or subject below to save another pack.'
-        : 'Choose a class and subject to save questions on this device.'}</p>}
+      {offline && online && library.length > 0 && <p className="hint">Choose a class and subject to save another pack.</p>}
 
       {(!offline || online) && <>
         {/* Selection rows — click to expand inline */}
@@ -427,7 +483,7 @@ export default function ChooseQuiz() {
             display={classLabel} placeholder="Choose" expanded={open === 'class'} toggle={() => toggle('class')}
             choose={value => { if (cls !== value) { resetFilters(); setCurriculum(null); setCurriculumError(''); setSubject(''); setCls(value) } }} />
 
-          <ChoiceRow label="Subject" icon="books" selected={available.includes(subject) ? subject : ''} options={available} disabled={!available.length}
+          <ChoiceRow label="Subject" icon="books" subjects selected={available.includes(subject) ? subject : ''} options={available} disabled={!available.length}
             display={value => subjectLabel(value, cls)} placeholder="Choose" expanded={open === 'subject'} toggle={() => toggle('subject')}
             choose={value => { if (subject !== value) { resetFilters(); setSubject(value) } }} />
 
@@ -441,10 +497,10 @@ export default function ChooseQuiz() {
                 <span className="perfect-run-toggle-copy">
                   {canRead ? <>
                     <strong><Icon name="books" /> Reading comprehension</strong>
-                    <small>Read four passages and answer three questions on each. Take your time reading.</small>
+                    <small>Answer three questions per passage. Take your time reading.</small>
                   </> : <>
                     <strong><Icon name="math" /> Mathematical calculations</strong>
-                    <small>Solve 12 problems at your own pace with a keypad, hints and space to work.</small>
+                    <small>Solve problems at your own pace with a keypad, hints and space to work.</small>
                   </>}
                 </span>
                 <span className="perfect-run-state" aria-hidden="true">{otherActivity ? 'On' : 'Off'}</span>
@@ -461,7 +517,7 @@ export default function ChooseQuiz() {
                 }} />
                 <span className="perfect-run-toggle-copy">
                   <strong><Icon name="headphones" /> Listening practice</strong>
-                  <small>Listen to 12 recordings. Replay at your own pace without a timer.</small>
+                  <small>Replay each recording at your own pace without a timer.</small>
                 </span>
                 <span className="perfect-run-state" aria-hidden="true">{listening ? 'On' : 'Off'}</span>
               </label>
@@ -482,18 +538,25 @@ export default function ChooseQuiz() {
               expanded={open === 'subtopic'} toggle={() => toggle('subtopic')} choose={setSubTopic} />
           )}
 
-          {/* Free Play only: the goal changes presentation, never the pack or grading. */}
+          {activityUnavailable && <div role="alert">
+            <p>This activity is unavailable. Choose another activity or subject.</p>
+            {!empty && <button className="btn" onClick={() => setActivity('')}>Use standard questions</button>}
+          </div>}
+          {listening && assisted && !capacity && <p role="alert">No recordings with transcripts are available. Turn off Read along to continue.</p>}
           {!offline && !daily && (
             <div className="section-row perfect-run-option">
               <label className={`perfect-run-toggle${perfectRun ? ' selected' : ''}`}>
                 <input
                   type="checkbox"
+                  disabled={!canPerfect}
                   checked={perfectRun}
                   onChange={(event) => setPerfectRun(event.target.checked)}
                 />
                 <span className="perfect-run-toggle-copy">
                   <strong><Icon name="gem" /> Perfect Run goal</strong>
-                  <small>Try to get all 12 right. A miss keeps the round going.</small>
+                  <small>{canPerfect ? 'Try to get all 12 right. A miss keeps the round going.'
+                    : ready && capacity !== null ? 'Practise this shorter round or choose a wider selection for 12 questions.'
+                      : 'Choose a selection with 12 questions.'}</small>
                 </span>
                 <span className="perfect-run-state" aria-hidden="true">{perfectRun ? 'On' : 'Off'}</span>
               </label>
@@ -501,22 +564,33 @@ export default function ChooseQuiz() {
           )}
         </div>
 
-        {loaded && !available.length && <p role="status">No reviewed subjects are available for this class in this mode.</p>}
+        {!cls && initialClass && <p role="alert">This saved class is unavailable. Choose a class to see subjects.</p>}
+        {loaded && !available.length && <p role="status">No reviewed subjects are available for this class in this mode. Choose another class or play mode.</p>}
+        {loaded && available.length > 0 && unavailableSubject && <p role="alert">This saved subject is unavailable for this class and mode. Choose another subject to continue.</p>}
         {online && loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
         {curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
 
       </>}
       {invalidFilter && <p role="alert">This saved topic is unavailable in this mode. Pick a topic or choose All topics before starting.</p>}
       {offline ? (
-        <div className="offline-practice-card mode-pack">
-          {online && <button className="btn primary" onClick={downloadOfflinePack} disabled={!ready || offlineBusy}>
-            {offlineBusy && downloadState?.key === 'new' ? 'Saving…' : selectionSaved ? 'Update saved pack' : 'Save for offline'}
-          </button>}
-          {downloadProgressBar('new')}
-          <div className="offline-prefs">
+        <section className="offline-practice-card mode-pack" aria-label="Offline practice">
+          {online && <div className="offline-prefs">
+            <label className="offline-pref pack-size">
+              <Icon name="download" /> Questions per pack
+              <select
+                value={effectivePackSize}
+                disabled={offlineBusy || prefs.lowData}
+                onChange={(e) => updatePrefs({ packSize: Number(e.target.value) })}
+              >
+                {OFFLINE_PACK_SIZES.map((size) => (
+                  <option key={size} value={size}>Up to {size}</option>
+                ))}
+              </select>
+            </label>
             <label className="offline-pref">
               <input
                 type="checkbox"
+                disabled={offlineBusy}
                 checked={prefs.wifiOnly}
                 onChange={(e) => updatePrefs({ wifiOnly: e.target.checked })}
               />
@@ -525,61 +599,59 @@ export default function ChooseQuiz() {
             <label className="offline-pref">
               <input
                 type="checkbox"
+                disabled={offlineBusy}
                 checked={prefs.lowData}
                 onChange={(e) => updatePrefs({ lowData: e.target.checked })}
               />
-              Low-data mode (smaller packs, no image downloads)
+              Low-data mode (text only)
             </label>
-            <label className="offline-pref">
-              Questions per pack
-              <select
-                value={prefs.packSize}
-                disabled={prefs.lowData}
-                onChange={(e) => updatePrefs({ packSize: Number(e.target.value) })}
-              >
-                {OFFLINE_PACK_SIZES.map((size) => (
-                  <option key={size} value={size}>{size}</option>
-                ))}
-              </select>
-            </label>
-          </div>
+          </div>}
           {online && wifiBlocked && (
             <p className="hint" role="status">
               Wi-Fi only is on and this connection looks mobile or metered. Connect to Wi-Fi to download.
             </p>
           )}
           {online && prefs.lowData && (
-            <p className="hint" role="status">Low-data mode downloads 12 questions per pack and skips images.</p>
+            <p className="hint" role="status">Low-data mode offers up to 12 questions without images. Turn it off for more choices.</p>
           )}
+          {online && <button className="btn primary" onClick={downloadOfflinePack} disabled={!ready || offlineBusy || wifiBlocked}>
+            <Icon name={selectionSaved ? 'refresh' : 'download'} />
+            {offlineBusy && downloadState?.key === 'new' ? 'Saving…' : selectionSaved ? 'Update saved pack' : 'Save for offline'}
+          </button>}
+          {downloadProgressBar('new')}
           <p className="offline-practice-status" role="status">
             {!online
-              ? (library.length ? 'You are offline. Your saved packs above are ready to play.' : 'You are offline. Connect once to save your first practice pack.')
+              ? (library.length ? 'You are offline. Choose a saved pack above.' : 'You are offline. Connect once to save your first practice pack.')
               : offlineMessage}
           </p>
+          <p className="hint local-score"><Icon name="offline" /> Practice scores stay on this device.</p>
           <p className="offline-shell-status hint" role="status" data-offline-shell={shellStatus}>{offlineShellMessages[shellStatus]}</p>
-          <p className="hint">Practice scores stay on this device.</p>
-        </div>
+        </section>
       ) : <>
         {/* Start button */}
         <motion.button
           className="btn primary big start-btn"
+          aria-label="Start quiz"
+          aria-describedby={online && ready ? 'round-size' : 'round-hint'}
           onClick={start}
           disabled={!ready || !online}
           whileTap={still ? undefined : { scale: 0.98 }}
         >
-          Start quiz <Icon name="play" />
+          <span>Start quiz <Icon name="play" /></span>
+          {online && ready && <span id="round-size" className="round-size">{roundLabel}</span>}
         </motion.button>
 
-        <p className="hint" style={{ textAlign: 'center', marginTop: 4 }}>
+        <p id="round-hint" className="hint">
           {!online
             ? 'Reconnect to start or choose Offline Practice from Play modes.'
             : !ready
-              ? (empty ? 'No questions yet for this class and subject. Choose another subject.'
-                : cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
-              : listening ? `${classLabel(cls)} · English Language · Listening${assisted ? " with transcripts" : ""}`
+              ? (empty ? 'Choose an activity above or another subject.'
+                : loadingTopics ? 'Waiting for curriculum topics'
+                  : invalidFilter ? 'Choose an available topic to begin.' : 'Pick a class and subject to begin')
+              : listening ? `${classLabel(cls)} · English Language · Listening${assisted ? ' with transcripts' : ''}`
               : special && canRead ? `${classLabel(cls)} · English Language · Reading comprehension`
               : special ? `${classLabel(cls)} · Mathematics · Calculations`
-              : `${classLabel(cls)} · ${subjectLabel(subject, cls)}${topic ? ` · ${topic}` : ''} — up to 12 questions`}
+              : `${classLabel(cls)} · ${subjectLabel(subject, cls)}${topic ? ` · ${topic}` : ''}`}
         </p>
       </>}
     </div>
