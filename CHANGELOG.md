@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Phase 2.1 | Two-round coverage
+
+Added an automated check for two non-overlapping classic rounds in Free Play and Offline Practice. See the [Phase 2 audit](docs/05-testing/PHASE_2_AUDIT.md).
+
 ## 2026-12-29 | Calculation workspace gestures
 
 Writing or erasing on the Mathematics pad keeps the page in place even if the stroke crosses the edge. Learners can scroll by swiping above or below the workspace. Lifting a second finger no longer interrupts the stroke.

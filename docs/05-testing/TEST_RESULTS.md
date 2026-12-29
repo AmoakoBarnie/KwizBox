@@ -1,5 +1,9 @@
 # TEST_RESULTS.md
 
+## 2026-12-29 | Phase 2.1 | Two-round coverage
+
+On `7809032` plus this change, `cargo test --locked --lib every_two_round -- --nocapture` passed for 64 class–subject combinations across both pack endpoints with explicit exclusions. `cargo fmt --check` passed. `python3 scripts/build_reviewed_topics.py --check` and `python3 -m unittest discover -s scripts/tests` passed, including all 120 Python tests. Three independent AI reviewers matched all 210 keys from #110. A separate SQLite check reproduced the 64 pairs. See the [audit](PHASE_2_AUDIT.md).
+
 ## 2026-12-29 | Calculation workspace gestures
 
 From `frontend/`, `npm run build` succeeded with a chunk size warning. `node --test tests/*.test.js` passed 161/161. Against a local Vite preview, `node tests/e2e-gameplay-ui.mjs http://127.0.0.1:5182` passed 27/27 using mock responses. The regression covers both stroke boundaries, lifting a second finger, cancellation and separate swipes starting above and below the workspace.

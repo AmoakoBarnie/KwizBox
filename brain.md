@@ -542,3 +542,7 @@ Journey uses the first open topic from learningPath. A marker changes the select
 ## 2026-12-29 | Calculation workspace gestures
 
 A second contact on the calculation pad can receive its own implicit pointer capture. Only the active pointer may finish the stroke on release, cancellation or loss of capture. Scope touch cancellation to the drawing SVG so outside swipes still scroll.
+
+## 2026-12-29 | Phase 2.1 | Two-round coverage
+
+The historical topic map can understate how many subtopics now have just one question. Use current placements and distinguish classic pool sizes from totals including specialised activities.
