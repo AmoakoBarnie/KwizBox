@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-29 | Calculation workspace gestures
+
+Open Mathematics → Mathematical calculation → Working space. Draw through either edge of the white pad, then swipe above and below the workspace. Only the outside swipes should scroll the page. The local preview uses simulated touch and pen input. Check on a phone before release.
+
 ## 2026-12-29 | Learner interface preview
 
 Review the six themes and the 320 px phone flow before publication. Test on a physical Android phone, including large text, a metered connection, offline relaunch and a two-player duel. Use a local preview for the browser tests in the test results. No changes to the API or database are required.

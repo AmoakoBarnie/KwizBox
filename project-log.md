@@ -529,3 +529,7 @@ Compared the public app with the reviewed build after #126 and repeated the rest
 ## 2026-12-29 | Learner interface preview
 
 Implemented the six-theme learning trail, practice explanations, round review, mission links, quiz setup and related phone improvements for group review. Verified against the updated subject catalogue. No remote branch, pull request or deployment was created for this preview.
+
+## 2026-12-29 | Calculation workspace gestures
+
+Prepared a local fix for the request to keep page scrolling outside the Mathematics drawing pad. Tested the shared component across all six themes and recorded a phone-sized preview for review.

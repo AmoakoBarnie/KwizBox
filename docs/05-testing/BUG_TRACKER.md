@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-29 | Calculation workspace gestures
+
+Reproduced in mobile Chromium emulation. With two fingers on the pad, lifting the second could end the first stroke because the capture-loss handler cleared the active pointer unconditionally. The handler now checks the pointer ID. A local browser test verifies the original stroke continues and outside swipes still scroll.
+
 ## 2026-12-29 | Learner interface preview
 
 The quiz chooser used its mount-time class even if the account was still loading. Deriving the saved class until a manual choice arrives fixes direct visits and preserves links. Daily feedback now acknowledges the visible tick. The current topic, Next and eligible retries have moved up on short screens. Long passages and expanded answers can still scroll.

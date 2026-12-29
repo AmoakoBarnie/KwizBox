@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Calculation workspace gestures
+
+The Mathematics drawing pad now keeps the page steady while a learner writes or erases. Local browser checks cover all six themes. Physical phone verification and release are still pending.
+
 ## 2026-12-29 | Learner interface preview
 
 The web changes are ready for review on the 7234f67 catalogue. Current learning, grading, rewards and theme ownership rules still apply. Local checks use sample accounts. Publication and deployment are pending review.
