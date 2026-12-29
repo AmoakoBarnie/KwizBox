@@ -305,8 +305,13 @@
       "note": "Page 66 was checked through the indexed NaCCA text for B4.1.4.1.4. The other edition also defines tripod in its glossary."
     }
   ],
-  "reviewed_curriculum.json": "a2ec2542e0a6d4e5147ffa27a796a365dc2126a4678316cb6c10c3d70d3d896d",
+  "reviewed_curriculum.json": "91d2db6009b11e2dc85c1ed1a430ec005329feca1afc7f6da8ba47b1e0c3ae49",
   "curriculum_exceptions.json": "3354344892115c531b34374a16ac3dafdb02321bfbb25689c2017e115020dd1b",
-  "reviewed_questions.json": "d55b68d259bf64319f277a31770e93ffa88548248f6fd042502c68fe3143b5fb",
-  "CURRICULUM_AT_E714EB3.json": "6e4eb2081ca7513b29bcd6b7a7ca90fc936282b108deede049e77c5526dcb758"
+  "reviewed_questions.json": "d12c8271019e8f588882564037f714757e249167da57b1d4fb6da936204026ce",
+  "CURRICULUM_AT_E714EB3.json": "6e4eb2081ca7513b29bcd6b7a7ca90fc936282b108deede049e77c5526dcb758",
+  "before_shs2": {
+    "revision": "2b2d1aafa70146b6102c5e94c59e4a916620e040",
+    "reviewed_questions.json": "d55b68d259bf64319f277a31770e93ffa88548248f6fd042502c68fe3143b5fb",
+    "reviewed_curriculum.json": "a2ec2542e0a6d4e5147ffa27a796a365dc2126a4678316cb6c10c3d70d3d896d"
+  }
 }

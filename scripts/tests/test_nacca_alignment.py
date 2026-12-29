@@ -26,10 +26,15 @@ class Alignment(unittest.TestCase):
         for path in (MAP, RELEASE_MAP, EXCEPTIONS, SRC / 'reviewed_questions.json'):
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), self.evidence[path.name])
         self.assertEqual(len(self.old), 3962)
-        self.assertEqual(len(self.active), 3955)
-        self.assertEqual(len(set(self.active.values())), 692)
-        self.assertEqual(sum(self.active[i] != self.old[i] for i in self.active), 1114)
-        self.assertEqual(sum(self.active[i][:2] != self.old[i][:2] for i in self.active), 35)
+        self.assertEqual(len(self.active), 4169)
+        added = {q['id'] for q in self.bank if q.get('authored_batch') == '2026-12-29-shs2-214'}
+        self.assertEqual(set(self.active) - set(self.old), added)
+        prior = set(self.old) & set(self.active)
+        self.assertEqual(len(prior), 3955)
+        self.assertEqual(len({self.active[i] for i in prior}), 692)
+        self.assertEqual(len(set(self.active.values())), 697)
+        self.assertEqual(sum(self.active[i] != self.old[i] for i in prior), 1114)
+        self.assertEqual(sum(self.active[i][:2] != self.old[i][:2] for i in prior), 35)
         self.assertEqual(set(self.old) - set(self.active),
                          {976377, 36948757, 36945043, 36944518, 36947928, 36944290, 36948246})
         self.assertEqual(self.active[36945104], ('B5', 'Science', 'Cycles', 'Earth Science'))
