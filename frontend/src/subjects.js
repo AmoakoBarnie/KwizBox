@@ -17,6 +17,16 @@ export const SUBJECTS = [
   'Government',
   'Geography',
   'Agricultural Science',
+  'Accounting',
+  'Arabic',
+  'Business Management',
+  'Career Technology',
+  'Core Physical Education and Health',
+  'Creative Arts',
+  'Creative Arts and Design',
+  'General Science',
+  'Ghanaian Language',
+  'Physical Education and Health',
 ]
 
 // These keys also identify saved sessions and API filters. Translate at display time.

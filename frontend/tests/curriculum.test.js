@@ -25,7 +25,7 @@ test('every reviewed class offers exactly the supported subject keys', () => {
   }
   const grades = [...new Set(paths.map(p => p.class_level))]
   assert.equal(grades.length, 9)
-  assert.equal(Object.keys(all).length, 18)
+  assert.equal(Object.keys(all).length, 28)
   for (const level of grades) {
     const expected = new Set(paths.filter(p => p.class_level === level).map(p => p.subject))
     assert.deepEqual(new Set(subjectsForClass(all, level)), new Set([...expected, 'Mixed']))
