@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+The old chat allowed typing at any age and offered only local mute. Control confirmation now checks the original seat and join time so a replacement player cannot inherit an earlier report or block.
+
 ## 2026-12-29 | Inconsistent curriculum filters
 
 Reviewed Free Play, classic modes and the editor drew labels from different sources. The fix uses a reviewed grade-specific map and rejects stale class selections. A test for 60 authored questions admitted a 61st record after the evaporation item moved to Basic 5. The fixture now excludes incoming transfers as well as primary source rows. The full-bank regression separately requires that transfer.

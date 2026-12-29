@@ -849,6 +849,10 @@ async fn delete_account(
             .bind(user.id)
             .execute(&mut *tx)
             .await?;
+        sqlx::query("DELETE FROM duel_chat_blocks WHERE blocker_id = ?1 OR blocked_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
         sqlx::query("DELETE FROM quiz_attempts WHERE user_id = ?1")
             .bind(user.id)
             .execute(&mut *tx)

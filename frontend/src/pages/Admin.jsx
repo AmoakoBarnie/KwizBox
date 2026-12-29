@@ -142,20 +142,38 @@ function Dashboard({ token }) {
 }
 
 function Users({ token }) {
+  const [reports, setReports] = useState([])
+  useEffect(() => {
+    let current = true
+    api.admin.chatReports(token).then(rows => { if (current) setReports(rows) })
+      .catch(() => { if (current) setReports(null) })
+    return () => { current = false }
+  }, [token])
   const [list, setList] = useState([])
   const [search, setSearch] = useState('')
   const [detail, setDetail] = useState(null)
   const [msg, setMsg] = useState('')
   useEffect(()=>{ load() }, [search])
   const load = () => api.admin.users(search?{search}:{}, token).then(setList).catch(()=>{})
-  const open = (id) => api.admin.userDetail(id, token).then(setDetail).catch(()=>{})
+  const open = (id) => api.admin.userDetail(id, token).then(setDetail)
+    .catch(() => setMsg('Could not open this account.'))
   const toggle = async (u) => {
-    await api.admin.setUserStatus(u.id, { is_active: u.account_status!=='disabled' }, token)
+    await api.admin.setUserStatus(u.id, { is_active: u.account_status==='disabled' }, token)
     setMsg(`User ${u.account_status==='disabled'?'activated':'disabled'}`); load()
     if (detail) open(u.id)
   }
   return (
     <div>
+      {reports === null && <p role="alert">Could not load duel reports.</p>}
+      {reports?.length > 0 && <details>
+        <summary>Duel chat reports ({reports.length} players)</summary>
+        <p>Review each account before taking action. Each reporting player counts once.</p>
+        {reports.map(row => <p key={row.player}>
+          {row.guest ? <span>Guest #{row.player}</span> :
+            <button className="btn small" onClick={() => open(row.player)}>Review player #{row.player}</button>}
+          {' · '}{row.reports} reported · {new Date(row.latest * 1000).toLocaleDateString()}
+        </p>)}
+      </details>}
       <input placeholder="Search username…" value={search} onChange={e=>setSearch(e.target.value)} />
       {msg && <p className="hint">{msg}</p>}
       <table className="grid-table">

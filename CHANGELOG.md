@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+All players now use nine server-validated quick replies. Families can turn chat off in this browser. Both seats can mute, block across duels or report and block. Staff with user management permission see aggregate reports without transcripts. Migration 0008 stores account pairs and an optional report time.
+
 ## 2026-12-29 | Class-specific curriculum alignment
 
 - Match the class, subject, topic and sub-topic across new quizzes, downloads and the question editor.

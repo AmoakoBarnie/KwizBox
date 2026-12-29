@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **24 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics` and `user_theme_selection`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **25 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics`, `user_theme_selection` and `duel_chat_blocks`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -359,3 +359,7 @@ for abandoned/expired attempts remains an explicit unresolved policy.
 Batch `2026-12-28-listening-120` uses IDs −1134201 through −1134320. Each BS4–BS6 English class has 32 `listening` rows and eight `dictation` rows. Each pair maps to one entry in `backend-rust/src/reviewed_listening.json`. The Vite build copies the same-origin MP3s under `frontend/public/listening`. The database holds the key and explanation. The attempt freezes the associated recording URL, category and transcript.
 
 The reviewed installer is insert-only. Withdraw an item using the activation switch. Do not replace the bytes behind an existing URL for a changed script. Allocate a fresh path and repeat the content review. The v61 installation required no schema migration. See the [release verification](../05-testing/TEST_RESULTS.md).
+
+### duel_chat_blocks
+
+[Migration 0008](../../backend-rust/migrations/0008_duel_chat_blocks.sql) adds one row per blocking and blocked account pair. A non-null `reported_at` records the first report in Unix seconds. The pair is removed on account deletion or guest cleanup. Guests with owned duels, quiz or challenge sessions are retained during bulk cleanup. The table stores no transcript, nickname, duel code or message. Verify a backup before release. Fresh and existing databases both apply the migration.

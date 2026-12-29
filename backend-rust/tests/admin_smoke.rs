@@ -233,3 +233,20 @@ async fn linked_questions_require_review_but_can_be_withdrawn() {
         );
     }
 }
+
+#[tokio::test]
+async fn duel_reports_provide_only_moderator_counts() {
+    let env = AdminEnv::new().await;
+    sqlx::query("INSERT INTO duel_chat_blocks(blocker_id,blocked_id,reported_at) VALUES(1,2,555),(2,1,NULL),(2,6,333)")
+        .execute(&env.pool).await.unwrap();
+    let url = "/admin/chat-reports";
+    let other = env.qmanager_token().await;
+    assert_eq!(env.call("GET", url, Some(&other), None).await.0, 403);
+    let moderator = env.moderator_token().await;
+    let (status, _, body) = env.call("GET", url, Some(&moderator), None).await;
+    assert_eq!(status, 200);
+    assert_eq!(
+        body,
+        json!([{"player":2,"reports":1,"latest":555,"guest":false},{"player":6,"reports":1,"latest":333,"guest":true}])
+    );
+}

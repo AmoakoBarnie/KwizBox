@@ -296,9 +296,29 @@ try {
         active_questions: 20, schools: 1, games_played: 1, avg_accuracy: 0.75, recent_activity: [],
       } }))
       await context.route('**/admin/users?*', r => r.fulfill({ json: [] }))
+      await context.route('**/admin/chat-reports', r => r.fulfill({ json: [
+        { player: 2, reports: 1, latest: 555, guest: false },
+        { player: 6, reports: 1, latest: 333, guest: true },
+      ] }))
+      let active = true
+      await context.route('**/admin/users/2', r => r.fulfill({ json: {
+        id: 2, games: [], accuracy: 0, nickname: 'Fixture', account_status: active ? 'active' : 'disabled',
+      } }))
+      await context.route('**/admin/users/2/status', r => {
+        active = r.request().postDataJSON().is_active
+        return r.fulfill({ json: {} })
+      })
       await page.goto(base + '/admin')
       await expect(page.locator('.stat-grid > .stat-card')).toHaveCount(8)
       await page.getByRole('button', { name: 'Users', exact: true }).click()
+      await page.getByText(/Duel chat reports/).click()
+      await expect(page.getByText('Guest #6', { exact: true })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Review player #6' })).toHaveCount(0)
+      await page.getByRole('button', { name: 'Review player #2' }).click()
+      await page.getByRole('button', { name: 'Disable account' }).click()
+      await page.getByRole('button', { name: 'Activate account' }).click()
+      await expect(page.getByRole('button', { name: 'Disable account' })).toBeVisible()
+      await page.locator('.modal').getByRole('button', { name: 'Close' }).click()
       const table = page.locator('.grid-table')
       await expect(table).toBeVisible()
       assert.ok(await table.evaluate(el => el.scrollWidth > el.clientWidth && document.documentElement.scrollWidth <= innerWidth))

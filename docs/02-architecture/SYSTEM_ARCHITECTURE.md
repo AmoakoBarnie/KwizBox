@@ -26,7 +26,7 @@ flowchart TD
 
 ## Operational boundaries
 
-The [Rust image](../../backend-rust/Dockerfile) serves the frontend and uses persistent SQLite at `/data/trivia.db`. A single machine owns the mounted volume. Chat, room connections and rate limits are process-local. A restart loses that temporary state. Scaling out would require coordinating it as well as changing the storage design.
+The [Rust image](../../backend-rust/Dockerfile) serves the frontend and uses persistent SQLite at `/data/trivia.db`. A single machine owns the mounted volume. Chat messages, room connections and rate limits are process-local. Account blocks and report timestamps persist in SQLite. A restart loses that temporary state. Scaling out would require coordinating it as well as changing the storage design.
 
 The Python reference remains useful for differential tests. For rollback, preserve the compatible frontend, worker, backend and database contracts described in the [runbook](../06-deployment/RUST_CUTOVER_RUNBOOK.md).
 

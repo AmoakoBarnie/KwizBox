@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-29 | Phase 1.3 | Duel chat controls
+
+Ship the web and Rust changes together after private backup verification. Assign staff to review reports before release. The reversible browser switch does not verify an adult or follow a family across devices. See [verification](docs/05-testing/TEST_RESULTS.md) and the pull request for the independent review and CI result.
+
 ## 2026-12-29 | Curriculum alignment approved for merge
 
 The 35 transfers and seven exclusions are documented in [curriculum exceptions](backend-rust/src/curriculum_exceptions.json). Reconcile later additions before any release. See [local results](docs/05-testing/TEST_RESULTS.md) and [ADR 020](docs/07-project-history/decisions/ADR-020-nacca-alignment.md). Check the deployed active rows and the UTC day boundary before any approved change. Preserve the reader for both duel versions.

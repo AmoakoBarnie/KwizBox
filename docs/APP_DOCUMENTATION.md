@@ -93,7 +93,13 @@ The device grades answers locally. Offline scores stay off the leaderboard. If b
 
 Choose a class and an available subject. Share the six-character code privately with your intended opponent. Codes expire after 24 hours. The room shows progress, while the server calculates the official result from submitted answers. If the questions have changed and the server rejects the code, create a new duel.
 
-Only the host and first other participant can use room chat. A guest can take that seat. Keep personal details out of messages. Mute hides chat on this device for the duel. Messages are temporary and the server can read them. See the [chat rules and limits](07-project-history/decisions/ADR-012-duel-chat.md).
+Share your duel code only with someone you know. The host and first opponent can tap quick replies in the lobby, during play and briefly after results. A guest can take the second seat. Tell a trusted adult if you feel uncomfortable.
+
+- **Mute** hides this room’s messages. **Settings → Account → Family settings** turns off replies across this browser, including on shared devices. Anyone with access to that browser can change the switch.
+- **Block chat** stops replies both ways with this account in current and future duels. You can still play. **Report and block** also alerts staff. Confirm the action or tap **Cancel**. A block remains until either account is deleted. Reports include no conversation.
+- Staff with user-management access can open **Users → Duel chat reports** to review totals and the most recent date per account. Guest reports show counts without a profile link. Check the account and context before acting. A count alone cannot establish misconduct.
+
+See the [chat controls](07-project-history/decisions/ADR-021-duel-controls.md).
 
 ## Progress and accounts
 

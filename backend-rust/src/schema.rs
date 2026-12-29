@@ -235,6 +235,10 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                 ("user_achievements", USER_ACHIEVEMENT_COLUMNS),
                 ("user_cosmetics", USER_COSMETIC_COLUMNS),
                 ("user_theme_selection", USER_THEME_SELECTION_COLUMNS),
+                (
+                    "duel_chat_blocks",
+                    &["blocker_id", "blocked_id", "reported_at"],
+                ),
             ],
         )
         .await?;
@@ -265,6 +269,9 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         sqlx::raw_sql(include_str!("../migrations/0007_shop.sql"))
             .execute(&mut *tx)
             .await?;
+        sqlx::raw_sql(include_str!("../migrations/0008_duel_chat_blocks.sql"))
+            .execute(&mut *tx)
+            .await?;
         tx.commit().await?;
         verify_schema(pool).await?;
         verify_tables(
@@ -284,6 +291,10 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                 ("user_achievements", USER_ACHIEVEMENT_COLUMNS),
                 ("user_cosmetics", USER_COSMETIC_COLUMNS),
                 ("user_theme_selection", USER_THEME_SELECTION_COLUMNS),
+                (
+                    "duel_chat_blocks",
+                    &["blocker_id", "blocked_id", "reported_at"],
+                ),
             ],
         )
         .await?;
