@@ -1,3 +1,4 @@
+import { subjectLabel } from '../subjects.js'
 import { classLabel } from '../classLevels.js'
 import { useEffect, useState } from 'react'
 import { useAuth } from '../auth.jsx'
@@ -113,7 +114,7 @@ export default function DuelLeaderboard({ code }) {
         </ol>
       )}
       <div className="duel-board-footer">
-        <small>{board && `Class ${classLabel(board.class_level)} · ${board.subject}`}</small>
+        <small>{board && `Class ${classLabel(board.class_level)} · ${subjectLabel(board.subject, board.class_level)}`}</small>
         <button className="btn" disabled={busy} onClick={() => setRefresh(n => n + 1)}>
           {busy ? 'Updating…' : error ? 'Retry' : 'Refresh scores'}
         </button>

@@ -34,6 +34,7 @@ pub(super) struct Selection {
 #[derive(Default)]
 struct Topic {
     available: i64,
+    audio_count: i64,
     answered: i64,
     correct: i64,
     today: i64,
@@ -46,6 +47,7 @@ impl Topic {
         let correct = self.correct.clamp(0, answered);
         let accuracy = correct as f64 / answered.max(1) as f64;
         json!({
+            "listening_only": self.available > 0 && self.audio_count == self.available,
             "topic": topic, "subject": subject, "available": self.available,
             "questions_answered": answered, "correct": correct,
             "mastery_score": round_to(calculate_mastery(accuracy, answered), 4),
@@ -120,7 +122,9 @@ async fn notebook(
         bank.retain(|_, q| q.question_type != "reading" || q.reading.is_some());
     }
     for q in bank.values() {
-        topics.entry(key(q)).or_default().available += 1;
+        let row = topics.entry(key(q)).or_default();
+        row.available += 1;
+        row.audio_count += i64::from(super::listening::supported(&q.question_type));
     }
 
     // Stream this owner's completed attempts. There is no recency cut-off:

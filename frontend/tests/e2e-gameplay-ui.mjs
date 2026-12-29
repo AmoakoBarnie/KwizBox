@@ -100,6 +100,8 @@ async function fixture(options = {}) {
   })
   await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({ json: {
     Mathematics: { B4: { Numbers: ['Addition'] } },
+    Science: { B4: { Cycles: ['Earth Science'] } },
+    English: { B5: { 'Oral Language': ['Listening Comprehension'] } },
   } }))
   await context.route('**/quiz/leaderboard**', route => route.fulfill({ json: [] }))
   const page = await context.newPage()
@@ -218,6 +220,7 @@ try {
       await expect(grade).toBeFocused()
       await expect(grade).toHaveAttribute('aria-expanded', 'false')
       const subject = page.getByRole('button', { name: /^Subject/ })
+      await expect(subject).toBeEnabled()
       await subject.press('Enter')
       await page.getByRole('button', { name: 'Science', exact: true }).press('Escape')
       await expect(subject).toBeFocused()
@@ -325,7 +328,7 @@ try {
       await page.locator('.listening-setup input').check()
       await page.locator('.start-btn').click()
       await expect(page.locator('.listening-play')).toBeVisible()
-      await expect(page.locator('.question-card > .badge')).toHaveText('English')
+      await expect(page.locator('.question-card > .badge')).toHaveText('English Language')
       await expect(page.locator('.q-timer')).toHaveText('Untimed')
       assert.equal(new URL(page.url()).searchParams.get('transcript_assist'), 'true')
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))

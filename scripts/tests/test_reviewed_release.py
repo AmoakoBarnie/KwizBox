@@ -468,5 +468,5 @@ class ReviewedReleaseTests(unittest.TestCase):
         for view in ("learner_questions","practice_questions"):
             self.assertEqual({r[0] for r in self.db.execute(f"SELECT id FROM {view} WHERE class_level='B6' AND subject='English' AND is_active=1")}, ids)
         actual = dict(self.db.execute("SELECT topic,count(*) FROM practice_questions WHERE class_level='B6' AND subject='English' GROUP BY topic"))
-        self.assertEqual(actual, {"Reading":3,"Writing":3,"Grammar Usage at Word and Phrase Levels":4,"Using Writing Conventions and Grammar":2})
+        self.assertEqual(actual, {"Reading":3,"Writing":3,"Grammar Usage at Word and Phrase Levels":4,"Using Writing Conventions/Grammar Usage":2})
         self.assertEqual(self.db.execute("SELECT count(*) FROM (SELECT DISTINCT topic,sub_topic FROM practice_questions WHERE class_level='B6' AND subject='English')").fetchone()[0], 10)

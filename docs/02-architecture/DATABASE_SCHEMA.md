@@ -29,7 +29,7 @@ With the [primary](../05-testing/PRIMARY_72.md) and [SHS 1](../05-testing/SHS1_1
 | Reviewed catalogue | The JSON embedded at build time. Adding an authored batch to Git alone leaves the mounted database unchanged. |
 | Playable questions | In reviewed mode, [learner_questions](../../backend-rust/src/learner_questions.sql) requires a matching active ID and the original or reviewed subject, class and question text. The reviewed row supplies the answer and explanation. |
 
-[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) use matching curriculum paths for topic labels. Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
+[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) require a supported curriculum path and a match on ID, original class and subject. The path supplies the current teaching labels. Of 3,962 reviewed records, 3,955 remain before live and format filters. All 76 class–subject pairs have at least 12 classic questions in the complete fixture. Seven excluded IDs stay in the source bank. Classic selection uses the same mapping with its format filter. Old challenge versions still resolve the original payload. See [ADR 020](../07-project-history/decisions/ADR-020-nacca-alignment.md). Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
 
 ### Interactive answer keys
 

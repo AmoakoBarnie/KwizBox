@@ -9,7 +9,7 @@ import re
 import sqlite3
 import unittest
 
-from scripts.build_reviewed_topics import MAP, ROOT, SRC, load
+from scripts.build_reviewed_topics import RELEASE_MAP, ROOT, SRC, load
 from scripts.review_question_bank import OPTIONS, audit
 
 
@@ -56,7 +56,7 @@ class Calculations(unittest.TestCase):
                          {(level, name): 5 for level in ('B4', 'B5', 'B6') for name in categories})
 
     def test_every_key_and_curriculum_reference(self):
-        paths = {i: path for path in load(MAP) for i in path['ids']}
+        paths = {i: path for path in load(RELEASE_MAP) for i in path['ids']}
         for record, spec in zip(self.review['items'], self.specs, strict=True):
             q = self.rows[record['id']]
             with self.subTest(id=q['id']):

@@ -522,7 +522,7 @@ struct SubjectRankRow {
 
 /// Subject ranks for every class/subject the learner has evidence in.
 /// Evidence is counted against the reviewed learner catalogue
-/// (`learner_questions`): the same bank learners actually play, with the
+/// (`practice_questions`): the same bank learners actually play, with the
 /// reviewed class/subject labels progress is keyed by — not the raw
 /// stored labels, which disagree for reclassified questions. Withdrawn
 /// questions no longer count toward ranks.
@@ -535,22 +535,22 @@ pub async fn subject_ranks(
                 COALESCE(sp.questions_answered, 0) AS answered, \
                 COALESCE(sp.correct, 0) AS correct, \
                 (SELECT COUNT(*) FROM user_question_correct uqc \
-                 JOIN learner_questions q ON q.id = uqc.question_id \
+                 JOIN practice_questions q ON q.id = uqc.question_id \
                  WHERE uqc.user_id = ?1 AND q.is_active = 1 \
                    AND q.class_level = sp.class_level \
                    AND q.subject = sp.subject) AS distinct_correct, \
                 (SELECT COUNT(*) FROM user_question_seen uqs \
-                 JOIN learner_questions q ON q.id = uqs.question_id \
+                 JOIN practice_questions q ON q.id = uqs.question_id \
                  WHERE uqs.user_id = ?1 AND q.is_active = 1 \
                    AND q.class_level = sp.class_level \
                    AND q.subject = sp.subject) AS distinct_seen, \
                 (SELECT COUNT(*) FROM topic_progress tp \
                  WHERE tp.user_id = ?1 AND tp.class_level = sp.class_level \
                    AND tp.subject = sp.subject AND tp.mastered = 1) AS mastered_topics, \
-                (SELECT COUNT(*) FROM learner_questions q \
+                (SELECT COUNT(*) FROM practice_questions q \
                  WHERE q.is_active = 1 AND q.class_level = sp.class_level \
                    AND q.subject = sp.subject) AS pool_size, \
-                (SELECT COUNT(DISTINCT q.topic) FROM learner_questions q \
+                (SELECT COUNT(DISTINCT q.topic) FROM practice_questions q \
                  WHERE q.is_active = 1 AND q.class_level = sp.class_level \
                    AND q.subject = sp.subject) AS topics_in_pool \
          FROM subject_progress sp WHERE sp.user_id = ?1 \

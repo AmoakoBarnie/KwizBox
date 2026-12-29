@@ -1,0 +1,312 @@
+{
+  "base": "e714eb36e29d2b0694f19752b310a0b4f4ff52d2",
+  "documents": [
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Agricultural-Science-Curriculum.pdf",
+      "pages": 98,
+      "sha256": "d5d77ecee4470a0bd6903b723331240be93defcf21e50eb3021859c41d8c7010",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Agricultural Science"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf",
+      "pages": 120,
+      "sha256": "2beb70bb777e87588b4ad427bcceb707e1ee7f27331cdb4437292d5ffc667715",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Biology"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf",
+      "pages": 116,
+      "sha256": "a0a9cfe1d9be7109ab3795afa6dccefa0018a4dda5f069227ea29ac536cab0f5",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Chemistry"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/COMPUTING-B4-B6.pdf",
+      "pages": 76,
+      "sha256": "513b80a6dee479d15c568285222351f960f1e7a069cfe1ac540a5419543352f2",
+      "classes": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Computing"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/COMPUTING-JHS-1-JHS-3-4.pdf",
+      "pages": 95,
+      "sha256": "4d157e4ed4acf74879a0b8f7378319221ee639f42ce0d3b5eb820029210253fe",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Computing"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf",
+      "pages": 103,
+      "sha256": "78a089a7cc621c19827c68d6cb56bcb36658f9ca6df7db4f8dead8042d23eec3",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Computing"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf",
+      "pages": 124,
+      "sha256": "32c827c48fd15cf669f0142127ad657e181c269d6fe7ce81982c862967ddf357",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Economics"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Additional-Mathematics-Curriculum.pdf",
+      "pages": 564,
+      "sha256": "83b49db6d786a1d3fcc92e2474069a0c6cdb92612fba10d933139267541e44ca",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Elective Mathematics"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/01/ENGLISH-B4-B6.pdf",
+      "pages": 246,
+      "sha256": "31727bc67e6beba32a5687fa6cffca9b41a4d13c5220e236534f1566fc0d8bdd",
+      "classes": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "English"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/ENGLISH-LANGUAGE-JHS1-JHS3-3.pdf",
+      "pages": 139,
+      "sha256": "591295cce071d3021e5b9259594a0733000be081693e2c7ece2a12ba0605b961",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "English"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/English-Language-Curriculum.pdf",
+      "pages": 217,
+      "sha256": "a80c914ba06e532d6352ead6fb85dd22477e44678c041fd26081648c8f587ee1",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "English"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/FRENCH-B4-B6.pdf",
+      "pages": 123,
+      "sha256": "b4ebb7ea1e46a6fc874d0bb535981f29e8d92837d60c0d898ade7b2b8fd83656",
+      "classes": [
+        "B4",
+        "B5"
+      ],
+      "subject": "French"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/FRENCH-LANGUAGE-JHS1-JHS3-4.pdf",
+      "pages": 185,
+      "sha256": "f90993e43ecc3509db61f710a7a187c8284ffb1526054e6436b7d3752c68f638",
+      "classes": [
+        "B7"
+      ],
+      "subject": "French"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/French-Curriculum.pdf",
+      "pages": 214,
+      "sha256": "e31967c37e18ef23a4cedecf0cfa704936905635c8891801a04bdcb7b1a330d1",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "French"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf",
+      "pages": 126,
+      "sha256": "a50a8b5dcba9d1338e414d58f026acb57c67519982a0fe44958a9ed3f6229d84",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Geography"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf",
+      "pages": 77,
+      "sha256": "ccafb0b9895656590e6b38f105dfac74a7563851b309b92a8535e9bac003eb8c",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Government"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/09/HISTORY-B1-B6-2.pdf",
+      "pages": 70,
+      "sha256": "85600aa3d094a78549a8e7bf614d2c4a22ed1238b8213405fb0625ae9dd0f828",
+      "classes": [
+        "B4"
+      ],
+      "subject": "History"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/ICT-Curriculum.pdf",
+      "pages": 87,
+      "sha256": "5455f3533e887d7b00e7669fd58fc2f8f01d96fe3e26a8c1efe007612d72d095",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "ICT"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf",
+      "pages": 182,
+      "sha256": "2157c2b62d96824b4f8fc1b4c9d6c83bd4e596013678b179ef680ad9e4987b30",
+      "classes": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Mathematics"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/MATHEMATICS-JHS1-JHS3-5.pdf",
+      "pages": 259,
+      "sha256": "220a7c1d435ecb4d81bd90bd081c44038aeab3a28a5e9f888128a4b450ef4bd2",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Mathematics"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf",
+      "pages": 385,
+      "sha256": "6c0b53dc3c8b58a0743e3c9883578291f2b01d6f6072e352014f30eb4c6c2cfa",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Mathematics"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/PHYSICAL-EDUCATION-B1-B6-5.pdf",
+      "pages": 114,
+      "sha256": "2fde4deef70d947e6eea5effeb801f53b1dcb7d8aecd89b6e1078503092bd9cd",
+      "classes": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Physical Education"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf",
+      "pages": 204,
+      "sha256": "1459776f7bc1010f8df19b75d0ecc3ad7e5399ed0004aa7df9ef7ddc0f51fa16",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Physics"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf",
+      "pages": 65,
+      "sha256": "a29fb9e5bae6ffd2c60ae62c211daef13842f150989acaa28a9acc1d132ba513",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Religious and Moral Education"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf",
+      "pages": 70,
+      "sha256": "685774b4feb172a67bcb20ed673d332d399e28026a3fe1245176005ed97b4dcc",
+      "classes": [
+        "B4",
+        "B5",
+        "B6"
+      ],
+      "subject": "Science"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf",
+      "pages": 170,
+      "sha256": "10e9fbec7adff109f4e1a67301c1f87a4b7cd62a39d9c3d9b2116314a34728b8",
+      "classes": [
+        "B7",
+        "B8",
+        "B9"
+      ],
+      "subject": "Science"
+    },
+    {
+      "url": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf",
+      "pages": 113,
+      "sha256": "b7a09ce044f9cdb04f9253d86b99892e3c47ed3501d4a57c5866391dd9bf4c80",
+      "classes": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "subject": "Social Studies"
+    },
+    {
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/PHYSICAL-EDUCATION-B1-B6.pdf",
+      "classes": [
+        "B4"
+      ],
+      "subject": "Physical Education",
+      "verified_pages": [
+        66
+      ],
+      "note": "Page 66 was checked through the indexed NaCCA text for B4.1.4.1.4. The other edition also defines tripod in its glossary."
+    }
+  ],
+  "reviewed_curriculum.json": "a2ec2542e0a6d4e5147ffa27a796a365dc2126a4678316cb6c10c3d70d3d896d",
+  "curriculum_exceptions.json": "3354344892115c531b34374a16ac3dafdb02321bfbb25689c2017e115020dd1b",
+  "reviewed_questions.json": "d55b68d259bf64319f277a31770e93ffa88548248f6fd042502c68fe3143b5fb",
+  "CURRICULUM_AT_E714EB3.json": "6e4eb2081ca7513b29bcd6b7a7ca90fc936282b108deede049e77c5526dcb758"
+}

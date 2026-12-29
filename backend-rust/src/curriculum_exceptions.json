@@ -1,0 +1,634 @@
+[
+  {
+    "id": -1133631,
+    "original": [
+      "S1",
+      "Geography"
+    ],
+    "destination": [
+      "S2",
+      "Geography"
+    ],
+    "reason": "Using a scale after enlarging a map is covered by the year 2 map enlargement and reduction indicator.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=77",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=78"
+    ]
+  },
+  {
+    "id": 631,
+    "original": [
+      "B9",
+      "Mathematics"
+    ],
+    "destination": [
+      "S2",
+      "Mathematics"
+    ],
+    "reason": "The worked solution eliminates a variable from two equations. SHS 2 explicitly teaches algebraic elimination, whereas B9.2.1.1.3 uses graphs.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=193",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=196",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=198"
+    ]
+  },
+  {
+    "id": 976377,
+    "original": [
+      "B5",
+      "Science"
+    ],
+    "destination": null,
+    "reason": "The correct year is B7 under energy conservation. The B7 bank already contains identical item 843284.",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=70"
+    ]
+  },
+  {
+    "id": 36944290,
+    "original": [
+      "S2",
+      "Social Studies"
+    ],
+    "destination": null,
+    "reason": "A classroom timetable tests turn-taking. The cited SHS law enforcement indicator names institutions and enforcement challenges, with no institutional context in this task.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=61"
+    ]
+  },
+  {
+    "id": 36944297,
+    "original": [
+      "S2",
+      "Economics"
+    ],
+    "destination": [
+      "S1",
+      "Economics"
+    ],
+    "reason": "The questions ask for names or definitions of macroeconomic variables. Year 2 examines effects, remedies and national income computations.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=50"
+    ]
+  },
+  {
+    "id": 36944387,
+    "original": [
+      "S1",
+      "Physics"
+    ],
+    "destination": [
+      "S2",
+      "Physics"
+    ],
+    "reason": "Density is explicitly introduced in year 2 Basic Physics with flotation and buoyancy.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=87",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=90"
+    ]
+  },
+  {
+    "id": 36944457,
+    "original": [
+      "S3",
+      "Biology"
+    ],
+    "destination": [
+      "B9",
+      "Science"
+    ],
+    "reason": "The endpoint of denitrification is part of B9.2.1.1.1. The year 3 Biology section instead addresses interdependence and field data.",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=129"
+    ]
+  },
+  {
+    "id": 36944475,
+    "original": [
+      "S2",
+      "Chemistry"
+    ],
+    "destination": [
+      "S3",
+      "Chemistry"
+    ],
+    "reason": "The logarithmic conversion of hydronium concentration to pH is a year 3 calculation. Year 2 compares or measures pH.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=97"
+    ]
+  },
+  {
+    "id": 36944518,
+    "original": [
+      "S3",
+      "Economics"
+    ],
+    "destination": null,
+    "reason": "Current-account accounting with net primary and secondary income was not established by the macroeconomic linkages or trade indicators.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=115",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=116",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=124"
+    ]
+  },
+  {
+    "id": 36944606,
+    "original": [
+      "S1",
+      "Physics"
+    ],
+    "destination": [
+      "S2",
+      "Physics"
+    ],
+    "reason": "Density is explicitly introduced in year 2 Basic Physics with flotation and buoyancy.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=87",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=90"
+    ]
+  },
+  {
+    "id": 36944641,
+    "original": [
+      "S1",
+      "ICT"
+    ],
+    "destination": [
+      "S2",
+      "ICT"
+    ],
+    "reason": "HTTP is explicitly taught among protocols in ICT 2.2.1.LI.2.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/ICT-Curriculum.pdf#page=62"
+    ]
+  },
+  {
+    "id": 36944642,
+    "original": [
+      "S1",
+      "ICT"
+    ],
+    "destination": [
+      "S1",
+      "Computing"
+    ],
+    "reason": "Recognising which component executes instructions tests CPU functions under Computing 1.1.1.LI.3. Formatting is the setting.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=27",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=28"
+    ]
+  },
+  {
+    "id": 36944762,
+    "original": [
+      "S3",
+      "Social Studies"
+    ],
+    "destination": [
+      "S2",
+      "Government"
+    ],
+    "reason": "Year 2 Government explicitly addresses decentralisation and local government structures.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=54"
+    ]
+  },
+  {
+    "id": 36944765,
+    "original": [
+      "S3",
+      "Social Studies"
+    ],
+    "destination": [
+      "S3",
+      "Government"
+    ],
+    "reason": "ECOWAS as a regional organisation fits the year 3 treatment of Ghana in the international community.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=75"
+    ]
+  },
+  {
+    "id": 36944855,
+    "original": [
+      "S2",
+      "Chemistry"
+    ],
+    "destination": [
+      "S1",
+      "Chemistry"
+    ],
+    "reason": "Mass from solution concentration, volume and molar mass follows the year 1 standard-solution indicator. Year 2 addresses energetics and kinetics.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=37"
+    ]
+  },
+  {
+    "id": 36944889,
+    "original": [
+      "S2",
+      "Government"
+    ],
+    "destination": [
+      "S1",
+      "Government"
+    ],
+    "reason": "Constitutional supremacy is a basic constitutionalism concept. The year 2 section tests functions of the organs.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=34",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=35"
+    ]
+  },
+  {
+    "id": 36944902,
+    "original": [
+      "S2",
+      "Geography"
+    ],
+    "destination": [
+      "S1",
+      "Geography"
+    ],
+    "reason": "The weather instruments are included in the Year 1 weather unit.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=40",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=41"
+    ]
+  },
+  {
+    "id": 36944950,
+    "original": [
+      "S2",
+      "Economics"
+    ],
+    "destination": [
+      "S1",
+      "Economics"
+    ],
+    "reason": "The questions ask for names or definitions of macroeconomic variables. Year 2 examines effects, remedies and national income computations.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=50"
+    ]
+  },
+  {
+    "id": 36944955,
+    "original": [
+      "S3",
+      "Economics"
+    ],
+    "destination": [
+      "S1",
+      "Social Studies"
+    ],
+    "reason": "A borrower compares loan costs. SHS 1 financial literacy covers managing credit and debt.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=50"
+    ]
+  },
+  {
+    "id": 36944967,
+    "original": [
+      "S2",
+      "Geography"
+    ],
+    "destination": [
+      "S1",
+      "Geography"
+    ],
+    "reason": "Map scale conversion is covered in year 1. Year 2 requires using or changing the scale.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=45",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=46"
+    ]
+  },
+  {
+    "id": 36945040,
+    "original": [
+      "S2",
+      "Economics"
+    ],
+    "destination": [
+      "S1",
+      "Economics"
+    ],
+    "reason": "The questions ask for names or definitions of macroeconomic variables. Year 2 examines effects, remedies and national income computations.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=50"
+    ]
+  },
+  {
+    "id": 36945043,
+    "original": [
+      "S2",
+      "Economics"
+    ],
+    "destination": null,
+    "reason": "The Economics section covers the use of economic terms, infographics and algebra. No year-specific indicator was located for recalling the adult literacy rate definition.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=62"
+    ]
+  },
+  {
+    "id": 36945061,
+    "original": [
+      "S1",
+      "Physics"
+    ],
+    "destination": [
+      "S2",
+      "Physics"
+    ],
+    "reason": "Density is explicitly introduced in year 2 Basic Physics with flotation and buoyancy.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=87",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=90"
+    ]
+  },
+  {
+    "id": 36945104,
+    "original": [
+      "S2",
+      "Geography"
+    ],
+    "destination": [
+      "B5",
+      "Science"
+    ],
+    "reason": "Evaporation as a change of state is addressed directly in B5 Science, B5.2.1.3.1.",
+    "sources": [
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=42"
+    ]
+  },
+  {
+    "id": 36945202,
+    "original": [
+      "B9",
+      "Mathematics"
+    ],
+    "destination": [
+      "S2",
+      "Mathematics"
+    ],
+    "reason": "The worked solution eliminates a variable from two equations. SHS 2 explicitly teaches algebraic elimination, whereas B9.2.1.1.3 uses graphs.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=193",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=196",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=198"
+    ]
+  },
+  {
+    "id": 36945264,
+    "original": [
+      "S3",
+      "ICT"
+    ],
+    "destination": [
+      "S2",
+      "ICT"
+    ],
+    "reason": "The assessed operation is selecting a web browser. S2 ICT 2.1.3.LI.1 explicitly covers browser choice for web navigation.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/ICT-Curriculum.pdf#page=58"
+    ]
+  },
+  {
+    "id": 36947832,
+    "original": [
+      "S2",
+      "Social Studies"
+    ],
+    "destination": [
+      "S2",
+      "Government"
+    ],
+    "reason": "Identifying the instrument protecting property rights is a rights question in Government, rather than a question about law enforcement agencies.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=43",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=44"
+    ]
+  },
+  {
+    "id": 36947880,
+    "original": [
+      "S2",
+      "Economics"
+    ],
+    "destination": [
+      "S1",
+      "Economics"
+    ],
+    "reason": "Aggregating quantities at one price constructs a demand schedule. Year 2 differentiates movements and shifts.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=31"
+    ]
+  },
+  {
+    "id": 36947919,
+    "original": [
+      "S3",
+      "Economics"
+    ],
+    "destination": [
+      "S2",
+      "Economics"
+    ],
+    "reason": "Real GDP per person tests national income and living standards.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=82",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=83"
+    ]
+  },
+  {
+    "id": 36947928,
+    "original": [
+      "S1",
+      "Geography"
+    ],
+    "destination": null,
+    "reason": "The specific Ordnance Survey Explorer symbol is UK map-series knowledge. The Ghana year 1 map-reading indicators do not establish that convention.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=45",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=46"
+    ]
+  },
+  {
+    "id": 36947958,
+    "original": [
+      "S2",
+      "Geography"
+    ],
+    "destination": [
+      "S1",
+      "Geography"
+    ],
+    "reason": "The question asks what accelerates chemical weathering, a Year 1 objective. The Year 2 section examines soil development.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=37"
+    ]
+  },
+  {
+    "id": 36947961,
+    "original": [
+      "S2",
+      "Geography"
+    ],
+    "destination": [
+      "S1",
+      "Geography"
+    ],
+    "reason": "The question identifies a land boundary of Ghana. The year 2 section treats the wider West African region.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=52",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=53"
+    ]
+  },
+  {
+    "id": 36948051,
+    "original": [
+      "S2",
+      "Government"
+    ],
+    "destination": [
+      "S1",
+      "Government"
+    ],
+    "reason": "The judicial hierarchy and its leadership concern structure and composition, covered in year 1.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=35"
+    ]
+  },
+  {
+    "id": 36948060,
+    "original": [
+      "S2",
+      "Government"
+    ],
+    "destination": [
+      "S1",
+      "Government"
+    ],
+    "reason": "The judicial hierarchy and its leadership concern structure and composition, covered in year 1.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Government-Curriculum.pdf#page=35"
+    ]
+  },
+  {
+    "id": 36948246,
+    "original": [
+      "S2",
+      "Religious and Moral Education"
+    ],
+    "destination": null,
+    "reason": "A recall question about the theological rationale in one Bible verse does not test Ghanaian or universal character values in context.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=51",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/RELIGIOUS-AND-MORAL-EDUCATION-Curriculum.pdf#page=52"
+    ]
+  },
+  {
+    "id": 36948398,
+    "original": [
+      "S2",
+      "Social Studies"
+    ],
+    "destination": [
+      "S3",
+      "Social Studies"
+    ],
+    "reason": "The question targets the role of the judiciary in administering justice.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Social-Studies-Curriculum.pdf#page=97"
+    ]
+  },
+  {
+    "id": 36948588,
+    "original": [
+      "B7",
+      "Science"
+    ],
+    "destination": [
+      "B8",
+      "Science"
+    ],
+    "reason": "B8.1.1.1.2 treats selection of separation methods for mixtures. B7 Materials classifies matter and orders elements.",
+    "sources": [
+      "https://curriculumresources.edu.gh/jhs/wp-content/uploads/2026/08/SCIENCE-JHS-1-JHS3-2.pdf#page=90"
+    ]
+  },
+  {
+    "id": 36948753,
+    "original": [
+      "B7",
+      "Science"
+    ],
+    "destination": [
+      "S1",
+      "Physics"
+    ],
+    "reason": "A numerical incidence angle or a refractive-index rule requires the SHS 1 treatment of ray angles and optical laws. B7 uses qualitative demonstrations.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=54",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=58"
+    ]
+  },
+  {
+    "id": 36948757,
+    "original": [
+      "B7",
+      "Science"
+    ],
+    "destination": null,
+    "reason": "Plane-mirror image properties fit SHS 1 Physics. Item 36945020 already tests the same image properties there.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=54"
+    ]
+  },
+  {
+    "id": 36948758,
+    "original": [
+      "B7",
+      "Science"
+    ],
+    "destination": [
+      "S1",
+      "Physics"
+    ],
+    "reason": "A numerical incidence angle or a refractive-index rule requires the SHS 1 treatment of ray angles and optical laws. B7 uses qualitative demonstrations.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=54",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=58"
+    ]
+  },
+  {
+    "id": 36948922,
+    "original": [
+      "B6",
+      "Science"
+    ],
+    "destination": [
+      "B4",
+      "Science"
+    ],
+    "reason": "The assessment is about filtering settled water. B4.2.1.5.1 includes filtering as a water-treatment step.",
+    "sources": [
+      "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/SCIENCE-B4-B6.pdf#page=28"
+    ]
+  },
+  {
+    "id": 36948996,
+    "original": [
+      "B9",
+      "Mathematics"
+    ],
+    "destination": [
+      "S2",
+      "Mathematics"
+    ],
+    "reason": "The worked solution eliminates a variable from two equations. SHS 2 explicitly teaches algebraic elimination, whereas B9.2.1.1.3 uses graphs.",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=193",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=196",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=198"
+    ]
+  }
+]

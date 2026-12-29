@@ -6,7 +6,7 @@ import re
 import sqlite3
 import unittest
 
-from scripts.build_reviewed_topics import MAP, ROOT, SRC, load
+from scripts.build_reviewed_topics import RELEASE_MAP, ROOT, SRC, load
 from scripts.review_question_bank import audit, OPTIONS
 
 
@@ -34,7 +34,7 @@ class ReadingCatalogue(unittest.TestCase):
         self.assertFalse(audit(list(self.rows.values()))["issues"])
 
     def test_citations_readability_and_keys(self):
-        paths = {i: path for path in load(MAP) for i in path["ids"]}
+        paths = {i: path for path in load(RELEASE_MAP) for i in path["ids"]}
         for story, review in zip(self.stories, self.report["passages"], strict=True):
             grade = story["class_level"]
             with self.subTest(passage=story["id"]):

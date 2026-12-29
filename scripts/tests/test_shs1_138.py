@@ -6,7 +6,7 @@ from operator import itemgetter
 import sqlite3
 import unittest
 
-from scripts.build_reviewed_topics import MAP, ROOT, SRC, load
+from scripts.build_reviewed_topics import RELEASE_MAP, ROOT, SRC, load
 from scripts.review_question_bank import OPTIONS, audit
 from scripts.tests.test_daily_catalogue_compatibility import fingerprint, projections
 
@@ -25,7 +25,7 @@ class Shs1Review(unittest.TestCase):
         cls.bank = load(SRC / 'reviewed_questions.json')
         cls.old = cls.bank[:3824]
         cls.new = [q for q in cls.bank if q.get('authored_batch') == BATCH]
-        cls.mappings = load(MAP)
+        cls.mappings = load(RELEASE_MAP)
         cls.paths = {i: p for p in cls.mappings for i in p['ids']}
 
     def test_append_only_and_full_round_per_subtopic(self):

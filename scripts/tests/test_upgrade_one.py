@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import unittest
 
-from scripts.build_reviewed_topics import MAP, ROOT, SRC, load
+from scripts.build_reviewed_topics import RELEASE_MAP, ROOT, SRC, load
 from scripts.review_question_bank import audit, OPTIONS
 
 
@@ -23,7 +23,7 @@ class UpgradeOne(unittest.TestCase):
         self.assertEqual(Counter(q["question_type"] for q in rows),
                          {"fill_blank": 24, "blank_choice": 16, "picture_id": 20})
         self.assertEqual(Counter(q["answer_index"] for q in rows), dict.fromkeys(range(4), 15))
-        paths = {i: path for path in load(MAP) for i in path["ids"]}
+        paths = {i: path for path in load(RELEASE_MAP) for i in path["ids"]}
         for q, check in zip(rows, report["items"], strict=True):
             with self.subTest(id=q["id"]):
                 self.assertEqual(check["id"], q["id"])

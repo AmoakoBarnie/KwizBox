@@ -1,3 +1,4 @@
+import { subjectLabel } from '../subjects.js'
 import { useNavigate } from 'react-router-dom'
 import { Icon, LeagueIcon, LevelIcon } from '../components/Icon.jsx'
 import { StatArt } from '../components/ProgressArt.jsx'
@@ -62,7 +63,7 @@ function Subjects({ subjects, rewards }) {
         const showDetails = s.topics?.length > 0 || next
         const row = (
           <span className="progress-subject-line">
-            <b>{s.subject}</b><strong>{score}%</strong>
+            <b>{subjectLabel(s.subject, s.class_level)}</b><strong>{score}%</strong>
             <span className="subject-meter"><span style={{ width: score + '%' }} /></span>
             <span className="section-hint">{classLabel(s.class_level)} · {s.questions_answered} {s.questions_answered === 1 ? 'question' : 'questions'}</span>
             {entry?.rank && <span className="rank-chip"><Icon name="chart" /> {entry.rank}</span>}

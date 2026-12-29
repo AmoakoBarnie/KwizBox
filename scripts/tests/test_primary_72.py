@@ -5,7 +5,7 @@ from operator import itemgetter
 import sqlite3
 import unittest
 
-from scripts.build_reviewed_topics import MAP, ROOT, SRC, load
+from scripts.build_reviewed_topics import RELEASE_MAP, ROOT, SRC, load
 from scripts.review_question_bank import OPTIONS, audit
 from scripts.tests.test_daily_catalogue_compatibility import fingerprint, projections
 
@@ -27,7 +27,7 @@ class Primary72(unittest.TestCase):
         cls.catalogue = load(SRC / 'reviewed_questions.json')
         cls.old = cls.catalogue[:cls.review['predecessor_count']]
         cls.new = [q for q in cls.catalogue if q.get('authored_batch') == BATCH]
-        cls.mappings = load(MAP)
+        cls.mappings = load(RELEASE_MAP)
         cls.paths = {i: entry for entry in cls.mappings for i in entry['ids']}
 
     def test_append_only_and_balanced_pools(self):

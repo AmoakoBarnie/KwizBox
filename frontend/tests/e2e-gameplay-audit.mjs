@@ -347,7 +347,7 @@ try {
     } finally { await f.context.close() }
   })
 
-  await run('Daily saved filters use the legacy topic menu; explicit unknown scope cannot widen', async () => {
+  await run('Daily saved filters use the classic pool and unknown scope cannot widen', async () => {
     const f = await fixture()
     try {
       const modes = []
@@ -407,7 +407,7 @@ try {
       await expect(create).toBeDisabled()
       retrying = true
       await f.page.getByRole('button', { name: 'Retry', exact: true }).click()
-      await expect(subject.locator('option')).toHaveText(['Computing', 'ICT', 'Physics'])
+      await expect(subject.locator('option')).toHaveText(['Computing', 'Information Communications Technology', 'Physics'])
       await expect(subject).toHaveValue('Computing')
       await subject.selectOption('Physics')
       await grade.selectOption('B6')
@@ -417,7 +417,7 @@ try {
       await expect(create).toBeDisabled()
       await expect(f.page.getByText('This class does not have a subject with 12 available questions yet.')).toBeVisible()
       await grade.selectOption('S2')
-      await expect(subject.locator('option')).toHaveText(['Elective Mathematics', 'Physics'])
+      await expect(subject.locator('option')).toHaveText(['Additional Mathematics', 'Physics'])
       await subject.selectOption('Elective Mathematics')
       let payload
       await f.context.route('**/quiz/challenge/create', route => {
@@ -458,19 +458,24 @@ try {
       const grade = page.getByLabel('Your class')
       const subject = page.getByLabel('Subject')
       const create = page.locator('button.btn.primary', { hasText: 'Create challenge' })
+      const titles = names.map(value => value === 'English' ? 'English Language'
+        : value === 'ICT' ? 'Information Communications Technology' : value)
+      await context.route(/\/curriculum\/topics(?:\?.*)?$/, route => route.fulfill({
+        json: Object.fromEntries(names.map(name => [name, { S1: { Example: ['Detail'] } }])),
+      }))
       const fromQuiz = async choice => {
         await page.goto(base + '/choose-quiz?class_level=S1&subject=' + choice)
         await expect(page.getByRole('button', { name: 'Live Duel' })).toHaveCount(0)
         await page.getByRole('button', { name: /Play modes/ }).click()
         await page.getByRole('button', { name: 'Live Duel' }).click()
         await expect(grade).toHaveValue('S1')
-        await expect(subject.locator('option:enabled')).toHaveText(names)
+        await expect(subject.locator('option:enabled')).toHaveText(titles)
       }
       await fromQuiz('Physics')
       await expect(subject).toHaveValue('Physics')
       await expect(create).toBeDisabled()
       await page.getByText('View all 13 subjects for SHS 1').click()
-      await expect(page.locator('.duel-subjects button')).toHaveText(names)
+      await expect(page.locator('.duel-subjects button')).toHaveText(titles)
       await grade.selectOption('S2')
       await expect(page.locator('.duel-subjects button')).toHaveText(['Biology', 'Physics'])
       await subject.selectOption('Biology')

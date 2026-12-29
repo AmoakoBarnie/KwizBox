@@ -2,7 +2,7 @@
 from collections import Counter
 import hashlib,json,sqlite3,unittest
 from scripts.review_question_bank import audit
-from scripts.build_reviewed_topics import ROOT,SRC,MAP,load
+from scripts.build_reviewed_topics import ROOT,SRC,RELEASE_MAP,load
 from scripts.tests.test_daily_catalogue_compatibility import projections
 def fp(obj):
     return hashlib.sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
@@ -16,7 +16,7 @@ class Shs36Reconciled(unittest.TestCase):
         self.assertEqual(data[e['predecessor_count']:e['predecessor_count']+36],new)
         self.assertEqual(len(new),36)
         self.assertEqual(audit(new)['issues'],[])
-        paths={i:p for p in load(MAP) for i in p['ids']}
+        paths={i:p for p in load(RELEASE_MAP) for i in p['ids']}
         g=load(SRC/'routes/reviewed_daily_start_dates.json')
         self.assertEqual(fp(dict(list(g.items())[:e['prior_gate_count']])),e['prior_gate_sha256'])
         self.assertEqual({q['id'] for q in new},set(range(-1133636,-1133600)))

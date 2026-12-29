@@ -1330,6 +1330,7 @@ struct UpdateQuestionRequest {
     class_level: Option<String>,
     subject: Option<String>,
     topic: Option<String>,
+    sub_topic: Option<String>,
     strand: Option<String>,
     difficulty: Option<String>,
     question: Option<String>,
@@ -1436,6 +1437,9 @@ async fn update_question(
     }
     if let Some(value) = body.topic.as_deref() {
         push_set(&mut assignments, &mut binds, "topic", json!(value));
+    }
+    if let Some(value) = body.sub_topic.as_deref() {
+        push_set(&mut assignments, &mut binds, "sub_topic", json!(value));
     }
     if let Some(value) = body.strand.as_deref() {
         push_set(&mut assignments, &mut binds, "strand", json!(value));

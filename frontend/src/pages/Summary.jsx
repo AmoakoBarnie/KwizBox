@@ -1,3 +1,4 @@
+import { subjectLabel } from '../subjects.js'
 import ListeningPlayer from '../components/ListeningPlayer.jsx'
 import { isDictation, isListening, listeningParams, supportsListening } from '../listening.js'
 import { calculationParams, isCalculation, supportsCalculations } from '../calculations.js'
@@ -203,7 +204,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
             <div className="share-player-avatar">{initials}</div>
             <div className="share-player-info">
               <div className="share-player-name">{user && user.nickname ? user.nickname : "Anonymous"}</div>
-              <div className="share-player-meta">{classLabel(cfg?.class_level)} {cfg && cfg.subject ? cfg.subject : ""} · {dateStr}</div>
+              <div className="share-player-meta">{classLabel(cfg?.class_level)} {subjectLabel(cfg?.subject, cfg?.class_level)} · {dateStr}</div>
             </div>
           </div>
 
@@ -421,7 +422,7 @@ function renderSummary({
         <p className="offline-practice-banner summary-offline-banner" role="status">
           <Icon name="offline" /> Offline practice result · saved on this device only. XP, badges and leaderboards were not updated.
           {result.offline_config?.subject && (
-            <> Pack: {classLabel(result.offline_config?.class_level)} · {result.offline_config.subject}
+            <> Pack: {classLabel(result.offline_config?.class_level)} · {subjectLabel(result.offline_config.subject, result.offline_config.class_level)}
               {result.offline_config.topic ? ` · ${result.offline_config.topic}` : ''}.</>
           )}
         </p>

@@ -2,7 +2,7 @@
 import hashlib,json,sqlite3,unittest
 from itertools import permutations
 from scripts.review_question_bank import audit
-from scripts.build_reviewed_topics import ROOT,SRC,MAP,load
+from scripts.build_reviewed_topics import ROOT,SRC,RELEASE_MAP,load
 from scripts.tests.test_daily_catalogue_compatibility import projections
 
 def fp(obj):
@@ -19,7 +19,7 @@ class B9EnglishFive(unittest.TestCase):
         self.assertEqual(fp(old),ev['predecessor_sha256'])
         self.assertEqual(audit(new)['issues'],[])
         ids={q['id'] for q in new}
-        paths={i:p for p in load(MAP) for i in p['ids']}
+        paths={i:p for p in load(RELEASE_MAP) for i in p['ids']}
         gates=load(SRC/'routes/reviewed_daily_start_dates.json')
         old_gates=dict(list(gates.items())[:ev['prior_gate_count']])
         self.assertEqual(fp(old_gates),ev['prior_gate_sha256'])

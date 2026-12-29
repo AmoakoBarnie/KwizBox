@@ -6,7 +6,7 @@ from pathlib import Path
 import sqlite3
 import unittest
 
-from scripts.build_reviewed_topics import MAP, SRC, load, make_manifest, render
+from scripts.build_reviewed_topics import EXCEPTIONS, MAP, SRC, load, make_manifest, render
 
 
 class ReviewedTopicTests(unittest.TestCase):
@@ -62,14 +62,17 @@ class ReviewedTopicTests(unittest.TestCase):
         db.execute((SRC / 'practice_questions.sql').read_text())
         self.assertEqual(duels, list(db.execute('SELECT * FROM learner_questions ORDER BY id')))
         visible = {r['id']: dict(r) for r in db.execute('SELECT * FROM practice_questions')}
-        self.assertEqual(set(visible), set(before))
+        held = {e['id'] for e in load(EXCEPTIONS) if not e['destination']}
+        self.assertEqual(set(visible), set(before) - held)
+        self.assertEqual(len(held), 7)
+        self.assertEqual(len(visible), 3955)
         self.assertEqual(list(db.execute('SELECT * FROM questions ORDER BY id')), baseline)
         parents = defaultdict(set)
         for entry in self.mappings:
             key = tuple(entry[k] for k in ('class_level', 'subject', 'topic'))
             parents[key].update(entry['ids'])
             for number in entry['ids']:
-                expected = dict(before[number], topic=key[2], strand=key[2],
+                expected = dict(before[number], class_level=key[0], subject=key[1], topic=key[2], strand=key[2],
                                 sub_topic=entry['sub_topic'], is_active=1)
                 self.assertEqual(visible[number], expected)
             result = db.execute('''SELECT id FROM practice_questions
@@ -83,20 +86,20 @@ class ReviewedTopicTests(unittest.TestCase):
         db.execute('UPDATE questions SET is_active=0 WHERE id=?', (retired,))
         db.execute("UPDATE questions SET question='unreviewed edit' WHERE id=?", (edited,))
         after = {r[0] for r in db.execute('SELECT id FROM practice_questions')}
-        self.assertEqual(set(before) - after, {retired, edited})
-        self.assertEqual(after, {r[0] for r in db.execute('SELECT id FROM learner_questions')})
+        self.assertEqual(set(visible) - after, {retired, edited})
+        self.assertEqual(after | held, {r[0] for r in db.execute('SELECT id FROM learner_questions')})
 
     def test_known_curriculum_boundaries(self):
         indexed = {i: (entry['class_level'], entry['subject'], entry['topic'], entry['sub_topic'])
                    for entry in self.mappings for i in entry['ids']}
         self.assertEqual(indexed[35244470], ('B9', 'Computing', 'Computational Thinking', 'Introduction to Programming'))
-        self.assertEqual(indexed[36944326], ('S1', 'Mathematics', 'Algebraic Reasoning', 'Patterns and Relationships'))
-        self.assertEqual(indexed[-1132313][2:], ('Physical Fitness Concepts, Principles and Strategies', 'Fitness Programme'))
+        self.assertEqual(indexed[36944326], ('S1', 'Mathematics', 'Algebraic Reasoning', 'Patterns and Relations'))
+        self.assertEqual(indexed[-1132313][2:], ('Physical Fitness Concepts, Principles and Strategies', 'Fitness Programmes'))
         self.assertNotIn(-1132304, indexed)
         self.assertEqual(indexed[36944344], ('S2', 'Mathematics', 'Geometry Around Us', 'Measurement'))
         self.assertEqual(indexed[36945111], ('S3', 'French', 'Situer les événements dans le temps', 'Parler des faits divers'))
         self.assertEqual(indexed[34815382], ('B4', 'Science', 'Cycles', 'Earth Science'))
-        self.assertEqual(indexed[427][2:], ('Presentation', 'Introduction to PowerPoint'))
+        self.assertEqual(indexed[427][2:], ('Presentation', 'Introduction to MS-PowerPoint (Tabs and Ribbons of MS-PowerPoint)'))
         self.assertEqual(indexed[36944339][2:], ('Calculus', 'Principles of Calculus'))
         self.assertEqual(indexed[35948056][2:], ('Forces and Energy', 'Energy'))
         self.assertEqual(indexed[36824675][3], 'Understanding the Environment')

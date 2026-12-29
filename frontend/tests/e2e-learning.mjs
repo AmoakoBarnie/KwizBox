@@ -26,15 +26,20 @@ try {
 import json, sqlite3, sys
 db = sqlite3.connect(sys.argv[1])
 db.executescript(open(sys.argv[2]).read())
+# Keep the 60 and 90 question fixtures isolated by the effective grade as well
+# as the stored grade. The full catalogue exercises incoming transfers separately.
+primary = {'B4','B5','B6'}
+incoming = {n for path in json.load(open(sys.argv[5])) if path['class_level'] in primary for n in path['ids']}
 with db:
     db.executemany("""INSERT INTO questions
         (id,class_level,subject,topic,strand,difficulty,question,option_a,option_b,
          option_c,option_d,answer_index,explanation,is_active,question_type)
         VALUES (:id,:class_level,:subject,:topic,:strand,:difficulty,:question,
                 :option_a,:option_b,:option_c,:option_d,:answer_index,:explanation,1,:question_type)""",
-        [q for q in json.load(open(sys.argv[3])) if q['class_level'] not in ('B4','B5','B6')])
+        [q for q in json.load(open(sys.argv[3])) if q['class_level'] not in primary and q['id'] not in incoming])
     db.execute(open(sys.argv[4]).read(), {"1": open(sys.argv[3]).read(), "2": "2026-12-26-free-play-60"})
-`, database, join(backend, 'migrations/0001_initial_sqlite_schema.sql'), catalogue, join(backend, 'src/install_reviewed_authored.sql')])
+`, database, join(backend, 'migrations/0001_initial_sqlite_schema.sql'), catalogue, join(backend, 'src/install_reviewed_authored.sql'),
+    join(backend, 'src/reviewed_curriculum.json')])
 
   const socket = createServer()
   socket.listen(0, '127.0.0.1')

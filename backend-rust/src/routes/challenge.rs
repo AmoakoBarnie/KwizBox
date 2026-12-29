@@ -330,29 +330,35 @@ fn question_change_error() -> AppError {
     AppError::GoneDetail("Challenge questions changed. Create a new challenge.".to_string())
 }
 
-async fn ensure_same_questions<'e, E>(
-    executor: E,
+// Unprefixed digests were issued against the original reviewed payload.
+// Resolve exactly one version. Never retry with another payload on mismatch.
+async fn versioned_questions(
+    conn: &mut sqlx::SqliteConnection,
     code: &str,
     ids: &[i64],
-    rows: &HashMap<i64, QuestionRow>,
-) -> Result<(), AppError>
-where
-    E: sqlx::Executor<'e, Database = Sqlite>,
-{
-    if !crate::database::reviewed_only() {
-        return Ok(());
+) -> Result<HashMap<i64, QuestionRow>, AppError> {
+    let stored = if crate::database::reviewed_only() {
+        let version: String = sqlx::query_scalar(
+            "SELECT pack_digest FROM challenge_question_versions WHERE challenge_code = ?1",
+        )
+        .bind(code)
+        .fetch_optional(&mut *conn)
+        .await?
+        .ok_or_else(question_change_error)?;
+        Some(version)
+    } else {
+        None
+    };
+    let legacy = stored.as_ref().is_some_and(|s| !s.starts_with("v2:"));
+    let rows = fetch_questions_by_ids(&mut *conn, ids, legacy).await?;
+    let by_id = rows.into_iter().map(|q| (q.id, q)).collect();
+    if let Some(version) = stored {
+        let expected = version.strip_prefix("v2:").unwrap_or(&version);
+        if question_version(ids, &by_id).as_deref() != Some(expected) {
+            return Err(question_change_error());
+        }
     }
-    let stored: Option<String> = sqlx::query_scalar(
-        "SELECT pack_digest FROM challenge_question_versions WHERE challenge_code = ?1",
-    )
-    .bind(code)
-    .fetch_optional(executor)
-    .await?;
-    let current = question_version(ids, rows).ok_or_else(question_change_error)?;
-    if stored.as_deref() != Some(current.as_str()) {
-        return Err(question_change_error());
-    }
-    Ok(())
+    Ok(by_id)
 }
 
 async fn fetch_challenge<'e, E>(executor: E, code: &str) -> Result<Option<ChallengeRow>, AppError>
@@ -430,9 +436,12 @@ async fn create_challenge(
 
     let mut tx = state.pool.begin_with("BEGIN IMMEDIATE").await?;
     let version = if crate::database::reviewed_only() {
-        let rows = fetch_questions_by_ids(&mut *tx, &question_ids).await?;
+        let rows = fetch_questions_by_ids(&mut *tx, &question_ids, false).await?;
         let by_id = rows.into_iter().map(|row| (row.id, row)).collect();
-        Some(question_version(&question_ids, &by_id).ok_or_else(question_change_error)?)
+        Some(format!(
+            "v2:{}",
+            question_version(&question_ids, &by_id).ok_or_else(question_change_error)?
+        ))
     } else {
         None
     };
@@ -486,9 +495,10 @@ async fn challenge_questions(
     ensure_open(&challenge)?;
 
     let qids = parse_question_ids(&challenge.question_ids);
-    let rows = fetch_questions_by_ids(&state.pool, &qids).await?;
-    let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
-    ensure_same_questions(&state.pool, &code, &qids, &by_id).await?;
+    let by_id = {
+        let mut conn = state.pool.acquire().await?;
+        versioned_questions(&mut conn, &code, &qids).await?
+    };
 
     // P0-6: bind the player to the challenge at join time (logged-in only).
     if let Some(user) = &user {
@@ -607,14 +617,12 @@ async fn submit_challenge_score(
         ));
     }
 
-    let rows = fetch_questions_by_ids(&mut *tx, &challenge_qids).await?;
-    let questions: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
+    let questions = versioned_questions(&mut tx, &code, &challenge_qids).await?;
     if questions.len() != challenge_qids.len() {
         return Err(AppError::GoneDetail(
             "Challenge questions changed. Create a new challenge.".to_string(),
         ));
     }
-    ensure_same_questions(&mut *tx, &code, &challenge_qids, &questions).await?;
     for answer in &answers {
         let question = &questions[&answer.question_id];
         if answer.selected_index < 0 || answer.selected_index as usize >= question.options().len() {

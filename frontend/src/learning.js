@@ -11,7 +11,7 @@ export const percentage = (correct, total) => total ? Math.round(100 * correct /
 // The learning API groups questions by topic and omits individual formats.
 // Listening-only topics cannot supply offline examples for guided practice.
 export function listeningTopic(row) {
-  return row.subject === 'English' && row.topic === 'Listening practice'
+  return row.subject === 'English' && (row.listening_only || row.topic === 'Listening practice')
 }
 
 export function practiceUrl(classLevel, row) {

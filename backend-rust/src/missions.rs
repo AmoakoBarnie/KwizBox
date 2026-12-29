@@ -118,7 +118,7 @@ async fn class_pool_size(
     let pool: i64 = match class_level {
         Some(class_level) => {
             sqlx::query_scalar(
-                "SELECT COUNT(*) FROM learner_questions \
+                "SELECT COUNT(*) FROM practice_questions \
                  WHERE is_active = 1 AND class_level = ?1",
             )
             .bind(class_level)
@@ -126,7 +126,7 @@ async fn class_pool_size(
             .await?
         }
         None => {
-            sqlx::query_scalar("SELECT COUNT(*) FROM learner_questions WHERE is_active = 1")
+            sqlx::query_scalar("SELECT COUNT(*) FROM practice_questions WHERE is_active = 1")
                 .fetch_one(&mut *connection)
                 .await?
         }
@@ -143,7 +143,7 @@ async fn weakest_subject(
 ) -> Result<Option<(String, i64)>, AppError> {
     Ok(sqlx::query_as(
         "SELECT sp.subject, COUNT(q.id)
-         FROM subject_progress sp JOIN learner_questions q
+         FROM subject_progress sp JOIN practice_questions q
            ON q.subject = sp.subject AND q.class_level = sp.class_level AND q.is_active = 1
          WHERE sp.user_id = ?1 AND (?2 IS NULL OR sp.class_level = ?2)
            AND sp.questions_answered >= 10
@@ -263,7 +263,7 @@ pub async fn ensure_missions(
 
         let unresolved: i64 = sqlx::query_scalar(
             "SELECT COUNT(*) FROM user_question_missed m
-             JOIN learner_questions q ON q.id = m.question_id AND q.is_active = 1
+             JOIN practice_questions q ON q.id = m.question_id AND q.is_active = 1
              WHERE m.user_id = ?1 AND m.resolved_at IS NULL
                AND (?2 IS NULL OR q.class_level = ?2)",
         )
@@ -385,7 +385,7 @@ async fn count_question(
     let inserted = sqlx::query(
         "INSERT OR IGNORE INTO mission_question_progress
          (user_id, mission_id, question_id, counted_at)
-         SELECT ?1, ?2, id, ?4 FROM learner_questions
+         SELECT ?1, ?2, id, ?4 FROM practice_questions
          WHERE id = ?3 AND is_active = 1 AND (?5 IS NULL OR class_level = ?5)",
     )
     .bind(user_id)

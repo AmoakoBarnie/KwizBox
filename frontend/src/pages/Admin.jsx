@@ -1,4 +1,5 @@
 import CampusHeader from '../components/CampusHeader.jsx'
+import { editorPaths, subjectLabel } from '../subjects.js'
 import { Icon } from '../components/Icon.jsx'
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -195,6 +196,14 @@ function Users({ token }) {
 }
 
 function Questions({ token }) {
+  const [manifest, setManifest] = useState(null)
+  const [catalogueError, setCatalogueError] = useState(false)
+  useEffect(() => {
+    let active = true
+    api.curriculum.manifest().then(value => { if (active) setManifest(value) })
+      .catch(() => { if (active) setCatalogueError(true) })
+    return () => { active = false }
+  }, [])
   const [list, setList] = useState([])
   const [search, setSearch] = useState('')
   const [f, setF] = useState({})
@@ -210,9 +219,10 @@ function Questions({ token }) {
   const tog = async (q) => { await api.admin.setQuestionActive(q.id, {is_active:!q.is_active}, token); load() }
   return (
     <div>
+      {catalogueError && <p role="alert">Curriculum unavailable. Reload before editing question paths.</p>}
       <input placeholder="Search…" value={search} onChange={e=>setSearch(e.target.value)} />
-      <select value={f.class_level||''} onChange={e=>setF({...f,class_level:e.target.value||undefined})}><option value="">All classes</option>{['B4','B5','B6','B7','B8','B9','S1','S2','S3'].map(c=><option key={c}>{c}</option>)}</select>
-      <select value={f.subject||''} onChange={e=>setF({...f,subject:e.target.value||undefined})}><option value="">All subjects</option>{['Mathematics','Science','Computing','English','Social Studies','French','Ghanaian Language','History','Our World and Our People','Creative Arts','Physical Education','Religious and Moral Education','Career Technology','Arabic','Mixed'].map(c=><option key={c}>{c}</option>)}</select>
+      <select value={f.class_level||''} onChange={e=>setF({...f,class_level:e.target.value||undefined,subject:undefined})}><option value="">All classes</option>{['B4','B5','B6','B7','B8','B9','S1','S2','S3'].map(c=><option key={c}>{c}</option>)}</select>
+      <select value={f.subject||''} onChange={e=>setF({...f,subject:e.target.value||undefined})}><option value="">All subjects</option>{Object.keys(editorPaths(manifest, f.class_level)).map(c=><option key={c} value={c}>{subjectLabel(c, f.class_level)}</option>)}</select>
       <select value={f.question_type||''} onChange={e=>setF({...f,question_type:e.target.value||undefined})}><option value="">All types</option><option value="mcq">MCQ</option><option value="true_false">True/False</option><option value="image_mcq">Image MCQ</option>
           <option value="fill_blank">Typed blank</option>
           <option value="blank_choice">Blank with choices</option>
@@ -245,7 +255,7 @@ function Questions({ token }) {
           ))}
         </tbody>
       </table>
-      {editing && <QuestionEditor key={editing.id || 'new'} q={editing} onSave={save} onCancel={()=>setEditing(null)} />}
+      {editing && <QuestionEditor manifest={manifest} key={editing.id || 'new'} q={editing} onSave={save} onCancel={()=>setEditing(null)} />}
     </div>
   )
 }
@@ -306,11 +316,15 @@ function PairEditor({ rows, diagram, image, indices, set, setOpt, canSave }) {
   )
 }
 
-function QuestionEditor({ q, onSave, onCancel }) {
+function QuestionEditor({ q, manifest, onSave, onCancel }) {
   const [d, setD] = useState(JSON.parse(JSON.stringify({
     question_type: 'mcq', image_url: '', options: ['','','',''], ...q,
   })))
   const set=(k,v)=>setD({...d,[k]:v})
+  const paths = editorPaths(manifest, d.class_level)
+  const topics = paths[d.subject] || {}
+  const details = topics[d.topic] || []
+  const pathValid = details.includes(d.sub_topic)
   const setOpt=(i,v)=>{const o=[...d.options];o[i]=v;set('options',o)}
   const [error, setError] = useState('')
   const pair = isPair(d)
@@ -389,14 +403,22 @@ function QuestionEditor({ q, onSave, onCancel }) {
       </fieldset>}
       <div className="row">
         {!isInteractive(d) && <label>Answer: <select value={d.answer_index} onChange={e=>set('answer_index',+e.target.value)}>{shown.map((_,i)=><option key={i} value={i}>{isTF ? (i===0?'True':'False') : (i+1)}</option>)}</select></label>}
-        <label>Class: <select value={d.class_level} onChange={e=>set('class_level',e.target.value)}>{['B4','B5','B6','B7','B8','B9','S1','S2','S3'].map(c=><option key={c}>{c}</option>)}</select></label>
-        <label>Subject: <select value={d.subject} onChange={e=>set('subject',e.target.value)}>{['Mathematics','Science','Computing','English','Social Studies','French','Ghanaian Language','History','Our World and Our People','Creative Arts','Physical Education','Religious and Moral Education','Career Technology','Arabic','Mixed'].map(c=><option key={c}>{c}</option>)}</select></label>
+        <label>Class: <select value={d.class_level} onChange={e=>setD({...d,class_level:e.target.value,subject:'',topic:'',strand:'',sub_topic:''})}>{['B4','B5','B6','B7','B8','B9','S1','S2','S3'].map(c=><option key={c}>{c}</option>)}</select></label>
+        <label>Subject: <select value={paths[d.subject] ? d.subject : ''} onChange={e=>setD({...d,subject:e.target.value,topic:'',strand:'',sub_topic:''})}><option value="">Select subject</option>{Object.keys(paths).map(c=><option key={c} value={c}>{subjectLabel(c, d.class_level)}</option>)}</select></label>
         <label>Difficulty: <select value={d.difficulty} onChange={e=>set('difficulty',e.target.value)}>{['Easy','Medium','Hard'].map(c=><option key={c}>{c}</option>)}</select></label>
       </div>
-      <input value={d.topic} onChange={e=>set('topic',e.target.value)} placeholder="Topic" />
+      <label>Topic <select value={topics[d.topic] ? d.topic : ''} onChange={e=>setD({...d,topic:e.target.value,strand:e.target.value,sub_topic:''})}>
+        <option value="">Select a topic</option>
+        {Object.keys(topics).map(name => <option key={name}>{name}</option>)}
+      </select></label>
+      <label>Sub-topic <select value={pathValid ? d.sub_topic : ''} onChange={e=>set('sub_topic',e.target.value)}>
+        <option value="">Select a sub-topic</option>
+        {details.map(name => <option key={name}>{name}</option>)}
+      </select></label>
+      {!pathValid && <p>Choose a reviewed class, subject, topic and sub-topic before saving.</p>}
       <input value={d.explanation} onChange={e=>set('explanation',e.target.value)} placeholder="Explanation" />
       {error && <p role="alert">{error}</p>}
-      <button className="btn primary" disabled={!canSave} onClick={save}>Save</button>
+      <button className="btn primary" disabled={!canSave || !pathValid} onClick={save}>Save</button>
       <button className="btn ghost" onClick={onCancel}>Cancel</button>
     </div>
   )

@@ -33,11 +33,12 @@ fn valid_start(value: &str) -> Option<Date> {
 }
 
 // Project only scheduling labels. The immutable curriculum is used for
-// diversity, never to expand the pool or change legacy filters or payloads.
+// diversity and to exclude withdrawn IDs from the schedule.
 #[derive(Deserialize)]
 struct Label {
     id: i64,
     difficulty: String,
+    class_level: String,
     subject: String,
     topic: String,
 }
@@ -48,17 +49,23 @@ fn labels() -> &'static HashMap<i64, Label> {
         #[derive(Deserialize)]
         struct Path {
             ids: Vec<i64>,
+            class_level: String,
+            subject: String,
             topic: String,
         }
         let bank: Vec<Label> = serde_json::from_str(include_str!("../../reviewed_questions.json"))
             .expect("reviewed question labels");
         let paths: Vec<Path> = serde_json::from_str(include_str!("../../reviewed_curriculum.json"))
             .expect("reviewed curriculum paths");
-        let mut by_id: HashMap<_, _> = bank.into_iter().map(|q| (q.id, q)).collect();
+        let mut source: HashMap<_, _> = bank.into_iter().map(|q| (q.id, q)).collect();
+        let mut by_id = HashMap::new();
         for path in paths {
             for id in path.ids {
-                if let Some(q) = by_id.get_mut(&id) {
+                if let Some(mut q) = source.remove(&id) {
                     q.topic.clone_from(&path.topic);
+                    q.class_level.clone_from(&path.class_level);
+                    q.subject.clone_from(&path.subject);
+                    by_id.insert(id, q);
                 }
             }
         }

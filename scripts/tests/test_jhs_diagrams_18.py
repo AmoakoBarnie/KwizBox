@@ -7,7 +7,7 @@ import sqlite3
 import unittest
 from xml.etree import ElementTree as ET
 
-from scripts.build_reviewed_topics import ROOT, SRC, MAP, load
+from scripts.build_reviewed_topics import ROOT, SRC, RELEASE_MAP, load
 from scripts.review_question_bank import audit, OPTIONS
 
 
@@ -31,7 +31,7 @@ class JhsDiagrams(unittest.TestCase):
         self.assertEqual(Counter((q['class_level'], q['subject']) for q in self.rows),
                          Counter({k: 2 for k in groups}))
         self.assertEqual(audit(self.rows)['issues'], [])
-        paths = {i: p for p in load(MAP) for i in p['ids']}
+        paths = {i: p for p in load(RELEASE_MAP) for i in p['ids']}
         dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
         for q, item in zip(self.rows, self.ev['items'], strict=True):
             self.assertEqual(q['question_type'], 'diagram_label')

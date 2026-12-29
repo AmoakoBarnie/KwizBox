@@ -14,6 +14,9 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'backend-rust' / 'src'
 MAP = SRC / 'reviewed_curriculum.json'
+# Frozen evidence for the original release tests only. Runtime code never loads it.
+RELEASE_MAP = ROOT / 'docs/05-testing/CURRICULUM_AT_E714EB3.json'
+EXCEPTIONS = SRC / 'curriculum_exceptions.json'
 
 
 def load(path):
@@ -32,6 +35,19 @@ def make_manifest(rows, mappings):
     expected = {q['id']: (q['class_level'], q['subject']) for q in rows}
     if len(expected) != len(rows):
         raise ValueError('Duplicate question ID in reviewed catalogue')
+    # A different source class or subject requires a separate, auditable decision.
+    destinations = expected.copy()
+    decisions = set()
+    for record in load(EXCEPTIONS):
+        number = record['id']
+        if (number in decisions or expected.get(number) != tuple(record['original'])
+                or not record['reason'].strip() or not record['sources']):
+            raise ValueError(f'Invalid curriculum decision for {number}')
+        decisions.add(number)
+        if record['destination'] is None:
+            del destinations[number]
+        else:
+            destinations[number] = tuple(record['destination'])
     seen, paths = set(), set()
     for entry in mappings:
         cls, subject, topic, detail = (entry[k] for k in ('class_level', 'subject', 'topic', 'sub_topic'))
@@ -48,17 +64,23 @@ def make_manifest(rows, mappings):
             if (ref.scheme != 'https' or ref.hostname not in {'nacca.gov.gh', 'www.nacca.gov.gh', 'curriculumresources.edu.gh'}
                     or not ref.path.lower().endswith('.pdf') or not re.fullmatch('page=[1-9][0-9]*', ref.fragment)):
                 raise ValueError(f'Expected a curriculum PDF page for {path}')
+        origins = {str(i): list(expected[i]) for i in entry['ids']
+                   if i in expected and expected[i] != (cls, subject)}
+        if entry.get('origins', {}) != origins:
+            raise ValueError(f'Incorrect original scopes for {path}')
         for number in entry['ids']:
-            if type(number) is not int or number in seen or expected.get(number) != (cls, subject):
+            if type(number) is not int or number in seen or destinations.get(number) != (cls, subject):
                 raise ValueError(f'Repeated, unknown or wrongly assigned question {number} in {path}')
             seen.add(number)
         tree[subject][cls][topic].append({
             'code': detail, 'name': detail, 'content_standards': [], 'sources': entry['sources']
         })
-    if seen != set(expected):
-        raise ValueError(f'Unmapped reviewed questions {sorted(set(expected) - seen)[:12]}')
+    if seen != set(destinations):
+        raise ValueError(f'Unmapped reviewed questions {sorted(set(destinations) - seen)[:12]}')
     subjects = []
     for name in names:
+        if not tree[name]:
+            continue
         levels = []
         for code, topics in sorted(tree[name].items()):
             strands = [{'code': t, 'name': t, 'sub_strands': sorted(v, key=lambda r: r['name'])}

@@ -1,8 +1,9 @@
 //! Curriculum manifest + topic catalogue endpoints.
 //!
-//! Mirrors the Python oracle (`backend/src/routes/curriculum.py`):
+//! Reviewed mode builds the manifest from the embedded grade-specific teaching map.
+//! Parity fixtures retain Python behaviour.
 //!
-//! - `GET /curriculum/manifest` serves the static NaCCA manifest that the
+//! - Outside reviewed mode, `GET /curriculum/manifest` serves the static manifest that the
 //!   Python backend reads from `backend/curriculum/output/nacca_manifest.json`.
 //!   The path is resolved per request (env override, then the repository
 //!   artifact, then the working-directory layouts used by `cargo run`), so a
@@ -12,7 +13,7 @@
 //!   mounted copy of the artifact.
 //! - `GET /curriculum/topics?subject=&class_level=` returns the distinct
 //!   active topic/sub-topic pairs grouped by subject and class level, read
-//!   from the legacy learner view by default, or the canonical practice
+//!   from the classic view by default, or the expanded practice
 //!   view when practice_catalogue=true. Only active questions with a non-empty topic
 //!   appear; a topic whose rows all have NULL/empty sub-topics still appears
 //!   with an empty array. Blank query parameters are treated as "no filter",
@@ -53,6 +54,10 @@ pub struct TopicsQuery {
     pub interactive_formats: bool,
     #[serde(default)]
     pub pair_formats: bool,
+    #[serde(default)]
+    pub daily: bool,
+    #[serde(default)]
+    pub activity_subjects: bool,
 }
 
 pub fn router() -> Router<AppState> {
@@ -118,7 +123,49 @@ pub async fn manifest_response(path: &Path) -> ManifestResult {
     }
 }
 
+// The archived extraction contains placeholders and incomplete grade coverage.
+// Project only reviewed paths in production, without leaking question IDs or keys.
+fn reviewed_manifest() -> Value {
+    #[derive(Deserialize)]
+    struct PathEntry {
+        subject: String,
+        class_level: String,
+        topic: String,
+        sub_topic: String,
+        sources: Vec<String>,
+    }
+    type Levels = BTreeMap<String, BTreeMap<String, Vec<Value>>>;
+    let entries: Vec<PathEntry> = serde_json::from_str(include_str!("../reviewed_curriculum.json"))
+        .expect("reviewed curriculum");
+    let mut subjects = BTreeMap::<String, Levels>::new();
+    for p in entries {
+        subjects.entry(p.subject).or_default().entry(p.class_level).or_default()
+            .entry(p.topic).or_default().push(json!({
+                "code": p.sub_topic, "name": p.sub_topic, "sources": p.sources, "content_standards": []
+            }));
+    }
+    let list: Vec<_> = subjects
+        .into_iter()
+        .map(|(name, classes)| {
+            let levels: Vec<_> = classes
+                .into_iter()
+                .map(|(code, topics)| {
+                    let strands: Vec<_> = topics.into_iter().map(|(title, sub)| {
+                json!({"code": title, "name": title, "sub_strands": sub})
+            }).collect();
+                    json!({"code": code, "strands": strands})
+                })
+                .collect();
+            json!({"code":name.to_lowercase().replace(' ', "_"),"name":name,"levels":levels})
+        })
+        .collect();
+    json!({"subjects":list, "scope":"Reviewed curriculum paths. Use /curriculum/topics for current availability."})
+}
+
 async fn manifest() -> ManifestResult {
+    if crate::database::reviewed_only() {
+        return Ok(Json(reviewed_manifest()));
+    }
     match manifest_path() {
         Some(path) => manifest_response(&path).await,
         None => Ok(Json(json!({ "subjects": [] }))),
@@ -134,15 +181,16 @@ async fn topics(
     let subject = query.subject.filter(|value| !value.is_empty());
     let class_level = query.class_level.filter(|value| !value.is_empty());
 
-    let view = if query.practice_catalogue {
+    let practice = query.practice_catalogue && !query.daily;
+    let view = if practice {
         "practice_questions"
     } else {
         "classic_questions"
     };
     let mut builder: sqlx::QueryBuilder<Sqlite> = sqlx::QueryBuilder::new(format!(
-        "SELECT subject, class_level, topic, sub_topic FROM {view} WHERE is_active = 1 AND topic <> ''"
+        "SELECT id, subject, class_level, topic, sub_topic FROM {view} WHERE is_active = 1 AND topic <> ''"
     ));
-    if query.practice_catalogue {
+    if practice {
         super::quiz::interactive::restrict_pool(
             &mut builder,
             query.interactive_formats,
@@ -159,14 +207,30 @@ async fn topics(
     }
     builder.push(" ORDER BY subject, class_level, topic, sub_topic");
 
-    let rows: Vec<(String, String, String, Option<String>)> =
+    let rows: Vec<(i64, String, String, String, Option<String>)> =
         builder.build_query_as().fetch_all(&state.pool).await?;
 
     // `BTreeSet` dedupes repeated sub_topics and keeps the query's ascending
     // order (SQLite BINARY ordering, identical to the Python `ORDER BY`).
     let mut grouped: BTreeMap<String, BTreeMap<String, BTreeMap<String, BTreeSet<String>>>> =
         BTreeMap::new();
-    for (subject, class_level, topic, sub_topic) in rows {
+    // An activity-only subject may be selected without inventing a topic
+    // that would fail to return any questions in the standard mode.
+    if practice && query.activity_subjects {
+        let extra: Vec<(String,String)> = sqlx::query_as(
+            "SELECT DISTINCT subject, class_level FROM practice_questions
+             WHERE is_active = 1 AND question_type IN ('reading','calculation','listening','dictation')
+             AND (?1 IS NULL OR subject = ?1) AND (?2 IS NULL OR class_level = ?2)"
+        ).bind(subject.as_deref()).bind(class_level.as_deref()).fetch_all(&state.pool).await?;
+        for (name, grade) in extra {
+            grouped.entry(name).or_default().entry(grade).or_default();
+        }
+    }
+    let day = crate::timeutil::utc_now_date();
+    for (id, subject, class_level, topic, sub_topic) in rows {
+        if query.daily && !super::quiz::daily_available(id, &class_level, &subject, day) {
+            continue;
+        }
         let sub_topics = grouped
             .entry(subject)
             .or_default()

@@ -259,7 +259,7 @@ db.close()
     const subject = player.getByLabel('Subject')
     const create = player.locator('button.btn.primary', { hasText: 'Create challenge' })
     for (const [level, names] of [
-      ['S1', ['Biology', 'Computing', 'ICT', 'Physics']],
+      ['S1', ['Biology', 'Computing', 'Information Communications Technology', 'Physics']],
       ['S2', ['Biology', 'Physics']],
       ['S3', ['Biology', 'Physics', 'Religious and Moral Education']],
     ]) {
@@ -289,7 +289,7 @@ db.close()
   await page.getByRole('button', { name: 'Live Duel' }).click()
   await expect(page.getByLabel('Subject').locator('option')).toHaveText(['Mathematics'])
   await page.getByLabel('Your class').selectOption('S1')
-  await expect(page.getByLabel('Subject').locator('option')).toHaveText(['Biology', 'Computing', 'ICT', 'Physics'])
+  await expect(page.getByLabel('Subject').locator('option')).toHaveText(['Biology', 'Computing', 'Information Communications Technology', 'Physics'])
   await page.getByLabel('Subject').selectOption('Physics')
   await page.locator('button.btn.primary', { hasText: 'Create challenge' }).click()
   const room = await page.locator('.code-big').innerText()

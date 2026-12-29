@@ -31,14 +31,15 @@ fn pools() -> BTreeMap<(String, String), Vec<i64>> {
     #[derive(Deserialize)]
     struct Item {
         id: i64,
-        class_level: String,
-        subject: String,
         question_type: String,
     }
     let bank: Vec<Item> =
         serde_json::from_str(include_str!("../../../reviewed_questions.json")).unwrap();
     let mut groups = BTreeMap::<_, Vec<_>>::new();
     for q in bank {
+        let Some(path) = labels().get(&q.id) else {
+            continue;
+        };
         // Match the classic_questions view used before Daily selection.
         if matches!(
             q.question_type.as_str(),
@@ -56,9 +57,9 @@ fn pools() -> BTreeMap<(String, String), Vec<i64>> {
         ) {
             continue;
         }
-        for scope in [q.subject, "Mixed".into()] {
+        for scope in [path.subject.clone(), "Mixed".into()] {
             groups
-                .entry((q.class_level.clone(), scope))
+                .entry((path.class_level.clone(), scope))
                 .or_default()
                 .push(q.id);
         }
@@ -374,9 +375,13 @@ fn shs_three_reconciled_pools_preserve_daily_gates() {
     for (grade, named_subject, first, last, expected) in [
         ("S3", "Computing", -1133612, -1133601, 24),
         ("S1", "Agricultural Science", -1133624, -1133613, 26),
-        ("S1", "Geography", -1133636, -1133625, 27),
+        ("S1", "Geography", -1133636, -1133625, 29),
+        ("S2", "Geography", -1133631, -1133631, 28),
     ] {
-        let added: Vec<_> = (first..=last).collect();
+        // Map enlargement moved to S2. Its original release date still applies.
+        let added: Vec<_> = (first..=last)
+            .filter(|id| *id != -1133631 || grade == "S2")
+            .collect();
         for subject in [named_subject, "Mixed"] {
             let body = request(grade, subject, 12);
             let current: Vec<_> = groups[&(grade.into(), subject.into())]
@@ -414,7 +419,7 @@ fn reconciled_shs_computing_and_elective_math_daily_gate() {
     let groups = pools();
     let launch = (2026, 12, 29);
     for (grade, subject, expected) in [
-        ("S1", "Computing", 15),
+        ("S1", "Computing", 16),
         ("S1", "Elective Mathematics", 15),
         ("S2", "Computing", 16),
         ("S3", "Computing", 33),

@@ -8,7 +8,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
-import { SUBJECTS } from '../subjects.js'
+import { subjectLabel, subjectsForClass } from '../subjects.js'
 import { readingParams, supportsReading } from '../reading.js'
 import { resolveCurriculumSelection } from '../quizRules.js'
 import PlayBanner from '../components/PlayBanner.jsx'
@@ -113,12 +113,12 @@ export default function ChooseQuiz() {
   const [curriculum, setCurriculum] = useState(null)
   const [curriculumError, setCurriculumError] = useState('')
   const [curriculumRetry, setCurriculumRetry] = useState(0)
-  const curriculumKey = JSON.stringify([cls, subject, offline, daily])
+  const curriculumKey = JSON.stringify([cls, offline, daily])
   const loaded = curriculum?.key === curriculumKey
-  const byTopic = loaded ? curriculum.byTopic : {}
-  const topics = Object.keys(byTopic).sort()
-  const subTopics = Array.isArray(byTopic[topic]) ? byTopic[topic].slice().sort() : []
-  const loadingTopics = Boolean(cls && subject && !loaded && !curriculumError)
+  const available = loaded ? subjectsForClass(curriculum.data, cls) : []
+  const byTopic = loaded ? curriculum.data?.[subject]?.[cls] || {} : {}
+  const { topics, subTopics } = resolveCurriculumSelection(byTopic, topic, subTopic, true)
+  const loadingTopics = Boolean(cls && !loaded && !curriculumError)
   const [open, setOpen] = useState(null) // 'class' | 'subject' | 'topic' | 'subtopic'
   const [library, setLibrary] = useState([])
   const [prefs, setPrefs] = useState(getOfflinePrefs)
@@ -134,26 +134,28 @@ export default function ChooseQuiz() {
     return unsubscribe
   }, [offline])
 
-  // One curriculum request per class/subject. Preserve valid deep-link
+  // Load class choices before the learner picks a subject. Preserve valid deep-link
   // selections and ignore obsolete responses from rapid selection changes.
   useEffect(() => {
     let cancelled = false
     setCurriculumError('')
-    if (!cls || !subject || !online) return
+    if (!cls || !online) return
     api.curriculum.topics(daily, offline)
       .then(data => {
         if (cancelled) return
-        const next = data?.[subject]?.[cls] || {}
-        const selection = resolveCurriculumSelection(next, topic, subTopic, true)
-        setTopic(selection.topic)
-        setSubTopic(selection.subTopic)
-        setCurriculum({ key: curriculumKey, byTopic: next })
+        if (!subjectsForClass(data, cls).includes(subject)) {
+          setSubject('')
+          setTopic('')
+          setSubTopic('')
+          setActivity('')
+        }
+        setCurriculum({ key: curriculumKey, data })
       })
       .catch(() => {
         if (!cancelled) setCurriculumError('Could not load topics. Check your connection and retry.')
       })
     return () => { cancelled = true }
-  }, [cls, subject, offline, daily, curriculumRetry, online])
+  }, [cls, offline, daily, curriculumRetry, online])
 
   // Load the offline library saved on this device and track connection changes.
   useEffect(() => {
@@ -181,8 +183,6 @@ export default function ChooseQuiz() {
   }
 
   function resetFilters() {
-    setCurriculum(null)
-    setCurriculumError('')
     setTopic('')
     setSubTopic('')
     setActivity('')
@@ -200,10 +200,10 @@ export default function ChooseQuiz() {
     nav(`/quiz?${p.toString()}`)
   }
 
-  const empty = loaded && subject !== 'Mixed' && topics.length === 0
+  const empty = loaded && Boolean(subject) && subject !== 'Mixed' && topics.length === 0
   const invalidFilter = !special && loaded && ((topic && !topics.includes(topic)) ||
     (subTopic && !subTopics.includes(subTopic)))
-  const ready = special || Boolean(cls && subject && loaded && !empty && !invalidFilter)
+  const ready = available.includes(subject) && (special || (!empty && !invalidFilter))
   const libraryStats = offlineLibraryStats(library)
   const selectionSaved = offline && library.some((pack) => pack.id === offlinePackId({ class_level: cls, subject, topic, sub_topic: subTopic }))
   function offlineConfig() {
@@ -387,7 +387,7 @@ export default function ChooseQuiz() {
             const lastAttempt = pack.history?.[pack.history.length - 1]
             return (
               <div className="offline-library-pack" key={pack.id}>
-                <strong>{classLabel(pack.config?.class_level)} · {pack.config?.subject}</strong>
+                <strong>{classLabel(pack.config?.class_level)} · {subjectLabel(pack.config?.subject, pack.config?.class_level)}</strong>
                 <p className="offline-pack-summary">
                   {pack.questions.length} questions
                   {pack.config?.topic ? ` · ${pack.config.topic}` : ''}
@@ -425,10 +425,10 @@ export default function ChooseQuiz() {
 
           <ChoiceRow label="Your class" icon="cap" grid selected={cls} options={CLASSES}
             display={classLabel} placeholder="Choose" expanded={open === 'class'} toggle={() => toggle('class')}
-            choose={value => { if (cls !== value) { resetFilters(); setCls(value) } }} />
+            choose={value => { if (cls !== value) { resetFilters(); setCurriculum(null); setCurriculumError(''); setSubject(''); setCls(value) } }} />
 
-          <ChoiceRow label="Subject" icon="books" selected={subject} options={SUBJECTS}
-            display={value => value} placeholder="Choose" expanded={open === 'subject'} toggle={() => toggle('subject')}
+          <ChoiceRow label="Subject" icon="books" selected={available.includes(subject) ? subject : ''} options={available} disabled={!available.length}
+            display={value => subjectLabel(value, cls)} placeholder="Choose" expanded={open === 'subject'} toggle={() => toggle('subject')}
             choose={value => { if (subject !== value) { resetFilters(); setSubject(value) } }} />
 
           {(canRead || canCalculate) && (
@@ -470,14 +470,14 @@ export default function ChooseQuiz() {
           )}
 
           {!special && (
-            <ChoiceRow label="Topic" icon="target" selected={topic} options={['', ...topics]}
-              display={value => value || 'All topics'} placeholder={ready ? 'All topics' : 'Choose class & subject'}
-              disabled={!loaded || empty} expanded={open === 'topic'} toggle={() => toggle('topic')}
+            <ChoiceRow label="Topic" icon="target" selected={topics.includes(topic) ? topic : ''} options={['', ...topics]}
+              display={value => value || 'All topics'} placeholder={invalidFilter ? 'Select a valid topic' : ready ? 'All topics' : 'Choose class & subject'}
+              disabled={!subject || !loaded || empty || (subject === 'Mixed' && !invalidFilter)} expanded={open === 'topic'} toggle={() => toggle('topic')}
               choose={value => { if (value !== topic || !value) { setTopic(value); setSubTopic('') } }} />
           )}
 
-          {!special && loaded && topic && (
-            <ChoiceRow label="Sub-topic" icon="notes" selected={subTopic} options={['', ...subTopics]}
+          {!special && loaded && topics.includes(topic) && (
+            <ChoiceRow label="Sub-topic" icon="notes" selected={subTopics.includes(subTopic) ? subTopic : ''} options={['', ...subTopics]}
               display={value => value || 'All sub-topics'} placeholder="All sub-topics"
               expanded={open === 'subtopic'} toggle={() => toggle('subtopic')} choose={setSubTopic} />
           )}
@@ -501,8 +501,9 @@ export default function ChooseQuiz() {
           )}
         </div>
 
-        {!special && online && loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
-        {!special && curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
+        {loaded && !available.length && <p role="status">No reviewed subjects are available for this class in this mode.</p>}
+        {online && loadingTopics && <p className="hint" role="status">Loading curriculum…</p>}
+        {curriculumError && <div role="alert"><p className="err">{curriculumError}</p><button className="btn" onClick={() => setCurriculumRetry(n => n + 1)}>Retry loading topics</button></div>}
 
       </>}
       {invalidFilter && <p role="alert">This saved topic is unavailable in this mode. Pick a topic or choose All topics before starting.</p>}
@@ -575,10 +576,10 @@ export default function ChooseQuiz() {
             : !ready
               ? (empty ? 'No questions yet for this class and subject. Choose another subject.'
                 : cls && subject ? 'Waiting for curriculum topics' : 'Pick a class and subject to begin')
-              : listening ? `${classLabel(cls)} · English · Listening${assisted ? " with transcripts" : ""}`
-              : special && canRead ? `${classLabel(cls)} · English · Reading comprehension`
+              : listening ? `${classLabel(cls)} · English Language · Listening${assisted ? " with transcripts" : ""}`
+              : special && canRead ? `${classLabel(cls)} · English Language · Reading comprehension`
               : special ? `${classLabel(cls)} · Mathematics · Calculations`
-              : `${classLabel(cls)} · ${subject}${topic ? ` · ${topic}` : ''} — up to 12 questions`}
+              : `${classLabel(cls)} · ${subjectLabel(subject, cls)}${topic ? ` · ${topic}` : ''} — up to 12 questions`}
         </p>
       </>}
     </div>
