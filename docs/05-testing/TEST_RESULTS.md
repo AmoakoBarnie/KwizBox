@@ -6,6 +6,8 @@ From `frontend/`, `npm run build` succeeded with a chunk size warning. `node --t
 
 Additional Chromium checks across six themes used simulated touch and pen input at 320 or 390 CSS pixels wide. Erasing, undo, clearing, typed notes, keypad entry and reset on the next question passed. No physical device was used.
 
+On the first run of PR #129, Chromium continued scrolling after the test reset the viewport. The test now waits for the first swipe's `scrollend` event before resetting. The gesture test passed ten consecutive local runs, and `node tests/run-gameplay-browser.mjs` passed all 17 audit and 27 UI tests.
+
 ## 2026-12-29 | Learner interface preview
 
 The frontend built on the 7234f67 snapshot with `npm run build`. Vite reported the existing large chunk warning. The following commands passed from the frontend folder using Chromium and a local preview with fixture APIs.

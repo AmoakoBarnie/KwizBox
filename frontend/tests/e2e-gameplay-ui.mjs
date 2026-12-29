@@ -173,9 +173,13 @@ try {
       assert.equal(await scroll(), before)
 
       const work = await page.locator('.calc-work').boundingBox()
+      // Wait for the swipe's momentum to finish before resetting the page.
+      await page.evaluate(() => {
+        document.addEventListener('scrollend', () => { window.__swipeFinished = true }, { once: true })
+      })
       await swipe(work.y + work.height + 12, middle)
+      await page.waitForFunction(() => window.__swipeFinished, null, { timeout: 5000 })
       await expect.poll(scroll).toBeGreaterThan(before)
-      // Reset the scroll position for a separate swipe above the drawing area.
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
       await expect.poll(scroll).toBe(0)
       const top = (await page.locator('.calc-work').boundingBox()).y
