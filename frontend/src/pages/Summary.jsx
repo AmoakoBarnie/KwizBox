@@ -17,7 +17,7 @@ import Mascot, { useStillMascots } from '../components/Mascot.jsx'
 import Campus from '../components/Campus.jsx'
 import DuelLeaderboard from '../components/DuelLeaderboard.jsx'
 import MistakeRevision from '../components/MistakeRevision.jsx'
-import { ThemeTrophy, ThemeSeal } from '../components/ThemeArt.jsx'
+import { ThemeTrophy, ThemeMark } from '../components/ThemeArt.jsx'
 import Confetti from '../components/Confetti.jsx'
 import { evaluateBadges, loadBadges, saveBadges } from '../badges.js'
 import { levelUp } from '../sound.js'
@@ -30,30 +30,6 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: 0.035 * Math.min(i, 5), duration: 0.24, ease: 'easeOut' } }),
-}
-
-const statFade = {
-  hidden: { opacity: 0, y: 20, scale: 0.85 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 220, damping: 14 } },
-}
-
-function CountUp({ to, suffix = '' }) {
-  return (
-    <motion.span
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3 }}
-    >
-      <motion.span
-        initial={{ count: 0 }}
-        animate={{ count: to }}
-        transition={{ duration: 1.0, ease: 'easeOut' }}
-        onUpdate={(l) => {}}
-      >
-        {to}
-      </motion.span>{suffix}
-    </motion.span>
-  )
 }
 
 /** Step-by-step explanation with collapsible steps */
@@ -310,6 +286,50 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
 }
 
 
+function RoundReview({ feedback, canRevise }) {
+  const [order, setOrder] = useState(canRevise ? 'missed' : 'original')
+  const missed = feedback.filter(f => !f.is_correct).length
+  const items = feedback.map((f, n) => ({ f, n }))
+  if (order === 'missed') items.sort((a, b) => Number(a.f.is_correct) - Number(b.f.is_correct))
+  return <div className="summary-right">
+    <div className="review-controls">
+      <h2 className="review-title">Answer review</h2>
+      {missed > 0 && missed < items.length && (
+        <select value={order} aria-label="Answer order" onChange={e => setOrder(e.target.value)}>
+          <option value="missed">Missed first</option>
+          <option value="original">Quiz order</option>
+        </select>
+      )}
+    </div>
+    <div className="review-list">{items.map(renderReviewItem)}</div>
+  </div>
+}
+
+function RoundScore({ score, total, correct, bestStreak, pct, feedback, theme, revision, assisted }) {
+  const marks = feedback.length === total && total > 0
+  return <section className="round-score" aria-label="Round summary">
+    <div className="round-numbers">
+      <div><b className="big-score">{score}</b>Points</div>
+      <div><b>{pct}%</b>Accuracy</div>
+      <div><b>{bestStreak}</b>Best streak</div>
+    </div>
+    <div className="round-tally">
+      <strong><ThemeMark theme={theme} /> This round</strong>
+      <span>{correct}/{total} correct{correct !== total && <> · {total - correct} to revisit</>}</span>
+    </div>
+    {marks && <ol className="round-strip" aria-label="Results in question order"
+      style={{ '--result-cols': Math.min(total, 12) }}>
+      {feedback.map((entry, i) =>
+        <li key={i} data-result={entry.is_correct ? 'right' : 'missed'}
+          aria-label={`Question ${i + 1}, ${entry.is_correct ? 'correct' : 'missed'}`}>
+          {entry.is_correct ? <Icon name="check" /> : i + 1}
+        </li>)}
+    </ol>}
+    {revision.length > 0 && <MistakeRevision items={revision} assisted={assisted} />}
+  </section>
+}
+
+
 function renderSummary({
   result, cfg, nav, user, isGuest, still, fromStorage = false, revisionItems = [],
   showShareCard, setShowShareCard, shareToast, setShareToast,
@@ -334,7 +354,6 @@ function renderSummary({
   const dayStreak = result.daily_streak ?? 0
   const pct = Math.round(accuracy * 100)
   const mistakes = feedback.filter((f) => !f.is_correct)
-  const gotRight = total - mistakes.length
   const revisionMistakes = eligibleRevisionItems({ result, cfg, revisionItems, fromStorage })
   const perfectRunGoal = cfg?.perfect_run === true
     && !offline && !cfg.offline && !duelCode && !cfg.daily && !result.unofficial
@@ -410,8 +429,8 @@ function renderSummary({
               transition={{ delay: 0.2, type: 'spring', stiffness: 240, damping: 14 }}
             >
               {perfectScore ? 'Every answer correct — you are on fire!'
-                : highScore ? `So close to perfect! ${gotRight}/${total} right.`
-                : `You got ${gotRight} right out of ${total}. Keep going!`
+                : highScore ? `So close to perfect! ${correct}/${total} right.`
+                : `You got ${correct} right out of ${total}. Keep going!`
               }
             </motion.div>
           )}
@@ -452,56 +471,52 @@ function renderSummary({
       <div className="summary-grid">
         {/* LEFT COLUMN */}
         <div className="summary-left">
-          {/* Score — with optional daily badge */}
-          <motion.p className="big-score"
-            initial={{ scale: 0.5, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 0.25 }}
-          >
-            <ThemeSeal theme={theme}>
-              <span>{score} <span className="score-unit">pts</span></span>
-            </ThemeSeal>
-            {cfg?.daily && (
-              <motion.span
-                className="daily-badge"
-                initial={{ scale: 0, rotate: -20 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 0.35, type: 'spring', stiffness: 300, damping: 14 }}
-              >
-                <Icon name="sun" /> Daily Challenge
-              </motion.span>
-            )}
-            {result?.daily_streak > 0 && (
-              <motion.span
-                className="daily-badge"
-                initial={{ scale: 0, rotate: -20 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 0.42, type: 'spring', stiffness: 300, damping: 14 }}
-              >
-                <Icon name="flame" /> {result.daily_streak}-day streak
-              </motion.span>
-            )}
-            {result?.challenge?.code && (
-              <motion.span
-                className="daily-badge"
-                initial={{ scale: 0, rotate: -20 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 0.4, type: 'spring', stiffness: 300, damping: 14 }}
-              >
-                <Icon name="duel" /> Challenge {result.challenge.code}
-              </motion.span>
-            )}
-            {result?.unofficial && (
-              <motion.span
-                className="unofficial-note"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.45 }}
-              >
-                <Icon name="alert" /> Unofficial result — {result.unofficial_reason || 'not saved to the challenge leaderboard'}. <button className="linklike" onClick={() => nav('/challenge')}>Challenge hub</button>
-              </motion.span>
-            )}
-          </motion.p>
+          <RoundScore score={score} total={total} correct={correct} bestStreak={bestStreak} pct={pct}
+            feedback={feedback} theme={theme} revision={revisionMistakes} assisted={cfg?.transcript_assist} />
+          {(cfg?.daily || result.daily_streak > 0 || duelCode || result.unofficial) && (
+            <div className="round-context">
+              {cfg?.daily && (
+                <motion.span
+                  className="daily-badge"
+                  initial={{ scale: 0, rotate: -20 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ delay: 0.35, type: 'spring', stiffness: 300, damping: 14 }}
+                >
+                  <Icon name="sun" /> Daily Challenge
+                </motion.span>
+              )}
+              {result?.daily_streak > 0 && (
+                <motion.span
+                  className="daily-badge"
+                  initial={{ scale: 0, rotate: -20 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ delay: 0.42, type: 'spring', stiffness: 300, damping: 14 }}
+                >
+                  <Icon name="flame" /> {result.daily_streak}-day streak
+                </motion.span>
+              )}
+              {result?.challenge?.code && (
+                <motion.span
+                  className="daily-badge"
+                  initial={{ scale: 0, rotate: -20 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ delay: 0.4, type: 'spring', stiffness: 300, damping: 14 }}
+                >
+                  <Icon name="duel" /> Challenge {result.challenge.code}
+                </motion.span>
+              )}
+              {result?.unofficial && (
+                <motion.span
+                  className="unofficial-note"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.45 }}
+                >
+                  <Icon name="alert" /> Unofficial result — {result.unofficial_reason || 'not saved to the challenge leaderboard'}. <button className="linklike" onClick={() => nav('/challenge')}>Challenge hub</button>
+                </motion.span>
+              )}
+            </div>
+          )}
 
           {totalCoinsEarned > 0 && (
             <p className="reward-coins" role="status">
@@ -521,38 +536,10 @@ function renderSummary({
           {duelCode && <DuelLeaderboard key={duelCode} code={duelCode} />}
           {duelCode && <DuelChat code={duelCode} stage="results" />}
 
-          {/* Stats — uniform cards (matches Profile) */}
-          <div className="summary-stat-cards">
-            <motion.div className="stat-card"
-              variants={statFade} custom={0} initial="hidden" animate="show" transition={{ delay: 0.38 }}>
-              <div className="stat-card-icon"><Icon name="target" /></div>
-              <div className="stat-card-body">
-                <b className="stat-card-value">{correct}/{total}</b>
-                <span className="stat-card-label">Correct</span>
-              </div>
-            </motion.div>
-            <motion.div className="stat-card"
-              variants={statFade} custom={1} initial="hidden" animate="show" transition={{ delay: 0.44 }}>
-              <div className="stat-card-icon"><Icon name="flame" /></div>
-              <div className="stat-card-body">
-                <b className="stat-card-value">{bestStreak}</b>
-                <span className="stat-card-label">Best streak</span>
-              </div>
-            </motion.div>
-            <motion.div className="stat-card"
-              variants={statFade} custom={2} initial="hidden" animate="show" transition={{ delay: 0.50 }}>
-              <div className="stat-card-icon"><Icon name="chart" /></div>
-              <div className="stat-card-body">
-                <b className="stat-card-value" style={{ fontWeight: 800 }}>{pct}%</b>
-                <span className="stat-card-label">Accuracy</span>
-              </div>
-            </motion.div>
-          </div>
-
           {/* Keep the next game, standings and sharing actions together. */}
-          <div className="summary-actions">
+          <div className={`summary-actions${revisionMistakes.length && result.session_id > 0 && user ? ' round-follow-up' : ''}`}>
             <motion.button
-              className="btn action-btn primary action-btn-wide"
+              className={`btn action-btn action-btn-wide${revisionMistakes.length ? '' : ' primary'}`}
               onClick={() => {
                 if (replayParams) {
                   nav(`/quiz?${replayParams}`, { state: { replayPerfectRun: perfectRunGoal } })
@@ -572,6 +559,16 @@ function renderSummary({
               <span className="action-icon" aria-hidden="true"><Icon name="refresh" /></span>{' '}
               {perfectRunGoal ? 'Try Perfect Run Again' : offline ? 'Practice again' : 'Play Again'}
             </motion.button>
+            {user && !offline && !duelCode && !result.unofficial && result.session_id > 0 && (
+              <button className="btn action-btn action-btn-wide round-notebook"
+                aria-label={mistakes.length ? 'Open Mistake Notebook' : undefined}
+                onClick={() => nav('/learning?' + new URLSearchParams({
+                  class_level: cfg?.class_level || user.class_level, view: mistakes.length ? 'notebook' : 'today',
+                }))}>
+                {mistakes.length ? 'Mistake Notebook' : 'My Learning'}
+              </button>
+            )}
+
             {replayParams && (
               <button
                 type="button"
@@ -651,14 +648,6 @@ function renderSummary({
             </AnimatePresence>
           </div>
 
-          {user && !offline && !duelCode && !result.unofficial && result.session_id > 0 && (
-            <button className="btn" onClick={() => nav('/learning?' + new URLSearchParams({
-              class_level: cfg?.class_level || user.class_level, view: mistakes.length ? 'notebook' : 'today',
-            }))}>
-              {mistakes.length ? 'Open Mistake Notebook' : 'My Learning'}
-            </button>
-          )}
-
           {/* Guest nudge — only when signed-in guest */}
           {user && isGuest && (
             <motion.div className="guest-nudge"
@@ -678,18 +667,7 @@ function renderSummary({
           )}
         </div>
 
-        {/* RIGHT COLUMN: review list */}
-        <div className="summary-right">
-          {revisionMistakes.length > 0 && <MistakeRevision items={revisionMistakes} assisted={cfg?.transcript_assist} />}
-          <h2 className="review-title">Answer review</h2>
-          <p className="review-intro">
-            You got <b>{gotRight}</b> right and <b>{mistakes.length}</b> wrong.
-          </p>
-
-          <div className="review-list">
-            {feedback.map((f, n) => renderReviewItem({ f, n }))}
-          </div>
-        </div>
+        <RoundReview feedback={feedback} canRevise={revisionMistakes.length > 0} />
       </div>
     </motion.div>
   )

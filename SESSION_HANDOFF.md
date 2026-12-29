@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-29 | Learner interface preview
+
+Review the six themes and the 320 px phone flow before publication. Test on a physical Android phone, including large text, a metered connection, offline relaunch and a two-player duel. Use a local preview for the browser tests in the test results. No changes to the API or database are required.
+
 ## 2026-12-29 | Phase 1 production checks
 
 Start with the [public results and open checks](docs/05-testing/PHASE_1_AUDIT.md#public-production-checks). Compare the current Fly release and active batches with the tested source before considering a deploy or an insert. Follow the [Rust runbook](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md#release-procedure) for the private backup and restore. Keep production data private. Confirm report coverage with the operator.

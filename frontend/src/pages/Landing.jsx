@@ -85,7 +85,7 @@ export default function Landing() {
   }
 
   return (
-    <div className="screen landing">
+    <div className="screen landing" data-form-open={showAccountForm && !!tab}>
       <a href="/admin" className="admin-shield" aria-label="Admin login" title="Admin login">
         <Icon name="shield" />
       </a>

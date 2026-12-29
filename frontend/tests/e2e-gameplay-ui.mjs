@@ -65,6 +65,7 @@ async function fixture(options = {}) {
     Object.defineProperty(navigator, 'clipboard', { configurable: true,
       value: { writeText: async (text) => { window.__copiedResult = text } } })
     if (summary && location.pathname === '/summary') {
+      if (summary.revisionItems) summary.revisionTimeOrigin = performance.timeOrigin
       history.replaceState({ usr: summary, key: 'audit-summary', idx: 0 }, '', location.href)
     }
   }, { webgl: options.webgl || 'disabled', summary: options.summary || null })
@@ -754,6 +755,67 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('Journey puts the current topic first, lets the learner switch and never locks a completed topic', async () => {
+    const f = await fixture({ user: makeUser() })
+    const { page } = f
+    const topics = Array.from({ length: 9 }, (_, i) => ({
+      subject: 'Science', topic: 'Topic ' + (i + 1), mastered: i < 6,
+      questions_answered: i < 7 ? 10 : 0, correct: i < 6 ? 9 : i === 6 ? 6 : 0,
+      mastery_score: i < 6 ? 0.83 : i === 6 ? 0.58 : 0, today: 0, today_correct: 0,
+    }))
+    try {
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.route('**/quiz/learning*', route => route.fulfill({ json: {
+        learner_id: 42, class_level: 'B4', today: new Date().toISOString().slice(0, 10),
+        topics, subjects: [], reviewed: [], mistakes: [], activity: [],
+      } }))
+      await page.goto(base + '/learning?view=journey&subject=Science')
+      await expect(page.locator('.journey-focus h2')).toHaveText('Topic 7')
+      await expect(page.locator('.journey-mastery')).toContainText('58% mastery')
+      await expect(page.locator('.journey-actions .learn-cta')).toBeInViewport({ ratio: 1 })
+      await expect(page.locator('.learn-path li')).toHaveCount(9)
+      await expect(page.locator('.trail-stop')).toHaveCount(5)
+      await page.locator('.trail-stop').last().click()
+      await expect(page.locator('.journey-focus h2')).toHaveText('Topic 9')
+      await page.locator('.journey-select').first().click()
+      await expect(page.locator('.journey-focus h2')).toHaveText('Topic 1')
+      await expect(page.locator('.journey-actions .learn-cta')).toContainText('Review')
+      await expect(page.locator('[aria-current=step]')).toContainText('Topic 7')
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+  await run('results preserve original numbers, retry only eligible questions and keep the score fixed', async () => {
+    const feedback = result.feedback.map((q, n) => n === 3 || n === 11
+      ? { ...q, selected_index: 1, is_correct: false, points: 0 } : q)
+    const round = { ...result, session_id: 71, correct: 10, total: 12, score: 100, accuracy: 10 / 12, feedback }
+    const f = await fixture({ user: makeUser(), summary: {
+      result: round, cfg, revisionItems: round.feedback.filter(q => !q.is_correct),
+    } })
+    const { page } = f
+    try {
+      const submissions = []
+      page.on('request', r => { if (r.method() === 'POST') submissions.push(r.url()) })
+      await page.setViewportSize({ width: 320, height: 640 })
+      await page.goto(base + '/summary')
+      const toggle = page.locator('.mistake-revision-toggle')
+      await expect(toggle).toBeInViewport({ ratio: 1 })
+      await expect(toggle).toContainText('Retry 2 questions')
+      await expect(page.locator('.round-strip [data-result=missed]')).toHaveText(['4', '12'])
+      await expect(page.locator('.review .rq-num').first()).toHaveText('4')
+      await page.getByLabel('Answer order').selectOption('original')
+      await expect(page.locator('.review .rq-num').first()).toHaveText('1')
+      await toggle.click()
+      await expect(page.locator('.revision-item')).toHaveCount(2)
+      await page.locator('.revision-option').first().click()
+      await expect(page.locator('.revision-progress')).toContainText('1 of 2 revised')
+      await expect(page.locator('.big-score')).toHaveText('100')
+      assert.deepEqual(submissions, [])
+      assert.deepEqual(f.errors, [])
+    } finally { await f.context.close() }
+  })
+
+
   await run('each theme previews its own progress and victory without playing or spending', async () => {
     const user = makeUser()
     const ids = ['classic', 'mono', 'ocean', 'sunset', 'royal', 'neon']
@@ -773,6 +835,9 @@ try {
       const bursts = new Set()
       for (const id of ids) {
         await expect(dialog).toHaveAttribute('data-palette', id)
+        await dialog.getByRole('button', { name: 'Trail', exact: true }).click()
+        await expect(dialog.locator('.topic-trail')).toHaveAttribute('data-trail', id)
+        await expect(dialog.locator('.trail-stone[data-complete]')).toHaveCount(2)
         await dialog.getByRole('button', { name: 'Quiz', exact: true }).click()
         await expect(dialog.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
         ribbons.add(await dialog.locator('.progress-fill').evaluate(el => getComputedStyle(el).backgroundImage))

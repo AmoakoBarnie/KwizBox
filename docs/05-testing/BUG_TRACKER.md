@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-29 | Learner interface preview
+
+The quiz chooser used its mount-time class even if the account was still loading. Deriving the saved class until a manual choice arrives fixes direct visits and preserves links. Daily feedback now acknowledges the visible tick. The current topic, Next and eligible retries have moved up on short screens. Long passages and expanded answers can still scroll.
+
 ## 2026-12-29 | Phase 1.7 | Catalogue regression audit
 
 A successful individual pack did not establish that every advertised choice worked, or that valid paths had not disappeared. The regression test checks both directions against the independent teaching map and exercises shared and specialist modes.

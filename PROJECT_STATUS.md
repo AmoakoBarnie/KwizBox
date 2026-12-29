@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Learner interface preview
+
+The web changes are ready for review on the 7234f67 catalogue. Current learning, grading, rewards and theme ownership rules still apply. Local checks use sample accounts. Publication and deployment are pending review.
+
 ## 2026-12-29 | Phase 1 production checks
 
 The [public checks](docs/05-testing/PHASE_1_AUDIT.md#public-production-checks) matched the Phase 1 web build and all 21 curriculum responses. No deployment or database change was made during this check. Confirm the running Fly image, production inventory, migration 0008 and a current private restore before any further rollout. Confirm who reviews duel reports.

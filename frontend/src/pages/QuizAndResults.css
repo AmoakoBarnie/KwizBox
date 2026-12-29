@@ -87,7 +87,62 @@ html[data-mode=light] .quiz .feedback-line.correct { color: #007458; }
 .summary:not(.duel-summary) .big-score { color: var(--ink); font-size: 48px; line-height: 1.12; text-shadow: none; }
 .summary .score-unit { font-size: 20px; color: var(--muted); }
 .summary :is(.daily-badge,.unofficial-note) { display: block; margin-top: 8px; font: 650 14px/1.4 var(--font-body); color: var(--gold); }
-.summary-stat-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.summary .round-score {
+  min-width: 0; text-align: left; padding: clamp(12px, 4vw, 18px);
+  border-radius: var(--panel-shape); border: 1px solid var(--panel-edge); box-shadow: var(--lift);
+  background: var(--panel-gloss),var(--launch-panel);
+}
+.round-numbers { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); text-align: center; }
+.round-numbers > div { font-size: 12px; color: var(--launch-soft); font-weight: 650; }
+.round-numbers > div + div { border-left: 1px solid var(--launch-line); }
+.round-numbers b, .summary .round-numbers b.big-score {
+  display: block; font: 800 clamp(22px,6vw,27px)/1.2 var(--font-display); color: var(--launch-ink);
+  letter-spacing: -.03em; margin: 0 0 3px; padding: 0; border: 0; box-shadow: none; background: none;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-shadow: none;
+}
+.screen.summary .round-numbers b.big-score { color: var(--launch-key); }
+.round-numbers > div:last-child b { color: var(--gold); }
+.round-tally {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--launch-line);
+  font-size: 13px; color: var(--launch-soft);
+}
+.round-tally strong { display: flex; align-items: center; gap: 7px; font-size: 15px; color: var(--ink); }
+.round-tally .theme-mark { width: 22px; height: 22px; flex: none; }
+.round-strip {
+  display: grid; grid-template-columns: repeat(var(--result-cols), minmax(0, 1fr));
+  justify-items: center; align-items: center; list-style: none; padding: 0;
+  margin: 12px 0 3px; gap: clamp(3px, .95vw, 6px);
+}
+.round-strip li {
+  display: grid; place-items: center; width: 100%; max-width: 32px; aspect-ratio: 1;
+  border-radius: 30%; color: var(--navy); background: var(--mint);
+  box-shadow: inset 0 -2px #09153333; font-size: clamp(11px,3.5vw,14px); font-weight: 850;
+}
+.round-strip [data-result=missed] { background: var(--yellow); color: var(--navy); border-radius: 50%; }
+.round-strip svg { max-width: 75%; max-height: 75%; }
+.round-score .mistake-revision.card {
+  margin: 16px 0 0; padding: 0; border: 0; box-shadow: none; background: none;
+  min-width: 0; border-radius: 0;
+}
+.round-score .mistake-revision-toggle { width: 100%; gap: 5px; }
+.round-score .mistake-revision .hint { color: var(--launch-soft); margin-top: 12px; font-size: 13px; }
+.round-score .mistake-revision-toggle span:only-child { font-size: 16px; }
+.summary .summary-actions.round-follow-up > .action-btn:first-child,
+.summary .summary-actions.round-follow-up > .round-notebook { grid-column: auto; }
+.review-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.summary .review-controls .review-title { margin: 0; font-size: clamp(18px,5vw,22px); }
+.review-controls select { width: auto; padding: 6px 10px; font-size: 14px; min-height: 44px; color: var(--launch-key); }
+@media (max-width: 380px) {
+  .round-tally { font-size: 12px; }
+  .round-tally strong { font-size: 14px; }
+  .round-tally .theme-mark { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .round-strip { animation: score-arrival .28s ease-out; }
+}
+@keyframes score-arrival { from { opacity: 0; transform: translateY(4px); } }
+
 .summary-actions { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
 .summary-actions .btn { padding-inline: 6px; font-size: clamp(14px, 3.6vw, 16px); }
 .summary-actions > :is(.action-btn-wide, .share-toast, .action-btn-wide + .share-btn, .guest-nudge, .btn:not(.action-btn)) { grid-column: 1/-1; }

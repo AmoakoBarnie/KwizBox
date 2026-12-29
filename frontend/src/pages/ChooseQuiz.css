@@ -71,7 +71,94 @@
 .quiz-options .perfect-run-state { background: var(--launch-button); }
 .quiz-setup .start-btn { margin-top: 0; min-height: 56px; }
 .quiz-setup.play > .hint { font-size: 14px; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.launch-shell .screen.quiz-setup { gap: 13px; }
+.quiz-setup .round-size {
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent-ink) 10%, transparent);
+  border-radius: var(--control-shape);
+}
+.quiz-setup .start-btn { padding-inline: 10px; gap: 12px; flex-wrap: wrap; }
+.quiz-setup .start-btn span { white-space: nowrap; }
+.quiz-setup #round-hint { text-align: center; }
+
+/* Keep subject labels intact in the tightest picker. The subject symbol
+   travels from the open list to the selected row and saved pack. */
+.quiz-setup .subject-choices .inline-panel-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.quiz-setup .subject-choices .inline-chip {
+  padding: 6px 10px;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 52px;
+}
+.quiz-setup .subject-choices .popup-check { margin-left: auto; }
+.quiz-setup .subject-stamp {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-size: 19px;
+  border-radius: var(--key-shape);
+  background: var(--launch-button);
+  color: var(--launch-key);
+  box-shadow: inset 0 0 0 1px var(--panel-edge);
+}
+[data-palette=mono] .quiz-setup :is(.subject-stamp, .subject-choices) .kw-icon { filter: grayscale(1); }
+[data-palette=neon] .quiz-setup .subject-stamp { box-shadow: inset 0 0 0 1px var(--launch-key), 0 0 8px var(--aura); }
+
+.quiz-setup .offline-library,
+.quiz-setup .mode-pack {
+  padding: 14px;
+  margin: 0;
+  background: var(--panel-gloss), var(--launch-panel);
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--lift);
+  border-radius: var(--panel-shape);
+  overflow-wrap: anywhere;
+}
+.quiz-setup .pack-title { display: flex; gap: 9px; align-items: center; }
+.quiz-setup .pack-title strong { font-size: 15px; min-width: 0; }
+.quiz-setup .pack-saved { margin-left: auto; white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--launch-key); }
+.quiz-setup .offline-library-pack { border-color: var(--launch-line); }
+.quiz-setup .offline-library-actions .btn { min-height: 44px; }
+.quiz-setup .offline-library .danger-link { min-height: 44px; color: var(--ink); text-decoration: underline; }
+.quiz-setup .offline-pack-attempt { color: var(--launch-key); }
+.quiz-setup .mode-pack .offline-prefs { margin: 0 0 8px; gap: 0; }
+.quiz-setup .offline-pref { min-height: 44px; font-size: 14px; }
+.quiz-setup .offline-pref input { width: 19px; height: 19px; accent-color: var(--launch-key); }
+.quiz-setup .offline-pref select {
+  min-height: 44px;
+  border-radius: var(--control-shape);
+  color: var(--launch-ink);
+  background: var(--launch-bg);
+  border-color: var(--panel-edge);
+}
+.quiz-setup .pack-size { padding-bottom: 8px; border-bottom: 1px solid var(--launch-line); }
+.quiz-setup .mode-pack p.hint { font-size: 13px; text-wrap: balance; margin: 8px 0 0; }
+.quiz-setup .mode-pack .hint + .btn { margin-top: 12px; }
+.quiz-setup .mode-pack .local-score { font-weight: 700; color: var(--launch-ink); margin-top: 14px; }
+.quiz-setup .offline-practice-status { font-size: 14px; font-weight: 600; opacity: 1; }
+.quiz-setup .offline-progress-track { background: var(--launch-bg); border: 1px solid var(--panel-edge); height: 12px; }
+.quiz-setup .offline-progress-track:not([aria-valuenow]) .offline-progress-fill {
+  width: 40%;
+  animation: pack-transfer 1.2s ease-in-out infinite alternate;
+}
+@keyframes pack-transfer { to { transform: translateX(150%); } }
+@media (prefers-reduced-motion: reduce) {
+  .quiz-setup .offline-progress-track:not([aria-valuenow]) .offline-progress-fill { animation: none; width: 100%; opacity: .35; }
+  .quiz-setup .offline-progress-fill { transition: none; }
+}
 @media (max-width: 370px) {
+  .launch-shell .screen.quiz-setup { gap: 10px; }
+  .quiz-setup .mode-pack { padding: 10px; }
+  .quiz-setup .pack-size .kw-icon { display: none; }
+  .quiz-setup .start-btn { font-size: 16px; gap: 8px; }
+  .quiz-setup .round-size { font-size: 12px; padding-inline: 7px; }
   .quiz-setup .quiz-options { padding: 10px; gap: 8px; }
   .quiz-options .section-row-btn { font-size: 14px; gap: 8px; padding: 10px; }
   .quiz-options .class-grid .inline-chip { font-size: 14px; }
