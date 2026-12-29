@@ -20,7 +20,7 @@ import MistakeRevision from '../components/MistakeRevision.jsx'
 import { ThemeTrophy, ThemeMark } from '../components/ThemeArt.jsx'
 import Confetti from '../components/Confetti.jsx'
 import { evaluateBadges, loadBadges, saveBadges } from '../badges.js'
-import { levelUp } from '../sound.js'
+import { playSound } from '../sound.js'
 import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
 import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
 import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
@@ -47,7 +47,7 @@ function ExplanationSteps({ explanation }) {
 
   return (
     <div className="rq-steps">
-      <button className="rq-steps-toggle" onClick={() => setExpanded(e => !e)}>
+      <button className="rq-steps-toggle" aria-expanded={expanded} data-sound={expanded ? 'close' : 'reveal'} onClick={() => setExpanded(e => !e)}>
         {expanded ? '▾ Hide steps' : '▸ Show all steps'}
       </button>
       <ol className={`rq-steps-list ${expanded ? 'open' : ''}`}>
@@ -136,8 +136,10 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
       const { blob, filename } = await makePng()
       downloadBlob(blob, filename)
       onToast?.('Image saved — share it anywhere!')
+      playSound('download')
     } catch (e) {
       setPngErr(e.message || 'Could not create the image')
+      playSound('error')
     } finally { setPngBusy(false) }
   }
 
@@ -147,8 +149,12 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
       const { blob, filename } = await makePng()
       const how = await sharePngBlob(blob, filename, buildShareText(result, cfg, user))
       onToast?.(how === 'shared' ? 'Shared!' : 'Image saved — share it anywhere!')
+      playSound(how === 'shared' ? 'confirm' : 'download')
     } catch (e) {
-      if (e?.name !== 'AbortError') setPngErr(e.message || 'Could not create the image')
+      if (e?.name !== 'AbortError') {
+        setPngErr(e.message || 'Could not create the image')
+        playSound('error')
+      }
     } finally { setPngBusy(false) }
   }
 
@@ -172,7 +178,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
               <div className="share-card-brand">KwizBox</div>
               <div className="share-card-sub">Quiz Result</div>
             </div>
-            <button className="share-card-close" aria-label="Close share card" onClick={onClose}><Icon name="close" /></button>
+            <button className="share-card-close" data-sound="close" aria-label="Close share card" onClick={onClose}><Icon name="close" /></button>
           </div>
 
           {/* Player */}
@@ -266,6 +272,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
             </motion.button>
             <motion.button
               className="share-action ghost"
+              data-sound="close"
               onClick={onClose}
               whileHover={{ scale: 1.03 }}
             >
@@ -380,6 +387,28 @@ function renderSummary({
   const flash = (msg) => {
     setShareToast(msg)
     setTimeout(() => setShareToast(null), 2200)
+  }
+
+  async function shareText(native) {
+    const text = buildShareText(result, cfg, user)
+    if (native && navigator.share) {
+      try {
+        await navigator.share({ title: 'KwizBox Result', text })
+        flash('Shared!')
+        playSound('confirm')
+        return
+      } catch (error) {
+        if (error.name === 'AbortError') return
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text)
+      flash('Copied to clipboard!')
+      playSound('confirm')
+    } catch {
+      flash('Copy failed')
+      playSound('error')
+    }
   }
 
   return (
@@ -601,31 +630,13 @@ function renderSummary({
                   user={user}
                   onClose={() => setShowShareCard(false)}
                   onToast={flash}
-                  onCopy={() => {
-                    const text = buildShareText(result, cfg, user)
-                    navigator.clipboard.writeText(text)
-                      .then(() => flash("Copied to clipboard!"))
-                      .catch(() => flash("Copy failed"))
-                  }}
-                  onShare={() => {
-                    const text = buildShareText(result, cfg, user)
-                    if (navigator.share) {
-                      navigator.share({ title: "KwizBox Result", text })
-                        .then(() => flash("Shared!"))
-                        .catch(() => {
-                          navigator.clipboard.writeText(text)
-                            .then(() => flash("Copied to clipboard!"))
-                        })
-                    } else {
-                      navigator.clipboard.writeText(text)
-                        .then(() => flash("Copied to clipboard!"))
-                    }
-                  }}
+                  onCopy={() => shareText(false)}
+                  onShare={() => shareText(true)}
                 />
               )}
             </AnimatePresence>
             <motion.button
-              className="btn action-btn share-btn"
+              className="btn action-btn share-btn" data-sound="open"
               onClick={() => setShowShareCard(true)}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
               initial={{ opacity: 0, y: 12 }}
@@ -716,6 +727,8 @@ export default function Summary() {
   }, [effectiveResult, user?.id])
 
   const announcedResult = useRef(null)
+  const soundedResult = useRef(null)
+  const freshAudio = Boolean(result && state?.audioTimeOrigin === performance.timeOrigin && state?.audioEventId)
   useEffect(() => {
     if (!result || !displayResult || displayResult._owner_id == null || !user || isGuest
         || displayResult.offline || displayResult.unofficial || announcedResult.current === result) return
@@ -738,9 +751,25 @@ export default function Summary() {
     }
     if (awards.length) {
       window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...awards]
-      levelUp()
+      if (freshAudio && soundedResult.current !== result) {
+        soundedResult.current = result
+        playSound('badge', { key: state.audioEventId })
+      }
     }
-  }, [result, displayResult, cfg, user?.id, user?.progress, isGuest])
+  }, [result, displayResult, cfg, user?.id, user?.progress, isGuest, freshAudio, state?.audioEventId])
+
+  useEffect(() => {
+    if (!freshAudio || !displayResult || soundedResult.current === result) return
+    soundedResult.current = result
+    const { correct, total, unofficial } = displayResult
+    const perfect = !unofficial && total >= (effectiveCfg?.perfect_run ? PERFECT_RUN_TARGET : 5)
+      && correct === total
+    // Guests and downloaded practice receive completion feedback too, without
+    // implying that an offline result earned server badges, coins or a win.
+    const mission = !displayResult.offline && missionCoins(displayResult.rewards) > 0
+    const cue = unofficial ? 'error' : perfect ? 'perfect' : mission ? 'mission' : 'complete'
+    playSound(cue, { key: state.audioEventId })
+  }, [freshAudio, displayResult, result, effectiveCfg?.perfect_run, state?.audioEventId])
 
   if (!displayResult) {
     return (

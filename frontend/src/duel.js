@@ -10,6 +10,7 @@
  * (phones lose signal; a duel should not need a page reload to recover).
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { playSound } from './sound.js'
 
 const RETRY_BASE_MS = 1000
 const RETRY_MAX_MS = 15000
@@ -62,6 +63,9 @@ export function useDuelRoom(code, nickname) {
     setOpponent(null)
     aliveRef.current = true
     let retryTimer = null
+    let hasConnected = false
+    let knownPlayers = new Set()
+    const finishedPlayers = new Set()
 
     const connect = () => {
       if (!aliveRef.current) return
@@ -76,9 +80,13 @@ export function useDuelRoom(code, nickname) {
         return
       }
       wsRef.current = ws
+      let wasOpen = false
 
       ws.onopen = () => {
         if (wsRef.current !== ws) { ws.close(); return }
+        wasOpen = true
+        if (hasConnected) playSound('connected')
+        hasConnected = true
         retryRef.current = 0
         setStatus('open')
       }
@@ -93,13 +101,24 @@ export function useDuelRoom(code, nickname) {
           setChatRevision(value => value + 1)
         }
         if (data.type === 'joined') {
+          // The initial snapshot is history, including after reconnecting.
+          // Only a later presence change announces a friend's arrival.
+          knownPlayers = new Set(Array.isArray(data.players) ? data.players : [])
           setPlayers(Array.isArray(data.players) ? data.players : [])
           const peer = (data.peers || []).find((p) => p?.nickname !== nicknameRef.current)
           setOpponent(peer ? { nickname: peer.nickname, ...(peer.progress || {}) } : null)
         } else if (data.type === 'presence') {
-          setPlayers(Array.isArray(data.players) ? data.players : [])
+          const next = Array.isArray(data.players) ? data.players : []
+          if (next.some(name => name !== nicknameRef.current && !knownPlayers.has(name))) playSound('joined')
+          knownPlayers = new Set(next)
+          setPlayers(next)
         } else if (data.type === 'progress' || data.type === 'finished') {
           if (data.nickname === nicknameRef.current) return
+          if (data.type === 'finished' && !finishedPlayers.has(data.nickname)) {
+            finishedPlayers.add(data.nickname)
+            // This confirms activity only. The socket never decides a win.
+            playSound('confirm')
+          }
           setOpponent((prev) => ({
             ...(prev || {}),
             ...data,
@@ -116,6 +135,7 @@ export function useDuelRoom(code, nickname) {
         wsRef.current = null
         if (!aliveRef.current) return
         setStatus('closed')
+        if (wasOpen) playSound('disconnected')
         const delay = Math.min(RETRY_MAX_MS, RETRY_BASE_MS * 2 ** retryRef.current)
         retryRef.current = Math.min(retryRef.current + 1, 5)
         retryTimer = setTimeout(connect, delay)

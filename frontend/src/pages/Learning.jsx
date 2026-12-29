@@ -13,6 +13,7 @@ import {
 } from '../learning.js'
 import StudyQuestion from '../components/StudyQuestion.jsx'
 import './Learning.css'
+import { playSound } from '../sound.js'
 
 const views = [
   ['today', 'Today', 'M5 5h14v15H5zM8 3v4m8-4v4M5 10h14m-10 5 2 2 4-4'],
@@ -78,7 +79,7 @@ function Plan({ data, practise, guide, show }) {
       <div><h2>AI Tutor</h2>
         <p className="learn-note">Try a guided example from {example.topic}. No timer or points.</p>
       </div>
-      <button className="learn-cta" onClick={() => guide(example)}>Try it ›</button>
+      <button className="learn-cta" data-sound="open" onClick={() => guide(example)}>Try it ›</button>
     </section>}
   </>
 }
@@ -131,7 +132,7 @@ function Journey({ data, practise, guide, subject, selectSubject }) {
             {topic.mastered ? 'Review' : 'Practise'} <span aria-hidden="true">→</span>
           </button>
           {data.reviewed && !listeningTopic(topic) &&
-            <button className="journey-tutor" onClick={() => guide(topic)}><Icon name="books" /> AI Tutor</button>}
+            <button className="journey-tutor" data-sound="open" onClick={() => guide(topic)}><Icon name="books" /> AI Tutor</button>}
         </div>
       </div>
     </div>
@@ -180,7 +181,7 @@ function Notebook({ data, retry, show }) {
       </select>}
       <p className="learn-label">{matches.length} to retry · Most recent first</p>
       {matches.slice(0, limit).map(item =>
-        <button key={item.question.id} className="learn-entry" onClick={() => retry(item)}>
+        <button key={item.question.id} className="learn-entry" data-sound="open" onClick={() => retry(item)}>
           <small>{subjectLabel(item.question.subject, data.class_level)} · {shortDate(item.missed_at * 1000)}</small>
           <b>{item.question.question}</b>
           <span className="learn-action">{data.reviewed ? 'Retry with AI Tutor' : 'Try again'} ›</span>
@@ -258,7 +259,10 @@ function Dashboard({ learner, classLevel, view, show, subject }) {
       const midnight = Date.parse(result.today) + 86400000
       timer = setTimeout(reload, Math.max(60000, Math.min(86400000, midnight - Date.now() + 1000)))
     }).catch(err => {
-      if (!controller.signal.aborted) setError(err.status === 401 ? 'session' : 'network')
+      if (!controller.signal.aborted) {
+        setError(err.status === 401 ? 'session' : 'network')
+        playSound('error')
+      }
     })
     function revalidate() {
       if (!document.hidden) reload()
@@ -291,7 +295,7 @@ function Dashboard({ learner, classLevel, view, show, subject }) {
   return <>
     <nav className="learn-nav" aria-label="My Learning">
       {views.map(([id, name, path]) =>
-        <button key={id} aria-current={view === id ? 'page' : undefined} onClick={() => show(id)}>
+        <button key={id} data-sound="select" aria-current={view === id ? 'page' : undefined} onClick={() => show(id)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>{name}
         </button>)}
     </nav>

@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-29 | Audio controls on narrow phones
+
+At 320 CSS pixels the new sliders button overlapped the crest. The header now reserves space for three controls and reduces the crest on narrow screens. The audio browser regression checks separation at 320, 360, 390 and 414 pixels. A Profile navigation test also caught a conflicting Settings label. The sliders now have the distinct accessible name “Audio controls”.
+
 ## 2026-12-29 | Calculation workspace gestures
 
 Reproduced in mobile Chromium emulation. With two fingers on the pad, lifting the second could end the first stroke because the capture-loss handler cleared the active pointer unconditionally. The handler now checks the pointer ID. A local browser test verifies the original stroke continues and outside swipes still scroll.

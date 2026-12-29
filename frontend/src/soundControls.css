@@ -1,0 +1,138 @@
+/* Public audio controls use the active scene palette and native form controls. */
+.launch-shell .sound-settings-toggle {
+  position: absolute;
+  top: var(--control-top, 14px);
+  right: calc(var(--side, 16px) + 104px);
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 11px;
+  color: white;
+  background: #081e39a6;
+  border: 1px solid #ffffff3b;
+  border-radius: var(--key-shape, 50%);
+  box-shadow: 0 3px 8px #051a3021;
+  cursor: pointer;
+}
+html[data-mode=light] .launch-shell .sound-settings-toggle {
+  background: #fffefaec;
+  color: var(--launch-ink);
+  border-color: var(--launch-line);
+}
+
+/* Keep the crest between the back link and three 44px controls. */
+@media (max-width: 525px) {
+  .launch-shell .page-emblem .theme-ornament { display: none; }
+  .launch-shell .page-emblem { left: min(50%, calc(100% - var(--side) - 178px)); }
+}
+@media (max-width: 360px) {
+  .launch-shell .sound-controls .sound-toggle { right: calc(var(--side) + 48px); }
+  .launch-shell .sound-settings-toggle { right: calc(var(--side) + 96px); }
+  .launch-shell .page-emblem { left: min(50%, calc(100% - var(--side) - 161px)); }
+  .launch-shell .page-emblem .theme-mark { width: 30px; height: 30px; }
+}
+.sound-settings-toggle svg { width: 22px; height: 22px; }
+.sound-dialog {
+  width: min(390px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--launch-line, var(--glass-border));
+  border-radius: 22px;
+  color: var(--launch-ink, var(--ink));
+  background: var(--launch-panel, var(--bg-1));
+  box-shadow: var(--shadow);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sound-dialog::backdrop { background: color-mix(in srgb, var(--launch-bg, var(--bg-0)) 78%, transparent); }
+.sound-dialog-content { padding: 18px; }
+.sound-dialog-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.sound-dialog-header h2 { display: flex; align-items: center; gap: 9px; flex: 1; margin: 0; font-size: 20px; }
+.sound-dialog-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex: 0 0 44px;
+  border: 1px solid var(--launch-line, var(--glass-border));
+  border-radius: 50%;
+  color: inherit;
+  background: var(--launch-button, var(--glass));
+  cursor: pointer;
+}
+.audio-settings { display: grid; gap: 14px; width: 100%; text-align: left; }
+.audio-settings p { margin: 0; }
+.audio-intro, .audio-note, .audio-status { font-size: 13px; line-height: 1.5; color: var(--launch-soft, var(--muted)); }
+.audio-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--launch-ink, var(--ink));
+}
+.audio-choice span { min-width: 0; }
+.audio-choice strong { display: block; font-size: 14px; }
+.audio-choice small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--launch-soft, var(--muted)); }
+.audio-choice input[type=checkbox] {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  margin: 10px 2px;
+  padding: 0;
+  accent-color: var(--launch-key, var(--green));
+  cursor: pointer;
+}
+.audio-volume { min-width: 0; }
+.audio-volume label { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--launch-ink, var(--ink)); }
+.audio-volume output { font-variant-numeric: tabular-nums; color: var(--launch-soft, var(--muted)); }
+.audio-volume input[type=range] {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  accent-color: var(--launch-key, var(--green));
+  cursor: pointer;
+}
+.audio-channel {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 13px 10px;
+  border: 1px solid var(--launch-line, var(--glass-border));
+  border-radius: 14px;
+}
+.audio-channel legend { padding-inline: 6px; font-size: 12px; font-weight: 700; color: var(--launch-soft, var(--muted)); }
+.audio-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.audio-actions .btn { min-height: 44px; flex: 1; white-space: nowrap; }
+.audio-status:empty { display: none; }
+.settings .settings-audio { max-width: 580px; }
+.campus-pages .settings .settings-tabs {
+  display: flex;
+  flex-wrap: wrap;
+}
+.campus-pages .settings .settings-tab-btn {
+  flex: 1 0 auto;
+  padding-inline: 9px;
+}
+@media (max-width: 360px) {
+  .sound-dialog-content { padding: 14px; }
+  .sound-dialog .audio-settings { gap: 10px; }
+  .sound-dialog-header h2 { font-size: 18px; }
+  .audio-actions .btn { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sound-settings-toggle { transition: background .15s, transform .15s; }
+  .sound-settings-toggle:active { transform: scale(.94); }
+}

@@ -40,6 +40,7 @@ scoring rules, and badges.
 | REQ-QUIZ-008 progress + mastery | `GET /quiz/progress`, `progress.py`, `mastery.py` | Partial unit tests for mastery math pending | Partial |
 | REQ-QUIZ-009 scoring rules | `scoring.py` | Partial unit tests pending | Partial |
 | REQ-QUIZ-010 badges | `frontend/src/badges.js` | Partial frontend-only, localStorage | Partial |
+| REQ-QUIZ-013 game audio | `frontend/src/soundEngine.js`, `soundtrack.js`, `soundCues.js` and `components/SoundController.jsx` | `sound.test.js`, `e2e-sound.mjs`, `static_gameplay_audit.rs` | Physical devices pending |
 
 ## Challenges
 

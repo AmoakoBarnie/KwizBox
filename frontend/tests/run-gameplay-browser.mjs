@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const suites = ['e2e-gameplay-audit.mjs', 'e2e-gameplay-ui.mjs']
+const suites = ['e2e-gameplay-audit.mjs', 'e2e-gameplay-ui.mjs', 'e2e-sound.mjs']
 const unmocked = []
 let activeChild
 let server
@@ -82,7 +82,7 @@ try {
     await runSuite(suite, base)
   }
   if (unmocked.length) throw new Error(`Unmocked API traffic: ${unmocked.join(', ')}`)
-  console.log('Both gameplay browser suites passed; all API traffic stayed in fixtures.')
+  console.log('All gameplay browser suites passed; all API traffic stayed in fixtures.')
 } catch (error) {
   console.error(error)
   process.exitCode = interrupted === 'SIGINT' ? 130 : interrupted === 'SIGTERM' ? 143 : 1

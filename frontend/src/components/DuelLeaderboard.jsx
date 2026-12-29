@@ -1,10 +1,11 @@
 import { subjectLabel } from '../subjects.js'
 import { classLabel } from '../classLevels.js'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import './DuelLeaderboard.css'
 import './LeaderboardSpotlight.css'
+import { playSound } from '../sound.js'
 
 // The Rust API serializes the SQLite UTC timestamp without a zone suffix.
 // An open room can age out without a status change in the database.
@@ -25,6 +26,7 @@ export default function DuelLeaderboard({ code }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [refresh, setRefresh] = useState(0)
+  const previousBoard = useRef(null)
 
   useEffect(() => {
     let timer
@@ -45,6 +47,17 @@ export default function DuelLeaderboard({ code }) {
         const result = await api.challenge.compare(code, controller.signal)
         if (!active) return
         if (result?.code !== code || !Array.isArray(result.leaderboard)) throw new Error()
+        const previous = previousBoard.current
+        previousBoard.current = { code, status: result.status }
+        // Announce a newly completed duel, never an archived board or a
+        // display-only WebSocket score. Duplicate polls remain silent.
+        if (previous?.code === code && previous.status !== 'completed' && result.status === 'completed'
+            && result.leaderboard.length >= 2 && result.leaderboard.some(row => row.user_id === user?.id)) {
+          const [first, second] = result.leaderboard
+          playSound(first.user_id === user?.id && first.score > second.score ? 'perfect' : 'complete', {
+            key: `duel-result:${code}`,
+          })
+        }
         setBoard(result)
         setError('')
         if (result.status !== 'completed' && !expired(result)) {
@@ -73,7 +86,7 @@ export default function DuelLeaderboard({ code }) {
       window.removeEventListener('online', load)
       document.removeEventListener('visibilitychange', load)
     }
-  }, [code, refresh])
+  }, [code, refresh, user?.id])
 
   const rows = board?.leaderboard || []
   const over = board?.status === 'completed'

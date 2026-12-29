@@ -32,6 +32,7 @@ import {
 } from '../offlinePractice.js'
 import { getOfflineShellStatus, offlineShellMessages, refreshOfflineShellStatus, subscribeOfflineShell } from '../offlineShell.js'
 import '../offlinePractice.css'
+import { playSound } from '../sound.js'
 
 
 // Keep the panel mounted across background updates so a choice stays
@@ -70,6 +71,7 @@ function ChoiceRow({ label, icon, selected, options, display, placeholder, expan
               <div className={grid ? 'inline-panel-body class-grid' : 'inline-panel-body inline-panel-body-scroll'}>
                 {options.map(option => (
                   <button key={option} className={selected === option ? 'inline-chip selected' : 'inline-chip'}
+                    data-sound="select"
                     aria-pressed={selected === option} onClick={() => { choose(option); close() }}>
                     {subjects && <span className="subject-stamp"><SubjectIcon subject={option} /></span>}
                     <span>{display(option)}</span>
@@ -93,6 +95,12 @@ function requestedActivity(params, selection) {
 }
 
 export default function ChooseQuiz() {
+  const audioActive = useRef(false)
+  useEffect(() => {
+    audioActive.current = true
+    return () => { audioActive.current = false }
+  }, [])
+  const announce = name => { if (audioActive.current) playSound(name) }
   const { user } = useAuth()
   const still = useStillMascots()
   const nav = useNavigate()
@@ -272,8 +280,10 @@ export default function ChooseQuiz() {
     try {
       await saveDiagrams(pack.questions, pack.id)
       setOfflineMessage('Diagrams are ready. Your questions and practice history are unchanged.')
+      announce('download')
     } catch (error) {
       setOfflineMessage(error.message)
+      announce('error')
     } finally {
       setOfflineBusy(false)
       setDownloadState(null)
@@ -305,9 +315,11 @@ export default function ChooseQuiz() {
       setOfflineMessage(isUpdate
         ? `Pack updated — ${saved.questions.length} questions saved on this device.`
         : `${saved.questions.length} questions saved on this device for practice only.`)
+      announce('download')
       return saved
     } catch (e) {
       setOfflineMessage(`Could not save an offline pack: ${e.message}`)
+      announce('error')
       return null
     } finally {
       setOfflineBusy(false)
@@ -350,9 +362,11 @@ export default function ChooseQuiz() {
     try {
       setLibrary(await removeOfflinePack(pack.id))
       setOfflineMessage('Saved pack removed from this device.')
+      announce('delete')
     } catch {
       setLibrary(await getOfflineLibrary())
       setOfflineMessage('Some downloads could not be removed. Please try again.')
+      announce('error')
     } finally {
       setOfflineBusy(false)
     }
@@ -365,9 +379,11 @@ export default function ChooseQuiz() {
       setLibrary([])
       setPrefs(getOfflinePrefs())
       setOfflineMessage('All saved packs removed from this device.')
+      announce('delete')
     } catch {
       setLibrary(await getOfflineLibrary())
       setOfflineMessage('Some downloads could not be removed. Please try again.')
+      announce('error')
     } finally {
       setOfflineBusy(false)
     }

@@ -1,3 +1,4 @@
+import { playSound } from '../sound.js'
 import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import { Icon } from '../components/Icon.jsx'
 import { CLASSES, classLabel, isSeniorClass } from '../classLevels.js'
@@ -43,6 +44,7 @@ export default function Landing() {
   const location = useLocation()
   // If we arrived from a guest game ("log in to continue"), open the Login tab.
   function afterAuth() {
+    playSound('confirm')
     if (location.state?.duel) {
       nav('/challenge', { state: { duelSelection: location.state.duelSelection } })
     } else {
@@ -71,17 +73,17 @@ export default function Landing() {
   async function doGuest(e) {
     e.preventDefault(); setErr(''); setBusy(true)
     try { await guestLogin({ nickname: form.nickname || 'Guest', class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); afterAuth() }
-    catch (e) { setErr(e.message) } finally { setBusy(false) }
+    catch (e) { setErr(e.message); playSound('error') } finally { setBusy(false) }
   }
   async function doLogin(e) {
     e.preventDefault(); setErr(''); setBusy(true)
     try { await login({ nickname: form.nickname, password: form.password }); afterAuth() }
-    catch (e) { setErr(e.message) } finally { setBusy(false) }
+    catch (e) { setErr(e.message); playSound('error') } finally { setBusy(false) }
   }
   async function doSignup(e) {
     e.preventDefault(); setErr(''); setBusy(true)
     try { await register({ nickname: form.nickname, password: form.password, class_level: selectedClass, school_code: form.school_code || undefined, age: form.age ? Number(form.age) : undefined, gender: form.gender || undefined }); afterAuth() }
-    catch (e) { setErr(e.message) } finally { setBusy(false) }
+    catch (e) { setErr(e.message); playSound('error') } finally { setBusy(false) }
   }
 
   return (
@@ -106,7 +108,7 @@ export default function Landing() {
               )}
               {isAuthed && <button className="btn" onClick={() => nav('/settings')}><Icon name="settings" /> Settings</button>}
             </div>
-            <button className="link" disabled={loggingOut} onClick={() => logout().catch(() => {})}>
+            <button className="link" disabled={loggingOut} onClick={() => logout().then(() => playSound('back'), () => playSound('error'))}>
               {loggingOut ? 'Logging out…' : 'Log out'}
             </button>
             {logoutError && <p className="err" role="alert">{logoutError}</p>}

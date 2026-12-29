@@ -6,7 +6,7 @@ import { subjectLabel } from '../subjects.js'
 import { Icon } from '../components/Icon.jsx'
 import DuelChat from '../components/DuelChat.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
@@ -14,6 +14,7 @@ import { api } from '../api.js'
 import { useDuelRoom } from '../duel.js'
 import { getOfflineShellStatus, offlineShellMessages, subscribeOfflineShell } from '../offlineShell.js'
 import DuelLeaderboard from '../components/DuelLeaderboard.jsx'
+import { playSound } from '../sound.js'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -28,8 +29,8 @@ function CodeDisplay({ code }) {
       <button
         className="btn primary copy-btn"
         onClick={async () => {
-          try { await navigator.clipboard.writeText(code); setCopied(true) }
-          catch {}
+          try { await navigator.clipboard.writeText(code); setCopied(true); playSound('confirm') }
+          catch { playSound('error') }
           setTimeout(() => setCopied(false), 2000)
         }}
       >
@@ -114,6 +115,12 @@ export default function Challenge() {
 }
 
 function Duel() {
+  const audioActive = useRef(false)
+  useEffect(() => {
+    audioActive.current = true
+    return () => { audioActive.current = false }
+  }, [])
+  const announce = name => { if (audioActive.current) playSound(name) }
   const nav = useNavigate()
   const { user, token, isGuest } = useAuth()
   const { state } = useLocation()
@@ -190,8 +197,10 @@ function Duel() {
       const res = await api.challenge.create({ class_level: classLevel, subject }, token)
       setMyChallenge(res)
       setMode('awaiting')
+      announce('confirm')
     } catch (e) {
       setError(e.message || 'Failed to create challenge')
+      announce('error')
       if (e.status === 400) refreshSubjects()
     } finally {
       setLoading(false)
@@ -212,8 +221,10 @@ function Duel() {
       setMyChallenge({ code: res.code || ccode, class_level: res.class_level, subject: res.subject })
       setQuestions(res.questions || [])
       setMode('play')
+      if (res.questions?.length) announce('joined')
     } catch (e) {
       setError(e.message || 'Invalid or expired challenge code')
+      announce('error')
     } finally {
       setLoading(false)
     }
@@ -229,8 +240,10 @@ function Duel() {
       // stored, so `questions.length` was undefined and the play UI never showed).
       setQuestions(res.questions || [])
       setMode('play')
+      if (res.questions?.length) announce('confirm')
     } catch (e) {
       setError(e.message || 'Could not load questions')
+      announce('error')
     } finally {
       setLoading(false)
     }
@@ -423,6 +436,7 @@ function Duel() {
         {myChallenge?.code && <DuelChat code={myChallenge.code} duel={duel} stage="lobby" />}
         {mode !== 'create' && (
           <button className="btn board-toggle" disabled={loading || !/^[A-Z0-9]{6}$/.test(boardCode)}
+            data-sound={showBoard ? 'close' : 'open'}
             aria-expanded={showBoard} onClick={() => setShowBoard(v => !v)}>
             {showBoard ? 'Hide leaderboard' : 'Check leaderboard'}
           </button>

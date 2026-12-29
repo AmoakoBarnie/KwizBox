@@ -30,6 +30,10 @@ The [Rust image](../../backend-rust/Dockerfile) serves the frontend and uses per
 
 The Python reference remains useful for differential tests. For rollback, preserve the compatible frontend, worker, backend and database contracts described in the [runbook](../06-deployment/RUST_CUTOVER_RUNBOOK.md).
 
+## Game audio
+
+The React shell owns one gesture-activated Web Audio graph across routes. Outcomes are announced by their existing owners. A separate optional cache holds only the public MP3. The static Rust fallback serves it as `audio/mpeg`. Neither scoring nor startup awaits audio. See [ADR 022](../07-project-history/decisions/ADR-022-game-audio.md).
+
 ## Offline shell
 
 [ADR-010](../07-project-history/decisions/ADR-010-secure-offline-cold-start.md) describes the offline startup design. The [Vite plugin](../../frontend/build/offlineShellPlugin.js) and [worker](../../frontend/src/service-worker.js) implement these boundaries.

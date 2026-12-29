@@ -18,6 +18,7 @@ export default function ThemeToggle() {
   return (
     <button
       className="theme-toggle"
+      data-sound="toggle"
       onClick={toggle}
       aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       title={mode === 'dark' ? 'Light mode' : 'Dark mode'}

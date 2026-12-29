@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { playSound } from '../sound.js'
 import { mediaUrl } from '../api.js'
 import { connectPair, shuffledIndices, validPairColumns, validSelection } from '../interactiveAnswers.js'
 import './PairAnswer.css'
@@ -97,6 +98,7 @@ export default function PairAnswer({ question, onAnswer, disabled, choice, corre
   function connect(a, b) {
     if (disabled || a.side === b.side) return
     const [prompt, option] = a.side === 'left' ? [a.index, b.index] : [b.index, a.index]
+    playSound('toggle')
     setLinks(previous => connectPair(previous, prompt, option))
     setActive(null)
   }
@@ -105,7 +107,8 @@ export default function PairAnswer({ question, onAnswer, disabled, choice, corre
     const item = { side, index }
     const selected = active?.side === side && active.index === index
     return {
-      type: 'button', disabled, draggable: !disabled, 'data-index': index, 'data-side': side, 'aria-pressed': selected,
+      type: 'button', disabled, draggable: !disabled, 'data-index': index, 'data-side': side,
+      'data-sound': active && active.side !== side ? 'none' : 'select', 'aria-pressed': selected,
       onClick: () => {
         if (active && active.side !== side) connect(active, item)
         else setActive(selected ? null : item)
@@ -192,7 +195,7 @@ export default function PairAnswer({ question, onAnswer, disabled, choice, corre
           <div className="pair-column">{right.map(option)}</div>
         </div>
       )}
-      <button type="button" className="btn primary submit-interactive" disabled={disabled || count !== 4}
+      <button type="button" className="btn primary submit-interactive" data-sound="none" disabled={disabled || count !== 4}
         onClick={() => onAnswer(links)}>Submit answer</button>
     </div>
   )

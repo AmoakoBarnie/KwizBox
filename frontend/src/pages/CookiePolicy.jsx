@@ -114,7 +114,10 @@ export default function CookiePolicy() {
               choice.
             </li>
             <li>
-              <code>stem_mute</code>: whether sound effects are muted.
+              <code>kwizbox_audio_v1</code>: your game music and effects preferences,
+              including volume, mute and quiet mode. <code>stem_mute</code> keeps your
+              mute choice compatible with older KwizBox versions. Listening recordings
+              use their own playback controls.
             </li>
             <li>
               <code>kwizbox:duel-chat-disabled</code> remembers when you disable duel replies
@@ -150,6 +153,10 @@ export default function CookiePolicy() {
             (packs saved by older versions under <code>kwizbox_offline_practice_pack</code> are
             migrated into the library). Question diagrams may be cached in your browser's
             Cache Storage under <code>kwizbox-offline-media</code>.
+          </p>
+          <p>
+            If you play the background music, your browser can keep the public theme song
+            in <code>kwizbox-game-music-v1</code> for offline use. Clearing site data removes it.
           </p>
           <p>
             The public app shell uses a separate, versioned cache beginning with{' '}
