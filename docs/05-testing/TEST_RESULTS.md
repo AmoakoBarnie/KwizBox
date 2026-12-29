@@ -2,6 +2,10 @@
 
 ## 2026-12-29 | Game audio
 
+After integrating `d4e4e9e` from main, `npm run build` passed with a chunk-size advisory and the frontend Node suite passed 182/182. The three Chromium audio groups passed against the new production preview. A 320 px account fixture exercised the shared speaker and Settings controls, the Audio tab, effect preferences, Quiet mode, reload, reset, family controls and clear confirmation. Account export, deletion and password changes were outside this fixture. The earlier [complete CI run](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52569040692) passed on `d991dd5` before that integration.
+
+A separate local simulated duel exercised arrival, messages, mute and reconnection against fixture responses. Duplicate presence updates and previously fetched messages produced no extra notification.
+
 Tested the audio branch based on `5827ed9`. From `frontend`, `npm run build` passed with the existing large-chunk advisory. `node --test tests/*.test.js` passed 178/178, including 17 audio tests. The MP3 integrity check matched the 384,812-byte asset.
 
 Using loopback Vite preview, Chromium 143 with WebGL disabled and local API fixtures, the following scripts ran with the preview origin as their argument.
@@ -17,6 +21,10 @@ An initial CI run identified a wider Play modes label at 320 px and flagged a lo
 The offline music check on the Vite development server initially disconnected while the mascot module was still loading. Awaiting both canvas elements before the network cut fixed the race without excluding page errors. All three audio groups passed on that server in isolated Chromium. They also passed on a WebKit 27.2 production preview using local API fixtures supplied by the preview server for requests that bypass Playwright routing under the service worker.
 
 The [Rust job](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52566749907/job/162647956443) tested the same Rust files on the initial draft. The MP3 MIME and missing-file case passed, along with 9/9 built-worker, Rust and offline scenarios. The local environment had no Cargo. Physical iPhone and Android playback, Bluetooth interruptions, live two-player audio and production deployment remain unverified.
+
+## 2026-12-29 | Phase 2.1 | Two-round coverage
+
+On `7809032` plus this change, `cargo test --locked --lib every_two_round -- --nocapture` passed for 64 class–subject combinations across both pack endpoints with explicit exclusions. `cargo fmt --check` passed. `python3 scripts/build_reviewed_topics.py --check` and `python3 -m unittest discover -s scripts/tests` passed, including all 120 Python tests. Three independent AI reviewers matched all 210 keys from #110. A separate SQLite check reproduced the 64 pairs. See the [audit](PHASE_2_AUDIT.md).
 
 ## 2026-12-29 | Calculation workspace gestures
 

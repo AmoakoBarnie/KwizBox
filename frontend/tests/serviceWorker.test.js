@@ -11,6 +11,7 @@ const files = [
   { url: '/index.html', source: '<html><script src="/assets/app-abc.js"></script></html>' },
   { url: '/assets/app-abc.js', source: 'console.log("public shell")' },
   { url: '/assets/app-abc.css', source: 'body{color:black}' },
+  { url: '/favicon.svg', source: '<svg/>' },
   { url: '/manifest.webmanifest', source: '{"name":"KwizBox"}' },
 ]
 const generated = renderOfflineWorker(template, files)
@@ -140,10 +141,23 @@ test('offline deep links receive exact shell and its CSP, without changing query
   const response = await h.request('/quiz?offline=true&challenge=ABC123&topic=Fractions#answer', { mode: 'navigate' })
   assert.equal(await response.text(), files[0].source)
   assert.equal(response.headers.get('Content-Security-Policy'), "default-src 'self'")
+  for (const path of ['/about', '/settings#data']) {
+    const page = await h.request(path, { mode: 'navigate' })
+    assert.equal(await page.text(), files[0].source)
+  }
   const learning = await h.request('/learning?view=notebook', { mode: 'navigate' })
   assert.equal(await learning.text(), files[0].source)
   assert.equal(h.fetched.length, files.length)
   assert.deepEqual([...h.stores.get(cacheName).keys()].sort(), files.map((file) => href(file.url)).sort())
+})
+
+test('the tab can load the purple cube offline without caching unknown query strings', async () => {
+  const h = harness()
+  await h.lifetime('install')
+  h.network.clear()
+  assert.equal(await (await h.request('/favicon.svg?v=k-cube')).text(), '<svg/>')
+  assert.equal(await h.request('/favicon.svg?v=other'), null)
+  assert.equal(await h.request('/favicon.svg?v=k-cube&other=1'), null)
 })
 
 test('auth/admin/API/media/WS/mutations, credentials and unknown paths always bypass the worker', async () => {
@@ -212,8 +226,13 @@ test('production worker precache pins every emitted bundle and excludes private/
   assert.ok(entries.some((entry) => entry.url === '/index.html'))
   assert.ok(entries.some((entry) => entry.url === '/manifest.webmanifest'))
   assert.ok(entries.some((entry) => /^\/assets\/.+\.js$/.test(entry.url)))
+  const brandAssets = [
+    '/favicon.svg', '/favicon.ico', '/apple-touch-icon.png', '/kwizbox-logo.svg',
+    '/kwizbox-192.png', '/kwizbox-512.png', '/kwizbox-maskable.png',
+  ]
+  for (const path of brandAssets) assert.ok(entries.some(entry => entry.url === path), path)
   for (const entry of entries) {
-    assert.match(entry.url, /^(?:\/index\.html|\/favicon\.svg|\/manifest\.webmanifest|\/assets\/[^/]+\.(?:js|css))$/)
+    if (!brandAssets.includes(entry.url)) assert.match(entry.url, /^(?:\/index\.html|\/manifest\.webmanifest|\/assets\/[^/]+\.(?:js|css))$/)
     const bytes = await readFile(new URL(`../dist${entry.url}`, import.meta.url))
     assert.equal(entry.integrity, `sha256-${createHash('sha256').update(bytes).digest('base64')}`, entry.url)
   }

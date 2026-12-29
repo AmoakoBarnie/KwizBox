@@ -21,17 +21,35 @@ class Coverage(unittest.TestCase):
         cls.new = cls.rows[4176:4781]
         cls.paths = load(MAP)
         cls.dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
+        # Restore the exact pre-Biology map before checking both historical digests.
+        # The 76 additions extended six paths and created two more.
+        biology = load(ROOT / 'docs/05-testing/SHS1_BIOLOGY_76.json')
+        old_sizes = {r['sub_topic']: (r['before'], r['prior_source_count'])
+                     for r in biology['coverage']}
+        cls.coverage_paths = []
+        for p in cls.paths:
+            if (p['class_level'], p['subject']) == ('S1', 'Biology'):
+                size, refs = old_sizes[p['sub_topic']]
+                if not size:
+                    continue
+                p = dict(p, ids=p['ids'][:size], sources=p['sources'][:refs])
+            cls.coverage_paths.append(p)
 
     def test_existing_questions_dates_and_assignments_unchanged(self):
-        base = load(ROOT / 'docs/05-testing/NACCA_ALIGNMENT.json')['before_coverage']
-        self.assertEqual(digest(self.rows[:4176]), base['reviewed_questions.json'])
-        self.assertEqual(digest(self.paths[:697]), base['reviewed_curriculum.json'])
-        self.assertEqual(digest(dict(list(self.dates.items())[:-605])), base['routes/reviewed_daily_start_dates.json'])
+        evidence = load(ROOT / 'docs/05-testing/NACCA_ALIGNMENT.json')
+        for revision, rows, paths, dates in (('before_coverage', 4176, 697, 1957),
+                                             ('before_shs1_biology', 4781, 1064, 2562)):
+            with self.subTest(revision=revision):
+                base = evidence[revision]
+                self.assertEqual(digest(self.rows[:rows]), base['reviewed_questions.json'])
+                self.assertEqual(digest(self.coverage_paths[:paths]), base['reviewed_curriculum.json'])
+                gates = dict(list(self.dates.items())[:dates])
+                self.assertEqual(digest(gates), base['routes/reviewed_daily_start_dates.json'])
         self.assertEqual([q['id'] for q in self.new], list(range(-1140001, -1140606, -1)))
         self.assertEqual({q['authored_batch'] for q in self.new}, {self.proof['batch']})
 
     def test_class_subject_coverage_and_keys(self):
-        before = {(p['class_level'], p['subject']) for p in self.paths[:697]}
+        before = {(p['class_level'], p['subject']) for p in self.coverage_paths[:697]}
         by_class = defaultdict(set)
         for p in self.paths:
             by_class[p['class_level']].add(p['subject'])

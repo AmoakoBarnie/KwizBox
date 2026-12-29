@@ -4,6 +4,10 @@
 
 Start with the sliders beside the speaker. Check Quiet mode, refresh after muting, play and pause a lesson in review, and compare the menu, quiz and duel mixes. See [ADR 022](docs/07-project-history/decisions/ADR-022-game-audio.md) and the latest [test results](docs/05-testing/TEST_RESULTS.md). Before release check iPhone Safari after a call or lock, Android WebView and real two-player chat. No database, question-bank, deployment or release changes.
 
+## 2026-12-29 | Phase 2.1 | Two-round coverage
+
+Reconcile the 108 proposals in #66 against current IDs, answers and explanations. Keep prior results intact. Teacher sign-off and private recovery verification remain open.
+
 ## 2026-12-29 | Calculation workspace gestures
 
 Open Mathematics → Mathematical calculation → Working space. Draw through either edge of the white pad, then swipe above and below the workspace. Only the outside swipes should scroll the page. The local preview uses simulated touch and pen input. Check on a phone before release.

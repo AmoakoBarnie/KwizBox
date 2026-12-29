@@ -1,12 +1,12 @@
 import { useId, useRef, useState } from 'react'
 import { Icon } from './Icon.jsx'
 import SoundSettings from './SoundSettings.jsx'
-import { useSoundPreferences } from '../useSoundPreferences.js'
-import { initSound, toggleMute } from '../sound.js'
+import { useDevicePreferences } from './DevicePreferences.jsx'
+import { initSound } from '../sound.js'
 import '../soundControls.css'
 
 export default function SoundToggle() {
-  const { muted } = useSoundPreferences()
+  const { muted, toggleSound } = useDevicePreferences()
   const dialog = useRef(null)
   const opener = useRef(null)
   const [open, setOpen] = useState(false)
@@ -20,10 +20,10 @@ export default function SoundToggle() {
 
   return (
     <div className="sound-controls" data-sound="none">
-      <button type="button" className="sound-toggle" aria-pressed={muted}
-        aria-label="Mute game sounds"
+      <button type="button" className="sound-toggle"
+        aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
         title={muted ? 'Unmute game sounds' : 'Mute game sounds'}
-        onClick={() => { toggleMute(); initSound() }}>
+        onClick={toggleSound}>
         <Icon name={muted ? 'mute' : 'sound'} />
       </button>
       <button ref={opener} type="button" className="sound-settings-toggle"

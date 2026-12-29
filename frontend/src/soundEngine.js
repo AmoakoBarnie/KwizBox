@@ -105,11 +105,14 @@ export function createSoundEngine(options = {}) {
 
   function updateSoundPreferences(patch) {
     const next = validated(patch, preferences)
+    let saved = false
     try {
       storage?.setItem(key, JSON.stringify(next))
       storage?.setItem(legacyKey, next.muted ? '1' : '0')
+      saved = Boolean(storage)
     } catch { /* In-memory controls remain available. */ }
     apply(next)
+    return saved
   }
 
   function resetSoundPreferences() {

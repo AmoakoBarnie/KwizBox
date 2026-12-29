@@ -23,9 +23,9 @@ export default function SoundSettings() {
     && preferences.masterVolume > 0 && preferences.effectsVolume > 0
 
   function change(patch) {
-    updateSoundPreferences(patch)
+    const saved = updateSoundPreferences(patch)
     initSound()
-    setNotice('')
+    setNotice(saved ? '' : 'These changes last until you reload. Browser storage is unavailable.')
   }
 
   async function preview() {

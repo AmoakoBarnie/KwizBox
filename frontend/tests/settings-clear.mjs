@@ -8,6 +8,9 @@
 import { chromium } from 'playwright';
 
 const BASE = process.argv[2] ?? 'http://localhost:5174';
+if (!['localhost', '127.0.0.1', '[::1]'].includes(new URL(BASE).hostname)) {
+  throw new Error('Settings tests require an isolated local server')
+}
 const KEYS = [
   'kwizbox_badges',
   'kwizbox_last_result',
@@ -23,7 +26,7 @@ const KEYS = [
   'kwizbox_offline_practice_pack',
 ];
 
-const browser = await chromium.launch({ args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const ctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
 const page = await ctx.newPage();
 const results = [];
@@ -72,6 +75,7 @@ try {
   await page.getByRole('button', { name: 'Data', exact: true }).click();
   await page.waitForTimeout(600);
   await page.getByRole('button', { name: 'Clear Cache', exact: true }).click();
+  await page.getByRole('button', { name: 'Clear local data', exact: true }).click();
   await page.waitForTimeout(1500);
 
   const toast = await page.getByText('Local data cleared', { exact: true }).first().textContent().catch(() => '');

@@ -557,3 +557,41 @@ fn coverage_additions_are_invisible_until_their_daily_start() {
     }
     assert_eq!((new_pools, additions), (47, 605));
 }
+
+#[test]
+fn shs1_biology_respects_daily_start_in_named_and_mixed_rounds() {
+    let groups = pools();
+    let added = -1134976..=-1134901;
+    for subject in ["Biology", "Mixed"] {
+        let body = request("S1", subject, 12);
+        let pool = &groups[&("S1".into(), subject.into())];
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|id| !added.contains(id))
+            .collect();
+        for date in [(2026, 12, 29), (2026, 12, 30)] {
+            let before = available(&prior, &body, date);
+            let after = available(pool, &body, date);
+            assert_eq!(before, after);
+            for start in [None, Some(START)] {
+                assert_eq!(
+                    select(&before, &body, date, start),
+                    select(&after, &body, date, start)
+                );
+            }
+        }
+        // The January expansion has its own date and must not displace these IDs.
+        for date in [(2026, 12, 31), (2027, 1, 1)] {
+            let ids = available(pool, &body, date);
+            assert!(added.clone().all(|id| ids.contains(&id)));
+            assert_eq!(ids.len(), available(&prior, &body, date).len() + 76);
+            for start in [None, Some(START)] {
+                let pack = select(&ids, &body, date, start);
+                assert_eq!(pack.len(), 12);
+                assert_eq!(pack.iter().collect::<HashSet<_>>().len(), 12);
+                assert!(pack.iter().all(|id| ids.contains(id)));
+            }
+        }
+    }
+}

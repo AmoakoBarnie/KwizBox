@@ -18,6 +18,8 @@ import Summary from './pages/Summary.jsx'
 import Leaderboard from './pages/Leaderboard.jsx'
 import Learning from './pages/Learning.jsx'
 import Profile from './pages/Profile.jsx'
+import About from './pages/About.jsx'
+import { DevicePreferences } from './components/DevicePreferences.jsx'
 import Settings from './pages/Settings.jsx'
 import Admin from './pages/Admin.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
@@ -51,10 +53,12 @@ function GameShell({ launch, page, children }) {
       <div key={theme + page} className="page-emblem" aria-hidden="true">
         <ThemeSeal theme={theme} />
       </div>
-      <SoundController />
-      <SoundToggle />
-      <ThemeToggle />
-      {children}
+      <DevicePreferences>
+        <SoundController />
+        <SoundToggle />
+        <ThemeToggle />
+        {children}
+      </DevicePreferences>
     </div>
   )
 }
@@ -78,6 +82,7 @@ export default function App() {
             <Route path="/leaderboard" element={<Page><Leaderboard /></Page>} />
             <Route path="/learning" element={<Page><Learning /></Page>} />
             <Route path="/profile" element={<Page><Profile /></Page>} />
+            <Route path="/about" element={<Page><About /></Page>} />
             <Route path="/settings" element={<Page><Settings /></Page>} />
             <Route path="/admin" element={<Page><Admin /></Page>} />
             <Route path="/privacy-policy" element={<Page><PrivacyPolicy /></Page>} />

@@ -3,6 +3,7 @@ import ListeningPlayer from '../components/ListeningPlayer.jsx'
 import { isDictation, isListening, listeningParams, supportsListening } from '../listening.js'
 import { calculationParams, isCalculation, supportsCalculations } from '../calculations.js'
 import { Solution } from '../components/CalculationAnswer.jsx'
+import { BrandLogo } from '../components/Wordmark.jsx'
 import { Icon } from '../components/Icon.jsx'
 import ReadingPanel from '../components/ReadingPanel.jsx'
 import { readingParams, supportsReading } from '../reading.js'
@@ -173,9 +174,8 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
         <div className="share-card">
           {/* Header */}
           <div className="share-card-header">
-            <div className="share-card-globe"><Icon name="globe" /></div>
             <div className="share-card-title">
-              <div className="share-card-brand">KwizBox</div>
+              <BrandLogo />
               <div className="share-card-sub">Quiz Result</div>
             </div>
             <button className="share-card-close" data-sound="close" aria-label="Close share card" onClick={onClose}><Icon name="close" /></button>
@@ -283,8 +283,7 @@ function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
 
           {/* Footer */}
           <div className="share-card-footer">
-            <span><Icon name="ghana" /> KwizBox</span>
-            <span>Made for Ghanaian schools</span>
+            <span><Icon name="ghana" /> Made for Ghanaian schools</span>
           </div>
         </div>
       </motion.div>

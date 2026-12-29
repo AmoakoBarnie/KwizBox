@@ -1,3 +1,4 @@
+import { BrandIcon } from '../components/Wordmark.jsx'
 import CampusHeader from '../components/CampusHeader.jsx'
 import { editorPaths, subjectLabel } from '../subjects.js'
 import { Icon } from '../components/Icon.jsx'
@@ -63,7 +64,7 @@ export default function Admin() {
     <div className="screen admin">
       <button className="back" onClick={() => nav('/')}>‹ Home</button>
       <div className="admin-nav">
-        <div className="admin-brand"><Icon name="shield" /> KwizBox Admin <span className="role-badge">{me.role}</span></div>
+        <div className="admin-brand"><BrandIcon size={28} /> KwizBox Admin <span className="role-badge">{me.role}</span></div>
         <nav className="admin-tabs" aria-label="Admin sections">
           {perms.has('users') && <button aria-pressed={tab==='dashboard'} className={tab==='dashboard'?'tab active':'tab'} onClick={()=>setTab('dashboard')}>Dashboard</button>}
           {perms.has('users') && <button aria-pressed={tab==='users'} className={tab==='users'?'tab active':'tab'} onClick={()=>setTab('users')}>Users</button>}
@@ -106,7 +107,7 @@ function AdminLogin({ onHome, onLogin, err, busy }) {
   return (
     <form className="screen admin-login" onSubmit={handleSubmit}>
       <button type="button" className="back" onClick={onHome}>‹ Home</button>
-      <CampusHeader title="Admin Login" icon="shield" />
+      <CampusHeader title="Admin Login" icon="kwizbox" />
       {(localErr || err) && <p className="err">{(localErr || err)}</p>}
       <input aria-label="Username" placeholder="Username" value={u} onChange={e=>{setU(e.target.value); setLocalErr('')}} autoFocus />
       <input type="password" aria-label="Password" placeholder="Password" value={p} onChange={e=>setP(e.target.value)} />

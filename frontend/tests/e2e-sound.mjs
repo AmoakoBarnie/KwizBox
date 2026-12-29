@@ -82,7 +82,7 @@ try {
   page.setDefaultTimeout(12000)
   page.on('pageerror', error => errors.push(error.message))
   const sound = page.getByRole('button', { name: 'Audio controls', exact: true })
-  const mute = page.getByRole('button', { name: 'Mute game sounds' })
+  const mute = page.getByRole('button', { name: /^(Mute|Unmute) sounds$/ })
   const panel = page.getByRole('dialog', { name: 'Sound settings' })
   const audible = () => page.waitForFunction(() => window.audioProbe.peak?.() > .0001)
   const silent = () => page.waitForFunction(() => window.audioProbe.peak?.() === 0)
@@ -123,7 +123,7 @@ try {
   await silent()
   assert.equal(await page.evaluate(() => window.audioProbe.contexts), 1)
   await page.reload()
-  await expect(mute).toHaveAttribute('aria-pressed', 'true')
+  await expect(mute).toHaveAccessibleName('Unmute sounds')
   assert.equal(await page.evaluate(() => window.audioProbe.contexts), 0)
   // The dev server serves the 3D scene as a lazy module. Let the page
   // finish loading before simulating a network loss during music playback.

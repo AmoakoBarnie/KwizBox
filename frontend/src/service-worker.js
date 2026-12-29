@@ -9,7 +9,7 @@ const CACHE_NAME = CACHE_PREFIX + VERSION
 const ASSETS = new Set(PRECACHE.map((entry) => entry.url))
 const PAGES = new Set([
   '/', '/index.html', '/login', '/signup', '/choose-quiz', '/play', '/quiz',
-  '/summary', '/challenge', '/leaderboard', '/learning', '/profile', '/settings',
+  '/summary', '/challenge', '/leaderboard', '/learning', '/profile', '/settings', '/about',
   '/privacy-policy', '/terms-and-conditions', '/cookie-policy', '/thembekile',
 ])
 
@@ -83,6 +83,8 @@ self.addEventListener('fetch', (event) => {
   // are never cached as separate entries and cannot change the public shell.
   let key
   if (request.mode === 'navigate' && PAGES.has(url.pathname)) key = '/index.html'
+  // The tab uses a new URL to retire the old flag in desktop favicon caches.
+  else if (ASSETS.has(url.pathname) && url.pathname === '/favicon.svg' && url.search === '?v=k-cube') key = '/favicon.svg'
   else if (ASSETS.has(url.pathname) && !url.search) key = url.pathname
   else return
 

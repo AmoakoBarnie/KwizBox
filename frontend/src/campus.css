@@ -151,6 +151,11 @@ html[data-mode=light] .campus-pages {
   filter: drop-shadow(0 5px 0 #09244266);
   transform: rotate(7deg);
 }
+.campus-header .brand-icon {
+  width: clamp(60px, 19vw, 90px);
+  height: auto;
+  filter: drop-shadow(0 3px 5px #11063055);
+}
 .campus-header .mode-icon path { transition: none; }
 .campus-pages .campus-heading select { width: auto; margin-top: 12px; padding: 7px 12px; background: var(--launch-panel); }
 .campus-pages .learning {
