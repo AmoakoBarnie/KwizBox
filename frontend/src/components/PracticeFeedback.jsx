@@ -12,6 +12,7 @@ import { ThemeMark } from './ThemeArt.jsx'
 import PracticeDiagram from './PracticeDiagram.jsx'
 import { practiceVisual } from '../practiceVisual.js'
 import './PracticeFeedback.css'
+import { playSound } from '../sound.js'
 
 function CompareAnswers({ question, reveal, choice, theme }) {
   const answer = answerText(question, reveal)
@@ -47,6 +48,12 @@ function CompareAnswers({ question, reveal, choice, theme }) {
 // optional recall uses only feedback already shown to the learner.
 export default function PracticeFeedback({ question, reveal, recall, diagram, onRecall, assisted, selected, theme }) {
   const [choice, setChoice] = useState(null)
+  function choose(answer) {
+    if (choice !== null) return
+    setChoice(answer)
+    onRecall()
+    playSound(practiceCorrect(recall.question, answer, recall) ? 'correct' : 'wrong')
+  }
   return (
     <div className="practice-feedback">
       <div role="status">
@@ -69,15 +76,15 @@ export default function PracticeFeedback({ question, reveal, recall, diagram, on
           <h3>{recall.question.question}</h3>
           {isInteractive(recall.question) ? (
             <InteractiveAnswer question={recall.question} choice={choice} disabled={choice !== null}
-              correct={recall.correct_indices} onAnswer={indices => { setChoice(indices); onRecall() }} />
+              correct={recall.correct_indices} onAnswer={choose} />
           ) : isCalculation(recall.question) ? (
             <PracticeCalculation question={recall.question} disabled={choice !== null}
-              onChoice={index => { setChoice(index); onRecall() }} />
+              onChoice={choose} />
           ) : recall.question.question_type === 'fill_blank' || isDictation(recall.question) ? (
-            <PracticeBlank question={recall.question} disabled={choice !== null} onChoice={index => { setChoice(index); onRecall() }} />
+            <PracticeBlank question={recall.question} disabled={choice !== null} onChoice={choose} />
           ) : recall.question.options.map((text, index) => (
-            <button key={index} type="button" disabled={choice !== null}
-              onClick={() => { setChoice(index); onRecall() }}>
+            <button key={index} type="button" data-sound="none" disabled={choice !== null}
+              onClick={() => choose(index)}>
               {text}
               {choice !== null && (index === recall.correct_index ? ' ✓' : index === choice ? ' ✗' : '')}
             </button>

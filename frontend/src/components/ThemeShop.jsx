@@ -8,6 +8,7 @@ import Confetti from './Confetti.jsx'
 import { useStillMascots } from './Mascot.jsx'
 import { ThemeMark, ThemeProgress, ThemeSeal, ThemeTrophy } from './ThemeArt.jsx'
 import { Icon } from './Icon.jsx'
+import { playSound } from '../sound.js'
 import './ThemeShop.css'
 
 const scenes = {
@@ -29,7 +30,10 @@ function SampleQuiz({ theme }) {
       <strong>5 + 3 = ?</strong>
       <div className="options">
         {[6, 8].map((number, i) => (
-          <button type="button" key={number} onClick={() => setChoice(number)}
+          <button type="button" key={number} data-sound="none" onClick={() => {
+            setChoice(number)
+            playSound(number === 8 ? 'correct' : 'wrong')
+          }}
             className={`option${choice === number ? number === 8 ? ' correct' : ' wrong' : ''}`}>
             <span className="opt-key">{i === 0 ? 'A' : 'B'}</span>{number}
           </button>
@@ -95,10 +99,12 @@ export default function ThemeShop({ shop, wallet }) {
         if (theme.owned) {
           await api.equipTheme({ theme_id: theme.id })
           result = `${name} equipped!`
+          playSound('equip')
         } else {
           const key = window.crypto?.randomUUID?.() || `buy-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
           const res = await api.purchaseTheme({ theme_id: theme.id, idempotency_key: key })
           result = res?.status === 'already_owned' ? `${name} is already yours.` : `${name} unlocked! Equip it to play.`
+          playSound(res?.status === 'already_owned' ? 'confirm' : 'purchase')
         }
       }
       // Only a fresh account response may replace the balance, ownership or
@@ -109,8 +115,10 @@ export default function ThemeShop({ shop, wallet }) {
         setMessage(result)
       } catch {
         setNeedsRefresh(true)
+        playSound('error')
       }
     } catch (err) {
+      playSound('error')
       setMessage(err.status === 409 && !theme.owned
         ? 'Not enough KwizCoins. Finish missions to earn more.'
         : `Could not ${theme.owned ? 'equip' : 'buy'} ${name}. Please try again.`)
@@ -133,6 +141,7 @@ export default function ThemeShop({ shop, wallet }) {
           const status = active ? 'Equipped' : item.owned ? 'Owned' : coinsLabel(item.price)
           return (
             <button type="button" className="theme-card" key={item.id} data-palette={item.id}
+              data-sound="open"
               aria-current={active ? 'true' : undefined} aria-haspopup="dialog"
               aria-label={`Preview ${label}, ${status}`} disabled={busy}
               onClick={() => { setView('Scene'); preview(item.id) }}>
@@ -158,12 +167,13 @@ export default function ThemeShop({ shop, wallet }) {
           }}>
           <div className="shop-header">
             <strong>Theme preview</strong>
-            <button className="preview-control" aria-label="Close preview"
+            <button className="preview-control" aria-label="Close preview" data-sound="close"
               onClick={() => dialog.current.close()}><Icon name="close" /></button>
           </div>
           <div className="sample-tabs" role="group" aria-label="Preview type">
             {['Scene', 'Trail', 'Quiz', 'Victory'].map(tab => (
-              <button type="button" key={tab} aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>
+              <button type="button" key={tab} data-sound={tab === 'Victory' ? 'complete' : 'select'}
+                aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>
             ))}
           </div>
           <div className="sample-stage" key={theme.id}>

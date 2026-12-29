@@ -6,6 +6,7 @@ import { ThemeSeal } from './components/ThemeArt.jsx'
 import { useStillMascots } from './components/Mascot.jsx'
 import AnimatedBg from './components/AnimatedBg.jsx'
 import KenteFrame from './components/KenteFrame.jsx'
+import SoundController from './components/SoundController.jsx'
 import SoundToggle from './components/SoundToggle.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import Landing from './pages/Landing.jsx'
@@ -50,6 +51,7 @@ function GameShell({ launch, page, children }) {
       <div key={theme + page} className="page-emblem" aria-hidden="true">
         <ThemeSeal theme={theme} />
       </div>
+      <SoundController />
       <SoundToggle />
       <ThemeToggle />
       {children}

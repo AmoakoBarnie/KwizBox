@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Music and game feedback
+
+Added an original highlife-inspired theme with quieter quiz music and a faster duel mix. New sounds cover controls, mascot greetings, practice, study hints, live duels, results, rewards and downloads. The sliders beside the speaker open volume controls and Quiet mode. English recordings keep priority, and existing mute choices carry over.
+
 ## 2026-12-29 | Calculation workspace gestures
 
 Writing or erasing on the Mathematics pad keeps the page in place even if the stroke crosses the edge. Learners can scroll by swiping above or below the workspace. Lifting a second finger no longer interrupts the stroke.

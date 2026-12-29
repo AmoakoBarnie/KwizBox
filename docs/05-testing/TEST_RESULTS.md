@@ -1,5 +1,21 @@
 # TEST_RESULTS.md
 
+## 2026-12-29 | Game audio
+
+Tested the audio branch based on `5827ed9`. From `frontend`, `npm run build` passed with the existing large-chunk advisory. `node --test tests/*.test.js` passed 178/178, including 17 audio tests. The MP3 integrity check matched the 384,812-byte asset.
+
+Using loopback Vite preview, Chromium 143 with WebGL disabled and local API fixtures, the following scripts ran with the preview origin as their argument.
+
+- `node tests/e2e-sound.mjs` passed three groups. A real analyser detected sound, zero signal after mute, and cached playback offline. Tests also exercised no playback before interaction, effect preview, keyboard dismissal, 320–414 px layouts, retained mute, single checked-answer cues, question changes and a real bundled listening clip.
+- `node tests/e2e-gameplay-audit.mjs` passed 17 cases covering attempts, answer timing, practice, challenges, submission, score integrity and progress.
+- `node tests/e2e-gameplay-ui.mjs` passed 27 cases covering mobile controls, accounts, learning, themes, sharing, badges and the fallback mascot renderer.
+
+The preinstalled browser launcher had no binary. A separate local Chromium install supplied the executable. The slower development-server run missed a transient score and another run reached the runner timeout. The production preview runs above used the same case scripts without that runner deadline. The new sound tests are included in `node tests/run-gameplay-browser.mjs` for CI.
+
+An initial CI run identified a wider Play modes label at 320 px and flagged a long dummy question identifier in two test assertions. Bound that button's width and replaced the duplicate literal with a short fixture. No scan exemptions were added. Rebuilt and repeated 178/178 frontend tests. The separate `node tests/auth-offline.mjs` passed all seven authentication race scenarios.
+
+This environment had no Cargo. The new MP3 MIME and missing-file test in `backend-rust/tests/static_gameplay_audit.rs` needs Rust CI. Physical iPhone and Android playback, Bluetooth interruptions, live two-player audio and production deployment were outside the local checks.
+
 ## 2026-12-29 | Calculation workspace gestures
 
 From `frontend/`, `npm run build` succeeded with a chunk size warning. `node --test tests/*.test.js` passed 161/161. Against a local Vite preview, `node tests/e2e-gameplay-ui.mjs http://127.0.0.1:5182` passed 27/27 using mock responses. The regression covers both stroke boundaries, lifting a second finger, cancellation and separate swipes starting above and below the workspace.

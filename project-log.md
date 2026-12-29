@@ -533,3 +533,7 @@ Implemented the six-theme learning trail, practice explanations, round review, m
 ## 2026-12-29 | Calculation workspace gestures
 
 Prepared a local fix for the request to keep page scrolling outside the Mathematics drawing pad. Tested the shared component across all six themes and recorded a phone-sized preview for review.
+
+## 2026-12-29 | KwizBox game audio
+
+Stephen requested sound throughout the game. Added a local title theme, adaptive mode mixes, event cues, accessible controls and regression tests on a feature branch. The shared engine preserves earlier mute preferences and gives listening lessons priority. The only Rust change outside tests is an MP3 media type. See ADR 022 and TEST_RESULTS.md for checks and release limits.

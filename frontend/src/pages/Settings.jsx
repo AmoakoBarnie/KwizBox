@@ -11,6 +11,8 @@ import { useAuth } from '../auth.jsx'
 import { api } from '../api.js'
 import { clearOfflinePack } from '../offlinePractice.js'
 import Mascot from '../components/Mascot.jsx'
+import SoundSettings from '../components/SoundSettings.jsx'
+import { playSound, resetSoundPreferences } from '../sound.js'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -66,10 +68,20 @@ export default function Settings() {
 
   const [exportData, setExportData] = useState(null)
 
+  function notify(value) {
+    setToast(value)
+    playSound(value.type === 'error' ? 'error' : 'confirm')
+  }
+
   if (!user) {
     return (
-      <div className="screen center">
-        <p>You are not signed in.</p>
+      <div className="screen settings">
+        <button className="back" onClick={() => nav('/')}>‹ Back</button>
+        <section className="subjects settings-audio">
+          <h1 className="section-title">Sound settings</h1>
+          <SoundSettings />
+        </section>
+        <p className="hint">Sign in or play as a guest to manage your account settings.</p>
         <button className="btn primary" onClick={() => nav('/')}>Get started</button>
       </div>
     )
@@ -80,26 +92,27 @@ export default function Settings() {
 
   async function handleChangePassword(e) {
     e.preventDefault()
-    if (!pwCurrent) { setToast({ msg: 'Enter current password', type: 'error' }); return }
-    if (pwNew.length < 6) { setToast({ msg: 'Password must be at least 6 characters', type: 'error' }); return }
-    if (pwNew !== pwConfirm) { setToast({ msg: 'New passwords do not match', type: 'error' }); return }
+    if (!pwCurrent) { notify({ msg: 'Enter current password', type: 'error' }); return }
+    if (pwNew.length < 6) { notify({ msg: 'Password must be at least 6 characters', type: 'error' }); return }
+    if (pwNew !== pwConfirm) { notify({ msg: 'New passwords do not match', type: 'error' }); return }
     try {
       await api.changePassword({ current_password: pwCurrent, new_password: pwNew }, token)
       setPwCurrent(''); setPwNew(''); setPwConfirm('')
-      setToast({ msg: 'Password updated successfully', type: 'success' })
+      notify({ msg: 'Password updated successfully', type: 'success' })
     } catch (err) {
-      setToast({ msg: err.message || 'Failed to change password', type: 'error' })
+      notify({ msg: err.message || 'Failed to change password', type: 'error' })
     }
   }
 
   async function handleDeleteAccount() {
     if (!delConfirm) return
-    if (!user.is_guest && !delPassword) { setToast({ msg: 'Enter your password', type: 'error' }); return }
+    if (!user.is_guest && !delPassword) { notify({ msg: 'Enter your password', type: 'error' }); return }
     try {
       await deleteAccount({ password: delPassword })
+      playSound('delete')
       nav('/')
     } catch (err) {
-      setToast({ msg: err.message || 'Failed to delete account', type: 'error' })
+      notify({ msg: err.message || 'Failed to delete account', type: 'error' })
     }
   }
 
@@ -107,9 +120,9 @@ export default function Settings() {
     try {
       const me = await api.me(token)
       setExportData(me)
-      setToast({ msg: 'Data ready — scroll down to view or download', type: 'success' })
+      notify({ msg: 'Data ready — scroll down to view or download', type: 'success' })
     } catch (err) {
-      setToast({ msg: 'Failed to export data', type: 'error' })
+      notify({ msg: 'Failed to export data', type: 'error' })
     }
   }
 
@@ -122,10 +135,12 @@ export default function Settings() {
     a.download = `stem-trivia-${user.nickname}-data.json`
     a.click()
     URL.revokeObjectURL(url)
+    playSound('download')
   }
 
   const tabs = [
     { id: 'account', label: 'Account' },
+    { id: 'audio', label: 'Audio' },
     { id: 'security', label: 'Security' },
     { id: 'data', label: 'Data' },
     { id: 'about', label: 'Policies' },
@@ -165,6 +180,13 @@ export default function Settings() {
 
       {/* Tab content */}
       <AnimatePresence mode="wait">
+        {tab === 'audio' && (
+          <motion.section key="audio" className="subjects settings-audio"
+            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+            <h2 className="section-title">Sound settings</h2>
+            <SoundSettings />
+          </motion.section>
+        )}
         {tab === 'account' && (
           <motion.div key="account" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
             <div className="subjects">
@@ -299,15 +321,15 @@ export default function Settings() {
                   localStorage.removeItem('kwizbox_last_cfg')
                   localStorage.removeItem('stem_mode')
                   localStorage.removeItem('app_mode')
-                  localStorage.removeItem('stem_mute')
+                  resetSoundPreferences()
                   // Clearing the cache does not unequip the account's active theme.
                   localStorage.removeItem('kwiz_shop_theme')
                   localStorage.removeItem('stem_theme')
                   localStorage.removeItem('stem_sound')
                   await clearOfflinePack()
-                  setToast({ msg: 'Local data cleared', type: 'success' })
+                  notify({ msg: 'Local data cleared', type: 'success' })
                 } catch {
-                  setToast({ msg: 'Some local data could not be cleared. Please try again.', type: 'error' })
+                  notify({ msg: 'Some local data could not be cleared. Please try again.', type: 'error' })
                 }
               }}>Clear Cache</button>
             </motion.div>

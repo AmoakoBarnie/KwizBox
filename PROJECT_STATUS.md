@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Game audio for review
+
+Game music, interaction sounds and audio controls are on the feature branch. Local tests cover the production web build, playback, cached music, narration priority and mute. Remaining release checks include Rust CI, physical mobile devices and live two-player audio. No production change in this session.
+
 ## 2026-12-29 | Calculation workspace gestures
 
 The Mathematics drawing pad now keeps the page steady while a learner writes or erases. Local browser checks cover all six themes. Physical phone verification and release are still pending.

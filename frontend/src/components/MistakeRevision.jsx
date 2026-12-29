@@ -11,6 +11,7 @@ import InteractiveAnswer from './InteractiveAnswer.jsx'
 import { answerText, isInteractive, isPair, practiceCorrect } from '../interactiveAnswers.js'
 import { PracticeBlank } from './BlankAnswer.jsx'
 import './MistakeRevision.css'
+import { playSound } from '../sound.js'
 
 // Deterministic per-question option order: revision tests retrieval rather
 // than remembering where the correct option appeared in the scored round.
@@ -57,7 +58,10 @@ export default function MistakeRevision({ items, assisted }) {
   const accuracy = completed ? Math.round(100 * correct / completed) : null
 
   function choose(item, index) {
+    if (choices[item.question_id] != null) return
     setChoices((prev) => prev[item.question_id] != null ? prev : { ...prev, [item.question_id]: index })
+    const right = practiceCorrect(item, index, item)
+    playSound(right ? 'correct' : 'wrong')
   }
 
   return (
@@ -65,6 +69,7 @@ export default function MistakeRevision({ items, assisted }) {
       <button
         type="button"
         className="btn primary mistake-revision-toggle"
+        data-sound={open ? 'close' : 'open'}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
@@ -119,6 +124,7 @@ export default function MistakeRevision({ items, assisted }) {
                       <button
                         key={option.index}
                         type="button"
+                        data-sound="none"
                         className={className}
                         disabled={answered}
                         onClick={() => choose(item, option.index)}

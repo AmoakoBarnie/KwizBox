@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { playSound } from '../sound.js'
 import PairAnswer from './PairAnswer.jsx'
 import { isPair, moveOption, shuffledIndices } from '../interactiveAnswers.js'
 import './InteractiveAnswer.css'
@@ -43,6 +44,7 @@ function Ordering({ options, selected, change, disabled, correct, reset }) {
     const result = moveOption(selected, from, to)
     if (disabled || result === selected) return
     focusAfterMove.current = button
+    playSound('select')
     change(result)
     setMessage(options[selected[from]] + ' moved to position ' + (to + 1))
   }
@@ -88,7 +90,7 @@ function Ordering({ options, selected, change, disabled, correct, reset }) {
                 const edge = pos + delta < 0 || pos + delta >= selected.length
                 return <button key={delta} type="button" className={up ? 'move-up' : 'move-down'}
                   aria-label={`Move ${options[index]} ${up ? 'up' : 'down'} from position ${pos + 1}`}
-                  disabled={disabled} aria-disabled={edge}
+                  disabled={disabled} aria-disabled={edge} data-sound="none"
                   onClick={event => move(pos, pos + delta, event.currentTarget)}>
                   {up ? '↑' : '↓'}
                 </button>
@@ -119,7 +121,7 @@ function SelectionAnswer({ question, onAnswer, disabled, choice, correct }) {
     <div className="interactive-answer" role="group" aria-label={question.question}>
       {ordering ? <Ordering {...shared} reset={() => change(initial)} />
         : <MultipleChoice {...shared} required={required} />}
-      {!choice && <button type="button" className="btn primary submit-interactive"
+      {!choice && <button type="button" className="btn primary submit-interactive" data-sound="none"
         disabled={disabled || (!ordering && selected.length !== required)}
         onClick={() => onAnswer(selected)}>Submit answer</button>}
     </div>
