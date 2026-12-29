@@ -1,21 +1,23 @@
 import { useNavigate } from 'react-router-dom'
 import { Icon, LeagueIcon, LevelIcon } from '../components/Icon.jsx'
+import { StatArt } from '../components/ProgressArt.jsx'
+import { ThemeMark } from '../components/ThemeArt.jsx'
 import { classLabel } from '../classLevels.js'
-import { personalRecordsOf, rankEntryForSubject } from '../rewards.js'
+import { accountTheme, personalRecordsOf, rankEntryForSubject } from '../rewards.js'
 
 const percent = value => Math.round((value ?? 0) * 100)
 
 function Stat({ value, label, icon }) {
   return (
     <div className="stat-card">
-      {icon && <span className="stat-card-icon"><Icon name={icon} /></span>}
+      {icon && <span className="stat-card-icon"><StatArt name={icon} /></span>}
       <b className="stat-card-value" data-long={String(value).length > 5 || undefined}>{value ?? 0}</b>
       <span className="stat-card-label">{label}</span>
     </div>
   )
 }
 
-function Level({ xp, league }) {
+function Level({ xp, league, theme }) {
   const progress = percent(xp?.progress)
   return (
     <>
@@ -26,9 +28,12 @@ function Level({ xp, league }) {
         {league && <span className="league-chip"><LeagueIcon league={league.name} /> {league.name} league</span>}
       </div>
       {xp && <div className="xp-bar-wrap">
-        <div className="xp-bar" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}
-          aria-label={`Level ${xp.level} progress`}>
-          <div className="xp-bar-fill" style={{ width: progress + '%' }} />
+        <div className="xp-track" style={{ '--level-progress': progress + '%' }}>
+          <div className="xp-bar" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}
+            aria-label={`Level ${xp.level} progress`}>
+            <div className="xp-bar-fill" />
+          </div>
+          <span className="xp-marker"><ThemeMark theme={theme} /></span>
         </div>
         <div className="xp-bar-label">
           {xp.next_threshold != null
@@ -148,7 +153,7 @@ export default function ProgressOverview({ user }) {
       <div className="progress-columns">
         <div className="progress-stack">
           <section className="subjects progress-level">
-            <Level xp={p?.xp} league={p?.league} />
+            <Level xp={p?.xp} league={p?.league} theme={accountTheme(user)} />
             <div className="progress-breakdown">
               <Stat label="Questions done" value={overall?.questions_answered ?? user.total_questions} />
               <Stat label="Correct answers" value={overall?.correct ?? user.total_correct} />

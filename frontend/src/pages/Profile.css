@@ -20,6 +20,18 @@
 .profile .profile-chip { max-width: 100%; }
 .profile .profile-chip-gold { color: #ffdf82; }
 .profile .profile-avatar-ring { flex-shrink: 0; }
+.profile .avatar-preview-inner { position: relative; width: 130px; }
+.profile .mascot-stage {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: 130px;
+  color: var(--reward);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--reward) 46%, transparent), transparent);
+}
+.profile .profile-header .campus-view::after {
+  background: linear-gradient(92deg, #0313340a, #0a1b3b8f 35%, #05173980 65%, transparent);
+}
 .profile .progress-nav {
   position: sticky;
   top: max(6px, env(safe-area-inset-top));
@@ -64,14 +76,32 @@
   gap: 10px;
 }
 .profile .progress-highlights .stat-card {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-content: center;
   justify-items: center;
   gap: 2px;
-  padding: 11px 3px;
+  padding: 11px 3px 8px;
   line-height: 1.2;
 }
-.profile .progress-highlights .stat-card-icon { line-height: 1; }
+.profile .progress-highlights .stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(#ffffff50, transparent 65%), var(--print) center / 100% 100%;
+  mask-image: linear-gradient(#000 12%, #0009 40%, #0002 64%, #0005);
+}
+.profile .progress-highlights .stat-card-icon { height: 32px; line-height: 1; }
+.profile .stat-art {
+  display: block;
+  width: 42px;
+  height: 42px;
+  margin-top: -10px;
+  filter: drop-shadow(0 2px 0 #14234830);
+}
 .profile .progress-highlights .stat-card-value { font-size: clamp(22px, 6vw, 29px); }
 .profile .progress-highlights .stat-card-value[data-long] { font-size: clamp(16px, 4.4vw, 23px); }
 .profile .progress-highlights .stat-card-label { font-size: clamp(12px, 3.3vw, 14px); }
@@ -83,8 +113,19 @@
   font-size: 12px;
   padding: 5px 9px;
 }
-.profile .xp-bar-wrap { margin: 0; }
+.profile .xp-bar-wrap { margin: 4px 0 0; }
+.profile .xp-track { position: relative; }
 .profile .xp-bar { background: var(--launch-button); border: var(--outline); }
+.profile .xp-bar-fill { width: var(--level-progress); box-shadow: none; }
+.profile .xp-marker {
+  position: absolute;
+  top: 50%;
+  left: clamp(11px, var(--level-progress), 100% - 11px);
+  display: grid;
+  transform: translate(-50%, -50%);
+  font-size: 29px;
+  filter: drop-shadow(0 2px 1px #04162b59);
+}
 .profile .xp-bar-label, .profile .progress-records dl div {
   display: flex;
   justify-content: space-between;
@@ -92,7 +133,7 @@
   flex-wrap: wrap;
   gap: 4px 10px;
 }
-.profile .xp-bar-label { font-size: 13px; }
+.profile .xp-bar-label { font-size: 13px; margin-top: 10px; }
 .profile .xp-bar-label strong, .profile .progress-subject-line strong { color: var(--launch-key); }
 .profile .league-sub { line-height: 1.4; }
 .progress-breakdown {
@@ -217,6 +258,83 @@
 .profile .mission-bar-fill { background: var(--ribbon); }
 .profile .mission-count { font-size: 13px; }
 .profile .progress-badges .badge-grid { grid-template-columns: repeat(auto-fit, minmax(min(120px,100%),1fr)); }
+.profile .progress-badges .badge-item {
+  cursor: pointer;
+  position: relative;
+  font-family: inherit;
+  border-radius: var(--control-shape);
+  padding: 12px 7px;
+  min-width: 0;
+}
+.profile .progress-badges .badge-item.earned {
+  background-image: radial-gradient(ellipse at 50% 27%, #ffca4c2b, transparent 64%);
+  box-shadow: inset 0 2px 0 #ffdc6533, 0 3px 0 var(--launch-shadow);
+}
+.badge-medal {
+  --medal-face: #202044;
+  --medal-ribbon: var(--action);
+  display: grid;
+  position: relative;
+  width: 58px;
+  color: white;
+  filter: drop-shadow(0 3px 2px #06132f33);
+}
+.badge-medal > svg:first-child { width: 100%; }
+.badge-medal > .kw-icon {
+  position: absolute;
+  width: 37%;
+  height: auto;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.badge-medal > .stat-art {
+  position: absolute;
+  left: 29%;
+  top: 22%;
+  width: 42%;
+  height: auto;
+  margin: 0;
+}
+.badge-medal[data-earned=false] { filter: grayscale(1); opacity: .68; }
+.profile .badge-item:enabled:active { transform: scale(.97); }
+.badge-detail {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(360px, 92vw);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: var(--outline);
+  background: var(--launch-panel);
+  color: var(--ink);
+  border-radius: var(--panel-shape);
+  box-shadow: 0 24px 72px #030e2677;
+  text-align: center;
+}
+body:has(.badge-detail[open]) { overflow: hidden; }
+.badge-detail::backdrop { background: #040c23c2; }
+.medal-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: clamp(144px, 32vh, 212px);
+  overflow: hidden;
+}
+.profile .medal-stage .campus-view::after {
+  background: radial-gradient(ellipse, #fffabd45, transparent 65%), linear-gradient(transparent 80%, #0912314d);
+}
+.medal-stage .badge-medal { width: clamp(110px, 25vh, 162px); filter: drop-shadow(0 8px 5px #09143266); }
+.medal-stage .badge-medal[data-earned=false] { opacity: 1; filter: grayscale(1) drop-shadow(0 8px 5px #09143266); }
+.medal-stage .result-confetti { position: absolute; --travel: 270px; z-index: -1; }
+.badge-detail-copy { padding: 18px 20px 24px; }
+#badge-state { color: var(--launch-key); font-size: 14px; font-weight: 750; }
+.badge-detail h2 { margin: 8px 0; font: 800 27px/1.1 var(--font-display); }
+.badge-detail p { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.4; }
 .profile .progress-avatar summary { cursor: pointer; padding: 14px 0; color: var(--launch-key); font-weight: 700; }
 .profile .progress-avatar .avatar-preview-card { background: var(--print) center / cover, var(--launch-bg); }
 .profile .progress-avatar .avatar-group-label { margin-top: 0; }
@@ -238,7 +356,8 @@
 @media (min-width: 620px) {
   .progress-nav a { flex-direction: row; gap: 9px; min-height: 48px; }
   .profile .progress-highlights .stat-card { grid-template-columns: auto auto; justify-content: center; gap: 0 14px; padding-block: 16px; }
-  .profile .progress-highlights .stat-card-icon { grid-row: span 2; align-self: center; font-size: 32px; }
+  .profile .progress-highlights .stat-card-icon { grid-row: span 2; align-self: center; height: auto; }
+  .profile .stat-card-icon .stat-art { margin-top: 0; width: 52px; height: 52px; }
   .profile .progress-highlights :is(.stat-card-value,.stat-card-label) { justify-self: start; }
 }
 @media (min-width: 760px) {
@@ -251,4 +370,35 @@
 @media (prefers-reduced-motion: no-preference) {
   .progress-view { animation: campus-arrive .22s ease-out both; }
   .progress-nav a { transition: background-color .16s ease, color .16s ease; }
+  .progress-nav a[aria-current] .kw-icon { animation: prize-arrive .32s ease-out both; }
+  .profile .profile-header .stage-glints, .profile .avatar-preview-inner .stage-glints,
+  .profile .stat-glint, .medal-stage .medal-glint {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: prize-glimmer .74s .5s ease-out backwards;
+  }
+  .profile .stat-card-icon .stat-art { animation: prize-arrive .42s .06s ease-out backwards; }
+  .progress-highlights .stat-card:nth-child(2) .stat-art { animation-delay: .13s; }
+  .progress-highlights .stat-card:nth-child(3) .stat-art { animation-delay: .2s; }
+  .profile .xp-bar-fill { animation: level-fill .74s .2s ease-out backwards; }
+  .profile .xp-marker { animation: level-mark .74s .2s ease-out backwards; transition: left .6s cubic-bezier(.22,1,.36,1); }
+  .badge-detail[open] .badge-medal { animation: prize-arrive .45s ease-out both; }
+  .badge-detail[open] .badge-medal[data-earned=true] { animation: reveal-medal .75s ease-out both; }
+  .badge-item.earned:hover .badge-medal { animation: prize-arrive .36s ease-out; }
+}
+@keyframes prize-arrive {
+  from { opacity: 0; transform: translateY(4px) scale(.72); }
+  68% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+  to { transform: none; }
+}
+@keyframes prize-glimmer {
+  from { opacity: 0; }
+  55% { opacity: 1; transform: scale(1.14); }
+}
+@keyframes level-fill { from { width: 0; } }
+@keyframes level-mark { from { left: 11px; } }
+@keyframes reveal-medal {
+  from { opacity: 0; transform: perspective(480px) translateY(12px) rotateY(-110deg) scale(.65); }
+  62% { opacity: 1; transform: perspective(480px) translateY(-4px) rotateY(15deg) scale(1.05); }
+  to { transform: perspective(480px) translateY(0) rotateY(0) scale(1); }
 }

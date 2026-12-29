@@ -50,6 +50,7 @@
 | `src/components/ThemeShop.jsx`, `ThemeShop.css` | Profile catalogue, preview dialog, purchase and equip actions. Refreshes the account to show confirmed ownership, selection and balance. |
 | `src/pages/Profile.jsx`, `Profile.css` | My Progress navigation and account controls. The URL fragments `#rewards`, `#avatar` and `#theme-shop` select a section. Only the selected section mounts. Missing or unavailable sections open Overview. |
 | `src/pages/ProgressOverview.jsx` | Renders the account's scores, level, weekly league, subject and topic accuracy, 56 days of UTC activity and personal records. |
+| `src/components/ProgressArt.jsx` | Local SVG artwork for score cards, mascot stages and badge medals. Profile opens a native dialog using the existing badge catalogue and earned IDs. No additional requests or rewards are involved. |
 | `src/components/ThemeScenes.jsx` | Local vector scenes shared by the shop, Home, Play and compact headers through `Campus.jsx` |
 | `src/components/ThemeArt.jsx`, `src/themeControls.css`, `src/art/themes/` | Shared emblems, progress markers, trophies, tile and answer illustrations and control shapes for each theme. The shop preview can use a different theme from the surrounding page. |
 | `src/components/Confetti.jsx` | One short celebration per perfect score or Victory preview. Both skip the effect when reduced motion is on. |
