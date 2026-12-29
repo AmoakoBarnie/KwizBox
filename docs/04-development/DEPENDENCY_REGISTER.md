@@ -26,7 +26,7 @@ Application/runtime contracts remain subject to the actual regression gates in
 | vite-plugin-pwa | Removed in PR #5; remains absent | BUG-035 draft PR #6 uses a small local Vite build hook and browser service-worker APIs, with no package/lockfile additions. Final emitted-file integrity and lifecycle/cache-boundary tests pass; hosted offline browser 9/9 and auth-race browser 7/7 pass at head `2c4cc788`. See ADR-010 and the evidence below. |
 | Capacitor CLI | **6.2.2 pinned** | Retain the existing native project. Apply checked-in import adapter through patch-package. |
 | Capacitor core / android | Existing 6.2.2 range retained | No SDK/Gradle/native project migration or physical-device certification. |
-| tar beneath Capacitor CLI | **8.0.2 scoped override** | CLI's old CommonJS default-import adapter is incompatible with tar 8; one-line patch, actual Android/Cordova template extraction tests. |
+| tar beneath Capacitor CLI | **8.2.3 scoped override** | Updated on 2026-12-29 after the npm audit flagged 8.0.2. Retain the checked-in import adapter and verify both Android and Cordova templates. |
 | glob beneath CLI's rimraf | **15.0.3 scoped override** | Retain rimraf API. Verify literal paths including braces, sync glob deletion and async glob deletion in temporary directories. |
 | patch-package | **8.0.1** | Reviewed patch applied by `postinstall: patch-package --error-on-fail`. Both Dockerfiles copy patches before `npm ci`. |
 | Gitleaks | 8.30.1, archive SHA-256 pinned | Redacted full reachable-history scan. |

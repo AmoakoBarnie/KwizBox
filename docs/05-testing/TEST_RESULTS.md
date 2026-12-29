@@ -2,6 +2,8 @@
 
 ## 2026-12-29 | Game audio
 
+The [npm audit on the integrated branch](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52622661113/job/162840874917) flagged `tar` 8.0.2. Only the existing Capacitor CLI override changed to 8.2.3. From `frontend`, `npm ci --no-audit --no-fund` applied the CLI 6.2.2 patch and `npm audit --audit-level=high` reported zero vulnerabilities. `node --test tests/capacitor-tar.test.js` passed 3/3, including extraction of both bundled Android templates. `node --test tests/*.test.js` passed 182/182 and `npm run build` passed with the existing bundle-size warning.
+
 After integrating `d4e4e9e` from main, `npm run build` passed with a chunk-size advisory and the frontend Node suite passed 182/182. The three Chromium audio groups passed against the new production preview. A 320 px account fixture exercised the shared speaker and Settings controls, the Audio tab, effect preferences, Quiet mode, reload, reset, family controls and clear confirmation. Account export, deletion and password changes were outside this fixture. The earlier [complete CI run](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52569040692) passed on `d991dd5` before that integration.
 
 A separate local simulated duel exercised arrival, messages, mute and reconnection against fixture responses. Duplicate presence updates and previously fetched messages produced no extra notification.
