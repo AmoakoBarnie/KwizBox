@@ -505,3 +505,42 @@ fn primary_expansion_preserves_daily_and_fills_two_rounds() {
         }
     }
 }
+
+#[test]
+fn coverage_additions_are_invisible_until_their_daily_start() {
+    let mut new_pools = 0;
+    let mut additions = 0;
+    let all = pools();
+    assert_eq!(all.len(), 123 + 9);
+    for ((class, subject), pool) in all {
+        let body = request(&class, &subject, 12);
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|id| !(-1140605..=-1140001).contains(id))
+            .collect();
+        if subject != "Mixed" {
+            additions += pool.len() - prior.len();
+        }
+        for date in [(2026, 12, 29), (2026, 12, 30), (2026, 12, 31)] {
+            let before = available(&prior, &body, date);
+            let after = available(&pool, &body, date);
+            assert_eq!(before, after);
+            assert_eq!(
+                select(&before, &body, date, Some(START)),
+                select(&after, &body, date, Some(START))
+            );
+        }
+        let launch = (2027, 1, 1);
+        let eligible = available(&pool, &body, launch);
+        assert_eq!(eligible.len(), pool.len());
+        if prior.is_empty() {
+            new_pools += 1;
+            assert_eq!(pool.len(), 12);
+            let mut selected = select(&eligible, &body, launch, Some(START));
+            selected.sort_unstable();
+            assert_eq!(selected, pool);
+        }
+    }
+    assert_eq!((new_pools, additions), (47, 605));
+}

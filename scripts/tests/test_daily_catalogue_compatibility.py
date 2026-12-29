@@ -14,6 +14,7 @@ import unittest
 SRC = Path(__file__).resolve().parents[2] / "backend-rust" / "src"
 NEW_BATCHES = {"2026-12-23-five-pools-reviewed", "2026-12-23-b7-b4-b8-languages-reviewed", "2026-12-20-b5-english-french-review"}
 LATER_BATCHES = {
+    "2026-12-29-coverage-605",
     "2026-12-27-b9-english-five-reviewed", "2026-12-27-b7-b8-english-ten-reviewed",
     "2026-12-27-b7-french-ten-reviewed", "2026-12-26-shs-three-pools-reviewed",
     "2026-12-25-shs-computing-maths-reviewed", "2026-12-28-primary-72",
