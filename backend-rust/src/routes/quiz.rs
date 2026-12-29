@@ -87,8 +87,7 @@ pub struct PackRequest {
     pub exclude_ids: Option<Vec<i64>>,
     #[serde(default)]
     pub daily: bool,
-    // New clients opt in to the canonical practice taxonomy. Daily and
-    // older clients keep the original reviewed selector contract.
+    // Format opt-in for Free Play. Every new pack uses reviewed curriculum paths.
     #[serde(default)]
     pub practice_catalogue: bool,
     // Offline low-data downloads only: exclude questions whose stem needs a
@@ -416,30 +415,32 @@ async fn fetch_question(pool: &SqlitePool, id: i64) -> Result<Option<QuestionRow
 pub async fn fetch_questions_by_ids<'e, E>(
     executor: E,
     ids: &[i64],
+    legacy: bool,
 ) -> Result<Vec<QuestionRow>, AppError>
 where
     E: sqlx::Executor<'e, Database = Sqlite>,
 {
-    fetch_rows(executor, ids, QuestionPool::Duel).await
+    fetch_rows(
+        executor,
+        ids,
+        if legacy {
+            QuestionPool::LegacyDuel
+        } else {
+            QuestionPool::Practice
+        },
+    )
+    .await
 }
 
 enum QuestionPool {
-    Duel,
+    LegacyDuel,
     Practice,
-}
-
-fn request_pool(body: &PackRequest) -> QuestionPool {
-    if body.practice_catalogue && !body.daily {
-        QuestionPool::Practice
-    } else {
-        QuestionPool::Duel
-    }
 }
 
 impl QuestionPool {
     fn view(&self) -> &'static str {
         match self {
-            Self::Duel => "learner_questions",
+            Self::LegacyDuel => "learner_questions",
             Self::Practice => "practice_questions",
         }
     }
@@ -642,6 +643,24 @@ fn daily_eligible_pool(
         .collect()
 }
 
+pub(super) fn daily_available(
+    id: i64,
+    class_level: &str,
+    subject: &str,
+    date: (i32, u32, u32),
+) -> bool {
+    !crate::database::reviewed_only()
+        || !daily_eligible_pool(
+            &[id],
+            reviewed_daily_start_dates(),
+            date,
+            class_level,
+            subject,
+            reviewed_daily_named_launches(),
+        )
+        .is_empty()
+}
+
 /// Stable hash-based daily selection: SHA-256("<YYYYMMDD>:<question_id>"),
 /// sorted ascending. Same date + same pool => same ids/order on every machine.
 fn daily_pack_ids(pool: &[i64], count: usize, date: (i32, u32, u32)) -> Vec<i64> {
@@ -670,7 +689,7 @@ async fn pool_ids(
     body: &PackRequest,
     online: bool,
 ) -> Result<Vec<i64>, AppError> {
-    let view = request_pool(body).view();
+    let view = QuestionPool::Practice.view();
     let mut qb: QueryBuilder<Sqlite> =
         QueryBuilder::new(format!("SELECT id FROM {view} WHERE class_level = "));
     qb.push_bind(&body.class_level);
@@ -938,7 +957,7 @@ async fn pack(
         body.practice_catalogue,
     )
     .await?;
-    let rows = fetch_rows(&state.pool, &chosen, request_pool(&body)).await?;
+    let rows = fetch_rows(&state.pool, &chosen, QuestionPool::Practice).await?;
     let mut by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     if body.reading_passages {
         reading::attach(&body.class_level, &mut by_id);
@@ -1083,7 +1102,7 @@ async fn offline_pack(
     // caller's seen history is honoured (unseen preferred, least-recently-seen
     // recycled), but nothing is written here.
     let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body, false).await?;
-    let rows = fetch_rows(&state.pool, &chosen, request_pool(&body)).await?;
+    let rows = fetch_rows(&state.pool, &chosen, QuestionPool::Practice).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let out: Vec<OfflineQuestionOut> = chosen
         .iter()
@@ -1849,21 +1868,9 @@ mod tests {
     }
 
     #[test]
-    fn daily_and_legacy_requests_keep_the_original_view() {
-        for (daily, practice_catalogue, expected) in [
-            (false, false, "learner_questions"),
-            (true, false, "learner_questions"),
-            (true, true, "learner_questions"),
-            (false, true, "practice_questions"),
-        ] {
-            let body: PackRequest = serde_json::from_value(serde_json::json!({
-                "class_level": "B7", "subject": "Science",
-                "topic": "THE HUMAN BODY SYSTEM",
-                "daily": daily, "practice_catalogue": practice_catalogue
-            }))
-            .unwrap();
-            assert_eq!(request_pool(&body).view(), expected);
-        }
+    fn archived_duel_payload_is_separate_from_new_packs() {
+        assert_eq!(QuestionPool::LegacyDuel.view(), "learner_questions");
+        assert_eq!(QuestionPool::Practice.view(), "practice_questions");
     }
 
     #[test]

@@ -1,3 +1,4 @@
+import { subjectLabel } from '../subjects.js'
 import ListeningPlayer from './ListeningPlayer.jsx'
 import { isDictation, isListening } from '../listening.js'
 import { PracticeCalculation, Solution } from './CalculationAnswer.jsx'
@@ -63,7 +64,7 @@ export default function StudyQuestion({ study, classLevel, reviewed, close, prac
         <button className="learn-text" onClick={() => setAttempt(n => n + 1)}>Try again</button>
       </div> : !q ? <p role="status">Finding a reviewed example…</p> : (
         <>
-          <p className="learn-label">{q.subject} · {q.topic}</p>
+          <p className="learn-label">{subjectLabel(q.subject, q.class_level)} · {q.topic}</p>
           {q.image_url && !isPair(q) && <img className="q-image" src={mediaUrl(q.image_url)} alt={diagramAlt(q.image_url)} />}
           {isListening(q) && <ListeningPlayer audio={q.audio} reveal={answered} />}
           {q.passage && <ReadingPanel passage={q.passage} evidence={answered ? item.evidence : null} />}

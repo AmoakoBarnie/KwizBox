@@ -3,7 +3,7 @@ import hashlib,json,sqlite3,unittest
 from pathlib import Path
 from itertools import permutations
 from scripts.review_question_bank import audit
-from scripts.build_reviewed_topics import ROOT,SRC,MAP,load
+from scripts.build_reviewed_topics import ROOT,SRC,RELEASE_MAP,load
 
 class B7ComputingFive(unittest.TestCase):
     def test_five_keys_mapping_and_classic_exclusion(self):
@@ -17,7 +17,7 @@ class B7ComputingFive(unittest.TestCase):
         self.assertEqual(len(new),5)
         self.assertEqual(hashlib.sha256(json.dumps(old,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),ev['predecessor_sha256'])
         self.assertEqual(audit(new)['issues'],[])
-        paths={i:p for p in load(MAP) for i in p['ids']}
+        paths={i:p for p in load(RELEASE_MAP) for i in p['ids']}
         gates=load(SRC/'routes/reviewed_daily_start_dates.json')
         for q,e in zip(new,ev['items'],strict=True):
             self.assertEqual(q['id'],e['id'])

@@ -1,4 +1,5 @@
 import CampusHeader from '../components/CampusHeader.jsx'
+import { subjectLabel } from '../subjects.js'
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
@@ -44,7 +45,7 @@ function Plan({ data, practise, guide, show }) {
       {plan.map((row, i) => <button key={topicKey(row)} className="learn-step" data-done={row.done}
         onClick={() => practise(row)}>
         <span className="learn-number">{row.done ? '✓' : i + 1}</span>
-        <span><small>{row.done ? 'Done' : row.goal} · {row.subject}</small><b>{row.topic}</b></span>
+        <span><small>{row.done ? 'Done' : row.goal} · {subjectLabel(row.subject, data.class_level)}</small><b>{row.topic}</b></span>
         <span className="learn-action">{row.done ? 'Replay' : 'Start'} ›</span>
       </button>)}
       <p className="learn-note">Up to 5 questions per round{plan.some(listeningTopic) && ' (12 for listening)'} · Resets at midnight UTC</p>
@@ -57,7 +58,7 @@ function Plan({ data, practise, guide, show }) {
       {revise.slice(0, all ? revise.length : 3).map(row => (
         <div className="learn-line learn-row" key={topicKey(row)}>
           <div>
-            <small>{row.subject}</small>
+            <small>{subjectLabel(row.subject, data.class_level)}</small>
             <h3>{row.topic}</h3>
             <p className="learn-note">{row.correct} of {row.questions_answered} correct
               {row.misses > 0 && ' · ' + row.misses + ' to retry'}</p>
@@ -87,7 +88,7 @@ function Journey({ data, practise, guide, subject, selectSubject }) {
   return <section className="learn-panel">
     <h2>My Learning Journey</h2>
     <select aria-label="Journey subject" value={current} onChange={e => selectSubject(e.target.value)}>
-      {subjects.map(name => <option key={name}>{name}</option>)}
+      {subjects.map(name => <option key={name} value={name}>{subjectLabel(name, data.class_level)}</option>)}
     </select>
     <p className="learn-note">{done} of {path.length} topics mastered · {done === path.length
       ? 'Well done! Revisit any topic.' : 'Aim for 80% mastery. It depends on accuracy and how many questions you answer.'}</p>
@@ -130,12 +131,12 @@ function Notebook({ data, retry, show }) {
         setLimit(6)
       }}>
         <option value="">All subjects</option>
-        {subjects.map(name => <option key={name}>{name}</option>)}
+        {subjects.map(name => <option key={name} value={name}>{subjectLabel(name, data.class_level)}</option>)}
       </select>}
       <p className="learn-label">{matches.length} to retry · Most recent first</p>
       {matches.slice(0, limit).map(item =>
         <button key={item.question.id} className="learn-entry" onClick={() => retry(item)}>
-          <small>{item.question.subject} · {shortDate(item.missed_at * 1000)}</small>
+          <small>{subjectLabel(item.question.subject, data.class_level)} · {shortDate(item.missed_at * 1000)}</small>
           <b>{item.question.question}</b>
           <span className="learn-action">{data.reviewed ? 'Retry with AI Tutor' : 'Try again'} ›</span>
         </button>)}
@@ -179,7 +180,7 @@ function Report({ data, selectSubject }) {
       {masteryMap(data).map(row =>
         <button key={row.subject} className="learn-subject" disabled={!row.available}
           onClick={() => selectSubject(row.subject)} data-level={row.label}>
-          <span className="learn-line"><b>{row.subject}</b><strong>{percentage(row.correct, row.total)}</strong></span>
+          <span className="learn-line"><b>{subjectLabel(row.subject, data.class_level)}</b><strong>{percentage(row.correct, row.total)}</strong></span>
           <span className="learn-meter"><i style={{ width: row.total ? percentage(row.correct, row.total) : '0%' }} /></span>
           <span className="learn-line"><small>{row.label}</small><small>{row.available ? row.mastered + '/' + row.available + ' mastered ›' : 'No active topics'}</small></span>
         </button>)}

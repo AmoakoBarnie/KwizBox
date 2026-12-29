@@ -6,7 +6,7 @@ import sqlite3
 import unittest
 
 from scripts.review_question_bank import audit
-from scripts.build_reviewed_topics import ROOT, SRC, MAP, load
+from scripts.build_reviewed_topics import ROOT, SRC, RELEASE_MAP, load
 from scripts.tests.test_daily_catalogue_compatibility import projections
 
 
@@ -28,7 +28,7 @@ class Shs55Reconciled(unittest.TestCase):
         self.assertEqual(audit(new)['issues'], [])
         self.assertEqual(len({q['id'] for q in data}), len(data))
         self.assertEqual({q['id'] for q in new}, set(range(-1133755, -1133700)))
-        paths = {i: p for p in load(MAP) for i in p['ids']}
+        paths = {i: p for p in load(RELEASE_MAP) for i in p['ids']}
         gates = load(SRC / 'routes/reviewed_daily_start_dates.json')
         self.assertEqual(fp(dict(list(gates.items())[:e['prior_gate_count']])),
                          e['prior_gate_sha256'])

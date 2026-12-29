@@ -1,5 +1,11 @@
 # CHANGELOG.md
 
+## 2026-12-29 | Class-specific curriculum alignment
+
+- Match the class, subject, topic and sub-topic across new quizzes, downloads and the question editor.
+- Update 1,114 assignments or labels. Withhold seven questions from new play while keeping the original records.
+- Preserve signed duel versions, stored attempts, answer keys and existing offline copies.
+
 ## 2026-12-28 | Phase 1.2 | Snapshot verification
 
 Added a private, read-only snapshot rehearsal that compares schema, data and SHA-256 and reports aggregate catalogue counts.

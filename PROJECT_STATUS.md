@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-29 | Curriculum alignment approved for merge
+
+Reviewed e714eb3 including the 72 new primary and 138 SHS 1 items. Of 3,962 reviewed records, 3,955 have a teaching path across nine classes, 18 subject keys and 692 class-specific sub-topics. Seven are withheld. See [ADR 020](docs/07-project-history/decisions/ADR-020-nacca-alignment.md) for the compatibility and release plan. Production deployment requires separate approval.
+
 ## 2026-12-28 | Phase 1.2 | Snapshot verification
 
 Added a private, read-only snapshot rehearsal that compares schema, data and SHA-256 and reports aggregate catalogue counts. Verify the live image, installed batches, active rows, snapshot schedule and current private restore on Fly before changing production data. No production database files were accessed.

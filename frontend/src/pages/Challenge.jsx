@@ -1,4 +1,5 @@
 import CampusHeader from '../components/CampusHeader.jsx'
+import { subjectLabel } from '../subjects.js'
 import { Icon } from '../components/Icon.jsx'
 import DuelChat from '../components/DuelChat.jsx'
 import { CLASSES, classLabel } from '../classLevels.js'
@@ -267,7 +268,7 @@ function Duel() {
                     disabled={loading || !subjects.length}>
                     {!subjects.length && <option value="">{availability.status === 'loading' ? 'Loading subjects…' : 'No available subjects'}</option>}
                     {missingSelection && <option value="" disabled>Choose an available subject</option>}
-                    {subjects.map(s => <option key={s} value={s}>{s}</option>)}
+                    {subjects.map(s => <option key={s} value={s}>{subjectLabel(s, classLevel)}</option>)}
                   </select>
                 </label>
               </div>
@@ -289,7 +290,7 @@ function Duel() {
                   {subjects.map(name => (
                     <button key={name} type="button" className="inline-chip" aria-pressed={name === subject}
                       disabled={loading} onClick={() => setPreferredSubject(name)}>
-                      {name}
+                      {subjectLabel(name, classLevel)}
                     </button>
                   ))}
                 </div>
@@ -355,7 +356,7 @@ function Duel() {
             <DuelLobby duel={duel} others={others} />
             <div className="challenge-meta">
               <span><Icon name="school" /> Class {classLabel(myChallenge.class_level)}</span>
-              <span><Icon name="books" /> {myChallenge.subject}</span>
+              <span><Icon name="books" /> {subjectLabel(myChallenge.subject, myChallenge.class_level)}</span>
               <span><Icon name="notes" /> 12 questions</span>
               <span><Icon name="time" /> 24 hours</span>
             </div>
@@ -376,7 +377,7 @@ function Duel() {
         {questions.length > 0 && mode === 'play' && (
           <motion.div variants={fadeUp} custom={2} initial="hidden" animate="show">
             <p className="hint" style={{ margin: '0 0 8px' }}>
-              You have {questions.length} {myChallenge?.subject} questions for Class {classLabel(myChallenge?.class_level)}.
+              You have {questions.length} {subjectLabel(myChallenge?.subject, myChallenge?.class_level)} questions for Class {classLabel(myChallenge?.class_level)}.
               Your friend uses the same code to get the exact same questions.
             </p>
             <DuelLobby duel={duel} others={others} />

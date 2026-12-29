@@ -6,7 +6,7 @@ import re
 import sqlite3
 import unittest
 
-from scripts.build_reviewed_topics import MAP, ROOT, SRC, load
+from scripts.build_reviewed_topics import RELEASE_MAP, ROOT, SRC, load
 from scripts.review_question_bank import audit, OPTIONS
 
 
@@ -59,7 +59,7 @@ class ReadingExtension(unittest.TestCase):
 
     def check_report(self, report, rows):
         self.assertEqual(len(report["passages"]) * 3, len(rows))
-        paths = {i: p for p in load(MAP) for i in p["ids"]}
+        paths = {i: p for p in load(RELEASE_MAP) for i in p["ids"]}
         checked = []
         stories = {s["id"]: s for s in self.stories}
         for review in report["passages"]:

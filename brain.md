@@ -506,3 +506,7 @@ The cookie provides access to the online guest record. Losing it does not reques
 ## 2026-12-28 | Phase 1.2 | Snapshot verification
 
 The 28 December public menu check returned 18 subjects and 76 class and subject pairs. Free Play exposed 668 paths out of 670 predicted at d72c954. SHS 1 Computing and Elective Mathematics each lacked one. The earlier v61 snapshot is historical evidence only.
+
+## 2026-12-29 | Stored scope and teaching scope
+
+A reviewed question can be stored under a different class or subject from its teaching path. Perform source and withdrawal checks before applying an explicit transfer. Isolate browser batches by both scopes. Old duel digests include the original labels, so keep the matching version during each open challenge.

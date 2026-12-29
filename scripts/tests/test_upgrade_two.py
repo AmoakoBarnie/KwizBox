@@ -6,7 +6,7 @@ import json
 import sqlite3
 import unittest
 
-from scripts.build_reviewed_topics import MAP, ROOT, SRC, load
+from scripts.build_reviewed_topics import RELEASE_MAP, ROOT, SRC, load
 from scripts.review_question_bank import answer_letters, audit, OPTIONS
 
 
@@ -23,7 +23,7 @@ class InteractiveCatalogue(unittest.TestCase):
                          ("multi_select", "ordering"))
         self.assertEqual(Counter((q["class_level"], q["subject"], q["question_type"])
                                  for q in self.rows), dict.fromkeys(groups, 5))
-        paths = {i: path for path in load(MAP) for i in path["ids"]}
+        paths = {i: path for path in load(RELEASE_MAP) for i in path["ids"]}
         for q, review in zip(self.rows, self.report["items"], strict=True):
             with self.subTest(id=q["id"]):
                 path = paths[q["id"]]

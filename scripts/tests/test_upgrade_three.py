@@ -7,7 +7,7 @@ import json
 import sqlite3
 import unittest
 
-from scripts.build_reviewed_topics import MAP, ROOT, SRC, load
+from scripts.build_reviewed_topics import RELEASE_MAP, ROOT, SRC, load
 from scripts.review_question_bank import answer_letters, audit, OPTIONS
 
 
@@ -29,7 +29,7 @@ class VisualCatalogue(unittest.TestCase):
                                  for q in self.rows), expected)
         self.assertFalse(audit(self.rows)["issues"])
         images = set()
-        paths = {i: path for path in load(MAP) for i in path["ids"]}
+        paths = {i: path for path in load(RELEASE_MAP) for i in path["ids"]}
         for q, review in zip(self.rows, self.report["items"], strict=True):
             with self.subTest(id=q["id"]):
                 path = paths[q["id"]]

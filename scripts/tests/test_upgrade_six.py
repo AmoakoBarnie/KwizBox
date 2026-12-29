@@ -4,7 +4,7 @@ import json
 import unittest
 from collections import Counter
 
-from scripts.build_reviewed_topics import MAP, ROOT, SRC, load
+from scripts.build_reviewed_topics import RELEASE_MAP, ROOT, SRC, load
 from scripts.review_question_bank import OPTIONS, audit
 
 
@@ -47,7 +47,7 @@ class ListeningReview(unittest.TestCase):
         self.assertEqual([r['id'] for r in self.review['items']], expected)
         self.assertEqual(set(self.rows), set(expected))
         self.assertFalse(audit(list(self.rows.values()))['issues'])
-        paths = {k: p for p in load(MAP) for k in p['ids']}
+        paths = {k: p for p in load(RELEASE_MAP) for k in p['ids']}
         categories = {'Listening comprehension': 10, 'Dictation and spelling': 8,
                       'Pronunciation and phonics': 6, 'Following spoken instructions': 6,
                       'Vocabulary in context': 6, 'Listening and sequencing': 4}

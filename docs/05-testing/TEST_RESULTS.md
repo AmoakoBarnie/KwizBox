@@ -1,5 +1,20 @@
 # TEST_RESULTS.md
 
+## 29 December 2026 | NaCCA curriculum alignment
+
+Local results against the full e714eb3 catalogue and disposable SQLite, including the 210 additions scheduled for Daily on 30 December. These results cover the local test database only.
+
+- The 3,962 original records yield 3,955 placements. All 308 class-specific topics and 692 sub-topics returned the exact expected IDs. All 76 subject pools still had at least 12 classic questions. No new duplicate stems appeared after whitespace and case normalization within a class and subject.
+- From the root, `python scripts/build_reviewed_topics.py --check` passed and `python -m unittest discover -s scripts/tests -v` passed 107 tests. Source checks covered the register, subject, class range and page bounds.
+- In backend-rust, `cargo fmt --all -- --check` and `cargo clippy --offline --locked --all-targets -- -D warnings` passed. `cargo test --offline --locked --all-targets --no-fail-fast -- --test-threads=1` passed 296 tests with the large simulation run separately. On the previous 3,752-question base a parallel run had five HTTP 504 timeouts. All 34 tests in those suites passed when rerun serially. The final full run above also passed.
+- `cargo test --offline --locked --lib simulate_daily_rotation -- --ignored --nocapture` passed 2,720 draws across 85 groups and 32 dates. Release gates reduce some earlier pools. Every group drew 12 distinct items each day from 29 December 2026 through 25 January 2027 in this fixture.
+- In frontend, `npm run build` passed with the bundle size advisory. `node --test tests/*.test.js` passed 156 tests. `node tests/e2e-rust-gameplay.mjs` passed the six base scenarios, learning, practice, diagrams, reading, calculations and listening. `node tests/e2e-gameplay-audit.mjs` against the local preview passed 12 checks. `node tests/e2e-gameplay-ui.mjs` passed 24 checks on the updated layout. `JHS_DIAGRAMS=1 JHS_WIDTH=320 node tests/e2e-jhs.mjs` passed 18 items with 72 marker positions at fit and zoom. With JHS_WIDTH=390 the original 45 and the 18 extensions passed separately, covering all 108 diagram markers by keyboard.
+- A separate Python solution check confirmed all 72 marker answers for the 18 additions and one full-credit assignment per diagram across 432 permutations. Screening the other 3,944 reviewed prompts, available draft and archived files, PR 66 and the other additions found no identical normalized prompt. The JHS shortest-route diagram counts hops. The newer SHS route question minimises total time over weighted links. These test related but distinct decisions.
+- `node tests/e2e-offline-start.mjs` passed nine scenarios. Earlier runs hit a worker-control race and a download wait timeout. The current no-pack check requires a controlled navigation, visible ready signal and cold offline restart. The shipping service worker is unchanged.
+- A local upgrade rehearsal using the original e714eb3 binary and the updated binary on the same test database completed two outstanding Free Play attempts with 7/7 and 8/8 and identical retry responses. Both old and new duels graded 12/12. A modified digest was rejected. A stored completed session remained identical. Class and topic selection passed at 320 and 390 CSS pixels. The 320-pixel subject menus matched the expected sets for all nine classes. Four complete filter selections were checked and captured.
+
+The counts describe a full test installation. Existing downloads retain the labels stored on the device. Review the [decision](../07-project-history/decisions/ADR-020-nacca-alignment.md) before scheduling any approved release.
+
 ## 2026-12-28 | Phase 1.2 | Snapshot verification
 
 `python3 -m unittest discover -s scripts/tests` passed 103 tests including eight new recovery tests. In `backend-rust`, `cargo test --locked --test maintenance` passed seven. With a disposable database containing 3,962 reviewed questions and synthetic progress, both the Rust restore and `python3 scripts/verify_restore.py` matched all 25 tables including migration metadata. Integrity passed with zero foreign key violations and unchanged backup SHA-256.

@@ -62,3 +62,5 @@ A new ADR is required for technology additions, removals or replacements; data m
 short retention, authenticated delivery and per-duel mute.
 
 [ADR 019](decisions/ADR-019-listening.md) records online listening practice, recording reuse, assistance and untimed scoring.
+
+[ADR 020](decisions/ADR-020-nacca-alignment.md) records one grade-specific teaching map, with explicit exclusions and compatibility for ongoing duels. Approved for merge on 29 December 2026.

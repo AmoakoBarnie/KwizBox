@@ -7,7 +7,7 @@ import sqlite3
 import unittest
 import xml.etree.ElementTree as ET
 
-from scripts.build_reviewed_topics import ROOT, SRC, MAP, load
+from scripts.build_reviewed_topics import ROOT, SRC, RELEASE_MAP, load
 from scripts.review_question_bank import OPTIONS, audit
 
 
@@ -21,7 +21,7 @@ class JuniorHighPractice(unittest.TestCase):
     def test_balance_and_curriculum(self):
         self.assertEqual([q["id"] for q in self.rows], list(range(-1132901, -1132946, -1)))
         self.assertEqual(audit(self.rows)["issues"], [])
-        paths = {i: p for p in load(MAP) for i in p["ids"]}
+        paths = {i: p for p in load(RELEASE_MAP) for i in p["ids"]}
         dates = load(SRC / "routes/reviewed_daily_start_dates.json")
         for level, subject in product(("B7", "B8", "B9"), ("Mathematics", "Science", "Computing")):
             group = [q for q in self.rows if q["class_level"] == level and q["subject"] == subject]

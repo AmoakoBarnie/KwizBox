@@ -5,15 +5,9 @@ export const SUBJECTS = [
   'English',
   'Social Studies',
   'French',
-  'Ghanaian Language',
   'History',
-  'Our World and Our People',
-  'Creative Arts',
   'Physical Education',
   'Religious and Moral Education',
-  'Career Technology',
-  'Arabic',
-  'Mixed',
   'Physics',
   'Chemistry',
   'Biology',
@@ -24,6 +18,39 @@ export const SUBJECTS = [
   'Geography',
   'Agricultural Science',
 ]
+
+// These keys also identify saved sessions and API filters. Translate at display time.
+export function subjectLabel(subject, level) {
+  if (subject === 'French' && /^B[789]$/.test(level)) return 'French Language'
+  return ({
+    History: 'History of Ghana',
+    English: 'English Language',
+    'Elective Mathematics': 'Additional Mathematics',
+    ICT: 'Information Communications Technology',
+    Mixed: 'All subjects',
+  })[subject] || subject
+}
+
+// Only the server knows which reviewed paths are active for this mode.
+export function subjectsForClass(catalogue, level) {
+  if (!level) return []
+  const choices = SUBJECTS.filter(name => Object.hasOwn(catalogue?.[name] || {}, level))
+  if (choices.every(name => !Object.keys(catalogue[name][level]).length)) return choices
+  return choices.length > 1 ? [...choices, 'Mixed'] : choices
+}
+
+export function editorPaths(manifest, level) {
+  const result = {}
+  for (const subject of manifest?.subjects || []) {
+    if (!SUBJECTS.includes(subject.name)) continue
+    for (const entry of subject.levels) {
+      if (level && entry.code !== level) continue
+      result[subject.name] = Object.fromEntries(entry.strands.map(strand =>
+        [strand.name, strand.sub_strands.map(item => item.name)]))
+    }
+  }
+  return result
+}
 
 export const BADGE_SUBJECT_MAP = {
   mathematics: 'subject_math',

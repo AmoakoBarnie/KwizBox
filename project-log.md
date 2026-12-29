@@ -497,3 +497,7 @@ Home, Profile and Settings explain where online guest progress is saved, what ha
 ## 2026-12-28 | Phase 1.2 | Snapshot verification
 
 Added a private, read-only snapshot rehearsal that compares schema, data and SHA-256 and reports aggregate catalogue counts. `python3 -m unittest discover -s scripts/tests` passed 103 tests including eight new recovery tests. In `backend-rust`, `cargo test --locked --test maintenance` passed seven. With a disposable database containing 3,962 reviewed questions and synthetic progress, both the Rust restore and `python3 scripts/verify_restore.py` matched all 25 tables including migration metadata. Integrity passed with zero foreign key violations and unchanged backup SHA-256.
+
+## 2026-12-29 | NaCCA curriculum alignment
+
+Audited all 3,962 reviewed assignments in e714eb3 with the latest layout. Proposed 1,079 changes within the same class and subject, 35 transfers and seven exclusions. Checked release batches separately from the current catalogue and tested the new selection paths in disposable databases. The owner approved merging the reviewed changes. Deployment remains a separate decision.
