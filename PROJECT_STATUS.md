@@ -1,8 +1,8 @@
 # PROJECT_STATUS.md
 
-## 2026-12-29 | Phase 2.2 | Nine-class draft review
+## 2026-12-30 | Practice coverage
 
-The [nine-class comparison](docs/05-testing/PHASE_2_AUDIT.md) confirms 88 unchanged items, 18 edited items and two holds. #67 already contains the accepted work from #66.
+The [84-question expansion](docs/05-testing/SECOND_ROUNDS_84.md) brings the reviewed fixture to 5,001 source records, 4,994 mapped items and 4,184 classic questions. Two independent AI reviews matched all final answers. Teacher review, deployment and production installation remain separate.
 
 ## 2026-12-30 | Quiz book and sharing for review
 
@@ -11,6 +11,10 @@ The [audio change](https://github.com/AmoakoBarnie/KwizBox/pull/131) merged at `
 ## 2026-12-29 | Game audio for review
 
 Game music, interaction sounds and audio controls are on the feature branch. Local tests cover the production web build, playback, cached music, narration priority and mute. The Rust MP3 test passed on GitHub. The scoped Android build dependency update cleared the local npm audit. Release checks include final branch CI, physical mobile devices and live two-player audio. No production change in this session.
+
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+The [nine-class comparison](docs/05-testing/PHASE_2_AUDIT.md) confirms 88 unchanged items, 18 edited items and two holds. #67 already contains the accepted work from #66.
 
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 

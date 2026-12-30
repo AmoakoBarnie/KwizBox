@@ -1,8 +1,8 @@
 # SESSION_HANDOFF.md
 
-## 2026-12-29 | Phase 2.2 | Nine-class draft review
+## 2026-12-30 | Seven second rounds
 
-Skip the #66 installer. Keep all existing IDs. Improve SHS 1 Mathematics variety and expand the 59 smaller classic pools with distinct examples and checked explanations.
+See the [item evidence and release boundary](docs/05-testing/SECOND_ROUNDS_84.md). The two new batches are additive. Verify the target database, back up before installation and recheck Daily eligibility dates before any deployment. The full fixture has 71 groups of at least 24 classic items.
 
 ## 2026-12-30 | Review the quiz book and result sharing
 
@@ -11,6 +11,10 @@ Start on Home, then finish a quiz and open **Share Result**. Check the nickname 
 ## 2026-12-29 | Game audio review
 
 Start with the sliders beside the speaker or Settings → Audio. The branch includes a separate update to the existing Capacitor tar override. Check the latest npm audit on #131. Check Quiet mode, refresh after muting, play and pause a lesson in review, and compare the menu, quiz and duel mixes. See [ADR 022](docs/07-project-history/decisions/ADR-022-game-audio.md) and the latest [test results](docs/05-testing/TEST_RESULTS.md). Before release check iPhone Safari after a call or lock, Android WebView and real two-player chat. No database, question-bank, deployment or release changes.
+
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+Skip the #66 installer. Keep all existing IDs. Improve SHS 1 Mathematics variety and recount the smaller classic pools after subsequent content releases with distinct examples and checked explanations.
 
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 

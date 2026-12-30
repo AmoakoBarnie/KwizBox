@@ -98,7 +98,18 @@ async fn every_two_round_classic_pool_supports_disjoint_packs() {
             .entry((path.class_level.as_str(), path.subject.as_str()))
             .or_insert(0) += count;
     }
-    // The two batches in #110 should still offer two rounds even if the
+    // Every JHS subject must enter the disjoint pack checks below.
+    for class in ["B7", "B8", "B9"] {
+        let mut subjects = 0;
+        for (&(grade, subject), &size) in &sizes {
+            if grade == class {
+                subjects += 1;
+                assert!(size >= 24, "lost second round for {class} {subject}");
+            }
+        }
+        assert_eq!(subjects, 12, "missing JHS subject for {class}");
+    }
+    // These expanded groups should still offer two rounds even if the
     // runtime map later moves items between subjects or teaching years.
     for scope in [
         ("B4", "French"),
@@ -109,6 +120,13 @@ async fn every_two_round_classic_pool_supports_disjoint_packs() {
         ("B6", "Physical Education"),
         ("S1", "Computing"),
         ("S1", "Elective Mathematics"),
+        ("B6", "French"),
+        ("B8", "French"),
+        ("B9", "French"),
+        ("B7", "Career Technology"),
+        ("B8", "Career Technology"),
+        ("B8", "Ghanaian Language"),
+        ("B9", "Ghanaian Language"),
     ] {
         assert!(sizes[&scope] >= 24, "lost second round for {scope:?}");
     }

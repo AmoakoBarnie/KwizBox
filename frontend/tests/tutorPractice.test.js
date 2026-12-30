@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { tutorCheck } from '../src/learningTutor.js'
-import { followUps, practiceItems, retryClue, workedSteps } from '../src/tutorPractice.js'
+import { followUps, lessonOptions, practiceItems, retryClue, workedSteps } from '../src/tutorPractice.js'
 
 const focus = { class_level: 'B4', subject: 'Mathematics', topic: 'Number' }
 const sample = {
@@ -84,4 +84,55 @@ test('reviewed self-checks are short and walkthroughs never validate a distracto
     }
   }
   assert.ok(expanded >= 100)
+})
+
+test('tutor lengths are bounded and notebook retries stay local and focused', () => {
+  for (const count of [3, 6, 12]) {
+    const options = { count, allTopics: true }
+    assert.deepEqual(lessonOptions({ options }), options)
+    assert.deepEqual(lessonOptions({ options, mistake: first }), { count: 3, allTopics: false })
+  }
+  for (const count of [null, -1, 0, 36, '12']) {
+    assert.deepEqual(lessonOptions({ options: { count, allTopics: 'false' } }), { count: 3, allTopics: false })
+  }
+})
+
+test('long tutor sessions keep unique prompts and never mix classes or subjects', () => {
+  const options = { count: 12, allTopics: true }
+  const varied = Array.from({ length: 15 }, (_, i) => ({
+    ...sample, id: 100 + i, topic: 'Geometry', question: 'Find the angle ' + i,
+  }))
+  const invalid = [{ subject: 'Computing' }, { class_level: 'B9' }, { topic: '' }, { topic: null }]
+    .map((change, i) => ({ ...sample, ...change, id: i, question: 'Wrong scope ' + i }))
+  const pool = practiceItems([...invalid, ...varied], focus, options)
+  assert.equal(pool.length, 15)
+  assert.deepEqual(practiceItems(varied, focus), [])
+  assert.deepEqual(followUps(first, pool, false), [])
+  const duplicate = [{ question: { ...sample, id: 99 } }, { question: { ...sample, question: 'Repeated ID' } }]
+  const ranked = followUps(first, [...duplicate, ...pool], false, options)
+  assert.equal(ranked.length, 11)
+  assert.ok(ranked.every(item => item.question.id >= 100))
+  assert.equal(followUps(first, pool, false, { ...options, count: 6 }).length, 5)
+})
+
+test('all 36 new JHS rounds work end to end through the tutor selection functions', () => {
+  const options = { count: 12, allTopics: true }
+  const bank = JSON.parse(readFileSync(new URL('../../backend-rust/src/reviewed_questions.json', import.meta.url)))
+  const fresh = bank.filter(q => q.authored_batch === '2026-12-30-jhs-432').map(q => ({
+    ...q, options: [q.option_a, q.option_b, q.option_c, q.option_d],
+  }))
+  const sets = Object.groupBy(fresh, q => q.class_level + '/' + q.subject)
+  assert.equal(Object.keys(sets).length, 36)
+  for (const pack of Object.values(sets)) {
+    let [current, ...rest] = practiceItems(pack, pack[0], options)
+    const seen = new Set()
+    while (current) {
+      assert.ok(!seen.has(current.question.id))
+      seen.add(current.question.id)
+      const ranked = followUps(current, rest, seen.size % 2 === 0, options)
+      current = ranked.shift()
+      rest = ranked
+    }
+    assert.equal(seen.size, 12)
+  }
 })

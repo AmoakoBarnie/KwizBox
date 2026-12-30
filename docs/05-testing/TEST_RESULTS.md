@@ -1,10 +1,14 @@
 # TEST_RESULTS.md
 
-## 2026-12-29 | Phase 2.2 | Nine-class draft review
+## 2026-12-30 | Second rounds for seven groups
 
-On `0a09de0` plus this change, `python3 -m unittest discover -s scripts/tests` passed 121 tests. `node --test frontend/tests/quizRules.test.js` passed six tests. In-memory mutations confirmed the new test rejects an extra draft ID, a changed key, a draft Daily entry and a released hold. An independent AI reviewer verified 108 draft and 106 retained hashes and reproduced the [decisions](PR66.csv).
+The [review](SECOND_ROUNDS_84.md) covers 84 additions against `0b9b675`.
 
-On 30 December, after integrating `0b9b675`, the same commands passed 126 Python tests and six quiz rules tests. The results include the 60 new SHS 3 Biology questions.
+- `python3 -B scripts/build_reviewed_topics.py --check` and all 127 tests in `python3 -B -m unittest discover -s scripts/tests -v` passed. The new evidence check initially exposed different JSON separators. Evidence now uses the same compact canonical encoding as the existing test helper.
+- `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo test --locked --all-targets --no-fail-fast` passed in backend-rust. The default run passed 312 tests. The sole ignored simulation passed separately via `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture`.
+- The simulation covered 132 pools over 30 days plus two lead-in days. Across the 24 simulated days starting 2 January, all seven expanded groups used every ID and had zero overlap between consecutive rotated 12-item draws.
+- The 89 focused frontend Node tests passed across quiz rules, class levels, interactive answers, listening, learning, both tutor helpers, offline practice, pair answers, curriculum, reading, calculations, perfect runs and rewards.
+- The local SQLite tests checked both install orders, repeat installs, withdrawal, existing history and all 2,016 permutations of the new answer choices. No production writes.
 
 ## 2026-12-30 | Quiz book, sharing and preview
 
@@ -40,6 +44,12 @@ An initial CI run identified a wider Play modes label at 320 px and flagged a lo
 The offline music check on the Vite development server initially disconnected while the mascot module was still loading. Awaiting both canvas elements before the network cut fixed the race without excluding page errors. All three audio groups passed on that server in isolated Chromium. They also passed on a WebKit 27.2 production preview using local API fixtures supplied by the preview server for requests that bypass Playwright routing under the service worker.
 
 The [Rust job](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52566749907/job/162647956443) tested the same Rust files on the initial draft. The MP3 MIME and missing-file case passed, along with 9/9 built-worker, Rust and offline scenarios. The local environment had no Cargo. Physical iPhone and Android playback, Bluetooth interruptions, live two-player audio and production deployment remain unverified.
+
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+On `0a09de0` plus this change, `python3 -m unittest discover -s scripts/tests` passed 121 tests. `node --test frontend/tests/quizRules.test.js` passed six tests. In-memory mutations confirmed the new test rejects an extra draft ID, a changed key, a draft Daily entry and a released hold. An independent AI reviewer verified 108 draft and 106 retained hashes and reproduced the [decisions](PR66.csv).
+
+On 30 December, after integrating `0b9b675`, the same commands passed 126 Python tests and six quiz rules tests. The results include the 60 new SHS 3 Biology questions.
 
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 

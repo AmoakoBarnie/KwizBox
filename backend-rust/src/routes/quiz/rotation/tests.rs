@@ -171,8 +171,8 @@ fn simulate_daily_rotation() {
 #[test]
 fn every_daily_group_crosses_the_year_end_launches() {
     // Cover the old selector, the rotation boundary and all scheduled
-    // launches through 1 January without exporting individual IDs in CI.
-    check_daily_rotation(-2..7, false);
+    // launches through 3 January without exporting individual IDs in CI.
+    check_daily_rotation(-2..8, false);
 }
 
 fn check_daily_rotation(days: std::ops::Range<i64>, export: bool) {
@@ -525,7 +525,9 @@ fn coverage_additions_are_invisible_until_their_daily_start() {
     let mut additions = 0;
     let all = pools();
     assert_eq!(all.len(), 123 + 9);
-    for ((class, subject), pool) in all {
+    for ((class, subject), mut pool) in all {
+        // Reconstruct the January 1 catalogue for this historical assertion.
+        pool.retain(|id| !SECOND_ROUNDS.contains(id) && !JHS_432.contains(id));
         let body = request(&class, &subject, 12);
         let prior: Vec<_> = pool
             .iter()
@@ -558,10 +560,59 @@ fn coverage_additions_are_invisible_until_their_daily_start() {
     assert_eq!((new_pools, additions), (47, 605));
 }
 
+const SECOND_ROUNDS: std::ops::RangeInclusive<i64> = -1141084..=-1141001;
+
+#[test]
+fn second_rounds_preserve_prior_daily_draws_and_unlock_seven_groups() {
+    let mut named = 0;
+    let mut mixed = 0;
+    for ((class, subject), mut pool) in pools() {
+        // Reconstruct the January 2 catalogue including the second day's forecast.
+        pool.retain(|id| !JHS_432.contains(id));
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|id| !SECOND_ROUNDS.contains(id))
+            .collect();
+        let added = pool.len() - prior.len();
+        if added == 0 {
+            continue;
+        }
+        let body = request(&class, &subject, 12);
+        for date in [(2026, 12, 30), (2026, 12, 31), (2027, 1, 1)] {
+            let before = available(&prior, &body, date);
+            let after = available(&pool, &body, date);
+            assert_eq!(before, after);
+            for start in [None, Some(START)] {
+                assert_eq!(
+                    select(&before, &body, date, start),
+                    select(&after, &body, date, start)
+                );
+            }
+        }
+        let launch = (2027, 1, 2);
+        let eligible = available(&pool, &body, launch);
+        assert_eq!(eligible, pool);
+        if subject == "Mixed" {
+            mixed += added;
+            continue;
+        }
+        named += 1;
+        assert_eq!((prior.len(), added), (12, 12));
+        let first = select(&eligible, &body, launch, Some(START));
+        let second = select(&eligible, &body, (2027, 1, 3), Some(START));
+        assert_eq!((first.len(), second.len()), (12, 12));
+        let seen: HashSet<_> = first.into_iter().chain(second).collect();
+        assert_eq!(seen, eligible.into_iter().collect());
+    }
+    assert_eq!((named, mixed), (7, 84));
+}
+
 #[test]
 fn shs1_biology_respects_daily_start_in_named_and_mixed_rounds() {
-    check_biology_release(
+    check_daily_release(
         "S1",
+        "Biology",
         -1134976..=-1134901,
         [(2026, 12, 29), (2026, 12, 30)],
         [(2026, 12, 31), (2027, 1, 1)],
@@ -570,23 +621,42 @@ fn shs1_biology_respects_daily_start_in_named_and_mixed_rounds() {
 
 #[test]
 fn shs3_biology_respects_daily_start_in_named_and_mixed_rounds() {
-    check_biology_release(
+    check_daily_release(
         "S3",
+        "Biology",
         -1140760..=-1140701,
         [(2026, 12, 30), (2026, 12, 31)],
         [(2027, 1, 1), (2027, 1, 2)],
     );
 }
 
-fn check_biology_release(
+#[test]
+fn shs_chemistry_respects_daily_start_in_named_and_mixed_rounds() {
+    for (class, ids) in [
+        ("S1", -1140860..=-1140801),
+        ("S2", -1140908..=-1140861),
+        ("S3", -1140928..=-1140909),
+    ] {
+        check_daily_release(
+            class,
+            "Chemistry",
+            ids,
+            [(2026, 12, 30), (2026, 12, 31)],
+            [(2027, 1, 1), (2027, 1, 2)],
+        );
+    }
+}
+
+fn check_daily_release(
     class: &str,
+    named_subject: &str,
     added: std::ops::RangeInclusive<i64>,
     before_dates: [Date; 2],
     eligible_dates: [Date; 2],
 ) {
     let groups = pools();
     let count = added.clone().count();
-    for subject in ["Biology", "Mixed"] {
+    for subject in [named_subject, "Mixed"] {
         let body = request(class, subject, 12);
         let pool = &groups[&(class.into(), subject.into())];
         let prior: Vec<_> = pool
@@ -617,4 +687,43 @@ fn check_biology_release(
             }
         }
     }
+}
+
+const JHS_432: std::ops::RangeInclusive<i64> = -1142432..=-1142001;
+
+#[test]
+fn jhs_expansion_preserves_daily_until_its_start_in_every_subject_and_mixed() {
+    let mut checked = 0;
+    for ((class, subject), pool) in pools() {
+        if !matches!(class.as_str(), "B7" | "B8" | "B9") {
+            assert!(!pool.iter().any(|id| JHS_432.contains(id)));
+            continue;
+        }
+        checked += 1;
+        let body = request(&class, &subject, 12);
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|id| !JHS_432.contains(id))
+            .collect();
+        let added = if subject == "Mixed" { 144 } else { 12 };
+        assert_eq!(pool.len() - prior.len(), added);
+        for date in [(2026, 12, 30), (2026, 12, 31), (2027, 1, 1), (2027, 1, 2)] {
+            let before = available(&prior, &body, date);
+            let after = available(&pool, &body, date);
+            assert_eq!(before, after);
+            for start in [None, Some(START)] {
+                assert_eq!(
+                    select(&before, &body, date, start),
+                    select(&after, &body, date, start)
+                );
+            }
+        }
+        let launch = (2027, 1, 3);
+        let eligible = available(&pool, &body, launch);
+        assert_eq!(eligible.len(), pool.len());
+        let pack = select(&eligible, &body, launch, Some(START));
+        assert_eq!(pack.iter().collect::<HashSet<_>>().len(), 12);
+    }
+    assert_eq!(checked, 3 * 13);
 }

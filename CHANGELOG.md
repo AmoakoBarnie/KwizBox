@@ -1,8 +1,8 @@
 # CHANGELOG.md
 
-## 2026-12-29 | Phase 2.2 | Nine-class draft review
+## 2026-12-30 | Second rounds for seven groups
 
-Recorded all 108 draft decisions and added a check against importing superseded IDs from #66. The 106 existing questions and their dates stay intact.
+The reviewed bank gains 36 French, 24 Career Technology and 24 Ghanaian Language questions. Each of the [seven groups](docs/05-testing/SECOND_ROUNDS_84.md) can now supply two separate rounds of twelve in the full fixture. Existing Arabic content is unchanged.
 
 ## 2026-12-30 | Quiz book and result cards
 
@@ -13,6 +13,10 @@ The KwizBox K now appears on a gold textbook with a mint spine and a blue questi
 Added an original highlife-inspired theme with quieter quiz music and a faster duel mix. New sounds cover controls, mascot greetings, practice, study hints, live duels, results, rewards and downloads. The sliders beside the speaker open volume controls and Quiet mode. English recordings keep priority, and existing mute choices carry over.
 
 Updated the Android build tool’s tar package to 8.2.3. Capacitor CLI stays on 6.2.2.
+
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+Recorded all 108 draft decisions and added a check against importing superseded IDs from #66. The 106 existing questions and their dates stay intact.
 
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
