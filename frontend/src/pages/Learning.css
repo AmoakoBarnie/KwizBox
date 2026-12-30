@@ -137,19 +137,19 @@ html[data-mode=light] .learning {
 
 .learn-entry { display: flex; flex-direction: column; gap: 5px; }
 .learn-dialog {
-  width: min(480px, 94vw); max-height: 89dvh; background: var(--bg-1);
+  width: min(520px, 94vw); margin: auto; padding-top: 0; max-height: 89dvh; background: var(--bg-1);
   overscroll-behavior: contain; overflow-y: auto; text-align: left;
 }
 .learn-dialog::backdrop { background: #010e0ad9; backdrop-filter: blur(4px); }
 .learn-dialog[open] > * { flex-shrink: 0; }
 .learn-dialog .learn-line {
-  position: sticky; top: calc(-1 * var(--learn-pad)); z-index: 1;
-  margin-block: calc(-1 * var(--learn-pad)) -6px; padding-block: 4px; background: var(--bg-1);
+  position: sticky; top: 0; z-index: 3; margin: 0 calc(-1 * var(--learn-pad)); background: var(--bg-1);
+  padding: 9px var(--learn-pad); border-bottom: 1px solid var(--glass-border);
 }
 .learn-dialog .q-image { width: 100%; max-height: 24vh; object-fit: contain; }
 .learn-choices { display: grid; gap: 8px; }
 .learn-choices button {
-  display: flex; align-items: center; text-align: left; gap: 12px; padding: 12px 15px;
+  display: flex; align-items: center; text-align: left; gap: 12px; padding: 9px 12px;
   border: 1px solid var(--glass-border); border-radius: 12px; background: var(--glass); color: var(--ink);
 }
 .learn-choices b { color: var(--learn-muted); }
@@ -178,4 +178,52 @@ html[data-mode=light] .learning {
   .learn-step { padding: 10px; gap: 8px; }
   .learn-step b { font-size: 15px; }
   .learn-ring { width: 62px; font-size: 18px; }
+}
+
+/* Keep the tutor readable when the dialog is taller than a phone. */
+.learn-dialog h2, .tutor-hints button, .study-mode, .study-actions {
+  display: flex; gap: 8px; align-items: center;
+}
+.study-mode, .study-actions { flex-wrap: wrap; }
+.study-mode { font-size: 13px; gap: 2px 9px; }
+.study-mode b { color: var(--learn-accent); }
+.learn-dialog h3 { font-size: clamp(18px, 4.6vw, 21px); line-height: 1.35; }
+.learn-dialog :is(h3, .study-feedback) { scroll-margin-top: 72px; outline: none; }
+.learn-dialog .learn-choices button { min-height: 52px; }
+.learn-choices button > b {
+  display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 9px;
+  background: var(--glass); border: 1px solid var(--glass-border); font-size: 13px;
+}
+.learn-choices button[data-answer=wrong] b, .learn-choices button[data-answer=right] b {
+  color: inherit; border-color: currentColor;
+}
+.tutor-hints:empty, .tutor-hints > div:empty { display: none; }
+.tutor-hints .learn-text { margin: 4px auto 0; justify-content: center; }
+.tutor-hints .learn-clue, .study-feedback .learn-clue, .tutor-retry {
+  text-align: left; background: var(--learn-surface); border: 1px solid var(--glass-border);
+  border-inline-start: 4px solid var(--learn-accent);
+}
+.learn-dialog .tutor-retry { border-inline-start-color: var(--learn-warm); }
+.tutor-retry summary { padding: 11px 0; min-height: 44px; color: var(--learn-accent); font-weight: 700; cursor: pointer; }
+.learn-dialog .learn-clue > b, .learn-dialog .learn-clue p > b:first-child {
+  display: block; margin: 0 0 3px; font-size: 13px; font-weight: 800;
+}
+.learn-dialog .learn-clue > strong { display: block; font-size: 18px; line-height: 1.35; }
+.learn-dialog .study-review > b { margin: 11px 0 0; }
+.learn-dialog .study-review > b + p { margin-top: 3px; }
+.study-feedback { display: grid; gap: 10px; }
+.study-actions > button { flex: 1 1 auto; }
+.study-actions .learn-cta { padding-inline: 10px; }
+.learning .study-free { font-size: 14px; color: var(--learn-muted); }
+@media (max-width: 380px) {
+  .screen.learning .learn-dialog { gap: 10px; }
+  .learn-dialog .learn-clue { padding: 11px; }
+  .learn-dialog .study-actions { gap: 4px; }
+}
+.study-steps { list-style: none; margin: 12px 0; padding: 0; counter-reset: step; }
+.study-steps li { display: flex; align-items: baseline; gap: 9px; margin-block: 8px; }
+.study-steps li::before {
+  counter-increment: step; content: counter(step); flex: 0 0 24px; text-align: center;
+  font-weight: 800; font-size: 13px; line-height: 24px; border-radius: 50%;
+  color: var(--learn-accent); background: var(--glass); border: 1px solid var(--glass-border);
 }

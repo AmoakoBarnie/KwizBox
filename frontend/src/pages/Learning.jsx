@@ -77,7 +77,7 @@ function Plan({ data, practise, guide, show }) {
     </section>
     {data.reviewed && example && <section className="learn-panel learn-line learn-coach">
       <div><h2>AI Tutor</h2>
-        <p className="learn-note">Try a guided example from {example.topic}. No timer or points.</p>
+        <p className="learn-note">Work through {example.topic} with hints, guided retries and follow-up questions.</p>
       </div>
       <button className="learn-cta" data-sound="open" onClick={() => guide(example)}>Try it ›</button>
     </section>}
@@ -290,7 +290,7 @@ function Dashboard({ learner, classLevel, view, show, subject }) {
     selectSubject: name => show('journey', name),
     practise: row => navigate(practiceUrl(classLevel, row)),
     guide: row => setStudy({ row }),
-    retry: mistake => setStudy({ mistake }),
+    retry: mistake => setStudy({ mistake, mistakes: data.mistakes }),
   }
   return <>
     <nav className="learn-nav" aria-label="My Learning">
