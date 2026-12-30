@@ -558,3 +558,7 @@ The share action must already have a ready PNG at tap time to keep the native ca
 ## 2026-12-30 | Second-round regression checks
 
 The January 1 coverage regression reconstructs the pool before the 84 later additions. The separate January 2 test exercises named and Mixed eligibility and the disjoint second draw. A map rollback also needs to omit each PDF reference appended only by the newer items to reproduce historical digests.
+
+## 2026-12-30 | Nine-class evidence
+
+The [reconciliation review](docs/05-testing/question-bank-reviews/2026-12-30.md) reproduced 88 unchanged questions, 18 revisions and two holds. Seven revisions kept their original question text. Comparing only stems misses those changes. Check the draft hashes against the original evidence as well as the retained hashes against the catalogue.

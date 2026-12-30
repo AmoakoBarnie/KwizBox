@@ -553,3 +553,7 @@ After the audio merge in #131, the owner chose the lower-left textbook and asked
 ## 2026-12-30 | Second-round practice questions
 
 Expanded French in Basic 6 and JHS 2–3, Career Technology in JHS 1–2 and Ghanaian Language in JHS 2–3. The two independent reviews identified the same naming key error. Rechecked the corrected items and tested both batch orders. No existing Arabic assignments or live records were changed.
+
+## 2026-12-30 | Question-bank review branch
+
+Two independent AI auditors examined #134 and #66. The [review](docs/05-testing/question-bank-reviews/2026-12-30.md) records their findings, test results, merge conflicts and 108 curriculum references. No questions, PR branches or production data changed.

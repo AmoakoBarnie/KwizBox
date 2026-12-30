@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-30 | Open · SHS 3 English feedback ends mid-sentence
+
+The saved explanation for `-1000164` in `reviewed_questions.json` ends with “with a”. Its recorded digest matches that incomplete text. Remove or finish the final sentence and refresh the evidence without changing the ID or key. [Audit and source location](question-bank-reviews/2026-12-30.md).
+
 ## 2026-12-30 | Share image could expose a room code and point to the wrong host
 
 The PNG printed a challenge code in the mode tile and hard-coded a different web address from the copied text. It also stamped the export date on older results. The new renderer receives a public mode label, the configured game link and the recorded play date. Earlier undated rounds omit the date. Regression coverage includes failed duels, an offline pack with different saved filters and byte equality between preview and download.

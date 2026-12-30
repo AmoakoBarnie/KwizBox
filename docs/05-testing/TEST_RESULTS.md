@@ -1,5 +1,20 @@
 # TEST_RESULTS.md
 
+## Question-bank review 2026-12-30
+
+[Report and CI links](question-bank-reviews/2026-12-30.md) · GitHub file snapshots with verified blob hashes. The local checks used only the relevant files. GitHub Actions ran the full suites against the earlier bases.
+
+| Command | Snapshot | Result |
+| --- | --- | --- |
+| `python3 -m unittest -v scripts.tests.test_reviewed_release` | #66 at `0514ee6e` | 15 passed |
+| `python3 -m unittest -v scripts.tests.test_nine_class_reconciliation` | `56f713f4` with #134’s CSV and test at `44c5af35` | 1 passed |
+| `python3 scripts/build_reviewed_topics.py --check` | Same as above | Passed |
+| `node --test frontend/tests/quizRules.test.js` | #66 and current main | 4 and 6 passed respectively |
+| `python3 scripts/review_question_bank.py audit --bank backend-rust/src/reviewed_questions.json` | #66 and current main | 0 flags in 2,500 and 5,001 entries respectively |
+| `git merge-file -p <main> <common-base> <head>` per modified file | Current main with each PR | 5 conflicting files for #134 and 6 for #66 |
+
+The partial main snapshot first flagged 81 references to unavailable images. Restoring the 58 referenced SVG files from the same revision cleared every flag. In-memory checks showed that #134 detects a changed key or restored draft ID but accepts three incorrect evidence fields described in the report.
+
 ## 2026-12-30 | Second rounds for seven groups
 
 The [review](SECOND_ROUNDS_84.md) covers 84 additions against `0b9b675`.

@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-30 | Question-bank review
+
+Use the [conflict list and test findings](docs/05-testing/question-bank-reviews/2026-12-30.md) to update #134 and rerun CI. Keep the 106 IDs from #67 and both holds. Track the incomplete SHS 3 English explanation separately. No PR was closed or merged.
+
 ## 2026-12-30 | Seven second rounds
 
 See the [item evidence and release boundary](docs/05-testing/SECOND_ROUNDS_84.md). The two new batches are additive. Verify the target database, back up before installation and recheck Daily eligibility dates before any deployment. The full fixture has 71 groups of at least 24 classic items.

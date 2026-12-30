@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-30 | Question-bank review
+
+The [two independent audits](docs/05-testing/question-bank-reviews/2026-12-30.md) agree that #134 needs conflict resolution and #66 is superseded by #67. Both passed CI on their earlier bases. This review branch contains documentation only.
+
 ## 2026-12-30 | Practice coverage
 
 The [84-question expansion](docs/05-testing/SECOND_ROUNDS_84.md) brings the reviewed fixture to 5,001 source records, 4,994 mapped items and 4,184 classic questions. Two independent AI reviews matched all final answers. Teacher review, deployment and production installation remain separate.
