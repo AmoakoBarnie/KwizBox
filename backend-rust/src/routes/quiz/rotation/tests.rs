@@ -608,8 +608,9 @@ fn second_rounds_preserve_prior_daily_draws_and_unlock_seven_groups() {
 
 #[test]
 fn shs1_biology_respects_daily_start_in_named_and_mixed_rounds() {
-    check_biology_release(
+    check_daily_release(
         "S1",
+        "Biology",
         -1134976..=-1134901,
         [(2026, 12, 29), (2026, 12, 30)],
         [(2026, 12, 31), (2027, 1, 1)],
@@ -618,23 +619,42 @@ fn shs1_biology_respects_daily_start_in_named_and_mixed_rounds() {
 
 #[test]
 fn shs3_biology_respects_daily_start_in_named_and_mixed_rounds() {
-    check_biology_release(
+    check_daily_release(
         "S3",
+        "Biology",
         -1140760..=-1140701,
         [(2026, 12, 30), (2026, 12, 31)],
         [(2027, 1, 1), (2027, 1, 2)],
     );
 }
 
-fn check_biology_release(
+#[test]
+fn shs_chemistry_respects_daily_start_in_named_and_mixed_rounds() {
+    for (class, ids) in [
+        ("S1", -1140860..=-1140801),
+        ("S2", -1140908..=-1140861),
+        ("S3", -1140928..=-1140909),
+    ] {
+        check_daily_release(
+            class,
+            "Chemistry",
+            ids,
+            [(2026, 12, 30), (2026, 12, 31)],
+            [(2027, 1, 1), (2027, 1, 2)],
+        );
+    }
+}
+
+fn check_daily_release(
     class: &str,
+    named_subject: &str,
     added: std::ops::RangeInclusive<i64>,
     before_dates: [Date; 2],
     eligible_dates: [Date; 2],
 ) {
     let groups = pools();
     let count = added.clone().count();
-    for subject in ["Biology", "Mixed"] {
+    for subject in [named_subject, "Mixed"] {
         let body = request(class, subject, 12);
         let pool = &groups[&(class.into(), subject.into())];
         let prior: Vec<_> = pool
