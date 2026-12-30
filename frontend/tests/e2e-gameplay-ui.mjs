@@ -625,6 +625,18 @@ try {
       assert.ok(bytes.length > 20000)
       assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [1080, 1350])
       const seen = await preview.evaluate(async image => {
+        await image.decode()
+        const canvas = document.createElement('canvas')
+        canvas.width = image.naturalWidth
+        canvas.height = image.naturalHeight
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(image, 0, 0)
+        for (const x of [0, canvas.width - 1]) {
+          const edge = ctx.getImageData(x, 0, 1, canvas.height).data
+          for (let i = 3; i < edge.length; i += 4) {
+            if (edge[i] !== 255) throw new Error(`Transparent card edge at ${x}, ${(i - 3) / 4}`)
+          }
+        }
         const blob = await (await fetch(image.src)).blob()
         return new Promise(resolve => {
           const reader = new FileReader()

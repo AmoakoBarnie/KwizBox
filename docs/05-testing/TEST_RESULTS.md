@@ -4,6 +4,7 @@
 
 Based on `42f0a46`. Local tests ran from `frontend` using a Chromium executable with WebGL disabled.
 
+- [CI for the first revision](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52702679046) passed all eleven jobs. A follow-up PNG check on a light background caught a gap at pixel (0, 515) where the illustration stopped above the rounded panel. The new browser assertion failed there before the fix and passed on both edges after extending the illustration. The production build and 190 Node tests passed again. The downloaded Chromium and WebKit cards were fully opaque and the offline export passed.
 - `node build/brandIcons.mjs` regenerated the web and Android exports. The initial foreground reached 34.01 dp from the centre. After increasing its inset, all five densities fit inside the 33 dp radius (maximum measured 32.06 dp at alpha above 16/255). The drawable XML and SVG files parsed successfully.
 - `npm run build` passed with the existing large-chunk advisory. `node --test tests/*.test.js` passed 190/190. A new metadata assertion initially caught missing image links. Registering the Vite plugin fixed the built HTML.
 - `node tests/run-gameplay-browser.mjs` passed 17 gameplay, 27 UI, three sound groups and the tutor suite. The landing test initially caught changed homepage copy. Restored the original description and kept the social description separate. The saved 1080 × 1350 PNG matched the preview bytes. `node tests/auth-offline.mjs` passed all seven scenarios.

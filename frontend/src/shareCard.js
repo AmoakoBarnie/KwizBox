@@ -75,8 +75,16 @@ async function artwork() {
 }
 
 function header(ctx, campus, logo, mode) {
-  if (campus) ctx.drawImage(campus, 0, 0, W, 515)
-  else panel(ctx, 0, 0, W, 515, 0, gradient(ctx, 0, 515, '#0089ee', '#99efff'))
+  const panelTop = 476
+  const radius = 64
+  // Cover the full curve on both sides without stretching the school.
+  const height = panelTop + radius
+  if (campus) {
+    const width = Math.max(W, height * campus.naturalWidth / campus.naturalHeight)
+    ctx.drawImage(campus, (W - width) / 2, 0, width, width * campus.naturalHeight / campus.naturalWidth)
+  } else {
+    panel(ctx, 0, 0, W, height, 0, gradient(ctx, 0, height, '#0089ee', '#99efff'))
+  }
   ctx.save()
   ctx.shadowColor = '#09395355'
   ctx.shadowOffsetY = 9
@@ -87,7 +95,7 @@ function header(ctx, campus, logo, mode) {
   glint(ctx, 148, 128, 33, '#ffffff')
   glint(ctx, 927, 98, 21, '#fff5ab')
   glint(ctx, 416, 272, 16, '#ffffff')
-  panel(ctx, 0, 476, W, H, 64, gradient(ctx, 476, 1290, '#143961', '#0c1c35'))
+  panel(ctx, 0, panelTop, W, H, radius, gradient(ctx, panelTop, 1290, '#143961', '#0c1c35'))
   const color = mode === 'Daily Challenge' ? gold : mode === 'Free Play' ? mint : blue
   ctx.font = '800 40px Poppins, system-ui, sans-serif'
   const w = Math.min(820, ctx.measureText(mode).width + 112)
