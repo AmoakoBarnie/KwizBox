@@ -2,18 +2,30 @@
 // Keep notebook feedback intact, including media evidence and multi-part keys.
 import { isPair } from './interactiveAnswers.js'
 
-export const lessonSize = 3
+export const lessonSizes = [3, 6, 12]
+export const defaultLesson = { count: 3, allTopics: false }
+
+// Never broaden scope when a topic is missing or when revisiting a mistake.
+export function lessonOptions(study) {
+  if (study.mistake) return defaultLesson
+  const { count, allTopics } = study.options ?? defaultLesson
+  return {
+    count: lessonSizes.includes(count) ? count : defaultLesson.count,
+    allTopics: allTopics === true,
+  }
+}
 
 const classic = new Set(['mcq', 'true_false', 'image_mcq', 'blank_choice', 'picture_id', 'fill_blank'])
 const difficulty = ['Easy', 'Medium', 'Hard']
 
-function sameTopic(q, focus) {
-  return q?.class_level === focus.class_level && q.subject === focus.subject && q.topic === focus.topic
+function inScope(q, focus, allTopics) {
+  return q?.class_level === focus.class_level && q.subject === focus.subject && q.subject !== 'Mixed' &&
+    typeof q.topic === 'string' && q.topic.trim() && (allTopics || q.topic === focus.topic)
 }
 
-export function practiceItems(pack, focus) {
+export function practiceItems(pack, focus, { allTopics } = defaultLesson) {
   if (!Array.isArray(pack)) return []
-  return pack.filter(q => q && sameTopic(q, focus) && Number.isInteger(q.id) &&
+  return pack.filter(q => q && inScope(q, focus, allTopics) && Number.isInteger(q.id) &&
     classic.has(q.question_type) && typeof q.question === 'string' && q.question.trim() &&
     Array.isArray(q.options) && q.options.length >= 2 &&
     q.options.every(value => typeof value === 'string' && value.trim()) &&
@@ -25,7 +37,7 @@ export function practiceItems(pack, focus) {
 
 // Prefer another example of this skill. After a hint or a miss, favour a
 // gentler example. After an independent answer, invite a small stretch.
-export function followUps(current, items, supported) {
+export function followUps(current, items, supported, { count, allTopics } = defaultLesson) {
   const focus = current.question
   const seenIds = new Set([focus.id])
   const stem = q => q.question.trim().toLowerCase().replace(/\s+/g, ' ')
@@ -33,16 +45,16 @@ export function followUps(current, items, supported) {
   const level = difficulty.indexOf(focus.difficulty)
   const target = Math.max(0, Math.min(2, level + (supported ? -1 : 1)))
   function priority({ question: q }) {
-    const related = focus.sub_topic && q.sub_topic === focus.sub_topic ? 4 : 0
+    const related = q.topic === focus.topic && focus.sub_topic && q.sub_topic === focus.sub_topic ? 4 : 0
     const rank = difficulty.indexOf(q.difficulty)
     return related + (rank < 0 || level < 0 ? 0 : 3 - Math.abs(rank - target))
   }
   return items.filter(({ question: q }) => {
-    if (!sameTopic(q, focus) || seenIds.has(q.id) || seenStems.has(stem(q))) return false
+    if (!inScope(q, focus, allTopics) || seenIds.has(q.id) || seenStems.has(stem(q))) return false
     seenIds.add(q.id)
     seenStems.add(stem(q))
     return true
-  }).sort((a, b) => priority(b) - priority(a)).slice(0, lessonSize - 1)
+  }).sort((a, b) => priority(b) - priority(a)).slice(0, count - 1)
 }
 
 // Describe the submitted attempt without displaying the missing choices,

@@ -59,9 +59,23 @@ test('reviewed questions receive two concise prompts independent of options and 
     for (const text of hints) {
       // Check whole words to avoid false positives from digits or substrings.
       for (const answer of answers) {
-        if (answer.length >= 4) assert.ok(!` ${normalise(text)} `.includes(` ${answer} `), String(id))
+        if (answer.length >= 4 || q.authored_batch === '2026-12-30-jhs-432') assert.ok(!` ${normalise(text)} `.includes(` ${answer} `), String(id))
       }
       assert.notEqual(text, q.explanation, String(id))
     }
   }
+})
+
+test('each new JHS subject offers several different guided methods', () => {
+  const bySubject = new Map()
+  for (const q of questions.values()) {
+    if (q.authored_batch !== '2026-12-30-jhs-432') continue
+    if (!bySubject.has(q.subject)) bySubject.set(q.subject, new Set())
+    bySubject.get(q.subject).add(tutorHints(q)[1])
+  }
+  assert.equal(bySubject.size, 12)
+  for (const [subject, methods] of bySubject) assert.ok(methods.size >= 4, subject)
+  const sport = { class_level: 'B9', subject: 'Physical Education and Health', question_type: 'mcq' }
+  assert.match(tutorHints({ ...sport, question: 'How many points come from 3 wins?' })[0], /scoring/)
+  assert.match(tutorHints({ ...sport, sub_topic: 'Physical Fitness', question: 'What is tested?' })[0], /measured/)
 })

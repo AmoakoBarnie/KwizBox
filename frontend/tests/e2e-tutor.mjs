@@ -40,6 +40,11 @@ try {
   const errors = []
   const requests = []
   let reviewed = true
+  const longer = Array.from({ length: 12 }, (_, i) => ({
+    ...sample, id: 80 + i, topic: i % 2 ? 'Number' : 'Counting',
+    question: 'What is ' + (40 - i) + ' + ' + (2 + i) + '?',
+    explanation: 'Keep the total the same by moving one unit from one part to the other.',
+  }))
   page.on('pageerror', error => { errors.push(error.message); console.error(error.message) })
   await page.addInitScript(() => localStorage.setItem('stem_mute', '1'))
   await page.route('**/*', route => {
@@ -54,7 +59,8 @@ try {
     } })
     if (url.pathname === '/quiz/offline-pack') {
       requests.push(route.request().postDataJSON())
-      return route.fulfill({ json: pack })
+      const body = requests.at(-1)
+      return route.fulfill({ json: body.topic ? pack : longer.slice(0, body.count) })
     }
     if (url.pathname.startsWith('/quiz/')) {
       errors.push(url.pathname)
@@ -89,6 +95,30 @@ try {
   await expect(option(0)).toBeEnabled()
   await expect(dialog).not.toContainText(pack[2].explanation)
   await page.keyboard.press('Escape')
+
+  await button('6 questions').click()
+  await button('Try it ›').click()
+  await expect(dialog).toContainText('Question 1 of 3')
+  await expect(dialog).toContainText('3 available questions')
+  await button('Close').click()
+  await button('Journey').click()
+  await button('12 questions').click()
+  await page.getByLabel('Use any topic in this subject').check()
+  await button('AI Tutor').click()
+  const seen = new Set()
+  for (let i = 1; i <= 12; ++i) {
+    await expect(dialog).toContainText('Question ' + i + ' of 12')
+    const prompt = await dialog.locator('h3').innerText()
+    assert.ok(!seen.has(prompt))
+    seen.add(prompt)
+    assert.equal(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth), true)
+    await expect(dialog).not.toContainText(longer[0].explanation)
+    await option(1).click()
+    if (i < 12) await button('Follow-up question ›').click()
+  }
+  await expect(dialog).toContainText(longer[0].explanation)
+  await expect(button('Follow-up question ›')).toHaveCount(0)
+  await button('Close').click()
 
   await button('Notebook').click()
   const entry = i => page.locator('.learn-entry').nth(i)
@@ -149,7 +179,11 @@ try {
   await option(0).click()
   await expect(dialog).toContainText('Example review 4')
   await expect(dialog).not.toContainText('Follow-up question')
-  assert.deepEqual(requests, [{ ...focus, count: 3, daily: false, practice_catalogue: true }])
+  assert.deepEqual(requests, [
+    { ...focus, count: 3, daily: false, practice_catalogue: true },
+    { ...focus, count: 6, daily: false, practice_catalogue: true },
+    { class_level: 'B4', subject: 'Mathematics', count: 12, daily: false, practice_catalogue: true },
+  ])
   assert.deepEqual(errors, [])
   console.log('PASS tutor hints, retry, worked steps, follow-up, notebook formats, review gate and no scoring')
 } finally {
