@@ -1,6 +1,6 @@
 # SHS Chemistry practice across three years
 
-30 December 2026 · [Previous catalogue](https://github.com/AmoakoBarnie/KwizBox/commit/56f713f4ac6c74e077f0f27c6ff709b82f644790) · [Question evidence](SHS_CHEMISTRY_128.json) · [Release tests](../../scripts/tests/test_shs_chemistry_128.py)
+30 December 2026 · [Previous catalogue](https://github.com/AmoakoBarnie/KwizBox/commit/5d6f2f1098f51d7511561d9ee32b696ba3bfe8ef) · [Question evidence](SHS_CHEMISTRY_128.json) · [Release tests](../../scripts/tests/test_shs_chemistry_128.py)
 
 ## What changed for learners
 
@@ -50,10 +50,10 @@ Two independent AI reviewers solved the 128 questions with different option orde
 
 The additions contain 23 Easy, 62 Medium and 43 Hard questions. Difficulty is an editorial estimate. All 15 groups contain every difficulty and all four correct-answer positions. Earlier keys remain unchanged. Nine groups have three answers in each position. Across the combined bank the counts are A 49, B 65, C 49 and D 49.
 
-- Prompt screening found no repeated stems within the batch or against 9,632 distinct earlier question texts in repository JSON files, both after normalising punctuation and case and after masking numbers and common names. The comparison covers the baseline in Git. Unpublished drafts and a live database were outside its scope.
-- `python3 -B scripts/build_reviewed_topics.py --check` passed. The historical catalogue checks preserve all 5,001 earlier questions, earlier path assignments and 2,782 earlier Daily dates.
-- `python3 -B -m unittest discover -s scripts/tests -v` passed 132 tests. The Chemistry tests cover 3,072 answer orders and the 15 mapped rounds. A disposable SQLite database verified 128 inserts, zero changes on retry, collision handling, rollback, withdrawal and preservation of earlier answer counts.
-- The 84 targeted Node tests passed across quiz rules, curriculum, classes, practice formats, offline practice, tutoring and rewards. GitHub CI runs the Rust selection tests for each year in Chemistry and Mixed.
+- Prompt screening found no repeated stems within the batch or against 10,064 distinct earlier question texts in repository JSON files, both after normalising punctuation and case and after masking numbers and common names. The comparison covers the baseline in Git. Unpublished drafts and a live database were outside its scope.
+- `python3 -B scripts/build_reviewed_topics.py --check` passed. The historical catalogue checks preserve all 5,433 earlier questions, earlier path assignments and 3,214 earlier Daily dates.
+- `python3 -B -m unittest discover -s scripts/tests -v` passed 134 tests. The Chemistry tests cover 3,072 answer orders and the 15 mapped rounds. A disposable SQLite database verified 128 inserts, zero changes on retry, collision handling, rollback, withdrawal and preservation of earlier answer counts.
+- The 93 targeted Node tests passed across quiz rules, curriculum, classes, practice formats, offline practice, tutoring and rewards. GitHub CI runs the Rust selection tests for each year in Chemistry and Mixed.
 
 ## Release handoff
 

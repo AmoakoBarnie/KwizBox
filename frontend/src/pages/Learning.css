@@ -227,3 +227,26 @@ html[data-mode=light] .learning {
   font-weight: 800; font-size: 13px; line-height: 24px; border-radius: 50%;
   color: var(--learn-accent); background: var(--glass); border: 1px solid var(--glass-border);
 }
+
+/* Session controls belong only to the tutor. Graded rounds keep their own length. */
+.tutor-options {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 3px 16px;
+  border-top: 1px solid var(--glass-border); padding-top: 10px;
+  font-size: 14px; font-weight: 650; color: var(--learn-muted);
+}
+.journey-copy .tutor-options { margin-top: 12px; }
+.tutor-length, .tutor-scope { display: flex; align-items: center; gap: 5px; }
+.tutor-length > span { margin-right: 5px; line-height: 1.25; }
+.learning .tutor-length button {
+  min-width: 44px; border-radius: 14px; border: 1px solid var(--glass-border);
+  color: var(--ink); background: var(--bg-1);
+}
+.learning .tutor-length [aria-pressed=true] {
+  background: var(--learn-accent); color: var(--learn-surface);
+  border-color: var(--learn-accent); box-shadow: inset 0 0 0 2px var(--learn-surface);
+}
+.tutor-scope { min-height: 44px; gap: 9px; cursor: pointer; }
+.tutor-scope input {
+  width: 19px; height: 19px; flex: none; margin: 0; cursor: pointer; accent-color: var(--learn-accent);
+}
+.tutor-scope input:focus-visible { outline: 3px solid var(--learn-warm); outline-offset: 3px; }

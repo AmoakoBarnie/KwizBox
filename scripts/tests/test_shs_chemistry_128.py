@@ -49,7 +49,7 @@ class ChemistryReview(unittest.TestCase):
     def setUpClass(cls):
         cls.report = load(ROOT / 'docs/05-testing/SHS_CHEMISTRY_128.json')
         bank = load(SRC / 'reviewed_questions.json')
-        cls.old = bank[:5001]
+        cls.old = bank[:5433]
         cls.new = [q for q in bank if q.get('authored_batch') == BATCH]
         cls.by_id = {q['id']: q for q in cls.old + cls.new}
         cls.mapping = load(MAP)
@@ -143,7 +143,7 @@ class ChemistryReview(unittest.TestCase):
     def test_daily_projections_on_either_side_of_release(self):
         dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
         self.assertEqual(self.report['daily_start_utc'], 20270101)
-        self.assertEqual(dict(list(dates.items())[2782:2910]), {str(i): 20270101 for i in IDS})
+        self.assertEqual(dict(list(dates.items())[3214:3342]), {str(i): 20270101 for i in IDS})
         classic = []
         for q in self.old:
             if q['id'] not in self.path or q['question_type'] not in ('mcq', 'image_mcq', 'true_false'):
@@ -185,7 +185,7 @@ class ChemistryReview(unittest.TestCase):
                    1, 5, 3 FROM reviewed_questions WHERE id NOT BETWEEN ? AND ?""", bounds)
         old = 'SELECT * FROM questions WHERE id NOT BETWEEN ? AND ? ORDER BY id'
         history = db.execute(old, bounds).fetchall()
-        self.assertEqual(len(history), 5001)
+        self.assertEqual(len(history), 5433)
         db.execute('SAVEPOINT collision')
         occupied = dict(self.new[0], question='Earlier record')
         db.execute(install, (json.dumps([occupied]), BATCH))
@@ -202,8 +202,8 @@ class ChemistryReview(unittest.TestCase):
         self.assertEqual(db.execute(visible).fetchall(), [r for r in expected if r[0] not in IDS])
         self.assertEqual(db.execute(install, (data, BATCH)).rowcount, 128)
         self.assertEqual(db.execute(install, (data, BATCH)).rowcount, 0)
-        self.assertEqual(db.execute('SELECT COUNT(*) FROM questions').fetchone(), (5129,))
-        self.assertEqual(db.execute('SELECT COUNT(*) FROM practice_questions').fetchone(), (5122,))
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM questions').fetchone(), (5561,))
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM practice_questions').fetchone(), (5554,))
         self.assertEqual(db.execute(visible).fetchall(), expected)
         db.execute('UPDATE questions SET is_active=0 WHERE id=?', (IDS[0],))
         self.assertEqual(db.execute(install, (data, BATCH)).rowcount, 0)

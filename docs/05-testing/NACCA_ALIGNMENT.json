@@ -496,9 +496,9 @@
       "subject": "Creative Arts"
     }
   ],
-  "reviewed_curriculum.json": "98f2dad136779150f0a22c69f0fdc3fc92ace50959e9fe8230dc0e4550310439",
+  "reviewed_curriculum.json": "936ad9f51e6b5fbfbdb7d1f16d4d7c7920ead023687e9bf2c2a7ab0f85856c10",
   "curriculum_exceptions.json": "3354344892115c531b34374a16ac3dafdb02321bfbb25689c2017e115020dd1b",
-  "reviewed_questions.json": "d401bfde47bab813db059eb1411886d19f6242ad4648b2ad20177ef861795084",
+  "reviewed_questions.json": "487f49afd0dcf07a97a25f7678a6125c663f44e82b5e87c9841d1dc3603cd093",
   "CURRICULUM_AT_E714EB3.json": "6e4eb2081ca7513b29bcd6b7a7ca90fc936282b108deede049e77c5526dcb758",
   "before_shs2": {
     "revision": "2b2d1aafa70146b6102c5e94c59e4a916620e040",
@@ -529,10 +529,16 @@
     "reviewed_curriculum.json": "5ee118c1a67b55723c21711f798e0021fa8afc4e342ca6a8c684869756fdf789",
     "routes/reviewed_daily_start_dates.json": "2bc79df832101ca0eb00dc0c54c2384c7fb94abd046b922814df410161d10c98"
   },
-  "before_shs_chemistry": {
+  "before_jhs_432": {
     "revision": "56f713f4ac6c74e077f0f27c6ff709b82f644790",
     "reviewed_questions.json": "a95b160a07a47374a9012127df44231753431fca4cef9a0efa1e7e5a0ce16fa9",
     "reviewed_curriculum.json": "58c4b78a5bf2d6a16ce023a2c5f563d3c7abe584ad5fb6962f266955d5b248a0",
     "routes/reviewed_daily_start_dates.json": "bee52622c4732c9832593c0718e43eea09f8bd2c1a59068fa9905ca9d9599fea"
+  },
+  "before_shs_chemistry": {
+    "revision": "5d6f2f1098f51d7511561d9ee32b696ba3bfe8ef",
+    "reviewed_questions.json": "20ab7fbb49a05ca36f1d05169f60bc34982230bd8293e26e9e5fabca1ad6a575",
+    "reviewed_curriculum.json": "99d1f510a999536073778b913233c22cec1c18f59faffedb8fd1675eaa7978bd",
+    "routes/reviewed_daily_start_dates.json": "b4871e7349240654e57e15f25dfc7e822e96a01916c49ea68dd814ca44daf641"
   }
 }

@@ -1,6 +1,10 @@
 # Guided AI Tutor
 
-Open **My Learning** and choose **Try it** on Today, **AI Tutor** on a Journey topic, or a question from the Mistake Notebook. These lessons are available in reviewed practice. A lesson can contain one to three questions. Closing it clears the lesson.
+Open **My Learning** and choose **Try it** on Today, **AI Tutor** on a Journey topic, or a question from the Mistake Notebook. These lessons are available in reviewed practice. Closing the lesson clears the current answers.
+
+## Session length
+
+On Today or Journey, choose **3**, **6** or **12** under **Tutor questions** before you start. The default is three questions on the selected topic. Tick **Use any topic in this subject** to draw from the whole subject in the current class. A single topic may have fewer examples. The counter reflects the distinct questions available, and the tutor explains a short session before the first answer. The length controls do not affect graded rounds or the Mistake Notebook.
 
 ## Teaching and retries
 
@@ -11,10 +15,10 @@ Open **My Learning** and choose **Try it** on Today, **AI Tutor** on a Journey t
 
 ## Question sources
 
-Today and Journey request up to three classic practice questions for the selected class, subject and topic. The notebook uses related mistakes first. For an isolated non-listening mistake, a follow-up can request more examples from that topic. Some topics have a single item. A failed request leaves the current solution in place.
+Today and Journey request a single classic practice pack of the chosen size. The class and subject stay fixed. The tutor drops repeated IDs and repeated prompts. The notebook keeps a focused session of up to three questions, using related mistakes first. For an isolated non-listening mistake, a follow-up can request more examples from that topic. Some topics have a single item. A failed request leaves the current solution in place.
 
 Hints and responses stay on the device. The tutor does not submit scores or change the notebook. A correct answer in a graded round is still required to clear a mistake.
 
 ## Checks
 
-From the frontend directory, run `node --test tests/learningTutor.test.js tests/tutorPractice.test.js` for strategy selection, spoiler checks, question filtering, ordering and arithmetic. Run `node tests/run-gameplay-browser.mjs` for the browser suite including the 320-pixel tutor journey. The browser test uses local fixtures for guided practice, reading, dictation, multi-select, calculation notes and the unreviewed fallback.
+From the frontend directory, run `node --test tests/learningTutor.test.js tests/tutorPractice.test.js` for strategy selection, spoiler checks, question filtering, ordering and arithmetic. Run `node tests/run-gameplay-browser.mjs` for the browser suite including the 320-pixel tutor journey. The browser test uses local fixtures for a 12-question session, short packs, guided practice, reading, dictation, multi-select, calculation notes and the unreviewed fallback.

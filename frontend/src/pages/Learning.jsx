@@ -11,6 +11,8 @@ import { CLASSES, classLabel } from '../classLevels.js'
 import {
   dailyPlan, learningPath, listeningTopic, masteryMap, percentage, practiceUrl, revisionTopics, topicKey, weeklyReport,
 } from '../learning.js'
+import TutorOptions from '../components/TutorOptions.jsx'
+import { defaultLesson } from '../tutorPractice.js'
 import StudyQuestion from '../components/StudyQuestion.jsx'
 import './Learning.css'
 import { playSound } from '../sound.js'
@@ -30,6 +32,7 @@ function Plan({ data, practise, guide, show }) {
   const example = guided.find(row => !row.done) || guided[0]
   const revise = revisionTopics(data.topics, data.mistakes)
   const [all, setAll] = useState(false)
+  const [options, setOptions] = useState(defaultLesson)
   return <>
     <section className="learn-panel learn-plan">
       <div className="learn-line">
@@ -75,11 +78,15 @@ function Plan({ data, practise, guide, show }) {
       {data.mistakes.length > 0 && <button className="learn-cta" onClick={() => show('notebook')}>
         Review mistakes ({data.mistakes.length}) ›</button>}
     </section>
-    {data.reviewed && example && <section className="learn-panel learn-line learn-coach">
-      <div><h2>AI Tutor</h2>
-        <p className="learn-note">Work through {example.topic} with hints, guided retries and follow-up questions.</p>
+    {data.reviewed && example && <section className="learn-panel learn-coach">
+      <div className="learn-line">
+        <div><h2>AI Tutor</h2>
+          <p className="learn-note">{subjectLabel(example.subject, data.class_level)} · {options.allTopics ? 'All topics' : example.topic}</p>
+        </div>
+        <button className="learn-cta" data-sound="open" onClick={() => guide(example, options)}>Try it ›</button>
       </div>
-      <button className="learn-cta" data-sound="open" onClick={() => guide(example)}>Try it ›</button>
+      <p className="learn-note">Get hints and guided retries. Practise at your own pace without changing your marks.</p>
+      <TutorOptions value={options} onChange={setOptions} />
     </section>}
   </>
 }
@@ -88,6 +95,7 @@ function Journey({ data, practise, guide, subject, selectSubject }) {
   const { user } = useAuth()
   const focus = useRef(null)
   const [picked, setPicked] = useState(null)
+  const [options, setOptions] = useState(defaultLesson)
   const subjects = [...new Set(data.topics.map(row => row.subject))]
   const current = subjects.includes(subject) ? subject : (revisionTopics(data.topics, data.mistakes)[0]?.subject || dailyPlan(data)[0].subject)
   const path = learningPath(data.topics, current)
@@ -132,8 +140,10 @@ function Journey({ data, practise, guide, subject, selectSubject }) {
             {topic.mastered ? 'Review' : 'Practise'} <span aria-hidden="true">→</span>
           </button>
           {data.reviewed && !listeningTopic(topic) &&
-            <button className="journey-tutor" data-sound="open" onClick={() => guide(topic)}><Icon name="books" /> AI Tutor</button>}
+            <button className="journey-tutor" data-sound="open" onClick={() => guide(topic, options)}><Icon name="books" /> AI Tutor</button>}
         </div>
+        {data.reviewed && !listeningTopic(topic) &&
+          <TutorOptions value={options} onChange={setOptions} />}
       </div>
     </div>
     <div className="journey-key">
@@ -289,7 +299,7 @@ function Dashboard({ learner, classLevel, view, show, subject }) {
     data, show, subject,
     selectSubject: name => show('journey', name),
     practise: row => navigate(practiceUrl(classLevel, row)),
-    guide: row => setStudy({ row }),
+    guide: (row, options) => setStudy({ row, options }),
     retry: mistake => setStudy({ mistake, mistakes: data.mistakes }),
   }
   return <>
