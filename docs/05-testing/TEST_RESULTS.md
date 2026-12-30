@@ -1,5 +1,9 @@
 # TEST_RESULTS.md
 
+## 2026-12-30 | SHS diagrams
+
+[SHS diagrams](SHS_DIAGRAMS_24.md) passed all 132 Python tests, curriculum verification, the 5,457-row audit and 194 frontend tests. The three interactive Rust tests passed on this build. Before integrating #141, the Rust suite passed 307 tests on the parallel run with five HTTP 504 setup failures. Both affected targets passed all 20 tests with one test thread, bringing the total to 312 distinct passes and one ignored simulation. Chromium submitted each of 24 questions correctly using touch at 320 px and keyboard at 390 px. Each run checked 96 marker positions at fit and zoom, text descriptions, withheld keys and final scores. These were emulations against local disposable databases.
+
 ## 2026-12-30 | Second rounds for seven groups
 
 The [review](SECOND_ROUNDS_84.md) covers 84 additions against `0b9b675`.

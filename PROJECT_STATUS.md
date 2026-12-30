@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-30 | SHS diagrams
+
+The first 24 [SHS diagrams](docs/05-testing/SHS_DIAGRAMS_24.md) cover eight subjects per year. The reviewed fixture has 5,457 source rows, 5,450 mapped questions and 4,616 classic questions. All 96 matches agree with one independent blind review. Production installation and teacher review remain separate.
+
 ## 2026-12-30 | Practice coverage
 
 The [84-question expansion](docs/05-testing/SECOND_ROUNDS_84.md) brings the reviewed fixture to 5,001 source records, 4,994 mapped items and 4,184 classic questions. Two independent AI reviews matched all final answers. Teacher review, deployment and production installation remain separate.

@@ -16,10 +16,16 @@ const dir = await mkdtemp(join(tmpdir(), 'kwizbox-visual-'))
 const database = join(dir, 'learning.db')
 const indices = row => Array.from(String(row.answer_index), n => Number(n) - 1)
 // Set JHS_DIAGRAMS=1 for the extension only, with two questions per pool.
+// SHS_DIAGRAMS=1 exercises the single new diagram in each of 24 SHS pools.
+const shs = process.env.SHS_DIAGRAMS === '1'
 const extra = process.env.JHS_DIAGRAMS === '1'
 const width = Number(process.env.JHS_WIDTH || 320)
-const batch = extra ? '2026-12-28-jhs-diagrams-18' : '2026-12-27-jhs-interactive-45'
-const count = extra ? 2 : 5
+const batch = shs ? '2026-12-30-shs-diagrams-24' : extra ? '2026-12-28-jhs-diagrams-18' : '2026-12-27-jhs-interactive-45'
+const count = shs ? 1 : extra ? 2 : 5
+const grades = shs ? ['S1', 'S2', 'S3'] : ['B7', 'B8', 'B9']
+const subjects = shs
+  ? ['Mathematics', 'Physics', 'Biology', 'Chemistry', 'Geography', 'Economics', 'Computing', 'General Science']
+  : ['Mathematics', 'Science', 'Computing']
 let server, browser
 
 try {
@@ -55,7 +61,7 @@ with db:
     args: ['--no-sandbox', '--disable-webgl'] })
   const errors = []
   let checks = 0
-  for (const grade of ['B7', 'B8', 'B9']) {
+  for (const grade of grades) {
     if (checks === 30) await new Promise(resolve => setTimeout(resolve, 62000))
     const context = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
     const login = await context.request.post(base + '/auth/guest', {
@@ -65,9 +71,9 @@ with db:
     const page = await context.newPage()
     page.on('pageerror', e => errors.push(e.message))
     page.setDefaultTimeout(8000)
-    for (const subject of ['Mathematics', 'Science', 'Computing']) {
+    for (const subject of subjects) {
       const pending = page.waitForResponse(r => r.url() === base + '/quiz/pack')
-      await page.goto(base + '/quiz?class_level=' + grade + '&subject=' + subject + '&perfect_run=true')
+      await page.goto(base + '/quiz?class_level=' + grade + '&subject=' + encodeURIComponent(subject) + '&perfect_run=true')
       const pack = await (await pending).json()
       assert.equal(pack.length, count, JSON.stringify(pack))
       assert.equal(new Set(pack.map(q => q.id)).size, count)
@@ -128,9 +134,9 @@ with db:
     }
     await context.close()
   }
-  assert.equal(checks, count * 9)
+  assert.equal(checks, count * grades.length * subjects.length)
   assert.deepEqual(errors, [])
-  console.log('PASS', checks, 'JHS items and', extra ? 72 : 36, 'aligned markers at fit and zoom, width', width)
+  console.log('PASS', checks, shs ? 'SHS items and' : 'JHS items and', shs ? 96 : extra ? 72 : 36, 'aligned markers at fit and zoom, width', width)
 } finally {
   await browser?.close()
   if (server && server.exitCode === null) {
@@ -149,7 +155,7 @@ async function respond(container, row) {
   const left = i => container.locator((diagram ? '.pair-marker' : '.pair-prompt') + '[data-index="' + i + '"]')
   const right = i => container.locator('.pair-choice[data-index="' + i + '"]')
   for (const [i, choice] of expected.entries()) {
-    if (extra && width === 320) {
+    if ((shs || extra) && width === 320) {
       await left(i).tap()
       await right(choice).tap()
     } else {

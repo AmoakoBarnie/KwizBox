@@ -34,7 +34,9 @@ A new SQLite file starts with an empty schema. The demo uses only reviewed quest
 
 ## Reviewed questions
 
-The [catalogue](backend-rust/src/reviewed_questions.json) contains **4,917 questions with unique IDs** across **28 subjects**, **9 class levels** and **123 class–subject combinations**. The [curriculum map](backend-rust/src/reviewed_curriculum.json) maps 4,910 records to 1,067 class-specific subtopics after [seven exclusions](backend-rust/src/curriculum_exceptions.json). Each combination has at least 12 classic questions before live and date filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
+The [catalogue](backend-rust/src/reviewed_questions.json) contains **5,457 questions with unique IDs** across **28 subjects**, **9 class levels** and **123 class–subject combinations**. The [curriculum map](backend-rust/src/reviewed_curriculum.json) maps 5,450 records to 1,067 class-specific subtopics after [seven exclusions](backend-rust/src/curriculum_exceptions.json). Each combination has at least 12 classic questions before live and date filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
+
+The first 24 [SHS diagrams](docs/05-testing/SHS_DIAGRAMS_24.md) give each year eight online Free Play questions with four labelled targets, text descriptions and explanations.
 
 The [primary practice batch](docs/05-testing/PRIMARY_72.md) adds 12 questions each to BS4 and BS5 French, BS4 History, and BS4–BS6 Physical Education. These groups reached 24 each before the following additions.
 

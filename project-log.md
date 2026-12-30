@@ -553,3 +553,7 @@ After the audio merge in #131, the owner chose the lower-left textbook and asked
 ## 2026-12-30 | Second-round practice questions
 
 Expanded French in Basic 6 and JHS 2–3, Career Technology in JHS 1–2 and Ghanaian Language in JHS 2–3. The two independent reviews identified the same naming key error. Rechecked the corrected items and tested both batch orders. No existing Arabic assignments or live records were changed.
+
+## 2026-12-30 | SHS diagrams
+
+Used the existing diagram format to add eight subjects per SHS year. One blind reviewer checked the curriculum pages and solved all 96 final matches. The [review evidence](docs/05-testing/SHS_DIAGRAMS_24.md) records replacement tasks, duplicate-screen limits and the isolated installation tests. No migration, deployment or live database write.

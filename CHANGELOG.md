@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-30 | SHS diagrams
+
+Added [SHS diagrams](docs/05-testing/SHS_DIAGRAMS_24.md) for SHS 1–3 in online Free Play. Learners can zoom, switch to text descriptions and match four labels per question. All existing grades, question IDs and competitive pools are unchanged.
+
 ## 2026-12-30 | Second rounds for seven groups
 
 The reviewed bank gains 36 French, 24 Career Technology and 24 Ghanaian Language questions. Each of the [seven groups](docs/05-testing/SECOND_ROUNDS_84.md) can now supply two separate rounds of twelve in the full fixture. Existing Arabic content is unchanged.

@@ -21,7 +21,7 @@ print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
 PYTHON
 ```
 
-With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.md), [SHS 2](../05-testing/SHS2_214.md), [coverage](../05-testing/COVERAGE_605.md), [SHS 1 Biology](../05-testing/SHS1_BIOLOGY_76.md), [SHS 3 Biology](../05-testing/SHS3_BIOLOGY_60.md) and [seven second rounds](../05-testing/SECOND_ROUNDS_84.md) additions this yields 5,001 unique IDs, 28 subjects, nine classes and 123 pools. The smallest source and mapped pools each have 12 questions before live and date filters. Keep these three inventories separate.
+With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.md), [SHS 2](../05-testing/SHS2_214.md), [coverage](../05-testing/COVERAGE_605.md), [SHS 1 Biology](../05-testing/SHS1_BIOLOGY_76.md), [SHS 3 Biology](../05-testing/SHS3_BIOLOGY_60.md), [seven second rounds](../05-testing/SECOND_ROUNDS_84.md), [JHS 432](../05-testing/JHS_432.md) and [SHS diagrams](../05-testing/SHS_DIAGRAMS_24.md) additions this yields 5,457 unique IDs, 28 subjects, nine classes and 123 pools. The smallest source and mapped pools each have 12 questions before live and date filters. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -29,7 +29,7 @@ With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.
 | Reviewed catalogue | The JSON embedded at build time. Adding an authored batch to Git alone leaves the mounted database unchanged. |
 | Playable questions | In reviewed mode, [learner_questions](../../backend-rust/src/learner_questions.sql) requires a matching active ID and the original or reviewed subject, class and question text. The reviewed row supplies the answer and explanation. |
 
-[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) require a supported curriculum path and a match on ID, original class and subject. The path supplies the current teaching labels. Of 5,001 reviewed records, 4,994 remain before live and format filters. The map covers 1,067 class-specific subtopics and includes 4,184 classic questions. All 123 class–subject pairs have at least 12 classic questions in the complete fixture. Seven excluded IDs stay in the source bank. Classic selection uses the same mapping with its format filter. Old challenge versions still resolve the original payload. See [ADR 020](../07-project-history/decisions/ADR-020-nacca-alignment.md). Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
+[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) require a supported curriculum path and a match on ID, original class and subject. The path supplies the current teaching labels. Of 5,457 reviewed records, 5,450 remain before live and format filters. The map covers 1,067 class-specific subtopics and includes 4,616 classic questions. All 123 class–subject pairs have at least 12 classic questions in the complete fixture. Seven excluded IDs stay in the source bank. Classic selection uses the same mapping with its format filter. Old challenge versions still resolve the original payload. See [ADR 020](../07-project-history/decisions/ADR-020-nacca-alignment.md). Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
 
 ### Interactive answer keys
 
@@ -42,6 +42,8 @@ Batch `2026-12-27-visual-90` uses IDs −1132651 through −1132740. For matchin
 Batch `2026-12-27-jhs-interactive-45` uses IDs −1132901 through −1132945. All 45 items use existing online practice formats. The nine new approved paths are `/media/questions/jhs-01.svg` through `/media/questions/jhs-09.svg`. The classic pool at that release contained 2,826 questions.
 
 The proposed extension `2026-12-28-jhs-diagrams-18` adds IDs −1134001 through −1134018 and assets `jhs-10.svg` through `jhs-27.svg`. It retains all prior IDs, the 2,942 classic questions on b6540111 and the existing four-pair format. [Item evidence](../05-testing/JHS_DIAGRAMS_18.json) includes indicator pages and artwork hashes. No migration or history rewrite is required.
+
+Batch `2026-12-30-shs-diagrams-24` adds IDs −1143001 through −1143024 and images `shs-01.svg` through `shs-24.svg`. Each ID joins an existing SHS teaching path. It uses the same four-pair storage and requires both Free Play capabilities. [Evidence](../05-testing/SHS_DIAGRAMS_24.json) records the expected labels, the independent answers and the asset hashes.
 
 ## Reading passages
 

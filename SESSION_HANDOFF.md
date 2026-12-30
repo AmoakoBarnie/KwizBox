@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-30 | SHS diagrams
+
+See the [SHS diagrams](docs/05-testing/SHS_DIAGRAMS_24.md) for exact PDF pages, assessment limits and verification commands. The reviewed batch is `2026-12-30-shs-diagrams-24`. It uses the existing four-pair format. No production install was performed. The separate admin image picker still lists only its previous diagrams.
+
 ## 2026-12-30 | Seven second rounds
 
 See the [item evidence and release boundary](docs/05-testing/SECOND_ROUNDS_84.md). The two new batches are additive. Verify the target database, back up before installation and recheck Daily eligibility dates before any deployment. The full fixture has 71 groups of at least 24 classic items.

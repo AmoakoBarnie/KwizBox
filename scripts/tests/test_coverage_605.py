@@ -21,9 +21,14 @@ class Coverage(unittest.TestCase):
         cls.new = cls.rows[4176:4781]
         cls.paths = load(MAP)
         cls.dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
+        # Remove the SHS diagram IDs first to recover the JHS catalogue.
+        diagrams = load(ROOT / 'docs/05-testing/SHS_DIAGRAMS_24.json')
+        picture_ids = {item['id'] for item in diagrams['items']}
+        cls.before_diagrams = [dict(p, ids=[i for i in p['ids'] if i not in picture_ids])
+                               for p in cls.paths]
         # The JHS release only appends IDs to existing paths.
         jhs = {q['id'] for q in cls.rows if q.get('authored_batch') == '2026-12-30-jhs-432'}
-        cls.before_jhs = [dict(p, ids=[n for n in p['ids'] if n not in jhs]) for p in cls.paths]
+        cls.before_jhs = [dict(p, ids=[n for n in p['ids'] if n not in jhs]) for p in cls.before_diagrams]
         # Reconstruct the map before the two practice batches covering seven groups.
         expansion = load(ROOT / 'docs/05-testing/SECOND_ROUNDS_84.json')
         added_ids = {r['id'] for r in expansion['items']}
@@ -61,6 +66,7 @@ class Coverage(unittest.TestCase):
             ('before_shs3_biology', 4857, self.before_shs3, 2638),
             ('before_second_rounds', 4917, self.before_second_rounds, 2698),
             ('before_jhs_432', 5001, self.before_jhs, 2782),
+            ('before_shs_diagrams', 5433, self.before_diagrams, 3214),
         ):
             with self.subTest(revision=revision):
                 base = evidence[revision]

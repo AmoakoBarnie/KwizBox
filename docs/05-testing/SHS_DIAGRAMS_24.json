@@ -1,0 +1,559 @@
+{
+  "batch": "2026-12-30-shs-diagrams-24",
+  "predecessor_count": 5433,
+  "predecessor_sha256": "6347f905be136611a65ff884adf05d1a15192f739d7f9d2a5f3fafc0bbe8a087",
+  "items": [
+    {
+      "id": -1143001,
+      "title": "Arrow maps",
+      "standard": "1.2.2.CS.1",
+      "indicator": "1.2.2.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=74",
+      "answer": {
+        "Top to bottom, middle to top, bottom to middle": "One-to-one function",
+        "Top and middle to middle, bottom to top": "Many-to-one function",
+        "Top to top, middle has no arrow, bottom to bottom": "An input has no image",
+        "Top to both top and bottom, middle and bottom to middle": "An input has two images"
+      },
+      "question_sha256": "736d4eb7fe6b6a3572f448fc0f213997d0ca08c09aa53e8b22024aa58cfdba24",
+      "image_sha256": "be4109c02f271f8f1391766a7346cc717c216fb68f967cf34b018d9a3bf7d4f5",
+      "skill": "Test existence and uniqueness of an image before classifying an arrow map.",
+      "pdf_page": 74,
+      "blind_answers": [
+        "One-to-one function",
+        "Many-to-one function",
+        "An input has no image",
+        "An input has two images"
+      ]
+    },
+    {
+      "id": -1143002,
+      "title": "Tracking a trolley",
+      "standard": "1.1.3.CS.1",
+      "indicator": "1.1.3.LI.3",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=38",
+      "answer": {
+        "Straight line sloping down": "Constant negative velocity",
+        "Horizontal line above zero": "At rest",
+        "A rising straight segment followed by a falling straight segment": "Reverses direction",
+        "Straight line sloping up": "Constant positive velocity"
+      },
+      "question_sha256": "ba42edee86325436185306aef4fe1cfe27cfc0cc813970764d3138b40fd5f2ba",
+      "image_sha256": "4bb3d0fa0dda75fb4a6550f241fca6bbf1efe89a42c77dd8ba1c7447c6d79989",
+      "skill": "Infer direction, rest and reversal from the slope of a displacement graph.",
+      "pdf_page": 38,
+      "blind_answers": [
+        "Constant negative velocity",
+        "At rest",
+        "Reverses direction",
+        "Constant positive velocity"
+      ]
+    },
+    {
+      "id": -1143003,
+      "title": "Checking a field record",
+      "standard": "1.1.3.1.CS.1",
+      "indicator": "1.1.3.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=43",
+      "answer": {
+        "Toothed, branching, pointed. Record 1 → 2 → 3 → R": "Wrong at step 1",
+        "Smooth, parallel veins, pointed. Record 1 → 2 → 3 → R": "Wrong at step 2",
+        "Smooth, branching, rounded. Record 1 → 2 → 3 → R": "Wrong at step 3",
+        "Smooth, branching, pointed. Record 1 → 2 → 3 → R": "Correct throughout"
+      },
+      "question_sha256": "561323705dbb2439ab47568af86167d6a1b969e4dcb1af4176c55dba899a9615",
+      "image_sha256": "d7d9003f0f256188ea66d1a4b4a688defcf4a12bcb583561a925c7ad0dbb85bc",
+      "skill": "Diagnose the first misread feature in a recorded dichotomous key path.",
+      "pdf_page": 43,
+      "blind_answers": [
+        "Wrong at step 1",
+        "Wrong at step 2",
+        "Wrong at step 3",
+        "Correct throughout"
+      ]
+    },
+    {
+      "id": -1143004,
+      "title": "Reading the 2p orbitals",
+      "standard": "1.1.1.CS.1",
+      "indicator": "1.1.1.LI.8",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=32",
+      "answer": {
+        "One box with opposite arrows, two with one up arrow each": "O · 1s² 2s² 2p⁴",
+        "One up arrow and two empty boxes": "B · 1s² 2s² 2p¹",
+        "One up arrow in each box": "N · 1s² 2s² 2p³",
+        "Two boxes with one up arrow each, one empty": "C · 1s² 2s² 2p²"
+      },
+      "question_sha256": "ebfc200d7018fc0edbfd6001b16265ff92b267983803157eb2c6602c0cc9e8f7",
+      "image_sha256": "0a62f4044cd6c6abe9cf0589f988f2c86e42a5ef1a17aba453eda8a7c63e7c2f",
+      "skill": "Relate the 2p box occupancy to a neutral atom and its configuration.",
+      "pdf_page": 32,
+      "blind_answers": [
+        "O · 1s² 2s² 2p⁴",
+        "B · 1s² 2s² 2p¹",
+        "N · 1s² 2s² 2p³",
+        "C · 1s² 2s² 2p²"
+      ]
+    },
+    {
+      "id": -1143005,
+      "title": "Reading contour spacing",
+      "standard": "1.2.1.CS.2",
+      "indicator": "1.2.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=46",
+      "answer": {
+        "A 100, middle 120, B 160": "Uphill, second half steeper",
+        "A 160, middle 120, B 100": "Downhill, first half steeper",
+        "A 100, middle 140, B 160": "Uphill, first half steeper",
+        "A 160, middle 140, B 100": "Downhill, second half steeper"
+      },
+      "question_sha256": "038b5d0beef53fda2c70eaccdfe1b2a605db1401bf47b4a913b0134e9c0fdff9",
+      "image_sha256": "180dc9ecb18ec54f02c49f71269fd3f241f6f991f0b0d06c5342f063c1002437",
+      "skill": "Use equal half-distances to separate slope magnitude from direction.",
+      "pdf_page": 46,
+      "blind_answers": [
+        "Uphill, second half steeper",
+        "Downhill, first half steeper",
+        "Uphill, first half steeper",
+        "Downhill, second half steeper"
+      ]
+    },
+    {
+      "id": -1143006,
+      "title": "One more slice",
+      "standard": "1.1.3.CS.1",
+      "indicator": "1.1.3.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=33",
+      "answer": {
+        "Totals 9, 15, 17": "4 units",
+        "Totals 10, 17, 21": "3 units",
+        "Totals 8, 13, 13": "5 units",
+        "Totals 10, 18, 17": "9 units"
+      },
+      "question_sha256": "b3770ba0174cf0bdb4896ff3603d7b5c7ca575f00a274f5a8fe2eb1e9fa5734c",
+      "image_sha256": "567009864508119f662754037a178d191c93e422d865be1c91c969adb22d4699",
+      "skill": "Compute two successive marginal utilities and compare the gains.",
+      "pdf_page": 33,
+      "blind_answers": [
+        "4 units",
+        "3 units",
+        "5 units",
+        "9 units"
+      ]
+    },
+    {
+      "id": -1143007,
+      "title": "Tracing assignments",
+      "standard": "1.2.2.CS.1",
+      "indicator": "1.2.2.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=44",
+      "answer": {
+        "x takes y, then y takes x": "print(5, 5)",
+        "t takes x, then x takes y, then y takes t": "print(5, 2)",
+        "y takes x, then x takes y": "print(2, 2)",
+        "t takes y, then y takes x, then y takes t": "print(2, 5)"
+      },
+      "question_sha256": "14e172e2dca03ff70fd2a7cf97ccdd2809b2a0f695a7f819acd0bed98534d813",
+      "image_sha256": "97d99d37d5efd30bb29cf01838167db5346115ff37593a93f71f1d71e7df5508",
+      "skill": "Trace assignments with and without a temporary variable.",
+      "pdf_page": 44,
+      "blind_answers": [
+        "print(5, 5)",
+        "print(5, 2)",
+        "print(2, 2)",
+        "print(2, 5)"
+      ]
+    },
+    {
+      "id": -1143008,
+      "title": "Changing the contact area",
+      "standard": "1.3.2.CS.1",
+      "indicator": "1.3.2.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=47",
+      "answer": {
+        "12 N on four tiles becomes 12 N on two": "Doubles",
+        "12 N on two tiles becomes 6 N on four": "Falls to a quarter",
+        "6 N on two tiles becomes 12 N on four": "Stays the same",
+        "12 N on four tiles becomes 6 N on four": "Halves"
+      },
+      "question_sha256": "379d3f3f2b5b89a5354a8f049403800720f705161087adc15c1df9b8cd4ff014",
+      "image_sha256": "dbfbf5babbcd34648842ab43bd53944d1510f21001ce5667d406cea7a4fb44f8",
+      "skill": "Compare pressure before and after changes in force and contact area.",
+      "pdf_page": 47,
+      "blind_answers": [
+        "Doubles",
+        "Falls to a quarter",
+        "Stays the same",
+        "Halves"
+      ]
+    },
+    {
+      "id": -1143009,
+      "title": "Moving a point",
+      "standard": "2.3.1.CS.1",
+      "indicator": "2.3.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=213",
+      "answer": {
+        "Four squares right and two down": "(4, −2)",
+        "Two squares left and four up": "(−2, 4)",
+        "Four squares left and two down": "(−4, −2)",
+        "Two squares right and four up": "(2, 4)"
+      },
+      "question_sha256": "1b0b94cf2746c0d636de10a8183eb5929909d01963afc5a3078246bc072c8358",
+      "image_sha256": "9bd0da74d06720302f1224a9ab7e7f6c394461cef0afcaad7fdd853c7b6a1318",
+      "skill": "Combine signed changes along two axes to recover a translation vector.",
+      "pdf_page": 213,
+      "blind_answers": [
+        "(4, −2)",
+        "(−2, 4)",
+        "(−4, −2)",
+        "(2, 4)"
+      ]
+    },
+    {
+      "id": -1143010,
+      "title": "A snapshot of a wave",
+      "standard": "2.2.2.CS.1",
+      "indicator": "2.2.2.LI.3",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=114",
+      "answer": {
+        "Crest one square up, four squares between crests": "A = 1 m, λ = 4 m",
+        "Crest two squares up, six squares between crests": "A = 2 m, λ = 6 m",
+        "Crest two squares up, four squares between crests": "A = 2 m, λ = 4 m",
+        "Crest one square up, six squares between crests": "A = 1 m, λ = 6 m"
+      },
+      "question_sha256": "8deef272506cbb52eaeeaba345431355df7a4f0ce16917b2b927ece20f462533",
+      "image_sha256": "cf814abc7a4c71496f2b07dbd9e7bd95ea7e71107f567a286dfe14bd2e734092",
+      "skill": "Read both amplitude and spatial period from the grid.",
+      "pdf_page": 114,
+      "blind_answers": [
+        "A = 1 m, λ = 4 m",
+        "A = 2 m, λ = 6 m",
+        "A = 2 m, λ = 4 m",
+        "A = 1 m, λ = 6 m"
+      ]
+    },
+    {
+      "id": -1143011,
+      "title": "One-way gates in the heart",
+      "standard": "2.4.1.CS.1",
+      "indicator": "2.4.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=84",
+      "answer": {
+        "Left atrium to left ventricle": "Mitral valve",
+        "Right ventricle to pulmonary trunk": "Pulmonary valve",
+        "Right atrium to right ventricle": "Tricuspid valve",
+        "Left ventricle to aorta": "Aortic valve"
+      },
+      "question_sha256": "e69135f09e1425126e6b48a810a5098693d7e5c35ba3f5f61e0269ea99455e72",
+      "image_sha256": "14991781659a83307650ccec013310a9dfd3296a5da73820ec03d5f4503de697",
+      "skill": "Locate the valve preventing reverse flow at each named junction.",
+      "pdf_page": 84,
+      "blind_answers": [
+        "Mitral valve",
+        "Pulmonary valve",
+        "Tricuspid valve",
+        "Aortic valve"
+      ]
+    },
+    {
+      "id": -1143012,
+      "title": "Predicting molecular shape",
+      "standard": "2.2.2.CS.1",
+      "indicator": "2.2.2.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=83",
+      "answer": {
+        "Two X atoms and two lone pairs": "Bent",
+        "Three X atoms and no lone pairs": "Trigonal planar",
+        "Two X atoms and no lone pairs": "Linear",
+        "Three X atoms and one lone pair": "Trigonal pyramidal"
+      },
+      "question_sha256": "ba875d3acec1e32ec9b532a1ef7d5c97d7d2cebc280d90643e493d1494bd6f3a",
+      "image_sha256": "82bc729250d1e0195b562559545127274d2ccef7c015dc86b63441ff2058153e",
+      "skill": "Infer molecular shape by separating bonding and nonbonding groups.",
+      "pdf_page": 83,
+      "blind_answers": [
+        "Bent",
+        "Trigonal planar",
+        "Linear",
+        "Trigonal pyramidal"
+      ]
+    },
+    {
+      "id": -1143013,
+      "title": "The walk back",
+      "standard": "2.2.1.CS.1",
+      "indicator": "2.2.1.LI.3",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=77",
+      "answer": {
+        "Outward route points north-west": "135°",
+        "Outward route points south-west": "045°",
+        "Outward route points north-east": "225°",
+        "Outward route points south-east": "315°"
+      },
+      "question_sha256": "49bf535bb5f88f4467072e7b9241bbae2725ad6cded7e40a376a51887264e56c",
+      "image_sha256": "32647e9b115c9b243de384588829a8e7ce6024e8909864e9472a561a37f844ac",
+      "skill": "Reverse a route direction and express it as a clockwise bearing.",
+      "pdf_page": 77,
+      "blind_answers": [
+        "135°",
+        "045°",
+        "225°",
+        "315°"
+      ]
+    },
+    {
+      "id": -1143014,
+      "title": "Changes in the tomato market",
+      "standard": "2.1.2.CS.1",
+      "indicator": "2.1.2.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=65",
+      "answer": {
+        "Point moves down and right on one curve": "Extension along curve",
+        "At the same price the curve shifts left": "Decrease in demand",
+        "At the same price the curve shifts right": "Increase in demand",
+        "Point moves up and left on one curve": "Contraction along curve"
+      },
+      "question_sha256": "ca62a8cd30403ecb8ed7c44a10b2125fbc51876cccddf0db2095641815e8a570",
+      "image_sha256": "48a716e2abbbdb5a7cf1e7c3a6b9d1c73e32df582d351117996de02e54b09f80",
+      "skill": "Distinguish a move along a demand curve from a shift at a fixed price.",
+      "pdf_page": 65,
+      "blind_answers": [
+        "Extension along curve",
+        "Decrease in demand",
+        "Increase in demand",
+        "Contraction along curve"
+      ]
+    },
+    {
+      "id": -1143015,
+      "title": "When a network node fails",
+      "standard": "2.1.3.CS.1",
+      "indicator": "2.1.3.LI.3",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=62",
+      "answer": {
+        "Four-node ring, one node removed": "A connected chain",
+        "Every pair of four nodes linked, one removed": "A complete triangle",
+        "Four nodes in a chain, second removed": "One link and one isolated node",
+        "One central node with three spokes, centre removed": "Three isolated nodes"
+      },
+      "question_sha256": "6b1d5fb1b32c051dcd6167116ffb310820662582ad6a5d5c11d928e2ca42d978",
+      "image_sha256": "bd369eaa594b22d9ef9464fba3ae18cd37ecc9ae945131024db89eebba7f0163",
+      "skill": "Derive the surviving links after a node is removed.",
+      "pdf_page": 62,
+      "blind_answers": [
+        "A connected chain",
+        "A complete triangle",
+        "One link and one isolated node",
+        "Three isolated nodes"
+      ]
+    },
+    {
+      "id": -1143016,
+      "title": "Reversing a transformer",
+      "standard": "2.3.1.CS.1",
+      "indicator": "2.3.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=74",
+      "answer": {
+        "Four loops on the left and two on the right": "Four times as large",
+        "Two loops on the left and six on the right": "One ninth as large",
+        "Three loops on the left and six on the right": "One quarter as large",
+        "Six loops on the left and two on the right": "Nine times as large"
+      },
+      "question_sha256": "7c2d0b1dc494daea51c92ef4d4afb570f5224ae90edfec040496362a6f0467d7",
+      "image_sha256": "5b4f8cbd2b64eac478ca77391f861cc2747bb8232ed79c29597a006ab180ca6c",
+      "skill": "Compare two voltage ratios when the input and output coils exchange roles.",
+      "pdf_page": 74,
+      "blind_answers": [
+        "Four times as large",
+        "One ninth as large",
+        "One quarter as large",
+        "Nine times as large"
+      ]
+    },
+    {
+      "id": -1143017,
+      "title": "Lines and a circle",
+      "standard": "3.3.1.CS.1",
+      "indicator": "3.3.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Mathematics-Curriculum.pdf#page=329",
+      "answer": {
+        "Straight segment joining two points on the circle, missing the centre": "Non-diameter chord",
+        "Line touching the circle at just one point": "Tangent",
+        "Segment from the centre to the circle": "Radius",
+        "Straight segment joining two points on the circle through its centre": "Diameter"
+      },
+      "question_sha256": "9a476583080cb89c4643252cb85239db4bbb0254df3af1c25cc406d9d25533e3",
+      "image_sha256": "ed93e21c9acee7a85c8880609f577dae599e65fab01381ecc9e15d8c0f8b2389",
+      "skill": "Distinguish four circle features using the centre and points of contact.",
+      "pdf_page": 329,
+      "blind_answers": [
+        "Non-diameter chord",
+        "Tangent",
+        "Radius",
+        "Diameter"
+      ]
+    },
+    {
+      "id": -1143018,
+      "title": "Balancing a beam",
+      "standard": "3.1.1.CS.1",
+      "indicator": "3.1.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=151",
+      "answer": {
+        "12 N two spaces left, F three spaces right": "8 N",
+        "12 N one space left, F two spaces right": "6 N",
+        "12 N three spaces left, F two spaces right": "18 N",
+        "12 N two spaces left, F one space right": "24 N"
+      },
+      "question_sha256": "9f150f42c9f5a175248c4c1d21e7311452f962154d17981b067ae18e7247ec47",
+      "image_sha256": "cb9ce4890d40e9ab478069b50bc70408cecb7e1b88576870f0e0bc6cc625125e",
+      "skill": "Balance opposing moments using a common interval as the distance unit.",
+      "pdf_page": 151,
+      "blind_answers": [
+        "8 N",
+        "6 N",
+        "18 N",
+        "24 N"
+      ]
+    },
+    {
+      "id": -1143019,
+      "title": "A dividing cell",
+      "standard": "3.2.1.CS.5",
+      "indicator": "3.2.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=103",
+      "answer": {
+        "Two duplicated chromosomes lined up at the equator": "Metaphase",
+        "Two new nuclei, each with a set of single chromosomes": "Telophase",
+        "Condensed duplicated chromosomes inside one nucleus, not aligned": "Prophase",
+        "Separated sister chromatids heading to opposite poles": "Anaphase"
+      },
+      "question_sha256": "d4e452bc2273319f673f0b80272c1806bfe9d9a1fb3aae5eced0c0a4a94de6c6",
+      "image_sha256": "d5f01f248814e1962926acc1ac722c40ca57161469249dfdc71dbdef560465cc",
+      "skill": "Use chromosome position and nuclear envelopes to infer mitotic stage.",
+      "pdf_page": 103,
+      "blind_answers": [
+        "Metaphase",
+        "Telophase",
+        "Prophase",
+        "Anaphase"
+      ]
+    },
+    {
+      "id": -1143020,
+      "title": "From pH to pOH",
+      "standard": "3.1.2.CS.1",
+      "indicator": "3.1.2.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=97",
+      "answer": {
+        "Pointer two ticks above 7": "5",
+        "Pointer three ticks above 0": "11",
+        "Pointer at the midpoint of 0 and 14": "7",
+        "Pointer two ticks below 14": "2"
+      },
+      "question_sha256": "7e145cbd53168de315845bdc17fa764049e400157c1a20ae7ab6686cec8c5046",
+      "image_sha256": "3ecb76501eb03761b54ec57c799d29ba19f42467bafaca73cb9db9ec0df5a4e3",
+      "skill": "Read four scales and convert each pH reading to pOH at 25 °C.",
+      "pdf_page": 97,
+      "blind_answers": [
+        "5",
+        "11",
+        "7",
+        "2"
+      ]
+    },
+    {
+      "id": -1143021,
+      "title": "Comparing water access",
+      "standard": "3.2.2.CS.1",
+      "indicator": "3.2.2.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=110",
+      "answer": {
+        "West has 2 dots and east has 5": "5/7",
+        "West has 5 dots and east has 3": "3/8",
+        "West has 4 dots and east has 5": "5/9",
+        "West has 5 dots and east has 1": "1/6"
+      },
+      "question_sha256": "a80f18ace36de224ea24e659afc40eb7027db8ec0021a1ec5cf2aaf49c159d89",
+      "image_sha256": "39181a2b753b80a0cb95e00650daa6fcbd525839a7b653565250b1fb15df3ed7",
+      "skill": "Interpret a regional share using the total dot count as denominator.",
+      "pdf_page": 110,
+      "blind_answers": [
+        "5/7",
+        "3/8",
+        "5/9",
+        "1/6"
+      ]
+    },
+    {
+      "id": -1143022,
+      "title": "Price controls at the market",
+      "standard": "3.3.1.CS.1",
+      "indicator": "3.3.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Economics-Curriculum-Curriculum.pdf#page=111",
+      "answer": {
+        "Above equilibrium, demand 20 and supply 50": "Surplus of 30",
+        "Below equilibrium, supply 10 and demand 30": "Shortage of 20",
+        "Below equilibrium, supply 10 and demand 40": "Shortage of 30",
+        "Above equilibrium, demand 30 and supply 50": "Surplus of 20"
+      },
+      "question_sha256": "44e95b406bf403b362f816e17e16d9b0aca5821ab1b83688d84a749754cd7068",
+      "image_sha256": "786e7fbaf60494a5abf1224db565c94c809742182bfda27e47db44653d913da2",
+      "skill": "Identify the binding control and measure the imbalance at its intersections.",
+      "pdf_page": 111,
+      "blind_answers": [
+        "Surplus of 30",
+        "Shortage of 20",
+        "Shortage of 30",
+        "Surplus of 20"
+      ]
+    },
+    {
+      "id": -1143023,
+      "title": "Two register operations",
+      "standard": "3.1.1.CS.1",
+      "indicator": "3.1.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Computing-Curriculum.pdf#page=80",
+      "answer": {
+        "1101 becomes 1100": "Rotate right, shift left",
+        "1101 becomes 0110": "Rotate left, shift left",
+        "1101 becomes 0101": "Rotate left, shift right",
+        "1101 becomes 0111": "Rotate right, shift right"
+      },
+      "question_sha256": "a968eac7c89e05383c06e6a41e6b8e085a747e891906908df7e6ad466d42d338",
+      "image_sha256": "e15c9694be2a251ebe4ec6ecb57dcbac9b38e9e169e02c036b42aaddb03b349e",
+      "skill": "Infer the order-specific directions of two successive bit operations.",
+      "pdf_page": 80,
+      "blind_answers": [
+        "Rotate right, shift left",
+        "Rotate left, shift left",
+        "Rotate left, shift right",
+        "Rotate right, shift right"
+      ]
+    },
+    {
+      "id": -1143024,
+      "title": "Identifying optical components",
+      "standard": "3.3.1.CS.1",
+      "indicator": "3.3.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=104",
+      "answer": {
+        "Glass thinner at the middle than at the edges": "Concave lens",
+        "Reflecting surface bulges towards the incoming light": "Convex mirror",
+        "Glass thicker at the middle than at the edges": "Convex lens",
+        "Reflecting surface curves away at its centre, forming a hollow towards the light": "Concave mirror"
+      },
+      "question_sha256": "03ddfac7a4e59fe2885e30fd76815d9070b83bee8e46b0872b41a7a7148d1f58",
+      "image_sha256": "2cacb344566dd403b0c04aaaf388d42deb2efdce0026015da5fd5be06eacd35f",
+      "skill": "Use the incident side and the shape of a surface to classify an optical element.",
+      "pdf_page": 104,
+      "blind_answers": [
+        "Concave lens",
+        "Convex mirror",
+        "Convex lens",
+        "Concave mirror"
+      ]
+    }
+  ]
+}
