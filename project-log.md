@@ -549,3 +549,7 @@ The npm audit on #131 flagged the Android build tool’s existing tar dependency
 ## 2026-12-30 | Quiz book and sharing
 
 After the audio merge in #131, the owner chose the lower-left textbook and asked for the game colours and correct sharing information. Prepared the gold version and two alternative colours for review. The feature branch uses gold across web and Android and separates the public school illustration from the player's result image. No score, reward or account rules changed. No deployment.
+
+## 2026-12-30 | Second-round practice questions
+
+Expanded French in Basic 6 and JHS 2–3, Career Technology in JHS 1–2 and Ghanaian Language in JHS 2–3. The two independent reviews identified the same naming key error. Rechecked the corrected items and tested both batch orders. No existing Arabic assignments or live records were changed.

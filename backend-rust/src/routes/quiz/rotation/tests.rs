@@ -171,8 +171,8 @@ fn simulate_daily_rotation() {
 #[test]
 fn every_daily_group_crosses_the_year_end_launches() {
     // Cover the old selector, the rotation boundary and all scheduled
-    // launches through 1 January without exporting individual IDs in CI.
-    check_daily_rotation(-2..7, false);
+    // launches through 2 January without exporting individual IDs in CI.
+    check_daily_rotation(-2..8, false);
 }
 
 fn check_daily_rotation(days: std::ops::Range<i64>, export: bool) {
@@ -525,7 +525,9 @@ fn coverage_additions_are_invisible_until_their_daily_start() {
     let mut additions = 0;
     let all = pools();
     assert_eq!(all.len(), 123 + 9);
-    for ((class, subject), pool) in all {
+    for ((class, subject), mut pool) in all {
+        // Reconstruct the January 1 catalogue for this historical assertion.
+        pool.retain(|id| !SECOND_ROUNDS.contains(id));
         let body = request(&class, &subject, 12);
         let prior: Vec<_> = pool
             .iter()
@@ -556,6 +558,52 @@ fn coverage_additions_are_invisible_until_their_daily_start() {
         }
     }
     assert_eq!((new_pools, additions), (47, 605));
+}
+
+const SECOND_ROUNDS: std::ops::RangeInclusive<i64> = -1141084..=-1141001;
+
+#[test]
+fn second_rounds_preserve_prior_daily_draws_and_unlock_seven_groups() {
+    let mut named = 0;
+    let mut mixed = 0;
+    for ((class, subject), pool) in pools() {
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|id| !SECOND_ROUNDS.contains(id))
+            .collect();
+        let added = pool.len() - prior.len();
+        if added == 0 {
+            continue;
+        }
+        let body = request(&class, &subject, 12);
+        for date in [(2026, 12, 30), (2026, 12, 31), (2027, 1, 1)] {
+            let before = available(&prior, &body, date);
+            let after = available(&pool, &body, date);
+            assert_eq!(before, after);
+            for start in [None, Some(START)] {
+                assert_eq!(
+                    select(&before, &body, date, start),
+                    select(&after, &body, date, start)
+                );
+            }
+        }
+        let launch = (2027, 1, 2);
+        let eligible = available(&pool, &body, launch);
+        assert_eq!(eligible, pool);
+        if subject == "Mixed" {
+            mixed += added;
+            continue;
+        }
+        named += 1;
+        assert_eq!((prior.len(), added), (12, 12));
+        let first = select(&eligible, &body, launch, Some(START));
+        let second = select(&eligible, &body, (2027, 1, 3), Some(START));
+        assert_eq!((first.len(), second.len()), (12, 12));
+        let seen: HashSet<_> = first.into_iter().chain(second).collect();
+        assert_eq!(seen, eligible.into_iter().collect());
+    }
+    assert_eq!((named, mixed), (7, 84));
 }
 
 #[test]

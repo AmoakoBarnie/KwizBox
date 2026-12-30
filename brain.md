@@ -554,3 +554,7 @@ Keep a single Web Audio context across React routes. A late decode must consult 
 ## 2026-12-30 | Share image and public preview
 
 The share action must already have a ready PNG at tap time to keep the native call inside the gesture. Reuse the preview blob, discard stale renders after a nickname change, and revoke the old object URL. The static public link artwork belongs outside the offline shell. The smaller school illustration for the result is an inline WebP in its own Vite chunk, so the worker pins it with the other public scripts. Never put individual result images in that cache.
+
+## 2026-12-30 | Second-round regression checks
+
+The January 1 coverage regression reconstructs the pool before the 84 later additions. The separate January 2 test exercises named and Mixed eligibility and the disjoint second draw. A map rollback also needs to omit each PDF reference appended only by the newer items to reproduce historical digests.

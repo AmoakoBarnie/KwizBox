@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-30 | Practice coverage
+
+The [84-question expansion](docs/05-testing/SECOND_ROUNDS_84.md) brings the reviewed fixture to 5,001 source records, 4,994 mapped items and 4,184 classic questions. Two independent AI reviews matched all final answers. Teacher review, deployment and production installation remain separate.
+
 ## 2026-12-30 | Quiz book and sharing for review
 
 The [audio change](https://github.com/AmoakoBarnie/KwizBox/pull/131) merged at `b9587d0`. The next review covers the gold quiz book, public link preview and private result exports. Local checks cover the mobile layout, quiz data, downloads and the offline shell. The new artwork is on a feature branch. Physical device checks and a live link preview remain open. No Fly release was made.

@@ -1,5 +1,15 @@
 # TEST_RESULTS.md
 
+## 2026-12-30 | Second rounds for seven groups
+
+The [review](SECOND_ROUNDS_84.md) covers 84 additions against `0b9b675`.
+
+- `python3 -B scripts/build_reviewed_topics.py --check` and all 127 tests in `python3 -B -m unittest discover -s scripts/tests -v` passed. The new evidence check initially exposed different JSON separators. Evidence now uses the same compact canonical encoding as the existing test helper.
+- `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo test --locked --all-targets --no-fail-fast` passed in backend-rust. The default run passed 312 tests. The sole ignored simulation passed separately via `cargo test --locked --lib simulate_daily_rotation -- --ignored --nocapture`.
+- The simulation covered 132 pools over 30 days plus two lead-in days. Across the 24 simulated days starting 2 January, all seven expanded groups used every ID and had zero overlap between consecutive rotated 12-item draws.
+- The 89 focused frontend Node tests passed across quiz rules, class levels, interactive answers, listening, learning, both tutor helpers, offline practice, pair answers, curriculum, reading, calculations, perfect runs and rewards.
+- The local SQLite tests checked both install orders, repeat installs, withdrawal, existing history and all 2,016 permutations of the new answer choices. No production writes.
+
 ## 2026-12-30 | Quiz book, sharing and preview
 
 Based on `42f0a46`. Local tests ran from `frontend` using a Chromium executable with WebGL disabled.

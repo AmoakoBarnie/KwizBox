@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-30 | Seven second rounds
+
+See the [item evidence and release boundary](docs/05-testing/SECOND_ROUNDS_84.md). The two new batches are additive. Verify the target database, back up before installation and recheck Daily eligibility dates before any deployment. The full fixture has 71 groups of at least 24 classic items.
+
 ## 2026-12-30 | Review the quiz book and result sharing
 
 Start on Home, then finish a quiz and open **Share Result**. Check the nickname switch, copy the text and compare it with the downloaded image. For an offline round, confirm the device-only label. A failed duel submission must show its unofficial status and omit the private code. Check iOS and Android share destinations on physical devices. After an approved release, verify that a link to the app shows the school illustration. [Local test notes](docs/05-testing/TEST_RESULTS.md).
