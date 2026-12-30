@@ -45,6 +45,12 @@ The offline music check on the Vite development server initially disconnected wh
 
 The [Rust job](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52566749907/job/162647956443) tested the same Rust files on the initial draft. The MP3 MIME and missing-file case passed, along with 9/9 built-worker, Rust and offline scenarios. The local environment had no Cargo. Physical iPhone and Android playback, Bluetooth interruptions, live two-player audio and production deployment remain unverified.
 
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+On `0a09de0` plus this change, `python3 -m unittest discover -s scripts/tests` passed 121 tests. `node --test frontend/tests/quizRules.test.js` passed six tests. In-memory mutations confirmed the new test rejects an extra draft ID, a changed key, a draft Daily entry and a released hold. An independent AI reviewer verified 108 draft and 106 retained hashes and reproduced the [decisions](PR66.csv).
+
+On 30 December, after integrating `0b9b675`, the same commands passed 126 Python tests and six quiz rules tests. The results include the 60 new SHS 3 Biology questions.
+
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 On `7809032` plus this change, `cargo test --locked --lib every_two_round -- --nocapture` passed for 64 class–subject combinations across both pack endpoints with explicit exclusions. `cargo fmt --check` passed. `python3 scripts/build_reviewed_topics.py --check` and `python3 -m unittest discover -s scripts/tests` passed, including all 120 Python tests. Three independent AI reviewers matched all 210 keys from #110. A separate SQLite check reproduced the 64 pairs. See the [audit](PHASE_2_AUDIT.md).

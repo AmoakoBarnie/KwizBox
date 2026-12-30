@@ -12,6 +12,10 @@ Start on Home, then finish a quiz and open **Share Result**. Check the nickname 
 
 Start with the sliders beside the speaker or Settings → Audio. The branch includes a separate update to the existing Capacitor tar override. Check the latest npm audit on #131. Check Quiet mode, refresh after muting, play and pause a lesson in review, and compare the menu, quiz and duel mixes. See [ADR 022](docs/07-project-history/decisions/ADR-022-game-audio.md) and the latest [test results](docs/05-testing/TEST_RESULTS.md). Before release check iPhone Safari after a call or lock, Android WebView and real two-player chat. No database, question-bank, deployment or release changes.
 
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+Skip the #66 installer. Keep all existing IDs. Improve SHS 1 Mathematics variety and recount the smaller classic pools after subsequent content releases with distinct examples and checked explanations.
+
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 Reconcile the 108 proposals in #66 against current IDs, answers and explanations. Keep prior results intact. Teacher sign-off and private recovery verification remain open.
