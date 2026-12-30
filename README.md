@@ -34,13 +34,15 @@ A new SQLite file starts with an empty schema. The demo uses only reviewed quest
 
 ## Reviewed questions
 
-The [catalogue](backend-rust/src/reviewed_questions.json) contains **4,857 questions with unique IDs** across **28 subjects**, **9 class levels** and **123 class–subject combinations**. The [curriculum map](backend-rust/src/reviewed_curriculum.json) maps 4,850 records to 1,066 class-specific subtopics after [seven exclusions](backend-rust/src/curriculum_exceptions.json). Each combination has at least 12 classic questions before live and date filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
+The [catalogue](backend-rust/src/reviewed_questions.json) contains **4,917 questions with unique IDs** across **28 subjects**, **9 class levels** and **123 class–subject combinations**. The [curriculum map](backend-rust/src/reviewed_curriculum.json) maps 4,910 records to 1,067 class-specific subtopics after [seven exclusions](backend-rust/src/curriculum_exceptions.json). Each combination has at least 12 classic questions before live and date filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
 
 The [primary practice batch](docs/05-testing/PRIMARY_72.md) adds 12 questions each to BS4 and BS5 French, BS4 History, and BS4–BS6 Physical Education. These groups reached 24 each before the following additions.
 
 The [coverage batch](docs/05-testing/COVERAGE_605.md) provides 47 new subject sets and 41 additional examples in existing subjects. Each new set supports a single 12-question round. All three Upper Primary Physical Education sets and BS5 French now have 25 questions each.
 
 The [SHS 1 practice batch](docs/05-testing/SHS1_138.md) brings Computing to 72 questions and Elective Mathematics to 96. Each of the 14 original subtopics had 12 questions. Transferring a CPU question from ICT puts the mapped SHS 1 Computing pool at 73 and Data Storage and Manipulation at 13.
+
+The [SHS 3 Biology batch](docs/05-testing/SHS3_BIOLOGY_60.md) adds 60 questions, including Diseases and Infections. Each of the seven Year Three subtopics now has 12 questions before filters. The mapped Biology pools across SHS 1–3 contain 288 questions.
 
 The [SHS 1 Biology batch](docs/05-testing/SHS1_BIOLOGY_76.md) adds 76 questions for a total of 96. Each of the eight subtopics now has 12 questions before filters, including the new Living Organisms and Diseases and Infections options.
 

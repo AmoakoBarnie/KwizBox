@@ -21,28 +21,37 @@ class Coverage(unittest.TestCase):
         cls.new = cls.rows[4176:4781]
         cls.paths = load(MAP)
         cls.dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
-        # Restore the exact pre-Biology map before checking both historical digests.
-        # The 76 additions extended six paths and created two more.
-        biology = load(ROOT / 'docs/05-testing/SHS1_BIOLOGY_76.json')
-        old_sizes = {r['sub_topic']: (r['before'], r['prior_source_count'])
-                     for r in biology['coverage']}
-        cls.coverage_paths = []
-        for p in cls.paths:
-            if (p['class_level'], p['subject']) == ('S1', 'Biology'):
-                size, refs = old_sizes[p['sub_topic']]
+        # Each Biology expansion adds IDs and sources to existing paths, plus
+        # entirely new paths. Undo them in reverse order for the historical checks.
+        cls.before_shs3 = cls.without_biology(cls.paths, 'S3', 'SHS3_BIOLOGY_60.json')
+        cls.coverage_paths = cls.without_biology(cls.before_shs3, 'S1', 'SHS1_BIOLOGY_76.json')
+
+    @staticmethod
+    def without_biology(paths, grade, filename):
+        biology = load(ROOT / 'docs/05-testing' / filename)
+        sizes = {r['sub_topic']: (r['before'], r['prior_source_count'])
+                 for r in biology['coverage']}
+        result = []
+        for p in paths:
+            if (p['class_level'], p['subject']) == (grade, 'Biology'):
+                size, refs = sizes[p['sub_topic']]
                 if not size:
                     continue
                 p = dict(p, ids=p['ids'][:size], sources=p['sources'][:refs])
-            cls.coverage_paths.append(p)
+            result.append(p)
+        return result
 
     def test_existing_questions_dates_and_assignments_unchanged(self):
         evidence = load(ROOT / 'docs/05-testing/NACCA_ALIGNMENT.json')
-        for revision, rows, paths, dates in (('before_coverage', 4176, 697, 1957),
-                                             ('before_shs1_biology', 4781, 1064, 2562)):
+        for revision, rows, paths, dates in (
+            ('before_coverage', 4176, self.coverage_paths[:697], 1957),
+            ('before_shs1_biology', 4781, self.coverage_paths, 2562),
+            ('before_shs3_biology', 4857, self.before_shs3, 2638),
+        ):
             with self.subTest(revision=revision):
                 base = evidence[revision]
                 self.assertEqual(digest(self.rows[:rows]), base['reviewed_questions.json'])
-                self.assertEqual(digest(self.coverage_paths[:paths]), base['reviewed_curriculum.json'])
+                self.assertEqual(digest(paths), base['reviewed_curriculum.json'])
                 gates = dict(list(self.dates.items())[:dates])
                 self.assertEqual(digest(gates), base['routes/reviewed_daily_start_dates.json'])
         self.assertEqual([q['id'] for q in self.new], list(range(-1140001, -1140606, -1)))
