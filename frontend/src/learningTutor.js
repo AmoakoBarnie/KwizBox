@@ -2,38 +2,56 @@
 // a strategy, never a correct option. The question bank stays on the server.
 const maths = [
   'Sketch the problem. What do you know and what do you need to find?',
-  ['value digit | place value | digit units', 'Start at the ones on the right. Move left one place at a time to the digit.'],
-  ['× | multiplied | multiplication', 'Think of equal groups. How many groups are there, and how many in each?'],
-  ['÷ | divided | division', 'Try sharing equally. Multiply your guess back to check the total.'],
-  ['solve = | solve equation | variables equations | unknowns equations', 'Undo one operation at a time on both sides. Test your result in the original equation.'],
+  ['value digit | place value | digit units', 'Start at the ones on the right. Move left one place at a time to the digit.',
+    'Write the number as a sum of place values. Which part comes from the digit in the question?'],
+  ['× | multiplied | multiplication | each holds | equal groups', 'Think of equal groups. How many groups are there, and how many in each?',
+    'Divide the total by the number of groups. Do you get the size of one group?'],
+  ['÷ | divided | division | shares equally', 'Try sharing equally. Multiply your guess back to check the total.',
+    'Multiply the group size by the number of groups. Add any remainder. Is the original total back?'],
+  ['solve = | solve equation | variables equations | unknowns equations', 'Undo one operation at a time on both sides. Test your result in the original equation.',
+    'Replace the unknown with your result. Work out each side separately. Do they agree?'],
   ['round nearest | hundredth | tenth', 'Find the place you need. What does the digit immediately to its right tell you?'],
-  ['fractions | fraction | numerator denominator', 'Mark the whole first. Are the pieces you are comparing the same size?'],
-  ['percent | percentage | %', 'Identify the whole. How many parts out of a hundred does the rate describe?'],
+  ['fractions | fraction | numerator denominator', 'Mark the whole first. Are the pieces you are comparing the same size?',
+    'Draw two equal strips. Split them into matching pieces. Can you show the answer on the strips?'],
+  ['percent | percentage | % | percentages', 'Identify the whole. How many parts out of a hundred does the rate describe?',
+    'Find half of the whole. How does your percentage compare with 50%?'],
   ['ratio | ratios proportion', 'Keep the quantities in order. What would one part represent?'],
-  ['area | perimeter | surface area', 'Draw the shape. Are you measuring the edge or the space it covers?'],
+  ['area | perimeter | surface area', 'Draw the shape. Are you measuring the edge or the space it covers?',
+    'Would you measure the result with lengths of string or with square tiles? Why?'],
   ['probability | picked random', 'List the possible outcomes. Are they equally likely? Which meet the condition?'],
   ['data | graph | table', 'Organise the values first. Which ones help you answer this question?'],
-  ['number pattern | sequence | neighbouring terms | comes next', 'Compare neighbouring terms. Test your rule on another pair.'],
+  ['number pattern | sequence | neighbouring terms | comes next', 'Compare neighbouring terms. Test your rule on another pair.',
+    'Extend the pattern by one more term. Can you reverse your rule to get back to the last one?'],
   ['measurement', 'Check the units. Would it help to convert all measurements to the same unit?'],
   ['quadratic | minimum value | maximum value | turning point', 'Sketch the curve. How does its turning point relate to what you need?'],
   ['derivative | differentiate | dy/dx | d/dx', 'Identify how the parts of the function fit together. Which differentiation rule applies?'],
   ['mode', 'Make a tally beside each different value. Which one has the most marks?'],
   ['median', 'Put the values in order. Is there one middle position or a pair?'],
-  ['mean | average', 'Count the values, including repeats. What if their total were shared equally?'],
+  ['mean | average', 'Count the values, including repeats. What if their total were shared equally?',
+    'Multiply the mean by the number of values. Do you get their total?'],
+  ['factors | factor pairs', 'Start with one pair of factors. Which other pairs multiply to the same number?'],
+  ['decimal fractions | decimal places', 'Line up the decimal points. Compare one column at a time from the left.'],
+  ['angle | angles', 'Mark the angles you know. Do they make a straight line, a corner or a full turn?'],
+  ['symmetry | symmetrical', 'Imagine folding the shape along a line. Would both halves match exactly?'],
+  ['time clock | hours minutes', 'Mark the start and end on a timeline. Count whole hours first, then minutes.'],
 ]
 
 const computing = [
   'Name the task first. Which tool can do that job without changing anything else?',
-  ['algorithms | programming | loop', 'Trace one step at a time on paper. What changes after each step?'],
+  ['algorithms | programming | loop', 'Trace one step at a time on paper. What changes after each step?',
+    'Try a different input. Which steps would stay the same and which values would change?'],
   ['spreadsheet | spreadsheets | cell formula', 'Draw a small grid. What does each part of the sheet represent?'],
   ['computer generations | components computers | emerging technologies', 'What job does the device or technology perform? Think of when someone would use it.'],
   ['word processing | presentation software | desktop publishing', 'Picture your finished page or slide. What needs to change, and what must stay the same?'],
   ['computer networks | network systems', 'Trace the route of a message. What job does each device do along that route?'],
+  ['file folders | file management', 'Trace where the file starts and where it should end up. Does a copy need to stay behind?'],
+  ['input output | input devices | output devices', 'Follow the information. Does it go into the device or come out of it?'],
 ]
 
 const science = [
   'Picture the process. What would you observe if each choice were true?',
-  ['food chain | ecosystems | ecology', 'Trace what each living thing needs and where it gets it. Which link matters here?'],
+  ['food chain | ecosystems | ecology', 'Trace what each living thing needs and where it gets it. Which link matters here?',
+    'Imagine one link disappears. Which other living things would be affected first?'],
   ['energy conversion | forms energy | sources energy', 'Compare the start and end. Where could energy have moved or changed form?'],
   ['circuit | electricity electronics', 'Sketch the circuit. Which parts and quantities matter for this question?'],
   ['motion | kinematics | force motion', 'Sketch the movement. Mark the direction and label any known quantities with units.'],
@@ -41,6 +59,9 @@ const science = [
   ['solar system | planets', 'Sketch where the objects are. How do their positions and movements matter here?'],
   ['materials | matter properties', 'What property can you observe or test? Compare the choices using that property.'],
   ['waves', 'Picture one complete wave. Which feature or quantity are you being asked about?'],
+  ['mixtures | separating | separation', 'List the materials. Which difference between them could help you separate them?'],
+  ['water cycle | evaporation | condensation', 'Track a drop of water. What changes as it gains or loses heat?'],
+  ['plant parts | roots leaves', 'Picture the plant. Which part is in the right place to do this job?'],
   ['equilibria | equilibrium reversible reaction', 'Consider the forward and reverse processes. How would the stated conditions affect them?'],
 ]
 
@@ -53,10 +74,14 @@ const strategies = {
   Chemistry: science,
   Physics: science,
   Science: science,
+  'General Science': science,
   English: [
     'Read the words around the clue aloud. Which choice keeps the meaning clear?',
     ['vocabulary | meaning', 'Try each word in the sentence. Does it keep the intended meaning?'],
-    ['grammar | grammar usage', 'Read the sentence aloud. Check who does what and when it happens.'],
+    ['grammar | grammar usage | tense | subject verb', 'Read the sentence aloud. Check who does what and when it happens.',
+      'Change the subject or the time. Which other words would you have to change?'],
+    ['punctuation | comma | full stop', 'Read the sentence aloud. Where do you pause and where does the idea end?'],
+    ['synonym | antonym | opposite', 'Decide whether the question wants a similar meaning or a contrast. Try the word in context.'],
     ['speech sounds | rhyme', 'Say the words slowly. Listen to the sounds instead of comparing the spelling.'],
     ['reading comprehension | summarising | story clue', 'Point to a detail in the text that supports your choice. What rules out the others?'],
   ],
@@ -82,6 +107,15 @@ const strategies = {
   Government: ['Identify the responsibility in question. Who has the authority to carry it out?'],
   History: ['Put the events in order. Which details come from a record of that time?'],
   'Physical Education': ['Picture the movement slowly. What helps you keep control and stay safe?'],
+  'Physical Education and Health': ['Picture the activity. Which action keeps everyone safe and involved?'],
+  'Core Physical Education and Health': ['Think about the goal of the activity. How would you check its effect on the body?'],
+  'Career Technology': ['Describe the job and its materials. Which tool or step would help you finish it safely?'],
+  'Creative Arts': ['Imagine the finished piece or performance. How do the parts work together?'],
+  'Creative Arts and Design': ['Picture the intended effect. Which technique would create it for the audience?'],
+  'Ghanaian Language': ['Think about who is speaking and why. Which expression fits this setting?'],
+  Arabic: ['Picture a line of Arabic you know. Look at how each word begins and ends.'],
+  Accounting: ['Trace the transaction. Which accounts change, and in which direction?'],
+  'Business Management': ['Name the goal of the business. Which decision would move it closer to that goal?'],
   'Social Studies': ['Consider who is affected. Which detail helps explain the effect on them?'],
   'Religious and Moral Education': ['Think about each person involved. What would happen after each choice?'],
 }
@@ -94,19 +128,19 @@ const models = new Map()
 // One nearest neighbour by binary cosine similarity. Score the stem and
 // curriculum labels separately so a long story does not drown out a skill.
 function strategy({ subject, topic, sub_topic, question }) {
-  if (!Object.prototype.hasOwnProperty.call(strategies, subject)) return 'Test each choice against the clues. Can you rule one out?'
+  if (!Object.hasOwn(strategies, subject)) return { hint: 'Test each choice against the clues. Can you rule one out?' }
   const group = strategies[subject]
   if (!models.has(group)) {
-    models.set(group, group.slice(1).flatMap(([examples, hint]) =>
-      examples.split(' | ').map(example => ({ vector: words(example), hint }))))
+    models.set(group, group.slice(1).flatMap(([examples, hint, check]) =>
+      examples.split(' | ').map(example => ({ vector: words(example), hint, check }))))
   }
   let best = 0.28
-  let result = group[0]
+  let result = { hint: group[0] }
   for (const [text, weight] of [[question, 1], [sub_topic, 0.42], [topic, 0.32]]) {
     if (!text) continue
     const query = words(text)
     if (!query.size) continue
-    for (const { vector, hint } of models.get(group)) {
+    for (const { vector, hint, check } of models.get(group)) {
       let overlap = 0
       for (const word of vector) if (query.has(word)) overlap++
       // One generic word such as ‘systems’ is insufficient for a phrase.
@@ -114,7 +148,7 @@ function strategy({ subject, topic, sub_topic, question }) {
       const score = weight * overlap / Math.sqrt(query.size * vector.size)
       if (score > best) {
         best = score
-        result = hint
+        result = { hint, check }
       }
     }
   }
@@ -162,15 +196,15 @@ export function tutorHints(question) {
     'Compare the two trickiest labels. What would you expect to see at each marker?',
   ]
   if (question.question_type === 'multi_select') return [
-    'Check each choice separately. Which ones meet every part of the question?', strategy(question),
+    'Check each choice separately. Which ones meet every part of the question?', strategy(question).hint,
   ]
   if (question.question_type === 'ordering') return [
-    'Find the first and last items. Which of the two remaining items comes next?', strategy(question),
+    'Find the first and last items. Which of the two remaining items comes next?', strategy(question).hint,
   ]
   const first = question.question_type === 'image_mcq'
     ? 'Find the part of the picture the question refers to. What can you see there?'
     : prompts(question)[0]
-  return [first, strategy(question)]
+  return [first, strategy(question).hint]
 }
 
 export function tutorReflection(question) {
@@ -178,5 +212,16 @@ export function tutorReflection(question) {
   if (question.question_type === 'listening') return 'Which words in the recording support your answer?'
   if (question.question_type === 'calculation') return 'Can you check this answer using another method?'
   if (question.question_type === 'reading') return 'How does the highlighted detail support your answer?'
+  if (question.question_type === 'matching') return 'Which two pairs were easy to mix up? What clue tells them apart?'
+  if (question.question_type === 'diagram_label') return 'Cover the labels. Can you name each part from its position or shape?'
+  if (question.question_type === 'ordering') return 'What would go wrong if you switched two steps?'
+  if (question.question_type === 'multi_select') return 'Which condition rules out each of the choices you left out?'
   return prompts(question)[1]
+}
+
+export function tutorCheck(question) {
+  if (['mcq', 'image_mcq', 'blank_choice', 'fill_blank', 'picture_id'].includes(question.question_type)) {
+    return strategy(question).check || tutorReflection(question)
+  }
+  return tutorReflection(question)
 }
