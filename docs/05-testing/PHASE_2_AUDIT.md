@@ -35,3 +35,9 @@ For each [draft record](https://github.com/AmoakoBarnie/KwizBox/blob/0514ee6eb94
 - The [quiz badge](../../frontend/src/quizRules.js) already withholds detailed labels until feedback. Keep the current component and test. Replacing them with the draft would lose newer class-aware labels.
 
 The [regression](../../scripts/tests/test_nine_class_reconciliation.py) checks every retained payload, teaching scope and held source slot. It rejects the 108 draft IDs in the bank and Daily schedule. No content, scoring, history or production data changed.
+
+## 3. SHS 1 Mathematics practice
+
+Of the original 271 SHS 1 Mathematics questions, 199 vary only the numbers in one equation. Removing them would shrink the bank and disturb issued attempts. Instead, [the chooser](../04-development/ADAPTIVE_PRACTICE.md#variety-in-shs-1-mathematics) keeps them for focused practice and prefers other tasks in broad rounds. After an incorrect attempt, learners can see what their own value produces alongside the original explanation.
+
+An independent review caught an early version that could repeat old questions ahead of fresh drills. We corrected the order. A second independent AI review tested the revised chooser in 80,512 combinations covering pack length, uniqueness and preference for fresh material. All passed. Across all 24 permutations of every drill, 14,328 incorrect choices gave the expected arithmetic and direction and all 4,776 correct choices suppressed the hint. The rule can defer a third due drill or allow more drills when fresh alternatives run short. No answer keys, past grades or Daily selections change.

@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+A random sample of a pool containing 199 similar equations among 271 items could give learners little else. Broad practice now prefers other task types after two such equations per twelve places. Limited fresh choices can still produce more.
+
 ## 2026-12-30 | Share image could expose a room code and point to the wrong host
 
 The PNG printed a challenge code in the mode tile and hard-coded a different web address from the copied text. It also stamped the export date on older results. The new renderer receives a public mode label, the configured game link and the recorded play date. Earlier undated rounds omit the date. Regression coverage includes failed duels, an offline pack with different saved filters and byte equality between preview and download.

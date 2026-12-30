@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+General SHS 1 Mathematics and Mixed practice now prefer a wider range of questions. Topic drills stay available. When you miss a supported equation, the explanation also shows how your choice compares with the target.
+
 ## 2026-12-30 | Second rounds for seven groups
 
 The reviewed bank gains 36 French, 24 Career Technology and 24 Ghanaian Language questions. Each of the [seven groups](docs/05-testing/SECOND_ROUNDS_84.md) can now supply two separate rounds of twelve in the full fixture. Existing Arabic content is unchanged.

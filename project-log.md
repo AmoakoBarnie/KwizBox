@@ -557,3 +557,7 @@ Expanded French in Basic 6 and JHS 2–3, Career Technology in JHS 1–2 and Gha
 ## 2026-12-29 | Phase 2.2 | Nine-class draft review
 
 Reconciled #66 against #67 by source ordinal, reviewed differing answers and kept the existing curriculum labels and learner IDs. The old draft remains separate from the reconciliation.
+
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+Changed broad SHS 1 practice and checked feedback. Preserved the focused drill pool, slot count, grading and Daily rules. Two independent reviews informed the final rule. Added handler, selector and browser tests.

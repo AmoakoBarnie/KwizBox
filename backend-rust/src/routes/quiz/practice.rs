@@ -160,9 +160,122 @@ fn plan(
     picks
 }
 
+// The reviewed IDs below are one exercise with different numbers.
+// A catalogue test verifies membership against the actual question text.
+fn repeated_equation(id: i64) -> bool {
+    matches!(id, 36944163 | 36945277..=36945474)
+}
+
+pub(super) fn general_maths(body: &PackRequest) -> bool {
+    body.practice_catalogue
+        && !body.daily
+        && body.class_level == "S1"
+        && matches!(body.subject.as_str(), "Mathematics" | "Mixed")
+        && body.topic.is_none()
+        && body.sub_topic.is_none()
+}
+
+// Keep due reviews first. Prefer a different task after two of the same
+// drill per twelve questions. Exhaust fresh choices before recycling old ones.
+pub(super) fn varied_pack(preferred: &[i64], older: &[i64], count: usize) -> Vec<i64> {
+    let mut picked = Vec::new();
+    let mut remaining = count.div_ceil(6);
+    let mut visited = std::collections::HashSet::new();
+    for tier in [preferred, older] {
+        let mut reserve = Vec::new();
+        for &id in tier {
+            if picked.len() == count {
+                return picked;
+            }
+            if !visited.insert(id) {
+                continue;
+            }
+            if repeated_equation(id) {
+                if remaining == 0 {
+                    reserve.push(id);
+                    continue;
+                }
+                remaining -= 1;
+            }
+            picked.push(id);
+        }
+        picked.extend(reserve.into_iter().take(count - picked.len()));
+    }
+    picked
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn broad_maths_respects_priorities_and_short_pools() {
+        let drill = 36945277;
+        let order = [drill, 41, drill + 1, drill, drill + 2, 42, 43, 44, 45];
+        assert_eq!(varied_pack(&order, &[], 6), [drill, 41, 42, 43, 44, 45]);
+        assert_eq!(
+            varied_pack(&order, &[], 12),
+            [drill, 41, drill + 1, 42, 43, 44, 45, drill + 2]
+        );
+        let ranked: Vec<_> = (drill..drill + 15).chain(1..=12).collect();
+        let pack = varied_pack(&ranked, &[], 12);
+        assert_eq!(&pack[..2], &[drill, drill + 1]);
+        assert_eq!(&pack[2..], &(1..=10).collect::<Vec<_>>());
+        let fresh: Vec<_> = (drill..drill + 12).collect();
+        let older: Vec<_> = (41..51).collect();
+        assert_eq!(varied_pack(&fresh, &older, 12), fresh);
+        assert_eq!(
+            varied_pack(&fresh[..2], &[drill, drill + 2, 41, 42], 4),
+            [drill, drill + 1, 41, 42]
+        );
+    }
+
+    #[test]
+    fn reserve_only_for_broad_modern_practice() {
+        let mut body: PackRequest = serde_json::from_value(serde_json::json!({
+            "class_level":"S1", "subject":"Mathematics", "practice_catalogue":true
+        }))
+        .unwrap();
+        assert!(general_maths(&body));
+        body.subject = "Mixed".into();
+        assert!(general_maths(&body));
+        body.topic = Some("Algebraic Reasoning".into());
+        assert!(!general_maths(&body));
+        body.topic = None;
+        body.sub_topic = Some("Equations".into());
+        assert!(!general_maths(&body));
+        body.sub_topic = None;
+        body.daily = true;
+        assert!(!general_maths(&body));
+        body.daily = false;
+        body.practice_catalogue = false;
+        assert!(!general_maths(&body));
+        body.practice_catalogue = true;
+        body.class_level = "S2".into();
+        assert!(!general_maths(&body));
+        body.class_level = "S1".into();
+        body.subject = "Elective Mathematics".into();
+        assert!(!general_maths(&body));
+    }
+
+    #[test]
+    fn reviewed_drill_family_matches_the_wording() {
+        let rows: Vec<serde_json::Value> =
+            serde_json::from_str(include_str!("../../reviewed_questions.json")).unwrap();
+        let mut count = 0;
+        for row in rows {
+            let id = row["id"].as_i64().unwrap();
+            let drill = row["class_level"] == "S1"
+                && row["subject"] == "Mathematics"
+                && row["question"]
+                    .as_str()
+                    .unwrap()
+                    .starts_with("Solve for x: 2x + ");
+            assert_eq!(drill, repeated_equation(id), "{id}");
+            count += usize::from(drill);
+        }
+        assert_eq!(count, 199);
+    }
 
     fn skill(id: i64, sub: &str, level: &str) -> Skill {
         Skill {

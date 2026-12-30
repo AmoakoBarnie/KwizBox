@@ -1,5 +1,9 @@
 # TEST_RESULTS.md
 
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+In backend-rust, cargo test --locked passed with --lib general_maths (1), --lib quiz::practice (6), and --test gameplay_integrity --test curriculum_parity_live (21). Clippy with --locked --all-targets -- -D warnings passed. In frontend, npm ci, npm run build, node --test tests/*.test.js (195) and node tests/run-gameplay-browser.mjs (all local suites, including 18 audit and 27 UI cases) passed. An [independent review](PHASE_2_AUDIT.md) checked 80,512 selector cases and 19,104 substitutions or suppressions.
+
 ## 2026-12-30 | Second rounds for seven groups
 
 The [review](SECOND_ROUNDS_84.md) covers 84 additions against `0b9b675`.
