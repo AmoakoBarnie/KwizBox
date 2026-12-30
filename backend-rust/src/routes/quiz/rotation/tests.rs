@@ -560,17 +560,41 @@ fn coverage_additions_are_invisible_until_their_daily_start() {
 
 #[test]
 fn shs1_biology_respects_daily_start_in_named_and_mixed_rounds() {
+    check_biology_release(
+        "S1",
+        -1134976..=-1134901,
+        [(2026, 12, 29), (2026, 12, 30)],
+        [(2026, 12, 31), (2027, 1, 1)],
+    );
+}
+
+#[test]
+fn shs3_biology_respects_daily_start_in_named_and_mixed_rounds() {
+    check_biology_release(
+        "S3",
+        -1140760..=-1140701,
+        [(2026, 12, 30), (2026, 12, 31)],
+        [(2027, 1, 1), (2027, 1, 2)],
+    );
+}
+
+fn check_biology_release(
+    class: &str,
+    added: std::ops::RangeInclusive<i64>,
+    before_dates: [Date; 2],
+    eligible_dates: [Date; 2],
+) {
     let groups = pools();
-    let added = -1134976..=-1134901;
+    let count = added.clone().count();
     for subject in ["Biology", "Mixed"] {
-        let body = request("S1", subject, 12);
-        let pool = &groups[&("S1".into(), subject.into())];
+        let body = request(class, subject, 12);
+        let pool = &groups[&(class.into(), subject.into())];
         let prior: Vec<_> = pool
             .iter()
             .copied()
             .filter(|id| !added.contains(id))
             .collect();
-        for date in [(2026, 12, 29), (2026, 12, 30)] {
+        for date in before_dates {
             let before = available(&prior, &body, date);
             let after = available(pool, &body, date);
             assert_eq!(before, after);
@@ -581,11 +605,10 @@ fn shs1_biology_respects_daily_start_in_named_and_mixed_rounds() {
                 );
             }
         }
-        // The January expansion has its own date and must not displace these IDs.
-        for date in [(2026, 12, 31), (2027, 1, 1)] {
+        for date in eligible_dates {
             let ids = available(pool, &body, date);
             assert!(added.clone().all(|id| ids.contains(&id)));
-            assert_eq!(ids.len(), available(&prior, &body, date).len() + 76);
+            assert_eq!(ids.len(), available(&prior, &body, date).len() + count);
             for start in [None, Some(START)] {
                 let pack = select(&ids, &body, date, start);
                 assert_eq!(pack.len(), 12);
