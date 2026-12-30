@@ -21,9 +21,10 @@ class Coverage(unittest.TestCase):
         cls.new = cls.rows[4176:4781]
         cls.paths = load(MAP)
         cls.dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
+        cls.before_chemistry = cls.without_batch(cls.paths, 'Chemistry', 'SHS_CHEMISTRY_128.json')
         # The JHS release only appends IDs to existing paths.
         jhs = {q['id'] for q in cls.rows if q.get('authored_batch') == '2026-12-30-jhs-432'}
-        cls.before_jhs = [dict(p, ids=[n for n in p['ids'] if n not in jhs]) for p in cls.paths]
+        cls.before_jhs = [dict(p, ids=[n for n in p['ids'] if n not in jhs]) for p in cls.before_chemistry]
         # Reconstruct the map before the two practice batches covering seven groups.
         expansion = load(ROOT / 'docs/05-testing/SECOND_ROUNDS_84.json')
         added_ids = {r['id'] for r in expansion['items']}
@@ -33,20 +34,19 @@ class Coverage(unittest.TestCase):
             ids = [i for i in p['ids'] if i not in added_ids]
             refs = [s for s in p['sources'] if not any((i, s) in extra_links for i in ids)]
             cls.before_second_rounds.append(dict(p, ids=ids, sources=refs))
-        # Each Biology expansion adds IDs and sources to existing paths, plus
-        # entirely new paths. Undo them in reverse order for the historical checks.
-        cls.before_shs3 = cls.without_biology(cls.before_second_rounds, 'S3', 'SHS3_BIOLOGY_60.json')
-        cls.coverage_paths = cls.without_biology(cls.before_shs3, 'S1', 'SHS1_BIOLOGY_76.json')
+        cls.before_shs3 = cls.without_batch(cls.before_second_rounds, 'Biology', 'SHS3_BIOLOGY_60.json', 'S3')
+        cls.coverage_paths = cls.without_batch(cls.before_shs3, 'Biology', 'SHS1_BIOLOGY_76.json', 'S1')
 
     @staticmethod
-    def without_biology(paths, grade, filename):
-        biology = load(ROOT / 'docs/05-testing' / filename)
-        sizes = {r['sub_topic']: (r['before'], r['prior_source_count'])
-                 for r in biology['coverage']}
+    def without_batch(paths, subject, filename, grade=None):
+        proof = load(ROOT / 'docs/05-testing' / filename)
+        sizes = {(row.get('class_level', grade), subject, row['sub_topic']):
+                 (row['before'], row['prior_source_count']) for row in proof['coverage']}
         result = []
         for p in paths:
-            if (p['class_level'], p['subject']) == (grade, 'Biology'):
-                size, refs = sizes[p['sub_topic']]
+            key = (p['class_level'], p['subject'], p['sub_topic'])
+            if key in sizes:
+                size, refs = sizes[key]
                 if not size:
                     continue
                 p = dict(p, ids=p['ids'][:size], sources=p['sources'][:refs])
@@ -61,6 +61,7 @@ class Coverage(unittest.TestCase):
             ('before_shs3_biology', 4857, self.before_shs3, 2638),
             ('before_second_rounds', 4917, self.before_second_rounds, 2698),
             ('before_jhs_432', 5001, self.before_jhs, 2782),
+            ('before_shs_chemistry', 5433, self.before_chemistry, 3214),
         ):
             with self.subTest(revision=revision):
                 base = evidence[revision]

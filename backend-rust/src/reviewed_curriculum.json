@@ -877,7 +877,16 @@
     "ids": [
       36944464,
       36944613,
-      36944837
+      36944837,
+      -1140852,
+      -1140853,
+      -1140854,
+      -1140855,
+      -1140856,
+      -1140857,
+      -1140858,
+      -1140859,
+      -1140860
     ]
   },
   {
@@ -886,10 +895,22 @@
     "topic": "Physical Chemistry",
     "sub_topic": "Equilibria",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=45"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=45",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=46"
     ],
     "ids": [
-      -1100139
+      -1100139,
+      -1140813,
+      -1140814,
+      -1140815,
+      -1140816,
+      -1140817,
+      -1140818,
+      -1140819,
+      -1140820,
+      -1140821,
+      -1140822,
+      -1140823
     ]
   },
   {
@@ -907,7 +928,11 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=37",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=38",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=40",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=41"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=41",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=34",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=39",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=42",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=43"
     ],
     "ids": [
       -1100276,
@@ -931,7 +956,19 @@
       36944836,
       36944844,
       36944855,
-      36945233
+      36945233,
+      -1140801,
+      -1140802,
+      -1140803,
+      -1140804,
+      -1140805,
+      -1140806,
+      -1140807,
+      -1140808,
+      -1140809,
+      -1140810,
+      -1140811,
+      -1140812
     ],
     "origins": {
       "36944855": [
@@ -956,7 +993,13 @@
       36944473,
       36944609,
       36944831,
-      36944841
+      36944841,
+      -1140834,
+      -1140835,
+      -1140836,
+      -1140837,
+      -1140838,
+      -1140839
     ]
   },
   {
@@ -969,7 +1012,17 @@
     ],
     "ids": [
       36944472,
-      36944608
+      36944608,
+      -1140824,
+      -1140825,
+      -1140826,
+      -1140827,
+      -1140828,
+      -1140829,
+      -1140830,
+      -1140831,
+      -1140832,
+      -1140833
     ]
   },
   {
@@ -981,7 +1034,8 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=87",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=88",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=89",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=90"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=90",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=91"
     ],
     "ids": [
       36944186,
@@ -989,7 +1043,13 @@
       36944476,
       36944485,
       36944993,
-      36945027
+      36945027,
+      -1140903,
+      -1140904,
+      -1140905,
+      -1140906,
+      -1140907,
+      -1140908
     ]
   },
   {
@@ -1014,7 +1074,12 @@
       36944848,
       36944852,
       36945220,
-      36945238
+      36945238,
+      -1140866,
+      -1140867,
+      -1140868,
+      -1140869,
+      -1140870
     ]
   },
   {
@@ -1035,7 +1100,12 @@
       36944241,
       36944484,
       36944853,
-      36944858
+      36944858,
+      -1140861,
+      -1140862,
+      -1140863,
+      -1140864,
+      -1140865
     ]
   },
   {
@@ -1044,12 +1114,22 @@
     "topic": "Systematic Chemistry of the Elements",
     "sub_topic": "Bonding",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=83"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=83",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=84"
     ],
     "ids": [
       36944486,
       36944854,
-      36945237
+      36945237,
+      -1140882,
+      -1140883,
+      -1140884,
+      -1140885,
+      -1140886,
+      -1140887,
+      -1140888,
+      -1140889,
+      -1140890
     ]
   },
   {
@@ -1058,10 +1138,23 @@
     "topic": "Systematic Chemistry of the Elements",
     "sub_topic": "Periodicity",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=80"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=80",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=78",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=81"
     ],
     "ids": [
-      36944483
+      36944483,
+      -1140871,
+      -1140872,
+      -1140873,
+      -1140874,
+      -1140875,
+      -1140876,
+      -1140877,
+      -1140878,
+      -1140879,
+      -1140880,
+      -1140881
     ]
   },
   {
@@ -1072,7 +1165,8 @@
     "sources": [
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=112",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=113",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=115"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=115",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=116"
     ],
     "ids": [
       36944243,
@@ -1080,7 +1174,13 @@
       36944490,
       36944491,
       36944494,
-      36944867
+      36944867,
+      -1140923,
+      -1140924,
+      -1140925,
+      -1140926,
+      -1140927,
+      -1140928
     ]
   },
   {
@@ -1094,7 +1194,10 @@
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=99",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=100",
       "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=104",
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=105"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=105",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=101",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=102",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=103"
     ],
     "ids": [
       -1100263,
@@ -1110,7 +1213,12 @@
       36944998,
       36945079,
       36945083,
-      36945132
+      36945132,
+      -1140909,
+      -1140910,
+      -1140911,
+      -1140912,
+      -1140913
     ],
     "origins": {
       "36944475": [
@@ -1125,12 +1233,22 @@
     "topic": "Systematic Chemistry of the Elements",
     "sub_topic": "Periodicity",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=108"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=108",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=109"
     ],
     "ids": [
       -1100162,
       -1100161,
-      -1100160
+      -1100160,
+      -1140914,
+      -1140915,
+      -1140916,
+      -1140917,
+      -1140918,
+      -1140919,
+      -1140920,
+      -1140921,
+      -1140922
     ]
   },
   {
@@ -18307,6 +18425,53 @@
       -1140743,
       -1140744,
       -1140745
+    ]
+  },
+  {
+    "class_level": "S1",
+    "subject": "Chemistry",
+    "topic": "Chemistry of Carbon Compounds",
+    "sub_topic": "Characterisation of Organic Compounds",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=57",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=58"
+    ],
+    "ids": [
+      -1140840,
+      -1140841,
+      -1140842,
+      -1140843,
+      -1140844,
+      -1140845,
+      -1140846,
+      -1140847,
+      -1140848,
+      -1140849,
+      -1140850,
+      -1140851
+    ]
+  },
+  {
+    "class_level": "S2",
+    "subject": "Chemistry",
+    "topic": "Chemistry of Carbon Compounds",
+    "sub_topic": "Characterisation of Organic Compounds",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=86"
+    ],
+    "ids": [
+      -1140891,
+      -1140892,
+      -1140893,
+      -1140894,
+      -1140895,
+      -1140896,
+      -1140897,
+      -1140898,
+      -1140899,
+      -1140900,
+      -1140901,
+      -1140902
     ]
   }
 ]
