@@ -12,7 +12,7 @@ const { extractTemplate } = cliRequire('./dist/util/template.js')
 
 test('the reviewed Capacitor template adapter uses the pinned patched tar', async () => {
   assert.equal(cliRequire('./package.json').version, '6.2.2')
-  assert.equal(cliRequire('tar/package.json').version, '8.0.2')
+  assert.equal(cliRequire('tar/package.json').version, '8.2.3')
 })
 
 test('Capacitor extracts its real Android templates through tar 8', async () => {

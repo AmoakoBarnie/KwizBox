@@ -1,218 +1,176 @@
-import { classLabel } from './classLevels.js'
-/**
- * PNG result card for sharing.
- *
- * Renders a 1080×1350 (4:5, WhatsApp/Instagram friendly) card on an offscreen
- * canvas — no extra dependency, no server round-trip. Used by the Summary share
- * modal: "Save PNG" downloads it, "Share image" hands it to the Web Share API
- * when file sharing is supported and falls back to a download.
- */
-
-import { bestAnswerStreak } from './resultPresentation.js'
-
+/** The preview, download and file share all use the same local 4:5 PNG. */
 const W = 1080
 const H = 1350
+const ink = '#10233f'
+const gold = ['#ffe889', '#ffbf41', '#d98612']
+const blue = ['#9fe7ff', '#61beff', '#347dd7']
+const mint = ['#96f6c3', '#48dcb2', '#11977c']
 
-function roundRect(ctx, x, y, w, h, r) {
-  const radius = Math.min(r, w / 2, h / 2)
+function gradient(ctx, top, bottom, from, to) {
+  const fill = ctx.createLinearGradient(0, top, 0, bottom)
+  fill.addColorStop(0, from)
+  fill.addColorStop(1, to)
+  return fill
+}
+
+function panel(ctx, x, y, width, height, radius, fill) {
+  ctx.fillStyle = fill
   ctx.beginPath()
+  const right = x + width
+  const bottom = y + height
   ctx.moveTo(x + radius, y)
-  ctx.arcTo(x + w, y, x + w, y + h, radius)
-  ctx.arcTo(x + w, y + h, x, y + h, radius)
-  ctx.arcTo(x, y + h, x, y, radius)
-  ctx.arcTo(x, y, x + w, y, radius)
+  ctx.arcTo(right, y, right, bottom, radius)
+  ctx.arcTo(right, bottom, x, bottom, radius)
+  ctx.arcTo(x, bottom, x, y, radius)
+  ctx.arcTo(x, y, right, y, radius)
   ctx.closePath()
+  ctx.fill()
 }
 
-function wrapLines(ctx, text, maxWidth) {
-  const words = String(text || '').split(/\s+/).filter(Boolean)
-  const lines = []
-  let line = ''
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word
-    if (ctx.measureText(next).width > maxWidth && line) {
-      lines.push(line)
-      line = word
-    } else {
-      line = next
-    }
+// Match the raised, two-tone tiles on Choose how to play.
+function tile(ctx, x, y, width, height, radius, [top, base, rim]) {
+  panel(ctx, x, y + 9, width, height, radius, rim)
+  panel(ctx, x, y, width, height, radius, gradient(ctx, y, y + height, top, base))
+  ctx.save()
+  ctx.clip()
+  ctx.fillStyle = '#ffffff2b'
+  ctx.beginPath()
+  ctx.arc(x, y - 70, 165, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.restore()
+}
+
+function text(ctx, value, x, y, size, width, color, weight = 800) {
+  const family = 'Poppins, system-ui, sans-serif'
+  ctx.font = weight + ' ' + size + 'px ' + family
+  const measured = ctx.measureText(value).width
+  if (measured > width) ctx.font = weight + ' ' + Math.floor(size * width / measured) + 'px ' + family
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillStyle = color
+  ctx.fillText(value, x, y, width)
+}
+
+// The star's four tips are curved like the glints on the campus skyline.
+function glint(ctx, x, y, radius, color) {
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.scale(radius, radius)
+  ctx.fillStyle = color
+  ctx.fill(new Path2D('M0 -1 Q.08 -.08 1 0 Q.08 .08 0 1 Q-.08 .08 -1 0 Q-.08 -.08 0 -1Z'))
+  ctx.restore()
+}
+
+async function artwork() {
+  // The build pins this lazy chunk in the offline shell. No result data is
+  // sent anywhere. An unavailable illustration must not prevent sharing.
+  const image = async (url) => {
+    const img = new Image()
+    img.src = url
+    await img.decode()
+    return img
   }
-  if (line) lines.push(line)
-  return lines
+  const campus = import('./art/share-campus.webp?inline').then(module => image(module.default))
+  return Promise.all([campus.catch(() => null), image('/kwizbox-logo.svg').catch(() => null)])
 }
 
-function gradeFor(pct) {
-  if (pct >= 90) return { letter: 'A', color: '#ffd23f', label: 'Excellent' }
-  if (pct >= 75) return { letter: 'B', color: '#4ade80', label: 'Great' }
-  if (pct >= 60) return { letter: 'C', color: '#a78bfa', label: 'Good' }
-  if (pct >= 45) return { letter: 'D', color: '#fbbf24', label: 'Keep going' }
-  return { letter: 'F', color: '#94a3b8', label: 'Try again' }
+function header(ctx, campus, logo, mode) {
+  const panelTop = 476
+  const radius = 64
+  // Cover the full curve on both sides without stretching the school.
+  const height = panelTop + radius
+  if (campus) {
+    const width = Math.max(W, height * campus.naturalWidth / campus.naturalHeight)
+    ctx.drawImage(campus, (W - width) / 2, 0, width, width * campus.naturalHeight / campus.naturalWidth)
+  } else {
+    panel(ctx, 0, 0, W, height, 0, gradient(ctx, 0, height, '#0089ee', '#99efff'))
+  }
+  ctx.save()
+  ctx.shadowColor = '#09395355'
+  ctx.shadowOffsetY = 9
+  ctx.shadowBlur = 5
+  if (logo) ctx.drawImage(logo, 186, 43, 708, 224)
+  else text(ctx, 'KwizBox', 540, 153, 134, 730, '#ffffff')
+  ctx.restore()
+  glint(ctx, 148, 128, 33, '#ffffff')
+  glint(ctx, 927, 98, 21, '#fff5ab')
+  glint(ctx, 416, 272, 16, '#ffffff')
+  panel(ctx, 0, panelTop, W, H, radius, gradient(ctx, panelTop, 1290, '#143961', '#0c1c35'))
+  const color = mode === 'Daily Challenge' ? gold : mode === 'Free Play' ? mint : blue
+  ctx.font = '800 40px Poppins, system-ui, sans-serif'
+  const w = Math.min(820, ctx.measureText(mode).width + 112)
+  panel(ctx, (W - w) / 2 - 8, 421, w + 16, 117, 58, ink)
+  tile(ctx, (W - w) / 2, 429, w, 92, 46, color)
+  text(ctx, mode, 540, 478, 40, w - 60, ink)
 }
 
-export function safeFilename(name) {
-  const slug = String(name || 'player').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-  return `kwizbox-${slug || 'player'}-${new Date().toISOString().slice(0, 10)}.png`
+function points(ctx, score) {
+  const number = String(score)
+  ctx.font = '900 205px Poppins, system-ui, sans-serif'
+  const width = Math.min(526, ctx.measureText(number).width)
+  glint(ctx, 540 - width / 2 - 151, 790, 34, '#ffda58')
+  glint(ctx, 540 + width / 2 + 157, 786, 25, '#ffda58')
+  glint(ctx, 540 + width / 2 + 190, 845, 12, '#fff')
+  ctx.save()
+  ctx.shadowColor = '#b56509'
+  ctx.shadowOffsetY = 8
+  text(ctx, number, 467, 814, 205, 526, gradient(ctx, 717, 893, '#fff19f', '#ffba2d'), 900)
+  ctx.restore()
+  text(ctx, 'pts', 553 + width / 2, 843, 65, 132, '#ffffff')
 }
 
-/** Render the result card. Returns a PNG Blob. */
-export async function buildShareCardPng({ result, cfg, user }) {
-  const {
-    total = 0, correct = 0, accuracy = 0, score = 0,
-  } = result || {}
-  const bestStreak = bestAnswerStreak(result)
-  const pct = Math.round((accuracy || 0) * 100)
-  const grade = gradeFor(pct)
-  const nickname = user?.nickname || 'A player'
-  const meta = [classLabel(cfg?.class_level), cfg?.subject].filter(Boolean).join(' · ')
-  const dateStr = new Date().toLocaleDateString('en-GB', {
-    weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
-  })
+function wovenEdge(ctx) {
+  // Repeat the diamond and chevron from the game's KenteFrame.
+  ctx.fillStyle = '#ffce4e'
+  ctx.fillRect(0, H - 21, W, 21)
+  for (let x = 0; x < W; x += 120) {
+    ctx.save()
+    ctx.translate(x, H - 21)
+    ctx.fillStyle = '#099764'
+    ctx.fillRect(0, 0, 54, 21)
+    ctx.fillStyle = '#ea5246'
+    ctx.fillRect(60, 0, 54, 21)
+    ctx.fillStyle = ink
+    ctx.fill(new Path2D('M0 0H24L36 10.5 24 21H0L12 10.5ZM72 10.5L87 0 102 10.5 87 21Z'))
+    ctx.restore()
+  }
+}
 
+export async function buildShareCardPng(card) {
+  const [campus, logo] = await artwork()
   const canvas = document.createElement('canvas')
   canvas.width = W
   canvas.height = H
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Canvas 2D is not available')
 
-  // ---- Background: deep green → navy, with a warm glow ----
-  const bg = ctx.createLinearGradient(0, 0, W, H)
-  bg.addColorStop(0, '#06301f')
-  bg.addColorStop(0.55, '#0a2136')
-  bg.addColorStop(1, '#0b1524')
-  ctx.fillStyle = bg
-  ctx.fillRect(0, 0, W, H)
+  header(ctx, campus, logo, card.mode)
+  const heading = card.nickname || 'My quiz result'
+  const detail = card.course
+  text(ctx, heading, 540, detail ? 595 : 622, 64, 952, '#ffffff')
+  if (detail) text(ctx, detail, 540, 663, 40, 984, '#afe5ff', 700)
+  points(ctx, card.score)
 
-  const glow = ctx.createRadialGradient(W * 0.78, H * 0.12, 40, W * 0.78, H * 0.12, 620)
-  glow.addColorStop(0, 'rgba(255, 210, 63, 0.20)')
-  glow.addColorStop(1, 'rgba(255, 210, 63, 0)')
-  ctx.fillStyle = glow
-  ctx.fillRect(0, 0, W, H)
-
-  // ---- Kente stripe top and bottom (Ghana flag palette) ----
-  const stripe = ['#CE1126', '#FCD116', '#006B3F', '#0b0b0b']
-  stripe.forEach((color, i) => {
-    ctx.fillStyle = color
-    ctx.fillRect(0, i * 12, W, 12)
-    ctx.fillRect(0, H - (i + 1) * 12, W, 12)
-  })
-
-  // ---- Card panel ----
-  ctx.save()
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.45)'
-  ctx.shadowBlur = 40
-  ctx.shadowOffsetY = 18
-  roundRect(ctx, 60, 110, W - 120, H - 240, 48)
-  ctx.fillStyle = 'rgba(9, 27, 40, 0.82)'
-  ctx.fill()
-  ctx.restore()
-
-  ctx.strokeStyle = 'rgba(255, 210, 63, 0.35)'
-  ctx.lineWidth = 2
-  roundRect(ctx, 60, 110, W - 120, H - 240, 48)
-  ctx.stroke()
-
-  const left = 120
-  const right = W - 120
-
-  // ---- Brand ----
-  ctx.textBaseline = 'alphabetic'
-  ctx.fillStyle = '#ffd23f'
-  ctx.font = '800 56px "Segoe UI", system-ui, -apple-system, sans-serif'
-  ctx.fillText('KwizBox', left, 205)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.62)'
-  ctx.font = '600 26px "Segoe UI", system-ui, sans-serif'
-  ctx.fillText('QUIZ RESULT · GHANA', left, 246)
-
-  // ---- Player ----
-  ctx.fillStyle = '#ffffff'
-  ctx.font = '800 64px "Segoe UI", system-ui, sans-serif'
-  const nameLines = wrapLines(ctx, nickname, right - left)
-  nameLines.slice(0, 2).forEach((line, i) => ctx.fillText(line, left, 352 + i * 72))
-
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.6)'
-  ctx.font = '600 30px "Segoe UI", system-ui, sans-serif'
-  ctx.fillText(meta || 'KwizBox quiz', left, 352 + nameLines.slice(0, 2).length * 72 + 10)
-
-  // ---- Score + grade disc ----
-  ctx.fillStyle = '#ffffff'
-  ctx.font = '900 168px "Segoe UI", system-ui, sans-serif'
-  const scoreText = String(score)
-  ctx.fillText(scoreText, left, 610)
-  const scoreWidth = ctx.measureText(scoreText).width
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.55)'
-  ctx.font = '700 42px "Segoe UI", system-ui, sans-serif'
-  ctx.fillText('pts', left + scoreWidth + 18, 602)
-
-  const cx = right - 90
-  const cy = 560
-  ctx.beginPath()
-  ctx.arc(cx, cy, 86, 0, Math.PI * 2)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.06)'
-  ctx.fill()
-  ctx.strokeStyle = grade.color
-  ctx.lineWidth = 8
-  ctx.stroke()
-  ctx.textAlign = 'center'
-  ctx.fillStyle = grade.color
-  ctx.font = '900 96px "Segoe UI", system-ui, sans-serif'
-  ctx.fillText(grade.letter, cx, cy + 20)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)'
-  ctx.font = '700 26px "Segoe UI", system-ui, sans-serif'
-  ctx.fillText(`${pct}%`, cx, cy + 62)
-  ctx.textAlign = 'left'
-
-  // ---- Accuracy bar ----
-  const barY = 700
-  roundRect(ctx, left, barY, right - left, 26, 13)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.10)'
-  ctx.fill()
-  const barW = Math.max(10, (right - left) * Math.min(1, pct / 100))
-  roundRect(ctx, left, barY, barW, 26, 13)
-  const barGrad = ctx.createLinearGradient(left, 0, right, 0)
-  barGrad.addColorStop(0, '#00d27e')
-  barGrad.addColorStop(1, '#ffd23f')
-  ctx.fillStyle = barGrad
-  ctx.fill()
-  ctx.fillStyle = grade.color
-  ctx.font = '700 28px "Segoe UI", system-ui, sans-serif'
-  ctx.fillText(`${pct}% accuracy · ${grade.label}`, left, barY + 70)
-
-  // ---- Stat tiles ----
   const stats = [
-    { value: `${correct}/${total}`, label: 'CORRECT' },
-    { value: bestStreak, label: 'BEST STREAK' },
-    { value: result?.challenge?.code || (cfg?.daily ? 'DAILY' : 'QUIZ'), label: 'MODE' },
+    [card.correct + '/' + card.total, 'Correct', mint],
+    [card.pct + '%', 'Accuracy', blue],
+    [card.streak, 'Best streak', gold],
   ]
-  const tileW = (right - left - 32) / 3
-  stats.forEach((stat, i) => {
-    const x = left + i * (tileW + 16)
-    roundRect(ctx, x, 840, tileW, 170, 26)
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.055)'
-    ctx.fill()
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)'
-    ctx.lineWidth = 2
-    ctx.stroke()
-
-    ctx.fillStyle = '#ffffff'
-    ctx.font = '800 52px "Segoe UI", system-ui, sans-serif'
-    ctx.textAlign = 'center'
-    ctx.fillText(String(stat.value), x + tileW / 2, 925)
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)'
-    ctx.font = '700 22px "Segoe UI", system-ui, sans-serif'
-    ctx.fillText(stat.label, x + tileW / 2, 972)
-    ctx.textAlign = 'left'
+  stats.forEach(([value, label, color], index) => {
+    const x = 199 + 341 * index
+    tile(ctx, x - 157, 934, 314, 174, 36, color)
+    text(ctx, value, x, 997, 74, 282, ink, 900)
+    text(ctx, label, x, 1067, 35, 282, ink)
   })
 
-  // ---- Footer ----
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.55)'
-  ctx.font = '600 26px "Segoe UI", system-ui, sans-serif'
-  ctx.fillText(dateStr, left, 1105)
-  ctx.fillStyle = '#ffd23f'
-  ctx.font = '800 30px "Segoe UI", system-ui, sans-serif'
-  ctx.fillText('Play free at kwizbox.app', left, 1150)
+  const note = [card.status, 'Quiz grade ' + card.grade, card.date].filter(Boolean).join('   ·   ')
+  text(ctx, note, 540, 1181, 36, 960, '#f1f7ff', 700)
+  const address = card.url.replace(/^https:\/\//, '').replace(/^([^/]+)\/$/, '$1')
+  text(ctx, 'Play at ' + address, 540, 1261, 42, 976, '#83f6c7')
+  wovenEdge(ctx)
 
-  return await new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
       if (blob) resolve(blob)
       else reject(new Error('Could not encode the PNG'))
     }, 'image/png')
@@ -228,6 +186,7 @@ export function downloadBlob(blob, filename) {
   a.click()
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return 'downloaded'
 }
 
 /**
@@ -243,6 +202,5 @@ export async function sharePngBlob(blob, filename, text) {
     await navigator.share({ files: [file], title: 'KwizBox Result', text })
     return 'shared'
   }
-  downloadBlob(blob, filename)
-  return 'downloaded'
+  return downloadBlob(blob, filename)
 }

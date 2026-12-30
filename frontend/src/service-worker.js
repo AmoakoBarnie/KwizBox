@@ -83,6 +83,8 @@ self.addEventListener('fetch', (event) => {
   // are never cached as separate entries and cannot change the public shell.
   let key
   if (request.mode === 'navigate' && PAGES.has(url.pathname)) key = '/index.html'
+  // The tab uses a new URL to retire the old icon in desktop favicon caches.
+  else if (ASSETS.has(url.pathname) && url.pathname === '/favicon.svg' && url.search === '?v=quiz-book') key = '/favicon.svg'
   else if (ASSETS.has(url.pathname) && !url.search) key = url.pathname
   else return
 

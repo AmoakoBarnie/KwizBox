@@ -4,6 +4,43 @@
 
 On `0a09de0` plus this change, `python3 -m unittest discover -s scripts/tests` passed 121 tests. `node --test frontend/tests/quizRules.test.js` passed six tests. In-memory mutations confirmed the new test rejects an extra draft ID, a changed key, a draft Daily entry and a released hold. An independent AI reviewer verified 108 draft and 106 retained hashes and reproduced the [decisions](PR66.csv).
 
+On 30 December, after integrating `0b9b675`, the same commands passed 126 Python tests and six quiz rules tests. The results include the 60 new SHS 3 Biology questions.
+
+## 2026-12-30 | Quiz book, sharing and preview
+
+Based on `42f0a46`. Local tests ran from `frontend` using a Chromium executable with WebGL disabled.
+
+- [CI for the first revision](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52702679046) passed all eleven jobs. A follow-up PNG check on a light background caught a gap at pixel (0, 515) where the illustration stopped above the rounded panel. The new browser assertion failed there before the fix and passed on both edges after extending the illustration. The production build and 190 Node tests passed again. The downloaded Chromium and WebKit cards were fully opaque and the offline export passed.
+- `node build/brandIcons.mjs` regenerated the web and Android exports. The initial foreground reached 34.01 dp from the centre. After increasing its inset, all five densities fit inside the 33 dp radius (maximum measured 32.06 dp at alpha above 16/255). The drawable XML and SVG files parsed successfully.
+- `npm run build` passed with the existing large-chunk advisory. `node --test tests/*.test.js` passed 190/190. A new metadata assertion initially caught missing image links. Registering the Vite plugin fixed the built HTML.
+- `node tests/run-gameplay-browser.mjs` passed 17 gameplay, 27 UI, three sound groups and the tutor suite. The landing test initially caught changed homepage copy. Restored the original description and kept the social description separate. The saved 1080 × 1350 PNG matched the preview bytes. `node tests/auth-offline.mjs` passed all seven scenarios.
+- Additional Playwright checks on the production build exercised 320, 390 and 1366 px widths in Chromium and WebKit. The nickname switch, copied text, simulated file share, cancellation, download fallback and close passed. A Chromium offline reload exported an offline pack with the correct subject. No room codes, player results or account requests entered the public shell cache.
+- `git diff --cached --check` and a redacted Gitleaks scan of the staged diff passed. Physical mobile share sheets, installed launcher appearance and third-party link previews after release remain unverified.
+
+## 2026-12-29 | Game audio
+
+The [npm audit on the integrated branch](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52622661113/job/162840874917) flagged `tar` 8.0.2. Only the existing Capacitor CLI override changed to 8.2.3. From `frontend`, `npm ci --no-audit --no-fund` applied the CLI 6.2.2 patch and `npm audit --audit-level=high` reported zero vulnerabilities. `node --test tests/capacitor-tar.test.js` passed 3/3, including extraction of both bundled Android templates. `node --test tests/*.test.js` passed 182/182 and `npm run build` passed with the existing bundle-size warning.
+
+After integrating `d4e4e9e` from main, `npm run build` passed with a chunk-size advisory and the frontend Node suite passed 182/182. The three Chromium audio groups passed against the new production preview. A 320 px account fixture exercised the shared speaker and Settings controls, the Audio tab, effect preferences, Quiet mode, reload, reset, family controls and clear confirmation. Account export, deletion and password changes were outside this fixture. The earlier [complete CI run](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52569040692) passed on `d991dd5` before that integration.
+
+A separate local simulated duel exercised arrival, messages, mute and reconnection against fixture responses. Duplicate presence updates and previously fetched messages produced no extra notification.
+
+Tested the audio branch based on `5827ed9`. From `frontend`, `npm run build` passed with the existing large-chunk advisory. `node --test tests/*.test.js` passed 178/178, including 17 audio tests. The MP3 integrity check matched the 384,812-byte asset.
+
+Using loopback Vite preview, Chromium 143 with WebGL disabled and local API fixtures, the following scripts ran with the preview origin as their argument.
+
+- `node tests/e2e-sound.mjs` passed three groups. A real analyser detected sound, zero signal after mute, and cached playback offline. Tests also exercised no playback before interaction, effect preview, keyboard dismissal, 320–414 px layouts, retained mute, single checked-answer cues, question changes and a real bundled listening clip.
+- `node tests/e2e-gameplay-audit.mjs` passed 17 cases covering attempts, answer timing, practice, challenges, submission, score integrity and progress.
+- `node tests/e2e-gameplay-ui.mjs` passed 27 cases covering mobile controls, accounts, learning, themes, sharing, badges and the fallback mascot renderer.
+
+The preinstalled browser launcher had no binary. A separate local Chromium install supplied the executable. The slower development-server run missed a transient score and another run reached the runner timeout. The production preview runs above used the same case scripts without that runner deadline. The new sound tests are included in `node tests/run-gameplay-browser.mjs` for CI.
+
+An initial CI run identified a wider Play modes label at 320 px and flagged a long dummy question identifier in two test assertions. Bound that button's width and replaced the duplicate literal with a short fixture. No scan exemptions were added. Rebuilt and repeated 178/178 frontend tests. The separate `node tests/auth-offline.mjs` passed all seven authentication race scenarios.
+
+The offline music check on the Vite development server initially disconnected while the mascot module was still loading. Awaiting both canvas elements before the network cut fixed the race without excluding page errors. All three audio groups passed on that server in isolated Chromium. They also passed on a WebKit 27.2 production preview using local API fixtures supplied by the preview server for requests that bypass Playwright routing under the service worker.
+
+The [Rust job](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52566749907/job/162647956443) tested the same Rust files on the initial draft. The MP3 MIME and missing-file case passed, along with 9/9 built-worker, Rust and offline scenarios. The local environment had no Cargo. Physical iPhone and Android playback, Bluetooth interruptions, live two-player audio and production deployment remain unverified.
+
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 On `7809032` plus this change, `cargo test --locked --lib every_two_round -- --nocapture` passed for 64 class–subject combinations across both pack endpoints with explicit exclusions. `cargo fmt --check` passed. `python3 scripts/build_reviewed_topics.py --check` and `python3 -m unittest discover -s scripts/tests` passed, including all 120 Python tests. Three independent AI reviewers matched all 210 keys from #110. A separate SQLite check reproduced the 64 pairs. See the [audit](PHASE_2_AUDIT.md).

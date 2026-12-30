@@ -1,10 +1,30 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { publicAppUrl } from './src/publicAppUrl.js'
 import { offlineShellPlugin } from './build/offlineShellPlugin.js'
+
+// Crawlers receive the same generic school illustration for every route.
+// Never build preview URLs from a learner's current path, query or score.
+function sharePreview() {
+  let home
+  return {
+    name: 'kwizbox-share-preview',
+    configResolved(config) { home = publicAppUrl(config.env.VITE_PUBLIC_APP_URL) },
+    transformIndexHtml() {
+      const image = new URL('/kwizbox-quiz-book.png', home).href
+      return [
+        { tag: 'meta', injectTo: 'head-prepend', attrs: { property: 'og:url', content: home } },
+        { tag: 'meta', injectTo: 'head-prepend', attrs: { property: 'og:image', content: image } },
+        { tag: 'meta', injectTo: 'head-prepend', attrs: { name: 'twitter:image', content: image } },
+      ]
+    },
+  }
+}
 
 export default defineConfig({
   plugins: [
     react(),
+    sharePreview(),
     offlineShellPlugin(),
   ],
   server: {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { api } from '../api.js'
 import { useAuth } from '../auth.jsx'
 import { chatAllowed, watchChatPreference } from '../duelChatPreference.js'
+import { playSound } from '../sound.js'
 import './DuelChat.css'
 
 const replies = {
@@ -37,11 +38,34 @@ function Chat({ room, code, stage, revision, connected }) {
   const [sending, setSending] = useState(false)
   const [seen, setSeen] = useState(() => preference(key + ':seen'))
   const log = useRef(null)
+  const heardMessages = useRef(null)
+  const mounted = useRef(false)
   const messages = history?.messages || []
   const last = messages[messages.length - 1]
   const latest = last && last.sent_at + '/' + last.id
   const unread = !muted && !open && latest && latest !== seen && !last.mine
   const active = !muted && !closed && (stage !== 'results' || open)
+
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
+
+  useEffect(() => {
+    // Muting or reconnecting establishes a new silent history baseline.
+    heardMessages.current = null
+  }, [active, connected])
+
+  function acceptHistory(next) {
+    if (!mounted.current) return
+    const messages = Array.isArray(next?.messages) ? next.messages : []
+    const ids = new Set(messages.map(message => `${message.sent_at}/${message.id}`))
+    const fresh = heardMessages.current && messages.some(message => !message.mine
+      && !heardMessages.current.has(`${message.sent_at}/${message.id}`))
+    heardMessages.current = ids
+    setHistory(next)
+    if (fresh) playSound('message')
+  }
 
   function failure(err) {
     if ([401, 403, 404, 410].includes(err.status)) {
@@ -60,7 +84,8 @@ function Chat({ room, code, stage, revision, connected }) {
     let busy = false
     let timer
     const controller = new AbortController()
-    async function refresh() {
+    async function refresh(event) {
+      if (event?.type === 'visibilitychange' || event?.type === 'online') heardMessages.current = null
       if (done || busy || document.hidden) return
       clearTimeout(timer)
       busy = true
@@ -68,7 +93,7 @@ function Chat({ room, code, stage, revision, connected }) {
       try {
         const next = await api.challenge.chat(code, controller.signal)
         if (done) return
-        setHistory(next)
+        acceptHistory(next)
         setOffline(false)
         delay = Math.min(delay, Math.max(1000, next.seconds_left * 1000))
       } catch (err) {
@@ -105,9 +130,13 @@ function Chat({ room, code, stage, revision, connected }) {
     setSending(true)
     try {
       const next = await api.challenge.say(code, text)
-      setHistory(next)
+      if (!mounted.current) return
+      acceptHistory(next)
+      playSound('sent')
     } catch (err) {
+      if (!mounted.current) return
       if (!failure(err)) setError([400, 429].includes(err.status) ? err.message : 'Could not confirm delivery. Check the chat before resending.')
+      playSound('error')
     } finally {
       setSending(false)
     }
@@ -119,11 +148,15 @@ function Chat({ room, code, stage, revision, connected }) {
     setError('')
     try {
       const result = await api.challenge.chatControl(code, control.action, control.seat)
+      if (!mounted.current) return
       if (!result.blocked) throw new Error()
       setHistory(null)
       setClosed(result.reported ? 'Report sent. Chat blocked with this player.' : 'Chat blocked with this player.')
+      playSound('confirm')
     } catch (err) {
+      if (!mounted.current) return
       if (!failure(err)) setError('Could not confirm the block. Please try again.')
+      playSound('error')
     } finally { setSending(false) }
   }
 
@@ -141,7 +174,7 @@ function Chat({ room, code, stage, revision, connected }) {
   return (
     <section className="duel-chat" aria-label="Duel chat">
       <div className="chat-bar">
-        <button type="button" className="chat-title" aria-expanded={open} disabled={muted} onClick={() => setOpen(!open)}>
+        <button type="button" className="chat-title" data-sound={open ? 'close' : 'open'} aria-expanded={open} disabled={muted} onClick={() => setOpen(!open)}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
             <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-6 4v-4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z" strokeLinejoin="round"/>
             <path d="M7 9h9M7 13h5" strokeLinecap="round"/>
@@ -149,7 +182,7 @@ function Chat({ room, code, stage, revision, connected }) {
           Duel chat {muted ? '· Muted' : unread ? <span className="chat-new">New</span> : null}
           {!muted && <span aria-hidden="true">{open ? '▴' : '▾'}</span>}
         </button>
-        <button type="button" className="chat-mute" disabled={sending} onClick={toggleMute}>{muted ? 'Unmute' : 'Mute'}</button>
+        <button type="button" className="chat-mute" data-sound="toggle" disabled={sending} onClick={toggleMute}>{muted ? 'Unmute' : 'Mute'}</button>
       </div>
       {open && !muted && <>
         <p className="chat-info">Only share a duel code with friends you know. Use quick replies and tell a trusted adult if you feel uncomfortable.</p>

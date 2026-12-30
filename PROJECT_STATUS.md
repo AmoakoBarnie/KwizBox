@@ -4,6 +4,14 @@
 
 The [nine-class comparison](docs/05-testing/PHASE_2_AUDIT.md) confirms 88 unchanged items, 18 edited items and two holds. #67 already contains the accepted work from #66.
 
+## 2026-12-30 | Quiz book and sharing for review
+
+The [audio change](https://github.com/AmoakoBarnie/KwizBox/pull/131) merged at `b9587d0`. The next review covers the gold quiz book, public link preview and private result exports. Local checks cover the mobile layout, quiz data, downloads and the offline shell. The new artwork is on a feature branch. Physical device checks and a live link preview remain open. No Fly release was made.
+
+## 2026-12-29 | Game audio for review
+
+Game music, interaction sounds and audio controls are on the feature branch. Local tests cover the production web build, playback, cached music, narration priority and mute. The Rust MP3 test passed on GitHub. The scoped Android build dependency update cleared the local npm audit. Release checks include final branch CI, physical mobile devices and live two-player audio. No production change in this session.
+
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 The 210 items in #110 passed blind AI review. The fixture has 64 of 123 classic pools ready for two full rounds. [Phase 2 evidence](docs/05-testing/PHASE_2_AUDIT.md) separates those results from teacher approval and active production inventory.

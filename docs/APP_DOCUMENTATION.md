@@ -8,6 +8,14 @@ Open **Your class** to see all nine classes, then choose a subject. To close a l
 
 During a quiz, the segmented bar and counter show which question you are on. Reduced motion keeps earned points visible in a stationary label and turns off the perfect-score confetti. Results keep your chosen theme. On wider screens, the score and answer review sit side by side.
 
+## Music and sound
+
+Tap the speaker to mute or restore game audio. Tap the sliders beside it to open **Audio controls**, or open **Settings → Audio**. Adjust Master, Music or Effects volume and choose **Preview effect** to hear the correct-answer sound. The settings stay on this device.
+
+Music starts after you use a control. It softens during study and speeds up in Live Duel. **Quiet mode** keeps only answer and error sounds. For silent study, mute game audio. English recordings and the headphone check use their own controls. A playing recording silences other game sounds.
+
+Downloaded quizzes still work without music. If you have heard the theme online and your browser kept it, it can play offline too. **Reset audio** restores the default levels.
+
 ## Free Play
 
 Choose your class to see the subjects available in this mode. **All subjects** appears when at least two subjects have standard questions. A subject with only an activity, such as reading, stays available separately. If a saved link no longer works, choose a new class, subject or topic. No different round starts automatically.
@@ -106,6 +114,14 @@ Share your duel code only with someone you know. The host and first opponent can
 - Staff with user-management access can open **Users → Duel chat reports** to review totals and the most recent date per account. Guest reports show counts without a profile link. Check the account and context before acting. A count alone cannot establish misconduct.
 
 See the [chat controls](07-project-history/decisions/ADR-021-duel-controls.md).
+
+## Sharing a result
+
+After a round, tap **Share Result** to check the image. It shows your points, accuracy, correct answers, longest run of right answers and quiz grade. The date uses Ghana time. Older results without a recorded date leave it blank.
+
+Your nickname starts hidden. For a result linked to your current account, choose **Include my nickname** to add it to the picture and text. Room codes, chat, answers and coin balances stay private. An offline result says **Device only**. A duel that failed to submit says **Unofficial result**.
+
+Choose **Share Image** or **Save PNG**. If your browser cannot send image files, it downloads the picture. **Copy Text** and **Share Text** work without the picture. Sharing only the game link shows a school illustration with the supported classes.
 
 ## Progress and accounts
 

@@ -1,5 +1,6 @@
 import { createContext, useContext, useLayoutEffect, useState } from 'react'
-import { initSound, setMuted } from '../sound.js'
+import { initSound, resetSoundPreferences, setMuted } from '../sound.js'
+import { useSoundPreferences } from '../useSoundPreferences.js'
 
 // The header and Settings control the same device, including when storage
 // is disabled. Persist explicit choices only so a reset leaves no keys.
@@ -17,27 +18,26 @@ function save(key, value) {
 }
 
 export function DevicePreferences({ children }) {
-  const [muted, mute] = useState(() => read('stem_mute') === '1')
+  const { muted } = useSoundPreferences()
   const [dark, setDark] = useState(() => read('stem_mode') !== 'light')
 
   useLayoutEffect(() => {
     document.documentElement.dataset.mode = dark ? 'dark' : 'light'
-    setMuted(muted)
-  }, [dark, muted])
+  }, [dark])
 
   const preferences = {
     muted, dark,
     toggleSound() {
-      if (window.AudioContext || window.webkitAudioContext) initSound()
-      mute(!muted)
-      return save('stem_mute', muted ? '0' : '1')
+      const saved = setMuted(!muted)
+      if (muted) void initSound()
+      return saved
     },
     toggleMode() {
       setDark(!dark)
       return save('stem_mode', dark ? 'light' : 'dark')
     },
     reset() {
-      mute(false)
+      resetSoundPreferences()
       setDark(true)
     },
   }

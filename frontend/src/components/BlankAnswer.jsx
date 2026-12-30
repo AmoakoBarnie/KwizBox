@@ -27,7 +27,7 @@ export default function BlankAnswer({ numeric, dictation = false, disabled, onAn
       {text && !valid && <small role="status">{dictation ? 'Type an answer using letters.' : numeric
         ? 'Use digits only, without commas or units.'
         : 'Enter one word using letters only.'}</small>}
-      <button type="submit" className="btn primary" disabled={disabled || !valid}>Check answer</button>
+      <button type="submit" data-sound="none" className="btn primary" disabled={disabled || !valid}>Check answer</button>
     </form>
   )
 }

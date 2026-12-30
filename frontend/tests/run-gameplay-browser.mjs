@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const suites = ['e2e-gameplay-audit.mjs', 'e2e-gameplay-ui.mjs']
+const suites = ['e2e-gameplay-audit.mjs', 'e2e-gameplay-ui.mjs', 'e2e-sound.mjs', 'e2e-tutor.mjs']
 const unmocked = []
 let activeChild
 let server
@@ -58,7 +58,7 @@ try {
         vite.middlewares.use((request, response, next) => {
           const path = new URL(request.url, 'http://127.0.0.1').pathname
           if (/^\/(auth|curriculum|health|shop)(\/|$)/.test(path)
-              || /^\/quiz\/(pack|offline-pack|check|submit|leaderboard|challenge|progress|streak-calendar|league)(\/|$)/.test(path)) {
+              || /^\/quiz\/(pack|offline-pack|check|submit|learning|leaderboard|challenge|progress|streak-calendar|league)(\/|$)/.test(path)) {
             unmocked.push(`${request.method} ${path}`)
             response.writeHead(501, { 'Content-Type': 'application/json' })
             response.end(JSON.stringify({ detail: 'Unmocked test API request; backend access disabled' }))
@@ -82,7 +82,7 @@ try {
     await runSuite(suite, base)
   }
   if (unmocked.length) throw new Error(`Unmocked API traffic: ${unmocked.join(', ')}`)
-  console.log('Both gameplay browser suites passed; all API traffic stayed in fixtures.')
+  console.log('All gameplay browser suites passed; all API traffic stayed in fixtures.')
 } catch (error) {
   console.error(error)
   process.exitCode = interrupted === 'SIGINT' ? 130 : interrupted === 'SIGTERM' ? 143 : 1

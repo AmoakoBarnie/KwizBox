@@ -83,6 +83,7 @@ export default function PlayModes() {
           const disabled = !online && id !== 'offline'
           return (
             <button key={id} type="button" className={'mode-tile mode-' + id}
+              data-sound="select"
               aria-label={title} aria-describedby={'mode-info-' + id}
               disabled={disabled} onClick={() => choose(id)}>
               <ModeIcon mode={id} />

@@ -4,6 +4,16 @@
 
 Recorded all 108 draft decisions and added a check against importing superseded IDs from #66. The 106 existing questions and their dates stay intact.
 
+## 2026-12-30 | Quiz book and result cards
+
+The KwizBox K now appears on a gold textbook with a mint spine and a blue question bubble. Sharing a link shows the game and supported classes. **Share Result** previews the PNG before sharing, lets players include their nickname by choice and keeps private duel codes out of the image. Saved rounds retain their original play date when available.
+
+## 2026-12-29 | Music and game feedback
+
+Added an original highlife-inspired theme with quieter quiz music and a faster duel mix. New sounds cover controls, mascot greetings, practice, study hints, live duels, results, rewards and downloads. The sliders beside the speaker open volume controls and Quiet mode. English recordings keep priority, and existing mute choices carry over.
+
+Updated the Android build tool’s tar package to 8.2.3. Capacitor CLI stays on 6.2.2.
+
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
 Added an automated check for two non-overlapping classic rounds in Free Play and Offline Practice. See the [Phase 2 audit](docs/05-testing/PHASE_2_AUDIT.md).

@@ -22,7 +22,7 @@ import { useDuelRoom } from '../duel.js'
 import Mascot, { useStillMascots } from '../components/Mascot.jsx'
 import Campus from '../components/Campus.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
-import { correct, wrong, streak as streakSfx, combo as comboSfx, click } from '../sound.js'
+import { playSound } from '../sound.js'
 import { buildOfflineResult, getOfflinePack, getOfflinePackById, offlineMediaUrls, recordOfflineAttempt } from '../offlinePractice.js'
 import {
   baseQuestionPoints,
@@ -82,6 +82,7 @@ export default function Quiz() {
   const [recalled, setRecalled] = useState(false)
   const [attemptId, setAttemptId] = useState(null)
   const [startedAt, setStartedAt] = useState(null)
+  const completedAt = useRef(null)
   const clock = useRef(null)
   const [passageOpen, setPassageOpen] = useState(false)
   const [elapsed, setElapsed] = useState(0)
@@ -98,6 +99,7 @@ export default function Quiz() {
   const submissionInFlight = useRef(false)
   const submissionPayload = useRef(null)
   const mounted = useRef(false)
+  const soundedQuestion = useRef(null)
   // Challenge mode helpers: best in-quiz streak (the `streak` state resets on a
   // wrong answer, so the maximum must be tracked separately) and per-question
   // review data — the challenge submit endpoint grades server-side but returns
@@ -152,6 +154,7 @@ export default function Quiz() {
     && params.get('perfect_run') === 'true'
 
   async function load(signal) {
+    completedAt.current = null
     setLoading(true); setErr('')
     try {
       // Offline mode: use the pack saved in IndexedDB/localStorage. Nothing is
@@ -237,7 +240,10 @@ export default function Quiz() {
       setAttemptId(issued.attemptId)
       setPack(issued.questions); setStartedAt(Date.now())
     } catch (e) {
-      if (!signal.aborted) setErr(e.message)
+      if (!signal.aborted) {
+        setErr(e.message)
+        playSound('error')
+      }
     } finally {
       if (!signal.aborted) setLoading(false)
     }
@@ -253,6 +259,14 @@ export default function Quiz() {
     load(controller.signal)
     return () => controller.abort()
   }, [canLoad])
+
+  useEffect(() => {
+    if (!pack?.[idx] || !startedAt) return
+    const key = `question:${startedAt}:${idx}`
+    if (soundedQuestion.current === key) return
+    soundedQuestion.current = key
+    playSound(idx === 0 ? 'start' : 'next', { key })
+  }, [pack, idx, startedAt])
 
   useEffect(() => {
     if (!pack) return
@@ -344,7 +358,6 @@ export default function Quiz() {
       pendingAnswer.current = { index: i, seconds }
       setSelected(i)
       if (seconds !== null) setElapsed(Math.floor(seconds))
-      click()
     }
 
     checking.current = true
@@ -374,6 +387,7 @@ export default function Quiz() {
       setCheckError(terminal
         ? (error.message || 'This quiz is no longer available. Start a new quiz to continue.')
         : 'Could not check your answer. Check your connection and retry.')
+      playSound('error')
       checking.current = false
       return
     }
@@ -408,13 +422,14 @@ export default function Quiz() {
     if (is_correct) {
       setBestStreak((b) => Math.max(b, newStreak))
       setMascot('celebrate')
-      correct()
-      if (newStreak >= 3) streakSfx(newStreak)
-      if (newCombo > 1) comboSfx(newCombo)
+      // One outcome cue per answer. A milestone replaces the ordinary
+      // correct tone instead of stacking three celebrations on every answer.
+      playSound([3, 5, 8, 12].includes(newStreak) ? 'streak'
+        : newCombo > combo ? 'combo' : 'correct')
       if (pts > 0) { setPopScore({ pts, combo: newCombo }); setTimeout(() => setPopScore(null), 900) }
     } else {
       setMascot('encourage')
-      wrong()
+      playSound('wrong')
     }
     if (challenge) {
       setReview((prev) => [...prev, {
@@ -437,6 +452,10 @@ export default function Quiz() {
     if (submissionInFlight.current) return
     submissionInFlight.current = true
     setSubmitError(''); setSubmitBlocked(false)
+    // History can survive a full reload. Only the document that completed
+    // this round may announce it; revisiting a saved result stays quiet.
+    const audioState = { audioTimeOrigin: performance.timeOrigin, audioEventId: `result:${startedAt}` }
+    completedAt.current ??= new Date().toISOString()
     if (offline) {
       setSubmitting(true); setErr('')
       try {
@@ -445,12 +464,14 @@ export default function Quiz() {
           config: offlinePack?.config,
         })
         result._owner_id = user?.id ?? null
+        result._played_at = completedAt.current
         try { await recordOfflineAttempt(offlinePack?.id, result) } catch {}
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
-        nav('/summary', { state: { result, cfg } })
+        nav('/summary', { state: { result, cfg, ...audioState } })
       } catch (e) {
         setErr(e.message)
+        playSound('error')
         setSubmitting(false)
       } finally {
         submissionInFlight.current = false
@@ -483,6 +504,7 @@ export default function Quiz() {
         })
         const result = {
           _owner_id: user?.id ?? null,
+          _played_at: completedAt.current,
           session_id: res.session_id ?? 0,
           total: res.total,
           correct: res.correct,
@@ -494,7 +516,7 @@ export default function Quiz() {
         }
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
-        nav('/summary', { state: { result, cfg } })
+        nav('/summary', { state: { result, cfg, ...audioState } })
       } catch (e) {
         if (!mounted.current) return
         // Could not submit (challenge expired, already submitted, signed out…).
@@ -509,6 +531,7 @@ export default function Quiz() {
         })
         const result = {
           _owner_id: user?.id ?? null,
+          _played_at: completedAt.current,
           session_id: 0,
           total,
           correct: graded,
@@ -522,7 +545,7 @@ export default function Quiz() {
         }
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
-        nav('/summary', { state: { result, cfg } })
+        nav('/summary', { state: { result, cfg, ...audioState } })
       } finally {
         submissionInFlight.current = false
       }
@@ -552,17 +575,18 @@ export default function Quiz() {
       // Tag the result with its owner and keep wallet details out of the
       // shared localStorage cache: another learner signing in on this
       // device must never see this account's balance from a cached result.
-      const ownedResult = { ...res, _owner_id: user?.id ?? null }
+      const ownedResult = { ...res, _owner_id: user?.id ?? null, _played_at: completedAt.current }
       const { rewards: _storedRewards, ...storedResult } = ownedResult
       try { localStorage.setItem('kwizbox_last_result', JSON.stringify(storedResult)) } catch (e) {}
       try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(summaryCfg)) } catch (e) {}
       nav('/summary', {
-        state: { result: ownedResult, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin },
+        state: { result: ownedResult, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin, ...audioState },
       })
     } catch (e) {
       if (mounted.current) {
         setSubmitError(e.message || 'Could not save your result. Check your connection and retry.')
         setSubmitBlocked(terminalQuizStatuses.has(e.status))
+        playSound('error')
         setHasSeenReveal(true)
         advancing.current = false
       }
@@ -585,6 +609,7 @@ export default function Quiz() {
           <motion.button
             key={i}
             className={`option${tfClass}${isPicked ? ' picked' : ''}${showCorrect ? ' correct' : ''}${showWrong ? ' wrong' : ''}${showCorrectAnswer ? ' correct' : ''}`}
+            data-sound="none"
             onClick={() => choose(i)}
             disabled={locked || answered || !!reveal}
             initial={still ? false : { opacity: 0.8, x: -4, scale: 1 }}
@@ -871,6 +896,7 @@ export default function Quiz() {
           animate={{ opacity: 1, y: 0 }} transition={still ? { duration: 0 } : { delay: 0.12, type: 'spring', stiffness: 300, damping: 16 }}>
           <motion.button
             className="btn primary big next-btn"
+            data-sound="none"
             disabled={submitting}
             onClick={() => {
               if (advancing.current || submitting || !answered || answers.length !== idx + 1) return

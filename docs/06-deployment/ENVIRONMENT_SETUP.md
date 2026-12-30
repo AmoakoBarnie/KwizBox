@@ -137,9 +137,10 @@ Production web build: `npm run build` → `dist/`. The tracked
 `.env.production` uses an empty `VITE_API_URL` so the built app calls its own
 origin. A separate Android build needs its own reviewed API configuration.
 
-Optional `VITE_PUBLIC_APP_URL` controls the destination in shared result text;
-it defaults to `https://kwizbox-gh.fly.dev/`. This is a public sharing URL, not
-the API base. Set it at build time only when the public application moves.
+Optional `VITE_PUBLIC_APP_URL` controls the destination in shared result text,
+images and public link previews. It defaults to `https://kwizbox-gh.fly.dev/`.
+If the application moves, supply the new public URL at build time. The host
+must serve `/kwizbox-quiz-book.png` at its root. Keep API configuration separate.
 
 ## Tests
 

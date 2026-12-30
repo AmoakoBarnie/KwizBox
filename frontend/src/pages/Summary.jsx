@@ -3,6 +3,7 @@ import ListeningPlayer from '../components/ListeningPlayer.jsx'
 import { isDictation, isListening, listeningParams, supportsListening } from '../listening.js'
 import { calculationParams, isCalculation, supportsCalculations } from '../calculations.js'
 import { Solution } from '../components/CalculationAnswer.jsx'
+import ShareResult from '../components/ShareResult.jsx'
 import { Icon } from '../components/Icon.jsx'
 import ReadingPanel from '../components/ReadingPanel.jsx'
 import { readingParams, supportsReading } from '../reading.js'
@@ -11,7 +12,7 @@ import { answerText, isInteractive, isPair } from '../interactiveAnswers.js'
 import DuelChat from '../components/DuelChat.jsx'
 import { classLabel } from '../classLevels.js'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import Mascot, { useStillMascots } from '../components/Mascot.jsx'
 import Campus from '../components/Campus.jsx'
@@ -20,9 +21,8 @@ import MistakeRevision from '../components/MistakeRevision.jsx'
 import { ThemeTrophy, ThemeMark } from '../components/ThemeArt.jsx'
 import Confetti from '../components/Confetti.jsx'
 import { evaluateBadges, loadBadges, saveBadges } from '../badges.js'
-import { levelUp } from '../sound.js'
-import { buildShareCardPng, downloadBlob, sharePngBlob, safeFilename } from '../shareCard.js'
-import { bestAnswerStreak, buildShareText } from '../resultPresentation.js'
+import { playSound } from '../sound.js'
+import { bestAnswerStreak } from '../resultPresentation.js'
 import { eligibleRevisionItems, PERFECT_RUN_TARGET, perfectRunParams } from '../quizRules.js'
 import { accountTheme, coinsLabel, earnedCoins, missionCoins, serverBadgeIds, totalEarnedCoins, walletBalance } from '../rewards.js'
 import { useState, useEffect, useMemo, useRef } from 'react'
@@ -47,7 +47,7 @@ function ExplanationSteps({ explanation }) {
 
   return (
     <div className="rq-steps">
-      <button className="rq-steps-toggle" onClick={() => setExpanded(e => !e)}>
+      <button className="rq-steps-toggle" aria-expanded={expanded} data-sound={expanded ? 'close' : 'reveal'} onClick={() => setExpanded(e => !e)}>
         {expanded ? '▾ Hide steps' : '▸ Show all steps'}
       </button>
       <ol className={`rq-steps-list ${expanded ? 'open' : ''}`}>
@@ -108,184 +108,6 @@ function renderReviewItem({ f, n }) {
 }
 
 
-/**
- * Shareable result card shown in a modal before sharing.
- * The text actions are unchanged; the PNG buttons render the same result on a
- * canvas so it can be saved/shared as an image (WhatsApp, Instagram, etc.).
- */
-function ShareCard({ result, cfg, user, onClose, onCopy, onShare, onToast }) {
-  const { total, correct, accuracy, score } = result
-  const bestStreak = bestAnswerStreak(result)
-  const pct = Math.round(accuracy * 100)
-  const grade = pct >= 90 ? "A" : pct >= 75 ? "B" : pct >= 60 ? "C" : pct >= 45 ? "D" : "F"
-  const gradeColor = pct >= 90 ? "var(--gold)" : pct >= 75 ? "#4ade80" : pct >= 60 ? "#a78bfa" : pct >= 45 ? "#fbbf24" : "var(--muted)"
-  const now = new Date()
-  const dateStr = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
-  const initials = user && user.nickname ? user.nickname.charAt(0).toUpperCase() : "A"
-  const [pngBusy, setPngBusy] = useState(false)
-  const [pngErr, setPngErr] = useState('')
-
-  async function makePng() {
-    const blob = await buildShareCardPng({ result, cfg, user })
-    return { blob, filename: safeFilename(user?.nickname) }
-  }
-
-  async function handleSavePng() {
-    setPngBusy(true); setPngErr('')
-    try {
-      const { blob, filename } = await makePng()
-      downloadBlob(blob, filename)
-      onToast?.('Image saved — share it anywhere!')
-    } catch (e) {
-      setPngErr(e.message || 'Could not create the image')
-    } finally { setPngBusy(false) }
-  }
-
-  async function handleSharePng() {
-    setPngBusy(true); setPngErr('')
-    try {
-      const { blob, filename } = await makePng()
-      const how = await sharePngBlob(blob, filename, buildShareText(result, cfg, user))
-      onToast?.(how === 'shared' ? 'Shared!' : 'Image saved — share it anywhere!')
-    } catch (e) {
-      if (e?.name !== 'AbortError') setPngErr(e.message || 'Could not create the image')
-    } finally { setPngBusy(false) }
-  }
-
-  return (
-    <motion.div
-      className="share-overlay"
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-    >
-      <motion.div
-        className="share-modal"
-        initial={{ opacity: 0, scale: 0.92, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.92, y: 20 }}
-        transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      >
-        <div className="share-card">
-          {/* Header */}
-          <div className="share-card-header">
-            <div className="share-card-globe"><Icon name="globe" /></div>
-            <div className="share-card-title">
-              <div className="share-card-brand">KwizBox</div>
-              <div className="share-card-sub">Quiz Result</div>
-            </div>
-            <button className="share-card-close" aria-label="Close share card" onClick={onClose}><Icon name="close" /></button>
-          </div>
-
-          {/* Player */}
-          <div className="share-player">
-            <div className="share-player-avatar">{initials}</div>
-            <div className="share-player-info">
-              <div className="share-player-name">{user && user.nickname ? user.nickname : "Anonymous"}</div>
-              <div className="share-player-meta">{classLabel(cfg?.class_level)} {subjectLabel(cfg?.subject, cfg?.class_level)} · {dateStr}</div>
-            </div>
-          </div>
-
-          {/* Score + Grade */}
-          <div className="share-score-row">
-            <div className="share-score-big">
-              <span className="share-score-num">{score}</span>
-              <span className="share-score-unit">pts</span>
-            </div>
-            <div className="share-grade" style={{ color: gradeColor }}>
-              <span className="share-grade-letter">{grade}</span>
-              <span className="share-grade-label">{pct}%</span>
-            </div>
-          </div>
-
-          {/* Stats */}
-          <div className="share-stats">
-            <div className="share-stat">
-              <div className="share-stat-num">{correct}/{total}</div>
-              <div className="share-stat-label">Correct</div>
-            </div>
-            <div className="share-stat">
-              <div className="share-stat-num">{pct}%</div>
-              <div className="share-stat-label">Accuracy</div>
-            </div>
-            <div className="share-stat">
-              <div className="share-stat-num">{bestStreak}<Icon name="flame" /></div>
-              <div className="share-stat-label">Best Streak</div>
-            </div>
-          </div>
-
-          {/* Accuracy bar */}
-          <div className="share-bar-wrap">
-            <div className="share-bar-track">
-              <motion.div
-                className="share-bar-fill"
-                initial={{ scaleX: 0 }} animate={{ scaleX: pct / 100 }}
-                transition={{ duration: 1.0, ease: "easeOut" }}
-              />
-            </div>
-            <div className="share-bar-labels">
-              <span>0%</span>
-              <span className="share-bar-pct">{pct}%</span>
-              <span>100%</span>
-            </div>
-          </div>
-
-          {/* Actions */}
-          <div className="share-actions">
-            <motion.button
-              className="share-action primary"
-              onClick={handleSharePng}
-              disabled={pngBusy}
-              whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}
-            >
-              <span className="share-action-icon"><Icon name="picture" /></span>
-              {pngBusy ? 'Preparing image…' : 'Share Image'}
-            </motion.button>
-            <motion.button
-              className="share-action"
-              onClick={handleSavePng}
-              disabled={pngBusy}
-              whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}
-            >
-              <span className="share-action-icon"><Icon name="download" /></span>
-              Save PNG
-            </motion.button>
-            <motion.button
-              className="share-action"
-              onClick={onCopy}
-              whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}
-            >
-              <span className="share-action-icon"><Icon name="copy" /></span>
-              Copy Text
-            </motion.button>
-            <motion.button
-              className="share-action"
-              onClick={onShare}
-              whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}
-            >
-              <span className="share-action-icon"><Icon name="share" /></span>
-              Share Text
-            </motion.button>
-            <motion.button
-              className="share-action ghost"
-              onClick={onClose}
-              whileHover={{ scale: 1.03 }}
-            >
-              Close
-            </motion.button>
-          </div>
-          {pngErr && <p className="share-png-err" role="alert"><Icon name="alert" /> {pngErr}</p>}
-
-          {/* Footer */}
-          <div className="share-card-footer">
-            <span><Icon name="ghana" /> KwizBox</span>
-            <span>Made for Ghanaian schools</span>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
-
-
 function RoundReview({ feedback, canRevise }) {
   const [order, setOrder] = useState(canRevise ? 'missed' : 'original')
   const missed = feedback.filter(f => !f.is_correct).length
@@ -332,7 +154,7 @@ function RoundScore({ score, total, correct, bestStreak, pct, feedback, theme, r
 
 function renderSummary({
   result, cfg, nav, user, isGuest, still, fromStorage = false, revisionItems = [],
-  showShareCard, setShowShareCard, shareToast, setShareToast,
+  showShareCard, setShowShareCard,
 }) {
   // Offline results are device-local: never award badges/XP or imply that a
   // server leaderboard was updated.
@@ -346,12 +168,11 @@ function renderSummary({
   const totalCoinsEarned = offline ? 0 : totalEarnedCoins(result.rewards)
   const coinBalance = walletBalance(result.rewards)
 
-  const { total, correct, accuracy, score, streak, feedback } = result
+  const { total, correct, accuracy, score, feedback } = result
   // `streak` on a normal submit is the DAY streak; the in-quiz best streak now
   // comes back separately as `best_streak` (server-computed). Challenge-mode
   // client results set streak = client-tracked best streak, hence the fallback.
   const bestStreak = bestAnswerStreak(result)
-  const dayStreak = result.daily_streak ?? 0
   const pct = Math.round(accuracy * 100)
   const mistakes = feedback.filter((f) => !f.is_correct)
   const revisionMistakes = eligibleRevisionItems({ result, cfg, revisionItems, fromStorage })
@@ -376,11 +197,6 @@ function renderSummary({
   if (perfectRunSuccess) headline = 'Perfect Run complete!'
   if (shortPractice) headline = correct === total ? 'Perfect practice score!' : 'Practice complete!'
   const isSHS = typeof cfg?.class_level === 'string' && ['S1', 'S2', 'S3'].includes(cfg?.class_level)
-
-  const flash = (msg) => {
-    setShareToast(msg)
-    setTimeout(() => setShareToast(null), 2200)
-  }
 
   return (
     <motion.div className={`screen summary${duelCode ? ' duel-summary' : ''}`}
@@ -593,39 +409,11 @@ function renderSummary({
               </motion.button>
             )}
 
-            <AnimatePresence>
-              {showShareCard && (
-                <ShareCard
-                  result={result}
-                  cfg={cfg}
-                  user={user}
-                  onClose={() => setShowShareCard(false)}
-                  onToast={flash}
-                  onCopy={() => {
-                    const text = buildShareText(result, cfg, user)
-                    navigator.clipboard.writeText(text)
-                      .then(() => flash("Copied to clipboard!"))
-                      .catch(() => flash("Copy failed"))
-                  }}
-                  onShare={() => {
-                    const text = buildShareText(result, cfg, user)
-                    if (navigator.share) {
-                      navigator.share({ title: "KwizBox Result", text })
-                        .then(() => flash("Shared!"))
-                        .catch(() => {
-                          navigator.clipboard.writeText(text)
-                            .then(() => flash("Copied to clipboard!"))
-                        })
-                    } else {
-                      navigator.clipboard.writeText(text)
-                        .then(() => flash("Copied to clipboard!"))
-                    }
-                  }}
-                />
-              )}
-            </AnimatePresence>
+            {showShareCard && (
+              <ShareResult result={result} cfg={cfg} user={user} onClose={() => setShowShareCard(false)} />
+            )}
             <motion.button
-              className="btn action-btn share-btn"
+              className="btn action-btn share-btn" data-sound="open" aria-haspopup="dialog"
               onClick={() => setShowShareCard(true)}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.95 }}
               initial={{ opacity: 0, y: 12 }}
@@ -635,17 +423,6 @@ function renderSummary({
               <span className="action-icon"><Icon name="share" /></span>
               Share Result
             </motion.button>
-            <AnimatePresence>
-              {shareToast && (
-                <motion.div
-                  className="share-toast"
-                  initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                >
-                  {shareToast}
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
 
           {/* Guest nudge — only when signed-in guest */}
@@ -687,7 +464,6 @@ export default function Summary() {
     : []
 
   const [showShareCard, setShowShareCard] = useState(false)
-  const [shareToast, setShareToast] = useState(null)
 
   // Refresh/direct-navigation fallback: read the cached result once, during the
   // first render. The old code called setTriedStorage() while rendering and then
@@ -703,7 +479,7 @@ export default function Summary() {
     }
   })
   const effectiveResult = result || stored?.result
-  const effectiveCfg = cfg ?? stored?.cfg
+  const effectiveCfg = result ? cfg : stored?.cfg
 
   // History and the refresh cache may outlive a sign-out. Old unowned
   // results may be viewed without rewards, but cannot issue badges.
@@ -716,6 +492,8 @@ export default function Summary() {
   }, [effectiveResult, user?.id])
 
   const announcedResult = useRef(null)
+  const soundedResult = useRef(null)
+  const freshAudio = Boolean(result && state?.audioTimeOrigin === performance.timeOrigin && state?.audioEventId)
   useEffect(() => {
     if (!result || !displayResult || displayResult._owner_id == null || !user || isGuest
         || displayResult.offline || displayResult.unofficial || announcedResult.current === result) return
@@ -738,9 +516,25 @@ export default function Summary() {
     }
     if (awards.length) {
       window.__lastQuizBadgeIds = [...(window.__lastQuizBadgeIds || []), ...awards]
-      levelUp()
+      if (freshAudio && soundedResult.current !== result) {
+        soundedResult.current = result
+        playSound('badge', { key: state.audioEventId })
+      }
     }
-  }, [result, displayResult, cfg, user?.id, user?.progress, isGuest])
+  }, [result, displayResult, cfg, user?.id, user?.progress, isGuest, freshAudio, state?.audioEventId])
+
+  useEffect(() => {
+    if (!freshAudio || !displayResult || soundedResult.current === result) return
+    soundedResult.current = result
+    const { correct, total, unofficial } = displayResult
+    const perfect = !unofficial && total >= (effectiveCfg?.perfect_run ? PERFECT_RUN_TARGET : 5)
+      && correct === total
+    // Guests and downloaded practice receive completion feedback too, without
+    // implying that an offline result earned server badges, coins or a win.
+    const mission = !displayResult.offline && missionCoins(displayResult.rewards) > 0
+    const cue = unofficial ? 'error' : perfect ? 'perfect' : mission ? 'mission' : 'complete'
+    playSound(cue, { key: state.audioEventId })
+  }, [freshAudio, displayResult, result, effectiveCfg?.perfect_run, state?.audioEventId])
 
   if (!displayResult) {
     return (
@@ -757,6 +551,6 @@ export default function Summary() {
     nav, user, isGuest, still,
     fromStorage: !result,
     revisionItems: result ? revisionItems : [],
-    showShareCard, setShowShareCard, shareToast, setShareToast,
+    showShareCard, setShowShareCard,
   })
 }

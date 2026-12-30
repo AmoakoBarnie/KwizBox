@@ -200,7 +200,7 @@ shape, explicit algorithm validation and the passlib/bcrypt 4.0.1 pair. The
 router upgrade keeps the existing declarative React routes; browser acceptance
 must cover direct page access, navigation, account and quiz flows.
 
-Capacitor CLI 6.2.2 has a scoped `tar` 8.0.2 override and a checked-in
+Capacitor CLI 6.2.2 has a scoped `tar` 8.2.3 override and a checked-in
 `patch-package` compatibility patch for the changed CommonJS import shape.
 `npm ci` applies it with `--error-on-fail`; both Dockerfiles copy the patch
 before installing. The regression test extracts the actual bundled Android

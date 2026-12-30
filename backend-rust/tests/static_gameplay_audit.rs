@@ -141,6 +141,19 @@ async fn unknown_api_routes_and_missing_assets_keep_json_errors() {
 }
 
 #[tokio::test]
+async fn theme_has_an_audio_mime_type_and_missing_music_never_returns_the_spa() {
+    let (app, dir) = fixture().await;
+    let audio = dir.path().join("frontend/dist/audio");
+    std::fs::create_dir_all(&audio).unwrap();
+    std::fs::write(audio.join("theme.mp3"), "ID3 audio fixture").unwrap();
+    let (status, headers, body) = get(&app, "/audio/theme.mp3").await;
+    assert_eq!(status, 200);
+    assert_eq!(headers["content-type"], "audio/mpeg");
+    assert_eq!(body, "ID3 audio fixture");
+    assert_eq!(get(&app, "/audio/missing.mp3").await.0, 404);
+}
+
+#[tokio::test]
 async fn pwa_files_are_exact_dist_bytes_with_worker_scope_and_security_headers() {
     let (app, dir) = fixture().await;
     let dist = dir.path().join("frontend/dist");

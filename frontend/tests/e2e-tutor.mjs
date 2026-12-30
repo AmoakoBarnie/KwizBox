@@ -1,0 +1,157 @@
+// Local-only learner, questions and account. No graded requests are allowed.
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+import { expect } from '@playwright/test'
+
+const base = new URL(process.argv[2] || 'http://127.0.0.1:5174')
+if (!['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname)) throw new Error('Loopback required')
+const browser = await chromium.launch({
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
+  args: ['--no-sandbox'],
+})
+const focus = { class_level: 'B4', subject: 'Mathematics', topic: 'Number' }
+const sample = {
+  ...focus, question_type: 'mcq', question: 'What is 6 × 7?', options: ['13', '42', '36', '49'],
+  id: 1, difficulty: 'Medium', answer_index: 1, explanation: 'Six groups of seven make 42.',
+}
+const pack = [sample,
+  { ...sample, id: 2, difficulty: 'Hard', question: 'What is 36 ÷ 4?', options: ['7', '9', '6', '12'], explanation: 'Four nines make 36.' },
+  { ...sample, id: 3, difficulty: 'Easy', question: 'What is 3 × 4?', options: ['7', '12', '11', '9'], explanation: 'Three fours make 12.' },
+]
+const mistakes = [
+  { ...sample, id: 4, subject: 'English', topic: 'Reading', question_type: 'reading', question: 'Who won?',
+    options: ['Ato', 'Mina', 'Edem', 'Sena'], passage: { id: 'story', position: 1, title: 'A race', text: 'Mina won the race.' } },
+  { ...sample, id: 5, subject: 'English', topic: 'Listening practice', question_type: 'dictation',
+    question: 'Type the last word.', options: ['run', 'walk'], audio: {
+      category: 'Dictation', url: '/listening/u6-01.mp3', transcript: 'I like to walk.',
+    } },
+  { ...sample, id: 6, topic: 'Patterns', question_type: 'multi_select', question: 'Which numbers are even?',
+    options: ['2', '7', '4', '3'], required_count: 2 },
+  { ...sample, id: 7, topic: 'Sharing', question_type: 'calculation', question: 'What is 24 ÷ 4?',
+    options: ['4', '6'], calculation: { unit: '', format: 'number', hints: ['Share the total.', 'Multiply back to check.'] } },
+].map(question => ({
+  question, selected_index: 0, correct_index: 1, missed_at: 1000,
+  correct_indices: question.required_count ? [0, 2] : undefined,
+  explanation: 'Example review ' + question.id, evidence: question.passage ? 'Mina won' : undefined,
+}))
+
+try {
+  const page = await browser.newPage({ viewport: { width: 320, height: 640 }, reducedMotion: 'reduce' })
+  const errors = []
+  const requests = []
+  let reviewed = true
+  page.on('pageerror', error => { errors.push(error.message); console.error(error.message) })
+  await page.addInitScript(() => localStorage.setItem('stem_mute', '1'))
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url())
+    if (url.origin !== base.origin) return route.abort()
+    if (url.pathname === '/auth/me') return route.fulfill({ json: {
+      id: 42, nickname: 'Test learner', class_level: 'B4', is_guest: true,
+    } })
+    if (url.pathname === '/quiz/learning') return route.fulfill({ json: {
+      learner_id: 42, reviewed, class_level: 'B4', today: new Date().toISOString().slice(0, 10),
+      subjects: [], mistakes, topics: [{ ...focus, today: 0, today_correct: 0, correct: 0, questions_answered: 0 }],
+    } })
+    if (url.pathname === '/quiz/offline-pack') {
+      requests.push(route.request().postDataJSON())
+      return route.fulfill({ json: pack })
+    }
+    if (url.pathname.startsWith('/quiz/')) {
+      errors.push(url.pathname)
+      return route.abort()
+    }
+    return route.continue()
+  })
+  const button = name => page.getByRole('button', { name, exact: true })
+  const dialog = page.locator('.learn-dialog')
+  const option = i => dialog.locator('.learn-choices button').nth(i)
+  await page.goto(base.origin + '/learning')
+  await button('Try it ›').click()
+  await button('Ask AI Tutor for a hint').click()
+  await button('One more hint').click()
+  await expect(dialog.locator('.learn-clue')).toHaveCount(2)
+  await option(0).click()
+  await expect(dialog).toContainText('the sum')
+  await expect(dialog).not.toContainText(sample.explanation)
+  await expect(dialog.locator('[data-answer=right]')).toHaveCount(0)
+  await button('Try again').click()
+  await expect(option(0)).toBeDisabled()
+  await option(1).click()
+  await expect(dialog).toContainText('35 + 7 = 42')
+  await expect(dialog).toContainText(sample.explanation)
+  await button('Follow-up question ›').click()
+  await expect(dialog.locator('h3')).toHaveText(pack[2].question)
+  await expect(dialog.locator('.learn-clue')).toHaveCount(0)
+  await option(0).click()
+  await button('Show solution').click()
+  await expect(dialog).toContainText(pack[2].explanation)
+  await button('Try this again').click()
+  await expect(option(0)).toBeEnabled()
+  await expect(dialog).not.toContainText(pack[2].explanation)
+  await page.keyboard.press('Escape')
+
+  await button('Notebook').click()
+  const entry = i => page.locator('.learn-entry').nth(i)
+  await entry(0).click()
+  await dialog.locator('.reading-toggle-text').click()
+  await option(0).click()
+  await expect(dialog.locator('mark')).toHaveCount(0)
+  await button('Try again').click()
+  await option(1).click()
+  await expect(dialog.locator('mark')).toHaveText('Mina won')
+  await button('Close').click()
+
+  await entry(1).click()
+  const input = dialog.locator('.blank-answer input')
+  await input.fill('run')
+  await button('Check answer').click()
+  await expect(dialog.locator('.listening-transcript')).toHaveCount(0)
+  await button('Try again').click()
+  await expect(input).toHaveValue('run')
+  await input.fill('walk')
+  await button('Check answer').click()
+  await expect(dialog).toContainText('I like to walk.')
+  await button('Close').click()
+
+  await entry(2).click()
+  const pick = i => dialog.locator('.multi-choice').nth(i)
+  await pick(0).click()
+  await pick(1).click()
+  await button('Submit answer').click()
+  await expect(dialog).toContainText('1 of your 2')
+  await expect(dialog.locator('[data-verdict]')).toHaveCount(0)
+  await button('Try again').click()
+  await expect(pick(0)).toHaveAttribute('aria-pressed', 'true')
+  await pick(1).click()
+  await pick(2).click()
+  await button('Submit answer').click()
+  await expect(dialog).toContainText('You got it!')
+  await button('Close').click()
+
+  await entry(3).click()
+  await button('Working space').click()
+  const notes = page.getByLabel('Working notes')
+  await notes.fill('First step')
+  await dialog.locator('.calc-answer input').fill('4')
+  await dialog.locator('.calc-submit').click()
+  await expect(dialog.locator('.calc-steps')).toHaveCount(0)
+  await button('Try again').click()
+  await expect(notes).toHaveValue('First step')
+  await dialog.locator('.calc-answer input').fill('5')
+  await dialog.locator('.calc-submit').click()
+  await expect(dialog.locator('.calc-steps')).toContainText('Example review 7')
+  await button('Close').click()
+
+  reviewed = false
+  await page.reload()
+  await entry(0).click()
+  await expect(dialog).not.toContainText('AI Tutor')
+  await option(0).click()
+  await expect(dialog).toContainText('Example review 4')
+  await expect(dialog).not.toContainText('Follow-up question')
+  assert.deepEqual(requests, [{ ...focus, count: 3, daily: false, practice_catalogue: true }])
+  assert.deepEqual(errors, [])
+  console.log('PASS tutor hints, retry, worked steps, follow-up, notebook formats, review gate and no scoring')
+} finally {
+  await browser.close()
+}

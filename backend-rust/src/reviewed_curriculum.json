@@ -756,7 +756,16 @@
     "ids": [
       -1100267,
       36944447,
-      36945134
+      36945134,
+      -1140725,
+      -1140726,
+      -1140727,
+      -1140728,
+      -1140729,
+      -1140730,
+      -1140731,
+      -1140732,
+      -1140733
     ]
   },
   {
@@ -770,7 +779,16 @@
     "ids": [
       -1100158,
       36945030,
-      36945031
+      36945031,
+      -1140716,
+      -1140717,
+      -1140718,
+      -1140719,
+      -1140720,
+      -1140721,
+      -1140722,
+      -1140723,
+      -1140724
     ]
   },
   {
@@ -793,7 +811,11 @@
       36944274,
       36944453,
       36944454,
-      36945860
+      36945860,
+      -1140712,
+      -1140713,
+      -1140714,
+      -1140715
     ]
   },
   {
@@ -812,7 +834,12 @@
       36944452,
       36945086,
       36945227,
-      36945228
+      36945228,
+      -1140746,
+      -1140747,
+      -1140748,
+      -1140749,
+      -1140750
     ]
   },
   {
@@ -821,11 +848,22 @@
     "topic": "Systems of Life",
     "sub_topic": "Plant Systems",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=119"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=119",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=120"
     ],
     "ids": [
       36944276,
-      36944455
+      36944455,
+      -1140751,
+      -1140752,
+      -1140753,
+      -1140754,
+      -1140755,
+      -1140756,
+      -1140757,
+      -1140758,
+      -1140759,
+      -1140760
     ]
   },
   {
@@ -17341,10 +17379,22 @@
     "topic": "Exploring Biology in Society",
     "sub_topic": "Biology and Entrepreneurship",
     "sources": [
-      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=91"
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=91",
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=92"
     ],
     "ids": [
-      -1140575
+      -1140575,
+      -1140701,
+      -1140702,
+      -1140703,
+      -1140704,
+      -1140705,
+      -1140706,
+      -1140707,
+      -1140708,
+      -1140709,
+      -1140710,
+      -1140711
     ]
   },
   {
@@ -17705,6 +17755,29 @@
     ],
     "ids": [
       -1140605
+    ]
+  },
+  {
+    "class_level": "S3",
+    "subject": "Biology",
+    "topic": "Diversity of Living Things and their Environment",
+    "sub_topic": "Diseases and Infections",
+    "sources": [
+      "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=112"
+    ],
+    "ids": [
+      -1140734,
+      -1140735,
+      -1140736,
+      -1140737,
+      -1140738,
+      -1140739,
+      -1140740,
+      -1140741,
+      -1140742,
+      -1140743,
+      -1140744,
+      -1140745
     ]
   }
 ]

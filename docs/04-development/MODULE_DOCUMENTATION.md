@@ -63,6 +63,9 @@
 | `src/pages/` | Landing, ChooseQuiz, Challenge, Play (mode picker), Quiz, Summary, Leaderboard, Learning, Profile, Admin, Settings, PrivacyPolicy, TermsAndConditions, CookiePolicy |
 | `src/components/` | Mascot system (Mascot, Mascot3D, SoftwareMascot, WalkingMascot, HeroStage), AnimatedBg, KenteFrame, SoundToggle, ThemeToggle, Confetti |
 | `src/components/HeroStage.jsx`, `Campus.jsx`, `Wordmark.jsx` | Home schoolyard, responsive walking track and title. The scene follows the theme and system motion preference. |
+| `src/components/ShareResult.jsx`, `src/resultPresentation.js`, `src/shareCard.js` | Shared public fields for text and a local 1080 × 1350 PNG. Nicknames require an explicit choice and a matching owner. |
+| `src/publicAppUrl.js`, `vite.config.js` | Both exports and the public metadata use the same configured site. The 1200 × 630 link image has no player information. |
+| `public/favicon.svg`, `public/kwizbox-logo.svg`, `build/brandIcons.mjs` | Keep the same quiz book in both vectors. Run `node build/brandIcons.mjs` from `frontend` with Playwright Chromium to refresh the web and Android icons. Update the monochrome cutouts separately. |
 | `src/components/PlayBanner.jsx` | Compact schoolyard shared by Play and quiz setup |
 | `src/components/PlayModes.jsx`, `ModeIcon.jsx` | Shared Home and Play menu with online status, accessible labels and illustrated buttons |
 | `src/pages/ChooseQuiz.jsx` | Class grid and subject, topic and sub-topic pickers. Selecting or pressing Escape returns focus to the row button. |

@@ -77,16 +77,17 @@ html[data-mode=light] [data-scene=classic] .campus-sun {
   padding: calc(72px + env(safe-area-inset-top)) 0 clamp(14px, 4vw, 28px);
   max-width: none;
 }
-.hero-stage .hero-title-anim {
+.hero-title-anim {
   position: relative;
   display: block;
   width: min(63%, 304px);
   margin: 0;
   line-height: 0;
-  transform: rotate(-4deg);
-  filter: drop-shadow(0 4px 0 #071b39) drop-shadow(0 6px 7px #00112e40);
+  min-width: 0;
+  filter: drop-shadow(0 3px 0 #09244255) drop-shadow(0 5px 8px #0c1c352b);
 }
-.hero-title-anim svg { width: 100%; }
+.brand-logo { display: block; width: 100%; height: auto; }
+.brand-icon { display: block; flex: none; }
 .landing .hero-stage .mascot-track {
   pointer-events: auto;
   position: relative;
@@ -147,9 +148,9 @@ html[data-mode=light] [data-scene=classic] .campus-sun {
   .campus-flag { transform-box: fill-box; transform-origin: left; animation: flag-flutter 3.6s ease-in-out infinite; }
 }
 @keyframes title-settle {
-  0% { transform: translateY(-2px) scale(.84) rotate(-5deg); }
-  60% { transform: translateY(2px) scale(1.04) rotate(-2.5deg); }
-  100% { transform: rotate(-4deg); }
+  0% { transform: translateY(-5px) scale(.86); }
+  60% { transform: translateY(2px) scale(1.04); }
+  100% { transform: none; }
 }
 @keyframes cloud-drift { from { transform: translateX(-18px); } to { transform: translateX(22px); } }
 @keyframes flag-flutter { 50% { transform: skewY(-6deg) scaleX(.91); } }

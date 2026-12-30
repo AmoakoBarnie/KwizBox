@@ -6,10 +6,13 @@ import { chatAllowed, setChatAllowed, watchChatPreference } from '../duelChatPre
 import { clearOfflinePack, getOfflineLibrary, offlineLibraryStats } from '../offlinePractice.js'
 import { classLabel, isSeniorClass } from '../classLevels.js'
 import { shopThemes } from '../rewards.js'
+import SoundSettings from '../components/SoundSettings.jsx'
+import { playSound } from '../sound.js'
 import { useDevicePreferences } from '../components/DevicePreferences.jsx'
 import GuestProgressNotice from '../components/GuestProgressNotice.jsx'
 import Campus from '../components/Campus.jsx'
 import Mascot from '../components/Mascot.jsx'
+import { BrandIcon } from '../components/Wordmark.jsx'
 import { Icon } from '../components/Icon.jsx'
 
 function Switch({ label, checked, onChange, icon }) {
@@ -63,7 +66,7 @@ function Account({ user }) {
 
       <section className="preference-card">
         <h2>On this device</h2>
-        <Switch label="Sound effects" icon={device.muted ? 'mute' : 'sound'}
+        <Switch label="Game audio" icon={device.muted ? 'mute' : 'sound'}
           checked={!device.muted} onChange={() => save(device.toggleSound)} />
         <Switch label="Dark mode" icon="moon" checked={device.dark} onChange={() => save(device.toggleMode)} />
         {warning && <p role="status">{warning}</p>}
@@ -92,15 +95,23 @@ function Security({ user, pending, run, onPasswordChanged }) {
     const data = new FormData(e.currentTarget)
     const next = data.get('next')
     if ([...next].length < 6 || [...next].length > 100) {
+      playSound('error')
       return setError('Use between 6 and 100 characters for the new password.')
     }
-    if (next !== data.get('repeat')) return setError('New passwords do not match.')
+    if (next !== data.get('repeat')) {
+      playSound('error')
+      return setError('New passwords do not match.')
+    }
     setError('')
     run('change', async () => {
       try {
         const changed = await changePassword({ current_password: data.get('current'), new_password: next })
-        if (changed) onPasswordChanged()
+        if (changed) {
+          playSound('confirm')
+          onPasswordChanged()
+        }
       } catch (err) {
+        playSound('error')
         setError(err.message || 'Could not change your password. Please try again.')
       }
     })
@@ -110,6 +121,7 @@ function Security({ user, pending, run, onPasswordChanged }) {
     if (!confirmed || (!user.is_guest && !password)) return
     run('delete', async () => {
       await deleteAccount(user.is_guest ? {} : { password })
+      playSound('delete')
       nav('/', { replace: true })
     })
   }
@@ -193,7 +205,7 @@ function Data({ user, pending, run }) {
       // Leave device-wide family restrictions, login and the public shell alone.
       for (const key of [
         'kwizbox_badges_owner', 'kwizbox_badges', 'kwizbox_last_result', 'kwizbox_last_cfg',
-        'stem_mode', 'app_mode', 'stem_mute', 'kwiz_shop_theme', 'stem_theme', 'stem_sound',
+        'stem_mode', 'app_mode', 'stem_mute', 'kwizbox_audio_v1', 'kwiz_shop_theme', 'stem_theme', 'stem_sound',
       ]) localStorage.removeItem(key)
       delete window.__lastQuizUserId
       delete window.__lastQuizResult
@@ -248,7 +260,14 @@ function Data({ user, pending, run }) {
   )
 }
 
-const tabs = ['Account', 'Security', 'Data']
+function AudioPanel() {
+  return <section className="preference-card settings-audio">
+    <h2>Sound settings</h2>
+    <SoundSettings />
+  </section>
+}
+
+const tabs = ['Account', 'Audio', 'Security', 'Data']
 
 function SettingsPanel({ user, onPasswordChanged }) {
   const { logout, loggingOut, logoutError } = useAuth()
@@ -264,11 +283,15 @@ function SettingsPanel({ user, onPasswordChanged }) {
     setNotice(null)
     try {
       const message = await task()
-      if (message) setNotice({ message })
+      if (message) {
+        setNotice({ message })
+        playSound(action === 'export' ? 'download' : 'confirm')
+      }
     } catch (error) {
       const message = action === 'clear'
         ? 'Some data could not be cleared. Check your storage settings and try again.'
         : error.message || 'Something went wrong. Please try again.'
+      playSound('error')
       setNotice({ message, error: true })
     } finally {
       setPending('')
@@ -306,12 +329,16 @@ function SettingsPanel({ user, onPasswordChanged }) {
       </nav>
 
       {tab === 'Account' && <Account user={user} />}
+      {tab === 'Audio' && <AudioPanel />}
       {tab === 'Security' && <Security user={user} pending={pending || loggingOut} run={run} onPasswordChanged={onPasswordChanged} />}
       {tab === 'Data' && <Data user={user} pending={pending || loggingOut} run={run} />}
       {notice && <p className="preference-notice" role={notice.error ? 'alert' : 'status'}>{notice.message}</p>}
 
       <button className="btn" disabled={!!pending || loggingOut}
-        onClick={() => logout().then(() => nav('/', { replace: true })).catch(() => {})}>
+        onClick={() => logout().then(() => {
+          playSound('back')
+          nav('/', { replace: true })
+        }).catch(() => playSound('error'))}>
         {loggingOut ? 'Logging out…' : 'Log out'}
       </button>
       {logoutError && <p className="err" role="alert">{logoutError}</p>}
@@ -335,11 +362,15 @@ export default function Settings() {
         <h1>Settings</h1>
         {changed && <p role="status">Password updated. Log in with your new password.</p>}
         {offline && <p>Reconnect to manage your account.</p>}
-        {!offline && !changed && <p>Log in to manage your account and preferences.</p>}
+        {!offline && !changed && <p>Log in to manage your account.</p>}
         {!offline && <Link className="btn primary" to="/login">Log in</Link>}
         <Link className="preference-link" to="/choose-quiz?offline=true"><Icon name="offline" />Offline Practice</Link>
-        <Link className="preference-link" to="/about" state={{ from: '/settings' }}><Icon name="books" />About KwizBox</Link>
+        <Link className="preference-link" to="/about" state={{ from: '/settings' }}><BrandIcon size={20} />About KwizBox</Link>
       </section>
+      <details className="preference-card">
+        <summary>Audio</summary>
+        <SoundSettings />
+      </details>
     </main>
   )
 }

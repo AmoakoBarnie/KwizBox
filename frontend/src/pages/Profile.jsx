@@ -19,7 +19,7 @@ import {
   walletBalance,
 } from '../rewards.js'
 import ThemeShop from '../components/ThemeShop.jsx'
-import { levelUp } from '../sound.js'
+import { playSound } from '../sound.js'
 import Mascot, { useStillMascots } from '../components/Mascot.jsx'
 import Confetti from '../components/Confetti.jsx'
 import { BadgeMedal, MascotStage } from '../components/ProgressArt.jsx'
@@ -89,7 +89,7 @@ function Badges({ catalogue, earned, theme }) {
           const hasBadge = earned.includes(b.id)
           return (
             <button type="button" key={b.id} className={'badge-item ' + (hasBadge ? 'earned' : 'locked')}
-              aria-haspopup="dialog" onClick={() => setSelectedId(b.id)}>
+              aria-haspopup="dialog" data-sound={hasBadge ? 'badge' : 'open'} onClick={() => setSelectedId(b.id)}>
               <BadgeMedal badge={b} earned={hasBadge} />
               <span className="badge-name">{b.name}</span>
               <span className="badge-desc">{b.desc}</span>
@@ -153,7 +153,9 @@ export default function Profile() {
       : { newBadges: server, newlyAwarded: [] }
     setEarned(newBadges)
     if (server === null) saveBadges(newBadges, user.id)
-    if (newlyAwarded.length) levelUp()
+    if (newlyAwarded.length && result) {
+      playSound('badge', { key: `profile-award:${user.id}:${result.session_id}:${newlyAwarded.join(',')}` })
+    }
     const queued = sameUser ? window.__lastQuizBadgeIds || [] : []
     const awards = [...queued, ...newlyAwarded].filter((id) => newBadges.includes(id))
     const latest = awards[awards.length - 1]
@@ -240,8 +242,10 @@ export default function Profile() {
     setSaving(true); setSaveErr('')
     try {
       await updateAvatar(next)
+      playSound('equip')
     } catch (e) {
       setSaveErr(e.message || 'Could not save your look — check your connection')
+      playSound('error')
     } finally { setSaving(false) }
   }
 
