@@ -3,7 +3,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
-const cube = await readFile('public/favicon.svg', 'utf8')
+const book = await readFile('public/favicon.svg', 'utf8')
 const android = 'android/app/src/main/res'
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
@@ -14,7 +14,7 @@ try {
 
   // Rasterize directly from the original paths even for 16px tabs.
   async function icon(size, inset = 0, radius = null) {
-    const data = await page.evaluate(async ({ cube, size, inset, radius }) => {
+    const data = await page.evaluate(async ({ book, size, inset, radius }) => {
       const canvas = document.createElement('canvas')
       canvas.width = canvas.height = size
       const ctx = canvas.getContext('2d')
@@ -24,11 +24,11 @@ try {
         ctx.fill()
       }
       const image = new Image()
-      image.src = 'data:image/svg+xml,' + encodeURIComponent(cube)
+      image.src = 'data:image/svg+xml,' + encodeURIComponent(book)
       await image.decode()
       ctx.drawImage(image, inset, inset, size - inset * 2, size - inset * 2)
       return canvas.toDataURL().split(',')[1]
-    }, { cube, size, inset, radius })
+    }, { book, size, inset, radius })
     return Buffer.from(data, 'base64')
   }
 
@@ -61,7 +61,7 @@ try {
     const dir = android + '/mipmap-' + density
     await writeFile(dir + '/ic_launcher.png', await icon(48 * scale, 6 * scale, 11 * scale))
     await writeFile(dir + '/ic_launcher_round.png', await icon(48 * scale, 7 * scale, 24 * scale))
-    await writeFile(dir + '/ic_launcher_foreground.png', await icon(108 * scale, 23 * scale))
+    await writeFile(dir + '/ic_launcher_foreground.png', await icon(108 * scale, 25 * scale))
   }
 } finally {
   await browser.close()

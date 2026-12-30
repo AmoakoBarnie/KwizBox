@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-30 | Share image could expose a room code and point to the wrong host
+
+The PNG printed a challenge code in the mode tile and hard-coded a different web address from the copied text. It also stamped the export date on older results. The new renderer receives a public mode label, the configured game link and the recorded play date. Earlier undated rounds omit the date. Regression coverage includes failed duels, an offline pack with different saved filters and byte equality between preview and download.
+
 ## 2026-12-29 | Audio controls on narrow phones
 
 At 320 CSS pixels the new sliders button overlapped the crest. The header now reserves space for three controls and reduces the crest on narrow screens. The audio browser regression checks separation at 320, 360, 390 and 414 pixels. A Profile navigation test also caught a conflicting Settings label. The sliders now have the distinct accessible name “Audio controls”. CI exposed a wider Play modes label at 320 px. Its button now has a 100 px maximum width on narrow phones and wraps when needed.

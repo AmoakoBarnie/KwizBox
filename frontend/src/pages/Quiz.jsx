@@ -82,6 +82,7 @@ export default function Quiz() {
   const [recalled, setRecalled] = useState(false)
   const [attemptId, setAttemptId] = useState(null)
   const [startedAt, setStartedAt] = useState(null)
+  const completedAt = useRef(null)
   const clock = useRef(null)
   const [passageOpen, setPassageOpen] = useState(false)
   const [elapsed, setElapsed] = useState(0)
@@ -153,6 +154,7 @@ export default function Quiz() {
     && params.get('perfect_run') === 'true'
 
   async function load(signal) {
+    completedAt.current = null
     setLoading(true); setErr('')
     try {
       // Offline mode: use the pack saved in IndexedDB/localStorage. Nothing is
@@ -453,6 +455,7 @@ export default function Quiz() {
     // History can survive a full reload. Only the document that completed
     // this round may announce it; revisiting a saved result stays quiet.
     const audioState = { audioTimeOrigin: performance.timeOrigin, audioEventId: `result:${startedAt}` }
+    completedAt.current ??= new Date().toISOString()
     if (offline) {
       setSubmitting(true); setErr('')
       try {
@@ -461,6 +464,7 @@ export default function Quiz() {
           config: offlinePack?.config,
         })
         result._owner_id = user?.id ?? null
+        result._played_at = completedAt.current
         try { await recordOfflineAttempt(offlinePack?.id, result) } catch {}
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
@@ -500,6 +504,7 @@ export default function Quiz() {
         })
         const result = {
           _owner_id: user?.id ?? null,
+          _played_at: completedAt.current,
           session_id: res.session_id ?? 0,
           total: res.total,
           correct: res.correct,
@@ -526,6 +531,7 @@ export default function Quiz() {
         })
         const result = {
           _owner_id: user?.id ?? null,
+          _played_at: completedAt.current,
           session_id: 0,
           total,
           correct: graded,
@@ -569,7 +575,7 @@ export default function Quiz() {
       // Tag the result with its owner and keep wallet details out of the
       // shared localStorage cache: another learner signing in on this
       // device must never see this account's balance from a cached result.
-      const ownedResult = { ...res, _owner_id: user?.id ?? null }
+      const ownedResult = { ...res, _owner_id: user?.id ?? null, _played_at: completedAt.current }
       const { rewards: _storedRewards, ...storedResult } = ownedResult
       try { localStorage.setItem('kwizbox_last_result', JSON.stringify(storedResult)) } catch (e) {}
       try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(summaryCfg)) } catch (e) {}

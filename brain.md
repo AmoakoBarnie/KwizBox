@@ -550,3 +550,7 @@ The historical topic map can understate how many subtopics now have just one que
 ## 2026-12-29 | Audio pitfalls
 
 Keep a single Web Audio context across React routes. A late decode must consult the current request, including mute, narration and visibility. A stopped recording can fire an old pause event after another starts. Check the active element before releasing suppression. The quiz clock counts up and some questions are untimed. Do not add countdown alarms or infer a result from elapsed time. Compare actual samples at the final gain node when testing mute in headless Chromium.
+
+## 2026-12-30 | Share image and public preview
+
+The share action must already have a ready PNG at tap time to keep the native call inside the gesture. Reuse the preview blob, discard stale renders after a nickname change, and revoke the old object URL. The static public link artwork belongs outside the offline shell. The smaller school illustration for the result is an inline WebP in its own Vite chunk, so the worker pins it with the other public scripts. Never put individual result images in that cache.

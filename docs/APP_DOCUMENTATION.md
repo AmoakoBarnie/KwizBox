@@ -115,6 +115,14 @@ Share your duel code only with someone you know. The host and first opponent can
 
 See the [chat controls](07-project-history/decisions/ADR-021-duel-controls.md).
 
+## Sharing a result
+
+After a round, tap **Share Result** to check the image. It shows your points, accuracy, correct answers, longest run of right answers and quiz grade. The date uses Ghana time. Older results without a recorded date leave it blank.
+
+Your nickname starts hidden. For a result linked to your current account, choose **Include my nickname** to add it to the picture and text. Room codes, chat, answers and coin balances stay private. An offline result says **Device only**. A duel that failed to submit says **Unofficial result**.
+
+Choose **Share Image** or **Save PNG**. If your browser cannot send image files, it downloads the picture. **Copy Text** and **Share Text** work without the picture. Sharing only the game link shows a school illustration with the supported classes.
+
 ## Progress and accounts
 
 Open **My Progress** from Home. **Overview** shows total points, accuracy and your day streak first. Check your level, recent activity and personal bests below. Tap a subject with an arrow to see its topics. **My Learning** opens your plan and **Play** starts the quiz picker.

@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-30 | Review the quiz book and result sharing
+
+Start on Home, then finish a quiz and open **Share Result**. Check the nickname switch, copy the text and compare it with the downloaded image. For an offline round, confirm the device-only label. A failed duel submission must show its unofficial status and omit the private code. Check iOS and Android share destinations on physical devices. After an approved release, verify that a link to the app shows the school illustration. [Local test notes](docs/05-testing/TEST_RESULTS.md).
+
 ## 2026-12-29 | Game audio review
 
 Start with the sliders beside the speaker or Settings → Audio. The branch includes a separate update to the existing Capacitor tar override. Check the latest npm audit on #131. Check Quiet mode, refresh after muting, play and pause a lesson in review, and compare the menu, quiz and duel mixes. See [ADR 022](docs/07-project-history/decisions/ADR-022-game-audio.md) and the latest [test results](docs/05-testing/TEST_RESULTS.md). Before release check iPhone Safari after a call or lock, Android WebView and real two-player chat. No database, question-bank, deployment or release changes.

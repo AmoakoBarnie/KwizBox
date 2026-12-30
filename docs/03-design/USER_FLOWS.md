@@ -16,8 +16,8 @@ Landing (/)
       timer per question → select option → POST /quiz/check
       → immediate feedback (correct/wrong + explanation)
       → mascot reacts (celebrate/encourage); streak/combo tracked
-  → Summary (/summary): score, accuracy, grade, stat rings, confetti,
-      share-card modal (copy / Web Share API)
+  → Summary (/summary) shows score, accuracy, answer streak and review
+      → Share Result previews a PNG with optional nickname, download and text actions
   → guest progress saved on the server and excluded from public rankings
 ```
 

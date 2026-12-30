@@ -545,3 +545,7 @@ Stephen requested sound throughout the game. Added a local title theme, adaptive
 Integrated upstream work through `d4e4e9e`, including the learner Settings redesign and K cube. The header, device preferences and Audio panel subscribe to the same mute choice. The account switch now reads Game audio because it controls both music and effects. Clear local data resets these preferences without touching family restrictions.
 
 The npm audit on #131 flagged the Android build tool’s existing tar dependency. Updated only its scoped override to 8.2.3 and retained Capacitor CLI 6.2.2. The clean install, separate audit, real template extraction, 182 frontend tests and production web build passed locally.
+
+## 2026-12-30 | Quiz book and sharing
+
+After the audio merge in #131, the owner chose the lower-left textbook and asked for the game colours and correct sharing information. Prepared the gold version and two alternative colours for review. The feature branch uses gold across web and Android and separates the public school illustration from the player's result image. No score, reward or account rules changed. No deployment.
