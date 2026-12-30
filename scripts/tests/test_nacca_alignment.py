@@ -26,8 +26,9 @@ class Alignment(unittest.TestCase):
         for path in (MAP, RELEASE_MAP, EXCEPTIONS, SRC / 'reviewed_questions.json'):
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), self.evidence[path.name])
         self.assertEqual(len(self.old), 3962)
-        self.assertEqual(len(self.active), 4910)
-        later = {'2026-12-29-shs2-214', '2026-12-29-coverage-605', '2026-12-29-shs1-biology-76', '2026-12-30-shs3-biology-60'}
+        self.assertEqual(len(self.active), 4994)
+        later = {'2026-12-29-shs2-214', '2026-12-29-coverage-605', '2026-12-29-shs1-biology-76', '2026-12-30-shs3-biology-60',
+                 '2026-12-30-french-36', '2026-12-30-jhs-48'}
         added = {q['id'] for q in self.bank if q.get('authored_batch') in later}
         self.assertEqual(set(self.active) - set(self.old), added)
         prior = set(self.old) & set(self.active)

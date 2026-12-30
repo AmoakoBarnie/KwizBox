@@ -21,9 +21,18 @@ class Coverage(unittest.TestCase):
         cls.new = cls.rows[4176:4781]
         cls.paths = load(MAP)
         cls.dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
+        # Reconstruct the map before the two practice batches covering seven groups.
+        expansion = load(ROOT / 'docs/05-testing/SECOND_ROUNDS_84.json')
+        added_ids = {r['id'] for r in expansion['items']}
+        extra_links = {(r['anchor'], r['source']) for r in expansion['items'] if r['added_source']}
+        cls.before_second_rounds = []
+        for p in cls.paths:
+            ids = [i for i in p['ids'] if i not in added_ids]
+            refs = [s for s in p['sources'] if not any((i, s) in extra_links for i in ids)]
+            cls.before_second_rounds.append(dict(p, ids=ids, sources=refs))
         # Each Biology expansion adds IDs and sources to existing paths, plus
         # entirely new paths. Undo them in reverse order for the historical checks.
-        cls.before_shs3 = cls.without_biology(cls.paths, 'S3', 'SHS3_BIOLOGY_60.json')
+        cls.before_shs3 = cls.without_biology(cls.before_second_rounds, 'S3', 'SHS3_BIOLOGY_60.json')
         cls.coverage_paths = cls.without_biology(cls.before_shs3, 'S1', 'SHS1_BIOLOGY_76.json')
 
     @staticmethod
@@ -47,6 +56,7 @@ class Coverage(unittest.TestCase):
             ('before_coverage', 4176, self.coverage_paths[:697], 1957),
             ('before_shs1_biology', 4781, self.coverage_paths, 2562),
             ('before_shs3_biology', 4857, self.before_shs3, 2638),
+            ('before_second_rounds', 4917, self.before_second_rounds, 2698),
         ):
             with self.subTest(revision=revision):
                 base = evidence[revision]

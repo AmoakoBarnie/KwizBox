@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-30 | Second rounds for seven groups
+
+The reviewed bank gains 36 French, 24 Career Technology and 24 Ghanaian Language questions. Each of the [seven groups](docs/05-testing/SECOND_ROUNDS_84.md) can now supply two separate rounds of twelve in the full fixture. Existing Arabic content is unchanged.
+
 ## 2026-12-30 | Quiz book and result cards
 
 The KwizBox K now appears on a gold textbook with a mint spine and a blue question bubble. Sharing a link shows the game and supported classes. **Share Result** previews the PNG before sharing, lets players include their nickname by choice and keeps private duel codes out of the image. Saved rounds retain their original play date when available.

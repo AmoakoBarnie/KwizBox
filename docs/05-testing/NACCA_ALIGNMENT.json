@@ -496,9 +496,9 @@
       "subject": "Creative Arts"
     }
   ],
-  "reviewed_curriculum.json": "5ee118c1a67b55723c21711f798e0021fa8afc4e342ca6a8c684869756fdf789",
+  "reviewed_curriculum.json": "58c4b78a5bf2d6a16ce023a2c5f563d3c7abe584ad5fb6962f266955d5b248a0",
   "curriculum_exceptions.json": "3354344892115c531b34374a16ac3dafdb02321bfbb25689c2017e115020dd1b",
-  "reviewed_questions.json": "f997d6a1b33a1a985204e9aa539a119e675982d466cf09b059fc5b697fe3950f",
+  "reviewed_questions.json": "a95b160a07a47374a9012127df44231753431fca4cef9a0efa1e7e5a0ce16fa9",
   "CURRICULUM_AT_E714EB3.json": "6e4eb2081ca7513b29bcd6b7a7ca90fc936282b108deede049e77c5526dcb758",
   "before_shs2": {
     "revision": "2b2d1aafa70146b6102c5e94c59e4a916620e040",
@@ -522,5 +522,11 @@
     "reviewed_questions.json": "0cc3e77b7c49b24f10aa67bbf8262a245e2fd1fd176e552127bc3f22fb97b306",
     "reviewed_curriculum.json": "288a050e7b97e936a4c77a42e559096d0fbbf81733af043c648e57e72a272941",
     "routes/reviewed_daily_start_dates.json": "e6af4d3ef6aaa299e5ee4e243c78e42cc64002fd9d1c612aacff526515999833"
+  },
+  "before_second_rounds": {
+    "revision": "0b9b675af586b82af6317b980eb0e1b66ac8709b",
+    "reviewed_questions.json": "f997d6a1b33a1a985204e9aa539a119e675982d466cf09b059fc5b697fe3950f",
+    "reviewed_curriculum.json": "5ee118c1a67b55723c21711f798e0021fa8afc4e342ca6a8c684869756fdf789",
+    "routes/reviewed_daily_start_dates.json": "2bc79df832101ca0eb00dc0c54c2384c7fb94abd046b922814df410161d10c98"
   }
 }
