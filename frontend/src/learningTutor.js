@@ -1,3 +1,5 @@
+import { jhsHints } from './jhsTutor.js'
+
 // Local, extractive tutor for unscored practice. Each short example labels
 // a strategy, never a correct option. The question bank stays on the server.
 const maths = [
@@ -171,6 +173,8 @@ function prompts({ class_level }) {
 }
 
 export function tutorHints(question) {
+  const guided = jhsHints(question)
+  if (guided) return guided
   if (question.question_type === 'dictation') return [
     'Listen once for the whole sentence. Which part does the question ask you to write?',
     'Replay at a slower speed. Check the first and last sounds of each word.',

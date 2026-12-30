@@ -171,7 +171,7 @@ fn simulate_daily_rotation() {
 #[test]
 fn every_daily_group_crosses_the_year_end_launches() {
     // Cover the old selector, the rotation boundary and all scheduled
-    // launches through 2 January without exporting individual IDs in CI.
+    // launches through 3 January without exporting individual IDs in CI.
     check_daily_rotation(-2..8, false);
 }
 
@@ -527,7 +527,7 @@ fn coverage_additions_are_invisible_until_their_daily_start() {
     assert_eq!(all.len(), 123 + 9);
     for ((class, subject), mut pool) in all {
         // Reconstruct the January 1 catalogue for this historical assertion.
-        pool.retain(|id| !SECOND_ROUNDS.contains(id));
+        pool.retain(|id| !SECOND_ROUNDS.contains(id) && !JHS_432.contains(id));
         let body = request(&class, &subject, 12);
         let prior: Vec<_> = pool
             .iter()
@@ -566,7 +566,9 @@ const SECOND_ROUNDS: std::ops::RangeInclusive<i64> = -1141084..=-1141001;
 fn second_rounds_preserve_prior_daily_draws_and_unlock_seven_groups() {
     let mut named = 0;
     let mut mixed = 0;
-    for ((class, subject), pool) in pools() {
+    for ((class, subject), mut pool) in pools() {
+        // Reconstruct the January 2 catalogue including the second day's forecast.
+        pool.retain(|id| !JHS_432.contains(id));
         let prior: Vec<_> = pool
             .iter()
             .copied()
@@ -665,4 +667,43 @@ fn check_biology_release(
             }
         }
     }
+}
+
+const JHS_432: std::ops::RangeInclusive<i64> = -1142432..=-1142001;
+
+#[test]
+fn jhs_expansion_preserves_daily_until_its_start_in_every_subject_and_mixed() {
+    let mut checked = 0;
+    for ((class, subject), pool) in pools() {
+        if !matches!(class.as_str(), "B7" | "B8" | "B9") {
+            assert!(!pool.iter().any(|id| JHS_432.contains(id)));
+            continue;
+        }
+        checked += 1;
+        let body = request(&class, &subject, 12);
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|id| !JHS_432.contains(id))
+            .collect();
+        let added = if subject == "Mixed" { 144 } else { 12 };
+        assert_eq!(pool.len() - prior.len(), added);
+        for date in [(2026, 12, 30), (2026, 12, 31), (2027, 1, 1), (2027, 1, 2)] {
+            let before = available(&prior, &body, date);
+            let after = available(&pool, &body, date);
+            assert_eq!(before, after);
+            for start in [None, Some(START)] {
+                assert_eq!(
+                    select(&before, &body, date, start),
+                    select(&after, &body, date, start)
+                );
+            }
+        }
+        let launch = (2027, 1, 3);
+        let eligible = available(&pool, &body, launch);
+        assert_eq!(eligible.len(), pool.len());
+        let pack = select(&eligible, &body, launch, Some(START));
+        assert_eq!(pack.iter().collect::<HashSet<_>>().len(), 12);
+    }
+    assert_eq!(checked, 3 * 13);
 }
