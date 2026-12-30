@@ -151,13 +151,13 @@ test('offline deep links receive exact shell and its CSP, without changing query
   assert.deepEqual([...h.stores.get(cacheName).keys()].sort(), files.map((file) => href(file.url)).sort())
 })
 
-test('the tab can load the purple cube offline without caching unknown query strings', async () => {
+test('the tab can load the quiz book offline without caching unknown query strings', async () => {
   const h = harness()
   await h.lifetime('install')
   h.network.clear()
-  assert.equal(await (await h.request('/favicon.svg?v=k-cube')).text(), '<svg/>')
+  assert.equal(await (await h.request('/favicon.svg?v=quiz-book')).text(), '<svg/>')
   assert.equal(await h.request('/favicon.svg?v=other'), null)
-  assert.equal(await h.request('/favicon.svg?v=k-cube&other=1'), null)
+  assert.equal(await h.request('/favicon.svg?v=quiz-book&other=1'), null)
 })
 
 test('auth/admin/API/media/WS/mutations, credentials and unknown paths always bypass the worker', async () => {

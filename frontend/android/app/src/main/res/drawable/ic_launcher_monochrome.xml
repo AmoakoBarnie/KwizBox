@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A tinted copy of the full-colour bitmap would lose the white K. -->
+<!-- Cut out the K, question mark and page edges so they survive a single system tint. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <group android:translateX="23" android:translateY="23"
-        android:scaleX="0.96875" android:scaleY="0.96875">
-        <path android:fillColor="#000000" android:pathData="M28.3,1 Q32,-0.7 35.7,1 L56.1,10.3 Q58.5,11.4 59.7,13.3 L35.5,25.3 Q32.2,27 28.9,25.4 L4.5,13.3 Q5.7,11.4 8.1,10.3 Z"/>
-        <path android:fillColor="#000000" android:pathData="M3,16.3 L12,20.8 V54 L6.7,51.2 Q3,49.3 3,45 Z M22.5,26 L30.4,29.8 L22.5,38 Z M22.5,46 L36,62.5 Q32,64.6 28,62.5 L22.5,59.6 Z M61,16.3 V45.1 Q61,49.1 57.1,51.2 L46,57.3 L32.9,41.3 L47,23.3 Z"/>
+    <group android:translateX="25" android:translateY="25"
+        android:scaleX="0.46031746" android:scaleY="0.46031746">
+        <path android:fillColor="#000000" android:fillType="evenOdd"
+            android:pathData="M9.9 99.4 17.3 27.7Q18.9 14.8 31.8 13.2L92 6.7Q102.8 5.6 104.4 16.7L112 62.5C120 72.3 118.1 86.5 110.1 93.6L109 101.8Q108 109.1 100.4 109.6L46.1 112.3V116.8Q46.1 120 43.6 118.2L37.9 113.9 32.1 118.3Q29.4 120.2 29.4 116.9V113.1L23.9 113.4Q8.7 114.2 9.9 99.4Z
+                M38.8 24.4 54.4 22.8 52.6 42.8 71.6 21 91.8 18.5 65.9 49 74.7 59.6Q67.3 67 66.4 77.3L51.2 57.1 49.7 79.5 33.3 81.3Z
+                M82.3 70Q83.7 61.2 93.4 61.2C99.8 61.2 104.2 64.4 104.1 69.9 104 76.6 96.8 76.9 95.7 81.2Q95.5 82.2 94.6 82.2H89.5Q88.4 82.2 88.5 81C88.7 74.3 96.5 73.9 96.6 69.8 96.8 66.4 90.6 66.4 88.9 71.9Q88.6 72.9 87.7 72.6L83.1 71.2Q82.1 70.9 82.3 70ZM96.2 87.9A4.2 4.2 0 1 1 87.8 87.9 4.2 4.2 0 1 1 96.2 87.9Z
+                M29.8 17L33.5 16.6 26.2 89 22.5 89.4Z
+                M17 103Q16 94 25 94L65 91.5 63.5 95.4 26 97.5Q20 98 17 103Z
+                M48 104L98 101Q104 100 106 98Q105 103 98 104L48 107Z
+                M72 88C62 70 79 46 101 55Q106 57 109 61Q102 57 95 57C79 55 65 72 75.5 88L72 96 82 92Q95 99 106 92Q99 102 82 96L69 101Q66 102 67 99Z"/>
     </group>
 </vector>

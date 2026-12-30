@@ -84,7 +84,7 @@ html[data-mode=light] [data-scene=classic] .campus-sun {
   margin: 0;
   line-height: 0;
   min-width: 0;
-  filter: drop-shadow(0 3px 0 #16094a55) drop-shadow(0 5px 8px #0e05352b);
+  filter: drop-shadow(0 3px 0 #09244255) drop-shadow(0 5px 8px #0c1c352b);
 }
 .brand-logo { display: block; width: 100%; height: auto; }
 .brand-icon { display: block; flex: none; }

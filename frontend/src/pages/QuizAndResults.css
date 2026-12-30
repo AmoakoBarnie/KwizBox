@@ -145,7 +145,7 @@ html[data-mode=light] .quiz .feedback-line.correct { color: #007458; }
 
 .summary-actions { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
 .summary-actions .btn { padding-inline: 6px; font-size: clamp(14px, 3.6vw, 16px); }
-.summary-actions > :is(.action-btn-wide, .share-toast, .action-btn-wide + .share-btn, .guest-nudge, .btn:not(.action-btn)) { grid-column: 1/-1; }
+.summary-actions > :is(.action-btn-wide, .action-btn-wide + .share-btn, .guest-nudge, .btn:not(.action-btn)) { grid-column: 1/-1; }
 .summary .review-title { font: 750 23px var(--font-display); margin: 6px 0 0; }
 .summary .review-intro { color: var(--muted); margin: -8px 0 0; }
 .summary .review { line-height: 1.48; }
@@ -176,10 +176,38 @@ html[data-mode=light] .quiz .feedback-line.correct { color: #007458; }
     padding-inline: 6px;
   }
 }
-.campus-pages .share-toast { color: var(--navy); background: var(--yellow); left: 0; right: 0; margin: auto; width: fit-content; }
-.share-card-title { min-width: 0; text-align: left; }
-.share-card-title .brand-logo { max-width: 148px; margin-bottom: 6px; }
-.campus-pages .share-card { background: var(--launch-panel); box-shadow: var(--lift); border-color: var(--launch-line); }
+.campus-pages dialog.share-modal {
+  margin: auto;
+  width: min(414px, 100% - 24px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0 14px 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--launch-panel);
+  box-shadow: var(--lift);
+  border-color: var(--launch-line);
+  text-align: center;
+}
+.share-modal::backdrop { background: #020d21b3; backdrop-filter: blur(5px); }
+.share-heading { display: flex; align-items: center; justify-content: space-between; font-size: 18px; }
+.share-modal .share-card-close { width: 44px; height: 44px; color: var(--ink); }
+.result-preview {
+  display: block; border-radius: 14px; margin: 0 auto 8px;
+  width: 100%; width: min(100%, 46dvh); height: auto; aspect-ratio: 4 / 5;
+  background: var(--launch-bg);
+}
+div.result-preview { display: grid; place-items: center; }
+.share-name { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 9px; font-weight: 600; }
+.share-name input { width: 19px; height: 19px; margin: 0; accent-color: var(--launch-key); }
+.share-modal .share-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 4px 0; }
+.share-modal .share-action { min-height: 44px; padding: 8px 3px; font-size: 14px; color: var(--ink); background: var(--launch-button); }
+.share-modal .share-action.primary { background: var(--yellow); color: var(--navy); }
+.share-copy { white-space: pre-line; }
+.share-message { min-height: 21px; font-size: 13px; color: var(--launch-key); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .share-modal .result-preview { width: min(100%, 240px); }
+}
 
 /* Use the campus palette for the player in quiz, review and learning views. */
 .campus-pages .screen .listening-player {

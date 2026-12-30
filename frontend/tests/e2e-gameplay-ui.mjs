@@ -2,7 +2,7 @@
 // All API responses are isolated fixtures. Refuse non-local origins so this
 // diagnostic cannot create accounts or submit scores in a deployed app.
 import assert from 'node:assert/strict'
-import { stat } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { expect } from '@playwright/test'
 
@@ -599,17 +599,40 @@ try {
       await expect.poll(() => f.page.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_badges') || '[]')))
         .toEqual(expect.arrayContaining(['first_quiz', 'subject_math', 'score_500', 'score_1000']))
       await f.page.getByRole('button', { name: 'Share Result', exact: false }).click()
-      await expect(f.page.locator('.share-stat').filter({ hasText: 'Best Streak' }).locator('.share-stat-num')).toHaveText('12')
+      const preview = f.page.locator('img.result-preview')
+      await expect(preview).toBeVisible()
+      await expect(preview).toHaveAttribute('alt', /BEST STREAK: 12/)
+      await expect(preview).toHaveAttribute('alt', /Free Play.*BS4 · Mathematics/s)
+      await expect(preview).not.toHaveAttribute('alt', /Audit learner/)
+      const checkbox = f.page.getByLabel('Include my nickname')
+      await checkbox.check()
+      await expect(preview).toHaveAttribute('alt', /Audit learner/)
+      await checkbox.uncheck()
+      await expect(preview).not.toHaveAttribute('alt', /Audit learner/)
+      await expect(preview).toBeVisible()
       await f.page.getByRole('button', { name: 'Copy Text', exact: false }).click()
       const shared = await f.page.evaluate(() => window.__copiedResult)
       assert.match(shared, /BEST STREAK: 12/)
+      assert.equal(shared, await preview.getAttribute('alt'))
+      assert.doesNotMatch(shared, /Audit learner/)
       assert.doesNotMatch(shared, /[\p{Emoji_Presentation}\uFE0F]/u)
       assert.match(shared, /Play now: https:\/\/kwizbox-gh\.fly\.dev\//)
       const downloadPromise = f.page.waitForEvent('download')
       await f.page.getByRole('button', { name: 'Save PNG', exact: false }).click()
       const download = await downloadPromise
       assert.match(download.suggestedFilename(), /\.png$/)
-      assert.ok((await stat(await download.path())).size > 1000)
+      const bytes = await readFile(await download.path())
+      assert.ok(bytes.length > 20000)
+      assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [1080, 1350])
+      const seen = await preview.evaluate(async image => {
+        const blob = await (await fetch(image.src)).blob()
+        return new Promise(resolve => {
+          const reader = new FileReader()
+          reader.onload = () => resolve(reader.result.split(',')[1])
+          reader.readAsDataURL(blob)
+        })
+      })
+      assert.equal(bytes.equals(Buffer.from(seen, 'base64')), true, 'saved bytes match preview')
       await f.page.getByRole('button', { name: 'Close', exact: true }).click()
       await f.page.getByRole('button', { name: 'Leaderboard', exact: false }).click()
       await f.page.getByRole('button', { name: '‹ Back', exact: true }).click()

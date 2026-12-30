@@ -1,5 +1,15 @@
 # TEST_RESULTS.md
 
+## 2026-12-30 | Quiz book, sharing and preview
+
+Based on `42f0a46`. Local tests ran from `frontend` using a Chromium executable with WebGL disabled.
+
+- `node build/brandIcons.mjs` regenerated the web and Android exports. The initial foreground reached 34.01 dp from the centre. After increasing its inset, all five densities fit inside the 33 dp radius (maximum measured 32.06 dp at alpha above 16/255). The drawable XML and SVG files parsed successfully.
+- `npm run build` passed with the existing large-chunk advisory. `node --test tests/*.test.js` passed 190/190. A new metadata assertion initially caught missing image links. Registering the Vite plugin fixed the built HTML.
+- `node tests/run-gameplay-browser.mjs` passed 17 gameplay, 27 UI, three sound groups and the tutor suite. The landing test initially caught changed homepage copy. Restored the original description and kept the social description separate. The saved 1080 × 1350 PNG matched the preview bytes. `node tests/auth-offline.mjs` passed all seven scenarios.
+- Additional Playwright checks on the production build exercised 320, 390 and 1366 px widths in Chromium and WebKit. The nickname switch, copied text, simulated file share, cancellation, download fallback and close passed. A Chromium offline reload exported an offline pack with the correct subject. No room codes, player results or account requests entered the public shell cache.
+- `git diff --cached --check` and a redacted Gitleaks scan of the staged diff passed. Physical mobile share sheets, installed launcher appearance and third-party link previews after release remain unverified.
+
 ## 2026-12-29 | Game audio
 
 The [npm audit on the integrated branch](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52622661113/job/162840874917) flagged `tar` 8.0.2. Only the existing Capacitor CLI override changed to 8.2.3. From `frontend`, `npm ci --no-audit --no-fund` applied the CLI 6.2.2 patch and `npm audit --audit-level=high` reported zero vulnerabilities. `node --test tests/capacitor-tar.test.js` passed 3/3, including extraction of both bundled Android templates. `node --test tests/*.test.js` passed 182/182 and `npm run build` passed with the existing bundle-size warning.
