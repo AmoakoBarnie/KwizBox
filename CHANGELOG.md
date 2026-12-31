@@ -1,8 +1,12 @@
 # CHANGELOG.md
 
-## 2026-12-30 | SHS diagrams
+## 2026-12-31 | SHS diagram practice
 
-Added [SHS diagrams](docs/05-testing/SHS_DIAGRAMS_24.md) for SHS 1–3 in online Free Play. Learners can zoom, switch to text descriptions and match four labels per question. All existing grades, question IDs and competitive pools are unchanged.
+Added 48 SHS diagrams in online Free Play. The [first set](docs/05-testing/SHS_DIAGRAMS_24.md) covers eight subjects in each of SHS 1–3. The [second set](docs/05-testing/SHS_SCIENCE_24.md) adds two more diagrams per year in each of Biology, Physics, Chemistry and Geography. Each question has four interactive markers, zoom, a text alternative and a worked explanation.
+
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+General SHS 1 Mathematics and Mixed practice now prefer a wider range of questions. Topic drills stay available. When you miss a supported equation, the explanation also shows how your choice compares with the target.
 
 ## 2026-12-30 | Second rounds for seven groups
 
@@ -17,6 +21,10 @@ The KwizBox K now appears on a gold textbook with a mint spine and a blue questi
 Added an original highlife-inspired theme with quieter quiz music and a faster duel mix. New sounds cover controls, mascot greetings, practice, study hints, live duels, results, rewards and downloads. The sliders beside the speaker open volume controls and Quiet mode. English recordings keep priority, and existing mute choices carry over.
 
 Updated the Android build tool’s tar package to 8.2.3. Capacitor CLI stays on 6.2.2.
+
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+Recorded all 108 draft decisions and added a check against importing superseded IDs from #66. The 106 existing questions and their dates stay intact.
 
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 

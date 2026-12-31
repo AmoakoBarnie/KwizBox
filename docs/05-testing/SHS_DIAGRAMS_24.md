@@ -4,7 +4,7 @@
 
 The catalogue previously had 57 diagram questions and none for SHS. The new set provides eight per year, with a different task for every subject and year. Each SVG uses four numbered targets. Learners can zoom or read an equivalent text description. The game scores a fully correct mapping and reports the matched count. All 24 questions include a worked explanation.
 
-Integration with [#141](https://github.com/AmoakoBarnie/KwizBox/pull/141) preserves every preceding row and date. The new IDs are −1143001 through −1143024, clear of the 432 new JHS IDs. All 24 prompts, answer permutations, explanations, labels and diagrams are unchanged from the blind review.
+The [integrated catalogue](https://github.com/AmoakoBarnie/KwizBox/commit/fea017d645efcdfb1540f3fcadd2c808a9f1d55a) preserves all 5,561 preceding records and their Daily dates. The [second set](SHS_SCIENCE_24.md) includes the combined comparison with #140. The new IDs are −1143001 through −1143024, clear of the 432 new JHS IDs. All 24 prompts, answer permutations, explanations, labels and diagrams are unchanged from the blind review.
 
 ## Teaching map
 
@@ -43,7 +43,7 @@ One independent AI reviewer received the diagrams, shuffled choices, text altern
 
 These are original practice items. The indicator describes the teaching target, which can be broader than one question. In particular, item 4 checks recognition of electron configurations and item 7 traces assignments. A full writing or programming assessment requires a separate constructed response. The transformer item supplies the voltage relationship. The leaf key describes fictional specimens. The dot maps illustrate invented districts and make no claim about Ghanaian water coverage. Difficulty is an editorial estimate, with two easy, twelve medium and ten hard questions. Teacher review and formal endorsement remain separate.
 
-The duplicate screen covered 10,029 distinct normalised prompt and source texts in 29 distinct files or versions. It included the 5,433-row predecessor, the available curriculum exports, drafts, incoming files, corrections, backup banks, and the catalogues at [#66](https://github.com/AmoakoBarnie/KwizBox/commit/0514ee6eb942d5fb36d55cb3dbe3ba2b093999b8) and [#134](https://github.com/AmoakoBarnie/KwizBox/commit/44c5af350c15c2f832b0190bfe00eff4b9cd0411). Neither normalised nor number-masked stems collided with these texts or each other. Comparing nearby questions for method as well as wording produced the following changes.
+The initial duplicate screen covered 10,029 distinct normalised prompt and source texts in 29 distinct files or versions. It included the 5,433-row predecessor, the available curriculum exports, drafts, incoming files, corrections, backup banks, and the catalogues at [#66](https://github.com/AmoakoBarnie/KwizBox/commit/0514ee6eb942d5fb36d55cb3dbe3ba2b093999b8) and [#134](https://github.com/AmoakoBarnie/KwizBox/commit/44c5af350c15c2f832b0190bfe00eff4b9cd0411). Neither normalised nor number-masked stems collided with these texts or each other. Comparing nearby questions for method as well as wording produced the following changes.
 
 | Item | Related ID | Reasoning in the final item |
 | ---: | ---: | --- |
@@ -59,7 +59,7 @@ Duplicate checking against the current production database and unseen private dr
 
 ## Verification and release
 
-The in-memory installation checks an insert of 24 followed by a retry of zero. It checks inactive records stay inactive, earlier question rows and counters stay identical, stored scores survive, and all 4,616 mapped classic questions remain unchanged. The SVG tests check safe elements, centres, text equivalents, the four independent choices and all 24 permutations per item. The Rust route rejects paths outside the new range or containing query strings.
+The in-memory installation checks an insert of 24 followed by a retry of zero. It checks inactive records stay inactive, earlier question rows and counters stay identical, stored scores survive, and all 4,744 mapped classic questions remain unchanged. The SVG tests check safe elements, centres, text equivalents, the four independent choices and all 24 permutations per item. The Rust route rejects paths outside the new range or containing query strings.
 
 Run these from the repository root after the normal frontend and Rust setup.
 

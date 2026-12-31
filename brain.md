@@ -558,3 +558,7 @@ The share action must already have a ready PNG at tap time to keep the native ca
 ## 2026-12-30 | Second-round regression checks
 
 The January 1 coverage regression reconstructs the pool before the 84 later additions. The separate January 2 test exercises named and Mixed eligibility and the disjoint second draw. A map rollback also needs to omit each PDF reference appended only by the newer items to reproduce historical digests.
+
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+A global limit across unseen and older questions can bring back answered items too early. Apply the preference within each priority group and use reserved fresh drills before moving to ordinary older items. Verify both the reviewed wording and ID range on every catalogue update.

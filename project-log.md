@@ -554,6 +554,14 @@ After the audio merge in #131, the owner chose the lower-left textbook and asked
 
 Expanded French in Basic 6 and JHS 2–3, Career Technology in JHS 1–2 and Ghanaian Language in JHS 2–3. The two independent reviews identified the same naming key error. Rechecked the corrected items and tested both batch orders. No existing Arabic assignments or live records were changed.
 
-## 2026-12-30 | SHS diagrams
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
 
-Used the existing diagram format to add eight subjects per SHS year. One blind reviewer checked the curriculum pages and solved all 96 final matches. The [review evidence](docs/05-testing/SHS_DIAGRAMS_24.md) records replacement tasks, duplicate-screen limits and the isolated installation tests. No migration, deployment or live database write.
+Reconciled #66 against #67 by source ordinal, reviewed differing answers and kept the existing curriculum labels and learner IDs. The old draft remains separate from the reconciliation.
+
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+Changed broad SHS 1 practice and checked feedback. Preserved the focused drill pool, slot count, grading and Daily rules. Two independent reviews informed the final rule. Added handler, selector and browser tests.
+
+## 2026-12-31 | SHS diagram practice
+
+Created 24 diagrams across eight subjects, then 24 more across four focus subjects. The same independent reviewer checked all 192 final matches and the curriculum pages without the keys. Replaced an overlapping indicator-selection task with an endpoint error graph and clarified how to solve a capacitor circuit from its text alternative. Preserved the #140 Chemistry additions and Daily gates, #134 review checks and #143 practice fixes. See the [teaching map](docs/05-testing/SHS_SCIENCE_24.md). No production writes.

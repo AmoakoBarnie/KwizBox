@@ -1,8 +1,12 @@
 # SESSION_HANDOFF.md
 
-## 2026-12-30 | SHS diagrams
+## 2026-12-31 | SHS diagram practice
 
-See the [SHS diagrams](docs/05-testing/SHS_DIAGRAMS_24.md) for exact PDF pages, assessment limits and verification commands. The reviewed batch is `2026-12-30-shs-diagrams-24`. It uses the existing four-pair format. No production install was performed. The separate admin image picker still lists only its previous diagrams.
+The [teaching map and release checks](docs/05-testing/SHS_SCIENCE_24.md) cover `2026-12-30-shs-diagrams-24` and `2026-12-30-shs-science-24`. Both were verified on the catalogue at `fea017d`, including the 128 Chemistry additions from #140, the nine-class checks and the SHS 1 Mathematics fix. The 3,342 Daily dates remain intact. Check the live inventory and backup before any release. The separate admin picker still lists the earlier diagrams.
+
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+Keep the 199 equation IDs for drills and existing attempts. The new preference applies to broad SHS 1 practice only. Recount the classic pools on main before adding new material and check Daily activation dates separately. Production installation and teacher review remain unverified.
 
 ## 2026-12-30 | Seven second rounds
 
@@ -15,6 +19,10 @@ Start on Home, then finish a quiz and open **Share Result**. Check the nickname 
 ## 2026-12-29 | Game audio review
 
 Start with the sliders beside the speaker or Settings → Audio. The branch includes a separate update to the existing Capacitor tar override. Check the latest npm audit on #131. Check Quiet mode, refresh after muting, play and pause a lesson in review, and compare the menu, quiz and duel mixes. See [ADR 022](docs/07-project-history/decisions/ADR-022-game-audio.md) and the latest [test results](docs/05-testing/TEST_RESULTS.md). Before release check iPhone Safari after a call or lock, Android WebView and real two-player chat. No database, question-bank, deployment or release changes.
+
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+Skip the #66 installer. Keep all existing IDs. Improve SHS 1 Mathematics variety and recount the smaller classic pools after subsequent content releases with distinct examples and checked explanations.
 
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 

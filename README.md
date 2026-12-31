@@ -34,15 +34,17 @@ A new SQLite file starts with an empty schema. The demo uses only reviewed quest
 
 ## Reviewed questions
 
-The [catalogue](backend-rust/src/reviewed_questions.json) contains **5,457 questions with unique IDs** across **28 subjects**, **9 class levels** and **123 class–subject combinations**. The [curriculum map](backend-rust/src/reviewed_curriculum.json) maps 5,450 records to 1,067 class-specific subtopics after [seven exclusions](backend-rust/src/curriculum_exceptions.json). Each combination has at least 12 classic questions before live and date filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
+The [catalogue](backend-rust/src/reviewed_questions.json) contains **5,609 questions with unique IDs** across **28 subjects**, **9 class levels** and **123 class–subject combinations**. The [curriculum map](backend-rust/src/reviewed_curriculum.json) maps 5,602 records to 1,069 class-specific subtopics after [seven exclusions](backend-rust/src/curriculum_exceptions.json). Each combination has at least 12 classic questions before live and date filters. The interface displays B4–B9 as BS4–BS9 and S1–S3 as SHS 1–SHS 3.
 
-The first 24 [SHS diagrams](docs/05-testing/SHS_DIAGRAMS_24.md) give each year eight online Free Play questions with four labelled targets, text descriptions and explanations.
+The [first SHS diagram set](docs/05-testing/SHS_DIAGRAMS_24.md) and [science and geography set](docs/05-testing/SHS_SCIENCE_24.md) together give each year 16 online Free Play questions with four labelled targets, text descriptions and explanations.
 
 The [primary practice batch](docs/05-testing/PRIMARY_72.md) adds 12 questions each to BS4 and BS5 French, BS4 History, and BS4–BS6 Physical Education. These groups reached 24 each before the following additions.
 
 The [coverage batch](docs/05-testing/COVERAGE_605.md) provides 47 new subject sets and 41 additional examples in existing subjects. Each new set supports a single 12-question round. All three Upper Primary Physical Education sets and BS5 French now have 25 questions each.
 
 The [SHS 1 practice batch](docs/05-testing/SHS1_138.md) brings Computing to 72 questions and Elective Mathematics to 96. Each of the 14 original subtopics had 12 questions. Transferring a CPU question from ICT puts the mapped SHS 1 Computing pool at 73 and Data Storage and Manipulation at 13.
+
+The [SHS Chemistry batch](docs/05-testing/SHS_CHEMISTRY_128.md) adds 128 questions. The three years now have 94, 75 and 43 mapped questions respectively. Each of the 15 class-specific subtopics supports at least one 12-question round before filters.
 
 The [SHS 3 Biology batch](docs/05-testing/SHS3_BIOLOGY_60.md) adds 60 questions, including Diseases and Infections. Each of the seven Year Three subtopics now has 12 questions before filters. The mapped Biology pools across SHS 1–3 contain 288 questions.
 

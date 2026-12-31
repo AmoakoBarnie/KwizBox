@@ -831,6 +831,11 @@ async fn select_pack_ids(
         }
         let mut candidates = pool_ids.to_vec();
         shuffle(&mut rng, &mut candidates);
+        if practice::general_maths(body) {
+            let mut chosen = practice::varied_pack(&candidates, &[], count);
+            shuffle(&mut rng, &mut chosen);
+            return Ok(chosen);
+        }
         candidates.truncate(count);
         return Ok(candidates);
     };
@@ -866,12 +871,17 @@ async fn select_pack_ids(
     } else {
         Vec::new()
     };
-    for id in unseen.into_iter().chain(seen) {
-        if chosen.len() == count {
-            break;
-        }
-        if !chosen.contains(&id) {
-            chosen.push(id);
+    if practice::general_maths(body) {
+        chosen.extend(unseen);
+        chosen = practice::varied_pack(&chosen, &seen, count);
+    } else {
+        for id in unseen.into_iter().chain(seen) {
+            if chosen.len() == count {
+                break;
+            }
+            if !chosen.contains(&id) {
+                chosen.push(id);
+            }
         }
     }
 

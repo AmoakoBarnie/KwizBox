@@ -357,3 +357,52 @@ async fn every_reviewed_menu_choice_yields_a_playable_pack() {
         println!("{mode}: {choices} menu selections verified");
     }
 }
+
+#[tokio::test]
+async fn general_maths_preserves_length_exclusions_and_focused_drills() {
+    let (_dir, _pool, router) = installed_catalogue().await;
+    let catalogue = Catalogue::load();
+    let mut ids = Vec::new();
+    let mut drills = HashSet::new();
+    for path in &catalogue.paths {
+        if path.class_level != "S1" || path.subject != "Mathematics" {
+            continue;
+        }
+        for &id in &path.ids {
+            ids.push(id);
+            if catalogue.questions[&id]["question"]
+                .as_str()
+                .unwrap()
+                .starts_with("Solve for x: 2x + ")
+            {
+                drills.insert(id);
+            }
+        }
+    }
+    assert_eq!(drills.len(), 199);
+    for offline in [false, true] {
+        let mut body = selection(
+            "S1",
+            "Mathematics",
+            if offline { "low-data" } else { "free" },
+        );
+        let first = verify(&router, &body, &json!(12), offline).await;
+        assert!(first.intersection(&drills).count() <= 2);
+        body["exclude_ids"] = json!(first);
+        let second = verify(&router, &body, &json!(12), offline).await;
+        assert!(first.is_disjoint(&second));
+        assert!(second.intersection(&drills).count() <= 2);
+        body["exclude_ids"] = json!(ids
+            .iter()
+            .filter(|id| !drills.contains(id))
+            .collect::<Vec<_>>());
+        assert!(verify(&router, &body, &json!(12), offline)
+            .await
+            .is_subset(&drills));
+        body["topic"] = json!("Algebraic Reasoning");
+        body["sub_topic"] = json!("Applications of Expressions, Equations and Inequalities");
+        assert!(verify(&router, &body, &json!(12), offline)
+            .await
+            .is_subset(&drills));
+    }
+}

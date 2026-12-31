@@ -1,8 +1,14 @@
 # TEST_RESULTS.md
 
-## 2026-12-30 | SHS diagrams
+## 2026-12-31 | SHS diagram practice
 
-[SHS diagrams](SHS_DIAGRAMS_24.md) passed all 132 Python tests, curriculum verification, the 5,457-row audit and 194 frontend tests. The three interactive Rust tests passed on this build. Before integrating #141, the Rust suite passed 307 tests on the parallel run with five HTTP 504 setup failures. Both affected targets passed all 20 tests with one test thread, bringing the total to 312 distinct passes and one ignored simulation. Chromium submitted each of 24 questions correctly using touch at 320 px and keyboard at 390 px. Each run checked 96 marker positions at fit and zoom, text descriptions, withheld keys and final scores. These were emulations against local disposable databases.
+The [diagram checks and commands](SHS_SCIENCE_24.md) used `fea017d` as the base. The curriculum check and 5,609-row bank audit passed with zero flags. All 141 Python tests and 195 frontend tests passed. Rust formatting, the locked binary build and three interactive grading tests passed. For both sets, Chromium submitted the 24 questions by touch at 320 px and by keyboard at 390 px. The four runs checked all 192 markers at fit and zoom, equivalent descriptions, withheld answers and correct scores. These were emulated viewports with local data.
+
+A disposable SQLite exercise applied the two batches in both orders. It inserted 24 then 24 and zero on each retry. All 5,561 earlier question rows and counters, 4,744 mapped classic rows, test scores and leaderboard rows stayed identical. Withdrawing one item per batch reduced the mapped total from 5,602 to 5,600. Reinstalling preserved both withdrawals. Integrity and foreign key checks passed. No production data was used.
+
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+In backend-rust, cargo test --locked passed with --lib general_maths (1), --lib quiz::practice (6), and --test gameplay_integrity --test curriculum_parity_live (21). Clippy with --locked --all-targets -- -D warnings passed. In frontend, npm ci, npm run build, node --test tests/*.test.js (195) and node tests/run-gameplay-browser.mjs (all local suites, including 18 audit and 27 UI cases) passed. An [independent review](PHASE_2_AUDIT.md) checked 80,512 selector cases and 19,104 substitutions or suppressions.
 
 ## 2026-12-30 | Second rounds for seven groups
 
@@ -48,6 +54,12 @@ An initial CI run identified a wider Play modes label at 320 px and flagged a lo
 The offline music check on the Vite development server initially disconnected while the mascot module was still loading. Awaiting both canvas elements before the network cut fixed the race without excluding page errors. All three audio groups passed on that server in isolated Chromium. They also passed on a WebKit 27.2 production preview using local API fixtures supplied by the preview server for requests that bypass Playwright routing under the service worker.
 
 The [Rust job](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52566749907/job/162647956443) tested the same Rust files on the initial draft. The MP3 MIME and missing-file case passed, along with 9/9 built-worker, Rust and offline scenarios. The local environment had no Cargo. Physical iPhone and Android playback, Bluetooth interruptions, live two-player audio and production deployment remain unverified.
+
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+On `0a09de0` plus this change, `python3 -m unittest discover -s scripts/tests` passed 121 tests. `node --test frontend/tests/quizRules.test.js` passed six tests. In-memory mutations confirmed the new test rejects an extra draft ID, a changed key, a draft Daily entry and a released hold. An independent AI reviewer verified 108 draft and 106 retained hashes and reproduced the [decisions](PR66.csv).
+
+On 30 December, after integrating `0b9b675`, the same commands passed 126 Python tests and six quiz rules tests. The results include the 60 new SHS 3 Biology questions.
 
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 

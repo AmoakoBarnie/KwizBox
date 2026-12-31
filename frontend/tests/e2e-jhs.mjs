@@ -17,14 +17,17 @@ const database = join(dir, 'learning.db')
 const indices = row => Array.from(String(row.answer_index), n => Number(n) - 1)
 // Set JHS_DIAGRAMS=1 for the extension only, with two questions per pool.
 // SHS_DIAGRAMS=1 exercises the single new diagram in each of 24 SHS pools.
-const shs = process.env.SHS_DIAGRAMS === '1'
+// SHS_DIAGRAMS=2 exercises two diagrams per pool in the four science and geography subjects.
+const science = process.env.SHS_DIAGRAMS === '2'
+const shs = science || process.env.SHS_DIAGRAMS === '1'
 const extra = process.env.JHS_DIAGRAMS === '1'
 const width = Number(process.env.JHS_WIDTH || 320)
-const batch = shs ? '2026-12-30-shs-diagrams-24' : extra ? '2026-12-28-jhs-diagrams-18' : '2026-12-27-jhs-interactive-45'
-const count = shs ? 1 : extra ? 2 : 5
+const batch = science ? '2026-12-30-shs-science-24'
+  : shs ? '2026-12-30-shs-diagrams-24' : extra ? '2026-12-28-jhs-diagrams-18' : '2026-12-27-jhs-interactive-45'
+const count = science ? 2 : shs ? 1 : extra ? 2 : 5
 const grades = shs ? ['S1', 'S2', 'S3'] : ['B7', 'B8', 'B9']
-const subjects = shs
-  ? ['Mathematics', 'Physics', 'Biology', 'Chemistry', 'Geography', 'Economics', 'Computing', 'General Science']
+const subjects = science ? ['Biology', 'Physics', 'Chemistry', 'Geography']
+  : shs ? ['Mathematics', 'Physics', 'Biology', 'Chemistry', 'Geography', 'Economics', 'Computing', 'General Science']
   : ['Mathematics', 'Science', 'Computing']
 let server, browser
 

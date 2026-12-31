@@ -1,8 +1,12 @@
 # PROJECT_STATUS.md
 
-## 2026-12-30 | SHS diagrams
+## 2026-12-31 | SHS diagram practice
 
-The first 24 [SHS diagrams](docs/05-testing/SHS_DIAGRAMS_24.md) cover eight subjects per year. The reviewed fixture has 5,457 source rows, 5,450 mapped questions and 4,616 classic questions. All 96 matches agree with one independent blind review. Production installation and teacher review remain separate.
+The [two SHS sets](docs/05-testing/SHS_SCIENCE_24.md) add 16 diagrams per year and 192 matches overall. The reviewed fixture has 5,609 source rows, 5,602 mapped records and 4,744 mapped classic questions. One independent AI reviewer solved both sets. Teacher review, production duplicate checking and installation remain open.
+
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+SHS 1 Mathematics practice uses the [variety rule](docs/04-development/ADAPTIVE_PRACTICE.md#variety-in-shs-1-mathematics). The [audit](docs/05-testing/PHASE_2_AUDIT.md) records the independent review and known exceptions. Catalogue expansion and question reporting remain open.
 
 ## 2026-12-30 | Practice coverage
 
@@ -15,6 +19,10 @@ The [audio change](https://github.com/AmoakoBarnie/KwizBox/pull/131) merged at `
 ## 2026-12-29 | Game audio for review
 
 Game music, interaction sounds and audio controls are on the feature branch. Local tests cover the production web build, playback, cached music, narration priority and mute. The Rust MP3 test passed on GitHub. The scoped Android build dependency update cleared the local npm audit. Release checks include final branch CI, physical mobile devices and live two-player audio. No production change in this session.
+
+## 2026-12-29 | Phase 2.2 | Nine-class draft review
+
+The [nine-class comparison](docs/05-testing/PHASE_2_AUDIT.md) confirms 88 unchanged items, 18 edited items and two holds. #67 already contains the accepted work from #66.
 
 ## 2026-12-29 | Phase 2.1 | Two-round coverage
 
