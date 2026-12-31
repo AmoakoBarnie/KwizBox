@@ -25,18 +25,23 @@ function createRenderer(canvas, { pivot, camera }) {
   const inverse = new Matrix4()
   const light = new Vector3()
   const direction = new Vector3(0.4, 0.7, 1).normalize()
-  const shade = new Float32Array(position.count)
-  const x = new Float32Array(position.count)
-  const y = new Float32Array(position.count)
-  const z = new Float32Array(position.count)
-  const u = new Float32Array(position.count)
-  const v = new Float32Array(position.count)
+  const extra = []
+  pivot.traverse(object => {
+    if (object.userData.avatarGear) extra.push(object)
+  })
+  const count = Math.max(position.count, ...extra.map(o => o.geometry.attributes.position.count))
+  const shade = new Float32Array(count)
+  const x = new Float32Array(count)
+  const y = new Float32Array(count)
+  const z = new Float32Array(count)
+  const u = new Float32Array(count)
+  const v = new Float32Array(count)
   for (let i = 0; i < position.count; i++) {
-    u[i] = uv.getX(i) * (side - 1)
-    v[i] = uv.getY(i) * (side - 1)
+    u[i] = Math.min(side - 1, Math.max(0, uv.getX(i) * side - 0.5))
+    v[i] = Math.min(side - 1, Math.max(0, uv.getY(i) * side - 0.5))
   }
 
-  function triangle(a, b, c) {
+  function triangle(a, b, c, solid) {
     const dx = x[b] - x[a], dy = y[b] - y[a]
     const ex = x[c] - x[a], ey = y[c] - y[a]
     const area = dx * ey - dy * ex
@@ -56,6 +61,14 @@ function createRenderer(canvas, { pivot, camera }) {
         const distance = wa * z[a] + wb * z[b] + wc * z[c]
         if (distance >= depth[i]) continue
         depth[i] = distance
+        if (solid) {
+          const intensity = wa * shade[a] + wb * shade[b] + wc * shade[c]
+          for (let channel = 0; channel < 3; channel++) {
+            pixels[4 * i + channel] = 255 * Math.sqrt(solid[3 * a + channel]) * intensity
+          }
+          pixels[4 * i + 3] = 255
+          continue
+        }
         const tx = Math.round(wa * u[a] + wb * u[b] + wc * u[c])
         const ty = Math.round(wa * v[a] + wb * v[b] + wc * v[c])
         const offset = (ty * side + tx) * 4
@@ -88,13 +101,28 @@ function createRenderer(canvas, { pivot, camera }) {
     for (let i = 0; i < index.count; i += 3) {
       triangle(index.getX(i), index.getX(i + 1), index.getX(i + 2))
     }
+    for (const piece of extra) {
+      const { attributes: attr, index: faces } = piece.geometry
+      projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(piece.matrixWorld)
+      light.copy(direction).transformDirection(inverse.copy(piece.matrixWorld).invert())
+      for (let i = 0; i < attr.position.count; i++) {
+        shade[i] = 0.72 + 0.45 * Math.max(0, point.fromBufferAttribute(attr.normal, i).dot(light))
+        point.fromBufferAttribute(attr.position, i).applyMatrix4(projection)
+        x[i] = (1 + point.x) * size / 2
+        y[i] = (1 - point.y) * size / 2
+        z[i] = point.z
+      }
+      for (let i = 0; i < faces.count; i += 3) {
+        triangle(faces.getX(i), faces.getX(i + 1), faces.getX(i + 2), attr.color.array)
+      }
+    }
     ctx.putImageData(image, 0, 0)
   }
 }
 
-export default function SoftwareMascot({ actor, size, still, walk, renderStep, clip }) {
+export default function SoftwareMascot({ actor, size, still, walk, renderStep, clip, turn }) {
   const canvas = useRef()
-  const resolution = Math.min(256, size * 2)
+  const resolution = Math.min(size > 200 ? 480 : 256, Math.round(size * 2))
   useEffect(() => {
     const draw = createRenderer(canvas.current, actor)
     let handle
@@ -113,6 +141,6 @@ export default function SoftwareMascot({ actor, size, still, walk, renderStep, c
     draw()
     if (!still) handle = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(handle)
-  }, [actor, resolution, still, walk, renderStep, clip])
+  }, [actor, resolution, still, walk, renderStep, clip, turn])
   return <canvas ref={canvas} data-renderer="software" width={resolution} height={resolution} />
 }

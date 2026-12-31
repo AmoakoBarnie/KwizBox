@@ -57,6 +57,8 @@ pub struct UserRow {
     pub avatar_hat: Option<String>,
     pub avatar_accessory: Option<String>,
     pub avatar_gender: Option<String>,
+    pub avatar_hair: Option<String>,
+    pub avatar_outfit: Option<String>,
 }
 
 pub(crate) const USER_BY_ID: &str = "SELECT id, nickname, class_level, school_code, \
@@ -64,16 +66,18 @@ COALESCE(is_guest, 0) AS is_guest, password_hash, \
 COALESCE(is_active, 1) AS is_active, age, gender, lifetime_score, \
 total_questions, total_correct, current_streak, longest_streak, \
 CAST(last_played AS TEXT) AS last_played, \
-avatar_skin, avatar_hat, avatar_accessory, avatar_gender \
-FROM users WHERE id = ?1";
+avatar_skin, avatar_hat, avatar_accessory, avatar_gender, \
+hair AS avatar_hair, outfit AS avatar_outfit \
+FROM users LEFT JOIN user_avatar_style ON user_avatar_style.user_id = users.id WHERE id = ?1";
 
 const USER_BY_NICKNAME: &str = "SELECT id, nickname, class_level, school_code, \
 COALESCE(is_guest, 0) AS is_guest, password_hash, \
 COALESCE(is_active, 1) AS is_active, age, gender, lifetime_score, \
 total_questions, total_correct, current_streak, longest_streak, \
 CAST(last_played AS TEXT) AS last_played, \
-avatar_skin, avatar_hat, avatar_accessory, avatar_gender \
-FROM users WHERE nickname = ?1 AND COALESCE(is_guest, 0) = 0 ORDER BY id LIMIT 1";
+avatar_skin, avatar_hat, avatar_accessory, avatar_gender, \
+hair AS avatar_hair, outfit AS avatar_outfit \
+FROM users LEFT JOIN user_avatar_style ON user_avatar_style.user_id = users.id WHERE nickname = ?1 AND COALESCE(is_guest, 0) = 0 ORDER BY id LIMIT 1";
 
 const ADMIN_BY_ID: &str = "SELECT id, username, full_name, password_hash, role, \
 COALESCE(is_active, 1) AS is_active, CAST(last_login AS TEXT) AS last_login \

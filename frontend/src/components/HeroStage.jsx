@@ -6,7 +6,7 @@ import Campus from './Campus.jsx'
 import Wordmark from './Wordmark.jsx'
 import './HeroStage.css'
 
-export default function HeroStage({ classLevel }) {
+export default function HeroStage({ classLevel, avatar }) {
   const clock = useRef({ time: 0.35 })
   const still = useStillMascots()
   const track = useRef(null)
@@ -39,9 +39,9 @@ export default function HeroStage({ classLevel }) {
       <Wordmark />
       <div ref={track} className="mascot-track" data-sound="mascot">
         <WalkingMascot lane={-1} clock={clock} interaction={interaction} size={size} fill={0.88}
-          gender="male" classLevel={classLevel} />
+          gender="male" classLevel={classLevel} avatar={avatar?.gender === 'male' ? avatar : undefined} />
         <WalkingMascot lane={1} clock={clock} interaction={interaction} size={size} fill={0.88}
-          gender="female" classLevel={classLevel} />
+          gender="female" classLevel={classLevel} avatar={avatar?.gender === 'female' ? avatar : undefined} />
       </div>
     </div>
   )

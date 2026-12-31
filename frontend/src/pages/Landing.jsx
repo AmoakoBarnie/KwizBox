@@ -92,7 +92,7 @@ export default function Landing() {
         <Icon name="shield" />
       </a>
       <div className="hero">
-        <HeroStage classLevel={preview ? selectedClass : user?.class_level} />
+        <HeroStage avatar={user?.avatar} classLevel={preview ? selectedClass : user?.class_level} />
       </div>
       <div className="home-actions">
         {(!showAccountForm || !tab) && <PlayModes />}

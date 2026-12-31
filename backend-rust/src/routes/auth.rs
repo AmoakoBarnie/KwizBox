@@ -25,6 +25,10 @@ use crate::state::AppState;
 
 #[derive(Serialize)]
 struct Avatar {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    hair: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    outfit: Option<String>,
     skin: String,
     hat: String,
     accessory: String,
@@ -97,6 +101,8 @@ struct DeleteAccountRequest {
 
 #[derive(Deserialize)]
 struct AvatarUpdateRequest {
+    hair: Option<String>,
+    outfit: Option<String>,
     #[serde(default)]
     skin: Option<String>,
     #[serde(default)]
@@ -115,6 +121,8 @@ struct PasswordChangeRequest {
 
 const VALID_CLASSES: &[&str] = &["B4", "B5", "B6", "B7", "B8", "B9", "S1", "S2", "S3"];
 const VALID_GENDERS: &[&str] = &["male", "female", "other"];
+const VALID_HAIR: &[&str] = &["original", "curls", "puffs", "twists"];
+const FREE_UNIFORMS: &[&str] = &["classic", "cocoa", "forest"];
 const VALID_AVATAR_SKINS: &[&str] = &["cool", "deep", "light", "warm"];
 const VALID_AVATAR_HATS: &[&str] = &["beanie", "kente_cap", "none", "school_cap", "sun_hat"];
 const VALID_AVATAR_ACCESSORIES: &[&str] = &[
@@ -188,6 +196,8 @@ fn public_user_with_progress(user: &UserRow, progress: Option<Value>) -> PublicU
         longest_streak: user.longest_streak.unwrap_or(0),
         progress,
         avatar: Avatar {
+            hair: user.avatar_hair.clone(),
+            outfit: user.avatar_outfit.clone(),
             skin: skin.to_string(),
             hat: hat.to_string(),
             accessory: accessory.to_string(),
@@ -434,7 +444,9 @@ async fn update_avatar(
     Json(body): Json<AvatarUpdateRequest>,
 ) -> Result<Json<PublicUser>, AuthError> {
     let user = &auth.user;
-    if body.skin.is_none()
+    if body.hair.is_none()
+        && body.outfit.is_none()
+        && body.skin.is_none()
         && body.hat.is_none()
         && body.accessory.is_none()
         && body.gender.is_none()
@@ -474,18 +486,68 @@ async fn update_avatar(
         user.avatar_gender.as_deref().unwrap_or("male"),
     )?;
 
+    if let Some(hair) = body.hair.as_deref() {
+        validate_avatar("hair", Some(hair), VALID_HAIR, "original")?;
+    }
+    let failure = || AuthError::Internal("Could not save avatar");
+    let mut tx = state
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(|_| failure())?;
+    if let Some(outfit) = body
+        .outfit
+        .as_deref()
+        .filter(|id| !FREE_UNIFORMS.contains(id))
+    {
+        // Each paid theme includes its matching outfit. Preview never grants ownership.
+        if crate::shop::theme_price(outfit).is_none() {
+            return Err(bad_request("Invalid outfit".to_owned()));
+        }
+        let owned: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM user_cosmetics WHERE user_id = ?1 AND cosmetic_id = ?2)",
+        )
+        .bind(user.id)
+        .bind(outfit)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(|_| failure())?;
+        if !owned || user.is_guest {
+            return Err(AuthError::Forbidden(
+                "Unlock this uniform in the Theme Shop first".into(),
+            ));
+        }
+    }
+
+    // Old clients only send the four original fields. Do not overwrite another
+    // tab's changes to any fields omitted from this patch.
     sqlx::query(
-        "UPDATE users SET avatar_skin = ?1, avatar_hat = ?2, \
-         avatar_accessory = ?3, avatar_gender = ?4 WHERE id = ?5",
+        "UPDATE users SET avatar_skin = COALESCE(?1, avatar_skin), \
+         avatar_hat = COALESCE(?2, avatar_hat), avatar_accessory = COALESCE(?3, avatar_accessory), \
+         avatar_gender = COALESCE(?4, avatar_gender) WHERE id = ?5",
     )
-    .bind(skin)
-    .bind(hat)
-    .bind(accessory)
-    .bind(gender)
+    .bind(body.skin.as_ref().map(|_| skin))
+    .bind(body.hat.as_ref().map(|_| hat))
+    .bind(body.accessory.as_ref().map(|_| accessory))
+    .bind(body.gender.as_ref().map(|_| gender))
     .bind(user.id)
-    .execute(&state.pool)
+    .execute(&mut *tx)
     .await
-    .map_err(|_| AuthError::Internal("Could not update avatar"))?;
+    .map_err(|_| failure())?;
+    if body.hair.is_some() || body.outfit.is_some() {
+        sqlx::query(
+            "INSERT INTO user_avatar_style (user_id,hair,outfit) \
+             VALUES (?1,COALESCE(?2,'original'),COALESCE(?3,'classic')) \
+             ON CONFLICT(user_id) DO UPDATE SET hair=COALESCE(?2,hair), outfit=COALESCE(?3,outfit)",
+        )
+        .bind(user.id)
+        .bind(body.hair.as_deref())
+        .bind(body.outfit.as_deref())
+        .execute(&mut *tx)
+        .await
+        .map_err(|_| failure())?;
+    }
+    tx.commit().await.map_err(|_| failure())?;
 
     let updated = find_user(&state.pool, user.id)
         .await
@@ -846,6 +908,10 @@ async fn delete_account(
             .execute(&mut *tx)
             .await?;
         sqlx::query("DELETE FROM user_theme_selection WHERE user_id = ?1")
+            .bind(user.id)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query("DELETE FROM user_avatar_style WHERE user_id = ?1")
             .bind(user.id)
             .execute(&mut *tx)
             .await?;

@@ -34,7 +34,7 @@ async fn fresh_schema_creates_legacy_and_gameplay_tables() {
     .fetch_one(&pool)
     .await
     .expect("table count");
-    assert_eq!(tables, 25);
+    assert_eq!(tables, 26);
 }
 
 #[tokio::test]
@@ -62,6 +62,11 @@ async fn existing_legacy_database_gets_additive_attempt_table_without_data_rewri
         .await
         .expect("legacy preserved");
     assert_eq!(score, 42);
+    let looks: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM user_avatar_style")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(looks, 0);
     let attempts: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM quiz_attempts")
         .fetch_one(&pool)
         .await

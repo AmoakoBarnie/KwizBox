@@ -1355,6 +1355,7 @@ async fn cleanup_guests_dry_run_and_execution() {
         VALUES('ABC888',1,'B4','Science','[]','open');
         INSERT INTO challenge_sessions(challenge_code,player_id,score,correct,wrong,total,accuracy,status)
         VALUES('ABC888',6,0,0,0,0,0,'pending');
+        INSERT INTO user_avatar_style(user_id, hair) VALUES(6,'curls'),(1,'twists');
         INSERT INTO duel_chat_blocks(blocker_id,blocked_id,reported_at) VALUES(6,1,55),(2,6,NULL);")
         .execute(&env.pool).await.unwrap();
     let (_, _, seated) = env
@@ -1422,6 +1423,12 @@ async fn cleanup_guests_dry_run_and_execution() {
         .await
         .unwrap();
     assert_eq!(blocks, 0);
+    let remaining_styles: Vec<(i64, String)> =
+        sqlx::query_as("SELECT user_id, hair FROM user_avatar_style")
+            .fetch_all(&env.pool)
+            .await
+            .unwrap();
+    assert_eq!(remaining_styles, vec![(1, "twists".to_owned())]);
     let attempt_owners: Vec<Option<i64>> =
         sqlx::query_scalar("SELECT user_id FROM quiz_attempts ORDER BY attempt_id")
             .fetch_all(&env.pool)

@@ -8,6 +8,8 @@ import { createWalkRig } from '../walkRig.js'
 import { HEIGHT } from '../walkMotion.js'
 import { supportsWebGL } from '../webglSupport.js'
 import MascotBoundary from './MascotBoundary.jsx'
+import { dressAvatar } from '../avatarGear.js'
+import { defaultLook } from '../avatarStyles.js'
 import './Mascot3D.css'
 
 const SoftwareMascot = lazy(() => import('./SoftwareMascot.jsx'))
@@ -88,13 +90,19 @@ function renderStep(actor, walk, now) {
   actor.rig.pose(frame, walk)
 }
 
-export default function Mascot3D({ type, gender, size, state, walk, still, fill = 0.82 }) {
+export default function Mascot3D({ type, gender, size, state, walk, still, avatar, turn = 0, fill = 0.82 }) {
   // All four models use meshopt. Load only the requested model, without Draco.
   const model = useGLTF(MODEL_PATHS[type][gender], false, true)
   const walking = Boolean(walk)
   const interactive = walk?.interactive
-  const actor = useMemo(() => createActor(model, fill, type, gender, walking, interactive),
-    [model, fill, type, gender, walking, interactive])
+  const { skin, hair, hat, outfit, accessory } = { ...defaultLook, ...avatar }
+  const actor = useMemo(() => {
+    const actor = createActor(model, fill, type, gender, walking, interactive)
+    const mesh = actor.pivot.getObjectByProperty('isSkinnedMesh', true)
+    actor.dress = () => dressAvatar(mesh, type, gender, { skin, hair, hat, outfit, accessory })
+    return actor
+  }, [model, fill, type, gender, walking, interactive, skin, hair, hat, outfit, accessory])
+  useLayoutEffect(() => actor.dress(), [actor])
   const [resolution, setResolution] = useState(1.5)
   const paused = useSyncExternalStore(subscribeVisibility, hidden)
   const [webgl, setWebgl] = useState(supportsWebGL)
@@ -107,14 +115,14 @@ export default function Mascot3D({ type, gender, size, state, walk, still, fill 
     if (!animation) return
     const action = actor.mixer.clipAction(animation).reset().play()
     // The GLBs face +X. Point the face at the +Z camera between turns.
-    actor.pivot.rotation.y = -Math.PI / 2
+    actor.pivot.rotation.y = -Math.PI / 2 + turn
     actor.mixer.update(still ? animation.duration * 0.25 : 0)
     return () => { action.stop() }
-  }, [actor, model, clip, still])
+  }, [actor, model, clip, still, turn])
 
-  const software = <SoftwareMascot actor={actor} size={size} still={still || paused} walk={walk} renderStep={renderStep} clip={clip} />
+  const software = <SoftwareMascot turn={turn} actor={actor} size={size} still={still || paused} walk={walk} renderStep={renderStep} clip={clip} />
   return (
-    <div className="mascot-3d" data-anim={clip} data-model={gender} data-stage={type}
+    <div className="mascot-3d" data-anim={clip} data-model={gender} data-stage={type} data-outfit={outfit} data-hair={hair} data-hat={hat} data-accessory={accessory} data-skin={skin}
          style={{ width: size, height: size }} aria-hidden="true">
       {webgl ? (
         <MascotBoundary fallback={software}>
@@ -131,7 +139,7 @@ export default function Mascot3D({ type, gender, size, state, walk, still, fill 
             <hemisphereLight intensity={1.5} color="#fff8ed" groundColor="#19324a" />
             <directionalLight position={[4, 7, 5]} intensity={2.4} color="#fff4df" />
             <directionalLight position={[-3, 3, -4]} intensity={1.0} color="#8ed8ff" />
-            <Model actor={actor} still={still || paused} walk={walk} clip={clip} setResolution={setResolution} />
+            <Model key={turn} actor={actor} still={still || paused} walk={walk} clip={clip} setResolution={setResolution} />
           </Canvas>
         </MascotBoundary>
       ) : software}
