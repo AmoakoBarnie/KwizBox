@@ -527,7 +527,9 @@ fn coverage_additions_are_invisible_until_their_daily_start() {
     assert_eq!(all.len(), 123 + 9);
     for ((class, subject), mut pool) in all {
         // Reconstruct the January 1 catalogue for this historical assertion.
-        pool.retain(|id| !SECOND_ROUNDS.contains(id) && !JHS_432.contains(id));
+        pool.retain(|id| {
+            !SECOND_ROUNDS.contains(id) && !JHS_432.contains(id) && !GENERAL_SCIENCE_36.contains(id)
+        });
         let body = request(&class, &subject, 12);
         let prior: Vec<_> = pool
             .iter()
@@ -568,7 +570,7 @@ fn second_rounds_preserve_prior_daily_draws_and_unlock_seven_groups() {
     let mut mixed = 0;
     for ((class, subject), mut pool) in pools() {
         // Reconstruct the January 2 catalogue including the second day's forecast.
-        pool.retain(|id| !JHS_432.contains(id));
+        pool.retain(|id| !JHS_432.contains(id) && !GENERAL_SCIENCE_36.contains(id));
         let prior: Vec<_> = pool
             .iter()
             .copied()
@@ -643,6 +645,25 @@ fn shs_chemistry_respects_daily_start_in_named_and_mixed_rounds() {
             ids,
             [(2026, 12, 30), (2026, 12, 31)],
             [(2027, 1, 1), (2027, 1, 2)],
+        );
+    }
+}
+
+const GENERAL_SCIENCE_36: std::ops::RangeInclusive<i64> = -1144036..=-1144001;
+
+#[test]
+fn general_science_respects_daily_start_in_named_and_mixed_rounds() {
+    for (class, ids) in [
+        ("S1", -1144012..=-1144001),
+        ("S2", -1144024..=-1144013),
+        ("S3", -1144036..=-1144025),
+    ] {
+        check_daily_release(
+            class,
+            "General Science",
+            ids,
+            [(2027, 1, 1), (2027, 1, 2)],
+            [(2027, 1, 3), (2027, 1, 4)],
         );
     }
 }

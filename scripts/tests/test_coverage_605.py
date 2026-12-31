@@ -21,11 +21,15 @@ class Coverage(unittest.TestCase):
         cls.new = cls.rows[4176:4781]
         cls.paths = load(MAP)
         cls.dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
-        # Undo both SHS batches in reverse order to recover each earlier map.
+        # Remove only the new memberships before checking each frozen release.
+        added = {q['id'] for q in cls.rows if q.get('authored_batch') in {
+            '2026-12-31-shs-general-science-36', '2026-12-31-shs-general-visual-12'}}
+        cls.before_general = [dict(p, ids=[i for i in p['ids'] if i not in added])
+                              for p in cls.paths]
         science = load(ROOT / 'docs/05-testing/SHS_SCIENCE_24.json')
         science_ids = {item['id'] for item in science['items']}
         cls.before_science = [dict(p, ids=[i for i in p['ids'] if i not in science_ids])
-                              for p in cls.paths]
+                              for p in cls.before_general]
         diagrams = load(ROOT / 'docs/05-testing/SHS_DIAGRAMS_24.json')
         picture_ids = {item['id'] for item in diagrams['items']}
         cls.before_diagrams = [dict(p, ids=[i for i in p['ids'] if i not in picture_ids])
@@ -73,6 +77,7 @@ class Coverage(unittest.TestCase):
             ('before_shs_chemistry', 5433, self.before_chemistry, 3214),
             ('before_shs_diagrams', 5561, self.before_diagrams, 3342),
             ('before_shs_science', 5585, self.before_science, 3342),
+            ('before_general_science', 5609, self.before_general, 3342),
         ):
             with self.subTest(revision=revision):
                 base = evidence[revision]

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { playSound } from '../sound.js'
 import { mediaUrl } from '../api.js'
 import { connectPair, shuffledIndices, validPairColumns, validSelection } from '../interactiveAnswers.js'
+import photoCredits from '../questionPhotoCredits.json'
 import './PairAnswer.css'
 
 const positions = [0, 1, 2, 3]
@@ -52,6 +53,26 @@ function Lines({ left, right, links }) {
   )
 }
 
+// File titles can give away a component name. Show credits only in feedback.
+function PhotoCredits({ image }) {
+  const credits = photoCredits[image]
+  if (!Array.isArray(credits)) return null
+  return (
+    <details className="photo-credits">
+      <summary>Photographs and licences</summary>
+      <p>Unchanged Wikimedia Commons thumbnails in marker order.</p>
+      <ol>
+        {credits.map(({ title, author, source, license, license_url }) => (
+          <li key={source}>
+            <a href={source} target="_blank" rel="noopener noreferrer">{title.replaceAll('_', ' ')}</a>
+            {' — '}{author} · <a href={license_url} target="_blank" rel="noopener noreferrer">{license}</a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
+}
+
 // Reuse the same correction view in scored rounds, the summary and local retries.
 export function PairReview({ question, choice, correct }) {
   if (!validPairColumns(question) || !validSelection(question, choice) || !validSelection(question, correct)) {
@@ -80,6 +101,7 @@ export function PairReview({ question, choice, correct }) {
           )
         })}
       </ul>
+      {diagram && <PhotoCredits image={question.image_url} />}
     </div>
   )
 }

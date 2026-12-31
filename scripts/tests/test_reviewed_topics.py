@@ -65,7 +65,7 @@ class ReviewedTopicTests(unittest.TestCase):
         held = {e['id'] for e in load(EXCEPTIONS) if not e['destination']}
         self.assertEqual(set(visible), set(before) - held)
         self.assertEqual(len(held), 7)
-        self.assertEqual(len(visible), 5602)
+        self.assertEqual(len(visible), 5650)
         self.assertEqual(list(db.execute('SELECT * FROM questions ORDER BY id')), baseline)
         parents = defaultdict(set)
         for entry in self.mappings:

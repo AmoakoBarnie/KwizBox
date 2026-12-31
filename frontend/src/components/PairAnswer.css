@@ -156,3 +156,9 @@ html[data-mode=light] .pair-answer {
   .pair-answer .pair-prompt, .pair-answer .pair-choice { padding: 6px 5px; gap: 4px; font-size: 14px; }
   .pair-chip { width: 18px; height: 18px; font-size: 12px; }
 }
+
+.pair-review .photo-credits { font-size: 14px; line-height: 1.5; }
+.pair-review .photo-credits summary { cursor: pointer; padding: 12px 0; font-weight: 700; }
+.pair-review .photo-credits ol { padding-left: 1.5em; }
+.pair-review .photo-credits li { display: list-item; padding: 8px 0; overflow-wrap: anywhere; }
+.pair-review .photo-credits a { color: inherit; text-decoration: underline; }

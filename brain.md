@@ -562,3 +562,7 @@ The January 1 coverage regression reconstructs the pool before the 84 later addi
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 A global limit across unseen and older questions can bring back answered items too early. Apply the preference within each priority group and use reserved fresh drills before moving to ordinary older items. Verify both the reviewed wording and ID range on every catalogue update.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+When testing a dated Daily release, remove subsequent batches from the historical pool before calculating the forward-looking selection. Keep the frozen assertions for the earlier catalogue. Test the new eligibility boundary in both named and mixed pools. For an SVG that embeds photographs, a valid outer image size alone cannot establish whether its JPEGs loaded. The browser test also samples each photographic panel.

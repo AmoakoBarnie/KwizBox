@@ -1,5 +1,13 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+See [commands, scope and release checks](SHS_GENERAL_SCIENCE_48.md). The 5,657-row audit returned zero flags. Topic validation, 146 Python tests, the web build, 195 frontend tests, formatting, the locked Rust build, Clippy and 320 Rust tests passed. The normally ignored Daily simulation passed separately. An earlier historical test included a future batch in its reference pool. Its reconstruction was corrected and all frozen assertions passed. Three registration timeouts on the first successful library run were resolved in a serial rerun of all 221 integration tests. The final all-target run passed with two test threads and optimised password-hashing dependencies.
+
+Chromium exercised all 36 classic items at 320 px and the 12 new visual items with touch at 320 px, keyboard at 390 px and blocked images at 320 px. All 48 markers aligned at fit and zoom. Each visual earned four correct matches. A separate regression checked both previous 24-item sets at 320 and 390 px. These were emulated viewports. Physical devices and assistive technology were not tested.
+
+A disposable migrated SQLite database retained all 5,609 previous question rows and counters, a completed session, a saved attempt, progress, score and reward fixtures in both installation orders. Repeating each batch inserted zero rows, inactive rows stayed inactive, an occupied ID was preserved, and integrity and foreign-key checks passed.
+
 ## 2026-12-31 | SHS diagram practice
 
 The [diagram checks and commands](SHS_SCIENCE_24.md) used `fea017d` as the base. The curriculum check and 5,609-row bank audit passed with zero flags. All 141 Python tests and 195 frontend tests passed. Rust formatting, the locked binary build and three interactive grading tests passed. For both sets, Chromium submitted the 24 questions by touch at 320 px and by keyboard at 390 px. The four runs checked all 192 markers at fit and zoom, equivalent descriptions, withheld answers and correct scores. These were emulated viewports with local data.
