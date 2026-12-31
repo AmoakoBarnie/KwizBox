@@ -12,11 +12,13 @@ See the [29 December Phase 1 checks](../05-testing/PHASE_1_AUDIT.md#public-produ
 - Check that the deployed binary contains the intended reviewed batch. Verify the backup and rehearse restoration before any approved insert. The maintenance helper checks a named batch in read-only mode and rejects existing IDs. Verify Free Play, offline packs and Duel availability after installation.
 - Check Daily eligibility separately. The checked-in configuration leaves `KWIZBOX_DAILY_ROTATION_START` unset. Confirm the runtime setting separately. For an approved activation, configure the same future UTC date before midnight and retain that date across releases. Check both sides of the boundary with an unchanged pool. See [selection rules](../../backend-rust/README.md#selecting-questions).
 
+Check the [public support inbox](ENVIRONMENT_SETUP.md#public-support-contact) on the About and policy pages before rollout. Set a build override only if the published address should change.
+
 ### Fly topology
 
 | Item | Value |
 |---|---|
-| Fly app | `kwizbox-gh` (personal org, display name "Stephen Amoako") |
+| Fly app | `kwizbox-gh` |
 | Public URL | <https://kwizbox-gh.fly.dev> |
 | Region | `jnb` (Johannesburg, recorded region) |
 | Machine | 1 × `shared-cpu-1x`, 512 MB RAM |
@@ -57,7 +59,7 @@ Secrets are **only** in Fly (`fly secrets`), never in `fly.toml` or Git:
 | Secret | Purpose |
 |---|---|
 | `JWT_SECRET` | Signs user/admin JWTs; rotating it invalidates all sessions |
-| `ADMIN_USERNAME` | Seeded super-admin username (`Pblack`) |
+| `ADMIN_USERNAME` | Seeded super-admin username |
 | `ADMIN_PASSWORD` | Seeded super-admin password (set once; admin seeding is idempotent) |
 | `ADMIN_FULLNAME` | Display name for the seeded admin |
 | `DATABASE_URL` | `sqlite:////data/trivia.db` (four slashes = absolute path) |
@@ -68,9 +70,9 @@ Create/rotate them without writing values into a tracked file:
 export PATH="$HOME/.fly/bin:$PATH"
 flyctl secrets set --app kwizbox-gh --stage \
   JWT_SECRET="$(python3 -c 'import secrets;print(secrets.token_urlsafe(64))')" \
-  ADMIN_USERNAME="Pblack" \
-  ADMIN_PASSWORD="$(python3 -c 'import secrets;print(secrets.token_urlsafe(18))')" \
-  ADMIN_FULLNAME="Stephen Amoako" \
+  ADMIN_USERNAME="${ADMIN_USERNAME:?}" \
+  ADMIN_PASSWORD="${ADMIN_PASSWORD:?}" \
+  ADMIN_FULLNAME="${ADMIN_FULLNAME:?}" \
   DATABASE_URL="sqlite:////data/trivia.db"
 ```
 
@@ -101,7 +103,7 @@ the super-admin if that username does not exist.
 Regenerate the seed after changing the question bank:
 
 ```bash
-cd "/media/stephen/FILES/My Projects/KwizBox"
+cd "$(git rev-parse --show-toplevel)"
 python3 scripts/build_production_seed.py \
   --source backend/trivia.db \
   --output deploy/trivia-seed.db
@@ -114,7 +116,7 @@ The seed is gitignored. It is still included in the Docker build context
 
 ```bash
 export PATH="$HOME/.fly/bin:$PATH"
-cd "/media/stephen/FILES/My Projects/KwizBox"
+cd "$(git rev-parse --show-toplevel)"
 
 flyctl auth login
 flyctl apps create kwizbox-gh --org personal

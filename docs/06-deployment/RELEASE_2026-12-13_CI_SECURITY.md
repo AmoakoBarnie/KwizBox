@@ -38,8 +38,8 @@ does not include that branch, new mascot application code or Android publication
 | Serving Linux/amd64 manifest | `sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92` |
 | Runtime config | `sha256:882ab32dd416041761731dd7b336b2242ebbb2da6269f4df7f3a8526dc9ab02d` |
 | Fly release | v11, complete; created at 13:53:39 UTC |
-| Machine | Existing `867653ce026d28`, `jnb`, one shared CPU, 512 MB |
-| Volume | Existing `vol_vp20l98md2w9mqw4`, `kwizbox_data`, mounted at `/data` |
+| Machine | Existing `<machine-id>`, `jnb`, one shared CPU, 512 MB |
+| Volume | Existing `<volume-id>`, `kwizbox_data`, mounted at `/data` |
 | Previous serving image | `registry.fly.io/kwizbox-gh@sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca` (v10) |
 
 Fly selected the verified Linux/amd64 child of the tested index. The index,
@@ -144,7 +144,7 @@ flyctl deploy \
   --strategy immediate \
   --ha=false \
   --update-only \
-  --only-machines 867653ce026d28 \
+  --only-machines "${MACHINE_ID}" \
   --depot=false
 ```
 

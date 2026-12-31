@@ -1,8 +1,8 @@
 # 3D knee and turn corrections on 2026-12-16
 
-The Johannesburg Machine `867653ce026d28` switched images at 09:03:34 UTC.
+The Johannesburg Machine `<machine-id>` switched images at 09:03:34 UTC.
 Its HTTP check passed twice. Only `config.image` changed. The same volume
-`vol_vp20l98md2w9mqw4` is mounted at `/data`. Fly confirmed creation of
+`<volume-id>` is mounted at `/data`. Fly confirmed creation of
 the pre-deployment snapshot dated 09:02:25 UTC. No restore was attempted.
 
 [PR #11](https://github.com/AmoakoBarnie/KwizBox/pull/11) merged at

@@ -8,8 +8,8 @@ Each generator creates unique questions by varying numbers, names, and scenarios
 import json, os, re, sqlite3, random
 from pathlib import Path
 
-DB_PATH = "/home/stephen/Desktop/MY APP/backend/trivia.db"
-OUTPUT_DIR = "/home/stephen/Desktop/MY APP/scripts/shs_generation"
+DB_PATH = Path(os.environ.get("KWIZBOX_TOOL_DB", "")).expanduser()
+OUTPUT_DIR = Path(__file__).resolve().parent / "shs_generation"
 
 random.seed(42)  # Reproducible
 
@@ -341,6 +341,8 @@ def vet_question(q, existing_stems):
 
 
 def load_existing_questions():
+    if not DB_PATH.is_file():
+        raise SystemExit("Set KWIZBOX_TOOL_DB to an existing private SQLite working copy.")
     db = sqlite3.connect(DB_PATH)
     db.row_factory = sqlite3.Row
     rows = db.execute("SELECT question FROM questions").fetchall()

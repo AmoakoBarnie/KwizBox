@@ -20,9 +20,9 @@ There was no question-bank update or database migration in this release.
 Fly confirmed a volume snapshot created at 06:21:56 UTC. No restore was
 attempted. The update required the expected current digest and instance
 ID, the mounted data volume, a created snapshot and passing health checks.
-Machine `867653ce026d28` in Johannesburg reported the new image at
+Machine `<machine-id>` in Johannesburg reported the new image at
 `2026-12-17T06:25:34Z` and passed its HTTP check. Only the image was changed.
-The volume `vol_vp20l98md2w9mqw4` remains mounted at `/data`.
+The volume `<volume-id>` remains mounted at `/data`.
 Fly retained label 23. Identify the release by digest.
 
 Both images passed remote registry validation.

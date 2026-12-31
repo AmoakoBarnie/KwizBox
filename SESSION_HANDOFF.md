@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-31 | Public project overview and repository hygiene
+
+For the project page, reproduce the [mapped totals](docs/02-architecture/DATABASE_SCHEMA.md#reviewed-content) when content changes. Keep private follow-up with providers outside public issues. Confirm provider changes and historical cleanup privately. Preserve the [published support inbox](docs/06-deployment/ENVIRONMENT_SETUP.md#public-support-contact) by default. No live release or migration was performed.
+
 ## 2026-12-31 | Checking guided practice
 
 In a reviewed maths lesson, ask for a hint on 6 × 7. Try 12, then 35 in the optional step. Check that both attempts leave all quiz choices available. Skip the step on a new question. See [AI Tutor](frontend/tests/TUTOR.md) for the retry and review sequence. Remaining gaps include broader subject prompts and physical device checks.
@@ -456,7 +460,7 @@ The [11 PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008
 ## Current release handoff — 2026-12-13: v11
 
 - Owner instruction: **“Update live”**. PR #5 is merged as `291453e016211f51b23cf7406915592e87cc322a`. Its exact-main [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652) passed all 11 jobs, including the aggregate and actual production-image gate. The deployment identity is pinned to that verified source and artifact.
-- **Fly release v11 is deployed.** CLI exit 0; health passing at **13:53:58.857 UTC**. The existing `jnb` Machine `867653ce026d28` and volume `vol_vp20l98md2w9mqw4` remain in use. Current release evidence: [RELEASE_2026-12-13_CI_SECURITY.md](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
+- **Fly release v11 is deployed.** CLI exit 0; health passing at **13:53:58.857 UTC**. The existing `jnb` Machine `<machine-id>` and volume `<volume-id>` remain in use. Current release evidence: [RELEASE_2026-12-13_CI_SECURITY.md](docs/06-deployment/RELEASE_2026-12-13_CI_SECURITY.md).
 - Actual serving Linux/amd64 manifest: `sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92`. This is the independently verified child of tested OCI index `sha256:bea3e48f6ed32e1e33c47de09dfa3c0c3eb39792ac4e89b46800cefcbe048637`; preserve the distinction between index and platform digest.
 - Fresh authoritative backup before rollout: `/data/kwizbox-predeploy-20261213T135107Z-291453e0-166f2faf.db`, 3,104,768 bytes, SHA-256 `48e09822fc24349c11414ddbfbdfc5d1382304e546a91fd353b640fc9a542b05`. Local restoration matched all 14 application tables and 54 schema objects; integrity/foreign-key checks passed. Preserve this backup unchanged and do not restore it over newer user writes.
 - **Post-deployment preservation passed before the new browser QA.** Snapshot `/data/kwizbox-postdeploy-20261213T135433Z-291453e0-d780f4af.db` is byte-identical to the fresh pre-deployment backup above. Every row/storage type/multiplicity in all 14 application tables and all 54 schema objects matched; zero added/changed/missing objects. This includes 7,890 questions and three existing attempts. Integrity/foreign keys passed and both input files remained unchanged. Subsequent legitimate user/test writes must still be preserved.
@@ -484,7 +488,7 @@ The [11 PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008
 
 ## Earlier production release — 2026-12-13: v10 deployed and verified
 
-- Subsequent owner instruction: **“Apply to the live site. No mistakes”**. PR #4 was merged as `6e0817920f2b367bcde05e7a15cf7a4f5a589564`, and the authorized coordinated release is now deployed as **v10** on `kwizbox-gh`. The initial account mismatch was resolved; no new sign-in was needed. The same `jnb` Machine `867653ce026d28` and `/data` volume `vol_vp20l98md2w9mqw4` remain in use.
+- Subsequent owner instruction: **“Apply to the live site. No mistakes”**. PR #4 was merged as `6e0817920f2b367bcde05e7a15cf7a4f5a589564`, and the authorized coordinated release is now deployed as **v10** on `kwizbox-gh`. The initial account mismatch was resolved; no new sign-in was needed. The same `jnb` Machine `<machine-id>` and `/data` volume `<volume-id>` remain in use.
 - **Historical v10 release checkpoint:** [RELEASE_CHECKPOINT_2026-12-13.md](docs/06-deployment/RELEASE_CHECKPOINT_2026-12-13.md). The earlier workspace block on `https://api.machines.dev:443` was followed by successful normal Fly CLI/API access, without override, proxy or bypass. A real production backup and local restore rehearsal passed before rollout. The deploy command exited 0, release v10 is complete, and its health check was passing at **12:14:18 UTC** on December 13.
 - Repair commit `eb14a762caceacff85edfa7efd11da12b5673007` passed all four jobs in [CI run 49103506047](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49103506047). Application/image repair head `0ce4cf24ef45331ad5b3a90362a9cc3c1fd30786` then passed all five jobs in [run 49104432143](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49104432143), including the actual container and built-app/Rust browser integration. Later changes added release-record corrections and the CI image export; they did not alter application code.
 - Latest tested release source: `8fe1064302f3d73d38a2dc3660382afed07776da`, all five jobs green in [run 49106315581](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49106315581), artifact `16672812577`. The archive and metadata checksums, exact runtime configuration and all nine uncompressed layer digests were independently verified. OCI delivery preserved the original tested index `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28`; read-back from Fly confirmed the index, runtime manifest and config bytes match the source. The serving-image and post-deployment evidence are recorded separately below.
@@ -541,7 +545,7 @@ The [11 PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008
 1. **Initialization report: APPROVED** (2026-11-10).
 2. **Push to GitHub: DONE.** History was rewritten 2026-11-10 (BUG-007 purge,
    owner: "remove password from public") — all branches were force-pushed;
-   pre-purge SHAs are dead; the old→new map is `.git/filter-repo/commit-map`
+   old references may persist. The rewrite map is private
    (local only). Do NOT force-push again without a new explicit reason.
 3. **M1 (Postgres/Supabase migration): REJECTED** (recorded 2026-11-10,
    owner-confirmed 2026-11-11) — removed from scope; the app stays on
@@ -557,13 +561,11 @@ The [11 PR checks](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49146008
 6. **BUG-007: EXECUTED & CLOSED 2026-11-10** (history purge, JWT rotation,
    admin-password reset — all done and verified). Remaining follow-up: the
    owner sends the GitHub support request (paste-ready draft off-repo).
-   Never re-publish the old history (the frozen `~/Desktop/KwizBoz Andriod`
-   copy and the pre-purge bundle contain it).
+   Never re-publish the old history (the frozen copy and the pre-purge bundle contain it).
 
 ## Latest session (2026-11-14) — Fly.io production deployment
 
-The owner asked to be set up on Fly.io and launch the project in the
-`stephen-amoako` organization, following `https://fly.io/agent-ready.md`.
+The owner requested a Fly.io deployment.
 KwizBox is now live at **<https://kwizbox-gh.fly.dev>**.
 
 **What was built**
@@ -583,18 +585,14 @@ KwizBox is now live at **<https://kwizbox-gh.fly.dev>**.
    Docker build context.
 5. `.dockerignore` — excludes secrets, dev DBs, venvs, `node_modules`, docs.
 
-**Runtime configuration** is in Fly secrets only: `JWT_SECRET`,
-`ADMIN_USERNAME=Pblack`, `ADMIN_PASSWORD` (owner holds it), `ADMIN_FULLNAME`,
-and `DATABASE_URL=sqlite:////data/trivia.db`. Nothing sensitive is in
-`fly.toml` or Git. The super-admin is seeded on first boot by
-`seed_super_admin()`; the password is not recorded in the repo.
+The original deployment used Fly secrets for signing, database configuration and administrator setup.
 
 **Deployment-time fixes**
 - **BUG-024:** Fly Proxy made every visitor share one rate-limit bucket. New
   `backend/src/middleware.py` trusts the edge-set `Fly-Client-IP` and
   `X-Forwarded-Proto` (validated), so rate limits and `last_ip` are per client.
 - **BUG-025:** curriculum manifest used an absolute dev path
-  (`/media/stephen/...`). It is now relative to the backend and copied into the
+  (`<local-path>`). It is now relative to the backend and copied into the
   image; the public manifest returns 13 subjects.
 - **BUG-026:** asset cache-busting hard-coded two old filenames, and the
   injected service-worker-kill script was blocked by CSP. The backend now
@@ -663,7 +661,7 @@ committed and verified by a full regression:
   `./venv/bin/python -m uvicorn src.main:app --host 0.0.0.0 --port 8001`.
 - Frontend: from `frontend/`, `npm run dev -- --port 5174` (keep
   `VITE_API_URL=` empty in `.env.development` so cookies stay first-party).
-- Node is only on PATH via `/home/stephen/.hermes/node/bin`.
+- Make sure the project Node runtime is on PATH.
 - Restart the backend after route changes and Vite after `vite.config.js`
   changes (the `/ws` proxy must be active).
 
@@ -712,9 +710,9 @@ delivered:
 governance system, no app development), then — after the owner's five
 decisions — full QA and merge of PR #2 and a privacy-cleanup plan.
 
-1. Audited ~6 project copies; identified `~/Desktop/KwizBoz Andriod` as the
+1. Audited ~6 project copies; identified the private working copy as the
    authoritative superset (4 commits ahead of GitHub + 5 loose changes).
-2. Cloned the full repo to `/media/stephen/FILES/My Projects/KwizBox`,
+2. Cloned the full repo to `<repository-root>`,
    re-pointed origin to `git@github.com:AmoakoBarnie/KwizBox.git`, fixed
    `main` tracking, copied gitignored essentials (`backend/trivia.db` —
    md5-verified `510732c3…`, `backend/.env`, `frontend/.env`), committed the
@@ -735,20 +733,13 @@ decisions — full QA and merge of PR #2 and a privacy-cleanup plan.
    point, so no conflicts were possible).
 7. **Imported the 180 questions into the live DB** with new
    `scripts/import_pr2_180.py` (idempotent, normalized-text duplicate guard):
-   pre-import backup taken first (`trivia.db.bak_20261110_110311_pre_pr2`,
+   pre-import backup taken first (`<private-snapshot>`,
    md5-verified), then 7,710 → **7,890** questions. All 180 verified present;
    distribution B4–B9 × 30, Math/Science/Computing × 60; new row ids
    36948846–36949025 (sequence was already far past row count — harmless);
    post-import row spot-check passed (options in order, answer_index 0 =
    "7,402" ✓).
-8. **BUG-007 privacy finding + plan of record** (Option C, not executed):
-   `backend/trivia.db.bak_20260819_081244` is tracked & public on GitHub with
-   22 users (19 bcrypt password hashes, 1 security-answer hash, school codes;
-   **0 emails/phones/full names**; repo has 0 forks). Plan: bundle backup →
-   `git-filter-repo --path … --invert-paths` → force-push all branches in one
-   window → credential rotations. Documented in
-   `docs/02-architecture/SECURITY_ARCHITECTURE.md`; BUG_TRACKER entry BUG-007;
-   prevention done (`.gitignore` excludes `backend/trivia.db.bak_*`).
+8. **BUG-007** documented the planned removal of private material. See the security incident summary.
 9. Synced all documentation to the new state (counts, PR #2, BUG-007) and
    committed everything (import script + doc updates) as one commit.
 
@@ -780,57 +771,16 @@ decisions — full QA and merge of PR #2 and a privacy-cleanup plan.
 
 ### Purge session (same day): BUG-007 execution + deploy removal
 
-Owner instructions: "remove password from public" and "delete the deployment
-not working".
-
-15. **Pre-flight scan expanded the scope 1 → 5 paths**: full-history
-    name-only scan + large-blob listing found `_backup/backend/trivia.db`
-    (user + 4 admin hashes, 1,701 audit rows), a `_backup/` duplicate of the
-    Aug backup, and `backend_deploy.tar.gz` (50 MB, committed 2026-10-08)
-    which contained a `backend/.env` **byte-identical to the live one** —
-    the live `JWT_SECRET` had been public for ~a month, invisible to
-    gitleaks because the tarball is a compressed binary. All other `.env*`
-    blobs in history verified as templates/URL-only.
-16. **Safety first**: full bundle of all refs
-    (`KwizBox-pre-purge-20261110.bundle`, 85 MB, md5
-    `7f9f31d5e242430fe10f0f6479f553cd`, kept off-repo) + info file with
-    pre-purge SHAs and the exposed-secret record. Deleted the Fly Deploy
-    workflow (committed + pushed first, so `main` matched `origin` and
-    filter-repo's safety fetch would not prompt).
-17. **Rewrote all 6 branches** with `git-filter-repo v2.47.0
-    --sensitive-data-removal --invert-paths` over the 5 paths; 63 commits
-    preserved; verified locally: 0 commits touch any purged path, all 3
-    sensitive blobs unreachable, live `trivia.db`/`.env` untouched on disk.
-18. **Force-pushed all branches** (owner-approved rewrite). New heads:
-    `main` `5d906a1`, `feature/question-types-tf-image` `2d7fd7b`,
-    `flyio-new-files` `d29729a`, `gh-pages` `4ee8059` (unchanged — clean
-    lineage), `manus/add-180-questions-546-725` `d23a339`,
-    `mascot-3d-and-models` `1d61b55`. GitHub API confirms 0 commits on the
-    purged path.
-19. **Rotated the live `JWT_SECRET`** in the gitignored `backend/.env`
-    (old value recorded only in the off-repo info file). No user impact —
-    nothing is deployed.
-20. **Residue verified and documented**: `refs/pull/2/head` is clean (404 on
-    the purged paths), but `refs/pull/1/head` (`8ec1f3a`) still pins the old
-    lineage — the DB backup and tarball remain downloadable at old SHAs
-    (raw HTTP 200 verified at `8c0dd77`). Needs a GitHub Support request
-    (draft below) or repo deletion + recreation.
+The owner approved a branch history cleanup. The team removed the affected
+files, rotated the signing secret and retired the old deployment workflow.
+Historical retention still requires separate provider verification.
 
 ### Continuation session (same day): admin reset + host-platform teardown
 
 Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
 
-21. **Support request: APPROVED** ("1 yes") — paste-ready draft written
-    off-repo at `/media/stephen/FILES/GitHub-support-request-20261110.md`
-    (submit at https://support.github.com/request; only the owner can).
-22. **Admin passwords RESET** (owner confirmed "unchanged" → all compromised):
-    verified all 4 live admin hashes were byte-identical to the leaked
-    initial-commit DB (`mod1`/`qm1` also matched the Aug backup); backed up
-    the DB first (`trivia.db.bak_20261110_114608_pre_admin_reset`, md5
-    `07ae3e4669ab1d7b808f88d83c1e9a22`); reset all 4 accounts to one new
-    strong password (bcrypt 4.0.1, rounds 12); verified with
-    `bcrypt.checkpw` against the on-disk DB. Credentials stored off-repo at
-    `/media/stephen/FILES/KwizBox-admin-credentials-20261110.txt`.
+21. Keep the support request and affected references private.
+22. Administrator passwords were reset and verified locally.
 23. **Host platforms torn down**: the Fly app `kwizbox-still-bush-3080` was
     discovered STILL LIVE (deployed 2026-11-04, running pre-relocation code
     with the leaked JWT secret — actively exploitable) and **destroyed** via
@@ -879,7 +829,7 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
     the purge was an intended cleanup that "shouldn't affect the important
     files listed in the master prompt" — the scope overstepped. Working
     tree restored to `89cbee7` **twice** (`git restore .`); DB backup
-    regenerated (`trivia.db.bak_20261111_091514_pre_e2e`, md5
+    regenerated (`<private-snapshot>`, md5
     `c22ca0788cae366550f7ab3fbbb54952`); venv rebuilt properly
     (fastapi 0.115.0, bcrypt 4.0.1); backend UP on 8001. **Audit verdict
     (owner-requested, vs the master-prompt file "Master P"): Hermes is NOT
@@ -895,32 +845,19 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
 
 ## Files modified / created (2026-11-10 sessions, committed 2026-11-11)
 
-- **Repo:** history rewritten via `git-filter-repo` (all pre-purge SHAs dead;
-  map in `.git/filter-repo/commit-map`, local only). Post-rewrite commits:
-  Fly Deploy deletion, purge docs sync, then (2026-11-11) the host-platform
-  teardown + docs, and the dev fixes (CORS + e2e) from the second session.
+- **Repository history:** rewritten in November. Keep any old local copies private.
 - **Deleted from the repo:** `.github/workflows/fly-deploy.yml` (owner
   instruction; recoverable from git history) and, in the teardown commit,
   76 host-platform files (fly.toml, both Dockerfiles, .dockerignore,
   railway.toml, .htaccess, `_backup/php-backend/`, `_backup/vercel.json`,
   stale `frontend/.env.production.*bak*`).
-- **Purged from all history (never re-add, never re-publish):**
-  `backend/trivia.db.bak_20260819_081244`, `_backup/backend/trivia.db`,
-  `_backup/backend/trivia.db.bak_20260819_081244`, `backend_deploy.tar.gz`,
-  root `trivia.db`.
-- **Off-repo artifacts (keep private):**
-  `KwizBox-pre-purge-20261110.bundle` (full pre-rewrite history — contains
-  the sensitive files by design),
-  `KwizBox-prepurge-info-20261110.txt` (pre-purge SHAs + exposed-secret
-  record), `GitHub-support-request-20261110.md` (paste-ready support
-  request), `KwizBox-admin-credentials-20261110.txt` (new admin password) —
-  all at `/media/stephen/FILES/`.
+- **Private material:** keep all database copies, credentials, incident records and history bundles outside Git.
 - **Rotated/reset:** `JWT_SECRET` in the gitignored `backend/.env`; all 4
   admin passwords in the live `backend/trivia.db`.
 - **Second session's untracked scratch (kept out of the commits):**
   `frontend/debug-*.mjs` (5 guest-form debugging scripts),
   `INITIALIZATION_REPORT.md`, root `.env.example`.
-- **Not touched:** `~/Desktop/KwizBoz Andriod` (frozen snapshot — contains
+- **Not touched:** the private working copy (frozen snapshot — contains
   PRE-PURGE history, keep private); live user data beyond the admin reset.
 
 ## Current implementation state
@@ -965,11 +902,7 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
    full e2e paused mid-suite at owner request.
 4. **Guest-form submit bug (UNRESOLVED, pre-dates BUG-009 finding)** —
    see BUG-009; likely the same root cause.
-5. **GitHub residue (BUG-007 follow-up):** `refs/pull/1/head` pins old
-   commits — DB backup + tarball still downloadable at old SHAs. Owner
-   action: send the support request (paste-ready draft below) or repo
-   delete + recreate. JWT is rotated and admin passwords reset, so the
-   residue is bcrypt hashes without contact PII.
+5. **Historical cleanup:** verify removal of retained objects privately with the provider.
 6. **Cleanup scope undefined:** the owner wants a repo cleanup, but the
    junk-vs-protected list was never written down. If the cleanup resumes,
    it must be a documented, owner-approved commit (CHANGELOG entry) —
@@ -985,35 +918,12 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
 10. `frontend/.env.production` still points at the now-dead Fly URL — update
     before any production build (M3/M4).
 
-## Draft: GitHub Support request (owner to send — residue cleanup)
-
-> **Paste-ready version with submission instructions:**
-> `/media/stephen/FILES/GitHub-support-request-20261110.md`
-> (submit at https://support.github.com/request). Short form below.
-
-> Subject: Remove cached commits after sensitive-data history rewrite
->
-> Hi — I rewrote the history of my public repo `AmoakoBarnie/KwizBox` on
-> 2026-11-10 with git-filter-repo to remove accidentally committed
-> sensitive files (SQLite DB backups containing bcrypt password hashes and
-> a deployment archive containing a JWT secret, which I have since
-> rotated). All branches were force-pushed to the rewritten history.
-> However, the old commits remain accessible, e.g. via the immutable pull
-> request ref `refs/pull/1/head` (commit `8ec1f3a090f47bdad88038e100c0b54476835f54`)
-> and by direct SHA (e.g. `8c0dd77`, which still serves the sensitive
-> files). Could you please garbage-collect / remove the unreachable old
-> commits and the `refs/pull/1/head` reference so the removed files are no
-> longer downloadable? The repo has 0 forks. Thank you!
-
-(Full list of old SHAs: `/media/stephen/FILES/KwizBox-prepurge-info-20261110.txt`.)
-
 ## Next exact actions (for the next session)
 
 1. **Standing gates:** no force-push, no deploy automation, no Postgres
    migration (M1 rejected), no hosting work (M2 rejected) — owner
    decisions are final until they say otherwise.
-2. Owner sends the GitHub Support request (paste-ready draft off-repo);
-   then verify residue is gone via the API checks in TEST_RESULTS.md.
+2. Confirm provider-side removal privately.
 3. **Reproduce and fix the guest-form submit bug** (debug scripts in
    `frontend/debug-*.mjs`; record the bug + fix in BUG_TRACKER; run
    `e2e-guest.mjs` green).
@@ -1033,7 +943,7 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
   (purge scope, steps, residue, follow-ups).
 - `docs/05-testing/TEST_RESULTS.md` — evidence log (merge, import, CI,
   purge, admin reset, teardown).
-- `docs/06-deployment/BACKUP_AND_RECOVERY.md` — pre-purge bundle location.
+- `docs/06-deployment/BACKUP_AND_RECOVERY.md` — private recovery procedures.
 - `docs/06-deployment/DEPLOYMENT_GUIDE.md` — host-removal record + M3 notes.
 - `docs/01-project-planning/ROADMAP.md` — milestone plan (M1/M2 now
   rejected; M3–M5 active).
@@ -1044,4 +954,4 @@ Owner instructions: "1 yes 2 unchanged 3 delete the host platforms not working".
 Base includes the duel leaderboard from #77. Keep duel data and the detailed manifest unchanged. Confirm status of the #75 language items and both 12-item additions before any installation. Verify the date gate and existing inventory. See docs/05-testing/PRACTICE_TOPICS_20261224.md for scope and release checks.
 
 ## 24 December 2026 · Independent correction
-Stephen selected fix and vet first. See docs/05-testing/PRACTICE_TOPICS_20261224.md. All 37 keys and exact official indicators rechecked, one PE replaced, one math mapping corrected, two English wordings edited. Do not deploy stale date gate, verify absent rows, exact CI artifact and rollback. Existing old 2,777 payloads are unchanged.
+The maintainer selected fix and vet first. See docs/05-testing/PRACTICE_TOPICS_20261224.md. All 37 keys and exact official indicators rechecked, one PE replaced, one math mapping corrected, two English wordings edited. Do not deploy stale date gate, verify absent rows, exact CI artifact and rollback. Existing old 2,777 payloads are unchanged.

@@ -5,12 +5,15 @@ The frontend (Play.jsx line 43) builds topics as:
   `${strand.name} › ${ss.name}`
 So all topics in the DB should follow "Strand › Sub-strand" format.
 """
+from pathlib import Path
 import sqlite3, json, re, os
 
-DB_PATH = "/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/trivia.db"
+DB_PATH = Path(os.environ.get("KWIZBOX_TOOL_DB", "")).expanduser()
+if not DB_PATH.is_file():
+    raise SystemExit("Set KWIZBOX_TOOL_DB to an existing private SQLite working copy.")
 
 # Load manifest
-with open("/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/curriculum/output/nacca_manifest.json") as f:
+with (Path(__file__).resolve().parent / "output" / "nacca_manifest.json").open() as f:
     manifest = json.load(f)
 
 # Build: subject_code -> {class -> {strand_name: {sub_strand_name: True}}}

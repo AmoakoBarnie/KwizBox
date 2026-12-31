@@ -22,7 +22,7 @@ try:
 except ImportError:
     pdfplumber = None
 
-OUTPUT_DIR = Path('/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/curriculum/output')
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 
 SUBJECT_CODE_MAP = {
     'Mathematics': 'mathematics',

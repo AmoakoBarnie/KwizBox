@@ -17,9 +17,9 @@ The packager checked the precache hashes and all nine image layers.
 ## Deployment
 
 Fly confirmed a snapshot of the data volume created at `2026-12-17T06:41:16Z`.
-No restore was attempted. Machine `867653ce026d28` in Johannesburg
+No restore was attempted. Machine `<machine-id>` in Johannesburg
 reported the new image at `2026-12-17T06:45:04Z` and passed its HTTP check.
-Only the image field changed. The existing volume `vol_vp20l98md2w9mqw4`
+Only the image field changed. The existing volume `<volume-id>`
 remains mounted at `/data`. The Machines API kept label 23. Identify the
 release by digest. Both images passed remote registry validation.
 

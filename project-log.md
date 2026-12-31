@@ -5,13 +5,11 @@
 
 ## 2026-11-14 — Fly.io production launch
 
-- Owner request: “Set me up on Fly.io and launch this project as an app in the
-  stephen-amoako organization: https://fly.io/agent-ready.md”.
+- The owner requested deployment on Fly.io.
 - Decision: use **Fly Machines** (not Sprites), a single Machine with a 1 GB
   persistent volume, SQLite (no Postgres migration), and a sanitized
   questions-only seed. All secrets via `fly secrets`; none in `fly.toml`/Git.
-- Created app `kwizbox-gh` in the owner's Fly personal org (display name
-  “Stephen Amoako”), region `jnb`, volume `kwizbox_data`.
+- Created app `kwizbox-gh` in the project account, region `jnb`, volume `kwizbox_data`.
 - Added Dockerfile, fly.toml, .dockerignore, deploy/entrypoint.sh and
   scripts/build_production_seed.py; fixed BUG-024 (Fly client IP), BUG-025
   (manifest path) and BUG-026 (cache-busting + CSP hash).
@@ -255,14 +253,14 @@ were verified. See the release record for the snapshot and rollback limits.
 
 ## 2026-12-14 — Review of all four walking meshes
 
-Stephen requested a closer look at the legs. Compared front and side
+The maintainer requested a closer look at the legs. Compared front and side
 renders, calibrated both legs on each model and added geometric checks
 for joint direction, floor contact, shoe overlap and short fabric edges.
 The GLBs, reactions, scoring and backend are unchanged.
 
 ## 2026-12-14 — Second leg refinement
 
-Stephen asked for more realistic leg movement. Reviewed fixed-camera
+The maintainer asked for more realistic leg movement. Reviewed fixed-camera
 renders, fitted rolling contact to the texture-mapped 3D meshes and
 adjusted weight transfer. Scoring, server and exported assets are unchanged.
 
@@ -303,7 +301,7 @@ Physical iPhone 11 review is still open.
 
 ## 2026-12-16 — Open-palm wave
 
-Stephen requested a correction to the greeting. PR #13 replaced the
+The maintainer requested a correction to the greeting. PR #13 replaced the
 curled hand on the walking copy and added a wrist joint. The release
 retained the prior backend and all four original model files. See
 [release checks](docs/06-deployment/RELEASE_2026-12-16_WAVE.md).
@@ -320,7 +318,7 @@ packs through it. Verified the SQL on the full practice sample.
 
 ## 2026-12-16 — Sculpted 3D hand
 
-Stephen asked for a more realistic hand and confirmation that the work
+The maintainer asked for a more realistic hand and confirmation that the work
 is on GitHub. PR #17 joins the palm and fingers on the walking copy,
 uses individual resting bends and covers the former hand seam. Confirmed
 the same four files in the PR and the production source. See the
@@ -406,7 +404,7 @@ Reviewed the Basic 5 language branch and a separate set of 12 questions for five
 
 ## 2026-12-24 — all available subjects in Live Duel
 
-Stephen asked to add all subjects. Implemented a class-aware read-only menu of available named subjects, keeping the existing exact-subject minimum and grading. Added isolated UI and backend acceptance tests. CI and live verification pending.
+The maintainer asked to add all subjects. Implemented a class-aware read-only menu of available named subjects, keeping the existing exact-subject minimum and grading. Added isolated UI and backend acceptance tests. CI and live verification pending.
 
 ## 24 December 2026 · Duel chat
 
@@ -436,7 +434,7 @@ Prepared 12 independently reviewed questions to fill the empty B6 English practi
 
 ## 2026-12-25 | Learning through questions
 
-Stephen requested questions that help learners learn as they play. Added immediate explanations, spaced unscored recall and Free Play question selection using existing completed attempts. Kept the signed attempt, scoring and competitive flows intact. The earlier four-mode web menu was checked on Fly and both assets for the Android version 3 test release were verified by public download.
+The maintainer requested questions that help learners learn as they play. Added immediate explanations, spaced unscored recall and Free Play question selection using existing completed attempts. Kept the signed attempt, scoring and competitive flows intact. The earlier four-mode web menu was checked on Fly and both assets for the Android version 3 test release were verified by public download.
 
 ## 2026-12-26 | Documentation refresh
 
@@ -444,7 +442,7 @@ Updated onboarding, player instructions, architecture and release guidance again
 
 ## 2026-12-26 | Results and Perfect Run
 
-Stephen requested both review fixes and four follow-ups. Repaired summary rendering and removed revision on reload. Added retries with the same filters, independent revision accuracy, a 12/12 celebration and separate short-round feedback. Added browser and unit coverage on `arena/f283ad79-kwizbox`.
+The maintainer requested both review fixes and four follow-ups. Repaired summary rendering and removed revision on reload. Added retries with the same filters, independent revision accuracy, a 12/12 celebration and separate short-round feedback. Added browser and unit coverage on `arena/f283ad79-kwizbox`.
 
 ## 2026-12-26 | My Learning
 
@@ -452,7 +450,7 @@ Added personalised learning to the Rust and React clients on a feature branch ba
 
 ## 2026-12-26 | Upgrade 1
 
-Stephen requested a Free Play question engine and 60 new reviewed items. Added typed blanks, choice completions and picture identification with ten original diagrams. Two blind AI reviews checked the keys and curriculum pages. A mixed-fraction problem, two grammar prompts and two diagrams were revised and rechecked. Tested with disposable databases. Publishing the branch leaves production unchanged.
+The maintainer requested a Free Play question engine and 60 new reviewed items. Added typed blanks, choice completions and picture identification with ten original diagrams. Two blind AI reviews checked the keys and curriculum pages. A mixed-fraction problem, two grammar prompts and two diagrams were revised and rechecked. Tested with disposable databases. Publishing the branch leaves production unchanged.
 
 ## 2026-12-27 | Interactive Free Play
 
@@ -540,7 +538,7 @@ Reviewed the already merged #110 against the current curriculum. Added an API re
 
 ## 2026-12-29 | KwizBox game audio
 
-Stephen requested sound throughout the game. Added a local title theme, adaptive mode mixes, event cues, accessible controls and regression tests on a feature branch. The shared engine preserves earlier mute preferences and gives listening lessons priority. The only Rust change outside tests is an MP3 media type. See ADR 022 and TEST_RESULTS.md for checks and release limits.
+The maintainer requested sound throughout the game. Added a local title theme, adaptive mode mixes, event cues, accessible controls and regression tests on a feature branch. The shared engine preserves earlier mute preferences and gives listening lessons priority. The only Rust change outside tests is an MP3 media type. See ADR 022 and TEST_RESULTS.md for checks and release limits.
 
 Integrated upstream work through `d4e4e9e`, including the learner Settings redesign and K cube. The header, device preferences and Audio panel subscribe to the same mute choice. The account switch now reads Game audio because it controls both music and effects. Clear local data resets these preferences without touching family restrictions.
 
@@ -577,3 +575,7 @@ Improved on-device help for reviewed study. Independent review identified a shor
 ## 2026-12-31 | Guided tutor practice
 
 Added optional step checks and feedback for reviewed maths lessons, extended equation review and added more specific subject methods. Practice stays local and unscored. See the tutor test notes for verification and limits.
+
+## 2026-12-31 | Public project overview and repository hygiene
+
+Reviewed the public page against the catalogue, current teaching paths and a live guest round. Replaced outdated totals in the project brief. Generalised private installation details in historical entries, including this log, and added publication checks. Historical incident summaries remain available without sensitive identifiers. No production deployment or database changes.

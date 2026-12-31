@@ -21,7 +21,7 @@ Production moved to a Rust backend on 2026-12-11 (release v9). FastAPI stays in 
 
 ## M0: Initialization and governance (2026-11-10)
 
-Delivered: the authoritative repo at `/media/stephen/FILES/My Projects/KwizBox`; full history and branches; gitignored data copied and checksum-verified; governance docs (AGENTS, STATUS, HANDOFF, CHANGELOG, CONTRIBUTING, the docs tree, ADRs, and traceability). **Acceptance:** the owner approved the initialization report on 2026-11-10.
+Delivered: the authoritative repo at `<repository-root>`; full history and branches; gitignored data copied and checksum-verified; governance docs (AGENTS, STATUS, HANDOFF, CHANGELOG, CONTRIBUTING, the docs tree, ADRs, and traceability). **Acceptance:** the owner approved the initialization report on 2026-11-10.
 
 ## M1: Database migration to Postgres (Supabase)
 
@@ -63,7 +63,7 @@ Acceptance criteria:
 
 ## M4: Play Store submission
 
-Tasks: developer account ($25, identity verification); listing assets (screenshots exist as `~/Desktop/KwizBox` slide PNGs); privacy policy linked; upload signed AAB/APK.
+Tasks: developer account ($25, identity verification); listing assets (screenshots are stored privately); privacy policy linked; upload signed AAB/APK.
 
 Acceptance criteria:
 

@@ -53,8 +53,6 @@ def create_question(token: str, q: dict) -> int | None:
 def main():
     # Read bank
     bank_path = os.path.join(os.path.dirname(__file__), "output", "quiz_bank_vetted.json")
-    if not os.path.exists(bank_path):
-        bank_path = "/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/curriculum/output/quiz_bank_vetted.json"
     with open(bank_path) as f:
         bank = json.load(f)
 

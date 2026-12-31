@@ -187,3 +187,15 @@ Keep auth smoke tests on disposable loopback services. They create accounts and 
 - Emulator: Android 11 AVD `kwizbox_a11` (TCG software mode — this host has
   no KVM; Android 14 WebView crashes under TCG).
 - Builds via Gradle from `frontend/android/`.
+
+## Private data for legacy tools
+
+Use disposable copies outside the working tree. Legacy authoring and repair scripts that need SQLite expect `KWIZBOX_TOOL_DB` to point to an existing working copy. Some change it immediately. Review a script before invoking it.
+
+The optional legacy PostgreSQL utility takes `KWIZBOX_MIGRATION_SOURCE` (an existing SQLite snapshot) and `KWIZBOX_MIGRATION_DSN` (a private destination connection string) from the process environment. It writes to the destination. Keep values in a private secret store and out of shell history, Git and logs. Running it is unnecessary for local setup or the current SQLite service.
+
+## Public support contact
+
+The About and policy pages default to the published KwizBox address. To change it for a build, set `VITE_SUPPORT_EMAIL` to a monitored public inbox. The Rust Dockerfile accepts the same build argument. Blank or invalid overrides retain the default. Vite exposes this value to visitors, so keep credentials and private addresses out of it.
+
+Open About and the privacy, cookie and terms pages on the candidate build. Verify that each email link opens the intended address. Public release requires a working contact for privacy requests.

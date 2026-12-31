@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Final fill pass to get all sub-topics to at least 15 questions."""
+import os
+from pathlib import Path
 import sqlite3, random
 
-db = sqlite3.connect('/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/trivia.db')
+DB_PATH = Path(os.environ.get("KWIZBOX_TOOL_DB", "")).expanduser()
+if not DB_PATH.is_file():
+    raise SystemExit("Set KWIZBOX_TOOL_DB to an existing private SQLite working copy.")
+db = sqlite3.connect(DB_PATH)
 conn = db
 classes = ['B4', 'B5', 'B6', 'B7', 'B8', 'B9']
 generated = 0

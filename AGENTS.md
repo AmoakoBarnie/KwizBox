@@ -22,10 +22,9 @@ B4–B9 and S1–S3. React and Vite power the web client, with Capacitor for
 Android. The production configuration pairs Rust, Axum and SQLx with SQLite.
 FastAPI remains a reference for parity checks. See [reviewed content](docs/02-architecture/DATABASE_SCHEMA.md#reviewed-content) for reproducible counts.
 
-- **Working repository (authoritative):** `/media/stephen/FILES/My Projects/KwizBox`
+- **Working repository:** the current KwizBox checkout
 - **Remote:** `git@github.com:AmoakoBarnie/KwizBox.git` (branch `main`)
-- **Project owner:** Stephen (learning professional software development — explain
-  decisions, not just make them)
+- **Project owner:** the repository maintainer. Explain the reasoning behind decisions.
 
 ## 2. Entry protocol — BEFORE any work
 
@@ -138,13 +137,11 @@ orchestrator before merge.
 - Feature branches for significant work; `main` stays deployable.
 - **No destructive operations** (force-push to shared branches, history rewrites,
   deletions of shared branches) without the owner's explicit approval.
-- Do not delete or modify the historical project copies outside this repo
-  (`~/Desktop/KwizBoz Andriod` and relatives) without explicit owner approval —
-  they are frozen snapshots.
+- Do not delete or modify frozen historical project copies outside the repository.
 
 ## 10. Environment notes (verified 2026-11-10)
 
-- This repository lives on an **NTFS drive** (`/media/stephen/FILES`). Git is
+- This repository lives on an **NTFS drive** (`<local-volume>`). Git is
   configured with `core.fileMode=false` and `core.untrackedCache=true` to
   compensate. Expect slower npm/venv operations than on the NVMe home disk.
 - `backend/venv` and `frontend/node_modules` are **not** copied across relocations

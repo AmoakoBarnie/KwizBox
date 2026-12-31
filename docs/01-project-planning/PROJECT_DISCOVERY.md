@@ -19,13 +19,8 @@
 
 | Location | Nature | Status |
 |---|---|---|
-| `/media/stephen/FILES/My Projects/KwizBox` | New authoritative home (this repo) | Live |
-| `~/Desktop/KwizBoz Andriod` | Previous authoritative copy; Git repo; local main was 4 commits ahead of GitHub plus 5 uncommitted changes | Frozen snapshot, untouched |
-| `~/kwizbox_clone` | Nov 3 clone | Stale |
-| `~/Desktop/MY APP 2` | SHS curriculum docs only | Stale |
-| `~/Desktop/trivia`, `~/ghana-stem-trivia-backup` | Early copies (Sep) | Stale |
-| `~/Desktop/KwizBox` | Presentation slides and screenshots | Assets |
-| `~/kwizbox-deploy` | Broken symlink (target deleted) | Broken |
+| Current checkout | Canonical repository | Active |
+| Earlier local project copies | Historical work and private data | Keep offline |
 | `~/kwizbox_*`, `~/trivia.db`, loose files in `~` | Fragments (data, drafts, scripts, README) | Fragments |
 
 ### GitHub
@@ -39,7 +34,7 @@
 ### Environment
 
 - Dev host: Linux Mint, with no KVM. The Android emulator runs in TCG software mode only. The Android 11 AVD `kwizbox_a11` works; the Android 14 WebView crashes.
-- The new repo home is on an NTFS drive (`/media/stephen/FILES`, 432 GB, 173 GB free), mounted through FUSE. That is slower for many-small-file operations. Git mitigations were applied (`core.fileMode=false`, `core.untrackedCache=true`). The tree has no symlinks.
+- The new repo home is on an NTFS drive (`<local-volume>`, 432 GB, 173 GB free), mounted through FUSE. That is slower for many-small-file operations. Git mitigations were applied (`core.fileMode=false`, `core.untrackedCache=true`). The tree has no symlinks.
 - The NVMe home disk has 37 GB free. It was the recommended alternative; the owner chose the FILES drive.
 - Ports: backend 8001 (8000 is MusicApp), frontend 5173 and 5174 (Vite auto-increment).
 - The `sqlite3` CLI is not installed. `bcrypt` is pinned to 4.0.1 for passlib compatibility.
@@ -49,7 +44,7 @@
 
 - A1: The GitHub repo `AmoakoBarnie/KwizBox` is the intended canonical remote. The owner confirmed this ("the same thing").
 - A2: "Option 2" (everything on the FILES drive) was a deliberate owner choice accepting the NTFS trade-offs.
-- A3: The old `~/Desktop/KwizBoz Andriod` copy should stay untouched for now. The owner did not approve committing to it, and nothing was modified.
+- A3: The old working copy should stay untouched for now. The owner did not approve committing to it, and nothing was modified.
 - A4: Continuing the roadmap (Supabase, then deploy, then APK, then Play Store) remained the priority order per the then-current roadmap. It needed re-confirmation at the approval gate.
 
 ## 3. Open questions

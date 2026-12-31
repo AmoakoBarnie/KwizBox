@@ -185,7 +185,7 @@ distance derived from `(height/2) / tan(fov/2) * 1.18`. Camera closer than
 ## Regenerating
 
 Authoring is a Blender headless job. The original pipeline script is
-`animate_mascots.py` in the working folder (`~/Desktop/3d models/`):
+`animate_mascots.py` in the working folder (the private working copy):
 
 ```bash
 blender --background --python animate_mascots.py -- <input_dir> <output_dir>
@@ -262,7 +262,7 @@ Deliberately **not** committed, to keep the repo small:
 | `<kind>_mascot.glb` (raw re-export) | 1.9–13.9 MB | superseded by compressed export |
 | uncompressed `clips/<clip>.glb` | 13 MB each | `_compressed.glb` twin is 1.3 MB |
 
-The full working set stays in `~/Desktop/3d models/` (602 MB) outside the repo.
+The full working set stays in the private working copy (602 MB) outside the repo.
 
 ## Verifying
 

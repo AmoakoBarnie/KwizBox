@@ -8,9 +8,9 @@ unchanged. All nine layers and 32 frontend files were verified. Only
 index.html and three JavaScript bundles changed.
 
 Fly confirmed a snapshot at 15:51:46 UTC. No restore was attempted.
-The Johannesburg Machine `867653ce026d28` started with the new image at
+The Johannesburg Machine `<machine-id>` started with the new image at
 15:56:18 UTC. The HTTP check passed and only the image field changed.
-Volume `vol_vp20l98md2w9mqw4` remains mounted at `/data`. The Machines API
+Volume `<volume-id>` remains mounted at `/data`. The Machines API
 retained label 14. Identify the build by its digest.
 
 Both images passed remote registry validation.

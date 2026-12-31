@@ -1,7 +1,7 @@
 # KwizBox: Rust Backend Migration Tracker
 
 Branch: `feat/rust-backend-migration`
-Base: `95d1c32` (`main`, authoritative repo `/media/stephen/FILES/My Projects/KwizBox`)
+Base: `95d1c32` (`main`, authoritative repo `<repository-root>`)
 Last updated: 2026-12-10
 
 Statuses: Not started · Investigating · In progress · Implemented · Tested · Reviewed · Accepted · Blocked

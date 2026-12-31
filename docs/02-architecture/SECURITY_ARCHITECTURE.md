@@ -157,140 +157,23 @@ submission (integrity of competition).
 
 ---
 
-## Remediation: tracked DB backups + leaked JWT secret (BUG-007) — EXECUTED 2026-11-10
+## Historical incident and follow-up
 
-> **Status: EXECUTED** (owner-approved 2026-11-10, "remove password from
-> public"). Full history purge via `git-filter-repo`, force-push of all
-> branches, live `JWT_SECRET` rotated. The scope grew beyond the original
-> finding during pre-flight verification — see the execution record at the
-> end of this section.
+In November 2026 the project removed database backups and a deployment
+archive from branch history. The incident record documents rotation of the
+signing secret and reset of administrator passwords. GitHub may retain
+copies outside the current branches. Provider confirmation is still pending.
+Keep paths, affected references, credentials and correspondence private.
 
-### Finding
+If you find sensitive data, stop sharing the affected material. Notify the
+maintainer privately, rotate or revoke any affected credentials, and check
+which accounts and records need protection. Coordinate a history cleanup
+with collaborators and [GitHub Support](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+Never attach a database, token, password, hash or personal details to a public issue.
 
-`backend/trivia.db.bak_20260819_081244` is **tracked in Git and public on
-GitHub** (in pushed history). Contents verified 2026-11-10 by direct query:
-
-- 669 questions; 64 quiz sessions
-- 22 users: 19 registered (nicknames, **bcrypt password hashes**, class
-  levels, school codes, play stats, 1 security-answer hash) + 3 guests
-- **No emails, no phone numbers, no full names** (columns exist but empty);
-  the file predates the `age`/`gender` columns
-
-### Risk assessment
-
-**Low-to-medium.** Bcrypt hashes are computationally expensive to crack;
-identifiers are pseudonymous nicknames; no contact PII; snapshot ~3 months
-stale. Not an emergency — but this app serves children, and password hashes
-plus school codes should not be publicly downloadable.
-
-### Options considered
-
-| Option | Description | Assessment |
-|---|---|---|
-| A | Accept and monitor | Zero cost, permanent exposure — not recommended |
-| B | Forward removal only (`git rm`) | File leaves HEAD, remains in history — cosmetic |
-| C | **Full history purge + credential rotation** | **Recommended** — steps below |
-| D | C + notify affected users | Not feasible directly (no contact data exists); an in-app notice is possible later if judged necessary |
-
-### Option C — execution steps (on approval)
-
-1. **Safety first:** `git bundle create <external-path>/kwizbox-pre-purge.bundle --all`
-   (full backup of all refs outside the repo — see BACKUP_AND_RECOVERY.md).
-2. `git rm backend/trivia.db.bak_20260819_081244` (remove from tracking; the
-   working-tree file can stay).
-3. Install `git-filter-repo`, then:
-   `git filter-repo --path backend/trivia.db.bak_20260819_081244 --invert-paths`
-   (rewrites every branch/tag to drop the file from all history).
-4. Re-add the remote, then force-push all branches + tags in one coordinated
-   window: `git push --force --all && git push --force --tags`.
-   ⚠️ Destructive operation — explicit owner approval required (AGENTS.md §9).
-   No one clones during the window.
-5. Verify on GitHub: `git log --all -- backend/trivia.db.bak_20260819_081244`
-   is empty; repo has **0 forks** (verified 2026-11-10), so exposure is
-   limited to public clones/caches — contact GitHub Support to clear cached
-   views if desired.
-6. **Defense-in-depth rotations:** `JWT_SECRET` (all tokens invalidate; users
-   simply log in again), admin password, and DB credentials once created (M1).
-   The 19 user password hashes stay bcrypt-protected; a forced password reset
-   would need app work — defer and revisit during M5 hardening.
-
-### Prevention (already done, 2026-11-10)
-
-- `.gitignore` now excludes `backend/trivia.db.bak_*` (future snapshots can't
-  be committed accidentally).
-- Backup procedure requires checksum recording (BACKUP_AND_RECOVERY.md).
-
-### Sequencing note
-
-PR #2 was merged locally **before** any purge, so its commit (`3cc3ba7`) is
-safely inside `main`'s history; the feature branch itself becomes disposable
-after the purge + push. Executing the purge during the first authorized push
-window avoids a second force-push later.
-
-### Execution record — 2026-11-10
-
-**Scope expansion found at pre-flight:** a full-history scan (paths matching
-db/bak/env patterns + all large blobs) revealed more than the one documented
-file. Final purge list — all in *pushed* (public) history:
-
-| Path | What was exposed |
-|---|---|
-| `backend/trivia.db.bak_20260819_081244` | 22 users (19 bcrypt hashes) + **4 admin password hashes**, school codes |
-| `_backup/backend/trivia.db` | 1 user hash + **4 admin hashes**, 1,701 audit rows, 7 school codes |
-| `_backup/backend/trivia.db.bak_20260819_081244` | duplicate of the first file |
-| `backend_deploy.tar.gz` (50 MB) | **contained the live `backend/.env` with the `JWT_SECRET`** — byte-identical to the live secret; committed 2026-10-08. Invisible to gitleaks (compressed binary) — the scan had passed clean |
-| `trivia.db` (repo root) | empty file (hygiene) |
-
-Env-file audit: every other `.env*` in history is a template or contains only
-`VITE_API_URL` values (public URLs). No text blob in history contains the
-JWT secret — only the tarball did.
-
-**Steps executed** (per the Option C plan above, owner-approved):
-
-1. Safety bundle first: `KwizBox-pre-purge-20261110.bundle` (85 MB, md5
-   `7f9f31d5e242430fe10f0f6479f553cd`, complete history; kept OFF-repo at
-   `/media/stephen/FILES/`). Pre-purge SHAs + exposed-secret record saved to
-   `KwizBox-prepurge-info-20261110.txt` (same location, off-repo).
-2. Local branches created for all 6 remote branches so the rewrite covered
-   every public branch.
-3. `git filter-repo --force --sensitive-data-removal --replace-refs
-   delete-no-add --invert-paths --path <each of the 5 paths>` (v2.47.0).
-4. Force-pushed all branches in one window. New heads: `main` `5d906a1`,
-   `feature/question-types-tf-image` `2d7fd7b`, `flyio-new-files` `d29729a`,
-   `gh-pages` `4ee8059` (unchanged — its lineage never contained the purged
-   paths), `manus/add-180-questions-546-725` `d23a339`,
-   `mascot-3d-and-models` `1d61b55`.
-5. Verified: 0 commits on any branch touch any purged path (local `git log
-   --all` and GitHub API both); the three sensitive blobs are unreachable;
-   63 commits preserved (62 + the Fly-Deploy deletion commit).
-6. **`JWT_SECRET` rotated** in the live, gitignored `backend/.env`. The old
-   value had been public since ~2026-10-08; rotation invalidates anything an
-   attacker could have forged with it. No user impact (backend not deployed).
-
-**Known residue (GitHub-side — owner action required):**
-
-- `refs/pull/1/head` (`8ec1f3a`) is an immutable PR ref that still pins the
-  OLD lineage: both the DB backup and the tarball remain downloadable at old
-  SHAs (verified post-purge: raw HTTP 200 at `8c0dd77` for both files).
-  `refs/pull/2/head` is clean — 404 on the purged paths.
-- Remediation options: (a) contact GitHub Support to remove the PR ref /
-  run GC (draft message in SESSION_HANDOFF.md; old SHAs in the off-repo info
-  file), or (b) delete + recreate the repository (nuclear; loses PR records
-  and Actions history).
-- **JWT residue is defanged** by the rotation; remaining residue risk is the
-  bcrypt hashes (crack-resistant, no contact PII attached).
-
-**Owner follow-ups:** reset the 4 admin-account passwords in the live DB
-(hashes were public; the live DB may still use the same passwords) — needs
-the M1 runtime or a direct DB edit; decide on the support ticket vs repo
-recreation; optionally delete the failed Fly Deploy run from the Actions UI.
-
-**Note on commit SHAs in other documents:** the rewrite changed every SHA
-from the first purged commit onward. Pre-purge SHAs quoted in older docs
-refer to the pre-rewrite history; the full old→new map is in
-`.git/filter-repo/commit-map` (local only, deliberately not published) and in
-the safety bundle.
-
+A clean CI scan covers the patterns and revisions checked. It cannot rule
+out sensitive data in archives, older references, external clones or logs.
+Use synthetic data in tests and keep backups outside the checkout.
 ## 2026-12-24 | Chat access
 
 [ADR 012](../07-project-history/decisions/ADR-012-duel-chat.md) specifies

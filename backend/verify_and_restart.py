@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Full verification + restart"""
-import sqlite3, subprocess, time, os
+from pathlib import Path
+import sqlite3, subprocess, sys, time, os
 
-db = sqlite3.connect('/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/trivia.db')
+DB_PATH = Path(os.environ.get("KWIZBOX_TOOL_DB", "")).expanduser()
+if not DB_PATH.is_file():
+    raise SystemExit("Set KWIZBOX_TOOL_DB to an existing private SQLite working copy.")
+db = sqlite3.connect(DB_PATH)
 conn = db
 
 print("=" * 70)
@@ -69,9 +73,9 @@ time.sleep(1)
 
 # Start backend
 be = subprocess.Popen(
-    ["/home/stephen/.hermes/hermes-agent/venv/bin/python3", "-m", "uvicorn", "src.main:app",
+    [sys.executable, "-m", "uvicorn", "src.main:app",
      "--host", "0.0.0.0", "--port", "8001"],
-    cwd="/media/stephen/FILES/MyShit/ghana-stem-trivia/backend",
+    cwd=Path(__file__).resolve().parent,
     stdout=open("/tmp/be8.log", "w"),
     stderr=subprocess.STDOUT
 )
@@ -90,7 +94,7 @@ except Exception as e:
 
 # Start tunnel
 cf = subprocess.Popen(
-    ["/home/stephen/.local/bin/cloudflared", "tunnel", "--url", "http://localhost:8001"],
+    ["cloudflared", "tunnel", "--url", "http://localhost:8001"],
     stdout=open("/tmp/cf8.log", "w"),
     stderr=subprocess.STDOUT
 )

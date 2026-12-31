@@ -14,7 +14,7 @@ One authoritative home. No data loss. Preserve Git history and the GitHub link. 
 ## 3. Options considered
 
 1. Greenfield rebuild in the new directory under the new governance system, porting features over time.
-2. Professionalize the existing repo in place (`~/Desktop/KwizBoz Andriod`).
+2. Professionalize the existing repo in place (the private working copy).
 3. Relocate the existing repo to the new home, then layer governance on top (chosen).
 
 ## 4. Advantages (per option)
@@ -26,7 +26,7 @@ One authoritative home. No data loss. Preserve Git history and the GitHub link. 
 ## 5. Disadvantages
 
 1. It throws away months of working code. The reimplementation cost is enormous, and the risk of never catching up is high.
-2. It keeps the confusing "KwizBoz Andriod" location and its mixed contents. Nothing separates it from the stale siblings.
+2. It keeps the confusing "old project" location and its mixed contents. Nothing separates it from the stale siblings.
 3. It needs careful handling of gitignored data (trivia.db and .env) and the loose uncommitted changes.
 
 ## 6. Security implications
@@ -43,7 +43,7 @@ Option 3 cost about an hour of careful migration. Options 1 and 2 would take day
 
 ## 9. Decision
 
-Move the whole existing repository to `/media/stephen/FILES/My Projects/KwizBox`, preserving history, branches and the GitHub remote. Capture the loose changes as a dedicated commit. Copy the gitignored essentials with checksum verification. Leave the old directory untouched as a frozen snapshot.
+Move the whole existing repository to `<repository-root>`, preserving history, branches and the GitHub remote. Capture the loose changes as a dedicated commit. Copy the gitignored essentials with checksum verification. Leave the old directory untouched as a frozen snapshot.
 
 ## 10. Justification
 

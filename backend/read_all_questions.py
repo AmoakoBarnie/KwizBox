@@ -4,9 +4,14 @@ Ghana STEM Trivia — Phase 3 v2:
 Read through questions by topic, vet correctness + topic alignment.
 Uses real schema: option_a, option_b, option_c, option_d, answer_index (0-3).
 """
+import os
+from pathlib import Path
 import sqlite3
 
-db = sqlite3.connect('/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/trivia.db')
+DB_PATH = Path(os.environ.get("KWIZBOX_TOOL_DB", "")).expanduser()
+if not DB_PATH.is_file():
+    raise SystemExit("Set KWIZBOX_TOOL_DB to an existing private SQLite working copy.")
+db = sqlite3.connect(DB_PATH)
 db.row_factory = sqlite3.Row
 conn = db
 
