@@ -561,3 +561,7 @@ Reconciled #66 against #67 by source ordinal, reviewed differing answers and kep
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 Changed broad SHS 1 practice and checked feedback. Preserved the focused drill pool, slot count, grading and Daily rules. Two independent reviews informed the final rule. Added handler, selector and browser tests.
+
+## 2026-12-31 | SHS diagram practice
+
+Created 24 diagrams across eight subjects, then 24 more across four focus subjects. The same independent reviewer checked all 192 final matches and the curriculum pages without the keys. Replaced an overlapping indicator-selection task with an endpoint error graph and clarified how to solve a capacitor circuit from its text alternative. Preserved the #140 Chemistry additions and Daily gates, #134 review checks and #143 practice fixes. See the [teaching map](docs/05-testing/SHS_SCIENCE_24.md). No production writes.

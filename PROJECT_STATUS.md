@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-31 | SHS diagram practice
+
+The [two SHS sets](docs/05-testing/SHS_SCIENCE_24.md) add 16 diagrams per year and 192 matches overall. The reviewed fixture has 5,609 source rows, 5,602 mapped records and 4,744 mapped classic questions. One independent AI reviewer solved both sets. Teacher review, production duplicate checking and installation remain open.
+
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 SHS 1 Mathematics practice uses the [variety rule](docs/04-development/ADAPTIVE_PRACTICE.md#variety-in-shs-1-mathematics). The [audit](docs/05-testing/PHASE_2_AUDIT.md) records the independent review and known exceptions. Catalogue expansion and question reporting remain open.

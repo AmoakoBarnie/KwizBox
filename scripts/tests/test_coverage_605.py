@@ -21,7 +21,16 @@ class Coverage(unittest.TestCase):
         cls.new = cls.rows[4176:4781]
         cls.paths = load(MAP)
         cls.dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
-        cls.before_chemistry = cls.without_batch(cls.paths, 'Chemistry', 'SHS_CHEMISTRY_128.json')
+        # Undo both SHS batches in reverse order to recover each earlier map.
+        science = load(ROOT / 'docs/05-testing/SHS_SCIENCE_24.json')
+        science_ids = {item['id'] for item in science['items']}
+        cls.before_science = [dict(p, ids=[i for i in p['ids'] if i not in science_ids])
+                              for p in cls.paths]
+        diagrams = load(ROOT / 'docs/05-testing/SHS_DIAGRAMS_24.json')
+        picture_ids = {item['id'] for item in diagrams['items']}
+        cls.before_diagrams = [dict(p, ids=[i for i in p['ids'] if i not in picture_ids])
+                               for p in cls.before_science]
+        cls.before_chemistry = cls.without_batch(cls.before_diagrams, 'Chemistry', 'SHS_CHEMISTRY_128.json')
         # The JHS release only appends IDs to existing paths.
         jhs = {q['id'] for q in cls.rows if q.get('authored_batch') == '2026-12-30-jhs-432'}
         cls.before_jhs = [dict(p, ids=[n for n in p['ids'] if n not in jhs]) for p in cls.before_chemistry]
@@ -62,6 +71,8 @@ class Coverage(unittest.TestCase):
             ('before_second_rounds', 4917, self.before_second_rounds, 2698),
             ('before_jhs_432', 5001, self.before_jhs, 2782),
             ('before_shs_chemistry', 5433, self.before_chemistry, 3214),
+            ('before_shs_diagrams', 5561, self.before_diagrams, 3342),
+            ('before_shs_science', 5585, self.before_science, 3342),
         ):
             with self.subTest(revision=revision):
                 base = evidence[revision]

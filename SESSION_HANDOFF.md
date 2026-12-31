@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-31 | SHS diagram practice
+
+The [teaching map and release checks](docs/05-testing/SHS_SCIENCE_24.md) cover `2026-12-30-shs-diagrams-24` and `2026-12-30-shs-science-24`. Both were verified on the catalogue at `fea017d`, including the 128 Chemistry additions from #140, the nine-class checks and the SHS 1 Mathematics fix. The 3,342 Daily dates remain intact. Check the live inventory and backup before any release. The separate admin picker still lists the earlier diagrams.
+
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 Keep the 199 equation IDs for drills and existing attempts. The new preference applies to broad SHS 1 practice only. Recount the classic pools on main before adding new material and check Daily activation dates separately. Production installation and teacher review remain unverified.

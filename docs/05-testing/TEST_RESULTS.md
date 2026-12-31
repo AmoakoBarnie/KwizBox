@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | SHS diagram practice
+
+The [diagram checks and commands](SHS_SCIENCE_24.md) used `fea017d` as the base. The curriculum check and 5,609-row bank audit passed with zero flags. All 141 Python tests and 195 frontend tests passed. Rust formatting, the locked binary build and three interactive grading tests passed. For both sets, Chromium submitted the 24 questions by touch at 320 px and by keyboard at 390 px. The four runs checked all 192 markers at fit and zoom, equivalent descriptions, withheld answers and correct scores. These were emulated viewports with local data.
+
+A disposable SQLite exercise applied the two batches in both orders. It inserted 24 then 24 and zero on each retry. All 5,561 earlier question rows and counters, 4,744 mapped classic rows, test scores and leaderboard rows stayed identical. Withdrawing one item per batch reduced the mapped total from 5,602 to 5,600. Reinstalling preserved both withdrawals. Integrity and foreign key checks passed. No production data was used.
+
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 In backend-rust, cargo test --locked passed with --lib general_maths (1), --lib quiz::practice (6), and --test gameplay_integrity --test curriculum_parity_live (21). Clippy with --locked --all-targets -- -D warnings passed. In frontend, npm ci, npm run build, node --test tests/*.test.js (195) and node tests/run-gameplay-browser.mjs (all local suites, including 18 audit and 27 UI cases) passed. An [independent review](PHASE_2_AUDIT.md) checked 80,512 selector cases and 19,104 substitutions or suppressions.
