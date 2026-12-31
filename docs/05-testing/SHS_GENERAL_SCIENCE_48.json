@@ -1,0 +1,1885 @@
+{
+  "revision": "811074ec2f657df7a26e623b9c1493939d9e71d6",
+  "batches": [
+    "2026-12-31-shs-general-science-36",
+    "2026-12-31-shs-general-visual-12"
+  ],
+  "daily_start_utc": 20270103,
+  "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf",
+  "curriculum_sha256": "0cf66119eab18ff75641f8c5e8223df0465b7441cfe8e70fb24ebca40799445e",
+  "review_method": "Two independent AI reviewers solved separate shuffles of the prompts, options, rendered diagrams and text equivalents without the keys. A third reviewer checked the teaching pages. Human teacher review and production reconciliation remain separate.",
+  "items": [
+    {
+      "id": -1144001,
+      "skill": "Distinguish repeatability from accuracy.",
+      "standard": "1.1.1.CS.1",
+      "indicator": "1.1.1.LI.3",
+      "pdf_page": 29,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=29",
+      "answer": "The readings repeat, but are 3 g too high",
+      "question_sha256": "ef8373d061d2a2ce9dc474efbfa322364b20312912294543ff5e882d0fb9785c",
+      "class_level": "S1",
+      "topic": "Exploring Materials",
+      "sub_topic": "Science and Materials in Nature",
+      "difficulty": "Medium",
+      "heading_page": 26,
+      "alignment": "aligned",
+      "assessment": "Evaluating a claim against a known reference applies scientific evidence under LI.3. The observed bias and repeatability are both explicit.",
+      "blind": {
+        "A": {
+          "order": [
+            "The reference mass gains 3 g each time",
+            "The readings repeat, but are 3 g too high",
+            "The readings are accurate because they agree",
+            "The balance gives random errors of 3 g"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "The readings are accurate because they agree",
+            "The balance gives random errors of 3 g",
+            "The readings repeat, but are 3 g too high",
+            "The reference mass gains 3 g each time"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144002,
+      "skill": "Choose a solid for two functional requirements.",
+      "standard": "1.1.1.CS.2",
+      "indicator": "1.1.1.LI.2",
+      "pdf_page": 31,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=31",
+      "answer": "Low thermal conductivity and a high softening temperature",
+      "question_sha256": "193c444ceb5be4f044139013c2c41f1151a7534185fb24a6f4796091fb7a02e2",
+      "class_level": "S1",
+      "topic": "Exploring Materials",
+      "sub_topic": "Science and Materials in Nature",
+      "difficulty": "Easy",
+      "heading_page": 26,
+      "alignment": "direct",
+      "assessment": "Selecting low conductivity and a high softening temperature links two material properties to everyday use.",
+      "blind": {
+        "A": {
+          "order": [
+            "Low thermal conductivity and a high softening temperature",
+            "Low thermal conductivity and a low softening temperature",
+            "High thermal conductivity and a high softening temperature",
+            "High thermal conductivity and a low softening temperature"
+          ],
+          "selection": "A"
+        },
+        "B": {
+          "order": [
+            "Low thermal conductivity and a low softening temperature",
+            "High thermal conductivity and a low softening temperature",
+            "High thermal conductivity and a high softening temperature",
+            "Low thermal conductivity and a high softening temperature"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144003,
+      "skill": "Distinguish molecular composition from simplest ratio.",
+      "standard": "1.1.1.CS.2",
+      "indicator": "1.1.1.LI.3",
+      "pdf_page": 32,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=32",
+      "answer": "Dinitrogen tetroxide, N₂O₄",
+      "question_sha256": "af41b5fdca7f79c3ff165a1551c497ac16aeb0dc627363a007fd1b2465fabdf9",
+      "class_level": "S1",
+      "topic": "Exploring Materials",
+      "sub_topic": "Science and Materials in Nature",
+      "difficulty": "Medium",
+      "heading_page": 26,
+      "alignment": "direct",
+      "assessment": "The options test binary compound composition and naming together. Actual atom counts distinguish the molecular formula.",
+      "blind": {
+        "A": {
+          "order": [
+            "Nitrogen dioxide, NO₂",
+            "Dinitrogen dioxide, N₂O₂",
+            "Dinitrogen tetroxide, N₂O₄",
+            "Nitrogen tetroxide, NO₄"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "Dinitrogen dioxide, N₂O₂",
+            "Dinitrogen tetroxide, N₂O₄",
+            "Nitrogen dioxide, NO₂",
+            "Nitrogen tetroxide, NO₄"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144004,
+      "skill": "Distinguish dynamic equilibrium from a complete stop in water exchange.",
+      "standard": "1.2.1.CS.1",
+      "indicator": "1.2.1.LI.2",
+      "pdf_page": 37,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=37",
+      "answer": "Water crosses both ways at equal average rates",
+      "question_sha256": "61397e33c0b604c54866c3f2111c7095da9c97140c5565744dc3823d71276631",
+      "class_level": "S1",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Hard",
+      "heading_page": 33,
+      "alignment": "direct",
+      "assessment": "The equal average exchange choice captures dynamic equilibrium in an osmosis model.",
+      "blind": {
+        "A": {
+          "order": [
+            "Sugar moves to the right to balance the marked water",
+            "All water stops crossing once the markers spread",
+            "Only marked water continues to cross the membrane",
+            "Water crosses both ways at equal average rates"
+          ],
+          "selection": "D"
+        },
+        "B": {
+          "order": [
+            "All water stops crossing once the markers spread",
+            "Only marked water continues to cross the membrane",
+            "Sugar moves to the right to balance the marked water",
+            "Water crosses both ways at equal average rates"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144005,
+      "skill": "Distinguish pollination from later events in seed formation.",
+      "standard": "1.2.1.CS.2",
+      "indicator": "1.2.1.LI.1",
+      "pdf_page": 38,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=38",
+      "answer": "Pollination without fertilisation",
+      "question_sha256": "38cd19d2839d14c0b726181e643bb99a3479f1e53e1050eff531b2e69dafeb8d",
+      "class_level": "S1",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Medium",
+      "heading_page": 33,
+      "alignment": "direct",
+      "assessment": "Separating pollination from fertilisation directly addresses plant reproduction and the role of pollen.",
+      "blind": {
+        "A": {
+          "order": [
+            "Seed formation after fertilisation",
+            "Fertilisation without pollination",
+            "Pollination without fertilisation",
+            "Germination after seed formation"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "Germination after seed formation",
+            "Seed formation after fertilisation",
+            "Fertilisation without pollination",
+            "Pollination without fertilisation"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144006,
+      "skill": "Distinguish photovoltaic generation from energy storage.",
+      "standard": "1.3.1.CS.1",
+      "indicator": "1.3.1.LI.1",
+      "pdf_page": 43,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=43",
+      "answer": "The panel generates electricity in light and the battery supplies it later",
+      "question_sha256": "8dc713aa3b5037da21daf1897d74e4002d97c0dafa092ea1650a58b81f106c4d",
+      "class_level": "S1",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Powering the Future with Energy Forms",
+      "difficulty": "Easy",
+      "heading_page": 41,
+      "alignment": "direct",
+      "assessment": "The answer must identify photovoltaic generation as well as the later role of the battery.",
+      "blind": {
+        "A": {
+          "order": [
+            "The battery converts sunlight to electricity and the panel stores it",
+            "The panel stores daylight as heat and releases light after sunset",
+            "The switch generates electricity and the battery controls the brightness",
+            "The panel generates electricity in light and the battery supplies it later"
+          ],
+          "selection": "D"
+        },
+        "B": {
+          "order": [
+            "The battery converts sunlight to electricity and the panel stores it",
+            "The panel generates electricity in light and the battery supplies it later",
+            "The panel stores daylight as heat and releases light after sunset",
+            "The switch generates electricity and the battery controls the brightness"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144007,
+      "skill": "Use the full journey time to find a required return speed.",
+      "standard": "1.3.2.CS.1",
+      "indicator": "1.3.2.LI.1",
+      "pdf_page": 47,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=47",
+      "answer": "3 m/s",
+      "question_sha256": "ea22088539cc1e44eef8cf805a8a5de5aa2cec43951a19d9caa0c6d7a708cf22",
+      "class_level": "S1",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Forces Acting on Substances and Mechanisms",
+      "difficulty": "Hard",
+      "heading_page": 45,
+      "alignment": "direct",
+      "assessment": "Computing the entire travel time before finding the return speed tests a real-life speed application.",
+      "blind": {
+        "A": {
+          "order": [
+            "3 m/s",
+            "2 m/s",
+            "4 m/s",
+            "2.5 m/s"
+          ],
+          "selection": "A"
+        },
+        "B": {
+          "order": [
+            "2 m/s",
+            "4 m/s",
+            "3 m/s",
+            "2.5 m/s"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144008,
+      "skill": "Use signed momentum to account for a rebound.",
+      "standard": "1.3.2.CS.1",
+      "indicator": "1.3.2.LI.1",
+      "pdf_page": 47,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=47",
+      "answer": "2.0 kg m/s west",
+      "question_sha256": "1805e15524d22b1205fb1c308beb03d2a81a960374363efedaeb7d248340a345",
+      "class_level": "S1",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Forces Acting on Substances and Mechanisms",
+      "difficulty": "Hard",
+      "heading_page": 45,
+      "alignment": "aligned",
+      "assessment": "The signed rebound tests the direction of momentum change in an application explicitly within the exemplar’s topic.",
+      "blind": {
+        "A": {
+          "order": [
+            "2.0 kg m/s east",
+            "0.4 kg m/s east",
+            "2.0 kg m/s west",
+            "0.4 kg m/s west"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "0.4 kg m/s west",
+            "0.4 kg m/s east",
+            "2.0 kg m/s west",
+            "2.0 kg m/s east"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144009,
+      "skill": "Explain the role of the transistor in an amplifier.",
+      "standard": "1.3.3.CS.1",
+      "indicator": "1.3.3.LI.1",
+      "pdf_page": 50,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=50",
+      "answer": "It uses a small signal to control a larger current from the supply",
+      "question_sha256": "a1b2026f1c1d6a1959b9297c32d8483758b3a2d2b9fe659ed856a377dcb5aa3d",
+      "class_level": "S1",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Consumer Electronics",
+      "difficulty": "Medium",
+      "heading_page": 48,
+      "alignment": "direct",
+      "assessment": "The correct choice explains how the transistor controls current from the supply, the stated amplifier topic.",
+      "blind": {
+        "A": {
+          "order": [
+            "It uses a small signal to control a larger current from the supply",
+            "It converts sound waves in the air directly into a current",
+            "It stores the whole sound signal as charge until the speaker releases it",
+            "It provides the extra energy without drawing from a power source"
+          ],
+          "selection": "A"
+        },
+        "B": {
+          "order": [
+            "It stores the whole sound signal as charge until the speaker releases it",
+            "It converts sound waves in the air directly into a current",
+            "It uses a small signal to control a larger current from the supply",
+            "It provides the extra energy without drawing from a power source"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144010,
+      "skill": "Identify a hazard control that acts at its source.",
+      "standard": "1.4.1.CS.1",
+      "indicator": "1.4.1.LI.1",
+      "pdf_page": 55,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=55",
+      "answer": "Having the loose cover secured",
+      "question_sha256": "49e3504e4842b9be7ce09f0ae3f8d1a509d5a0775bfbb3345073776ca854195c",
+      "class_level": "S1",
+      "topic": "Relationships with the Environment",
+      "sub_topic": "The Human Body and Health",
+      "difficulty": "Easy",
+      "heading_page": 51,
+      "alignment": "direct",
+      "assessment": "The alternatives distinguish controlling a workplace noise source from limiting exposure.",
+      "blind": {
+        "A": {
+          "order": [
+            "Shortening each worker’s shift",
+            "Having the loose cover secured",
+            "Providing hearing protectors",
+            "Moving the waiting area farther away"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "Shortening each worker’s shift",
+            "Providing hearing protectors",
+            "Moving the waiting area farther away",
+            "Having the loose cover secured"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144011,
+      "skill": "Recognise evidence of chemical change in soap making.",
+      "standard": "1.4.2.CS.1",
+      "indicator": "1.4.2.LI.2",
+      "pdf_page": 61,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=61",
+      "answer": "The mixture now contains newly formed glycerol",
+      "question_sha256": "8801d2a152d51f2e5bcdf899738e38781899e55775d730e5eef7058a31d99653",
+      "class_level": "S1",
+      "topic": "Relationships with the Environment",
+      "sub_topic": "Technology in Our Local Industries",
+      "difficulty": "Medium",
+      "heading_page": 58,
+      "alignment": "direct",
+      "assessment": "Identifying newly formed glycerol distinguishes saponification from changes in texture or form.",
+      "blind": {
+        "A": {
+          "order": [
+            "A mould gives the mixture a new shape",
+            "The warm oil flows more easily",
+            "The mixture now contains newly formed glycerol",
+            "Stirring divides the oil into tiny droplets"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "A mould gives the mixture a new shape",
+            "Stirring divides the oil into tiny droplets",
+            "The warm oil flows more easily",
+            "The mixture now contains newly formed glycerol"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144012,
+      "skill": "Use mass data to distinguish dewatering from evaporation.",
+      "standard": "1.4.2.CS.2",
+      "indicator": "1.4.2.LI.1",
+      "pdf_page": 62,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=62",
+      "answer": "Pressing removed 1.8 kg of water together with some solids",
+      "question_sha256": "839a7aef1bad779cd981763b1da30fb9d03fc3ca0e40825dad7a846adc962a8c",
+      "class_level": "S1",
+      "topic": "Relationships with the Environment",
+      "sub_topic": "Technology in Our Local Industries",
+      "difficulty": "Medium",
+      "heading_page": 58,
+      "alignment": "direct",
+      "assessment": "The data and alternatives connect conservation of mass with physical water and solid removal during pressing for gari.",
+      "blind": {
+        "A": {
+          "order": [
+            "Pressing evaporated 2 kg of water from the mash",
+            "Pressing removed 1.8 kg of water together with some solids",
+            "Pressing removed 2 kg of water as well as the solids",
+            "Pressing converted 1.8 kg of solid cassava into water"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "Pressing evaporated 2 kg of water from the mash",
+            "Pressing removed 1.8 kg of water together with some solids",
+            "Pressing removed 2 kg of water as well as the solids",
+            "Pressing converted 1.8 kg of solid cassava into water"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144013,
+      "skill": "Identify the reactants that supply both ions of a salt.",
+      "standard": "2.1.1.CS.1",
+      "indicator": "2.1.1.LI.2",
+      "pdf_page": 66,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=66",
+      "answer": "Sulfuric acid and potassium hydroxide",
+      "question_sha256": "09781b80ef4d4524b804d5e7f5a4f392a73d3680dcee0258623ddd0f6246ee25",
+      "class_level": "S2",
+      "topic": "Exploring Materials",
+      "sub_topic": "Science and Materials in Nature",
+      "difficulty": "Easy",
+      "heading_page": 64,
+      "alignment": "direct",
+      "assessment": "Only one offered pair supplies both ions of the intended neutralisation product.",
+      "blind": {
+        "A": {
+          "order": [
+            "Hydrochloric acid and potassium hydroxide",
+            "Sulfuric acid and potassium hydroxide",
+            "Nitric acid and sodium hydroxide",
+            "Sulfuric acid and sodium hydroxide"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "Sulfuric acid and sodium hydroxide",
+            "Hydrochloric acid and potassium hydroxide",
+            "Nitric acid and sodium hydroxide",
+            "Sulfuric acid and potassium hydroxide"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144014,
+      "skill": "Track concentration through sampling and dilution.",
+      "standard": "2.1.1.CS.1",
+      "indicator": "2.1.1.LI.3",
+      "pdf_page": 66,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=66",
+      "answer": "30 g/L and 10 g/L",
+      "question_sha256": "0566ceee9d3f5fe0af3bc5793d078bc336006d76fbfe2efeec0579b4a27d8d02",
+      "class_level": "S2",
+      "topic": "Exploring Materials",
+      "sub_topic": "Science and Materials in Nature",
+      "difficulty": "Hard",
+      "heading_page": 64,
+      "alignment": "direct",
+      "assessment": "Interpreting uniform sampling and dilution separately tests solution concentration and preparation.",
+      "blind": {
+        "A": {
+          "order": [
+            "30 g/L and 10 g/L",
+            "30 g/L and 7.5 g/L",
+            "22.5 g/L and 10 g/L",
+            "22.5 g/L and 7.5 g/L"
+          ],
+          "selection": "A"
+        },
+        "B": {
+          "order": [
+            "22.5 g/L and 10 g/L",
+            "22.5 g/L and 7.5 g/L",
+            "30 g/L and 7.5 g/L",
+            "30 g/L and 10 g/L"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144015,
+      "skill": "Locate a break in the urine pathway.",
+      "standard": "2.2.1.CS.1",
+      "indicator": "2.2.1.LI.1",
+      "pdf_page": 70,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=70",
+      "answer": "On the left ureter",
+      "question_sha256": "a5792a8d4dc7e01af055cb95911ab3de52b1db1099dfe15e929c57414ea40d2e",
+      "class_level": "S2",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Easy",
+      "heading_page": 68,
+      "alignment": "direct",
+      "assessment": "A one-sided blockage probes the structure and function of the paired ureters.",
+      "blind": {
+        "A": {
+          "order": [
+            "On the left renal vein",
+            "On the right ureter",
+            "On the left ureter",
+            "On the urethra"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "On the urethra",
+            "On the left ureter",
+            "On the left renal vein",
+            "On the right ureter"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144016,
+      "skill": "Explain why a leak prevents a breathing model from working.",
+      "standard": "2.2.1.CS.2",
+      "indicator": "2.2.1.LI.1",
+      "pdf_page": 71,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=71",
+      "answer": "Room air enters the jar and limits the pressure drop",
+      "question_sha256": "c295affc43fbba1dbd1af75f327f536351345e8d8f3ebd3f0a40b4c118170309",
+      "class_level": "S2",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Medium",
+      "heading_page": 68,
+      "alignment": "direct",
+      "assessment": "Explaining air entry through the leak tests the pressure mechanism in a breathing model.",
+      "blind": {
+        "A": {
+          "order": [
+            "The larger jar volume raises the air pressure outside the balloons",
+            "Room air enters the jar and limits the pressure drop",
+            "The hole blocks the route from the tubes into the balloons",
+            "Air leaves the jar through the hole as the sheet moves down"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "The larger jar volume raises the air pressure outside the balloons",
+            "The hole blocks the route from the tubes into the balloons",
+            "Room air enters the jar and limits the pressure drop",
+            "Air leaves the jar through the hole as the sheet moves down"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144017,
+      "skill": "Use a comparison air sample to interpret evidence of aerobic respiration.",
+      "standard": "2.2.1.CS.2",
+      "indicator": "2.2.1.LI.2",
+      "pdf_page": 71,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=71",
+      "answer": "It shows how much carbon dioxide was already present before gas exchange",
+      "question_sha256": "996122ff304bbd5facd533763bbb4c09cdebd202d2bb62eebdffa8f4c4ce556d",
+      "class_level": "S2",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Medium",
+      "heading_page": 68,
+      "alignment": "direct",
+      "assessment": "Identifying the role of the inhaled baseline tests how to investigate carbon dioxide as a product of respiration.",
+      "blind": {
+        "A": {
+          "order": [
+            "It proves all the carbon dioxide came from the room",
+            "It shows how much oxygen was used without measuring oxygen",
+            "It shows the mass of glucose used by the lungs in each breath",
+            "It shows how much carbon dioxide was already present before gas exchange"
+          ],
+          "selection": "D"
+        },
+        "B": {
+          "order": [
+            "It shows how much oxygen was used without measuring oxygen",
+            "It shows the mass of glucose used by the lungs in each breath",
+            "It shows how much carbon dioxide was already present before gas exchange",
+            "It proves all the carbon dioxide came from the room"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144018,
+      "skill": "Separate background electricity use from a meter difference.",
+      "standard": "2.3.1.CS.1",
+      "indicator": "2.3.1.LI.1",
+      "pdf_page": 74,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=74",
+      "answer": "1.2 kW",
+      "question_sha256": "114b48bb4e101da49e06a231d9fe059f30e090a58c010df08fc88f1854d1abb9",
+      "class_level": "S2",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Powering the Future with Energy Forms",
+      "difficulty": "Hard",
+      "heading_page": 72,
+      "alignment": "direct",
+      "assessment": "Interpreting a meter difference and allowing for background power directly applies the power and meter-reading exemplar.",
+      "blind": {
+        "A": {
+          "order": [
+            "1.5 kW",
+            "1.8 kW",
+            "1.2 kW",
+            "2.4 kW"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "1.5 kW",
+            "2.4 kW",
+            "1.2 kW",
+            "1.8 kW"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144019,
+      "skill": "Explain the need for changing magnetic flux in a transformer.",
+      "standard": "2.3.1.CS.1",
+      "indicator": "2.3.1.LI.2",
+      "pdf_page": 74,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=74",
+      "answer": "The magnetic field through the secondary stops changing",
+      "question_sha256": "f44a644b0ed1b9ebb9f43ae73a80a90648d80a809f387219128c30b9f0055133",
+      "class_level": "S2",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Powering the Future with Energy Forms",
+      "difficulty": "Medium",
+      "heading_page": 72,
+      "alignment": "direct",
+      "assessment": "Recognising the loss of field change explains the transformer principle without a formal flux calculation.",
+      "blind": {
+        "A": {
+          "order": [
+            "The secondary coil needs a direct wire to the primary",
+            "The magnetic field falls to zero as soon as the current steadies",
+            "The core blocks the field once the primary current is steady",
+            "The magnetic field through the secondary stops changing"
+          ],
+          "selection": "D"
+        },
+        "B": {
+          "order": [
+            "The core blocks the field once the primary current is steady",
+            "The secondary coil needs a direct wire to the primary",
+            "The magnetic field falls to zero as soon as the current steadies",
+            "The magnetic field through the secondary stops changing"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144020,
+      "skill": "Calculate the safe load limit of a model raft from displacement.",
+      "standard": "2.3.2.CS.1",
+      "indicator": "2.3.2.LI.1",
+      "pdf_page": 79,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=79",
+      "answer": "6",
+      "question_sha256": "83240dd899ae592f245a6acfbb8a13133ddbb18ee03017df2fbc0ed399030d75",
+      "class_level": "S2",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Forces Acting on Substances and Mechanisms",
+      "difficulty": "Hard",
+      "heading_page": 77,
+      "alignment": "direct",
+      "assessment": "Calculating remaining cargo capacity from displaced water applies flotation to a model vessel.",
+      "blind": {
+        "A": {
+          "order": [
+            "7",
+            "10",
+            "5",
+            "6"
+          ],
+          "selection": "D"
+        },
+        "B": {
+          "order": [
+            "6",
+            "5",
+            "10",
+            "7"
+          ],
+          "selection": "A"
+        }
+      }
+    },
+    {
+      "id": -1144021,
+      "skill": "Explain apparent motion of a hole in a semiconductor.",
+      "standard": "2.3.3.CS.1",
+      "indicator": "2.3.3.LI.1",
+      "pdf_page": 82,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=82",
+      "answer": "One bond to the left",
+      "question_sha256": "ec4a82222b3b1e2f762f028a52a4db624ca2f130084e27be7b3e14277fd6d87e",
+      "class_level": "S2",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Consumer Electronics",
+      "difficulty": "Medium",
+      "heading_page": 80,
+      "alignment": "direct",
+      "assessment": "The electron deficiency of boron-doped silicon is explicit. Locating the resulting hole tests semiconductor behaviour.",
+      "blind": {
+        "A": {
+          "order": [
+            "It stays at the filled bond",
+            "One bond to the left",
+            "One bond to the right",
+            "It travels with the boron nucleus"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "One bond to the left",
+            "It stays at the filled bond",
+            "It travels with the boron nucleus",
+            "One bond to the right"
+          ],
+          "selection": "A"
+        }
+      }
+    },
+    {
+      "id": -1144022,
+      "skill": "Predict the result of reversing a low-voltage indicator circuit.",
+      "standard": "2.3.3.CS.1",
+      "indicator": "2.3.3.LI.2",
+      "pdf_page": 82,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=82",
+      "answer": "Only the other LED lights",
+      "question_sha256": "070b5a7d227abed84960ebbf90c9a026dc6253deef86c415328ed42cd83e8db4",
+      "class_level": "S2",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Consumer Electronics",
+      "difficulty": "Medium",
+      "heading_page": 80,
+      "alignment": "direct",
+      "assessment": "Predicting the conducting LED after reversing polarity tests an experimental circuit decision. The curriculum permits devices beyond chargers.",
+      "blind": {
+        "A": {
+          "order": [
+            "Both LEDs light",
+            "Only the red LED lights",
+            "Neither LED lights",
+            "Only the other LED lights"
+          ],
+          "selection": "D"
+        },
+        "B": {
+          "order": [
+            "Only the other LED lights",
+            "Neither LED lights",
+            "Only the red LED lights",
+            "Both LEDs light"
+          ],
+          "selection": "A"
+        }
+      }
+    },
+    {
+      "id": -1144023,
+      "skill": "Identify what a dissolved pigment does during extraction.",
+      "standard": "2.4.2.CS.1",
+      "indicator": "2.4.2.LI.1",
+      "pdf_page": 88,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=88",
+      "answer": "It dissolves in water",
+      "question_sha256": "ba77dd58ebd22478b440a788ab4bb700514817955fe06523be07cb3a9828d6c5",
+      "class_level": "S2",
+      "topic": "Relationships with the Environment",
+      "sub_topic": "Technology in Local Industries",
+      "difficulty": "Easy",
+      "heading_page": 86,
+      "alignment": "direct",
+      "assessment": "Clear liquid after filtration supports solubility as the mechanism of colour extraction in sobolo.",
+      "blind": {
+        "A": {
+          "order": [
+            "It evaporates before the water",
+            "It dissolves in water",
+            "It separates into a floating oil layer",
+            "It forms grains that settle quickly"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "It evaporates before the water",
+            "It separates into a floating oil layer",
+            "It dissolves in water",
+            "It forms grains that settle quickly"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144024,
+      "skill": "Choose the preparation sequence that controls extraction time.",
+      "standard": "2.4.2.CS.1",
+      "indicator": "2.4.2.LI.2",
+      "pdf_page": 88,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=88",
+      "answer": "Strain at its assigned time, then cool the liquid",
+      "question_sha256": "7651db58efaf7833097f017a9e7149b4d33ce2926ae4948acc329be8efa8c4dd",
+      "class_level": "S2",
+      "topic": "Relationships with the Environment",
+      "sub_topic": "Technology in Local Industries",
+      "difficulty": "Medium",
+      "heading_page": 86,
+      "alignment": "direct",
+      "assessment": "Choosing when to strain tests control of contact time in a beverage preparation experiment.",
+      "blind": {
+        "A": {
+          "order": [
+            "Strain at its assigned time, then cool the liquid",
+            "Record each time but leave the ginger in both cups until tasting",
+            "Add more ginger after 5 minutes and strain both at 15 minutes",
+            "Cool both mixtures for 10 minutes before straining"
+          ],
+          "selection": "A"
+        },
+        "B": {
+          "order": [
+            "Record each time but leave the ginger in both cups until tasting",
+            "Strain at its assigned time, then cool the liquid",
+            "Cool both mixtures for 10 minutes before straining",
+            "Add more ginger after 5 minutes and strain both at 15 minutes"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144025,
+      "skill": "Recalculate a gas fraction when water vapour is included.",
+      "standard": "3.1.1.CS.1",
+      "indicator": "3.1.1.LI.1",
+      "pdf_page": 93,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=93",
+      "answer": "20.2%",
+      "question_sha256": "01bf0da265e4a64ba4086105015e03319e2b04c08915078c234420f7f0f4c69f",
+      "class_level": "S3",
+      "topic": "Exploring Materials",
+      "sub_topic": "Science and Materials in Nature",
+      "difficulty": "Medium",
+      "heading_page": 90,
+      "alignment": "direct",
+      "assessment": "Calculating oxygen as a fraction of the entire humid sample is a direct relative-abundance application.",
+      "blind": {
+        "A": {
+          "order": [
+            "21.9%",
+            "20.2%",
+            "21.0%",
+            "17.0%"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "21.9%",
+            "17.0%",
+            "21.0%",
+            "20.2%"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144026,
+      "skill": "Distinguish a raw fuel from a material produced using petroleum.",
+      "standard": "3.1.1CS2",
+      "indicator": "3.1.1.LI.1",
+      "pdf_page": 95,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=95",
+      "answer": "A polythene bag made from ethene",
+      "question_sha256": "4736e0268e8a7c7d23937f0c5a778d0cae9c34634faf1ab26fd5ffec29fb10e4",
+      "class_level": "S3",
+      "topic": "Exploring Materials",
+      "sub_topic": "Science and Materials in Nature",
+      "difficulty": "Easy",
+      "heading_page": 90,
+      "alignment": "direct",
+      "assessment": "Using petroleum as a feedstock for polythene fits the indicator on uses of oil and gas.",
+      "blind": {
+        "A": {
+          "order": [
+            "A glass bottle made from sand",
+            "A jute sack made from plant fibres",
+            "A polythene bag made from ethene",
+            "A paper bag made from wood pulp"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "A glass bottle made from sand",
+            "A polythene bag made from ethene",
+            "A paper bag made from wood pulp",
+            "A jute sack made from plant fibres"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144027,
+      "skill": "Identify an involuntary adjustment under autonomic control.",
+      "standard": "3.2.1.CS.1",
+      "indicator": "3.2.1.LI.3",
+      "pdf_page": 99,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=99",
+      "answer": "Her pupils narrow in the brighter light",
+      "question_sha256": "3f7d01b2f7c6bd8234db238d28e453dd885526d4ae9cf161d4511db4bcc07838",
+      "class_level": "S3",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Easy",
+      "heading_page": 96,
+      "alignment": "direct",
+      "assessment": "Pupil constriction versus voluntary movements directly tests the autonomic system.",
+      "blind": {
+        "A": {
+          "order": [
+            "She turns a page",
+            "She reaches for the switch",
+            "Her pupils narrow in the brighter light",
+            "She points at a word"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "She turns a page",
+            "Her pupils narrow in the brighter light",
+            "She reaches for the switch",
+            "She points at a word"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144028,
+      "skill": "Locate the interruption in a chemical synapse.",
+      "standard": "3.2.1.CS.1",
+      "indicator": "3.2.1.LI.4",
+      "pdf_page": 99,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=99",
+      "answer": "Binding of the messenger to the receiving cell",
+      "question_sha256": "b0d19ac95e6075e44d596dc4d3f6369f854e5df1eb749500164e91aaa0639c2e",
+      "class_level": "S3",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Medium",
+      "heading_page": 96,
+      "alignment": "direct",
+      "assessment": "The receptor step fits transmission of impulses. The continuation on p100 explicitly includes communication between neurons and neurotransmitters.",
+      "blind": {
+        "A": {
+          "order": [
+            "Release of the messenger from the first cell",
+            "Binding of the messenger to the receiving cell",
+            "Travel of the impulse along the first cell",
+            "Movement of the messenger across the gap"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "Travel of the impulse along the first cell",
+            "Binding of the messenger to the receiving cell",
+            "Release of the messenger from the first cell",
+            "Movement of the messenger across the gap"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144029,
+      "skill": "Interpret structural changes in a shortening muscle unit.",
+      "standard": "3.2.1.CS.2",
+      "indicator": "3.2.1.LI.2",
+      "pdf_page": 101,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=101",
+      "answer": "The overlap between thick and thin filaments",
+      "question_sha256": "a53827406c1a2d86e6b2f9d7c6f289904ef6030eb91bf873021b3d1962861f57",
+      "class_level": "S3",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Medium",
+      "heading_page": 96,
+      "alignment": "direct",
+      "assessment": "Increased overlap during shortening tests the sliding filament model explicitly named in the note.",
+      "blind": {
+        "A": {
+          "order": [
+            "The overlap between thick and thin filaments",
+            "The length of each thin filament",
+            "The number of thick filaments",
+            "The distance between the ends of the unit"
+          ],
+          "selection": "A"
+        },
+        "B": {
+          "order": [
+            "The number of thick filaments",
+            "The overlap between thick and thin filaments",
+            "The length of each thin filament",
+            "The distance between the ends of the unit"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144030,
+      "skill": "Apply the law of reflection to a rotating mirror.",
+      "standard": "3.3.1.CS.1",
+      "indicator": "3.3.1.LI.2",
+      "pdf_page": 104,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=104",
+      "answer": "14°",
+      "question_sha256": "9e356d8342527ce82adcf64aebb628e3747eddb9aea039000bfce5a31d6821b1",
+      "class_level": "S3",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Powering the Future with Energy Forms",
+      "difficulty": "Hard",
+      "heading_page": 102,
+      "alignment": "aligned",
+      "assessment": "The stated equal-angle rule and rotation of the normal support a demanding application of reflection in a plane mirror.",
+      "blind": {
+        "A": {
+          "order": [
+            "14°",
+            "21°",
+            "3.5°",
+            "7°"
+          ],
+          "selection": "A"
+        },
+        "B": {
+          "order": [
+            "3.5°",
+            "14°",
+            "21°",
+            "7°"
+          ],
+          "selection": "B"
+        }
+      }
+    },
+    {
+      "id": -1144031,
+      "skill": "Predict how a wider field of view changes a mirror image.",
+      "standard": "3.3.1.CS.1",
+      "indicator": "3.3.1.LI.2",
+      "pdf_page": 104,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=104",
+      "answer": "More of the shop is visible and images look smaller",
+      "question_sha256": "defdc2dd3b1c07b23efebcaae641427f51caa7b0b84fe95b2b5b3e82fa7d00ef",
+      "class_level": "S3",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Powering the Future with Energy Forms",
+      "difficulty": "Medium",
+      "heading_page": 102,
+      "alignment": "direct",
+      "assessment": "The effect of a convex security mirror on field of view and image size fits practical uses of mirrors.",
+      "blind": {
+        "A": {
+          "order": [
+            "Less of the shop is visible and images look smaller",
+            "More of the shop is visible and images look larger",
+            "Less of the shop is visible and images look larger",
+            "More of the shop is visible and images look smaller"
+          ],
+          "selection": "D"
+        },
+        "B": {
+          "order": [
+            "More of the shop is visible and images look smaller",
+            "More of the shop is visible and images look larger",
+            "Less of the shop is visible and images look larger",
+            "Less of the shop is visible and images look smaller"
+          ],
+          "selection": "A"
+        }
+      }
+    },
+    {
+      "id": -1144032,
+      "skill": "Find the direction of static friction between surfaces moving together.",
+      "standard": "3.3.2.CS.1",
+      "indicator": "3.3.2.LI.1",
+      "pdf_page": 107,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=107",
+      "answer": "Static friction towards the east",
+      "question_sha256": "14a3bf3b63726f5fdddcc7c262d32437a8f1336ad4636acce1ce598b6e1dfd0f",
+      "class_level": "S3",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Forces Acting on Substances and Mechanisms",
+      "difficulty": "Medium",
+      "heading_page": 105,
+      "alignment": "direct",
+      "assessment": "Selecting static friction and its direction addresses applied friction and effects on motion.",
+      "blind": {
+        "A": {
+          "order": [
+            "Static friction towards the east",
+            "Sliding friction towards the west",
+            "Static friction towards the west",
+            "Sliding friction towards the east"
+          ],
+          "selection": "A"
+        },
+        "B": {
+          "order": [
+            "Static friction towards the east",
+            "Static friction towards the west",
+            "Sliding friction towards the east",
+            "Sliding friction towards the west"
+          ],
+          "selection": "A"
+        }
+      }
+    },
+    {
+      "id": -1144033,
+      "skill": "Infer the fraction of kinetic energy retained after carts join.",
+      "standard": "3.3.2.CS.1",
+      "indicator": "3.3.2.LI.2",
+      "pdf_page": 107,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=107",
+      "answer": "Inelastic, half the kinetic energy remains",
+      "question_sha256": "0dd35edc65f60b1cc02a97f6a14605141632b44ae9c296a86b9066cf2b50b020",
+      "class_level": "S3",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Forces Acting on Substances and Mechanisms",
+      "difficulty": "Hard",
+      "heading_page": 105,
+      "alignment": "direct",
+      "assessment": "With shared speed and the kinetic-energy formula supplied, the question tests energy retention as a distinction between collision types.",
+      "blind": {
+        "A": {
+          "order": [
+            "Inelastic, one quarter remains",
+            "Elastic, all the kinetic energy remains",
+            "Inelastic, half the kinetic energy remains",
+            "Elastic, half the kinetic energy remains"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "Inelastic, one quarter remains",
+            "Elastic, half the kinetic energy remains",
+            "Inelastic, half the kinetic energy remains",
+            "Elastic, all the kinetic energy remains"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144034,
+      "skill": "Localise a display fault using independent signal paths.",
+      "standard": "3.3.3.CS.1",
+      "indicator": "3.3.3.LI.1",
+      "pdf_page": 109,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=109",
+      "answer": "The screen backlight",
+      "question_sha256": "b5b01a0fa54960da181e98eeb42479dda0c3af4d5e00f8195a46e929080f633b",
+      "class_level": "S3",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Consumer Electronics",
+      "difficulty": "Easy",
+      "heading_page": 108,
+      "alignment": "direct",
+      "assessment": "The description supplies the function of a backlight. Identifying the affected television component now fits an easy recognition task.",
+      "blind": {
+        "A": {
+          "order": [
+            "The screen backlight",
+            "The video decoder",
+            "The aerial connection",
+            "The colour adjustment circuit"
+          ],
+          "selection": "A"
+        },
+        "B": {
+          "order": [
+            "The aerial connection",
+            "The video decoder",
+            "The screen backlight",
+            "The colour adjustment circuit"
+          ],
+          "selection": "C"
+        }
+      }
+    },
+    {
+      "id": -1144035,
+      "skill": "Check a proposed XX by XY cross against the gametes.",
+      "standard": "3.4.1.CS.2",
+      "indicator": "3.4.1.LI.1",
+      "pdf_page": 115,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=115",
+      "answer": "Replace YY with XX",
+      "question_sha256": "1e7f74ae449f9da12bfd3cd1e4c4d7b85211a1359860e4d5e65697f3fae75e1f",
+      "class_level": "S3",
+      "topic": "Relationships with the Environment",
+      "sub_topic": "The Human Body and Health",
+      "difficulty": "Medium",
+      "heading_page": 111,
+      "alignment": "direct",
+      "assessment": "Correcting the possible offspring in an XX × XY cross tests parental chromosome contributions and expected proportions.",
+      "blind": {
+        "A": {
+          "order": [
+            "Replace one XY with XX",
+            "Replace YY with XY",
+            "Replace YY with XX",
+            "Replace XX with YY"
+          ],
+          "selection": "C"
+        },
+        "B": {
+          "order": [
+            "Replace YY with XX",
+            "Replace one XY with XX",
+            "Replace XX with YY",
+            "Replace YY with XY"
+          ],
+          "selection": "A"
+        }
+      }
+    },
+    {
+      "id": -1144036,
+      "skill": "Condition a Mendelian prediction on a known phenotype.",
+      "standard": "3.4.1.CS.2",
+      "indicator": "3.4.1.LI.2",
+      "pdf_page": 115,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=115",
+      "answer": "Two thirds",
+      "question_sha256": "76bbf6ee789d64530873da92dcbcfc359e10622ad3b89e9a3c0dd528049f461a",
+      "class_level": "S3",
+      "topic": "Relationships with the Environment",
+      "sub_topic": "The Human Body and Health",
+      "difficulty": "Hard",
+      "heading_page": 111,
+      "alignment": "aligned",
+      "assessment": "The explicit cross lets learners condition a Mendelian prediction on a known phenotype. This is an appropriately challenging application.",
+      "blind": {
+        "A": {
+          "order": [
+            "Three quarters",
+            "Two thirds",
+            "One quarter",
+            "One half"
+          ],
+          "selection": "B"
+        },
+        "B": {
+          "order": [
+            "Three quarters",
+            "One quarter",
+            "One half",
+            "Two thirds"
+          ],
+          "selection": "D"
+        }
+      }
+    },
+    {
+      "id": -1144037,
+      "skill": "Recognise real electronic components and assign their circuit functions.",
+      "standard": "1.3.3.CS.1",
+      "indicator": "1.3.3.LI.1",
+      "pdf_page": 50,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=50",
+      "answer": {
+        "An assortment including flat-topped cylindrical cans with markings such as voltage ratings": "Store electric charge",
+        "Three narrow bodies with coloured bands and a wire at each end": "Limit current in a branch",
+        "A metal lever on a plate marked ON and OFF": "Open or close the supply circuit",
+        "Small coloured or clear domes and blocks with wire leads": "Give a visible light signal"
+      },
+      "question_sha256": "dec62b89b739e25c7619fd6453c03cefc8bc77762c8d9267655c10f8831ffa7b",
+      "title": "Radio components",
+      "class_level": "S1",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Consumer Electronics",
+      "difficulty": "Medium",
+      "heading_page": 48,
+      "alignment": "direct",
+      "assessment": "Recognising components and matching their roles in a working radio is explicit in the electronics exemplar.",
+      "blind": {
+        "A": {
+          "order": [
+            "Limit current in a branch",
+            "Store electric charge",
+            "Open or close the supply circuit",
+            "Give a visible light signal"
+          ],
+          "selection": "BACD"
+        },
+        "B": {
+          "order": [
+            "Limit current in a branch",
+            "Give a visible light signal",
+            "Store electric charge",
+            "Open or close the supply circuit"
+          ],
+          "selection": "CADB"
+        }
+      },
+      "image_sha256": "c0ee1b60249dcb081950ddee013f3a61740bd6161c601baf334fcaeb029c8d06",
+      "artwork": "Licensed or public-domain photographs in an original SVG layout"
+    },
+    {
+      "id": -1144038,
+      "skill": "Use a plant structure and its position to distinguish forms of vegetative propagation.",
+      "standard": "1.2.1.CS.2",
+      "indicator": "1.2.1.LI.1",
+      "pdf_page": 38,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=38",
+      "answer": {
+        "A thin stem above the soil connects a parent to a rooted plantlet": "Runner",
+        "A short base carries layers of fleshy leaves below ground": "Bulb",
+        "An underground stem has a swollen tip bearing several eyes": "Stem tuber",
+        "A thick jointed stem grows horizontally underground, with shoots at several nodes": "Rhizome"
+      },
+      "question_sha256": "d496eda4747f80cfaf010f84ec78ac9b50dcb4cadba9a7d9fc32397bdeef0e41",
+      "title": "New shoots in four plants",
+      "class_level": "S1",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Medium",
+      "heading_page": 33,
+      "alignment": "direct",
+      "assessment": "The cues distinguish vegetative structures using their position, growth and anatomy.",
+      "blind": {
+        "A": {
+          "order": [
+            "Stem tuber",
+            "Bulb",
+            "Runner",
+            "Rhizome"
+          ],
+          "selection": "CBAD"
+        },
+        "B": {
+          "order": [
+            "Runner",
+            "Rhizome",
+            "Bulb",
+            "Stem tuber"
+          ],
+          "selection": "ACDB"
+        }
+      },
+      "image_sha256": "da8b43fe26f99faf121b820fd5e2eb70b11cc9a5a93e12daefaf814f8621abde",
+      "artwork": "Original SVG illustration"
+    },
+    {
+      "id": -1144039,
+      "skill": "Evaluate design options against output requirements under shade.",
+      "standard": "1.3.1.CS.1",
+      "indicator": "1.3.1.LI.2",
+      "pdf_page": 43,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=43",
+      "answer": {
+        "Three rows of four cells, with the first cell shaded in every row": "No load",
+        "Three rows of four cells, with the entire middle row shaded": "A two-unit load",
+        "Three rows of four cells, all lit": "A three-unit load",
+        "Three rows of four cells, with one shaded cell in the top row and two in the bottom row": "A one-unit load"
+      },
+      "question_sha256": "7af03c101324b55525f26498189c49d7960ba6aaaf054c0d67b84a6549e537f1",
+      "title": "Solar panel test",
+      "class_level": "S1",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Powering the Future with Energy Forms",
+      "difficulty": "Medium",
+      "heading_page": 41,
+      "alignment": "aligned",
+      "assessment": "Comparing design proposals against loads under a supplied shading rule samples panel-design reasoning.",
+      "blind": {
+        "A": {
+          "order": [
+            "A three-unit load",
+            "A one-unit load",
+            "A two-unit load",
+            "No load"
+          ],
+          "selection": "DCAB"
+        },
+        "B": {
+          "order": [
+            "No load",
+            "A two-unit load",
+            "A one-unit load",
+            "A three-unit load"
+          ],
+          "selection": "ABDC"
+        }
+      },
+      "image_sha256": "7dfd6b01aa5340d44d7662e07550fa53240a03095581f00c1c0c166dfb875581",
+      "artwork": "Original SVG illustration"
+    },
+    {
+      "id": -1144040,
+      "skill": "Distinguish gross crossings from net diffusion across a boundary.",
+      "standard": "1.2.1.CS.1",
+      "indicator": "1.2.1.LI.1",
+      "pdf_page": 37,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=37",
+      "answer": {
+        "9 cross to the right and 4 to the left": "5 to the right",
+        "7 cross to the right and 7 to the left": "No net transfer",
+        "3 cross to the right and 8 to the left": "5 to the left",
+        "8 cross to the right and 6 to the left": "2 to the right"
+      },
+      "question_sha256": "cb111e8c8c32d2d85a3225f085b06aefc2fad716bb1cb4d9fd0d4260fbe75342",
+      "title": "Molecules crossing a boundary",
+      "class_level": "S1",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Medium",
+      "heading_page": 33,
+      "alignment": "aligned",
+      "assessment": "Net direction and zero net transfer despite continued crossings are core parts of diffusion. Medium is reasonable.",
+      "blind": {
+        "A": {
+          "order": [
+            "5 to the left",
+            "No net transfer",
+            "2 to the right",
+            "5 to the right"
+          ],
+          "selection": "DBAC"
+        },
+        "B": {
+          "order": [
+            "5 to the left",
+            "5 to the right",
+            "2 to the right",
+            "No net transfer"
+          ],
+          "selection": "BDAC"
+        }
+      },
+      "image_sha256": "d95c00eadd57744cbbb45b0e282282cb3cd38d301a8bfe33a8161a0675617420",
+      "artwork": "Original SVG illustration"
+    },
+    {
+      "id": -1144041,
+      "skill": "Link different applications of buoyancy to floating devices.",
+      "standard": "2.3.2.CS.1",
+      "indicator": "2.3.2.LI.1",
+      "pdf_page": 79,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=79",
+      "answer": {
+        "A large ship with rows of containers on deck": "Displaces more water as cargo is loaded",
+        "A narrow glass stem with a numbered scale floating upright in a cup of liquid": "Indicates liquid density by how far it sinks",
+        "Large balloons in the air above a valley": "Rises when heated air inside makes the craft light enough",
+        "A hollow-centred red and white ring floating on water": "Provides extra flotation for a person in water"
+      },
+      "question_sha256": "30b69389e1d0939228cdc22d53a3bdd734c4a3841d28b17be8f72e58c742dd58",
+      "title": "Upthrust in use",
+      "class_level": "S2",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Forces Acting on Substances and Mechanisms",
+      "difficulty": "Medium",
+      "heading_page": 77,
+      "alignment": "direct",
+      "assessment": "Linking displacement and buoyancy to the four devices tests applications of flotation in fluids.",
+      "blind": {
+        "A": {
+          "order": [
+            "Rises when heated air inside makes the craft light enough",
+            "Provides extra flotation for a person in water",
+            "Indicates liquid density by how far it sinks",
+            "Displaces more water as cargo is loaded"
+          ],
+          "selection": "DCAB"
+        },
+        "B": {
+          "order": [
+            "Rises when heated air inside makes the craft light enough",
+            "Indicates liquid density by how far it sinks",
+            "Displaces more water as cargo is loaded",
+            "Provides extra flotation for a person in water"
+          ],
+          "selection": "CBAD"
+        }
+      },
+      "image_sha256": "04717de54a3ff25de5dd514a3f1189b8456e65bd3e8aed07519c370c45ce0bc7",
+      "artwork": "Licensed or public-domain photographs in an original SVG layout"
+    },
+    {
+      "id": -1144042,
+      "skill": "Read paired voltage and current displays to compare electrical power.",
+      "standard": "2.3.1.CS.1",
+      "indicator": "2.3.1.LI.1",
+      "pdf_page": 74,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=74",
+      "answer": {
+        "12 V and 0.25 A": "3 W",
+        "6 V and 1.5 A": "9 W",
+        "4 V and 0.50 A": "2 W",
+        "9 V and 2.0 A": "18 W"
+      },
+      "question_sha256": "87b6e5573f07b1c7b98bc528f41944bf3e79f73632f2f41e93257bb3ad94559f",
+      "title": "Lamp meter readings",
+      "class_level": "S2",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Powering the Future with Energy Forms",
+      "difficulty": "Medium",
+      "heading_page": 72,
+      "alignment": "direct",
+      "assessment": "Pairing DC voltage and current with lamp power tests the electrical power relationship.",
+      "blind": {
+        "A": {
+          "order": [
+            "2 W",
+            "9 W",
+            "18 W",
+            "3 W"
+          ],
+          "selection": "DBAC"
+        },
+        "B": {
+          "order": [
+            "3 W",
+            "2 W",
+            "9 W",
+            "18 W"
+          ],
+          "selection": "ACBD"
+        }
+      },
+      "image_sha256": "110bd34ae09d56f9cc4c12dc98d256e0d43aee7633fc99de094967a794b32d1d",
+      "artwork": "Original SVG illustration"
+    },
+    {
+      "id": -1144043,
+      "skill": "Evaluate a pair of indicator tests together, including a contradictory record.",
+      "standard": "2.1.1.CS.1",
+      "indicator": "2.1.1.LI.1",
+      "pdf_page": 66,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=66",
+      "answer": {
+        "Red stays red and blue stays blue": "Pure water",
+        "Red turns blue and blue turns red": "Inconsistent record",
+        "Red stays red and blue turns red": "Acid solution",
+        "Red turns blue and blue stays blue": "Alkali solution"
+      },
+      "question_sha256": "3e7ef946d6162350a1b4ba9a13b19fbaea888e40ddec30568e4c3411b3b6d911",
+      "title": "Paired litmus tests",
+      "class_level": "S2",
+      "topic": "Exploring Materials",
+      "sub_topic": "Science and Materials in Nature",
+      "difficulty": "Medium",
+      "heading_page": 64,
+      "alignment": "direct",
+      "assessment": "Contradictory and valid paired litmus outcomes test the ability to distinguish acid, alkali and water.",
+      "blind": {
+        "A": {
+          "order": [
+            "Pure water",
+            "Inconsistent record",
+            "Acid solution",
+            "Alkali solution"
+          ],
+          "selection": "ABCD"
+        },
+        "B": {
+          "order": [
+            "Acid solution",
+            "Inconsistent record",
+            "Pure water",
+            "Alkali solution"
+          ],
+          "selection": "CBAD"
+        }
+      },
+      "image_sha256": "7cf09ffcc9d27dda623d4062c00536fdc373beddabb869a4f2b2f7982b0c9a1b",
+      "artwork": "Original SVG illustration"
+    },
+    {
+      "id": -1144044,
+      "skill": "Check proposed airflow against a pressure difference across an open airway.",
+      "standard": "2.2.1.CS.2",
+      "indicator": "2.2.1.LI.1",
+      "pdf_page": 71,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=71",
+      "answer": {
+        "Outside 101, lungs 99, arrow into the lungs": "Correct inward flow",
+        "Outside 100, lungs 102, arrow into the lungs": "Wrong direction, flow should be out",
+        "Outside 101, lungs 101, arrow out of the lungs": "Wrong, no net flow expected",
+        "Outside 100, lungs 101, arrow out of the lungs": "Correct outward flow"
+      },
+      "question_sha256": "1c3878aeb869ec0aeb08d27f8c733fd50489d6c35327a0a227935c548507b223",
+      "title": "Pressure and air movement",
+      "class_level": "S2",
+      "topic": "Processes for Living",
+      "sub_topic": "Essentials for Survival",
+      "difficulty": "Medium",
+      "heading_page": 68,
+      "alignment": "aligned",
+      "assessment": "Checking a proposed airflow direction with the pressure gradient samples diagram interpretation, including the equal-pressure case.",
+      "blind": {
+        "A": {
+          "order": [
+            "Correct outward flow",
+            "Wrong direction, flow should be out",
+            "Correct inward flow",
+            "Wrong, no net flow expected"
+          ],
+          "selection": "CBDA"
+        },
+        "B": {
+          "order": [
+            "Correct inward flow",
+            "Wrong direction, flow should be out",
+            "Wrong, no net flow expected",
+            "Correct outward flow"
+          ],
+          "selection": "ABCD"
+        }
+      },
+      "image_sha256": "9b99413a29568a27a5a4cf5fa4b8a99b66d64eda1ee5684c7fed063d4a8b3b7e",
+      "artwork": "Original SVG illustration"
+    },
+    {
+      "id": -1144045,
+      "skill": "Recognise four computer devices and match their appearance to their functions.",
+      "standard": "3.3.3.CS.1",
+      "indicator": "3.3.3.LI.1",
+      "pdf_page": 109,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=109",
+      "answer": {
+        "A pair of upright black boxes with front grilles and a USB lead": "Playing sound into the room",
+        "Square frames containing sets of angled blades": "Moving cooling air through the case",
+        "A small unit with a circular lens clipped above a screen": "Capturing a live video image",
+        "A rectangular metal drive with a printed label and a sealed top cover": "Reading saved files from a magnetic disk"
+      },
+      "question_sha256": "8ba4dd9cfd00a81ab28e162fda087dd674d42f3a73799793c4e7d59d1a7f23e3",
+      "title": "Computer equipment",
+      "class_level": "S3",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Consumer Electronics",
+      "difficulty": "Easy",
+      "heading_page": 108,
+      "alignment": "direct",
+      "assessment": "The task tests recognition of common desktop components and their functions.",
+      "blind": {
+        "A": {
+          "order": [
+            "Playing sound into the room",
+            "Capturing a live video image",
+            "Moving cooling air through the case",
+            "Reading saved files from a magnetic disk"
+          ],
+          "selection": "ACBD"
+        },
+        "B": {
+          "order": [
+            "Capturing a live video image",
+            "Moving cooling air through the case",
+            "Playing sound into the room",
+            "Reading saved files from a magnetic disk"
+          ],
+          "selection": "CBAD"
+        }
+      },
+      "image_sha256": "72d641640fb982070917eea9892378761fcdae94aa54f5cf4645eacdc69adce5",
+      "artwork": "Licensed or public-domain photographs in an original SVG layout"
+    },
+    {
+      "id": -1144046,
+      "skill": "Compare drag with weight and separate direction of motion from acceleration.",
+      "standard": "3.3.2.CS.1",
+      "indicator": "3.3.2.LI.1",
+      "pdf_page": 107,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=107",
+      "answer": {
+        "Upward 6 N, downward 10 N": "Speeding up, 4 N down",
+        "Upward 14 N, downward 10 N": "Slowing down, 4 N up",
+        "Upward 10 N, downward 10 N": "Constant speed, 0 N",
+        "Upward 8 N, downward 10 N": "Speeding up, 2 N down"
+      },
+      "question_sha256": "ed53d66c8066e4fda1cf15fc772fafb89219614b3dce15ebdafcf1a81dce35c8",
+      "title": "Drag and weight",
+      "class_level": "S3",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Forces Acting on Substances and Mechanisms",
+      "difficulty": "Medium",
+      "heading_page": 105,
+      "alignment": "direct",
+      "assessment": "The options distinguish direction of falling motion from acceleration due to the resultant of drag and weight.",
+      "blind": {
+        "A": {
+          "order": [
+            "Constant speed, 0 N",
+            "Speeding up, 2 N down",
+            "Speeding up, 4 N down",
+            "Slowing down, 4 N up"
+          ],
+          "selection": "CDAB"
+        },
+        "B": {
+          "order": [
+            "Slowing down, 4 N up",
+            "Constant speed, 0 N",
+            "Speeding up, 2 N down",
+            "Speeding up, 4 N down"
+          ],
+          "selection": "DABC"
+        }
+      },
+      "image_sha256": "08381173b6d7f7e05b63ed79aa83263d300adf231157f24071c857675686457a",
+      "artwork": "Original SVG illustration"
+    },
+    {
+      "id": -1144047,
+      "skill": "Distinguish the critical ray, partial refraction, normal incidence and total internal reflection.",
+      "standard": "3.3.1.CS.1",
+      "indicator": "3.3.1.LI.2",
+      "pdf_page": 104,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=104",
+      "answer": {
+        "Incidence at 42°": "Refracted ray runs along the boundary",
+        "Incidence at 0°": "Transmitted ray continues straight",
+        "Incidence at 60°": "Total internal reflection",
+        "Incidence at 25°": "Refracted angle exceeds incidence but is below 90°"
+      },
+      "question_sha256": "7716e7de73b4db9395bac0aa0bf7d98f877ceb25283a1bb09f6064327a6a5323",
+      "title": "Glass to air",
+      "class_level": "S3",
+      "topic": "Vigour Behind Life",
+      "sub_topic": "Powering the Future with Energy Forms",
+      "difficulty": "Medium",
+      "heading_page": 102,
+      "alignment": "direct",
+      "assessment": "Normal incidence, refraction and critical-angle cases directly apply the total internal reflection exemplar.",
+      "blind": {
+        "A": {
+          "order": [
+            "Refracted angle exceeds incidence but is below 90°",
+            "Transmitted ray continues straight",
+            "Refracted ray runs along the boundary",
+            "Total internal reflection"
+          ],
+          "selection": "CBDA"
+        },
+        "B": {
+          "order": [
+            "Total internal reflection",
+            "Refracted ray runs along the boundary",
+            "Transmitted ray continues straight",
+            "Refracted angle exceeds incidence but is below 90°"
+          ],
+          "selection": "BCAD"
+        }
+      },
+      "image_sha256": "ed8cdf56f9157b2f541a256653853ebda5849364bd6c8e280817b37fab91deb0",
+      "artwork": "Original SVG illustration"
+    },
+    {
+      "id": -1144048,
+      "skill": "Link the composition of natural gas and its separated products to their uses.",
+      "standard": "3.1.1CS2",
+      "indicator": "3.1.1.LI.1",
+      "pdf_page": 95,
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/GENERAL-SCIENCE-Curriculum.pdf#page=95",
+      "answer": {
+        "80% CH₄ and 20% C₂H₆": "Methane-rich natural gas",
+        "60% C₃H₈ and 40% C₄H₁₀": "Propane and butane blend for cooking",
+        "90% C₂H₆ and 10% CH₄": "Ethane-rich feed for making ethene",
+        "100% C₃H₈": "Pure propane fuel"
+      },
+      "question_sha256": "d69324022f9fe94595dc4c46a990c63d6c4688b05b86dabfb3acc8388554ce79",
+      "title": "Gas processing streams",
+      "class_level": "S3",
+      "topic": "Exploring Materials",
+      "sub_topic": "Science and Materials in Nature",
+      "difficulty": "Medium",
+      "heading_page": 90,
+      "alignment": "direct",
+      "assessment": "Recognising hydrocarbon composition and associating gas mixtures with named products now fits oil and gas composition and uses.",
+      "blind": {
+        "A": {
+          "order": [
+            "Pure propane fuel",
+            "Ethane-rich feed for making ethene",
+            "Propane and butane blend for cooking",
+            "Methane-rich natural gas"
+          ],
+          "selection": "DCBA"
+        },
+        "B": {
+          "order": [
+            "Pure propane fuel",
+            "Methane-rich natural gas",
+            "Ethane-rich feed for making ethene",
+            "Propane and butane blend for cooking"
+          ],
+          "selection": "BDCA"
+        }
+      },
+      "image_sha256": "462bad146fe10d5830537e3930bfb83cb26b990a470407b0ba1e44dae9aa1ac5",
+      "artwork": "Original SVG illustration"
+    }
+  ]
+}

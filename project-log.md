@@ -565,3 +565,7 @@ Changed broad SHS 1 practice and checked feedback. Preserved the focused drill p
 ## 2026-12-31 | SHS diagram practice
 
 Created 24 diagrams across eight subjects, then 24 more across four focus subjects. The same independent reviewer checked all 192 final matches and the curriculum pages without the keys. Replaced an overlapping indicator-selection task with an endpoint error graph and clarified how to solve a capacitor circuit from its text alternative. Preserved the #140 Chemistry additions and Daily gates, #134 review checks and #143 practice fixes. See the [teaching map](docs/05-testing/SHS_SCIENCE_24.md). No production writes.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+Prepared 36 classic and 12 four-marker questions against 811074e. Checked the original SHS diagrams and Chemistry ancestry, placements, independent answers, photographic sources, browser grading and additive installation on disposable data. See [verification](docs/05-testing/SHS_GENERAL_SCIENCE_48.md). No publication, merge or installation was made for this proposal.

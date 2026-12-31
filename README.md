@@ -43,10 +43,12 @@ In the app, choose **Free Play → BS6 → Mathematics**, turn on **Mathematical
 | --- | ---: | ---: |
 | Upper Primary · Primary 4–6 | 30 | 1,595 |
 | Junior High School · JHS 1–3 | 36 | 1,674 |
-| Senior High School · SHS 1–3 | 57 | 2,333 |
-| **9 classes across 28 subjects** | **123** | **5,602** |
+| Senior High School · SHS 1–3 | 57 | 2,381 |
+| **9 classes across 28 subjects** | **123** | **5,650** |
 
-The [catalogue](backend-rust/src/reviewed_questions.json) contains **5,609 unique questions**. The [teaching map](backend-rust/src/reviewed_curriculum.json) places 5,602 across 1,069 class-specific subtopics. [Seven are held out](backend-rust/src/curriculum_exceptions.json). Older database totals include a different set of records. What appears in a round depends on the installed questions, mode, date and filters.
+The [catalogue](backend-rust/src/reviewed_questions.json) contains **5,657 unique questions**. The [teaching map](backend-rust/src/reviewed_curriculum.json) places 5,650 across 1,069 class-specific subtopics. [Seven are held out](backend-rust/src/curriculum_exceptions.json). Older database totals include a different set of records. What appears in a round depends on the installed questions, mode, date and filters.
+
+The [General Science set](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) brings each SHS year to 24 classic questions and five visual activities in this subject. Three activities use photographs with credits in the answer review.
 
 The map references Ghana’s National Council for Curriculum and Assessment (NaCCA) materials. KwizBox is independent. Curriculum references do not imply NaCCA endorsement or teacher approval.
 

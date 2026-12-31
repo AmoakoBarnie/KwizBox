@@ -18,15 +18,21 @@ const indices = row => Array.from(String(row.answer_index), n => Number(n) - 1)
 // Set JHS_DIAGRAMS=1 for the extension only, with two questions per pool.
 // SHS_DIAGRAMS=1 exercises the single new diagram in each of 24 SHS pools.
 // SHS_DIAGRAMS=2 exercises two diagrams per pool in the four science and geography subjects.
+// GENERAL_SCIENCE=visual or classic tests one isolated batch across SHS 1–3.
+const general = process.env.GENERAL_SCIENCE
+if (general) assert.ok(['classic', 'visual'].includes(general))
+const classic = general === 'classic'
 const science = process.env.SHS_DIAGRAMS === '2'
-const shs = science || process.env.SHS_DIAGRAMS === '1'
+const shs = Boolean(general) || science || process.env.SHS_DIAGRAMS === '1'
 const extra = process.env.JHS_DIAGRAMS === '1'
 const width = Number(process.env.JHS_WIDTH || 320)
-const batch = science ? '2026-12-30-shs-science-24'
+const batch = classic ? '2026-12-31-shs-general-science-36'
+  : general ? '2026-12-31-shs-general-visual-12'
+  : science ? '2026-12-30-shs-science-24'
   : shs ? '2026-12-30-shs-diagrams-24' : extra ? '2026-12-28-jhs-diagrams-18' : '2026-12-27-jhs-interactive-45'
-const count = science ? 2 : shs ? 1 : extra ? 2 : 5
+const count = classic ? 12 : general ? 4 : science ? 2 : shs ? 1 : extra ? 2 : 5
 const grades = shs ? ['S1', 'S2', 'S3'] : ['B7', 'B8', 'B9']
-const subjects = science ? ['Biology', 'Physics', 'Chemistry', 'Geography']
+const subjects = general ? ['General Science'] : science ? ['Biology', 'Physics', 'Chemistry', 'Geography']
   : shs ? ['Mathematics', 'Physics', 'Biology', 'Chemistry', 'Geography', 'Economics', 'Computing', 'General Science']
   : ['Mathematics', 'Science', 'Computing']
 let server, browser
@@ -65,13 +71,16 @@ with db:
   const errors = []
   let checks = 0
   for (const grade of grades) {
-    if (checks === 30) await new Promise(resolve => setTimeout(resolve, 62000))
+    if ((classic && checks === 24) || checks === 30) await new Promise(resolve => setTimeout(resolve, 62000))
     const context = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
     const login = await context.request.post(base + '/auth/guest', {
       headers: { Origin: base }, data: { nickname: 'JHS tester ' + grade, class_level: grade },
     })
     assert.equal(login.status(), 200, await login.text())
     const page = await context.newPage()
+    if (general && process.env.GS_MISSING_IMAGE === '1') {
+      await page.route('**/media/questions/gs-*.svg', route => route.abort())
+    }
     page.on('pageerror', e => errors.push(e.message))
     page.setDefaultTimeout(8000)
     for (const subject of subjects) {
@@ -90,9 +99,34 @@ with db:
         const card = page.locator('.question-card')
         const key = row.answer_index
         if (q.question_type === 'diagram_label' || q.question_type === 'matching') {
-          if (q.question_type === 'diagram_label') {
+          const missing = general && process.env.GS_MISSING_IMAGE === '1'
+          const photo = /gs-0[159]\.svg$/.test(q.image_url)
+          if (missing) {
+            await expect(card.locator('.pair-descriptions .pair-prompt')).toHaveCount(4)
+            for (const prompt of q.prompts) await expect(card.locator('.pair-descriptions')).toContainText(prompt)
+          } else if (q.question_type === 'diagram_label') {
             const img = page.locator('.pair-diagram img')
             await expect.poll(() => img.evaluate(el => el.naturalWidth)).toBe(480)
+            if (photo) {
+              await expect(card.locator('.photo-credits')).toHaveCount(0)
+              // An SVG may load successfully even when a nested image failed.
+              const colours = await img.evaluate(el => {
+                const canvas = document.createElement('canvas')
+                canvas.width = 480
+                canvas.height = 320
+                const ctx = canvas.getContext('2d')
+                ctx.drawImage(el, 0, 0)
+                return [[74, 11], [250, 11], [74, 171], [250, 171]].map(([x, y]) => {
+                  const values = ctx.getImageData(x, y, 156, 104).data
+                  const palette = new Set()
+                  for (let k = 0; k < values.length; k += 4) {
+                    palette.add((values[k] << 16) | (values[k + 1] << 8) | values[k + 2])
+                  }
+                  return palette.size
+                })
+              })
+              assert.ok(colours.every(n => n > 500), JSON.stringify({ id: q.id, colours }))
+            }
             const markers = page.locator('.pair-marker')
             await expect(markers).toHaveCount(4)
             for (const zoom of [false, true]) {
@@ -117,14 +151,21 @@ with db:
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
             await page.locator('.pair-describe').click()
           }
-          await respond(card, row)
+          await respond(card, row, missing)
+          if (photo) {
+            const credits = card.locator('.photo-credits')
+            await credits.locator('summary').click()
+            await expect(credits.locator('li')).toHaveCount(4)
+            await expect(credits.locator('li a:first-child')).toHaveCount(4)
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+          }
         } else if (q.question_type === 'ordering' || q.question_type === 'multi_select') {
           await respondOther(card, row)
         } else if (q.question_type === 'fill_blank') {
           await card.locator('.blank-answer input').fill(row['option_' + 'abcd'[key]])
           await card.locator('.blank-answer button').click()
         } else {
-          assert.equal(q.question_type, 'blank_choice')
+          assert.equal(q.question_type, classic ? 'mcq' : 'blank_choice')
           await card.locator('.options button').nth(key).click()
         }
         await expect(page.locator('.feedback-line')).toHaveClass(/correct/)
@@ -139,7 +180,9 @@ with db:
   }
   assert.equal(checks, count * grades.length * subjects.length)
   assert.deepEqual(errors, [])
-  console.log('PASS', checks, shs ? 'SHS items and' : 'JHS items and', shs ? 96 : extra ? 72 : 36, 'aligned markers at fit and zoom, width', width)
+  if (classic) console.log('PASS', checks, 'General Science MCQs, width', width)
+  else if (general && process.env.GS_MISSING_IMAGE === '1') console.log('PASS', checks, 'text fallbacks, width', width)
+  else console.log('PASS', checks, shs ? 'SHS items and' : 'JHS items and', general ? 48 : shs ? 96 : extra ? 72 : 36, 'aligned markers at fit and zoom, width', width)
 } finally {
   await browser?.close()
   if (server && server.exitCode === null) {
@@ -149,12 +192,12 @@ with db:
   await rm(dir, { recursive: true, force: true })
 }
 
-async function respond(container, row) {
+async function respond(container, row, missing = false) {
   const expected = indices(row)
   const submit = container.locator('.submit-interactive')
   await expect(submit).toBeVisible()
   await expect(submit).toBeDisabled()
-  const diagram = row.question_type === 'diagram_label'
+  const diagram = row.question_type === 'diagram_label' && !missing
   const left = i => container.locator((diagram ? '.pair-marker' : '.pair-prompt') + '[data-index="' + i + '"]')
   const right = i => container.locator('.pair-choice[data-index="' + i + '"]')
   for (const [i, choice] of expected.entries()) {

@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+The [teaching map, test commands and release checks](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) describe two additive batches on top of 811074e. The local database rehearsal preserved prior attempts and results in both installation orders. Compare the current full question table and any additional drafts, check the future Daily date and obtain the owner's explicit permission before publication, merge or any live change.
+
 ## 2026-12-31 | SHS diagram practice
 
 The [teaching map and release checks](docs/05-testing/SHS_SCIENCE_24.md) cover `2026-12-30-shs-diagrams-24` and `2026-12-30-shs-science-24`. Both were verified on the catalogue at `fea017d`, including the 128 Chemistry additions from #140, the nine-class checks and the SHS 1 Mathematics fix. The 3,342 Daily dates remain intact. Check the live inventory and backup before any release. The separate admin picker still lists the earlier diagrams.
