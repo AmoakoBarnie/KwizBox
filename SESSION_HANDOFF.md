@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+Keep the 199 equation IDs for drills and existing attempts. The new preference applies to broad SHS 1 practice only. Recount the classic pools on main before adding new material and check Daily activation dates separately. Production installation and teacher review remain unverified.
+
 ## 2026-12-30 | Seven second rounds
 
 See the [item evidence and release boundary](docs/05-testing/SECOND_ROUNDS_84.md). The two new batches are additive. Verify the target database, back up before installation and recheck Daily eligibility dates before any deployment. The full fixture has 71 groups of at least 24 classic items.

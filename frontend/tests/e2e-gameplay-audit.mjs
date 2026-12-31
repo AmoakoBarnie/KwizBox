@@ -693,6 +693,31 @@ try {
     } finally { await f.context.close() }
   })
 
+  await run('a missed equation gets a substitution check only after grading', async () => {
+    const f = await fixture()
+    const { page, context } = f
+    try {
+      await page.setViewportSize({ width: 320, height: 640 })
+      const q = { ...questions[0], class_level: 'S1', question: 'Solve for x: 2x + 5 = 13.',
+        options: ['x = 3', 'x = 4', 'x = 6', 'x = 5'] }
+      await context.route('**/quiz/pack', route => route.fulfill({
+        headers: { 'X-Quiz-Attempt-Id': 'equation' }, json: [q],
+      }))
+      await context.route('**/quiz/check', route => route.fulfill({ json: {
+        is_correct: false, correct_index: 1, explanation: 'Subtract 5 and then divide by 2.',
+      } }))
+      await page.goto(base + '/quiz?class_level=S1&subject=Mathematics')
+      await expect(page.locator('button.option').first()).toBeVisible()
+      await expect(page.getByText(/Try your value/)).toHaveCount(0)
+      await page.locator('button.option').first().click()
+      await expect(page.locator('.practice-feedback')).toContainText('2 below 13')
+      await expect(page.locator('.practice-feedback')).toContainText('Subtract 5')
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+      assert.deepEqual(f.errors, [])
+      assert.deepEqual(f.unexpected, [])
+    } finally { await context.close() }
+  })
+
   await run('Free Play explains checked answers, then offers a delayed unscored retry', async () => {
     const f = await fixture()
     const { page, context } = f

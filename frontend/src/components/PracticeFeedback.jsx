@@ -10,12 +10,13 @@ import { answerText, isInteractive, isPair, practiceCorrect } from '../interacti
 import { PracticeBlank } from './BlankAnswer.jsx'
 import { ThemeMark } from './ThemeArt.jsx'
 import PracticeDiagram from './PracticeDiagram.jsx'
-import { practiceVisual } from '../practiceVisual.js'
+import { practiceVisual, substitutionHint } from '../practiceVisual.js'
 import './PracticeFeedback.css'
 import { playSound } from '../sound.js'
 
 function CompareAnswers({ question, reveal, choice, theme }) {
   const answer = answerText(question, reveal)
+  const hint = substitutionHint(question, choice, reveal)
   const visual = practiceVisual(question, answer, reveal.explanation)
   return (
     <>
@@ -36,6 +37,7 @@ function CompareAnswers({ question, reveal, choice, theme }) {
           {visual && <PracticeDiagram visual={visual} />}
           <div className="practice-reason">
             <h3><ThemeMark theme={theme} /> {visual?.title ?? 'Why this works'}</h3>
+            {hint && <p>{hint}</p>}
             <Solution question={question} explanation={reveal.explanation} />
           </div>
         </section>

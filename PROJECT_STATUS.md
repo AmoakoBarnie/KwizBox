@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
+
+SHS 1 Mathematics practice uses the [variety rule](docs/04-development/ADAPTIVE_PRACTICE.md#variety-in-shs-1-mathematics). The [audit](docs/05-testing/PHASE_2_AUDIT.md) records the independent review and known exceptions. Catalogue expansion and question reporting remain open.
+
 ## 2026-12-30 | Practice coverage
 
 The [84-question expansion](docs/05-testing/SECOND_ROUNDS_84.md) brings the reviewed fixture to 5,001 source records, 4,994 mapped items and 4,184 classic questions. Two independent AI reviews matched all final answers. Teacher review, deployment and production installation remain separate.
