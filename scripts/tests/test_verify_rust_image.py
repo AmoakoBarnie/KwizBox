@@ -160,6 +160,26 @@ class ImageVerifierTests(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError, "changed existing"):
                 verifier.verify_migration(database, original)
 
+    def test_fresh_migrations_require_every_shipped_version_and_no_unexpected_rows(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE _sqlx_migrations (version INTEGER PRIMARY KEY, success INTEGER)")
+        for migration in (verifier.REPOSITORY / "backend-rust/migrations").glob("*.sql"):
+            version, _ = migration.name.split("_", 1)
+            db.execute("INSERT INTO _sqlx_migrations VALUES (?, 1)", (int(version),))
+        db.commit()
+        verifier.verify_fresh_migrations(db)
+        for sql in (
+            "DELETE FROM _sqlx_migrations WHERE version = 10",
+            "UPDATE _sqlx_migrations SET success = 0 WHERE version = 10",
+            "INSERT INTO _sqlx_migrations VALUES (99999, 1)",
+        ):
+            with self.subTest(sql=sql):
+                db.execute(sql)
+                with self.assertRaisesRegex(AssertionError, "Fresh migrations are incomplete"):
+                    verifier.verify_fresh_migrations(db)
+                db.rollback()
+
     def test_timed_out_create_is_cleaned_up_by_its_reserved_name(self):
         calls = []
 

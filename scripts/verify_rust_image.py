@@ -521,6 +521,18 @@ def running_image(image, directory):
             print(f"Cleanup failed for disposable container {name}", file=sys.stderr)
 
 
+def verify_fresh_migrations(connection):
+    # SQLx records the numeric prefix. Parallel features can leave gaps in the
+    # sequence, so compare with every migration in this checkout, in order.
+    migrations = REPOSITORY / "backend-rust/migrations"
+    versions = sorted(int(path.stem.split("_", 1)[0]) for path in migrations.glob("*.sql"))
+    require(versions and len(set(versions)) == len(versions), "Invalid source migration list")
+    installed = connection.execute(
+        "SELECT version,success FROM _sqlx_migrations ORDER BY version"
+    ).fetchall()
+    require(installed == [(version, 1) for version in versions], "Fresh migrations are incomplete")
+
+
 def verify_empty_volume(image, directory, legacy_tables):
     require(not any(directory.iterdir()), "Empty-volume test must start without a database")
     with running_image(image, directory) as (_, api):
@@ -539,8 +551,7 @@ def verify_empty_volume(image, directory, legacy_tables):
                     "Fresh database failed its integrity check")
             require(connection.execute("PRAGMA foreign_key_check").fetchall() == [],
                     "Fresh schema contains invalid foreign keys")
-            require(connection.execute("SELECT version,success FROM _sqlx_migrations ORDER BY version")
-                    .fetchall() == [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1)], "Fresh migrations are incomplete")
+            verify_fresh_migrations(connection)
         _, ready = api.json("/ready")
         require(ready == {"status": "ready", "service": "KwizBox"},
                 "Empty schema is not ready")
