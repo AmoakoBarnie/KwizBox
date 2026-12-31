@@ -15,6 +15,7 @@
 | [ADR-010](decisions/ADR-010-secure-offline-cold-start.md) | Cache only the public app shell for secure offline cold-start | 2026-12-13 | Source/CI verified on `2c4cc788` in draft PR #6; all 11 jobs passed in run `49118239870`; merge/release pending and unauthorized |
 | [ADR-011](decisions/ADR-011-3d-mascots.md) | Use the same rigged 3D assets with and without WebGL 2 | 2026-12-13 | Implemented at owner request |
 | [ADR-022](decisions/ADR-022-game-audio.md) | Shared game audio, narration priority and optional offline music | 2026-12-29 | Implemented on feature branch |
+| [ADR-023](decisions/ADR-023-question-reports.md) | Review disputed questions from completed online attempts | 2026-12-31 | Phase 2.4 |
 
 ## Pre-existing implicit decisions (recorded for traceability; predates ADRs)
 

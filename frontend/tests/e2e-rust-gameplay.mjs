@@ -26,10 +26,19 @@ let log = ''
 try {
   const initialSchema = await readFile(join(repository, 'backend-rust/migrations/0001_initial_sqlite_schema.sql'), 'utf8')
   // A disposable Python-era schema also exercises Rust's additive migration.
+  const adminFixture = join(repository, 'backend-rust/tests/fixtures/admin')
   const seeded = spawnSync(process.env.PYTHON || 'python3', ['-c', `
 import json, sqlite3, sys
 db = sqlite3.connect(sys.argv[1])
-db.executescript(sys.stdin.read())
+schema = sys.stdin.read()
+db.executescript(schema)
+fixture = sqlite3.connect(':memory:')
+fixture.executescript(schema)
+with open(sys.argv[2], encoding='utf-8') as seed:
+    fixture.executescript(seed.read())
+staff = fixture.execute("SELECT username,password_hash,role FROM admin_users WHERE username='qmanager'").fetchone()
+db.execute("INSERT INTO admin_users(username,password_hash,role,is_active) VALUES(?,?,?,1)", staff)
+fixture.close()
 for question_id in range(1, 13):
     db.execute("""INSERT INTO questions
       (id,class_level,subject,topic,strand,difficulty,question,option_a,option_b,
@@ -55,7 +64,7 @@ for level, subject, count, offset in [
           (offset+i, level, subject, f'Fixture {level} {subject} {i}'))
 db.commit()
 db.close()
-`, database], { input: initialSchema, encoding: 'utf8' })
+`, database, join(adminFixture, 'seed.sql')], { input: initialSchema, encoding: 'utf8' })
   assert.equal(seeded.status, 0, seeded.stderr)
 
   const reservation = createServer()
@@ -184,6 +193,68 @@ db.close()
   assert.equal(me.total_questions, 12)
   assert.equal(me.lifetime_score, committedResult.score)
   assert.equal(me.progress.overall.questions_answered, 12)
+  // Simulate losing the receipt after the server accepted the report.
+  assert.equal(saved.reportAttempt, undefined)
+  assert.equal(saved.attempt_id, undefined)
+  const reportRequests = []
+  await page.route(base + '/quiz/question-reports', async route => {
+    reportRequests.push(route.request().postDataJSON())
+    if (reportRequests.length === 1) {
+      const response = await route.fetch()
+      assert.equal(response.status(), 200)
+      await route.abort('failed')
+    } else await route.continue()
+  })
+  const review = page.locator('.review-list .review').first()
+  await review.getByRole('button', { name: 'Report question 1', exact: true }).click()
+  await expect(review.getByRole('button', { name: 'Send report' })).toBeDisabled()
+  await review.locator('.qr-form select').selectOption('answer')
+  await review.getByRole('button', { name: 'Send report' }).click()
+  await review.getByRole('button', { name: 'Retry report' }).click()
+  await expect(review.getByRole('status')).toContainText('Report received')
+  assert.equal(reportRequests.length, 2)
+  assert.deepEqual(reportRequests[0], {
+    attempt_id: submissions[0].attempt_id, question_id: saved.feedback[0].question_id, reason: 'answer',
+  })
+  assert.deepEqual(reportRequests[0], reportRequests[1])
+
+  // Staff use a different browser profile from the learner.
+  const staff = await browser.newContext({ viewport: { width: 320, height: 740 } })
+  const teacher = await staff.newPage()
+  teacher.on('pageerror', error => errors.push(error.message))
+  const credentials = JSON.parse(await readFile(join(adminFixture, 'credentials.json'), 'utf8'))
+  await teacher.goto(base + '/admin')
+  await teacher.getByLabel('Username').fill('qmanager')
+  await teacher.getByLabel('Password').fill(credentials.admins.qmanager)
+  await teacher.getByRole('button', { name: 'Login', exact: true }).click()
+  const inbox = teacher.getByRole('region', { name: 'Question reports' })
+  const record = inbox.locator('details')
+  await expect(record).toHaveCount(1, { timeout: 15000 })
+  await record.locator('summary').click()
+  await expect(record).toContainText(saved.feedback[0].question)
+  await expect(record).toContainText('Correct answer')
+  await expect(record).not.toContainText('Isolated browser learner')
+  const correction = record.getByRole('button', { name: 'Needs correction' })
+  await expect(correction).toBeDisabled()
+  await record.getByRole('checkbox').check()
+  await correction.click()
+  await expect(inbox.getByRole('status')).toContainText('moved to Needs correction')
+  await inbox.getByRole('combobox').selectOption('needs_fix')
+  await record.locator('summary').click()
+  const retest = record.getByRole('button', { name: 'Record retest' })
+  await record.getByRole('checkbox').check()
+  await expect(retest).toBeDisabled()
+  await record.getByLabel('Correction PR number').fill('123')
+  await retest.click()
+  await expect(inbox.getByRole('status')).toContainText('moved to Correction retested')
+  await inbox.getByRole('combobox').selectOption('retested')
+  await record.locator('summary').click()
+  await expect(record).toContainText('PR #123')
+  await staff.close()
+  const unchanged = await (await context.request.get(base + '/auth/me')).json()
+  assert.equal(unchanged.lifetime_score, committedResult.score)
+  console.log('PASS question reporting, lost receipt, staff decision and retest at 320px')
+
   // Preserve the SPA context and fail Profile's separate refresh. The displayed
   // totals must therefore have come from the quiz's successful background fetch.
   const failProfileRefresh = route => route.fulfill({ status: 503, json: { detail: 'Isolated progress refresh failure' } })
@@ -381,6 +452,7 @@ db.close()
   await expect(friend).toHaveURL(base + '/summary')
   await expect(page.locator('.duel-rival-progress')).toContainText('Finished · 12/12')
   const guestResult = await friend.evaluate(() => JSON.parse(localStorage.getItem('kwizbox_last_result')))
+  await expect(friend.locator('.qr-link')).toHaveCount(0)
   assert.equal(guestResult.score, 120)
   assert.ok(!guestResult.unofficial)
   const guestBoard = friend.getByRole('region', { name: 'Duel leaderboard' })

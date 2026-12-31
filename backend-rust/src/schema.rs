@@ -189,6 +189,19 @@ const USER_COSMETIC_COLUMNS: &[&str] = &["user_id", "cosmetic_id", "purchased_at
 
 const USER_THEME_SELECTION_COLUMNS: &[&str] = &["user_id", "theme_id", "updated_at"];
 
+const REPORT_COLUMNS: &[&str] = &[
+    "id",
+    "question_id",
+    "reason",
+    "snapshot_json",
+    "reported_on",
+    "status",
+    "revision",
+    "reviewed_by",
+    "reviewed_at",
+    "correction_pr",
+];
+
 const ATTEMPT_COLUMNS: &[&str] = &[
     "attempt_id",
     "user_id",
@@ -222,6 +235,7 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
             pool,
             &[
                 ("quiz_attempts", ATTEMPT_COLUMNS),
+                ("question_reports", REPORT_COLUMNS),
                 ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
                 ("reward_transactions", REWARD_TRANSACTION_COLUMNS),
                 ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),
@@ -273,6 +287,9 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         sqlx::raw_sql(include_str!("../migrations/0008_duel_chat_blocks.sql"))
             .execute(&mut *tx)
             .await?;
+        sqlx::raw_sql(include_str!("../migrations/0009_question_reports.sql"))
+            .execute(&mut *tx)
+            .await?;
         sqlx::raw_sql(include_str!("../migrations/0010_avatar_style.sql"))
             .execute(&mut *tx)
             .await?;
@@ -282,6 +299,7 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
             pool,
             &[
                 ("quiz_attempts", ATTEMPT_COLUMNS),
+                ("question_reports", REPORT_COLUMNS),
                 ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
                 ("reward_transactions", REWARD_TRANSACTION_COLUMNS),
                 ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),

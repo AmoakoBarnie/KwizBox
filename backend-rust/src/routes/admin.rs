@@ -31,6 +31,7 @@
 //! (password hash present) and `status=disabled` is a no-op; that quirk is in
 //! the Python contract and is noted here rather than silently "fixed".
 
+use super::quiz::reports;
 use axum::{
     extract::{Path, Query, State},
     http::{header, HeaderValue, StatusCode},
@@ -2644,6 +2645,8 @@ pub fn router() -> Router<AppState> {
             .route("/chat-reports", get(chat_reports))
             .route("/users/{user_id}", get(user_detail))
             .route("/users/{user_id}/status", post(set_user_status))
+            .route("/question-reports", get(reports::list))
+            .route("/question-reports/{id}", post(reports::decide))
             .route("/questions", get(list_questions))
             .route("/questions", post(create_question))
             .route("/questions/{question_id}", put(update_question))

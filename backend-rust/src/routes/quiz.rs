@@ -37,6 +37,7 @@ mod learning;
 mod listening;
 mod practice;
 mod reading;
+pub(crate) mod reports;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -1864,6 +1865,7 @@ pub fn router() -> Router<AppState> {
         .route("/offline-pack", post(offline_pack))
         .route("/check", post(check))
         .route("/submit", post(submit))
+        .route("/question-reports", post(reports::report))
         .route("/progress", get(progress))
         .route("/learning", get(learning::get_learning))
 }

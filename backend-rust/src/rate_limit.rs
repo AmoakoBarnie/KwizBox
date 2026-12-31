@@ -121,6 +121,7 @@ fn limit_for(method: Method, raw_path: &str) -> Option<(&'static str, u64)> {
         {
             "/quiz/challenge/{code}/compare"
         }
+        (Method::POST, "/quiz/question-reports") => "/quiz/question-reports",
         (Method::POST, "/quiz/check") => "/quiz/check",
         (Method::POST, "/quiz/pack") => "/quiz/pack",
         (Method::POST, "/quiz/offline-pack") => "/quiz/offline-pack",
@@ -173,6 +174,7 @@ fn limit_for(method: Method, raw_path: &str) -> Option<(&'static str, u64)> {
         "/quiz/challenge/{code}/questions" => 15,
         "/quiz/challenge/{code}/submit" => 15,
         "/quiz/challenge/{code}/compare" => 30,
+        "/quiz/question-reports" => 30,
         "/quiz/check" => 30,
         "/quiz/pack" => 120,
         "/quiz/offline-pack" => 20,
@@ -246,6 +248,7 @@ mod tests {
             (Method::GET, "/quiz/challenge/ABC/questions", 15),
             (Method::POST, "/quiz/challenge/ABC/submit", 15),
             (Method::GET, "/quiz/challenge/ABC/compare", 30),
+            (Method::POST, "/quiz/question-reports", 30),
             (Method::POST, "/quiz/check", 30),
             (Method::POST, "/quiz/pack", 120),
             (Method::POST, "/quiz/offline-pack", 20),

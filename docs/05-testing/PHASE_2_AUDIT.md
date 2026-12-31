@@ -41,3 +41,33 @@ The [regression](../../scripts/tests/test_nine_class_reconciliation.py) checks e
 Of the original 271 SHS 1 Mathematics questions, 199 vary only the numbers in one equation. Removing them would shrink the bank and disturb issued attempts. Instead, [the chooser](../04-development/ADAPTIVE_PRACTICE.md#variety-in-shs-1-mathematics) keeps them for focused practice and prefers other tasks in broad rounds. After an incorrect attempt, learners can see what their own value produces alongside the original explanation.
 
 An independent review caught an early version that could repeat old questions ahead of fresh drills. We corrected the order. A second independent AI review tested the revised chooser in 80,512 combinations covering pack length, uniqueness and preference for fresh material. All passed. Across all 24 permutations of every drill, 14,328 incorrect choices gave the expected arithmetic and direction and all 4,776 correct choices suppressed the hint. The rule can defer a third due drill or allow more drills when fresh alternatives run short. No answer keys, past grades or Daily selections change.
+
+## 4. Question reports and teacher review
+
+31 December 2026 · [PR #144](https://github.com/AmoakoBarnie/KwizBox/pull/144) · [Design](../07-project-history/decisions/ADR-023-question-reports.md) · [Test record and handoff](PHASE_2_4_CHECKS.md)
+
+A separate AI reviewer inspected the migration, [Rust handlers](../../backend-rust/src/routes/quiz/reports.rs), learner control, [staff inbox](../../frontend/src/components/QuestionInbox.jsx) and tests before merge. The review used synthetic data. The reviewer found no blocking issue in the implementation.
+
+| Independent check | Observed result |
+| --- | --- |
+| Replay and ownership | Twelve concurrent inserts for the same version and reason yielded one case. Foreign, missing, anonymous and unfinished attempts failed the ownership query. Separate reasons and changed versions remained distinct. |
+| Decision history | Two competing updates produced one decision and one audit row. A simulated audit failure rolled back both writes. Stale decisions failed. Reopening preserved the prior audit trail. |
+| Storage and paging | Reapplying the migration preserved all 25 earlier application tables. Fresh and upgraded schemas agreed. Three pages returned 51 distinct cases. Integrity and foreign keys passed. |
+| Teacher display | The reviewer checked the component output with stubbed child components and reconstructed catalogue data for all 5,554 mapped IDs in 13 formats. These covered 81 images, 120 audio items, 252 reading questions, 120 calculations and 128 paired tasks. All 400 decision, checkbox and PR input combinations matched the expected rules. |
+
+The reviewer noticed that the teacher screen omitted calculation precision. It now shows the required number format. The guide explains separate staff profiles because learner cookies take precedence on the same browser. The duplicate requirement identifier was corrected to REQ-QUIZ-014.
+
+The SQL rehearsal and component checks complement the [Rust and browser integration run](https://github.com/AmoakoBarnie/KwizBox/pull/144/checks). The review covers software behaviour. It does not certify educational accuracy, PR contents, private recovery, release or teacher acceptance. BUG-070 stays open.
+
+### Integration review on 31 December 2026
+
+A second independent AI reviewer checked the combined changes from `40b83eb` and `main` at `53f9612`. The reviewer found no blocker. The review caught outdated catalogue totals in the [schema guide](../02-architecture/DATABASE_SCHEMA.md#reviewed-content). The guide now includes the 12 additional SHS 1 Accounting questions.
+
+| Check | Result |
+| --- | --- |
+| Existing databases | Five starting schemas, each with foreign keys on and off, passed 10 upgrade, restart and backup checks. All 27 application tables matched. Saved avatar choices and existing reports survived. |
+| Reports and decisions | Sixteen simultaneous submissions yielded one case. Six competing decisions yielded one revision and one audit entry. A failed audit insert rolled back the decision. Filtering and paging returned 47 open cases over three pages. |
+| Teacher view | The component displayed 5,662 mapped questions in 13 formats, including 141 image references, 252 reading questions, 120 audio items, 120 calculations and 188 paired tasks. |
+| Form rules | All 480 decision input combinations and 512 eligibility combinations passed. |
+
+The reviewer used the SQL from the Rust handlers, synthetic data and reconstructed question snapshots with a simulated React runtime. The [integrated CI checks](https://github.com/AmoakoBarnie/KwizBox/pull/144/checks) exercise the compiled service and browser. Teacher sign-off, private recovery and production verification remain open.

@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **25 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics`, `user_theme_selection` and `duel_chat_blocks`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **27 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics`, `user_theme_selection`, `duel_chat_blocks`, `question_reports` and `user_avatar_style`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -31,7 +31,7 @@ for band in (("B4", "B5", "B6"), ("B7", "B8", "B9"), ("S1", "S2", "S3")):
 PYTHON
 ```
 
-With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.md), [SHS 2](../05-testing/SHS2_214.md), [coverage](../05-testing/COVERAGE_605.md), [SHS 1 Biology](../05-testing/SHS1_BIOLOGY_76.md), [SHS 3 Biology](../05-testing/SHS3_BIOLOGY_60.md), [seven second rounds](../05-testing/SECOND_ROUNDS_84.md), [JHS expansion](../05-testing/JHS_432.md), [SHS Chemistry](../05-testing/SHS_CHEMISTRY_128.md), [two SHS diagram sets](../05-testing/SHS_SCIENCE_24.md) and [General Science](../05-testing/SHS_GENERAL_SCIENCE_48.md) additions this yields 5,657 unique IDs, 28 subjects, nine classes and 123 pools. The smallest source and mapped pools each have 12 questions before live and date filters. Keep these three inventories separate.
+With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.md), [SHS 2](../05-testing/SHS2_214.md), [coverage](../05-testing/COVERAGE_605.md), [SHS 1 Biology](../05-testing/SHS1_BIOLOGY_76.md), [SHS 3 Biology](../05-testing/SHS3_BIOLOGY_60.md), [seven second rounds](../05-testing/SECOND_ROUNDS_84.md), [JHS expansion](../05-testing/JHS_432.md), [SHS Chemistry](../05-testing/SHS_CHEMISTRY_128.md), [two SHS diagram sets](../05-testing/SHS_SCIENCE_24.md), [General Science](../05-testing/SHS_GENERAL_SCIENCE_48.md) and [SHS 1 Accounting](../05-testing/SHS1_ACCOUNTING_12.md) additions this yields 5,669 unique IDs, 28 subjects, nine classes and 123 pools. The smallest source and mapped pools each have 12 questions before live and date filters. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -39,7 +39,7 @@ With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.
 | Reviewed catalogue | The JSON embedded at build time. Adding an authored batch to Git alone leaves the mounted database unchanged. |
 | Playable questions | In reviewed mode, [learner_questions](../../backend-rust/src/learner_questions.sql) requires a matching active ID and the original or reviewed subject, class and question text. The reviewed row supplies the answer and explanation. |
 
-[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) require a supported curriculum path and a match on ID, original class and subject. The path supplies the current teaching labels. Of 5,657 reviewed records, 5,650 remain before live and format filters. The map covers 1,069 class-specific subtopics and includes 4,780 classic questions. All 123 class–subject pairs have at least 12 classic questions in the complete fixture. Seven excluded IDs stay in the source bank. Classic selection uses the same mapping with its format filter. Old challenge versions still resolve the original payload. See [ADR 020](../07-project-history/decisions/ADR-020-nacca-alignment.md). Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
+[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) require a supported curriculum path and a match on ID, original class and subject. The path supplies the current teaching labels. Of 5,669 reviewed records, 5,662 remain before live and format filters. The map covers 1,069 class-specific subtopics and includes 4,792 classic questions. All 123 class–subject pairs have at least 12 classic questions in the complete fixture. Seven excluded IDs stay in the source bank. Classic selection uses the same mapping with its format filter. Old challenge versions still resolve the original payload. See [ADR 020](../07-project-history/decisions/ADR-020-nacca-alignment.md). Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
 
 ### Interactive answer keys
 
@@ -311,7 +311,7 @@ quiz/membership/challenge status changes together.
 
 For a fresh database, `ensure_schema` runs the SQLx migrations and verifies all
 required tables. For an existing database, it first verifies the 13 legacy
-tables/critical columns, then applies the additive `0002`–`0007` SQL in one
+tables/critical columns, then applies the additive `0002`–`0010` SQL in one
 transaction and verifies the required columns of the new tables before serving requests.
 Existing user, question, session and progress rows are not rewritten.
 
@@ -379,3 +379,13 @@ The reviewed installer is insert-only. Withdraw an item using the activation swi
 ### duel_chat_blocks
 
 [Migration 0008](../../backend-rust/migrations/0008_duel_chat_blocks.sql) adds one row per blocking and blocked account pair. A non-null `reported_at` records the first report in Unix seconds. The pair is removed on account deletion or guest cleanup. Guests with owned duels, quiz or challenge sessions are retained during bulk cleanup. The table stores no transcript, nickname, duel code or message. Verify a backup before release. Fresh and existing databases both apply the migration.
+
+### question_reports
+
+[Migration 0009](../../backend-rust/migrations/0009_question_reports.sql) stores a case ID, signed question ID, reason, issued question JSON, UTC report date, status, revision, most recent staff username and decision time, and optional correction PR. The unique key combines question ID, reason and snapshot. A changed version can be reviewed independently. The queue index covers status and ID.
+
+No foreign key to users, attempts or the mutable bank is needed. Deleting an account or withdrawing a question leaves the editorial history intact. A decision updates one matching revision and writes `question.review` in `audit_logs` in the same transaction. See [ADR 023](../07-project-history/decisions/ADR-023-question-reports.md).
+
+### user_avatar_style
+
+[Migration 0010](../../backend-rust/migrations/0010_avatar_style.sql) stores an optional hair and outfit selection per user. Unlike a question report, the selection belongs to an account and is deleted with it. A database that already has avatar selections receives the missing report table at next startup. The additive migrations leave saved selections intact.

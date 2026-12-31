@@ -1,3 +1,4 @@
+import QuestionInbox from '../components/QuestionInbox.jsx'
 import { BrandIcon } from '../components/Wordmark.jsx'
 import CampusHeader from '../components/CampusHeader.jsx'
 import { editorPaths, subjectLabel } from '../subjects.js'
@@ -36,10 +37,11 @@ export default function Admin() {
     setErr(''); setBusy(true)
     try {
       const r = await api.admin.login({ username, password })
+      const info = await api.admin.me(r.access_token)
       localStorage.setItem(ADMIN_TOKEN, r.access_token)
       localStorage.setItem(ADMIN_INFO, JSON.stringify({ username: r.username, role: r.role, full_name: r.full_name }))
       setToken(r.access_token)
-      const info = await api.admin.me(r.access_token)
+      setTab(info.permissions.includes('users') ? 'dashboard' : 'reports')
       setMe(info)
     } catch (e) { setErr(e.message || 'Login failed') }
     finally { setBusy(false) }
@@ -52,7 +54,10 @@ export default function Admin() {
 
   useEffect(() => {
     if (token && !me) {
-      api.admin.me(token).then(setMe).catch(() => { logout() })
+      api.admin.me(token).then(info => {
+        setTab(info.permissions.includes('users') ? 'dashboard' : 'reports')
+        setMe(info)
+      }).catch(() => { logout() })
     }
   }, [token])
 
@@ -69,6 +74,7 @@ export default function Admin() {
           {perms.has('users') && <button aria-pressed={tab==='dashboard'} className={tab==='dashboard'?'tab active':'tab'} onClick={()=>setTab('dashboard')}>Dashboard</button>}
           {perms.has('users') && <button aria-pressed={tab==='users'} className={tab==='users'?'tab active':'tab'} onClick={()=>setTab('users')}>Users</button>}
           {perms.has('questions') && <button aria-pressed={tab==='questions'} className={tab==='questions'?'tab active':'tab'} onClick={()=>setTab('questions')}>Questions</button>}
+          {perms.has('questions') && <button aria-pressed={tab==='reports'} className={tab==='reports'?'tab active':'tab'} onClick={()=>setTab('reports')}>Question reports</button>}
           {perms.has('schools') && <button aria-pressed={tab==='schools'} className={tab==='schools'?'tab active':'tab'} onClick={()=>setTab('schools')}>School Codes</button>}
           {perms.has('leaderboard') && <button aria-pressed={tab==='leaderboard'} className={tab==='leaderboard'?'tab active':'tab'} onClick={()=>setTab('leaderboard')}>Leaderboards</button>}
           {perms.has('monitor') && <button aria-pressed={tab==='monitor'} className={tab==='monitor'?'tab active':'tab'} onClick={()=>setTab('monitor')}>Live / Monitor</button>}
@@ -84,6 +90,7 @@ export default function Admin() {
           {tab === 'dashboard' && <Dashboard token={token} perms={perms} />}
           {tab === 'users' && <Users token={token} />}
           {tab === 'questions' && <Questions token={token} />}
+          {tab === 'reports' && perms.has('questions') && <QuestionInbox token={token} />}
           {tab === 'schools' && <SchoolCodes token={token} />}
           {tab === 'leaderboard' && <Leaderboards token={token} />}
           {tab === 'monitor' && <Monitor token={token} />}
@@ -112,7 +119,7 @@ function AdminLogin({ onHome, onLogin, err, busy }) {
       <input aria-label="Username" placeholder="Username" value={u} onChange={e=>{setU(e.target.value); setLocalErr('')}} autoFocus />
       <input type="password" aria-label="Password" placeholder="Password" value={p} onChange={e=>setP(e.target.value)} />
       <button type="submit" className="btn primary big" disabled={busy}>Login</button>
-      <p className="hint">Authorized staff only. Activity is logged and audited.</p>
+      <p className="hint">Authorized staff only. Use a separate browser profile from learners. Activity is logged and audited.</p>
     </form>
   )
 }

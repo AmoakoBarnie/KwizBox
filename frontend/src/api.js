@@ -89,6 +89,7 @@ export const api = {
   offlinePack: (data, token, signal) => request('POST', '/quiz/offline-pack', { ...data, practice_catalogue: true }, token, { signal }),
   check: (data, token) => request('POST', '/quiz/check', data, token),
   submit: (data, token) => request('POST', '/quiz/submit', data, token),
+  reportQuestion: data => request('POST', '/quiz/question-reports', data),
   leaderboard: (params) => request('GET', `/quiz/leaderboard?${new URLSearchParams(params)}`),
   // School-vs-school competition: monthly points aggregated per school code
   leaderboardSchools: (limit = 20) => request('GET', `/quiz/leaderboard/schools?${new URLSearchParams({ limit })}`),
@@ -134,6 +135,9 @@ export const api = {
     cleanupGuests: (params, token) => request('DELETE', `/admin/cleanup/guests?${new URLSearchParams(params || {})}`, undefined, token),
     settings: (token) => request('GET', '/admin/settings', undefined, token),
     updateSetting: (key, data, token) => request('PUT', `/admin/settings/${key}`, data, token),
+    questionReports: (params, token, signal) => request('GET',
+      '/admin/question-reports?' + new URLSearchParams(params), undefined, token, { signal }),
+    reviewQuestion: (id, decision, token) => request('POST', '/admin/question-reports/' + id, decision, token),
     chatReports: (token) => request('GET', '/admin/chat-reports', undefined, token),
     audit: (token) => request('GET', '/admin/audit', undefined, token),
     admins: (token) => request('GET', '/admin/admins', undefined, token),
