@@ -196,17 +196,17 @@
       "answer": {
         "Coiled blood vessels inside the cup": "Initial filtration of blood",
         "First winding section of tubule after the cup": "Bulk reabsorption of glucose",
-        "Bend of a long hairpin that dips down into the medulla": "Builds a medullary salt gradient",
+        "Long hairpin loop that descends into the medulla and rises again": "Helps establish the medullary salt gradient",
         "Straight tube receiving fluid from several tubules": "Final adjustment of urine volume"
       },
-      "question_sha256": "bf09d26f358495a4cb014c0755f25a288cff85f22a2b4b2930e84f6dce7f2557",
-      "image_sha256": "89b4ebab80985515701c46aa1f7b247433ef0f5f45eb9fa1b4148ea11aa9d1ca",
+      "question_sha256": "c74de1c78519cdd6c9fe195babffe1a22e7310bd6046056fa2e0714570a7b899",
+      "image_sha256": "6f62a478e1e4b2c848429d5e5ecfb830945b598b20d417c3548677ee3bfed6f5",
       "skill": "Trace the renal tubule and relate the location of each structure to its function.",
       "pdf_page": 84,
       "blind_answers": [
         "Initial filtration of blood",
         "Bulk reabsorption of glucose",
-        "Builds a medullary salt gradient",
+        "Helps establish the medullary salt gradient",
         "Final adjustment of urine volume"
       ]
     },
@@ -220,10 +220,10 @@
         "Upper chamber on the viewer’s left": "Receives blood from the body",
         "Upper chamber on the viewer’s right": "Receives blood from the lungs",
         "Lower chamber on the viewer’s left": "Pumps blood to the lungs",
-        "Thick-walled lower chamber on the viewer’s right": "Pumps blood to the body"
+        "Lower chamber on the viewer’s right": "Pumps blood to the body"
       },
-      "question_sha256": "3bc4adefb17f951c64a99663c9e29320f971b28faccb88d49288dbc2ad0111d5",
-      "image_sha256": "a2443c518836fd2d5f3262807d46780096bf09ddd689d8506c3b688f94483244",
+      "question_sha256": "ab67e5a0c80e9dbfd1560981cdc7045efba86534b786f3fa2676c57a0028fa51",
+      "image_sha256": "2f50e0af3556081cda562b172e7b394bddb14b31123276ce890c0971cca5b33e",
       "skill": "Use anatomical orientation to distinguish the receiving and pumping roles of each chamber.",
       "pdf_page": 84,
       "blind_answers": [
@@ -263,20 +263,20 @@
       "indicator": "2.3.1.LI.4",
       "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=122",
       "answer": {
-        "Capacitor initially at 0 V": "6 mA to the right",
-        "Capacitor initially at 3 V": "3 mA to the right",
-        "Capacitor initially at 6 V": "Zero current",
-        "Capacitor initially at 9 V": "3 mA to the left"
+        "Capacitor initially at 0 V": "6 mA right, charging",
+        "Capacitor initially at 3 V": "3 mA right, charging",
+        "Capacitor initially at 6 V": "Zero current, charge unchanged",
+        "Capacitor initially at 9 V": "3 mA left, discharging"
       },
-      "question_sha256": "381ef852a5bd3e5b8a0684d7ce3e9ff6e808bcc01acc5fe4eb100d79ba71bc14",
+      "question_sha256": "0fc26176b4134e1c92f2f6dc7d80016ade632bc5201965a6f8cfd449f552cb55",
       "image_sha256": "fd9f7fb955f9e6a11d586a9bd905b2e282dfd1d1bd2c1a6a8842c597fa868eca",
-      "skill": "Determine the initial direction and magnitude of current in a DC circuit with a precharged capacitor.",
+      "skill": "Relate initial current direction and magnitude to charging and discharging in a DC circuit.",
       "pdf_page": 122,
       "blind_answers": [
-        "6 mA to the right",
-        "3 mA to the right",
-        "Zero current",
-        "3 mA to the left"
+        "6 mA right, charging",
+        "3 mA right, charging",
+        "Zero current, charge unchanged",
+        "3 mA left, discharging"
       ]
     },
     {
@@ -361,7 +361,7 @@
         "Air descending the sunny slope beyond the summit": "Warming in the rain shadow"
       },
       "question_sha256": "9dd159a246ac23fdda93de7982d643ad19bca8728e701f8df217ee0f8490b4d5",
-      "image_sha256": "8cc9a7bcf9b7121b6bbbd1b3320024a89d1f02287cdf7cf9ae68134d3ea47540",
+      "image_sha256": "f1155e25cfa40bc7ab0961381842fb26accfaf1c62456f3f1bcce042f46aff48",
       "skill": "Connect windward ascent and leeward descent with stages of relief rainfall.",
       "pdf_page": 74,
       "blind_answers": [
@@ -475,7 +475,7 @@
         "The gold dot is one tick left of the cross": "1 mL early, too low",
         "The gold dot is two ticks right of the cross": "2 mL late, too high"
       },
-      "question_sha256": "921c5c43b73f853b4d5160fece7621535cc5487a0e2906b05504f308ebbe3ca1",
+      "question_sha256": "89d47afd8ff29f2fcefef6d6bde3cd29b3bac8693dcc2a9518e49771611141a3",
       "image_sha256": "8393c12f2ecf8c64859d8137e9f3b745d5601e71f6a479b78368702efef38b33",
       "skill": "Use a titration curve to infer the direction and size of endpoint error and its effect on an acid estimate.",
       "pdf_page": 100,
@@ -522,7 +522,7 @@
         "A single long loop with a very narrow neck and no shortcut": "Second"
       },
       "question_sha256": "c5f1686e03bde58ac88816514589adea217562e8548a113192a38a526d52f6ee",
-      "image_sha256": "c3a9cb8ca8e972a2d81682e235184b3a8df2a975038a337015ae11dbcb47a3d7",
+      "image_sha256": "650df8823b144b21cc07750a7ce0b63522ea8d4d0fbbfe0c5aef309d0d198a25",
       "skill": "Sequence channel changes from a broad bend to an isolated oxbow lake.",
       "pdf_page": 98,
       "blind_answers": [

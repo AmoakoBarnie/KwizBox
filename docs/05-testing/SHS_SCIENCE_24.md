@@ -21,7 +21,7 @@ The numbers below match the second workbook. Add 24 to find the SVG number. For 
 | 9 | SHS 2 | Biology | Trace the renal tubule and relate the location of each structure to its function. | 2.4.1.CS.1 | 2.4.1.LI.2 | [84](https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=84) |
 | 10 | SHS 2 | Biology | Use anatomical orientation to distinguish the receiving and pumping roles of each chamber. | 2.4.1.CS.1 | 2.4.1.LI.1 | [84](https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=84) |
 | 11 | SHS 2 | Physics | Calculate work from the area under a force–extension graph after converting units. | 2.1.2.CS.1 | 2.1.2.LI.3 | [96](https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=96) |
-| 12 | SHS 2 | Physics | Determine the initial direction and magnitude of current in a DC circuit with a precharged capacitor. | 2.3.1.CS.2 | 2.3.1.LI.4 | [122](https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=122) |
+| 12 | SHS 2 | Physics | Relate initial current direction and magnitude to charging and discharging in a DC circuit. | 2.3.1.CS.2 | 2.3.1.LI.4 | [122](https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=122) |
 | 13 | SHS 2 | Chemistry | Reverse one path in an enthalpy cycle to infer a missing signed change. | 2.1.1.CS.1 | 2.1.1.LI.3 | [65](https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=65) |
 | 14 | SHS 2 | Chemistry | Read each burette scale, subtract the initial reading and calculate the amount neutralised. | 2.1.2.CS.2 | 2.1.2.LI.5 | [75](https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=75) |
 | 15 | SHS 2 | Geography | Locate the four major internal layers on a cross-section of Earth. | 2.1.1.CS.1 | 2.1.1.LI.1 | [67](https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=67) |
@@ -37,7 +37,7 @@ The numbers below match the second workbook. Add 24 to find the SVG number. For 
 
 ## Independent review
 
-One independent AI reviewer saw the drawings, text descriptions, shuffled choices and source pages without the authored key. The final 96 selections agree by answer text. The reviewer checked the following revisions.
+In the first review, one independent AI reviewer saw the drawings, text descriptions, shuffled choices and source pages without the authored key. All 96 selections agreed by answer text at that stage. The reviewer checked the following revisions.
 
 - Items 1, 4 and 8 distinguish separate focus controls, varying optical media and the vertical contour interval.
 - Item 9 distinguishes blood from filtrate and relates the structures to their roles. Item 12 places both components and their common reference in the stem so a text-only reader can determine current direction.
@@ -45,6 +45,19 @@ One independent AI reviewer saw the drawings, text descriptions, shuffled choice
 - Item 21 now tests the sign and magnitude of endpoint error and the resulting bias in the estimated amount of acid. The reviewer solved the replacement independently.
 
 These are original practice tasks. Schematic diagrams omit details outside the question. A matching task samples the stated skill. It cannot by itself assess the ability to draw a section, perform a practical or construct a titration curve. The editorial distribution is two easy, thirteen medium and nine hard. Teacher review and formal endorsement are separate.
+
+### Follow-up review on 31 December 2026
+
+Two additional AI reviewers independently solved all 192 matches across both sets with shuffled choices and hidden keys. Each matched all 192. A separate curriculum reviewer verified the year, teaching path, standard and indicator on 45 distinct PDF pages across eight subjects. The numbers below refer to the second set. The linked SVG filenames use the combined sequence.
+
+- [9](../../backend/static/questions/shs-33.svg) shows an open path for filtrate from the cup through the tubule to the collecting duct. The label and explanation refer to the whole loop of Henle.
+- [10](../../backend/static/questions/shs-34.svg) makes the left ventricular wall more distinct. The text locates the chambers by position alone.
+- [12](../../backend/static/questions/shs-36.svg) gives the current rule and asks learners to relate the initial current to the change in capacitor charge.
+- [16](../../backend/static/questions/shs-40.svg) separates the rising air arrow from the rain.
+- [21](../../backend/static/questions/shs-45.svg) explains why the colour change should fall in the steep part of the titration curve.
+- [23](../../backend/static/questions/shs-47.svg) keeps both junctions open in the third panel so the shortcut and the old channel remain visibly connected.
+
+Both reviewers solved all 24 revised matches with fresh shuffles and checked the rendered diagrams. The curriculum reviewer rechecked the four revised question records. All stored answer positions stayed the same. The updated checksums in the [item evidence](SHS_SCIENCE_24.json) cover these revisions.
 
 ## Similarity review
 
@@ -66,7 +79,7 @@ On 31 December the combined review compared the 48 SHS prompts with each other a
 
 The first 5,561 rows and their path assignments are unchanged. The two blocks bring the source to 5,585 and then 5,609 rows. In the [source register](NACCA_ALIGNMENT.json), the intermediate snapshot uses the main revision plus the first batch. The preceding counts, answer text and asset hashes are checked separately for each block.
 
-Duplicate checking against the current production database and unseen drafts remains pending.
+The follow-up screen compared the 48 final prompts with 10,201 distinct normalised texts from repository JSON at [the integrated baseline](https://github.com/AmoakoBarnie/KwizBox/commit/fea017d645efcdfb1540f3fcadd2c808a9f1d55a) and the #66 catalogue. No prompts matched each other or those texts, including after masking digits. The production database and unseen drafts remain outside this comparison.
 
 ## Verification and release
 
