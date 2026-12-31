@@ -1,39 +1,57 @@
-# PROJECT_BRIEF.md
+# KwizBox | Practice beyond the classroom
 
-> Part of `docs/01-project-planning/`. What KwizBox is and why it exists.
-> Verified against the live system 2026-11-10.
+**A free quiz app for Ghanaian learners from Primary 4 to Senior High School 3.** An independent developer maintains KwizBox. The web app is available now. A school pilot is proposed.
 
-## What we are building
+[Try the app](https://kwizbox-gh.fly.dev/) · [See a worked example](../../README.md#try-one-question-here) · [Talk to the project](https://kwizbox-gh.fly.dev/about)
 
-KwizBox is a mobile-first STEM trivia app for Ghanaian learners, built to the NaCCA curriculum. Learners pick a class level and a subject, answer quiz rounds of usually 12 questions, and earn points through streaks, combos, and badges. They climb leaderboards and challenge friends head-to-head with shareable codes. A 3D mascot reacts to their answers.
+## The problem to solve
 
-The question bank holds 7,922 questions, 7,858 of them active. It grew from 3,230 to 7,710, then to 7,890 when PR #2's 180 were merged on 2026-11-10, and to 7,922 after 32 later additions. The 64 retired duplicates remain in the file but are inactive.
+A learner has a connection now, a phone to use later and a topic that still needs practice. If each question requires a connection, revision stops when the data runs out. If the learner only sees a mark, it can be hard to work out what went wrong.
 
-## Why we are building it
+KwizBox lets a learner download a set while connected, answer without a network and read the explanations on the same device. Low-data mode offers text-only packs. An online round can go further with worked calculations, diagrams, listening or highlighted evidence from a passage.
 
-- Learning in Ghana is exam-oriented and content-scarce. Practice material that feels like a game, not a past paper, is rare.
-- Most target devices are low-end Android phones on metered or 3G data. The app is built mobile-first and low-data: a PWA, small payloads, and a cached shell.
-- The question bank is large and tagged by curriculum (class, subject, strand, topic, sub-topic, difficulty). That supports targeted practice instead of random trivia.
+## Follow one learning goal
 
-## Who will use it
+Ghana’s [Basic 6 mathematics curriculum, PDF page 155](https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6.pdf#page=155) asks learners to use different strategies to solve proportional reasoning problems. In [one KwizBox example](../../README.md#try-one-question-here), a learner knows what five notebooks cost and needs the price of eight.
 
-- **Primary users:** learners from Primary 4 (B4) through JHS 3 (B9), about 9 to 16 years old, plus senior-level students (S1 to S3, SHS 1 to 3) added in later phases.
-- **Secondary:** teachers, who get school codes and class leaderboards, parents, and school administrators. Administrators get a dashboard for users, questions, school codes, audit, and exports.
-- **Guest mode:** anyone can play without registering. The device holds a session cookie. Online progress belongs to a server guest record, stays off leaderboards and does not transfer at signup.
+A first hint asks for the price of one. A second suggests dividing by five and multiplying by eight. The worked solution connects each operation to a quantity. A teacher can then change both the goods and the numbers to see whether the learner can use the method again.
 
-## What success looks like
+| What a reviewer can check | Evidence |
+| --- | --- |
+| Open a quiz without registering | [Basic 6 Mathematics](https://kwizbox-gh.fly.dev/choose-quiz?class_level=B6&subject=Mathematics&calculations=true) → **Start quiz**. The first problem varies. |
+| Trace the example to its source | Find item `-1133901` in the [calculation review](../05-testing/UPGRADE_5_REVIEW.json#L1507) and [teaching map](../../backend-rust/src/reviewed_curriculum.json). The indicator is `B6.1.4.2.3`. |
+| Check offline access | [Save a pack](../APP_DOCUMENTATION.md#offline-practice), wait for readiness, disconnect and reopen in the same browser. The specialised calculation activity requires internet. |
+| Inspect content quality | [Mapping rules](../07-project-history/decisions/ADR-020-nacca-alignment.md), [held and transferred questions](../../backend-rust/src/curriculum_exceptions.json), [review evidence](../README.md#question-sets-and-review-records) and [automated checks](../../scripts/tests/test_nacca_alignment.py). |
 
-- The app runs on a low-end Android phone over 3G without frustration.
-- Learners return. Streaks, a daily challenge, and friend challenges should bring them back.
-- The app reaches the public. The backend runs on Fly.io, the Play Store listing goes live in M4, and policy pages (Privacy, Terms, Cookie) are in place under `frontend/src/pages/`.
-- The question bank keeps growing with reviewed content (7,890 today).
+The catalogue describes available **content**. Some batches have independent AI answer checks. Qualified teachers would still need to assess classroom fit. The catalogue counts establish neither adoption nor learning gains. No pilot results or formal endorsement are claimed.
 
-## Project boundaries
+## Proposed school pilot
 
-**In scope:** the trivia app as a web PWA and an Android build through Capacitor, its backend API, the question bank and the tooling around it, deployment, and the admin dashboard.
+**Can Basic 6 learners apply proportional reasoning to a new situation one week after practice?**
 
-**Out of scope for the current milestone:** offline quiz packs, push notifications, multi-language support in Twi, Ga, or Ewe, analytics dashboards, adaptive difficulty, and monetization. See `SCOPE.md`.
+A four-week feasibility study would start with one topic. A participating school, a teacher lead, permission arrangements and a costed budget would need to be agreed before recruitment.
 
-## Current status in one paragraph
+| When | What the pilot would do | What funding would cover |
+| --- | --- | --- |
+| Week 1 | Teachers check the wording, answers and curriculum placement. Select suitable offline questions and reserve two equivalent sets of unseen problems. | Teacher review time and corrections |
+| Week 2 | Give a short, unaided baseline task. Help learners save a pack, disconnect and reopen it on the phones they can access. | Classroom setup, connectivity and shared device access |
+| Week 3 | Run short practice sessions with explanations. Record where learners get stuck and why a download or restart fails. | Facilitation, device testing and accessibility fixes |
+| Week 4 | After a week without further practice on the topic, use the second set without hints. Ask teachers which explanations need changing. | Assessment, analysis and a plain-language report |
 
-The core loop works: register or play as a guest, choose a quiz, play, see results, and find progress, leaderboards, challenges, and admin tools. There is an Android build. The app has been live on Fly.io since 2026-11-14 at https://kwizbox-gh.fly.dev. M1, the move from SQLite to Postgres, was rejected by the owner and is out of scope, so the app stays on SQLite. Production moved to a Rust backend on 2026-12-11 (release v9), with FastAPI kept in the repo for parity checks and rollback. M3, rebuilding the Android APK against the public backend, is next, followed by the Play Store submission in M4. Security work, including rate limits, security headers, cookie auth, and secret scanning in CI, is ongoing.
+### What would count as progress
+
+- **Learning.** Compare each learner’s percentage correct on the two unseen tasks. Report the average change in percentage points, number of matched pairs and missing follow-ups. Change in one group alone cannot establish causation.
+- **Access.** Report successful offline restarts and completed packs out of all attempts. Record device and connection barriers, including learners unable to start. Use a teacher tally because offline results stay on the device.
+- **Quality and cost.** Report questions accepted, revised or held by teachers. Divide actual pilot spending by the number of learners completing both assessments and show one-time costs separately.
+
+Use school and guardian permission and learner assent. Offer a paper alternative. Keep the matching key with the school, agree on deletion dates before collection and share only aggregate results that protect small groups. Keep names, scores, screenshots of learners and account details out of public reports. See the [app privacy policy](https://kwizbox-gh.fly.dev/privacy-policy).
+
+The decision after the pilot would be whether to improve the explanations, address phone access or test a larger comparison with another class. Teachers would receive a summary of findings and the revised practice set.
+
+## Delivery and continuity
+
+The [web client and Android project](../02-architecture/SYSTEM_ARCHITECTURE.md) share one interface. The hosted configuration uses Rust and SQLite. The [Android builds on GitHub](https://github.com/AmoakoBarnie/KwizBox/releases) are test releases. [CI](https://github.com/AmoakoBarnie/KwizBox/actions/workflows/ci.yml) checks changes separately from live installation.
+
+Keeping practice free requires a plan for hosting, support and ongoing teacher review. The pilot would record these recurring costs separately so a school or funder can judge the cost of extending the work to another class.
+
+[Back to KwizBox](../../README.md) · [Review the catalogue counts](../02-architecture/DATABASE_SCHEMA.md#reviewed-content)

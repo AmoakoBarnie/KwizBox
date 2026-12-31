@@ -18,6 +18,16 @@ assert len({r["id"] for r in rows}) == len(rows)
 print("questions", len(rows), "subjects", len({s for c, s in pools}))
 print("classes", len({c for c, s in pools}), "pools", len(pools))
 print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
+
+paths = json.loads(Path("backend-rust/src/reviewed_curriculum.json").read_text(encoding="utf-8"))
+mapped = {i: (p["class_level"], p["subject"]) for p in paths for i in p["ids"]}
+assert len(mapped) == sum(len(p["ids"]) for p in paths)
+assert set(mapped) <= {r["id"] for r in rows}
+print("mapped", len(mapped), "held", len(rows) - len(mapped), "paths", len(paths))
+print("mapped subjects", len({s for c, s in mapped.values()}))
+for band in (("B4", "B5", "B6"), ("B7", "B8", "B9"), ("S1", "S2", "S3")):
+    groups = Counter((c, s) for c, s in mapped.values() if c in band)
+    print(band, "class-subject pairs", len(groups), "mapped questions", sum(groups.values()))
 PYTHON
 ```
 
