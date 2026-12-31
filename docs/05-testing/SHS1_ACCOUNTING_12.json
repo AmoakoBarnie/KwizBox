@@ -1,0 +1,462 @@
+{
+  "baseline": "aeb50d322daeb94f19ff07086cf38254dad93b5c",
+  "review": "Editorial review with two independent blind AI reviews. Indicator descriptions are paraphrases. No formal endorsement.",
+  "teacher": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf",
+  "source_sha256": {
+    "teacher": "60539736461efeb85ab2f4419dd34db06600d54bf777e6b72338e01a84962e6f",
+    "learner": "a3325f56787204d791098d3ecc8b5f8ba9aad004c57ac77b75d43933674951ae"
+  },
+  "items": [
+    {
+      "id": -1145001,
+      "week": 1,
+      "sub_topic": "Conceptual Framework",
+      "learning_indicator": "Identify a quality of useful accounting information.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=23",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=15"
+      ],
+      "heading_page": 8,
+      "answer": "Timeliness",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "Understandability",
+            "B": "Consistency",
+            "C": "Objectivity",
+            "D": "Timeliness"
+          },
+          "choice": "D"
+        },
+        "gold": {
+          "choices": {
+            "A": "Objectivity",
+            "B": "Understandability",
+            "C": "Timeliness",
+            "D": "Consistency"
+          },
+          "choice": "C"
+        }
+      },
+      "comparison": "The deadline determines whether information is useful for a particular decision.",
+      "question_sha256": "ab49509defd0225f9ca158b26c1dd39f20ed52bb72444a9139663680d48c0ecd",
+      "difficulty": "Easy"
+    },
+    {
+      "id": -1145002,
+      "week": 2,
+      "sub_topic": "Conceptual Framework",
+      "learning_indicator": "Relate a user’s information needs to a particular decision.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=29",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=18"
+      ],
+      "heading_page": 8,
+      "answer": "Whether earlier supplier invoices were paid on time",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "The maintenance history of the bakery’s ovens",
+            "B": "Whether earlier supplier invoices were paid on time",
+            "C": "The number of products listed for sale",
+            "D": "The number of shifts worked each month"
+          },
+          "choice": "B"
+        },
+        "gold": {
+          "choices": {
+            "A": "Whether earlier supplier invoices were paid on time",
+            "B": "The number of shifts worked each month",
+            "C": "The number of products listed for sale",
+            "D": "The maintenance history of the bakery’s ovens"
+          },
+          "choice": "A"
+        }
+      },
+      "comparison": "Assess a supplier’s credit decision using payment behaviour. The credit purchase in item 4 instead concerns how the buyer records an asset.",
+      "question_sha256": "dd8fbe7f6ff0baca1197612d1dcd5d7e47a2285ea782f5d960cd0bcc65a15078",
+      "difficulty": "Easy"
+    },
+    {
+      "id": -1145003,
+      "week": 2,
+      "sub_topic": "Conceptual Framework",
+      "learning_indicator": "Explain why accounting standards help users interpret reports.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=29",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=20"
+      ],
+      "heading_page": 8,
+      "answer": "It would put both sales totals on a common basis",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "It would make both shops earn the same profit",
+            "B": "It would put both sales totals on a common basis",
+            "C": "It would ensure both shops sell the same quantity",
+            "D": "It would make all March customers pay in March"
+          },
+          "choice": "B"
+        },
+        "gold": {
+          "choices": {
+            "A": "It would make all March customers pay in March",
+            "B": "It would ensure both shops sell the same quantity",
+            "C": "It would make both shops earn the same profit",
+            "D": "It would put both sales totals on a common basis"
+          },
+          "choice": "D"
+        }
+      },
+      "comparison": "Compare sales recognised under one common rule. This addresses comparability between businesses, distinct from whether data arrives in time.",
+      "question_sha256": "e4326d9748534e75d23ceda68aef2d7184a1a95e3c19a805d7201f2122de8a50",
+      "difficulty": "Medium"
+    },
+    {
+      "id": -1145004,
+      "week": 5,
+      "sub_topic": "Financial Data Analysis",
+      "learning_indicator": "Apply double entry to a non-current asset bought on credit.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=51",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=37"
+      ],
+      "heading_page": 24,
+      "answer": "Debit machinery and credit Keta Tools",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "Debit Keta Tools and credit machinery",
+            "B": "Debit machinery and credit Keta Tools",
+            "C": "Debit machinery and credit bank",
+            "D": "Debit purchases of goods for resale and credit Keta Tools"
+          },
+          "choice": "B"
+        },
+        "gold": {
+          "choices": {
+            "A": "Debit purchases of goods for resale and credit Keta Tools",
+            "B": "Debit machinery and credit bank",
+            "C": "Debit Keta Tools and credit machinery",
+            "D": "Debit machinery and credit Keta Tools"
+          },
+          "choice": "D"
+        }
+      },
+      "comparison": "Separate a non-current asset from a purchase for resale. The liability to a supplier also rules out an immediate cash payment.",
+      "question_sha256": "f92ceb19ce6e79a78d6919bae6178f5d78e93d8a86b362a56c6a6029895305fe",
+      "difficulty": "Medium"
+    },
+    {
+      "id": -1145005,
+      "week": 6,
+      "sub_topic": "Financial Data Analysis",
+      "learning_indicator": "Choose a book of original entry from the direction of a return.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=56",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=41"
+      ],
+      "heading_page": 24,
+      "answer": "Returns outwards day book",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "Returns inwards day book",
+            "B": "Purchases day book",
+            "C": "Returns outwards day book",
+            "D": "Sales day book"
+          },
+          "choice": "C"
+        },
+        "gold": {
+          "choices": {
+            "A": "Returns inwards day book",
+            "B": "Returns outwards day book",
+            "C": "Purchases day book",
+            "D": "Sales day book"
+          },
+          "choice": "B"
+        }
+      },
+      "comparison": "Identify the direction of the return from the buyer’s perspective. The earlier invoicing item asks which document requests payment.",
+      "question_sha256": "e70d10a2d5222de78775325165825e8c6309df10288894bf3c14913f0d774564",
+      "difficulty": "Easy"
+    },
+    {
+      "id": -1145006,
+      "week": 7,
+      "sub_topic": "Financial Data Analysis",
+      "learning_indicator": "Record a transfer between cash and bank columns in a cash book.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=61",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=44",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=45"
+      ],
+      "heading_page": 24,
+      "answer": "Debit bank and credit cash",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "Debit bank and credit cash",
+            "B": "Debit cash and credit bank",
+            "C": "Debit purchases and credit cash",
+            "D": "Debit bank and credit sales"
+          },
+          "choice": "A"
+        },
+        "gold": {
+          "choices": {
+            "A": "Debit bank and credit sales",
+            "B": "Debit cash and credit bank",
+            "C": "Debit purchases and credit cash",
+            "D": "Debit bank and credit cash"
+          },
+          "choice": "D"
+        }
+      },
+      "comparison": "A transfer between accounts of one business is a contra entry. The earlier bank reconciliation question deals with a charge by the bank.",
+      "question_sha256": "f831d15125405d06c8dd30c2a1f3727fd0a893ebcf4185c34052a0bd20334c32",
+      "difficulty": "Medium"
+    },
+    {
+      "id": -1145007,
+      "week": 8,
+      "sub_topic": "Financial Data Analysis",
+      "learning_indicator": "Distinguish money received from a settlement discount allowed.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=64",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=47"
+      ],
+      "heading_page": 24,
+      "answer": "Bank GH₵816 and discount allowed GH₵34",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "Bank GH₵816 and discount allowed GH₵34",
+            "B": "Bank GH₵850 and discount received GH₵34",
+            "C": "Bank GH₵816 and discount received GH₵34",
+            "D": "Bank GH₵850 and discount allowed GH₵34"
+          },
+          "choice": "A"
+        },
+        "gold": {
+          "choices": {
+            "A": "Bank GH₵816 and discount allowed GH₵34",
+            "B": "Bank GH₵816 and discount received GH₵34",
+            "C": "Bank GH₵850 and discount received GH₵34",
+            "D": "Bank GH₵850 and discount allowed GH₵34"
+          },
+          "choice": "A"
+        }
+      },
+      "comparison": "Separate a cash discount allowed by the seller from the bank receipt. Item 6 is an internal transfer with no customer.",
+      "question_sha256": "57032df2eb697d39e1d115e58df6c9b332dfd6b9a57e4d71e334d4d841597d91",
+      "difficulty": "Medium"
+    },
+    {
+      "id": -1145008,
+      "week": 9,
+      "sub_topic": "Financial Data Analysis",
+      "learning_indicator": "Reconstruct a trial balance with one balance entered on the wrong side.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=68",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=37",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=51"
+      ],
+      "heading_page": 24,
+      "answer": "GH₵74",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "GH₵296",
+            "B": "GH₵148",
+            "C": "GH₵74",
+            "D": "GH₵37"
+          },
+          "choice": "C"
+        },
+        "gold": {
+          "choices": {
+            "A": "GH₵37",
+            "B": "GH₵296",
+            "C": "GH₵148",
+            "D": "GH₵74"
+          },
+          "choice": "D"
+        }
+      },
+      "comparison": "The existing trial balance item computes a difference. Here the learner must reverse a wrong-side entry causing twice the original amount.",
+      "question_sha256": "eed742fab7d3eb39fc279e0d7b22232616eaa35cc9fd6825e5756539b15a4a6d",
+      "difficulty": "Hard"
+    },
+    {
+      "id": -1145009,
+      "week": 11,
+      "sub_topic": "Financial Reporting",
+      "learning_indicator": "Recognise a customer advance in a sole trader’s final accounts.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=85",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=66"
+      ],
+      "heading_page": 57,
+      "answer": "GH₵600 as a current liability",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "GH₵600 as an outstanding receivable",
+            "B": "GH₵600 as income earned in December",
+            "C": "GH₵600 as additional owner’s capital",
+            "D": "GH₵600 as a current liability"
+          },
+          "choice": "D"
+        },
+        "gold": {
+          "choices": {
+            "A": "GH₵600 as income earned in December",
+            "B": "GH₵600 as additional owner’s capital",
+            "C": "GH₵600 as an outstanding receivable",
+            "D": "GH₵600 as a current liability"
+          },
+          "choice": "D"
+        }
+      },
+      "comparison": "The earlier case concerns a prepaid expense. This asks the recipient of an advance to classify its obligation to the customer.",
+      "question_sha256": "a929f245243df8630a947d5f110be9d7a1ca773cbb517a7be7e3ea3ca9d562b2",
+      "difficulty": "Medium"
+    },
+    {
+      "id": -1145010,
+      "week": 12,
+      "sub_topic": "Financial Reporting",
+      "learning_indicator": "Distinguish existing and additional bad debts when preparing final accounts.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=93",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=67",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=74"
+      ],
+      "heading_page": 57,
+      "answer": "GH₵200 and GH₵3,420",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "GH₵120 and GH₵3,500",
+            "B": "GH₵80 and GH₵3,420",
+            "C": "GH₵200 and GH₵3,420",
+            "D": "GH₵200 and GH₵3,300"
+          },
+          "choice": "C"
+        },
+        "gold": {
+          "choices": {
+            "A": "GH₵80 and GH₵3,420",
+            "B": "GH₵200 and GH₵3,420",
+            "C": "GH₵120 and GH₵3,500",
+            "D": "GH₵200 and GH₵3,300"
+          },
+          "choice": "B"
+        }
+      },
+      "comparison": "Distinguish a write-off already posted from a new write-off. This differs from estimating an allowance for doubtful debts.",
+      "question_sha256": "7fdbf8acab685d80a2d7178bbfaaf21d747a6423888f3427fd7b7db3bd02346c",
+      "difficulty": "Hard"
+    },
+    {
+      "id": -1145011,
+      "week": 11,
+      "sub_topic": "Financial Reporting",
+      "learning_indicator": "Apply straight-line depreciation to find a carrying amount.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=85",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=70"
+      ],
+      "heading_page": 57,
+      "answer": "GH₵3,800",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "GH₵3,600",
+            "B": "GH₵3,800",
+            "C": "GH₵4,600",
+            "D": "GH₵1,600"
+          },
+          "choice": "B"
+        },
+        "gold": {
+          "choices": {
+            "A": "GH₵3,600",
+            "B": "GH₵3,800",
+            "C": "GH₵4,600",
+            "D": "GH₵1,600"
+          },
+          "choice": "B"
+        }
+      },
+      "comparison": "Calculate carrying amount after two charges using cost less residual value. Percentage profit and reducing balance use different bases.",
+      "question_sha256": "30ba8c37ef7cca005a9c8076fe6f8c34004cc37ebbe473afb18daa3069392bd8",
+      "difficulty": "Medium"
+    },
+    {
+      "id": -1145012,
+      "week": 12,
+      "sub_topic": "Financial Reporting",
+      "learning_indicator": "Adjust a provisional profit for earned income and an unpaid expense.",
+      "teacher_manual": "https://curriculumresources.edu.gh/wp-content/uploads/2026/04/Accounting-Teacher-Manual-Y1.pdf#page=93",
+      "learner_material": [
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=66",
+        "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf#page=73"
+      ],
+      "heading_page": 57,
+      "answer": "GH₵2,850",
+      "blind": {
+        "jade": {
+          "choices": {
+            "A": "GH₵2,370",
+            "B": "GH₵2,550",
+            "C": "GH₵3,030",
+            "D": "GH₵2,850"
+          },
+          "choice": "D"
+        },
+        "gold": {
+          "choices": {
+            "A": "GH₵2,550",
+            "B": "GH₵2,850",
+            "C": "GH₵3,030",
+            "D": "GH₵2,370"
+          },
+          "choice": "B"
+        }
+      },
+      "comparison": "Account for two unrecorded accruals in opposite directions. Item 9 classifies money received before performance.",
+      "question_sha256": "2e3948f8a8bc8266331092b2ebf19383bcbe26c27191e84369d4fc685ca7d5ba",
+      "difficulty": "Hard"
+    }
+  ],
+  "duplicate_scope": "14,440 accessible normalised prompts including the 48 in PR #147. Live SHS 1 Accounting 12/12 checked 31 December 2026. Full production and unseen drafts still pending.",
+  "daily_start_utc": 20270104,
+  "batch": "2026-12-31-shs1-accounting-12",
+  "coverage": [
+    {
+      "class_level": "S1",
+      "sub_topic": "Conceptual Framework",
+      "before": 3,
+      "prior_source_count": 3,
+      "added": 3
+    },
+    {
+      "class_level": "S1",
+      "sub_topic": "Financial Data Analysis",
+      "before": 2,
+      "prior_source_count": 2,
+      "added": 5
+    },
+    {
+      "class_level": "S1",
+      "sub_topic": "Financial Reporting",
+      "before": 2,
+      "prior_source_count": 2,
+      "added": 4
+    }
+  ],
+  "learner": "https://curriculumresources.edu.gh/wp-content/uploads/2025/12/Accounting_LM_year-1_-LV-1.pdf"
+}

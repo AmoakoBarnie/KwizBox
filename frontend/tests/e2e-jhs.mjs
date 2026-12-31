@@ -19,20 +19,24 @@ const indices = row => Array.from(String(row.answer_index), n => Number(n) - 1)
 // SHS_DIAGRAMS=1 exercises the single new diagram in each of 24 SHS pools.
 // SHS_DIAGRAMS=2 exercises two diagrams per pool in the four science and geography subjects.
 // GENERAL_SCIENCE=visual or classic tests one isolated batch across SHS 1–3.
+// SHS1_ACCOUNTING=1 isolates the second classic round on its own.
+const accounting = process.env.SHS1_ACCOUNTING === '1'
 const general = process.env.GENERAL_SCIENCE
+assert.ok(!(accounting && general))
 if (general) assert.ok(['classic', 'visual'].includes(general))
-const classic = general === 'classic'
+const classic = accounting || general === 'classic'
 const science = process.env.SHS_DIAGRAMS === '2'
-const shs = Boolean(general) || science || process.env.SHS_DIAGRAMS === '1'
+const shs = accounting || Boolean(general) || science || process.env.SHS_DIAGRAMS === '1'
 const extra = process.env.JHS_DIAGRAMS === '1'
 const width = Number(process.env.JHS_WIDTH || 320)
-const batch = classic ? '2026-12-31-shs-general-science-36'
+const batch = accounting ? '2026-12-31-shs1-accounting-12'
+  : classic ? '2026-12-31-shs-general-science-36'
   : general ? '2026-12-31-shs-general-visual-12'
   : science ? '2026-12-30-shs-science-24'
   : shs ? '2026-12-30-shs-diagrams-24' : extra ? '2026-12-28-jhs-diagrams-18' : '2026-12-27-jhs-interactive-45'
 const count = classic ? 12 : general ? 4 : science ? 2 : shs ? 1 : extra ? 2 : 5
-const grades = shs ? ['S1', 'S2', 'S3'] : ['B7', 'B8', 'B9']
-const subjects = general ? ['General Science'] : science ? ['Biology', 'Physics', 'Chemistry', 'Geography']
+const grades = accounting ? ['S1'] : shs ? ['S1', 'S2', 'S3'] : ['B7', 'B8', 'B9']
+const subjects = accounting ? ['Accounting'] : general ? ['General Science'] : science ? ['Biology', 'Physics', 'Chemistry', 'Geography']
   : shs ? ['Mathematics', 'Physics', 'Biology', 'Chemistry', 'Geography', 'Economics', 'Computing', 'General Science']
   : ['Mathematics', 'Science', 'Computing']
 let server, browser
@@ -166,7 +170,12 @@ with db:
           await card.locator('.blank-answer button').click()
         } else {
           assert.equal(q.question_type, classic ? 'mcq' : 'blank_choice')
-          await card.locator('.options button').nth(key).click()
+          const option = card.locator('.options button').nth(key)
+          if (accounting) {
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+            if (width === 320) await option.tap()
+            else await option.press('Enter')
+          } else await option.click()
         }
         await expect(page.locator('.feedback-line')).toHaveClass(/correct/)
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -180,7 +189,7 @@ with db:
   }
   assert.equal(checks, count * grades.length * subjects.length)
   assert.deepEqual(errors, [])
-  if (classic) console.log('PASS', checks, 'General Science MCQs, width', width)
+  if (classic) console.log('PASS', checks, subjects[0], 'MCQs, width', width)
   else if (general && process.env.GS_MISSING_IMAGE === '1') console.log('PASS', checks, 'text fallbacks, width', width)
   else console.log('PASS', checks, shs ? 'SHS items and' : 'JHS items and', general ? 48 : shs ? 96 : extra ? 72 : 36, 'aligned markers at fit and zoom, width', width)
 } finally {
