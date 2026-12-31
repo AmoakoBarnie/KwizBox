@@ -108,7 +108,8 @@ test('arithmetic hints use the actual givens and stop before the answer', () => 
 test('explicit clues win over broad labels and overlapping terms', () => {
   for (const [id, method] of [
     [-1140354, /gross profit/], [-1140358, /fixed amount once/],
-    [-1145001, /in time/], [-1145008, /both totals/], [-1145011, /useful years/],
+    [-1145001, /in time/], [-1145005, /goods travel/], [-1145007, /payment and discount/],
+    [-1145008, /both totals/], [-1145010, /only the new loss/], [-1145011, /useful years/],
     [36945246, /fixed amount of work/], [-1142168, /worker-hours/], [36944206, /quantity to zero/],
     [-1100322, /wrap that bit/], [36944779, /Subtract the fee/], [-1133748, /positions that fall off/],
     [110, /unit price/], [47, /largest multiple/], [104, /letter unchanged/],
