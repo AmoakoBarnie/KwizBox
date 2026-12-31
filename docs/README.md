@@ -29,7 +29,7 @@ The [project brief](01-project-planning/PROJECT_BRIEF.md) follows a single activ
 | Area | Evidence |
 | --- | --- |
 | Primary and JHS | [Primary additions](05-testing/PRIMARY_72.md) · [JHS additions](05-testing/JHS_432.md) · [Coverage](05-testing/COVERAGE_605.md) · [Second rounds](05-testing/SECOND_ROUNDS_84.md) |
-| Senior High | [SHS 1 Computing and Elective Mathematics](05-testing/SHS1_138.md) · [SHS 2](05-testing/SHS2_214.md) · [Chemistry](05-testing/SHS_CHEMISTRY_128.md) · [SHS 1 Biology](05-testing/SHS1_BIOLOGY_76.md) · [SHS 3 Biology](05-testing/SHS3_BIOLOGY_60.md) |
+| Senior High | [SHS 1 Computing and Elective Mathematics](05-testing/SHS1_138.md) · [SHS 2](05-testing/SHS2_214.md) · [Chemistry](05-testing/SHS_CHEMISTRY_128.md) · [SHS 1 Biology](05-testing/SHS1_BIOLOGY_76.md) · [SHS 3 Biology](05-testing/SHS3_BIOLOGY_60.md) · [General Science](05-testing/SHS_GENERAL_SCIENCE_48.md) · [SHS 1 Accounting](05-testing/SHS1_ACCOUNTING_12.md) |
 | Diagrams | [SHS diagrams](05-testing/SHS_DIAGRAMS_24.md) · [Science and geography](05-testing/SHS_SCIENCE_24.md) · [Matching and labelling](05-testing/UPGRADE_3_REVIEW.json) |
 | Free Play | [Blanks and pictures](05-testing/UPGRADE_1_REVIEW.json) · [Multiple answers and ordering](05-testing/UPGRADE_2_REVIEW.json) · [Calculations](05-testing/UPGRADE_5_REVIEW.json) |
 | English | [Primary reading](05-testing/UPGRADE_4_REVIEW.json) · [JHS reading](05-testing/JHS_READING_72.json) · [Listening](05-testing/UPGRADE_6_REVIEW.json) |

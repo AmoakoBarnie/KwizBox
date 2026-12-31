@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | Second SHS 1 Accounting round
+
+[Review evidence and reproduction commands](SHS1_ACCOUNTING_12.md) cover the 12 new questions. The 5,669-row audit found zero flags. Topic validation, all 149 Python tests, Rust formatting, Clippy and all 21 active Daily rotation tests passed. The separate simulation also passed. Across 4,224 comparisons covering 132 groups, all 1,320 before 4 January 2027 matched the previous build. Only SHS 1 Accounting and SHS 1 Mixed changed after eligibility began. No Accounting question repeated on consecutive days from 4 to 25 January.
+
+Chromium graded 12/12 correctly using touch at 320 px and keyboard input at 390 px. Neither emulated width showed horizontal overflow. All 288 answer permutations had one valid key. A disposable SQLite rehearsal inserted 12 rows on the first pass and zero on the second. All 5,657 prior questions and counters, sample results and a saved attempt stayed intact. A withdrawn row remained inactive. Integrity and foreign key checks passed. Production installation and full production duplicate screening remain pending.
+
 ## 2026-12-31 | Proposed General Science practice for SHS 1–3
 
 See [commands, scope and release checks](SHS_GENERAL_SCIENCE_48.md). The 5,657-row audit returned zero flags. Topic validation, 146 Python tests, the web build, 195 frontend tests, formatting, the locked Rust build, Clippy and 320 Rust tests passed. The normally ignored Daily simulation passed separately. An earlier historical test included a future batch in its reference pool. Its reconstruction was corrected and all frozen assertions passed. Three registration timeouts on the first successful library run were resolved in a serial rerun of all 221 integration tests. The final all-target run passed with two test threads and optimised password-hashing dependencies.
