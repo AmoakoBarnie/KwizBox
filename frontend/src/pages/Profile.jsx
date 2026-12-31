@@ -19,6 +19,7 @@ import {
   walletBalance,
 } from '../rewards.js'
 import ThemeShop from '../components/ThemeShop.jsx'
+import AvatarStudio from '../components/AvatarStudio.jsx'
 import { playSound } from '../sound.js'
 import Mascot, { useStillMascots } from '../components/Mascot.jsx'
 import Confetti from '../components/Confetti.jsx'
@@ -109,7 +110,7 @@ function Badges({ catalogue, earned, theme }) {
 
 export default function Profile() {
   const nav = useNavigate()
-  const { hash } = useLocation()
+  const { hash, state } = useLocation()
   const { user, isAuthed, logout, loggingOut, logoutError, updateAvatar, refreshUser } = useAuth()
   const [earned, setEarned] = useState(() => loadBadges(user?.id))
   const [toast, setToast] = useState(null)
@@ -117,7 +118,8 @@ export default function Profile() {
   // Declaring it after the return meant the first render (user still loading)
   // called 3 hooks and the next render called 6: "Rendered more hooks than
   // during the previous render", which crashed the whole profile page.
-  const [avatar, setAvatar] = useState(() => user?.avatar || { skin: 'warm', hat: 'none', accessory: 'none', gender: 'male' })
+  const [draft, setDraft] = useState(null)
+  const avatar = draft && draft.owner === user?.id ? draft.look : user?.avatar
   const [saving, setSaving] = useState(false)
   const [saveErr, setSaveErr] = useState('')
   const [progressError, setProgressError] = useState('')
@@ -126,11 +128,6 @@ export default function Profile() {
   // Replacing the section must not carry a long badge list's scroll offset
   // into a different view. Opening a preview leaves the section unchanged.
   useEffect(() => { window.scrollTo(0, 0) }, [hash])
-
-  // Pull the server's saved avatar in once the session loads (or after a save).
-  useEffect(() => {
-    if (user?.avatar) setAvatar(user.avatar)
-  }, [user?.avatar?.skin, user?.avatar?.hat, user?.avatar?.accessory, user?.avatar?.gender])
 
   useEffect(() => {
     if (!user) return
@@ -211,48 +208,24 @@ export default function Profile() {
   // A link to an unavailable shop falls back to the learner's own overview.
   const view = sections.find(section => '#' + section.id === hash)?.id || 'overview'
 
-  const AVATAR_SKINS = [
-    { value: 'warm',  label: 'Warm',  color: '#a86b3c' },
-    { value: 'deep',  label: 'Deep',  color: '#6b3a1f' },
-    { value: 'light', label: 'Light', color: '#e8c9a0' },
-    { value: 'cool',  label: 'Cool',  color: '#c9a88c' },
-  ]
-  const AVATAR_HATS = [
-    { value: 'none',        label: 'None' },
-    { value: 'kente_cap',   label: 'Kente cap' },
-    { value: 'school_cap',  label: 'School cap' },
-    { value: 'beanie',      label: 'Beanie' },
-    { value: 'sun_hat',     label: 'Sun hat' },
-  ]
-  const AVATAR_ACCESSORIES = [
-    { value: 'none',        label: 'None' },
-    { value: 'glasses',     label: 'Glasses' },
-    { value: 'watch',       label: 'Watch' },
-    { value: 'necklace',    label: 'Necklace' },
-    { value: 'school_bag',  label: 'School bag' },
-    { value: 'bow_tie',     label: 'Bow tie' },
-  ]
-
-  // PATCH the avatar and refresh the auth context. The NEXT avatar object is
-  // passed in explicitly: reading `avatar` here would save the previous
-  // choice (setAvatar doesn't land until the next render), and calling the
-  // useAuth() hook inside this handler — as the old code did — is an invalid
-  // hook call that throws before the request is ever sent.
   async function saveAvatar(next) {
-    setSaving(true); setSaveErr('')
+    if (saving) return false
+    setSaving(true)
+    setSaveErr('')
+    setDraft({ owner: user.id, look: next })
     try {
       await updateAvatar(next)
       playSound('equip')
+      return true
     } catch (e) {
-      setSaveErr(e.message || 'Could not save your look — check your connection')
+      setSaveErr(e.message || 'Could not save your look. Check your connection and try again.')
       playSound('error')
-    } finally { setSaving(false) }
+      return false
+    } finally {
+      setDraft(null)
+      setSaving(false)
+    }
   }
-
-  const pickSkin = (s) => { const next = { ...avatar, skin: s }; setAvatar(next); saveAvatar(next) }
-  const pickHat  = (h) => { const next = { ...avatar, hat: h }; setAvatar(next); saveAvatar(next) }
-  const pickAcc  = (ac)=> { const next = { ...avatar, accessory: ac }; setAvatar(next); saveAvatar(next) }
-  const pickGender = (g) => { const next = { ...avatar, gender: g }; setAvatar(next); saveAvatar(next) }
 
   return (
     <motion.div className="screen profile"
@@ -304,7 +277,11 @@ export default function Profile() {
 
       <div className="progress-view" key={view}>
         {view === 'overview' && <ProgressOverview user={user} />}
-        {view === 'theme-shop' && <ThemeShop key={user.id} shop={shop} wallet={wallet} />}
+        {view === 'theme-shop' && <ThemeShop key={user.id} shop={shop} wallet={wallet}
+          tryUniform={state?.tryUniform} saving={saving} error={saveErr}
+          onWear={async outfit => {
+            if (await saveAvatar({ ...avatar, outfit })) nav('/profile#avatar', { replace: true })
+          }} />}
         {view === 'rewards' && (
           <div className="progress-rewards">
             {(missions.length > 0 || firstCorrect) && (
@@ -357,103 +334,10 @@ export default function Profile() {
           </div>
         )}
         {view === 'avatar' && (
-          <section className="subjects progress-avatar">
-            <div className="section-header">
-              <h2 className="section-title"><Icon name="palette" /> My Avatar</h2>
-              <span className="section-hint">Changes save automatically</span>
-            </div>
-
-            <div className="avatar-preview-card">
-              <div className="avatar-preview-inner">
-                <MascotStage />
-                <Mascot avatar={avatar} size={130} classLevel={user.class_level} />
-                <AnimatePresence>
-                  {saving && (
-                    <motion.span className="saving-dot"
-                      initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0 }}
-                      transition={{ type: 'spring', stiffness: 300, damping: 14 }}
-                    >
-                      <Icon name="download" /> Saving
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </div>
-              {saveErr && (
-                <p className="avatar-save-err" role="alert"><Icon name="alert" /> {saveErr}</p>
-              )}
-            </div>
-
-            <div className="avatar-group">
-              <span className="avatar-group-label">Choose your 3D mascot</span>
-              <div className="avatar-group-options">
-                {[
-                  { value: 'male', label: 'Boy' },
-                  { value: 'female', label: 'Girl' },
-                ].map((g) => (
-                  <button key={g.value}
-                    aria-pressed={avatar.gender === g.value}
-                    className={`avatar-text-btn${avatar.gender === g.value ? ' selected' : ''}`}
-                    onClick={() => pickGender(g.value)}
-                  >
-                    {g.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <details>
-              <summary>Saved avatar details</summary>
-              <p className="hint">These preferences stay on your account. The 3D models have fixed skin tones, uniforms and accessories.</p>
-              <div className="avatar-group">
-                <span className="avatar-group-label">Skin tone</span>
-                <div className="avatar-group-options">
-                  {AVATAR_SKINS.map(s => (
-                    <button key={s.value}
-                      aria-pressed={avatar.skin === s.value}
-                      className={`avatar-swatch-btn${avatar.skin === s.value ? ' selected' : ''}`}
-                      onClick={() => pickSkin(s.value)}
-                      title={s.label}
-                      style={{ '--swatch': s.color }}
-                    >
-                      <span className="avatar-swatch-dot" />
-                      <span className="avatar-swatch-label">{s.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="avatar-group">
-                <span className="avatar-group-label">Hat</span>
-                <div className="avatar-group-options">
-                  {AVATAR_HATS.map(h => (
-                    <button key={h.value}
-                      aria-pressed={avatar.hat === h.value}
-                      className={`avatar-text-btn${avatar.hat === h.value ? ' selected' : ''}`}
-                      onClick={() => pickHat(h.value)}
-                    >
-                      {h.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="avatar-group">
-                <span className="avatar-group-label">Accessory</span>
-                <div className="avatar-group-options">
-                  {AVATAR_ACCESSORIES.map(a => (
-                    <button key={a.value}
-                      aria-pressed={avatar.accessory === a.value}
-                      className={`avatar-text-btn${avatar.accessory === a.value ? ' selected' : ''}`}
-                      onClick={() => pickAcc(a.value)}
-                    >
-                      {a.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </details>
-          </section>
+          <AvatarStudio key={user.id} avatar={avatar} classLevel={user.class_level}
+            shop={isAuthed && shop?.catalog.length ? shop : null}
+            busy={saving} error={saveErr} onChange={saveAvatar}
+            onShop={id => nav('/profile#theme-shop', { state: { tryUniform: id } })} />
         )}
       </div>
 

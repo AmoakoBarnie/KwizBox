@@ -195,8 +195,8 @@ def verify_migration(path, original):
     require(set(migrated) == set(original) | {"quiz_attempts", "challenge_question_versions",
             "reward_transactions", "user_question_correct", "user_missions",
             "user_question_missed", "mission_question_progress", "user_active_days",
-            "user_achievements", "user_cosmetics", "user_theme_selection", "duel_chat_blocks"},
-            "Legacy startup must add only the gameplay, reward and chat control tables, without a synthetic SQLx baseline")
+            "user_achievements", "user_cosmetics", "user_theme_selection", "duel_chat_blocks", "user_avatar_style"},
+            "Legacy startup must add only the gameplay, reward, avatar and chat control tables, without a synthetic SQLx baseline")
     require(all(migrated[table] == rows for table, rows in original.items()),
             "Additive startup migration changed existing fixture rows")
     require(migrated["quiz_attempts"] == [], "Startup must not create gameplay attempts")
@@ -210,6 +210,7 @@ def verify_migration(path, original):
     require(migrated["user_achievements"] == [], "Startup must not create trophies")
     require(migrated["user_cosmetics"] == [], "Startup must not create cosmetics")
     require(migrated["duel_chat_blocks"] == [], "Startup must not create blocks")
+    require(migrated["user_avatar_style"] == [], "Startup must not create avatar selections")
     require(migrated["user_theme_selection"] == [], "Startup must not create theme selections")
     with read_database(path) as database:
         indexes = {row[1] for row in database.execute("PRAGMA index_list(quiz_attempts)")}
@@ -528,7 +529,7 @@ def verify_empty_volume(image, directory, legacy_tables):
         application_tables = set(legacy_tables) | {"quiz_attempts", "challenge_question_versions",
             "reward_transactions", "user_question_correct", "user_missions",
             "user_question_missed", "mission_question_progress", "user_active_days",
-            "user_achievements", "user_cosmetics", "user_theme_selection", "duel_chat_blocks"}
+            "user_achievements", "user_cosmetics", "user_theme_selection", "duel_chat_blocks", "user_avatar_style"}
         require(set(rows) == application_tables | {"_sqlx_migrations"},
                 "Fresh image startup did not install the current complete schema")
         require(all(not rows[table] for table in application_tables),

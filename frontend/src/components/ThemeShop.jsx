@@ -5,10 +5,11 @@ import { coinsLabel } from '../rewards.js'
 import TopicTrail from './TopicTrail.jsx'
 import Campus from './Campus.jsx'
 import Confetti from './Confetti.jsx'
-import { useStillMascots } from './Mascot.jsx'
+import Mascot, { useStillMascots } from './Mascot.jsx'
 import { ThemeMark, ThemeProgress, ThemeSeal, ThemeTrophy } from './ThemeArt.jsx'
 import { Icon } from './Icon.jsx'
 import { playSound } from '../sound.js'
+import { uniformFor } from '../avatarStyles.js'
 import './ThemeShop.css'
 
 const scenes = {
@@ -59,11 +60,11 @@ function Coins({ count }) {
   return <span className="shop-coins"><Icon name="coin" /> {coinsLabel(count)}</span>
 }
 
-export default function ThemeShop({ shop, wallet }) {
-  const { refreshUser } = useAuth()
+export default function ThemeShop({ shop, wallet, tryUniform, onWear, saving, error }) {
+  const { user, refreshUser } = useAuth()
   const dialog = useRef(null)
-  const [view, setView] = useState('Scene')
-  const [selection, setSelection] = useState(null)
+  const [view, setView] = useState(tryUniform ? 'Outfit' : 'Scene')
+  const [selection, setSelection] = useState(tryUniform || null)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [needsRefresh, setNeedsRefresh] = useState(false)
@@ -133,7 +134,7 @@ export default function ThemeShop({ shop, wallet }) {
         <h2 className="section-title" id="shop-heading"><Icon name="shop" /> Theme Shop</h2>
         <span className="section-hint">{catalog.filter(item => item.owned).length} of {catalog.length} owned</span>
       </div>
-      <p className="shop-hint">Pick a theme to preview it for free.</p>
+      <p className="shop-hint">Preview a theme and its matching uniform for free.</p>
       <div className="shop-grid">
         {catalog.map(item => {
           const active = item.id === equippedTheme
@@ -171,12 +172,16 @@ export default function ThemeShop({ shop, wallet }) {
               onClick={() => dialog.current.close()}><Icon name="close" /></button>
           </div>
           <div className="sample-tabs" role="group" aria-label="Preview type">
-            {['Scene', 'Trail', 'Quiz', 'Victory'].map(tab => (
+            {['Scene', 'Trail', 'Quiz', 'Victory', 'Outfit'].map(tab => (
               <button type="button" key={tab} data-sound={tab === 'Victory' ? 'complete' : 'select'}
                 aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>
             ))}
           </div>
           <div className="sample-stage" key={theme.id}>
+            {view === 'Outfit' && <div className="shop-outfit">
+              <Campus preview={theme.id} />
+              <Mascot size={190} fill={0.80} classLevel={user?.class_level} avatar={{ ...user?.avatar, outfit: theme.id }} />
+            </div>}
             {view === 'Scene' && <div className="shop-landscape"><Campus preview={theme.id} /></div>}
             {view === 'Trail' && <TopicTrail theme={theme.id} total={5} completed={2} selected={2} />}
             {view === 'Quiz' && <SampleQuiz theme={theme.id} />}
@@ -192,13 +197,21 @@ export default function ThemeShop({ shop, wallet }) {
             <button className="preview-control" aria-label="Next theme"
               disabled={busy || catalog.length < 2} onClick={() => step(1)}>›</button>
           </div>
-          <p id="preview-description">{view === 'Trail' ? 'Sample journey · 2 of 5 topics mastered' : description}</p>
+          <p id="preview-description">{view === 'Outfit'
+            ? uniformFor(theme.id).name + ' uniform · ' + (theme.owned ? 'In your wardrobe' : 'Included with this theme')
+            : view === 'Trail' ? 'Sample journey · 2 of 5 topics mastered' : description}</p>
           <div className="preview-wallet">
             {wallet != null && <>You have <Coins count={wallet} /></>}
             {wallet == null && 'Balance unavailable'}
           </div>
+          {view === 'Outfit' && theme.owned && onWear && !needsRefresh &&
+            <button type="button" className="theme-action wear-outfit" disabled={saving || busy}
+              onClick={() => onWear(theme.id)}>
+              {saving ? 'Saving…' : 'Wear ' + uniformFor(theme.id).name}
+            </button>}
+          {view === 'Outfit' && error && <p role="alert">{error}</p>}
           <button className="theme-action" type="button" onClick={updateTheme}
-            disabled={busy || (!needsRefresh && (equipped || shortfall > 0 || (!theme.owned && wallet == null)))}>
+            disabled={busy || saving || (!needsRefresh && (equipped || shortfall > 0 || (!theme.owned && wallet == null)))}>
             {busy ? 'Saving…' : needsRefresh ? 'Refresh shop' : equipped ? <><Icon name="check" /> Equipped</>
               : theme.owned ? `Equip ${name}` : <>Buy for <Coins count={theme.price} /></>}
           </button>
