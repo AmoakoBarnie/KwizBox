@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-31 | Checking tutor hints
+
+In My Learning, open a reviewed lesson. Ask for both hints, miss once, try again and advance. Confirm the first clue and method fit the current item and the explanation appears only after solving or revealing. See [tutor checks](frontend/tests/TUTOR.md). Add examples for uncovered skills with tests for both correct routing and near misses. Physical device and live checks remain open.
+
 ## 2026-12-31 | Proposed General Science practice for SHS 1–3
 
 The [teaching map, test commands and release checks](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) describe two additive batches on top of 811074e. The local database rehearsal preserved prior attempts and results in both installation orders. Compare the current full question table and any additional drafts, check the future Daily date and obtain the owner's explicit permission before publication, merge or any live change.

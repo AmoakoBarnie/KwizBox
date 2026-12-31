@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | AI Tutor hints
+
+On the tutor branch based on `aeb50d3`, the web build (`VITE_API_URL='' npm run build`) and `node --test tests/*.test.js` passed all 198 tests from `frontend`. Run the build first, as four asset checks require its output. The 5,657 reviewed rows each produced two distinct concise hints using question data without options, keys or explanations. Regression tests cover intermediate arithmetic, short answers and method selection. An independent AI review identified routing errors including fixed-work versus unit-price questions and a Boolean answer in a hint. The fixes have dedicated tests.
+
+With `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium` (Chromium 158), `node tests/run-gameplay-browser.mjs` passed all four suites, including two-step hint disclosure, a retry and a fresh follow-up at 320 px. `node tests/auth-offline.mjs` passed 7/7. These were local fixtures. The catalogue checks do not establish the teaching quality of every hint or verify a live release.
+
 ## 2026-12-31 | Proposed General Science practice for SHS 1–3
 
 See [commands, scope and release checks](SHS_GENERAL_SCIENCE_48.md). The 5,657-row audit returned zero flags. Topic validation, 146 Python tests, the web build, 195 frontend tests, formatting, the locked Rust build, Clippy and 320 Rust tests passed. The normally ignored Daily simulation passed separately. An earlier historical test included a future batch in its reference pool. Its reconstruction was corrected and all frozen assertions passed. Three registration timeouts on the first successful library run were resolved in a serial rerun of all 221 integration tests. The final all-target run passed with two test threads and optimised password-hashing dependencies.
