@@ -164,7 +164,7 @@ body:has(.theme-dialog[open]) { overflow: hidden; }
 .theme-dialog :is(button, .option):focus-visible { outline: 3px solid var(--launch-key); outline-offset: 2px; }
 .theme-dialog .sample-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 4px;
   border-radius: 17px;
   background: var(--launch-bg);
@@ -221,4 +221,11 @@ body:has(.theme-dialog[open]) { overflow: hidden; }
   .theme-dialog .shop-header, .theme-dialog .sample-tabs { margin-bottom: 7px; }
   .theme-dialog .preview-controls { margin-top: 9px; }
   .theme-dialog .preview-wallet { margin-top: 8px; padding: 9px 0; }
+}
+
+.shop-outfit { position: relative; display: grid; place-items: center; isolation: isolate; min-height: 190px; }
+.shop-outfit .campus-view { position: absolute; inset: 0; z-index: -1; }
+.theme-dialog .wear-outfit { margin-bottom: 9px; }
+@media (max-width: 400px) {
+  .theme-dialog .sample-tabs button { font-size: 11px; padding-inline: 0; }
 }

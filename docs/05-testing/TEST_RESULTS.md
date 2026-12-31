@@ -1,15 +1,30 @@
 # TEST_RESULTS.md
 
-## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+## 2026-12-31 | AI Tutor hints
 
-On the changes from [PR #144](https://github.com/AmoakoBarnie/KwizBox/pull/144) against `fea017d`, the following checks passed locally on a source subset.
+On the tutor branch based on `aeb50d3`, the web build (`VITE_API_URL='' npm run build`) and `node --test tests/*.test.js` passed all 198 tests from `frontend`. Run the build first, as four asset checks require its output. The 5,657 reviewed rows and the 12 Accounting questions added on `50ff337` each produced two distinct concise hints using question data without options, keys or explanations. Regression tests cover intermediate arithmetic, short answers and method selection. An independent AI review identified routing errors including fixed-work versus unit-price questions and a Boolean answer in a hint. The fixes have dedicated tests.
 
-- `node --test frontend/tests/{curriculum,offlinePractice,practiceVisual,quizRules,questionReports}.test.js` passed 35 tests. `node --check frontend/tests/e2e-rust-gameplay.mjs` passed. The synthetic learner and staff database setup ran successfully.
-- `python3 -B -m unittest -q scripts.tests.test_verify_rust_image scripts.tests.test_verify_restore scripts.tests.test_nine_class_reconciliation` passed 18 tests. `python3 -B scripts/build_reviewed_topics.py --check` passed.
-- A disposable Python SQLite restore included a review, an audit entry, synthetic progress and 5,561 reviewed records. All 26 application tables matched, 5,554 IDs mapped, integrity passed, the checksum stayed unchanged and foreign-key violations were zero. This fixture had no SQLx ledger.
-- The [independent audit](PHASE_2_AUDIT.md) covers additional SQL concurrency and component checks. The initial Rust formatting check requested one test layout correction, which passed on rerun.
+With `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium` (Chromium 158), `node tests/run-gameplay-browser.mjs` passed all four suites, including two-step hint disclosure, a retry and a fresh follow-up at 320 px. `node tests/auth-offline.mjs` passed 7/7. These were local fixtures. The catalogue checks do not establish the teaching quality of every hint or verify a live release.
 
-The [backend CI job](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52909541552/job/163803563764) on `913b477` passed Rust formatting, Clippy with warnings denied, all non-ignored tests under `cargo test --locked --all-targets --no-fail-fast` and the locked binary build. The [PR checks](https://github.com/AmoakoBarnie/KwizBox/pull/144/checks) record the integrated run. In `backend-rust`, use `cargo test --locked --test gameplay_integrity reports_use_completed_owned_questions` and `cargo test --locked --test schema`. With the debug server and frontend built, run `node tests/e2e-rust-gameplay.mjs` from `frontend`. It covers a lost receipt, retry, separate question-manager login, correction and retest, and an unchanged score. No live accounts or production data were used.
+## 2026-12-31 | Second SHS 1 Accounting round
+
+[Review evidence and reproduction commands](SHS1_ACCOUNTING_12.md) cover the 12 new questions. The 5,669-row audit found zero flags. Topic validation, all 149 Python tests, Rust formatting, Clippy and all 21 active Daily rotation tests passed. The separate simulation also passed. Across 4,224 comparisons covering 132 groups, all 1,320 before 4 January 2027 matched the previous build. Only SHS 1 Accounting and SHS 1 Mixed changed after eligibility began. No Accounting question repeated on consecutive days from 4 to 25 January.
+
+Chromium graded 12/12 correctly using touch at 320 px and keyboard input at 390 px. Neither emulated width showed horizontal overflow. All 288 answer permutations had one valid key. A disposable SQLite rehearsal inserted 12 rows on the first pass and zero on the second. All 5,657 prior questions and counters, sample results and a saved attempt stayed intact. A withdrawn row remained inactive. Integrity and foreign key checks passed. Production installation and full production duplicate screening remain pending.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+See [commands, scope and release checks](SHS_GENERAL_SCIENCE_48.md). The 5,657-row audit returned zero flags. Topic validation, 146 Python tests, the web build, 195 frontend tests, formatting, the locked Rust build, Clippy and 320 Rust tests passed. The normally ignored Daily simulation passed separately. An earlier historical test included a future batch in its reference pool. Its reconstruction was corrected and all frozen assertions passed. Three registration timeouts on the first successful library run were resolved in a serial rerun of all 221 integration tests. The final all-target run passed with two test threads and optimised password-hashing dependencies.
+
+Chromium exercised all 36 classic items at 320 px and the 12 new visual items with touch at 320 px, keyboard at 390 px and blocked images at 320 px. All 48 markers aligned at fit and zoom. Each visual earned four correct matches. A separate regression checked both previous 24-item sets at 320 and 390 px. These were emulated viewports. Physical devices and assistive technology were not tested.
+
+A disposable migrated SQLite database retained all 5,609 previous question rows and counters, a completed session, a saved attempt, progress, score and reward fixtures in both installation orders. Repeating each batch inserted zero rows, inactive rows stayed inactive, an occupied ID was preserved, and integrity and foreign-key checks passed.
+
+## 2026-12-31 | SHS diagram practice
+
+The [diagram checks and commands](SHS_SCIENCE_24.md) used `fea017d` as the base. The curriculum check and 5,609-row bank audit passed with zero flags. All 141 Python tests and 195 frontend tests passed. Rust formatting, the locked binary build and three interactive grading tests passed. For both sets, Chromium submitted the 24 questions by touch at 320 px and by keyboard at 390 px. The four runs checked all 192 markers at fit and zoom, equivalent descriptions, withheld answers and correct scores. These were emulated viewports with local data.
+
+A disposable SQLite exercise applied the two batches in both orders. It inserted 24 then 24 and zero on each retry. All 5,561 earlier question rows and counters, 4,744 mapped classic rows, test scores and leaderboard rows stayed identical. Withdrawing one item per batch reduced the mapped total from 5,602 to 5,600. Reinstalling preserved both withdrawals. Integrity and foreign key checks passed. No production data was used.
 
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 

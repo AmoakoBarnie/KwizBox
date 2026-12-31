@@ -153,12 +153,68 @@ class ImageVerifierTests(unittest.TestCase):
                     "backend-rust/migrations/0008_duel_chat_blocks.sql").read_text())
                 connection.executescript((verifier.REPOSITORY /
                     "backend-rust/migrations/0009_question_reports.sql").read_text())
+                connection.executescript((verifier.REPOSITORY /
+                    "backend-rust/migrations/0010_avatar_style.sql").read_text())
             with redirect_stdout(io.StringIO()):
                 verifier.verify_migration(database, original)
             with sqlite3.connect(database) as connection:
                 connection.execute("UPDATE admin_users SET role='moderator'")
             with self.assertRaisesRegex(AssertionError, "changed existing"):
                 verifier.verify_migration(database, original)
+
+    def test_reports_upgrade_preserves_saved_avatar_and_review_on_restart(self):
+        migrations = sorted((verifier.REPOSITORY / "backend-rust/migrations").glob("*.sql"))
+        with tempfile.TemporaryDirectory() as temporary:
+            database = Path(temporary) / "upgrade.db"
+            verifier.create_legacy_fixture(database)
+            # The avatar change reached main before the lower-numbered reports migration.
+            with sqlite3.connect(database) as db:
+                db.execute("PRAGMA foreign_keys=ON")
+                for path in migrations[1:]:
+                    if not path.name.startswith("0009_"):
+                        db.executescript(path.read_text())
+                db.execute("INSERT INTO user_avatar_style VALUES (41, 'braids', 'classic')")
+            before = verifier.snapshot(database)
+            self.assertNotIn("question_reports", before)
+
+            def upgrade():
+                with sqlite3.connect(database) as db:
+                    db.execute("PRAGMA foreign_keys=ON")
+                    for path in migrations[1:]:
+                        db.executescript(path.read_text())
+                    self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+                return verifier.snapshot(database)
+
+            self.assertEqual(upgrade(), {**before, "question_reports": []})
+            with sqlite3.connect(database) as db:
+                db.execute("""INSERT INTO question_reports
+                    (question_id, reason, snapshot_json, status, revision, reviewed_by, reviewed_at)
+                    VALUES (1, 'wording', '{"id":1}', 'verified', 1, 'superadmin', CURRENT_TIMESTAMP)""")
+                db.execute("""INSERT INTO audit_logs (admin_username, action, target)
+                    VALUES ('superadmin', 'question.review', 'report:1')""")
+            reviewed = verifier.snapshot(database)
+            self.assertEqual(upgrade(), reviewed)
+
+    def test_fresh_migrations_require_every_shipped_version_and_no_unexpected_rows(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE _sqlx_migrations (version INTEGER PRIMARY KEY, success INTEGER)")
+        for migration in (verifier.REPOSITORY / "backend-rust/migrations").glob("*.sql"):
+            version, _ = migration.name.split("_", 1)
+            db.execute("INSERT INTO _sqlx_migrations VALUES (?, 1)", (int(version),))
+        db.commit()
+        verifier.verify_fresh_migrations(db)
+        for sql in (
+            "DELETE FROM _sqlx_migrations WHERE version = 9",
+            "DELETE FROM _sqlx_migrations WHERE version = 10",
+            "UPDATE _sqlx_migrations SET success = 0 WHERE version = 10",
+            "INSERT INTO _sqlx_migrations VALUES (99999, 1)",
+        ):
+            with self.subTest(sql=sql):
+                db.execute(sql)
+                with self.assertRaisesRegex(AssertionError, "Fresh migrations are incomplete"):
+                    verifier.verify_fresh_migrations(db)
+                db.rollback()
 
     def test_timed_out_create_is_cleaned_up_by_its_reserved_name(self):
         calls = []

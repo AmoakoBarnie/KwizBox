@@ -12,4 +12,4 @@ Merge equivalent reports by question ID, reason and version, including after a d
 
 Use the existing questions permission. Check the snapshot and record a decision with optimistic concurrency and an atomic audit entry. A correction requires a separate reviewed change. Staff confirm the retest and enter its PR number. The app records that assertion without contacting GitHub. Reopening preserves earlier decisions in the log.
 
-The reporting path cannot publish content, withdraw a question, regrade an attempt or change rewards. Offline packs stay private and duels have no eligible attempt. [The runbook](../../06-deployment/RUST_CUTOVER_RUNBOOK.md#question-reports) covers the additive migration and rollback.
+The reporting path cannot publish content, withdraw a question, regrade an attempt or change rewards. Offline packs stay private and duels have no eligible attempt. [The release checklist](../../05-testing/PHASE_2_4_CHECKS.md#release-and-rollback) covers the additive migration and rollback.

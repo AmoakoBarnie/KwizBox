@@ -563,6 +563,10 @@ The January 1 coverage regression reconstructs the pool before the 84 later addi
 
 A global limit across unseen and older questions can bring back answered items too early. Apply the preference within each priority group and use reserved fresh drills before moving to ordinary older items. Verify both the reviewed wording and ID range on every catalogue update.
 
-## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
 
-Use the question from the completed attempt, including its reading, audio or calculation data. The current bank may have changed. Teacher answer displays must decode paired and ordering keys and show decimal or fraction requirements. Learner cookies take precedence over staff tokens in the existing authentication flow. Use a separate staff browser profile. The 25-table count predates 0009. The earlier upgrade section stopped at 0007 even though the code also ran 0008.
+When testing a dated Daily release, remove subsequent batches from the historical pool before calculating the forward-looking selection. Keep the frozen assertions for the earlier catalogue. Test the new eligibility boundary in both named and mixed pools. For an SVG that embeds photographs, a valid outer image size alone cannot establish whether its JPEGs loaded. The browser test also samples each photographic panel.
+
+## 2026-12-31 | Tutor hint selection
+
+Keep numeric substitutions confined to recognised stems. A bound in a trigonometry question can look like an inequality, and a scale factor can look like a divisibility prompt. Test the method as well as the length of both hints. Short words such as Boolean operators can be complete answers.

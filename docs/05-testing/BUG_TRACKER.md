@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-31 | Generic and unrelated tutor hints
+
+A class-wide opening gave the same advice for unrelated questions. Partial keyword matches could also favour the wrong skill. The tutor now pairs clues and methods, requires complete example terms, and prioritises explicit question wording. Regression cases cover misleading topic labels, short answer words and arithmetic with more than one operation.
+
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 A random sample of a pool containing 199 similar equations among 271 items could give learners little else. Broad practice now prefers other task types after two such equations per twelve places. Limited fresh choices can still produce more.
@@ -127,8 +131,6 @@ uniformly curled fingers with the bag hand's texture, shorter rounded
 digits and separate joints. The bag grip and the original GLB are intact.
 
 ## BUG-070 — P1 · Question keys, explanations and class placement · Open
-
-31 December 2026 · [Phase 2.4](PHASE_2_AUDIT.md) adds reporting by question ID, review of the issued material and an audited retest record. This addresses how to handle disputes. Keep this issue open until teachers complete outstanding checks and the live inventory and release are verified.
 
 The old answer fixer treated rectangle dimensions as area before checking
 for perimeter and confused digits with their values. The maths generator

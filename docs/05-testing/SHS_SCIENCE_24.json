@@ -1,0 +1,559 @@
+{
+  "batch": "2026-12-30-shs-science-24",
+  "predecessor_count": 5585,
+  "predecessor_sha256": "1378951820c6128686e6132e517b656133734a496e9d95d800ff799104244ffd",
+  "items": [
+    {
+      "id": -1143025,
+      "title": "A compound microscope",
+      "standard": "1.1.1.CS.4",
+      "indicator": "1.1.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=32",
+      "answer": {
+        "Top lens looked through by the observer": "Magnifies the intermediate image",
+        "Concentric wheels on the side of the stand": "Brings the specimen into focus",
+        "Flat black platform beneath the slide": "Supports the slide",
+        "Short lens barrel just above the slide": "Forms the first enlarged image"
+      },
+      "question_sha256": "68e9e0dc0357c5dd8b0d16c2826186c05070ae08b333f913caaf4557aaa362d5",
+      "image_sha256": "13f53b9a6cc1b3f0b92da1e3371d597fc1551db44ebe084ff0341667f82100a6",
+      "skill": "Distinguish the functions of microscope parts by their positions in the optical path and stand.",
+      "pdf_page": 32,
+      "blind_answers": [
+        "Magnifies the intermediate image",
+        "Brings the specimen into focus",
+        "Supports the slide",
+        "Forms the first enlarged image"
+      ]
+    },
+    {
+      "id": -1143026,
+      "title": "Inside a leaf",
+      "standard": "1.4.2.CS.1",
+      "indicator": "1.4.2.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=62",
+      "answer": {
+        "Tall cells packed with chloroplasts below the top surface": "Absorb light for photosynthesis",
+        "Wide tubes on the upper side of the vein": "Bring water to the leaf",
+        "One of a pair of curved cells around a lower pore": "Regulate the pore opening",
+        "Small tubes in the lower part of the vein": "Transport sugars from the leaf"
+      },
+      "question_sha256": "5a94a5616cb11311ee4ab4635effccc16add574768a922e65ca05709beec6644",
+      "image_sha256": "af4bc6987aa99b1d94066aefd778ef4872f0664796ca8d439903629243ab14a9",
+      "skill": "Relate the arrangement of leaf tissues and cells in cross-section to their functions.",
+      "pdf_page": 62,
+      "blind_answers": [
+        "Absorb light for photosynthesis",
+        "Bring water to the leaf",
+        "Regulate the pore opening",
+        "Transport sugars from the leaf"
+      ]
+    },
+    {
+      "id": -1143027,
+      "title": "Pressure below the surface",
+      "standard": "1.1.4.CS.1",
+      "indicator": "1.1.4.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=45",
+      "answer": {
+        "Water, three intervals below the surface": "3 kPa",
+        "Oil, five intervals below the surface": "4 kPa",
+        "Water, two intervals below the surface": "2 kPa",
+        "Oil, two intervals below the surface": "1.6 kPa"
+      },
+      "question_sha256": "07b91c39498852a9d75714ce9398d072f25f96726aa48be7a3b62f0d32b2453f",
+      "image_sha256": "89ce04a1c0a13b9e6dd04cd74e47290d9122de54031e5ec57d1f4af5f1eed30f",
+      "skill": "Compare gauge pressure at different depths in two liquids of unequal density.",
+      "pdf_page": 45,
+      "blind_answers": [
+        "3 kPa",
+        "4 kPa",
+        "2 kPa",
+        "1.6 kPa"
+      ]
+    },
+    {
+      "id": -1143028,
+      "title": "At an optical boundary",
+      "standard": "1.2.2.CS.3",
+      "indicator": "1.2.2.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=58",
+      "answer": {
+        "Ray crosses the boundary closer to the normal": "Refraction towards the normal",
+        "Oblique ray turns back into the upper material": "Reflection",
+        "Ray enters along the normal and continues straight": "No deviation at normal incidence",
+        "Ray crosses the boundary farther from the normal": "Refraction away from the normal"
+      },
+      "question_sha256": "60d2b25fd6c9b63d83e7950fad0617cf7a0466705ec80cf1948973c4c61f740f",
+      "image_sha256": "a523f18c25b62f646692af45d3612de71c6d63406bf8a2b9ce75652a7ca8c97a",
+      "skill": "Track a ray across a boundary and compare its angles to the normal.",
+      "pdf_page": 58,
+      "blind_answers": [
+        "Refraction towards the normal",
+        "Reflection",
+        "No deviation at normal incidence",
+        "Refraction away from the normal"
+      ]
+    },
+    {
+      "id": -1143029,
+      "title": "Pressure and piston position",
+      "standard": "1.1.1.CS.3",
+      "indicator": "1.1.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=40",
+      "answer": {
+        "Two spaces of gas below the piston": "180 kPa",
+        "Six spaces of gas below the piston": "60 kPa",
+        "Four spaces of gas below the piston": "90 kPa",
+        "Five spaces of gas below the piston": "72 kPa"
+      },
+      "question_sha256": "ea8fe4ed5af81185d2af90166e5b6256cff2f5a77a02c4b741c33372595d4253",
+      "image_sha256": "8d4f614ca60c74193c46cead96c7f3fcfc578eedbcecf06766bb69dc29705572",
+      "skill": "Read piston positions and apply the constant-temperature pressure–volume relation.",
+      "pdf_page": 40,
+      "blind_answers": [
+        "180 kPa",
+        "60 kPa",
+        "90 kPa",
+        "72 kPa"
+      ]
+    },
+    {
+      "id": -1143030,
+      "title": "Cooling a saturated solution",
+      "standard": "1.1.2.CS.1",
+      "indicator": "1.1.2.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=45",
+      "answer": {
+        "Solubility rises from 20 to 50 between 20 and 60 °C": "15 g",
+        "Solubility rises from 30 to 40 between 20 and 60 °C": "5 g",
+        "Solubility rises from 10 to 50 between 20 and 60 °C": "20 g",
+        "Solubility rises from 20 to 40 between 20 and 60 °C": "10 g"
+      },
+      "question_sha256": "efda030f50cb0da7bc5a92512e7bed95aba4a97dc196b406f149058a95f10d43",
+      "image_sha256": "0f861ca0f2fb8a15f3eca1d2e8366fafbf62cd75e9325941ae864215218e2557",
+      "skill": "Read a solubility change from each graph and scale it to a smaller mass of water.",
+      "pdf_page": 45,
+      "blind_answers": [
+        "15 g",
+        "5 g",
+        "20 g",
+        "10 g"
+      ]
+    },
+    {
+      "id": -1143031,
+      "title": "A rock section",
+      "standard": "1.1.2.CS.1",
+      "indicator": "1.1.2.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=37",
+      "answer": {
+        "Bed containing rounded pebbles": "Sedimentary",
+        "Thin flow down the volcanic slope": "Extrusive igneous",
+        "Large crystals in a body below the surface": "Intrusive igneous",
+        "Wavy bands in older rock altered by heat and pressure": "Metamorphic"
+      },
+      "question_sha256": "7d291bb548a1ba05f58ece2e4f755776a9220d4d3b56f0df58db5e63e1b52886",
+      "image_sha256": "9a22500e22b09330d6ee24e167a764454184dc08dd13aa80b7bebcfcc9cfc86d",
+      "skill": "Use texture, layering and location in a geological section to classify four rock settings.",
+      "pdf_page": 37,
+      "blind_answers": [
+        "Sedimentary",
+        "Extrusive igneous",
+        "Intrusive igneous",
+        "Metamorphic"
+      ]
+    },
+    {
+      "id": -1143032,
+      "title": "Contour profiles",
+      "standard": "1.2.1.CS.2",
+      "indicator": "1.2.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=46",
+      "answer": {
+        "Outer 50, inner 80, lines closer on the east": "Hill, steeper east",
+        "Outer 80, inner 50, lines closer on the west": "Depression, steeper west",
+        "Outer 80, inner 50, lines closer on the east": "Depression, steeper east",
+        "Outer 50, inner 80, lines closer on the west": "Hill, steeper west"
+      },
+      "question_sha256": "6875a88d8d2411d257e3818971dae009d8511bb192cf707775e23ef8a066e1ed",
+      "image_sha256": "6be39c9c2766573b30660873fe390bce8d4ee404761709e89d397f741005b3d4",
+      "skill": "Combine inward height change and contour spacing to classify both relief and aspect of the steeper slope.",
+      "pdf_page": 46,
+      "blind_answers": [
+        "Hill, steeper east",
+        "Depression, steeper west",
+        "Depression, steeper east",
+        "Hill, steeper west"
+      ]
+    },
+    {
+      "id": -1143033,
+      "title": "Filtration and the kidney tubule",
+      "standard": "2.4.1.CS.1",
+      "indicator": "2.4.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=84",
+      "answer": {
+        "Coiled blood vessels inside the cup": "Initial filtration of blood",
+        "First winding section of tubule after the cup": "Bulk reabsorption of glucose",
+        "Long hairpin loop that descends into the medulla and rises again": "Helps establish the medullary salt gradient",
+        "Straight tube receiving fluid from several tubules": "Final adjustment of urine volume"
+      },
+      "question_sha256": "c74de1c78519cdd6c9fe195babffe1a22e7310bd6046056fa2e0714570a7b899",
+      "image_sha256": "6f62a478e1e4b2c848429d5e5ecfb830945b598b20d417c3548677ee3bfed6f5",
+      "skill": "Trace the renal tubule and relate the location of each structure to its function.",
+      "pdf_page": 84,
+      "blind_answers": [
+        "Initial filtration of blood",
+        "Bulk reabsorption of glucose",
+        "Helps establish the medullary salt gradient",
+        "Final adjustment of urine volume"
+      ]
+    },
+    {
+      "id": -1143034,
+      "title": "Inside the heart",
+      "standard": "2.4.1.CS.1",
+      "indicator": "2.4.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=84",
+      "answer": {
+        "Upper chamber on the viewer’s left": "Receives blood from the body",
+        "Upper chamber on the viewer’s right": "Receives blood from the lungs",
+        "Lower chamber on the viewer’s left": "Pumps blood to the lungs",
+        "Lower chamber on the viewer’s right": "Pumps blood to the body"
+      },
+      "question_sha256": "ab67e5a0c80e9dbfd1560981cdc7045efba86534b786f3fa2676c57a0028fa51",
+      "image_sha256": "2f50e0af3556081cda562b172e7b394bddb14b31123276ce890c0971cca5b33e",
+      "skill": "Use anatomical orientation to distinguish the receiving and pumping roles of each chamber.",
+      "pdf_page": 84,
+      "blind_answers": [
+        "Receives blood from the body",
+        "Receives blood from the lungs",
+        "Pumps blood to the lungs",
+        "Pumps blood to the body"
+      ]
+    },
+    {
+      "id": -1143035,
+      "title": "Energy in a stretched spring",
+      "standard": "2.1.2.CS.1",
+      "indicator": "2.1.2.LI.3",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=96",
+      "answer": {
+        "Straight line from the origin to 4 cm, 10 N": "0.20 J",
+        "Straight line from the origin to 6 cm, 20 N": "0.60 J",
+        "Straight line from the origin to 4 cm, 20 N": "0.40 J",
+        "Straight line from the origin to 6 cm, 10 N": "0.30 J"
+      },
+      "question_sha256": "7ed7ca60b6ba2389005b1c963828793460d2ed4c01c6612e9b5599834ef3b8b6",
+      "image_sha256": "572bd313e4576d84ea962f7c94923c6bc753e7fae3944ec55799f65dbd29ab44",
+      "skill": "Calculate work from the area under a force–extension graph after converting units.",
+      "pdf_page": 96,
+      "blind_answers": [
+        "0.20 J",
+        "0.60 J",
+        "0.40 J",
+        "0.30 J"
+      ]
+    },
+    {
+      "id": -1143036,
+      "title": "The instant a circuit closes",
+      "standard": "2.3.1.CS.2",
+      "indicator": "2.3.1.LI.4",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=122",
+      "answer": {
+        "Capacitor initially at 0 V": "6 mA right, charging",
+        "Capacitor initially at 3 V": "3 mA right, charging",
+        "Capacitor initially at 6 V": "Zero current, charge unchanged",
+        "Capacitor initially at 9 V": "3 mA left, discharging"
+      },
+      "question_sha256": "0fc26176b4134e1c92f2f6dc7d80016ade632bc5201965a6f8cfd449f552cb55",
+      "image_sha256": "fd9f7fb955f9e6a11d586a9bd905b2e282dfd1d1bd2c1a6a8842c597fa868eca",
+      "skill": "Relate initial current direction and magnitude to charging and discharging in a DC circuit.",
+      "pdf_page": 122,
+      "blind_answers": [
+        "6 mA right, charging",
+        "3 mA right, charging",
+        "Zero current, charge unchanged",
+        "3 mA left, discharging"
+      ]
+    },
+    {
+      "id": -1143037,
+      "title": "Two routes to the same state",
+      "standard": "2.1.1.CS.1",
+      "indicator": "2.1.1.LI.3",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=65",
+      "answer": {
+        "A to C is −80 and B to C is −30": "−50 kJ/mol",
+        "A to C is +20 and B to C is −60": "+80 kJ/mol",
+        "A to C is −30 and B to C is −80": "+50 kJ/mol",
+        "A to C is −60 and B to C is +20": "−80 kJ/mol"
+      },
+      "question_sha256": "4db4901b77e5ca41345cd1492b95f5aba7924e8fb92a4e2be36a85c7709bcf44",
+      "image_sha256": "eb25b739f8f31e0da211f70b56a21a92bc68a221d56817d1d99f8b93e3f5e2f7",
+      "skill": "Reverse one path in an enthalpy cycle to infer a missing signed change.",
+      "pdf_page": 65,
+      "blind_answers": [
+        "−50 kJ/mol",
+        "+80 kJ/mol",
+        "+50 kJ/mol",
+        "−80 kJ/mol"
+      ]
+    },
+    {
+      "id": -1143038,
+      "title": "Reading a burette at equivalence",
+      "standard": "2.1.2.CS.2",
+      "indicator": "2.1.2.LI.5",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=75",
+      "answer": {
+        "Between 11 and 12, the bottom is three of five equal divisions below 11": "1.06 mmol",
+        "Between 14 and 15, the bottom is two of five equal divisions below 14": "1.34 mmol",
+        "Between 10 and 11, the bottom is four of five equal divisions below 10": "0.98 mmol",
+        "Between 12 and 13, the bottom is one of five equal divisions below 12": "1.12 mmol"
+      },
+      "question_sha256": "91dccf951a904441933c6d380e5b8196ae83bdbd48d270ce01c8276f7dd569a4",
+      "image_sha256": "9e9c67d9046c908155f30ded43519cf61ae5c135ff16f18a9c19e65665e142a0",
+      "skill": "Read each burette scale, subtract the initial reading and calculate the amount neutralised.",
+      "pdf_page": 75,
+      "blind_answers": [
+        "1.06 mmol",
+        "1.34 mmol",
+        "0.98 mmol",
+        "1.12 mmol"
+      ]
+    },
+    {
+      "id": -1143039,
+      "title": "A section through Earth",
+      "standard": "2.1.1.CS.1",
+      "indicator": "2.1.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=67",
+      "answer": {
+        "Narrow outer rim": "Crust",
+        "Thick region beneath the rim and outside the core": "Mantle",
+        "Ring surrounding the central sphere, inside the mantle": "Outer core",
+        "Central sphere": "Inner core"
+      },
+      "question_sha256": "3fdaf3f87671a349374ee2e51843bdf289dc356961277185eac6b6d516f90144",
+      "image_sha256": "e9113126bf87e1f4f940ebbb03bd12ef9ab511d33722550fca853c6a2ab6c25a",
+      "skill": "Locate the four major internal layers on a cross-section of Earth.",
+      "pdf_page": 67,
+      "blind_answers": [
+        "Crust",
+        "Mantle",
+        "Outer core",
+        "Inner core"
+      ]
+    },
+    {
+      "id": -1143040,
+      "title": "Rainfall across a mountain",
+      "standard": "2.1.3.CS.1",
+      "indicator": "2.1.3.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=74",
+      "answer": {
+        "Air moving upwards along the sea-facing slope": "Uplift and cooling",
+        "Cloud over the windward slope": "Condensation into droplets",
+        "Streaks falling from the cloud": "Precipitation",
+        "Air descending the sunny slope beyond the summit": "Warming in the rain shadow"
+      },
+      "question_sha256": "9dd159a246ac23fdda93de7982d643ad19bca8728e701f8df217ee0f8490b4d5",
+      "image_sha256": "f1155e25cfa40bc7ab0961381842fb26accfaf1c62456f3f1bcce042f46aff48",
+      "skill": "Connect windward ascent and leeward descent with stages of relief rainfall.",
+      "pdf_page": 74,
+      "blind_answers": [
+        "Uplift and cooling",
+        "Condensation into droplets",
+        "Precipitation",
+        "Warming in the rain shadow"
+      ]
+    },
+    {
+      "id": -1143041,
+      "title": "From the windpipe to the air sacs",
+      "standard": "3.4.1.CS.1",
+      "indicator": "3.4.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=115",
+      "answer": {
+        "Ringed vertical airway above the fork": "Keeps the main air passage open",
+        "Large airway just after the fork": "Carries air into one lung",
+        "Dome-shaped sheet of muscle below the lungs": "Contracts to enlarge the chest",
+        "Enlarged cluster of tiny thin-walled sacs": "Exchanges gases with blood"
+      },
+      "question_sha256": "8ca49010a17fb33b8351d70bc5f69b185b06c8df1d3160cd988bff370a2b8031",
+      "image_sha256": "1a0f034d7dec600fb8e3412e88b776e1d2012db80b92b87b7de33eacdfed2cb7",
+      "skill": "Relate airways, a respiratory muscle and the gas exchange surface to their roles.",
+      "pdf_page": 115,
+      "blind_answers": [
+        "Keeps the main air passage open",
+        "Carries air into one lung",
+        "Contracts to enlarge the chest",
+        "Exchanges gases with blood"
+      ]
+    },
+    {
+      "id": -1143042,
+      "title": "A freely moving joint",
+      "standard": "3.4.1.CS.1",
+      "indicator": "3.4.1.LI.3",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Biology-Curriculum.pdf#page=116",
+      "answer": {
+        "Rigid upper shaft extending away from the joint": "Acts as a lever for movement",
+        "Smooth green covering on the end of a bone": "Cushions the ends of bones",
+        "Outer strap connecting one bone to the other": "Limits excessive joint movement",
+        "Blue fluid in the space between the smooth coverings": "Lubricates the moving surfaces"
+      },
+      "question_sha256": "980eeca1541a228764c9469d1e91f81e92571e6a9d24826f5cec50327bf94f46",
+      "image_sha256": "4d1a87ef527f668780a60360ab56d0f6d0c051a3c88a3f6541ec7747010cf0f1",
+      "skill": "Explain how a synovial joint supports and controls movement.",
+      "pdf_page": 116,
+      "blind_answers": [
+        "Acts as a lever for movement",
+        "Cushions the ends of bones",
+        "Limits excessive joint movement",
+        "Lubricates the moving surfaces"
+      ]
+    },
+    {
+      "id": -1143043,
+      "title": "Sharing current between branches",
+      "standard": "3.3.1.CS.3",
+      "indicator": "3.3.1.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=177",
+      "answer": {
+        "6 A enters, upper 2 Ω and lower 4 Ω": "4 A",
+        "6 A enters, upper 4 Ω and lower 2 Ω": "2 A",
+        "4 A enters, upper 3 Ω and lower 1 Ω": "1 A",
+        "6 A enters, upper 3 Ω and lower 3 Ω": "3 A"
+      },
+      "question_sha256": "d9ccfa5e4433c4a4cdc451c0a9a99a5d1fb587e10cff16c4aa1fa8f44c130848",
+      "image_sha256": "39b988be88395f2b9edb468f2013b2283626a37c0fbd0069e46452006989701d",
+      "skill": "Divide the total current between two parallel branches with known resistances.",
+      "pdf_page": 177,
+      "blind_answers": [
+        "4 A",
+        "2 A",
+        "1 A",
+        "3 A"
+      ]
+    },
+    {
+      "id": -1143044,
+      "title": "Reconstructing an object position",
+      "standard": "3.2.2.CS.1",
+      "indicator": "3.2.2.LI.2",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Physics-Curriculum.pdf#page=169",
+      "answer": {
+        "Inverted image on the right between F and 2F": "Farther than 2F",
+        "Inverted image on the right at 2F": "Exactly at 2F",
+        "Inverted image on the right beyond 2F": "Between F and 2F",
+        "Upright image on the left at twice the focal distance": "Between the lens and F"
+      },
+      "question_sha256": "80a506ed74c38ddced42daad58be00f898e5966fc89472b4b302249d4bbd1924",
+      "image_sha256": "aef6eef80a26077ca7378673bb7aa2b1089f11122a0e19184ee9ccd418dd7273",
+      "skill": "Infer an object position from the location and orientation of its image in a converging lens.",
+      "pdf_page": 169,
+      "blind_answers": [
+        "Farther than 2F",
+        "Exactly at 2F",
+        "Between F and 2F",
+        "Between the lens and F"
+      ]
+    },
+    {
+      "id": -1143045,
+      "title": "When the indicator changes colour",
+      "standard": "3.1.2.CS.3",
+      "indicator": "3.1.2.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=100",
+      "answer": {
+        "The gold dot is two ticks left of the cross": "2 mL early, too low",
+        "The gold dot is one tick right of the cross": "1 mL late, too high",
+        "The gold dot is one tick left of the cross": "1 mL early, too low",
+        "The gold dot is two ticks right of the cross": "2 mL late, too high"
+      },
+      "question_sha256": "89d47afd8ff29f2fcefef6d6bde3cd29b3bac8693dcc2a9518e49771611141a3",
+      "image_sha256": "8393c12f2ecf8c64859d8137e9f3b745d5601e71f6a479b78368702efef38b33",
+      "skill": "Use a titration curve to infer the direction and size of endpoint error and its effect on an acid estimate.",
+      "pdf_page": 100,
+      "blind_answers": [
+        "2 mL early, too low",
+        "1 mL late, too high",
+        "1 mL early, too low",
+        "2 mL late, too high"
+      ]
+    },
+    {
+      "id": -1143046,
+      "title": "Following charge through a cell",
+      "standard": "3.1.2.CS.4",
+      "indicator": "3.1.2.LI.4",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Chemistry-Curriculum.pdf#page=104",
+      "answer": {
+        "Electrode connected to the positive terminal": "Oxidation at the anode",
+        "Electrode connected to the negative terminal": "Reduction at the cathode",
+        "Ion drift towards the positive electrode": "Migration of anions",
+        "Ion drift towards the negative electrode": "Migration of cations"
+      },
+      "question_sha256": "e441f758236923a5ba41ee46c6b75b1ddbd022094386944f193c42642f0d31a7",
+      "image_sha256": "f831a7f084b223f3bef3cd67e2dea53ce3fc1309f55ef20e4d9b350ee170bd33",
+      "skill": "Link DC polarity to ion migration and the reaction at each electrode.",
+      "pdf_page": 104,
+      "blind_answers": [
+        "Oxidation at the anode",
+        "Reduction at the cathode",
+        "Migration of anions",
+        "Migration of cations"
+      ]
+    },
+    {
+      "id": -1143047,
+      "title": "The history of a river bend",
+      "standard": "3.1.1.CS.1",
+      "indicator": "3.1.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=98",
+      "answer": {
+        "A continuous short channel and a separate curved water body": "Fourth",
+        "One continuous broad bend with no narrow neck": "First",
+        "A short channel and a longer loop, both still joined": "Third",
+        "A single long loop with a very narrow neck and no shortcut": "Second"
+      },
+      "question_sha256": "c5f1686e03bde58ac88816514589adea217562e8548a113192a38a526d52f6ee",
+      "image_sha256": "650df8823b144b21cc07750a7ce0b63522ea8d4d0fbbfe0c5aef309d0d198a25",
+      "skill": "Sequence channel changes from a broad bend to an isolated oxbow lake.",
+      "pdf_page": 98,
+      "blind_answers": [
+        "Fourth",
+        "First",
+        "Third",
+        "Second"
+      ]
+    },
+    {
+      "id": -1143048,
+      "title": "Reading a drainage network",
+      "standard": "3.2.1.CS.1",
+      "indicator": "3.2.1.LI.1",
+      "source": "https://curriculumresources.edu.gh/wp-content/uploads/2024/11/Geography-Curriculum.pdf#page=107",
+      "answer": {
+        "Irregular branching tributaries join one main stream at acute angles": "Dendritic",
+        "Streams spread outwards from a central upland": "Radial",
+        "Long parallel tributaries meet a main river at near right angles": "Trellis",
+        "Streams flow inwards to a central lake": "Centripetal"
+      },
+      "question_sha256": "2d278945ff237b2b1844b9787d3ee285f826dae361c08f6dbcc6fc90f73c4abc",
+      "image_sha256": "42921a8c5ee135e19ace1d11c43ec01c8c1a6683dc9a11dacd12f28e8f9caa6a",
+      "skill": "Use the directions and angles of stream junctions to classify drainage patterns.",
+      "pdf_page": 107,
+      "blind_answers": [
+        "Dendritic",
+        "Radial",
+        "Trellis",
+        "Centripetal"
+      ]
+    }
+  ]
+}

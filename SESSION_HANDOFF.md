@@ -1,8 +1,16 @@
 # SESSION_HANDOFF.md
 
-## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+## 2026-12-31 | Checking tutor hints
 
-Use a separate staff browser profile for **Admin → Question reports**. Assign teachers with the existing questions permission. Check the [review procedure](docs/APP_DOCUMENTATION.md#review-a-question-as-a-teacher) and [release steps](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md#question-reports). No production access, migration or teacher acceptance is implied. Keep corrections in separate reviewed changes and retest them before closing reports. The catalogue and live inventory are separate.
+In My Learning, open a reviewed lesson. Ask for both hints, miss once, try again and advance. Confirm the first clue and method fit the current item and the explanation appears only after solving or revealing. See [tutor checks](frontend/tests/TUTOR.md). Add examples for uncovered skills with tests for both correct routing and near misses. Physical device and live checks remain open.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+The [teaching map, test commands and release checks](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) describe two additive batches on top of 811074e. The local database rehearsal preserved prior attempts and results in both installation orders. Compare the current full question table and any additional drafts, check the future Daily date and obtain the owner's explicit permission before publication, merge or any live change.
+
+## 2026-12-31 | SHS diagram practice
+
+The [teaching map and release checks](docs/05-testing/SHS_SCIENCE_24.md) cover `2026-12-30-shs-diagrams-24` and `2026-12-30-shs-science-24`. Both were verified on the catalogue at `fea017d`, including the 128 Chemistry additions from #140, the nine-class checks and the SHS 1 Mathematics fix. The 3,342 Daily dates remain intact. Check the live inventory and backup before any release. The separate admin picker still lists the earlier diagrams.
 
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 

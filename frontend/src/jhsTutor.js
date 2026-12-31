@@ -106,7 +106,10 @@ const guides = {
 }
 
 export function jhsHints({ class_level, subject, sub_topic, question, question_type }) {
-  if (!/^B[789]$/.test(class_level) || question_type !== 'mcq' || !Object.hasOwn(guides, subject)) return
+  if (question_type !== 'mcq' || !Object.hasOwn(guides, subject)) return
+  // These curriculum labels also occur in primary and SHS practice.
+  if (!/^B[789]$/.test(class_level) &&
+      !['French', 'Ghanaian Language', 'Social Studies', 'Religious and Moral Education'].includes(subject)) return
   if (subject === 'Physical Education and Health' && /\d/.test(question) &&
       /points|matches|times|seconds|how many|percentage|success rate|goal difference|metres|scores/i.test(question)) {
     return ['Write down what each number measures and check the scoring or timing rule.',

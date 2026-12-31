@@ -117,7 +117,7 @@ export default function StudyRound({ item, reviewed, dialog, practise, advance, 
     {q.passage && <ReadingPanel passage={q.passage} evidence={solved ? item.evidence : null} />}
     <h3 ref={question} tabIndex={-1}>{q.question}</h3>
     {retrying && <div className="learn-clue tutor-retry">
-      <b>Second try</b>{retryClue(q, miss, item.correct_indices)}
+      <b>Second try</b>{retryClue(q, miss, item.correct_indices) ?? hints[0]}
       {!isCalculation(q) && <details><summary>Review the method</summary>{hints[1]}</details>}
     </div>}
     <Response item={item} choice={choice} submit={choose} solved={solved} miss={miss} />
@@ -127,7 +127,7 @@ export default function StudyRound({ item, reviewed, dialog, practise, advance, 
     {coaching && <div className="study-feedback" ref={feedback} tabIndex={-1}>
       <div className="learn-clue tutor-retry" role="status">
         <strong>Let’s try that again</strong>
-        <p>{retryClue(q, choice, item.correct_indices)}</p>
+        <p>{retryClue(q, choice, item.correct_indices) ?? hints[0]}</p>
         <p><b>Try this method</b>{hints[1]}</p>
       </div>
       <div className="study-actions">

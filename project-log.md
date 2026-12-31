@@ -562,6 +562,14 @@ Reconciled #66 against #67 by source ordinal, reviewed differing answers and kep
 
 Changed broad SHS 1 practice and checked feedback. Preserved the focused drill pool, slot count, grading and Daily rules. Two independent reviews informed the final rule. Added handler, selector and browser tests.
 
-## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+## 2026-12-31 | SHS diagram practice
 
-The owner requested implementation, tests, documentation and independent review before merge. [PR #144](https://github.com/AmoakoBarnie/KwizBox/pull/144) implements question reporting and review with existing staff roles and an additive migration. Recorded [the design](docs/07-project-history/decisions/ADR-023-question-reports.md) and [audit](docs/05-testing/PHASE_2_AUDIT.md). No live data, question uploads or release actions.
+Created 24 diagrams across eight subjects, then 24 more across four focus subjects. The same independent reviewer checked all 192 final matches and the curriculum pages without the keys. Replaced an overlapping indicator-selection task with an endpoint error graph and clarified how to solve a capacitor circuit from its text alternative. Preserved the #140 Chemistry additions and Daily gates, #134 review checks and #143 practice fixes. See the [teaching map](docs/05-testing/SHS_SCIENCE_24.md). No production writes.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+Prepared 36 classic and 12 four-marker questions against 811074e. Checked the original SHS diagrams and Chemistry ancestry, placements, independent answers, photographic sources, browser grading and additive installation on disposable data. See [verification](docs/05-testing/SHS_GENERAL_SCIENCE_48.md). No publication, merge or installation was made for this proposal.
+
+## 2026-12-31 | AI Tutor hints
+
+Improved on-device help for reviewed study. Independent review identified a short-answer spoiler and incorrect method matches. Added regression cases for those findings and kept the existing calculation hints, answer review and unscored retry flow.

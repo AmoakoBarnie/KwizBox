@@ -8,10 +8,14 @@ On Today or Journey, choose **3**, **6** or **12** under **Tutor questions** bef
 
 ## Teaching and retries
 
-1. Ask for a clue, then a method. The tutor matches the question and curriculum labels to prepared subject strategies.
+1. Ask for a clue, then a method. For 6 × 7, the first hint pictures six rows of seven. The next uses 5 × 7 = 35 and leaves the last addition to the learner. Reading and listening prompts point to relevant evidence without quoting it. Calculation activities retain their authored hints.
 2. Try an answer. A first miss offers a clue and a choice between trying again and seeing the solution. The learner can edit their existing work. Reading evidence, listening transcripts and interactive corrections remain hidden during the retry.
 3. A correct response, second miss or explicit reveal shows the reviewed explanation and a question to check understanding. Selected arithmetic stems also get three worked steps. The numeric result must match the reviewed key exactly. Other questions keep the reviewed explanation.
 4. Choose a follow-up when available. Another example from the same skill takes priority. With similar material available, a learner who needed support gets an easier item and an independent answer leads to a harder one. A replay clears the previous work.
+
+## How hints are selected
+
+The tutor checks the activity format and any dedicated curriculum guide. For recognised maths prompts it uses the numbers in the question. Otherwise the strongest complete set of example terms in the question takes priority over curriculum labels. If none fits, it offers a broader subject method. Class bands affect some openings and the reflection. Hints do not read answer options, keys, explanations or transcripts. Retry feedback can refer to the learner’s submitted choice.
 
 ## Question sources
 

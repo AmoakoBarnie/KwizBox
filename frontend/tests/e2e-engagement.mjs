@@ -114,12 +114,13 @@ try {
         'new engagement badges appear in the badge catalog');
 
   // ---------- 4. Avatar save persists (BUG: invalid hook call + stale state) ----------
-  await page.getByText('Saved avatar details', { exact: true }).click();
+  await page.getByRole('link', { name: 'Avatar', exact: true }).click();
+  await page.getByRole('button', { name: 'Skin', exact: true }).click();
   const patchPromise = page.waitForResponse(
     (r) => r.url().includes('/auth/me/avatar') && r.request().method() === 'PATCH',
     { timeout: 15000 },
   );
-  await page.locator('.avatar-swatch-btn[title="Deep"]').click();
+  await page.getByRole('button', { name: 'Deep', exact: true }).click();
   const patchRes = await patchPromise.catch(() => null);
   check(!!patchRes && patchRes.status() === 200, `avatar PATCH fired and returned 200 (got ${patchRes?.status()})`);
 
@@ -131,7 +132,8 @@ try {
 
   await page.reload({ waitUntil: 'load' });
   await page.waitForTimeout(1600);
-  const selectedTitle = await page.locator('.avatar-swatch-btn.selected').getAttribute('title').catch(() => '');
+  await page.getByRole('button', { name: 'Skin', exact: true }).click();
+  const selectedTitle = await page.locator('.dress-item[aria-pressed=true]').getAttribute('title').catch(() => '');
   check(selectedTitle === 'Deep', `reload shows the saved skin selected (got "${selectedTitle}")`);
 
   // ---------- 5. Leaderboard: 5 tabs + Schools competition tab ----------

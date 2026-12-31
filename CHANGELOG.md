@@ -1,8 +1,16 @@
 # CHANGELOG.md
 
-## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+## 2026-12-31 | AI Tutor hints
 
-Learners can report a question from an online result. Teachers with question access can check the exact material, record a decision and track a correction through retesting. Reports leave grades unchanged. Duplicate submissions for the same reason and version share one case.
+The first hint points out a clue. The second shows a step to try, such as splitting a multiplication into easier groups. Reading and listening hints now guide learners to evidence for the kind of question asked. Learners can revisit the method after a missed attempt.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+The [General Science set](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) adds 36 multiple-choice questions and 12 online Free Play activities with four matches each. Three activities use photographs. Credits appear with answer feedback to avoid identifying objects before a learner responds.
+
+## 2026-12-31 | SHS diagram practice
+
+Added 48 SHS diagrams in online Free Play. The [first set](docs/05-testing/SHS_DIAGRAMS_24.md) covers eight subjects in each of SHS 1–3. The [second set](docs/05-testing/SHS_SCIENCE_24.md) adds two more diagrams per year in each of Biology, Physics, Chemistry and Geography. Each question has four interactive markers, zoom, a text alternative and a worked explanation.
 
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 

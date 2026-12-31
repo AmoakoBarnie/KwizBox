@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **26 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics`, `user_theme_selection`, `duel_chat_blocks` and `question_reports`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **27 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics`, `user_theme_selection`, `duel_chat_blocks`, `question_reports` and `user_avatar_style`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -18,10 +18,20 @@ assert len({r["id"] for r in rows}) == len(rows)
 print("questions", len(rows), "subjects", len({s for c, s in pools}))
 print("classes", len({c for c, s in pools}), "pools", len(pools))
 print("pools with at least 12 questions", sum(n >= 12 for n in pools.values()))
+
+paths = json.loads(Path("backend-rust/src/reviewed_curriculum.json").read_text(encoding="utf-8"))
+mapped = {i: (p["class_level"], p["subject"]) for p in paths for i in p["ids"]}
+assert len(mapped) == sum(len(p["ids"]) for p in paths)
+assert set(mapped) <= {r["id"] for r in rows}
+print("mapped", len(mapped), "held", len(rows) - len(mapped), "paths", len(paths))
+print("mapped subjects", len({s for c, s in mapped.values()}))
+for band in (("B4", "B5", "B6"), ("B7", "B8", "B9"), ("S1", "S2", "S3")):
+    groups = Counter((c, s) for c, s in mapped.values() if c in band)
+    print(band, "class-subject pairs", len(groups), "mapped questions", sum(groups.values()))
 PYTHON
 ```
 
-With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.md), [SHS 2](../05-testing/SHS2_214.md), [coverage](../05-testing/COVERAGE_605.md), [SHS 1 Biology](../05-testing/SHS1_BIOLOGY_76.md), [SHS 3 Biology](../05-testing/SHS3_BIOLOGY_60.md), [seven second rounds](../05-testing/SECOND_ROUNDS_84.md), [JHS expansion](../05-testing/JHS_432.md) and [SHS Chemistry](../05-testing/SHS_CHEMISTRY_128.md) additions this yields 5,561 unique IDs, 28 subjects, nine classes and 123 pools. The smallest source and mapped pools each have 12 questions before live and date filters. Keep these three inventories separate.
+With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.md), [SHS 2](../05-testing/SHS2_214.md), [coverage](../05-testing/COVERAGE_605.md), [SHS 1 Biology](../05-testing/SHS1_BIOLOGY_76.md), [SHS 3 Biology](../05-testing/SHS3_BIOLOGY_60.md), [seven second rounds](../05-testing/SECOND_ROUNDS_84.md), [JHS expansion](../05-testing/JHS_432.md), [SHS Chemistry](../05-testing/SHS_CHEMISTRY_128.md), [two SHS diagram sets](../05-testing/SHS_SCIENCE_24.md), [General Science](../05-testing/SHS_GENERAL_SCIENCE_48.md) and [SHS 1 Accounting](../05-testing/SHS1_ACCOUNTING_12.md) additions this yields 5,669 unique IDs, 28 subjects, nine classes and 123 pools. The smallest source and mapped pools each have 12 questions before live and date filters. Keep these three inventories separate.
 
 | Inventory | What determines membership |
 | --- | --- |
@@ -29,7 +39,7 @@ With the [primary](../05-testing/PRIMARY_72.md), [SHS 1](../05-testing/SHS1_138.
 | Reviewed catalogue | The JSON embedded at build time. Adding an authored batch to Git alone leaves the mounted database unchanged. |
 | Playable questions | In reviewed mode, [learner_questions](../../backend-rust/src/learner_questions.sql) requires a matching active ID and the original or reviewed subject, class and question text. The reviewed row supplies the answer and explanation. |
 
-[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) require a supported curriculum path and a match on ID, original class and subject. The path supplies the current teaching labels. Of 5,561 reviewed records, 5,554 remain before live and format filters. The map covers 1,069 class-specific subtopics and includes 4,744 classic questions. All 123 class–subject pairs have at least 12 classic questions in the complete fixture. Seven excluded IDs stay in the source bank. Classic selection uses the same mapping with its format filter. Old challenge versions still resolve the original payload. See [ADR 020](../07-project-history/decisions/ADR-020-nacca-alignment.md). Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
+[Database setup](../../backend-rust/src/database.rs) creates the temporary objects on each connection. [Practice questions](../../backend-rust/src/practice_questions.sql) require a supported curriculum path and a match on ID, original class and subject. The path supplies the current teaching labels. Of 5,669 reviewed records, 5,662 remain before live and format filters. The map covers 1,069 class-specific subtopics and includes 4,792 classic questions. All 123 class–subject pairs have at least 12 classic questions in the complete fixture. Seven excluded IDs stay in the source bank. Classic selection uses the same mapping with its format filter. Old challenge versions still resolve the original payload. See [ADR 020](../07-project-history/decisions/ADR-020-nacca-alignment.md). Daily has separate eligibility dates and selection rules. Local parity fixtures without reviewed mode point both views at the editable bank.
 
 ### Interactive answer keys
 
@@ -42,6 +52,12 @@ Batch `2026-12-27-visual-90` uses IDs −1132651 through −1132740. For matchin
 Batch `2026-12-27-jhs-interactive-45` uses IDs −1132901 through −1132945. All 45 items use existing online practice formats. The nine new approved paths are `/media/questions/jhs-01.svg` through `/media/questions/jhs-09.svg`. The classic pool at that release contained 2,826 questions.
 
 The proposed extension `2026-12-28-jhs-diagrams-18` adds IDs −1134001 through −1134018 and assets `jhs-10.svg` through `jhs-27.svg`. It retains all prior IDs, the 2,942 classic questions on b6540111 and the existing four-pair format. [Item evidence](../05-testing/JHS_DIAGRAMS_18.json) includes indicator pages and artwork hashes. No migration or history rewrite is required.
+
+Batch `2026-12-30-shs-diagrams-24` adds IDs −1143001 through −1143024 and images `shs-01.svg` through `shs-24.svg`. Each ID joins an existing SHS teaching path. It uses the same four-pair storage and requires both Free Play capabilities. [Evidence](../05-testing/SHS_DIAGRAMS_24.json) records the expected labels, the independent answers and the asset hashes.
+
+Batch `2026-12-30-shs-science-24` adds IDs −1143025 through −1143048 and images `shs-25.svg` through `shs-48.svg`. It uses the same storage and eligibility rules. At that point the fixture had 105 diagram questions, including 48 for SHS. The [second set evidence](../05-testing/SHS_SCIENCE_24.json) pins the new keys and assets.
+
+The General Science batches add 36 classic items (−1144001 through −1144036) and 12 four-pair diagrams (−1144037 through −1144048). Only the 36 classic items receive a Daily start date. The reviewed fixture now has 117 diagrams, 60 of them for SHS. Images `gs-01.svg` through `gs-12.svg` use the existing storage contract. Three contain embedded JPEGs, with attribution in the SVG metadata and [feedback credits](../../frontend/src/questionPhotoCredits.json). [General Science evidence](../05-testing/SHS_GENERAL_SCIENCE_48.json) records the source and answer checks. No schema change is needed.
 
 ## Reading passages
 
@@ -295,7 +311,7 @@ quiz/membership/challenge status changes together.
 
 For a fresh database, `ensure_schema` runs the SQLx migrations and verifies all
 required tables. For an existing database, it first verifies the 13 legacy
-tables/critical columns, then applies the additive `0002`–`0009` SQL in one
+tables/critical columns, then applies the additive `0002`–`0010` SQL in one
 transaction and verifies the required columns of the new tables before serving requests.
 Existing user, question, session and progress rows are not rewritten.
 
@@ -369,3 +385,7 @@ The reviewed installer is insert-only. Withdraw an item using the activation swi
 [Migration 0009](../../backend-rust/migrations/0009_question_reports.sql) stores a case ID, signed question ID, reason, issued question JSON, UTC report date, status, revision, most recent staff username and decision time, and optional correction PR. The unique key combines question ID, reason and snapshot. A changed version can be reviewed independently. The queue index covers status and ID.
 
 No foreign key to users, attempts or the mutable bank is needed. Deleting an account or withdrawing a question leaves the editorial history intact. A decision updates one matching revision and writes `question.review` in `audit_logs` in the same transaction. See [ADR 023](../07-project-history/decisions/ADR-023-question-reports.md).
+
+### user_avatar_style
+
+[Migration 0010](../../backend-rust/migrations/0010_avatar_style.sql) stores an optional hair and outfit selection per user. Unlike a question report, the selection belongs to an account and is deleted with it. A database that already has avatar selections receives the missing report table at next startup. The additive migrations leave saved selections intact.

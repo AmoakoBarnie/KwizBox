@@ -69,17 +69,17 @@ Each answer can be used once. Choosing a label already in use moves it to the ne
 
 ### Reading comprehension
 
-Choose **Free Play**, select a class from **BS4–BS6** or **JHS 1–3**, then choose **English**. Turn on **Reading comprehension** while online. A full round has four passages with three questions each. You can also turn on **Perfect Run** for a 12/12 challenge.
+Choose **Free Play**, select a class from **BS4–BS6** or **JHS 1–3**, then choose **English Language**. Turn on **Reading comprehension** while online. A full round has four passages with three questions each. You can also turn on **Perfect Run** for a 12/12 challenge.
 
 - Read the first passage at your own pace. Use **A−** or **A+** to change the text size. Your device remembers your choice if storage is available.
 - Choose **Show question** to start answering. Use **Read passage** whenever you want to look back. The speed timer pauses while the passage is open and the answer choices are hidden.
 - After answering, look for **From the passage** or reopen the text to see the highlighted evidence. Review mistakes with the passage beside the question. Practising again leaves the original score unchanged.
 
-Each class has ten texts, including stories and informative writing. Signed-in rounds prioritise unread passages. Daily Challenge, duels, ordinary packs and offline downloads keep their existing question types.
+The catalogue has 20 passages per Upper Primary class and eight per JHS class. Each passage has three questions. Signed-in rounds prioritise unread passages. Daily Challenge, duels, ordinary packs and offline downloads keep their existing question types.
 
 ### Listening practice
 
-Choose **Free Play → BS4, BS5 or BS6 → English → Listening practice** while online. Use **Test headphones** at a low volume. The app never records your voice.
+Choose **Free Play → BS4, BS5 or BS6 → English Language → Listening practice** while online. Use **Test headphones** at a low volume. The app never records your voice.
 
 A standard round presents 12 different recordings. Select **Play**, pause, seek or replay as often as you like. Use the speed selector for 0.75×, 1× or 1.25×. The player silences game effects while speaking. Use Tab and Enter or Space for buttons, and arrow keys on the position and speed controls. Each recording downloads when you choose to play it. Use **Retry** after a connection problem.
 

@@ -2563,6 +2563,11 @@ async fn cleanup_guests_inner(
             .execute(&mut *tx)
             .await
             .map_err(|_| AuthError::Internal("Could not clean guest theme selection"))?;
+        sqlx::query("DELETE FROM user_avatar_style WHERE user_id = ?1")
+            .bind(user_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|_| AuthError::Internal("Could not clean guest avatar"))?;
         sqlx::query("DELETE FROM duel_chat_blocks WHERE blocker_id = ?1 OR blocked_id = ?1")
             .bind(user_id)
             .execute(&mut *tx)

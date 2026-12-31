@@ -1295,6 +1295,11 @@ async fn registered_login_selects_account_after_an_older_guest_with_same_nicknam
 async fn account_deletion_clears_cookie_and_removes_owned_attempts() {
     let (router, _dir, pool) = app_with_db().await;
     let id = insert_user(&pool, "DeleteAttemptOwner", Some("userpass"), false).await;
+    sqlx::query("INSERT INTO user_avatar_style(user_id, hair) VALUES(?1, 'twists')")
+        .bind(id)
+        .execute(&pool)
+        .await
+        .unwrap();
     insert_question(&pool).await;
     let token = create_token("test-secret", id, false, 600).unwrap();
     let pack = json!({"class_level":"B9","subject":"Mathematics","count":1}).to_string();
@@ -1323,6 +1328,7 @@ async fn account_deletion_clears_cookie_and_removes_owned_attempts() {
         .contains("Max-Age=0"));
     for query in [
         "SELECT count(*) FROM users WHERE id=?1",
+        "SELECT count(*) FROM user_avatar_style WHERE user_id=?1",
         "SELECT count(*) FROM quiz_attempts WHERE user_id=?1",
         "SELECT count(*) FROM quiz_sessions WHERE user_id=?1",
     ] {
@@ -1333,4 +1339,59 @@ async fn account_deletion_clears_cookie_and_removes_owned_attempts() {
             .unwrap();
         assert_eq!(count, 0);
     }
+}
+
+#[tokio::test]
+async fn avatar_style_requires_ownership_and_persists_across_legacy_patches() {
+    let (router, _dir, pool) = app_with_db().await;
+    insert_user(&pool, "Dresser", Some("oldpass"), false).await;
+    let (_, headers, _) = send(
+        &router,
+        build_request(
+            "POST",
+            "/auth/login",
+            None,
+            Some(r#"{"nickname":"Dresser","password":"oldpass"}"#),
+        ),
+    )
+    .await;
+    let token = cookie_token(&headers);
+    let patch = |data| build_request("PATCH", "/auth/me/avatar", Some(&token), Some(data));
+    let (status, _, _) = send(
+        &router,
+        patch(r#"{"hair":"puffs","outfit":"forest","hat":"beanie"}"#),
+    )
+    .await;
+    assert_eq!(status, 200);
+    for (invalid, code) in [
+        (r#"{"outfit":"royal","hair":"twists","hat":"sun_hat"}"#, 403),
+        (r#"{"outfit":"not-an-outfit"}"#, 400),
+        (r#"{"hair":"invalid"}"#, 400),
+    ] {
+        let (status, _, _) = send(&router, patch(invalid)).await;
+        assert_eq!(status, code);
+    }
+    let (status, _, body) = send(&router, patch(r#"{"accessory":"glasses"}"#)).await;
+    let saved = json_body(&body);
+    assert_eq!(status, 200);
+    assert_eq!(saved["avatar"]["hair"], "puffs");
+    assert_eq!(saved["avatar"]["outfit"], "forest");
+    assert_eq!(saved["avatar"]["hat"], "beanie");
+    sqlx::query("INSERT INTO user_cosmetics(user_id,cosmetic_id,purchased_at) SELECT id,'royal',1 FROM users WHERE nickname='Dresser'").execute(&pool).await.unwrap();
+    let (status, _, _) = send(&router, patch(r#"{"outfit":"royal"}"#)).await;
+    assert_eq!(status, 200);
+    let (_, _, body) = send(
+        &router,
+        build_request("GET", "/auth/me", Some(&token), None),
+    )
+    .await;
+    let saved = json_body(&body);
+    assert_eq!(saved["avatar"]["outfit"], "royal");
+    assert_eq!(saved["avatar"]["hair"], "puffs");
+    assert_eq!(saved["avatar"]["accessory"], "glasses");
+    let debits: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM reward_transactions")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(debits, 0);
 }

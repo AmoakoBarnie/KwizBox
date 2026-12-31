@@ -1,8 +1,16 @@
 # PROJECT_STATUS.md
 
-## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+## 2026-12-31 | AI Tutor hints
 
-[PR #144](https://github.com/AmoakoBarnie/KwizBox/pull/144) adds reporting from completed Free Play and Daily rounds and an audited staff review queue. [Independent review](docs/05-testing/PHASE_2_AUDIT.md) and [test evidence](docs/05-testing/TEST_RESULTS.md) cover the software. BUG-070 stays open for editorial review and production verification. No question or score changes. Release needs a private restore check, migration 0009 and designated reviewers.
+Reviewed study now pairs a clue with a method. Recognised maths prompts use the values in the question. Other tasks use prepared strategies and subject fallbacks. See [local checks](docs/05-testing/TEST_RESULTS.md). No change to scoring, the bank or the database. Release verification is pending.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+The [48-question proposal](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) gives every SHS year 24 classic General Science questions and five visual activities in the reviewed fixture. It preserves the 128 Chemistry questions and 48 earlier SHS diagrams. Publication, production reconciliation, installation and release are pending.
+
+## 2026-12-31 | SHS diagram practice
+
+The [two SHS sets](docs/05-testing/SHS_SCIENCE_24.md) add 16 diagrams per year and 192 matches overall. The reviewed fixture has 5,609 source rows, 5,602 mapped records and 4,744 mapped classic questions. One independent AI reviewer solved both sets. Teacher review, production duplicate checking and installation remain open.
 
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
