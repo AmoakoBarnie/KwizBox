@@ -195,8 +195,9 @@ def verify_migration(path, original):
     require(set(migrated) == set(original) | {"quiz_attempts", "challenge_question_versions",
             "reward_transactions", "user_question_correct", "user_missions",
             "user_question_missed", "mission_question_progress", "user_active_days",
-            "user_achievements", "user_cosmetics", "user_theme_selection", "duel_chat_blocks"},
-            "Legacy startup must add only the gameplay, reward and chat control tables, without a synthetic SQLx baseline")
+            "user_achievements", "user_cosmetics", "user_theme_selection", "duel_chat_blocks",
+            "question_reports"},
+            "Legacy startup must add only the gameplay, reward, chat and report tables, without a synthetic SQLx baseline")
     require(all(migrated[table] == rows for table, rows in original.items()),
             "Additive startup migration changed existing fixture rows")
     require(migrated["quiz_attempts"] == [], "Startup must not create gameplay attempts")
@@ -209,6 +210,7 @@ def verify_migration(path, original):
     require(migrated["user_active_days"] == [], "Startup must not create active-day rows")
     require(migrated["user_achievements"] == [], "Startup must not create trophies")
     require(migrated["user_cosmetics"] == [], "Startup must not create cosmetics")
+    require(migrated["question_reports"] == [], "Startup must not create reports")
     require(migrated["duel_chat_blocks"] == [], "Startup must not create blocks")
     require(migrated["user_theme_selection"] == [], "Startup must not create theme selections")
     with read_database(path) as database:
@@ -528,7 +530,8 @@ def verify_empty_volume(image, directory, legacy_tables):
         application_tables = set(legacy_tables) | {"quiz_attempts", "challenge_question_versions",
             "reward_transactions", "user_question_correct", "user_missions",
             "user_question_missed", "mission_question_progress", "user_active_days",
-            "user_achievements", "user_cosmetics", "user_theme_selection", "duel_chat_blocks"}
+            "user_achievements", "user_cosmetics", "user_theme_selection", "duel_chat_blocks",
+            "question_reports"}
         require(set(rows) == application_tables | {"_sqlx_migrations"},
                 "Fresh image startup did not install the current complete schema")
         require(all(not rows[table] for table in application_tables),
@@ -539,7 +542,7 @@ def verify_empty_volume(image, directory, legacy_tables):
             require(connection.execute("PRAGMA foreign_key_check").fetchall() == [],
                     "Fresh schema contains invalid foreign keys")
             require(connection.execute("SELECT version,success FROM _sqlx_migrations ORDER BY version")
-                    .fetchall() == [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1)], "Fresh migrations are incomplete")
+                    .fetchall() == [(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 1)], "Fresh migrations are incomplete")
         _, ready = api.json("/ready")
         require(ready == {"status": "ready", "service": "KwizBox"},
                 "Empty schema is not ready")

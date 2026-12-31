@@ -707,3 +707,99 @@ async fn offline_menus_and_packs_share_the_classic_and_text_only_filters() {
         }
     }
 }
+
+#[tokio::test]
+async fn reports_use_completed_owned_questions_and_preserve_the_first_decision() {
+    let env = Env::new().await;
+    let owner = env.guest("Reporter").await;
+    let other = env.guest("Other").await;
+    let (id, _, items) = attempt(&env, Some(&owner), 2).await;
+    let url = "/quiz/question-reports";
+    let queue = "/admin/question-reports?status=open";
+    let question = &items[0];
+    let report = json!({"attempt_id":id,"question_id":question["id"],"reason":"answer"});
+    let send = |data: Value| {
+        let owner = &owner;
+        let env = &env;
+        async move { env.call("POST", url, Some(owner), Some(&data)).await }
+    };
+    assert_eq!(env.call("POST", url, None, Some(&report)).await.0, 401);
+    assert_eq!(send(report.clone()).await.0, 404);
+    let submission = submission(&id, &items);
+    let (status, _, result) = env.submit(submission.clone(), Some(&owner)).await;
+    assert_eq!(status, 200);
+    let (_, _, foreign) = env.call("POST", url, Some(&other), Some(&report)).await;
+    assert_eq!(foreign, json!({"detail":"Not Found"}));
+    for (field, value, expected) in [
+        ("reason", json!("arbitrary"), 422),
+        ("note", json!("private"), 422),
+        ("question_id", json!(99999999), 404),
+        ("attempt_id", json!("unknown"), 404),
+    ] {
+        let mut invalid = report.clone();
+        invalid[field] = value;
+        assert_eq!(send(invalid).await.0, expected);
+    }
+    sqlx::query("UPDATE questions SET question='Changed after play' WHERE id=?")
+        .bind(question["id"].as_i64().unwrap())
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    let (first, retry) = tokio::join!(send(report.clone()), send(report.clone()));
+    for (status, _, received) in [first, retry] {
+        assert_eq!(status, 200);
+        assert_eq!(received, json!({"received":true}));
+    }
+    assert_eq!(scalar(&env, "SELECT count(*) FROM question_reports").await, 1);
+    assert_eq!(env.get(queue, Some(&owner)).await.0, 401);
+    sqlx::query(
+        "INSERT INTO admin_users(id,username,password_hash,role,is_active) VALUES
+         (1,'teacher','unused','question_manager',1),(2,'helper','unused','moderator',1)",
+    )
+    .execute(&env.pool)
+    .await
+    .unwrap();
+    let staff = |id| kwizbox_backend::auth::create_admin_token("parity-secret", id, 3600).unwrap();
+    let teacher = staff(1);
+    let helper = staff(2);
+    assert_eq!(env.get(queue, Some(&helper)).await.0, 403);
+    let (status, headers, page) = env.get(queue, Some(&teacher)).await;
+    assert_eq!(status, 200);
+    assert_eq!(headers["cache-control"], "no-store");
+    let case = &page["cases"][0];
+    assert_eq!(case["id"], 1);
+    assert_eq!(case["question"]["question"], question["question"]);
+    assert_eq!(case["question"]["options"], question["options"]);
+    let key = &result["feedback"][0]["correct_index"];
+    assert_eq!(&case["question"]["correct_index"], key);
+    for private in ["selected_index", "user_id", "attempt_id", "Reporter", &id] {
+        assert!(!page.to_string().contains(private));
+    }
+    let path = "/admin/question-reports/1";
+    let fix = json!({"status":"needs_fix","checked":true,"revision":0});
+    let decide = |data: Value| {
+        let teacher = &teacher;
+        let env = &env;
+        async move { env.call("POST", path, Some(teacher), Some(&data)).await.0 }
+    };
+    let denied = env.call("POST", path, Some(&helper), Some(&fix)).await;
+    assert_eq!(denied.0, 403);
+    let unchecked = json!({"status":"verified","checked":false,"revision":0});
+    assert_eq!(decide(unchecked).await, 400);
+    assert_eq!(decide(fix.clone()).await, 200);
+    assert_eq!(decide(fix).await, 409);
+    assert_eq!(send(report.clone()).await.0, 200);
+    let mut retest = json!({"status":"retested","checked":true,"revision":1});
+    assert_eq!(decide(retest.clone()).await, 400);
+    retest["correction_pr"] = json!(123);
+    assert_eq!(decide(retest).await, 200);
+    assert_eq!(send(report).await.0, 200);
+    let closed = "/admin/question-reports?status=retested";
+    let page = env.get(closed, Some(&teacher)).await.2;
+    assert_eq!(page["cases"][0]["correction_pr"], 123);
+    assert_eq!(page["cases"][0]["reviewed_by"], "teacher");
+    assert_eq!(page["cases"][0]["revision"], 2);
+    let history = "SELECT count(*) FROM audit_logs WHERE action='question.review'";
+    assert_eq!(scalar(&env, history).await, 2);
+    assert_eq!(env.submit(submission, Some(&owner)).await.2, result);
+}
