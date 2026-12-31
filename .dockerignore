@@ -34,5 +34,20 @@ preview-assets
 frontend/tests
 *.log
 
-# The sanitized seed is the one intentional binary in the build context.
+**/*.db
+**/*.db.*
+**/*.sqlite*
+**/*.dump
+**/*.bundle
+**/*.tar
+**/*.tar.gz
+**/*.tgz
+**/*.zip
+**/*.7z
+**/*.p12
+**/*.pem
+**/*.key
+**/*.jks
+**/*.keystore
+# Only the generated questions-only seed is included in the legacy build.
 !deploy/trivia-seed.db

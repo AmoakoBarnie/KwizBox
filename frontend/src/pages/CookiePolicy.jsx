@@ -1,3 +1,4 @@
+import SupportContact from '../components/SupportContact.jsx'
 import CampusHeader from '../components/CampusHeader.jsx'
 import { useNavigate } from 'react-router-dom'
 
@@ -221,8 +222,8 @@ export default function CookiePolicy() {
         <section className="policy-section">
           <h2 className="policy-h2">11. Contact</h2>
           <p>
-            Questions about this Cookies and Tracking Policy can go to the operator at{' '}
-            <strong>amoakobarnie@gmail.com</strong>. The app is KwizBox, Ghana STEM Trivia.
+            For questions about cookies and tracking, contact the KwizBox operator.{' '}
+            <SupportContact />
           </p>
         </section>
       </div>

@@ -1,3 +1,4 @@
+import SupportContact from '../components/SupportContact.jsx'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { version } from '../../package.json'
 import CampusHeader from '../components/CampusHeader.jsx'
@@ -59,9 +60,7 @@ export default function About() {
       <section className="preference-card">
         <h2>Help and feedback</h2>
         <p>Found a question that needs a correction? Share the class, subject and question with the KwizBox team. Keep passwords and personal details private.</p>
-        <a className="preference-link" href="mailto:amoakobarnie@gmail.com">
-          <Icon name="chat" />amoakobarnie@gmail.com
-        </a>
+        <SupportContact className="preference-link" />
       </section>
     </main>
   )

@@ -1,3 +1,4 @@
+import SupportContact from '../components/SupportContact.jsx'
 import CampusHeader from '../components/CampusHeader.jsx'
 import { useNavigate } from 'react-router-dom'
 
@@ -203,8 +204,8 @@ export default function PrivacyPolicy() {
         <section className="policy-section">
           <h2 className="policy-h2">10. Contact</h2>
           <p>
-            Questions or concerns about this Privacy Policy or your data should go to the operator
-            at <strong>amoakobarnie@gmail.com</strong>. The app is KwizBox, Ghana STEM Trivia.
+            For questions about this policy or your data, contact the KwizBox operator.{' '}
+            <SupportContact />{' '}
             This policy is governed by the laws of Ghana to the extent applicable to a free
             educational tool.
           </p>
