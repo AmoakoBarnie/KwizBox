@@ -83,7 +83,7 @@ The follow-up screen compared the 48 final prompts with 10,201 distinct normalis
 
 ## Verification and release
 
-The [test record](TEST_RESULTS.md) covers a disposable fixture. Batch `2026-12-30-shs-science-24` appends IDs −1143025 through −1143048 to existing paths, leaving earlier content and Daily dates unchanged. The second install adds zero rows and a withdrawal stays inactive. The tests also compare stored history, question counters and the full 4,744-row mapped classic pool. Deployment and installation are separate operations. Confirm the current live inventory, backup and IDs before any release. Both SHS batches would need installation on a target that has neither. The separate admin picker remains unchanged.
+The [test record](TEST_RESULTS.md) covers a disposable fixture. Batch `2026-12-30-shs-science-24` appends IDs −1143025 through −1143048 to existing paths, leaving earlier content and Daily dates unchanged. The second install adds zero rows and a withdrawal stays inactive. The tests also compare stored history, question counters and the full 4,744-row mapped classic pool. Deployment and installation are separate operations. Confirm the current live inventory, backup and IDs before any release. [KwizBox Live received both sets](../06-deployment/RELEASE_2026-12-31_SHS_DIAGRAMS.md) on 31 December. The separate admin picker remains unchanged.
 
 Run from the repository root with the usual toolchains and Chromium installed.
 

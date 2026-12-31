@@ -4,6 +4,8 @@
 
 Use the [Rust runbook](RUST_CUTOVER_RUNBOOK.md) and [Fly configuration](../../fly-rust.toml). The table describes the intended topology. Confirm the running image, Machine and volume before a release. A merged pull request alone cannot establish the deployed version.
 
+The [31 December SHS diagram release](RELEASE_2026-12-31_SHS_DIAGRAMS.md) records the on-host restore, the two installs and the live guest check. Confirm current runtime settings separately, including rewards, before reusing a configuration.
+
 See the [29 December Phase 1 checks](../05-testing/PHASE_1_AUDIT.md#public-production-checks) for the public comparison and remaining private release evidence.
 
 ### Content and scheduling

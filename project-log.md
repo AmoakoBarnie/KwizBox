@@ -565,3 +565,7 @@ Changed broad SHS 1 practice and checked feedback. Preserved the focused drill p
 ## 2026-12-31 | SHS diagram practice
 
 Created 24 diagrams across eight subjects, then 24 more across four focus subjects. The same independent reviewer checked all 192 final matches and the curriculum pages without the keys. Replaced an overlapping indicator-selection task with an endpoint error graph and clarified how to solve a capacitor circuit from its text alternative. Preserved the #140 Chemistry additions and Daily gates, #134 review checks and #143 practice fixes. See the [teaching map](docs/05-testing/SHS_SCIENCE_24.md). No production writes.
+
+## 2026-12-31 | SHS diagram release
+
+Merged #142, verified a production backup by restoring a separate copy on Fly, deployed the tested image and installed the two named batches. Checked the 48 additions across 41 subtopics and completed a guest Geography round with one diagram from each set. The [release record](docs/06-deployment/RELEASE_2026-12-31_SHS_DIAGRAMS.md) separates the installation from later public changes.

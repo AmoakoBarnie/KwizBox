@@ -2,7 +2,7 @@
 
 ## 2026-12-31 | SHS diagram practice
 
-The [teaching map and release checks](docs/05-testing/SHS_SCIENCE_24.md) cover `2026-12-30-shs-diagrams-24` and `2026-12-30-shs-science-24`. Both were verified on the catalogue at `fea017d`, including the 128 Chemistry additions from #140, the nine-class checks and the SHS 1 Mathematics fix. The 3,342 Daily dates remain intact. Check the live inventory and backup before any release. The separate admin picker still lists the earlier diagrams.
+The [teaching map and release checks](docs/05-testing/SHS_SCIENCE_24.md) cover `2026-12-30-shs-diagrams-24` and `2026-12-30-shs-science-24`. Both were verified on the catalogue at `fea017d`, including the 128 Chemistry additions from #140, the nine-class checks and the SHS 1 Mathematics fix. The 3,342 Daily dates remain intact. The [release record](docs/06-deployment/RELEASE_2026-12-31_SHS_DIAGRAMS.md) confirms both batches are installed. Do not reinstall them. Later public checks showed a newer frontend and additional Biology and Chemistry content. Obtain fresh Fly state and a new backup before any further release. The separate admin picker still lists the earlier diagrams.
 
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 

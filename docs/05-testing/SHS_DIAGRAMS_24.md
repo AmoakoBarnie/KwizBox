@@ -55,7 +55,7 @@ The initial duplicate screen covered 10,029 distinct normalised prompt and sourc
 | 21 | 36944912 | Use the total district count as the denominator of a regional share. |
 | 23 | −1100322 | Work backwards through a rotation followed by a shift. |
 
-Duplicate checking against the current production database and unseen private drafts remains pending. The reviewed source excludes seven IDs from practice. No additional exclusion, date gate, competitive question or new teaching path was introduced.
+See the [production ID and text screen](../06-deployment/RELEASE_2026-12-31_SHS_DIAGRAMS.md) for its scope and limits. Private drafts remain outside the comparison. The reviewed source excludes seven IDs from practice. No additional exclusion, date gate, competitive question or new teaching path was introduced.
 
 ## Verification and release
 
@@ -73,4 +73,4 @@ SHS_DIAGRAMS=1 JHS_WIDTH=320 node frontend/tests/e2e-jhs.mjs
 SHS_DIAGRAMS=1 JHS_WIDTH=390 node frontend/tests/e2e-jhs.mjs
 ```
 
-[Results](TEST_RESULTS.md) cover local fixtures only. This uses the existing online Free Play path. Daily, duels, classic rounds and offline packs keep their existing eligibility. The admin image picker is unchanged. Publishing the catalogue alone does not install the records. Any future release must verify the target, backup, current live catalogue and batch IDs before applying the reviewed batch. No production action is part of this change.
+The initial [results](TEST_RESULTS.md) used local fixtures. This uses the existing online Free Play path. Daily, duels, classic rounds and offline packs keep their existing eligibility. The admin image picker is unchanged. Publishing the catalogue alone does not install the records. Both reviewed batches were installed separately on 31 December after the backup and dry runs passed.

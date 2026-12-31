@@ -562,3 +562,7 @@ The January 1 coverage regression reconstructs the pool before the 84 later addi
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 A global limit across unseen and older questions can bring back answered items too early. Apply the preference within each priority group and use reserved fresh drills before moving to ordinary older items. Verify both the reviewed wording and ID range on every catalogue update.
+
+## 2026-12-31 | SHS diagram release
+
+Reviewed production builds derive the public manifest from the grade-specific teaching map. Compare each path and source URL with `reviewed_curriculum.json`. The static manifest check used in the default image test covers a different runtime mode. Capture the live environment before deployment to preserve settings such as rewards. For an installation delta, compare the same mode immediately before and after the transaction. A later release can change other subject totals.

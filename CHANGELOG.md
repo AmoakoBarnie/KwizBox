@@ -2,7 +2,7 @@
 
 ## 2026-12-31 | SHS diagram practice
 
-Added 48 SHS diagrams in online Free Play. The [first set](docs/05-testing/SHS_DIAGRAMS_24.md) covers eight subjects in each of SHS 1–3. The [second set](docs/05-testing/SHS_SCIENCE_24.md) adds two more diagrams per year in each of Biology, Physics, Chemistry and Geography. Each question has four interactive markers, zoom, a text alternative and a worked explanation.
+[Released 48 SHS diagrams](docs/06-deployment/RELEASE_2026-12-31_SHS_DIAGRAMS.md) in online Free Play on 31 December. The [first set](docs/05-testing/SHS_DIAGRAMS_24.md) covers eight subjects in each of SHS 1–3. The [second set](docs/05-testing/SHS_SCIENCE_24.md) adds two more diagrams per year in each of Biology, Physics, Chemistry and Geography. Each question has four interactive markers, zoom, a text alternative and a worked explanation.
 
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 

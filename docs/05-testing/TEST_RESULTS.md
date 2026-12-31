@@ -1,5 +1,14 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | SHS diagram release on Fly
+
+[Release evidence](../06-deployment/RELEASE_2026-12-31_SHS_DIAGRAMS.md) covers the merged source, the historical image digests, the separate restoration and the later public recheck.
+
+- On the final reviewed tree, `python3 -B -m unittest scripts.tests.test_shs_diagrams_24 -v` passed six tests. The bank audit reported zero flags. The frontend build and `node --test tests/*.test.js` passed all 195 tests. Both batches passed `node tests/e2e-jhs.mjs` with `SHS_DIAGRAMS=1` and `2`, each at `JHS_WIDTH=320` and `390`. The local database simulation passed in both orders.
+- On Fly, `kwizbox-db-maintenance verify`, `backup`, `restore` and `audit` passed. The read-only `install-reviewed-authored` checks found 24 available IDs per batch. The rehearsal and live inserts both took the question table from 10,847 to 10,895. All database pages after the header matched between the final rehearsal and a fresh post-install snapshot.
+- The 61 public checks covered health, readiness, application pages, scripts, styles, offline support files, reviewed curriculum, leaderboards, response headers and 48 SVG hashes. All 1,069 curriculum paths and their sources matched. Immediately after installation, Free Play grew by 16 in each SHS year. Daily, non-interactive, offline and duel availability stayed unchanged.
+- A live Geography guest round scored 9/9. Both diagrams scored 4/4, with zoom, descriptions, submit locking, explanations, result review and logout verified. A later frontend update changed the shell hashes. Repeating the 61 checks against the subsequent CI artifact passed, with the same 48 SVGs and 41 subtopic differences.
+
 ## 2026-12-31 | SHS diagram practice
 
 The [diagram checks and commands](SHS_SCIENCE_24.md) used `fea017d` as the base. The curriculum check and 5,609-row bank audit passed with zero flags. All 141 Python tests and 195 frontend tests passed. Rust formatting, the locked binary build and three interactive grading tests passed. For both sets, Chromium submitted the 24 questions by touch at 320 px and by keyboard at 390 px. The four runs checked all 192 markers at fit and zoom, equivalent descriptions, withheld answers and correct scores. These were emulated viewports with local data.
