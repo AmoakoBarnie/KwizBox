@@ -1,5 +1,6 @@
 // A short lesson stays in memory. Only the practice pack supplies new items.
 // Keep notebook feedback intact, including media evidence and multi-part keys.
+import { splitGroups } from './mathsTutor.js'
 import { isPair } from './interactiveAnswers.js'
 
 export const lessonSizes = [3, 6, 12]
@@ -83,7 +84,7 @@ export function retryClue(q, choice, expected) {
     }
     if (/value of the digit/i.test(q.question)) return 'Write each digit in its own box. Label the boxes from the right, starting with ones.'
   }
-  return 'Set your first choice aside. Which other option fits every clue in the question?'
+  return null
 }
 
 // Only expand self-contained arithmetic stems. Never evaluate arbitrary
@@ -97,7 +98,7 @@ export function workedSteps(q, correctIndex) {
   if (product) {
     const [, a, b] = product.map(Number)
     if (a < 2 || b < 1 || a * b !== value) return []
-    const split = a > 10 ? 10 : a > 5 ? 5 : Math.floor(a / 2)
+    const split = splitGroups(a)
     const rest = a - split
     return [
       `Split the ${a} groups into ${split} and ${rest}.`,

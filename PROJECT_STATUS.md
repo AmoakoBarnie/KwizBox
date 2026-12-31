@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-31 | AI Tutor hints
+
+Reviewed study now pairs a clue with a method. Recognised maths prompts use the values in the question. Other tasks use prepared strategies and subject fallbacks. See [local checks](docs/05-testing/TEST_RESULTS.md). No change to scoring, the bank or the database. Release verification is pending.
+
 ## 2026-12-31 | Proposed General Science practice for SHS 1–3
 
 The [48-question proposal](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) gives every SHS year 24 classic General Science questions and five visual activities in the reviewed fixture. It preserves the 128 Chemistry questions and 48 earlier SHS diagrams. Publication, production reconciliation, installation and release are pending.

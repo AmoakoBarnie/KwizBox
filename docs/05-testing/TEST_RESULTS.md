@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | AI Tutor hints
+
+On the tutor branch based on `aeb50d3`, the web build (`VITE_API_URL='' npm run build`) and `node --test tests/*.test.js` passed all 198 tests from `frontend`. Run the build first, as four asset checks require its output. The 5,657 reviewed rows and the 12 Accounting questions added on `50ff337` each produced two distinct concise hints using question data without options, keys or explanations. Regression tests cover intermediate arithmetic, short answers and method selection. An independent AI review identified routing errors including fixed-work versus unit-price questions and a Boolean answer in a hint. The fixes have dedicated tests.
+
+With `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium` (Chromium 158), `node tests/run-gameplay-browser.mjs` passed all four suites, including two-step hint disclosure, a retry and a fresh follow-up at 320 px. `node tests/auth-offline.mjs` passed 7/7. These were local fixtures. The catalogue checks do not establish the teaching quality of every hint or verify a live release.
+
 ## 2026-12-31 | Second SHS 1 Accounting round
 
 [Review evidence and reproduction commands](SHS1_ACCOUNTING_12.md) cover the 12 new questions. The 5,669-row audit found zero flags. Topic validation, all 149 Python tests, Rust formatting, Clippy and all 21 active Daily rotation tests passed. The separate simulation also passed. Across 4,224 comparisons covering 132 groups, all 1,320 before 4 January 2027 matched the previous build. Only SHS 1 Accounting and SHS 1 Mixed changed after eligibility began. No Accounting question repeated on consecutive days from 4 to 25 January.

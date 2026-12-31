@@ -569,3 +569,7 @@ Created 24 diagrams across eight subjects, then 24 more across four focus subjec
 ## 2026-12-31 | Proposed General Science practice for SHS 1–3
 
 Prepared 36 classic and 12 four-marker questions against 811074e. Checked the original SHS diagrams and Chemistry ancestry, placements, independent answers, photographic sources, browser grading and additive installation on disposable data. See [verification](docs/05-testing/SHS_GENERAL_SCIENCE_48.md). No publication, merge or installation was made for this proposal.
+
+## 2026-12-31 | AI Tutor hints
+
+Improved on-device help for reviewed study. Independent review identified a short-answer spoiler and incorrect method matches. Added regression cases for those findings and kept the existing calculation hints, answer review and unscored retry flow.

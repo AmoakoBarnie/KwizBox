@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-31 | AI Tutor hints
+
+The first hint points out a clue. The second shows a step to try, such as splitting a multiplication into easier groups. Reading and listening hints now guide learners to evidence for the kind of question asked. Learners can revisit the method after a missed attempt.
+
 ## 2026-12-31 | Proposed General Science practice for SHS 1–3
 
 The [General Science set](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) adds 36 multiple-choice questions and 12 online Free Play activities with four matches each. Three activities use photographs. Credits appear with answer feedback to avoid identifying objects before a learner responds.
