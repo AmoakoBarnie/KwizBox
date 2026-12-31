@@ -62,7 +62,7 @@ through every step, including a turn. Respect reduced motion.
 |---|---|---|
 | REQ-CURR-001 | Curriculum manifest endpoint: subjects → class levels → topics → sub-topics | Implemented |
 | REQ-CURR-002 | Topics endpoint for quiz selection UI | Implemented |
-| REQ-CURR-003 | Content covers B4–B9, S1–S3, SHS 1–3 across 16 subjects, tagged strand/topic/difficulty | Implemented (7,890 questions verified 2026-11-10; +180 from PR #2) |
+| REQ-CURR-003 | Content covers B4–B9 and S1–S3 with strand, topic and difficulty labels | Implemented across [28 subject keys in the current catalogue](../02-architecture/DATABASE_SCHEMA.md#reviewed-content) |
 
 ## Functional requirements — ADM (admin)
 
