@@ -570,3 +570,7 @@ When testing a dated Daily release, remove subsequent batches from the historica
 ## 2026-12-31 | Tutor hint selection
 
 Keep numeric substitutions confined to recognised stems. A bound in a trigonometry question can look like an inequality, and a scale factor can look like a divisibility prompt. Test the method as well as the length of both hints. Short words such as Boolean operators can be complete answers.
+
+## 2026-12-31 | Tutor practice steps
+
+Keep the optional check on a separate intermediate value. In 4 ÷ 2 the amount left after the first group is already the requested quotient. Even ratio part counts can coincide with a share. Compare values before offering a step and verify every reviewed step against the bank in tests.

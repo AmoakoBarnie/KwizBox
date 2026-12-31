@@ -13,6 +13,12 @@ On Today or Journey, choose **3**, **6** or **12** under **Tutor questions** bef
 3. A correct response, second miss or explicit reveal shows the reviewed explanation and a question to check understanding. Selected arithmetic stems also get three worked steps. The numeric result must match the reviewed key exactly. Other questions keep the reviewed explanation.
 4. Choose a follow-up when available. Another example from the same skill takes priority. With similar material available, a learner who needed support gets an easier item and an independent answer leads to a harder one. A replay clears the previous work.
 
+## Try a step
+
+On supported maths multiple-choice questions the first hint includes an optional whole-number step. For 6 × 7, enter 12 to see why adding 5 and 7 misses the point. Enter 35 to check the five rows and get a prompt for the last row. **Check step** and Enter both work. Edit to try again, choose **One more hint** to skip ahead, or answer the question directly. Checking a step never uses up a quiz attempt. Each new question starts fresh.
+
+For 2x + 5 = 35, first find what 2x equals. If a learner then selects x = 20, the tutor shows that this makes the left side 45, which is 10 above the target. The complete solution waits until the learner succeeds, tries twice or asks to see it.
+
 ## How hints are selected
 
 The tutor checks the activity format and any dedicated curriculum guide. For recognised maths prompts it uses the numbers in the question. Otherwise the strongest complete set of example terms in the question takes priority over curriculum labels. If none fits, it offers a broader subject method. Class bands affect some openings and the reflection. Hints do not read answer options, keys, explanations or transcripts. Retry feedback can refer to the learner’s submitted choice.

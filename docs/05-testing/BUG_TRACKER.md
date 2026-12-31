@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2026-12-31 | Equation walkthroughs and topic matches
+
+A numeric answer check excluded reviewed equations whose choices start with “x = ”. The tutor now checks the complete equation and its key before showing a worked solution. Regression tests also distinguish rates from delivery charges, and avoid using acidity advice for amino acids or processor instructions for word processing.
+
 ## 2026-12-31 | Generic and unrelated tutor hints
 
 A class-wide opening gave the same advice for unrelated questions. Partial keyword matches could also favour the wrong skill. The tutor now pairs clues and methods, requires complete example terms, and prioritises explicit question wording. Regression cases cover misleading topic labels, short answer words and arithmetic with more than one operation.

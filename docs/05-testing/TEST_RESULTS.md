@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | Optional tutor steps and skill selection
+
+Local checks on a branch based on `5be87e6` used `VITE_API_URL='' npm run build` and `node --test tests/*.test.js` in `frontend`. The build passed with the existing chunk size warning and 204 tests passed. With `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium` (Chromium 158), `node tests/run-gameplay-browser.mjs` passed all four suites and `node tests/auth-offline.mjs` passed 7/7. The 320 px tutor fixture covers invalid and correct entries, coaching, Enter, skipping a step, resetting between questions, equation feedback and no score requests.
+
+Across 5,669 reviewed items, an independent arithmetic check verified 318 intermediate steps and 328 walkthrough answers. Of 4,873 classic prompts, the number using the broad subject method fell from 1,638 to 1,302. Independent review found some matches based on the wrong skill, including a French speech question under travel and a spring energy question receiving a force formula. After corrections, `node --test tests/learningTutor.test.js tests/tutorPractice.test.js` passed 19/19. The bank checks cover hint length and answer overlap. They do not assess every hint for teaching quality. No live or physical device checks were run.
+
 ## 2026-12-31 | AI Tutor hints
 
 On the tutor branch based on `aeb50d3`, the web build (`VITE_API_URL='' npm run build`) and `node --test tests/*.test.js` passed all 198 tests from `frontend`. Run the build first, as four asset checks require its output. The 5,657 reviewed rows and the 12 Accounting questions added on `50ff337` each produced two distinct concise hints using question data without options, keys or explanations. Regression tests cover intermediate arithmetic, short answers and method selection. An independent AI review identified routing errors including fixed-work versus unit-price questions and a Boolean answer in a hint. The fixes have dedicated tests.
