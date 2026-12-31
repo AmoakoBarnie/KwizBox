@@ -29,6 +29,8 @@ const mistakes = [
     options: ['2', '7', '4', '3'], required_count: 2 },
   { ...sample, id: 7, topic: 'Sharing', question_type: 'calculation', question: 'What is 24 ÷ 4?',
     options: ['4', '6'], calculation: { unit: '', format: 'number', hints: ['Share the total.', 'Multiply back to check.'] } },
+  { ...sample, id: 8, topic: 'Equations', question: 'Solve for x: 2x + 5 = 35.',
+    options: ['x = 20', 'x = 15', 'x = 12', 'x = 30'] },
 ].map(question => ({
   question, selected_index: 0, correct_index: 1, missed_at: 1000,
   correct_indices: question.required_count ? [0, 2] : undefined,
@@ -78,7 +80,25 @@ try {
   await expect(clues).toHaveCount(1)
   await expect(clues.first()).toContainText('6 rows of 7')
   await expect(clues.first()).not.toContainText('35')
+  const part = dialog.getByLabel(/Try a step/)
+  const feedback = dialog.locator('.tutor-step [role=status]')
+  await expect(button('Check step')).toBeDisabled()
+  await part.fill('12')
+  await part.press('Enter')
+  await expect(feedback).toContainText('5 groups of 7')
+  await expect(dialog.locator('.tutor-hints')).not.toContainText('35')
+  await part.fill('3a')
+  await expect(feedback).toBeEmpty()
+  await button('Check step').click()
+  await expect(feedback).toContainText('digits only')
+  await part.fill('35')
+  await button('Check step').click()
+  await expect(feedback).toContainText('one more 7')
+  await expect(dialog.locator('.tutor-hints')).not.toContainText('42')
+  await expect(option(0)).toBeEnabled()
+  assert.equal(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth), true)
   await button('One more hint').click()
+  await expect(part).toHaveCount(0)
   await expect(clues.nth(1)).toContainText('5 × 7 = 35')
   for (const hint of await clues.allTextContents()) assert.doesNotMatch(hint, /42/)
   assert.equal(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth), true)
@@ -95,6 +115,9 @@ try {
   await button('Follow-up question ›').click()
   await expect(dialog.locator('h3')).toHaveText(pack[2].question)
   await expect(dialog.locator('.learn-clue')).toHaveCount(0)
+  await button('Ask AI Tutor for a hint').click()
+  await expect(part).toHaveValue('')
+  await button('One more hint').click()
   await option(0).click()
   await expect(dialog.locator('.tutor-retry')).toContainText('1 × 4')
   await expect(dialog.locator('.tutor-retry')).not.toContainText('35')
@@ -189,6 +212,24 @@ try {
   await dialog.locator('.calc-answer input').fill('5')
   await dialog.locator('.calc-submit').click()
   await expect(dialog.locator('.calc-steps')).toContainText('Example review 7')
+  await button('Close').click()
+
+  await entry(4).click()
+  await button('Ask AI Tutor for a hint').click()
+  await part.fill('40')
+  await button('Check step').click()
+  await expect(feedback).toContainText('Subtract 5')
+  await part.fill('30')
+  await part.press('Enter')
+  await expect(feedback).toContainText('2x = 30')
+  await option(0).click()
+  await expect(part).toHaveCount(0)
+  await expect(dialog).toContainText('10 above 35')
+  await expect(dialog).not.toContainText('Example review 8')
+  await button('Try again').click()
+  await expect(dialog).toContainText('10 above 35')
+  await option(1).click()
+  await expect(dialog).toContainText('2 × (15) + 5 = 35')
   await button('Close').click()
 
   reviewed = false

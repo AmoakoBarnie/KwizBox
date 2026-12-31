@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-31 | Checking guided practice
+
+In a reviewed maths lesson, ask for a hint on 6 × 7. Try 12, then 35 in the optional step. Check that both attempts leave all quiz choices available. Skip the step on a new question. See [AI Tutor](frontend/tests/TUTOR.md) for the retry and review sequence. Remaining gaps include broader subject prompts and physical device checks.
+
 ## 2026-12-31 | Checking tutor hints
 
 In My Learning, open a reviewed lesson. Ask for both hints, miss once, try again and advance. Confirm the first clue and method fit the current item and the explanation appears only after solving or revealing. See [tutor checks](frontend/tests/TUTOR.md). Add examples for uncovered skills with tests for both correct routing and near misses. Physical device and live checks remain open.

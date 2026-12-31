@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-31 | Guided practice in AI Tutor
+
+Learners can check a step, retry it or skip to the next hint on supported maths questions. On selected equations, a missed answer now shows what happens when the chosen value is put back into the equation. More questions in maths, science, computing and French have specific methods.
+
 ## 2026-12-31 | AI Tutor hints
 
 The first hint points out a clue. The second shows a step to try, such as splitting a multiplication into easier groups. Reading and listening hints now guide learners to evidence for the kind of question asked. Learners can revisit the method after a missed attempt.

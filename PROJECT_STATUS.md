@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-31 | Guided practice in My Learning
+
+Reviewed maths lessons now offer an optional intermediate check. The tutor also has more specific methods across ten subjects. Existing grading, lesson length and calculation activities are unchanged. See [test results](docs/05-testing/TEST_RESULTS.md). Live verification is pending.
+
 ## 2026-12-31 | AI Tutor hints
 
 Reviewed study now pairs a clue with a method. Recognised maths prompts use the values in the question. Other tasks use prepared strategies and subject fallbacks. See [local checks](docs/05-testing/TEST_RESULTS.md). No change to scoring, the bank or the database. Release verification is pending.

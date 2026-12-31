@@ -573,3 +573,7 @@ Prepared 36 classic and 12 four-marker questions against 811074e. Checked the or
 ## 2026-12-31 | AI Tutor hints
 
 Improved on-device help for reviewed study. Independent review identified a short-answer spoiler and incorrect method matches. Added regression cases for those findings and kept the existing calculation hints, answer review and unscored retry flow.
+
+## 2026-12-31 | Guided tutor practice
+
+Added optional step checks and feedback for reviewed maths lessons, extended equation review and added more specific subject methods. Practice stays local and unscored. See the tutor test notes for verification and limits.

@@ -203,6 +203,20 @@ html[data-mode=light] .learning {
   text-align: left; background: var(--learn-surface); border: 1px solid var(--glass-border);
   border-inline-start: 4px solid var(--learn-accent);
 }
+.tutor-step {
+  display: grid; gap: 8px; padding: 12px; margin-top: 6px; text-align: left; font-size: 15px;
+  line-height: 1.45; background: var(--glass); border-radius: 13px;
+}
+.tutor-step b { display: block; color: var(--learn-accent); font-size: 13px; }
+.tutor-step > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.tutor-step input {
+  flex: 1 1 70px; min-width: 0; min-height: 44px; padding: 8px; font-size: 16px;
+  border-radius: 10px; border: 1px solid var(--learn-muted); background: var(--learn-surface); color: var(--ink);
+}
+.tutor-step input:focus-visible { outline: 2px solid var(--learn-accent); outline-offset: 2px; }
+.tutor-step button { min-height: 44px; }
+.tutor-step p { scroll-margin-bottom: 58px; }
+.tutor-step p:empty { display: none; }
 .learn-dialog .tutor-retry { border-inline-start-color: var(--learn-warm); }
 .tutor-retry summary { padding: 11px 0; min-height: 44px; color: var(--learn-accent); font-weight: 700; cursor: pointer; }
 .learn-dialog .learn-clue > b, .learn-dialog .learn-clue p > b:first-child {
