@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
     <div className="policy-page">
       <button type="button" className="back" onClick={() => nav('/')}>‹ Home</button>
       <CampusHeader title="Privacy Policy" icon="shield" policy>
-        <p className="policy-sub">KwizBox. Last updated 29 December 2026</p>
+        <p className="policy-sub">KwizBox. Last updated 31 December 2026</p>
       </CampusHeader>
 
       <div className="policy-body">
@@ -143,6 +143,12 @@ export default function PrivacyPolicy() {
             accounts can see the reported player ID, guest status, report count and latest report
             date. Reports contain no chat messages. Deleting either account removes the
             corresponding block and report. The family switch only affects this browser.
+          </p>
+          <p>
+            When you report a question after an online quiz, we check that you finished that round.
+            Staff who manage questions can see the question as issued, the reason you chose and
+            the date. We leave your name, player ID, round ID, answer and score out of the report.
+            It stays in the question review history after account deletion.
           </p>
           <p>
             Account and quiz data is stored in a SQLite database on the server that hosts the app. It stays with

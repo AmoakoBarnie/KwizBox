@@ -87,6 +87,12 @@ place. Do not restore an older database merely because the table exists. A data
 restore needs a separate, quiesced recovery operation and reconciliation of
 post-backup writes.
 
+## Question reports
+
+Before releasing Phase 2.4, identify reviewers and verify the current Fly image, private backup and restore using the pre-upgrade schema. The current checkout’s restore script expects migration 0009. Test the upgrade on an isolated copy and repeat the restore check with the updated tools. Verify 26 application tables excluding SQLx metadata, preserved scores, empty new queue on first upgrade and unchanged reports on repeat startup.
+
+Ship the web app and Rust service together. Confirm a test learner can report a completed item and a separate staff profile can review it. Verify a failed receipt can be retried and a stale decision rejected. Use synthetic accounts on a test copy. Preserve the added table and audit rows on rollback. Earlier clients cannot display the queue.
+
 ## Historical December 11 cutover record
 
 ## 1. Pre-cutover (owner gates)

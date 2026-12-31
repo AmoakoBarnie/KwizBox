@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+
+Use a separate staff browser profile for **Admin → Question reports**. Assign teachers with the existing questions permission. Check the [review procedure](docs/APP_DOCUMENTATION.md#review-a-question-as-a-teacher) and [release steps](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md#question-reports). No production access, migration or teacher acceptance is implied. Keep corrections in separate reviewed changes and retest them before closing reports. The catalogue and live inventory are separate.
+
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 Keep the 199 equation IDs for drills and existing attempts. The new preference applies to broad SHS 1 practice only. Recount the classic pools on main before adding new material and check Daily activation dates separately. Production installation and teacher review remain unverified.

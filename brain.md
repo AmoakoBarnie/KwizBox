@@ -562,3 +562,7 @@ The January 1 coverage regression reconstructs the pool before the 84 later addi
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 A global limit across unseen and older questions can bring back answered items too early. Apply the preference within each priority group and use reserved fresh drills before moving to ordinary older items. Verify both the reviewed wording and ID range on every catalogue update.
+
+## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+
+Use the question from the completed attempt, including its reading, audio or calculation data. The current bank may have changed. Teacher answer displays must decode paired and ordering keys and show decimal or fraction requirements. Learner cookies take precedence over staff tokens in the existing authentication flow. Use a separate staff browser profile. The 25-table count predates 0009. The earlier upgrade section stopped at 0007 even though the code also ran 0008.

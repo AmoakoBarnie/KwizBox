@@ -1,5 +1,16 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+
+On the changes from [PR #144](https://github.com/AmoakoBarnie/KwizBox/pull/144) against `fea017d`, the following checks passed locally on a source subset.
+
+- `node --test frontend/tests/{curriculum,offlinePractice,practiceVisual,quizRules,questionReports}.test.js` passed 35 tests. `node --check frontend/tests/e2e-rust-gameplay.mjs` passed. The synthetic learner and staff database setup ran successfully.
+- `python3 -B -m unittest -q scripts.tests.test_verify_rust_image scripts.tests.test_verify_restore scripts.tests.test_nine_class_reconciliation` passed 18 tests. `python3 -B scripts/build_reviewed_topics.py --check` passed.
+- A disposable Python SQLite restore included a review, an audit entry, synthetic progress and 5,561 reviewed records. All 26 application tables matched, 5,554 IDs mapped, integrity passed, the checksum stayed unchanged and foreign-key violations were zero. This fixture had no SQLx ledger.
+- The [independent audit](PHASE_2_AUDIT.md) covers additional SQL concurrency and component checks. The initial Rust formatting check requested one test layout correction, which passed on rerun.
+
+The [backend CI job](https://github.com/AmoakoBarnie/KwizBox/actions/runs/52909541552/job/163803563764) on `913b477` passed Rust formatting, Clippy with warnings denied, all non-ignored tests under `cargo test --locked --all-targets --no-fail-fast` and the locked binary build. The [PR checks](https://github.com/AmoakoBarnie/KwizBox/pull/144/checks) record the integrated run. In `backend-rust`, use `cargo test --locked --test gameplay_integrity reports_use_completed_owned_questions` and `cargo test --locked --test schema`. With the debug server and frontend built, run `node tests/e2e-rust-gameplay.mjs` from `frontend`. It covers a lost receipt, retry, separate question-manager login, correction and retest, and an unchanged score. No live accounts or production data were used.
+
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 In backend-rust, cargo test --locked passed with --lib general_maths (1), --lib quiz::practice (6), and --test gameplay_integrity --test curriculum_parity_live (21). Clippy with --locked --all-targets -- -D warnings passed. In frontend, npm ci, npm run build, node --test tests/*.test.js (195) and node tests/run-gameplay-browser.mjs (all local suites, including 18 audit and 27 UI cases) passed. An [independent review](PHASE_2_AUDIT.md) checked 80,512 selector cases and 19,104 substitutions or suppressions.

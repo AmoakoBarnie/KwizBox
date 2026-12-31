@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **25 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics`, `user_theme_selection` and `duel_chat_blocks`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **26 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics`, `user_theme_selection`, `duel_chat_blocks` and `question_reports`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -295,7 +295,7 @@ quiz/membership/challenge status changes together.
 
 For a fresh database, `ensure_schema` runs the SQLx migrations and verifies all
 required tables. For an existing database, it first verifies the 13 legacy
-tables/critical columns, then applies the additive `0002`–`0007` SQL in one
+tables/critical columns, then applies the additive `0002`–`0009` SQL in one
 transaction and verifies the required columns of the new tables before serving requests.
 Existing user, question, session and progress rows are not rewritten.
 
@@ -363,3 +363,9 @@ The reviewed installer is insert-only. Withdraw an item using the activation swi
 ### duel_chat_blocks
 
 [Migration 0008](../../backend-rust/migrations/0008_duel_chat_blocks.sql) adds one row per blocking and blocked account pair. A non-null `reported_at` records the first report in Unix seconds. The pair is removed on account deletion or guest cleanup. Guests with owned duels, quiz or challenge sessions are retained during bulk cleanup. The table stores no transcript, nickname, duel code or message. Verify a backup before release. Fresh and existing databases both apply the migration.
+
+### question_reports
+
+[Migration 0009](../../backend-rust/migrations/0009_question_reports.sql) stores a case ID, signed question ID, reason, issued question JSON, UTC report date, status, revision, most recent staff username and decision time, and optional correction PR. The unique key combines question ID, reason and snapshot. A changed version can be reviewed independently. The queue index covers status and ID.
+
+No foreign key to users, attempts or the mutable bank is needed. Deleting an account or withdrawing a question leaves the editorial history intact. A decision updates one matching revision and writes `question.review` in `audit_logs` in the same transaction. See [ADR 023](../07-project-history/decisions/ADR-023-question-reports.md).

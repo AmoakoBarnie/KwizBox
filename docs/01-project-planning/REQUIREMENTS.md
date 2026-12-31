@@ -46,6 +46,7 @@ through every step, including a turn. Respect reduced motion.
 | REQ-QUIZ-011 | Free Play can schedule due reviews and related new examples. Both practice modes offer explanations and optional unscored recall after two more answers | [Selection rules](../04-development/ADAPTIVE_PRACTICE.md) |
 | REQ-QUIZ-012 | Learners can follow a class-specific journey, daily plan and revision list, retry saved mistakes with optional reviewed guidance, and view strengths and weekly change | [My Learning](../APP_DOCUMENTATION.md#my-learning) |
 | REQ-QUIZ-013 | Provide music and event feedback across game modes, persistent mute, independent music and effects levels, and quiet practice. Defer to lesson audio, preserve visual feedback and allow play without sound support. | Implemented on feature branch, device checks pending |
+| REQ-QUIZ-014 | Players and online guests may flag an issued question from their own completed online quiz using a preset reason. Retain no learner identity or answer in the report. | [Reporting](../APP_DOCUMENTATION.md#report-a-question) |
 
 ## Functional requirements — CHAL (friend challenges)
 
@@ -78,6 +79,7 @@ through every step, including a turn. Respect reduced motion.
 | REQ-ADM-008 | CSV exports: questions, users, sessions/leaderboards | Implemented |
 | REQ-ADM-009 | System settings management | Implemented |
 | REQ-ADM-010 | Guest cleanup (delete guest users) | Implemented |
+| REQ-ADM-011 | Staff with questions permission can examine reported material, record decisions, reopen cases and attest to a retested correction without editing scores or publishing questions. | [Review](../APP_DOCUMENTATION.md#review-a-question-as-a-teacher) |
 
 ## Functional requirements — CONT (content)
 

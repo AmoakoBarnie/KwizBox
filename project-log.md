@@ -561,3 +561,7 @@ Reconciled #66 against #67 by source ordinal, reviewed differing answers and kep
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 Changed broad SHS 1 practice and checked feedback. Preserved the focused drill pool, slot count, grading and Daily rules. Two independent reviews informed the final rule. Added handler, selector and browser tests.
+
+## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+
+The owner requested implementation, tests, documentation and independent review before merge. [PR #144](https://github.com/AmoakoBarnie/KwizBox/pull/144) implements question reporting and review with existing staff roles and an additive migration. Recorded [the design](docs/07-project-history/decisions/ADR-023-question-reports.md) and [audit](docs/05-testing/PHASE_2_AUDIT.md). No live data, question uploads or release actions.

@@ -8,6 +8,21 @@ Open **Your class** to see all nine classes, then choose a subject. To close a l
 
 During a quiz, the segmented bar and counter show which question you are on. Reduced motion keeps earned points visible in a stationary label and turns off the perfect-score confetti. Results keep your chosen theme. On wider screens, the score and answer review sit side by side.
 
+## Report a question
+
+After finishing online Free Play or Daily, open **Answer review**. Under the question, choose **Report question**, select what looks wrong and tap **Send report**. You can report a question even if you got it right. Choose **Retry report** if the connection drops. The same issue goes into the review queue only once.
+
+The report shows staff the question, the reason and the date. It leaves out your name, answer and score. Your mark stays the same. The button is available to signed-in players and online guests on their own completed round. Offline Practice, duels and old scores opened from the device cache have no report button.
+
+## Review a question as a teacher
+
+Use a separate staff browser profile. Log in to **Admin → Question reports** as a question manager or super admin. Filter by status, or enter a question ID including any minus sign and choose **Refresh**.
+
+1. Expand a report. Check the original wording, choices, answer key, explanation and class level against the curriculum. For a calculation, check the unit and requested answer format. For media, compare the recording or diagram with the reviewed source.
+2. Tick the checklist and choose **Correct as shown** or **Needs correction**. The decision leaves existing marks and published questions unchanged.
+3. For a correction, prepare a separate reviewed pull request. Verify its ID, options, key, explanation and placement. Retest the affected format in a test copy, including a correct answer, a wrong answer and the original result.
+4. In **Needs correction**, enter the correction PR number, confirm the retest and choose **Record retest**. This records your confirmation. It does not query GitHub or publish a change. Use **Reopen** if a decision needs another review. Refresh if another teacher acted first.
+
 ## Music and sound
 
 Tap the speaker to mute or restore game audio. Tap the sliders beside it to open **Audio controls**, or open **Settings → Audio**. Adjust Master, Music or Effects volume and choose **Preview effect** to hear the correct-answer sound. The settings stay on this device.

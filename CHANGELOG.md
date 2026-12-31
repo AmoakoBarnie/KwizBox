@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+
+Learners can report a question from an online result. Teachers with question access can check the exact material, record a decision and track a correction through retesting. Reports leave grades unchanged. Duplicate submissions for the same reason and version share one case.
+
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 General SHS 1 Mathematics and Mixed practice now prefer a wider range of questions. Topic drills stay available. When you miss a supported equation, the explanation also shows how your choice compares with the target.

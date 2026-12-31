@@ -128,6 +128,8 @@ digits and separate joints. The bag grip and the original GLB are intact.
 
 ## BUG-070 — P1 · Question keys, explanations and class placement · Open
 
+31 December 2026 · [Phase 2.4](PHASE_2_AUDIT.md) adds reporting by question ID, review of the issued material and an audited retest record. This addresses how to handle disputes. Keep this issue open until teachers complete outstanding checks and the live inventory and release are verified.
+
 The old answer fixer treated rectangle dimensions as area before checking
 for perimeter and confused digits with their values. The maths generator
 assumed the first share was smaller. A science import mixed stems, options

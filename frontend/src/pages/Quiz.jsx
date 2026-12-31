@@ -580,7 +580,10 @@ export default function Quiz() {
       try { localStorage.setItem('kwizbox_last_result', JSON.stringify(storedResult)) } catch (e) {}
       try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(summaryCfg)) } catch (e) {}
       nav('/summary', {
-        state: { result: ownedResult, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin, ...audioState },
+        state: {
+          result: ownedResult, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin,
+          ...(user?.id && res.session_id > 0 && { reportAttempt: attemptId }), ...audioState,
+        },
       })
     } catch (e) {
       if (mounted.current) {

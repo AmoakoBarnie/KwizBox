@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2026-12-31 | Phase 2.4 | Question reports and teacher review
+
+[PR #144](https://github.com/AmoakoBarnie/KwizBox/pull/144) adds reporting from completed Free Play and Daily rounds and an audited staff review queue. [Independent review](docs/05-testing/PHASE_2_AUDIT.md) and [test evidence](docs/05-testing/TEST_RESULTS.md) cover the software. BUG-070 stays open for editorial review and production verification. No question or score changes. Release needs a private restore check, migration 0009 and designated reviewers.
+
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 SHS 1 Mathematics practice uses the [variety rule](docs/04-development/ADAPTIVE_PRACTICE.md#variety-in-shs-1-mathematics). The [audit](docs/05-testing/PHASE_2_AUDIT.md) records the independent review and known exceptions. Catalogue expansion and question reporting remain open.
