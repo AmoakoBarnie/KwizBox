@@ -1,5 +1,16 @@
 # SESSION_HANDOFF.md
 
+## Phase 1 release checks
+
+**Temporary handoff · 31 December 2026.** All [seven fixes](docs/05-testing/PHASE_1_AUDIT.md) are in `main`. Production verification remains open.
+
+- [ ] **Release operator** — Match the [running Fly.io image](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md#release-procedure) to its source revision. Confirm installed question batches, active counts and migration `0008`.
+- [ ] **Release operator** — Confirm the backup schedule and latest backup time. Run the [private restore check](docs/06-deployment/BACKUP_AND_RECOVERY.md#local-restore-check) on a current standalone backup using its matching release. Verify that the recorded checksum, schema and rows match, integrity passes and there are zero foreign key violations.
+- [ ] **Moderation lead** — Confirm which staff member will review [duel reports](docs/07-project-history/decisions/ADR-021-duel-controls.md) and verify their access in **Users**.
+- [ ] **Tester** — Complete a signed-in quiz with an approved test account, confirm progress after signing back in and test on a physical Android device.
+
+Record dates and redacted results only. Keep backups, credentials and learner data private. Once the checks are complete, replace this checklist with a dated summary under the same heading.
+
 ## 2026-12-31 | Checking guided practice
 
 In a reviewed maths lesson, ask for a hint on 6 × 7. Try 12, then 35 in the optional step. Check that both attempts leave all quiz choices available. Skip the step on a new question. See [AI Tutor](frontend/tests/TUTOR.md) for the retry and review sequence. Remaining gaps include broader subject prompts and physical device checks.

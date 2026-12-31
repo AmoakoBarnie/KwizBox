@@ -577,3 +577,7 @@ Improved on-device help for reviewed study. Independent review identified a shor
 ## 2026-12-31 | Guided tutor practice
 
 Added optional step checks and feedback for reviewed maths lessons, extended equation review and added more specific subject methods. Practice stays local and unscored. See the tutor test notes for verification and limits.
+
+## 2026-12-31 | Phase 1 handoff
+
+Recorded the remaining [release checks](SESSION_HANDOFF.md#phase-1-release-checks) for follow-up after the seven merges. No deployment or production data changes were made.

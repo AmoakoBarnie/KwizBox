@@ -1,5 +1,9 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | Phase 1 handoff
+
+On `ec78b55`, `git merge-base --is-ancestor` confirmed all seven [Phase 1 merges](PHASE_1_AUDIT.md) in `main`. The command `python3 -m unittest discover -s scripts/tests -p 'test_verify_restore.py' -v` passed all eight recovery tests with disposable data. The [production checks](../../SESSION_HANDOFF.md#phase-1-release-checks) remain open.
+
 ## 2026-12-31 | Optional tutor steps and skill selection
 
 Local checks on a branch based on `5be87e6` used `VITE_API_URL='' npm run build` and `node --test tests/*.test.js` in `frontend`. The build passed with the existing chunk size warning and 204 tests passed. With `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium` (Chromium 158), `node tests/run-gameplay-browser.mjs` passed all four suites and `node tests/auth-offline.mjs` passed 7/7. The 320 px tutor fixture covers invalid and correct entries, coaching, Enter, skipping a step, resetting between questions, equation feedback and no score requests.
