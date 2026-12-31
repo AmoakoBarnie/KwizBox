@@ -57,6 +57,7 @@
 | `src/components/Confetti.jsx` | One short celebration per perfect score or Victory preview. Both skip the effect when reduced motion is on. |
 | `src/campus.css`, `src/pages/QuizAndResults.css` | Shared surfaces and controls, page layout, answer feedback, score review and reduced-motion rules |
 | `src/components/CampusHeader.jsx` | Compact campus illustration and heading for Live Duel, Leaderboard, My Learning, staff login and policy pages |
+| `src/learningTutor.js`, `src/tutorStrategies.js`, `src/mathsTutor.js`, `src/jhsTutor.js` | On-device clues and methods for reviewed study. The selector checks task format and recognised question patterns before matching subject examples. The visible prompt supplies the values for arithmetic hints and optional intermediate checks. The checked result must differ from the final answer. StudyRound keeps step attempts separate from quiz answers. After submission, equation review verifies the supplied key by substitution. |
 | `src/subjects.js` | Subject list + badge-subject mapping |
 | `src/badges.js` | 24 badge definitions + evaluation (localStorage) |
 | `src/sound.js` | SFX hooks (correct/wrong/streak/combo/click) |

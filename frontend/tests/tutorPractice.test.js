@@ -40,6 +40,9 @@ test('next questions prefer the skill, then adjust difficulty without mutating t
 })
 
 test('retry clues address the attempted method without naming missing options', () => {
+  const equation = { ...sample, question: 'Solve for x: 2x + 5 = 35.', options: ['x = 20', 'x = 15'] }
+  assert.match(retryClue(equation, 0, undefined, 1), /10 above 35/)
+  assert.equal(retryClue(equation, 1, undefined, 0), null)
   assert.match(retryClue(sample, 0), /sum/)
   assert.match(retryClue(sample, 3), /6 groups of 7/)
   assert.match(retryClue({ question_type: 'multi_select' }, [1, 3], [2, 1]), /1 of your 2/)
@@ -56,6 +59,8 @@ test('worked examples require an exact question and a matching reviewed key', ()
   for (const [question, answer, part] of [
     ['What is 6 × 7?', '42', /35 \+ 7 = 42/],
     ['What is 36 ÷ 4?', '9', /5 \+ 4 = 9/],
+    ['Solve for x: 2x + 5 = 35.', 'x = 15', /2 × \(15\) \+ 5 = 35/],
+    ['Solve: 5x - 3 = 17.', '4', /5 × \(4\) - 3 = 17/],
     ['If x + 5 = 12, what is x?', '7', /7 \+ 5 = 12/],
     ['What is 75% of 50?', '37.5', /3750 ÷ 100 = 37.5/],
   ]) {

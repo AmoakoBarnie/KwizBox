@@ -1,5 +1,24 @@
 // The first prompt points to evidence. The second suggests a method.
 // Match only the skill and the learner-visible stem, never an answer or key.
+// A lesson on travel or news can still ask about grammar.
+const frenchPrompts = [
+  [/(?:in)?direct speech|discours (?:in)?direct/iu,
+    'Identify who spoke and who is telling the story now. Must the original words stay exactly the same?',
+    'For a quotation, keep the speaker’s words. When reporting, check the pronouns, verb tense and time words.'],
+  [/background|imparfait|passé composé|which tense/iu,
+    'Underline the verb and look for a helping verb. Is the action complete, ongoing or repeated?',
+    'Compare the verb endings. Separate what was already happening from the event that came next.'],
+  [/conditionnel|voyagerais|selon la radio/iu,
+    'Does the speaker present the event as certain, imagined or reported by someone else?',
+    'Look at the verb ending and any helping verb. Is the event still possible or already in the past?'],
+  [/futur proche/iu,
+    'Look for a short phrase with two verbs. Which one changes to match the person?',
+    'Try a present form of aller followed by an infinitive. Does the phrase announce an upcoming action?'],
+  [/ago and still continues/iu,
+    'Mark the starting point and today on a timeline. Has the action stopped?',
+    'Look for a phrase that joins the start of an action to the present, keeping the action in progress.'],
+]
+
 const guides = {
   Arabic: [
     [/grammar/iu, 'Find the word that the missing or highlighted part belongs to.',
@@ -14,6 +33,24 @@ const guides = {
       'Try the phrase in the whole message. Check whether the ideas follow in a sensible order.'],
   ],
   French: [
+    [/semaine|situer.*temps|saisons/iu, 'Circle the days, times or dates. Look for words that move an event earlier or later.',
+      'Place each event on a calendar. Count from the named starting point and check the direction.'],
+    [/maison|position des/iu, 'Picture the room or the place being described. Which words name things in it?',
+      'Sketch the objects. Use the little words around each noun to decide where it belongs.'],
+    [/déplacement/iu, 'Follow the traveller. Pick out the action, the route and any time clues.',
+      'Separate where the person starts from where they are going. Does the verb fit the timing of the trip?'],
+    [/aime/iu, 'Find the verb that shows how the speaker feels. Watch for a negative around it.',
+      'Make two lists of likes and dislikes. Which items belong to the verb before or after the contrast?'],
+    [/faits divers/iu, 'Identify the event and its source. Who reports it and when did it happen?',
+      'Separate the main event from background details. Which exact words support the report?'],
+    [/littérature/iu, 'Look at the form of the writing. Is it a story, a poem or a scene to perform?',
+      'Check the clues for that form. Who speaks or acts? How are the lines arranged, and how do they sound?'],
+    [/fêtes|évènements/iu, 'Read the invitation as a guest. Who is invited and what is planned?',
+      'Make a short note of the time, place and any instructions. Which detail changes what a guest should do?'],
+    [/temps qu.il fait/iu, 'Imagine looking out of a window. Which words describe the conditions outside?',
+      'Picture what a person outdoors would see or feel. Which choice makes sense in those conditions?'],
+    [/informatique|internet/iu, 'Pick out the action word and what the person is using on the device.',
+      'Imagine the screen after that action. Would it show the result described in the question?'],
     [/horaire|agenda|heure|futur|passé|hier/iu, 'Mark each word or number that tells you when something happens.',
       'Place the events on a timeline. Which option agrees with both the time and the action?'],
     [/quantité|calculs|courses|commande|réservation/iu, 'Who wants what? List the details of the request in your own words.',
@@ -106,11 +143,18 @@ const guides = {
 }
 
 export function jhsHints({ class_level, subject, sub_topic, question, question_type }) {
-  if (!/^B[789]$/.test(class_level) || question_type !== 'mcq' || !Object.hasOwn(guides, subject)) return
+  if (question_type !== 'mcq' || !Object.hasOwn(guides, subject)) return
+  // These curriculum labels also occur in primary and SHS practice.
+  if (!/^B[789]$/.test(class_level) &&
+      !['French', 'Ghanaian Language', 'Social Studies', 'Religious and Moral Education'].includes(subject)) return
   if (subject === 'Physical Education and Health' && /\d/.test(question) &&
       /points|matches|times|seconds|how many|percentage|success rate|goal difference|metres|scores/i.test(question)) {
     return ['Write down what each number measures and check the scoring or timing rule.',
       'Work out each part separately. Are you comparing totals, differences or rates?']
+  }
+  if (subject === 'French') {
+    const prompt = frenchPrompts.find(([pattern]) => pattern.test(question))
+    if (prompt) return prompt.slice(1)
   }
   const rule = guides[subject].find(([pattern]) => pattern.test(sub_topic))
   return rule?.slice(1)

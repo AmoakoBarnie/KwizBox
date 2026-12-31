@@ -1,5 +1,31 @@
 # TEST_RESULTS.md
 
+## 2026-12-31 | Optional tutor steps and skill selection
+
+Local checks on a branch based on `5be87e6` used `VITE_API_URL='' npm run build` and `node --test tests/*.test.js` in `frontend`. The build passed with the existing chunk size warning and 204 tests passed. With `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium` (Chromium 158), `node tests/run-gameplay-browser.mjs` passed all four suites and `node tests/auth-offline.mjs` passed 7/7. The 320 px tutor fixture covers invalid and correct entries, coaching, Enter, skipping a step, resetting between questions, equation feedback and no score requests.
+
+Across 5,669 reviewed items, an independent arithmetic check verified 318 intermediate steps and 328 walkthrough answers. Of 4,873 classic prompts, the number using the broad subject method fell from 1,638 to 1,302. Independent review found some matches based on the wrong skill, including a French speech question under travel and a spring energy question receiving a force formula. After corrections, `node --test tests/learningTutor.test.js tests/tutorPractice.test.js` passed 19/19. The bank checks cover hint length and answer overlap. They do not assess every hint for teaching quality. No live or physical device checks were run.
+
+## 2026-12-31 | AI Tutor hints
+
+On the tutor branch based on `aeb50d3`, the web build (`VITE_API_URL='' npm run build`) and `node --test tests/*.test.js` passed all 198 tests from `frontend`. Run the build first, as four asset checks require its output. The 5,657 reviewed rows and the 12 Accounting questions added on `50ff337` each produced two distinct concise hints using question data without options, keys or explanations. Regression tests cover intermediate arithmetic, short answers and method selection. An independent AI review identified routing errors including fixed-work versus unit-price questions and a Boolean answer in a hint. The fixes have dedicated tests.
+
+With `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/chromium` (Chromium 158), `node tests/run-gameplay-browser.mjs` passed all four suites, including two-step hint disclosure, a retry and a fresh follow-up at 320 px. `node tests/auth-offline.mjs` passed 7/7. These were local fixtures. The catalogue checks do not establish the teaching quality of every hint or verify a live release.
+
+## 2026-12-31 | Second SHS 1 Accounting round
+
+[Review evidence and reproduction commands](SHS1_ACCOUNTING_12.md) cover the 12 new questions. The 5,669-row audit found zero flags. Topic validation, all 149 Python tests, Rust formatting, Clippy and all 21 active Daily rotation tests passed. The separate simulation also passed. Across 4,224 comparisons covering 132 groups, all 1,320 before 4 January 2027 matched the previous build. Only SHS 1 Accounting and SHS 1 Mixed changed after eligibility began. No Accounting question repeated on consecutive days from 4 to 25 January.
+
+Chromium graded 12/12 correctly using touch at 320 px and keyboard input at 390 px. Neither emulated width showed horizontal overflow. All 288 answer permutations had one valid key. A disposable SQLite rehearsal inserted 12 rows on the first pass and zero on the second. All 5,657 prior questions and counters, sample results and a saved attempt stayed intact. A withdrawn row remained inactive. Integrity and foreign key checks passed. Production installation and full production duplicate screening remain pending.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+See [commands, scope and release checks](SHS_GENERAL_SCIENCE_48.md). The 5,657-row audit returned zero flags. Topic validation, 146 Python tests, the web build, 195 frontend tests, formatting, the locked Rust build, Clippy and 320 Rust tests passed. The normally ignored Daily simulation passed separately. An earlier historical test included a future batch in its reference pool. Its reconstruction was corrected and all frozen assertions passed. Three registration timeouts on the first successful library run were resolved in a serial rerun of all 221 integration tests. The final all-target run passed with two test threads and optimised password-hashing dependencies.
+
+Chromium exercised all 36 classic items at 320 px and the 12 new visual items with touch at 320 px, keyboard at 390 px and blocked images at 320 px. All 48 markers aligned at fit and zoom. Each visual earned four correct matches. A separate regression checked both previous 24-item sets at 320 and 390 px. These were emulated viewports. Physical devices and assistive technology were not tested.
+
+A disposable migrated SQLite database retained all 5,609 previous question rows and counters, a completed session, a saved attempt, progress, score and reward fixtures in both installation orders. Repeating each batch inserted zero rows, inactive rows stayed inactive, an occupied ID was preserved, and integrity and foreign-key checks passed.
+
 ## 2026-12-31 | SHS diagram practice
 
 The [diagram checks and commands](SHS_SCIENCE_24.md) used `fea017d` as the base. The curriculum check and 5,609-row bank audit passed with zero flags. All 141 Python tests and 195 frontend tests passed. Rust formatting, the locked binary build and three interactive grading tests passed. For both sets, Chromium submitted the 24 questions by touch at 320 px and by keyboard at 390 px. The four runs checked all 192 markers at fit and zoom, equivalent descriptions, withheld answers and correct scores. These were emulated viewports with local data.

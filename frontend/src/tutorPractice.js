@@ -1,5 +1,7 @@
 // A short lesson stays in memory. Only the practice pack supplies new items.
 // Keep notebook feedback intact, including media evidence and multi-part keys.
+import { substitutionHint } from './practiceVisual.js'
+import { linearEquation, splitGroups } from './mathsTutor.js'
 import { isPair } from './interactiveAnswers.js'
 
 export const lessonSizes = [3, 6, 12]
@@ -59,7 +61,7 @@ export function followUps(current, items, supported, { count, allTopics } = defa
 
 // Describe the submitted attempt without displaying the missing choices,
 // the key, a passage's evidence or an audio transcript.
-export function retryClue(q, choice, expected) {
+export function retryClue(q, choice, expected, correctIndex) {
   if (Array.isArray(choice) && Array.isArray(expected)) {
     const selected = q.question_type === 'multi_select'
     const count = choice.filter((i, pos) => selected ? expected.includes(i) : expected[pos] === i).length
@@ -74,6 +76,8 @@ export function retryClue(q, choice, expected) {
   if (q.question_type === 'fill_blank') return 'Put your answer back in the gap. Read the whole line to see if it works.'
   if (q.image_url) return 'Look back at the picture. Which detail would have to change for your first choice to fit?'
   if (q.subject === 'Mathematics') {
+    const check = substitutionHint(q, choice, { is_correct: false, correct_index: correctIndex })
+    if (check) return check
     const product = /(?:^|\s)(\d{1,3})\s*×\s*(\d{1,3})\s*\?$/u.exec(q.question)
     if (product) {
       const [, groups, size] = product
@@ -83,7 +87,7 @@ export function retryClue(q, choice, expected) {
     }
     if (/value of the digit/i.test(q.question)) return 'Write each digit in its own box. Label the boxes from the right, starting with ones.'
   }
-  return 'Set your first choice aside. Which other option fits every clue in the question?'
+  return null
 }
 
 // Only expand self-contained arithmetic stems. Never evaluate arbitrary
@@ -91,13 +95,26 @@ export function retryClue(q, choice, expected) {
 export function workedSteps(q, correctIndex) {
   if (q.subject !== 'Mathematics' || q.question_type !== 'mcq') return []
   const key = q.options[correctIndex]
+  const equation = linearEquation(q.question)
+  if (equation) {
+    const { term, factor, amount, sign, total, undo, expression, result } = equation
+    const answer = /^(?:x = )?(-?\d{1,5})$/.exec(key)?.[1]
+    if (answer == null || factor * Number(answer) !== result) return []
+    const substitute = factor > 1 ? `${factor} × (${answer})` : answer
+    return [
+      `${undo} both sides to leave ${term} on its own.`,
+      factor > 1 ? `${term} = ${expression} = ${result}. Divide both sides by ${factor} to get x = ${answer}.`
+        : `x = ${expression} = ${answer}.`,
+      `Check by putting ${answer} back. ${substitute} ${sign} ${amount} = ${total}.`,
+    ]
+  }
   if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(key)) return []
   const value = Number(key.replaceAll(',', ''))
   const product = /^What is (?:the correct answer\? What is )?(\d{1,3}) × (\d{1,3})\?$/i.exec(q.question)
   if (product) {
     const [, a, b] = product.map(Number)
     if (a < 2 || b < 1 || a * b !== value) return []
-    const split = a > 10 ? 10 : a > 5 ? 5 : Math.floor(a / 2)
+    const split = splitGroups(a)
     const rest = a - split
     return [
       `Split the ${a} groups into ${split} and ${rest}.`,
@@ -124,16 +141,6 @@ export function workedSteps(q, correctIndex) {
       `Write ${rate}% as ${rate}/100.`,
       `Multiply ${whole} by ${rate} to get ${whole * rate}.`,
       `Divide by 100. ${whole * rate} ÷ 100 = ${value}.`,
-    ]
-  }
-  const equation = /^If x \+ (\d{1,4}) = (\d{1,4}), what is x\?$/i.exec(q.question)
-  if (equation) {
-    const [, add, total] = equation.map(Number)
-    if (total - add !== value) return []
-    return [
-      `Subtract ${add} from both sides to leave x on its own.`,
-      `x = ${total} − ${add} = ${value}.`,
-      `Check by putting ${value} back. ${value} + ${add} = ${total}.`,
     ]
   }
   return []

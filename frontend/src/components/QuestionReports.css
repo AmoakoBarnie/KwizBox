@@ -1,0 +1,68 @@
+.summary .review .qr-link {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 6px 0;
+  color: var(--launch-key, currentColor);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.qr-form, .qr-inbox, .qr-case, .qr-checks {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.qr-form, .qr-checks {
+  margin-top: 12px;
+  border-top: 1px solid currentColor;
+  padding-top: 12px;
+}
+.qr-form small { font-size: 0.94em; }
+.qr-form select, .qr-inbox :is(select, input:not([type=checkbox])) {
+  display: block;
+  margin-top: 6px;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-size: 16px;
+  min-height: 44px;
+}
+.qr-form label, .qr-inbox label { min-width: 0; }
+.qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+.qr-actions .btn { min-height: 44px; white-space: normal; }
+.qr-inbox { max-width: 54rem; margin: 12px auto; }
+.qr-inbox .qr-filters label { flex: 1 1 12rem; }
+.qr-case {
+  background: var(--launch-panel);
+  color: var(--ink);
+  border: 1px solid var(--launch-line, currentColor);
+  border-radius: 14px;
+  padding: clamp(12px, 2vw, 20px);
+  line-height: 1.45;
+}
+.qr-case summary { min-height: 44px; font-weight: bold; cursor: pointer; }
+.qr-case summary small { display: block; margin-top: 6px; font-weight: normal; }
+.qr-case img { max-width: 100%; max-height: 22rem; }
+.qr-case ol { padding-left: 1.5em; }
+.qr-case p { margin: 9px 0; }
+.qr-case .qr-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.qr-case .qr-checkbox input { width: 20px; height: 20px; flex: none; }
+.qr-inbox [role=alert], .qr-form [role=alert] { font-weight: bold; }
+.qr-receipt { font-weight: bold; }

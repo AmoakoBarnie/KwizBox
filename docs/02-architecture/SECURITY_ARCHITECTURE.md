@@ -301,3 +301,7 @@ client telemetry, public caches, score exports and shared result cards.
 ## 2026-12-28 | Preset replies and family settings
 
 [ADR 021](../07-project-history/decisions/ADR-021-duel-controls.md) supersedes the message input rules. Age is optional and unverified. The same fixed choices apply to every account. The family switch is a browser preference. A server-side pair block works across devices. Reports expose only aggregates per reported account to staff with user-management access.
+
+## Question reports
+
+Require an active player and a completed attempt owned by that player. Resolve question membership and material on the server. Accept only a preset reason and the two lookup IDs. Learner receipts reveal neither the key nor whether someone else reported the same issue. Store the issued material without learner ID, attempt ID, answer, score, free text or IP. Each teacher read or decision checks the questions permission. Keep staff accounts on a separate browser profile. The review queue bypasses caching and a failed audit insert rolls back the decision. See [ADR 023](../07-project-history/decisions/ADR-023-question-reports.md).

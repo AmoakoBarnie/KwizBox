@@ -1,3 +1,5 @@
+import QuestionReport from '../components/QuestionReport.jsx'
+import { canReport } from '../questionReports.js'
 import { subjectLabel } from '../subjects.js'
 import ListeningPlayer from '../components/ListeningPlayer.jsx'
 import { isDictation, isListening, listeningParams, supportsListening } from '../listening.js'
@@ -62,7 +64,7 @@ function ExplanationSteps({ explanation }) {
   )
 }
 
-function renderReviewItem({ f, n }) {
+function renderReviewItem({ f, n }, reportAttempt) {
   return (
     <motion.div
       key={f.question_id}
@@ -103,12 +105,15 @@ function renderReviewItem({ f, n }) {
       </>}
       {isCalculation(f) ? <Solution question={f} explanation={f.explanation} />
         : f.explanation && <ExplanationSteps explanation={f.explanation} />}
+      {reportAttempt && Number.isSafeInteger(f.question_id) && (
+        <QuestionReport key={reportAttempt} attemptId={reportAttempt} questionId={f.question_id} number={n + 1} />
+      )}
     </motion.div>
   )
 }
 
 
-function RoundReview({ feedback, canRevise }) {
+function RoundReview({ feedback, canRevise, reportAttempt }) {
   const [order, setOrder] = useState(canRevise ? 'missed' : 'original')
   const missed = feedback.filter(f => !f.is_correct).length
   const items = feedback.map((f, n) => ({ f, n }))
@@ -123,7 +128,7 @@ function RoundReview({ feedback, canRevise }) {
         </select>
       )}
     </div>
-    <div className="review-list">{items.map(renderReviewItem)}</div>
+    <div className="review-list">{items.map(item => renderReviewItem(item, reportAttempt))}</div>
   </div>
 }
 
@@ -154,7 +159,7 @@ function RoundScore({ score, total, correct, bestStreak, pct, feedback, theme, r
 
 function renderSummary({
   result, cfg, nav, user, isGuest, still, fromStorage = false, revisionItems = [],
-  showShareCard, setShowShareCard,
+  showShareCard, setShowShareCard, reportAttempt,
 }) {
   // Offline results are device-local: never award badges/XP or imply that a
   // server leaderboard was updated.
@@ -444,7 +449,7 @@ function renderSummary({
           )}
         </div>
 
-        <RoundReview feedback={feedback} canRevise={revisionMistakes.length > 0} />
+        <RoundReview feedback={feedback} canRevise={revisionMistakes.length > 0} reportAttempt={reportAttempt} />
       </div>
     </motion.div>
   )
@@ -550,6 +555,7 @@ export default function Summary() {
     cfg: effectiveCfg,
     nav, user, isGuest, still,
     fromStorage: !result,
+    reportAttempt: canReport(result, user, state?.reportAttempt) ? state.reportAttempt : null,
     revisionItems: result ? revisionItems : [],
     showShareCard, setShowShareCard,
   })

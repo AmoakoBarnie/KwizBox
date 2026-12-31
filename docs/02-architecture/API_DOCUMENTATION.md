@@ -2,6 +2,20 @@
 
 See the [router](../../backend-rust/src/app.rs) for mounts and the [web client](../../frontend/src/api.js) for request construction. Verify a deployed image separately.
 
+## Question reports
+
+The [report handlers](../../backend-rust/src/routes/quiz/reports.rs) accept JSON. For the learner route the active user or guest must own the completed attempt. Staff need their own admin token and the `questions` permission.
+
+| Request | Contract |
+| --- | --- |
+| `POST /quiz/question-reports` | Supply only `attempt_id`, signed integer `question_id` and `reason` (`answer`, `wording`, `explanation`, `level`, `media`). Success and duplicate retries both return `{"received":true}`. The `/api/quiz` alias shares the limit of 30 per minute per IP. |
+| `GET /admin/question-reports?status=open` | Optional `question_id` and `after` (last case ID). Returns `cases` in ascending ID order, up to 20, and `more`. Each case includes the question as issued, reason, report date, decision, revision and latest review details. The response uses `Cache-Control: no-store`. |
+| `POST /admin/question-reports/{id}` | Send the displayed `revision`, next `status` and boolean `checked`. A retest also requires `correction_pr` (integer 1 to 2147483647). Returns `{"saved":true}`. |
+
+Allowed transitions are `open` to `verified` or `needs_fix`, `needs_fix` to `retested`, and any reviewed status to `open`. All except reopening require `checked: true`. A retest records staff confirmation against a PR number. It does not verify GitHub or change the catalogue.
+
+A missing login returns 401 and insufficient staff permission returns 403. Missing, unfinished, unrelated and other players’ attempts return the same 404. Invalid reports return 422, invalid decisions 400 and stale or disallowed transitions 409. Refresh the queue after a conflict. Retrying a report never changes a decision.
+
 ## Free Play question formats
 
 For online Free Play, send `practice_catalogue: true` and `mixed_formats: true` to `POST /quiz/pack`. Older callers, Daily, duels and offline packs keep the classic pool. The Rust service uses the same attempt lifetime, owner and order checks across formats.

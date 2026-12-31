@@ -562,3 +562,15 @@ The January 1 coverage regression reconstructs the pool before the 84 later addi
 ## 2026-12-30 | Phase 2.3 | More variety in SHS 1 Mathematics
 
 A global limit across unseen and older questions can bring back answered items too early. Apply the preference within each priority group and use reserved fresh drills before moving to ordinary older items. Verify both the reviewed wording and ID range on every catalogue update.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+When testing a dated Daily release, remove subsequent batches from the historical pool before calculating the forward-looking selection. Keep the frozen assertions for the earlier catalogue. Test the new eligibility boundary in both named and mixed pools. For an SVG that embeds photographs, a valid outer image size alone cannot establish whether its JPEGs loaded. The browser test also samples each photographic panel.
+
+## 2026-12-31 | Tutor hint selection
+
+Keep numeric substitutions confined to recognised stems. A bound in a trigonometry question can look like an inequality, and a scale factor can look like a divisibility prompt. Test the method as well as the length of both hints. Short words such as Boolean operators can be complete answers.
+
+## 2026-12-31 | Tutor practice steps
+
+Keep the optional check on a separate intermediate value. In 4 ÷ 2 the amount left after the first group is already the requested quotient. Even ratio part counts can coincide with a share. Compare values before offering a step and verify every reviewed step against the bank in tests.

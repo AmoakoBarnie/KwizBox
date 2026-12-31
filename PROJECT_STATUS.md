@@ -1,5 +1,17 @@
 # PROJECT_STATUS.md
 
+## 2026-12-31 | Guided practice in My Learning
+
+Reviewed maths lessons now offer an optional intermediate check. The tutor also has more specific methods across ten subjects. Existing grading, lesson length and calculation activities are unchanged. See [test results](docs/05-testing/TEST_RESULTS.md). Live verification is pending.
+
+## 2026-12-31 | AI Tutor hints
+
+Reviewed study now pairs a clue with a method. Recognised maths prompts use the values in the question. Other tasks use prepared strategies and subject fallbacks. See [local checks](docs/05-testing/TEST_RESULTS.md). No change to scoring, the bank or the database. Release verification is pending.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+The [48-question proposal](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) gives every SHS year 24 classic General Science questions and five visual activities in the reviewed fixture. It preserves the 128 Chemistry questions and 48 earlier SHS diagrams. Publication, production reconciliation, installation and release are pending.
+
 ## 2026-12-31 | SHS diagram practice
 
 The [two SHS sets](docs/05-testing/SHS_SCIENCE_24.md) add 16 diagrams per year and 192 matches overall. The reviewed fixture has 5,609 source rows, 5,602 mapped records and 4,744 mapped classic questions. One independent AI reviewer solved both sets. Teacher review, production duplicate checking and installation remain open.

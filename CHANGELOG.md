@@ -1,5 +1,17 @@
 # CHANGELOG.md
 
+## 2026-12-31 | Guided practice in AI Tutor
+
+Learners can check a step, retry it or skip to the next hint on supported maths questions. On selected equations, a missed answer now shows what happens when the chosen value is put back into the equation. More questions in maths, science, computing and French have specific methods.
+
+## 2026-12-31 | AI Tutor hints
+
+The first hint points out a clue. The second shows a step to try, such as splitting a multiplication into easier groups. Reading and listening hints now guide learners to evidence for the kind of question asked. Learners can revisit the method after a missed attempt.
+
+## 2026-12-31 | Proposed General Science practice for SHS 1–3
+
+The [General Science set](docs/05-testing/SHS_GENERAL_SCIENCE_48.md) adds 36 multiple-choice questions and 12 online Free Play activities with four matches each. Three activities use photographs. Credits appear with answer feedback to avoid identifying objects before a learner responds.
+
 ## 2026-12-31 | SHS diagram practice
 
 Added 48 SHS diagrams in online Free Play. The [first set](docs/05-testing/SHS_DIAGRAMS_24.md) covers eight subjects in each of SHS 1–3. The [second set](docs/05-testing/SHS_SCIENCE_24.md) adds two more diagrams per year in each of Biology, Physics, Chemistry and Geography. Each question has four interactive markers, zoom, a text alternative and a worked explanation.

@@ -5,6 +5,7 @@ import { diagramAlt } from '../diagramAlt.js'
 import { answerText, isInteractive, isPair, practiceCorrect } from '../interactiveAnswers.js'
 import { tutorCheck, tutorHints } from '../learningTutor.js'
 import { isDictation, isListening } from '../listening.js'
+import { checkStep, mathsStep } from '../mathsTutor.js'
 import { playSound } from '../sound.js'
 import { subjectLabel } from '../subjects.js'
 import { retryClue, workedSteps } from '../tutorPractice.js'
@@ -41,13 +42,38 @@ function Response({ item, choice, submit, solved, miss }) {
   </div>
 }
 
-function Hints({ hints, step, request }) {
+function StepPractice({ task }) {
+  const [draft, setDraft] = useState('')
+  const [message, setMessage] = useState('')
+  const status = useRef(null)
+
+  useEffect(() => {
+    if (message) status.current.scrollIntoView({ block: 'nearest' })
+  }, [message])
+
+  return <form className="tutor-step" onSubmit={event => {
+    event.preventDefault()
+    setMessage(checkStep(task, draft))
+  }}>
+    <label htmlFor="tutor-part"><b>Try a step · optional</b>{task.prompt}</label>
+    <div>
+      <input id="tutor-part" inputMode="numeric" autoComplete="off" enterKeyHint="done"
+        value={draft} onChange={event => { setDraft(event.target.value); setMessage('') }} />
+      <button className="learn-cta" disabled={!draft.trim()}>Check step</button>
+    </div>
+    <p ref={status} role="status">{message}</p>
+  </form>
+}
+
+function Hints({ question, hints, step, request }) {
+  const task = step === 1 && mathsStep(question)
   return <div className="tutor-hints">
     <div aria-live="polite">
       {hints.slice(0, step).map((hint, index) => <p className="learn-clue" key={hint}>
         <b>{index ? '2 · Work it out' : '1 · Find the clue'}</b>{hint}
       </p>)}
     </div>
+    {task && <StepPractice task={task} />}
     {step < hints.length && <button className="learn-text" data-sound="hint" onClick={request}>
       <Icon name="bulb" />{step ? 'One more hint' : 'Ask AI Tutor for a hint'}
     </button>}
@@ -84,6 +110,8 @@ export default function StudyRound({ item, reviewed, dialog, practise, advance, 
   const solved = choice !== null && (!reviewed || correct || miss !== null)
   const coaching = choice !== null && !solved
   const retrying = miss !== null && !solved
+  const clue = (coaching || retrying) &&
+    (retryClue(q, miss ?? choice, item.correct_indices, item.correct_index) ?? hints[0])
 
   useEffect(() => {
     if (choice !== null) {
@@ -117,17 +145,17 @@ export default function StudyRound({ item, reviewed, dialog, practise, advance, 
     {q.passage && <ReadingPanel passage={q.passage} evidence={solved ? item.evidence : null} />}
     <h3 ref={question} tabIndex={-1}>{q.question}</h3>
     {retrying && <div className="learn-clue tutor-retry">
-      <b>Second try</b>{retryClue(q, miss, item.correct_indices)}
+      <b>Second try</b>{clue}
       {!isCalculation(q) && <details><summary>Review the method</summary>{hints[1]}</details>}
     </div>}
     <Response item={item} choice={choice} submit={choose} solved={solved} miss={miss} />
     {reviewed && choice === null && !retrying && !isCalculation(q) && (
-      <Hints hints={hints} step={step} request={() => setStep(s => s + 1)} />
+      <Hints question={q} hints={hints} step={step} request={() => setStep(s => s + 1)} />
     )}
     {coaching && <div className="study-feedback" ref={feedback} tabIndex={-1}>
       <div className="learn-clue tutor-retry" role="status">
         <strong>Let’s try that again</strong>
-        <p>{retryClue(q, choice, item.correct_indices)}</p>
+        <p>{clue}</p>
         <p><b>Try this method</b>{hints[1]}</p>
       </div>
       <div className="study-actions">

@@ -4,6 +4,10 @@
 > rule for changing it. Reflects the owner's decisions on the release path
 > and what is out of scope.
 
+### Question reports
+
+Include signed-in and guest reports on owned, completed online quiz attempts, plus staff decisions and correction retests. Offline work stays on the device. Duel scoring uses a different record and is outside this reporting flow. Editing the reviewed bank, retroactive grading, free-text messaging and new staff roles are outside this change.
+
 ### Free Play pilot
 
 The BS4–BS6 pilot introduces typed blanks, choice-based blanks and picture identification in online Free Play. New rows require curriculum and answer review. Expansion into Daily, Live Duel and offline packs is separate work.
