@@ -750,7 +750,10 @@ async fn reports_use_completed_owned_questions_and_preserve_the_first_decision()
         assert_eq!(status, 200);
         assert_eq!(received, json!({"received":true}));
     }
-    assert_eq!(scalar(&env, "SELECT count(*) FROM question_reports").await, 1);
+    assert_eq!(
+        scalar(&env, "SELECT count(*) FROM question_reports").await,
+        1
+    );
     assert_eq!(env.get(queue, Some(&owner)).await.0, 401);
     sqlx::query(
         "INSERT INTO admin_users(id,username,password_hash,role,is_active) VALUES
