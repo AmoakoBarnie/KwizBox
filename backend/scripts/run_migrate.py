@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Migrate SQLite → Supabase Postgres (psycopg2 over IPv6, fast path)."""
-import sqlite3, sys, time
-
-sys.path.insert(0, "/home/stephen/Desktop/KwizBoz Andriod/backend")
+import os
+from pathlib import Path
+import sqlite3
+import time
 
 TABLE_ORDER = [
     "users", "questions", "school_codes", "admin_users", "system_settings",
@@ -10,17 +11,23 @@ TABLE_ORDER = [
     "leaderboard_periods", "audit_logs", "challenges", "challenge_sessions",
 ]
 
-DSN = "host=2a05:d018:65a:e200:f5b2:c419:51b9:9f88 port=5432 user=postgres password=Peswablack@1307 dbname=postgres sslmode=require connect_timeout=10"
-SQLITE = "/home/stephen/Desktop/KwizBoz Andriod/backend/trivia.db"
 
 def main():
+    dsn = os.environ.get("KWIZBOX_MIGRATION_DSN", "").strip()
+    source = os.environ.get("KWIZBOX_MIGRATION_SOURCE", "").strip()
+    if not dsn or not source:
+        raise SystemExit("Set KWIZBOX_MIGRATION_DSN and KWIZBOX_MIGRATION_SOURCE for this migration.")
+    snapshot = Path(source).expanduser().resolve()
+    if not snapshot.is_file():
+        raise SystemExit("The migration source must be an existing SQLite snapshot.")
+
     t0 = time.time()
     import psycopg2
-    dst = psycopg2.connect(DSN)
+    dst = psycopg2.connect(dsn)
     dst.autocommit = False
     print(f"[{time.time()-t0:.1f}s] Connected to Supabase")
 
-    src = sqlite3.connect(SQLITE)
+    src = sqlite3.connect(snapshot.as_uri() + "?mode=ro", uri=True)
     src.row_factory = sqlite3.Row
     cur = dst.cursor()
 
