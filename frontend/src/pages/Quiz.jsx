@@ -14,7 +14,7 @@ import BlankAnswer from '../components/BlankAnswer.jsx'
 import PracticeFeedback from '../components/PracticeFeedback.jsx'
 import DuelChat from '../components/DuelChat.jsx'
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useSearchParams, useLocation } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api, mediaUrl } from '../api.js'
@@ -49,21 +49,49 @@ function recentIds(player) {
 
 const terminalQuizStatuses = new Set([400, 401, 403, 404, 409, 410, 422])
 
+function duelFeedback(q, answer) {
+  if (!q || answer?.question_id !== q.id || !Number.isInteger(answer.selected_index)
+      || !Number.isInteger(answer.correct_index) || q.options[answer.selected_index] == null
+      || q.options[answer.correct_index] == null || !Number.isFinite(answer.elapsed_ms)
+      || answer.is_correct !== (answer.selected_index === answer.correct_index)) {
+    throw new Error('Could not verify your saved duel answers. Reload to try again.')
+  }
+  return {
+    question_id: q.id, selected_index: answer.selected_index, correct_index: answer.correct_index,
+    is_correct: answer.is_correct, explanation: answer.explanation || null,
+    question: q.question, options: q.options,
+    points: answer.is_correct ? baseQuestionPoints(q.difficulty) : 0,
+  }
+}
+
 export default function Quiz() {
+  const [params] = useSearchParams()
+  const { user, loading } = useAuth()
+  const nav = useNavigate()
+  const roomCode = params.get('offline') === 'true' ? null : params.get('challenge')?.toUpperCase()
+  // Keep private answers out of browser history. Revalidate after an account
+  // change or an offline restart, without disturbing other quiz modes.
+  if (roomCode && !user) {
+    if (loading) return <div className="screen center" role="status">Opening duel…</div>
+    return (
+      <div className="screen center">
+        <p>Connect with the same account or guest session to resume your duel.</p>
+        <button className="btn" onClick={() => nav(0)}>Retry connection</button>
+        <button className="btn" onClick={() => nav('/challenge')}>Duel room</button>
+      </div>
+    )
+  }
+  return <QuizRound key={roomCode ? `${roomCode}:${user.id}` : 'quiz'} roomCode={roomCode} />
+}
+
+function QuizRound({ roomCode }) {
   const still = useStillMascots()
   const { token, user, loading: authLoading, refreshUser } = useAuth()
   const nav = useNavigate()
   const [params] = useSearchParams()
-  const location = useLocation()
-  // Challenge mode: the Challenge page hands us the exact questions for a
-  // shared code through nav state, and mirrors the code into ?challenge=CODE
-  // so a page refresh can re-fetch the same deterministic pack. Both players
-  // get the same questions and the final score is submitted to the challenge
-  // endpoint (server-authoritative).
-  // Offline mode: ?offline=true loads the pack saved on this device and grades
-  // locally. No /quiz/check, /quiz/submit, duel or challenge calls are made.
   const offline = params.get('offline') === 'true'
-  const [challenge, setChallenge] = useState(() => offline ? null : (location.state?.challenge || null))
+  const [challenge, setChallenge] = useState(null)
+  const duelTimer = useRef(null)
   const [offlinePack, setOfflinePack] = useState(null)
   const [offlineMedia, setOfflineMedia] = useState({})
   const [pack, setPack] = useState(null)
@@ -103,14 +131,13 @@ export default function Quiz() {
   // Challenge mode helpers: best in-quiz streak (the `streak` state resets on a
   // wrong answer, so the maximum must be tracked separately) and per-question
   // review data — the challenge submit endpoint grades server-side but returns
-  // no feedback, so the client collects it from /quiz/check as it plays.
+  // no feedback, so the client rebuilds it from the locked answers.
   const [bestStreak, setBestStreak] = useState(0)
   const [review, setReview] = useState([])
 
   // Duel mode: the same challenge code opens a display-only WebSocket room so
   // each player can see the other's progress. The official score still comes
   // from the challenge submit endpoint — never from this socket.
-  const roomCode = offline ? null : ((challenge?.code || params.get('challenge') || '').toUpperCase() || null)
   const duel = useDuelRoom(roomCode, user?.nickname)
   const liveCorrect = review.reduce((n, f) => n + (f.is_correct ? 1 : 0), 0)
   const liveScore = review.reduce((n, f) => n + (f.points || 0), 0)
@@ -185,25 +212,41 @@ export default function Quiz() {
         setStartedAt(Date.now())
         return
       }
-      // Challenge mode: use the questions that came with the navigation state
-      // (same 12 questions for every player holding the code).
-      if (challenge) {
-        const qs = challenge.questions || []
-        if (!qs.length) throw new Error('This challenge has no questions')
-        setPack(qs); setStartedAt(Date.now())
-        return
-      }
-      // Refreshed mid-challenge (nav state is gone): re-fetch the pack from
-      // the ?challenge= code left in the URL — it is deterministic, so this
-      // returns the exact same questions.
-      const codeParam = params.get('challenge')
-      if (codeParam) {
-        const res = await api.challenge.questions(codeParam.toUpperCase(), token)
+      if (roomCode) {
+        const round = await api.challenge.play(roomCode, { action: 'resume' }, user.id, token, signal)
         if (signal.aborted) return
-        const c = { code: res.code, class_level: res.class_level, subject: res.subject, questions: res.questions || [] }
-        if (!c.questions.length) throw new Error('This challenge has no questions')
-        setChallenge(c)
-        setPack(c.questions); setStartedAt(Date.now())
+        const { questions, answers: saved } = round
+        if (round.code !== roomCode || !Array.isArray(questions) || !questions.length
+            || !Array.isArray(saved) || saved.length > questions.length
+            || !Number.isFinite(round.elapsed_ms)) {
+          throw new Error('Could not restore this duel. Reload to try again.')
+        }
+        const history = saved.map((answer, index) => duelFeedback(questions[index], answer))
+        let run = 0
+        let best = 0
+        for (const answer of history) {
+          run = answer.is_correct ? run + 1 : 0
+          best = Math.max(best, run)
+        }
+        const now = Date.now()
+        const complete = saved.length === questions.length
+        const last = saved.at(-1)
+        duelTimer.current = { start: now - round.elapsed_ms, frozen: complete ? last.elapsed_ms : null }
+        setChallenge({ code: roomCode, class_level: round.class_level, subject: round.subject, questions })
+        setPack(questions)
+        setStartedAt(now)
+        setIdx(complete ? questions.length - 1 : saved.length)
+        setAnswers(saved)
+        setReview(history)
+        setStreak(run)
+        setBestStreak(best)
+        if (complete) {
+          // A reload between the final choice and See results cannot replay it.
+          setSelected(last.selected_index)
+          setLocked(true)
+          setReveal(last)
+          setHasSeenReveal(true)
+        }
         return
       }
       // Browser exclusions could turn an eligible 12-question selection into
@@ -273,7 +316,11 @@ export default function Quiz() {
     // A long sequence or its explanation can leave the next prompt above
     // the viewport. Keep the start of the question in reach on phones.
     if (idx) window.scrollTo(0, 0)
-    const start = Date.now()
+    const start = duelTimer.current?.start ?? Date.now()
+    if (duelTimer.current?.frozen != null) {
+      setElapsed(Math.floor(duelTimer.current.frozen / 1000))
+      return
+    }
     pendingAnswer.current = null
     checking.current = false
     advancing.current = false
@@ -282,7 +329,7 @@ export default function Quiz() {
       return
     }
     clock.current = answerClock(start, pack[idx]?.passage?.position === 1)
-    setElapsed(0)
+    setElapsed(Math.floor(clock.current.seconds(Date.now())))
     const t = setInterval(() => {
       if (!pendingAnswer.current) setElapsed(Math.floor(clock.current.seconds(Date.now())))
     }, 1000)
@@ -293,18 +340,19 @@ export default function Quiz() {
   useEffect(() => {
     if (!roomCode || !pack || duel.status !== 'open') return
     duel.sendProgress({
-      index: idx,
+      index: review.length,
       total: pack.length,
       correct: liveCorrect,
       score: liveScore,
     })
-  }, [roomCode, pack, idx, liveCorrect, liveScore, duel.status, duel.sendProgress])
+  }, [roomCode, pack, review.length, liveCorrect, liveScore, duel.status, duel.sendProgress])
 
   if (loading) return <div className="screen center"><div className="spinner" /> <p>Loading questions…</p></div>
   if (err) return (
     <div className="screen center">
       <p className="err">{err}</p>
-      <button className="btn" onClick={() => nav(offline ? '/choose-quiz?offline=true' : '/play')}>
+      {roomCode && <button className="btn" onClick={() => nav(0)}>Retry duel</button>}
+      <button className="btn" onClick={() => nav(roomCode ? '/challenge' : offline ? '/choose-quiz?offline=true' : '/play')}>
         Back to selection
       </button>
     </div>
@@ -366,12 +414,22 @@ export default function Quiz() {
     const response = interactive ? { selected_index: -1, selected_indices: i }
       : typed ? { selected_index: -1, answer_text: i } : { selected_index: i }
     const seconds_taken = pendingAnswer.current.seconds
-    let checked
+    let checked, duelReview
     try {
       checked = offline
         ? { is_correct: i === q.answer_index, correct_index: q.answer_index, explanation: q.explanation }
-        : await api.check({ question_id: q.id, ...response, ...(!challenge && attemptId ? { attempt_id: attemptId } : {}) }, token)
+        : challenge
+          ? await api.challenge.play(roomCode, { action: 'answer', question_id: q.id, selected_index: i }, user.id, token)
+          : await api.check({ question_id: q.id, ...response, ...(attemptId ? { attempt_id: attemptId } : {}) }, token)
       if (!mounted.current) return
+      if (challenge) {
+        duelReview = duelFeedback(q, checked)
+        if (checked.selected_index !== i || !Number.isFinite(checked.next_elapsed_ms)) {
+          throw new Error('Could not verify the saved answer.')
+        }
+        duelTimer.current = { start: Date.now() - checked.next_elapsed_ms }
+        setElapsed(Math.floor(checked.elapsed_ms / 1000))
+      }
       if (typeof checked?.is_correct !== 'boolean' || !Number.isInteger(checked.correct_index)
           || (isListening(q) && (!validAudio(checked.audio) || q.audio.url !== checked.audio.url))
           || (interactive && !validSelection(q, checked.correct_indices))
@@ -381,7 +439,7 @@ export default function Quiz() {
     } catch (error) {
       if (!mounted.current) return
       // Keep the exact selection and original answer time. Neither advance nor
-      // append an answer until the read-only check succeeds.
+      // append an answer until the server confirms it.
       const terminal = terminalQuizStatuses.has(error.status)
       setCheckBlocked(terminal)
       setCheckError(terminal
@@ -431,18 +489,7 @@ export default function Quiz() {
       setMascot('encourage')
       playSound('wrong')
     }
-    if (challenge) {
-      setReview((prev) => [...prev, {
-        question_id: q.id,
-        selected_index: i,
-        correct_index,
-        is_correct,
-        explanation: explanation || null,
-        question: q.question,
-        options: q.options,
-        points: pts,
-      }])
-    }
+    if (duelReview) setReview(prev => [...prev, duelReview])
     setAnswers((prev) => [...prev, { question_id: q.id, ...response, seconds_taken }])
     setHasSeenReveal(true)
     checking.current = false
@@ -488,7 +535,7 @@ export default function Quiz() {
         // Server-authoritative: the challenge endpoint re-grades every answer
         // against the stored answer keys; client points are never trusted.
         const res = await api.challenge.submit({
-          code: challenge.code,
+          code: challenge.code, player: user.id,
           answers: finalAnswers.map((a) => ({ question_id: a.question_id, selected_index: a.selected_index })),
         }, token)
         if (!mounted.current) return
@@ -661,7 +708,7 @@ export default function Quiz() {
         <span className="qcount">{idx + 1}/{pack.length}</span>
         {isCalculation(q) || isListening(q) ? <span className="q-timer" title="Take your time. No speed bonus.">Untimed</span>
           : readingOnly ? <span className="q-timer" role="status">Timer paused</span>
-          : <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? 'Time spent on this question' : 'Answer fast for a speed bonus!'}>
+          : <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? (idx ? 'Time since the previous answer was saved' : 'Time since you started') : 'Answer fast for a speed bonus!'}>
           <Icon name="time" /> {elapsed}s{!challenge && elapsed <= 12 && <Icon name="bolt" label="Speed bonus" />}
         </span>}
       </div>
@@ -880,7 +927,9 @@ export default function Quiz() {
       {checkError && (
         <div className="next-row" role="alert">
           <p className="err">{checkError}</p>
-          {checkBlocked
+          {checkBlocked && roomCode
+            ? <button className="btn primary" onClick={() => nav(0)}>Reload duel</button>
+            : checkBlocked
             ? <button className="btn primary" onClick={() => nav('/play')}>Start a new quiz</button>
             : <button className="btn primary" onClick={() => choose(selected, true)}>Retry answer check</button>}
         </div>

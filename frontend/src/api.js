@@ -15,8 +15,9 @@ export function mediaUrl(path) {
   return rel
 }
 
-async function request(method, path, body, token, { signal, includeHeaders = false } = {}) {
+async function request(method, path, body, token, { signal, includeHeaders = false, duelPlayer } = {}) {
   const headers = {}
+  if (duelPlayer != null) headers['X-Duel-Player'] = String(duelPlayer)
   if (body) headers['Content-Type'] = 'application/json'
   // Admin endpoints use an explicit Bearer token (the admin token is never
   // stored in a cookie). User auth still rides the HttpOnly cookie; the
@@ -105,8 +106,11 @@ export const api = {
     // NOTE: there is no /quiz/challenge/{code}/join endpoint — joining simply
     // means fetching the challenge's deterministic question pack:
     compare: (code, signal) => request('GET', `/quiz/challenge/${encodeURIComponent(code)}/compare`, undefined, undefined, { signal }),
-    questions: (code, token) => request('GET', `/quiz/challenge/${code}/questions`, undefined, token),
-    submit: (data, token) => request('POST', `/quiz/challenge/${data.code}/submit`, data.answers, token),
+    questions: (code, token, duelPlayer) => request('GET',
+      `/quiz/challenge/${encodeURIComponent(code)}/questions`, undefined, token, { duelPlayer }),
+    play: (code, action, duelPlayer, token, signal) => request('POST',
+      `/quiz/challenge/${encodeURIComponent(code)}/play`, action, token, { signal, duelPlayer }),
+    submit: (data, token) => request('POST', `/quiz/challenge/${data.code}/submit`, data.answers, token, { duelPlayer: data.player }),
   },
 
   // ---- Cosmetic shop (Reward System Stage 4) ----

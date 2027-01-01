@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2027-01-01 | Live Duel restart protection
+
+Release the web client and Rust service together after the usual backup and restore checks. Use two players in a new duel. Refresh on Question 11, then rejoin by code after answering it. Confirm Question 12, the original scores and the locked final choice. Old tabs cannot restore choices that only existed in memory. See [test results](docs/05-testing/TEST_RESULTS.md).
+
 ## Phase 1 release checks
 
 **Temporary handoff · 31 December 2026.** All [seven fixes](docs/05-testing/PHASE_1_AUDIT.md) are in `main`. Production verification remains open.

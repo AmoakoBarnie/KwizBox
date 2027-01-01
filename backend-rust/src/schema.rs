@@ -129,6 +129,13 @@ const TABLES: &[(&str, &[&str])] = &[
     ),
 ];
 
+const DUEL_PROGRESS_COLUMNS: &[&str] = &[
+    "session_id",
+    "answers_json",
+    "question_started_ms",
+    "expires_at",
+];
+
 const CHALLENGE_VERSION_COLUMNS: &[&str] = &["challenge_code", "pack_digest"];
 
 const REWARD_TRANSACTION_COLUMNS: &[&str] = &[
@@ -237,6 +244,7 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                 ("quiz_attempts", ATTEMPT_COLUMNS),
                 ("question_reports", REPORT_COLUMNS),
                 ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+                ("duel_progress", DUEL_PROGRESS_COLUMNS),
                 ("reward_transactions", REWARD_TRANSACTION_COLUMNS),
                 ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),
                 ("user_missions", USER_MISSION_COLUMNS),
@@ -293,6 +301,9 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
         sqlx::raw_sql(include_str!("../migrations/0010_avatar_style.sql"))
             .execute(&mut *tx)
             .await?;
+        sqlx::raw_sql(include_str!("../migrations/0011_duel_progress.sql"))
+            .execute(&mut *tx)
+            .await?;
         tx.commit().await?;
         verify_schema(pool).await?;
         verify_tables(
@@ -301,6 +312,7 @@ pub async fn ensure_schema(pool: &SqlitePool) -> Result<SchemaStatus, AppError> 
                 ("quiz_attempts", ATTEMPT_COLUMNS),
                 ("question_reports", REPORT_COLUMNS),
                 ("challenge_question_versions", CHALLENGE_VERSION_COLUMNS),
+                ("duel_progress", DUEL_PROGRESS_COLUMNS),
                 ("reward_transactions", REWARD_TRANSACTION_COLUMNS),
                 ("user_question_correct", USER_QUESTION_CORRECT_COLUMNS),
                 ("user_missions", USER_MISSION_COLUMNS),

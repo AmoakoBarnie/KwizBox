@@ -1,5 +1,14 @@
 # TEST_RESULTS.md
 
+## 2027-01-01 | Live Duel restart protection
+
+Local checks against a disposable database, based on `06b8335`.
+
+- In `backend-rust`, `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked --bins` passed. Both new cases in `cargo test --locked --test gameplay_integrity duel_` passed, including conflicting tabs, a changed account, a new guest, retry timing, expiry and a changed submission.
+- In `frontend`, `npm run build` passed with the existing size warning. `node --test tests/*.test.js` passed 204 tests. With local Chromium, `node tests/run-gameplay-browser.mjs` passed all four suites and `node tests/auth-offline.mjs` passed 7/7.
+- `node tests/e2e-rust-gameplay.mjs` passed 6/6 with Rust, SQLite and two isolated browser sessions. Both reached Question 11. The guest refreshed before and after answering, then again after Question 12. The host lost a response after a wrong answer and rejoined by code. Both original scores (120 and 60), the full review and the guest’s 12-answer streak survived.
+- `python3 -m unittest discover -s scripts/tests` passed 150 tests. Two independent code reviews passed after checks for changed accounts and replacement guests were added. Physical device and production verification remain open.
+
 ## 2026-12-31 | Phase 1 handoff
 
 On `ec78b55`, `git merge-base --is-ancestor` confirmed all seven [Phase 1 merges](PHASE_1_AUDIT.md) in `main`. The command `python3 -m unittest discover -s scripts/tests -p 'test_verify_restore.py' -v` passed all eight recovery tests with disposable data. The [production checks](../../SESSION_HANDOFF.md#phase-1-release-checks) remain open.

@@ -806,3 +806,170 @@ async fn reports_use_completed_owned_questions_and_preserve_the_first_decision()
     assert_eq!(scalar(&env, history).await, 2);
     assert_eq!(env.submit(submission, Some(&owner)).await.2, result);
 }
+
+#[tokio::test]
+async fn duel_resumes_each_player_and_binds_final_score_to_saved_choices() {
+    let env = Env::new().await;
+    let owner = env.guest("Duel owner").await;
+    let rival = env.guest("Duel rival").await;
+    let other = env.guest("Replacement guest").await;
+    let (code, mut answers) = challenge(&env, &owner).await;
+    let play = format!("/quiz/challenge/{code}/play");
+    let submit = format!("/quiz/challenge/{code}/submit");
+    let resume = json!({"action":"resume"});
+    let choice = |a: &Value| json!({"action":"answer", "question_id":a["question_id"], "selected_index":a["selected_index"]});
+    assert_eq!(env.call("POST", &play, None, Some(&resume)).await.0, 401);
+    let request = Request::builder()
+        .uri(format!("/quiz/challenge/{code}/questions"))
+        .header(header::AUTHORIZATION, format!("Bearer {other}"))
+        .header("x-duel-player", env.user_id("Duel rival").await)
+        .body(Body::empty())
+        .unwrap();
+    assert_eq!(
+        env.router().oneshot(request).await.unwrap().status(),
+        StatusCode::CONFLICT
+    );
+    for token in [&owner, &rival] {
+        let start = env.call("POST", &play, Some(token), Some(&resume)).await;
+        assert_eq!(start.1["cache-control"], "private, no-store");
+        assert_eq!(start.0, 200, "{}", start.2);
+        assert_eq!(start.2["answers"], json!([]));
+        assert!(start.2["questions"][0].get("answer_index").is_none());
+    }
+    // Neither a new guest nor a stale tab carrying another account's cookie can play for the rival.
+    let all_correct = json!(answers);
+    for (url, body) in [(&play, &resume), (&submit, &all_correct)] {
+        assert_eq!(env.call("POST", url, Some(&other), Some(body)).await.0, 409);
+        let req = Request::builder()
+            .method("POST")
+            .uri(url.as_str())
+            .header(header::CONTENT_TYPE, "application/json")
+            .header(header::AUTHORIZATION, format!("Bearer {rival}"))
+            .header("x-duel-player", env.user_id("Duel owner").await)
+            .body(Body::from(body.to_string()))
+            .unwrap();
+        assert_eq!(
+            env.router().oneshot(req).await.unwrap().status(),
+            StatusCode::CONFLICT
+        );
+    }
+    let second = choice(&answers[1]);
+    assert_eq!(
+        env.call("POST", &play, Some(&owner), Some(&second)).await.0,
+        409
+    );
+    let mut invalid = choice(&answers[0]);
+    invalid["selected_index"] = json!(4);
+    assert_eq!(
+        env.call("POST", &play, Some(&owner), Some(&invalid))
+            .await
+            .0,
+        400
+    );
+    answers[0]["selected_index"] = json!(1);
+    for answer in &answers[..10] {
+        let result = env
+            .call("POST", &play, Some(&owner), Some(&choice(answer)))
+            .await;
+        assert_eq!(result.0, 200, "{}", result.2);
+        assert_eq!(result.2["is_correct"], answer["selected_index"] == 0);
+    }
+    // Simulate a reconnect 17 seconds later. Re-run startup against the populated database.
+    sqlx::query(
+        "UPDATE duel_progress SET question_started_ms=question_started_ms-17000
+                 WHERE session_id=(SELECT id FROM challenge_sessions WHERE player_id=?)",
+    )
+    .bind(env.user_id("Duel owner").await)
+    .execute(&env.pool)
+    .await
+    .unwrap();
+    kwizbox_backend::schema::ensure_schema(&env.pool)
+        .await
+        .unwrap();
+    let restored = env.call("POST", &play, Some(&owner), Some(&resume)).await.2;
+    assert_eq!(restored["answers"].as_array().unwrap().len(), 10);
+    assert_eq!(restored["answers"][0]["is_correct"], false);
+    assert!(restored["elapsed_ms"].as_i64().unwrap() >= 17000);
+    let retry = env
+        .call("POST", &play, Some(&owner), Some(&choice(&answers[9])))
+        .await;
+    assert_eq!(retry.0, 200);
+    assert!(retry.2["next_elapsed_ms"].as_i64().unwrap() >= 17000);
+    let separate = env.call("POST", &play, Some(&rival), Some(&resume)).await.2;
+    assert_eq!(separate["answers"], json!([]));
+    assert_eq!(
+        env.call("POST", &submit, Some(&owner), Some(&all_correct))
+            .await
+            .0,
+        409
+    );
+    for answer in &answers[10..] {
+        assert_eq!(
+            env.call("POST", &play, Some(&owner), Some(&choice(answer)))
+                .await
+                .0,
+            200
+        );
+    }
+    assert_eq!(
+        env.call("POST", &submit, Some(&owner), Some(&all_correct))
+            .await
+            .0,
+        409
+    );
+    let result = env
+        .call("POST", &submit, Some(&owner), Some(&json!(answers)))
+        .await;
+    assert_eq!(result.0, 200, "{}", result.2);
+    assert_eq!(result.2["score"], 275);
+    assert_eq!(
+        env.call("POST", &play, Some(&owner), Some(&resume)).await.0,
+        409
+    );
+    assert_eq!(scalar(&env, "SELECT count(*) FROM duel_progress").await, 1);
+    assert_eq!(scalar(&env, "SELECT count(*) FROM quiz_sessions").await, 1);
+}
+
+#[tokio::test]
+async fn duel_concurrent_choices_lock_once_and_expiry_stops_play() {
+    let env = Env::with_foreign_keys_enabled(false).await;
+    let token = env.guest("Race player").await;
+    let (code, answers) = challenge(&env, &token).await;
+    let play = format!("/quiz/challenge/{code}/play");
+    let resume = json!({"action":"resume"});
+    assert_eq!(
+        env.call("POST", &play, Some(&token), Some(&resume)).await.0,
+        200
+    );
+    let first =
+        json!({"action":"answer","question_id":answers[0]["question_id"],"selected_index":0});
+    let mut second = first.clone();
+    second["selected_index"] = json!(1);
+    let (a, b) = tokio::join!(
+        env.call("POST", &play, Some(&token), Some(&first)),
+        env.call("POST", &play, Some(&token), Some(&second))
+    );
+    assert!((a.0 == 200 && b.0 == 409) || (a.0 == 409 && b.0 == 200));
+    let winner = if a.0 == 200 { first } else { second };
+    let result = env.call("POST", &play, Some(&token), Some(&resume)).await.2;
+    assert_eq!(result["answers"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        result["answers"][0]["selected_index"],
+        winner["selected_index"]
+    );
+    sqlx::query("UPDATE challenges SET expires_at='2020-01-01 00:00:00'")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    for action in [&resume, &winner] {
+        assert_eq!(
+            env.call("POST", &play, Some(&token), Some(action)).await.0,
+            410
+        );
+    }
+    sqlx::query("DELETE FROM challenge_sessions")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    assert_eq!(scalar(&env, "SELECT count(*) FROM duel_progress").await, 0);
+}

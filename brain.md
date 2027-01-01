@@ -574,3 +574,7 @@ Keep numeric substitutions confined to recognised stems. A bound in a trigonomet
 ## 2026-12-31 | Tutor practice steps
 
 Keep the optional check on a separate intermediate value. In 4 ÷ 2 the amount left after the first group is already the requested quotient. Even ratio part counts can coincide with a share. Compare values before offering a step and verify every reviewed step against the bank in tests.
+
+## 2027-01-01 | Live Duel restart protection
+
+A reload can keep browser history but loses React state. Always ask Rust for the current player’s saved answers. A shared browser cookie can change in another tab, so check the expected player before reserving a seat as well as when playing and submitting. Reconnecting a socket alone cannot restore a quiz.

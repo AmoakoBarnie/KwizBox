@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2027-01-01 | Live Duel restart protection
+
+The room code restored the same pack, but choices lived only in React until submission. Refreshing after feedback let a player answer again. Rust now commits the first valid choice before sending feedback and checks the complete set at submission. The two-player browser regression covers both sides of Question 11 and a lost reply.
+
 ## 2026-12-31 | Equation walkthroughs and topic matches
 
 A numeric answer check excluded reviewed equations whose choices start with “x = ”. The tutor now checks the complete equation and its key before showing a worked solution. Regression tests also distinguish rates from delivery charges, and avoid using acidity advice for amino acids or processor instructions for word processing.

@@ -54,6 +54,7 @@ pub fn build(state: AppState) -> Router {
             header::ACCEPT,
             header::ORIGIN,
             X_REQUESTED_WITH,
+            HeaderName::from_static("x-duel-player"),
         ])
         .expose_headers([
             HeaderName::from_static("x-quiz-attempt-id"),
