@@ -13,7 +13,7 @@
 | #152 GitHub Python job | 170 passed in [run 53112240477](https://github.com/AmoakoBarnie/KwizBox/actions/runs/53112240477/job/164468554857) |
 | Required CI | 11/11 jobs passed for each head |
 
-The local checks parsed pinned GitHub file snapshots and did not write a database or reviewed branch. CI results remain historical to each exact head and do not certify #66 against current main.
+The #152 review also identified mixed-format option indexing and a six-class generator cycle that can place endocytosis in B5 Science. These are source-tool findings, not current-catalogue changes.\n\nThe local checks parsed pinned GitHub file snapshots and did not write a database or reviewed branch. CI results remain historical to each exact head and do not certify #66 against current main.
 
 ### Earlier snapshot
 
