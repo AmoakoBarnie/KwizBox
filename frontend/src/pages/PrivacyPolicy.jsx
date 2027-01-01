@@ -130,6 +130,12 @@ export default function PrivacyPolicy() {
         <section className="policy-section">
           <h2 className="policy-h2">6. Data storage and retention</h2>
           <p>
+            During a live duel, the server saves your choices and timing so you can
+            resume with the same player. It clears this temporary record when you submit
+            your result or delete your account. After a code expires, the next duel
+            start or resume clears expired records.
+          </p>
+          <p>
             Duel chat is optional. Only the host and the first other player can exchange
             preset replies. Share a code only with someone you know. Mute hides
             the conversation on this device. It does not delete messages for the other player.

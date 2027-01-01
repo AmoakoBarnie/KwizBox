@@ -293,7 +293,7 @@ pub struct QuestionRow {
     option_c: Option<String>,
     option_d: Option<String>,
     pub answer_index: i64,
-    explanation: Option<String>,
+    pub(crate) explanation: Option<String>,
     question_type: String,
     image_url: Option<String>,
     #[sqlx(skip)]

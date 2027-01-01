@@ -640,14 +640,22 @@ try {
       ]
       const checked = []
       const submitted = []
-      await f.context.route('**/quiz/challenge/AUDIT1/questions', route => route.fulfill({ json: {
-        code: 'AUDIT1', class_level: 'B4', subject: 'Mathematics', questions: challengeQuestions,
-      } }))
-      await f.context.route('**/quiz/check', route => {
-        checked.push(route.request().postDataJSON())
-        return route.fulfill({ json: { is_correct: true, correct_index: 0, explanation: 'Correct.' } })
+      await f.context.route('**/auth/me', route => route.fulfill({ json: registeredLearner(0, 0) }))
+      await f.context.route('**/quiz/challenge/AUDIT1/chat', route => route.fulfill({ json: { messages: [] } }))
+      await f.context.route('**/quiz/challenge/AUDIT1/play', route => {
+        assert.equal(route.request().headers()['x-duel-player'], '42')
+        const { action, ...answer } = route.request().postDataJSON()
+        if (action === 'resume') return route.fulfill({ json: {
+          code: 'AUDIT1', class_level: 'B4', subject: 'Mathematics', questions: challengeQuestions,
+          elapsed_ms: 0, answers: [],
+        } })
+        assert.equal(action, 'answer')
+        checked.push(answer)
+        return route.fulfill({ json: { ...answer, is_correct: true, correct_index: 0,
+          explanation: 'Correct.', elapsed_ms: 5000, next_elapsed_ms: 0 } })
       })
       await f.context.route('**/quiz/challenge/AUDIT1/submit', route => {
+        assert.equal(route.request().headers()['x-duel-player'], '42')
         submitted.push(route.request().postDataJSON())
         return route.fulfill({ json: { session_id: 7, total: 2, correct: 2, accuracy: 1, score: 35 } })
       })

@@ -1,6 +1,6 @@
 # SQLite schema
 
-The Rust migrations define **27 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics`, `user_theme_selection`, `duel_chat_blocks`, `question_reports` and `user_avatar_style`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
+The Rust migrations define **28 application tables**. The 13 baseline tables are joined by `quiz_attempts`, `challenge_question_versions`, `reward_transactions`, `user_question_correct`, `user_missions`, `user_question_missed`, `mission_question_progress`, `user_active_days`, `user_achievements`, `user_cosmetics`, `user_theme_selection`, `duel_chat_blocks`, `question_reports`, `user_avatar_style` and `duel_progress`. This excludes SQLx bookkeeping, SQLite internals and connection-local views. A deployed database requires separate verification.
 
 ## Reviewed content
 
@@ -283,6 +283,10 @@ Added by migration `0007`. One row per learner holding the equipped `theme_id` a
 ### user_active_days
 
 Added by migration `0005`. Primary key `(user_id, day_key)`, recording UTC days with a completed verified submission; backs the weekly `active_days` mission.
+
+### duel_progress
+
+[Migration 0011](../../backend-rust/migrations/0011_duel_progress.sql) adds one temporary row per active challenge session. `answers_json` stores ordered question IDs, selected indices and elapsed milliseconds. `question_started_ms` is the current server clock origin. `expires_at` is the room expiry in Unix seconds. Successful submission clears the row in the grading transaction. A session deletion trigger also covers databases with foreign keys disabled. Resume removes expired records.
 
 ### challenge_sessions
 

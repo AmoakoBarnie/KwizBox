@@ -34,7 +34,7 @@ async fn fresh_schema_creates_legacy_and_gameplay_tables() {
     .fetch_one(&pool)
     .await
     .expect("table count");
-    assert_eq!(tables, 27);
+    assert_eq!(tables, 28);
 }
 
 #[tokio::test]

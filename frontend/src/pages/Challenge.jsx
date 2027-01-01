@@ -216,7 +216,7 @@ function Duel() {
       // everyone with the code gets the same questions). The old code POSTed to
       // /quiz/challenge/{code}/join, an endpoint that does not exist — joining
       // always failed with "Invalid or expired challenge code".
-      const res = await api.challenge.questions(ccode, token)
+      const res = await api.challenge.questions(ccode, token, user.id)
       setCode(res.code || ccode)
       setMyChallenge({ code: res.code || ccode, class_level: res.class_level, subject: res.subject })
       setQuestions(res.questions || [])
@@ -234,7 +234,7 @@ function Duel() {
     if (!myChallenge) return
     setLoading(true)
     try {
-      const res = await api.challenge.questions(myChallenge.code, token)
+      const res = await api.challenge.questions(myChallenge.code, token, user.id)
       // The response is {code, class_level, subject, questions: [...]} — store
       // the question array itself (previously the whole response object was
       // stored, so `questions.length` was undefined and the play UI never showed).
@@ -251,25 +251,9 @@ function Duel() {
 
   function startQuiz() {
     if (questions.length === 0) return
-    // Pass the challenge (code + exact questions) to the quiz screen so both
-    // players answer the same questions and the score is submitted to the
-    // challenge endpoint — previously Quiz ignored the code entirely and
-    // started a fresh default B4/Mathematics pack. The code is mirrored into
-    // the URL (?challenge=CODE) so a page refresh can re-fetch the same
-    // deterministic pack.
-    nav(
-      { pathname: '/quiz', search: `?challenge=${encodeURIComponent(myChallenge.code)}` },
-      {
-        state: {
-          challenge: {
-            code: myChallenge.code,
-            class_level: myChallenge.class_level,
-            subject: myChallenge.subject,
-            questions,
-          },
-        },
-      }
-    )
+    // The lobby pack can be stale. Quiz always resumes the current player's
+    // saved round, including when history restores this URL.
+    nav(`/quiz?challenge=${encodeURIComponent(myChallenge.code)}`)
   }
 
   return (
@@ -419,7 +403,7 @@ function Duel() {
           <motion.div variants={fadeUp} custom={2} initial="hidden" animate="show">
             <p className="hint" style={{ margin: '0 0 8px' }}>
               You have {questions.length} {subjectLabel(myChallenge?.subject, myChallenge?.class_level)} questions for Class {classLabel(myChallenge?.class_level)}.
-              Your friend uses the same code to get the exact same questions.
+              Rejoin with the same code and player to continue where you left off.
             </p>
             <DuelLobby duel={duel} others={others} loaded />
             <div className="row">

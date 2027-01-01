@@ -581,3 +581,7 @@ Added optional step checks and feedback for reviewed maths lessons, extended equ
 ## 2026-12-31 | Phase 1 handoff
 
 Recorded the remaining [release checks](SESSION_HANDOFF.md#phase-1-release-checks) for follow-up after the seven merges. No deployment or production data changes were made.
+
+## 2027-01-01 | Live Duel restart protection
+
+Fixed the restart that let a player reconsider revealed answers. The server locks choices per player and room. Two independent reviews identified shared-browser identity and replacement-guest risks. Added checks at lobby entry, play and scoring. [Verification](docs/05-testing/TEST_RESULTS.md) uses disposable data.

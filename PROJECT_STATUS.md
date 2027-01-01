@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2027-01-01 | Live Duel restart protection
+
+The web client and Rust service now save each duel answer before revealing feedback. [ADR 024](docs/07-project-history/decisions/ADR-024-duel-resume.md) covers player identity, migration 0011 and release limits. Production rollout is pending.
+
 ## 2026-12-31 | Phase 1 follow-up
 
 All seven fixes have merged. The [temporary handoff](SESSION_HANDOFF.md#phase-1-release-checks) tracks production inventory, recovery, duel moderation and device checks. Public responses and local rehearsals alone cannot confirm production recovery.

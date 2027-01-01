@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2027-01-01 | Live Duel restart protection
+
+Reopening a live duel with the same player and code resumes at the first unanswered question. Saved choices, streaks and elapsed time survive a refresh. Once you answer the last question, reopening the duel takes you back to **See results**.
+
 ## 2026-12-31 | Guided practice in AI Tutor
 
 Learners can check a step, retry it or skip to the next hint on supported maths questions. On selected equations, a missed answer now shows what happens when the chosen value is put back into the equation. More questions in maths, science, computing and French have specific methods.

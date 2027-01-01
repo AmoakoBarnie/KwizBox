@@ -330,7 +330,8 @@ scheduling and the retry guarantee after any future purge are unspecified.
 | `GET /quiz/challenge/subjects` | Read class-specific named subjects with 12 or more active learner questions | None |
 | `POST /quiz/challenge/create` | Create a 12-question friend challenge | User |
 | `GET /quiz/challenge/{code}/questions` | Retrieve shared questions; an authenticated request also joins | Optional user |
-| `POST /quiz/challenge/{code}/submit` | Finalize the complete challenge answer set | User |
+| `POST /quiz/challenge/{code}/play` | Resume play or save the next answer | Host or first opponent |
+| `POST /quiz/challenge/{code}/submit` | Finalize the complete challenge answer set | Host or first opponent |
 | `GET/POST /quiz/challenge/{code}/chat` | Read messages or send `{"text":"Ready?"}` | Host or first other participant with a valid session |
 | `GET /quiz/challenge/{code}/compare` | Challenge leaderboard and rank information | Optional user |
 
@@ -363,6 +364,14 @@ Mixed is excluded from this menu because it is not a wildcard for duels.
 Creation still validates availability at the time of the request. This read
 does not create rooms, attempts or scores.
 
+### Live Duel progress
+
+Send the current player ID in `X-Duel-Player` on questions, play and submit. This is a precondition against a changed browser session. Authentication determines ownership. A different player receives 409. The creator and first other participant occupy the two playing positions.
+
+Use `POST /quiz/challenge/{code}/play` with `{"action":"resume"}` on entry or reconnect. The private response includes the ordered public questions, class, subject, code, this player's ordered `answers` with feedback and `elapsed_ms`. The answer count gives the next index. A complete list awaits submission. The first resume starts the clock. Subsequent intervals start on the previous saved answer.
+
+Send `{"action":"answer","question_id":123,"selected_index":1}` to the same route. Feedback returns the saved choice, correctness, correct index, explanation, elapsed milliseconds and `next_elapsed_ms`. A retry of the same latest choice returns feedback without changing the clock. Changed, skipped or stale choices return 409. Expiry or a changed reviewed pack returns 410. Reload on a conflict to read the saved state. See [ADR 024](../07-project-history/decisions/ADR-024-duel-resume.md).
+
 ### Friend challenge submission
 
 The HTTP body is an **array of answer objects**, not `{code, answers}`. Each
@@ -373,8 +382,7 @@ Challenge order does not affect its fixed per-question points.
 
 Invalid sets return 400 before score writes. Missing question-bank rows or an
 unavailable/expired challenge return 410. Submission and completion are atomic;
-a completed player cannot create another scored session. A complete valid
-submission without a prior authenticated join is accepted as join-and-complete.
+a completed player cannot create another scored session. After play starts, every submitted choice must match the complete saved set. A conflict returns 409. Legacy clients without a play record retain join-and-complete for an available seat.
 This route does not offer the normal-attempt stored-response retry contract:
 repeat completion is rejected with 409, or 410 when the challenge itself is
 closed.
