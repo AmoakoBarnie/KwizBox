@@ -187,3 +187,31 @@ Keep auth smoke tests on disposable loopback services. They create accounts and 
 - Emulator: Android 11 AVD `kwizbox_a11` (TCG software mode — this host has
   no KVM; Android 14 WebView crashes under TCG).
 - Builds via Gradle from `frontend/android/`.
+
+## Private data for legacy tools
+
+Use a closed, disposable SQLite copy in a private directory outside the working tree. Set `KWIZBOX_TOOL_DB` to its absolute path in the process environment. Never point the tools at a service database, a live volume or the only backup. Do not remove journal files to make a copy pass. Generate a new, consistent copy using the [backup procedure](BACKUP_AND_RECOVERY.md).
+
+The tools refuse missing files, relative paths, links, checkout paths, the service data directory, existing SQLite sidecars and matches to the configured SQLite `DATABASE_URL`. They cannot identify every unconfigured service database. Keep other processes away from the working directory. These legacy scripts operate on questions and may print question content. Keep their output private.
+
+| Task | How to run it from the repository root |
+|---|---|
+| Inspect | Run `python3 backend/check_opts.py` or `python3 backend/inspect_db.py`. The audit, reading and verification scripts open existing files read-only. |
+| Verify topics | Run `python3 backend/verify_and_restart.py`. Despite its old name, it never stops or starts processes, contacts a service or opens a tunnel. Empty data or a failed check returns a nonzero exit code. This check cannot validate every answer. |
+| Repair or author | Review the working copy first. For an intentional write use the script name followed by `--apply`, for example `python3 backend/fix_opts.py --apply`. Only the copy changes. The option repair leaves stems containing ellipses for review. |
+| Generate SHS drafts | `python3 scripts/generate_shs_questions.py --apply` writes new rows and a private, uniquely named JSON file beside the copy. Export errors roll back inserts. Review drafts separately before considering publication. |
+| Check safeguards | Run `python3 -m unittest discover -s scripts/tests -p test_private_tools.py -v` from the repository root. No running service is needed. |
+
+The SQLite writers are `fix_opts.py`, `fix_phase3.py`, `fix_phase3_final.py`, `gen_fill.py`, `gen_more2.py`, `gen_more_qs.py`, `curriculum/remap_topics.py` under `backend/`, and the SHS generator under `scripts/`. The topic remapper reads the checkout’s curriculum manifest. Review the historical rules for suitability. Use a fresh copy for each independent experiment.
+
+The curriculum PDF parser and scaffold generator produce local JSON in `backend/curriculum/output/` by default. They do not use the SQLite setting. Review the working tree before and after using them. The parser checks the existing manifest and rejects unsafe or reserved output names.
+
+The separate `backend/curriculum/push_questions.py` importer uses the loopback API on port 8001. It requires `--apply` and the environment variables `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Do not pass credentials on the command line. Verify the local service uses disposable storage before opting in. `KWIZBOX_TOOL_DB` does not control that service. Imports consist of independent requests, so inspect the destination after any interruption or unconfirmed response before retrying.
+
+The optional legacy PostgreSQL utility takes `KWIZBOX_MIGRATION_SOURCE` (an existing SQLite snapshot) and `KWIZBOX_MIGRATION_DSN` (a private destination connection string) from the process environment. It writes to the destination. Keep values in a private secret store and out of shell history, Git and logs. Running it is unnecessary for local setup or the current SQLite service.
+
+## Public support contact
+
+The About and policy pages default to the published KwizBox address. To change it for a build, set `VITE_SUPPORT_EMAIL` to a monitored public inbox. The Rust Dockerfile accepts the same build argument. Blank or unsupported overrides retain the default. See the [accepted address format and publication checks](../05-testing/PUBLICATION_CHECKS.md). Vite exposes this value to visitors, so keep credentials and private addresses out of it.
+
+Open About and the privacy, cookie and terms pages on the candidate build. Verify that each email link opens the intended address. Public release requires a working contact for privacy requests.

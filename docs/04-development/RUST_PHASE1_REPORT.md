@@ -2,7 +2,7 @@
 
 Date: 2026-12-10
 Branch: `feat/rust-backend-migration`
-Base: `95d1c32` (`main`, `/media/stephen/FILES/My Projects/KwizBox`)
+Base: `95d1c32` (`main`, `<repository-root>`)
 
 ## Scope
 

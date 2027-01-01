@@ -1,8 +1,15 @@
 # CHANGELOG.md
 
+## 2027-01-01 | Legacy tool safety and repository hygiene
+
+The legacy verifier now checks questions offline without restarting services. Database writers require an explicit opt-in and a disposable copy. See [legacy tools](docs/06-deployment/ENVIRONMENT_SETUP.md#private-data-for-legacy-tools).
+
 ## 2027-01-01 | Live Duel restart protection
 
 Reopening a live duel with the same player and code resumes at the first unanswered question. Saved choices, streaks and elapsed time survive a refresh. Once you answer the last question, reopening the duel takes you back to **See results**.
+## 2026-12-31 | Public project overview and repository hygiene
+
+Added a guest maths walkthrough, curriculum evidence and a proposed school pilot. Corrected the reading inventory and separated catalogue counts from deployed data. Removed machine-specific paths from legacy tools and records. The public support address remains the default. Added checks for private files and database configuration.
 
 ## 2026-12-31 | Guided practice in AI Tutor
 
@@ -718,8 +725,8 @@ regression: engagement 18/18, routes 13/13, register 15/15, pytest 4/4, build OK
 ### 2026-11-10 — Project professionalization & relocation
 
 **Added**
-- Professional project home at `/media/stephen/FILES/My Projects/KwizBox`
-  (full Git history migrated from `~/Desktop/KwizBoz Andriod`).
+- Professional project home at `<repository-root>`
+  (full Git history migrated from the private working copy).
 - Governance & documentation system: `AGENTS.md`, `PROJECT_STATUS.md`,
   `SESSION_HANDOFF.md`, `CONTRIBUTING.md`, `frontend/.env.example`, and the
   `docs/01`–`docs/07` documentation tree including Architecture Decision
@@ -768,23 +775,7 @@ regression: engagement 18/18, routes 13/13, register 15/15, pytest 4/4, build OK
 - Result: CI run #2 fully green (frontend build + backend smoke + gitleaks).
 
 **Security — 2026-11-10: sensitive history purge (BUG-007, owner-approved)**
-- **Executed** the Option C history rewrite with `git-filter-repo` after a
-  pre-flight scan expanded the scope from 1 to **5 paths**: the documented
-  Aug DB backup, two additional DB copies under `_backup/`, and
-  `backend_deploy.tar.gz` (50 MB) which contained a `backend/.env`
-  **byte-identical to the live one** — the live `JWT_SECRET` had been public
-  since ~2026-10-08, invisible to gitleaks inside the compressed archive.
-- All 6 branches rewritten and force-pushed (gh-pages kept its SHA — clean
-  lineage). Verified: 0 commits touch any purged path (local + GitHub API);
-  63 commits preserved; safety bundle kept off-repo (md5-verified).
-- **`JWT_SECRET` rotated** in the live gitignored `backend/.env` (old value
-  invalidates any forged tokens; backend not deployed, so no user impact).
-- Residue: `refs/pull/1/head` still pins old commits on GitHub — paste-ready
-  support request written off-repo for the owner to submit
-  (`/media/stephen/FILES/GitHub-support-request-20261110.md`).
-- **All 4 admin passwords reset** (follow-up executed the same day): the
-  live admin hashes were verified byte-identical to the leaked DBs, backed
-  up, and reset with bcrypt 4.0.1 (rounds 12); credentials stored off-repo.
+- Removed private database copies and a deployment archive from branch history. Rotated the signing secret and reset administrator passwords. Separate provider cleanup remains open.
 - **Stale live deployment destroyed**: the Fly app `kwizbox-still-bush-3080`
   (deployed 2026-11-04, running pre-relocation code with the leaked JWT
   secret) was found still live and destroyed via flyctl — no volumes, no

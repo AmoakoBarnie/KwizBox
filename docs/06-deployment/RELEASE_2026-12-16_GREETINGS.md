@@ -9,8 +9,8 @@ Only index.html, three JavaScript bundles and one stylesheet changed.
 
 Fly confirmed a volume snapshot created at 09:23:25 UTC. No restore
 was attempted. At 09:25:36 UTC the existing Johannesburg Machine
-`867653ce026d28` started with the new digest. Its HTTP check passed.
-Only the image field changed. The same volume `vol_vp20l98md2w9mqw4`
+`<machine-id>` started with the new digest. Its HTTP check passed.
+Only the image field changed. The same volume `<volume-id>`
 remains mounted at `/data`. The Machines API preserved release label 14.
 
 Both digests passed remote registry validation.

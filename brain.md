@@ -110,7 +110,7 @@ checkpoint, which is retained as history. Normal existing Fly CLI and Machines
 API access became available without an override, proxy or bypass. The real
 backup/restore gates were then completed and the authorized release deployed.
 
-- `kwizbox-gh` is now on **release v10**, source `8fe1064302f3d73d38a2dc3660382afed07776da`. The deploy CLI exited 0, Fly recorded the release as complete, and its health check was passing at **12:14:18 UTC**. The existing `jnb` Machine `867653ce026d28` and volume `vol_vp20l98md2w9mqw4` were preserved.
+- `kwizbox-gh` is now on **release v10**, source `8fe1064302f3d73d38a2dc3660382afed07776da`. The deploy CLI exited 0, Fly recorded the release as complete, and its health check was passing at **12:14:18 UTC**. The existing `jnb` Machine `<machine-id>` and volume `<volume-id>` were preserved.
 - Fly resolved the tested/uploaded OCI index `sha256:5b4c19aeb3ab85bc48b7591e8b5dd263bd086e3ca66241247703c8f36a13bb28` to its verified Linux/amd64 runtime manifest `sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca`. The serving manifest therefore differs from the index identifier by normal platform selection, not by rebuilding different application bytes. Both installed Rust executable hashes match their image files.
 - A consistent real pre-deployment database backup was created and verified: **3,051,520 bytes**, SHA-256 `e6f7379423ffa8fab812a47d6f1e741eaf1f614242bf8d9b24c482c215cfa713`. Restoration into a separate local destination passed integrity/foreign-key checks and preserved all 13 legacy tables' schema and rows. The authoritative source backup remained unchanged; equality of restored content does not require equality of the SQLite file's binary layout.
 - The post-deployment snapshot was **3,072,000 bytes**, SHA-256 `92e427f7c991214b34de701367796d51396d223ad95c0c47bc355517ee8615a4`. The independent comparison passed: all rows in all 13 legacy tables equal, all 49 existing schema objects unchanged, exactly five reviewed objects added for `quiz_attempts` and its indexes, no SQLx migration ledger, and no integrity or foreign-key issues. The comparison did not alter either snapshot. These snapshots precede browser acceptance and do not promise that later real user/test activity leaves the database static.
@@ -202,7 +202,7 @@ candidate or that v10 is the latest release. Those dated entries remain intact
 as execution history. The owner explicitly instructed **“Update live”**.
 
 - PR #5 is merged as `291453e016211f51b23cf7406915592e87cc322a`. Its exact-main [run 49111491652](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49111491652) passed all 11 jobs, including the required aggregate and actual production-image verification/export. Earlier failed or stalled runs remain failures in the historical evidence.
-- The verified image deployed as **Fly release v11**, CLI exit 0, with health passing at **13:53:58.857 UTC**. The same Machine `867653ce026d28` and volume `vol_vp20l98md2w9mqw4` remain in use.
+- The verified image deployed as **Fly release v11**, CLI exit 0, with health passing at **13:53:58.857 UTC**. The same Machine `<machine-id>` and volume `<volume-id>` remain in use.
 - The serving Linux/amd64 manifest `sha256:e1bea68f231eea7b619f410948b58b379d899a2ca7cd4777e72396489c2f7b92` is the verified child of OCI index `sha256:bea3e48f6ed32e1e33c47de09dfa3c0c3eb39792ac4e89b46800cefcbe048637`. The exact tested image, rather than a source rebuild, establishes the new runtime identity.
 - V11 changes frontend dependency/router/build security. Its Rust binary bytes, schema and question content are unchanged from v10. The Python auth/dependency and duel fixes affect retained parity/CI code; they are not evidence that Python is newly serving production. Mascot application code is unchanged, and the separate draft PR #6 offline implementation is not included.
 - The real pre-deployment backup `/data/kwizbox-predeploy-20261213T135107Z-291453e0-166f2faf.db` is 3,104,768 bytes, SHA-256 `48e09822fc24349c11414ddbfbdfc5d1382304e546a91fd353b640fc9a542b05`. Local restoration matched all 14 application tables and 54 schema objects, with clean integrity and foreign keys. The attempt table already exists from v10; this is not a new migration count.
@@ -575,6 +575,13 @@ Keep numeric substitutions confined to recognised stems. A bound in a trigonomet
 
 Keep the optional check on a separate intermediate value. In 4 ÷ 2 the amount left after the first group is already the requested quotient. Even ratio part counts can coincide with a share. Compare values before offering a step and verify every reviewed step against the bank in tests.
 
+## 2026-12-31 | Public project overview and repository hygiene
+
+A successful text scan does not establish that a repository is free of sensitive material. Check tracked files, archives and retained references separately. Keep incident details and supporting evidence private. Account changes and branch edits require separate verification.
 ## 2027-01-01 | Live Duel restart protection
 
 A reload can keep browser history but loses React state. Always ask Rust for the current player’s saved answers. A shared browser cookie can change in another tab, so check the expected player before reserving a seat as well as when playing and submitting. Reconnecting a socket alone cannot restore a quiz.
+
+## 2027-01-01 | Legacy tool safety and repository hygiene
+
+A regular file check alone accepts symlink targets. Resolve the working path, refuse active database indicators and open existing files with explicit SQLite modes. For draft generation, finish the private export before committing inserts. The verifier needs no service or network access.

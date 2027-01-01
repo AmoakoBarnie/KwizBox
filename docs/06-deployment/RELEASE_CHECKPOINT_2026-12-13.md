@@ -18,8 +18,8 @@ HTTP acceptance and a live guest browser journey subsequently passed.
 | Actual serving Linux/amd64 manifest | `sha256:9ef37444c4c4f08cb95e1ad868e1283b92664253265bed44e4bead6baea28aca` |
 | Runtime config | `sha256:106b160b0ee4e653a581bcc24ff3ed96900aa6e065cae00fc6291f11c71f03a6` |
 | Fly release | v10, complete |
-| Machine | Existing `867653ce026d28`, `jnb`, one shared CPU, 512 MB |
-| Volume | Existing `vol_vp20l98md2w9mqw4`, `kwizbox_data`, mounted at `/data` |
+| Machine | Existing `<machine-id>`, `jnb`, one shared CPU, 512 MB |
+| Volume | Existing `<volume-id>`, `kwizbox_data`, mounted at `/data` |
 | Deployment configuration | `fly-rust.toml`, immediate strategy, one existing Machine |
 
 Fly resolved the supplied OCI index to its Linux/amd64 child. The serving
@@ -65,7 +65,7 @@ flyctl deploy \
   --strategy immediate \
   --ha=false \
   --update-only \
-  --only-machines 867653ce026d28 \
+  --only-machines "${MACHINE_ID}" \
   --depot=false
 ```
 
@@ -83,8 +83,8 @@ the active WAL database was used.
 
 | Snapshot | Persistent path | Bytes | SHA-256 |
 |---|---|---:|---|
-| Before deployment | `/data/kwizbox-predeploy-20261213-8fe10643.db` | 3,051,520 | `e6f7379423ffa8fab812a47d6f1e741eaf1f614242bf8d9b24c482c215cfa713` |
-| After deployment, before browser gameplay | `/data/kwizbox-postdeploy-20261213-8fe10643.db` | 3,072,000 | `92e427f7c991214b34de701367796d51396d223ad95c0c47bc355517ee8615a4` |
+| Before deployment | `<private-snapshot>` | 3,051,520 | `e6f7379423ffa8fab812a47d6f1e741eaf1f614242bf8d9b24c482c215cfa713` |
+| After deployment, before browser gameplay | `<private-snapshot>` | 3,072,000 | `92e427f7c991214b34de701367796d51396d223ad95c0c47bc355517ee8615a4` |
 
 Each snapshot was verified through a separate disposable copy, downloaded
 privately and checked against its remote hash. The authoritative snapshots

@@ -3,22 +3,22 @@
 | | |
 |---|---|
 | **Date** | 2026-12-10 |
-| **Repository** | `/media/stephen/FILES/My Projects/KwizBox` (authoritative; see §0) |
+| **Repository** | `<repository-root>` (authoritative; see §0) |
 | **Commit** | `95d1c32`, commit `docs(testing): record live admin UI re-verification` |
 | **Branch** | `feat/rust-backend-migration` (created; working tree clean) |
 | **Scope** | Phase 0 only: investigation, baseline, contract, risk, and plan. No Rust application code written. |
 | **Status** | Phase 0 complete. Phase 1 (Rust infrastructure) is proposed and awaiting owner approval. |
-| **Artifacts** | `docs/04-development/RUST_MIGRATION_INVESTIGATION.md` (this file), `docs/04-development/RUST_MIGRATION_TRACKER.md`, `/home/stephen/kwizbox_phase0/main-openapi.json`, `/home/stephen/kwizbox_phase0/main-runtime.db` (probe copy), `/home/stephen/kwizbox_phase0/probe_main.py` |
+| **Artifacts** | `docs/04-development/RUST_MIGRATION_INVESTIGATION.md` (this file), `docs/04-development/RUST_MIGRATION_TRACKER.md`, `~/kwizbox_phase0/main-openapi.json`, `~/kwizbox_phase0/main-runtime.db` (probe copy), `~/kwizbox_phase0/probe_main.py` |
 
 ---
 
 ## 0. Repository correction (read first)
 
-The directive's assumptions match GitHub `main`, not the frozen copy at `~/Desktop/KwizBoz Andriod`.
+The directive's assumptions match GitHub `main`, not the frozen private copy.
 
-The authoritative working copy is `/media/stephen/FILES/My Projects/KwizBox`, per `AGENTS.md`, ADR-002 repository location, and ADR-003 GitHub canonical remote. It is clean on `main` at `95d1c32`. `~/Desktop/KwizBoz Andriod` is a frozen pre-upgrade snapshot: 7,710 questions, no XP or leagues, no offline endpoint, no duel WebSocket, and older governance files. `AGENTS.md` §9 says these historical copies must not be modified or republished. A local branch was created there during the first reconnaissance and removed; no source files were changed.
+The authoritative working copy is `<repository-root>`, per `AGENTS.md`, ADR-002 repository location, and ADR-003 GitHub canonical remote. It is clean on `main` at `95d1c32`. the private working copy is a frozen pre-upgrade snapshot: 7,710 questions, no XP or leagues, no offline endpoint, no duel WebSocket, and older governance files. `AGENTS.md` §9 says these historical copies must not be modified or republished. A local branch was created there during the first reconnaissance and removed; no source files were changed.
 
-A fresh clone at `/home/stephen/kwizbox_main` was used only for cross-checking and matches `95d1c32`. All probes below ran against copies of `backend/trivia.db`; the live development database and production volume were not modified.
+A fresh clone at `~/kwizbox_main` was used only for cross-checking and matches `95d1c32`. All probes below ran against copies of `backend/trivia.db`; the live development database and production volume were not modified.
 
 The directive mentions `xp.py`, `middleware.py`, `duel.js`, `/quiz/offline-pack`, `/quiz/leaderboard/schools`, and `/ws/duel/{code}`. Those files and endpoints now exist on `main`. Several findings from the earlier snapshot (anonymous `/quiz/pack` 401, missing XP and leagues, missing offline and duel) are already fixed.
 
@@ -373,7 +373,7 @@ Commands and results from the authoritative repo, on `main` at `95d1c32`, branch
 
 - `backend/venv/bin/python -m pytest tests -q` → **12 passed, 0 failed** (with `JWT_SECRET` and a throwaway `ADMIN_PASSWORD`; `tests/conftest.py` uses a temp database).
 - `frontend`: `node --test tests/offlinePractice.test.js` → **4 pass / 0 fail**.
-- OpenAPI export → **49 paths / 36 schemas** (`/home/stephen/kwizbox_phase0/main-openapi.json`).
+- OpenAPI export → **49 paths / 36 schemas** (`~/kwizbox_phase0/main-openapi.json`).
 - Database: 7,922 questions (7,827 mcq, 81 image, 14 true-false), 280 users (221 registered, 59 guests), admins IDs 2–5, 13 tables, `integrity_check=ok`, `foreign_keys=0`, `journal_mode=delete`, `busy_timeout=5000`, `foreign_key_check=2,101` (audit 2,093; admin_users 3; challenges 1; system_settings 2; leaderboard_periods 2).
 
 Runtime probes against a copy of the database (`main-runtime.db`), with the server on `:8003`:
@@ -387,7 +387,7 @@ Runtime probes against a copy of the database (`main-runtime.db`), with the serv
 
 Not run in Phase 0: the full Playwright and e2e suites, Docker and Fly deployment, load and benchmark tests, and Android. Those are Phase 12 through 15 items.
 
-Artifacts: `/home/stephen/kwizbox_phase0/main-openapi.json`, `main-runtime.db` (probe copy), `probe_main.py`, `BASELINE.md` (old snapshot, superseded), and `schema.json` (old snapshot, superseded).
+Artifacts: `~/kwizbox_phase0/main-openapi.json`, `main-runtime.db` (probe copy), `probe_main.py`, `BASELINE.md` (old snapshot, superseded), and `schema.json` (old snapshot, superseded).
 
 ---
 

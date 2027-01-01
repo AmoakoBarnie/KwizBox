@@ -5,7 +5,7 @@
 
 ## 1. Context
 
-The new project home had to be chosen. The owner created `/media/stephen/FILES/My Projects/KwizBox`, on an NTFS internal data drive with 432 GB and 173 GB free, mounted through FUSE. The orchestrator recommended the NVMe home partition, with 37 GB free and ext4, for the working repo and FILES as the backup target. The reason was performance on many-small-file operations.
+The new project home had to be chosen. The owner created `<repository-root>`, on an NTFS internal data drive with 432 GB and 173 GB free, mounted through FUSE. The orchestrator recommended the NVMe home partition, with 37 GB free and ext4, for the working repo and FILES as the backup target. The reason was performance on many-small-file operations.
 
 ## 2. Requirements
 
@@ -36,7 +36,7 @@ Time per fresh install runs from seconds to minutes. There is no monetary cost, 
 
 ## 8. Decision
 
-The owner's choice stands. The working repository lives at `/media/stephen/FILES/My Projects/KwizBox`, with these mitigations: `core.fileMode=false`, `core.untrackedCache=true`, venv and node_modules regenerated rather than copied, and a symlink-free tree verified.
+The owner's choice stands. The working repository lives at `<repository-root>`, with these mitigations: `core.fileMode=false`, `core.untrackedCache=true`, venv and node_modules regenerated rather than copied, and a symlink-free tree verified.
 
 ## 9. Justification
 

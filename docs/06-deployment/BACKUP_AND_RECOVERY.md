@@ -19,8 +19,7 @@
 - Production volume: Fly scheduled snapshots are enabled for `kwizbox_data` with 5 retained. Create a manual snapshot before any risky operation: `flyctl volumes snapshots create <volume-id> --app kwizbox-gh`.
 - Production logical copy: there is no automated off-platform export yet. Use the current Rust procedure below for new backups.
 - Remote: GitHub has all pushed history after the post-purge rewrite on 2026-11-10. See SECURITY_ARCHITECTURE.md. Gitignored files are not in GitHub.
-- Frozen snapshot: `~/Desktop/KwizBoz Andriod`, a complete pre-relocation copy including `trivia.db`, `.env` files, venv, and node_modules. Treat it as a one-time safety net, because it will age. It also contains the pre-purge Git history with the DB backups, so keep it private and never republish it.
-- Pre-purge history bundle, which contains the sensitive files by design, so keep it off the repo and never upload it: `/media/stephen/FILES/KwizBox-pre-purge-20261110.bundle`. It is 85 MB with md5 `7f9f31d5e242430fe10f0f6479f553cd` and holds the complete pre-rewrite history of all branches from 2026-11-10. The companion info file is `KwizBox-prepurge-info-20261110.txt`, with pre-purge SHAs, purge scope, and the exposed-secret record for the GitHub Support request.
+- Keep all frozen project snapshots, safety bundles and incident notes in private storage. They may contain data removed from Git.
 
 ## Backup procedures
 
@@ -47,8 +46,8 @@ Keep only the aggregate evidence in release notes. Record the checked-out revisi
 ### B. Git bundle (whole-repo single-file backup, good for offline drives)
 
 ```bash
-cd "/media/stephen/FILES/My Projects/KwizBox"
-git bundle create "/media/stephen/FILES/KwizBox-backups/kwizbox-$(date +%Y%m%d).bundle" --all
+cd "$(git rev-parse --show-toplevel)"
+git bundle create "${PRIVATE_BACKUP_DIR:?Set a private directory outside the checkout}/kwizbox-$(date +%Y%m%d).bundle" --all
 ```
 
 To restore, clone the bundle: `git clone kwizbox-YYYYMMDD.bundle KwizBox`. That gives full history. Re-copy `trivia.db` and the `.env` files, because bundles do not contain ignored files.
@@ -76,5 +75,5 @@ Everything tracked is then safe off-machine. That is why pushing the outstanding
 ## Recommended improvements
 
 1. Add an automated daily logical SQLite export from the Fly Machine to off-platform storage. Volume snapshots are not a substitute for an off-site copy.
-2. Run a monthly `git bundle` to `/media/stephen/FILES/KwizBox-backups/`.
+2. Create monthly Git bundles in a private backup directory outside the checkout.
 3. Keep the frozen snapshot for 90 days, then make an archive decision with the owner.

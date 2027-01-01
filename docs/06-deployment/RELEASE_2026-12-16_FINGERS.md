@@ -8,9 +8,9 @@ remain unchanged. All nine layers and 32 frontend files were checked.
 Only index.html and three JavaScript bundles changed.
 
 Fly confirmed a volume snapshot at 16:59:36 UTC. No restore was attempted.
-Machine `867653ce026d28` in Johannesburg started on the new image at
+Machine `<machine-id>` in Johannesburg started on the new image at
 17:01:57 UTC and passed its HTTP check. Only the image field changed.
-Volume `vol_vp20l98md2w9mqw4` is mounted at `/data`. The Machines API
+Volume `<volume-id>` is mounted at `/data`. The Machines API
 retained label 14. Use the digest to identify the release.
 
 Both images passed remote registry validation.

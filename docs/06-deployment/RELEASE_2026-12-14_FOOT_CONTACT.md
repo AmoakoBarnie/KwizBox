@@ -1,7 +1,7 @@
 # 3D walking release on 2026-12-14
 
-Fly v14 updated the existing Johannesburg Machine `867653ce026d28`
-at 10:12:10 UTC. Health passed. The same volume `vol_vp20l98md2w9mqw4`
+Fly v14 updated the existing Johannesburg Machine `<machine-id>`
+at 10:12:10 UTC. Health passed. The same volume `<volume-id>`
 remains mounted at `/data`.
 
 [PR #10](https://github.com/AmoakoBarnie/KwizBox/pull/10) merged at
