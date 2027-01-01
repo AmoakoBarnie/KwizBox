@@ -15,6 +15,7 @@ SRC = Path(__file__).resolve().parents[2] / "backend-rust" / "src"
 NEW_BATCHES = {"2026-12-23-five-pools-reviewed", "2026-12-23-b7-b4-b8-languages-reviewed", "2026-12-20-b5-english-french-review"}
 LATER_BATCHES = {
     "2026-12-31-shs1-accounting-12",
+    "2026-12-31-shs1-core-maths-60",
     "2026-12-31-shs-general-science-36",
     "2026-12-30-jhs-432", "2026-12-30-shs-chemistry-128",
     "2026-12-30-french-36", "2026-12-30-jhs-48",

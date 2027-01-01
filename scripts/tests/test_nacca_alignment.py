@@ -26,18 +26,18 @@ class Alignment(unittest.TestCase):
         for path in (MAP, RELEASE_MAP, EXCEPTIONS, SRC / 'reviewed_questions.json'):
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), self.evidence[path.name])
         self.assertEqual(len(self.old), 3962)
-        self.assertEqual(len(self.active), 5662)
+        self.assertEqual(len(self.active), 5722)
         later = {'2026-12-29-shs2-214', '2026-12-29-coverage-605', '2026-12-29-shs1-biology-76', '2026-12-30-shs3-biology-60',
                  '2026-12-30-french-36', '2026-12-30-jhs-48', '2026-12-30-jhs-432', '2026-12-30-shs-chemistry-128',
                  '2026-12-30-shs-diagrams-24', '2026-12-30-shs-science-24',
                  '2026-12-31-shs-general-science-36', '2026-12-31-shs-general-visual-12',
-                 '2026-12-31-shs1-accounting-12'}
+                 '2026-12-31-shs1-accounting-12', '2026-12-31-shs1-core-maths-60'}
         added = {q['id'] for q in self.bank if q.get('authored_batch') in later}
         self.assertEqual(set(self.active) - set(self.old), added)
         prior = set(self.old) & set(self.active)
         self.assertEqual(len(prior), 3955)
         self.assertEqual(len({self.active[i] for i in prior}), 692)
-        self.assertEqual(len(set(self.active.values())), 1069)
+        self.assertEqual(len(set(self.active.values())), 1070)
         self.assertEqual(sum(self.active[i] != self.old[i] for i in prior), 1114)
         self.assertEqual(sum(self.active[i][:2] != self.old[i][:2] for i in prior), 35)
         self.assertEqual(set(self.old) - set(self.active),

@@ -494,11 +494,60 @@
         "B6"
       ],
       "subject": "Creative Arts"
+    },
+    {
+      "url": "https://www.nacca.gov.gh/wp-content/uploads/2025/04/Mathematics-Curriculum.pdf",
+      "classes": [
+        "S1"
+      ],
+      "subject": "Mathematics",
+      "verified_pages": [
+        31,
+        33,
+        36,
+        38,
+        47,
+        48,
+        49,
+        50,
+        51,
+        76,
+        77,
+        78,
+        79,
+        82,
+        84,
+        93,
+        94,
+        97,
+        98,
+        99,
+        101,
+        112,
+        113,
+        114,
+        116,
+        119,
+        121,
+        125,
+        126,
+        135,
+        136,
+        138,
+        140,
+        144,
+        147,
+        152,
+        153,
+        154,
+        155
+      ],
+      "verification": "Indexed official September 2023 NaCCA PDF; cited indicator pages checked from available indexed text. No full-file byte hash claimed."
     }
   ],
-  "reviewed_curriculum.json": "50850dea320bb7346f854391b6150c337bec9aaca202ca5022cf1b3c847d41a5",
+  "reviewed_curriculum.json": "c5afcadee242aa29e933866bef30c14a246facfcb2360b61a1bd62163cd2d3d3",
   "curriculum_exceptions.json": "3354344892115c531b34374a16ac3dafdb02321bfbb25689c2017e115020dd1b",
-  "reviewed_questions.json": "bb711dbe802185364372901507b2b0f6d40700a70e81dfa0efde5b014377543b",
+  "reviewed_questions.json": "ddd3a6acbc18264927bcddd6ed8abf640a84413b70105c294f14a8a8e6774765",
   "CURRICULUM_AT_E714EB3.json": "6e4eb2081ca7513b29bcd6b7a7ca90fc936282b108deede049e77c5526dcb758",
   "before_shs2": {
     "revision": "2b2d1aafa70146b6102c5e94c59e4a916620e040",
@@ -565,5 +614,11 @@
     "reviewed_questions.json": "41133be353f5f59c1232ce448e2f08538c9f87a3f5d3b193a6d5c28f91370d16",
     "reviewed_curriculum.json": "029ddd18722dafd9ffb465013015fadcf0835a4234a86a77f9c3864175d23ecf",
     "routes/reviewed_daily_start_dates.json": "9365c0113fb1cbc8e95d5ec313f0ac3f7f27f2dcceddcd1a19f8c8fee6cd9f2d"
+  },
+  "before_shs1_core_maths": {
+    "revision": "ec78b550e88fe810bb65d86b704eadff2bcbe4da",
+    "reviewed_questions.json": "bb711dbe802185364372901507b2b0f6d40700a70e81dfa0efde5b014377543b",
+    "reviewed_curriculum.json": "50850dea320bb7346f854391b6150c337bec9aaca202ca5022cf1b3c847d41a5",
+    "routes/reviewed_daily_start_dates.json": "da07edbd614917eaaced947c9fd6183630fee0df7cb4baecfe84aa62ca695034"
   }
 }

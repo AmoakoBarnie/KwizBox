@@ -21,8 +21,22 @@ class Coverage(unittest.TestCase):
         cls.new = cls.rows[4176:4781]
         cls.paths = load(MAP)
         cls.dates = load(SRC / 'routes/reviewed_daily_start_dates.json')
+        # Core Mathematics extends seven existing/new curriculum paths. Reconstruct
+        # the immediately preceding release without touching any earlier payload.
+        maths = load(ROOT / 'docs/05-testing/SHS1_CORE_MATHS_60.json')
+        maths_ids = {item['id'] for item in maths['items']}
+        cls.before_maths = []
+        for p in cls.paths:
+            if not maths_ids.intersection(p['ids']):
+                cls.before_maths.append(p)
+                continue
+            ids = [i for i in p['ids'] if i not in maths_ids]
+            if ids:
+                sources = [s for s in p['sources']
+                           if not s.startswith(maths['source'] + '#page=')]
+                cls.before_maths.append(dict(p, ids=ids, sources=sources))
         # Accounting also extends the source lists of three existing paths.
-        cls.before_accounting = cls.without_batch(cls.paths, 'Accounting', 'SHS1_ACCOUNTING_12.json')
+        cls.before_accounting = cls.without_batch(cls.before_maths, 'Accounting', 'SHS1_ACCOUNTING_12.json')
         # Remove only the new memberships before checking each frozen release.
         added = {q['id'] for q in cls.rows if q.get('authored_batch') in {
             '2026-12-31-shs-general-science-36', '2026-12-31-shs-general-visual-12'}}
@@ -81,6 +95,7 @@ class Coverage(unittest.TestCase):
             ('before_shs_science', 5585, self.before_science, 3342),
             ('before_general_science', 5609, self.before_general, 3342),
             ('before_shs1_accounting', 5657, self.before_accounting, 3378),
+            ('before_shs1_core_maths', 5669, self.before_maths, 3390),
         ):
             with self.subTest(revision=revision):
                 base = evidence[revision]
