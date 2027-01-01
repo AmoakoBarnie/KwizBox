@@ -21,7 +21,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         self.assertEqual(len({q["id"] for q in QUESTIONS}), len(QUESTIONS))
         self.assertEqual({q["class_level"] for q in QUESTIONS}, CLASSES)
         self.assertEqual(len({q["subject"] for q in QUESTIONS}), 28)
-        self.assertEqual(len(QUESTIONS), 5669)
+        self.assertEqual(len(QUESTIONS), 5729)
         self.assertEqual(len({(q["class_level"], q["subject"]) for q in QUESTIONS}), 123)
         pairs = Counter((q["class_level"], q["subject"]) for q in QUESTIONS)
         self.assertEqual({key: count for key, count in pairs.items() if count < 12}, {})
@@ -223,7 +223,7 @@ class ReviewedReleaseTests(unittest.TestCase):
         authored = [q for q in QUESTIONS if q.get("authored_batch") and q.get("authored_batch") not in ("2026-12-19-seven-reasoning", '2026-12-19-shs1-economics', '2026-12-19-uploaded-nine-class-review', '2026-12-19-uploaded-780-second-review', '2026-12-19-uploaded-72-review', '2026-12-20-english-maths-reviewed', '2026-12-20-uploaded-48-review', '2026-12-22-b4-history-pe-reviewed', '2026-12-23-b7-b4-b8-languages-reviewed', '2026-12-23-five-pools-reviewed', '2026-12-20-b5-english-french-review', '2026-12-25-b6-english-reviewed', '2026-12-26-free-play-60', '2026-12-27-interactive-90', '2026-12-27-visual-90', '2026-12-27-reading-90', '2026-12-28-calculations-120', '2026-12-28-listening-120', '2026-12-27-reading-extension-45', '2026-12-27-reading-discovery-45', '2026-12-27-jhs-reading-72', '2026-12-27-jhs-interactive-45', '2026-12-27-b7-computing-five-interactive', '2026-12-27-b8-computing-five-interactive', '2026-12-27-b9-computing-five-interactive', '2026-12-27-b9-english-five-reviewed', '2026-12-27-b7-b8-english-ten-reviewed', '2026-12-27-b7-french-ten-reviewed', '2026-12-26-shs-three-pools-reviewed', '2026-12-25-shs-computing-maths-reviewed', '2026-12-28-jhs-diagrams-18', '2026-12-28-primary-72', '2026-12-28-shs1-138', '2026-12-29-shs2-214', '2026-12-29-coverage-605', '2026-12-29-shs1-biology-76', '2026-12-30-shs3-biology-60', '2026-12-30-french-36', '2026-12-30-jhs-48', '2026-12-30-jhs-432', '2026-12-30-shs-chemistry-128',
                  '2026-12-30-shs-diagrams-24', '2026-12-30-shs-science-24',
                  '2026-12-31-shs-general-science-36', '2026-12-31-shs-general-visual-12',
-                 '2026-12-31-shs1-accounting-12')]
+                 '2026-12-31-shs1-accounting-12', '2026-12-31-shs1-core-maths-60')]
         self.assertEqual(Counter(q["class_level"] for q in authored), {'B4': 5, 'B5': 5, 'B6': 5, 'B7': 5, 'B8': 5, 'B9': 5, 'S1': 7, 'S2': 5, 'S3': 6})
         self.assertEqual(Counter(q["authored_batch"] for q in authored), {'2026-12-17-nine-classes': 27, '2026-12-18-b7-reasoning': 2, '2026-12-18-b9-reasoning': 2, '2026-12-18-computing': 3, '2026-12-18-french': 1, '2026-12-18-maths-skills': 2, '2026-12-18-primary-maths': 3, '2026-12-18-shs1-depth': 3, '2026-12-18-shs1-french': 1, '2026-12-18-shs2-core': 2, '2026-12-18-shs3-core': 2})
         self.assertEqual({q["id"] for q in authored}, set(range(-1000047, -999999)))

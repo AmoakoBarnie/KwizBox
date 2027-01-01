@@ -1951,6 +1951,19 @@ mod tests {
     }
 
     #[test]
+    fn shs1_core_maths_batch_is_held_from_daily_until_separately_activated() {
+        let ids: Vec<i64> = (-1146060..=-1146001).collect();
+        let dates = reviewed_daily_start_dates();
+        let launches = reviewed_daily_named_launches();
+        assert!(ids.iter().all(|id| dates.get(id) == Some(&99991231)));
+        for date in [(2026, 12, 31), (2027, 1, 4), (2027, 1, 31), (2099, 12, 31)] {
+            for subject in ["Mathematics", "Mixed"] {
+                assert!(daily_eligible_pool(&ids, dates, date, "S1", subject, launches).is_empty());
+            }
+        }
+    }
+
+    #[test]
     fn named_launch_cannot_change_mixed_other_named_scopes_or_withdrawals() {
         let launches = reviewed_daily_named_launches();
         let starts = reviewed_daily_start_dates();
