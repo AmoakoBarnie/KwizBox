@@ -1,91 +1,227 @@
 .dress {
-  --d-ink:var(--launch-ink,#251e42);
-  --d-soft:var(--launch-soft,#645e7c);
-  --d-card:var(--launch-panel,#fff);
-  --d-key:var(--launch-key,#673edf);
-  --d-wash:color-mix(in srgb,var(--d-key) 6%,var(--d-card));
-  --d-edge:color-mix(in srgb,var(--d-ink) 13%,var(--d-card));
-  color:var(--d-ink);
-  background:var(--d-card);
-  border:1px solid var(--d-edge);
-  border-radius:26px;
-  box-shadow:0 8px 30px #2312460c;
-  padding:clamp(12px,2.3vw,24px);
-  font:600 15px/1.35 var(--font-body,system-ui);
-  container-type:inline-size;
-  width:100%;
-  min-width:0;
+  --wash: color-mix(in srgb, var(--launch-key) 7%, var(--launch-panel));
+  --edge: color-mix(in srgb, var(--launch-ink) 17%, var(--launch-panel));
+  color: var(--launch-ink);
+  background: var(--panel-gloss), var(--launch-panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--panel-shape);
+  box-shadow: var(--lift);
+  padding: clamp(12px, 2.3vw, 22px);
+  font: 600 15px/1.35 var(--font-body);
+  container-type: inline-size;
+  min-width: 0;
 }
-.dress,.dress * {box-sizing:border-box}
-.dress .dress-bar,.dress-stage-top,.dress-actions,.dress-save,.dress-people,.dress button {
-  display:flex;align-items:center;justify-content:center;gap:7px
+.dress .dress-bar, .dress-save, .dress-people, .dress button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
-.dress .dress-bar,.dress-stage-top{justify-content:space-between}
-.dress .dress-bar {margin:0 0 16px;flex-wrap:wrap}
-.dress .dress-bar h2 {font:800 clamp(21px,3.4vw,28px)/1.17 var(--font-display,system-ui);color:var(--d-ink);margin:0;letter-spacing:-.035em}
-.dress .dress-save {font-size:12px;color:var(--d-soft);gap:4px}
-.dress .dress-icon {width:19px;height:19px;display:block;flex:none}
-.dress .dress-save svg {color:var(--d-key);width:16px}
-.dress button {font:inherit;cursor:pointer;background:transparent;color:inherit;min-width:0;min-height:44px;line-height:1.2;border:0;margin:0;padding:0;box-shadow:none;letter-spacing:normal;touch-action:manipulation}
-.dress button:disabled {cursor:default}
-.dress button:focus-visible {outline:3px solid var(--d-key);outline-offset:2px}
-.dress-layout {display:grid;gap:22px;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);align-items:start}
-.dress-stage {
-  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
-  color:#292249;border-radius:22px;height:clamp(395px,54cqw,466px);
-  background:radial-gradient(ellipse at 50% 43%,#fffaff 0%,#ffffff24 65%),linear-gradient(150deg,color-mix(in srgb,var(--shirt) 35%,#d6c7ff),color-mix(in srgb,var(--cloth) 18%,#c3b0ff));
+.dress .dress-bar {
+  justify-content: space-between;
+  margin: 0 0 14px;
+  flex-wrap: wrap;
 }
-.dress-stage-top {padding:12px 12px 0;z-index:2}
-.dress-people{border-radius:17px;background:#ffffff91;padding:3px;gap:2px}
-.dress .dress-people button {font-size:14px;min-height:38px;padding:5px 16px;border-radius:14px}
-.dress .dress-people button[aria-pressed=true] {background:#392778;color:white}
-.dress .dress-round {background:#ffffffd9;border:1px solid #fff;border-radius:50%;width:44px;height:44px;box-shadow:0 3px 10px #25146215}
-.dress-scene {position:relative;flex:1;min-height:0;isolation:isolate;display:grid;place-items:center}
-.dress-sky {position:absolute;inset:0;width:100%;height:100%}
-.dress-model {pointer-events:none;position:absolute;top:50%;left:50%;height:110%;aspect-ratio:1;transform:translate(-50%,-50%);transform-origin:50% 11%}
-.dress .dress-model .mascot-3d {width:100%!important;height:100%!important;position:absolute;inset:0}
-.dress-scene[data-zoom=true] .dress-model {transform:translate(-50%,-42%) scale(1.94)}
-.dress-scene[data-zoom=true] {overflow:hidden;mask-image:linear-gradient(transparent,black 4%,black 96%,transparent)}
-.dress-plinth{position:absolute;width:calc(68% - 12px);height:11%;bottom:1.5%;border-radius:50%;background:radial-gradient(ellipse,#58379550,transparent 56%),linear-gradient(140deg,#fff,#ddd5ff);box-shadow:0 7px #b2a1e6,0 16px 14px #43278333;border:2px solid #ffffffcd}
-.dress-model .mascot-3d canvas {filter:drop-shadow(0 3px 1px #20154320)}
-.dress .dress-spin{position:absolute;left:12px;top:calc(50% - 22px)}
-.dress .dress-spin:last-child{right:12px;left:auto}
-.dress-actions{position:relative;gap:10px;padding:11px 0 12px}
-.dress-actions button{background:#ffffffdc;border-radius:14px;font-size:14px;padding:6px 16px;box-shadow:0 2px 2px #3620600d}
-.dress-actions button:disabled{opacity:.53}
-.dress-closet{min-width:0}
-.dress-tabs{display:flex;align-items:center;background:var(--d-wash);border-radius:16px;padding:4px;gap:1px}
-.dress .dress-tabs button{flex:1 1 auto;font-size:clamp(12px,1.78cqw,15px);padding:0 4px;border-radius:12px;font-weight:750;min-height:42px;color:var(--d-soft)}
-.dress .dress-tabs button[aria-pressed=true]{background:var(--d-card);color:var(--d-key);box-shadow:0 2px 7px #29155b1c}
-.dress-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
-.dress .dress-item {border-radius:17px;position:relative;flex-direction:column;gap:4px;padding:9px 3px;border:1.5px solid var(--d-edge);min-height:102px;background:var(--d-card)}
-.dress .dress-item[aria-pressed=true] {background:var(--d-wash);border-color:var(--d-key);box-shadow:inset 0 0 0 1px var(--d-key)}
-.dress .dress-item strong {font:700 clamp(12px,1.83cqw,15px)/1.2 var(--font-body,system-ui)}
-.dress .dress-art {width:72%;max-width:74px;height:clamp(50px,8cqw,71px);filter:drop-shadow(0 3px 1px #1e0c4612)}
-.dress-tone {width:48px;height:48px;border-radius:50%;margin:5px 0;box-shadow:inset 2px 3px 4px #ffffff36,inset 0 -3px #0002}
-.dress-picked,.dress-locked {position:absolute;right:5px;top:5px;width:21px;height:21px;display:grid;place-items:center;border-radius:50%}
-.dress-picked {background:var(--d-key);color:var(--accent-ink,white)}
-.dress-locked {background:var(--d-wash);color:var(--d-soft)}
-.dress .dress-item .dress-icon {width:14px;height:14px}
-.dress .dress-foot p {margin:14px 0 0;line-height:1.45;font-size:13px;color:var(--d-soft);text-align:left}
-.dress .dress-foot [role=alert]{color:var(--danger,#ad2842)}
-.dress .dress-buy {background:var(--action,#6438db);color:var(--accent-ink,white);font-weight:750;padding:10px 12px;border-radius:14px;width:100%;margin-top:10px;font-size:14px}
-@media (prefers-reduced-motion:no-preference) {
-  .dress .dress-item,.dress-model {transition:transform .19s ease}
-  .dress button:not(:disabled):active {transform:scale(.96)}
-  @media(hover:hover){.dress button:not(:disabled):hover {transform:translateY(-2px)}}
+.dress .dress-bar h2 {
+  font: 800 clamp(21px, 3.4vw, 27px)/1.17 var(--font-display);
+  color: inherit;
+  margin: 0;
+  letter-spacing: -.035em;
 }
-@container (max-width:655px) {
-  .dress-layout {grid-template-columns:1fr;gap:13px}
-  .dress-stage {height:clamp(295px,47svh,392px)}
-  .dress-stage-top {padding:7px 8px 0}
-  .dress-actions{padding:6px 0 7px}
-  .dress .dress-actions button {min-height:40px}
-  .dress-options {gap:8px;margin-top:10px}
-  .dress .dress-item {min-height:86px;padding:7px 2px}
-  .dress .dress-item .dress-art {height:50px}
-  .dress .dress-tabs button {font-size:clamp(11px,3.7cqw,14px);padding:0 2px}
-  .dress .dress-bar {margin-bottom:10px}
-  .dress .dress-foot p {margin-top:10px;font-size:12px}
-  .dress .dress-item strong {font-size:clamp(11px,3.45cqw,14px)}
+.dress-save { font-size: 13px; color: var(--launch-soft); gap: 4px; }
+.dress-save svg { color: var(--launch-key); }
+.dress .dress-icon { width: 19px; height: 19px; display: block; flex: none; }
+.dress button {
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  min-width: 0;
+  min-height: 44px;
+  line-height: 1.2;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  touch-action: manipulation;
+}
+.dress button:disabled { cursor: default; }
+.dress-layout {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+.dress-stage, .dress-closet { min-width: 0; }
+.dress-stage { display: grid; gap: 10px; }
+.dress-stage .outfit-stage { height: clamp(325px, 45cqw, 390px); }
+.dress .outfit-stage[data-zoom=true] .dress-model { transform: translate(-50%, calc(-50% + 48px)) scale(1.95); }
+.dress-people {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  background: #081a38d9;
+  border: 1px solid #ffffff6b;
+  color: white;
+  padding: 2px;
+  border-radius: 24px;
+  gap: 1px;
+}
+.dress-people button { font-size: 14px; padding: 5px 13px; border-radius: 24px; }
+.dress-people button[aria-pressed=true] { background: var(--action); color: var(--accent-ink); }
+.dress-actions {
+  display: grid;
+  grid-template-columns: 1fr 44px 44px 1fr;
+  gap: 7px;
+}
+.dress-actions button {
+  background: var(--launch-button);
+  border-radius: var(--control-shape);
+  font-size: clamp(12px, 3.8cqw, 14px);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.dress-actions [aria-label="Redo"] .dress-icon { transform: scaleX(-1); }
+.dress-actions .dress-try {
+  color: var(--launch-key);
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1.5px var(--launch-key);
+}
+.dress-actions button:disabled { opacity: .48; }
+.dress .dress-buy {
+  background: var(--action);
+  color: var(--accent-ink);
+  font-weight: 750;
+  padding: 9px;
+  border-radius: var(--control-shape);
+  width: 100%;
+  font-size: 14px;
+  box-shadow: 0 3px var(--action-rim);
+}
+.dress .dress-buy:disabled { background: var(--wash); color: var(--launch-soft); box-shadow: none; }
+.dress-tabs {
+  display: flex;
+  background: var(--launch-bg);
+  border-radius: 16px;
+  padding: 4px;
+  gap: 1px;
+}
+.dress .dress-tabs button {
+  flex: 1 1 auto;
+  font-size: clamp(13px, 1.8cqw, 15px);
+  padding: 0 4px;
+  border-radius: 12px;
+  font-weight: 750;
+  color: var(--launch-soft);
+}
+.dress .dress-tabs button[aria-pressed=true] { background: var(--action); color: var(--accent-ink); }
+.dress-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.dress .dress-item {
+  border-radius: 16px;
+  position: relative;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 3px;
+  border: 1px solid var(--edge);
+  min-height: 102px;
+  background: var(--launch-panel);
+}
+.dress .dress-item[aria-pressed=true] {
+  background: var(--wash);
+  border-color: var(--launch-key);
+  box-shadow: inset 0 0 0 1.5px var(--launch-key);
+}
+.dress-item strong { font: 700 clamp(12px, 1.8cqw, 15px)/1.2 var(--font-body); }
+.dress-item .dress-art {
+  width: 72%;
+  max-width: 74px;
+  height: clamp(50px, 8cqw, 71px);
+  filter: drop-shadow(0 2px 1px #18244321);
+}
+.dress-tone {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin: 5px 0;
+  box-shadow: inset 2px 3px 4px #ffffff36, inset 0 -3px #0002;
+}
+.dress-picked, .dress-locked {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.dress-picked { background: var(--action); color: var(--accent-ink); }
+.dress-locked { background: var(--launch-button); color: var(--launch-ink); }
+.dress-item .dress-icon { width: 14px; height: 14px; }
+.dress-hint, .dress-stage [role=alert] {
+  margin: 12px 0 0;
+  font: 500 14px/1.45 var(--font-body);
+  color: var(--launch-soft);
+}
+.dress-stage [role=alert] { margin: 0; color: var(--red); }
+@media (prefers-reduced-motion: no-preference) {
+  .dress button { transition: transform .16s ease; }
+  .dress button:enabled:active { transform: scale(.97); }
+  @media (hover: hover) {
+    .dress button:enabled:hover { transform: translateY(-2px); }
+  }
+}
+@container (max-width: 655px) {
+  .dress-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .dress-stage { gap: 8px; }
+  .dress-stage .outfit-stage { height: clamp(242px, 38svh, 320px); }
+  .dress .dress-bar { margin-bottom: 10px; }
+  .dress-options { gap: 8px; margin-top: 10px; }
+  .dress .dress-item { min-height: 86px; padding: 7px 2px; }
+  .dress .dress-tabs button { font-size: clamp(11px, 3.7cqw, 14px); padding: 0 2px; }
+  .dress-hint { margin-top: 10px; font-size: 13px; }
+  .dress-item strong { font-size: clamp(11px, 3.45cqw, 14px); }
+  .dress-item .dress-art { height: 50px; }
+}
+@container (max-width: 310px) {
+  .dress-actions { gap: 4px; }
+  .dress-actions button { gap: 3px; }
+  .dress-actions .dress-icon { width: 16px; }
+  .dress-people button { padding-inline: 9px; }
+}
+/* Give dark hair and accessories a light field in every palette. */
+.dress-options:is([data-panel=hair], [data-panel=hat], [data-panel=accessory]) .dress-art {
+  background: color-mix(in srgb, var(--action) 18%, white);
+  border-radius: 50%;
+  width: auto;
+  aspect-ratio: 1;
+  padding: 3px;
+  color: var(--navy);
+}
+/* Keep the model beside the lower rows of clothes even on a short phone.
+   Reserve the same space above keyboard targets as the pinned controls. */
+@media (min-height: 600px) {
+  @container (max-width: 655px) {
+    .dress-layout {
+      --stage-height: clamp(202px, 34svh, 300px);
+      --stage-top: calc(78px + env(safe-area-inset-top));
+      --toolbar: 60px;
+    }
+    .dress-layout[data-fitting=true] { --toolbar: 112px; }
+    .dress-stage {
+      position: sticky;
+      z-index: 3;
+      top: var(--stage-top);
+      background: var(--launch-panel);
+      box-shadow: 0 6px 0 var(--launch-panel);
+    }
+    .dress-stage .outfit-stage { height: var(--stage-height); }
+    .profile .dress-closet button {
+      scroll-margin-top: calc(var(--stage-top) + var(--stage-height) + var(--toolbar));
+    }
+  }
 }

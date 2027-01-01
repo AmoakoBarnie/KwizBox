@@ -23,7 +23,7 @@
   overflow: hidden;
   background: linear-gradient(var(--sky) 0%, var(--dusk) 49%, var(--horizon) 76%);
 }
-html[data-mode=light] [data-scene=classic] {
+:is(html[data-mode=light], [data-preview-mode=light]) [data-scene=classic]:not(:where([data-preview-mode=dark] *)) {
   --sky: #58bdf4;
   --dusk: #9ce3ff;
   --horizon: #fff1ac;
@@ -63,8 +63,8 @@ html[data-mode=light] [data-scene=classic] {
     radial-gradient(1px 1px at 12px 39px, #fff 80%, transparent) 0 0/67px 92px;
   mask-image: linear-gradient(#000 35%, transparent);
 }
-html[data-mode=light] [data-scene=classic] .campus-stars { opacity: 0; }
-html[data-mode=light] [data-scene=classic] .campus-sun {
+:is(html[data-mode=light], [data-preview-mode=light]) [data-scene=classic]:not(:where([data-preview-mode=dark] *)) .campus-stars { opacity: 0; }
+:is(html[data-mode=light], [data-preview-mode=light]) [data-scene=classic]:not(:where([data-preview-mode=dark] *)) .campus-sun {
   box-shadow: 0 0 0 8px #fffad13d, 0 0 0 16px #fff6c126;
   background: #ffeb7c;
 }

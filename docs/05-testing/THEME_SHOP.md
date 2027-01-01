@@ -1,5 +1,17 @@
 # Theme Shop review
 
+## 2027-01-01 | Theme previews and avatar editing
+
+The shop and wardrobe share the outfit view. Tap a shirt to open it directly. The preview can show the other light or dark palette while the surrounding app keeps its original mode. The illustrations now include school pennants, moon detail, reef ripples, a sailboat, carpet trim and a constellation.
+
+1. Preview each theme in light and dark mode. Step between themes with the arrow keys. Close with Escape and check focus returns to the button that opened the preview. Check the account theme, device preference and balance.
+2. Open Avatar. Drag horizontally, use the turn buttons and zoom. Confirm vertical gestures still scroll. Try the lower clothing rows at 320 px and the two-column layout on a wide screen.
+3. Select **Try a look**, change two categories, undo and redo, then try a locked uniform. Open its preview and return. Confirm the pending choices remain and **Cancel** restores the original model without a write.
+4. Save a combined look. Retry a failed save, undo once to restore the previous look, then redo. Check ordinary single-item saves still work and a failed single save leaves the earlier undo point intact.
+5. On a disposable account, buy one theme from a locked outfit preview. Check the debit once, wear the outfit and reload. Check the other five choices survive and the scene remains independent.
+
+See [test results](TEST_RESULTS.md) for local evidence. Physical Android and iOS devices remain to be checked.
+
 ## Illustrated progress and badge details · 29 December 2026
 
 The follow-up to `c118424` adds theme artwork to the three score cards, an emblem on the level bar and a stage behind the existing 3D avatar. Badge details use the user's current theme. The existing achievement list decides whether to show the medal or a lock.

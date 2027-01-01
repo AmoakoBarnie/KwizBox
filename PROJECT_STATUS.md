@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2027-01-01 | Theme previews and avatar editing
+
+My Progress now offers free outfit previews, an optional **Try a look** mode and undo and redo. All six scenes have updated artwork. The existing account, ownership and wallet rules still apply. [Local checks](docs/05-testing/THEME_SHOP.md) cover the web client. Physical device and release verification remain open.
+
 ## 2027-01-01 | Legacy tool safety and repository hygiene
 
 The [public inbox and publication checks](docs/05-testing/PUBLICATION_CHECKS.md) landed in #148. The separate [maintenance changes](docs/06-deployment/ENVIRONMENT_SETUP.md#private-data-for-legacy-tools) are under review in #152. Production verification and private provider follow-up remain open.

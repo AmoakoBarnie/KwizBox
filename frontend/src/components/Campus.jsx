@@ -71,7 +71,15 @@ function Schoolyard({ compact }) {
       <path fill="var(--ridge)" d="M0 118Q46 100 105 139T237 130Q304 94 382 137Q428 110 480 104V225H0Z" />
       <path fill="var(--hill)" d="M0 156Q70 149 149 171T292 156Q354 123 404 153T480 132V237H0Z" />
       <Palm x={172} y={144} size={-.58} />
-      {!compact && <School />}
+      {!compact && <>
+        <School />
+        <g transform="translate(100 114)">
+          <path d="M0 0Q46 27 93 0" stroke="#fff3c6" strokeWidth="1.7" />
+          <path fill="#f95856" d="M4 3l11 4-9 9Zm43 10 12-.8-5 12Z" />
+          <path fill="#ffda50" d="M17 8l12 3-9 11Zm44 4 12-3-4 14Z" />
+          <path fill="#24cd88" d="M31 12l12 1-7 11Zm44-4 12-5-2 13Z" />
+        </g>
+      </>}
       <Palm x={389} y={132} size={-.78} />
       <Palm x={446} y={91} size={1.12} />
       <path fill="var(--foliage)" d="M0 165q15-6 23 16 14-8 28 10 16-9 26 0 7-12 23-7 16-12 31 5 12-8 26 4 8-15 22-13 26-27 42 3 12-12 27 0 14-19 35-9 14-16 29-4 25-37 49-2 17-9 32 11 13-17 25-10 20-32 38-7 8-20 24-25v102H0Z"/>

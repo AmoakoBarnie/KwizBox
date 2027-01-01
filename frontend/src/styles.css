@@ -733,7 +733,8 @@ html[data-mode=light] .hero-letter { background-image: linear-gradient(120deg, #
   color: var(--launch-ink);
   position: relative;
 }
-html[data-mode=light] :is(.launch-shell, [data-palette="classic"]) {
+html[data-mode=light] :is(.launch-shell, [data-palette="classic"]):not([data-preview-mode=dark]),
+[data-palette="classic"][data-preview-mode=light] {
   --launch-bg: #f5f8ff;
   --launch-panel: #fff;
   --launch-button: #e3ecfa;

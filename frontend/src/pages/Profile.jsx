@@ -110,7 +110,7 @@ function Badges({ catalogue, earned, theme }) {
 
 export default function Profile() {
   const nav = useNavigate()
-  const { hash, state } = useLocation()
+  const { hash } = useLocation()
   const { user, isAuthed, logout, loggingOut, logoutError, updateAvatar, refreshUser } = useAuth()
   const [earned, setEarned] = useState(() => loadBadges(user?.id))
   const [toast, setToast] = useState(null)
@@ -278,7 +278,7 @@ export default function Profile() {
       <div className="progress-view" key={view}>
         {view === 'overview' && <ProgressOverview user={user} />}
         {view === 'theme-shop' && <ThemeShop key={user.id} shop={shop} wallet={wallet}
-          tryUniform={state?.tryUniform} saving={saving} error={saveErr}
+          saving={saving} error={saveErr}
           onWear={async outfit => {
             if (await saveAvatar({ ...avatar, outfit })) nav('/profile#avatar', { replace: true })
           }} />}
@@ -336,8 +336,8 @@ export default function Profile() {
         {view === 'avatar' && (
           <AvatarStudio key={user.id} avatar={avatar} classLevel={user.class_level}
             shop={isAuthed && shop?.catalog.length ? shop : null}
-            busy={saving} error={saveErr} onChange={saveAvatar}
-            onShop={id => nav('/profile#theme-shop', { state: { tryUniform: id } })} />
+            wallet={wallet} busy={saving} error={saveErr} onChange={saveAvatar}
+            onClearError={() => setSaveErr('')} />
         )}
       </div>
 

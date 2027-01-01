@@ -590,3 +590,7 @@ Fixed the restart that let a player reconsider revealed answers. The server lock
 ## 2027-01-01 | Legacy tool safety and repository hygiene
 
 Integrated the #153 release checklist, #154 Live Duel notes and #148 safeguards with the redacted records in #152. Isolated legacy readers and writers, replaced automated restarts with read-only checks and tested failure handling with disposable fixtures. No production work or history rewrite.
+
+## 2027-01-01 | Theme previews and avatar editing
+
+Improved the six KwizBox scenes and the mascot editor. Added direct uniform previews, a local light and dark switch, drag turns, optional combined edits and separate saved and trial histories. Kept the server catalogue, prices and 3D models unchanged. See the [test record](docs/05-testing/TEST_RESULTS.md). No deployment.

@@ -8,6 +8,10 @@ function MoonlitPeaks() {
         <circle cx="349" cy="81" r="69" opacity=".07" />
         <circle cx="349" cy="81" r="55" opacity=".14" />
         <circle cx="349" cy="81" r="43" />
+        <g fill="#acb8c9" opacity=".32">
+          <circle cx="365" cy="67" r="10" /><circle cx="370" cy="83" r="4" />
+          <circle cx="332" cy="93" r="6" />
+        </g>
         <path className="theme-comet" d="M49 76l87-48-82 50-4 5-1-5-6-1Z" />
       </g>
       <path fill="#878d97" d="M0 157 47 96l22 8 44-66 71 74 32-17 31 25 35-20 68 37 65-71 65 66v100H0Z" />
@@ -79,6 +83,12 @@ function CoralReef() {
       <path stroke="#fff2cd" strokeLinecap="round" strokeWidth="4" d="M19 244h71m18-4h14m64 13h55m122-7h39" />
       <path fill="#024975" d="M0 270v-59q18 13 23 34l17-13-3 16q33-28 59 22Zm480 0v-80q-18 8-17 37-38-18-60 22-29-5-46 21Z" />
       <path fill="#ff7a50" d="m95 225 7 11 14-1-10 9 4 13-13-7-13 7 3-14-10-9 14 2Z" />
+      <path stroke="#fff6d2" strokeWidth="2" strokeLinecap="round" opacity=".85"
+        d="M208 232q18-13 41 1 19-10 36-1m-135 6q13-8 26 0 12-9 25-4m72 17q10-8 22-5 12-5 19-1" />
+      <g fill="#fff7ce">
+        <circle cx="128" cy="256" r="2" /><circle cx="139" cy="250" r="3" />
+        <circle cx="344" cy="236" r="3" /><circle cx="333" cy="239" r="1.6" />
+      </g>
       <Coral x={450} y={275} size={.7} color="#0fbdad" />
     </>
   )
@@ -100,6 +110,12 @@ function GoldenHour() {
       <path fill="#a13453" d="M0 127q49-11 136 33t165-9 179-26v91H0Z" />
       <path fill="#ff9861" d="M0 164h480v65H0Z" />
       <path className="theme-shimmer" stroke="#ffe380" strokeLinecap="round" strokeWidth="4" d="M293 166h111m-122 6h67m7 1h32m-83 5h52m-72 7h89m-64 7h36m-164-18h41m-91 9h58" />
+      <g transform="translate(349 170)">
+        <path fill="#5f2248" d="M-23-3h46l-9 7h-28Z" />
+        <path fill="#ffe8ad" d="M-3-34V-6h-18Z" />
+        <path fill="#9b3252" d="M0-41Q5-22 21-6H0Z" />
+        <path stroke="#c8554e" strokeWidth="2" strokeLinecap="round" d="M-10 7h21m-16 5h13" />
+      </g>
       <path fill="#68204b" d="M0 130q34-3 105 37l117 27-222 23Zm480 32-102 29-28 33 130-5Z" />
       <g className="theme-flock" stroke="#691c3a" strokeWidth="4" strokeLinecap="round">
         <path d="M151 62q13-1 19 8 5-12 16-13m-45 26q9-1 13 6 4-7 11-8m37-33q9-2 14 4 1-8 11-10" />
@@ -166,6 +182,10 @@ function Palace() {
       <path fill="#bd377d" d="M177 198h126l134 72H43Z" />
       <path fill="#eb508c" d="M194 198h92l95 72H99Z" />
       <path stroke="#ffe59a" strokeWidth="3" d="m11 239 18-12 17 12-17 12Zm421 0 18-12 18 12-18 12ZM0 202h127m226 0h127" />
+      <path stroke="#ffeaa6" strokeWidth="2.4" strokeDasharray="6 5" d="M178 202 64 270m238-68 114 68" />
+      <g fill="#ffdc75">
+        <path d="m141 244 9-5 9 5-9 5Zm180 0 9-5 9 5-9 5Zm-146-22 6-4 6 4-6 4Zm118 0 6-4 6 4-6 4Z" />
+      </g>
       <path fill="#331a5c" d="M0 183q12-11 27-6 14-23 38 4 18-15 31 4 16-13 37 14H0Zm480-2q-19-21-43-6-14-21-42 4-28-9-53 20h138Z" />
     </>
   )
@@ -177,6 +197,11 @@ const skyline = [[-5, 114], [28, 72], [63, 106], [97, 139], [126, 86], [159, 124
 function ElectricCity() {
   return (
     <>
+      <g stroke="#67f7ff" strokeWidth="1.5">
+        <path opacity=".6" d="m69 55 34-22 43 13 18-27 40 8" />
+        {[[69,55],[103,33],[146,46],[164,19],[204,27]].map(([x, y]) =>
+          <circle key={x} cx={x} cy={y} r="3" fill="#dcfcff" />)}
+      </g>
       <g className="theme-orbit">
         <circle cx="339" cy="70" r="62" fill="#ff4ff9" opacity=".15" />
         <circle cx="339" cy="70" r="48" fill="#fb51c5" />
