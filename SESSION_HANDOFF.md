@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2027-01-01 | Theme previews and avatar editing
+
+On a phone, open **My Progress → Avatar → Try a look**, combine a hat with a locked uniform and open the shop. Close the preview and confirm the draft remains. Test a slow connection, large text and horizontal turns alongside vertical scrolling. See the [wardrobe checklist](docs/05-testing/THEME_SHOP.md). This change needs no migration or new models.
+
 ## 2027-01-01 | Legacy tool safety and repository hygiene
 
 Use only disposable fixtures for the [maintenance checklist](docs/06-deployment/ENVIRONMENT_SETUP.md#private-data-for-legacy-tools). Review the exact #152 revision and CI before requesting merge approval. Keep the [Phase 1 release checks](#phase-1-release-checks) open until verified separately.

@@ -1,0 +1,73 @@
+.outfit-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--panel-shape);
+  background: var(--launch-bg);
+  height: clamp(246px, 40svh, 338px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.outfit-stage:active { cursor: grabbing; }
+.outfit-stage .campus-view .campus-land { bottom: 0; width: 100%; }
+.outfit-stage .campus-view .campus-sun { display: block; }
+.outfit-stage .campus-view[data-scene]::after {
+  background: radial-gradient(ellipse 42% 62% at 50% 50%, #ffffff82, transparent),
+    linear-gradient(transparent 74%, #0a193359);
+}
+.outfit-stage .campus-view * { animation: none; }
+.dress-model {
+  pointer-events: none;
+  position: absolute;
+  height: 98%;
+  aspect-ratio: 1;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 12%;
+}
+.dress-model .mascot-3d {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 3px 2px #0214304d);
+}
+.dress-plinth {
+  position: absolute;
+  width: 56%;
+  left: 22%;
+  height: 9%;
+  bottom: 4%;
+  border-radius: 50%;
+  border: 2px solid #ffffffb8;
+  background: radial-gradient(ellipse, #16244077, transparent 57%), linear-gradient(145deg, white, var(--action));
+  box-shadow: 0 5px var(--action-rim), 0 9px 12px #040c364d;
+}
+.outfit-stage[data-zoom=true] .dress-model { transform: translate(-50%, -48%) scale(1.95); }
+.outfit-stage[data-zoom=true] .dress-plinth { display: none; }
+.outfit-stage button.dress-round {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #081a38d9;
+  color: white;
+  border: 1px solid #ffffff6b;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 6px #04132336;
+}
+.outfit-stage .dress-icon { width: 21px; height: 21px; }
+.outfit-stage button.dress-spin { top: calc(50% - 22px); left: 10px; }
+.outfit-stage button.dress-spin:last-child { right: 10px; left: auto; }
+.outfit-stage .dress-people button[aria-pressed=true]:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: -4px; }
+.outfit-stage button:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dress-model { transition: transform .2s ease; }
+}

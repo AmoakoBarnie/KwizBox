@@ -48,7 +48,8 @@
 | `src/auth.jsx` | AuthContext — JWT lifecycle, auto-validation on mount |
 | `src/styles.css`, `src/themes.css` | Base controls, screen palettes, scene motion and scoped shop previews |
 | `src/components/CalculationAnswer.jsx`, `CalculationAnswer.css` | Shared Mathematics working space, hints and answer entry. The drawing SVG captures the writing pointer and prevents native scrolling for touches that start on the pad. Swipes above and below the workspace retain normal page scrolling. |
-| `src/components/ThemeShop.jsx`, `ThemeShop.css` | Profile catalogue, preview dialog, purchase and equip actions. Refreshes the account to show confirmed ownership, selection and balance. |
+| `src/components/ThemeShop.jsx`, `ThemeShop.css` | Profile catalogue and shared preview dialog. The preview mode stays local. Purchase and equip refresh the account to show confirmed ownership, selection and balance. |
+| `src/components/AvatarStudio.jsx`, `OutfitStage.jsx` | Account-scoped trial and saved edit histories. A shared rigged preview supports drag, keyboard buttons and zoom. Profile owns the avatar update request. |
 | `src/pages/Profile.jsx`, `Profile.css` | My Progress navigation and account controls. The URL fragments `#rewards`, `#avatar` and `#theme-shop` select a section. Only the selected section mounts. Missing or unavailable sections open Overview. |
 | `src/pages/ProgressOverview.jsx` | Renders the account's scores, level, weekly league, subject and topic accuracy, 56 days of UTC activity and personal records. |
 | `src/components/ProgressArt.jsx` | Local SVG artwork for score cards, mascot stages and badge medals. Profile opens a native dialog using the existing badge catalogue and earned IDs. No additional requests or rewards are involved. |

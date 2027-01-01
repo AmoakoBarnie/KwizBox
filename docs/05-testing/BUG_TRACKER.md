@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2027-01-01 | Theme previews and avatar editing
+
+The wardrobe used to replace its undo point before the server confirmed a save. A failed request could make Undo send the same look again. The editor now advances saved history only on success and keeps an unsuccessful trial available to retry. The [wardrobe test](../../frontend/tests/e2e-avatar.mjs) checks both failures.
+
 ## 2027-01-01 | Legacy tool safety and repository hygiene
 
 The verification script continued into service control and tunnel startup after failed checks. It is now offline and returns failure for bad topics. Option tools assumed named rows on tuple results. The shared connection now supplies named rows. Regression tests cover linked files, failed writes, export failure, manifest collisions and invalid API replies.

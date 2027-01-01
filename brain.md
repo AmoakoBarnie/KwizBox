@@ -585,3 +585,7 @@ A reload can keep browser history but loses React state. Always ask Rust for the
 ## 2027-01-01 | Legacy tool safety and repository hygiene
 
 A regular file check alone accepts symlink targets. Resolve the working path, refuse active database indicators and open existing files with explicit SQLite modes. For draft generation, finish the private export before committing inserts. The verifier needs no service or network access.
+
+## 2027-01-01 | Theme previews and avatar editing
+
+The original fixed-appearance note in ADR 011 predates the wardrobe in #145. The four GLBs are still the source. Runtime surface colours and attached meshes now reflect six avatar fields in both renderers. Keep trial edits in the account-keyed editor and use the shared theme dialog in place. Navigating to the Shop section would unmount the editor and discard the trial.

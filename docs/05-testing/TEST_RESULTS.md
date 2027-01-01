@@ -1,5 +1,16 @@
 # TEST_RESULTS.md
 
+## 2027-01-01 | Theme previews and avatar editing
+
+Local checks on the wardrobe and theme changes based on `1e0b979`. Browser checks used Chromium with fixtures or disposable accounts. No live learner data or balances were used.
+
+- In `frontend`, `VITE_API_URL='' npm run build` passed with the existing chunk size advisory. `node --test tests/*.test.js` passed all 207 tests.
+- `node tests/run-gameplay-browser.mjs` passed all four suites, including 19 gameplay audits, 27 UI cases, sound and tutor. The shop checks cover all six themes, keyboard navigation, a temporary light or dark preview and opening a uniform directly. `node tests/auth-offline.mjs` passed 7/7.
+- `node tests/e2e-avatar.mjs` passed all three groups with the local Rust backend and SQLite. Checked drag and button turns, combined edits, cancellation without a write, undo and redo after a rejected save, a successful retry and one debit for a purchase. All six saved fields survived reload. Wearing the uniform kept the active scene.
+- A separate local browser run checked the editor, shop, scene and outfit at 320, 390 and 1280 px in both modes for all six themes. All 144 layouts passed the overflow checks. Switching preview mode changed the dialog and landscape while preserving the page mode. Also checked the zoomed Kente cap with WebGL 2 via SwiftShader.
+
+Physical Android and iOS checks and production verification remain open.
+
 ## 2027-01-01 | Legacy tool safety and repository hygiene
 
 From a partial checkout of #152 plus main at `4b9c20c`, `python3 -m unittest discover -s scripts/tests -p test_private_tools.py -v` passed 14 tests with disposable SQLite files and mocked HTTP. The tests cover 56 invalid-path cases, a failed write and failed export, read-only verification, repeat runs, manifest protection and response validation. The targeted SHS generator compatibility test passed. See [PR checks](https://github.com/AmoakoBarnie/KwizBox/pull/152/checks) for full-checkout evidence. No production migration or live API import was run.

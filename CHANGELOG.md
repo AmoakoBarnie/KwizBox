@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2027-01-01 | Theme previews and avatar editing
+
+You can now compare light and dark versions of each theme and tap a shirt to see it on your mascot. Drag to turn, zoom in and try several changes together. Save the whole look or cancel. Individual edits still save automatically, with undo and redo available during the visit.
+
 ## 2027-01-01 | Legacy tool safety and repository hygiene
 
 The legacy verifier now checks questions offline without restarting services. Database writers require an explicit opt-in and a disposable copy. See [legacy tools](docs/06-deployment/ENVIRONMENT_SETUP.md#private-data-for-legacy-tools).
