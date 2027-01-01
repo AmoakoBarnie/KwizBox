@@ -155,6 +155,8 @@ class ImageVerifierTests(unittest.TestCase):
                     "backend-rust/migrations/0009_question_reports.sql").read_text())
                 connection.executescript((verifier.REPOSITORY /
                     "backend-rust/migrations/0010_avatar_style.sql").read_text())
+                connection.executescript((verifier.REPOSITORY /
+                    "backend-rust/migrations/0011_duel_progress.sql").read_text())
             with redirect_stdout(io.StringIO()):
                 verifier.verify_migration(database, original)
             with sqlite3.connect(database) as connection:
@@ -207,6 +209,7 @@ class ImageVerifierTests(unittest.TestCase):
         for sql in (
             "DELETE FROM _sqlx_migrations WHERE version = 9",
             "DELETE FROM _sqlx_migrations WHERE version = 10",
+            "DELETE FROM _sqlx_migrations WHERE version = 11",
             "UPDATE _sqlx_migrations SET success = 0 WHERE version = 10",
             "INSERT INTO _sqlx_migrations VALUES (99999, 1)",
         ):

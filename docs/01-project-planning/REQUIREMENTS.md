@@ -56,6 +56,7 @@ through every step, including a turn. Respect reduced motion.
 | REQ-CHAL-002 | Joining via code yields the identical question set (deterministic selection) | Implemented |
 | REQ-CHAL-003 | Challenge comparison leaderboard with player ranks | Implemented |
 | REQ-CHAL-004 | Challenge codes expire after 24 hours | Implemented |
+| REQ-CHAL-005 | Reopening an active duel as the same player resumes the first unanswered question. Keep the clock, previous choices and score, and leave the other player’s progress intact. | Implemented |
 
 ## Functional requirements — CURR (curriculum)
 

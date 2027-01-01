@@ -10,6 +10,7 @@ COPY frontend/package.json frontend/package-lock.json ./
 COPY frontend/patches ./patches
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
+ARG VITE_SUPPORT_EMAIL
 RUN rm -f .env.production .env.production.local \
     && VITE_API_URL= npm run build
 

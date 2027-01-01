@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""
-Generate 2,000 SHS-level questions using parameterized templates.
-Each generator creates unique questions by varying numbers, names, and scenarios.
-12-point vetting per question. No mistakes, no false positives.
-"""
-
-import json, os, re, sqlite3, random
+"""Generate draft SHS questions against a disposable SQLite copy."""
+import json
+import os
+import re
 from pathlib import Path
+from random import Random
+from tempfile import NamedTemporaryFile
 
-DB_PATH = Path(os.environ.get("KWIZBOX_TOOL_DB", "")).expanduser()
-OUTPUT_DIR = Path(__file__).resolve().parent / "shs_generation"
-
-random.seed(42)  # Reproducible
+random = Random(42)
 
 # ─────────────── PARAMETERIZED GENERATORS ───────────────
 # Each generator yields unique questions by varying parameters
@@ -340,27 +336,10 @@ def vet_question(q, existing_stems):
     return len(issues) == 0, issues
 
 
-def load_existing_questions():
-    if not DB_PATH.is_file():
-        raise SystemExit("Set KWIZBOX_TOOL_DB to an existing private SQLite working copy.")
-    db = sqlite3.connect(DB_PATH)
-    db.row_factory = sqlite3.Row
-    rows = db.execute("SELECT question FROM questions").fetchall()
-    db.close()
-    return set(r["question"].strip().lower() for r in rows)
-
-
-def generate_shs_questions():
-    """Generate 2,000 SHS questions using parameterized generators."""
-    print("=== SHS Question Generation (Parameterized) ===")
-    print("Target: 2,000 questions")
-    print()
-
-    existing_stems = load_existing_questions()
-    print(f"Existing questions in DB: {len(existing_stems)}")
-
+def generate_shs_questions(db):
+    """Insert vetted drafts in the working copy. Export only the new rows."""
+    existing_stems = {row[0].strip().lower() for row in db.execute("SELECT question FROM questions")}
     all_questions = []
-    target = 2000
 
     # Run each generator and collect questions
     generators = [
@@ -392,15 +371,6 @@ def generate_shs_questions():
 
     print(f"\n=== Total generated: {len(all_questions)} questions ===")
 
-    # Save to JSON
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    output_file = os.path.join(OUTPUT_DIR, "shs_questions.json")
-    with open(output_file, "w", encoding="utf-8") as f:
-        json.dump(all_questions, f, ensure_ascii=False, indent=2)
-    print(f"Saved to: {output_file}")
-
-    # Insert into DB
-    db = sqlite3.connect(DB_PATH)
     for q in all_questions:
         db.execute(
             "INSERT INTO questions (class_level, subject, topic, sub_topic, strand, difficulty, question, option_a, option_b, option_c, option_d, answer_index, explanation, question_type, image_url, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -412,10 +382,43 @@ def generate_shs_questions():
                 q["image_url"], q["is_active"],
             )
         )
-    db.commit()
-    db.close()
-    print(f"Inserted into {DB_PATH}")
+    return all_questions
+
+
+def main():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+    from tool_db import run_tool
+
+    provisional = None
+
+    def generate_and_export(db):
+        nonlocal provisional
+        drafts = generate_shs_questions(db)
+        if not drafts:
+            return 0
+        folder = Path(db.execute("PRAGMA database_list").fetchone()["file"]).parent
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder,
+                                prefix="shs-", suffix=".json", delete=False) as output:
+            provisional = Path(output.name)
+            json.dump(drafts, output, ensure_ascii=False, indent=2)
+            output.flush()
+            os.fsync(output.fileno())
+        return len(drafts)
+
+    # Do not commit the inserts unless the export has been written successfully.
+    committed = False
+    try:
+        count = run_tool(generate_and_export, write=True)
+        committed = True
+    except OSError:
+        raise SystemExit("Private export failed. No draft inserts committed.") from None
+    finally:
+        if provisional is not None and not committed:
+            provisional.unlink(missing_ok=True)
+    if count:
+        print(f"Exported {count} drafts beside the working copy as {provisional.name}")
 
 
 if __name__ == "__main__":
-    generate_shs_questions()
+    main()

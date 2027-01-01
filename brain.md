@@ -578,3 +578,10 @@ Keep the optional check on a separate intermediate value. In 4 ÷ 2 the amount l
 ## 2026-12-31 | Public project overview and repository hygiene
 
 A successful text scan does not establish that a repository is free of sensitive material. Check tracked files, archives and retained references separately. Keep incident details and supporting evidence private. Account changes and branch edits require separate verification.
+## 2027-01-01 | Live Duel restart protection
+
+A reload can keep browser history but loses React state. Always ask Rust for the current player’s saved answers. A shared browser cookie can change in another tab, so check the expected player before reserving a seat as well as when playing and submitting. Reconnecting a socket alone cannot restore a quiz.
+
+## 2027-01-01 | Legacy tool safety and repository hygiene
+
+A regular file check alone accepts symlink targets. Resolve the working path, refuse active database indicators and open existing files with explicit SQLite modes. For draft generation, finish the private export before committing inserts. The verifier needs no service or network access.

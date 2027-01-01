@@ -1,5 +1,16 @@
 # PROJECT_STATUS.md
 
+## 2027-01-01 | Legacy tool safety and repository hygiene
+
+The [public inbox and publication checks](docs/05-testing/PUBLICATION_CHECKS.md) landed in #148. The separate [maintenance changes](docs/06-deployment/ENVIRONMENT_SETUP.md#private-data-for-legacy-tools) are under review in #152. Production verification and private provider follow-up remain open.
+
+## 2027-01-01 | Live Duel restart protection
+
+The web client and Rust service now save each duel answer before revealing feedback. [ADR 024](docs/07-project-history/decisions/ADR-024-duel-resume.md) covers player identity, migration 0011 and release limits. Production rollout is pending.
+
+## 2026-12-31 | Phase 1 follow-up
+
+All seven fixes have merged. The [temporary handoff](SESSION_HANDOFF.md#phase-1-release-checks) tracks production inventory, recovery, duel moderation and device checks. Public responses and local rehearsals alone cannot confirm production recovery.
 ## 2026-12-31 | Public project overview and repository hygiene
 
 The [project brief](docs/01-project-planning/PROJECT_BRIEF.md) describes a proposed pilot. The public demo reached a Basic 6 calculation and its first hint without registration. The question counts refer to the repository. School participation, learning outcomes and production inventory remain unverified. The [public support address](docs/06-deployment/ENVIRONMENT_SETUP.md#public-support-contact) remains the default. Provider cleanup needs private confirmation.

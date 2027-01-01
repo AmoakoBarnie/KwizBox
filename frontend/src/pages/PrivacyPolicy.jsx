@@ -1,3 +1,4 @@
+import SupportContact from '../components/SupportContact.jsx'
 import CampusHeader from '../components/CampusHeader.jsx'
 import { useNavigate } from 'react-router-dom'
 
@@ -130,6 +131,12 @@ export default function PrivacyPolicy() {
         <section className="policy-section">
           <h2 className="policy-h2">6. Data storage and retention</h2>
           <p>
+            During a live duel, the server saves your choices and timing so you can
+            resume with the same player. It clears this temporary record when you submit
+            your result or delete your account. After a code expires, the next duel
+            start or resume clears expired records.
+          </p>
+          <p>
             Duel chat is optional. Only the host and the first other player can exchange
             preset replies. Share a code only with someone you know. Mute hides
             the conversation on this device. It does not delete messages for the other player.
@@ -209,8 +216,8 @@ export default function PrivacyPolicy() {
         <section className="policy-section">
           <h2 className="policy-h2">10. Contact</h2>
           <p>
-            Questions or concerns about this Privacy Policy or your data should go to the operator
-            at <strong>amoakobarnie@gmail.com</strong>. The app is KwizBox, Ghana STEM Trivia.
+            For questions about this policy or your data, contact the KwizBox operator.{' '}
+            <SupportContact />{' '}
             This policy is governed by the laws of Ghana to the extent applicable to a free
             educational tool.
           </p>

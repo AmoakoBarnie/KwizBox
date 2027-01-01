@@ -1,5 +1,23 @@
 # SESSION_HANDOFF.md
 
+## 2027-01-01 | Legacy tool safety and repository hygiene
+
+Use only disposable fixtures for the [maintenance checklist](docs/06-deployment/ENVIRONMENT_SETUP.md#private-data-for-legacy-tools). Review the exact #152 revision and CI before requesting merge approval. Keep the [Phase 1 release checks](#phase-1-release-checks) open until verified separately.
+
+## 2027-01-01 | Live Duel restart protection
+
+Release the web client and Rust service together after the usual backup and restore checks. Use two players in a new duel. Refresh on Question 11, then rejoin by code after answering it. Confirm Question 12, the original scores and the locked final choice. Old tabs cannot restore choices that only existed in memory. See [test results](docs/05-testing/TEST_RESULTS.md).
+
+## Phase 1 release checks
+
+**Temporary handoff · 31 December 2026.** All [seven fixes](docs/05-testing/PHASE_1_AUDIT.md) are in `main`. Production verification remains open.
+
+- [ ] **Release operator** — Match the [running Fly.io image](docs/06-deployment/RUST_CUTOVER_RUNBOOK.md#release-procedure) to its source revision. Confirm installed question batches, active counts and migration `0008`.
+- [ ] **Release operator** — Confirm the backup schedule and latest backup time. Run the [private restore check](docs/06-deployment/BACKUP_AND_RECOVERY.md#local-restore-check) on a current standalone backup using its matching release. Verify that the recorded checksum, schema and rows match, integrity passes and there are zero foreign key violations.
+- [ ] **Moderation lead** — Confirm which staff member will review [duel reports](docs/07-project-history/decisions/ADR-021-duel-controls.md) and verify their access in **Users**.
+- [ ] **Tester** — Complete a signed-in quiz with an approved test account, confirm progress after signing back in and test on a physical Android device.
+
+Record dates and redacted results only. Keep backups, credentials and learner data private. Once the checks are complete, replace this checklist with a dated summary under the same heading.
 ## 2026-12-31 | Public project overview and repository hygiene
 
 For the project page, reproduce the [mapped totals](docs/02-architecture/DATABASE_SCHEMA.md#reviewed-content) when content changes. Keep private follow-up with providers outside public issues. Confirm provider changes and historical cleanup privately. Preserve the [published support inbox](docs/06-deployment/ENVIRONMENT_SETUP.md#public-support-contact) by default. No live release or migration was performed.

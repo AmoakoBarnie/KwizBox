@@ -1,45 +1,28 @@
 #!/usr/bin/env python3
-"""Fix option prefixes and truncated question."""
-import os
-from pathlib import Path
-import sqlite3, re, random
+"""Count common answer-option issues without exposing option text."""
+import re
 
-DB_PATH = Path(os.environ.get("KWIZBOX_TOOL_DB", "")).expanduser()
-if not DB_PATH.is_file():
-    raise SystemExit("Set KWIZBOX_TOOL_DB to an existing private SQLite working copy.")
-db = sqlite3.connect(DB_PATH)
-conn = db
 
-# Check what's there
-print("=== Checking option formats ===")
-count_double = 0
-count_single = 0
-count_clean = 0
-count_none = 0
-for row in conn.execute("""
-    SELECT id, option_a, option_b, option_c, option_d
-    FROM questions WHERE is_active=1
-"""):
-    for col in ['option_a','option_b','option_c','option_d']:
-        val = row[col]
-        if val is None or val.strip() == '':
-            count_none += 1
-        elif re.match(r'^[A-D]\.\s[A-D]\.\s', val):
-            count_double += 1
-        elif re.match(r'^[A-D]\.\s', val):
-            count_single += 1
-        else:
-            count_clean += 1
+def check(conn):
+    counts = dict(double=0, single=0, clean=0, empty=0)
+    for row in conn.execute("SELECT option_a, option_b, option_c, option_d FROM questions WHERE is_active=1"):
+        for value in row:
+            text = (value or "").strip()
+            if not text:
+                counts["empty"] += 1
+            elif re.match(r"^[A-D]\.\s+[A-D]\.\s+", text):
+                counts["double"] += 1
+            elif re.match(r"^[A-D]\.\s+", text):
+                counts["single"] += 1
+            else:
+                counts["clean"] += 1
+    for label, count in counts.items():
+        print(f"{label}: {count}")
 
-print(f"  Double-letter prefix (A. A. ): {count_double}")
-print(f"  Single-letter prefix (A. 56) : {count_single}")
-print(f"  Clean (no prefix)             : {count_clean}")
-print(f"  Empty/None                    : {count_none}")
 
-# Check sample values
-print("\n=== Sample raw values ===")
-for row in conn.execute("SELECT id, option_a, option_b FROM questions WHERE is_active=1 AND (option_a LIKE 'A. A.%' OR option_a LIKE 'A. %') LIMIT 5"):
-    print(f"  id={row[0]}: a={repr(row[1])} b={repr(row[2])}")
-
-conn.close()
-print("\nDone checking.")
+if __name__ == "__main__":
+    if __package__:
+        from .tool_db import run_tool
+    else:
+        from tool_db import run_tool
+    run_tool(check)

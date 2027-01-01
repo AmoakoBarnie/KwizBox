@@ -49,7 +49,10 @@ try {
   server = await createServer({
     root,
     // Fixtures must never be redirected to a configured deployed API.
-    define: { 'import.meta.env.VITE_API_URL': JSON.stringify('') },
+    define: {
+      'import.meta.env.VITE_API_URL': JSON.stringify(''),
+      'import.meta.env.VITE_SUPPORT_EMAIL': JSON.stringify('help+qa@example.org'),
+    },
     server: { host: '127.0.0.1', port: 0, strictPort: true, open: false, hmr: false },
     plugins: [{
       name: 'isolated-gameplay-regressions',

@@ -579,3 +579,14 @@ Added optional step checks and feedback for reviewed maths lessons, extended equ
 ## 2026-12-31 | Public project overview and repository hygiene
 
 Reviewed the public page against the catalogue, current teaching paths and a live guest round. Replaced outdated totals in the project brief. Generalised private installation details in historical entries, including this log, and added publication checks. Historical incident summaries remain available without sensitive identifiers. No production deployment or database changes.
+## 2026-12-31 | Phase 1 handoff
+
+Recorded the remaining [release checks](SESSION_HANDOFF.md#phase-1-release-checks) for follow-up after the seven merges. No deployment or production data changes were made.
+
+## 2027-01-01 | Live Duel restart protection
+
+Fixed the restart that let a player reconsider revealed answers. The server locks choices per player and room. Two independent reviews identified shared-browser identity and replacement-guest risks. Added checks at lobby entry, play and scoring. [Verification](docs/05-testing/TEST_RESULTS.md) uses disposable data.
+
+## 2027-01-01 | Legacy tool safety and repository hygiene
+
+Integrated the #153 release checklist, #154 Live Duel notes and #148 safeguards with the redacted records in #152. Isolated legacy readers and writers, replaced automated restarts with read-only checks and tested failure handling with disposable fixtures. No production work or history rewrite.

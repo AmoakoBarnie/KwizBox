@@ -9,6 +9,7 @@
 //! - `GET /quiz/challenge/{code}/questions` returns the public question pack
 //!   (no answer key), binds a logged-in player to the challenge with a
 //!   `pending` challenge session and 410s expired/finished codes.
+//! - `POST /quiz/challenge/{code}/play` resumes the player or locks one answer.
 //! - `POST /quiz/challenge/{code}/submit` grades server-side, writes a
 //!   `quiz_sessions` row, marks the player's challenge session completed and
 //!   flips the challenge to `completed` once two distinct players finished.
@@ -21,11 +22,13 @@
 //! `challenge_sessions` rows never carry score columns, and a submission
 //! without a prior join is treated as join + complete.
 
+mod play;
+
 use std::collections::{HashMap, HashSet};
 
 use axum::{
     extract::{FromRequestParts, Path, State},
-    http::request::Parts,
+    http::{request::Parts, HeaderMap},
     routing::{get, post},
     Json, Router,
 };
@@ -58,7 +61,7 @@ pub struct CreateChallengeRequest {
     pub subject: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, serde::Serialize, PartialEq)]
 pub struct SubmitAnswer {
     pub question_id: i64,
     pub selected_index: i64,
@@ -483,11 +486,35 @@ async fn create_challenge(
     })))
 }
 
+async fn join(conn: &mut sqlx::SqliteConnection, code: &str, player: i64) -> Result<(), AppError> {
+    sqlx::query(
+        "INSERT INTO challenge_sessions
+         (challenge_code, player_id, score, correct, wrong, total, accuracy, status, started_at)
+         VALUES (?, ?, 0, 0, 0, 0, 0.0, 'pending', ?)
+         ON CONFLICT(challenge_code, player_id) DO NOTHING",
+    )
+    .bind(code)
+    .bind(player)
+    .bind(utc_now_string())
+    .execute(conn)
+    .await?;
+    Ok(())
+}
+
 async fn challenge_questions(
     State(state): State<AppState>,
     OptionalUser(user): OptionalUser,
     Path(code): Path<String>,
+    headers: HeaderMap,
 ) -> Result<Json<Value>, AppError> {
+    if headers.contains_key("x-duel-player") {
+        let player = user.as_ref().ok_or_else(|| {
+            AppError::ConflictDetail(
+                "Reconnect with your original player to join this duel.".into(),
+            )
+        })?;
+        check_player(&headers, player.id)?;
+    }
     let code = code.trim().to_uppercase();
     let challenge = fetch_challenge(&state.pool, &code)
         .await?
@@ -495,34 +522,10 @@ async fn challenge_questions(
     ensure_open(&challenge)?;
 
     let qids = parse_question_ids(&challenge.question_ids);
-    let by_id = {
-        let mut conn = state.pool.acquire().await?;
-        versioned_questions(&mut conn, &code, &qids).await?
-    };
-
-    // P0-6: bind the player to the challenge at join time (logged-in only).
+    let mut conn = state.pool.acquire().await?;
+    let by_id = versioned_questions(&mut conn, &code, &qids).await?;
     if let Some(user) = &user {
-        let existing: Option<i64> = sqlx::query_scalar(
-            "SELECT id FROM challenge_sessions \
-             WHERE challenge_code = ?1 AND player_id = ?2 LIMIT 1",
-        )
-        .bind(&code)
-        .bind(user.id)
-        .fetch_optional(&state.pool)
-        .await?;
-        if existing.is_none() {
-            sqlx::query(
-                "INSERT INTO challenge_sessions \
-                 (challenge_code, player_id, score, correct, wrong, total, accuracy, \
-                  status, started_at) \
-                 VALUES (?1, ?2, 0, 0, 0, 0, 0.0, 'pending', ?3)",
-            )
-            .bind(&code)
-            .bind(user.id)
-            .bind(utc_now_string())
-            .execute(&state.pool)
-            .await?;
-        }
+        join(&mut conn, &code, user.id).await?;
     }
 
     // Preserve the order chosen when the challenge was created.
@@ -544,12 +547,52 @@ async fn challenge_questions(
     })))
 }
 
+// Two tabs can share a cookie but display different accounts. The header is
+// only a precondition. The authenticated session still determines the player.
+fn check_player(headers: &HeaderMap, player: i64) -> Result<(), AppError> {
+    if let Some(expected) = headers.get("x-duel-player") {
+        if expected.as_bytes() != player.to_string().as_bytes() {
+            return Err(AppError::ConflictDetail(
+                "Your player changed. Reload to continue.".into(),
+            ));
+        }
+    }
+    Ok(())
+}
+
+// Use the same seats as duel chat. A replacement guest must not start over
+// or submit in place of the original opponent. Caller holds the writer lock.
+async fn check_seat(
+    conn: &mut sqlx::SqliteConnection,
+    challenge: &ChallengeRow,
+    player: i64,
+) -> Result<(), AppError> {
+    if player != challenge.creator_id {
+        let rival: Option<i64> = sqlx::query_scalar(
+            "SELECT player_id FROM challenge_sessions
+             WHERE challenge_code = ? AND player_id <> ? ORDER BY id LIMIT 1",
+        )
+        .bind(&challenge.code)
+        .bind(challenge.creator_id)
+        .fetch_optional(conn)
+        .await?;
+        if rival.is_some_and(|id| id != player) {
+            return Err(AppError::ConflictDetail(
+                "Both places in this duel are taken. Rejoin with your original player.".into(),
+            ));
+        }
+    }
+    Ok(())
+}
+
 async fn submit_challenge_score(
     State(state): State<AppState>,
     auth: crate::auth::AuthUser,
     Path(code): Path<String>,
+    headers: HeaderMap,
     Json(answers): Json<Vec<SubmitAnswer>>,
 ) -> Result<Json<Value>, AppError> {
+    check_player(&headers, auth.user.id)?;
     let code = code.trim().to_uppercase();
     let mut tx = state.pool.begin_with("BEGIN IMMEDIATE").await?;
     let challenge = fetch_challenge(&mut *tx, &code)
@@ -557,6 +600,7 @@ async fn submit_challenge_score(
         .ok_or_else(|| AppError::NotFoundDetail("Challenge not found".to_string()))?;
     ensure_open(&challenge)?;
 
+    check_seat(&mut tx, &challenge, auth.user.id).await?;
     let existing_session: Option<i64> = sqlx::query_scalar(
         "SELECT id FROM challenge_sessions \
          WHERE challenge_code = ?1 AND player_id = ?2 LIMIT 1",
@@ -630,6 +674,10 @@ async fn submit_challenge_score(
                 "Invalid answer option".to_string(),
             ));
         }
+    }
+
+    if let Some(session_id) = existing_session {
+        play::verify_submission(&mut tx, session_id, &answers).await?;
     }
 
     let total = answers.len() as i64;
@@ -838,6 +886,7 @@ pub fn router() -> Router<AppState> {
         .route("/challenge/create", post(create_challenge))
         .route("/challenge/subjects", get(available_subjects))
         .route("/challenge/{code}/questions", get(challenge_questions))
+        .route("/challenge/{code}/play", post(play::play))
         .route("/challenge/{code}/submit", post(submit_challenge_score))
         .route("/challenge/{code}/compare", get(compare_challenge_scores))
 }

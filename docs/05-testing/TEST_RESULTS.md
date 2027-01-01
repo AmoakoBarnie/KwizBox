@@ -1,8 +1,24 @@
 # TEST_RESULTS.md
 
+## 2027-01-01 | Legacy tool safety and repository hygiene
+
+From a partial checkout of #152 plus main at `4b9c20c`, `python3 -m unittest discover -s scripts/tests -p test_private_tools.py -v` passed 14 tests with disposable SQLite files and mocked HTTP. The tests cover 56 invalid-path cases, a failed write and failed export, read-only verification, repeat runs, manifest protection and response validation. The targeted SHS generator compatibility test passed. See [PR checks](https://github.com/AmoakoBarnie/KwizBox/pull/152/checks) for full-checkout evidence. No production migration or live API import was run.
+
+## 2027-01-01 | Live Duel restart protection
+
+Local checks against a disposable database, based on `06b8335`.
+
+- In `backend-rust`, `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked --bins` passed. Both new cases in `cargo test --locked --test gameplay_integrity duel_` passed, including conflicting tabs, a changed account, a new guest, retry timing, expiry and a changed submission.
+- In `frontend`, `npm run build` passed with the existing size warning. `node --test tests/*.test.js` passed 204 tests. With local Chromium, `node tests/run-gameplay-browser.mjs` passed all four suites and `node tests/auth-offline.mjs` passed 7/7.
+- `node tests/e2e-rust-gameplay.mjs` passed 6/6 with Rust, SQLite and two isolated browser sessions. Both reached Question 11. The guest refreshed before and after answering, then again after Question 12. The host lost a response after a wrong answer and rejoined by code. Both original scores (120 and 60), the full review and the guest’s 12-answer streak survived.
+- `python3 -m unittest discover -s scripts/tests` passed 150 tests. Two independent code reviews passed after checks for changed accounts and replacement guests were added. Physical device and production verification remain open.
+
+## 2026-12-31 | Phase 1 handoff
+
+On `ec78b55`, `git merge-base --is-ancestor` confirmed all seven [Phase 1 merges](PHASE_1_AUDIT.md) in `main`. The command `python3 -m unittest discover -s scripts/tests -p 'test_verify_restore.py' -v` passed all eight recovery tests with disposable data. The [production checks](../../SESSION_HANDOFF.md#phase-1-release-checks) remain open.
 ## 2026-12-31 | Public project overview and repository hygiene
 
-At the earlier 31 December revision before the new Science and Accounting additions, we checked the catalogue with the migration configuration change. The [count commands](../02-architecture/DATABASE_SCHEMA.md#reviewed-content) returned 5,609 unique IDs, 5,602 mapped, seven held, 1,069 paths and 123 class–subject pairs across 28 subjects. Upper Primary, JHS and SHS had 1,595, 1,674 and 2,333 mapped records respectively.
+Historical checks from the combined work that preceded #148 and #152 follow. At the earlier 31 December revision before the new Science and Accounting additions, we checked the catalogue with the migration configuration change. The [count commands](../02-architecture/DATABASE_SCHEMA.md#reviewed-content) returned 5,609 unique IDs, 5,602 mapped, seven held, 1,069 paths and 123 class–subject pairs across 28 subjects. Upper Primary, JHS and SHS had 1,595, 1,674 and 2,333 mapped records respectively.
 
 - `python3 scripts/build_reviewed_topics.py --check` passed. `python3 scripts/review_question_bank.py audit --bank backend-rust/src/reviewed_questions.json` flagged zero entries.
 - `python3 -m unittest discover -s scripts/tests` passed 145 tests on the local text snapshot with all 60 original listening recordings. The first run exposed import-time validation in the SHS generator, a self-match in the new check and missing local audio. Moved validation to database use, fixed the synthetic test and restored the unchanged recordings for the rerun.

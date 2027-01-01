@@ -26,7 +26,6 @@ from pathlib import Path
 from typing import Optional
 
 OUTPUT_DIR = Path(__file__).resolve().parent / "output"
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 STEM_ROWS = [

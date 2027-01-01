@@ -122,6 +122,8 @@ The device grades answers locally. Offline scores stay off the leaderboard. If b
 
 Choose a class and an available subject. Share the six-character code privately with your intended opponent. Codes expire after 24 hours. The room shows progress, while the server calculates the official result from submitted answers. If the questions have changed and the server rejects the code, create a new duel.
 
+If the app closes, reopen the quiz or enter the same code in **Join challenge**. Use your original account or guest session. Once you see feedback, that choice is saved. If you left Question 11 unanswered, it opens again. If your answer was saved, you continue on Question 12. After the last answer, tap **See results** to submit. The timer keeps running between answers, including while you are away. Speed does not affect duel points.
+
 Share your duel code only with someone you know. The host and first opponent can tap quick replies in the lobby, during play and briefly after results. A guest can take the second seat. Tell a trusted adult if you feel uncomfortable.
 
 - **Mute** hides this room’s messages. **Settings → Account → Family settings** turns off replies across this browser, including on shared devices. Anyone with access to that browser can change the switch.

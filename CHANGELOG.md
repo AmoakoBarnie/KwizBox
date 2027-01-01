@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## 2027-01-01 | Legacy tool safety and repository hygiene
+
+The legacy verifier now checks questions offline without restarting services. Database writers require an explicit opt-in and a disposable copy. See [legacy tools](docs/06-deployment/ENVIRONMENT_SETUP.md#private-data-for-legacy-tools).
+
+## 2027-01-01 | Live Duel restart protection
+
+Reopening a live duel with the same player and code resumes at the first unanswered question. Saved choices, streaks and elapsed time survive a refresh. Once you answer the last question, reopening the duel takes you back to **See results**.
 ## 2026-12-31 | Public project overview and repository hygiene
 
 Added a guest maths walkthrough, curriculum evidence and a proposed school pilot. Corrected the reading inventory and separated catalogue counts from deployed data. Removed machine-specific paths from legacy tools and records. The public support address remains the default. Added checks for private files and database configuration.
