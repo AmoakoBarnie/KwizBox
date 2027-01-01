@@ -48,8 +48,8 @@ test('subject totals combine classes without mixing different subjects', () => {
   assert.equal(awarded.newBadges.includes('perfect_12'), false)
 })
 
-test('offline and unofficial results cannot award account badges', () => {
-  for (const flag of ['offline', 'unofficial']) {
+test('offline, Daily practice and unofficial results cannot award account badges', () => {
+  for (const flag of ['offline', 'daily_practice', 'unofficial']) {
     assert.deepEqual(evaluateBadges({ ...result, [flag]: true }, cfg, ['first_quiz'], progress(100, 5000)), {
       newBadges: ['first_quiz'], newlyAwarded: [],
     })

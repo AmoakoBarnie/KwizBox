@@ -11,6 +11,8 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { playSound } from './sound.js'
+import { api } from './api.js'
+import { duelReceipt } from './duelResult.js'
 
 const RETRY_BASE_MS = 1000
 const RETRY_MAX_MS = 15000
@@ -39,10 +41,12 @@ export function duelSocketUrl(code, nickname) {
  *   players  nicknames currently connected (including you)
  *   opponent the first other player's latest display state, or null
  *   sendProgress / sendFinished — safe no-ops while disconnected
+ *   scoreRevision — check the official board on join or a server save
  */
 export function useDuelRoom(code, nickname) {
   const [status, setStatus] = useState('idle')
   const [chatRevision, setChatRevision] = useState(0)
+  const [scoreRevision, setScoreRevision] = useState(0)
   const [players, setPlayers] = useState([])
   const [opponent, setOpponent] = useState(null)
   const wsRef = useRef(null)
@@ -65,7 +69,6 @@ export function useDuelRoom(code, nickname) {
     let retryTimer = null
     let hasConnected = false
     let knownPlayers = new Set()
-    const finishedPlayers = new Set()
 
     const connect = () => {
       if (!aliveRef.current) return
@@ -100,6 +103,9 @@ export function useDuelRoom(code, nickname) {
         if (['joined', 'presence', 'chat_changed'].includes(data.type)) {
           setChatRevision(value => value + 1)
         }
+        if (data.type === 'joined' || data.type === 'score_saved') {
+          setScoreRevision(value => value + 1)
+        }
         if (data.type === 'joined') {
           // The initial snapshot is history, including after reconnecting.
           // Only a later presence change announces a friend's arrival.
@@ -112,21 +118,11 @@ export function useDuelRoom(code, nickname) {
           if (next.some(name => name !== nicknameRef.current && !knownPlayers.has(name))) playSound('joined')
           knownPlayers = new Set(next)
           setPlayers(next)
-        } else if (data.type === 'progress' || data.type === 'finished') {
+        } else if (data.type === 'progress') {
           if (data.nickname === nicknameRef.current) return
-          if (data.type === 'finished' && !finishedPlayers.has(data.nickname)) {
-            finishedPlayers.add(data.nickname)
-            // This confirms activity only. The socket never decides a win.
-            playSound('confirm')
-          }
-          setOpponent((prev) => ({
-            ...(prev || {}),
-            ...data,
-            finished: data.type === 'finished' ? true : (data.finished ?? prev?.finished ?? false),
-          }))
+          setOpponent(data)
         } else if (data.type === 'left') {
-          // Navigating to Summary closes the socket immediately after finishing.
-          setOpponent((prev) => (prev?.nickname === data.nickname && !prev.finished ? null : prev))
+          setOpponent(prev => prev?.nickname === data.nickname ? null : prev)
         }
       }
 
@@ -166,7 +162,40 @@ export function useDuelRoom(code, nickname) {
   }, [])
 
   const sendProgress = useCallback((progress) => send({ type: 'progress', ...progress }), [send])
-  const sendFinished = useCallback((result) => send({ type: 'finished', ...result }), [send])
 
-  return { status, players, opponent, chatRevision, send, sendProgress, sendFinished }
+  // Keep already-open older rivals informed after a verified receipt.
+  const sendFinished = useCallback(result => send({ type: 'finished', ...result }), [send])
+  return { status, players, opponent, chatRevision, scoreRevision, send, sendProgress, sendFinished }
+}
+
+// Client progress is display-only. Neither a final answer nor an older
+// client's "finished" frame is proof that the other player has a score.
+export function useRivalResult(code, player, revision, total) {
+  const [saved, setSaved] = useState(null)
+  useEffect(() => {
+    if (!code || !total || !revision || saved) return
+    const controller = new AbortController()
+    let retry
+    async function read() {
+      try {
+        const board = await api.challenge.compare(code, controller.signal)
+        if (controller.signal.aborted || board?.code !== code) return
+        const row = board.leaderboard.find(entry => Number.isSafeInteger(entry.user_id) && entry.user_id !== player)
+        if (row) {
+          setSaved({ ...duelReceipt(row, total), nickname: row.nickname })
+          if (revision > 1) playSound('confirm', { key: 'confirmed-rival:' + code })
+        }
+      } catch (error) {
+        if (!controller.signal.aborted && error.status !== 404) {
+          retry = setTimeout(read, error.status === 429 ? 60000 : 15000)
+        }
+      }
+    }
+    read()
+    return () => {
+      controller.abort()
+      clearTimeout(retry)
+    }
+  }, [code, player, revision, total, saved])
+  return saved
 }

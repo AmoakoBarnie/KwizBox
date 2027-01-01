@@ -39,7 +39,7 @@ export function shareDetails(result, cfg, nickname = '') {
     nickname: nickname.trim().replace(/\s+/g, ' '),
     course: [level, subject].filter(Boolean).join(' · '),
     mode: roundMode(result, cfg),
-    status: result.unofficial ? 'Unofficial result' : result.offline ? 'Device only' : '',
+    status: result.daily_practice ? 'Practice replay · No points added' : result.unofficial ? 'Unofficial result' : result.offline ? 'Device only' : '',
     score, correct, total, pct, grade, streak: bestAnswerStreak(result), date,
     url: publicAppUrl(),
   }

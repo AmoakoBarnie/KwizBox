@@ -41,6 +41,8 @@ scoring rules, and badges.
 | REQ-QUIZ-009 scoring rules | `scoring.py` | Partial unit tests pending | Partial |
 | REQ-QUIZ-010 badges | `frontend/src/badges.js` | Partial frontend-only, localStorage | Partial |
 | REQ-QUIZ-013 game audio | `frontend/src/soundEngine.js`, `soundtrack.js`, `soundCues.js` and `components/SoundController.jsx` | `sound.test.js`, `e2e-sound.mjs`, `static_gameplay_audit.rs` | Physical devices pending |
+| REQ-QUIZ-015 Daily credit | `routes/quiz.rs`, quiz and summary screens | `gameplay_integrity.rs`, `learning.rs`, `score-recovery.mjs` | Local |
+| REQ-QUIZ-016 displayed player | `/quiz/pack`, `auth.jsx`, `Quiz.jsx` | `gameplay_integrity.rs`, `security_parity.rs`, `score-recovery.mjs` | Local |
 
 ## Challenges
 
@@ -53,6 +55,7 @@ compare board, and the 24-hour expiry.
 | REQ-CHAL-002 identical sets | `GET /quiz/challenge/{code}/questions` | full-e2e | Yes |
 | REQ-CHAL-003 compare board | `GET /quiz/challenge/{code}/compare` | full-e2e | Yes |
 | REQ-CHAL-004 24 h expiry | `challenges.expires_at` | Partial expiry edge test pending | Partial |
+| REQ-CHAL-006 confirmed results | `routes/challenge.rs`, `duel.js`, `duelResult.js`, `Quiz.jsx` | `gameplay_integrity.rs`, `duelResult.test.js`, `score-recovery.mjs` | Local |
 
 ## Curriculum and content
 

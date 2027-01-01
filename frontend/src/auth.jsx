@@ -34,7 +34,19 @@ export function AuthProvider({ children }) {
     if (navigator.onLine === false) throw new Error('Connect to refresh your account.')
     const version = sessionVersion.current
     const sequence = ++refreshSequence.current
-    const me = await api.me()
+    let me
+    try {
+      me = await api.me()
+    } catch (error) {
+      // A different tab can sign out before we issue a quiz. Only a
+      // confirmed sign-out may clear the account on a background refresh.
+      if (error.status === 401 && version === sessionVersion.current && sequence === refreshSequence.current) {
+        setUser(null)
+        setToken(null)
+        clearAccountLocalState()
+      }
+      throw error
+    }
     // Only the guarded (current-session, newest) reply may change the
     // identity — and with it the shop theme. Stale replies are discarded.
     if (version === sessionVersion.current && sequence === refreshSequence.current) {

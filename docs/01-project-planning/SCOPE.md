@@ -4,6 +4,10 @@
 > rule for changing it. Reflects the owner's decisions on the release path
 > and what is out of scope.
 
+### January gameplay scoring patch
+
+Cover owner verification for online packs, one credited completion per Daily selection and UTC draw date, and official Duo result recovery. Keep the current selection algorithm for new Duo rooms and preserve existing rooms and scores. See [ADR 025](../07-project-history/decisions/ADR-025-gameplay-score-confirmation.md).
+
 ### Question reports
 
 Include signed-in and guest reports on owned, completed online quiz attempts, plus staff decisions and correction retests. Offline work stays on the device. Duel scoring uses a different record and is outside this reporting flow. Editing the reviewed bank, retroactive grading, free-text messaging and new staff roles are outside this change.

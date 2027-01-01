@@ -853,6 +853,36 @@ async fn duel_resumes_each_player_and_binds_final_score_to_saved_choices() {
             StatusCode::CONFLICT
         );
     }
+    let player = env.user_id("Duel owner").await.to_string();
+    let compare = format!("/quiz/challenge/{code}/compare");
+    let check = |token: Option<&str>| {
+        let mut request = Request::builder()
+            .uri(&compare)
+            .header("x-duel-player", &player);
+        if let Some(token) = token {
+            request = request.header(header::AUTHORIZATION, format!("Bearer {token}"));
+        }
+        env.router().oneshot(request.body(Body::empty()).unwrap())
+    };
+    for wrong in [None, Some(rival.as_str())] {
+        assert_eq!(check(wrong).await.unwrap().status(), 409);
+    }
+    let lookup = || async {
+        let response = check(Some(&owner)).await.unwrap();
+        assert_eq!(response.status(), 200);
+        assert_eq!(response.headers()["cache-control"], "private, no-store");
+        let body = axum::body::to_bytes(response.into_body(), 32768)
+            .await
+            .unwrap();
+        serde_json::from_slice::<Value>(&body).unwrap()
+    };
+    assert_eq!(lookup().await["retry_available"], false);
+    assert!(env
+        .get(&compare, None)
+        .await
+        .2
+        .get("retry_available")
+        .is_none());
     let second = choice(&answers[1]);
     assert_eq!(
         env.call("POST", &play, Some(&owner), Some(&second)).await.0,
@@ -917,17 +947,33 @@ async fn duel_resumes_each_player_and_binds_final_score_to_saved_choices() {
             .0,
         409
     );
+    assert_eq!(lookup().await["retry_available"], true);
+    // The request order is not a way to change the best answer streak.
+    answers.swap(0, 6);
     let result = env
         .call("POST", &submit, Some(&owner), Some(&json!(answers)))
         .await;
     assert_eq!(result.0, 200, "{}", result.2);
     assert_eq!(result.2["score"], 275);
+    assert_eq!(result.2["max_streak"], 11);
+    let board = lookup().await;
+    assert_eq!(board["retry_available"], false);
+    assert_eq!(board["leaderboard"][0]["max_streak"], 11);
+    assert_eq!(
+        board["leaderboard"][0]["session_id"],
+        result.2["session_id"]
+    );
     assert_eq!(
         env.call("POST", &play, Some(&owner), Some(&resume)).await.0,
         409
     );
     assert_eq!(scalar(&env, "SELECT count(*) FROM duel_progress").await, 1);
     assert_eq!(scalar(&env, "SELECT count(*) FROM quiz_sessions").await, 1);
+    sqlx::query("UPDATE challenges SET expires_at='2020-01-01 00:00:00'")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    assert_eq!(lookup().await["leaderboard"], board["leaderboard"]);
 }
 
 #[tokio::test]
@@ -972,4 +1018,189 @@ async fn duel_concurrent_choices_lock_once_and_expiry_stops_play() {
         .await
         .unwrap();
     assert_eq!(scalar(&env, "SELECT count(*) FROM duel_progress").await, 0);
+}
+
+#[tokio::test]
+async fn issuance_checks_the_displayed_player_before_creating_any_rows() {
+    let env = Env::new().await;
+    let a = env.register("First learner", "first-pass-123").await;
+    let b = env.register("Other learner", "second-pass-123").await;
+    let guest = env.guest("Guest learner").await;
+    let first = env.user_id("First learner").await.to_string();
+    let visitor = env.user_id("Guest learner").await.to_string();
+    let pack = |path: &str, token: Option<&str>, expected: &str| {
+        let mut req = Request::builder()
+            .method("POST")
+            .uri(path)
+            .header("x-quiz-player", expected)
+            .header(header::CONTENT_TYPE, "application/json");
+        if let Some(token) = token {
+            req = req.header(header::COOKIE, format!("kwizbox_access={token}"));
+        }
+        env.router().oneshot(
+            req.body(Body::from(
+                r#"{"class_level":"B9","subject":"Mathematics","count":3}"#,
+            ))
+            .unwrap(),
+        )
+    };
+    for (token, expected) in [
+        (Some(&b[..]), &first[..]),
+        (None, &first),
+        (Some(&guest), &first),
+        (Some(&a), &visitor),
+        (Some(&a), "anonymous"),
+        (Some(&b), ""),
+    ] {
+        for path in ["/quiz/pack", "/api/quiz/pack"] {
+            let response = pack(path, token, expected).await.unwrap();
+            assert_eq!(response.status(), 409);
+            assert!(!response.headers().contains_key("x-quiz-attempt-id"));
+        }
+    }
+    assert_eq!(scalar(&env, "SELECT COUNT(*) FROM quiz_attempts").await, 0);
+    assert_eq!(scalar(&env, "SELECT COUNT(*) FROM quiz_sessions").await, 0);
+    for (token, expected) in [
+        (Some(&a[..]), &first[..]),
+        (None, "anonymous"),
+        (Some(&guest), &visitor),
+    ] {
+        let response = pack("/quiz/pack", token, expected).await.unwrap();
+        assert_eq!(response.status(), 200);
+        assert_eq!(response.headers()["x-quiz-player"], expected);
+        assert!(response.headers()["access-control-expose-headers"]
+            .to_str()
+            .unwrap()
+            .contains("x-quiz-player"));
+        assert_eq!(
+            response.headers().contains_key("x-session-id"),
+            token.is_some()
+        );
+    }
+}
+
+async fn daily_attempt(env: &Env, token: &str, subject: &str, count: i64) -> (Value, bool) {
+    let cfg = json!({"class_level":"B9", "subject":subject, "count":count, "daily":true});
+    let (status, headers, questions) = env.pack(cfg, Some(token)).await;
+    assert_eq!(status, 200, "{questions}");
+    let mut payload = submission(headers["x-quiz-attempt-id"].to_str().unwrap(), &questions);
+    payload["daily"] = json!(true);
+    payload["subject"] = json!(subject);
+    (
+        payload,
+        headers
+            .get("x-daily-practice")
+            .is_some_and(|value| value == "true"),
+    )
+}
+
+#[tokio::test]
+async fn daily_parallel_completions_credit_one_result_and_replay_both_receipts() {
+    let env = Env::with_rewards_enabled(true).await;
+    let token = env.register("Daily learner", "daily-pass-123").await;
+    let (a, practice_a) = daily_attempt(&env, &token, "Mathematics", 6).await;
+    let (b, practice_b) = daily_attempt(&env, &token, "Mathematics", 6).await;
+    assert!(!practice_a && !practice_b);
+    assert_ne!(a["attempt_id"], b["attempt_id"]);
+    assert_eq!(a["question_ids"], b["question_ids"]);
+    let (one, two) = tokio::join!(
+        env.submit(a.clone(), Some(&token)),
+        env.submit(b.clone(), Some(&token))
+    );
+    assert_eq!((one.0, two.0), (StatusCode::OK, StatusCode::OK));
+    let (credited, practice) = if one.2["daily_practice"] == true {
+        (&two.2, &one.2)
+    } else {
+        (&one.2, &two.2)
+    };
+    assert_eq!(practice["daily_practice"], true);
+    assert_eq!(credited["daily_practice"], false);
+    assert_eq!(practice["score"], 0);
+    assert_eq!(practice["correct"], credited["correct"]);
+    assert_eq!(practice["feedback"].as_array().unwrap().len(), 6);
+    assert!(practice["feedback"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|f| f["points"] == 0));
+    assert!(practice.get("rewards").is_none());
+    assert!(credited.get("rewards").is_some());
+    let points = credited["score"].as_i64().unwrap();
+    assert!(points > 0);
+    assert_eq!(env.submit(a, Some(&token)).await.2, one.2);
+    assert_eq!(env.submit(b, Some(&token)).await.2, two.2);
+    let (again, hinted) = daily_attempt(&env, &token, "Mathematics", 5).await;
+    assert!(hinted, "changing length cannot open another scoring slot");
+    let replay = env.submit(again, Some(&token)).await.2;
+    assert_eq!(replay["daily_practice"], true);
+    assert_eq!(replay["lifetime_score"], points);
+    for sql in [
+        "SELECT lifetime_score FROM users",
+        "SELECT points FROM leaderboard_periods WHERE kind='weekly'",
+        "SELECT points FROM leaderboard_periods WHERE kind='monthly'",
+        "SELECT SUM(score) FROM quiz_sessions",
+    ] {
+        assert_eq!(scalar(&env, sql).await, points, "{sql}");
+    }
+    assert_eq!(
+        scalar(
+            &env,
+            "SELECT COUNT(*) FROM quiz_sessions WHERE status='completed'"
+        )
+        .await,
+        1
+    );
+    assert_eq!(
+        scalar(
+            &env,
+            "SELECT COUNT(*) FROM quiz_sessions WHERE status='practice'"
+        )
+        .await,
+        2
+    );
+    assert_eq!(scalar(&env, "SELECT total_questions FROM users").await, 6);
+    assert_eq!(
+        scalar(&env, "SELECT SUM(times_answered) FROM questions").await,
+        6
+    );
+    assert_eq!(scalar(&env, "SELECT current_streak FROM users").await, 1);
+}
+
+#[tokio::test]
+async fn daily_slots_follow_issued_utc_date_learner_and_selection_even_for_a_zero_score() {
+    let env = Env::new().await;
+    let owner = env.guest("Original learner").await;
+    let guest = env.guest("Another learner").await;
+    let (mut first, _) = daily_attempt(&env, &owner, "Mathematics", 4).await;
+    let (late, _) = daily_attempt(&env, &owner, "Mathematics", 4).await;
+    for answer in first["answers"].as_array_mut().unwrap() {
+        answer["selected_index"] = json!((answer["selected_index"].as_i64().unwrap() + 1) % 4);
+    }
+    let result = env.submit(first.clone(), Some(&owner)).await.2;
+    assert_eq!(result["score"], 0);
+    assert_eq!(result["daily_practice"], false);
+    assert!(daily_attempt(&env, &owner, "Mathematics", 4).await.1);
+    // Move issued rounds across UTC midnight in this disposable DB. Finish
+    // yesterday's second tab today, without taking today's scored slot.
+    sqlx::query("UPDATE quiz_attempts SET created_at = created_at - 86400")
+        .execute(&env.pool)
+        .await
+        .unwrap();
+    assert_eq!(
+        env.submit(late, Some(&owner)).await.2["daily_practice"],
+        true
+    );
+    for (player, subject) in [
+        (&owner, "Mathematics"),
+        (&owner, "Mixed"),
+        (&guest, "Mathematics"),
+    ] {
+        let (payload, hinted) = daily_attempt(&env, player, subject, 4).await;
+        assert!(!hinted);
+        let scored = env.submit(payload, Some(player)).await;
+        assert_eq!(scored.0, 200, "{}", scored.2);
+        assert_eq!(scored.2["daily_practice"], false);
+        assert!(scored.2["score"].as_i64().unwrap() > 0);
+    }
+    assert_eq!(env.submit(first, Some(&owner)).await.2, result);
 }

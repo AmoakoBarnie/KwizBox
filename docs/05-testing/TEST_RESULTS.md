@@ -1,5 +1,29 @@
 # TEST_RESULTS.md
 
+## 2027-01-01 | Gameplay score confirmation
+
+Local checks used a source snapshot of [4b9c20c](https://github.com/AmoakoBarnie/KwizBox/commit/4b9c20c09df8af3c3424fc411c49818ad4fe8de8), synthetic learners, loopback Chromium and disposable SQLite databases. See [ADR 025](../07-project-history/decisions/ADR-025-gameplay-score-confirmation.md).
+
+### Regression evidence
+
+- The original Rust service failed all three new ownership and Daily tests in `gameplay_integrity.rs`. After the changes, all 23 gameplay integrity tests passed. The tests cover rejected account transitions before any write, two overlapping completions, unchanged exact retries, a zero score, different learners and selections, a simulated UTC rollover and a guarded Duo lookup before and after saving.
+- `cargo test --locked --test learning -- --test-threads=1` passed all eight tests. One earlier fixture depended on repeat Daily credit. It now verifies that a replay leaves the private report unchanged, then uses two distinct UTC draw days to keep the existing historical remapping assertions.
+- A local upgrade rehearsal used the original and patched binaries successively against the same synthetic database. The original credited two 312-point Daily rounds. Two open online attempts and a Duo room with 10 and 4 answers saved were still active at shutdown. Eight tables matched exactly after startup. Retrying the first submission returned its original receipt. The pending Daily and another replay added zero, leaving 624 intact. The original Free Play attempt earned 312. Both players resumed their own choices and clocks in the same order and finished 120–60.
+
+### Build and suites
+
+- In `backend-rust`, `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings` and `cargo build --locked --bins` passed.
+- `RUST_TEST_THREADS=1 cargo test --locked --all-targets --no-fail-fast` passed 327 tests across 32 targets. The four catalogue tests that timed out acquiring connections in the initial concurrent run all passed. The sole ignored test was run separately below.
+- In `frontend`, `npm run build` succeeded with the existing large-chunk warning. `node --test tests/*.test.js` passed 210 tests. `node tests/auth-offline.mjs` passed all 7 authentication races. `node tests/e2e-offline-start.mjs` passed all 9 offline scenarios.
+- `node tests/e2e-rust-gameplay.mjs` passed 10/10 built-app scenarios. The two Duo interruptions produced one official score per player, matching screens and no provisional warning. The lost-response case also lost its first lookup. The pre-save case retried the identical choices. The original question 11 recovery still passed. Account switch, logout and guest transitions paused on a mismatched owner. Two tabs drew the same 12 of 36 questions and a third round came through the picker. Only 312 points and 12 graded questions counted. The runner spaces comparison calls and waits for the existing answer-check limit when needed. The same command passed the reviewed learning, visual, reading, calculation, listening and settings suites.
+- `cargo test --locked --lib routes::quiz::rotation::tests::simulate_daily_rotation -- --ignored --exact` passed the optional 30-day rotation test including its two lead-in days.
+- `node tests/run-gameplay-browser.mjs` passed 20 audit checks, 27 interface checks, 3 sound scenarios and the tutor journey using mocked local APIs. The original 120-second suite deadline stopped two runs under load. A temporary runner used 600 seconds per suite with the same assertions. The shipped runner is unchanged.
+- At the repository root, `python3 -m unittest discover -s scripts/tests` ran 156 tests. 155 passed and the Docker build-context check was skipped because Docker was unavailable.
+
+### Review and limits
+
+One author reviewed the architecture, session checks, UI, transactions, compatibility, tests and documentation in separate passes. These checks used local services and controlled failures. Independent review, hosted CI, production and physical-device checks remain outstanding.
+
 ## 2027-01-01 | Live Duel restart protection
 
 Local checks against a disposable database, based on `06b8335`.

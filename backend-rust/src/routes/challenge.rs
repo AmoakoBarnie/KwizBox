@@ -28,7 +28,8 @@ use std::collections::{HashMap, HashSet};
 
 use axum::{
     extract::{FromRequestParts, Path, State},
-    http::{request::Parts, HeaderMap},
+    http::{header, request::Parts, HeaderMap},
+    response::IntoResponse,
     routing::{get, post},
     Json, Router,
 };
@@ -676,8 +677,9 @@ async fn submit_challenge_score(
         }
     }
 
+    let mut max_streak = 0;
     if let Some(session_id) = existing_session {
-        play::verify_submission(&mut tx, session_id, &answers).await?;
+        max_streak = play::verify_submission(&mut tx, session_id, &answers, &questions).await?;
     }
 
     let total = answers.len() as i64;
@@ -711,7 +713,7 @@ async fn submit_challenge_score(
         "INSERT INTO quiz_sessions \
          (user_id, class_level, subject, total, correct, score, accuracy, duration_seconds, \
           status, started_at, created_at, challenge_code, max_streak, is_daily) \
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'completed', ?9, ?9, ?10, 0, 0) \
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'completed', ?9, ?9, ?10, ?11, 0) \
          RETURNING id",
     )
     .bind(auth.user.id)
@@ -724,6 +726,7 @@ async fn submit_challenge_score(
     .bind(duration_seconds)
     .bind(&now)
     .bind(&code)
+    .bind(max_streak)
     .fetch_one(&mut *tx)
     .await?;
 
@@ -769,13 +772,16 @@ async fn submit_challenge_score(
     }
 
     tx.commit().await?;
+    // A missing HTTP reply cannot suppress a confirmed finish. The relay
+    // carries no player data here. Clients read the official board.
+    super::duel::broadcast_to(&code, &json!({"type":"score_saved"}), None).await;
     Ok(Json(json!({
         "score": score,
         "correct": correct_count,
         "total": total,
         "accuracy": round_to(accuracy, 4),
         "session_id": session_id,
-        "max_streak": 0,
+        "max_streak": max_streak,
         "rank": "pending",
     })))
 }
@@ -797,9 +803,27 @@ async fn compare_challenge_scores(
     State(state): State<AppState>,
     OptionalUser(user): OptionalUser,
     Path(code): Path<String>,
-) -> Result<Json<Value>, AppError> {
+    headers: HeaderMap,
+) -> Result<impl IntoResponse, AppError> {
+    // A normal leaderboard remains public. A reconciliation request must
+    // still belong to the player who submitted the locked answers.
+    let player = if headers.contains_key("x-duel-player") {
+        let id = user
+            .as_ref()
+            .ok_or_else(|| {
+                AppError::ConflictDetail(
+                    "Reconnect with the original player to check this result.".into(),
+                )
+            })?
+            .id;
+        check_player(&headers, id)?;
+        Some(id)
+    } else {
+        None
+    };
     let code = code.trim().to_uppercase();
-    let challenge = fetch_challenge(&state.pool, &code)
+    let mut tx = state.pool.begin().await?;
+    let challenge = fetch_challenge(&mut *tx, &code)
         .await?
         .ok_or_else(|| AppError::NotFoundDetail("Challenge not found".to_string()))?;
 
@@ -814,7 +838,7 @@ async fn compare_challenge_scores(
     )
     .bind(&code)
     .bind(&window_end)
-    .fetch_all(&state.pool)
+    .fetch_all(&mut *tx)
     .await?;
 
     let leaderboard: Vec<Value> = rows
@@ -846,7 +870,7 @@ async fn compare_challenge_scores(
 
     let creator: Option<String> = sqlx::query_scalar("SELECT nickname FROM users WHERE id = ?1")
         .bind(challenge.creator_id)
-        .fetch_optional(&state.pool)
+        .fetch_optional(&mut *tx)
         .await?;
 
     // Parity quirk: the Python resolves the *creator's* rank, not the caller's.
@@ -859,7 +883,7 @@ async fn compare_challenge_scores(
         None
     };
 
-    Ok(Json(json!({
+    let mut board = json!({
         "code": code,
         "class_level": challenge.class_level,
         "subject": challenge.subject,
@@ -873,7 +897,31 @@ async fn compare_challenge_scores(
         "leaderboard": leaderboard,
         "player_count": leaderboard.len(),
         "my_rank": my_rank,
-    })))
+    });
+    if let Some(id) = player {
+        // Use the same snapshot for the score and the pending answers.
+        // A saved score remains readable even if the room has since closed.
+        let mut retry = false;
+        if !rows.iter().any(|row| row.user_id == id) && ensure_open(&challenge).is_ok() {
+            check_seat(&mut tx, &challenge, id).await?;
+            let ids = parse_question_ids(&challenge.question_ids);
+            let locked: Option<i64> = sqlx::query_scalar(
+                "SELECT json_array_length(p.answers_json)
+                 FROM duel_progress p JOIN challenge_sessions s ON s.id = p.session_id
+                 WHERE s.challenge_code = ? AND s.player_id = ? AND s.status = 'pending'",
+            )
+            .bind(&code)
+            .bind(id)
+            .fetch_optional(&mut *tx)
+            .await?;
+            if !ids.is_empty() && locked == Some(ids.len() as i64) {
+                retry = versioned_questions(&mut tx, &code, &ids).await?.len() == ids.len();
+            }
+        }
+        board["retry_available"] = json!(retry);
+    }
+    tx.commit().await?;
+    Ok(([(header::CACHE_CONTROL, "private, no-store")], Json(board)))
 }
 
 // ---------------------------------------------------------------------------

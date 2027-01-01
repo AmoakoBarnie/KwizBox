@@ -130,7 +130,9 @@ so later bank edits/deletions do not change those attempts' grading.
 ### quiz_sessions
 
 Authenticated normal pack issuance opens an `active` row. Finalization changes
-that exact row to `completed`; multiple tabs have different bound sessions.
+that exact row to `completed` for a scored attempt or `practice` for a Daily
+replay. Each tab has a different bound session. A practice session retains
+review counts and zero points. Existing records are unchanged.
 Legacy `abandoned` rows also exist. Columns include owner, selection, totals,
 score, accuracy, duration, streak, status, timestamps, school code, `is_daily`
 and nullable `challenge_code`.
@@ -164,6 +166,11 @@ or non-null together. Foreign keys on `user_id` and `session_id` declare
 and stale-guest cleanup because legacy databases may have enforcement disabled.
 Indexes cover `user_id` and `expires_at`; the unique session reference prevents
 multiple attempt rows from binding one session.
+
+Daily eligibility uses `user_id`, the UTC interval containing `created_at`,
+the stored Daily `config_json` and non-null `completed_at`. The first completion
+is decided inside the existing immediate write transaction. This also covers
+pre-patch completions for the same selection. See [ADR 025](../07-project-history/decisions/ADR-025-gameplay-score-confirmation.md).
 
 The snapshot is intentionally not a question-table foreign key. It must survive
 an in-flight question edit/deletion. If the bank row has been deleted, normal

@@ -83,7 +83,7 @@ export function evaluateBadges(result, cfg, earned, progress) {
   const lifetime = result?.lifetime_score ?? progress?.overall?.lifetime_score ?? score
   const newEarned = [...earned]
 
-  if (result?.offline || result?.unofficial) return { newBadges: newEarned, newlyAwarded: [] }
+  if (result?.offline || result?.daily_practice || result?.unofficial) return { newBadges: newEarned, newlyAwarded: [] }
 
   function grant(id) {
     if (!newEarned.includes(id)) {

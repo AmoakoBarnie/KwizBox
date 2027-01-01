@@ -437,7 +437,7 @@ export default function ChooseQuiz() {
       <button className="back" onClick={() => nav('/play', { state: { quizSelection: { classLevel: cls, subject } } })}>‹ Play modes</button>
 
       <PlayBanner mode={mode} classLevel={cls} avatar={user?.avatar} />
-      {daily && <p className="hint">Play today’s selection for your class.</p>}
+      {daily && <p className="hint">Only your first finish for each selection earns points today. Replays are practice. A new day starts at midnight UTC.</p>}
       {offline && (library.length > 0 || !online) && (
         <section className="card offline-library" aria-label="Offline library">
           <div className="offline-library-head">

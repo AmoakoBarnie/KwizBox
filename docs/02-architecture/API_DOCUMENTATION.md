@@ -139,13 +139,18 @@ include `answer_index` or `explanation`. Public fields are `id`, `class_level`,
 
 | Response header | Meaning |
 |---|---|
+| `X-Quiz-Player` | The authenticated player’s decimal ID, or `anonymous` when signed out |
+| `X-Daily-Practice` | `true` when this learner already completed that Daily selection for the issued UTC day |
 | `X-Quiz-Attempt-Id` | Present for every successful online pack, including anonymous practice; 64 hexadecimal characters generated from 32 random bytes |
 | `X-Session-Id` | Present for authenticated users, including guests; identifies the session created for this pack |
 | `X-Question-Ids` | Present with that session; ascending IDs for compatibility, not the public question-array order |
 
-CORS exposes all three headers. The official client uses
-`api.packWithAttempt()` to obtain `{questions, attemptId}`; `api.pack()` retains
-its legacy array return value. Answers must follow the **public array order**.
+CORS exposes these headers. The official client sends the displayed `X-Quiz-Player`
+as a request precondition. A mismatch with the session returns 409 before
+issuance. Legacy clients may omit it. A successful private, uncached response
+must echo the same player before the web client accepts the questions.
+`api.packWithAttempt()` returns `{questions, attemptId, ownerId, dailyPractice}`.
+`api.pack()` retains its legacy array return value. Answers must follow the **public array order**.
 The attempt identifier is a capability and should not appear in share links or
 analytics.
 
@@ -225,6 +230,13 @@ result are committed in one SQLite transaction. The route
 does not choose the user's latest open session. Failure of any write rolls back
 all finalization writes.
 
+Daily submissions also return `daily_practice`. The first completion for a learner,
+UTC issuance day and selection receives credit even if the score is zero.
+The selection comprises class, subject, difficulty, topic and subtopic.
+The transaction checks this again because another tab can finish after issuance.
+A practice replay includes feedback with zero points and omits rewards.
+It leaves progress, question usage, seen history and competitive totals unchanged.
+
 An identical retry returns the stored response without additional credit.
 Equality uses the deserialized and serialized request, so JSON whitespace and
 object-key order do not matter. Recognized answer fields, timing, selection and
@@ -239,7 +251,7 @@ completion, even if the player has subsequently played another quiz.
 Response fields remain `session_id`, `total`, `correct`, `accuracy`, `score`,
 `streak`, `points_breakdown`, `feedback`, `points_breakdown_list`, `best_streak`,
 `daily_streak` and `lifetime_score`. When `KWIZBOX_REWARDS_ENABLED` is on and
-the caller is a registered (non-guest) user, the response also carries a
+the caller is a registered (non-guest) user finishing a scored round, the response also carries a
 `rewards` block — `coins_earned`, `balance`, `first_correct_today`,
 `first_correct_daily_cap` and `rules_version` — awarding 1 KwizCoin for the
 first correct answer to each distinct question that UTC day, capped at 10 per
@@ -366,6 +378,15 @@ does not create rooms, attempts or scores.
 
 ### Live Duel progress
 
+For missing submit confirmation, request `GET /quiz/challenge/{code}/compare` with
+`X-Duel-Player`. A missing or changed session returns 409. Match the exact room and
+`user_id` in the official leaderboard. Use the saved `session_id`, score, counts
+and `max_streak`. Compare expresses accuracy as a percentage and submit uses a
+fraction. A successful guarded comparison adds `retry_available`, true only
+for a missing result with a complete pending play in an eligible room. Only then
+resubmit the same locked answers. If comparison fails, retry the lookup.
+The public comparison omits retry eligibility. Both responses are private and uncached.
+
 Send the current player ID in `X-Duel-Player` on questions, play and submit. This is a precondition against a changed browser session. Authentication determines ownership. A different player receives 409. The creator and first other participant occupy the two playing positions.
 
 Use `POST /quiz/challenge/{code}/play` with `{"action":"resume"}` on entry or reconnect. The private response includes the ordered public questions, class, subject, code, this player's ordered `answers` with feedback and `elapsed_ms`. The answer count gives the next index. A complete list awaits submission. The first resume starts the clock. Subsequent intervals start on the previous saved answer.
@@ -405,7 +426,9 @@ Chat uses authenticated HTTP requests. The host can post before anyone joins. Th
 `WS /ws/duel/{code}?nickname=…` relays presence, progress and finish events for
 display. Client `progress`/`finished` messages may contain score counters, but
 these are not authoritative scoring inputs. The official result comes from the
-challenge submission route. See [relay source](../../backend-rust/src/routes/duel.rs)
+challenge submission route. After committing a score, the server sends
+`score_saved` without a player identity or points. On this signal and each
+`joined` event, check the board for a saved rival score. See [relay source](../../backend-rust/src/routes/duel.rs)
 and the historical [relay decision](../adr/0002-live-duel-relay.md).
 
 ## Public leaderboards

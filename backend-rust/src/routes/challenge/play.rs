@@ -166,7 +166,9 @@ pub(super) async fn verify_submission(
     conn: &mut sqlx::SqliteConnection,
     session: i64,
     submitted: &[SubmitAnswer],
-) -> Result<(), AppError> {
+    questions: &HashMap<i64, QuestionRow>,
+) -> Result<i64, AppError> {
+    let mut best = 0;
     let saved: Option<DbJson<Vec<Choice>>> =
         sqlx::query_scalar("SELECT answers_json FROM duel_progress WHERE session_id = ?")
             .bind(session)
@@ -178,11 +180,23 @@ pub(super) async fn verify_submission(
         {
             return Err(stale());
         }
+        // A recovered receipt must show the same best streak as the player
+        // saw. Use the saved order even if a client reordered its final POST.
+        let mut streak = 0;
+        for choice in choices {
+            let a = choice.answer;
+            if a.selected_index == questions[&a.question_id].answer_index {
+                streak += 1;
+                best = best.max(streak);
+            } else {
+                streak = 0;
+            }
+        }
         // Rolled back with the rest of the submission on any grading/write failure.
         sqlx::query("DELETE FROM duel_progress WHERE session_id = ?")
             .bind(session)
             .execute(conn)
             .await?;
     }
-    Ok(())
+    Ok(best)
 }

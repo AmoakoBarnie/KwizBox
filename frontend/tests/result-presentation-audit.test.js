@@ -55,3 +55,11 @@ test('saved results without a date never acquire the share date, and activities 
     assert.doesNotMatch(text, /undefined|NaN|Invalid Date/)
   }
 })
+
+
+test('sharing a Daily replay identifies practice and zero credit', () => {
+  const text = buildShareText({ total: 12, correct: 12, score: 0, daily_practice: true }, { daily: true })
+  assert.match(text, /Daily Challenge/)
+  assert.match(text, /Practice replay · No points added/)
+  assert.match(text, /SCORE: 0 pts/)
+})
