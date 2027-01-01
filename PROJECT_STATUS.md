@@ -1,5 +1,10 @@
 # PROJECT_STATUS.md
 
+## 2027-01-01 | Question-bank review
+
+The [1 January review](docs/05-testing/question-bank-reviews/2027-01-01.md) covers the only two open PRs. #66 is a stale, unmergeable nine-class batch with curriculum evidence gaps. #152 leaves the catalogue unchanged but moves legacy curriculum tooling with empty-extraction and remapping risks. The audit branch contains documentation only.
+
+
 ## 2026-12-30 | Question-bank review
 
 The [two independent audits](docs/05-testing/question-bank-reviews/2026-12-30.md) agree that #134 needs conflict resolution and #66 is superseded by #67. Both passed CI on their earlier bases. This review branch contains documentation only.

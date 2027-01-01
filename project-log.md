@@ -557,3 +557,8 @@ Expanded French in Basic 6 and JHS 2–3, Career Technology in JHS 1–2 and Gha
 ## 2026-12-30 | Question-bank review branch
 
 Two independent AI auditors examined #134 and #66. The [review](docs/05-testing/question-bank-reviews/2026-12-30.md) records their findings, test results, merge conflicts and 108 curriculum references. No questions, PR branches or production data changed.
+
+
+## 2027-01-01 — Question-bank review branch
+
+Reviewed the two open PRs against main `4b9c20c09df8af3c3424fc411c49818ad4fe8de8`. #66 is stale and blocked with curriculum evidence gaps. #152 leaves the catalogue unchanged but carries legacy-tool extraction and remapping risks. The [public audit](docs/05-testing/question-bank-reviews/2027-01-01.md) records the independent reviews and checks. No question, PR branch or production data changed.

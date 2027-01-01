@@ -1,5 +1,10 @@
 # SESSION_HANDOFF.md
 
+## 2027-01-01 | Question-bank review
+
+Use the [1 January review](docs/05-testing/question-bank-reviews/2027-01-01.md). The live queue is #66 at `0514ee6eb942d5fb36d55cb3dbe3ba2b093999b8` and #152 at `055734a506542c95e221700ff6c596fbb40ccac1`, against main `4b9c20c09df8af3c3424fc411c49818ad4fe8de8`. Do not merge #66. Preserve the two held IDs and current Daily dates. Treat #152 as a legacy-tool review with no catalogue change, and inspect its empty-extraction and topic-remapping safeguards before any tool-driven import. No PR branch or production data changed.
+
+
 ## 2026-12-30 | Question-bank review
 
 Use the [conflict list and test findings](docs/05-testing/question-bank-reviews/2026-12-30.md) to update #134 and rerun CI. Keep the 106 IDs from #67 and both holds. Track the incomplete SHS 3 English explanation separately. No PR was closed or merged.

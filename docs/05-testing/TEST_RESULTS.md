@@ -1,5 +1,25 @@
 # TEST_RESULTS.md
 
+## Question-bank review 2027-01-01
+
+[Report and live CI links](question-bank-reviews/2027-01-01.md). Main was pinned to `4b9c20c09df8af3c3424fc411c49818ad4fe8de8`; #66 to `0514ee6eb942d5fb36d55cb3dbe3ba2b093999b8`; #152 to `055734a506542c95e221700ff6c596fbb40ccac1`.
+
+| Check | Result |
+| --- | --- |
+| Current catalogue parse | 5,669 records, 5,662 mapped, 4,792 classic, 3,390 Daily gates |
+| #66 candidate extraction | 108 evidence rows, 108 valid answer indices, no duplicate candidate stems |
+| #66 overlap and holds | 2,392 records already in main, 95 exact normalized stem overlaps, two held IDs retained |
+| #66 GitHub question-bank-inclusive Python job | 35 passed in [run 50465236783](https://github.com/AmoakoBarnie/KwizBox/actions/runs/50465236783/job/155713719225) |
+| #152 GitHub Python job | 170 passed in [run 53112240477](https://github.com/AmoakoBarnie/KwizBox/actions/runs/53112240477/job/164468554857) |
+| Required CI | 11/11 jobs passed for each head |
+
+The local checks parsed pinned GitHub file snapshots and did not write a database or reviewed branch. CI results remain historical to each exact head and do not certify #66 against current main.
+
+### Earlier snapshot
+
+The 30 December results remain in [the earlier audit](question-bank-reviews/2026-12-30.md).
+
+
 ## Question-bank review 2026-12-30
 
 [Report and CI links](question-bank-reviews/2026-12-30.md) · GitHub file snapshots with verified blob hashes. The local checks used only the relevant files. GitHub Actions ran the full suites against the earlier bases.
