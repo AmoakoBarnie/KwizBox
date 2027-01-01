@@ -1,4 +1,4 @@
-"""Private candidate release gate for the 60 original SHS1 Core Maths MCQs."""
+"""Release gate for the 60 original SHS1 Core Maths MCQs."""
 from collections import Counter
 from datetime import date, timedelta
 from itertools import permutations, product

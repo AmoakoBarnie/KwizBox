@@ -521,6 +521,7 @@
         94,
         97,
         98,
+        99,
         101,
         112,
         113,
@@ -531,19 +532,22 @@
         125,
         126,
         135,
+        136,
         138,
         140,
+        144,
         147,
         152,
         153,
+        154,
         155
       ],
       "verification": "Indexed official September 2023 NaCCA PDF; cited indicator pages checked from available indexed text. No full-file byte hash claimed."
     }
   ],
-  "reviewed_curriculum.json": "8c650d4612e91869958b12d1322c55cc1a50ec50e53480e6806229998c8b455e",
+  "reviewed_curriculum.json": "c5afcadee242aa29e933866bef30c14a246facfcb2360b61a1bd62163cd2d3d3",
   "curriculum_exceptions.json": "3354344892115c531b34374a16ac3dafdb02321bfbb25689c2017e115020dd1b",
-  "reviewed_questions.json": "9fc265d960f43feb9ef6388dad5ebb9ffaece9117fee07543bde2f0a18fd0337",
+  "reviewed_questions.json": "ddd3a6acbc18264927bcddd6ed8abf640a84413b70105c294f14a8a8e6774765",
   "CURRICULUM_AT_E714EB3.json": "6e4eb2081ca7513b29bcd6b7a7ca90fc936282b108deede049e77c5526dcb758",
   "before_shs2": {
     "revision": "2b2d1aafa70146b6102c5e94c59e4a916620e040",

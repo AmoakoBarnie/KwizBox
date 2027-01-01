@@ -532,6 +532,7 @@ fn coverage_additions_are_invisible_until_their_daily_start() {
                 && !JHS_432.contains(id)
                 && !GENERAL_SCIENCE_36.contains(id)
                 && !SHS1_ACCOUNTING_12.contains(id)
+                && !SHS1_CORE_MATHS_60.contains(id)
         });
         let body = request(&class, &subject, 12);
         let prior: Vec<_> = pool
@@ -577,6 +578,7 @@ fn second_rounds_preserve_prior_daily_draws_and_unlock_seven_groups() {
             !JHS_432.contains(id)
                 && !GENERAL_SCIENCE_36.contains(id)
                 && !SHS1_ACCOUNTING_12.contains(id)
+                && !SHS1_CORE_MATHS_60.contains(id)
         });
         let prior: Vec<_> = pool
             .iter()
@@ -778,4 +780,32 @@ fn jhs_expansion_preserves_daily_until_its_start_in_every_subject_and_mixed() {
         assert_eq!(pack.iter().collect::<HashSet<_>>().len(), 12);
     }
     assert_eq!(checked, 3 * 13);
+}
+
+const SHS1_CORE_MATHS_60: std::ops::RangeInclusive<i64> = -1146060..=-1146001;
+
+#[test]
+fn held_core_maths_preserves_named_and_mixed_draws() {
+    let groups = pools();
+    for subject in ["Mathematics", "Mixed"] {
+        let pool = &groups[&("S1".into(), subject.into())];
+        let body = request("S1", subject, 12);
+        let prior: Vec<_> = pool
+            .iter()
+            .copied()
+            .filter(|id| !SHS1_CORE_MATHS_60.contains(id))
+            .collect();
+        assert_eq!(pool.len() - prior.len(), 60);
+        for date in [(2026, 12, 31), (2027, 1, 1), (2027, 1, 4), (2027, 1, 31)] {
+            let before = available(&prior, &body, date);
+            let after = available(pool, &body, date);
+            assert_eq!(before, after);
+            for start in [None, Some(START)] {
+                assert_eq!(
+                    select(&before, &body, date, start),
+                    select(&after, &body, date, start)
+                );
+            }
+        }
+    }
 }

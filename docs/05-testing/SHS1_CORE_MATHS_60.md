@@ -33,3 +33,9 @@ The local review screened 5,669 current catalogue records and 8,289 archive / pe
 - Full-bank audit cannot complete in the partial local snapshot because prior image assets are absent; the 60 new questions pass the repository structural audit. Run full CI before merging. Verify the live inventory and a current backup before any installation.
 
 The owner approved publication and merge after passing checks. Production installation, deployment and Daily activation remain separate.
+
+## Follow-up audit on 1 January 2027
+
+The PR was rebased onto 4b9c20c. Two separately shuffled blind solves agreed with all keys. Two independent follow-up audits reviewed class, difficulty, correctness and curriculum fit. Q2 now gives the exact prime-factor condition for a terminating decimal. Q49 states that the school includes both day learners and boarders. Q60 specifies the necessary and sufficient operating condition and independence within each design. Both reviewers confirmed the clarifications. Options, correct keys, existing rows and Daily schedules are unchanged.
+
+The evidence now points to the Pythagoras applications for Q37–38, area conversion for Q44, validation of survey methods for Q49, statistical inference for Q55 and the independence test for Q57. Notes preserve the source numbering issues on printed pages 99 and 138. Difficulty remains an estimate for SHS 1.
