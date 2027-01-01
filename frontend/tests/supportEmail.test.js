@@ -11,3 +11,21 @@ test('accept a configured public contact without mail headers', () => {
     assert.equal(supportEmail(value), published)
   }
 })
+
+test('malformed mailboxes fall back to the published address', () => {
+  const fallback = supportEmail()
+  for (const value of [null, 1, {}, '   ', '.a@example.org', 'a.@example.org', 'a..b@example.org',
+    'a@-example.org', 'a@example-.org', 'a@example..org', 'a@example.org.', 'a@@example.org',
+    'a@example.org\n', 'a@localhost', 'a@a.org,b@b.org', 'a@a.org#fragment',
+    'a'.repeat(65) + '@example.org', 'a@' + 'x'.repeat(64) + '.org',
+    'a@' + ('x'.repeat(63) + '.').repeat(4) + 'org']) {
+    assert.equal(supportEmail(value), fallback)
+  }
+})
+
+test('public aliases, subdomains and permitted boundary lengths work', () => {
+  for (const value of ['first.last+team@school-1.example.org', 'a@b.co',
+    'a'.repeat(64) + '@' + 'b'.repeat(63) + '.org']) {
+    assert.equal(supportEmail(' ' + value + ' '), value)
+  }
+})

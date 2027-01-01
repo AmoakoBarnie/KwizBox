@@ -53,27 +53,43 @@ frontend/public/mascot-test.html
 frontend/tests/mascot-verify.mjs
 frontend/tests/pixel_probe.mjs
 
-# Keep private databases, exports, signing material and local config out of Git.
-*.db
-*.db.*
-*.db-journal
-*.sqlite
-*.sqlite3
-*.sqlite-*
-*.sqlite3-*
-*.dump
-*.bundle
-*.tar
-*.tar.gz
-*.tgz
-*.zip
-*.7z
-*.p12
-*.pem
-*.key
-*.jks
-*.keystore
-.env.*
-!.env.example
+# Match private formats on case-sensitive hosts as well. Keep in sync with
+# scripts/tests/test_public_files.py and the other ignore file.
+*.[dD][bB]
+*.[dD][bB].*
+*.[dD][bB]-*
+*.[sS][qQ][lL][iI][tT][eE]*
+*.[dD][uU][mM][pP]
+*.[bB][uU][nN][dD][lL][eE]
+*.[tT][aA][rR]
+*.[gG][zZ]
+*.[tT][gG][zZ]
+*.[zZ][iI][pP]
+*.7[zZ]
+*.[pP]12
+*.[pP][fF][xX]
+*.[pP][eE][mM]
+*.[kK][eE][yY]
+*.[jJ][kK][sS]
+*.[kK][eE][yY][sS][tT][oO][rR][eE]
+*.[sS][qQ][lL]
+.[eE][nN][vV]
+.[eE][nN][vV].*
+
+# Rust SQL sources, never database exports.
+!backend-rust/migrations/[0-9][0-9][0-9][0-9]_*.sql
+!backend-rust/src/practice_paths.sql
+!backend-rust/src/learner_questions.sql
+!backend-rust/src/reviewed_questions.sql
+!backend-rust/src/practice_questions.sql
+!backend-rust/src/install_reviewed_authored.sql
+!backend-rust/tests/fixtures/admin/seed.sql
+!backend-rust/tests/fixtures/admin/security_extras.sql
+
+# Only the reviewed examples and public Vite settings are tracked.
+!/.env.example
+!backend/.env.example
+!backend-rust/.env.example
+!frontend/.env.example
 !frontend/.env.development
 !frontend/.env.production

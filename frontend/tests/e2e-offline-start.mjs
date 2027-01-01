@@ -139,7 +139,7 @@ async function installed(page) {
   }, undefined, { timeout: 30000 })
 }
 
-async function controlledNavigation(page, url) {
+async function navigateWithWorker(page, url) {
   // The worker deliberately does not claim existing clients. An activated
   // registration can still race the browser's first controlled navigation.
   // Wait for actual service-worker control while online; never relax the
@@ -153,6 +153,10 @@ async function controlledNavigation(page, url) {
     timeout: 15000,
     intervals: [250, 500, 1000],
   }).toBe(true)
+}
+
+async function controlledNavigation(page, url) {
+  await navigateWithWorker(page, url)
   await expect(page.locator('[data-offline-shell="ready"]')).toBeVisible({ timeout: 40000 })
 }
 
@@ -560,8 +564,9 @@ db.close()
   ;({ context, page } = state)
   await page.goto(`${base}/choose-quiz?offline=true`)
   await installed(page)
-  await page.reload()
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  // The old network-only worker cannot signal modern shell readiness.
+  // Establish real navigation control before constructing legacy caches.
+  await navigateWithWorker(page, page.url())
   await page.evaluate(async origin => {
     const rootCache = await caches.open(`workbox-precache-v2-${origin}/`)
     await rootCache.put('/legacy-root-marker', new Response('obsolete root shell'))
