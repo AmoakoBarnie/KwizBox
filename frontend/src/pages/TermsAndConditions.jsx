@@ -1,3 +1,4 @@
+import SupportContact from '../components/SupportContact.jsx'
 import CampusHeader from '../components/CampusHeader.jsx'
 import { useNavigate } from 'react-router-dom'
 
@@ -149,9 +150,8 @@ export default function TermsAndConditions() {
         <section className="policy-section">
           <h2 className="policy-h2">14. Contact</h2>
           <p>
-            Questions about these terms, the Privacy Policy, or the App itself can go to the
-            operator at <strong>amoakobarnie@gmail.com</strong>. The app is KwizBox, Ghana STEM
-            Trivia.
+            For questions about the terms, privacy or the app, contact the KwizBox operator.{' '}
+            <SupportContact />
           </p>
           <p>
             We aim to answer reasonable inquiries in a reasonable time. This channel is for app

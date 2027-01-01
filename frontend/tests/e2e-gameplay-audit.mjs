@@ -139,6 +139,21 @@ async function finishPendingProgressQuiz(f) {
 }
 
 try {
+  await run('About and all policies share the configured public contact', async () => {
+    const f = await fixture()
+    try {
+      for (const path of ['/about', '/privacy-policy', '/cookie-policy', '/terms-and-conditions']) {
+        await f.page.goto(base + path)
+        const link = f.page.locator('a[href^="mailto:"]')
+        await expect(link).toHaveCount(1)
+        await expect(link).toBeVisible()
+        await expect(link).toHaveText('help+qa@example.org')
+        await expect(link).toHaveAttribute('href', 'mailto:help+qa@example.org')
+      }
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
   await run('Perfect Run revision is local, resets on refresh and leaves the original score intact', async () => {
     const f = await fixture()
     const { page, context } = f

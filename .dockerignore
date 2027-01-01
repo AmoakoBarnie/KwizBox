@@ -34,5 +34,35 @@ preview-assets
 frontend/tests
 *.log
 
-# The sanitized seed is the one intentional binary in the build context.
+# Match private formats on case-sensitive hosts as well. Keep in sync with
+# scripts/tests/test_public_files.py and the other ignore file.
+**/*.[dD][bB]
+**/*.[dD][bB].*
+**/*.[dD][bB]-*
+**/*.[sS][qQ][lL][iI][tT][eE]*
+**/*.[dD][uU][mM][pP]
+**/*.[bB][uU][nN][dD][lL][eE]
+**/*.[tT][aA][rR]
+**/*.[gG][zZ]
+**/*.[tT][gG][zZ]
+**/*.[zZ][iI][pP]
+**/*.7[zZ]
+**/*.[pP]12
+**/*.[pP][fF][xX]
+**/*.[pP][eE][mM]
+**/*.[kK][eE][yY]
+**/*.[jJ][kK][sS]
+**/*.[kK][eE][yY][sS][tT][oO][rR][eE]
+**/*.[sS][qQ][lL]
+**/.[eE][nN][vV]
+**/.[eE][nN][vV].*
+
+# Rust SQL sources, never database exports.
+!backend-rust/migrations/[0-9][0-9][0-9][0-9]_*.sql
+!backend-rust/src/practice_paths.sql
+!backend-rust/src/learner_questions.sql
+!backend-rust/src/reviewed_questions.sql
+!backend-rust/src/practice_questions.sql
+!backend-rust/src/install_reviewed_authored.sql
+# Generated questions-only seed for the legacy build.
 !deploy/trivia-seed.db
