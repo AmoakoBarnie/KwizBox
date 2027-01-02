@@ -108,6 +108,7 @@ export function tailor(mesh, type, gender, look) {
   const pixels = result.data
   pixels.set(base)
   const shirt = rgb(uniform.shirt), cloth = rgb(uniform.fabric), trim = rgb(uniform.trim)
+  const weave = [trim, cloth, trim, [29, 33, 45], cloth]
   const satchel = rgb('#0b8996')
   const complexion = skin && skin[0] !== 'warm' ? rgb(skin[2]) : null
   const hem = gender === 'female' ? (type === 'shs' ? 1.91 : 1.53) : (type === 'shs' ? 0.49 : 1.58)
@@ -132,6 +133,10 @@ export function tailor(mesh, type, gender, look) {
       if (uniform.id === 'forest') stripe = distance > 0.48 && Math.abs(y - 0.06) < 0.048
       if (uniform.id === 'cocoa') stripe = distance < 0.023 && y < 0.26
       colour = stripe ? trim : shirt
+      if (uniform.id === 'heritage' && (distance < 0.069 || (distance > 0.41 && Math.abs(y - 0.05) < 0.052))) {
+        const band = Math.floor((distance < 0.07 ? y : across) * 23)
+        colour = weave[((band % 5) + 5) % 5]
+      }
       scale = (light / 236) ** 1.7
     } else if (labels[i] === FABRIC && recolour) {
       const y = height[i] - hem

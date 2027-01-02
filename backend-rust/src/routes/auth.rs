@@ -122,7 +122,7 @@ struct PasswordChangeRequest {
 const VALID_CLASSES: &[&str] = &["B4", "B5", "B6", "B7", "B8", "B9", "S1", "S2", "S3"];
 const VALID_GENDERS: &[&str] = &["male", "female", "other"];
 const VALID_HAIR: &[&str] = &["original", "curls", "puffs", "twists"];
-const FREE_UNIFORMS: &[&str] = &["classic", "cocoa", "forest"];
+const FREE_UNIFORMS: &[&str] = &["classic", "cocoa", "forest", "heritage"];
 const VALID_AVATAR_SKINS: &[&str] = &["cool", "deep", "light", "warm"];
 const VALID_AVATAR_HATS: &[&str] = &["beanie", "kente_cap", "none", "school_cap", "sun_hat"];
 const VALID_AVATAR_ACCESSORIES: &[&str] = &[

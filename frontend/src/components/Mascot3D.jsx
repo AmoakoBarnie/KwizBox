@@ -3,6 +3,7 @@ import { useGLTF } from '@react-three/drei'
 import { clone as cloneSkeleton } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { lazy, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import * as THREE from 'three'
+import { previewClip } from '../avatarPose.js'
 import { resolveClipName } from '../mascotClips.js'
 import { createWalkRig } from '../walkRig.js'
 import { HEIGHT } from '../walkMotion.js'
@@ -90,7 +91,7 @@ function renderStep(actor, walk, now) {
   actor.rig.pose(frame, walk)
 }
 
-export default function Mascot3D({ type, gender, size, state, walk, still, avatar, turn = 0, fill = 0.82 }) {
+export default function Mascot3D({ type, gender, size, state, walk, still, freeze, avatar, turn = 0, fill = 0.82 }) {
   // All four models use meshopt. Load only the requested model, without Draco.
   const model = useGLTF(MODEL_PATHS[type][gender], false, true)
   const walking = Boolean(walk)
@@ -104,20 +105,27 @@ export default function Mascot3D({ type, gender, size, state, walk, still, avata
   }, [model, fill, type, gender, walking, interactive, skin, hair, hat, outfit, accessory])
   useLayoutEffect(() => actor.dress(), [actor])
   const [resolution, setResolution] = useState(1.5)
-  const paused = useSyncExternalStore(subscribeVisibility, hidden)
+  const paused = useSyncExternalStore(subscribeVisibility, hidden) || freeze
   const [webgl, setWebgl] = useState(supportsWebGL)
   const wanted = walking ? 'walk' : state === 'thinking' ? 'idle' : state
-  const clip = resolveClipName(model.animations.map(a => a.name), wanted)
+  const clip = wanted === 'nod' || wanted === 'jump'
+    ? wanted : resolveClipName(model.animations.map(a => a.name), wanted)
 
   useLayoutEffect(() => {
     if (actor.rig) return actor.rig.dispose
-    const animation = THREE.AnimationClip.findByName(model.animations, clip)
+    const preview = previewClip(clip, actor.mixer.getRoot())
+    const animation = preview || THREE.AnimationClip.findByName(model.animations, clip)
     if (!animation) return
     const action = actor.mixer.clipAction(animation).reset().play()
     // The GLBs face +X. Point the face at the +Z camera between turns.
     actor.pivot.rotation.y = -Math.PI / 2 + turn
-    actor.mixer.update(still ? animation.duration * 0.25 : 0)
-    return () => { action.stop() }
+    // Freeze toggles the frame loop only. Sample a still pose on a new
+    // selection while frozen, without restarting the clip on pause/resume.
+    actor.mixer.update(still || freeze ? animation.duration * 0.25 : 0)
+    return () => {
+      action.stop()
+      if (preview) actor.mixer.uncacheClip(preview)
+    }
   }, [actor, model, clip, still, turn])
 
   const software = <SoftwareMascot turn={turn} actor={actor} size={size} still={still || paused} walk={walk} renderStep={renderStep} clip={clip} />

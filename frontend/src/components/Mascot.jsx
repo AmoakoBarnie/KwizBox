@@ -17,7 +17,7 @@ export function useStillMascots() {
 // must never replace the rest of the screen or change a future visit.
 export default function Mascot({
   state = 'thinking', size = 120, gender, classLevel, walk,
-  avatar, type, fill, turn = 0,
+  avatar, type, fill, turn = 0, paused = false,
 }) {
   const still = useStillMascots()
   const stage = type === 'shs' || isSeniorClass(classLevel) ? 'shs' : 'youth'
@@ -27,7 +27,7 @@ export default function Mascot({
     <MascotBoundary key={stage + model} fallback={space}>
       <Suspense fallback={space}>
         <Mascot3D type={stage} gender={model} size={size} fill={fill}
-          state={state} walk={walk} still={still} avatar={avatar} turn={turn} />
+          state={state} walk={walk} still={still} freeze={paused} avatar={avatar} turn={turn} />
       </Suspense>
     </MascotBoundary>
   )

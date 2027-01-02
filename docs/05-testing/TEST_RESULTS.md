@@ -1,5 +1,11 @@
 # TEST_RESULTS.md
 
+## 2027-01-02 | Avatar wardrobe and pose previews
+
+Based on `7dc8e6d`. From `frontend/`, `node --test tests/avatarWardrobe.test.js` passed 4/4 locally. The checks cover the six-slot limit, duplicates, deletion, learner isolation, malformed and unavailable storage, and cosmetic IDs. `git diff --check` passed in the scoped checkout.
+
+The browser regression runs in `node tests/run-gameplay-browser.mjs` with isolated responses. It covers scenes, animation, undo, reset, reload, saving after a rejection, a locked preset and three viewport widths. The Rust auth regression checks that Heritage is free while the Royal uniform still requires ownership. See the pull request checks for full build, browser and Rust results. No live account, deployment or physical device test was used.
+
 ## 2027-01-01 | Theme previews and avatar editing
 
 Local checks on the wardrobe and theme changes based on `1e0b979`. Browser checks used Chromium with fixtures or disposable accounts. No live learner data or balances were used.

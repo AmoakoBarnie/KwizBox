@@ -5,7 +5,7 @@ import Mascot from './Mascot.jsx'
 import { DressIcon } from './AvatarArt.jsx'
 import './OutfitStage.css'
 
-export default function OutfitStage({ avatar, classLevel, theme, children }) {
+export default function OutfitStage({ avatar, classLevel, theme, children, pose, paused }) {
   const [turn, setTurn] = useState(0)
   const [zoom, setZoom] = useState(false)
   const drag = useRef(null)
@@ -31,7 +31,8 @@ export default function OutfitStage({ avatar, classLevel, theme, children }) {
       <Campus preview={theme} />
       <div className="dress-plinth" />
       <div className="dress-model">
-        <Mascot avatar={avatar} classLevel={classLevel} size={372} fill={0.805} turn={turn * Math.PI / 6} />
+        <Mascot avatar={avatar} classLevel={classLevel} size={372} fill={pose === 'jump' ? 0.755 : 0.805}
+          state={pose} paused={paused} turn={turn * Math.PI / 6} />
       </div>
       {children}
       <button type="button" className="dress-round dress-zoom" aria-label={zoom ? 'Show full outfit' : 'Zoom in'}

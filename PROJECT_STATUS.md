@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2027-01-02 | Avatar wardrobe and pose previews
+
+The existing 3D editor now supports a free Heritage uniform, a scene picker, four poses, reset and six local favourites. The server still checks paid uniform ownership. See the [wardrobe checks](docs/05-testing/THEME_SHOP.md). A release and physical device checks remain pending.
+
 ## 2027-01-01 | Theme previews and avatar editing
 
 My Progress now offers free outfit previews, an optional **Try a look** mode and undo and redo. All six scenes have updated artwork. The existing account, ownership and wallet rules still apply. [Local checks](docs/05-testing/THEME_SHOP.md) cover the web client. Physical device and release verification remain open.
