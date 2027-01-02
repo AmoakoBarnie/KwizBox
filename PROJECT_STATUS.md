@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2027-01-02 | Gameplay scoring and recovery
+
+[PR #156](https://github.com/AmoakoBarnie/KwizBox/pull/156) covers online quiz ownership, confirmation of saved Duo results and one scored Daily finish per learner, UTC draw day and selection. [ADR 025](docs/07-project-history/decisions/ADR-025-gameplay-score-confirmation.md) requires no new migration. Production release and device checks remain open.
+
 ## 2027-01-01 | Theme previews and avatar editing
 
 My Progress now offers free outfit previews, an optional **Try a look** mode and undo and redo. All six scenes have updated artwork. The existing account, ownership and wallet rules still apply. [Local checks](docs/05-testing/THEME_SHOP.md) cover the web client. Physical device and release verification remain open.

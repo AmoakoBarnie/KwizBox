@@ -136,6 +136,15 @@ async fn remap_daily_marks_to_current_practice_labels_once_without_rewriting_his
     let env = Env::new().await;
     let token = env.guest("daily").await;
     play(&env, &token, true, 1).await;
+    let first = learning(&env, &token).await;
+    play(&env, &token, true, 0).await;
+    assert_eq!(learning(&env, &token).await, first);
+    // A second credited Daily mark from another UTC selection day, also
+    // finished today. Keep both marks to exercise historical topic remapping.
+    sqlx::query("UPDATE quiz_attempts SET created_at = created_at - 86400")
+        .execute(&env.pool)
+        .await
+        .unwrap();
     play(&env, &token, true, 0).await;
     // Simulate a practice catalogue that moves #8 into a topic with older
     // progress, while keeping the old topic playable through another item.

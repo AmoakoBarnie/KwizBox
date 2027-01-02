@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2027-01-02 | Gameplay scoring and recovery
+
+If a Duo result takes too long to arrive, KwizBox checks for a saved score before offering a retry. On shared devices, a change of account pauses the start of an online quiz. Your first Daily finish for each selection counts toward your score. You can replay it for practice and review.
+
 ## 2027-01-01 | Theme previews and avatar editing
 
 You can now compare light and dark versions of each theme and tap a shirt to see it on your mascot. Drag to turn, zoom in and try several changes together. Save the whole look or cancel. Individual edits still save automatically, with undo and redo available during the visit.

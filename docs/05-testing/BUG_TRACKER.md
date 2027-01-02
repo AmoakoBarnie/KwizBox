@@ -1,5 +1,9 @@
 # BUG_TRACKER.md
 
+## 2027-01-02 | Gameplay scoring and recovery
+
+A lost reply could hide a saved Duo score, an account change in another tab could start a quiz for the wrong player, and multiple Daily submissions could earn duplicate credit. The [gameplay audit](GAMEPLAY_SCORE_AUDIT.md) links the recovery, ownership and transaction checks.
+
 ## 2027-01-01 | Theme previews and avatar editing
 
 The wardrobe used to replace its undo point before the server confirmed a save. A failed request could make Undo send the same look again. The editor now advances saved history only on success and keeps an unsuccessful trial available to retry. The [wardrobe test](../../frontend/tests/e2e-avatar.mjs) checks both failures.

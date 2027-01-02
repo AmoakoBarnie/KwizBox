@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { chromium } from 'playwright'
 import { expect } from '@playwright/test'
+import { scoreRecovery } from './score-recovery.mjs'
 
 const frontend = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const repository = resolve(frontend, '..')
@@ -53,6 +54,7 @@ for level, subject, count, offset in [
     ('S1', 'Biology', 12, 500), ('S2', 'Biology', 12, 600), ('S2', 'Physics', 12, 700),
     ('S3', 'Biology', 12, 800), ('S3', 'Physics', 12, 900),
     ('S3', 'Religious and Moral Education', 12, 1000),
+    ('B5', 'Mathematics', 36, 1100),
 ]:
     for i in range(count):
         db.execute("""INSERT INTO questions
@@ -577,7 +579,9 @@ db.close()
   console.log('PASS SHS 1–3 Physics and Biology, 320px guest preview and 1366px signed-in host')
   assert.deepEqual(errors, [])
   console.log('PASS BS and SHS previews, SHS 3 registration, saved code and return login')
-  console.log('PASS 6/6 built-app/Rust/SQLite browser scenarios')
+  await context.close()
+  await scoreRecovery(browser, base)
+  console.log('PASS 10/10 built-app/Rust/SQLite browser scenarios')
 } catch (error) {
   if (log) console.error(log)
   throw error

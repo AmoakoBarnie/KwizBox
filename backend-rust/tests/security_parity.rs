@@ -603,6 +603,7 @@ async fn cors_matches_python_origins_headers_and_credentials() {
         "authorization",
         "content-type",
         "x-requested-with",
+        "x-quiz-player",
         "accept",
         "origin",
     ] {

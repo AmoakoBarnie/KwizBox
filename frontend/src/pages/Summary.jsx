@@ -175,8 +175,8 @@ function renderSummary({
 
   const { total, correct, accuracy, score, feedback } = result
   // `streak` on a normal submit is the DAY streak; the in-quiz best streak now
-  // comes back separately as `best_streak` (server-computed). Challenge-mode
-  // client results set streak = client-tracked best streak, hence the fallback.
+  // comes back separately as `best_streak`. A duel receipt maps the
+  // server's best answer streak to the existing challenge `streak` field.
   const bestStreak = bestAnswerStreak(result)
   const pct = Math.round(accuracy * 100)
   const mistakes = feedback.filter((f) => !f.is_correct)
@@ -258,6 +258,12 @@ function renderSummary({
         </div>
       </header>
 
+      {result.daily_practice && (
+        <p className="offline-practice-banner summary-offline-banner" role="status">
+          Daily practice · Your first result for this selection counts. This replay adds no points or rewards.
+        </p>
+      )}
+
       {offline && (
         <p className="offline-practice-banner summary-offline-banner" role="status">
           <Icon name="offline" /> Offline practice result · saved on this device only. XP, badges and leaderboards were not updated.
@@ -303,7 +309,7 @@ function renderSummary({
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ delay: 0.35, type: 'spring', stiffness: 300, damping: 14 }}
                 >
-                  <Icon name="sun" /> Daily Challenge
+                  <Icon name="sun" /> {result.daily_practice ? 'Daily practice' : 'Daily Challenge'}
                 </motion.span>
               )}
               {result?.daily_streak > 0 && (
@@ -449,7 +455,9 @@ function renderSummary({
           )}
         </div>
 
-        <RoundReview feedback={feedback} canRevise={revisionMistakes.length > 0} reportAttempt={reportAttempt} />
+        {result.recovered
+          ? <p role="status">Your official score was saved. The answer review is no longer available for this duel.</p>
+          : <RoundReview feedback={feedback} canRevise={revisionMistakes.length > 0} reportAttempt={reportAttempt} />}
       </div>
     </motion.div>
   )
@@ -501,7 +509,8 @@ export default function Summary() {
   const freshAudio = Boolean(result && state?.audioTimeOrigin === performance.timeOrigin && state?.audioEventId)
   useEffect(() => {
     if (!result || !displayResult || displayResult._owner_id == null || !user || isGuest
-        || displayResult.offline || displayResult.unofficial || announcedResult.current === result) return
+        || displayResult.recovered || displayResult.offline || displayResult.daily_practice
+        || displayResult.unofficial || announcedResult.current === result) return
     if (window.__lastQuizUserId !== user.id) delete window.__lastQuizBadgeIds
     window.__lastQuizResult = displayResult
     window.__lastQuizCfg = cfg

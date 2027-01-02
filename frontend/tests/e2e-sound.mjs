@@ -63,7 +63,7 @@ try {
     if (url.pathname.startsWith('/audio/')) musicRequests++
     if (url.pathname === '/auth/me') return route.fulfill({ status: 401, json: { detail: 'Guest' } })
     if (url.pathname === '/quiz/pack') return route.fulfill({
-      headers: { 'X-Quiz-Attempt-Id': 'audio-test' },
+      headers: { 'X-Quiz-Player': 'anonymous', 'X-Quiz-Attempt-Id': 'audio-test' },
       json: [1, 2].map(id => ({
         id, class_level: 'B4', difficulty: 'Easy', question: 'Choose an answer',
         subject: listening ? 'English' : 'Mathematics', options: ['A', 'B', 'C', 'D'],

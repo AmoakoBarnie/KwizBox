@@ -47,6 +47,8 @@ through every step, including a turn. Respect reduced motion.
 | REQ-QUIZ-012 | Learners can follow a class-specific journey, daily plan and revision list, retry saved mistakes with optional reviewed guidance, and view strengths and weekly change | [My Learning](../APP_DOCUMENTATION.md#my-learning) |
 | REQ-QUIZ-013 | Provide music and event feedback across game modes, persistent mute, independent music and effects levels, and quiet practice. Defer to lesson audio, preserve visual feedback and allow play without sound support. | Implemented on feature branch, device checks pending |
 | REQ-QUIZ-014 | Players and online guests may flag an issued question from their own completed online quiz using a preset reason. Retain no learner identity or answer in the report. | [Reporting](../APP_DOCUMENTATION.md#report-a-question) |
+| REQ-QUIZ-015 | Score the first completed Daily selection for each learner and UTC draw date. Label later completions as practice. | [Local patch](../07-project-history/decisions/ADR-025-gameplay-score-confirmation.md) |
+| REQ-QUIZ-016 | Pause when the account shown at quiz issuance differs from the authenticated player. Bind scoring and review to the confirmed owner. | Local patch |
 
 ## Functional requirements — CHAL (friend challenges)
 
@@ -57,6 +59,7 @@ through every step, including a turn. Respect reduced motion.
 | REQ-CHAL-003 | Challenge comparison leaderboard with player ranks | Implemented |
 | REQ-CHAL-004 | Challenge codes expire after 24 hours | Implemented |
 | REQ-CHAL-005 | Reopening an active duel as the same player resumes the first unanswered question. Keep the clock, previous choices and score, and leave the other player’s progress intact. | Implemented |
+| REQ-CHAL-006 | Announce a finish only for a saved score. Resolve a lost response for the original player and allow a direct retry of eligible locked answers. | Local patch |
 
 ## Functional requirements — CURR (curriculum)
 

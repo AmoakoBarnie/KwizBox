@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2027-01-02 | Gameplay scoring and recovery
+
+For a future approved release, verify the [backup and restore checks](#phase-1-release-checks), release the web client and Rust service together and refresh older tabs. Check a lost Duo reply, a shared-browser account change and two concurrent Daily finishes with disposable accounts. See the [gameplay audit](docs/05-testing/GAMEPLAY_SCORE_AUDIT.md).
+
 ## 2027-01-01 | Theme previews and avatar editing
 
 On a phone, open **My Progress → Avatar → Try a look**, combine a hat with a locked uniform and open the shop. Close the preview and confirm the draft remains. Test a slow connection, large text and horizontal turns alongside vertical scrolling. See the [wardrobe checklist](docs/05-testing/THEME_SHOP.md). This change needs no migration or new models.

@@ -18,7 +18,8 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../auth.jsx'
 import { api, mediaUrl } from '../api.js'
-import { useDuelRoom } from '../duel.js'
+import { useDuelRoom, useRivalResult } from '../duel.js'
+import { duelReceipt, savedDuelResult } from '../duelResult.js'
 import Mascot, { useStillMascots } from '../components/Mascot.jsx'
 import Campus from '../components/Campus.jsx'
 import WalkingMascot from '../components/WalkingMascot.jsx'
@@ -84,6 +85,34 @@ export default function Quiz() {
   return <QuizRound key={roomCode ? `${roomCode}:${user.id}` : 'quiz'} roomCode={roomCode} />
 }
 
+function AccountChanged() {
+  const { refreshUser, user } = useAuth()
+  const nav = useNavigate()
+  const [status, setStatus] = useState('checking')
+  useEffect(() => {
+    let active = true
+    refreshUser().then(() => {
+      if (active) setStatus('ready')
+    }).catch(error => {
+      if (active) setStatus(error.status === 401 ? 'ready' : 'failed')
+    })
+    return () => { active = false }
+  }, [refreshUser])
+  return (
+    <div className="screen center">
+      <p role="alert">Your account changed. This quiz is paused.</p>
+      {status === 'checking' && <p role="status">Checking your account…</p>}
+      {status === 'ready' && <>
+        <p>{user ? `Now playing as ${user.nickname}` : 'You are signed out.'}</p>
+        <button className="btn primary" onClick={() => nav(user ? '/play' : '/', { replace: true })}>
+          {user ? 'Choose a quiz' : 'Sign in or play as guest'}
+        </button>
+      </>}
+      {status === 'failed' && <button className="btn" onClick={() => window.location.replace('/')}>Reload account</button>}
+    </div>
+  )
+}
+
 function QuizRound({ roomCode }) {
   const still = useStillMascots()
   const { token, user, loading: authLoading, refreshUser } = useAuth()
@@ -105,10 +134,14 @@ function QuizRound({ roomCode }) {
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [submitBlocked, setSubmitBlocked] = useState(false)
+  const [duelCheck, setDuelCheck] = useState(false)
   const [misses, setMisses] = useState([])
   const [gradedOutcomes, setGradedOutcomes] = useState([])
   const [recalled, setRecalled] = useState(false)
-  const [attemptId, setAttemptId] = useState(null)
+  const [attempt, setAttempt] = useState(null)
+  const attemptId = attempt?.id
+  const dailyPractice = attempt?.dailyPractice === true
+  const [accountChanged, setAccountChanged] = useState(false)
   const [startedAt, setStartedAt] = useState(null)
   const completedAt = useRef(null)
   const clock = useRef(null)
@@ -128,10 +161,8 @@ function QuizRound({ roomCode }) {
   const submissionPayload = useRef(null)
   const mounted = useRef(false)
   const soundedQuestion = useRef(null)
-  // Challenge mode helpers: best in-quiz streak (the `streak` state resets on a
-  // wrong answer, so the maximum must be tracked separately) and per-question
-  // review data — the challenge submit endpoint grades server-side but returns
-  // no feedback, so the client rebuilds it from the locked answers.
+  // Keep the locked feedback for review. Older submit replies can omit
+  // the best streak, so retain the maximum observed during the round.
   const [bestStreak, setBestStreak] = useState(0)
   const [review, setReview] = useState([])
 
@@ -139,6 +170,7 @@ function QuizRound({ roomCode }) {
   // each player can see the other's progress. The official score still comes
   // from the challenge submit endpoint — never from this socket.
   const duel = useDuelRoom(roomCode, user?.nickname)
+  const savedRival = useRivalResult(roomCode, user?.id, duel.scoreRevision, pack?.length)
   const liveCorrect = review.reduce((n, f) => n + (f.is_correct ? 1 : 0), 0)
   const liveScore = review.reduce((n, f) => n + (f.points || 0), 0)
 
@@ -254,12 +286,12 @@ function QuizRound({ roomCode }) {
       const filters = cfg.daily || perfectRun || reading || calculations || listening ? cfg : { ...cfg, exclude_ids: recentIds(user?.id) }
       let issued
       try {
-        issued = await api.packWithAttempt(filters, token, signal)
+        issued = await api.packWithAttempt(filters, token, signal, user?.id)
       } catch (e) {
         if (signal.aborted) return
         if (filters.exclude_ids?.length && /No questions found|404/.test(e.message)) {
           sessionSeen.clear()
-          issued = await api.packWithAttempt(cfg, token, signal)
+          issued = await api.packWithAttempt(cfg, token, signal, user?.id)
         } else { throw e }
       }
       if (signal.aborted) return
@@ -280,10 +312,34 @@ function QuizRound({ roomCode }) {
       }
       if (reading) setPassageOpen(true)
       if (!cfg.daily && !reading && !calculations && !listening) issued.questions.forEach((q) => sessionSeen.set(q.id, Date.now()))
-      setAttemptId(issued.attemptId)
+      setAttempt({ id: issued.attemptId, ownerId: issued.ownerId, dailyPractice: issued.dailyPractice })
       setPack(issued.questions); setStartedAt(Date.now())
     } catch (e) {
       if (!signal.aborted) {
+        if (roomCode && [409, 410].includes(e.status)) {
+          // A restart may have happened after commit but before the receipt.
+          // Pending choices are removed on commit. Never invent a review.
+          try {
+            const board = await api.challenge.compare(roomCode, signal, user.id)
+            const saved = savedDuelResult(board, roomCode, user.id)
+            if (signal.aborted) return
+            if (saved) {
+              nav('/summary', { replace: true, state: {
+                result: { ...saved, _owner_id: user.id, challenge: { code: roomCode }, feedback: [], recovered: true },
+                cfg: { class_level: board.class_level, subject: board.subject },
+              } })
+              return
+            }
+          } catch (lookupError) {
+            if (signal.aborted) return
+            setErr(lookupError.status === 409 ? lookupError.message : 'Could not check your result. Reconnect and retry.')
+            return
+          }
+        }
+        if (!offline && !roomCode && e.status === 409) {
+          setAccountChanged(true)
+          return
+        }
         setErr(e.message)
         playSound('error')
       }
@@ -347,6 +403,14 @@ function QuizRound({ roomCode }) {
     })
   }, [roomCode, pack, review.length, liveCorrect, liveScore, duel.status, duel.sendProgress])
 
+  // A reconnect can also refresh the identity during an issued round.
+  // Never silently acquire a second attempt on behalf of that learner.
+  if (attempt && !user && attempt.ownerId != null && navigator.onLine === false) {
+    return <div className="screen center" role="status">Reconnect to continue this quiz with the same account.</div>
+  }
+  if (accountChanged || (attempt && attempt.ownerId !== (user?.id ?? null))) {
+    return <AccountChanged />
+  }
   if (loading) return <div className="screen center"><div className="spinner" /> <p>Loading questions…</p></div>
   if (err) return (
     <div className="screen center">
@@ -452,8 +516,8 @@ function QuizRound({ roomCode }) {
 
     const { is_correct, correct_index, explanation } = checked
     const newStreak = is_correct ? streak + 1 : 0
-    const newCombo = challenge ? 1 : streakMultiplier(newStreak)
-    const pts = is_correct
+    const newCombo = challenge || dailyPractice ? 1 : streakMultiplier(newStreak)
+    const pts = is_correct && !dailyPractice
       ? (challenge ? baseQuestionPoints(q.difficulty) : questionPoints(q.difficulty, seconds_taken, newStreak))
       : 0
     setStreak(newStreak)
@@ -532,69 +596,59 @@ function QuizRound({ roomCode }) {
     const max_streak = Math.max(bestStreak, streak)
     if (challenge) {
       try {
-        // Server-authoritative: the challenge endpoint re-grades every answer
-        // against the stored answer keys; client points are never trusted.
-        const res = await api.challenge.submit({
-          code: challenge.code, player: user.id,
-          answers: finalAnswers.map((a) => ({ question_id: a.question_id, selected_index: a.selected_index })),
-        }, token)
+        let receipt
+        if (!duelCheck) {
+          // Every retry submits the same locked array. A failed POST leaves
+          // the outcome unknown until a player-bound lookup succeeds.
+          submissionPayload.current ??= {
+            code: challenge.code, player: user.id,
+            answers: finalAnswers.map(({ question_id, selected_index }) => ({ question_id, selected_index })),
+          }
+          try {
+            const res = await api.challenge.submit(submissionPayload.current, token)
+            receipt = duelReceipt(res, finalAnswers.length)
+          } catch {
+            if (!mounted.current) return
+            setDuelCheck(true)
+          }
+        }
+        if (!receipt) {
+          const board = await api.challenge.compare(challenge.code, undefined, user.id)
+          if (!mounted.current) return
+          receipt = savedDuelResult(board, challenge.code, user.id, finalAnswers.length)
+          if (!receipt) {
+            const retry = board.retry_available === true
+            setDuelCheck(false)
+            setSubmitBlocked(!retry)
+            setSubmitError(retry
+              ? 'Your score has not been saved. Your answers are locked. Retry to save them.'
+              : 'No score was saved and this duel can no longer accept these answers.')
+            return
+          }
+        }
         if (!mounted.current) return
-        // Progress is optional follow-up work. A slow refresh must not hide
-        // the committed result or keep the result button disabled.
-        if (user) refreshUser().catch(() => {})
-        // Tell the rival we finished (display only; res is the official score).
         duel.sendFinished({
-          index: finalAnswers.length,
-          total: res.total,
-          correct: res.correct,
-          score: res.score,
+          index: receipt.total, total: receipt.total, correct: receipt.correct, score: receipt.score,
         })
         const result = {
-          _owner_id: user?.id ?? null,
-          _played_at: completedAt.current,
-          session_id: res.session_id ?? 0,
-          total: res.total,
-          correct: res.correct,
-          accuracy: res.accuracy,
-          score: res.score,
-          streak: max_streak,
-          feedback: review,
-          challenge: { code: challenge.code },
+          ...receipt, streak: receipt.streak ?? max_streak,
+          _owner_id: user.id, _played_at: completedAt.current,
+          feedback: review, challenge: { code: challenge.code },
         }
+        refreshUser().catch(() => {})
         try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
         try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
         nav('/summary', { state: { result, cfg, ...audioState } })
-      } catch (e) {
+      } catch (error) {
         if (!mounted.current) return
-        // Could not submit (challenge expired, already submitted, signed out…).
-        // Still show the player their answers as an unofficial client-graded
-        // result so the review is not lost — it just won't enter the challenge
-        // leaderboard.
-        const graded = review.filter((f) => f.is_correct).length
-        const total = finalAnswers.length
-        const unofficialScore = review.reduce((s, f) => s + (f.points || 0), 0)
-        duel.sendFinished({
-          index: total, total, correct: graded, score: unofficialScore,
-        })
-        const result = {
-          _owner_id: user?.id ?? null,
-          _played_at: completedAt.current,
-          session_id: 0,
-          total,
-          correct: graded,
-          accuracy: total ? graded / total : 0,
-          score: unofficialScore,
-          streak: max_streak,
-          feedback: review,
-          challenge: { code: challenge.code },
-          unofficial: true,
-          unofficial_reason: e.message || 'Challenge score could not be submitted',
-        }
-        try { localStorage.setItem('kwizbox_last_result', JSON.stringify(result)) } catch {}
-        try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(cfg)) } catch {}
-        nav('/summary', { state: { result, cfg, ...audioState } })
+        const blocked = terminalQuizStatuses.has(error.status)
+        setDuelCheck(!blocked)
+        setSubmitBlocked(blocked)
+        setSubmitError(blocked ? error.message : 'Could not check your result. Reconnect and check again.')
       } finally {
         submissionInFlight.current = false
+        advancing.current = false
+        if (mounted.current) setSubmitting(false)
       }
       return
     }
@@ -609,7 +663,7 @@ function QuizRound({ roomCode }) {
       }
       const res = await api.submit(submissionPayload.current, token)
       if (!mounted.current) return
-      if (user) refreshUser().catch(() => {})
+      if (attempt.ownerId != null) refreshUser().catch(() => {})
       const summaryCfg = { ...cfg, perfect_run: perfectRun }
       const mediaByQuestionId = Object.fromEntries(
         (pack || [])
@@ -622,14 +676,14 @@ function QuizRound({ roomCode }) {
       // Tag the result with its owner and keep wallet details out of the
       // shared localStorage cache: another learner signing in on this
       // device must never see this account's balance from a cached result.
-      const ownedResult = { ...res, _owner_id: user?.id ?? null, _played_at: completedAt.current }
+      const ownedResult = { ...res, _owner_id: attempt.ownerId, _played_at: completedAt.current }
       const { rewards: _storedRewards, ...storedResult } = ownedResult
       try { localStorage.setItem('kwizbox_last_result', JSON.stringify(storedResult)) } catch (e) {}
       try { localStorage.setItem('kwizbox_last_cfg', JSON.stringify(summaryCfg)) } catch (e) {}
       nav('/summary', {
         state: {
           result: ownedResult, cfg: summaryCfg, revisionItems, revisionTimeOrigin: performance.timeOrigin,
-          ...(user?.id && res.session_id > 0 && { reportAttempt: attemptId }), ...audioState,
+          ...(attempt.ownerId != null && res.session_id > 0 && { reportAttempt: attemptId }), ...audioState,
         },
       })
     } catch (e) {
@@ -693,10 +747,9 @@ function QuizRound({ roomCode }) {
   const compare = practice && !!reveal && !!choices && !isReading(q) && !isListening(q)
 
   const theme = accountTheme(user)
-  const oppTotal = duel.opponent?.total || pack.length || 1
-  const oppDone = duel.opponent?.finished
-    ? oppTotal
-    : Math.min(duel.opponent?.index ?? 0, oppTotal)
+  const rival = savedRival || duel.opponent
+  const oppTotal = rival?.total || pack.length || 1
+  const oppDone = savedRival ? oppTotal : Math.min(rival?.index ?? 0, oppTotal)
   const oppPct = Math.max(0, Math.min(100, Math.round((oppDone / oppTotal) * 100)))
 
   return (
@@ -708,8 +761,8 @@ function QuizRound({ roomCode }) {
         <span className="qcount">{idx + 1}/{pack.length}</span>
         {isCalculation(q) || isListening(q) ? <span className="q-timer" title="Take your time. No speed bonus.">Untimed</span>
           : readingOnly ? <span className="q-timer" role="status">Timer paused</span>
-          : <span className={`q-timer${!challenge && elapsed <= 12 ? ' fast' : ''}`} title={challenge ? (idx ? 'Time since the previous answer was saved' : 'Time since you started') : 'Answer fast for a speed bonus!'}>
-          <Icon name="time" /> {elapsed}s{!challenge && elapsed <= 12 && <Icon name="bolt" label="Speed bonus" />}
+          : <span className={`q-timer${!challenge && !dailyPractice && elapsed <= 12 ? ' fast' : ''}`} title={dailyPractice ? 'Time on this question' : challenge ? (idx ? 'Time since the previous answer was saved' : 'Time since you started') : 'Answer fast for a speed bonus!'}>
+          <Icon name="time" /> {elapsed}s{!challenge && !dailyPractice && elapsed <= 12 && <Icon name="bolt" label="Speed bonus" />}
         </span>}
       </div>
 
@@ -717,6 +770,12 @@ function QuizRound({ roomCode }) {
         <div className="offline-practice-banner" role="status">
           <Icon name="offline" /> Offline practice · answers are checked on this device. Nothing is sent to your account.
         </div>
+      )}
+
+      {dailyPractice && (
+        <p className="offline-practice-banner" role="status">
+          Daily practice · You already scored this selection today. You can review every answer without adding points.
+        </p>
       )}
 
       {perfectRun && (
@@ -738,15 +797,15 @@ function QuizRound({ roomCode }) {
       {roomCode && (
         <div className={`duel-strip ${duel.status}`}>
           <span className={`duel-dot ${duel.status}`} aria-hidden="true" />
-          {duel.opponent ? (
+          {rival ? (
             <>
               <span className="duel-rival">
-                <Icon name={duel.opponent.finished ? 'finish' : 'duel'} /> {duel.opponent.nickname}
+                <Icon name={savedRival ? 'finish' : 'duel'} /> {rival.nickname}
               </span>
               <span className="duel-rival-progress">
-                {duel.opponent.finished
-                  ? `Finished · ${duel.opponent.correct ?? 0}/${oppTotal}`
-                  : `${oppDone}/${oppTotal} · ${duel.opponent.correct ?? 0} ✓`}
+                {savedRival
+                  ? `Finished · ${rival.correct ?? 0}/${oppTotal}`
+                  : `${oppDone}/${oppTotal} · ${rival.correct ?? 0} ✓`}
               </span>
               <span className="duel-mini-track" aria-hidden="true">
                 <span className="duel-mini-fill" style={{ width: `${oppPct}%` }} />
@@ -938,7 +997,9 @@ function QuizRound({ roomCode }) {
       {submitError && (
         <div className="next-row" role="alert">
           <p className="err">{submitError}</p>
-          {submitBlocked && <button className="btn" onClick={() => nav('/play')}>Start a new quiz</button>}
+          {submitBlocked && <button className="btn" onClick={() => nav(roomCode ? '/challenge' : '/play')}>
+            {roomCode ? 'Duel room' : 'Start a new quiz'}
+          </button>}
         </div>
       )}
 
@@ -967,12 +1028,14 @@ function QuizRound({ roomCode }) {
             }}
             whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
           >
-            {isLast ? (submitError ? 'Retry saving result' : <>See results <Icon name="target" /></>) : 'Next question →'}
+            {duelCheck ? (submitting ? 'Checking your result…' : 'Check result again')
+              : isLast ? (submitError ? 'Retry saving result' : <>See results <Icon name="target" /></>) : 'Next question →'}
           </motion.button>
         </motion.div>
       )}
 
-      {submitting && <div className="spinner" />}
+      {submitting && <div className="spinner" role="status"
+        aria-label={duelCheck ? 'Checking your result' : 'Saving your result'} />}
       {compare && (
         <details className="practice-choices">
           <summary>All answer choices</summary>

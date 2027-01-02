@@ -535,13 +535,14 @@ struct AttemptRow {
     session_id: Option<i64>,
     config_json: String,
     questions_json: String,
+    created_at: i64,
     expires_at: i64,
     request_json: Option<String>,
     response_json: Option<String>,
 }
 
 const ATTEMPT_QUERY: &str = "SELECT user_id, session_id, config_json, questions_json, \
-    expires_at, request_json, response_json FROM quiz_attempts WHERE attempt_id = ?1";
+    created_at, expires_at, request_json, response_json FROM quiz_attempts WHERE attempt_id = ?1";
 
 fn internal_json(error: serde_json::Error) -> AppError {
     AppError::Internal(sqlx::Error::Protocol(format!(
@@ -798,10 +799,11 @@ async fn select_pack_ids(
     pool_ids: &[i64],
     body: &PackRequest,
     adaptive: bool,
+    issued_at: i64,
 ) -> Result<Vec<i64>, AppError> {
     let count = body.count as usize;
     if body.daily {
-        let date = utc_now_date();
+        let date = crate::timeutil::civil_from_days(issued_at.div_euclid(86_400));
         let start = rotation::configured_start()?;
         if crate::database::reviewed_only() {
             let eligible = daily_eligible_pool(
@@ -985,11 +987,52 @@ fn validate_submit(body: &SubmitRequest) -> Result<(), AppError> {
     Ok(())
 }
 
+// A preview at issuance is advisory. At completion the same query runs
+// under BEGIN IMMEDIATE, after exact-retry handling, before any scoring.
+// Only server-issued selection fields define a slot. Count, exclusions,
+// answer order and the time of submission cannot create a second one.
+async fn daily_already_scored(
+    conn: &mut SqliteConnection,
+    user_id: i64,
+    issued_at: i64,
+    config: &str,
+) -> Result<bool, AppError> {
+    let start = issued_at.div_euclid(86_400) * 86_400;
+    Ok(sqlx::query_scalar(
+        "SELECT EXISTS(
+            SELECT 1 FROM quiz_attempts
+            WHERE user_id = ?1 AND created_at >= ?2 AND created_at < ?3
+              AND completed_at IS NOT NULL AND config_json = ?4
+        )",
+    )
+    .bind(user_id)
+    .bind(start)
+    .bind(start + 86_400)
+    .bind(config)
+    .fetch_one(conn)
+    .await?)
+}
+
 async fn pack(
     State(state): State<AppState>,
     OptionalUser(user): OptionalUser,
+    headers: HeaderMap,
     JsonExt(body): JsonExt<PackRequest>,
 ) -> Result<Response, AppError> {
+    // The cookie determines ownership. The displayed identity can veto
+    // issuance, including a transition to or from anonymous practice.
+    let player = user
+        .as_ref()
+        .map_or_else(|| "anonymous".to_owned(), |u| u.id.to_string());
+    if headers
+        .get_all("x-quiz-player")
+        .iter()
+        .any(|v| v.as_bytes() != player.as_bytes())
+    {
+        return Err(AppError::ConflictDetail(
+            "Your account changed. Check who is signed in before starting a quiz.".into(),
+        ));
+    }
     validate_pack(&body)?;
 
     let pool = pool_ids(&state, &body, true).await?;
@@ -999,12 +1042,15 @@ async fn pack(
         ));
     }
 
+    // Use the same instant for the UTC draw and the scoring slot.
+    let now = now_unix();
     let chosen = select_pack_ids(
         &state.pool,
         user.as_ref(),
         &pool,
         &body,
         body.practice_catalogue,
+        now,
     )
     .await?;
     let rows = fetch_rows(&state.pool, &chosen, QuestionPool::Practice).await?;
@@ -1059,7 +1105,7 @@ async fn pack(
         daily: body.daily,
     };
     let attempt_id = new_attempt_id()?;
-    let now = now_unix();
+    let config_json = serde_json::to_string(&config).map_err(internal_json)?;
     let mut tx = state.pool.begin().await?;
 
     let session_id = if let Some(user) = &user {
@@ -1089,15 +1135,32 @@ async fn pack(
     .bind(&attempt_id)
     .bind(user.as_ref().map(|user| user.id))
     .bind(session_id)
-    .bind(serde_json::to_string(&config).map_err(internal_json)?)
+    .bind(&config_json)
     .bind(serde_json::to_string(&snapshot).map_err(internal_json)?)
     .bind(now)
     .bind(now + ATTEMPT_LIFETIME_SECONDS)
     .execute(&mut *tx)
     .await?;
+    let practice = match &user {
+        Some(user) if body.daily => {
+            daily_already_scored(&mut tx, user.id, now, &config_json).await?
+        }
+        _ => false,
+    };
     tx.commit().await?;
 
     let mut headers = HeaderMap::new();
+    headers.insert(
+        "cache-control",
+        HeaderValue::from_static("private, no-store"),
+    );
+    headers.insert(
+        "x-quiz-player",
+        HeaderValue::from_str(&player).expect("valid player id"),
+    );
+    if practice {
+        headers.insert("x-daily-practice", HeaderValue::from_static("true"));
+    }
     headers.insert(
         "x-quiz-attempt-id",
         HeaderValue::from_str(&attempt_id).expect("hex attempt id is a valid header value"),
@@ -1151,7 +1214,8 @@ async fn offline_pack(
     // Keep the original download selection rules. An authenticated
     // caller's seen history is honoured (unseen preferred, least-recently-seen
     // recycled), but nothing is written here.
-    let chosen = select_pack_ids(&state.pool, user.as_ref(), &pool, &body, false).await?;
+    let chosen =
+        select_pack_ids(&state.pool, user.as_ref(), &pool, &body, false, now_unix()).await?;
     let rows = fetch_rows(&state.pool, &chosen, QuestionPool::Practice).await?;
     let by_id: HashMap<i64, QuestionRow> = rows.into_iter().map(|row| (row.id, row)).collect();
     let out: Vec<OfflineQuestionOut> = chosen
@@ -1363,6 +1427,12 @@ async fn submit(
     }
     let by_id: HashMap<i64, QuestionRow> = snapshot.into_iter().map(|row| (row.id, row)).collect();
 
+    let daily_practice = match attempt.user_id {
+        Some(id) if expected_config.daily => {
+            daily_already_scored(&mut tx, id, attempt.created_at, &attempt.config_json).await?
+        }
+        _ => false,
+    };
     let total = body.answers.len() as i64;
     let mut correct = 0i64;
     let mut score = 0i64;
@@ -1385,26 +1455,31 @@ async fn submit(
             correct_questions.push((question.id, question.subject.clone()));
             running_streak += 1;
             best_streak = best_streak.max(running_streak);
-            points = question_points(&question.difficulty, answer.seconds_taken, running_streak);
-            score += points;
-            *per_difficulty
-                .entry(question.difficulty.clone())
-                .or_insert(0) += points;
+            if !daily_practice {
+                points =
+                    question_points(&question.difficulty, answer.seconds_taken, running_streak);
+                score += points;
+                *per_difficulty
+                    .entry(question.difficulty.clone())
+                    .or_insert(0) += points;
+            }
         } else {
             running_streak = 0;
         }
 
-        // Per-question usage statistics.
-        sqlx::query(
-            "UPDATE questions SET \
+        // Practice replays keep feedback without inflating the scored sample.
+        if !daily_practice {
+            sqlx::query(
+                "UPDATE questions SET \
              times_answered = COALESCE(times_answered, 0) + 1, \
              times_correct = COALESCE(times_correct, 0) + ?1 \
              WHERE id = ?2",
-        )
-        .bind(if is_correct { 1 } else { 0 })
-        .bind(question.id)
-        .execute(&mut *tx)
-        .await?;
+            )
+            .bind(if is_correct { 1 } else { 0 })
+            .bind(question.id)
+            .execute(&mut *tx)
+            .await?;
+        }
 
         let item = question.out()?;
         feedback.push(AnswerFeedback {
@@ -1462,7 +1537,7 @@ async fn submit(
                 "UPDATE quiz_sessions SET \
                  class_level = ?1, subject = ?2, difficulty = ?3, topic = ?4, \
                  total = ?5, correct = ?6, score = ?7, accuracy = ?8, \
-                 duration_seconds = ?9, status = 'completed', max_streak = ?10, \
+                 duration_seconds = ?9, status = ?16, max_streak = ?10, \
                  ended_at = ?11, school_code = ?12, is_daily = ?13 \
                  WHERE id = ?14 AND user_id = ?15 AND status = 'active'",
             )
@@ -1481,6 +1556,11 @@ async fn submit(
             .bind(body.daily.unwrap_or(false))
             .bind(session_id)
             .bind(user.id)
+            .bind(if daily_practice {
+                "practice"
+            } else {
+                "completed"
+            })
             .execute(&mut *tx)
             .await?;
 
@@ -1489,14 +1569,18 @@ async fn submit(
                     "Quiz session is no longer active".to_string(),
                 ));
             }
-            update_progress(&mut tx, &mut user, &body, &by_id, score).await?;
-            mark_seen(&mut tx, user.id, &body.question_ids, &by_id).await?;
+            if !daily_practice {
+                update_progress(&mut tx, &mut user, &body, &by_id, score).await?;
+                mark_seen(&mut tx, user.id, &body.question_ids, &by_id).await?;
+            }
 
             // Stage 1 wallet + Stage 2 missions: award inside this
             // transaction, after grading and progress, so the stored
             // response, ledger and mission progress commit together.
             // Guests and friend-challenge sessions never earn.
-            let rewards = if state.config.rewards_enabled_for(user.id) && !user.is_guest {
+            let earns =
+                !daily_practice && !user.is_guest && state.config.rewards_enabled_for(user.id);
+            let rewards = if earns {
                 let challenge_code: Option<String> = sqlx::query_scalar::<_, Option<String>>(
                     "SELECT challenge_code FROM quiz_sessions WHERE id = ?1",
                 )
@@ -1592,6 +1676,9 @@ async fn submit(
         "daily_streak": daily_streak,
         "lifetime_score": lifetime_score,
     });
+    if expected_config.daily {
+        response["daily_practice"] = json!(daily_practice);
+    }
     if let Some(rewards) = rewards {
         response["rewards"] = crate::rewards::merged_award_json(&rewards);
     }

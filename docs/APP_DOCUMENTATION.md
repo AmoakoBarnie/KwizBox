@@ -33,6 +33,8 @@ Downloaded quizzes still work without music. If you have heard the theme online 
 
 ## Free Play
 
+On a shared device, check whose name is showing before you play. If another tab changed accounts, the quiz pauses and checks the current account. Choose a quiz again under your own name. If you are signed out, sign in or choose guest play.
+
 Choose your class to see the subjects available in this mode. **All subjects** appears when at least two subjects have standard questions. A subject with only an activity, such as reading, stays available separately. If a saved link no longer works, choose a new class, subject or topic. No different round starts automatically.
 
 Pick a subject and optionally narrow it to a topic. Choose a broad selection for a full round. After each answer, read the explanation when available. If you miss a question, answer two more to unlock an optional retry. A late miss may only appear in the results review.
@@ -106,6 +108,8 @@ After any online Free Play round with missed questions, open **Revise mistakes**
 
 ## Daily Challenge
 
+Your first completed round for each selection earns points. If you start in two tabs, only the first finish counts. **Daily practice** lets you replay the questions and review answers without adding points, rewards or progress. You get a new chance to score when you open the next day’s questions. A quiz opened before midnight UTC still belongs to the day it started.
+
 Choose your class and subject. The menu refreshes at midnight UTC and shows only choices that have opened for Daily. All subjects can receive a new batch later than a single subject. Compare results with someone using the same selection. Different filters or a change to the available bank can produce different questions. Personal Free Play history does not change the Daily pack.
 
 ## Offline Practice
@@ -124,6 +128,8 @@ Choose a class and an available subject. Share the six-character code privately 
 
 If the app closes, reopen the quiz or enter the same code in **Join challenge**. Use your original account or guest session. Once you see feedback, that choice is saved. If you left Question 11 unanswered, it opens again. If your answer was saved, you continue on Question 12. After the last answer, tap **See results** to submit. The timer keeps running between answers, including while you are away. Speed does not affect duel points.
 
+If you see **Checking your result**, keep the quiz open. The app looks for your official score. Use **Check result again** if the connection drops. Choose **Retry saving result** if the server has no score and your answers are still eligible. Your choices stay locked. A rival sees **Finished** once your score is saved. If you reopen a saved duel after closing the quiz, you may see the score without the answer review.
+
 Share your duel code only with someone you know. The host and first opponent can tap quick replies in the lobby, during play and briefly after results. A guest can take the second seat. Tell a trusted adult if you feel uncomfortable.
 
 - **Mute** hides this room’s messages. **Settings → Account → Family settings** turns off replies across this browser, including on shared devices. Anyone with access to that browser can change the switch.
@@ -136,7 +142,7 @@ See the [chat controls](07-project-history/decisions/ADR-021-duel-controls.md).
 
 After a round, tap **Share Result** to check the image. It shows your points, accuracy, correct answers, longest run of right answers and quiz grade. The date uses Ghana time. Older results without a recorded date leave it blank.
 
-Your nickname starts hidden. For a result linked to your current account, choose **Include my nickname** to add it to the picture and text. Room codes, chat, answers and coin balances stay private. An offline result says **Device only**. A duel that failed to submit says **Unofficial result**.
+Your nickname starts hidden. For a result linked to your current account, choose **Include my nickname** to add it to the picture and text. Room codes, chat, answers and coin balances stay private. An offline result says **Device only**. A Daily replay says **Practice replay · No points added**. Wait for your official duel result before sharing.
 
 Choose **Share Image** or **Save PNG**. If your browser cannot send image files, it downloads the picture. **Copy Text** and **Share Text** work without the picture. Sharing only the game link shows a school illustration with the supported classes.
 

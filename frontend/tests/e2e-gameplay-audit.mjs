@@ -108,7 +108,7 @@ async function pendingProgressFixture() {
   })
   await f.context.route('**/quiz/leaderboard**', route => route.fulfill({ json: [] }))
   await f.context.route('**/quiz/pack', route => route.fulfill({
-    headers: { 'X-Quiz-Attempt-Id': 'pending-progress-attempt' }, json: [questions[0]],
+    headers: { 'X-Quiz-Player': '42', 'X-Quiz-Attempt-Id': 'pending-progress-attempt' }, json: [questions[0]],
   }))
   await f.context.route('**/quiz/check', route => route.fulfill({
     json: { is_correct: true, correct_index: 0, explanation: 'Correct.' },
@@ -173,7 +173,7 @@ try {
         requests.push(body)
         packs.push(body)
         return route.fulfill({
-          headers: { 'X-Quiz-Attempt-Id': 'goal-test-' + packs.length }, json: pack.slice(0, size),
+          headers: { 'X-Quiz-Player': 'anonymous', 'X-Quiz-Attempt-Id': 'goal-test-' + packs.length }, json: pack.slice(0, size),
         })
       })
       await context.route('**/quiz/check', route => {
@@ -258,7 +258,7 @@ try {
       const body = route.request().postDataJSON()
       const attemptId = `local-${body.daily ? 'daily' : 'free'}-${packs.length + 1}`
       packs.push({ body, attemptId })
-      return route.fulfill({ headers: { 'X-Quiz-Attempt-Id': attemptId }, json: questions })
+      return route.fulfill({ headers: { 'X-Quiz-Player': 'anonymous', 'X-Quiz-Attempt-Id': attemptId }, json: questions })
     })
     await context.route('**/quiz/check', async route => {
       checks.push(route.request().postDataJSON())
@@ -430,7 +430,7 @@ try {
     try {
       const { page, context } = f
       await context.route('**/quiz/pack', route => route.fulfill({
-        headers: { 'X-Quiz-Attempt-Id': 'short-practice' }, json: questions,
+        headers: { 'X-Quiz-Player': 'anonymous', 'X-Quiz-Attempt-Id': 'short-practice' }, json: questions,
       }))
       await page.goto(base + '/choose-quiz?class_level=B4&subject=Mathematics&topic=Numbers&sub_topic=Fractions&perfect_run=true')
       await expect(page.getByText(/up to 2 questions/)).toBeVisible()
@@ -724,7 +724,7 @@ try {
       const q = { ...questions[0], class_level: 'S1', question: 'Solve for x: 2x + 5 = 13.',
         options: ['x = 3', 'x = 4', 'x = 6', 'x = 5'] }
       await context.route('**/quiz/pack', route => route.fulfill({
-        headers: { 'X-Quiz-Attempt-Id': 'equation' }, json: [q],
+        headers: { 'X-Quiz-Player': 'anonymous', 'X-Quiz-Attempt-Id': 'equation' }, json: [q],
       }))
       await context.route('**/quiz/check', route => route.fulfill({ json: {
         is_correct: false, correct_index: 1, explanation: 'Subtract 5 and then divide by 2.',
@@ -752,7 +752,7 @@ try {
       let submitted
       const checked = []
       await context.route('**/quiz/pack', route => route.fulfill({
-        headers: { 'X-Quiz-Attempt-Id': 'practice-test' }, json: pack,
+        headers: { 'X-Quiz-Player': 'anonymous', 'X-Quiz-Attempt-Id': 'practice-test' }, json: pack,
       }))
       await context.route('**/quiz/check', route => {
         const { question_id, selected_index } = route.request().postDataJSON()
@@ -795,13 +795,34 @@ try {
     } finally { await context.close() }
   })
 
+  await run('a missing or mismatched owner prevents play even on a successful pack response', async () => {
+    const f = await fixture()
+    try {
+      const { context, page } = f
+      await context.route('**/auth/me', route => route.fulfill({ json: registeredLearner(0, 0) }))
+      for (const owner of [null, '43']) {
+        await context.route('**/quiz/pack', route => {
+          assert.equal(route.request().headers()['x-quiz-player'], '42')
+          const headers = { 'X-Quiz-Attempt-Id': 'wrong-owner' }
+          if (owner) headers['X-Quiz-Player'] = owner
+          return route.fulfill({ headers, json: questions })
+        })
+        await page.goto(base + '/quiz?class_level=B4&subject=Mathematics')
+        await expect(page.getByText(/Could not verify the player/)).toBeVisible()
+        await expect(page.locator('button.option')).toHaveCount(0)
+        await context.unroute('**/quiz/pack')
+      }
+      assertClean(f)
+    } finally { await f.context.close() }
+  })
+
   await run('expired answer check offers a new quiz without another check or submission', async () => {
     const f = await fixture()
     try {
       let checks = 0
       let submissions = 0
       await f.context.route('**/quiz/pack', route => route.fulfill({
-        headers: { 'X-Quiz-Attempt-Id': 'expired-local-attempt' }, json: questions,
+        headers: { 'X-Quiz-Player': 'anonymous', 'X-Quiz-Attempt-Id': 'expired-local-attempt' }, json: questions,
       }))
       await f.context.route('**/quiz/check', route => {
         checks++

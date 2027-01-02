@@ -15,14 +15,20 @@ export function mediaUrl(path) {
   return rel
 }
 
-async function request(method, path, body, token, { signal, includeHeaders = false, duelPlayer } = {}) {
+async function request(method, path, body, token, { signal, includeHeaders = false, duelPlayer, quizPlayer } = {}) {
   const headers = {}
   if (duelPlayer != null) headers['X-Duel-Player'] = String(duelPlayer)
+  if (quizPlayer != null) headers['X-Quiz-Player'] = quizPlayer
   if (body) headers['Content-Type'] = 'application/json'
   // Admin endpoints use an explicit Bearer token (the admin token is never
   // stored in a cookie). User auth still rides the HttpOnly cookie; the
   // backend checks the cookie first, so a stale token cannot override it.
   if (token) headers.Authorization = `Bearer ${token}`
+  // A stalled final POST is ambiguous too. After the deadline, check the
+  // official record before allowing a retry. The server may still commit.
+  if (!signal && duelPlayer != null && /\/(submit|compare)$/.test(path)) {
+    signal = AbortSignal.timeout?.(15000)
+  }
   const res = await fetch(`${BASE}${path}`, {
     method,
     headers,
@@ -74,16 +80,24 @@ export const api = {
     "What town or village were you born in?",
   ],
   pack: (data, token) => request('POST', '/quiz/pack', { ...data, practice_catalogue: !data.daily }, token),
-  packWithAttempt: async (data, token, signal) => {
+  packWithAttempt: async (data, token, signal, player) => {
+    const quizPlayer = String(player ?? 'anonymous')
     const response = await request('POST', '/quiz/pack', {
       ...data, practice_catalogue: !data.daily,
       ...(!data.daily && { mixed_formats: true, interactive_formats: true, pair_formats: true }),
-    }, token, { signal, includeHeaders: true })
+    }, token, { signal, includeHeaders: true, quizPlayer })
+    const confirmed = response.headers.get('X-Quiz-Player')
+    if (confirmed !== quizPlayer) {
+      throw new Error('Could not verify the player for this quiz. Reload your account before playing.')
+    }
     const attemptId = response.headers.get('X-Quiz-Attempt-Id')
     if (!attemptId || !Array.isArray(response.data) || !response.data.length) {
       throw new Error('Could not start this quiz. Reload the page and try again.')
     }
-    return { questions: response.data, attemptId }
+    return {
+      questions: response.data, attemptId, ownerId: confirmed === 'anonymous' ? null : Number(confirmed),
+      dailyPractice: data.daily && response.headers.get('X-Daily-Practice') === 'true',
+    }
   },
   // Practice-only pack that includes answer keys so the device can grade
   // offline. Never used for XP/leaderboards; see ADR 0003.
@@ -105,7 +119,7 @@ export const api = {
     create: (data, token) => request('POST', '/quiz/challenge/create', data, token),
     // NOTE: there is no /quiz/challenge/{code}/join endpoint — joining simply
     // means fetching the challenge's deterministic question pack:
-    compare: (code, signal) => request('GET', `/quiz/challenge/${encodeURIComponent(code)}/compare`, undefined, undefined, { signal }),
+    compare: (code, signal, duelPlayer) => request('GET', `/quiz/challenge/${encodeURIComponent(code)}/compare`, undefined, undefined, { signal, duelPlayer }),
     questions: (code, token, duelPlayer) => request('GET',
       `/quiz/challenge/${encodeURIComponent(code)}/questions`, undefined, token, { duelPlayer }),
     play: (code, action, duelPlayer, token, signal) => request('POST',

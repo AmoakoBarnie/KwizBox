@@ -128,7 +128,7 @@ try {
     try {
       await page.setViewportSize({ width: 320, height: 640 })
       await page.route('**/quiz/pack', route => route.fulfill({
-        headers: { 'X-Quiz-Attempt-Id': 'working-space' },
+        headers: { 'X-Quiz-Player': '42', 'X-Quiz-Attempt-Id': 'working-space' },
         json: [{
           id: 31, question_type: 'calculation', subject: 'Mathematics', class_level: 'B4',
           question: 'What is 24 × 3?', options: [],
@@ -405,7 +405,7 @@ try {
       const { page, context } = f
       await page.setViewportSize({ width: 320, height: 720 })
       await context.route('**/quiz/pack', route => route.fulfill({
-        headers: { 'X-Quiz-Attempt-Id': 'local-listening' },
+        headers: { 'X-Quiz-Player': 'anonymous', 'X-Quiz-Attempt-Id': 'local-listening' },
         json: [{ id: 1, subject: 'English', class_level: 'B5', question_type: 'listening',
           question: 'What colour is the bag?', options: ['Blue', 'Green', 'Red', 'Pink'],
           audio: { category: 'Listening comprehension', url: '/listening/u6-01.mp3', transcript: 'The bag is blue.' } }],

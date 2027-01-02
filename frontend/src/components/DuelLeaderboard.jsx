@@ -18,8 +18,7 @@ function expired(board) {
   return Date.parse(utc) <= Date.now()
 }
 
-// Only compare returns the saved scores. WebSocket progress and the locally
-// graded fallback must never decide the winner or supply a missing row.
+// Only the official board can decide the winner or supply a missing score.
 export default function DuelLeaderboard({ code }) {
   const { user } = useAuth()
   const [board, setBoard] = useState(null)
