@@ -206,7 +206,7 @@ try {
   }
   await shot('app-wide')
   await wear('Shuffle')
-  assert.ok(['classic','forest','cocoa','ocean'].includes((await me()).avatar.outfit))
+  assert.ok(['classic','forest','cocoa','heritage','ocean'].includes((await me()).avatar.outfit))
   await wear('Undo')
   assert.equal((await me()).avatar.outfit, 'ocean')
   await wear('Forest')

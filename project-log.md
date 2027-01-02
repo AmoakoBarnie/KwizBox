@@ -594,3 +594,7 @@ Integrated the #153 release checklist, #154 Live Duel notes and #148 safeguards 
 ## 2027-01-01 | Theme previews and avatar editing
 
 Improved the six KwizBox scenes and the mascot editor. Added direct uniform previews, a local light and dark switch, drag turns, optional combined edits and separate saved and trial histories. Kept the server catalogue, prices and 3D models unchanged. See the [test record](docs/05-testing/TEST_RESULTS.md). No deployment.
+
+## 2027-01-02 | Avatar wardrobe and pose previews
+
+Extended My Progress → Avatar using the existing four models, shop and account flow. Added Heritage, a six-slot device wardrobe, pose and scene controls and a reversible reset. Recorded focused [checks](docs/05-testing/TEST_RESULTS.md) and a [device checklist](docs/05-testing/THEME_SHOP.md). No deployment.

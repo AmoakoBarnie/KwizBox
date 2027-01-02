@@ -1377,6 +1377,9 @@ async fn avatar_style_requires_ownership_and_persists_across_legacy_patches() {
     assert_eq!(saved["avatar"]["hair"], "puffs");
     assert_eq!(saved["avatar"]["outfit"], "forest");
     assert_eq!(saved["avatar"]["hat"], "beanie");
+    let (status, _, body) = send(&router, patch(r#"{"outfit":"heritage"}"#)).await;
+    assert_eq!(status, 200);
+    assert_eq!(json_body(&body)["avatar"]["outfit"], "heritage");
     sqlx::query("INSERT INTO user_cosmetics(user_id,cosmetic_id,purchased_at) SELECT id,'royal',1 FROM users WHERE nickname='Dresser'").execute(&pool).await.unwrap();
     let (status, _, _) = send(&router, patch(r#"{"outfit":"royal"}"#)).await;
     assert_eq!(status, 200);

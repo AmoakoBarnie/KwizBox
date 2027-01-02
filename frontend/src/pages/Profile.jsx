@@ -334,7 +334,7 @@ export default function Profile() {
           </div>
         )}
         {view === 'avatar' && (
-          <AvatarStudio key={user.id} avatar={avatar} classLevel={user.class_level}
+          <AvatarStudio key={user.id} owner={user.id} avatar={avatar} classLevel={user.class_level}
             shop={isAuthed && shop?.catalog.length ? shop : null}
             wallet={wallet} busy={saving} error={saveErr} onChange={saveAvatar}
             onClearError={() => setSaveErr('')} />

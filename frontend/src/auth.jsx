@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { clearLooks } from './avatarWardrobe.js'
 import { api } from './api.js'
 import { syncShopThemeForSession } from './rewards.js'
 
@@ -109,6 +110,7 @@ export function AuthProvider({ children }) {
       // the next learner on a shared device never sees this account's
       // cached result or paid theme. Offline library packs stay (they are
       // device-local practice, cleared via Settings).
+      try { if (user) clearLooks(user.id) } catch {}
       clearAccountLocalState()
     }
     const effectiveUser = navigator.onLine === false ? null : usr

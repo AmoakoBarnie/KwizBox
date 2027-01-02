@@ -1,5 +1,15 @@
 # Theme Shop review
 
+## 2027-01-02 | Avatar wardrobe and pose previews
+
+Open My Progress → Avatar from Settings. The six scene previews use the existing illustrations. Changes to the background or pose never equip a theme. My looks saves six avatar fields and one scene ID per slot, scoped to the current learner on the device. It stores no pictures. Sign-out clears that learner’s slots. Settings → Data → Clear Cache clears the device’s slots.
+
+1. Try Heritage and choose Reef. Save on this device, cancel, reload and reopen the saved look. Confirm your account avatar and balance stay unchanged until you choose Save look. The saved account outfit should work with any equipped theme.
+2. Change scenes and undo. Check that an earlier clothing edit stays in place. Reset the outfit, undo, then cancel. Check that the wardrobe survives.
+3. Try a locked outfit from a saved look. Verify it requires the normal shop flow before wearing. Check a failed account save keeps the preview for retry.
+4. Compare Idle, Walk, Nod and Jump with and without WebGL. Pause, resume, then enable reduced motion and check each still frame. Check the controls at 320 px, 390 px and desktop width.
+5. Fill all six slots, try to add a seventh and remove one with confirmation. Test unavailable storage, sign-out and switching learners on a shared browser.
+
 ## 2027-01-01 | Theme previews and avatar editing
 
 The shop and wardrobe share the outfit view. Tap a shirt to open it directly. The preview can show the other light or dark palette while the surrounding app keeps its original mode. The illustrations now include school pennants, moon detail, reef ripples, a sailboat, carpet trim and a constellation.

@@ -1,3 +1,4 @@
+import { clearDeviceLooks } from '../avatarWardrobe.js'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
@@ -211,6 +212,7 @@ function Data({ user, pending, run }) {
       delete window.__lastQuizResult
       delete window.__lastQuizCfg
       delete window.__lastQuizBadgeIds
+      clearDeviceLooks()
       device.reset()
       await clearOfflinePack()
       setConfirm(false)
@@ -242,7 +244,7 @@ function Data({ user, pending, run }) {
       </section>
       <section className="preference-card">
         <h2>Clear local data</h2>
-        <p>Remove downloaded packs, offline results and cached scores for everyone on this browser. Sound, display and download preferences will reset.</p>
+        <p>Remove saved avatar looks, downloaded packs, offline results and cached scores for everyone on this browser. Sound, display and download preferences will reset.</p>
         <p>Your online progress, equipped theme and family setting will stay unchanged. The app can still open offline.</p>
         {confirm ? (
           <div role="group" aria-label="Confirm clearing local data">

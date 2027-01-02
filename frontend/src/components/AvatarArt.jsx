@@ -24,6 +24,10 @@ export function UniformArt({ item }) {
     <path d="M33 8q10 7 20 0L43 24Z" fill={item.fabric} />
     <path d="M32 6 43 21 31 25 28 11Zm22 0L43 21l12 4 3-14Z" fill="#fff" opacity=".88" />
     <path d="M43 22v32M23 40l-1 14q18 4 42 0" stroke="#1b1c4b" strokeOpacity=".19" fill="none" strokeWidth="2" />
+    {item.id === 'heritage' && <>
+      <path d="M43 24v31" stroke={item.trim} strokeWidth="6" />
+      <path d="M43 24v31" stroke={item.fabric} strokeWidth="6" strokeDasharray="3 4" />
+    </>}
     <path d="M50 29h9v7l-4.5 3-4.5-3z" fill={item.fabric} stroke={item.trim} strokeWidth="1.7" />
     <path d="m52 31 5 4m0-4-5 4" stroke={item.trim} strokeWidth="1.3" />
     <path d="M43 29v20" stroke={item.fabric} strokeWidth="2.4" strokeDasharray="2 4" />

@@ -225,3 +225,54 @@
     }
   }
 }
+
+/* Keep the stage and its controls the same height when changing panels. */
+.dress .dress-reset {
+  padding-inline: 10px;
+  font-size: 14px;
+  color: var(--launch-key);
+  border: 1px solid var(--edge);
+  border-radius: var(--control-shape);
+}
+.dress .dress-tabs, .dress-poses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.dress .dress-tabs button { overflow-wrap: anywhere; }
+.dress-poses { gap: 5px; margin-top: 14px; }
+.dress .dress-poses button, .dress .dress-motion, .dress .dress-looks button {
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  border-radius: var(--control-shape);
+  font-size: 14px;
+  padding: 6px;
+}
+.dress .dress-poses button[aria-pressed=true], .dress .dress-looks > button:enabled {
+  background: var(--action);
+  color: var(--accent-ink);
+}
+.dress .dress-motion, .dress .dress-looks > button { width: 100%; margin-top: 10px; }
+.dress-hint:empty { margin: 0; }
+.dress-thumb {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(54px, 9cqw, 84px);
+  border-radius: 12px;
+}
+.dress-thumb .campus-view .campus-land { bottom: 0; width: 100%; }
+.dress-thumb .campus-view * { animation: none; }
+.dress-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin-top: 8px; }
+.dress .dress-entry button:first-child { justify-content: start; text-align: left; }
+.dress-entry .dress-thumb { flex: 0 0 clamp(46px, 10cqw, 80px); height: 54px; }
+.dress-entry .dress-art { width: 90%; filter: drop-shadow(0 2px 3px #10204766); }
+.dress-entry small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; }
+@container (max-width: 310px) {
+  .dress .dress-entry button { font-size: 12px; }
+  .dress .dress-poses button { padding-inline: 2px; font-size: 13px; }
+  .dress .dress-save { font-size: 12px; }
+  .dress .dress-bar { gap: 2px; }
+}

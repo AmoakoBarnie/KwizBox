@@ -1,6 +1,7 @@
 // Browser regression for BUG-036/038/039/040/041/049/050/051.
 // All API responses are isolated fixtures. Refuse non-local origins so this
 // diagnostic cannot create accounts or submit scores in a deployed app.
+import { checkStudio } from './avatar-studio.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -480,6 +481,12 @@ try {
       assert.deepEqual(f.server.user.avatar, { ...avatar, gender: 'female' })
       assert.deepEqual(f.errors, [])
     } finally { await f.context.close() }
+  })
+
+  await run('wardrobe, poses, local preview, save retry and locked presets', async () => {
+    const f = await fixture({ user: makeUser() })
+    try { await checkStudio(f, base) }
+    finally { await f.context.close() }
   })
 
   await run('one missing model cannot break the other mascot or guest entry', async () => {

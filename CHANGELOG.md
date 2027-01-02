@@ -1,5 +1,9 @@
 # CHANGELOG.md
 
+## 2027-01-02 | Avatar wardrobe and pose previews
+
+Open My Progress → Avatar to try the free Heritage uniform, choose a backdrop and preview Idle, Walk, Nod or Jump. Reset opens a preview that you can cancel. My looks keeps up to six combinations on this device until you sign out.
+
 ## 2027-01-01 | Theme previews and avatar editing
 
 You can now compare light and dark versions of each theme and tap a shirt to see it on your mascot. Drag to turn, zoom in and try several changes together. Save the whole look or cancel. Individual edits still save automatically, with undo and redo available during the visit.

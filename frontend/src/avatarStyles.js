@@ -4,6 +4,7 @@ export const uniforms = [
   { id: 'classic', name: 'School blues', shirt: '#f8f6ff', fabric: '#24274b', trim: '#e8ab35' },
   { id: 'cocoa', name: 'Cocoa', shirt: '#ffda83', fabric: '#733c2c', trim: '#f6ab39' },
   { id: 'forest', name: 'Forest', shirt: '#bfead2', fabric: '#0b5149', trim: '#f2bf49' },
+  { id: 'heritage', name: 'Heritage', shirt: '#f6b52e', fabric: '#14594f', trim: '#e34228' },
   { id: 'mono', name: 'Silver crest', shirt: '#ccd6e5', fabric: '#27293b', trim: '#f5f8fa', theme: 'Mono' },
   { id: 'ocean', name: 'Lagoon', shirt: '#74deee', fabric: '#16417d', trim: '#6ee6eb', theme: 'Ocean' },
   { id: 'sunset', name: 'Sunrise', shirt: '#ffac81', fabric: '#9a304c', trim: '#ffcd69', theme: 'Sunset' },

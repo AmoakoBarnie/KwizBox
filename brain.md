@@ -589,3 +589,7 @@ A regular file check alone accepts symlink targets. Resolve the working path, re
 ## 2027-01-01 | Theme previews and avatar editing
 
 The original fixed-appearance note in ADR 011 predates the wardrobe in #145. The four GLBs are still the source. Runtime surface colours and attached meshes now reflect six avatar fields in both renderers. Keep trial edits in the account-keyed editor and use the shared theme dialog in place. Navigating to the Shop section would unmount the editor and discard the trial.
+
+## 2027-01-02 | Avatar wardrobe and pose previews
+
+Scene changes belong in local undo history. Otherwise pressing Undo after changing only the background could write an earlier uniform to the account. Keep the scene beside the six avatar fields in history and submit only the avatar. Manual pause should stop the frame loop without restarting the mixer.
