@@ -156,15 +156,24 @@ Tap an earned badge to see its medal in your theme. Tap a locked badge to see ho
 
 Use a registered account to return to your profile and track progress. KwizBox saves online guest progress on the server. You need the guest session on your device to see it. A nickname cannot recover the session. Signing up starts a separate account with new scores. Offline Practice results stay on your device. Leaderboards let players compare scores by class, school or time period.
 
+### Editing your mascot
+
+Open **My Progress → Avatar**. Drag across the mascot or tap the arrows to turn it. Use the magnifying glass to see the face and hat. Tap it again to see the whole uniform.
+
+- For a quick change, choose an item. **Auto-saved** appears after the account accepts the change.
+- To experiment, tap **Try a look** before choosing items. Use **Shuffle** for a combination from your wardrobe. **Save look** applies your choices together. **Cancel** restores your saved look. Leaving Avatar also ends the trial.
+- **Undo** and **Redo** step through up to 20 edits during this visit. A trial has its own history. Saving a trial counts as one edit. If saving fails, try again or cancel.
+- A locked uniform starts a free trial. **View in Shop** shows the price. Closing that preview takes you back to your trial. You can choose a free or owned uniform instead.
+
 ### Theme Shop
 
 If your registered account has rewards enabled, choose **Theme Shop** on Home or **Shop** under **My Progress**. Tap any picture for a free preview. Use the arrows to browse and the close button or Escape to return to the shop.
 
-In the preview, choose **Scene** to explore the landscape, **Quiz** to try 5 + 3 or **Victory** to see the perfect score celebration. You can try all three even if the theme is locked. The practice question gives no points and does not affect your progress or balance.
+Tap a shirt to try the matching **Outfit**. In the preview, choose **Scene** to explore the landscape, **Trail** to see the topic path, **Quiz** to try 5 + 3 or **Victory** to see the perfect score celebration. Try **Light** or **Dark** to compare the colours without changing your device setting. All five previews work for locked themes. The practice question gives no points and leaves your progress and balance unchanged.
 
 Classic keeps the schoolyard. Try a moonlit mountain trail in Mono, a coral reef in Ocean, a beach in Sunset, a palace in Royal or a glowing city in Neon. Each theme has a light and a dark version.
 
-Check the price and your KwizCoin balance before you choose **Buy**. Select **Equip** to use a theme you own. You can return to Classic for free. Your account remembers your choice. Themes have no effect on questions, scores or rankings.
+Check the price and your KwizCoin balance before you choose **Buy**. Select **Equip** to use a theme you own. **Wear** saves its uniform and keeps your current scene. If you have other trial changes, **Save look with** applies them together with the uniform. You can return to Classic for free. Your account remembers your choice. Themes have no effect on questions, scores or rankings.
 
 ## My Learning
 

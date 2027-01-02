@@ -69,3 +69,5 @@ short retention, authenticated delivery and per-duel mute.
 [ADR 020](decisions/ADR-020-nacca-alignment.md) records one grade-specific teaching map, with explicit exclusions and compatibility for ongoing duels. Approved for merge on 29 December 2026.
 
 [ADR 021](decisions/ADR-021-duel-controls.md) replaces typed chat under ADR 012 with preset replies, account blocks, aggregate reports and browser controls.
+
+[ADR 025](decisions/ADR-025-gameplay-score-confirmation.md) covers online quiz ownership, one scored Daily finish per selection and confirmation of saved Duo scores.

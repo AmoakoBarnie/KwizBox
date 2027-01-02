@@ -131,12 +131,12 @@ post-backup writes.
 
 ### Production backup + copy-based rehearsal (2026-12-11)
 
-- Backup `/data/trivia.db` → `/data/trivia.db.bak_20261211T180923Z` via the
+- Backup `/data/trivia.db` → `<private-snapshot>` via the
   running app's SQLite online backup; local copy sha256
   `decd4d4d980023fba4bbdf6f882a0b95263e04265112cb7cbdb73bc66872ac73`,
   `PRAGMA integrity_check` = ok, counts 38 users / 7,890 questions /
   28 quiz sessions / 1 admin.
-- Rehearsal on the production copy: admin login (`Pblack`) → `/admin/settings`
+- Rehearsal on the production copy: admin login (`<admin-user>`) → `/admin/settings`
   200 → `/admin/export/users` 200 CSV; user register/login 200 →
   `/quiz/pack` 200 (5 B7/Computing questions) → `/quiz/submit` 200 with
   5/5 correct, score 96, accuracy 1.0. Rehearsal copy only; production

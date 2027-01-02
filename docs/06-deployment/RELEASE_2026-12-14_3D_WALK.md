@@ -1,9 +1,9 @@
 # 3D mascot release on Fly.io, 2026-12-14
 
 [KwizBox](https://kwizbox-gh.fly.dev/) serves v12. Fly reported release
-completion, Machine `867653ce026d28` started in Johannesburg, and one
+completion, Machine `<machine-id>` started in Johannesburg, and one
 passing health check. The Machine update time was 00:17:12 UTC. The same
-volume `vol_vp20l98md2w9mqw4` remains mounted at `/data`.
+volume `<volume-id>` remains mounted at `/data`.
 
 - [Merged PR #8](https://github.com/AmoakoBarnie/KwizBox/commit/a49410e8037dee58ee72acebbd48c572d26b3662) matches the tested PR tree.
 - [CI for head 6f746394](https://github.com/AmoakoBarnie/KwizBox/actions/runs/49183401946) passed all eleven checks.

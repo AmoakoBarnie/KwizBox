@@ -87,7 +87,8 @@ html[data-shop-theme] .launch-shell, [data-palette]:not([data-palette="classic"]
   --grad: linear-gradient(125deg, var(--blue), var(--action));
 }
 html[data-mode=light][data-shop-theme] .launch-shell,
-html[data-mode=light] [data-palette]:not([data-palette="classic"]) {
+html[data-mode=light] [data-palette]:not([data-palette="classic"], [data-preview-mode=dark]),
+[data-palette][data-preview-mode=light]:not([data-palette="classic"]) {
   --launch-bg: var(--paper);
   --launch-panel: #fff;
   --launch-button: var(--shade);
@@ -109,11 +110,12 @@ html[data-shop-theme] .mode-tile {
 }
 /* Sky extends above the artwork on tall screens. Only the landscape moves. */
 .campus-view[data-scene=mono] {
-  background: linear-gradient(#111722, #444d60 47%, #eeeef6 78%);
+  background: radial-gradient(ellipse at 73% 32%, #f3f6ff69, transparent 42%),
+    linear-gradient(#0a0e1a, #444d60 47%, #eeeef6 78%);
 }
 .campus-view[data-scene=ocean] {
-  background: radial-gradient(ellipse at 40% 0%, #b8fff9, transparent 43%),
-    linear-gradient(#10d7d5, #0e99cb 45%, #03538f 83%);
+  background: radial-gradient(ellipse at 46% 0%, #99fff4, transparent 46%),
+    linear-gradient(#008ca8, #07549c 49%, #071d57 86%);
 }
 [data-scene=ocean]::before {
   content: '';
@@ -124,20 +126,23 @@ html[data-shop-theme] .mode-tile {
     #ebffff1f 49deg 53deg, transparent 53deg 58deg, #ebffff29 58deg 68deg, transparent 68deg);
 }
 .campus-view[data-scene=sunset] {
-  background: linear-gradient(#6e3477, #f65265 26%, #ff9651 49%, #ffd973 72%);
+  background: radial-gradient(ellipse at 73% 45%, #ffdc739c, transparent 48%),
+    linear-gradient(#50255e, #ed4568 31%, #ff9651 55%, #ffd973 75%);
 }
 .campus-view[data-scene=royal] {
-  background: linear-gradient(#25135b, #7740ce 40%, #fc9bcd 70%);
+  background: radial-gradient(ellipse at 51% 27%, #ffcc8561, transparent 36%),
+    linear-gradient(#1c0c4f, #6e36c0 40%, #fc9bcd 70%);
 }
 .campus-view[data-scene=neon] {
-  background: linear-gradient(#070635, #300d83 33%, #ad2ed1 54%, #ff4fbf 72%);
+  background: radial-gradient(ellipse at 70% 19%, #ff56ce5e, transparent 35%),
+    linear-gradient(#070635, #300d83 33%, #ad2ed1 54%, #ff4fbf 72%);
 }
 [data-scene=ocean] .campus-stars, [data-scene=sunset] .campus-stars { display: none; }
-html[data-mode=light] [data-scene=mono] { background: linear-gradient(#596477, #d6dce6 66%); }
-html[data-mode=light] [data-scene=ocean] { background: linear-gradient(#92ffed, #0bbae5 47%, #0773ab 78%); }
-html[data-mode=light] [data-scene=sunset] { background: linear-gradient(#ff8278, #ffb454 49%, #ffde76 70%); }
-html[data-mode=light] [data-scene=royal] { background: linear-gradient(#7046cf, #ca8bff 46%, #ffbdce 72%); }
-html[data-mode=light] [data-scene=neon] { background: linear-gradient(#2f28bb, #964aff 46%, #fa5ece 70%); }
+:is(html[data-mode=light], [data-preview-mode=light]) [data-scene=mono]:not(:where([data-preview-mode=dark] *)) { background: linear-gradient(#596477, #d6dce6 66%); }
+:is(html[data-mode=light], [data-preview-mode=light]) [data-scene=ocean]:not(:where([data-preview-mode=dark] *)) { background: linear-gradient(#92ffed, #0bbae5 47%, #0773ab 78%); }
+:is(html[data-mode=light], [data-preview-mode=light]) [data-scene=sunset]:not(:where([data-preview-mode=dark] *)) { background: linear-gradient(#ff8278, #ffb454 49%, #ffde76 70%); }
+:is(html[data-mode=light], [data-preview-mode=light]) [data-scene=royal]:not(:where([data-preview-mode=dark] *)) { background: linear-gradient(#7046cf, #ca8bff 46%, #ffbdce 72%); }
+:is(html[data-mode=light], [data-preview-mode=light]) [data-scene=neon]:not(:where([data-preview-mode=dark] *)) { background: linear-gradient(#2f28bb, #964aff 46%, #fa5ece 70%); }
 
 @media (prefers-reduced-motion: no-preference) {
   .theme-comet { animation: comet-pass 7s ease-in infinite; }

@@ -5,11 +5,14 @@ import { coinsLabel } from '../rewards.js'
 import TopicTrail from './TopicTrail.jsx'
 import Campus from './Campus.jsx'
 import Confetti from './Confetti.jsx'
-import Mascot, { useStillMascots } from './Mascot.jsx'
+import { useStillMascots } from './Mascot.jsx'
 import { ThemeMark, ThemeProgress, ThemeSeal, ThemeTrophy } from './ThemeArt.jsx'
 import { Icon } from './Icon.jsx'
 import { playSound } from '../sound.js'
-import { uniformFor } from '../avatarStyles.js'
+import { defaultLook, uniformFor } from '../avatarStyles.js'
+import { useDevicePreferences } from './DevicePreferences.jsx'
+import { UniformArt } from './AvatarArt.jsx'
+import OutfitStage from './OutfitStage.jsx'
 import './ThemeShop.css'
 
 const scenes = {
@@ -60,37 +63,93 @@ function Coins({ count }) {
   return <span className="shop-coins"><Icon name="coin" /> {coinsLabel(count)}</span>
 }
 
-export default function ThemeShop({ shop, wallet, tryUniform, onWear, saving, error }) {
+export default function ThemeShop({ shop, wallet, onWear, saving, error }) {
+  const [selection, setSelection] = useState(null)
+  const { catalog, equippedTheme } = shop
+  return (
+    <section id="theme-shop" className="subjects theme-shop" aria-labelledby="shop-heading">
+      <div className="shop-header">
+        <h2 className="section-title" id="shop-heading"><Icon name="shop" /> Theme Shop</h2>
+        <span className="section-hint">{catalog.filter(item => item.owned).length} of {catalog.length} owned</span>
+      </div>
+      <p className="shop-hint">Tap a scene to explore it or a shirt to try it on for free.</p>
+      <div className="shop-grid">
+        {catalog.map(item => {
+          const active = item.id === equippedTheme
+          const label = scenes[item.id][0]
+          const uniform = uniformFor(item.id)
+          const status = active ? 'Equipped' : item.owned ? 'Owned' : coinsLabel(item.price)
+          return (
+            <div key={item.id} className="theme-tile" data-palette={item.id}>
+              <button type="button" className="theme-card" data-palette={item.id} data-sound="open"
+                aria-current={active ? 'true' : undefined} aria-haspopup="dialog"
+                aria-label={`Preview ${label}, ${status}`}
+                onClick={() => setSelection({ id: item.id, view: 'Scene' })}>
+                <span className="shop-landscape"><Campus preview={item.id} /></span>
+                <span className="theme-status">
+                  <Icon name={active ? 'check' : item.owned ? 'shop' : 'coin'} />
+                  {item.owned || active ? status : item.price}
+                </span>
+                <strong><ThemeMark theme={item.id} /> {label}</strong>
+                <span className="theme-uniform">{uniform.name}</span>
+              </button>
+              <button type="button" className="theme-shirt" aria-label={`Try ${uniform.name} uniform`}
+                title={`Try ${uniform.name} uniform`} data-sound="open" aria-haspopup="dialog"
+                onClick={() => setSelection({ id: item.id, view: 'Outfit' })}>
+                <UniformArt item={uniform} />
+              </button>
+            </div>
+          )
+        })}
+      </div>
+      <p className="shop-note">You can wear a uniform and keep your current theme.</p>
+      <ThemePreview shop={shop} wallet={wallet} selection={selection} onSelect={setSelection}
+        onWear={onWear} saving={saving} error={error} />
+    </section>
+  )
+}
+
+// The wardrobe opens this same dialog in place, so trying or buying a
+// uniform cannot erase a hairstyle, hat or other unsaved choices.
+export function ThemePreview({ shop, wallet, selection, onSelect, onWear, saving, error, fitting }) {
   const { user, refreshUser } = useAuth()
+  const { dark } = useDevicePreferences()
   const dialog = useRef(null)
-  const [view, setView] = useState(tryUniform ? 'Outfit' : 'Scene')
-  const [selection, setSelection] = useState(tryUniform || null)
+  const [mode, setMode] = useState(null)
+  const light = mode ? mode === 'light' : !dark
+  const { id, view } = selection || {}
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [needsRefresh, setNeedsRefresh] = useState(false)
   const { catalog, equippedTheme } = shop
-  const index = catalog.findIndex(t => t.id === selection)
+  const index = catalog.findIndex(t => t.id === id)
   const theme = catalog[index]
   const open = Boolean(theme)
+  const includesChanges = fitting && ['gender', 'hair', 'hat', 'accessory', 'skin'].some(
+    key => fitting[key] !== (user?.avatar?.[key] ?? defaultLook[key]))
   const equipped = theme?.id === equippedTheme
-  const [name, description] = scenes[selection] || []
+  const [name, description] = scenes[id] || []
   const shortfall = theme && !theme.owned && wallet != null ? theme.price - wallet : 0
 
   useEffect(() => {
-    if (open) dialog.current.showModal()
+    if (open) {
+      dialog.current.showModal()
+    } else {
+      // Wear can finish the trial and unmount the dialog without a close event.
+      setMode(null)
+      setMessage('')
+    }
   }, [open])
 
-  function preview(id) {
-    setMessage('')
-    setSelection(id)
-  }
-
   function step(delta) {
-    if (!busy) preview(catalog[(index + delta + catalog.length) % catalog.length].id)
+    if (busy || saving) return
+    const next = catalog[(index + delta + catalog.length) % catalog.length]
+    setMessage('')
+    onSelect({ id: next.id, view })
   }
 
   async function updateTheme() {
-    if (busy || !theme) return
+    if (busy || saving || !theme) return
     setBusy(true)
     setMessage('')
     let result = ''
@@ -128,99 +187,77 @@ export default function ThemeShop({ shop, wallet, tryUniform, onWear, saving, er
     }
   }
 
+  if (!theme) return null
   return (
-    <section id="theme-shop" className="subjects theme-shop" aria-labelledby="shop-heading">
+    <dialog ref={dialog} className="theme-dialog" data-palette={theme.id}
+      data-preview-mode={light ? 'light' : 'dark'}
+      aria-labelledby="preview-heading" aria-describedby="preview-description"
+      onClose={() => onSelect(null)}
+      onCancel={event => { if (busy || saving) event.preventDefault() }}
+      onKeyDown={e => {
+        if (e.key === 'ArrowLeft') step(-1)
+        if (e.key === 'ArrowRight') step(1)
+      }}>
       <div className="shop-header">
-        <h2 className="section-title" id="shop-heading"><Icon name="shop" /> Theme Shop</h2>
-        <span className="section-hint">{catalog.filter(item => item.owned).length} of {catalog.length} owned</span>
+        <strong>Theme preview</strong>
+        <button type="button" className="preview-control preview-mode"
+          aria-label={light ? 'Preview dark mode' : 'Preview light mode'}
+          onClick={() => setMode(light ? 'dark' : 'light')}>
+          <Icon name={light ? 'moon' : 'sun'} />{light ? 'Dark' : 'Light'}
+        </button>
+        <button className="preview-control" disabled={busy || saving} aria-label="Close preview" data-sound="close"
+          onClick={() => dialog.current.close()}><Icon name="close" /></button>
       </div>
-      <p className="shop-hint">Preview a theme and its matching uniform for free.</p>
-      <div className="shop-grid">
-        {catalog.map(item => {
-          const active = item.id === equippedTheme
-          const label = scenes[item.id][0]
-          const status = active ? 'Equipped' : item.owned ? 'Owned' : coinsLabel(item.price)
-          return (
-            <button type="button" className="theme-card" key={item.id} data-palette={item.id}
-              data-sound="open"
-              aria-current={active ? 'true' : undefined} aria-haspopup="dialog"
-              aria-label={`Preview ${label}, ${status}`} disabled={busy}
-              onClick={() => { setView('Scene'); preview(item.id) }}>
-              <span className="shop-landscape"><Campus preview={item.id} /></span>
-              <strong><ThemeMark theme={item.id} /> {label}</strong>
-              <span className="theme-status">
-                {active ? <Icon name="check" /> : !item.owned && <Icon name="coin" />}
-                {item.owned || active ? status : item.price}
-              </span>
-            </button>
-          )
-        })}
+      <div className="sample-tabs" role="group" aria-label="Preview type">
+        {['Scene', 'Outfit', 'Trail', 'Quiz', 'Victory'].map(tab => (
+          <button type="button" key={tab} data-sound={tab === 'Victory' ? 'complete' : 'select'}
+            aria-pressed={view === tab} onClick={() => onSelect({ id, view: tab })}>{tab}</button>
+        ))}
       </div>
-      <p className="shop-note">Themes change the look of the game. Your scores stay the same.</p>
-
-      {theme && (
-        <dialog ref={dialog} className="theme-dialog" data-palette={theme.id}
-          aria-labelledby="preview-heading" aria-describedby="preview-description"
-          onClose={() => setSelection(null)}
-          onKeyDown={e => {
-            if (e.key === 'ArrowLeft') step(-1)
-            if (e.key === 'ArrowRight') step(1)
-          }}>
-          <div className="shop-header">
-            <strong>Theme preview</strong>
-            <button className="preview-control" aria-label="Close preview" data-sound="close"
-              onClick={() => dialog.current.close()}><Icon name="close" /></button>
-          </div>
-          <div className="sample-tabs" role="group" aria-label="Preview type">
-            {['Scene', 'Trail', 'Quiz', 'Victory', 'Outfit'].map(tab => (
-              <button type="button" key={tab} data-sound={tab === 'Victory' ? 'complete' : 'select'}
-                aria-pressed={view === tab} onClick={() => setView(tab)}>{tab}</button>
-            ))}
-          </div>
-          <div className="sample-stage" key={theme.id}>
-            {view === 'Outfit' && <div className="shop-outfit">
-              <Campus preview={theme.id} />
-              <Mascot size={190} fill={0.80} classLevel={user?.class_level} avatar={{ ...user?.avatar, outfit: theme.id }} />
-            </div>}
-            {view === 'Scene' && <div className="shop-landscape"><Campus preview={theme.id} /></div>}
-            {view === 'Trail' && <TopicTrail theme={theme.id} total={5} completed={2} selected={2} />}
-            {view === 'Quiz' && <SampleQuiz theme={theme.id} />}
-            {view === 'Victory' && <SampleVictory theme={theme.id} />}
-          </div>
-          <div className="preview-controls">
-            <button className="preview-control" aria-label="Previous theme"
-              disabled={busy || catalog.length < 2} onClick={() => step(-1)}>‹</button>
-            <div aria-live="polite" aria-atomic="true">
-              <h3 id="preview-heading">{name}</h3>
-              <span>{index + 1} of {catalog.length}</span>
-            </div>
-            <button className="preview-control" aria-label="Next theme"
-              disabled={busy || catalog.length < 2} onClick={() => step(1)}>›</button>
-          </div>
-          <p id="preview-description">{view === 'Outfit'
-            ? uniformFor(theme.id).name + ' uniform · ' + (theme.owned ? 'In your wardrobe' : 'Included with this theme')
-            : view === 'Trail' ? 'Sample journey · 2 of 5 topics mastered' : description}</p>
-          <div className="preview-wallet">
-            {wallet != null && <>You have <Coins count={wallet} /></>}
-            {wallet == null && 'Balance unavailable'}
-          </div>
-          {view === 'Outfit' && theme.owned && onWear && !needsRefresh &&
-            <button type="button" className="theme-action wear-outfit" disabled={saving || busy}
-              onClick={() => onWear(theme.id)}>
-              {saving ? 'Saving…' : 'Wear ' + uniformFor(theme.id).name}
-            </button>}
-          {view === 'Outfit' && error && <p role="alert">{error}</p>}
-          <button className="theme-action" type="button" onClick={updateTheme}
-            disabled={busy || saving || (!needsRefresh && (equipped || shortfall > 0 || (!theme.owned && wallet == null)))}>
-            {busy ? 'Saving…' : needsRefresh ? 'Refresh shop' : equipped ? <><Icon name="check" /> Equipped</>
-              : theme.owned ? `Equip ${name}` : <>Buy for <Coins count={theme.price} /></>}
-          </button>
-          <div role="status" className="shop-message">
-            {needsRefresh ? 'Refresh to see your latest balance and themes.' : message ||
-              (shortfall > 0 && `Earn ${coinsLabel(shortfall)} more to unlock ${name}.`)}
-          </div>
-        </dialog>
-      )}
-    </section>
+      <div className="sample-stage" key={theme.id}>
+        {view === 'Outfit' && <div className="shop-outfit">
+          <OutfitStage theme={theme.id} classLevel={user?.class_level}
+            avatar={{ ...(fitting || user?.avatar), outfit: theme.id }} />
+        </div>}
+        {view === 'Scene' && <div className="shop-landscape"><Campus preview={theme.id} /></div>}
+        {view === 'Trail' && <TopicTrail theme={theme.id} total={5} completed={2} selected={2} />}
+        {view === 'Quiz' && <SampleQuiz theme={theme.id} />}
+        {view === 'Victory' && <SampleVictory theme={theme.id} />}
+      </div>
+      <div className="preview-controls">
+        <button className="preview-control" aria-label="Previous theme"
+          disabled={busy || saving || catalog.length < 2} onClick={() => step(-1)}>‹</button>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="preview-heading"><ThemeMark theme={id} /> {name}</h3>
+          <span>{index + 1} of {catalog.length}</span>
+        </div>
+        <button className="preview-control" aria-label="Next theme"
+          disabled={busy || saving || catalog.length < 2} onClick={() => step(1)}>›</button>
+      </div>
+      <p id="preview-description">{view === 'Outfit'
+        ? uniformFor(theme.id).name + ' uniform · ' + (theme.owned ? 'In your wardrobe' : 'Included with this theme')
+        : view === 'Trail' ? 'Sample journey · 2 of 5 topics mastered'
+        : view === 'Quiz' ? 'Try a practice question. Your score stays the same.'
+        : view === 'Victory' ? 'See how a perfect round ends.' : description}</p>
+      <div className="preview-wallet">
+        {wallet != null && <>You have <Coins count={wallet} /></>}
+        {wallet == null && 'Balance unavailable'}
+      </div>
+      {view === 'Outfit' && theme.owned && onWear && !needsRefresh &&
+        <button type="button" className="theme-action wear-outfit" disabled={saving || busy}
+          onClick={() => onWear(theme.id)}>
+          {saving ? 'Saving…' : (includesChanges ? 'Save look with ' : 'Wear ') + uniformFor(theme.id).name}
+        </button>}
+      {view === 'Outfit' && error && <p role="alert">{error}</p>}
+      <button className="theme-action" type="button" onClick={updateTheme}
+        disabled={busy || saving || (!needsRefresh && (equipped || shortfall > 0 || (!theme.owned && wallet == null)))}>
+        {busy ? 'Saving…' : needsRefresh ? 'Refresh shop' : equipped ? <><Icon name="check" /> Equipped</>
+          : theme.owned ? `Equip ${name}` : <>Buy for <Coins count={theme.price} /></>}
+      </button>
+      <div role="status" className="shop-message">
+        {needsRefresh ? 'Refresh to see your latest balance and themes.' : message ||
+          (shortfall > 0 && `Earn ${coinsLabel(shortfall)} more to unlock ${name}.`)}
+      </div>
+    </dialog>
   )
 }

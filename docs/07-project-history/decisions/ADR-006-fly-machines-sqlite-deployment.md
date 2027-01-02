@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-14
-- **Owner request:** "Set me up on Fly.io and launch this project as an app in the stephen-amoako organization: https://fly.io/agent-ready.md"
+- **Owner request:** Deploy KwizBox on Fly.io.
 
 ## Context
 

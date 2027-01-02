@@ -15,6 +15,7 @@ Uses plain text extraction with robust regex to find:
 """
 
 import re, json
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 try:
@@ -22,7 +23,7 @@ try:
 except ImportError:
     pdfplumber = None
 
-OUTPUT_DIR = Path('/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/curriculum/output')
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
 
 SUBJECT_CODE_MAP = {
     'Mathematics': 'mathematics',
@@ -370,14 +371,27 @@ def main():
         print(f'Error: {path} not found')
         sys.exit(1)
 
+    safe_name = subject_name.strip().lower().replace(" ", "_")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", safe_name) or safe_name in {
+        "nacca_manifest", "quiz_bank_vetted", "generated-questions"
+    }:
+        raise SystemExit("Choose a subject name that does not collide with a reserved file.")
+    output_path = OUTPUT_DIR / f"{safe_name}.json"
+    manifest_path = OUTPUT_DIR / "nacca_manifest.json"
+    if OUTPUT_DIR.is_symlink() or any(p.is_symlink() or (p.exists() and not p.is_file())
+                                      for p in (output_path, manifest_path)):
+        raise SystemExit("Curriculum output requires regular files in the output directory.")
+    manifest = {"subjects": []}
+    if manifest_path.exists():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            raise SystemExit("Cannot read the existing curriculum manifest.") from None
+        if (not isinstance(manifest, dict) or not isinstance(manifest.get("subjects"), list)
+                or any(not isinstance(entry, dict) or not isinstance(entry.get("code"), str)
+                       for entry in manifest["subjects"])):
+            raise SystemExit("Invalid curriculum manifest.")
     data = parse_pdf(path, subject_name)
-
-    # Save per-subject JSON
-    safe_name = subject_name.lower().replace(' ', '_')
-    output_path = OUTPUT_DIR / f'{safe_name}.json'
-    with open(output_path, 'w') as f:
-        json.dump(data, f, indent=2)
-    print(f'Wrote {output_path}')
 
     # Count stats
     total_inds = 0
@@ -391,26 +405,23 @@ def main():
                     total_inds += len(cs.get('indicators', []))
     print(f'Stats: {total_levels} levels, {total_stds} standards, {total_inds} indicators')
 
-    # Update manifest
-    manifest_path = OUTPUT_DIR / 'nacca_manifest.json'
-    if manifest_path.exists():
-        with open(manifest_path) as f:
-            manifest = json.load(f)
-    else:
-        manifest = {'subjects': []}
-
-    code = SUBJECT_CODE_MAP.get(subject_name, subject_name.lower().replace(' ', '_'))
-    manifest['subjects'] = [s for s in manifest['subjects'] if s['code'] != code]
-    manifest['subjects'].append({
-        'code': code,
-        'name': subject_name,
-        'levels': data.get('levels', [])
-    })
-
-    with open(manifest_path, 'w') as f:
-        json.dump(manifest, f, indent=2)
+    code = SUBJECT_CODE_MAP.get(subject_name, safe_name)
+    manifest["subjects"] = [s for s in manifest["subjects"] if s["code"] != code]
+    manifest["subjects"].append({"code": code, "name": subject_name, "levels": data.get("levels", [])})
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    pending = {}
+    try:
+        for dest, content in ((output_path, data), (manifest_path, manifest)):
+            with NamedTemporaryFile(mode="w", dir=OUTPUT_DIR, encoding="utf-8", delete=False) as tmp:
+                pending[dest] = Path(tmp.name)
+                json.dump(content, tmp, indent=2)
+        for dest, tmp_path in pending.items():
+            tmp_path.replace(dest)
+    finally:
+        for tmp_path in pending.values():
+            tmp_path.unlink(missing_ok=True)
     print(f'Manifest updated: {len(manifest["subjects"])} subjects')
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

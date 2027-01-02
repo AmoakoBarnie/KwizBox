@@ -5,57 +5,47 @@ The frontend (Play.jsx line 43) builds topics as:
   `${strand.name} › ${ss.name}`
 So all topics in the DB should follow "Strand › Sub-strand" format.
 """
-import sqlite3, json, re, os
+from pathlib import Path
+import json
+import re
 
-DB_PATH = "/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/trivia.db"
 
-# Load manifest
-with open("/media/stephen/FILES/MyShit/ghana-stem-trivia/backend/curriculum/output/nacca_manifest.json") as f:
-    manifest = json.load(f)
+def load_topics():
+    # Load manifest
+    with (Path(__file__).resolve().parent / "output" / "nacca_manifest.json").open() as f:
+        manifest = json.load(f)
 
-# Build: subject_code -> {class -> {strand_name: {sub_strand_name: True}}}
-manifest_topics = {}
-for subj in manifest["subjects"]:
-    code = subj["code"]
-    manifest_topics[code] = {}
-    for lvl in subj.get("levels", []):
-        cl = lvl.get("level") or lvl.get("code") or ""
-        if not cl:
-            # Try to infer from indicator IDs
-            for strand in lvl.get("strands", []):
-                for ss in strand.get("sub_strands", []):
-                    for cs in ss.get("content_standards", []):
-                        for ind in cs.get("indicators", []):
-                            iid = ind.get("indicator_id", "")
-                            m = re.match(r'(B\d)\.(\d+)\.(\d+)', iid)
-                            if m:
-                                cl = m.group(1)
+    # Build: subject_code -> {class -> {strand_name: {sub_strand_name: True}}}
+    manifest_topics = {}
+    for subj in manifest["subjects"]:
+        code = subj["code"]
+        manifest_topics[code] = {}
+        for lvl in subj.get("levels", []):
+            cl = lvl.get("level") or lvl.get("code") or ""
             if not cl:
-                continue
-        if cl not in manifest_topics[code]:
-            manifest_topics[code][cl] = {}
-        for strand in lvl.get("strands", []):
-            s = strand.get("name", "").strip()
-            if s not in manifest_topics[code][cl]:
-                manifest_topics[code][cl][s] = set()
-            for ss in strand.get("sub_strands", []):
-                ss_n = ss.get("name", "").strip()
-                if ss_n:
-                    manifest_topics[code][cl][s].add(ss_n)
+                # Try to infer from indicator IDs
+                for strand in lvl.get("strands", []):
+                    for ss in strand.get("sub_strands", []):
+                        for cs in ss.get("content_standards", []):
+                            for ind in cs.get("indicators", []):
+                                iid = ind.get("indicator_id", "")
+                                m = re.match(r'(B\d)\.(\d+)\.(\d+)', iid)
+                                if m:
+                                    cl = m.group(1)
+                if not cl:
+                    continue
+            if cl not in manifest_topics[code]:
+                manifest_topics[code][cl] = {}
+            for strand in lvl.get("strands", []):
+                s = strand.get("name", "").strip()
+                if s not in manifest_topics[code][cl]:
+                    manifest_topics[code][cl][s] = set()
+                for ss in strand.get("sub_strands", []):
+                    ss_n = ss.get("name", "").strip()
+                    if ss_n:
+                        manifest_topics[code][cl][s].add(ss_n)
+    return manifest_topics
 
-# Show what we have
-print("Manifest topics available:")
-for code in sorted(manifest_topics.keys()):
-    print(f"  {code}:")
-    for cl in sorted(manifest_topics[code].keys()):
-        strands = manifest_topics[code][cl]
-        print(f"    {cl}: {len(strands)} strands")
-        for s, ss_set in sorted(strands.items()):
-            ss_list = ", ".join(sorted(ss_set)[:4])
-            if len(ss_set) > 4:
-                ss_list += f" (+{len(ss_set)-4} more)"
-            print(f"      {s} › {{{ss_list}}}")
-print()
 
 # Map subject names to manifest codes
 SUBJ_MAP = {
@@ -78,7 +68,7 @@ SUBJ_MAP = {
 
 # Normalization map: old topic -> new "Strand › Sub-strand" (per subject)
 # Built from manifest + heuristics
-def get_new_topic(subject, old_topic, class_level):
+def get_new_topic(subject, old_topic, class_level, manifest_topics):
     """Return new topic string or None if no mapping available."""
     code = SUBJ_MAP.get(subject)
     if not code:
@@ -540,101 +530,93 @@ def _computing_topic(old, cl):
     return "Introduction to Computing › General"
 
 
-# Connect to DB and update
-conn = sqlite3.connect(DB_PATH)
-cur = conn.cursor()
+def remap(conn):
+    manifest_topics = load_topics()
+    cur = conn.cursor()
 
-# First, count what we'll change
-cur.execute("SELECT id, subject, class_level, topic FROM questions WHERE topic = '' OR topic IS NULL OR topic = '(no topic)' OR topic = '(no topic / unspecified)'")
-empty_qs = cur.fetchall()
-print(f"Questions with empty topics: {len(empty_qs)}")
+    # First, count what we'll change
+    cur.execute("SELECT id, subject, class_level, topic FROM questions WHERE topic = '' OR topic IS NULL OR topic = '(no topic)' OR topic = '(no topic / unspecified)'")
+    empty_qs = cur.fetchall()
+    print(f"Questions with empty topics: {len(empty_qs)}")
 
-cur.execute("SELECT id, subject, class_level, topic FROM questions WHERE topic != '' AND topic IS NOT NULL AND topic != '(no topic)' AND topic != '(no topic / unspecified)'")
-has_topic_qs = cur.fetchall()
-print(f"Questions with existing topics: {len(has_topic_qs)}")
+    cur.execute("SELECT id, subject, class_level, topic FROM questions WHERE topic != '' AND topic IS NOT NULL AND topic != '(no topic)' AND topic != '(no topic / unspecified)'")
+    has_topic_qs = cur.fetchall()
+    print(f"Questions with existing topics: {len(has_topic_qs)}")
 
-# Check how many existing topics need remapping (not in "Strand › Sub-strand" format)
-need_remap = []
-for qid, subj, cl, old_topic in has_topic_qs:
-    if " › " not in old_topic:
-        need_remap.append((qid, subj, cl, old_topic))
+    # Check how many existing topics need remapping (not in "Strand › Sub-strand" format)
+    need_remap = []
+    for qid, subj, cl, old_topic in has_topic_qs:
+        if " › " not in old_topic:
+            need_remap.append((qid, subj, cl, old_topic))
 
-print(f"Questions needing topic remap (not in Strand › Sub-strand format): {len(need_remap)}")
+    print(f"Questions needing topic remap (not in Strand › Sub-strand format): {len(need_remap)}")
 
-# Show sample
-print("\nSample topics needing remap:")
-seen = set()
-for qid, subj, cl, old_topic in need_remap:
-    key = (subj, old_topic)
-    if key not in seen:
-        seen.add(key)
-        print(f"  [{subj}] {old_topic} -> ?")
+    # Show sample
+    print("\nSample topics needing remap:")
+    seen = set()
+    for qid, subj, cl, old_topic in need_remap:
+        key = (subj, old_topic)
+        if key not in seen:
+            seen.add(key)
+            print(f"  [{subj}] {old_topic} -> ?")
 
-print(f"\nUnique topics needing remap: {len(seen)}")
+    print(f"\nUnique topics needing remap: {len(seen)}")
 
-# Now do the actual updates using SQL
-updated = 0
-failed = 0
-skipped = 0
+    # Now do the actual updates using SQL
+    updated = 0
+    skipped = 0
 
-# Update empty topics
-for qid, subj, cl, old_topic in empty_qs:
-    new_topic = get_new_topic(subj, "(empty)", cl)
-    if new_topic:
-        try:
+    # Update empty topics
+    for qid, subj, cl, old_topic in empty_qs:
+        new_topic = get_new_topic(subj, "(empty)", cl, manifest_topics)
+        if new_topic:
             cur.execute("UPDATE questions SET topic=? WHERE id=?", (new_topic, qid))
             updated += 1
-        except Exception as e:
-            failed += 1
-            print(f"  FAIL id={qid}: {e}")
-    else:
-        skipped += 1
+        else:
+            skipped += 1
 
-# Remap existing non-compliant topics
-for qid, subj, cl, old_topic in need_remap:
-    new_topic = get_new_topic(subj, old_topic, cl)
-    if new_topic and new_topic != old_topic:
-        try:
+    # Remap existing non-compliant topics
+    for qid, subj, cl, old_topic in need_remap:
+        new_topic = get_new_topic(subj, old_topic, cl, manifest_topics)
+        if new_topic and new_topic != old_topic:
             cur.execute("UPDATE questions SET topic=? WHERE id=?", (new_topic, qid))
             updated += 1
-        except Exception as e:
-            failed += 1
-            print(f"  FAIL id={qid}: {e}")
-    else:
-        skipped += 1
+        else:
+            skipped += 1
 
-conn.commit()
-conn.close()
+    print(f"\n{'='*60}")
+    print(f"RESULTS")
+    print(f"{'='*60}")
+    print(f"Updated:      {updated}")
+    print(f"Skipped:      {skipped}")
 
-print(f"\n{'='*60}")
-print(f"RESULTS")
-print(f"{'='*60}")
-print(f"Updated:      {updated}")
-print(f"Skipped:      {skipped}")
-print(f"Failed:       {failed}")
+    # Verify
 
-# Verify
-conn2 = sqlite3.connect(DB_PATH)
-total = conn2.execute("SELECT count(*) FROM questions").fetchone()[0]
-with_topic = conn2.execute("SELECT count(*) FROM questions WHERE topic != '' AND topic IS NOT NULL AND topic NOT IN ('(no topic)', '(no topic / unspecified)')").fetchone()[0]
-without_topic = conn2.execute("SELECT count(*) FROM questions WHERE topic = '' OR topic IS NULL OR topic IN ('(no topic)', '(no topic / unspecified)')").fetchone()[0]
-conn2.close()
+    total = conn.execute("SELECT count(*) FROM questions").fetchone()[0]
+    with_topic = conn.execute("SELECT count(*) FROM questions WHERE topic != '' AND topic IS NOT NULL AND topic NOT IN ('(no topic)', '(no topic / unspecified)')").fetchone()[0]
+    without_topic = conn.execute("SELECT count(*) FROM questions WHERE topic = '' OR topic IS NULL OR topic IN ('(no topic)', '(no topic / unspecified)')").fetchone()[0]
 
-print(f"\nVerification:")
-print(f"  Total questions: {total}")
-print(f"  With topic:      {with_topic}")
-print(f"  Without topic:   {without_topic}")
+    print(f"\nVerification:")
+    print(f"  Total questions: {total}")
+    print(f"  With topic:      {with_topic}")
+    print(f"  Without topic:   {without_topic}")
 
-# Show final topic distribution per subject
-print(f"\nTopics per subject (sample):")
-conn3 = sqlite3.connect(DB_PATH)
-for subj in ["Mathematics", "Science", "Computing", "Arabic", "French", "Ghanaian Language", "Physical Education", "History", "English", "Our World and Our People", "Religious and Moral Education"]:
-    rows = conn3.execute(
-        "SELECT topic, count(*) FROM questions WHERE subject=? AND topic != '' AND topic IS NOT NULL AND topic NOT IN ('(no topic)', '(no topic / unspecified)') GROUP BY topic ORDER BY topic LIMIT 15",
-        (subj,)
-    ).fetchall()
-    total_subj = conn3.execute("SELECT count(*) FROM questions WHERE subject=?", (subj,)).fetchone()[0]
-    print(f"\n  {subj} ({total_subj} qs):")
-    for topic, cnt in rows:
-        print(f"    {topic:<60} → {cnt}")
-conn3.close()
+    # Show final topic distribution per subject
+    print(f"\nTopics per subject (sample):")
+
+    for subj in ["Mathematics", "Science", "Computing", "Arabic", "French", "Ghanaian Language", "Physical Education", "History", "English", "Our World and Our People", "Religious and Moral Education"]:
+        rows = conn.execute(
+            "SELECT topic, count(*) FROM questions WHERE subject=? AND topic != '' AND topic IS NOT NULL AND topic NOT IN ('(no topic)', '(no topic / unspecified)') GROUP BY topic ORDER BY topic LIMIT 15",
+            (subj,)
+        ).fetchall()
+        total_subj = conn.execute("SELECT count(*) FROM questions WHERE subject=?", (subj,)).fetchone()[0]
+        print(f"\n  {subj} ({total_subj} qs):")
+        for topic, cnt in rows:
+            print(f"    {topic:<60} → {cnt}")
+
+
+if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from tool_db import run_tool
+    run_tool(remap, write=True)
