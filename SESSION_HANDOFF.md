@@ -1,5 +1,9 @@
 # SESSION_HANDOFF.md
 
+## 2027-01-02 | Question-bank review
+
+See the [2 January review](docs/05-testing/question-bank-reviews/2027-01-02.md). Resolve #156's test-results conflict, preserve both histories and rerun complete CI; do not import #66. Keep the two duplicate holds, all existing Daily dates, and the #155 hold at 99991231. Track inherited content and legacy-tool findings separately.
+
 ## 2027-01-01 | Question-bank review
 
 Use the [1 January review](docs/05-testing/question-bank-reviews/2027-01-01.md). The live queue is #66 at `0514ee6eb942d5fb36d55cb3dbe3ba2b093999b8` and #152 at `055734a506542c95e221700ff6c596fbb40ccac1`, against main `4b9c20c09df8af3c3424fc411c49818ad4fe8de8`. Do not merge #66. Preserve the two held IDs and current Daily dates. Treat #152 as a legacy-tool review with no catalogue change, and inspect its empty-extraction and topic-remapping safeguards before any tool-driven import. No PR branch or production data changed.

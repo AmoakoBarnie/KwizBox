@@ -1,5 +1,9 @@
 # PROJECT_STATUS.md
 
+## 2027-01-02 | Question-bank review
+
+The [2 January review](docs/05-testing/question-bank-reviews/2027-01-02.md) found #156 blocked by the image/required CI failure and a documentation conflict, and #66 superseded by retained work. Current main has 5,729 reviewed rows; preserve the 60-item SHS 1 Mathematics Daily hold. Audit branch only.
+
 ## 2027-01-01 | Question-bank review
 
 The [1 January review](docs/05-testing/question-bank-reviews/2027-01-01.md) covers the only two open PRs. #66 is a stale, unmergeable nine-class batch with curriculum evidence gaps. #152 leaves the catalogue unchanged but moves legacy curriculum tooling with empty-extraction and remapping risks. The audit branch contains documentation only.

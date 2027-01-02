@@ -1,5 +1,20 @@
 # TEST_RESULTS.md
 
+## Question-bank review 2027-01-02
+
+[Report and check links](question-bank-reviews/2027-01-02.md). Current main `7dc8e6dc`; exact #156 head `d327c506`; exact #66 head `0514ee6e`.
+
+| Check | Result |
+| --- | --- |
+| Catalogue/map/date snapshot and crosswalk | 5,729 rows, 5,722 mapped, 4,852 classic, 3,450 gates; 108 decisions and 214 payload hashes verified by auditors |
+| Isolated SQLite replay-slot query | 5 assertions passed |
+| Three-way merge-file checks for #156 | One conflict (TEST_RESULTS.md); two overlapping paths merge cleanly |
+| #156 CI Python / Rust / frontend | 161 / 329 / 210 passed; 1 Rust simulation ignored; image job and required gate failed |
+| #66 CI Python and mandatory gate | 35 tests and 11/11 jobs passed on outdated base |
+| Current main CI Python | 175 tests passed; not a combined #156 integration result |
+
+No full local Rust or browser rebuild, production or live inventory check.
+
 ## Question-bank review 2027-01-01
 
 [Report and live CI links](question-bank-reviews/2027-01-01.md). Main was pinned to `4b9c20c09df8af3c3424fc411c49818ad4fe8de8`; #66 to `0514ee6eb942d5fb36d55cb3dbe3ba2b093999b8`; #152 to `055734a506542c95e221700ff6c596fbb40ccac1`.

@@ -562,3 +562,7 @@ Two independent AI auditors examined #134 and #66. The [review](docs/05-testing/
 ## 2027-01-01 — Question-bank review branch
 
 Reviewed the two open PRs against main `4b9c20c09df8af3c3424fc411c49818ad4fe8de8`. #66 is stale and blocked with curriculum evidence gaps. #152 leaves the catalogue unchanged but carries legacy-tool extraction and remapping risks. The [public audit](docs/05-testing/question-bank-reviews/2027-01-01.md) records the independent reviews and checks. No question, PR branch or production data changed.
+
+## 2027-01-02 | Question-bank review branch
+
+Two independent auditors examined #66 and #156. The [dated review](docs/05-testing/question-bank-reviews/2027-01-02.md) records the superseded batch, current Daily hold, required image failure and merge conflict. No reviewed branch, question or PR state changed.
